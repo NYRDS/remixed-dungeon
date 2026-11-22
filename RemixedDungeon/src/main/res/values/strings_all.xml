@@ -3193,4 +3193,8 @@ Your opinion matters!</string>
     <string name="VkPlayLink_failed">Could not confirm the purchase. Check your internet connection and try again.</string>
     <string name="VkPlayLink_noConnection">Cannot reach the verification service. Check your internet connection and try again.</string>
 
+    <string name="VkPlayLink_needGameCenter">Launch the game through the VK Play app (Game Center) — it provides the purchase ticket needed for linking.</string>
+    <string name="VkPlayLink_notOwned">The VK Play account has no Remixed Pixel Dungeon purchase.</string>
+    <string name="VkPlayLink_doneDesktop">Done! Account linked. Sign in with the same VK ID in the mobile version to disable ads there.</string>
+
 </resources>
