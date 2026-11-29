@@ -221,6 +221,7 @@
     <string name="BellaNPC_Desc">Een heel posh meisje. Haar hele uiterlijk zegt je: \&quot;Ik ben te goed voor iedereen.\&quot;</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">Ik heb geen interesse in plebejers zoals jij!</string>
+    <string name="BellaNPC_Name">Bella</string>
     <string name="BellaNPC_Name_Objective">Bella</string>
     <string name="BellaNPC_No">Nee, niet met jou</string>
     <string name="BellaNPC_Yes_End_Game">Zeker (Beëindig het spel)</string>
@@ -694,6 +695,7 @@
     <string name="Dungeon_Tips_19">Geen wapens toegestaan in de aanwezigheid van Zijne Majesteit!</string>
     <string name="Dungeon_Tips_2">Onthoud dat het verhogen van je kracht niet de enige manier is om toegang te krijgen tot betere uitrusting, je kunt de andere kant op gaan door de krachteis te verlagen met Scrolls van Upgrade.</string>
     <string name="Dungeon_Tips_20">Pixel-Mart. Speciale prijzen voor demonenjagers!</string>
+    <string name="Dungeon_Tips_21">De tekst is geschreven in een demonische taal.</string>
     <string name="Dungeon_Tips_22">De tekst is geschreven in de taal van demonen.</string>
     <string name="Dungeon_Tips_23">De tekst is geschreven in een demonische taal.</string>
     <string name="Dungeon_Tips_3">Je kunt je goud uitgeven in winkels in de stad of de dungeon.</string>
@@ -745,6 +747,7 @@
     <string name="ExplodingSkull_Desc">Deze zwevende, brandende schedel lijkt extreem kwetsbaar, alsof hij op elk moment in stukken kan bersten.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">ontploffende schedel</string>
+    <string name="ExplodingSkull_Name_Objective">ontploffende schedel</string>
     <string name="Eye_Desc">Een van de andere namen van deze demon is \&quot;orb of hatred\&quot;, omdat wanneer hij een vijand ziet, hij zijn doodsblik onbeschoft gebruikt, vaak de bondgenoten negerend en ze verwondend.</string>
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">De doodskijk van %s heeft je gedood...</string>
@@ -2288,12 +2291,14 @@
     <string name="WandOfBlink_Info">Deze toverstaf stelt je in staat om je te teleporteren in de gekozen richting. Wezens en levenloze obstakels blokkeren de teleportatie.</string>
     <string name="WandOfBlink_Name">Toverstaf van Blinken</string>
     <string name="WandOfDisintegration_Info">Deze staf straalt een bundel vernietigende energie uit, die alle wezens op zijn pad doorboort. Hoe meer slachtoffers het raakt, des te meer schade het aan elk van hen toebrengt.</string>
+    <string name="WandOfFirebolt_Info">Deze staf ontdoet uitbarstingen van magisch vuur. Het zal brandbare terrein ontbranden en een wezen dat het raakt schaden en verbranden.</string>
     <string name="WandOfFirebolt_Info1">Je verbrandde jezelf met je eigen Toverstaf van Vuurpijl...</string>
     <string name="WandOfFirebolt_Name">Toverstaf van Vuurpijl</string>
     <string name="WandOfFlock_Info">Een zwaai met deze toverstaf roept een kudde magische schapen op, die een tijdelijk ondoordringbaar obstakel vormen.</string>
     <string name="WandOfFlock_Name">Toverstaf van de Kudde</string>
     <string name="WandOfFlock_SheepBaa_0">Bee!</string>
     <string name="WandOfFlock_SheepBaa_1">Bèè?</string>
+    <string name="WandOfFlock_SheepBaa_2">Bèè.</string>
     <string name="WandOfFlock_SheepBaa_3">Baa...</string>
     <string name="WandOfFlock_SheepBaa_4">Bee...</string>
     <string name="WandOfFlock_SheepBaa_5">Bèè...</string>
@@ -2448,6 +2453,7 @@
     <string name="WndDonate_royalDonateText">Ik wil niet raar klingen, maar door dit te doen, voed je de developers letterlijk.</string>
     <string name="WndDonate_royalDonateText2">Daarnaast ontvang je elke hoed uit de in-app winkel! Zowel als elke hoed die ooit nog uitgegeven gaat worden.</string>
     <string name="WndDonate_ruby">robijn</string>
+    <string name="WndDonate_rubyDonate">rubijndonatie</string>
     <string name="WndDonate_rubyDonateText">Uw vrijgevigheid helpt ons Remixed Dungeon verder te verbeteren!</string>
     <string name="WndDonate_silver">zilver</string>
     <string name="WndDonate_silverDonate">zilverdonatie</string>
@@ -2964,6 +2970,12 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
+
 
 
 

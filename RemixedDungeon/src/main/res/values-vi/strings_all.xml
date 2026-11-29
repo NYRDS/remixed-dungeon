@@ -282,6 +282,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BodyArmorBuff_Info">Giáp được tăng nhưng phải hy sinh tốc độ di chuyển.</string>
     <string name="BodyArmorBuff_Name">Giáp Cơ Thể</string>
     <string name="BodyArmorSpell_Info">Kích hoạt sức mạnh cơ bắp dự trữ, làm cho chúng tạm thời mạnh hơn, từ đó tăng đáng kể giáp của bạn nhưng đánh đổi tốc độ di chuyển.</string>
+    <string name="BodyArmorSpell_Name">Giáp Thân</string>
     <string name="BoneSaw_Info">Một cái cạo phẫu thuật được thiết kế chính xác để thâm nhiễm nhanh chóng. Sát thương và tốc độ tấn công của nó trở nên nguy hiểm hơn cùng với kỹ năng của Bác sĩ Chết Chóc. Các đòn chí mạng cắt thêm các phần có thể thu hoạch từ kẻ thù, và nó tấn công với hiệu quả tàn nhẫn đối với kẻ thù bị tê liệt.</string>
     <string name="BoneSaw_Name">Cưa Xương</string>
     <string name="BoneShard_Info">Mảnh xương sắc nhọn thu hoạch từ kẻ thù bị đánh bại. Những mảnh này bền một cách bất ngờ và hữu ích trong chế tạo.</string>
@@ -1221,6 +1222,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="MercenaryNPC_Name_Objective">lính đánh thuê</string>
     <string name="Metabolism_Txt">%s của trao đổi chất</string>
     <string name="MiasmaGas_Info">Một loại khí độc hại gây ngộ độc, làm yếu và gây rối loạn cảm giác cho những người hít phải nó.</string>
+    <string name="MimicAmulet_Desc">Khoảnh khắc vinh quang nhất trong sự nghiệp phiêu lưu của bạn vừa hóa ra là một cái bẫy.</string>
     <string name="MimicAmulet_Gender">masculine</string>
     <string name="MimicAmulet_Name">quái giả dạng</string>
     <string name="MimicAmulet_Name_Objective">mô phỏng</string>
@@ -1232,6 +1234,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Mimic_Gender">masculine</string>
     <string name="Mimic_Name">quái giả dạng</string>
     <string name="Mimic_Name_Objective">quái giả dạng</string>
+    <string name="MindVisionBuff_Info">Tầm nhìn nội tâm cho phép nhìn rõ chuyển động của tất cả sinh vật trên tầng.</string>
     <string name="MindVisionBuff_Name">Tầm nhìn tâm trí</string>
     <string name="MirrorImage_Desc">Ảo ảnh này mang sự tương đồng rất lớn với bạn, nhưng nó nhợt nhạt hơn và run rẩy một chút.</string>
     <string name="MirrorImage_Gender">masculine</string>
@@ -1280,6 +1283,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Moongrace_Name">Ánh Trăng</string>
     <string name="Multiplicity_Txt">%s của tính đa dạng</string>
     <string name="Mushroom_Eat_Message">Cái nấm này có vị kỳ lạ!</string>
+    <string name="MysteryMeat_Info">Ăn ở mức độ rủi ro của riêng bạn!</string>
     <string name="MysteryMeat_Info2">Ngươi không cảm thấy chân mình nữa!</string>
     <string name="MysteryMeat_Info3">Bạn cảm thấy không khỏe.</string>
     <string name="MysteryMeat_Info4">Bạn no căng.</string>
@@ -2524,6 +2528,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="gdpr_disagree">Không, cảm ơn</string>
     <string name="gdpr_title">Cá nhân hóa trải nghiệm quảng cáo của bạn</string>
     <string name="town_deco_INN_sign_desc">Có vẻ như có một khách sạn bên trong tòa nhà đó.</string>
+    <string name="town_deco_INN_sign_name">Biển hiệu khách sạn</string>
     <string name="town_deco_armoronhanger_desc">Loại giáp nào đó trên móc treo.</string>
     <string name="town_deco_armorstand_leather_name">Áo giáp da</string>
     <string name="town_deco_armorstand_plate_desc">Theo người buôn, bộ giáp tấm nặng nề này từng thuộc về một chiến binh vĩ đại.</string>
@@ -2676,6 +2681,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_shop_sign_desc">Dường như có một cửa hàng bên trong tòa nhà đó.</string>
     <string name="town_deco_shop_sign_name">Biển hiệu cửa hàng</string>
     <string name="town_deco_skullboard_desc">Chiếc hộp sọ này hoàn hảo ghi lại khoảnh khắc kinh hoàng bất ngờ.</string>
+    <string name="town_deco_skullboard_name">Kệ trưng bày chiến lợi phẩm</string>
     <string name="town_deco_skulls_desc">Các chiếc sọ được mài bóng thuộc về các sinh vật trong ngục.</string>
     <string name="town_deco_skulls_name">Đầu lâu</string>
     <string name="town_deco_slush_desc">Đống tuyết này bắt đầu tan chảy, biến nơi xung quanh nó thành bùn nhão.</string>
@@ -2747,6 +2753,12 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
 
 
 
