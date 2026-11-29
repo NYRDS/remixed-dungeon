@@ -397,3 +397,27 @@ Mangler note: bash heredocs + python stdout + grep output garble on this
 box; Write/Edit payloads land byte-clean. Renumber after drops must use a
 two-phase rename (tmp file) - a direct descending shift collided and ate 27
 files (recovered by full re-emit).
+
+## Dataset audit + clean (2026-11-29, post-v1.3)
+
+Full audit of all 1930 entries (image + caption): 290 entries removed,
+dataset now **1640** (`rpd_0000..1639`, both variants, contiguous).
+
+- **288 exact-content duplicates removed.** Root cause: the v1.3 fork
+  extractor's dedupe-vs-dataset compared a base64 STRING against BYTES keys
+  (type mismatch) so it silently never matched — fork tiles that reproduce
+  PD-heritage art already in v1.1/v1.2 (keys, torches, chests, weapons,
+  armors, gem rings...) all leaked in. Caught by a post-hoc audit with an
+  independent resize-hash; verified and dropped the later member of each
+  pair, plus 2 exact stragglers the resize hash missed (checked by exact
+  native comparison).
+- 1 empty sprite (alpha < 10 px) and 3 UI slot fragments dropped.
+- 3 fork chest tiles were mislabeled "item slot" - renamed to treasure-chest
+  captions.
+- 11 flagged dark tiles are legitimate dark art (bats, bombs, vials) - kept.
+- Captions: 0 non-ASCII, 0 missing, format consistent. 1338 fork entries
+  carry name+color-tones captions by design (visual detail delegated to the
+  name); 26 spell icons use the "N spell icon" shape - both parse fine in
+  prepare_data.
+- Forge rpd_v2 had been trained on the pre-clean set; re-cached and
+  retrained as **rpd_v3** on the 1640-entry set.
