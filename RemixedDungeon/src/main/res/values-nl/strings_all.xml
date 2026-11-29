@@ -1002,6 +1002,7 @@
     <string name="Hero_Search">zoeken</string>
     <string name="Hero_SomethingElse">Er is nog iets anders hier</string>
     <string name="Hero_StaBleeding">Je bent aan het bloeden!</string>
+    <string name="Hero_StaBlindness">Je bent geblind!</string>
     <string name="Hero_StaBurning">Je vliegt in brand!</string>
     <string name="Hero_StaCharm">Je bent betoverd!</string>
     <string name="Hero_StaCripple">Je bent verlamd!</string>
@@ -2076,6 +2077,7 @@
     <string name="SpiderServant_Name_Objective">spinnen soldaat</string>
     <string name="Spinner_Desc">Deze groenachtige, behare grotspinnen proberen direct gevecht te vermijden, liever wachten ze op afstand terwijl hun slachtoffer, verstrengeld in de door de spinner uitgezondene spinnewweb, langzaam sterft aan hun giftige beet.</string>
     <string name="Spinner_Gender">masculine</string>
+    <string name="Spinner_Name">grotspinne</string>
     <string name="Spinner_Name_Objective">grotspin</string>
     <string name="SpiritOfPain_Desc">Een splinter van levende duisternis.</string>
     <string name="SpiritOfPain_Gender">masculine</string>
@@ -2200,6 +2202,7 @@
     <string name="TownGuardNPC_Message2">Dankzij avonturiers zoals jij, werd het hierboven echt heel vredig.</string>
     <string name="TownGuardNPC_Message3">Je denkt dat er te veel bewakers in deze stad zijn? Nou, dat is omdat dit de enige stad is met een gigantische monster-geïnfesteerde dungeon, niet waar?</string>
     <string name="TownGuardNPC_Name">stadswacht</string>
+    <string name="TownGuardNPC_Name_Objective">stadswacht</string>
     <string name="TownPortal_Info">Deze spreuk stelt je in staat om direct terug te keren naar veiligheid. Echter, krachtige magische bronnen in de buurt kunnen voorkomen dat het werkt zoals bedoeld.</string>
     <string name="TownPortal_Name">Stadsportaal</string>
     <string name="TownScript_NeedWeapon">Ik ga niet wapenloos de dungeon in!\nMisschien is het de moeite waard om eerst de stads winkel te bezoeken?</string>
@@ -2816,6 +2819,7 @@
     <string name="town_deco_glass_name">Breed Raam</string>
     <string name="town_deco_glass_stained_desc">De maker van dit glas heeft er waarschijnlijk veel moeite in gestoken.</string>
     <string name="town_deco_glass_stained_name">Glas in lood</string>
+    <string name="town_deco_grandclock_desc">Een oud maar nog steeds werkend mechanisme.</string>
     <string name="town_deco_grandclock_name">Standklok</string>
     <string name="town_deco_grave_desc">Een standaard graafsteen, met een uitgezone inscriptie.</string>
     <string name="town_deco_grave_name">Graf</string>
@@ -2955,6 +2959,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 
