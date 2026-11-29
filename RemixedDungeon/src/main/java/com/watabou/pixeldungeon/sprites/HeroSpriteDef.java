@@ -100,13 +100,13 @@ public abstract class HeroSpriteDef extends MobSpriteDef {
             if (chr.isFlying()) {
                 play(fly);
             }
-            focusCamera(chr);
+            focusCamera(chr, 20f);
         });
     }
 
-    private void focusCamera(Char chr) {
+    private void focusCamera(Char chr, float panSpeed) {
         if (chr == Dungeon.hero) {
-            Camera.main.setTarget(this);
+            Camera.main.panFollow(this, panSpeed);
         }
     }
 
@@ -121,7 +121,7 @@ public abstract class HeroSpriteDef extends MobSpriteDef {
             boolean positionChanged = chr.getPos() != p;
             super.place(p);
             if (positionChanged) {
-                focusCamera(chr);
+                focusCamera(chr, 5f);
             }
         });
     }
@@ -144,7 +144,7 @@ public abstract class HeroSpriteDef extends MobSpriteDef {
                     height / 40);
 
             GameScene.addToMobLayer(jumpTweener);
-            focusCamera(chr);
+            focusCamera(chr, 20f);
         });
     }
 
@@ -160,7 +160,7 @@ public abstract class HeroSpriteDef extends MobSpriteDef {
 
         turnTo(from, to);
         play(fly);
-        ch.ifPresent(this::focusCamera);
+        ch.ifPresent(chr -> focusCamera(chr, 20f));
     }
 
 
@@ -175,7 +175,7 @@ public abstract class HeroSpriteDef extends MobSpriteDef {
 
         turnTo(from, to);
         play(fly);
-        ch.ifPresent(this::focusCamera);
+        ch.ifPresent(chr -> focusCamera(chr, 20f));
     }
 
     @Override

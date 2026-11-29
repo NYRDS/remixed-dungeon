@@ -34,7 +34,16 @@ public class Camera extends Gizmo {
 	public final PointF scroll = new PointF();
 
 	protected CharSprite target;
-	
+
+	// panning: camera glides toward the target position, covering the remaining
+	// distance at a rate of min(1, elapsed * panIntensity) per frame
+	private final PointF panTarget = new PointF();
+	protected float panIntensity = 0f;
+
+	// fraction of the screen the target may roam before panning kicks in
+	// 0 = keep the target centered, 0.5 = pan only until it is within the middle half
+	protected float followDeadzone = 0f;
+
 	private float shakeMagX		= 10f;
 	private float shakeMagY		= 10f;
 	private float shakeTime		= 0f;
@@ -101,6 +110,10 @@ public class Camera extends Gizmo {
 		screenHeight = (int)(height * zoom);
 
 		scroll.reset();
+		panIntensity = 0f;
+		if (target != null) {
+			focusOn(target);
+		}
 
 		matrix = new float[16];
 		Matrix.setIdentity( matrix );
@@ -126,6 +139,7 @@ public class Camera extends Gizmo {
 	@Override
 	public void destroy() {
 		target = null;
+		panIntensity = 0f;
 	}
 	
 	public void zoom( float value ) {
@@ -153,9 +167,39 @@ public class Camera extends Gizmo {
 	@Override
 	public void update() {
 		super.update();
-		
+
 		if (target != null) {
-			focusOn(target);
+			if (target.getVisible()) {
+				// bounds center, computed in place to avoid sprite.center() allocation
+				panTarget.set(target.getX() + target.width * 0.5f, target.getY() + target.height * 0.5f);
+			}
+		}
+
+		if (panIntensity > 0f && target != null && target.getVisible()) {
+			float panX = panTarget.x - (scroll.x + width * 0.5f);
+			float panY = panTarget.y - (scroll.y + height * 0.5f);
+
+			float deadX = width * followDeadzone * 0.5f;
+			float deadY = height * followDeadzone * 0.5f;
+
+			if (panX > deadX) {
+				panX -= deadX;
+			} else if (panX < -deadX) {
+				panX += deadX;
+			} else {
+				panX = 0;
+			}
+
+			if (panY > deadY) {
+				panY -= deadY;
+			} else if (panY < -deadY) {
+				panY += deadY;
+			} else {
+				panY = 0;
+			}
+
+			float speed = Math.min(1f, GameLoop.elapsed * panIntensity);
+			scroll.offset(panX * speed, panY * speed);
 		}
 
 		if ((shakeTime -= GameLoop.elapsed) > 0) {
@@ -236,10 +280,27 @@ public class Camera extends Gizmo {
 		return target;
 	}
 
+	// snap to the sprite right away, then hold still (panning stays off until
+	// panFollow re-arms it - hero sprite place/move do that per context)
 	public void setTarget(CharSprite target) {
 		this.target = target;
+		panIntensity = 0f;
 		if( target != null ) {
 			focusOn(target);
 		}
+	}
+
+	// glide after the sprite instead of snapping: camera covers the remaining
+	// distance each frame at a rate of min(1, elapsed * intensity)
+	public void panFollow(CharSprite follow, float intensity) {
+		this.target = follow;
+		this.panIntensity = intensity;
+		if (target != null) {
+			panTarget.set(target.getX() + target.width * 0.5f, target.getY() + target.height * 0.5f);
+		}
+	}
+
+	public void setFocusDeadzone(float deadzone) {
+		followDeadzone = deadzone;
 	}
 }

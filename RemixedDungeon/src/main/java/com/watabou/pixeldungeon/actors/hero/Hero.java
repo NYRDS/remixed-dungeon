@@ -841,7 +841,7 @@ public class Hero extends Char {
                 controlledMob.releasePet();
                 controlledMob.setState(MobAi.getStateByClass(Sleeping.class));
             }
-            Camera.main.focusOn(controlTarget.getSprite());
+            Camera.main.panFollow(controlTarget.getSprite(), 5f);
         }
         this.controlTargetId = controlTarget.getId();
 
