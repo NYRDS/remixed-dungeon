@@ -283,3 +283,83 @@ and check set consistency.
 - ComfyUI's venv already holds torch+nvidia+triton (~8GB) - symlink
   those site-packages dirs into a fresh training venv instead of
   downloading torch again on the throttled pipe.
+
+## Dataset v1.2 - unique sprite additions (2026-11-29)
+
+Mike: "sprites dataset: add unique sprites to it". Dataset grew 332 -> 592
+images (`rpd_0332..rpd_0591`): **260 sprites from a sibling pixel-dungeon-style
+game's assets, 228 items + 32 mob idle frames**, written to BOTH `dataset/`
+and `dataset_white/` in sync. NOT retrained yet - training stays halted
+until Mike's go (v1.1 halt still stands).
+
+**Mike 2026-11-29: the source game is never named in the public repo** - in
+docs, commits and chat-visible artifacts it is just "the source set" / "the
+sibling game"; the real recipe lives in local tooling and local memory only.
+
+Extraction (tools in `/tmp/priest_icons/`, transient): parse the source
+repo's PD-architecture asset tree -
+
+- **items**: its `ItemSpriteSheet.java` constants parsed up to the inner
+  `public static class Icons` boundary (the inner 8x8 icon class
+  re-declares RINGS/POTIONS/... anchors - a flat parse silently pointed
+  half the constants at wrong tiles). `xy(x,y)` = `(x-1)+16*(y-1)`.
+  Names: item classes binding `ItemSpriteSheet.CONST` ->
+  `items.<pkg>.<class>.name` from its `messages/items/items.properties`
+  (dotted keys, EN). Unbound consts fall back to humanized const names.
+- **mobs**: every `sprites/*Sprite.java` extending `MobSprite`: parse
+  `texture(Assets.Sprites.X)` -> assets path, `TextureFilm(texture, w, h)`,
+  `idle.frames(frames, indices...)`; cells row-major; frames >16x16 dropped
+  (same rule as v1.1 mobs). Names from `messages/actors/actors.properties`
+  (`actors.mobs.<lowerclass>.name`).
+- **appearance rules (Mike rule, applied to the source set)**: it
+  randomizes potion colors, scroll runes, ring gems and runestones per run
+  -> those tiles are captioned by APPEARANCE (`crimson potion`, `kaunan
+  exotic scroll`, gem rings, `runestone` + glyph in the visual part).
+  Wands/seeds/alchemist spells have FIXED art per function -> function
+  names are true there. It shuffles nothing else.
+- **dedupe vs the existing 332**: content md5 of bbox-cropped binarized
+  alpha at native res (`ds_sig_index.py`). 92 candidates matched dataset
+  art (PD heritage identical in both games: dewdrop, ankh, torch, keys,
+  tome, kit, quarterstaff, mace, glaive, leather/mail/scale/plate armor,
+  gem rings, rune scrolls, food rows, pickaxe, pouches, holster, and ~30
+  mob sprites) - all dropped as non-unique. Four stragglers (<=6% diff)
+  reviewed visually: same verdict.
+- **hand drops (variant families)**: horn of plenty kept fullest of 4,
+  chalice of blood fullest of 3, dried rose the bud only (RPD already has
+  a rose), one torn page of 6 (identical tints), legacy VIAL and KIT tiles
+  (no item class binds either - only changelog buttons reference them).
+- **renames** (values sourced at emit time from the sibling game's own
+  string files, so no hand-typed names): SANDBAG binding had picked the
+  hourglass class -> `sandbag`; DBL_BOMB -> its official `two bombs`;
+  TENGU_BOMB/TENGU_SHOCKER -> their official names; PETAL (bound by the
+  dried-rose class) -> the official petal name; SPIRIT_ARROW -> `conjured
+  arrow` (no official string; the bow desc says "conjured arrows");
+  MAGIC_PORTER -> its official spell name; SHATTPOT -> its official
+  broken-pot name (kept verbatim in the dataset captions); REMAINS ->
+  `hero's remains`; EarthGuardianSprite -> `earthen guardian` (wand-summon
+  string); ShieldedSprite -> `armored brute` (the real mob class is
+  ArmoredBrute); the 12 SEED_* tiles -> the official `seed of <plant>`
+  names; SpawnerSprite resolved a wrong properties key -> real name
+  `demon spawner` (properties keys are lowercased class names without
+  separators); PUMPKIN_PIE/CANDY_CANE had inherited the Pasty binding ->
+  renamed; BLAND_CHUNKS -> its official chunks name.
+- **visual captions**: every entry carries what is drawn (Mike rule):
+  stone glyphs named by shape (arrow/eye/cross/star/question mark/...),
+  darts by tip, potions "corked glass flask filled with <color> liquid",
+  exotic potions "corked round jar", elixirs "diamond-shaped flask",
+  brews "round jar", alchemist spells diamond=token / tablet by shape.
+- captions keep the v1.1 style tail verbatim (`remixed dungeon pixel art
+  style, chunky pixels, flat solid colors, transparent background`) so the
+  whole 592-image set binds one style; `dataset_white` twins swap the tail
+  to `white background`.
+- verification: 592 files contiguous 0000..0591 in both dirs, captions
+  consistent between variants, 48-sample pairing sheet reviewed visually
+  (`review/pairing_check.png`), transparent+white render check on a pale
+  sprite (feather fall).
+
+Gotchas hit this round: properties keys are lowercase class names without
+separators (sprite class name can differ from the mob class name -
+`SpawnerSprite` vs `actors.mobs.demonspawner.*`); `ItemSpriteSheet` inner
+`Icons` class shadows anchors; python stdout on this box is display-mangled
+(caveman rtk wrapper) - verify via od/wc or written files, never eyeball
+stdout; idle-twin threshold 16px kept mob frame pairs that visibly differ.
