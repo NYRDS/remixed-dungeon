@@ -363,3 +363,37 @@ separators (sprite class name can differ from the mob class name -
 `Icons` class shadows anchors; python stdout on this box is display-mangled
 (caveman rtk wrapper) - verify via od/wc or written files, never eyeball
 stdout; idle-twin threshold 16px kept mob frame pairs that visibly differ.
+
+## Dataset v1.3 - more sibling-game additions (2026-11-29)
+
+Mike: "add good ones to dataset". Five sibling PD-style forks with their own
+art passed the dedupe + review and were added: dataset grew 592 -> 1930
+(`rpd_0592..rpd_1929`, 1338 entries, all items - mob sheets are a possible
+follow-up round):
+
+- Magic-Ling-style big Chinese fork: 438 (items sheet split into
+  `sprites/items/items.png`; several redraw families: chests, bombs, keys,
+  weapons, shields)
+- Darkest-style fork: 306 (own weapon/armor redesigns, PD idiom)
+- Cursed-style fork: 308 (own rune/scroll/spell-token/necklace sets; the
+  package is a YASD-hybrid fork with its own sprite set)
+- Overgrown fork: 205 (the dominant fork's idiom; dart family deduped by the 6%
+  near-dup rule)
+- YAPD (original-PD 1.7.5 base): 80 (classic PD redraws; no properties
+  files - names from class binding + humanize)
+
+Pipeline: generalized the previous round's extractor (`/tmp/priest_icons/extract_forks.py`,
+per-fork config: ItemSpriteSheet consts, items tree, EN properties paths),
+exact-content dedupe vs the 592 + internal, junk filter (tiles >=85%
+near-black opaque pixels = outline placeholders dropped, 27 total), debug-name
+drops (`nullwarn`, `test paper`). Captions: name via class binding /
+appearance prefixes (same randomized-family rules) + hue-bucket visual tail
+(`<color> tones`, dominant opaque color). 48-sample pairing sheet:
+`/tmp/priest_icons/review/forks_pairing.png`; per-fork unique-tile survey
+sheets `fork_*_items.png` next to it. Full visual pass of all 1338 still
+pending Mike's eyeball (same caveat as v1.1).
+
+Mangler note: bash heredocs + python stdout + grep output garble on this
+box; Write/Edit payloads land byte-clean. Renumber after drops must use a
+two-phase rename (tmp file) - a direct descending shift collided and ate 27
+files (recovered by full re-emit).
