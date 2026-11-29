@@ -449,6 +449,7 @@
     <string name="CharAction_Expel">uitdrijven</string>
     <string name="CharAction_Give">geven</string>
     <string name="CharAction_Hit">slaan</string>
+    <string name="CharAction_Order">bevelen</string>
     <string name="CharAction_PetInventory">inventaris</string>
     <string name="CharAction_Push">duwen</string>
     <string name="CharAction_Scare">bang maken</string>
@@ -487,6 +488,7 @@
     <string name="Char_Stole_1">%1$s steelt %2$s van %3$s!</string>
     <string name="Char_Stole_2">%1$s stal %2$s van %3$s!</string>
     <string name="Char_YouMissed">%1 %2 jouw aanval</string>
+    <string name="ChargrilledMeat_Info">Het ziet eruit als een fatsoenlijke biefstuk.</string>
     <string name="ChargrilledMeat_Name">gegrild vlees</string>
     <string name="CharmBuff_Info">Geest en lichaam waren betoverd!</string>
     <string name="CharmSpell_Cast">%s is betoverd.</string>
@@ -868,6 +870,7 @@
     <string name="Goo_StaInfo1">!!!</string>
     <string name="GothicArmor_Info">Een gotische pantser is de hoogtepunt van de kunst van pantser smeden.</string>
     <string name="GothicArmor_Name">Gotisch pantser</string>
+    <string name="Guts_TileDescBookshelf">Deze boekenplank is volledig bedekt met dik vleesachtig weefsel, en er is geen manier om een van de boeken erop te bereiken.</string>
     <string name="Guts_TileDescEntrance">Een gapende opening in het plafond leidt naar de bovenverdiepingen</string>
     <string name="Guts_TileDescExit">Gapend gat in de vloer leidt naar de lagere niveaus.</string>
     <string name="Guts_TileGrass">Droge struik</string>
@@ -1469,6 +1472,7 @@
     <string name="PetInventory_CantGiveEquipped">Kan uitgerust item niet geven</string>
     <string name="PetInventory_GaveItem">Gaf %1 aan %2</string>
     <string name="PetInventory_GiveAll">Geef alles</string>
+    <string name="PetInventory_GiveN">Geef %d</string>
     <string name="PetInventory_GiveToPet">Aan huisdier geven</string>
     <string name="PetInventory_HeroBackpackFull">Je rugzak is vol</string>
     <string name="PetInventory_PetBackpackFull">De rugzak van het huisdier is vol</string>
@@ -1875,6 +1879,7 @@
     <string name="ScrollOfTerror_Info1">De perkamentrol flitst met een fel rood licht</string>
     <string name="ScrollOfTerror_Info3">De rol zendt een felle flits van rood licht uit en de monsters vluchten!</string>
     <string name="ScrollOfTerror_Name">Scroll van Schrik</string>
+    <string name="ScrollOfUpgrade_Info">Deze scroll zal een enkel item upgraden, wat de kwaliteit verbetert. Een staf zal in kracht en aantal ladingen toenemen; een wapen zal meer schade veroorzaken of vaker zijn doel raken; een rüsting zal extra aanvallen weerstaan; het effect van een ring op de drager zal intensiveren. Wapens en rüstingen zullen ook minder kracht vereisen om te gebruiken, en alle vloeken op het item zullen worden opgeheven.</string>
     <string name="ScrollOfUpgrade_InvTitle">Kies een voorwerp om te upgraden</string>
     <string name="ScrollOfUpgrade_LooksBetter">je %s ziet er nu zeker beter uit</string>
     <string name="ScrollOfUpgrade_Name">Scroll van Upgrade</string>
@@ -2959,6 +2964,11 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
 
 
 

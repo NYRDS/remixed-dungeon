@@ -62,6 +62,7 @@
     <string name="AntiEntropy_Txt">%s kháng entropy</string>
     <string name="ArmorKit_ACAplly">ÁP DỤNG</string>
     <string name="ArmorKit_Name">bộ nâng cấp giáp</string>
+    <string name="ArmorKit_SelectArmor">Chọn một giáp để nâng cấp</string>
     <string name="ArmorKit_Upgraded">Bạn đã áp dụng bộ nâng cấp giáp để nâng cấp %s của mình</string>
     <string name="Armor_EquipCursed">chiếc %s của bạn siết chặt quanh cơ thể bạn gây đau đớn</string>
     <string name="Armor_Glyph">chữ khắc</string>
@@ -630,6 +631,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Dungeon_Tips_23">Văn bản được viết bằng ngôn ngữ quỷ dữ.</string>
     <string name="Dungeon_Tips_3">Bạn có thể dùng vàng của mình ở các cửa hàng hoặc dịch vụ trong thị trấn hoặc ngục.</string>
     <string name="Dungeon_Tips_4">Cẩn thận Goo!</string>
+    <string name="Dungeon_Tips_5">Pixel-Mart - tất cả những gì bạn cần cho một cuộc phiêu lưu thành công!</string>
     <string name="Dungeon_Tips_6">Xác định thuốc và cuộn giấy càng sớm càng tốt. Đừng để đến lúc bạn thực sự cần chúng mới làm.</string>
     <string name="Dungeon_Tips_7">Đói không đau, nhưng đói cực độ thì đau.</string>
     <string name="Dungeon_Tips_8">Tấn công bất ngờ có cơ hội trúng đích cao hơn. Ví dụ, bạn có thể phục kích kẻ thù phía sau cánh cửa đóng khi biết nó đang tiến lại.</string>
@@ -2081,6 +2083,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Viscosity_Txt">%s của độ nhớt</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
+    <string name="VkPlayLink_signIn">Đăng nhập qua VK ID</string>
     <string name="WandHolster_Info">Bao đựng mảnh mai này làm từ da của một con vật kỳ lạ. Nó cho phép mang gọn gàng tối đa %d gậy.</string>
     <string name="WandMaker_Defense">đã hấp thụ</string>
     <string name="WandMaker_Desc">Người đàn ông già nua nhưng vẫn khỏe mạnh này mang vẻ bối rối nhẹ. Anh ta được bảo vệ bởi một khiên phép thuật.</string>
@@ -2177,6 +2180,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WeaknessBuff_Name">Yếu</string>
     <string name="Weapon_Identify">Bạn đã đủ quen với %1 để nhận diện nó. Đây là %2.</string>
     <string name="Weapon_Incompatible">Tương tác của các loại ma thuật khác nhau đã làm mất đi bùa chú trên vũ khí này!</string>
+    <string name="Web_Info">Mọi thứ ở đây đều bị bao phủ bởi một lớp mạng nhện dày.</string>
     <string name="Weightstone_ACApply">ÁP DỤNG</string>
     <string name="Weightstone_Accurate">bạn đã cân bằng %s để nó chính xác hơn</string>
     <string name="Weightstone_Fast">bạn đã cân bằng %s để làm nó nhanh hơn</string>
@@ -2689,6 +2693,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_stakes_name">Cọc</string>
     <string name="town_deco_statue_blood_desc">Một bức tượng đầy uy nghi của thiên thần đang cầm một bát máu.</string>
     <string name="town_deco_statue_blood_name">Tượng thiên thần</string>
+    <string name="town_deco_statue_water_desc">Một bức tượng oai nghiêm của một thiên thần cầm một bát nước.</string>
     <string name="town_deco_statue_water_name">Tượng thiên thần</string>
     <string name="town_deco_stock_desc">Thực phẩm được cất giữ ở đây, cùng với một đống đồ linh tinh đủ loại và màu sắc.</string>
     <string name="town_deco_stock_name">kho</string>
@@ -2742,6 +2747,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 
