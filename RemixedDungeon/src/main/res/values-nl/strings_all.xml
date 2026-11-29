@@ -1322,6 +1322,7 @@
     <string name="MimicAmulet_Desc">Het meest glorieuze moment van je avonturierscarrière bleek een val te zijn.</string>
     <string name="MimicAmulet_Gender">masculine</string>
     <string name="MimicAmulet_Name">mimic</string>
+    <string name="MimicAmulet_Name_Objective">mimic</string>
     <string name="MimicPie_Desc">Mimics zijn magische wezens die elke vorm kunnen aannemen die ze willen. Deze lijkt op een grote, heerlijke pasty</string>
     <string name="MimicPie_Gender">masculine</string>
     <string name="MimicPie_Name">mimic</string>
@@ -1741,6 +1742,7 @@
     <string name="RingOfShadows_Info">Vijanden zullen je minder snel opmerken als je deze ring draagt. Aangetaste ringen van schaduwen zullen vijanden waarschuwen die je anders misschien niet hadden opgemerkt.</string>
     <string name="RingOfShadows_Name">Ring van Schaduwen</string>
     <string name="RingOfStoneWalking_ImmuredInStone">Je bent in steen gemetseld. Voor altijd.</string>
+    <string name="RingOfStoneWalking_Info">Deze vreemde ring is gemaakt van stevig steen. Wat je eerst voor een robijn hield, is eigenlijk vloeibaar bloed dat op zijn plaats gehouden wordt! Binnenin wijst een pijl naar wat eruitziet als een muur, samen met een gebroken hart... Wat zou het kunnen doen?</string>
     <string name="RingOfStoneWalking_Name">Ring van Steenbloed</string>
     <string name="RingOfThorns_Info">Hoewel deze ring geen echte doornen biedt, wordt een vijand die je aanvalt zelf gewond door een fractie van de schade die hij toebrengt. Het upgraden van deze ring geeft geen extra bonussen.</string>
     <string name="RingOfThorns_Name">Ring der Doornen</string>
@@ -2059,6 +2061,7 @@
     <string name="SpiderNest_Desc">Deze cocon is gemaakt van het fijnste zijde en verbergt iets levends.</string>
     <string name="SpiderNest_Gender">neuter</string>
     <string name="SpiderNest_Name">spinnenkooi</string>
+    <string name="SpiderNest_Name_Objective">spincocoon</string>
     <string name="SpiderQueenCarapace_Info">Een scherf van het pantser van de Spinnenkoningin. Je kunt een stukje van een spinnenklier erin zien, bijna alsof het leeft.</string>
     <string name="SpiderQueenCarapace_Name">Spinnenkoninginnenpantser</string>
     <string name="SpiderQueen_Desc">Een lichaam van een mooie vrouw gekruist met een gruwelijke spin. Elk levend wezen in deze gouw is haar dienaar. Een ontmoeting met deze buitengewone dame kan dodelijk uitpakken. Want je bent een indringer!</string>
@@ -2295,6 +2298,7 @@
     <string name="WandOfMagicMissile_Info">Deze staf lanceert missiles van zuivere magische energie, wat matige schade aan een doelwit toebrengt.</string>
     <string name="WandOfMagicMissile_Info1">Je doodde jezelf met je eigen Toeverlaat van Magische Raketten...</string>
     <string name="WandOfMagicMissile_Name">Toverstaf van Magische Projectielen</string>
+    <string name="WandOfMagicMissile_SelectWand">Selecteer een toverstok om te verbeteren</string>
     <string name="WandOfPoison_Info">De giftige uitbarsting van dit krom stuk hout bedekt zijn doelwit met dodelijk gif. Het vergiftigde wezen zal periodieke schade lijden totdat het effect eindigt. De duur van het effect neemt toe met het niveau van de staf.</string>
     <string name="WandOfPoison_Info1">er gebeurde niets</string>
     <string name="WandOfPoison_Name">Giftige Staf</string>
@@ -2947,6 +2951,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

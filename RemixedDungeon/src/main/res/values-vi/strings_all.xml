@@ -320,6 +320,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CandleOfMindVision_Name">Nến Tầm Nhìn</string>
     <string name="Candy_Info">Viên kẹo này trông rất đẹp và mùi cũng thơm. Bạn có thực sự muốn tặng nó cho người khác không?</string>
     <string name="Candy_Name">kẹo</string>
+    <string name="Candy_Warning_1">Bạn không nên ăn viên kẹo đó. Bạn đã hứa sẽ trả nó cho người khác. Nó dường như không ảnh hưởng đến bạn chút nào, cơn đói của bạn không tan biến, nó chỉ là kẹo thôi.</string>
     <string name="Candy_Warning_2">Bây giờ thì ngươi thực sự đã ăn quá nhiều rồi. Bụng ngươi đau vì ăn quá nhiều kẹo.</string>
     <string name="Capotain_Info">Một chiếc mũ vành cao, vành hẹp. Nó thường gắn liền với người Thanh giáo, nhưng bạn không cần phải sùng đạo để đội nó. Vì lý do nào đó nó có một nhãn ghi \&quot;Solomon\&quot;.</string>
     <string name="Capotain_Name">Nón Pu-rinh</string>
@@ -1302,6 +1303,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Necromancy_Death">Bạn đã cạn kiệt toàn bộ sinh lực khi thực hành thuật hồi sinh.</string>
     <string name="Necromancy_NotEnoughSouls">Bạn không đủ linh hồn để thi triển phép thuật \&quot;%1$s\&quot;.</string>
     <string name="Necromancy_ReincarnationName">Luân hồi</string>
+    <string name="Necromancy_ReincarnationTriggered">Sức mạnh của bạn đối mặt với chính cái chết! Nhưng bạn đã mất tất cả linh hồn và đồ vật đã thu thập.</string>
     <string name="Necromancy_SoulsCountLabel">Linh hồn</string>
     <string name="Necromancy_SummonDeathlingName">Triệu hồi Tử vong</string>
     <string name="NecrotismBuff_Info">Dấu ấn của chính cái chết, mùi hôi từ đó ảnh hưởng đến những người gần đó và khiến họ chia sẻ chung một định mệnh.</string>
@@ -2523,6 +2525,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_barrel_name">Thùng</string>
     <string name="town_deco_barrel_wine_desc">Được dùng để chứa một thức uống quý giá như rượu vang.</string>
     <string name="town_deco_barrel_wine_name">Thùng rượu</string>
+    <string name="town_deco_beige_carpet_name">Thảm</string>
     <string name="town_deco_bell_desc">Một cái chuông giáo đường điển hình. Trông nó như đã không ai rung chuông này được khá lâu rồi, thậm chí dây treo cũng đã mất.</string>
     <string name="town_deco_bell_name">Chuông</string>
     <string name="town_deco_bell_tower_desc">Theo truyền thống, chuông nhà thờ được lắp trong các tháp cao để tiếng chuông có thể vang xa hơn.</string>
@@ -2678,6 +2681,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_stakes_desc">Những khúc gỗ nhọn này trông thật đáng sợ, nhưng thực ra chúng hoàn toàn vô dụng.</string>
     <string name="town_deco_stakes_name">Cọc</string>
     <string name="town_deco_statue_blood_desc">Một bức tượng đầy uy nghi của thiên thần đang cầm một bát máu.</string>
+    <string name="town_deco_statue_blood_name">Tượng thiên thần</string>
     <string name="town_deco_statue_water_name">Tượng thiên thần</string>
     <string name="town_deco_stock_desc">Thực phẩm được cất giữ ở đây, cùng với một đống đồ linh tinh đủ loại và màu sắc.</string>
     <string name="town_deco_stock_name">kho</string>
@@ -2730,6 +2734,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
