@@ -1848,6 +1848,7 @@
     <string name="ScrollOfMagicMapping_Info">Wanneer deze rol wordt gelezen, wordt een beeld van kristalheldere helderheid in je geheugen geëtst, dat je waarschuwt voor de precieze indeling van het niveau en alle verborgen geheimen onthult. De locaties van voorwerpen en wezens blijven onbekend.</string>
     <string name="ScrollOfMagicMapping_Layout">Je kent nu de indeling van het niveau.</string>
     <string name="ScrollOfMagicMapping_Name">Scroll van Magische Kaartvorming</string>
+    <string name="ScrollOfMirrorImage_Info">De beswering op deze rol zal illusorische tweelingen van de lezer creëren, die zijn vijanden zullen najagen.</string>
     <string name="ScrollOfMirrorImage_Name">Spiegelbeeldrol</string>
     <string name="ScrollOfPsionicBlast_Info">Deze scroll bevat vernietigende energie, die psionisch kan worden gekanaliseerd om massale schade toe te brengen aan alle wezens binnen het gezichtsveld. Een begeleidende lichtflits zal tijdelijk iedereen in het effectgebied verblinden, inclusief de lezer van de scroll.</string>
     <string name="ScrollOfPsionicBlast_Name">Rol van Psionische Schok</string>
@@ -2257,6 +2258,7 @@
     <string name="VkPlayLink_noConnection">Kan de verificatie-service niet bereiken. Controleer uw internetverbinding en probeer het opnieuw.</string>
     <string name="VkPlayLink_signIn">Aanmelden via VK ID</string>
     <string name="VkPlayLink_title">VK Play PC-versie</string>
+    <string name="VkPlayLink_waiting">Wachten op aanmelden met VK ID. Voltooi dit in de browser; dit venster wordt automatisch bijgewerkt.</string>
     <string name="WandHolster_Info">Deze slanke houder is gemaakt van leer van een exotisch dier. Het maakt het mogelijk om tot %d toverstaven compact bij je te dragen.</string>
     <string name="WandHolster_Name">wandhouder</string>
     <string name="WandMaker_Berry1">Oh, wat een aangename verrassing een fatsoenlijk persoon te ontmoeten op zo\'n plek! Ik kwam hier voor een zeldzaam ingrediënt - een _Rotberry-zaad_. Omdat ik een magiër ben, kan ik mezelf goed verdedigen tegen lokale monsters, maar ik verdwaal altijd in no-time, het is erg gênant. Zou je me kunnen helpen? Ik zou je graag betalen met een van mijn beste toverstokken.</string>
@@ -2658,6 +2660,7 @@
     <string name="WndWandmaker_NonBattle">Hulpsstaf</string>
     <string name="Wnd_Button_Back">Terug</string>
     <string name="Wnd_Button_Cancel">Annuleren</string>
+    <string name="Wnd_Button_Close">Sluiten</string>
     <string name="Wnd_Button_No">Nee</string>
     <string name="Wnd_Button_Ok">Ok</string>
     <string name="Wnd_Button_Yes">Ja</string>
@@ -2886,6 +2889,7 @@
     <string name="town_deco_snow_name">Sneeuw</string>
     <string name="town_deco_snowdrift_desc">Het is een vrij grote sneeuwhoop en blijkbaar gaat niemand het opruimen.</string>
     <string name="town_deco_snowman_name">Sneeuwpop</string>
+    <string name="town_deco_snowy_plate_desc">Deze oude plaat is bedekt met sneeuw</string>
     <string name="town_deco_snowy_plate_name">besneeuwde plaat</string>
     <string name="town_deco_sofa_desc">Lijkt erop dat deze bioscoop echt probeert de beste zitplaatsen voor haar klanten te bieden.</string>
     <string name="town_deco_sofa_name">Comfortabele bank</string>
@@ -2951,6 +2955,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 
