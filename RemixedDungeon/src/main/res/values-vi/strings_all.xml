@@ -239,6 +239,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlackCat_Phrases_1">Meo...</string>
     <string name="BlackCat_Phrases_2">Meo meo!</string>
     <string name="BlackSkullOfMastery_BecomeLichDesc">Lich là một thuật sư tử thi đã đạt đến đỉnh cao của khả năng mình. Sinh tồn giữa sự sống và cái chết, Lich xuất sắc trong thuật hồi sinh, nhưng kỹ năng chiến đấu của hắn thấp hơn rất nhiều so với người thường.</string>
+    <string name="BlackSkullOfMastery_Lich">Trở thành Lich</string>
     <string name="BlackSkullOfMastery_Name">Kẻ Mang Linh Hồn</string>
     <string name="BlackSkullOfMastery_RemainHumanDesc">Hoặc nếu bạn _phá vỡ chú ngữ_ thì bạn sẽ có thể sử dụng hiện vật này theo đúng mục đích.</string>
     <string name="BlackSkullOfMastery_Title">Bạn có thể phá vỡ phép thuật. Hoặc bạn có thể thao túng công thức ma thuật của nó theo một cách nào đó, cho phép bạn hấp thụ sức mạnh của cả phép thuật và chính hiện vật đó, biến bản thân thành một Lich.</string>
@@ -1583,6 +1584,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RingOfElements_Info">Chiếc nhẫn này giúp kháng lại các nguyên tố khác nhau, chẳng hạn như lửa, điện, khí độc, v.v. Nó cũng làm giảm thời gian chịu các hiệu ứng bất lợi.</string>
     <string name="RingOfElements_Name">Nhẫn Nguyên tố</string>
     <string name="RingOfEvasion_Info">Nhẫn này tăng cơ hội né tránh tấn công của kẻ thù.</string>
+    <string name="RingOfEvasion_Name">Nhẫn Tránh Né</string>
     <string name="RingOfFrost_Info">Nhẫn này được chạm khắc từ băng ma thuật. Người đeo được bảo vệ bởi aura băng giá, làm chậm và gây sát thương cho kẻ thù tấn công.</string>
     <string name="RingOfHaggler_Info">Thực ra chiếc nhẫn này không cung cấp bất kỳ hiệu ứng ma thuật nào, nhưng nó cho thấy người đeo là thành viên của Hội Đạo Chích. Thông thường họ sẵn sàng giảm giá để đổi lấy sự miễn trừ tạm thời. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ lợi ích nào.</string>
     <string name="RingOfHaggler_Name">Nhẫn của Thương gia</string>
@@ -1662,6 +1664,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SacrificialSword_Gender">masculine</string>
     <string name="SacrificialSword_Info">Thoạt nhìn thanh kiếm đồng cũ kỹ này, phủ đầy vết ố đồng, trông hoàn toàn vô dụng. Nhưng có một loại sức mạnh cổ xưa, kỳ bí đang ngủ yên bên trong. Những sức mạnh đó có thể biến gần như bất kỳ sinh vật nào thành nô lệ vô ý chí. Chỉ cần tìm đúng cách để đánh thức chúng...</string>
     <string name="SacrificialSword_Name">kiếm hiến tế</string>
+    <string name="SantaHat_Name">Mũ Giáng Sinh</string>
     <string name="ScaleArmor_Desc">Các vảy kim loại khâu trên áo da tạo thành một lớp giáp linh hoạt nhưng vẫn bảo vệ tốt.</string>
     <string name="ScaleArmor_Name">giáp vảy</string>
     <string name="ScarecrowNPC_Desc">Không còn nghi ngờ gì nữa... con bù nhìn này đang theo dõi từng cử động của bạn. Đôi mắt đỏ rực rỡ của nó xuyên thấu bạn, nhưng thật ngạc nhiên là bạn không cảm thấy bị đe dọa.</string>
@@ -2122,6 +2125,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WandOfTelekinesis_Info">Sóng lực phép thuật từ cây gậy này sẽ tác động lên tất cả các ô trên đường đi, kích hoạt bẫy, giẫm nát cây cối cao, mở cửa đóng và đóng cửa mở. Chúng cũng đẩy lùi quái vật.</string>
     <string name="WandOfTelekinesis_Name">Gậy Thôi Miên</string>
     <string name="WandOfTeleportation_Info">Một bắn từ cây gậy phép này sẽ dịch chuyển một sinh vật ngẫu ý đến một nơi ngẫu nhiên trên tầng hiện tại.</string>
+    <string name="WandOfTeleportation_Info1">%1$s đã truyền tống %2$s đến nơi nào đó</string>
     <string name="WandOfTeleportation_Info2">không có gì xảy ra</string>
     <string name="WandOfTeleportation_Name">Đũa phép Dịch chuyển</string>
     <string name="Wand_ACZap">ZAP</string>
@@ -2380,6 +2384,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndSadGhostNecro_No">Không, để nó nói.</string>
     <string name="WndSadGhostNecro_Persuaded">Linh hồn buồn đã bị chi phối!</string>
     <string name="WndSadGhostNecro_Text">Thần linh này dường như đang vật lộn trong lời nguyền của nó. Trông như thể nó muốn hỏi tôi điều gì. Với sự trợ giúp của thuật hồi sinh, tôi có thể thuyết phục nó rằng lời yêu cầu đã được thực hiện. Nó sẽ giúp tôi tiết kiệm thời gian. Nhưng có đáng giá để làm như vậy không?</string>
+    <string name="WndSadGhostNecro_Yes">Vâng, khuất phục nó theo ý chí của bạn.</string>
     <string name="WndSadGhost_Armor">Giáp của ma</string>
     <string name="WndSadGhost_Farewell">Tạm biệt, nhà thám hiểm! Chúc may mắn!</string>
     <string name="WndSadGhost_Rat">Vâng! Con quái vật xấu xí đã bị tiêu diệt và cuối cùng tôi có thể yên nghỉ... Xin hãy nhận lấy một trong những vật phẩm này, biết đâu chúng sẽ hữu ích cho bạn trên hành trình...</string>
@@ -2725,6 +2730,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 
