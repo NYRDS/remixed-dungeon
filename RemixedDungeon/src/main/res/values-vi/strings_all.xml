@@ -362,6 +362,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Challenges_Descriptions_9">Phương thuốc \'chữa bệnh\' mới nhất của Bác sĩ Dịch hạch đã xóa sạch trí nhớ không gian của bạn. Bạn không thể nhớ bất cứ thứ gì ngoài tầm nhìn trực tiếp.</string>
     <string name="Challenges_Names_0">Ăn kiêng</string>
     <string name="Challenges_Names_1">Niềm tin là giáp trụ của tôi</string>
+    <string name="Challenges_Names_2">Không dùng thuốc!</string>
     <string name="Challenges_Names_4">Trí tuệ bầy đàn</string>
     <string name="Challenges_Names_5">Vào bóng tối</string>
     <string name="Challenges_Names_6">Cổ ngữ bị cấm</string>
@@ -471,6 +472,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Claymore_Gender">masculine</string>
     <string name="Claymore_Info">Thanh kiếm đồ sộ này chắc chắn có thể chém xuyên qua bất cứ thứ gì.</string>
     <string name="Claymore_Name">Kiếm Claymore</string>
+    <string name="CloakBuff_Info">Một chiếc áo choàng đen che giấu bạn trong bóng tối, khiến bạn khó bị phát hiện bởi kẻ thù.</string>
     <string name="CloakBuff_Name">Ẩn thân</string>
     <string name="CloakSpell_EnemiesNearby">Bạn không thể bước vào bóng tối khi có kẻ địch ở gần.</string>
     <string name="CloakSpell_Info">Bước vào bóng tối để trở nên vô hình. Giảm đáng kể cơ hội bị phát hiện. Không thể sử dụng khi kẻ địch ở gần.</string>
@@ -728,6 +730,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="FrostAuraBuff_Info">Sương mù bao quanh cơ thể, làm chậm tất cả những gì tiếp cận.</string>
     <string name="FrostAuraBuff_Name">Hơi sương băng</string>
     <string name="FrostBuff_Info">Đông cứng hoàn toàn, không thể thực hiện bất kỳ hành động nào.</string>
+    <string name="FrostBuff_Name">Đóng băng</string>
     <string name="Frost_Shatter">Lạnh làm %s vỡ nát!</string>
     <string name="Froth_ArrowInKnee">Tôi từng là một nhà thám hiểm như bạn,\nNhưng rồi tôi bị một mũi tên bắn vào đầu gối...</string>
     <string name="FrozenCarpaccio_Info">Đây là một miếng thịt sống đông lạnh. Cách duy nhất để ăn nó là cắt thành những lát mỏng. Và như vậy nó lại ngon một cách bất ngờ.</string>
@@ -877,6 +880,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroClass_PriestPerks_0">Linh mục bắt đầu với 12 điểm Sức mạnh và một cây gậy chiến.</string>
     <string name="HeroClass_PriestPerks_1">Linh mục gây 25% sát thương thêm cho bất tử và nhận 25% sát thương ít hơn từ tấn công của chúng. Đối với quỷ, các bonus này bị giảm một nửa.</string>
     <string name="HeroClass_PriestPerks_4">Các cuộn Gỡ nguyền được nhận diện từ đầu.</string>
+    <string name="HeroClass_PriestPerks_5">Linh mục bắt đầu với 12 điểm mana.</string>
     <string name="HeroClass_Rog">kẻ lừa đảo</string>
     <string name="HeroClass_RogPerks_0">Kẻ lừa đảo bắt đầu với Nhẫn Bóng Tối+1.</string>
     <string name="HeroClass_RogPerks_1">Kẻ lừa đảo nhận diện loại nhẫn ngay khi đeo nó.</string>
@@ -2156,6 +2160,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WandOfTeleportation_Name">Đũa phép Dịch chuyển</string>
     <string name="Wand_ACZap">ZAP</string>
     <string name="Wand_Damage">Khi cây đũa này được sử dụng như vũ khí cận chiến, sát thương trung bình là %d điểm mỗi lần đánh.</string>
+    <string name="Wand_Fizzles">cây gậy của bạn phát ra tiếng xì xụt; nó chắc đã hết năng lượng rồi</string>
     <string name="Wand_Name">%s phép thuật</string>
     <string name="Wand_Prompt">Chọn hướng để phóng phép</string>
     <string name="Wand_SelfTarget">Bạn không thể nhắm vào chính mình</string>
@@ -2765,6 +2770,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 
