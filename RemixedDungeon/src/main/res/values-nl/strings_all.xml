@@ -542,6 +542,7 @@
     <string name="Codex_Story_19">Vergiftigd wapen - Bij een succesvolle treffer kan het doelwit vergiftigd raken.</string>
     <string name="Codex_Story_2">Betoverings Glief - De vijand wordt enkele beurten betoverd, terwijl de Held ook enkele beurten betoverd wordt, maar nooit langer dan de vijand.</string>
     <string name="Codex_Story_20">Vrieswapen - Een succesvolle treffer kan het doel vertragen en voorkomen dat het in brand vliegt.</string>
+    <string name="Codex_Story_21">Wild wapen - Bij een succesvolle treffer kan het alle vijanden naast het doelwit schade toebrengen.</string>
     <string name="Codex_Story_22">Dit boek is geschreven in de taal der demonen</string>
     <string name="Codex_Story_23">Dit boek is geschreven in de taal van dwergen.</string>
     <string name="Codex_Story_24">Dit boek is geschreven in het Elfs</string>
@@ -856,6 +857,7 @@
     <string name="GoldenStatue_Desc">Het is bijna niet te geloven, maar dit prachtige standbeeld is geen gewone decoratie — het is een kwaadaardig wezen dat wacht op een onoplettende avonturier. Op het eerste gezicht zou je kunnen zweren dat het %s slechts een deel van zijn arm was.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">gouden standbeeld</string>
+    <string name="GoldenStatue_Name_Objective">gouden standbeeld</string>
     <string name="GoldenSword_Gender">masculine</string>
     <string name="GoldenSword_Name">gouden zwaard</string>
     <string name="Golem_Defense">geblokkeerd</string>
@@ -1066,6 +1068,7 @@
     <string name="IceGuardian_Name_Objective">ijsbewaker</string>
     <string name="IceKey_Info">Deze sleutel lijkt van ijs gemaakt te zijn, maar hij is net zo hard als staal.</string>
     <string name="IceKey_Name">ijssleutel</string>
+    <string name="Icecap_Desc">Bij aanraking scheidt een IJskap pollen uit, die alles in de buurt bevriest.</string>
     <string name="Icecap_Name">IJskap</string>
     <string name="Ignite_Info">Steekt de geselecteerde cel in brand. Kan worden gebruikt om gras, personages en objecten te verbranden.</string>
     <string name="Ignite_Name">Ontbranden</string>
@@ -2267,6 +2270,7 @@
     <string name="VkPlayLink_idle"/>
     <string name="VkPlayLink_linked">Reclames zijn uitgeschakeld tot %s.</string>
     <string name="VkPlayLink_noConnection">Kan de verificatie-service niet bereiken. Controleer uw internetverbinding en probeer het opnieuw.</string>
+    <string name="VkPlayLink_notOwned">Voor dit VK Play-account is geen aankoop van Remixed Pixel Dungeon gevonden.</string>
     <string name="VkPlayLink_signIn">Aanmelden via VK ID</string>
     <string name="VkPlayLink_title">VK Play PC-versie</string>
     <string name="VkPlayLink_waiting">Wachten op aanmelden met VK ID. Voltooi dit in de browser; dit venster wordt automatisch bijgewerkt.</string>
@@ -2970,6 +2974,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 
