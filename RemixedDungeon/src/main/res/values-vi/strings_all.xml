@@ -301,6 +301,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Brute_Name">gnoll hung bạo</string>
     <string name="Brute_Name_Objective">gnoll brute</string>
     <string name="Brute_StaEnraged">phẫn nộ</string>
+    <string name="BuffParam_Cooldown">Hồi chiêu: %.2f</string>
     <string name="BurningBuff_Info">Cơ thể bị lửa thiêu đốt!</string>
     <string name="BurningBuff_Name">Đang cháy</string>
     <string name="BurningFist_Desc">Nắm Đấm Lửa của Thần Cổ Xưa</string>
@@ -1031,6 +1032,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ItemSprite_Info1">thả bên cạnh: %1$.1f %2$.1f</string>
     <string name="Item_ACAlchemy">GIẢ KIM THUẬT</string>
     <string name="Item_ACDrop">THẢ</string>
+    <string name="Item_ACPickup">Nhặt lên</string>
     <string name="Item_ACThrow">NÉM</string>
     <string name="Item_DirThrow">Chọn hướng ném</string>
     <string name="Item_Info">gì đó</string>
@@ -1965,6 +1967,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="StartScene_Really">Bạn có thực sự muốn bắt đầu một trò chơi mới không?</string>
     <string name="StartScene_Unlock">Để mở khóa lớp nhân vật này, hãy tiêu diệt boss DM-300 với bất kỳ lớp nào khác</string>
     <string name="StartScene_UnlockDoctor">Để mở khóa Bác Sĩ Chúm - hãy hoàn thành nhiệm vụ của Bác Sĩ Chúm cũ</string>
+    <string name="StartScene_UnlockElf">Để mở khóa lớp nhân vật này, hãy tiêu diệt boss King với bất kỳ lớp nào khác</string>
     <string name="StartScene_UnlockGnoll">Để mở khóa lớp này, bạn phải thuyết phục linh mục làng chữa lành cho Gnoll Brute</string>
     <string name="StartScene_UnlockNecromancer">Để mở khóa lớp nhân vật này, hãy tiêu diệt Lich bằng bất kỳ lớp nào khác.</string>
     <string name="StartScene_UnlockPriest">Để mở khóa Linh Mục - hoàn thành nhiệm vụ của Giám mục trong Nhà thờ</string>
@@ -2780,6 +2783,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

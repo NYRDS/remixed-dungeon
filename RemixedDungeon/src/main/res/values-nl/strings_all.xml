@@ -966,6 +966,7 @@
     <string name="HeroClass_PriestPerks_0">Priesters beginnen met 12 punten Kracht en een kwartstaf.</string>
     <string name="HeroClass_PriestPerks_1">Priesters doen 25% extra schade aan de ondedaden en ontvangen 25% minder schade van hun aanvallen. Tegen demonen zijn deze bonussen gehalveerd.</string>
     <string name="HeroClass_PriestPerks_3">De strijdkleding van de priester kan worden opgeroepen om te Heiligen: een heilige ontlading die de onddoden in de buurt verbrandt (demonen krijgen helft schade) en de drager zegent.</string>
+    <string name="HeroClass_PriestPerks_4">Scrolls van Vervloeking Verwijderen zijn van het begin af geïdentificeerd.</string>
     <string name="HeroClass_PriestPerks_5">Priesters beginnen met 12 manapunten.</string>
     <string name="HeroClass_Rog">schurke</string>
     <string name="HeroClass_RogPerks_0">Schurken beginnen met een Ring van Schaduwen+1.</string>
@@ -1385,6 +1386,7 @@
     <string name="Mob_StaPassiveStatus">Deze %s is passief</string>
     <string name="Mob_StaSleepingStatus">Deze %s slaapt</string>
     <string name="Mob_StaTerrorStatus">Deze %1$s is verschrikt</string>
+    <string name="Mob_StaTerrorStatus2">Deze %1$s is in vrees voor %2$s</string>
     <string name="Mob_StaWanderingStatus">Deze %s dwaalt rond.</string>
     <string name="ModsButton_SelectMod">Selecteer een mod</string>
     <string name="Mods_AuthorEmail">E-mail auteur:</string>
@@ -2345,6 +2347,7 @@
     <string name="WandOfTelekinesis_Name">Staff van Telekinese</string>
     <string name="WandOfTelekinesis_YouNowHave">Je hebt %s magisch in je rugzak geteleporteerd</string>
     <string name="WandOfTeleportation_Info">Een ontlading van deze toverstaf zal een wezen tegen zijn wil naar een willekeurige plek op het huidige niveau teleporteren.</string>
+    <string name="WandOfTeleportation_Info1">%1$s teleporteerde %2$s ergens heen</string>
     <string name="WandOfTeleportation_Info2">er is niets gebeurd</string>
     <string name="WandOfTeleportation_Name">Toverstaf der Teleportatie</string>
     <string name="Wand_ACZap">ZAP</string>
@@ -2996,6 +2999,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 
