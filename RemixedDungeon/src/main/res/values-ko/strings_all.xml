@@ -18,8 +18,10 @@
     <string name="AboutScene_Thanks">특별 감사:</string>
     <string name="AboutScene_Translation">현지화한 사람:</string>
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901  &amp;amp;  </string>
+    <string name="AboutScene_Txt_Intro">NYRDS의 Remixed Dungeon은 Watabou의 Pixel Dungeon 소스를 기반으로 합니다.</string>
     <string name="Accuracy_Decreased">왜 %s을 사용할 수 있다고 생각했지? 잘못된 도구, 잘못된 손!</string>
     <string name="Accuracy_DecreasedDoctor">이 %s의 모든 일격은 불완전함을 퍼뜨립니다. 제 뼈톱은 치료하지만… 이건 감염시킵니다.</string>
+    <string name="Accuracy_DecreasedDoctorBareHands">맨손이 기술을 오염시킨다. 톱의 깨끗한 절단이 없으면 내 조준이 혼란으로 부패한다.</string>
     <string name="Acidic_Desc">이 거대한 거미류의 악마같은 생물은 근접전을 최대한 피하고, 멀리서 불구로 만들어 버릴 수 있는 톱니 가시를 발사한다.</string>
     <string name="Acidic_Gender">masculine</string>
     <string name="Acidic_Name">산성 전갈</string>
@@ -98,6 +100,8 @@
     <string name="AzuterronNPC_Quest_End">완벽하군. 여기 이 물약을 가져가게, 분명 도움이 될 거야.</string>
     <string name="AzuterronNPC_Quest_Reminder">날 도와주면 나중에 도와줄께.</string>
     <string name="AzuterronNPC_Quest_Start">후, 왜... 오, 당신이 나를 볼 수 있군요, 그렇죠? 그렇다면 당신은 \&quot;그들\&quot;이 아니라는 뜻이군요. 당신도 이 모든 괴물들이 마음에 들지 않는 모양이네요. 이렇게 합시다, 만약 당신이 나의 작은 문제를 해결해 준다면, 나도 당신을 도와주죠. 이 층 어딘가에 어둠의 야수, _배신자의 영혼_이 있을 거예요. 그것을 처치하고 _심장_을 가져와서 저에게 오세요. 그리고 한 가지 더, 만약 제 물품을 구매하고 싶으시다면, 언제든 물어보세요.</string>
+    <string name="Backstab_Aware">좋은 백스텝을 위해 희생자가 당신을 알아채면 안 됩니다.</string>
+    <string name="Backstab_Info">등 뒤에서 조용히 가하는 타격. 불명예스럽지만 매우 효과적이며, 기습 피해는 수행자의 기술 수준에 따라 증가합니다.\n\n성공적인 기습은 대상의 방어구나 특수 방어 능력을 완전히 무시합니다.</string>
     <string name="Backstab_Name">백스탭</string>
     <string name="Backstab_TooFar">희생자가 너무 멀어 성공적인 공격을 할 수 없습니다.</string>
     <string name="BadgesScene_Title">당신의 뱃지들</string>
@@ -190,6 +194,7 @@
     <string name="Bandit_Gender">masculine</string>
     <string name="Bandit_Name">미친 강도</string>
     <string name="Bandit_Name_Objective">미친 강도</string>
+    <string name="BardNPC_Desc">마을의 바드는 류트를 연주하고 있습니다.</string>
     <string name="BardNPC_Gender">masculine</string>
     <string name="BardNPC_Name">바드</string>
     <string name="BardNPC_Name_Objective">bard</string>
@@ -228,6 +233,9 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">성직자</string>
     <string name="BishopNPC_Name_Objective">성직자</string>
+    <string name="BishopQuest_2_2_InProgress">_월광초 씨앗 세 알_을 가져오너라. 제단이 기다리고 있다.</string>
+    <string name="BishopQuest_4_1_Prologue">너는 보병들을 안식시켰으니 — 이제 그들의 주인차례다. _데스 나이트_가 죽은 자들의 군단을 지휘하며, 그들의 의지가 뼈들을 행진하게 묶는다. _데스 나이트 둘_을 처치해라, 내 아이야.</string>
+    <string name="Bishop_QuestCompleted">사제 클래스 해금</string>
     <string name="Bishop_bye">산타께서 당신의 앞길을 비추시기를.</string>
     <string name="Bishop_great_bless">굉장한 축복 - %d 골드</string>
     <string name="Bishop_lesser_bless">작은 축복 - %d 골드</string>
@@ -294,6 +302,7 @@
     <string name="BodyArmorBuff_Name">바디 아머</string>
     <string name="BodyArmorSpell_Info">예비 근육의 힘을 활성화하여 일시적으로 더 강하게 만들고, 이동 속도를 희생하여 방어력을 크게 증가시킵니다.</string>
     <string name="BodyArmorSpell_Name">보디 아머</string>
+    <string name="BoneSaw_Info">정밀하게 제작된 수술용 톱으로 빠른 해부를 위해 설계되었습니다. 역병 의사의 기술과 함께 피해와 공격 속도가 더욱 치명적으로 증가합니다. 치명타는 적에게서 추가 수확 가능한 부위를 자르며, 마비된 적에게는 무자비한 효율로 공격합니다.</string>
     <string name="BoneSaw_Name">뼈톱</string>
     <string name="BoneShard_Info">패배한 적으로부터 얻은 날카로운 뼈 조각이다. 이 조각들은 놀랍도록 견고하며 제작에 유용하게 쓰인다.</string>
     <string name="BoneShard_Name">뼈 조각</string>
@@ -311,6 +320,7 @@
     <string name="Brute_Name_Objective">놀 정예병</string>
     <string name="Brute_StaEnraged">격분</string>
     <string name="BuffParam_Cooldown">쿨다운: %.2f</string>
+    <string name="BurningBuff_Info">몸이 맹렬한 불길에 휩싸였습니다!</string>
     <string name="BurningBuff_Name">불타는</string>
     <string name="BurningFist_Desc">고대 신의 불타는 주먹</string>
     <string name="BurningFist_Gender">masculine</string>
@@ -348,6 +358,7 @@
     <string name="Carcass_Info">완전히 죽은 %s의 시신.</string>
     <string name="Carcass_Kick">Menendang bangkai.</string>
     <string name="Carcass_Name">%s의 잔해</string>
+    <string name="Carcass_Necromancy">%s의 시체를 되살렸습니다!</string>
     <string name="Carcass_Necromancy_Failed">Nekromansi gagal.</string>
     <string name="Carcass_SelectItem">아이템을 선택하세요</string>
     <string name="Carcass_TooFarToDissect">시신을 해부하려면 더 가까이 다가가야 합니다.</string>
@@ -414,6 +425,7 @@
     <string name="ChaosCrystal_Use">사용</string>
     <string name="ChaosHelmet_Info"> 혼돈의 전사의 상징인 혈적색 투구입니다.</string>
     <string name="ChaosHelmet_Name">혼돈의 투구</string>
+    <string name="ChaosShield_desc">카오스 방패는 카오스 수정과 일반 방패가 융합된 결과로, 성공적으로 방어 시 무작위 혼돈 효과를 발현합니다.</string>
     <string name="ChaosShield_name">카오스 방패</string>
     <string name="ChaosStaff_Gender">masculine</string>
     <string name="ChaosStaff_Info">지팡이에 혼돈의 힘이 스며들었습니다! 어떤 마법사가 꿈꾸거나 두려워할 수나있을까요?</string>
@@ -650,6 +662,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Dewdrop_Name">이슬</string>
     <string name="DieHardBuff_Info">Tidak mati mudah.</string>
     <string name="DieHardBuff_Name">죽을 때까지</string>
+    <string name="DieHardSpell_Info">일시적으로 재생을 증가시켜 진정한 다이 하드로 만들어 줍니다.</string>
     <string name="DieHardSpell_Name">다이 하드</string>
     <string name="Displacement_Txt">이동의 %s</string>
     <string name="DoctorArmor_Info">Perlindungan dokter.</string>
@@ -966,12 +979,15 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroClass_NecromancerPerks_2">강령술사는 7레벨 스켈레톤 키를 지니고 시작합니다.</string>
     <string name="HeroClass_NecromancerPerks_3">회복의 물약이 처음부터 식별되어 있습니다.</string>
     <string name="HeroClass_NecromancerPerks_4">회복의 물약이 처음부터 식별되어 있습니다.</string>
+    <string name="HeroClass_None">평민</string>
     <string name="HeroClass_PlagueDoctorPerks_0">역병 의사는 처치한 적들로부터 [yellow:독성 선], [yellow:부패한 장기], [yellow:뼈 조각]을 수확합니다.</string>
     <string name="HeroClass_PlagueDoctorPerks_1">역병 의사는 연금술의 대가로 독특한 제조법을 사용할 수 있습니다.</string>
     <string name="HeroClass_PlagueDoctorPerks_2">[yellow:역병 마스크](모든 가스에 면역) 와 [yellow:뼈 톱] 을 가지고 시작합니다. 치명타는 추가 부품을 떨어뜨리며, 톱은 마비된 적에게 x1.5 배의 피해를 입힙니다.</string>
     <string name="HeroClass_PlagueDoctorPerks_3">[yellow:마비 가스]와 [yellow:독 가스] 물약은 사전에 식별되어 있습니다.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">역병 의사는 사랑하는 뼈 톱을 손에 들고 있지 않으면 큰 정확도 페널티를 받으며 원거리 무기를 사용할 수 없습니다.</string>
     <string name="HeroClass_Priest">사제</string>
+    <string name="HeroClass_PriestPerks_2">사제는 마나를 사용하여 신성 주문을 시전합니다: 축복, 성수, 구마, 최후의 의식.</string>
+    <string name="HeroClass_PriestPerks_3">사제의 전투 법의는 성화(Sanctify)를 위해 소환될 수 있습니다: 근처의 언데드를 태우는 신성한 폭발 (악마는 절반 피해) 그리고 착용자를 축복합니다.</string>
     <string name="HeroClass_Rog">도적</string>
     <string name="HeroClass_RogPerks_0">도적은 그림자의 반지+1을 가지고 시작한다.</string>
     <string name="HeroClass_RogPerks_1">도적은 반지를 착용하자마자 그 반지의 종류를 알아낼 수 있다.</string>
@@ -990,6 +1006,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroSubClass_DescBers">부상이 심하면, _광전사_는 광분 상태가 되며 공격력이 크게 상승한다.</string>
     <string name="HeroSubClass_DescFreR">_프리러너_는 대부분의 몬스터보다 거의 두 배 가까이 빠르게 달릴 수 있습니다. 프리러너가 달리는 중에는 회피율이 크게 증가하지만, 그 조건으로 힘에 맞는 장비를 착용 중이며 굶주린 상태가 아니어야 합니다.</string>
     <string name="HeroSubClass_DescGlad">근접 무기를 이용한 공격에 성공하면 _검투사_는 연타를 시작하고, 다음 공격이 성공할 때마다 추가로 데미지를 입힌다.</string>
+    <string name="HeroSubClass_DescGuardian">숙련된 방어 지식 덕분에 _수호자_는 방패로 반격할 수 있으며, 이 걸어 다니는 요새를 공격하는 자에게 무시무시한 적이 됩니다.</string>
     <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">엘프 _정찰병_은 은신의 달인립니다. 높게 자란 풀 위에 올라서면 잠시 동안 은신 상태가 됩니다. 또한 평범한 엘프보다 날랩니다.</string>
     <string name="HeroSubClass_DescShaman">엘프 _주술사_는 마법 막대를 근접 무기로 사용할 수 있습니다. 공격에 성공하면 마법 막대의 능력을 충전량을 사용하지 않고 대상에게 가할 확률이 있습니다.</string>
@@ -1187,6 +1204,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Kobold_Name">코볼트</string>
     <string name="Kobold_Name_Objective">코볼트</string>
     <string name="KrampusHead_Info">Kepala Krampus.</string>
+    <string name="KrampusHead_Name">크람푸스의 머리</string>
     <string name="KunaiThrow_Info">この致死性のクナイ投擲は非常に高速で行われ、目標を選択することすらできません。\n\n真の達人だけが一度に複数のクナイを投げることができます。</string>
     <string name="KunaiThrow_Name">Melempar kunai</string>
     <string name="Kusarigama_Gender">feminine</string>
@@ -1317,6 +1335,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ManaPotion_Info">이 물약은 당신의 정신력을 회복시켜 줄 것입니다.</string>
     <string name="ManaPotion_Name">마나 회복의 물약</string>
     <string name="ManaRegenerationBuff_Info">마나 재생 기능은 버프 형태로 되어 있어 사용이 편리합니다.</string>
+    <string name="ManaRegenerationBuff_Name">마나 재생</string>
     <string name="ManaShieldBuff_Info">마법의 방패가 나타나 다음 공격을 완전히 무효화합니다.</string>
     <string name="ManaShieldBuff_Name">마법 방패</string>
     <string name="Mana_Cost">마나 소모:</string>
@@ -1386,13 +1405,17 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mob_CantDoIt">이렇게 할 수 없어요. 저 작은 발이 있잖아요.</string>
     <string name="Mob_Desc">진짜 설명은 곧 나올 예정입니다!</string>
     <string name="Mob_Died">당신은 저 멀리서 무언가가 죽는 소리를 들었습니다.</string>
+    <string name="Mob_FollowMe">따라갑니다!</string>
     <string name="Mob_GoingTo">Menuju</string>
+    <string name="Mob_Guarding">이 곳을 지키고 있습니다!</string>
     <string name="Mob_ItemUse">%1$s가 %2$s을(를) 사용함</string>
+    <string name="Mob_PetDied">당신의 애완동물이 죽었습니다: %s</string>
     <string name="Mob_ReadyForOrder">%s이(가) 명령을 받기를 기다리고 있습니다.</string>
     <string name="Mob_StaAmokStatus">이 %1$s은/는 광란에 빠졌습니다</string>
     <string name="Mob_StaControlledStatus">이 %s는 사악한 존재에게 정신을 지배당하고 있습니다.</string>
     <string name="Mob_StaFleeingStatus">이 %s 은/는 혼비백산하고 있습니다.</string>
     <string name="Mob_StaFleeingStatus2">이 %1$s은/는 %2$s으로부터 달아나고 있습니다</string>
+    <string name="Mob_StaGuardStatus">%s이/가 경비 중</string>
     <string name="Mob_StaHuntingStatus">이 %s 은/는 사냥중 입니다</string>
     <string name="Mob_StaHuntingStatus2">이 %1$s은/는 %2$s을/를 쫒고 있습니다</string>
     <string name="Mob_StaPassiveStatus">이 %s 은/는 소극적입니다</string>
@@ -1475,6 +1498,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Nightmare_Name_Objective">악몽</string>
     <string name="No_Valid_Cell">근처에 맞는 방이 없습니다.</string>
     <string name="OozeBuff_Info">부식성 점액이 살을 갉아먹고 있다!</string>
+    <string name="OozeBuff_Name">부식성 점액</string>
     <string name="Ooze_Death">%s 이/가 당신을 죽였습니다...</string>
     <string name="Order_Info">적절한 집중으로 주문은 거의 부정할 수 없습니다.</string>
     <string name="Order_Name">Order</string>
@@ -1507,10 +1531,12 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PetInventory_ACTakeFromPet">펫에게서 받기</string>
     <string name="PetInventory_CantGiveEquipped">장착 중인 아이템은 줄 수 없습니다</string>
     <string name="PetInventory_GaveItem">%1$s을(를) %2$s에게 주었습니다</string>
+    <string name="PetInventory_GiveAll">모두 주기</string>
     <string name="PetInventory_GiveN">주기 %d</string>
     <string name="PetInventory_GiveToPet">펫에게 주기</string>
     <string name="PetInventory_HeroBackpackFull">배낭이 가득 찼습니다</string>
     <string name="PetInventory_PetBackpackFull">펫의 배낭이 가득 찼습니다</string>
+    <string name="PetInventory_TakeAll">모두 가져가기</string>
     <string name="PetInventory_TakeFromPet">펫에게서 받기</string>
     <string name="PetInventory_TakeN">받기 %d</string>
     <string name="PetInventory_Title">펫 인벤토리</string>
@@ -1998,6 +2024,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Shaman_Killed">%s의 번개 화살이 당신을 죽였다...</string>
     <string name="Shaman_Name">놀 주술사</string>
     <string name="Shaman_Name_Objective">놀 주술사</string>
+    <string name="Shaman_ZapMiss">*노올리어로 욕함*</string>
     <string name="Sheep_Desc">이 양은 마법 양입니다. 어떤 마법이 있냐고요? 당신은 그 양을 죽일 수 없습니다. 그 양은 멍한 눈으로 되새김질이나 하면서, 마법이 없어질 때까지 계속 있을 겁니다.</string>
     <string name="Sheep_Gender">feminine</string>
     <string name="Sheep_Name">양</string>
@@ -2034,6 +2061,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">목표에 명중 할 때 높은 확률로 별모양 금속과 날카로운 칼날이 상당한피해를 입힌다.</string>
     <string name="Shuriken_Name">수리검</string>
+    <string name="Sign_CantRead">읽을 수 없습니다.</string>
     <string name="SkeletonKey_Info">이 열쇠는 중요해 보입니다. 열쇠 머리 부분이 해골 모양입니다. 아마도 중요한 문을 열 수 있을 것 같습니다.</string>
     <string name="SkeletonKey_Name">해골 열쇠</string>
     <string name="Skeleton_Defense">막음</string>
@@ -2258,6 +2286,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="TownGuardNPC_Gender">masculine</string>
     <string name="TownGuardNPC_Message1">비켜주세요.</string>
     <string name="TownGuardNPC_Message2">당신같은 모험가들에게 감사합니다. 여기는 정말 평화로워 졌어요.</string>
+    <string name="TownGuardNPC_Message3">이 마을에 경비원이 너무 많다고 생각하나요? 그건 이 마을만이 거대한 괴물로 가득 찬 던전이 있는 유일한 마을이기 때문이죠, 그렇지 않나요?</string>
     <string name="TownGuardNPC_Name">마을 경비병</string>
     <string name="TownGuardNPC_Name_Objective">마을 경비병</string>
     <string name="TownPortal_Info">이 주문을 사용하면 즉시 안전한 곳으로 돌아갈 수 있습니다. 하지만 강력한 마법 원천이 근처에 있으면 의도한 대로 작동하지 않을 수 있습니다.</string>
@@ -2502,6 +2531,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndCryptoDonate_walletAddress">지갑 주소</string>
     <string name="WndCryptoDonate_warningText">경고: 자금을 보내기 전에 주소를 항상 확인하세요. 암호화폐 거래는 되돌릴 수 없습니다!</string>
     <string name="WndCustomizations_Title">커스터마이징</string>
+    <string name="WndDonate_commonDonateText">Remixed Dungeon - 누구에게나 무료이며 항상 그럴 것입니다.\n\n하지만 더 나은 게임을 만드는 데 도움을 주실 수 있습니다.\n\n진심 어린 감사의 말씀과 함께 몇 가지 외형적 개선이 제공됩니다.</string>
     <string name="WndDonate_donate">기부하세요:</string>
     <string name="WndDonate_gold">금화</string>
     <string name="WndDonate_goldDonate">금 기부</string>
@@ -2599,6 +2629,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndLocalModInstall_title">Instal Mod Lokal</string>
     <string name="WndModInstall_InstallingMod">모드 설치 중</string>
     <string name="WndModInstall_PleaseUpdate">이 모드를 설치하기 전에 Remixed Dungeon을 업데이트해 주세요</string>
+    <string name="WndModInstall_Version">버전</string>
     <string name="WndModSelect_AreYouSure">모드 삭제 중: %s, 정말 삭제하시겠습니까?</string>
     <string name="WndModSelect_ReallyDelete">정말로 삭제하시겠습니까?</string>
     <string name="WndModsDisclaimer_install">로컬 모드 설치</string>
@@ -2857,6 +2888,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_church_sign_name">교회 표지판</string>
     <string name="town_deco_cinema_sign_desc">이 안에 영화관이 있는 것 같다.</string>
     <string name="town_deco_cinema_sign_name">영화관 표지판</string>
+    <string name="town_deco_clock_desc">이 시계의 바늘은 오랫동안 한 위치에 얼어붙어 있습니다.</string>
     <string name="town_deco_clock_name">시계</string>
     <string name="town_deco_common_bed_desc">평범한 침대</string>
     <string name="town_deco_common_bed_name">침대</string>
@@ -2870,6 +2902,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_crate_bottles_name">맥주 상자</string>
     <string name="town_deco_crate_desc">비밀을 품은 단단한 나무 상자.</string>
     <string name="town_deco_crate_name">상자</string>
+    <string name="town_deco_crate_scrolls_desc">이 상자에는 비밀 지식이 가득 차 있습니다.</string>
     <string name="town_deco_crate_scrolls_name">스크롤이 든 상자</string>
     <string name="town_deco_cross_desc">토착 종교 \&quot;심연의 군주 산타의 증인들\&quot;의 상징인 은 십자가입니다. </string>
     <string name="town_deco_cross_name">십자가</string>
@@ -2916,6 +2949,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_inn_bed_desc">매우 편안해 보이는 침대다.</string>
     <string name="town_deco_inn_bed_name">침대</string>
     <string name="town_deco_ladder_desc">Tangga kayu.</string>
+    <string name="town_deco_ladder_name">사다리</string>
     <string name="town_deco_library_books_desc">던전의 책들보다 여전히 낫다.</string>
     <string name="town_deco_library_books_name">Rak buku</string>
     <string name="town_deco_library_sign_desc">이 안에 도서관이 있는 것 같다.</string>
@@ -2967,6 +3001,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_shelf_full_name">Rak penuh</string>
     <string name="town_deco_shelf_name">선반</string>
     <string name="town_deco_shelving_desc">다양한 음료와 스낵을 찾을 수 있는 선반이 있는 인상적인 크기의 선반입니다.</string>
+    <string name="town_deco_shelving_name">선반</string>
     <string name="town_deco_shieldboard_desc">여러 방패가 벽에 걸려 있다. 아직 판매하지는 않는 듯하다.</string>
     <string name="town_deco_shieldboard_name">방패</string>
     <string name="town_deco_shop_sign_desc">이 건물 안에는 상점이 있는 것 같다.</string>
@@ -2974,6 +3009,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_skullboard_desc">이 두개골은 예상치 못한 공포의 순간을 완벽하게 담아냈다.</string>
     <string name="town_deco_skullboard_name">트로피 진열대</string>
     <string name="town_deco_skulls_desc">광물에서 온 생물들의 연마된 두개골.</string>
+    <string name="town_deco_skulls_name">해골</string>
+    <string name="town_deco_slush_desc">이 눈이 녹기 시작하여 주변이 진흙으로 변했습니다.</string>
     <string name="town_deco_slush_name">흐물</string>
     <string name="town_deco_snow_desc">모험가들에 대한 이곳의 저명함에도 불구하고, 마치 어떤 외부인도 발을 들이지 않은 것처럼 많은 눈이 쌓여 있다.</string>
     <string name="town_deco_snow_name">눈</string>

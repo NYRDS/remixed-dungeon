@@ -7,6 +7,7 @@
     <string name="Abilities_Default">Майстерність</string>
     <string name="Abilities_Elemental">Стихійні закляття</string>
     <string name="Abilities_Necromancy">Некромантія</string>
+    <string name="Abilities_Priest">Божественні заклинання</string>
     <string name="AboutScene_Code">Код:</string>
     <string name="AboutScene_Email_Us">Наша пошта:</string>
     <string name="AboutScene_Graphics">Графіка:</string>
@@ -62,6 +63,7 @@
     <string name="Amulet_ACEnd">ЗАВЕРШИТИ ГРУ</string>
     <string name="Amulet_Info">Амулет Ендора - могутній артефакт, невідомого походження. Вважається, що він може виконати будь-яке бажання, якщо воля власника буде достатньо сильною, аби \&quot;вмовити\&quot; амулет виконати його.</string>
     <string name="Amulet_Name">Амулет Ендора</string>
+    <string name="Anathema_Name">Анафема</string>
     <string name="AnesthesiaBuff_Info">Не відчуває болю і не прокидається від атак, але все одно отримує шкоду.</string>
     <string name="AnesthesiaBuff_Name">Анестезія</string>
     <string name="Anesthesia_Cast">%s поринає в глибокий сон без сновидінь.</string>
@@ -251,6 +253,17 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Єпископ</string>
     <string name="BishopNPC_Name_Objective">Єпископа</string>
+    <string name="BishopQuest_2_1_InProgress">Принеси мені _три насіння соняшника_, дитя моє. Олитар чекає.</string>
+    <string name="BishopQuest_2_1_Prologue">Перш ніж я посвячу тебе в таємниці священицтва, олтар має бути приготований. Принеси мені _три насіння сонячнику_ — їх золота сутність дає найкращий кадило.</string>
+    <string name="BishopQuest_2_2_Epilogue">Місячне світло в насінні... наче сама благодать. Цього ночі царква буде пахнути сріблом. Прийми це зілля за твою відданість, дитя моє.</string>
+    <string name="BishopQuest_2_2_InProgress">Принеси мені _три насіння благолунки_, дитя моє. Алтар очікує.</string>
+    <string name="BishopQuest_3_1_InProgress">Принеси мені прирученого _зомбі_, дитино моя. Ставайся з ним обережно — він не знає, що робить.</string>
+    <string name="BishopQuest_4_1_InProgress">Ти знищив %1$d з %2$d лицарів смерті. Зламай їхню волю, і легіони спіткнуться.</string>
+    <string name="BishopQuest_4_1_Prologue">Ти упокоїв піхотинців — тепер на черзі їхні господарі. _Лицарі смерті_ командують легіонами мертвих, і їхня воля змушує кості йти в похід. Знищ _двох лицарів смерті_, дитино моя.</string>
+    <string name="BishopQuest_4_2_Prologue">Крім ходячих скілетів є й прикуті мертвеці, дитино моє. _Поражені душі_ — бідні душі в ланцюгах вічного рабства, що ненавидять живих за втрачену волю. Їхнє скорбота — це зброя. Вивільни _чотири порабощені душі_ від неї.</string>
+    <string name="BishopQuest_5_1_Epilogue">Справа Господня звершена! Від цього дня ти можеш піти шляхом священника. Прийми це благословення й цю подачку, дитя моє — ти їх заслужив.</string>
+    <string name="BishopQuest_5_1_Prologue">Залишилося одне випробування — найважче з усіх. Пекло помітило твою працю, дитя моє, і послало свої дочки. _Суккуби_ ходять глибокими залами, і їх шепот — солодкий отрута. Прогнати _двох суккуб_, і я передам тобі таємниці священства.</string>
+    <string name="BishopQuest_AllDone">Ти пройшов довгий шлях, дитя моє, і церква не забуває цього. Мої двері завжди відкриті для тебе.</string>
     <string name="Bishop_bye">Я буду молитися за тебе, моя дитино.</string>
     <string name="Bishop_great_bless">Велике благословіння - %d g</string>
     <string name="Bishop_lesser_bless">Невелике благословіння - %d g</string>
@@ -308,6 +321,7 @@
     <string name="Bleeding_Death">Твоя кровотеча призвела до смерті...</string>
     <string name="BlessedBuff_Info">Нехай точність і ухилення приходять до тих, хто торкнувся благословення!</string>
     <string name="BlessedBuff_Name">Благословенний</string>
+    <string name="BlessingSpell_Info">Тиха молитва, що огортає священика благодаттю: атака та захист покращуються на деякий час.</string>
     <string name="BlindnessBuff_Info">Повністю осліплено, можна почути лише звуки навколо.</string>
     <string name="BlindnessBuff_Name">Засліплений</string>
     <string name="BloodTransfusion_Drained">Життєва есенція перетікає від вашого улюбленця до вас.</string>
@@ -787,6 +801,7 @@
     <string name="Exhumation_Name">Ексгумація</string>
     <string name="Exhumation_NoGrave">Тут немає могил для ексгумації.</string>
     <string name="Exhumation_Ok">Я корюсь тобі.</string>
+    <string name="Exorcism_Info">Слово влади, що виганяє. Наносить важкий свійський урон одиночному ворогу — подвоєний проти нежиті, які також сповільнюються.</string>
     <string name="ExplodingSkull_Desc">Цей череп, що палає та висить в повітрі, виглядає досить крихким, здається що він розпадеться на шматки в будь який момент.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">череп-камікадзе</string>
@@ -897,6 +912,7 @@
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">гнолл розвідник</string>
     <string name="Gnoll_Name_Objective">гнола розвідника</string>
+    <string name="GodWrath_Name">Гнів Божий</string>
     <string name="Gold_Collect">Збирай золоті монети, аби пізніше витратити їх в торговця.</string>
     <string name="Gold_Info">Жменя із %d золотих монет.</string>
     <string name="Gold_Info1">Одна золота монета.</string>
@@ -1013,6 +1029,9 @@
     <string name="HeroClass_PlagueDoctorPerks_3">Зілля [yellow:Паралізуючого газу] та [yellow:Токсичного газу] ідентифіковані з самого початку.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Чумні доктори зазнають великих штрафів до влучності без улюбленої Кісткової пили в руках і не можуть використовувати дистанційну зброю.</string>
     <string name="HeroClass_Priest">Жрець</string>
+    <string name="HeroClass_PriestPerks_2">Священники використовують ману для кастування Божеських заклинань: Благословення, Свята Вода, Екзорцизм, Останні обряди, Гнів Божий та Анафема.</string>
+    <string name="HeroClass_PriestPerks_3">Бойовий одяг Священика може бути викликаний для Освячення: свята спалаха, що палить нежить поруч (демони отримують половину ураження) і благословляє носія.</string>
+    <string name="HeroClass_PriestPerks_4">Свитки Зняття Прокляття відомі з самого початку.</string>
     <string name="HeroClass_Rog">крадій</string>
     <string name="HeroClass_RogPerks_0">Крадії починають з кільцем тіней +1.</string>
     <string name="HeroClass_RogPerks_1">Крадії ідентифікують кільця одразу, як тільки одягають їх.</string>
@@ -1082,6 +1101,7 @@
     <string name="HideInGrassSpell_Info">You perfected your Hide-and-seek mastery.</string>
     <string name="HideInGrassSpell_Name">Сховатися в траві</string>
     <string name="HideInGrassSpell_NeedGrassToHide">Навіть я не можу сховатися на видному місці.</string>
+    <string name="HolyWater_Info">Крапля освяченої води. Вона опікає і сповільнює нежить на цільовій клітинці та навколо неї.</string>
     <string name="Horror_Name_0">Жахливе %s</string>
     <string name="Horror_Name_1">Жахливий %s</string>
     <string name="Horror_Name_2">Жахлива %s</string>
@@ -1248,6 +1268,7 @@
     <string name="LastLevel_TileHighGrass">Вугле-гриб</string>
     <string name="LastLevel_TileStatue">Стовп</string>
     <string name="LastLevel_TileWater">Холодна лава</string>
+    <string name="LastRites_Name">Панухида</string>
     <string name="LastShopLevel_TileDescDeco">Тут не вистачає кількох плиток.</string>
     <string name="LastShopLevel_TileDescEmptySP">Підлогу вкрито щільним килимом.</string>
     <string name="LastShopLevel_TileDescEntrance">Рампа, що веде догори.</string>
@@ -1437,13 +1458,16 @@
     <string name="Mob_CantDoIt">Не можу цього зробити. У мене маленькі лапки.</string>
     <string name="Mob_Desc">Справжній опис буде пізніше!</string>
     <string name="Mob_Died">Ти чуєш, що щось померло в далечі</string>
+    <string name="Mob_FollowMe">Йду за тобою!</string>
     <string name="Mob_GoingTo">Вже біжу!</string>
+    <string name="Mob_Guarding">Охороню це місце!</string>
     <string name="Mob_ItemUse">%1$s використовує %2$s</string>
     <string name="Mob_ReadyForOrder">%s готовий до ваших наказів.</string>
     <string name="Mob_StaAmokStatus">%1$s поводиться несамовито</string>
     <string name="Mob_StaControlledStatus">Цей %s під нечестивим контролем</string>
     <string name="Mob_StaFleeingStatus">%s рятується</string>
     <string name="Mob_StaFleeingStatus2">Цей %1$s рятується від %2$s</string>
+    <string name="Mob_StaGuardStatus">Цей %s на варті</string>
     <string name="Mob_StaHuntingStatus">%s полює</string>
     <string name="Mob_StaHuntingStatus2">Цей %1$s полює на %2$s</string>
     <string name="Mob_StaPassiveStatus">%s байдикує</string>
@@ -1558,10 +1582,12 @@
     <string name="PetInventory_ACTakeFromPet">ЗАБРАТИ В УЛЮБЛЕНЦЯ</string>
     <string name="PetInventory_CantGiveEquipped">Не можна дати одягнений предмет</string>
     <string name="PetInventory_GaveItem">Дав %1$s улюбленцю %2$s</string>
+    <string name="PetInventory_GiveAll">Віддати все</string>
     <string name="PetInventory_GiveN">Дати %d</string>
     <string name="PetInventory_GiveToPet">Дати улюбленцю</string>
     <string name="PetInventory_HeroBackpackFull">Ваш рюкзак повний</string>
     <string name="PetInventory_PetBackpackFull">Рюкзак улюбленця повний</string>
+    <string name="PetInventory_TakeAll">Забрати все</string>
     <string name="PetInventory_TakeFromPet">Забрати у улюбленця</string>
     <string name="PetInventory_TakeN">Забрати %d</string>
     <string name="PetInventory_Title">Інвентар улюбленця</string>
@@ -1736,6 +1762,8 @@
     <string name="Potion_SureDrink">Ви впевнені, що хочете випити це? Зазвичай такі зілля кидають в своїх ворогів.</string>
     <string name="Potion_SureThrow">Ви впевнені, що хочете кинути це зілля? Зазвичай такі зілля випивають.</string>
     <string name="Potion_Yes">Так, я знаю що роблю.</string>
+    <string name="PriestArmor_Desc">Ці бойові обладунки священства можуть викликати Освячення: вся нежить поруч з носієм спалюється святим світлом, а сам священник отримує благословення.</string>
+    <string name="PriestArmor_NotPriest">Тільки священники можуть використовувати цю броню!</string>
     <string name="Prison_TileDescBookshelf">Схоже на залишки тюремної бібліотеки. Цікаво, загориться?</string>
     <string name="Prison_TileDescDeco">Навколо підлога заляпана старою кров\'ю.</string>
     <string name="Prison_TileWater">Темна холодна вода.</string>

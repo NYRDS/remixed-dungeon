@@ -238,6 +238,10 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">司教</string>
     <string name="BishopNPC_Name_Objective">司教</string>
+    <string name="BishopQuest_3_2_InProgress">手懐けた_コウモリ_を連れて来なさい、我が子よ。可哀想な生き物を驚かせないように。</string>
+    <string name="BishopQuest_4_1_Epilogue">軍勢は糸を切られた操り人形のようによろめく —— ここからでも感じ取れる。主はこれを許さぬじゃろう。この強靭のポーションを受け取れ、我が子よ；お前には力が必要じゃ。</string>
+    <string name="BishopQuest_4_2_Prologue">歩く骸骨だけでなく、縛られた死者もおる、我が子よ。_奴隷の魂_ —— 自由を奪われ、生者を憎みつつ、終わりなき奉仕に鎖で繋がれた哀れな魂たちじゃ。彼らの悲しみこそが武器となる。_4人の奴隷の魂_を解き放ってやるのじゃ。</string>
+    <string name="BishopQuest_AllDone">長き道を歩みましたね、我が子よ。教会は忘れません。私の扉は常にあなたのために開いています。</string>
     <string name="Bishop_bye">あなたのために祈りましょう。</string>
     <string name="Bishop_great_bless">大いなる祝福 - %dg</string>
     <string name="Bishop_lesser_bless">祝福 - %dg</string>
@@ -1064,6 +1068,7 @@
     <string name="HideInGrassSpell_Info">君はかくれんぼの達人だ。</string>
     <string name="HideInGrassSpell_Name">ハイド・イン・グラス</string>
     <string name="HideInGrassSpell_NeedGrassToHide">私でさえ、人目につくところに隠れることはできない。</string>
+    <string name="HolyWater_Name">聖水</string>
     <string name="Horror_Name_0">不気味な %s</string>
     <string name="Horror_Name_1">不気味な %s</string>
     <string name="Horror_Name_2">不気味な %s</string>
@@ -1413,13 +1418,16 @@
     <string name="Mob_CantDoIt">僕にはできないよ。前足が小さいから。</string>
     <string name="Mob_Desc">本当の説明は近日公開！</string>
     <string name="Mob_Died">あなたは何かが死ぬ音を聞いた</string>
+    <string name="Mob_FollowMe">あなたについてきている！</string>
     <string name="Mob_GoingTo">もう行っている!</string>
+    <string name="Mob_Guarding">この場所を守っている！</string>
     <string name="Mob_ItemUse">%1$sが%2$sを使用</string>
     <string name="Mob_ReadyForOrder">%sは命令を待っている。</string>
     <string name="Mob_StaAmokStatus">%1$sが暴走している</string>
     <string name="Mob_StaControlledStatus">この%sは既に不浄なものに精神を支配されている</string>
     <string name="Mob_StaFleeingStatus">%s は逃げている</string>
     <string name="Mob_StaFleeingStatus2">%1$sは %2$sから逃げている</string>
+    <string name="Mob_StaGuardStatus">%s は警戒中</string>
     <string name="Mob_StaHuntingStatus">%s は狩りをしている</string>
     <string name="Mob_StaHuntingStatus2">%1$sは %2$sを狩っている</string>
     <string name="Mob_StaPassiveStatus">%s は消極的だ</string>
@@ -1534,10 +1542,12 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="PetInventory_ACTakeFromPet">ペットから受け取る</string>
     <string name="PetInventory_CantGiveEquipped">装備中のアイテムは渡せません</string>
     <string name="PetInventory_GaveItem">%1$sを%2$sに渡しました</string>
+    <string name="PetInventory_GiveAll">すべて渡す</string>
     <string name="PetInventory_GiveN">渡す %d</string>
     <string name="PetInventory_GiveToPet">ペットに渡す</string>
     <string name="PetInventory_HeroBackpackFull">バックパックがいっぱいです</string>
     <string name="PetInventory_PetBackpackFull">ペットのバックパックがいっぱいです</string>
+    <string name="PetInventory_TakeAll">すべて取る</string>
     <string name="PetInventory_TakeFromPet">ペットから受け取る</string>
     <string name="PetInventory_TakeN">受け取る %d</string>
     <string name="PetInventory_Title">ペットのインベントリ</string>
@@ -2062,6 +2072,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">カミソリのような鋭い刃を持つ星形の金属片で、標的に大きなダメージを与える。非常に高い速度で投げることができる。</string>
     <string name="Shuriken_Name">手裏剣</string>
+    <string name="Sign_CantRead">読めない。</string>
     <string name="SkeletonKey_Info">これは厳粛な鍵だ: 頭がドクロの形をしている。おそらく、何か重大なドアを開けることができるのだろう。</string>
     <string name="SkeletonKey_Name">骸骨の鍵</string>
     <string name="Skeleton_Defense">ブロックした</string>
@@ -2190,6 +2201,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="StartScene_UnlockElf">このキャラクタークラスをアンロックするには、他のクラスでキングを倒してください。</string>
     <string name="StartScene_UnlockGnoll">このクラスをアンロックするには、街の司祭を説得してノールブルートを治療する必要があります。</string>
     <string name="StartScene_UnlockNecromancer">このキャラクタークラスをアンロックするには、他のクラスでリッチを倒す必要があります。</string>
+    <string name="StartScene_UnlockPriest">プリーストをアンロックするには、教会で司教のクエストを完了してください</string>
     <string name="StartScene_Warning">現在進行中のゲームが消去されます。</string>
     <string name="StartScene_WinGame">\&quot;挑戦\&quot;をアンロックするには、いずれかのキャラクタークラスでゲームをクリアする必要があります。</string>
     <string name="StartScene_Yes">はい、新しいゲームを始めます</string>

@@ -239,6 +239,8 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Uskup</string>
     <string name="BishopNPC_Name_Objective">Uskup</string>
+    <string name="BishopQuest_1_1_InProgress">Anda telah memberi kedamaian kepada %1$d daripada %2$d mayat hidup, anakku. Teruskan.</string>
+    <string name="BishopQuest_3_1_Epilogue">Ritus terakhir diucapkan, dan zombie penurut runtuh menjadi debu yang damai. Dia kini beristirahat dengan sebenarnya. Belas kasihmu menghormatimu, anakku — ambil gulungan ini, awak akan memerlukannya di mana awak akan pergi.</string>
     <string name="Bishop_bye">Saya akan mendoakan kesejahteraan kamu.</string>
     <string name="Bishop_great_bless">Rahmat besar - %d g</string>
     <string name="Bishop_lesser_bless">Rahmat kecil - %d g</string>
@@ -1058,6 +1060,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="HideInGrassSpell_Info">Anda telah menyempurnakan penguasaan sorok-sorok anda.</string>
     <string name="HideInGrassSpell_Name">Sembunyi-Dalam-Rumput</string>
     <string name="HideInGrassSpell_NeedGrassToHide">Saya pun tidak dapat bersembunyi di tempat terbuka.</string>
+    <string name="HolyWater_Info">Semburan air suci. Ia membakar dan memperlambat mayat hidup di petak sasaran dan sekelilingnya.</string>
     <string name="Horror_Name_0">Eldritch %s</string>
     <string name="Horror_Name_1">Eldritch %s</string>
     <string name="Horror_Name_2">Eldritch %s</string>
@@ -2178,6 +2181,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="StartScene_UnlockElf">Untuk membuka kelas watak ini, bunuh bos Raja dengan mana-mana kelas lain</string>
     <string name="StartScene_UnlockGnoll">Untuk membuka kelas ini anda mesti pujuk paderi pekan supaya sembuhkan Gnoll Ganas.</string>
     <string name="StartScene_UnlockNecromancer">Untuk membuka kelas karakter ini, bunuh Lich dengan lain-lain kelas.</string>
+    <string name="StartScene_UnlockPriest">Untuk membuka Paderi - selesaikan misi Uskup di Gereja</string>
     <string name="StartScene_Warning">Kemajuan permainan semasa anda akan dipadamkan.</string>
     <string name="StartScene_WinGame">Untuk membuka \&quot;Cabaran\&quot;, menangi permainan dengan mana-mana kelas watak.</string>
     <string name="StartScene_Yes">Ya, mulakan permainan baharu</string>

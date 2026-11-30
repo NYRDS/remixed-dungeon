@@ -7,6 +7,7 @@
     <string name="Abilities_Default">Ικανότητες</string>
     <string name="Abilities_Elemental">Στοιχειακά ξόρκια</string>
     <string name="Abilities_Necromancy">Νεκρομαντεία</string>
+    <string name="Abilities_Priest">Θεϊκές Μάντειες</string>
     <string name="AboutScene_Code">Κώδικας:</string>
     <string name="AboutScene_Email_Us">Στείλτε μας e-mail:</string>
     <string name="AboutScene_Graphics">Γραφικά:</string>
@@ -61,6 +62,7 @@
     <string name="Amulet_ACEnd">ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ</string>
     <string name="Amulet_Info">Το Φυλακτό του Γέντορ είναι το πιο ξακουστό και ισχυρό τεχνούργημα με άγνωστη προέλευση. Λέγεται ότι το φυλακτό μπορεί να πραγματοποιήσει οποιαδήποτε επιθυμία - αρκεί η θέληση του κατόχου να είναι αρκετά ισχυρή ώστε να το «πείσει» να το κάνει.</string>
     <string name="Amulet_Name">Φυλακτό του Γέντορ</string>
+    <string name="Anathema_Name">Ανάθημα</string>
     <string name="AnesthesiaBuff_Info">Δεν νιώθει πόνο και δεν ξυπνάει από επιθέσεις, αλλά συνεχίζει να δέχεται ζημιά.</string>
     <string name="AnesthesiaBuff_Name">Αναισθησία</string>
     <string name="Anesthesia_Cast">%s βυθίζεται σε βαθύ, ατάραχο ύπνο.</string>
@@ -238,6 +240,10 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">επίσκοπος</string>
     <string name="BishopNPC_Name_Objective">Επίσκοπος</string>
+    <string name="BishopQuest_1_1_Prologue">Οι νεκροί αρνούνται να βρουν ανάπαυση, παιδί μου. Κόκκαλα περπατούν στους κόλπους της φυλακής, και σηπεδονά έντα βγαίνουν από την νεκρόπολη. Δώστε την αιώνια ανάπαυση σε δέκα άθανατους, και θα μάθω ότι η πίστη σας είναι αληθινή.</string>
+    <string name="BishopQuest_2_1_InProgress">Φέρε μου _τρεις σπόρους ηλιοχόρτου_, παιδί μου. Ο βωμός περιμένει.</string>
+    <string name="BishopQuest_3_1_Epilogue">Οι τελευταίοι δικαίωματα λένε, και ο εύκολος ζόμπι καταρρέει σε ειρηνική σκόνη. Τώρα ξεκούρασε, αληθινά. Η σέβασμή σου σε τιμά, παιδί μου — πάρτε αυτό το κυριλλικό, θα το χρειαστείτε εκεί που πάτε.</string>
+    <string name="BishopQuest_3_2_InProgress">Φέρε μου μια εξαπολύμαντη _νυχτερίδα_, παιδί μου. Μην τρομάξεις το άθλιο πλάσμα.</string>
     <string name="Bishop_bye">Θα προσευχηθώ για σένα, παιδί μου</string>
     <string name="Bishop_great_bless">Ανώτερη ευλογία - %dχρ</string>
     <string name="Bishop_lesser_bless">Μικρή ευλογία - %dχρ</string>
@@ -1406,13 +1412,17 @@
     <string name="Mob_CantDoIt">Δεν μπορώ να το κάνω αυτό.</string>
     <string name="Mob_Desc">Η περιγραφή θα προστεθεί σύντομα!</string>
     <string name="Mob_Died">Άκουσες κάτι να πεθαίνει στο βάθος</string>
+    <string name="Mob_FollowMe">Σε ακολουθώ!</string>
     <string name="Mob_GoingTo">Έφυγα!</string>
+    <string name="Mob_Guarding">Φρουρώ αυτό το μέρος!</string>
     <string name="Mob_ItemUse">%1$s χρησιμοποιεί %2$s</string>
+    <string name="Mob_PetDied">Το κατοικίδιό σου πέθανε: %s</string>
     <string name="Mob_ReadyForOrder">%s, στις διαταγές σου.</string>
     <string name="Mob_StaAmokStatus">- %1$s σε αμόκ</string>
     <string name="Mob_StaControlledStatus">- %s υπό ανίερη κατοχή</string>
     <string name="Mob_StaFleeingStatus">- %s το σκάει</string>
     <string name="Mob_StaFleeingStatus2">- %1$s το σκάει από: %2$s</string>
+    <string name="Mob_StaGuardStatus">Αυτός ο %s φυλάει</string>
     <string name="Mob_StaHuntingStatus">- %s καταδιώκει</string>
     <string name="Mob_StaHuntingStatus2">- %1$s καταδιώκει: %2$s</string>
     <string name="Mob_StaPassiveStatus">- %s σε αδράνεια</string>
@@ -1528,10 +1538,12 @@
     <string name="PetInventory_ACTakeFromPet">ΠΑΡΕ ΑΠΟ ΤΟ ΠΕΤ</string>
     <string name="PetInventory_CantGiveEquipped">Δεν μπορείς να δώσεις εξοπλισμένο αντικείμενο</string>
     <string name="PetInventory_GaveItem">Έδωσες %1$s στο %2$s</string>
+    <string name="PetInventory_GiveAll">Δώσε όλα</string>
     <string name="PetInventory_GiveN">Δώσε %d</string>
     <string name="PetInventory_GiveToPet">Δώσε στο πετ</string>
     <string name="PetInventory_HeroBackpackFull">Η σάκος σου είναι γεμάτη</string>
     <string name="PetInventory_PetBackpackFull">Η σάκος του πετ είναι γεμάτη</string>
+    <string name="PetInventory_TakeAll">Πάρτε όλα</string>
     <string name="PetInventory_TakeFromPet">Πάρε από το πετ</string>
     <string name="PetInventory_TakeN">Πάρε %d</string>
     <string name="PetInventory_Title">Αποθήκη πετ</string>
@@ -1701,6 +1713,7 @@
     <string name="Potion_SureDrink">Θέλεις σίγουρα να το πιεις; Τις περισσότερες φορές είναι λογικότερο να το πετάξεις στους εχθρούς.</string>
     <string name="Potion_SureThrow">Θέλεις σίγουρα να το πετάξεις; Τις περισσότερες φορές είναι λογικότερο να το πιεις.</string>
     <string name="Potion_Yes">Ναι, ξέρω τι κάνω</string>
+    <string name="PriestArmor_Desc">Αυτές οι πολεμικές στολές του ιερατεύματος μπορούν να ενεργοποιήσουν την Αγίαση: όλα τα νεκρά πλάσματα κοντά στον φορέα καίγονται από το άγιο φως, ενώ ο ιερέας λαμβάνει ευλογία.</string>
     <string name="Prison_TileDescBookshelf">Λογικά, ένα απομεινάρι από τη βιβλιοθήκη της φυλακής. Μήπως μπορεί να κατακαεί;</string>
     <string name="Prison_TileDescDeco">Παλιοί λεκέδες από αίμα κοσμούν το πάτωμα.</string>
     <string name="Prison_TileWater">Σκοτεινό κρύο νερό</string>
@@ -2054,6 +2067,7 @@
     <string name="Shuriken_Gender">neuter</string>
     <string name="Shuriken_Info">Μεταλλικά αστεράκια με κοφτερές λεπίδες που προκαλούν ουσιώδη ζημιά στους στόχους τους. Μπορούν να πεταχτούν με πολύ μεγάλη ταχύτητα.</string>
     <string name="Shuriken_Name">σούρικεν</string>
+    <string name="Sign_CantRead">Δεν μπορείς να διαβάσεις.</string>
     <string name="SkeletonKey_Info">Αυτό είναι κλειδί, όχι αστεία: το κεφάλι του είναι σχηματισμένο σαν κρανίο. Ίσως να ανοίγει κάποια πολύ σημαντική πόρτα.</string>
     <string name="SkeletonKey_Name">σκελετικό κλειδί</string>
     <string name="Skeleton_Defense">απέκρουσε</string>

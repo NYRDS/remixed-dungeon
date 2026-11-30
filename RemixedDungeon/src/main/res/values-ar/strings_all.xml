@@ -29,6 +29,7 @@
     <string name="Albino_Name_Objective">فأر ألبينو</string>
     <string name="AllowStatisticsCollectionScene_Allow">السماح</string>
     <string name="AllowStatisticsCollectionScene_Deny">رفض</string>
+    <string name="AllowStatisticsCollectionScene_Request">إذا سمحت، ستقوم Remixed Dungeon بجمع إحصائيات الاستخدام. سيتم استخدام هذه البيانات من أجل:\n\n    - رصد وإصلاح الأخطاء البسيطة المختلفة ( في حالة حدوث خطأ حرج، ستطلب اللعبة صراحةً إرسال تقرير )\n\n    - تحسين توازن اللعبة\n\n    - إصلاح مشاكل الأداء الخاصة بالأجهزة\n\n    - نشر حقائق إحصائية مضحكة من وقت لآخر\n\n    يمكنك تغيير قرارك في أي وقت (انقر على أيقونة المخططات في شاشة العنوان )</string>
     <string name="AllowStatisticsCollectionScene_Title">جمع إحصائيات الاستخدام</string>
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">الحل الموجود على رأس هذا السهم سيحول أي شخص إلى محارب بربري لا يرحم.</string>
@@ -49,6 +50,7 @@
     <string name="Ankh_Name">عنخ</string>
     <string name="ArmorKit_ACAplly">تطبيق</string>
     <string name="ArmorKit_Name">مجموعة دروع</string>
+    <string name="ArmorKit_SelectArmor">اختر درعًا لترقيته</string>
     <string name="ArmorKit_Upgraded">لقد قمت بتطبيق مجموعة الدروع لترقية %s</string>
     <string name="Armor_Incompatible">تفاعل أنواع مختلفة من السحر محا الرموز السحرية على هذه الدروع!</string>
     <string name="Armor_Info3">\n\nنظراً لأن قوتك غير كافية، فإن ارتداء هذه الدروع سيقلل من سرعة حركتك ومهاراتك الدفاعية.</string>
@@ -134,7 +136,9 @@
     <string name="Belongings_Name">حقيبة ظهر</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name_Objective">الأسقف</string>
+    <string name="Bishop_great_bless">البركة العظمى - %d ذهب</string>
     <string name="Bishop_text">أدعو لك ليلًا ونهارًا يا بنتي.</string>
+    <string name="BlackCat_AiStatus">هذه القطة تفعل أشياء قطط عادية</string>
     <string name="BlackCat_Desc">هذا قطة سوداء</string>
     <string name="BlackCat_Gender">feminine</string>
     <string name="BlackCat_Phrases_1">مياؤو...</string>
@@ -161,6 +165,7 @@
     <string name="BleedingBuff_Name">نزيف</string>
     <string name="Bleeding_Death">نَزَفتَ حتى الموت...</string>
     <string name="BlessedBuff_Name">مبارك</string>
+    <string name="BlessingSpell_Name">بركة</string>
     <string name="BlindnessBuff_Info">عمى تام، لا يُسمع سوى الأصوات المحيطة.</string>
     <string name="BlindnessBuff_Name">مُعمّى</string>
     <string name="BloodTransfusion_Drained">تتدفق جوهر الحياة من حيوانك الأليف إليك.</string>
@@ -185,6 +190,7 @@
     <string name="CagedKobold_Message3">أكره كل شيء في هذا القفص</string>
     <string name="CagedKobold_Name">كوبولد مسجون</string>
     <string name="CagedKobold_Name_Objective">كوبولد مسجون</string>
+    <string name="CagedKobold_Quest_End">أوه، شكراً لك، شكراً جزيلاً! كيف تمكنت من العثور على المفتاح؟ أنت... أنت دمرت السلاح؟! هذا أمر لا يصدق! تعلم، قلت إنني سأساعدك، وأعتقد أنني أعرف أفضل طريقة للقيام بذلك. سأبقى معك لفترة. * تحول الكوبولد المسجون إلى شمعة</string>
     <string name="Calm_Cast">%s يهدأ.</string>
     <string name="Calm_Info">هناك العديد من المخلوقات الغاضبة حولنا، دعونا نساعدهم.</string>
     <string name="CandleOfMindVision_Info">يبدو كشمعة عادية، ليس شيئاً تتوقع العثور عليه في زنزنة خطيرة. الغريب أنه دافئ جداً عند لمسه، رغم أنه لم يُشعل بعد.</string>
@@ -219,6 +225,7 @@
     <string name="ChampionOfFireBuff_Info">\&quot;منقوعًا بغضب اللهب، تضخّم هذه السمة شراسة المخلوق وبراعته القتالية. يبرز بطل النار كخصم مخيف، مطلقًا هجمات مدمرة يمكن أن تبتلع أعداءه في لهيب حارق، وتزرع الرعب في كل من يجرؤ على معارضته.</string>
     <string name="ChampionOfFireBuff_Name">بطل النار</string>
     <string name="ChampionOfWaterBuff_Info">يجسد بطل الماء قوة المحيطات التي لا تُقهر، مما يعزز مرونة وصلابة المخلوق. ونتيجة لذلك، يصبح خصمًا ثابتًا، قادرًا على تحمل وابل لا هوادة فيه من الهجمات والوقوف كحارس لا يتزعزع في وجه الشدائد.</string>
+    <string name="ChaosArmor_Name">درع الفوضى</string>
     <string name="ChaosBlade_Gender">masculine</string>
     <string name="ChaosBlade_Info">شفرة يد واحدة من الفوضى النقية. تنمو مع القتال مثل نظيرتها ذات اليدين، ولكن ببطء أكبر وإمكانات أقل — مما يترك يدك الحرة لدرع.</string>
     <string name="ChaosBlade_Name">شفرة الفوضى</string>
@@ -285,12 +292,14 @@
     <string name="Codex_Story_18">سلاح مثقب - عند الضرب بنجاح، قد يُلحق الضرر بجميع الأعداء في خط مستقيم خلف الهدف.</string>
     <string name="Codex_Story_22">هذا الكتاب مكتوب بلغة الشياطين</string>
     <string name="Codex_Story_23">هذا الكتاب مكتوب بلغة الأقزام</string>
+    <string name="Codex_Story_24">هذا الكتاب مكتوب بلغة الجان</string>
     <string name="Codex_Story_3">رمز مضاد الإنتروبيا - سيتم إضاءة البطل وإحراقه، وسيتم تجميد العدو.</string>
     <string name="Codex_Story_6">رمز الأيض - سيتم شفاء البطل جزئياً قبل تطبيق ضرر العدو، لكن الجوع سيزداد بشكل كبير. يعمل فقط إذا لم يكن البطل يتضور جوعاً.</string>
     <string name="Codex_Story_9">غليف الإزاحة - كلما تعرض البطل للضرب، هناك فرصة أن يتم نقله إلى بلاطة عشوائية مرئية. لا يعمل هذا الغليف في مستويات الزعماء.</string>
     <string name="ColdSpirit_Gender">masculine</string>
     <string name="Combo_Combo">مجموعة %d ضربة!</string>
     <string name="CommonArrow_Gender">feminine</string>
+    <string name="CommonArrow_Info">سهم خشبي شائع برأس حديدي.</string>
     <string name="CompositeCrossbow_Gender">masculine</string>
     <string name="CompositeCrossbow_Info">يُثبت هذا النصل المعزز أنه أداة أكثر كفاءة من نظيره الخشبي.</string>
     <string name="CompositeCrossbow_Name">قوس نشاب مركب</string>
@@ -328,6 +337,7 @@
     <string name="Deathling_Name">ميت صغير</string>
     <string name="Deathling_Name_Objective">ميت صغير</string>
     <string name="DeepSnail_Gender">masculine</string>
+    <string name="DeepSnail_Name">حلزون عميق</string>
     <string name="DeferedDamageBuff_Info">تم تحويل الألم إلى ألم بطيء، مما يقلل الضرر المتلقى دفعة واحدة.\nالضرر المتبقي لتلقيه %d</string>
     <string name="DewVial_Full">قارورة الندى ممتلئة!</string>
     <string name="DewVial_Name">قارورة ندى</string>
@@ -364,6 +374,7 @@
     <string name="Dungeon_Tips_8">الهجمات المفاجئة لديها فرصة أكبر للإصابة. على سبيل المثال، يمكنك نصب كمين لعدوك خلف باب مغلق عندما تعلم أنه يقترب.</string>
     <string name="Dungeon_saveIoError">عند محاولة إنشاء ملف الحفظ:</string>
     <string name="EarthElemental_Gender">masculine</string>
+    <string name="EarthElemental_Name">عنصر الأرض</string>
     <string name="EarthElemental_Name_Objective">عنصر الأرض</string>
     <string name="Earthroot_Desc">عندما يلمس مخلوق جذر الأرض، تخلق جذوره نوعًا من الدروع الطبيعية حوله.</string>
     <string name="ElvenBow_Gender">masculine</string>
@@ -379,11 +390,13 @@
     <string name="Exhumation_Name">نبش القبر</string>
     <string name="ExplodingSkull_Desc">يبدو هذا الجمجمة الطافية المحترقة هشة للغاية، ويبدو أنها ستنفجر إلى قطع في أي لحظة.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
+    <string name="ExplodingSkull_Name_Objective">جمجمة متفجرة</string>
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">نظر الموت من %s قتلك...</string>
     <string name="Eye_Name">العين الشريرة</string>
     <string name="Facilitations_Descriptions_0">عومل المتحورون دائماً بازدراء وخوف، لكن انعدام الجوع سيمنحك مرة أخرى التفوق، هذه المرة في غزو أعماق الزنزانة.</string>
     <string name="Facilitations_Names_0">لا جوع</string>
+    <string name="Facilitations_Names_2">روح الجني</string>
     <string name="Fadeleaf_Name">ورقة البهتان</string>
     <string name="FetidRat_Desc">هذا الجرذ الجرابي أكبر بكثير من الجرذ العادي. تحيط به سحابة كريهة الرائحة.</string>
     <string name="FetidRat_Gender">feminine</string>
@@ -428,14 +441,19 @@
     <string name="GnollTamahawk_Name">tomahawk الغنول</string>
     <string name="Gnoll_BecomeGuardianDesc">أن تصبح حارساً</string>
     <string name="Gnoll_Gender">masculine</string>
+    <string name="Gold_Info">كومة من %d عملات ذهبية.</string>
     <string name="Gold_Name">الذهب</string>
     <string name="GoldenKey_Info">الشقوق الموجودة على هذا المفتاح الذهبي دقيقة ومعقدة. ربما يستطيع فتح قفل صندوق ما؟</string>
     <string name="GoldenKey_Name">المفتاح الذهبي</string>
+    <string name="GoldenStatue_Desc">من الصعب تصديق ذلك، لكن هذا التمثال المهيب ليس مجرد زينة، بل هو كائن خبيث ينتظر مغامراً غافلاً. للوهلة الأولى، كنت ستحلف أن _%s_ كان مجرد جزء من ذراعه.</string>
     <string name="GoldenStatue_Gender">feminine</string>
+    <string name="GoldenStatue_Name">تمثال ذهبي</string>
+    <string name="GoldenStatue_Name_Objective">تمثال ذهبي</string>
     <string name="GoldenSword_Gender">masculine</string>
     <string name="Golem_Desc">حاول القزم دمج معرفتهم بالآليات مع قوتهم المكتشفة حديثاً في ربط العناصر. استخدموا أرواح الأرض كـ \&quot;روح\&quot; لأجساد الغوليم الميكانيكية، والتي كان يُعتقد أنها الأكثر قابلية للسيطرة. على الرغم من ذلك، فإن أصغر خطأ في الطقوس قد يتسبب في اندلاع.</string>
     <string name="Golem_Gender">masculine</string>
     <string name="Golem_Name">غول</string>
+    <string name="Golem_Name_Objective">غوليم</string>
     <string name="Goo_Gender">feminine</string>
     <string name="Goo_Info1">الجيلي يملأ نفسه!</string>
     <string name="Goo_Info3">جلرب-جلرب!</string>
@@ -444,6 +462,7 @@
     <string name="Halberd_Gender">feminine</string>
     <string name="Halberd_Name">حربة</string>
     <string name="Halls_TileDescBookshelf">كتب بلغات قديمة تشتعل ببطء في رف الكتب.</string>
+    <string name="Halls_TileDescStatue">هذا العمود مصنوع من جماجم بشرية حقيقية. رائع.</string>
     <string name="Halls_TileDescWater">يبدو مثل الحمم البركانية، لكنه بارد ومن المحتمل أن يكون آمناً للمس.</string>
     <string name="Halls_TileStatue">عمود</string>
     <string name="Halls_TileWater">لावा باردة</string>
@@ -452,6 +471,7 @@
     <string name="Heal_Name">شفاء</string>
     <string name="HealerNPC_Gender">masculine</string>
     <string name="HealerNPC_Message1">علاج مجاني لكل مغامر!</string>
+    <string name="HealerNPC_Message2">عد في أي وقت تشعر فيه بالمرض أو الجوع!</string>
     <string name="HealerNPC_Name_Objective">كاهن البلدة</string>
     <string name="HealthArrow_Gender">feminine</string>
     <string name="HealthArrow_Info">طرف هذه السهم مغطى بجرعة الشفاء.</string>
@@ -463,8 +483,11 @@
     <string name="HeroClass_Elf">الجان</string>
     <string name="HeroClass_ElfPerks_2">يبدأ الجني بعبادة خشبية محسنة وحزمة من الأسهم.</string>
     <string name="HeroClass_ElfPerks_5">الجان أقل مهارة في استخدام أسلحة القتال القريب.</string>
+    <string name="HeroClass_GnollPerks_1">الغنول يبدأ بـ 5 نقاط صحة</string>
     <string name="HeroClass_GnollPerks_2">يبدأ الغنول بدون أي درع ولكن مع فأس حربية فريدة</string>
     <string name="HeroClass_GnollPerks_3">لا يستطيع الغنول القراءة أو الكتابة.</string>
+    <string name="HeroClass_GnollPerks_4">الغنول لا يهاجم غنول آخر إلا عند الاستفزاز</string>
+    <string name="HeroClass_Hun">الصيادة</string>
     <string name="HeroClass_HunPerks_1">تبدأ الصيادات ببوميرانغ فريد قابل للترقية.</string>
     <string name="HeroClass_HunPerks_4">تستطيع الصيادات الإحساس بالوحوش المجاورة حتى لو كانت مختبئة خلف العوائق.</string>
     <string name="HeroClass_MagPerks_3">يمكن للسحرة استخدام العصي السحرية كسلاح قتال قريب.</string>
@@ -500,6 +523,7 @@
     <string name="Hero_Wait">انتظار...</string>
     <string name="HideInGrassSpell_NeedGrassToHide">حتى أنا لا أستطيع الاختباء في العراء</string>
     <string name="Horror_Name_1">%s مخيف</string>
+    <string name="Horror_Name_2">غامض %s</string>
     <string name="HungerBuff_Info1">أنت جائع!</string>
     <string name="HungerBuff_Info2">أنت تموت جوعاً! تحتاج إلى تناول الطعام!</string>
     <string name="HungerBuff_Name2">يموت من الجوع</string>
@@ -520,11 +544,13 @@
     <string name="IceGuardianCore_Name">حارس الجليد</string>
     <string name="IceGuardian_Desc">تم إنشاء حراس الجليد من قبل الكوبولدز القديمة لحماية كهوفهم. طالما أن قلب الحارس يحتوي على طاقة كافية، فهو قادر على إعادة بناء نفسه حتى في خضم المعركة.</string>
     <string name="IceGuardian_Gender">masculine</string>
+    <string name="IceGuardian_Name_Objective">حارس الجليد</string>
     <string name="IceKey_Name">مفتاح جليدي</string>
     <string name="Icecap_Name">قلنسوة جليدية</string>
     <string name="Ignite_Info">يشعل الخلية المحددة. يمكن استخدامه لإشعال العشب، الشخصيات والأشياء.</string>
     <string name="Ignite_Name">إشعال</string>
     <string name="ImpShopkeeper_Desc">الجان هم شياطين أدنى. فهم لا يتميزون بقوتهم ولا بموهبتهم السحرية. لكنهم أذكياء واجتماعيون تماماً، ويفضل العديد من الجان العيش وممارسة التجارة بين غير الشياطين.</string>
+    <string name="ImpShopkeeper_Greetings">مرحبًا، صديقي!</string>
     <string name="Imp_Cya">إلى اللقاء، %s!</string>
     <string name="Imp_Desc">العفاريت هي شياطين أقل شأناً. لا تتميز بقوتها أو موهبتها السحرية، لكنها ذكية واجتماعية تماماً. يفضل العديد من العفاريت العيش بين غير الشياطين.</string>
     <string name="Imp_Golems1">هل أنت مغامر؟ أحب المغامرين! يمكن الاعتماد عليهم دائماً إذا كان هناك شيء يحتاج للقتل. أليس كذلك؟ من أجل المكافأة بالطبع ;)\nفي حالتي هؤلاء هم _الغولم_ الذين يحتاجون للقتل. ترى، سأبدأ مشروعاً صغيراً هنا، لكن هذه الغولم الغبية سيئة للأعمال! من الصعب جداً التفاوض مع كتل الجرانيت المتجولة، لعنة عليهم! لذا من فضلك، اقتل... لنقل _6 منهم_ والمكافأة لك.</string>
@@ -542,14 +568,18 @@
     <string name="InterLevelScene_FileNotFound">لم يتم العثور على الملف. لسبب ما...</string>
     <string name="InterLevelScene_Loading">جاري التحميل...</string>
     <string name="InterLevelScene_Returning">عودة...</string>
+    <string name="IntroScene_Txt">سعى العديد من الأبطال من جميع الأنواع إلى المغامرة في الزنزانة قبلك. عاد بعضهم بالكنوز والتحف السحرية، لكن معظمهم لم يُسمع عنهم منذ ذلك الحين. لكن لم ينجح أحد في استعادة تميمة يندور، التي يُقال إنها مخبأة في أعماق الزنزانة.\n\nأنت تعتبر نفسك جاهزًا للتحدي، والأهم من ذلك، تشعر أن الحظ يبتسم لك. حان الوقت لبدء مغامرتك الخاصة!</string>
     <string name="InventoryScroll_No">لا، غيّرت رأيي</string>
     <string name="InvisibilityBuff_Info">مخفي تماماً، مما قد يساعد في تجنب الأخطار أو أن تصبح خطراً بحد ذاته.</string>
+    <string name="IronKey_Info">النقرات على هذه المفتاح الحديدي العتيق مهترئة جيدًا؛ وحبلها الجلدي بالي من القدم. أي باب قد تفتح؟</string>
     <string name="Item_ACDrop">إسقاط</string>
     <string name="Item_DirThrow">اختر اتجاه الرمي</string>
     <string name="Item_Info">شيء</string>
     <string name="Item_Name">شيء ما</string>
+    <string name="Item_PackFull">حقيبتك ممتلئة جدًا لـ %s</string>
     <string name="JarOfSouls_Desc">عينا الجمجمة المضيئة المرسومة على هذا الجرّة القديمة، بالإضافة إلى الطاقة الغريبة التي تنبعث منها، تجعلك تشعر بعدم الارتياح.</string>
     <string name="JarOfSouls_Gender">masculine</string>
+    <string name="JarOfSouls_Name">جرة الأرواح</string>
     <string name="Javelin_Gender">neuter</string>
     <string name="Journal_Alchemy">قدرة الخيمياء</string>
     <string name="Journal_Azuterron">غريب</string>
@@ -564,6 +594,7 @@
     <string name="King_Gender">masculine</string>
     <string name="King_Name_Objective">ملك الأقزام</string>
     <string name="Knuckles_Gender">masculine</string>
+    <string name="KoboldIcemancer_Desc">كان سحرة الجليد من الكوبولدز النخبة في المجتمع. محاربون بارزون، سحرة، والأهم من ذلك، علماء. أتقن أساتذة الجليد القدامى فن التحكم في الجليد، وخلقوا آليات معقدة معززة بتعاويذ خاصة.</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">قتلتك سهم الجليد لـ %s...</string>
     <string name="Kobold_Gender">masculine</string>
@@ -581,6 +612,7 @@
     <string name="Larva_Name">يرقة الإله</string>
     <string name="LastLevel_TileDescStatue">العمود مصنوع من جماجم بشرية حقيقية. مذهل.</string>
     <string name="LastLevel_TileGrass">طحلب الجمر</string>
+    <string name="LastShopLevel_TileDescDeco">عدة بلاطات مفقودة هنا.</string>
     <string name="LastShopLevel_TileDescExit">ممر يؤدي إلى الجحيم.</string>
     <string name="LastShopLevel_TileHighGrass">أزهار متفتحة عالية</string>
     <string name="LastShopLevel_TileWater">مياه مشبوهة اللون</string>
@@ -592,6 +624,7 @@
     <string name="Level_TileChasm">هاوية</string>
     <string name="Level_TileDescBarricade">الحاجز الخشبي مثبت بإحكام لكنه جف عبر السنين. هل قد يحترق؟</string>
     <string name="Level_TileDescChasm">لا تستطيع رؤية القاع.</string>
+    <string name="Level_TileDescHighGrass">النباتات الكثيفة تحجب الرؤية.</string>
     <string name="Level_TileDescInactiveTrap">لقد تم تفعيل الفخ من قبل وهو لم يعد خطيراً.</string>
     <string name="Level_TileDescLockedDoor">هذا الباب مغلق، تحتاج إلى مفتاح مطابق لفتحه.</string>
     <string name="Level_TileEmbers">جمرة</string>
@@ -599,6 +632,7 @@
     <string name="Level_TileEntrance">مدخل العمق</string>
     <string name="Level_TileExit">مخرج العمق</string>
     <string name="Level_TileFireTrap">فخ حريق</string>
+    <string name="Level_TileInactiveTrap">فخ مُفعّل</string>
     <string name="Level_TileLockedDoor">باب مقفل</string>
     <string name="Level_TileLockedExit">مخرج سفلي مغلق</string>
     <string name="Level_TileParalyticTrap">فخ غاز مشل</string>
@@ -635,6 +669,7 @@
     <string name="MageArmor_Name">رداء الساحر</string>
     <string name="MailArmor_Name">درع حلقي</string>
     <string name="MeleeWeapon_Info1c">مُحسَّن</string>
+    <string name="MeleeWeapon_Info1d">مُوهَن</string>
     <string name="MeleeWeapon_Info2a">متوسط ضرره %d نقطة لكل ضربة.</string>
     <string name="MeleeWeapon_Info2b">متوسط ضرره المعتاد هو %1$d نقطة لكل ضربة وعادة ما يتطلب %2$d نقطة قوة.</string>
     <string name="MeleeWeapon_Info2c">هذا السلاح ربما ثقيل جداً عليك.</string>
@@ -642,9 +677,11 @@
     <string name="MeleeWeapon_Info3c">بطيء</string>
     <string name="MeleeWeapon_Info3d">و</string>
     <string name="MeleeWeapon_Info3e">لكن</string>
+    <string name="MeleeWeapon_Info3g">غير دقيق</string>
     <string name="MeleeWeapon_Info4a">تم تعديل توازنه لجعله أسرع.</string>
     <string name="MeleeWeapon_Info6b">بسبب قوتك الزائدة، تم زيادة ضرر هجومك بهذا %s.</string>
     <string name="MeleeWeapon_Info7a">تمسك %1 جاهزاً %2.</string>
+    <string name="MeleeWeapon_Info7b">، ولأنه ملعون، فأنت عاجز عن التخلي عنه</string>
     <string name="MeleeWeapon_Info7c">يمكنك الشعور بسحر شرير يكمن داخل %s.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">مرتزق</string>
@@ -664,6 +701,7 @@
     <string name="MissileWeapon_No">لا، غيّرت رأيي</string>
     <string name="MissileWeapon_Sure">هل تريد حقًا تجهيزه كسلاح قتال قريب؟</string>
     <string name="MissileWeapon_Yes">نعم، أنا أعلم ما أفعله</string>
+    <string name="MobAi_status">هذا %1 هو %2</string>
     <string name="Mob_Died">تسمع صوت شيء مات في البعيد</string>
     <string name="Mob_GoingTo">سائرة بالفعل!</string>
     <string name="Mob_ItemUse">%1$s يستخدم %2$s</string>
@@ -729,12 +767,15 @@
     <string name="PlagueDoctorNPC_Gender">masculine</string>
     <string name="PlagueDoctorNPC_Name_Objective">طبيب الطاعون</string>
     <string name="PlagueDoctorNPC_Quest_Reminder">أحضر لي %d جلود فئران.</string>
+    <string name="PlagueDoctorNPC_Quest_Start_Male">به! هل يمكنك تصديق ذلك؟! هؤلاء الحمقى لم يدركوا بعد مدى خطورة هذا الصرف الصحي الملعون! وكأن الحراس والمغامرين يستطيعون حماية المدينة من أي شيء. ها! لا سلاح يمكن أن يوقف انتشار المرض. لكن أحتاج لدليل، ربما يمكنك مساعدتي في ذلك؟ أحضر لي %d من جلود الفئران، حتى أتمكن من إجراء بعض الاختبارات الإضافية.</string>
     <string name="PlagueDoctorQuest_1_1_Epilogue">آه، لقد عدت! _خمسة فئران ميتة_، ممتاز! جلودها ستكون حاسمة لأبحاثي. وكما وعدتك، بذلتي الشجاعة، صنعت لك هذا الدرع من جلودها. إنه مشبع بقليل من الطاعون، لكن لا تقلق! إنه مضبوط، وهو يحميك! والآن اذهب! احمِ المدينة!</string>
     <string name="PlagueDoctorQuest_1_1_Prologue">أوه! لعنة هذا الطاعون الجهنمي! إنه ينتشر في المدينة مثل النار في الهشيم، يتخمر في عظام الشعب المطمئن! به! هل تعتقد أن تلك الحراس البائسين لديهم فرصة ضد هذا الوباء الخبيث؟ أنت هناك! عينة قوية وصحية. ربما يمكنك مساعدتي. تلك الفئران القذرة في المجاري... إنها تحمل الطاعون، أقول لكم، بذور الوباء داخل أجسادها الصغيرة النتنة! أحضر لي خمسة من تلك الكائنات البائسة، ميتة، بالطبع! ستصبح جلودهم لا تقدر بثمن لأبحاثي. سأصنع لك درعًا رائعًا، حاجزًا وقائيًا ضد الطاعون الذي ينبع منه!</string>
     <string name="PlagueDoctorQuest_1_2_InProgress">عشر حلزونات، عشر همسات من الهاوية! سيتم تحليل مخاطهم، وستفحص جوهرهم. الأسرار التي يحملونها في متناول اليد.</string>
     <string name="PlagueDoctorQuest_1_2_Prologue"> *يسعل بعنف* أتشو!\n _الحلزونات_... تزحف. تفرز المخاط. وتهمس بأسرار عصر منسي. أحتاج إليها، _عشرة_ منها، أصدافها لا تزال سليمة. هل تظن أن _خمسين قطعة ذهبية_ فقط تكفي لمثل هذه المعرفة الثمينة؟\n به! لا يهم. المعلومات التي تحملها قد تكون المفتاح لإيقاف هذا الوباء. أو... قد تقودنا إلى شيء أكثر رعباً. أنتم تقررون.</string>
     <string name="PlagueDoctorQuest_3_2_Epilogue">*يلقي برأسه للوراء ويطلق قهقهة هستيرية، صوتها يتردد في مختبره الرطب* رائع! _فارس الموت_، واقف أمامنا! القوة المنبعثة من كيانه... مسكرة! *يلتفت نحوك، عيناه تلمعان بشدة محمومة* ولك، مكافأة تليق ببسالتك: _جرعة القوة_! لتمنحك القوة لهزيمة أي عدو! الآن... لندرس موضوعنا. جوهره ذاته يخفي أسراراً يمكن أن تعيد كتابة قوانين الحياة ذاتها! *يقترب من _فارس الموت_ بابتسامة مجنونة، ممسكاً بقارورة من سائل أخضر يفور*</string>
+    <string name="PlagueDoctorQuest_3_2_Prologue">فارس موت! *صوته يتشقق من الحماسة، وأصابعه العظمية ترتجف وهو يمسك قارورة فقاعية مملوءة بسائل عكر فوسفوري*. يا له من كائن… منارة للحياة بعد الموت! القبض على واحد، حياً… سيكون… هائلاً. تخيل الأسرار التي يمكننا فكها! القوة التي تتدفق في عروقه الهيكلية! نعم، فارس موت! إنه حاسم لبحثي! لأنه سيسمح لنا بالغوص أعمق… في ألغاز الحياة… والموت نفسه!</string>
     <string name="PlagueDoctorQuest_4_1_InProgress">خمسة _أقزام_سحرة_، أجسادهم لا تزال تنبض بصدى ضعيف للسحر الأسود! أحضرهم لي، وسأكافئك بـ _جرعة_قوة_ التي ستمنحك قوة عشرة رجال!</string>
+    <string name="PlagueDoctorQuest_4_2_InProgress">أحضر خمسة _كوبولدز-مجمدين_ ميتين! أجسادهم المتجمدة تحمل المفتاح لفتح أسرار سحرهم المبرد!</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*تتشتت أفكاره وهو يتحدث، ويصبح صوته أكثر هدوءاً، بالكاد همس.* أحضر لي اثنتين من *السُّكُّبات*... أحياء. قوتهن... آسر.</string>
     <string name="PlagueDoctorQuest_AllDone">*أطلق ضحكة جافة وصاخبة.* \&quot;أفعالك، لقد كشفت أسرارًا لا تُقاس! المعرفة المكتسبة... تنبض بداخلي، سمفونية من الاكتشاف. لكن المعرفة،\&quot; يضيفها بصوت منخفض، همس متآمر، \&quot;المعرفة هي قوة. والقوة... آه... إنها إكسير مسكر للغاية.\&quot; يحدق فيك بتركيز للحظة، وعيناه الجمشتية تحترقان بشدة حماسية. \&quot;ربما،\&quot; يهمس، \&quot;ستتقاطع طرقنا مرة أخرى. فما زالت هناك... ألغاز... تنتظر كشفها.\&quot;</string>
     <string name="PlagueDoctor_Desc">جسد هذا الشخص الحدباء بأكمله مخفي تحت بذلة جلدية. كما تفوح منه رائحة مرّة من الأدوية و... الثوم؟</string>
@@ -757,6 +798,7 @@
     <string name="PotionOfExperience_Name">جرعة الخبرة</string>
     <string name="PotionOfFrost_Info">عند تعرضها للهواء المفتوح، ستتبخر هذه المادة الكيميائية إلى سحابة متجمدة، مما يتسبب في تجمد أي كائن يلامسها في مكانه، غير قادر على التحرك أو التصرف.</string>
     <string name="PotionOfHealing_Apply">تشفى جراحك تماماً.</string>
+    <string name="PotionOfInvisibility_Name">جرعة الاختفاء</string>
     <string name="PotionOfLiquidFlame_Name">جرعة اللهب السائل</string>
     <string name="PotionOfMana_Name">إكسير المانا</string>
     <string name="PotionOfMight_Apply">قوة جديدة تدفق عبر جسدك.</string>
@@ -786,11 +828,13 @@
     <string name="PseudoRat_Gender">feminine</string>
     <string name="PseudoRat_Name">فأر كاذب</string>
     <string name="PseudoRat_Name_Objective">فأر كاذب</string>
+    <string name="PumpkinPie_Info">فطيرة قرع لذيذة، تمامًا مثل تلك التي كانت أمك تخبزها.</string>
     <string name="Pumpkin_Info">في الأيام الخوالي، كان شعب اليقطين أمة فخورة ومزدهرة. لكن كل شيء تغيّر بعد مجيء البشر، تاركين خلفهم الدمار فقط. وتبقى الرؤوس المنحوتة والمقطوعة لقبائل اليقطين المنقرضة تذكيراً بتلك الأحداث المروعة.</string>
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">عصا من خشب صلب، أطرافها مغطاة بالحديد.</string>
     <string name="Quest_DarkGoldOre_full_name">خام الذهب الداكن</string>
     <string name="Quiver_Gender">masculine</string>
+    <string name="RabbitEars_Info">يُعتقد أن الأرانب تولد محظوظة، وأن من يحصل على جزء منها سيرافقه الحظ. لكن عند التفكير مرة أخرى، أن تُقتل من أجل أذنيك، ليُصنع منهما زينة، لا يبدو محظوظًا بشكل خاص.</string>
     <string name="RabbitEars_Name">آذان أرنب</string>
     <string name="RaiseDead_NoSpace">فشل إحياء الموتى لأن لا يوجد مكان حر في الجوار.</string>
     <string name="RankingsScene_NoGames">لم يتم لعب أي ألعاب بعد.</string>
@@ -822,6 +866,7 @@
     <string name="ResultDescriptions_Unknown">مات في ظروف غامضة في المستوى %d</string>
     <string name="ResultDescriptions_Wand">قُتل بعصاك %1$s في المستوى %2$d</string>
     <string name="RingOfDetection_Info">ارتداء هذه الخاتم سيمكنك من ملاحظة الأسرار المخفية - الفخاخ والأبواب السرية - دون الحاجة لأخذ وقت للبحث. الخواتم المتدهورة من الكشف ستبلد حواسك، مما يجعل ملاحظة الأسرار أصعب حتى عند البحث عنها بفعالية.</string>
+    <string name="RingOfDetection_Name">حلقة الاكتشاف</string>
     <string name="RingOfElements_Info">يوفر هذا الخاتم مقاومة للعناصر المختلفة مثل النار والكهرباء والغازات وغيرها. كما أنه يقلل من مدة الآثار السلبية.</string>
     <string name="RingOfElements_Name">خاتم العناصر</string>
     <string name="RingOfEvasion_Info">هذا الخاتم يزيد من فرصتك في تفادي هجمات الأعداء.</string>
@@ -860,6 +905,7 @@
     <string name="RottingFist_Name">قبضة متعفّنة</string>
     <string name="RottingFist_Name_Objective">قبضة متعفنة</string>
     <string name="RubyBow_Gender">masculine</string>
+    <string name="RubyBow_Info">لا يستطيع استخدام هذا القوس الياقوتي سوى أعظم الرماة. تخترق كل سهم تقريباً جسد العدو، تاركة ثقباً هائلاً، لكن قوة هائلة مطلوبة لسحب الوتر.</string>
     <string name="RubyCrossbow_Gender">masculine</string>
     <string name="Rudolph_Info">ما يمكن أن يكون أكثر احتفالية من أنف أحمر متوهج؟ مع زوج من قرون الأيل، بالطبع.</string>
     <string name="Rudolph_Name">أنف أحمر وقرون</string>
@@ -871,6 +917,7 @@
     <string name="ScaleArmor_Name">درع حرشفي</string>
     <string name="ScarecrowNPC_Gender">neuter</string>
     <string name="ScarecrowNPC_Name_Objective">فزاعة</string>
+    <string name="ScarecrowNPC_Quest_Start_Female">أهلاً يا صغيرتي، كيف حالك؟\nلدي شيء مثير لك!\n\nسأكون ممتناً جداً،\nإذا ذهبتِ وجمعتِ بعض الحلوى لي!\n\n</string>
     <string name="ScarecrowNPC_Quest_Start_Male">أهلاً يا بني الصغير، كيف حالك؟\nلديّ شيء مثير لك!\n\nكم سأكون ممتناً،\nلو ذهبت وجمعت بعض الحلوى من أجلي!\n\n</string>
     <string name="Scorpio_Desc">تتجنب هذه المخلوقات الشيطانية الشبيهة بالعنكبوت العملاقة القتال القريب بكل وسيلة، مطلقة أشواكًا مسننة مشلولة من مسافات بعيدة.</string>
     <string name="Scorpio_Gender">masculine</string>
@@ -883,8 +930,11 @@
     <string name="ScrollOfLullaby_Info1">يتلو اللفافة لحناً هادئاً.</string>
     <string name="ScrollOfLullaby_Info3">القرطاس ينطق بلحن هادئ والوحوش تنام!</string>
     <string name="ScrollOfMagicMapping_Info">عند قراءة هذه اللفيفة، ستنطبع صورة بوضوح البلور في ذاكرتك، لتنبيهك على التخطيط الدقيق للمستوى وكشف جميع الأسرار المخفية. ستبقى مواقع الأشياء والمخلوقات مجهولة.</string>
+    <string name="ScrollOfMagicMapping_Layout">أنت على علم الآن بتخطيط المستوى.</string>
+    <string name="ScrollOfMagicMapping_Name">لفافة رسم الخريطة السحرية</string>
     <string name="ScrollOfMirrorImage_Info">سيؤدي التعويذة الموجودة على هذه اللفافة إلى إنشاء توأم وهمي للقارئ، والذي سيطارد أعداءه.</string>
     <string name="ScrollOfPsionicBlast_Info">تحتوي هذه اللفيفة على طاقة مدمرة، يمكن توجيهها نفسانياً لإلحاق ضرر هائل بجميع المخلوقات في نطاق الرؤية. ستُصاحبها ومضة ضوء تُعمى مؤقتاً كل من في منطقة التأثير، بما في ذلك قارئ اللفيفة.</string>
+    <string name="ScrollOfRecharging_Info1b">اندفاع من الطاقة يمر عبر حقيبتك، يعيد شحن عصيك السحرية</string>
     <string name="ScrollOfTeleportation_Teleport">في غمضة عين، تم نقلك فجأة إلى موقع آخر من المستوى.</string>
     <string name="ScrollOfTeleportation_Teleport2">في لمح البصر تم نقل %s إلى موقع آخر في المستوى.</string>
     <string name="ScrollOfTerror_Info2">يصدر المخطوطة وميضاً ساطعاً من الضوء الأحمر ويهرب %s!</string>
@@ -913,6 +963,7 @@
     <string name="Shades_Info">يقول بعض الناس إن الزنزانات مظلمة جداً لارتداء النظارات الشمسية. وتقول إن هؤلاء الناس ليسوا باريدين بما فيه الكفاية.</string>
     <string name="Shades_Name">نظارات شمسية</string>
     <string name="Shades_Name_Objective">نظارات شمسية</string>
+    <string name="ShadowLord_Death">لااااا...</string>
     <string name="ShadowLord_Desc">هذا المخلوق مصنوع من شر خالص وظلام لا يُخترق. يعتقد الكثيرون أنه الإله القديم نفسه، نظراً لمدى قوته. بينما يفترض آخرون أنه مجرد حارس لأروقة الإله القديم.</string>
     <string name="ShadowLord_Gender">masculine</string>
     <string name="ShadowLord_Name">سيد الظلال</string>
@@ -942,12 +993,14 @@
     <string name="ShortSword_ACReforge">إعادة الصياغة</string>
     <string name="ShortSword_Gender">masculine</string>
     <string name="ShortSword_Name">سيف قصير</string>
+    <string name="ShortSword_NotBoomerang">لا يمكنك ترقية البوميرانغ بهذه الطريقة</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Name">شوريكين</string>
     <string name="SkeletonKey_Info">هذا المفتاح يبدو جاداً: رأسه على شكل جمجمة. على الأرجح يمكنه فتح باب جاد.</string>
     <string name="Skeleton_Gender">masculine</string>
     <string name="Skeleton_Killed">قُتلت بانفجار العظام...</string>
     <string name="Skeleton_Name">هيكل عظمي</string>
+    <string name="SleepBuff_Name">نائم</string>
     <string name="SlowBuff_Info">الشعور بالخمول يجعل المرء أبطأ من المعتاد.</string>
     <string name="Slow_Name_1">مُثَلّج %s</string>
     <string name="SmashSpell_NeedWeapon">أحتاج إلى سلاح لهذه الحركة.</string>
@@ -963,11 +1016,13 @@
     <string name="Spear_Gender">neuter</string>
     <string name="SpeedBuff_Name">سرعة</string>
     <string name="SpellBook_Info_Identified">في هذه الصفحات اكتشفت النص الكامل للتعويذة \&quot;%1$s\&quot;.\n\&quot; %2$s \&quot;</string>
+    <string name="Spell_SelectACell">اختر خلية مستهدفة.</string>
     <string name="Spell_SelectAChar">اختر هدفًا.</string>
     <string name="Spells_NotEnoughSP">ليس لديك ما يكفي من المانا لإلقاء تعويذة \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">لا يمكنك تنفيذ %s عندما تنفصل روحك عن جسدك.</string>
     <string name="Spells_SummonLimitReached">%1: تم الوصول لحد الاستدعاء (الحد الأقصى الحالي: %2)!</string>
     <string name="SpiderArmor_Gender">feminine</string>
+    <string name="SpiderCharm_Name">تعويذة العنكبوت</string>
     <string name="SpiderCharm_Use">استخدام</string>
     <string name="SpiderEgg_Gender">neuter</string>
     <string name="SpiderElite_Desc">تماماً مثل الجنود، حرس العناكب أقسموا على حماية مملكتهم. يُستخدم سم الحرس النخبوي لتشتيت هدفهم.</string>
@@ -1008,6 +1063,7 @@
     <string name="Succubus_Desc">الشياطين المارقة هي شياطين تبدو كفتاة غواية (بطريقة قوطية قليلاً). باستخدام سحرها، تستطيع الساحرة أن تسحر البطل، الذي يصبح غير قادر على مهاجمة أي شيء حتى يزول تأثير السحر.</string>
     <string name="Succubus_Gender">masculine</string>
     <string name="SummonBeast_AtYourCommand">يأتي الوحش بأمرك!</string>
+    <string name="SummonBeast_Info">محاولة استدعاء حشد من الوحوش الجبارة تحت أمرك.\nقد تختلف النتائج الفعلية.</string>
     <string name="SummonBeast_Name">نداء الوحش</string>
     <string name="SummonDeathling_Info">يستدعي تابعاً من الأموات. تزداد قوة سمرتة وصلابته مع مستوى البطل. \n\nحد الاستدعاء: %1$d (+1 لكل مستوى سحر)</string>
     <string name="SummonDeathling_Name">استدعاء سمرتة</string>
@@ -1072,6 +1128,7 @@
     <string name="VileEssence_Info">جوهر مركز من الفساد تم حصاده من عدو مهزوم. ينبض هذا الجوهر المظلم بطاقة خبيثة ويُقدّر كثيرًا في العمليات الكيميائية.</string>
     <string name="Viscosity_Txt">%s من اللزوجة</string>
     <string name="WandHolster_Info">حامل رفيع هذا مصنوع من جلد حيوان غريب. يسمح بحمل ما يصل إلى %d عصا بشكل مضغوط.</string>
+    <string name="WandHolster_Name">حافظة العصي</string>
     <string name="WandMaker_Defense">امتص</string>
     <string name="WandMaker_Desc">هذا الشيخ الوقور لكنه قوي البنية يبدو عليه الارتباك الطفيف. إنه محمي بدرع سحري.</string>
     <string name="WandMaker_Dust1">يا لها من مفاجأة سارة أن ألتقي بشخص لائق في مثل هذا المكان! جئت إلى هنا بحثاً عن مكون نادر - _غبار الجثث_. يمكن جمعه من الهياكل العظمية المتوفرة بكثرة في الزنزانة. بصفتي مستخدماً للسحر، أستطيع الدفاع عن نفسي ضد الوحوش المحلية، لكنني أضيع بسهولة بالغة، وهذا محرج جداً. هل يمكن أن تساعدني؟ سأكون سعيداً بدفع أجر خدمتك بإحدى أفضل عصاي السحرية.</string>
@@ -1089,6 +1146,7 @@
     <string name="WandOfMagicMissile_Info">هذه العصا تطلق صواريخ من الطاقة السحرية النقية، مما يلحق ضرراً متوسطاً بالهدف.</string>
     <string name="WandOfPoison_Info1">لم يحدث شيء</string>
     <string name="WandOfRegrowth_Info">عندما تنتهي حياة ما، تبدأ حياة جديدة بالنمو... الدورة الأبدية لا تنتهي!</string>
+    <string name="WandOfRegrowth_Info1">لم يحدث شيء</string>
     <string name="WandOfRegrowth_Name">عصا التجدد</string>
     <string name="WandOfSlowness_Info">تجعل هذه العصا الكائن المستهدف يتحرك ويهاجم بنصف سرعته المعتادة حتى ينتهي التأثير.</string>
     <string name="WandOfTeleportation_Info2">لم يحدث شيء</string>
@@ -1096,6 +1154,7 @@
     <string name="Wand_Name">عصا %s</string>
     <string name="Wand_Prompt">اختر اتجاهًا للإطلاق</string>
     <string name="Wand_SelfTarget">لا يمكنك استهداف نفسك</string>
+    <string name="Wand_Wood">هذه العصا %s الرفيعة دافئة عند لمسها. من يدري ماذا ستفعل عند استخدامها؟</string>
     <string name="Wand_Wood_Types_11">بتولا</string>
     <string name="Wand_Wood_Types_2">أبنوس</string>
     <string name="Wand_Wood_Types_3">كرز</string>
@@ -1145,6 +1204,7 @@
     <string name="WndFortuneTeller_No_Item">احذر، أنت لا تريد إنفاق أموالك بلا فائدة، أليس كذلك؟ لا توجد عناصر غير محددة في مخزونك.</string>
     <string name="WndFortuneTeller_Title">العَرّافَة</string>
     <string name="WndGame_Exit">الخروج من Remixed Dungeon</string>
+    <string name="WndGame_Return">العودة إلى اللعبة</string>
     <string name="WndHats_BackButton">رجوع</string>
     <string name="WndHats_BuyButton">شراء</string>
     <string name="WndHats_EquipButton">تجهيز</string>
@@ -1186,6 +1246,7 @@
     <string name="WndPriest_Instruction2_f">أهلاً بك يا ابنتي، أهلاً بك في الكنيسة المقدسة للقديس سانتا سيد الأعماق!</string>
     <string name="WndPriest_Instruction_m">أهلاً بك يا بني، أهلاً بك في الكنيسة المقدسة لسانتا العظيم سيد الأعماق! لسوء الحظ لا يمكنني السماح لك بالمرور الآن، لأن المبنى قيد إعادة الإعمار، لكن إذا كنت تبحث عن المساعدة، يمكنني تقديم خدمة الشفاء والطعام فقط مقابل %d قطعة ذهبية!</string>
     <string name="WndRanking_Badges">شارات</string>
+    <string name="WndRanking_StaAlchemy">الجرعات المطبوخة</string>
     <string name="WndRanking_StaChallenges">التحديات</string>
     <string name="WndRanking_StaEnemies">وحوش مقتولة</string>
     <string name="WndRanking_StaStr">القوة</string>
@@ -1210,6 +1271,7 @@
     <string name="WndSettings_Sound">المؤثرات الصوتية</string>
     <string name="WndSettings_ThirdQuickslot">الفتحة السريعة الثالثة</string>
     <string name="WndSettings_UiScale">مقياس واجهة المستخدم</string>
+    <string name="WndSettings_UiSettings">إعدادات الواجهة</string>
     <string name="WndSettings_ZoomIn">+</string>
     <string name="WndSettings_ZoomOut">-</string>
     <string name="WndStory_Caves">الكهوف الممتدة تحت السجن المهجور قليلة السكان. تقع في عمق كبير جدًا بحيث لا تستطيع المدينة استغلالها، وهي فقيرة جدًا بالمعادن لإثارة اهتمام الأقزام. في الماضي، كانت هناك نقطة تجارية هنا على الطريق بين هاتين الدولتين، لكنها اندثرت منذ تراجع عاصمة الأقزام. لم يسكنها الآن سوى بنات آوى المتواجدين في كل مكان والحيوانات تحت الأرض.</string>
@@ -1236,6 +1298,8 @@
     <string name="Worm_Gender">masculine</string>
     <string name="Worm_Name">دودة</string>
     <string name="Worm_Name_Objective">دودة</string>
+    <string name="Wraith_Defense">تهرب</string>
+    <string name="Wraith_Desc">الشبح هو الروح الانتقامية لذنب، الذي تم إزعاج قبره أو ضريحه. كونه كيانًا أثيريًا، من الصعب جدًا إصابته بسلاح عادي.</string>
     <string name="Wraith_Gender">masculine</string>
     <string name="WrnExperimental_realtime">تم تفعيل وضع الوقت الفعلي! هذه الآن لعبة روجلايك في الوقت الفعلي، اضغط بسرعة أو مت.\nهل تريد التحقق من المخزون؟\nحظاً سعيداً في القيام بذلك بينما يتحقق سرطان المجاري من أحشائك.</string>
     <string name="WrnExperimental_title">تم تفعيل الخيارات التجريبية!</string>
@@ -1263,6 +1327,7 @@
     <string name="town_deco_armorstand_plate_desc">وفقاً للتاجر، كان هذا الدروع الثقيلة ينتمي يوماً ما إلى محارب عظيم.</string>
     <string name="town_deco_armorstand_scale_name">درع حرشفي</string>
     <string name="town_deco_banner_desc">لافتة أنيقة تصور رموز هذه الحانة.</string>
+    <string name="town_deco_barrel_desc">برميل عادي، ليس في أفضل حالة أيضًا.</string>
     <string name="town_deco_barrel_wine_desc">يستخدم لتخزين مشروب ثمين مثل النبيذ.</string>
     <string name="town_deco_beige_carpet_name">سجادة</string>
     <string name="town_deco_bell_desc">جرس كنيسة تقليدي. يبدو أن أحداً لم يقرعه منذ وقت طويل، وحتى الحبل مفقود.</string>
@@ -1319,6 +1384,7 @@
     <string name="town_deco_rug_name">سجادة</string>
     <string name="town_deco_screen_name">فاصل</string>
     <string name="town_deco_scrolls_desc">رف مغبر مليء بأنواع مختلفة من اللفائف والكتب.</string>
+    <string name="town_deco_shelf_desc">أرفف فارغة.</string>
     <string name="town_deco_shelf_full_desc">على هذا الرف توجد مقتنيات صغيرة متنوعة.</string>
     <string name="town_deco_shelving_name">أرفف</string>
     <string name="town_deco_shop_sign_desc">يبدو أن هناك متجراً داخل هذا المبنى.</string>
@@ -1332,12 +1398,16 @@
     <string name="town_deco_statue_blood_desc">تمثال مهيب لملاك يمسك وعاءً من الدم.</string>
     <string name="town_deco_statue_blood_name">تمثال ملاك</string>
     <string name="town_deco_stock_name">مخزون</string>
+    <string name="town_deco_stone_wall_broken_name">جدار مكسور</string>
     <string name="town_deco_stone_wall_desc">بشكل ما، هذا الجدار يصدر حرارة ويبدو رطباً قليلاً.</string>
     <string name="town_deco_stone_wall_name">جدار حجري</string>
+    <string name="town_deco_stool_broken_desc">هذا الكرسي قد مر بأيام أفضل.</string>
+    <string name="town_deco_stool_sturdy_name">مقعد</string>
     <string name="town_deco_trapdoor_desc">إلى أين قد يؤدي هذا؟</string>
     <string name="town_deco_vat_name">حوض</string>
     <string name="town_deco_wall_brazier_name">مجمرة</string>
     <string name="town_deco_wall_desc">جدار بسيط مصنوع من جذوع الخشب.</string>
+    <string name="town_deco_wallpaper_desc">حل تزييني ممتاز لمثل هذا المكان.</string>
     <string name="town_deco_wallpaper_name">ورق الجدران</string>
     <string name="town_deco_wardrobe_desc">خزانة خشبية كبيرة.</string>
     <string name="town_deco_window_name">نافذة</string>

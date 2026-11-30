@@ -7,6 +7,7 @@
     <string name="Abilities_Default">Mestre</string>
     <string name="Abilities_Elemental">Feitiços Elementais</string>
     <string name="Abilities_Necromancy">Necromancia</string>
+    <string name="Abilities_Priest">Feitiços Divinos</string>
     <string name="AboutScene_Code">Código:</string>
     <string name="AboutScene_Email_Us">Mande-nos um E-Mail: </string>
     <string name="AboutScene_Graphics">Gráficos:</string>
@@ -239,6 +240,20 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Bispo</string>
     <string name="BishopNPC_Name_Objective">Bispo</string>
+    <string name="BishopQuest_1_1_Epilogue">Abençoo você, meu filho — os mortos inquietos dormem tranquilos esta noite por sua causa. Mas a praga da não-morte vai mais fundo que os ossos. Volte a mim quando estiver pronto para a próxima prova, e pegue esta poção para seus ferimentos.</string>
+    <string name="BishopQuest_2_1_InProgress">Traga-me _três sementes de grama-solar_, meu filho. O altar aguarda.</string>
+    <string name="BishopQuest_2_1_Prologue">Antes que eu possa passar os mistérios do sacerdócio para você, o altar deve ser preparado. Traga-me _três sementes de capim-sol_ — sua essência dourada faz o melhor incenso.</string>
+    <string name="BishopQuest_2_2_InProgress">Traga-me _três sementes de graça lunar_, meu filho. O altar aguarda.</string>
+    <string name="BishopQuest_3_1_Epilogue">Os últimos ritos são ditos, e o zumbi dócil colapsa em poeira pacífica. Agora ele descansa, verdadeiramente. Sua compaixão o honra, meu filho — pegue este pergaminho, você vai precisar dele para onde vai.</string>
+    <string name="BishopQuest_3_1_Prologue">Até os mortos-vivos merecem misericórdia, meu filho. Traga-me um _zumbi_ que você domou — eu o porei para descansar com os ritos apropriados, e seu tormento acabará.</string>
+    <string name="BishopQuest_3_2_Prologue">Até as bestas das trevas merecem uma bênção, meu filho. Traga-me um _morcego_ que você tenha domado, e eu o consagrarei à luz.</string>
+    <string name="BishopQuest_4_1_Epilogue">As legiões cambaleiam como marionetes com cordas cortadas — posso sentir isso mesmo daqui. O mestre delas não vai perdoar isso. Tome esta poção de força, meu filho; você vai precisar da sua força.</string>
+    <string name="BishopQuest_4_1_InProgress">Você destruiu %1$d de %2$d cavaleiros da morte. Quebre a vontade deles, e as legiões tropeçarão.</string>
+    <string name="BishopQuest_4_1_Prologue">Você pôs a infantaria para descansar — agora os mestres. _Cavaleiros da morte_ comandam as legiões dos mortos, e sua vontade vincula os ossos à sua marcha. Destrua _dois cavaleiros da morte_, meu filho.</string>
+    <string name="BishopQuest_4_2_Epilogue">Os sinos da igreja tocaram sozinhos quando o último partiu — um bom sinal, meu filho. Tome esta poção de força; a prova final exigirá muito de você.</string>
+    <string name="BishopQuest_4_2_InProgress">Você libertou %1$d de %2$d almas escravizadas. Que elas não sirvam mais.</string>
+    <string name="BishopQuest_4_2_Prologue">Há mortos acorrentados assim como ossos andantes, meu filho. _Almas escravizadas_ — pobres almas acorrentadas em servidão eterna, odiando os vivos pela liberdade que perderam. A tristeza delas é uma arma. Liberte _quatro almas escravizadas_ disso.</string>
+    <string name="Bishop_QuestCompleted">Classe Sacerdote desbloqueada</string>
     <string name="Bishop_bye">Eu rezarei por você, meu filho.</string>
     <string name="Bishop_great_bless">Bênção grande - %dg</string>
     <string name="Bishop_lesser_bless">Bênção pequena - %dg</string>
@@ -294,6 +309,8 @@
     <string name="Bleeding_Death">Você sangrou até a morte ...</string>
     <string name="BlessedBuff_Info">Que venha a precisão e a evasão para àqueles tocados pela bênção!</string>
     <string name="BlessedBuff_Name">Abençoado</string>
+    <string name="BlessingSpell_Cast">%s é abençoado.</string>
+    <string name="BlessingSpell_Info">Uma prece silenciosa que envolve o sacerdote em graça: ataque e defesa são melhorados por um tempo.</string>
     <string name="BlindnessBuff_Info">Completamente cego, apenas os sons ao redor podem ser ouvidos.</string>
     <string name="BlindnessBuff_Name">Cego</string>
     <string name="BloodTransfusion_Drained">O essência da vida flui do seu animal de estimação para você.</string>
@@ -764,6 +781,8 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="Exhumation_Name">Exumação</string>
     <string name="Exhumation_NoGrave">Não há sepultura aqui para realizar uma Exumação.</string>
     <string name="Exhumation_Ok">Irei obedece-lo.</string>
+    <string name="Exorcism_Info">Uma palavra de poder de banimento. Causa dano sagrado pesado a um único inimigo — dobrado contra mortos-vivos, que também são desacelerados por ele.</string>
+    <string name="Exorcism_Name">Exorcismo</string>
     <string name="ExplodingSkull_Desc">Este crânio flutuante em chamas, aparenta ser extremamente frágil, parece que vai explodir a qualquer momento.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">crânio explosivo</string>
@@ -874,6 +893,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">gnoll batedor</string>
     <string name="Gnoll_Name_Objective">gnoll batedor</string>
+    <string name="GodWrath_Name">Ira de Deus</string>
     <string name="Gold_Collect">Colete moedas de ouro para gastá-las mais tarde em uma loja.</string>
     <string name="Gold_Info">Uma pilha de %d moedas de ouro.</string>
     <string name="Gold_Info1">Uma moeda de ouro.</string>
@@ -990,6 +1010,10 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="HeroClass_PlagueDoctorPerks_3">Poções de [yellow:Gás Paralisante] e [yellow:Gás Tóxico] são pré-identificadas.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Médicos da Peste sofrem grandes penalidades de precisão sem sua amada Serra de Osso em mãos e não podem usar armas à distância.</string>
     <string name="HeroClass_Priest">Sacerdote</string>
+    <string name="HeroClass_PriestPerks_0">Sacerdotes começam com 12 pontos de Força e um cajado.</string>
+    <string name="HeroClass_PriestPerks_2">Sacerdotes usam mana para lançar feitiços Divinos: Bênção, Água Benta, Exorcismo, Últimos Ritos, Ira de Deus e Anatema.</string>
+    <string name="HeroClass_PriestPerks_4">Pergaminhos de Remover Maldição são identificados desde o início.</string>
+    <string name="HeroClass_PriestPerks_5">Sacerdotes começam com 12 pontos de mana.</string>
     <string name="HeroClass_Rog">ladrão</string>
     <string name="HeroClass_RogPerks_0">Ladrões começam com um Anel de Sombras +1.</string>
     <string name="HeroClass_RogPerks_1">Ladrões podem identificar um anel ao equipa-lo.</string>
@@ -1059,6 +1083,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="HideInGrassSpell_Info">Você aperfeiçoou seu domínio do esconde-esconde.</string>
     <string name="HideInGrassSpell_Name">Esconder na Grama</string>
     <string name="HideInGrassSpell_NeedGrassToHide">Mesmo eu não posso me esconder à vista de todos.</string>
+    <string name="HolyWater_Name">Água Santa</string>
     <string name="Horror_Name_0">%s Sobrenatural</string>
     <string name="Horror_Name_1">%s Sobrenatural</string>
     <string name="Horror_Name_2">%s Sobrenatural</string>
@@ -1223,6 +1248,8 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="LastLevel_TileHighGrass">\@string/Halls_TileHighGrass</string>
     <string name="LastLevel_TileStatue">\@string/Halls_TileStatue</string>
     <string name="LastLevel_TileWater">\@string/Halls_TileWater</string>
+    <string name="LastRites_Info">Um serviço funerário realizado em um local. Todos os mortos-vivos a duas células dele são queimados e aleijados.</string>
+    <string name="LastRites_Name">Últimos Ritos</string>
     <string name="LastShopLevel_TileDescDeco">\@string/City_TileDescDeco</string>
     <string name="LastShopLevel_TileDescEmptySP">\@string/City_TileDescEmptySP</string>
     <string name="LastShopLevel_TileDescEntrance">\@string/City_TileDescEntrance</string>
@@ -1408,13 +1435,17 @@ Parede
     <string name="Mob_CantDoIt">Eu não posso fazer isso. Eu tenho patas pequenas.</string>
     <string name="Mob_Desc">A descrição real está chegando em breve!</string>
     <string name="Mob_Died">Você ouve algo morrer a distância.</string>
+    <string name="Mob_FollowMe">Seguindo você!</string>
     <string name="Mob_GoingTo">Já está indo!</string>
+    <string name="Mob_Guarding">Guardando este lugar!</string>
     <string name="Mob_ItemUse">%1$s usa %2$s</string>
+    <string name="Mob_PetDied">Seu animal morreu: %s</string>
     <string name="Mob_ReadyForOrder">%s pronto para o seu pedido.</string>
     <string name="Mob_StaAmokStatus">%1$s está enlouquecendo</string>
     <string name="Mob_StaControlledStatus">Este %s está sob possessão maligna</string>
     <string name="Mob_StaFleeingStatus">%s está fugindo</string>
     <string name="Mob_StaFleeingStatus2">%1$s está fugindo de %2$s</string>
+    <string name="Mob_StaGuardStatus">Este %s está guardando</string>
     <string name="Mob_StaHuntingStatus">%s está caçando</string>
     <string name="Mob_StaHuntingStatus2">%1$s está caçando %2$s</string>
     <string name="Mob_StaPassiveStatus">%s é passivo</string>
@@ -1530,10 +1561,12 @@ Parede
     <string name="PetInventory_ACTakeFromPet">PEGAR DO PET</string>
     <string name="PetInventory_CantGiveEquipped">Não pode dar item equipado</string>
     <string name="PetInventory_GaveItem">Deu %1$s para %2$s</string>
+    <string name="PetInventory_GiveAll">Dar tudo</string>
     <string name="PetInventory_GiveN">Dar %d</string>
     <string name="PetInventory_GiveToPet">Dar ao pet</string>
     <string name="PetInventory_HeroBackpackFull">Sua mochila está cheia</string>
     <string name="PetInventory_PetBackpackFull">A mochila do pet está cheia</string>
+    <string name="PetInventory_TakeAll">Pegar todos</string>
     <string name="PetInventory_TakeFromPet">Pegar do pet</string>
     <string name="PetInventory_TakeN">Pegar %d</string>
     <string name="PetInventory_Title">Inventário do pet</string>
@@ -1704,6 +1737,7 @@ Parede
     <string name="Potion_SureDrink">Tem certeza de que quer beber? Na maioria dos casos você deve jogar tais poções em seus inimigos.</string>
     <string name="Potion_SureThrow">Tem certeza de que quer jogá-lo? Na maioria dos casos, faz sentido para beber.</string>
     <string name="Potion_Yes">Sim, eu sei o que estou fazendo</string>
+    <string name="PriestArmor_NotPriest">Apenas sacerdotes podem usar esta armadura!</string>
     <string name="Prison_TileDescBookshelf">Isto é provavelmente um vestígio de uma biblioteca da prisão. Será que pega fogo?</string>
     <string name="Prison_TileDescDeco">Há manchas de sangue velho no chão.</string>
     <string name="Prison_TileWater">Água fria e escura.</string>
@@ -2058,6 +2092,7 @@ outro local do nível.</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Peças de metal em forma de estrela com lâminas afiadas podem causar danos significativos quando atingem o alvo. Eles podem ser jogados em altas velocidades.</string>
     <string name="Shuriken_Name">shuriken</string>
+    <string name="Sign_CantRead">Você não sabe ler.</string>
     <string name="SkeletonKey_Info">Esta chave parece importante: sua cabeça tem a forma de uma caveira. Provavelmente, ele pode abrir alguma porta importante.</string>
     <string name="SkeletonKey_Name">chave esqueleto</string>
     <string name="Skeleton_Defense">bloqueado</string>
@@ -2185,6 +2220,7 @@ outro local do nível.</string>
     <string name="StartScene_UnlockElf">Para desbloquear esta classe de personagem, mate o chefe Rei com qualquer outra classe</string>
     <string name="StartScene_UnlockGnoll">Para desbloquear esta classe você deve persuadir o padre da cidade a curar o Gnoll Brutamonte</string>
     <string name="StartScene_UnlockNecromancer">Para desbloquear esta classe, mate o Lich com qualquer classe.</string>
+    <string name="StartScene_UnlockPriest">Para desbloquear Sacerdote - complete a missão do Bispo na Igreja</string>
     <string name="StartScene_Warning">O seu progresso no jogo atual será apagado.</string>
     <string name="StartScene_WinGame">Para desbloquear \&quot;Desafios\&quot;, ganhe o jogo com pelo menus uma classe de jogador.</string>
     <string name="StartScene_Yes">Sim, iniciar novo jogo</string>

@@ -7,6 +7,7 @@
     <string name="Abilities_Default">精通</string>
     <string name="Abilities_Elemental">元素咒语</string>
     <string name="Abilities_Necromancy">死灵法术</string>
+    <string name="Abilities_Priest">神圣法术</string>
     <string name="AboutScene_Code">源码：</string>
     <string name="AboutScene_Email_Us">给我们发邮件：</string>
     <string name="AboutScene_Graphics">图画：</string>
@@ -61,6 +62,9 @@
     <string name="Amulet_ACEnd">结束游戏</string>
     <string name="Amulet_Info">Yendor护符是来自未知领域中最强大的且最著名的神器。据说它能够实现持有者的一切愿望，只要持有者具备足够的力量来“说服”它去做。</string>
     <string name="Amulet_Name">Yendor护符</string>
+    <string name="Anathema_Info">绝罚之语。被标记的敌人受到的所有伤害增加一半——亡灵和恶魔持续被标记的时间更长。</string>
+    <string name="Anathema_Name">诅咒</string>
+    <string name="AnesthesiaBuff_Info">不感到疼痛且不会因攻击醒来，但仍会受到伤害。</string>
     <string name="AnesthesiaBuff_Name">麻醉</string>
     <string name="Anesthesia_Cast">%s陷入了深沉无梦的睡眠。</string>
     <string name="Anesthesia_Info">使目标陷入深度且不自然的睡眠。即使最猛烈的攻击也无法将其从沉睡中唤醒。</string>
@@ -237,6 +241,19 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">主教</string>
     <string name="BishopNPC_Name_Objective">主教</string>
+    <string name="BishopQuest_1_1_Epilogue">神佑汝，吾兒——今夜游魂因汝而安眠。然不死之禍根深蒂固。待汝備妥再赴試煉，且取此藥療汝傷。</string>
+    <string name="BishopQuest_1_1_InProgress">你已让 %1$d 具亡灵安息，共 %2$d 具，吾儿。继续努力。</string>
+    <string name="BishopQuest_2_2_Epilogue">种子中的月光……多像恩典本身。今夜教堂将弥漫银色的香气。孩子，因你的虔诚，请收下这瓶药水。</string>
+    <string name="BishopQuest_3_1_InProgress">给我带来一只驯服的_僵尸_，我的孩子。温柔对待它——它不知道自己在做什么。</string>
+    <string name="BishopQuest_3_1_Prologue">即使是行尸走肉也值得怜悯，吾儿。带来一只你驯服的_僵尸_——我将为它举行适当的仪式安葬，它的折磨将就此终结。</string>
+    <string name="BishopQuest_3_2_Epilogue">主教向愤怒的蝙蝠洒圣水，低声念着祝福。它扇动翅膀飞走，不知为何显得颇有尊严。拿着这卷轴作为你耐心的回报，孩子。</string>
+    <string name="BishopQuest_4_1_Epilogue">军团像断了线的木偶一样踉跄——我甚至能从这里感受到。他们的主人不会饶恕这一点。拿去这瓶力量药水吧，孩子；你将需要你的力量。</string>
+    <string name="BishopQuest_4_1_InProgress">你已消灭 %1$d 名死亡骑士，共 %2$d 名。打破他们的意志，军团便会动摇。</string>
+    <string name="BishopQuest_4_2_Epilogue">当最后一个逝去时，教堂的钟声自行敲响——这是个好兆头，吾儿。拿去这瓶力量药水；最终的试炼将向你索取许多。</string>
+    <string name="BishopQuest_4_2_InProgress">你已解放了 %1$d 個被奴役的靈魂（共 %2$d 個）。讓他們不再服役吧。</string>
+    <string name="BishopQuest_5_1_Epilogue">主的工已完成！从今日起，你可踏上祭司之路。接受这祝福与赏赐吧，吾儿 —— 你已赢得它们。</string>
+    <string name="BishopQuest_5_1_InProgress">驱逐_两只魅魔_, 我的孩子 — 已驱逐 %1$d 之 %2$d。守护你的灵魂；她们的低语是甜蜜的毒药。</string>
+    <string name="Bishop_QuestCompleted">牧师职业已解锁</string>
     <string name="Bishop_bye">我的孩子，我会为你祈祷。</string>
     <string name="Bishop_great_bless">大声赞颂！！ — %d 枚金币</string>
     <string name="Bishop_lesser_bless">诚信默祈！ — %d 枚金币</string>
@@ -988,6 +1005,8 @@
     <string name="HeroClass_PlagueDoctorPerks_3">[yellow:麻痹气体]和[yellow:毒气]药水已预先识别。</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Lekarze zarazy nie mogą używać broni dystansowej i mają ogromne kary za celność bez Szczęki Złamaniny.</string>
     <string name="HeroClass_Priest">牧师</string>
+    <string name="HeroClass_PriestPerks_4">从一开始就能识别解除诅咒卷轴。</string>
+    <string name="HeroClass_PriestPerks_5">牧師開局擁有12點法力值。</string>
     <string name="HeroClass_Rog">盗贼</string>
     <string name="HeroClass_RogPerks_0">盗贼起始拥有一枚+1的暗影戒指。</string>
     <string name="HeroClass_RogPerks_1">盗贼在装备戒指时能自动鉴定其类型。</string>
@@ -1057,6 +1076,7 @@
     <string name="HideInGrassSpell_Info">你精通捉迷藏。</string>
     <string name="HideInGrassSpell_Name">隐——于——草</string>
     <string name="HideInGrassSpell_NeedGrassToHide">即使是我也不能躲在明处。</string>
+    <string name="HolyWater_Name">圣水</string>
     <string name="Horror_Name_0">恐惧%s</string>
     <string name="Horror_Name_1">恐惧%s</string>
     <string name="Horror_Name_2">恐惧%s</string>
@@ -1221,6 +1241,7 @@
     <string name="LastLevel_TileHighGrass">灰烬真菌</string>
     <string name="LastLevel_TileStatue">台柱</string>
     <string name="LastLevel_TileWater">冷岩浆</string>
+    <string name="LastRites_Info">于一处地点举行葬礼仪式。周围两格内的所有亡灵将被烧毁并致残。</string>
     <string name="LastShopLevel_TileDescDeco">这里的地面少了几块地砖。</string>
     <string name="LastShopLevel_TileDescEmptySP">厚重的地毯遮盖了地板</string>
     <string name="LastShopLevel_TileDescEntrance">通向上一层的斜坡。</string>
@@ -1404,6 +1425,7 @@
     <string name="Mob_CantDoIt">我做不到。我的手太小了。</string>
     <string name="Mob_Desc">真正的说明即将到来！</string>
     <string name="Mob_Died">远处传来死亡的声音。</string>
+    <string name="Mob_FollowMe">跟随你！</string>
     <string name="Mob_GoingTo">已经在路上了！</string>
     <string name="Mob_ItemUse">%1$s 使用 %2$s</string>
     <string name="Mob_ReadyForOrder">%s已准备执行你的命令</string>
@@ -1411,6 +1433,7 @@
     <string name="Mob_StaControlledStatus">这个%s已被邪恶的力量所控制</string>
     <string name="Mob_StaFleeingStatus">这个%s正在逃跑</string>
     <string name="Mob_StaFleeingStatus2">这个%1$s正在逃离%2$s</string>
+    <string name="Mob_StaGuardStatus">这个 %s 正在守卫</string>
     <string name="Mob_StaHuntingStatus">这个%s正在追杀</string>
     <string name="Mob_StaHuntingStatus2">这个%1$s正在追杀%2$s</string>
     <string name="Mob_StaPassiveStatus">这个%s是平和的</string>
@@ -1526,6 +1549,7 @@
     <string name="PetInventory_ACTakeFromPet">从宠物拿取</string>
     <string name="PetInventory_CantGiveEquipped">无法给予已装备的物品</string>
     <string name="PetInventory_GaveItem">给了 %1$s 给 %2$s</string>
+    <string name="PetInventory_GiveAll">全部给予</string>
     <string name="PetInventory_GiveN">给予 %d</string>
     <string name="PetInventory_GiveToPet">给宠物</string>
     <string name="PetInventory_HeroBackpackFull">你的背包已满了</string>
@@ -1571,12 +1595,14 @@
     <string name="PlagueDoctorQuest_1_1_Prologue">啊嚏！\n 诅咒这该死的可恶瘟疫！它像野火一样在城市中蔓延，在毫无戒心的百姓的骨头里溃烂！呸！你以为那些可悲的卫兵有机会对抗这种阴险的瘟疫吗？你，在那里！强壮、健康的样本。也许你能帮我。那些肮脏的下水道_老鼠_……它们携带着它，我告诉你，瘟疫的种子就在它们腐烂的小身体里！给我带_五_只那些可怜的生物来，当然是_死的_！它们的皮对我的研究将是非常宝贵的。我会为你制作一件奇妙的盔甲，一个抵御瘟疫本身的保护屏障！</string>
     <string name="PlagueDoctorQuest_1_2_Epilogue">啊……太棒了！那些_蜗牛_，它们的秘密如同月光下的花瓣般缓缓绽放。真是丰富的信息啊！但你说得对，_五十枚金币_确实算不上像样的报酬。*疯狂地轻笑*。</string>
     <string name="PlagueDoctorQuest_1_2_InProgress">十只蜗牛，来自深渊的十声低语！它们的粘液将被分析，它们的本质将被仔细审视。它们所持有的秘密触手可及。</string>
+    <string name="PlagueDoctorQuest_1_2_Prologue"> *剧烈咳嗽* 阿嚏！\n _蜗牛_……它们蠕动。它们渗出粘液。并且低语着被遗忘时代的秘密。我需要它们，_十_只，外壳完好无损。你觉得区区_五十金币_就能买到如此珍贵的知识吗？\n 呸！无所谓。它们掌握的信息可能是阻止这场瘟疫的关键。或者……它可能把我们引向更可怕的东西。由你决定。</string>
     <string name="PlagueDoctorQuest_2_1_Epilogue">_月光草_……它是编织在这个世界中的魔法的见证。我从它们的本质中学到了很多，但你的奖励……嗯，它已经被极其精心地准备好了。*递给英雄一瓶闪烁的_法力药水_* 愿它的力量指引你度过前方的危险。</string>
     <string name="PlagueDoctorQuest_2_1_InProgress">寻找 _月光草_，那里黑暗与微弱的月光交相辉映。_两颗种子_，其精华，将揭示隐藏的秘密。</string>
     <string name="PlagueDoctorQuest_2_1_Prologue">_月光草种子_……那些空灵的花朵，低语着月亮本身的魔法。我已经研究它们奇异的荧光几周了。它们精髓中蕴含着 potency，一种隐藏的能量，可能是……什么的钥匙。*用骨节分明的手指沉思地敲着下巴*\n但可惜，它们很稀有。只能在月光几乎无法穿透的最深处洞穴中找到。我需要两颗。两颗种子来解锁它们力量的秘密。作为回报，我可以给你一些东西……一种纯净、强效魔法的味道。一瓶_法力药水_，充满月光草的精髓。它将恢复你疲惫的灵魂，让你以更新的力量使用魔法。</string>
     <string name="PlagueDoctorQuest_2_2_Epilogue">太好了！_太阳草_，它的金色精华脉动着生命力。我已经从它精致的结构中学到了很多。*他递给你一瓶_治疗药水_，液体闪烁着微弱的金光。*当世界让你感到沉重时喝下它，感受阳光的温暖唤醒你的精神。</string>
     <string name="PlagueDoctorQuest_2_2_InProgress">_两颗太阳草_种子。它们的金色花瓣蕴含着我要理解的力量。找到它们，让它们的精华显现！</string>
     <string name="PlagueDoctorQuest_2_2_Prologue">Ах, _sungrass_! Нежный цветок, его лепестки излучают тепло солнца. Я верю, что его суть содержит ключ к... ах, забудь конкретики на данный момент. Скажем так, он крайне важен для моих исследований. _Два семени sungrass_. Найди их для меня, и я награжу тебя чем-то, что определённо пригодится в твоих приключениях - _Зельем здоровья_, полным самой жизненной силы солнца.</string>
+    <string name="PlagueDoctorQuest_3_1_Epilogue">*他用戴着手套的双手轻捧着_吸血鬼蝙蝠_, 用一种令人不安的着迷神情审视着它娇小的身躯* 壮观！这蝙蝠的回声定位……简直是我从未见过的。如此精准……如此……控制力。*他转向你, 脸被面具遮住* 为你的努力, 赠你一卷_升级卷轴_。请明智使用, 因为它蕴藏着……提炼你真正本质的潜力。*他递给你卷轴, 声音降为耳语* 这只_吸血鬼蝙蝠_, 它是……通往隐秘世界的一扇窗。一个……阴影起舞、秘密低语的世界。</string>
     <string name="PlagueDoctorQuest_3_1_InProgress">给我带一只_吸血鬼蝙蝠_，活着且完好无损！它的血液、它的翅膀……它们藏着我必须揭开的秘密！</string>
     <string name="PlagueDoctorQuest_3_1_Prologue">*他的眼睛闪烁着一种奇怪的、狂热的光芒* 啊，_吸血鬼蝙蝠_！夜之生物，以猎物的生命力为食。迷人……真迷人。我需要一个活的来研究它独特的生理结构。这一切都是为了……理解……理解……*他喃喃自语，说出一连串神秘的术语*。是的！_蝙蝠_的回声定位，它在完全黑暗中导航的能力……这是解开秘密的关键。</string>
     <string name="PlagueDoctorQuest_3_2_Epilogue">*他仰头发出阵阵狂笑，声音在阴暗的实验室中回荡* 太棒了！一名_死亡骑士_站在我们面前！它身上散发出的力量……令人陶醉！*他转向你，眼中闪烁着狂热的光芒* 这是你应得的奖赏：一瓶_力量药水_！愿它赐予你战胜一切敌人的力量！现在……让我们来研究我们的实验对象。它的本质中隐藏着能够改写生命法则的秘密！*他带着疯狂的笑容走向_死亡骑士_，手中晃动着一瓶冒泡的绿色液体</string>
@@ -1698,6 +1724,7 @@
     <string name="Potion_SureDrink">你真的确认你想要喝这瓶药水吗？在大多数情况下你应该将这种药水扔向你的敌人。</string>
     <string name="Potion_SureThrow">你真的想要投掷这瓶药水吗？在大多数情况下把它喝下去会更有用。</string>
     <string name="Potion_Yes">是的，我知道我在做什么</string>
+    <string name="PriestArmor_NotPriest">只有牧师才能使用这件护甲！</string>
     <string name="Prison_TileDescBookshelf">这个书架可能是监狱图书馆的残留物。烧掉怎么样？</string>
     <string name="Prison_TileDescDeco">地板上有干涸的血迹。</string>
     <string name="Prison_TileWater">又黑又冷的水</string>
@@ -2050,6 +2077,7 @@
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">星形铁片，配上尖锐刀锋，轻巧得很伤害又高，据说只有加藤鹰忍士才能完美驾驭此物。</string>
     <string name="Shuriken_Name">手里剑</string>
+    <string name="Sign_CantRead">你无法阅读。</string>
     <string name="SkeletonKey_Info">这把钥匙看起来很严肃：它上半部分形状像块头骨。也许它能打开一扇正经的门。</string>
     <string name="SkeletonKey_Name">骷髅钥匙</string>
     <string name="Skeleton_Defense">格挡</string>
@@ -2177,6 +2205,7 @@
     <string name="StartScene_UnlockElf">使用其他角色击杀矮人之王来解锁此角色</string>
     <string name="StartScene_UnlockGnoll">控制一只豺狼暴徒，并且带它回小镇找牧师治疗解锁</string>
     <string name="StartScene_UnlockNecromancer">使用其他角色击败巫妖来解锁此角色。</string>
+    <string name="StartScene_UnlockPriest">解锁牧师 - 在教堂完成主教的任务</string>
     <string name="StartScene_Warning">你当前的所有进度会被清除。</string>
     <string name="StartScene_WinGame">使用任意角色完成游戏来解锁“挑战”。</string>
     <string name="StartScene_Yes">是的，重新开始</string>
