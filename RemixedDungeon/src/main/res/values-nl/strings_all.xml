@@ -513,6 +513,7 @@
     <string name="City_TileDescEmptySP">Een dik tapijt bedekt de vloer.</string>
     <string name="City_TileDescEntrance">Een helling leidt omhoog naar de bovenste verdieping.</string>
     <string name="City_TileDescExit">Een helling leidt naar beneden naar de lagere verdieping.</string>
+    <string name="City_TileHighGrass">Hoge bloeiende bloemen</string>
     <string name="City_TileWater">Verdacht gekleurd water</string>
     <string name="ClassArmor_Desc">Het ding ziet er geweldig uit!</string>
     <string name="ClassArmor_LowHealt">Je gezondheid is te laag!</string>
@@ -1048,6 +1049,7 @@
     <string name="Hunger_Starving_1">Je bent uitgehongerd!</string>
     <string name="Hunger_Starving_2">Je verhongert!</string>
     <string name="HuntressArmor_ACSpecial">SPECTRALE MESSEN</string>
+    <string name="HuntressArmor_Desc">Een jageres in zo\'n mantel kan een waaier van spectrale klingen creëren. Elke van deze klingen richt zich op een enkele vijand in het zichtveld van de jageres, en doet schade afhankelijk van haar momenteel uitgeruste melee-wapen.</string>
     <string name="HuntressArmor_Name">jachtsterjas</string>
     <string name="HuntressArmor_NoEnemies">Geen vijanden in zicht</string>
     <string name="HuntressArmor_NotHuntress">Alleen jachtvrouwen kunnen dit pantser gebruiken!</string>
@@ -1526,6 +1528,7 @@
     <string name="PlagueDoctorNPC_Quest_Start_Male">Bah! Kun je het geloven?! Die idiooten hebben nog steeds niet door hoe gevaarlijk deze verdomde riool is! Alsof bewakers en avonturiers de stad kunnen beschermen tegen wat dan ook. Hah! Geen wapen kan de ziekte tegenhouden. Maar ik heb bewijzen nodig, misschien kun je me helpen? Breng me %d rattenvellen, zodat ik extra tests kan doen.</string>
     <string name="PlagueDoctorQuest_1_1_Epilogue">Ah, je bent terug! _Vijf dode ratten_, perfect! Hun huiden zullen cruciaal zijn voor mijn onderzoek. En zoals beloofd, voor je dappere inspanning heb ik dit harnas voor je gemaakt van hun eigen vellen. Het is doordrenkt met een vleugje van de pest, maar maak je geen zorgen! Het is gecontroleerd, het beschermt! Ga nu! Bescherm de stad!</string>
     <string name="PlagueDoctorQuest_1_1_InProgress">Breng me _vijf dode ratten_! Elke die je me brengt, brengt ons dichter bij het begrijpen van deze verschrikkelijke plaag.</string>
+    <string name="PlagueDoctorQuest_1_1_Prologue">Hatsjoe!\n Vloek deze helse pest! Hij verspreidt zich door de stad als een wildernisbrand, en brandt in de botten van de onvoorziene bevolking! BAH! Denk je dat die pathetische wachen een kans staan tegen deze heimelijke plaag? Jij daar! Sterk, gezond exemplaar. Misschien kan jij me helpen. Die vuile rioolratten... zij dragen het, ik zeg je, de zaden van pestilentie in hun elende kleine lichamen! Breng me vijf van die ellende wezens, dood, natuurlijk! Hun vellen zijn onschatbaar voor mijn onderzoek. Ik zal je een wonderbaarlijke pantser smeden, een beschermende barrière tegen de pest waar het vandaan komt!</string>
     <string name="PlagueDoctorQuest_1_2_Epilogue">Ahhhh… prachtig! De _slakken_, hun geheimen langzaam ontvouwend als bloemblaadjes in het maanlicht. Een schat aan informatie! Maar je hebt gelijk, _vijftig goud_ is nauwelijks een passende beloning. *Gikkelt maniakaal*.</string>
     <string name="PlagueDoctorQuest_1_2_InProgress">_Tien slakken_, tien fluisteringen uit de afgrond! Hun slijm zal worden geanalyseerd, hun essentie onderzocht. De geheimen die ze bergen, liggen voor handen.</string>
     <string name="PlagueDoctorQuest_1_2_Prologue"> *Hoest hevig* Hatsjoe!\n De slakken... ze glijden. Ze slijmen. En ze fluisteren geheimen van een vergeten eeuw. Ik heb ze nodig, _tien_ van hen, hun schillen nog intact. Denk je dat slechts _vijftig goudmunten_ genoeg is voor zulke kostbare kennis?\n Bah! Maakt niet uit. De informatie die ze bergen kan de sleutel zijn om deze pest te stoppen. Of... het kan ons leiden tot iets nog vreselijker. Jij beslist.</string>
@@ -2980,6 +2983,7 @@
     <string name="town_deco_wooden_chair_name">Houten stoel</string>
     <string name="town_deco_wooden_drawer_desc">Interessant wat erin bewaard wordt.</string>
     <string name="town_deco_wooden_drawer_name">lade</string>
+    <string name="town_deco_wooden_stairs_desc">Ze maken je een beetje groter.</string>
     <string name="town_deco_wooden_stairs_name">trappen</string>
     <string name="town_deco_wooden_table_desc">Dit is een goed gemaakte houten tafel.</string>
     <string name="town_deco_wooden_table_name">Houten tafel</string>
@@ -2988,6 +2992,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 
