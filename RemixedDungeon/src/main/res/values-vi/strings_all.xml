@@ -356,6 +356,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Challenges_Descriptions_3">Vùng đất xung quanh hầm ngục đã lâu bị ác ý xâm nhiễm, ngăn cản sự nảy mầm của hạt giống cho các loại thảo mộc và thực vật. Ai biết được còn bao lâu nữa cây cối cuối cùng sẽ ngừng tồn tại trên vùng đất hoang tàn này.</string>
     <string name="Challenges_Descriptions_4">Một hiện diện tà ác đang ẩn nấp trong tâm trí của tất cả sinh vật trong hầm ngục, khiến chúng nhận thức được những sự kiện xảy ra với nhau.</string>
     <string name="Challenges_Descriptions_5">Thứ đầu tiên đến cùng với cái ác là một màn sương mù dày đặc và không thể xuyên qua, khiến việc định hướng rõ ràng trong những hành lang vô tận của ngục tối gần như không thể.</string>
+    <string name="Challenges_Descriptions_6">Nghệ thuật cổ xưa đọc chữ rune bị cấm và bị tránh xa tận răng, do lời nguyền ban cho mỗi cuốn巻轴 nào tìm đường vào hầm ngục hay khu vực xung quanh.</string>
     <string name="Challenges_Descriptions_7">Bạn đã quen với việc rằng sở hữu và sử dụng vũ khí là sai về mặt đạo đức, nhưng còn gì khác có thể bảo vệ bạn khỏi những sinh vật lang thang dưới đây?</string>
     <string name="Challenges_Descriptions_8">Hành trình của bạn sẽ bắt đầu ở hố ga đen tối và nguy hiểm của thành phố, với lối duy nhất ra mặt đất bị chặn. Để tr tình trạng tồi tệ hơn, bạn chỉ có thể sử dụng trang bị tìm thấy trong ngục. Với tài nguyên và trang bị giới hạn, sự sống còn của bạn sẽ phụ thuộc vào kỹ năng và chiến lược của bạn.</string>
     <string name="Challenges_Descriptions_9">Phương thuốc \'chữa bệnh\' mới nhất của Bác sĩ Dịch hạch đã xóa sạch trí nhớ không gian của bạn. Bạn không thể nhớ bất cứ thứ gì ngoài tầm nhìn trực tiếp.</string>
@@ -390,6 +391,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ChaosCrystal_Name_2">Viên Ngọc Hỗn Mang</string>
     <string name="ChaosCrystal_ScrollFused">Runa khắc trên cuốn sách đã hấp thụ tinh thể, và bây giờ nó là một %s</string>
     <string name="ChaosCrystal_SelectForFuse">Chọn vật phẩm để hợp nhất Tinh thể Hỗn loạn</string>
+    <string name="ChaosCrystal_ShieldFused">Hòn đá đã hòa hợp với khiên của bạn, và nó đã lấy hình thức hỗn loạn.</string>
     <string name="ChaosCrystal_StaffFused">Viên ngọc hấp thụ cây đũa phép của bạn và biến thành hình dạng một Cây Gậy</string>
     <string name="ChaosCrystal_SwordFused">Kính hấp thụ vũ khí của bạn và biến thành một Chiếc Kiếm</string>
     <string name="ChaosCrystal_Use">DÙNG</string>
@@ -1540,6 +1542,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Quiver_Name">ống tên</string>
     <string name="RabbitEars_Info">Có quan niệm rằng thỏ sinh ra đã mang may mắn, và người sở hữu một phần cơ thể của nó sẽ được thú cưng ấy ban cho vận may. Nghĩ kỹ lại, bị giết chỉ vì đôi tai của bạn – thứ sẽ dùng để làm đồ trang sức – nghe có vẻ không mấy may mắn.</string>
     <string name="RabbitEars_Name">Tai thỏ</string>
+    <string name="RaiseDead_Info">Cố gắng hồi sinh sinh vật mới bị giết (Nghi thức yêu cầu vật liệu rất tươi). Khi sử dụng nghệ thuật đen này, hãy nhớ: hầu như sinh vật nào cũng có thể được hồi sinh, nhưng không phải ý chí của ai cũng dễ dàng khuất phục.</string>
     <string name="RaiseDead_Name">Hồi sinh người chết</string>
     <string name="RaiseDead_NoKill">Bạn cần phải giết ai đó trước khi cố gắng hồi sinh.</string>
     <string name="RaiseDead_NoSpace">Hồi sinh thất bại vì không có không gian trống gần đây.</string>
@@ -1785,6 +1788,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ShadowLord_Death">Không...</string>
     <string name="ShadowLord_Desc">Sinh vật này được tạo thành từ sự ác độc thuần khiết và bóng tối không thể thâm nhập. Nhiều người tin rằng chính hắn là Thần Cổ xưa, khi xem xét sức mạnh của hắn. Trong khi những người khác cho rằng hắn chỉ là người gác cửa phòng của Thần Cổ.</string>
     <string name="ShadowLord_Gender">masculine</string>
+    <string name="ShadowLord_Intro">Hãy chuẩn bị!</string>
     <string name="ShadowLord_Name">chúa bóng tối</string>
     <string name="ShadowLord_Name_Objective">Chúa Bóng Tối</string>
     <string name="Shadow_Desc">Bóng ma lặng lẽ phiêu dạt trong đống đổ nát của nhà tù cổ đại, chỉ thỉnh thoảng mới hiện ra trước mắt nhà mạo hiểm giả, thường là trong chuyến phiêu lưu cuối cùng của họ.</string>
@@ -2119,6 +2123,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WandOfFlock_SheepBaa_0">Be!</string>
     <string name="WandOfFlock_SheepBaa_1">Bêê?</string>
     <string name="WandOfFlock_SheepBaa_2">Bê.</string>
+    <string name="WandOfFlock_SheepBaa_3">Be...</string>
     <string name="WandOfFlock_SheepBaa_4">Be...</string>
     <string name="WandOfFlock_SheepBaa_5">Bê...</string>
     <string name="WandOfIcebolt_Info">Cây gậy này phóng ra một tia băng, gây sát thương nhẹ cho mục tiêu. Cũng có khả năng làm chậm hoặc thậm chí đóng băng kẻ địch.</string>
@@ -2760,6 +2765,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 

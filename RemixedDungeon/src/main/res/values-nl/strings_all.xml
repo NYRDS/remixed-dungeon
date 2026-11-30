@@ -510,6 +510,7 @@
     <string name="City_TileDescDeco">Er missen hier verschillende tegels.</string>
     <string name="City_TileDescEmptySP">Een dik tapijt bedekt de vloer.</string>
     <string name="City_TileDescEntrance">Een helling leidt omhoog naar de bovenste verdieping.</string>
+    <string name="City_TileDescExit">Een helling leidt naar beneden naar de lagere verdieping.</string>
     <string name="City_TileWater">Verdacht gekleurd water</string>
     <string name="ClassArmor_Desc">Het ding ziet er geweldig uit!</string>
     <string name="ClassArmor_LowHealt">Je gezondheid is te laag!</string>
@@ -1957,6 +1958,7 @@
     <string name="Shaman_Killed">%s\'s bliksemschicht heeft je gedood...</string>
     <string name="Shaman_Name">gnol schamaan</string>
     <string name="Shaman_Name_Objective">gnol sjamaan</string>
+    <string name="Shaman_ZapMiss">*Vloekt in gnollisch*</string>
     <string name="Sheep_Desc">Dit is een magisch schaap. Wat is er zo magisch aan? Je kunt het niet doden. Het blijft staan tot het magisch verdwijnt, terwijl het herkauwt met een lege blik.</string>
     <string name="Sheep_Gender">feminine</string>
     <string name="Sheep_Name">schaap</string>
@@ -2453,6 +2455,7 @@
     <string name="WndDonate_goldDonate">gouden donatie</string>
     <string name="WndDonate_goldDonateText">Dank voor uw hulp</string>
     <string name="WndDonate_goldDonateText2">Ontgrendelt ook de elf vanaf het begin.</string>
+    <string name="WndDonate_notConnected">geen verbinding :(</string>
     <string name="WndDonate_royal">koninklijk</string>
     <string name="WndDonate_royalDonate">koninklijke donatie</string>
     <string name="WndDonate_royalDonateText">Ik wil niet raar klingen, maar door dit te doen, voed je de developers letterlijk.</string>
@@ -2674,6 +2677,7 @@
     <string name="WndTradeItem_Sell1">Verkoop 1 voor %dg</string>
     <string name="WndTradeItem_SellAll">Alles verkopen voor %dg</string>
     <string name="WndTradeItem_SellN">Verkoop %1$d voor %2$dg</string>
+    <string name="WndTradeItem_Sold">Je hebt je %1$s verkocht voor %2$dg</string>
     <string name="WndWandmaker_Battle">Gevechtsstaf</string>
     <string name="WndWandmaker_Farawell">Veel succes in je zoektocht, %s!</string>
     <string name="WndWandmaker_Message">Oh, ik zie dat je geslaagd bent! Ik hoop dat het je niet te veel moeite heeft gekost. Zoals beloofd, mag je een van mijn hoogwaardige staven kiezen.</string>
@@ -2910,6 +2914,7 @@
     <string name="town_deco_snow_desc">Ondanks de bekendheid van deze plek onder avonturiers, ligt hier verrassend veel sneeuw. Het lijkt erop dat maar weinig mensen door deze straten lopen.</string>
     <string name="town_deco_snow_name">Sneeuw</string>
     <string name="town_deco_snowdrift_desc">Het is een vrij grote sneeuwhoop en blijkbaar gaat niemand het opruimen.</string>
+    <string name="town_deco_snowdrift_name">Sneeuwverwehing</string>
     <string name="town_deco_snowman_name">Sneeuwpop</string>
     <string name="town_deco_snowy_plate_desc">Deze oude plaat is bedekt met sneeuw</string>
     <string name="town_deco_snowy_plate_name">besneeuwde plaat</string>
@@ -2977,6 +2982,11 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
 
 
 
