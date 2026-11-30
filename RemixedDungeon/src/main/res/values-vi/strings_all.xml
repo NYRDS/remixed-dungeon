@@ -1330,6 +1330,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Necromancy_ReincarnationTriggered">Sức mạnh của bạn đối mặt với chính cái chết! Nhưng bạn đã mất tất cả linh hồn và đồ vật đã thu thập.</string>
     <string name="Necromancy_SoulsCountLabel">Linh hồn</string>
     <string name="Necromancy_SummonDeathlingName">Triệu hồi Tử vong</string>
+    <string name="Necromancy_Title">Thủy Pháp</string>
     <string name="NecrotismBuff_Info">Dấu ấn của chính cái chết, mùi hôi từ đó ảnh hưởng đến những người gần đó và khiến họ chia sẻ chung một định mệnh.</string>
     <string name="NecrotismBuff_Name">Hoại tử</string>
     <string name="Necrotism_ACSpecial">HOẠI TỬ</string>
@@ -1839,6 +1840,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Shopkeeper_BuyPrompt">Để tôi xem hàng hóa của bạn</string>
     <string name="Shopkeeper_Desc">Người đàn ông này trông giống như một thương nhân ở khu thương mại thành phố lớn hơn là ở hang động. Giá cả của anh ấy giải thích vì sao anh ấy thích làm ăn ở đây.</string>
     <string name="Shopkeeper_Name">Người bán hàng</string>
+    <string name="Shopkeeper_Sell">Chọn một vật phẩm để bán</string>
     <string name="Shopkeeper_SellPrompt">Tôi có đồ để bán</string>
     <string name="Shopkeeper_text">Chào mừng đến chi nhánh Pixel-Mart địa phương.\nTôi có thể giúp gì cho bạn?</string>
     <string name="Shopkeeper_title">Cửa hàng</string>
@@ -2783,6 +2785,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

@@ -426,6 +426,7 @@
     <string name="ChaosBow_Name">chaosboog</string>
     <string name="ChaosCrystal_ArmorFused">De kristal smolt met jouw pantser en nam de chaosvorm aan.</string>
     <string name="ChaosCrystal_BladeFused">Het kristal absorber je wapen, en nam de vorm van een zwaard aan</string>
+    <string name="ChaosCrystal_BowFused">De kristal absorbeert je boog en neemt de vorm van een Boog aan</string>
     <string name="ChaosCrystal_Fuse">SMETEN</string>
     <string name="ChaosCrystal_Info">Je voelt energiestromen door je handen lopen terwijl je het vasthoudt.</string>
     <string name="ChaosCrystal_Info_1">Chaotische krachten vloeien door deze kristal. Misschien is het wel nuttig.</string>
@@ -961,6 +962,7 @@
     <string name="HeroClass_PlagueDoctorPerks_0">Pestmeesters oogsten [yellow:Toxische Kliezen], [yellow:Verrotte Organen], [yellow:Botsplinters] van verslagen vijanden.</string>
     <string name="HeroClass_PlagueDoctorPerks_1">Pestmeesters zijn meesters in alchemie en kunnen unieke recepten gebruiken.</string>
     <string name="HeroClass_PlagueDoctorPerks_2">Begin met een [yellow:Pestmasker] (immuun voor alle Gassen) en een [yellow:botenzaag]. Kritische treffers laten extra onderdelen vallen, en de zaag doet x2 schade aan gearresteerde vijanden.</string>
+    <string name="HeroClass_PlagueDoctorPerks_3">Potten van [yellow:Genezing], [yellow:Paralyserend Gas] en [yellow:Giftig Gas] zijn vooraf geïdentificeerd.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Plagedokters lijden aan grote accuraatheidsstraffen zonder hun geliefde Beenzaag in de hand en kunnen geen afstandswapens gebruiken.</string>
     <string name="HeroClass_Priest">priester</string>
     <string name="HeroClass_PriestPerks_0">Priesters beginnen met 12 punten Kracht en een kwartstaf.</string>
@@ -2999,6 +3001,8 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
 
 
 
