@@ -316,6 +316,7 @@
     <string name="BloodTransfusion_WontAgreed">Het slachtoffer weerst het onttrekken van zijn levensessentie.</string>
     <string name="BodyArmorBuff_Info">De pantser wordt verhoogd ten koste van bewegingssnelheid.</string>
     <string name="BodyArmorBuff_Name">Lichaamspantser</string>
+    <string name="BodyArmorSpell_Info">Activeert de gereserveerde spierkracht, waardoor ze tijdelijk sterker worden, wat je pantser aanzienlijk verhoogt maar ten koste van bewegingssnelheid.</string>
     <string name="BodyArmorSpell_Name">Lichaamspantser</string>
     <string name="BoneSaw_Info">Een precisie-geengineerde chirurgische zaag ontworpen voor snelle ontleding. De schade en aanvalsnelheid worden dodelijker met de vaardigheid van de Pestdokter. Critische treffers snijden extra oogstbare delen van vijanden, en het slaat met ruthloze efficiëntie tegen gelamde vijanden.</string>
     <string name="BoneSaw_Name">botenzaag</string>
@@ -2653,6 +2654,7 @@
     <string name="WndSettings_moveTimeout">Zettijdlimiet: %s</string>
     <string name="WndSpells_Level">Magisch niveau: </string>
     <string name="WndSpells_Title">Spreuken</string>
+    <string name="WndStory_Caves">De grotten, die zich uitstrekken onder de verlaten gevangenis, zijn slechts dunbevolkt. Ze liggen te diep om door de Stad uitgebuit te worden en zijn te arm aan mineralen om de dwergen te interesseren. In het verleden was er ergens hier een handelspost op de route tussen deze twee staten, maar die is ondergegaan sinds de val van de Dwergenmetropool. Alleen de alomtegenwoordige gnollen en ondergrondse dieren wonen hier nu.</string>
     <string name="WndStory_Guts">Verslagen, verstrooid in stukken, maar niet volledig vernietigd, werd de Oude God verzegeld in de diepste niveaus van de kerker. Maar onlangs werd het zegel gebroken, waardoor de toegang tot de demonenhoeve wijd open stond. De nachtmerrieachtige monsters, geschapen door de Oude God in zijn slummer, waren zo talrijk dat, zonder een manier om te vluchten, ze gedwongen waren om met elkaar te smelten en deze gruwelijke hallen te vormen. En terwijl je over hun levende vlees loopt, kun je de klop van een Ouds Gods hart door hen heen voelen.</string>
     <string name="WndStory_Halls">In het verleden waren deze niveaus de buitenwijken van Metropolis. Na de dure overwinning in de oorlog met de oude god waren de dwergen te verzwakt om de overgebleven demonen te ontdoen. Posthuiselijk hebben demonen hun greep op deze plek verstrikt en heet het nu Demon Halls.\n\nEr zijn maar zeer weinig avonturiers ooit zo diep gedaald...</string>
     <string name="WndStory_Metropolis">De Dwergenmetropol was ooit de grootste van de dwergenstadstaten. In zijn bloeitijd had het gemotoriseerde leger van de dwerfen de invasie van de oude god en zijn demonenleger met succes weerstaan. Maar men zegt, dat de terugkerende krijgers zaden van corruptie meegebracht hadden, en dat die overwinning het begin was van het einde voor het ondergrondse koninkrijk.</string>
@@ -2807,6 +2809,7 @@
     <string name="town_deco_cross_desc">Een massief zilveren kruis, symbool van de lokale religie - \&quot;De Getuigen van Santa de Heer der Diepten\&quot;.</string>
     <string name="town_deco_cross_name">Kruis</string>
     <string name="town_deco_crossroad_desc">Een ruwe houten paal met pijlvormige bordjes, de tekst waarop vervaagd is door de harde weersomstandigheden.</string>
+    <string name="town_deco_crossroad_name">Kruispuntbord</string>
     <string name="town_deco_curtains_desc">Houdt al het onnodige licht tegen en dient ook als een geweldige decoratie.</string>
     <string name="town_deco_curtains_name">Gordijnen</string>
     <string name="town_deco_door_desc">Een eenvoudige houten deur.</string>
@@ -2974,6 +2977,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 

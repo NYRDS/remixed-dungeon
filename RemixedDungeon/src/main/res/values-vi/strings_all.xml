@@ -1729,6 +1729,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ScrollOfSummoning_Info">Khi đọc to, cuộn giấy này sẽ triệu hồi một con quái vật từ tầng hầm ngục hiện tại. Và nếu ý chí của nó đủ yếu, nó sẽ trở thành tôi tớ của bạn.</string>
     <string name="ScrollOfSummoning_Info_2">Quái vật đã đáp lại lời triệu hồi của bạn!</string>
     <string name="ScrollOfSummoning_Name">Cuộn triệu hồi</string>
+    <string name="ScrollOfTeleportation_Info">Chữ phép trên trang giấy này ngay lập tức đưa người đọc đến một vị trí ngẫu nhiên trên tầng ngục. Nó có thể dùng để thoát khỏi tình huống nguy hiểm, nhưng người đọc thiếu may mắn có thể rơi vào nơi còn nguy hiểm hơn.</string>
     <string name="ScrollOfTeleportation_NoTeleport">Sức mạnh ma pháp của nơi này ngăn cản việc dịch chuyển của bạn!</string>
     <string name="ScrollOfTeleportation_NoTeleport2">Aura ma thuật mạnh mẽ ở nơi này ngăn %s\n    không thể dịch chuyển!</string>
     <string name="ScrollOfTeleportation_Teleport">Trong nháy mắt, bạn đã được dịch chuyển đến một vị trí khác trên cấp độ này.</string>
@@ -2350,6 +2351,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndMovieTheatre_Bye">Hãy quay lại bất cứ lúc nào, chúng tôi luôn hoan nghênh bạn!</string>
     <string name="WndMovieTheatre_Instruction">Chào mừng bạn đến với rạp chiếu phim của chúng tôi! Chúng tôi cung cấp một dịch vụ đặc biệt, nơi bạn có thể xem một bộ phim đặc biệt gọi là quảng cáo miễn phí. Và nếu bạn xem hết nó, bạn sẽ được thưởng %d đồng vàng!</string>
     <string name="WndMovieTheatre_Instruction_2">Bạn đã xem %1 trong %2 lần. Bạn sẽ nhận được cơ hội xem thêm một video cho mỗi cấp độ anh hùng mới đạt được.</string>
+    <string name="WndMovieTheatre_No">Rời đi</string>
     <string name="WndMovieTheatre_Ok">Bạn đã xem thành công video \&quot;phần thưởng\&quot;!</string>
     <string name="WndMovieTheatre_Sorry">Đã có lỗi xảy ra và chúng tôi không thể gửi phần thưởng cho bạn...</string>
     <string name="WndMovieTheatre_Thank_You">Cảm ơn bạn đã tham gia!</string>
@@ -2481,6 +2483,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WoodenCrossbow_Gender">masculine</string>
     <string name="WoodenCrossbow_Info">Cái nỏ gỗ đơn giản này có vẻ được thiết kế để bắn mũi tên cung.</string>
     <string name="WoodenCrossbow_Name">Nỏ gỗ</string>
+    <string name="WoodenShield_desc">Một chiếc khiên gỗ thô sơ là loại khiên đơn giản nhất có sẵn. Nó tròn và đôi khi có thể chặn một ít sát thương.</string>
     <string name="WoodenShield_name">Khiên Gỗ</string>
     <string name="Worm_Desc">Không thể biết được côn trùng này to đến đâu. Đỉnh đầu nó mọc ra một phần từ sàn nhà, cơ thể sinh vật này bị bao phủ bởi những múi thịt hư hỏng và nhầy nhơa. Những cùm răng khổng lồ cho bạn thấy rõ ràng con quái vật đó di chuyển như thế nào qua bề mặt.</string>
     <string name="Worm_Gender">masculine</string>
@@ -2757,6 +2760,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 
