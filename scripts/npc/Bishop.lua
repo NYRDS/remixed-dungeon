@@ -295,7 +295,9 @@ return mob.init({
                     return giveReward()
                 end
 
-                RPD.showQuestWindow(self, RPD.textById(stageQuest.in_progress.text):format(slain, killDesc.quantity))
+                -- RPD.format, not raw string.format: BishopQuest_*_InProgress strings are
+                -- positional (%1$d/%2$d) in most locales, which plain LuaJ format rejects
+                RPD.showQuestWindow(self, RPD.format(stageQuest.in_progress.text, slain, killDesc.quantity))
                 return
             end
 

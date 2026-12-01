@@ -7,6 +7,16 @@
 
 local json = require("scripts/lib/json")
 
+-- json.encode({}) yields "[]" (an ARRAY), and the java side rejects a non-object
+-- entity desc ("Not an object: []"). An empty lua table must fall back to a
+-- dummy-object desc, same as nil.
+local function entityDesc(desc)
+    if desc == nil or (type(desc) == "table" and next(desc) == nil) then
+        return json.encode({_ = ""})
+    end
+    return json.encode(desc)
+end
+
 local GLog  = luajava.bindClass("com.watabou.pixeldungeon.utils.GLog")
 
 local RemixedDungeon = luajava.bindClass("com.nyrds.platform.game.RemixedDungeon")
@@ -516,7 +526,7 @@ local RPD = {
     end,
 
     carcass = function(mobClass)
-        local mob = MobFactory:createMob(mobClass, json.encode(mobDesc or {_=""}))
+        local mob = MobFactory:createMob(mobClass, entityDesc(nil))
         return mob:carcass()
     end,
 
@@ -528,7 +538,7 @@ local RPD = {
     end,
 
     createItem = function(itemClass, itemDesc)
-        local item = ItemFactory:createItem(itemClass, json.encode(itemDesc or {_=""}))
+        local item = ItemFactory:createItem(itemClass, entityDesc(itemDesc))
         assert(item, "can't create item "..itemClass)
         return Treasury:get():check(item)
     end,
@@ -558,7 +568,7 @@ local RPD = {
         if mobDesc ~= nil and next(mobDesc) == nil then
             mobDesc = nil
         end
-        local mob = MobFactory:createMob(mobClass, json.encode(mobDesc or {_=""}))
+        local mob = MobFactory:createMob(mobClass, entityDesc(mobDesc))
         mob:setPos(cell)
         assert(mob, "can't spawn mob "..mobClass)
         Dungeon.level:spawnMob(mob)
