@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Lint lua format call sites
+        run: python3 tools/lint_lua_format.py
+
       - name: Install Python dependencies
         run: |
           python3 -m pip install --upgrade pip
