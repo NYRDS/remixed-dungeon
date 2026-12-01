@@ -239,6 +239,7 @@ local GameControl     = luajava.bindClass("com.nyrds.pixeldungeon.utils.GameCont
 local AlchemyPot      = luajava.bindClass("com.watabou.pixeldungeon.levels.features.AlchemyPot")
 local Badges = luajava.bindClass("com.watabou.pixeldungeon.Badges")
 local ItemUtils = luajava.bindClass("com.nyrds.pixeldungeon.items.ItemUtils")
+local MasteryItem = luajava.bindClass("com.nyrds.pixeldungeon.items.common.MasteryItem")
 local Statistics = luajava.bindClass("com.watabou.pixeldungeon.Statistics")
 local Random = luajava.bindClass("com.watabou.utils.Random")
 local TerrainFlags = luajava.bindClass("com.watabou.pixeldungeon.levels.TerrainFlags")
@@ -279,6 +280,7 @@ local RPD = {
     TerrainFlags = TerrainFlags,
     Effects = Effects,
     ItemUtils = ItemUtils,
+    MasteryItem = MasteryItem,
     -- NB: never eagerly bind item classes whose static init CONSTRUCTS items
     -- (e.g. PotionOfHealing builds pseudoPotion): boot-time bindClass runs
     -- their clinit before the item status handlers exist and NPEs the title.

@@ -2,10 +2,11 @@
 --- BlackSkullOfMastery: the necromancer mastery tome - reading it offers
 --- the LICH way (was necropolis/BlackSkullOfMastery.java). The completion
 --- (detach, fx, subclass set, LICH penalty) is MasteryItem.choose, driven
---- by the java WndChooseWay; "remain necromancer" swaps it for a BlackSkull.
+--- by the lua chooseWay dialog; "remain necromancer" swaps it for a BlackSkull.
 ---
 local RPD     = require "scripts/lib/commonClasses"
-local itemLib = require "scripts/lib/item"
+local itemLib   = require "scripts/lib/item"
+local chooseWay = require "scripts/lib/chooseWay"
 
 local AC_NECROMANCY = "Necromancer_ACSpecial"
 
@@ -40,9 +41,7 @@ return itemLib.init{
         end
 
         if chr:getHeroClass():name() == "NECROMANCER" then
-            local wnd = luajava.newInstance(RPD.Objects.Ui.WndChooseWay,
-                chr, item, chr:getSubClassByName("LICH"))
-            RPD.GameScene:show(wnd)
+            chooseWay.show(chr, item, chr:getSubClassByName("LICH"))
         else
             RPD.glogw("Error: How did you get this item?! You're not supposed to be able to obtain it!!")
         end

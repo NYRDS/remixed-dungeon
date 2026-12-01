@@ -27,6 +27,7 @@ import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.DungeonGenerator;
 import com.nyrds.pixeldungeon.utils.GameControl;
 import com.nyrds.pixeldungeon.utils.Position;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.pixeldungeon.windows.WndPetBag;
 import com.nyrds.pixeldungeon.windows.WndPetInventoryOptions;
@@ -50,6 +51,7 @@ import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
+import com.watabou.pixeldungeon.actors.hero.HeroSubClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Heap;
@@ -65,6 +67,7 @@ import com.watabou.pixeldungeon.ui.ItemSlot;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.WndBag;
+import com.watabou.pixeldungeon.windows.WndChooseWay;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import com.watabou.pixeldungeon.windows.WndOptions;
 import com.watabou.pixeldungeon.windows.WndSettings;
@@ -86,6 +89,7 @@ import java.util.concurrent.TimeUnit;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.luaj.vm2.LuaValue;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 public class DebugEndpoints {
     
@@ -3445,6 +3449,8 @@ public class DebugEndpoints {
     // caveman: UI test aid - shows a real window on the game thread and reports its
     // geometry against the WndHelper budget, so window layout can be verified
     // without tapping the actual UI. wnd=petbag|petoptions|petselect|herobag|optionstest
+    private static Window lastSampleWindow;
+
     public static NanoHTTPD.Response handleDebugOpenWindow(NanoHTTPD.IHTTPSession session) {
         try {
             String query = session.getQueryParameterString();
@@ -3563,6 +3569,37 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // choose-way pair: the java window vs the lua one, same inputs
+                    case "chooseway_java":
+                    case "chooseway_lua":
+                    case "chooseway_java_lich":
+                    case "chooseway_lua_lich": {
+                        boolean lua = wndParam.endsWith("_lua") || wndParam.endsWith("_lua_lich");
+                        boolean lich = wndParam.endsWith("_lich");
+                        Item tome = ItemFactory.itemByName(lich ? "BlackSkullOfMastery" : "TomeOfMastery");
+                        HeroSubClass way1 = Char.getSubClassByName(lich ? "LICH" : "GLADIATOR");
+                        HeroSubClass way2 = lich ? null : Char.getSubClassByName("BERSERKER");
+                        // the pair closes the previous sample itself: no debug endpoint
+                        // dismisses a java window otherwise
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w;
+                        if (lua) {
+                            LuaValue way = LuaEngine.require("scripts/lib/chooseWay").get("show");
+                            w = (Window) way.invoke(new LuaValue[]{CoerceJavaToLua.coerce(hero),
+                                CoerceJavaToLua.coerce(tome), CoerceJavaToLua.coerce(way1),
+                                way2 == null ? LuaValue.NIL : CoerceJavaToLua.coerce(way2)}).arg1().checkuserdata();
+                        } else {
+                            w = new WndChooseWay(hero, tome, way1, way2);
+                        }
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        lastSampleWindow = w;
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);
@@ -3589,6 +3626,49 @@ public class DebugEndpoints {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
         } catch (Exception e) {
             GLog.w("Error in handleDebugOpenWindow: " + e.getMessage());
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                createErrorResponse("Internal error: " + e.getMessage()).toString());
+        }
+    }
+
+    // caveman: /debug/window_click?index=N - press button N (1-based) of the last
+    // shown ScriptedWindow exactly like a touch would (hide + lua callback)
+    public static NanoHTTPD.Response handleDebugWindowClick(NanoHTTPD.IHTTPSession session) {
+        try {
+            int index = 1;
+            String query = session.getQueryParameterString();
+            if (query != null) {
+                for (String param : query.split("&")) {
+                    if (param.startsWith("index=")) {
+                        index = Integer.parseInt(param.substring(6));
+                    }
+                }
+            }
+
+            final int button = index;
+            final String[] result = new String[2];
+
+            GameLoop.pushUiTaskAndWait(() -> {
+                ScriptedWindow wnd = ScriptedWindow.lastShown();
+                if (wnd == null) {
+                    result[0] = "ERROR: no live ScriptedWindow";
+                    return;
+                }
+                int before = wnd.getMembersCount();
+                wnd.debugClick(button);
+                result[0] = "clicked " + button + " of " + before;
+            });
+
+            if (result[0] != null && result[0].startsWith("ERROR")) {
+                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                    "{\"error\":\"" + result[0] + "\"}");
+            }
+
+            JSONObject resp = new JSONObject();
+            resp.put("success", true);
+            resp.put("result", result[0]);
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
+        } catch (Exception e) {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
                 createErrorResponse("Internal error: " + e.getMessage()).toString());
         }

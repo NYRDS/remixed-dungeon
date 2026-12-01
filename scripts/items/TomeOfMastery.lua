@@ -1,10 +1,11 @@
 ---
 --- TomeOfMastery: choose a subclass (was items/TomeOfMastery.java). The
 --- class->ways table mirrors the java switch; the completion (detach, fx,
---- subclass set) is MasteryItem.choose, driven by the java WndChooseWay.
+--- subclass set) is MasteryItem.choose, driven by the lua chooseWay dialog.
 ---
 local RPD     = require "scripts/lib/commonClasses"
-local itemLib = require "scripts/lib/item"
+local itemLib   = require "scripts/lib/item"
+local chooseWay = require "scripts/lib/chooseWay"
 
 local AC_READ = "TomeOfMastery_ACRead"
 
@@ -61,9 +62,7 @@ return itemLib.init{
         end
 
         local ways = waysByClass[heroClass]
-        local wnd = luajava.newInstance(RPD.Objects.Ui.WndChooseWay,
-            chr, item, chr:getSubClassByName(ways[1]), chr:getSubClassByName(ways[2]))
-        RPD.GameScene:show(wnd)
+        chooseWay.show(chr, item, chr:getSubClassByName(ways[1]), chr:getSubClassByName(ways[2]))
     end,
 
     onPickUp = function(self, item, chr)

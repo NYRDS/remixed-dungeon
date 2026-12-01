@@ -2955,3 +2955,34 @@ java dialog classes delete, and the end-state layer 3 shrinks to the HUD
 and scenes — which stay java as the rendering/cost layer regardless. Scope
 is modal dialogs only, not a free-form UI kit; TeaVM registers the bridge
 class like the LuaWndBagListener precedent.
+
+## Wnd migration round 1 SHIPPED (2026-12-01) — the ScriptedWindow bridge + WndChooseWay to lua
+
+The Lua windows design is built, scoped to the choose-way dialog:
+
+- `ScriptedWindow` (`com.nyrds.pixeldungeon.windows`, `@LuaInterface`): built
+  from a lua spec table (`title`, `icon` = Item, `text`, `highlight`,
+  `width`, `buttons = {{label, full}}`, `callback`); java builds the scene2d
+  widgets, each button hides the window and dispatches its 1-based index via
+  `GameLoop.callWindowCallback` (reads `_G.WindowCallbacks`, one-shot like
+  the item selector).
+- `scripts/lib/window.lua`: `window.show{...}` — spec builder + callback-id
+  bookkeeping (counter ids, not `#table`, so freed slots never collide).
+- `scripts/lib/chooseWay.lua`: the WndChooseWay logic (way desc, LICH
+  remain-necromancer swap, cancel) as `chooseWay.show(chr, item, way1, way2)`;
+  TomeOfMastery, BlackSkullOfMastery and TenguLiver call it. `RPD.MasteryItem`
+  binds the completion entry point.
+- The java `WndChooseWay` stays for now: third-party mods may reach it
+  through `RPD.Objects.Ui.WndChooseWay`. Delete or delegate once that is
+  ruled on.
+
+Verified live (desktop, `tests/http_api/window_compare.py`): the lua window
+is pixel-identical to the java one (0 differing px, same 160x109 and
+160x139 sizes, portrait and lich variants); button presses run the mastery
+completion, the BlackSkull swap and cancel; `/debug/window_click` presses
+buttons, `/debug/open_window?wnd=chooseway_{java,lua}[_lich]` opens the pair.
+Mod sweep 7/7. html and android not run this round.
+
+Trap for the next round: a lua table passed to java arrives as `LuaTable` -
+read strings with `tojstring()` (`optstring` wants a `LuaString` default),
+userdata with `isuserdata()` before `touserdata()`.

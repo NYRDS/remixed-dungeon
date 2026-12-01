@@ -436,4 +436,25 @@ public class GameLoop {
             }
         }
     }
+
+    // lua-side modal dialogs (scripts/lib/window.lua) keep their callbacks in
+    // _G.WindowCallbacks under a counter id; one-shot, like the item selector above
+    @LuaInterface
+    public static void callWindowCallback(int callbackId, Object... params) {
+        LuaValue callbacks = LuaEngine.getGlobals().get("WindowCallbacks");
+
+        if (callbacks != null && callbacks.istable()) {
+            LuaValue callback = callbacks.get(callbackId);
+            if (callback != null && callback.isfunction()) {
+                LuaValue[] luaParams = new LuaValue[params.length];
+                for (int i = 0; i < params.length; i++) {
+                    luaParams[i] = CoerceJavaToLua.coerce(params[i]);
+                }
+
+                callback.invoke(luaParams);
+
+                callbacks.set(callbackId, LuaValue.NIL);
+            }
+        }
+    }
 }

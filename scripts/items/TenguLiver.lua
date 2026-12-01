@@ -8,6 +8,7 @@
 local RPD = require "scripts/lib/commonClasses"
 
 local item = require "scripts/lib/item"
+local chooseWay = require "scripts/lib/chooseWay"
 
 return item.init{
     desc  = function ()
@@ -25,8 +26,7 @@ return item.init{
 
     execute = function(self, item, hero, action)
         if action == RPD.Actions.eat then
-            local wnd = luajava.newInstance(RPD.Objects.Ui.WndChooseWay, hero, item, hero:getSubClassByName("GUARDIAN"), hero:getSubClassByName("WITCHDOCTOR") )
-            RPD.GameScene:show(wnd)
+            chooseWay.show(hero, item, hero:getSubClassByName("GUARDIAN"), hero:getSubClassByName("WITCHDOCTOR"))
         end
     end,
 
