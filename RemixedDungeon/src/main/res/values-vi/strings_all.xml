@@ -1755,6 +1755,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ScrollOfRecharging_Info2">Một luồng năng lượng tràn qua balo của bạn, nhưng không có gì xảy ra</string>
     <string name="ScrollOfRecharging_Name">Cuộn Sạc Lại</string>
     <string name="ScrollOfRemoveCurse_Info">Câu thần chú trên cuộn giấy này sẽ ngay lập tức loại bỏ khỏi vũ khí, giáp, nhẫn và vật phẩm mang theo của người đọc bất kỳ bùa mê ác độc nào có thể ngăn người đeo tháo chúng ra.</string>
+    <string name="ScrollOfRemoveCurse_Name">Cuộn Gỡ Trừ</string>
     <string name="ScrollOfRemoveCurse_NoProced">Balo của bạn phát sáng với ánh sáng thanh tẩy, nhưng không có gì xảy ra.</string>
     <string name="ScrollOfRemoveCurse_Proced">Cái ba lô của bạn phát sáng bằng ánh sáng thanh tẩy, và một năng lượng dữ tợn tan biến.</string>
     <string name="ScrollOfSummoning_Info">Khi đọc to, cuộn giấy này sẽ triệu hồi một con quái vật từ tầng hầm ngục hiện tại. Và nếu ý chí của nó đủ yếu, nó sẽ trở thành tôi tớ của bạn.</string>
@@ -2455,6 +2456,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndSaveSlotSelect_Delete_Title">Bạn có chắc chắn muốn xóa trạng thái lưu này?</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Tải tự động lưu</string>
     <string name="WndSaveSlotSelect_SelectSlot">Chọn ô lưu</string>
+    <string name="WndSaveSlotSelect_dontLike">Không thích quảng cáo? Hãy quyên góp bất kỳ số tiền nào, và chúng sẽ biến mất. Mãi mãi.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Vui lòng giúp cải thiện bản dịch Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Nhấn vào đây để tham gia đội dịch Remixed Dungeon</string>
     <string name="WndSettingsInGame_GameLog">Nhật ký trò chơi</string>
@@ -2800,6 +2802,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

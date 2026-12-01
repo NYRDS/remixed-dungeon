@@ -496,6 +496,7 @@
     <string name="HeroSubClass_DescBatM">כאשר מבצעים התקפה מפתיעה, ה-קוסם קרב גורם נזק נוסף למטרתו.</string>
     <string name="HeroSubClass_DescGlad">התקפה מוצלחת עם נשק קרב מאפשרת ל_גלדיאטור_ להתחיל קומבו, בו כל פגיעה מוצלחת נוספת גורמת ליותר נזק.</string>
     <string name="HeroSubClass_DescGuardian">ידע מגננתי מיומן מאפשר ל_שומר_ להגיב בהתקפת נגד בעזרת מגן, והופך אותו ליריב אדיר עבור מי שמעז לתקוף מצודה מהלכת זו.</string>
+    <string name="HeroSubClass_DescScout">סיירים אלפים הם מומחי התגנבות. רמיסת עשב גבוה מעניקה להם חיזוק בלתי נראות זמני. בנוסף, הם אפילו מהירים יותר מאלפים רגילים.</string>
     <string name="HeroSubClass_DescShaman">אלפים _שמאנים_ יכולים להשתמש בשרביטים ככלי נשק לתקיפה מקרוב. לפגיעות מוצלחות יש סיכוי להפעיל את כוח השרביט על מטרה ללא שימוש בטעינה.</string>
     <string name="HeroSubClass_DescWarL">לאחר הריגת אויב, ה-וורלוק בולע את נשמתו. זה מרפא את פצעיו ומשביע את רעבונו.</string>
     <string name="HeroSubClass_NameAssa">מתנקש</string>
@@ -1716,6 +1717,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

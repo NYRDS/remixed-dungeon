@@ -860,6 +860,7 @@
     <string name="Gnoll_Name_Objective">gnol verkenner</string>
     <string name="GodWrath_Info">Heilig vuur van goddelijke oordeel. Het richt zware heilige schade aan op een enkele vijand — geen wezen, noch gewoon noch monstrueus, ontgaat de wraak van de hemel.</string>
     <string name="GodWrath_Name">Gods Wraak</string>
+    <string name="Gold_Collect">Verzamel gouden munten om ze later in een winkel uit te geven.</string>
     <string name="Gold_Info">Een stapel van %d goudmunten.</string>
     <string name="Gold_Info1">Een gouden munt.</string>
     <string name="Gold_Name">goud</string>
@@ -1218,6 +1219,7 @@
     <string name="Level_TileAlarmTrap">alarmprikkel</string>
     <string name="Level_TileAlchemy">Alchemiepot</string>
     <string name="Level_TileBarricade">Barricade</string>
+    <string name="Level_TileBookshelf">Boekenkast</string>
     <string name="Level_TileChasm">Afgrond</string>
     <string name="Level_TileClosedDoor">Gesloten deur</string>
     <string name="Level_TileDefault">\???</string>
@@ -3016,6 +3018,8 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
 
 
 
