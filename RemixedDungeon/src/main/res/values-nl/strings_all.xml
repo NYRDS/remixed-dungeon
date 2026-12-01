@@ -2377,6 +2377,7 @@
     <string name="Wand_Wood_Types_2">ebbenhout</string>
     <string name="Wand_Wood_Types_3">kersenhout</string>
     <string name="Wand_Wood_Types_4">teak</string>
+    <string name="Wand_Wood_Types_5">lijsterbes</string>
     <string name="Wand_Wood_Types_6">wilgen</string>
     <string name="Wand_Wood_Types_7">mahonie</string>
     <string name="Wand_Wood_Types_8">bamboe</string>
@@ -3012,6 +3013,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 
 
 
