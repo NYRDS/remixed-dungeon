@@ -10,13 +10,19 @@
 --
 -- SPEC (window.show{...})
 -- -----------------------
--- width      number   window width (default 120 portrait / 160 landscape)
+-- width      number   window width (default 120 portrait / 160 landscape);
+--                     the string "fullscreen" spans the screen (WndHelper)
 -- padX       number   horizontal padding around the rows (default 0)
 -- gap        number   vertical gap between rows (default 0)
 -- valign     string   "top" (default) | "center" | "bottom" - rows inside the box
 -- padBottom  number   height added under the last row (default 0). The box
 --                     counts a gap after every row, the last one too - use
 --                     -gap to end flush with the last row
+-- modal      boolean  true = the back key cannot dismiss the window
+--                     (default false - a back press hides it)
+-- onHide     function called once when the window closes, whatever closed it
+--                     (back press included; a button press hides first, so
+--                     this runs BEFORE the button's onClick)
 -- rows       array    row specs, top to bottom
 --
 -- A ROW is either a single WIDGET spec or a nested box:
@@ -30,12 +36,14 @@
 -- Widgets inside a box may themselves be boxes: boxes nest both ways.
 --
 -- WIDGETS (all strings are resolved text, not string ids - use RPD.textById)
---   { text = "...", size = "regular"|"title", highlight = false,
+--   { text = "...", size = "regular"|"title"|"medium", highlight = false,
 --     color = 0xCC33FF, maxWidth = <width> }          text block
---   { icon = <Item>, title = "..." }                   title bar: item sprite + label
---   { icon = <Image>, title = "..." }                  title bar from any ready Image
+--   { icon = <Item>, title = "...", color = <tint> }   title bar: item sprite + label
+--   { icon = <Image>, title = "...", color = <tint> }  title bar from any ready Image
 --                    - a char sprite (chr:newSprite()) or an icon
---                    (RPD.Icons.WARNING:get()); no title = the bare image
+--                    (RPD.Icons.WARNING:get()); no title = the bare image.
+--                    color tints the label (e.g. TradeHelper:titleColor's
+--                    UPGRADED/DEGRADED)
 --   { image = "ui/xyz_tiles.png", title = "..." }      image, or title bar when titled
 --   { button = { label = "...", onClick = function(index) end,
 --                width = <number>|"auto"|"half"|nil,

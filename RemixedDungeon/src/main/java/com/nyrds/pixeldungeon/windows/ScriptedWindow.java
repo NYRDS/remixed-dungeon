@@ -40,17 +40,26 @@ public class ScriptedWindow extends Window {
     private final int padX;
     private final int innerWidth;
     private final int callbackId;
+    private final int onHideId;
+    private final boolean modal;
     private final List<SButton> buttons = new ArrayList<>();
     private final List<Gizmo> built = new ArrayList<>();
 
     public ScriptedWindow(LuaTable spec) {
         super();
 
-        width = spec.get("width").optint(RemixedDungeon.landscape() ? STD_WIDTH_L : STD_WIDTH);
+        LuaValue widthSpec = spec.get("width");
+        // width = "fullscreen" (the string, NOT a number - luaj isstring() is
+        // true for numbers too) spans the screen (WndHelper clamps to the display)
+        width = !widthSpec.isnumber() && widthSpec.tojstring().equals("fullscreen")
+                ? WndHelper.getFullscreenWidth()
+                : widthSpec.optint(RemixedDungeon.landscape() ? STD_WIDTH_L : STD_WIDTH);
         // rows sit inside the horizontal padding
         padX = spec.get("padX").optint(0);
         innerWidth = Math.max(1, width - padX * 2);
         callbackId = spec.get("callback").optint(0);
+        onHideId = spec.get("onHide").optint(0);
+        modal = spec.get("modal").optboolean(false);
         int gap = spec.get("gap").optint(0);
 
         VBox vbox = new VBox();
@@ -151,6 +160,7 @@ public class ScriptedWindow extends Window {
                 TitleBar titlebar = new TitleBar();
                 titlebar.icon(new ItemSprite((Item) icon));
                 titlebar.label(str(node.get("title")));
+                titleColor(node, titlebar);
                 titlebar.place(innerWidth);
                 return titlebar;
             }
@@ -162,6 +172,7 @@ public class ScriptedWindow extends Window {
                     return (Image) icon;
                 }
                 TitleBar titlebar = new TitleBar((Image) icon, title);
+                titleColor(node, titlebar);
                 titlebar.place(innerWidth);
                 return titlebar;
             }
@@ -173,6 +184,7 @@ public class ScriptedWindow extends Window {
                 return new Image(image);
             }
             TitleBar titlebar = new TitleBar(new Image(image), title);
+            titleColor(node, titlebar);
             titlebar.place(innerWidth);
             return titlebar;
         }
@@ -193,8 +205,23 @@ public class ScriptedWindow extends Window {
         return v.isnil() ? "" : v.tojstring();
     }
 
-    private static int fontSize(LuaValue node) {
-        return node.get("size").tojstring().equals("title") ? GuiProperties.titleFontSize() : GuiProperties.regularFontSize();
+    // icon-row title color: item level tint, e.g. ItemSlot.UPGRADED / DEGRADED
+    private static void titleColor(LuaValue node, TitleBar titlebar) {
+        LuaValue color = node.get("color");
+        if (color.isnumber()) {
+            titlebar.color(color.toint());
+        }
+    }
+
+    private static float fontSize(LuaValue node) {
+        switch (node.get("size").tojstring()) {
+            case "title":
+                return GuiProperties.titleFontSize();
+            case "medium":
+                return GuiProperties.mediumTitleFontSize();
+            default:
+                return GuiProperties.regularFontSize();
+        }
     }
 
     private static VBox.Align vAlign(LuaValue v) {
@@ -235,8 +262,23 @@ public class ScriptedWindow extends Window {
 
     @Override
     public void hide() {
-        shown = false;
+        if (shown) {
+            shown = false;
+            // generic close hook (fires on back-press too; a button press hides
+            // first, so the onClick runs after this)
+            if (onHideId != 0) {
+                GameLoop.callWindowCallback(onHideId, 0);
+            }
+        }
         super.hide();
+    }
+
+    // modal = true: the back key cannot dismiss the window
+    @Override
+    public void onBackPressed() {
+        if (!modal) {
+            super.onBackPressed();
+        }
     }
 
     // debug: the live scripted window (the last shown one if it is still up), else null
@@ -248,6 +290,18 @@ public class ScriptedWindow extends Window {
     // debug: button count
     public int getMembersCount() {
         return buttons.size();
+    }
+
+    // debug (/debug/lua_eval): the button labels in click order
+    public String debugLabels() {
+        StringBuilder sb = new StringBuilder();
+        for (SButton btn : buttons) {
+            if (sb.length() > 0) {
+                sb.append(" | ");
+            }
+            sb.append(btn.labelText());
+        }
+        return sb.toString();
     }
 
     // debug (/debug/window_click): press the 1-based button like a touch would
@@ -326,6 +380,10 @@ public class ScriptedWindow extends Window {
         void click() {
             hide();
             action.run();
+        }
+
+        String labelText() {
+            return text.text();
         }
     }
 }
