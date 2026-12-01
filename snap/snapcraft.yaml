@@ -67,7 +67,11 @@ parts:
     source: .
     override-build: |
       set -e
-      
+
+      # snapcraft 9 runs override-build in parts/<part>/build (a partial copy);
+      # anchor all paths at the real project root
+      cd "$SNAPCRAFT_PROJECT_DIR"
+
       # Create snap directory structure (this ensures directories exist before copying)
       mkdir -p $SNAPCRAFT_PART_INSTALL/bin
       mkdir -p $SNAPCRAFT_PART_INSTALL/data
