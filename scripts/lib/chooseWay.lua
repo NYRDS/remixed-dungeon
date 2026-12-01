@@ -3,8 +3,8 @@
 -- Date: 01.12.2026
 -- This file is part of Remixed Pixel Dungeon.
 --
--- The mastery "choose your way" dialog (was the java WndChooseWay, built
--- through the lua window bridge). The completion (detach, fx, subclass
+-- The mastery "choose your way" dialog, built through the lua window
+-- bridge (replaced the java WndChooseWay). The completion (detach, fx, subclass
 -- set, LICH penalty) stays MasteryItem.choose - it is the hero-engine
 -- entry point; "remain necromancer" swaps the tome for a BlackSkull.
 --

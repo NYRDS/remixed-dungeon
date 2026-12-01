@@ -67,7 +67,6 @@ import com.watabou.pixeldungeon.ui.ItemSlot;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.WndBag;
-import com.watabou.pixeldungeon.windows.WndChooseWay;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import com.watabou.pixeldungeon.windows.WndOptions;
 import com.watabou.pixeldungeon.windows.WndSettings;
@@ -3449,8 +3448,6 @@ public class DebugEndpoints {
     // caveman: UI test aid - shows a real window on the game thread and reports its
     // geometry against the WndHelper budget, so window layout can be verified
     // without tapping the actual UI. wnd=petbag|petoptions|petselect|herobag|optionstest
-    private static Window lastSampleWindow;
-
     public static NanoHTTPD.Response handleDebugOpenWindow(NanoHTTPD.IHTTPSession session) {
         try {
             String query = session.getQueryParameterString();
@@ -3569,35 +3566,21 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
-                    // choose-way pair: the java window vs the lua one, same inputs
-                    case "chooseway_java":
+                    // choose-way lua dialog, both shapes (two ways / single LICH way)
                     case "chooseway_lua":
-                    case "chooseway_java_lich":
                     case "chooseway_lua_lich": {
-                        boolean lua = wndParam.endsWith("_lua") || wndParam.endsWith("_lua_lich");
                         boolean lich = wndParam.endsWith("_lich");
                         Item tome = ItemFactory.itemByName(lich ? "BlackSkullOfMastery" : "TomeOfMastery");
                         HeroSubClass way1 = Char.getSubClassByName(lich ? "LICH" : "GLADIATOR");
                         HeroSubClass way2 = lich ? null : Char.getSubClassByName("BERSERKER");
-                        // the pair closes the previous sample itself: no debug endpoint
-                        // dismisses a java window otherwise
-                        if (lastSampleWindow != null) {
-                            lastSampleWindow.hide();
-                        }
-                        Window w;
-                        if (lua) {
-                            LuaValue way = LuaEngine.require("scripts/lib/chooseWay").get("show");
-                            w = (Window) way.invoke(new LuaValue[]{CoerceJavaToLua.coerce(hero),
-                                CoerceJavaToLua.coerce(tome), CoerceJavaToLua.coerce(way1),
-                                way2 == null ? LuaValue.NIL : CoerceJavaToLua.coerce(way2)}).arg1().checkuserdata();
-                        } else {
-                            w = new WndChooseWay(hero, tome, way1, way2);
-                        }
+                        LuaValue way = LuaEngine.require("scripts/lib/chooseWay").get("show");
+                        Window w = (Window) way.invoke(new LuaValue[]{CoerceJavaToLua.coerce(hero),
+                            CoerceJavaToLua.coerce(tome), CoerceJavaToLua.coerce(way1),
+                            way2 == null ? LuaValue.NIL : CoerceJavaToLua.coerce(way2)}).arg1().checkuserdata();
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        lastSampleWindow = w;
                         return;
                     }
                     case "settings": {

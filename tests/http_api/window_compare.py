@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Live test + visual compare for the lua window bridge (choose-way pair).
+"""Live test for the lua window bridge (choose-way dialog).
 
-Drives the running desktop game over /debug, screenshots each window after
-a fixed settle delay, and reports pixel diffs java vs lua.
+Drives the running desktop game over /debug: opens both dialog shapes,
+screenshots them (OUT dir), checks the sizes against the java baseline
+recorded before WndChooseWay was removed, then presses every button.
 """
 import json
 import sys
 import time
 import urllib.error
-from PIL import Image, ImageChops
 import urllib.parse
 import urllib.request
 
@@ -53,22 +53,14 @@ def sub_class():
 
 def main():
     results = {}
-    for variant in ("java", "lua"):
-        for case in ("", "_lich"):
-            wnd = f"chooseway_{variant}{case}"
-            r = api(f"/debug/open_window?wnd={wnd}")
-            time.sleep(1.5)
-            shot(wnd)
-            results[wnd] = r
-    for k, v in results.items():
-        print(k, v)
-
-    for jname, lname in (("chooseway_java", "chooseway_lua"), ("chooseway_java_lich", "chooseway_lua_lich")):
-        a = Image.open(f"{OUT}/{jname}.png").convert("RGB")
-        b = Image.open(f"{OUT}/{lname}.png").convert("RGB")
-        diff = ImageChops.difference(a, b)
-        px = sum(1 for p in diff.getdata() if p != (0, 0, 0))
-        print(f"visual {jname} vs {lname}: differing px = {px}")
+    # sizes recorded from the java WndChooseWay before it was removed
+    expected = {"chooseway_lua": "160x109", "chooseway_lua_lich": "160x139"}
+    for wnd, size in expected.items():
+        r = api(f"/debug/open_window?wnd={wnd}")
+        time.sleep(1.5)
+        shot(wnd)
+        results[wnd] = r
+        print(wnd, r, "expected size", size, "OK" if r.get("size") == size else "MISMATCH")
 
     # behaviour: the lua window must complete the mastery on button press
     before = sub_class()

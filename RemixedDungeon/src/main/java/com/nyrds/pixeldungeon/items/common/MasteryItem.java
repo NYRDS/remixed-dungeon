@@ -14,7 +14,7 @@ import com.watabou.pixeldungeon.utils.Utils;
 
 /**
  * Java side of the mastery-window contract: the completion driven by
- * WndChooseWay (the tomes themselves are script items - TomeOfMastery,
+ * scripts/lib/chooseWay.lua (the tomes themselves are script items - TomeOfMastery,
  * BlackSkullOfMastery).
  */
 public class MasteryItem {

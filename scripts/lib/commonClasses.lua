@@ -132,7 +132,6 @@ local Objects = {
         WndQuest       = "com.watabou.pixeldungeon.windows.WndQuest",
         WndOptionsLua  = "com.nyrds.pixeldungeon.windows.WndOptionsLua",
         WndShopOptions = "com.nyrds.pixeldungeon.windows.WndShopOptions",
-        WndChooseWay   = "com.watabou.pixeldungeon.windows.WndChooseWay",
         WndBag         = "com.watabou.pixeldungeon.windows.WndBag",
         WndBalance     = "com.watabou.pixeldungeon.windows.WndBalance",
         WndLibrary     = "com.nyrds.pixeldungeon.windows.WndLibrary",

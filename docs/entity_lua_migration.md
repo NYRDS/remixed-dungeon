@@ -2972,15 +2972,15 @@ The Lua windows design is built, scoped to the choose-way dialog:
   remain-necromancer swap, cancel) as `chooseWay.show(chr, item, way1, way2)`;
   TomeOfMastery, BlackSkullOfMastery and TenguLiver call it. `RPD.MasteryItem`
   binds the completion entry point.
-- The java `WndChooseWay` stays for now: third-party mods may reach it
-  through `RPD.Objects.Ui.WndChooseWay`. Delete or delegate once that is
-  ruled on.
+- The java `WndChooseWay` is deleted (no main or mods-mirror lua reference;
+  an unreferenced-by-name audit also removed `WndLibraryEntry` and
+  `WndPortalWarning`). `WndOptionsLua` stays: Remixed-Additions names it.
 
-Verified live (desktop, `tests/http_api/window_compare.py`): the lua window
-is pixel-identical to the java one (0 differing px, same 160x109 and
-160x139 sizes, portrait and lich variants); button presses run the mastery
-completion, the BlackSkull swap and cancel; `/debug/window_click` presses
-buttons, `/debug/open_window?wnd=chooseway_{java,lua}[_lich]` opens the pair.
+Verified live (desktop, `tests/http_api/window_compare.py`) against the java
+original before deletion: the lua window was pixel-identical (0 differing
+px, 160x109 and 160x139); button presses run the mastery completion, the
+BlackSkull swap and cancel; `/debug/window_click` presses buttons,
+`/debug/open_window?wnd=chooseway_lua[_lich]` opens the dialog.
 Mod sweep 7/7. html and android not run this round.
 
 Trap for the next round: a lua table passed to java arrives as `LuaTable` -
