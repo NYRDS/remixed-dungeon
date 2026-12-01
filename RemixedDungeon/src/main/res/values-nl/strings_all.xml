@@ -1114,6 +1114,7 @@
     <string name="Instability_Name_1">Onstabiel %s</string>
     <string name="Instability_Name_2">Instabiel %s</string>
     <string name="InterLevelScene_Ascending">Opstijgen...</string>
+    <string name="InterLevelScene_Descending">Dalend...</string>
     <string name="InterLevelScene_ErrorGeneric">Er ging iets mis...</string>
     <string name="InterLevelScene_Falling">Vallend...</string>
     <string name="InterLevelScene_FileNotFound">Bestand niet gevonden. Vanwege een of andere reden...</string>
@@ -1576,6 +1577,7 @@
     <string name="Plant_Info">Worp deze zaad naar de plaats waar je %1$s wilt laten groeien.\n\n%2$s</string>
     <string name="Plant_Seed">zaadje van %s</string>
     <string name="PlateArmor_Desc">Grote metalen platen zijn samengevoegd tot een pak dat ongekende bescherming biedt aan elke avonturier die sterk genoeg is om het zware gewicht te dragen.</string>
+    <string name="PlateArmor_Name">platenharnas</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Een druppel dodelijke gif schittert op de punt van deze pijl.</string>
     <string name="PoisonArrow_Name">giftige pijl</string>
@@ -1686,6 +1688,7 @@
     <string name="Pumpkin_Name">Pompoen</string>
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Een staf van hardhout, waarvan de uiteinden met ijzer beslagen zijn.</string>
+    <string name="Quarterstaff_Name">vechtstaf</string>
     <string name="Quest_DarkGoldOre_full_name">donker gouderts</string>
     <string name="QuickSlot_SelectSlot">Selecteer een snelslot ervoor</string>
     <string name="QuickSlot_SelectedItem">Selecteer een item voor de quickslot</string>
@@ -3013,6 +3016,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 
