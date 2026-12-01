@@ -3583,6 +3583,22 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // tiles-kind and weightstone-balance lua dialogs (sample items)
+                    case "tileskind_lua":
+                    case "balance_lua": {
+                        boolean tiles = wndParam.startsWith("tileskind");
+                        LuaValue mod = LuaEngine.require(tiles ? "scripts/windows/tilesKind" : "scripts/windows/weightBalance");
+                        LuaValue make = mod.get(tiles ? "make" : "show");
+                        LuaValue[] args = tiles ? new LuaValue[0] : new LuaValue[]{
+                            CoerceJavaToLua.coerce(ItemFactory.itemByName("Sword")),
+                            CoerceJavaToLua.coerce(ItemFactory.itemByName("Weightstone"))};
+                        Window w = (Window) make.invoke(args).arg1().checkuserdata();
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);
@@ -3606,6 +3622,9 @@ public class DebugEndpoints {
             resp.put("window", result[0]);
             resp.put("size", result[1] + "x" + result[2]);
             resp.put("budget", WndHelper.getFullscreenWidth() + "x" + WndHelper.getAlmostFullscreenHeight());
+            if (ScriptedWindow.lastShown() != null) {
+                resp.put("layout", ScriptedWindow.lastShown().layoutDump());
+            }
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
         } catch (Exception e) {
             GLog.w("Error in handleDebugOpenWindow: " + e.getMessage());

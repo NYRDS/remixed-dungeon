@@ -48,6 +48,7 @@ import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
 import com.watabou.pixeldungeon.items.wands.Wand;
+import com.watabou.pixeldungeon.items.weapon.Weapon;
 import com.watabou.pixeldungeon.items.weapon.Weapon.Enchantment;
 import com.watabou.pixeldungeon.items.weapon.melee.KindOfBow;
 import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
@@ -104,6 +105,12 @@ public class ItemUtils {
     public static void evoke(@NotNull Char hero) {
         hero.getSprite().emitter().burst(Speck.factory(Speck.EVOKE), 5);
     }
+
+	// weightstone balance: Weapon.imbue is a public field lua cannot assign
+	@LuaInterface
+	public static void imbueWeapon(@NotNull Item weapon, boolean forSpeed) {
+		((Weapon) weapon).imbue = forSpeed ? Weapon.Imbue.SPEED : Weapon.Imbue.ACCURACY;
+	}
 
 	// class-family gate for scripts (lua has no instanceof)
 	@LuaInterface

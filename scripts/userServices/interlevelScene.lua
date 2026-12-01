@@ -5,6 +5,7 @@
 ---
 
 local RPD = require "scripts/lib/commonClasses"
+local tilesKind = require "scripts/windows/tilesKind"
 
 local interlevelScene = {}
 
@@ -56,11 +57,11 @@ interlevelScene.onStep = function(mode, done)
         end
 
         if mode == "DESCEND" and RPD.Dungeon.levelId == '1' and RPD.ModdingMode:inRemixed() then
-            wnd = RPD.new("com.nyrds.pixeldungeon.windows.WndTilesKind")
-            if wnd:shownBefore() then
+            if tilesKind.shownBefore() then
                 wnd = nil
                 return true
             end
+            wnd = tilesKind.make()
         end
     end
 

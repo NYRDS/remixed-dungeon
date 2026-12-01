@@ -4,7 +4,10 @@ import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.util.GuiProperties;
+import com.watabou.noosa.Gizmo;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.Text;
+import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
@@ -18,104 +21,184 @@ import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 
 /**
- * Modal dialog built from a lua spec table (scripts/lib/window.lua is the builder):
- * <pre>
- * { title      = string,            -- heading (IconTitle label when icon given, else title text)
- *   icon       = Item,              -- optional: ItemSprite of it in the title bar
- *   text       = string,            -- resolved text, not a string id
- *   highlight  = true,              -- createMultilineHighlighted instead of createMultiline
- *   width      = number,            -- optional fixed width (default 120 portrait / 160 landscape)
- *   buttons    = { {label=string, full=bool}, ... },  -- two half-width per row, full = own row
- *   callback   = number,            -- WindowCallbacks id, invoked with the 1-based button index
- * }
- * </pre>
- * Callbacks travel by id, never as function references: lua closures coerce to null
- * across the bridge on html.
+ * Modal dialog laid out from a lua spec table (scripts/lib/window.lua is the
+ * builder and documents the spec). Java only builds the widgets and lays them
+ * out with the VBox/HBox pair; the logic stays in the button callbacks, which
+ * travel by id - lua closures coerce to null across the bridge on html.
+ *
+ * A spec is a vertical box of rows; a row is either one widget spec or
+ * { h = { widgets... } } - a horizontal box. Buttons are numbered in document
+ * order and the window callback receives that 1-based index.
  */
 @LuaInterface
 public class ScriptedWindow extends Window {
 
-    private static final int WIDTH      = 120;
-    private static final int L_WIDTH    = 160;
-    private static final int BTN_HEIGHT = 18;
-
     private static WeakReference<ScriptedWindow> lastShown = new WeakReference<>(null);
 
+    private final int width;
+    private final int padX;
+    private final int innerWidth;
+    private final int callbackId;
     private final List<SButton> buttons = new ArrayList<>();
+    private final List<Gizmo> built = new ArrayList<>();
 
     public ScriptedWindow(LuaTable spec) {
         super();
 
-        int callbackId = spec.get("callback").optint(0);
-        int width = spec.get("width").optint(RemixedDungeon.landscape() ? L_WIDTH : WIDTH);
+        width = spec.get("width").optint(RemixedDungeon.landscape() ? STD_WIDTH_L : STD_WIDTH);
+        // rows sit inside the horizontal padding
+        padX = spec.get("padX").optint(0);
+        innerWidth = Math.max(1, width - padX * 2);
+        callbackId = spec.get("callback").optint(0);
+        int gap = spec.get("gap").optint(0);
 
-        String title = spec.get("title").tojstring();
+        VBox vbox = new VBox();
+        vbox.setGap(gap);
+        vbox.setAlign(vAlign(spec.get("valign")));
 
-        LuaValue icon = spec.get("icon");
-        float titleBottom;
-        if (icon.isuserdata() && icon.touserdata() instanceof Item) {
-            IconTitle titlebar = new IconTitle();
-            titlebar.icon(new ItemSprite((Item) icon.touserdata()));
-            titlebar.label(title);
-            titlebar.setRect(0, 0, width, 0);
-            add(titlebar);
-            titleBottom = titlebar.bottom();
-        } else {
-            Text heading = PixelScene.createMultiline(title, GuiProperties.titleFontSize());
-            heading.hardlight(TITLE_COLOR);
-            heading.maxWidth(width);
-            add(heading);
-            titleBottom = heading.height();
-        }
-
-        String message = spec.get("text").tojstring();
-        Text text = spec.get("highlight").toboolean()
-                ? PixelScene.createMultilineHighlighted(message, GuiProperties.regularFontSize())
-                : PixelScene.createMultiline(message, GuiProperties.regularFontSize());
-        text.maxWidth(width);
-        text.setX(0);
-        text.setY(titleBottom + GAP);
-        add(text);
-
-        LuaValue specButtons = spec.get("buttons");
-        int count = specButtons.istable() ? specButtons.length() : 0;
-
-        float half = (width - GAP) / 2;
-        float textBottom = text.getY() + text.height();
-        float y = textBottom + GAP;    // top of the current button row
-        float x = 0;
-        int inRow = 0;
-        for (int i = 1; i <= count; i++) {
-            LuaValue b = specButtons.get(i);
-            final int index = i;
-
-            SButton btn = new SButton(b.get("label").tojstring(), () -> GameLoop.callWindowCallback(callbackId, index));
-            boolean full = b.get("full").toboolean();
-
-            // a full-width button always opens a row of its own
-            if (full && inRow == 1) {
-                y += BTN_HEIGHT + GAP;
-                inRow = 0;
-            }
-
-            btn.setRect(x, y, full ? width : half, BTN_HEIGHT);
-            add(btn);
-            buttons.add(btn);
-
-            if (full || inRow == 1) {
-                // row complete: next row starts under it
-                y = btn.bottom() + GAP;
-                x = 0;
-                inRow = 0;
-            } else {
-                x = btn.right() + GAP;
-                inRow = 1;
+        int rows = 0;
+        LuaValue specRows = spec.get("rows");
+        if (specRows.istable()) {
+            rows = specRows.length();
+            for (int i = 1; i <= rows; i++) {
+                Gizmo row = build(specRows.get(i));
+                int dx = specRows.get(i).get("dx").optint(0);
+                if (dx != 0) {
+                    // a row shifted sideways inside the padded box
+                    row = new Inset(innerWidth, row, dx);
+                }
+                built.add(row);
+                vbox.add(row);
             }
         }
 
-        resize(width, (int) (count > 0 ? y - GAP : textBottom + GAP));
+        // the box measures itself as the rows plus a gap after each one,
+        // trailing gap included, and overrides any height set on it - so the
+        // window follows the box; padBottom trims (negative) or extends it
+        float contentH = (rows > 0 ? vbox.childsHeight() : 0) + (float) spec.get("padBottom").optdouble(0);
+        vbox.setRect(padX, 0, innerWidth, contentH);
+        add(vbox);
+
+        resize(width, (int) contentH);
+
+
+
         shown = true;
         lastShown = new WeakReference<>(this);
+    }
+
+    // one spec node -> a placed component (a horizontal box for { h = {...} })
+    private Gizmo build(LuaValue node) {
+        LuaValue h = node.get("h");
+        if (h.istable()) {
+            HBox hbox = new HBox(innerWidth);
+            hbox.setGap(node.get("gap").optint(0));
+            hbox.setAlign(hAlign(node.get("align")));
+            for (int i = 1; i <= h.length(); i++) {
+                Gizmo child = build(h.get(i));
+                built.add(child);
+                hbox.add(child);
+            }
+            return hbox;
+        }
+
+        if (node.isuserdata()) {
+            // a ready Gizmo built java-side
+            return (Gizmo) node.touserdata();
+        }
+
+        LuaValue button = node.get("button");
+        if (button.istable()) {
+            String label = button.get("label").tojstring();
+            final int index = buttons.size() + 1;
+            SButton btn = new SButton(label, () -> GameLoop.callWindowCallback(callbackId, index));
+
+            LuaValue bWidth = button.get("width");
+            String w = bWidth.tojstring();
+            if (w.equals("auto")) {
+                btn.autoSize();
+            } else if (w.equals("half")) {
+                // half of a two-button row
+                btn.setSize((width - GAP) / 2, BUTTON_HEIGHT);
+            } else {
+                btn.setSize(bWidth.isnumber() ? (float) bWidth.todouble() : innerWidth, BUTTON_HEIGHT);
+            }
+            btn.enable(button.get("enabled").optboolean(true));
+            buttons.add(btn);
+            return btn;
+        }
+
+        String image = str(node.get("image"));
+        LuaValue item = node.get("icon");
+        if (item.isuserdata() && item.touserdata() instanceof Item) {
+            TitleBar titlebar = new TitleBar();
+            titlebar.icon(new ItemSprite((Item) item.touserdata()));
+            titlebar.label(str(node.get("title")));
+            titlebar.place(innerWidth);
+            return titlebar;
+        }
+        if (!image.isEmpty()) {
+            String title = str(node.get("title"));
+            if (title.isEmpty()) {
+                return new Image(image);
+            }
+            TitleBar titlebar = new TitleBar(new Image(image), title);
+            titlebar.place(innerWidth);
+            return titlebar;
+        }
+
+        Text text = node.get("highlight").toboolean()
+                ? PixelScene.createMultilineHighlighted(str(node.get("text")), fontSize(node))
+                : PixelScene.createMultiline(str(node.get("text")), fontSize(node));
+        LuaValue color = node.get("color");
+        if (color.isnumber()) {
+            text.hardlight(color.toint());
+        }
+        text.maxWidth(node.get("maxWidth").optint(innerWidth));
+        return text;
+    }
+
+    // lua nil -> "" (tojstring() would yield "nil")
+    private static String str(LuaValue v) {
+        return v.isnil() ? "" : v.tojstring();
+    }
+
+    private static int fontSize(LuaValue node) {
+        return node.get("size").tojstring().equals("title") ? GuiProperties.titleFontSize() : GuiProperties.regularFontSize();
+    }
+
+    private static VBox.Align vAlign(LuaValue v) {
+        switch (v.tojstring()) {
+            case "center":
+                return VBox.Align.Center;
+            case "bottom":
+                return VBox.Align.Bottom;
+            default:
+                return VBox.Align.Top;
+        }
+    }
+
+    private static HBox.Align hAlign(LuaValue v) {
+        switch (v.tojstring()) {
+            case "right":
+                return HBox.Align.Right;
+            case "center":
+                return HBox.Align.Center;
+            case "width":
+                return HBox.Align.Width;
+            default:
+                return HBox.Align.Left;
+        }
+    }
+
+    // debug: live child rects of the window (absolute x, y; h, w)
+    public String layoutDump() {
+        StringBuilder sb = new StringBuilder();
+        for (Gizmo g : built) {
+            IPlaceable p = (IPlaceable) g;
+            sb.append(g.getClass().getSimpleName()).append(String.format("@(%.1f,%.1f %.1fx%.1f) ", p.getX(), p.getY(), p.width(), p.height()));
+        }
+        return sb.toString();
     }
 
     private boolean shown;
@@ -141,6 +224,59 @@ public class ScriptedWindow extends Window {
     public void debugClick(int index) {
         if (index >= 1 && index <= buttons.size()) {
             buttons.get(index - 1).click();
+        }
+    }
+
+    // a row with a horizontal offset: places its child and reports its size
+    private static class Inset extends Component {
+        private final int boxWidth;
+        private final Gizmo child;
+        private final int dx;
+
+        Inset(int boxWidth, Gizmo child, int dx) {
+            this.boxWidth = boxWidth;
+            this.child = child;
+            this.dx = dx;
+            add(child);
+            // measured before the first layout
+            width = boxWidth;
+            height = ((IPlaceable) child).height();
+        }
+
+        @Override
+        public void layout() {
+            ((IPlaceable) child).setPos(x + dx, y);
+            width = boxWidth;
+            height = ((IPlaceable) child).height();
+        }
+    }
+
+    /**
+     * IconTitle as the java windows see it: the window reserves the height of
+     * its construction-time layout (22px for an item sprite - the label's
+     * font metrics are not normalized yet), while the bar itself keeps
+     * re-laying out and settles at 18px with the label at y=9. height()
+     * reports the reserved height to the box.
+     */
+    private static class TitleBar extends IconTitle {
+        private float reserved;
+
+        TitleBar() {
+            super();
+        }
+
+        TitleBar(Image icon, String label) {
+            super(icon, label);
+        }
+
+        void place(int width) {
+            setRect(0, 0, width, 0);
+            reserved = height;
+        }
+
+        @Override
+        public float height() {
+            return reserved > 0 ? reserved : super.height();
         }
     }
 

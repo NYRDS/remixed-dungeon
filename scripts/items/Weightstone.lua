@@ -1,11 +1,12 @@
 ---
 --- Weightstone: balances a weapon for speed or accuracy
---- (was items/Weightstone.java). The balance window and the imbue write
---- stay java (windows.WndBalance) - Weapon.Imbue is not assignable from lua.
+--- (was items/Weightstone.java). The balance window is
+--- scripts/windows/weightBalance.lua; the imbue write rides ItemUtils.
 ---
 local RPD     = require "scripts/lib/commonClasses"
 local itemSelector = require "scripts/lib/itemSelector"
 local itemLib = require "scripts/lib/item"
+local weightBalance = require "scripts/windows/weightBalance"
 
 local AC_APPLY = "Weightstone_ACApply"
 
@@ -31,9 +32,7 @@ return itemLib.init{
                 if weapon == nil then
                     return
                 end
-                local wnd = luajava.newInstance(
-                    RPD.Objects.Ui.WndBalance, weapon, item)
-                RPD.GameScene:show(wnd)
+                weightBalance.show(weapon, item)
             end, RPD.BackpackMode.WEAPON, RPD.textById("Weightstone_Select"), chr)
         end
     end,

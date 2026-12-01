@@ -3,26 +3,56 @@
 -- Date: 01.12.2026
 -- This file is part of Remixed Pixel Dungeon.
 --
--- Modal dialogs from lua. The java ScriptedWindow builds the scene2d
--- widgets from a flat spec table and reports button clicks back by id:
--- lua closures coerce to NULL across the bridge on html, so callbacks
--- never travel as function references.
+-- Modal dialogs from lua. The java ScriptedWindow builds the widgets and
+-- lays them out with the VBox/HBox pair; the logic lives in the button
+-- callbacks. Callbacks travel by id: lua closures coerce to NULL across the
+-- bridge on html, so they never cross as function references.
+--
+-- SPEC (window.show{...})
+-- -----------------------
+-- width      number   window width (default 120 portrait / 160 landscape)
+-- padX       number   horizontal padding around the rows (default 0)
+-- gap        number   vertical gap between rows (default 0)
+-- valign     string   "top" (default) | "center" | "bottom" - rows inside the box
+-- padBottom  number   height added under the last row (default 0). The box
+--                     counts a gap after every row, the last one too - use
+--                     -gap to end flush with the last row
+-- rows       array    row specs, top to bottom
+--
+-- A ROW is either a single WIDGET spec or a horizontal box:
+--   dx = number  shifts the row sideways inside the padded box (default 0)
+--   { h = { widget, widget, ... },  align = "left", gap = 0 }
+--     align  "left" (default) | "center" | "right" | "width"
+--            "width" spreads the widgets edge to edge (gaps computed)
+--     gap    horizontal gap between the widgets
+-- A widget inside an h box may itself be an h box: boxes nest.
+--
+-- WIDGETS (all strings are resolved text, not string ids - use RPD.textById)
+--   { text = "...", size = "regular"|"title", highlight = false,
+--     color = 0xCC33FF, maxWidth = <width> }          text block
+--   { icon = <Item>, title = "..." }                   title bar: item sprite + label
+--   { image = "ui/xyz_tiles.png", title = "..." }      image, or title bar when titled
+--   { button = { label = "...", onClick = function(index) end,
+--                width = <number>|"auto"|"half"|nil,
+--                nil = full window width, "half" = half of a two-button
+--                row (window gap 2 between them), "auto" = label width
+--                enabled = true } }                     red button
+--
+-- Buttons are numbered in document order (depth first, left to right); the
+-- onClick receives that 1-based index. Pressing a button hides the window
+-- first, then runs onClick. Each onClick is one-shot; a dismissed window
+-- leaks its callbacks until the game exits (one closure per button).
 --
 --   window.show{
---       title     = item:name(),          -- heading
---       icon      = item,                 -- optional Item: its sprite in the title bar
---       text      = "resolved text",      -- NOT a string id - resolve with RPD.textById
---       highlight = true,                 -- highlighted text (default false)
---       width     = 160,                  -- optional; default 120 portrait / 160 landscape
---       buttons   = {
---           { label = "Yes", onClick = function() ... end },             -- half width
---           { label = "No",  onClick = function() ... end, full = true } -- own row
+--       gap  = 2,
+--       rows = {
+--           { icon = item, title = item:name() },
+--           { text = "Choose", highlight = true },
+--           { h = { { button = { label = "Yes", onClick = yesFn } },
+--                   { button = { label = "No",  onClick = noFn  } } } },
+--           { button = { label = "Later", onClick = laterFn } },
 --       },
 --   }
---
--- onClick gets the 1-based button index. Each button's callback is
--- one-shot. A dismissed window leaks its callbacks until the game exits
--- (a closure per button).
 ---
 
 local RPD = require "scripts/lib/commonClasses"
@@ -46,23 +76,29 @@ local function register(callback)
     return id
 end
 
-function window.show(spec)
+-- collect onClick handlers in the same document order java numbers buttons
+local function collect(node, callbacks)
+    if node.h then
+        for _, child in ipairs(node.h) do
+            collect(child, callbacks)
+        end
+    elseif node.button and node.button.onClick then
+        callbacks[#callbacks + 1] = node.button.onClick
+    end
+end
+
+-- build the Window without showing it (scenes that add it themselves)
+function window.build(spec)
     spec = spec or {}
 
-    local buttons = {}
     local callbacks = {}
-
-    for i, b in ipairs(spec.buttons or {}) do
-        if type(b) == "string" then
-            b = { label = b }
-        end
-        buttons[i] = { label = b.label or "", full = b.full or false }
-        callbacks[i] = b.onClick
+    for _, row in ipairs(spec.rows or {}) do
+        collect(row, callbacks)
     end
 
     -- one dispatcher per window: java passes the button index
     local callbackId = 0
-    if #buttons > 0 then
+    if #callbacks > 0 then
         callbackId = register(function(index)
             local fn = callbacks[index]
             if fn then
@@ -71,21 +107,20 @@ function window.show(spec)
         end)
     end
 
-    local luaSpec = {
-        title     = spec.title or "",
-        text      = spec.text or "",
-        highlight = spec.highlight or false,
-        buttons   = buttons,
+    local wnd = luajava.newInstance("com.nyrds.pixeldungeon.windows.ScriptedWindow", {
+        width     = spec.width,
+        padX      = spec.padX,
+        gap       = spec.gap,
+        valign    = spec.valign,
+        padBottom = spec.padBottom,
+        rows      = spec.rows,
         callback  = callbackId,
-    }
-    if spec.icon then
-        luaSpec.icon = spec.icon
-    end
-    if spec.width then
-        luaSpec.width = spec.width
-    end
+    })
+    return wnd
+end
 
-    local wnd = luajava.newInstance("com.nyrds.pixeldungeon.windows.ScriptedWindow", luaSpec)
+function window.show(spec)
+    local wnd = window.build(spec)
     RPD.GameScene:show(wnd)
     return wnd
 end

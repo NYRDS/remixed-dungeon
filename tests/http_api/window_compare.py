@@ -41,6 +41,8 @@ def shot(name):
     return path
 
 
+PAIRS = sys.argv[2].split(',') if len(sys.argv) > 2 else []
+
 HEAP_KINDS = ('local RPD = require "scripts/lib/commonClasses" local h = RPD.Dungeon.hero '
               'local heap = RPD.Dungeon.level:getHeap(h.pos) if not heap then return "no heap" end '
               'local t = {} for i = 0, heap.items:size() - 1 do t[#t+1] = heap.items:get(i):getEntityKind() end '
@@ -53,14 +55,31 @@ def sub_class():
 
 def main():
     results = {}
-    # sizes recorded from the java WndChooseWay before it was removed
-    expected = {"chooseway_lua": "160x109", "chooseway_lua_lich": "160x139"}
+    # sizes of the java originals, recorded before they were removed
+    expected = {"chooseway_lua": "160x109", "chooseway_lua_lich": "160x139",
+                "tileskind_lua": "100x138", "balance_lua": "120x96"}
     for wnd, size in expected.items():
         r = api(f"/debug/open_window?wnd={wnd}")
         time.sleep(1.5)
         shot(wnd)
         results[wnd] = r
-        print(wnd, r, "expected size", size, "OK" if r.get("size") == size else "MISMATCH")
+        print(wnd, r.get("size"), "expected", size, "OK" if r.get("size") == size else "MISMATCH")
+
+    # java-vs-lua pairs for the windows still having a java twin
+    from PIL import Image, ImageChops
+    for name in PAIRS:
+        shots = {}
+        for variant in ("java", "lua"):
+            r = api(f"/debug/open_window?wnd={name}_{variant}")
+            time.sleep(1.5)
+            shots[variant] = shot(f"{name}_{variant}")
+            results[f"{name}_{variant}"] = r
+        a = Image.open(shots["java"]).convert("RGB")
+        b = Image.open(shots["lua"]).convert("RGB")
+        diff = ImageChops.difference(a, b)
+        px = sum(1 for p in diff.getdata() if p != (0, 0, 0))
+        print(f"visual {name}: java {results[name + '_java'].get('size')} vs lua "
+              f"{results[name + '_lua'].get('size')}, differing px = {px}")
 
     # behaviour: the lua window must complete the mastery on button press
     before = sub_class()
@@ -87,6 +106,24 @@ def main():
     click3 = api("/debug/window_click?index=3")
     print("cancel:", click3, "subclass still", sub_class())
     print("click with no window:", get("/debug/window_click?index=1").decode())
+
+    LUA = 'local RPD = require "scripts/lib/commonClasses" %s'
+
+    # weightstone balance on the hero's own items: applies speed, consumes the stone
+    print(lua(LUA % 'local b = RPD.Dungeon.hero:getBelongings() '
+                    'local w = RPD.item("Sword") w:collect(b.backpack) local st = RPD.item("Weightstone") st:collect(b.backpack) '
+                    'require "scripts/windows/weightBalance".show(w, st) return "shown"'))
+    time.sleep(1.0)
+    print("balance buttons:", get("/debug/window_click?index=1").decode())
+    print(lua(LUA % 'local b = RPD.Dungeon.hero:getBelongings() '
+                    'return "imbue=" .. tostring(b:getItem("Sword").imbue:name()) .. " stones left=" .. tostring(b:getItem("Weightstone"))'))
+
+    # tiles-kind: new look written, question marked as asked
+    print("tiles asked before:", lua(LUA % 'return tostring(RPD.Dungeon:tilesQuestionAsked())'))
+    api("/debug/open_window?wnd=tileskind_lua")
+    time.sleep(1.0)
+    print("tiles click:", get("/debug/window_click?index=2").decode())
+    print("tiles asked after:", lua(LUA % 'return tostring(RPD.Dungeon:tilesQuestionAsked())'))
 
 
 if __name__ == "__main__":

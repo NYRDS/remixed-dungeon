@@ -1264,6 +1264,20 @@ public class Dungeon {
         }
     }
 
+    // the tiles-kind dialog (scripts/windows/tilesKind.lua): has the player
+    // answered the "new look" question yet
+    @LuaInterface
+    public static boolean tilesQuestionAsked() {
+        return Preferences.INSTANCE.getBoolean(CommonPrefs.KEY_TILES_QUESTION_ASKED, false);
+    }
+
+    @LuaInterface
+    public static void applyTilesMode(boolean newTiles) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_TILES_QUESTION_ASKED, true);
+        Preferences.INSTANCE.put(CommonPrefs.KEY_USE_ISOMETRIC_TILES, newTiles);
+        setIsometricMode(newTiles);
+    }
+
     public static void setIsometricMode(boolean isometricMode) {
         EventCollector.setSessionData("isometricMode", String.valueOf(isometricMode));
         Dungeon.isometricMode = isometricMode;

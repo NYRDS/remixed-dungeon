@@ -2986,3 +2986,43 @@ Mod sweep 7/7. html and android not run this round.
 Trap for the next round: a lua table passed to java arrives as `LuaTable` -
 read strings with `tojstring()` (`optstring` wants a `LuaString` default),
 userdata with `isuserdata()` before `touserdata()`.
+
+## Wnd migration round 2 SHIPPED (2026-12-01) — row spec on the VBox/HBox pair
+
+`ScriptedWindow` no longer places widgets by hand: the spec is a vertical
+box of rows, a row is a widget or `{ h = { widgets... } }` (a horizontal
+box, nestable). The full spec is documented in the header of
+`scripts/lib/window.lua` (`window.show` / `window.build` = without showing).
+Widgets: `text` (size/highlight/color/maxWidth), `icon` + `title` (item
+title bar), `image` (+ `title`), `button` (width number | `"half"` |
+`"auto"` | full; `enabled`). Window knobs: `width`, `padX`, `gap`,
+`valign`, `padBottom`; row knobs: `align`, `gap` (default 0), `dx`.
+
+Migrated and their java classes deleted, each pixel-identical to the java
+original before deletion (0 differing px):
+
+| lua | was | exercises |
+|---|---|---|
+| `scripts/lib/chooseWay.lua` | WndChooseWay | item title bar, highlighted text, two half-width buttons + full cancel |
+| `scripts/windows/tilesKind.lua` | WndTilesKind | centered rows, image, auto-size buttons spread with `align="width"` |
+| `scripts/windows/weightBalance.lua` | WndBalance | `padX`, conditional buttons, `dx` row |
+
+Bridges for what lua cannot do: `ItemUtils.imbueWeapon` (Weapon.imbue is a
+field), `Dungeon.tilesQuestionAsked` / `Dungeon.applyTilesMode` (prefs +
+isometric mode). The InterlevelScene hook builds the tiles-kind window with
+`tilesKind.make()` because that scene adds windows itself.
+
+Box facts that cost time (keep for the next windows):
+
+- `VBox._measure` always sets its height to sum(row + gap) INCLUDING a
+  trailing gap and overrides any height set on it; the window height is
+  `(int)(childsHeight + padBottom)` - trim with a negative `padBottom`.
+- `IconTitle` measured at construction is 22px (label font metrics not
+  normalized); after a later layout it is 18px with the label at y=9. The
+  java windows reserved 22 and rendered 18 - `TitleBar` does the same
+  (`height()` reports the reserved height).
+- An `HBox` reports its children's width plus a trailing gap too: a
+  `center` row of one 116px child in a 116px box lands 1px left. Prefer
+  left rows with `padX`.
+- Java statics are colon-called from lua (`RPD.Dungeon:applyTilesMode(x)`);
+  a dot call hands the first argument as self.
