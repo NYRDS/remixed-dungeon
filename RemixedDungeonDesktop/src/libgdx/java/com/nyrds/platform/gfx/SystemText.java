@@ -291,9 +291,13 @@ public class SystemText extends SystemTextBase {
     }
 
     // gdx's self-made page is next-pow2(sqrt(lineHeight^2 * chars)) which
-    // overshoots narrow-glyph fonts 2-4x; tight 512 pages hold the same pixels
+    // overshoots narrow-glyph fonts 2-4x; tight 512 pages hold the same pixels.
+    // Guillotine + pad 2, NOT Skyline + pad 1: gdx 1.12.1's Skyline misplaces
+    // padded glyphs near the page edges - cells overlap (694 overlapping pairs
+    // at the zh charset, e.g. 是's cell written over by 很 -> chars render
+    // "partially drawn"); Guillotine packs the same charset with 0 overlaps.
     private static PixmapPacker newFontPacker(FreeTypeFontParameter params) {
-        PixmapPacker packer = new PixmapPacker(512, 512, Pixmap.Format.RGBA8888, 1, false, new PixmapPacker.SkylineStrategy());
+        PixmapPacker packer = new PixmapPacker(512, 512, Pixmap.Format.RGBA8888, 2, false, new PixmapPacker.GuillotineStrategy());
         packer.setTransparentColor(params.color);
         packer.getTransparentColor().a = 0;
         if (params.borderWidth > 0) {
