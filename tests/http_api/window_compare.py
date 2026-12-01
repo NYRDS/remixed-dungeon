@@ -57,7 +57,8 @@ def main():
     results = {}
     # sizes of the java originals, recorded before they were removed
     expected = {"chooseway_lua": "160x109", "chooseway_lua_lich": "160x139",
-                "tileskind_lua": "100x138", "balance_lua": "120x96"}
+                "tileskind_lua": "100x138", "balance_lua": "120x96",
+                "stepontrap_lua": "160x58", "chasmjump_lua": "160x58"}
     for wnd, size in expected.items():
         r = api(f"/debug/open_window?wnd={wnd}")
         time.sleep(1.5)
@@ -124,6 +125,29 @@ def main():
     time.sleep(1.0)
     print("tiles click:", get("/debug/window_click?index=2").decode())
     print("tiles asked after:", lua(LUA % 'return tostring(RPD.Dungeon:tilesQuestionAsked())'))
+
+    # step-on-trap: the real java trigger -> lua dialog; Yes confirms the step,
+    # No leaves the flag down (the hero stays interrupted, like the java original)
+    print("trap Yes:", lua(LUA % 'RPD.TrapHelper:heroTriggerTrap(RPD.Dungeon.hero) return "triggered"'))
+    time.sleep(1.0)
+    print("  click:", get("/debug/window_click?index=1").decode(),
+          "flag:", lua(LUA % 'return tostring(RPD.TrapHelper.stepConfirmed)'))
+    print("  reset:", lua(LUA % 'RPD.TrapHelper:heroPressed() return tostring(RPD.TrapHelper.stepConfirmed)'))
+    print("trap No:", lua(LUA % 'RPD.TrapHelper:heroTriggerTrap(RPD.Dungeon.hero) return "triggered"'))
+    time.sleep(1.0)
+    print("  click:", get("/debug/window_click?index=2").decode(),
+          "flag:", lua(LUA % 'return tostring(RPD.TrapHelper.stepConfirmed)'))
+
+    # chasm jump: same shape on Chasm.jumpConfirmed
+    print("chasm Yes:", lua(LUA % 'RPD.Chasm:heroJump(RPD.Dungeon.hero) return "triggered"'))
+    time.sleep(1.0)
+    print("  click:", get("/debug/window_click?index=1").decode(),
+          "flag:", lua(LUA % 'return tostring(RPD.Chasm.jumpConfirmed)'))
+    print("  reset:", lua(LUA % 'RPD.Chasm.jumpConfirmed = false return "reset"'))
+    print("chasm No:", lua(LUA % 'RPD.Chasm:heroJump(RPD.Dungeon.hero) return "triggered"'))
+    time.sleep(1.0)
+    print("  click:", get("/debug/window_click?index=2").decode(),
+          "flag:", lua(LUA % 'return tostring(RPD.Chasm.jumpConfirmed)'))
 
 
 if __name__ == "__main__":

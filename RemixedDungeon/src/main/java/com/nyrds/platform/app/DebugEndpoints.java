@@ -3448,6 +3448,10 @@ public class DebugEndpoints {
     // caveman: UI test aid - shows a real window on the game thread and reports its
     // geometry against the WndHelper budget, so window layout can be verified
     // without tapping the actual UI. wnd=petbag|petoptions|petselect|herobag|optionstest
+    // java-vs-lua sample pairs close the previous sample itself: no debug endpoint
+    // dismisses a java window otherwise
+    private static Window lastSampleWindow;
+
     public static NanoHTTPD.Response handleDebugOpenWindow(NanoHTTPD.IHTTPSession session) {
         try {
             String query = session.getQueryParameterString();
@@ -3593,6 +3597,24 @@ public class DebugEndpoints {
                             CoerceJavaToLua.coerce(ItemFactory.itemByName("Sword")),
                             CoerceJavaToLua.coerce(ItemFactory.itemByName("Weightstone"))};
                         Window w = (Window) make.invoke(args).arg1().checkuserdata();
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
+                    // step-on-trap and chasm-jump questions: lua dialogs
+                    // (scripts/windows/{stepOnTrap,chasmJump}.lua, migration r3;
+                    // the java WndOptions subclasses are gone)
+                    case "stepontrap_lua":
+                    case "chasmjump_lua": {
+                        boolean trap = wndParam.startsWith("stepontrap");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        LuaValue mod = LuaEngine.require(trap ? "scripts/windows/stepOnTrap" : "scripts/windows/chasmJump");
+                        Window w = (Window) mod.get("show").invoke(CoerceJavaToLua.coerce(hero)).arg1().checkuserdata();
+                        lastSampleWindow = w;
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
