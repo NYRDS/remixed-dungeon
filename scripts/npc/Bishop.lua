@@ -314,9 +314,9 @@ return mob.init({
         RPD.chooseOption( dialog,
                 "Bishop_title",
                 "Bishop_text",
-                RPD.textById("Bishop_lesser_bless"):format(lesserPrice),
-                RPD.textById("Bishop_great_bless"):format(greatPrice),
-                RPD.textById("Bishop_remove_curse"):format(removeCursePrice),
+                RPD.format("Bishop_lesser_bless", lesserPrice),
+                RPD.format("Bishop_great_bless", greatPrice),
+                RPD.format("Bishop_remove_curse", removeCursePrice),
                 "Bishop_not_interested"
         )
     end,

@@ -50,21 +50,21 @@ return mob.init({
             instruction = "WndPriest_Instruction2_f"
         end
 
-        local text = RPD.textById(instruction) .. "\n" .. RPD.textById("WndPriest_Instruction2"):format(healCost)
+        local text = RPD.textById(instruction) .. "\n" .. RPD.format("WndPriest_Instruction2", healCost)
 
         if #pets > 0 then
             RPD.chooseOption(dialog,
                     self:getName(),
                     text,
-                    RPD.textById("WndPriest_Heal"):format(healCost),
-                    RPD.textById("WndPriest_Heal_Minions"):format(minionCost),
+                    RPD.format("WndPriest_Heal", healCost),
+                    RPD.format("WndPriest_Heal_Minions", minionCost),
                     "WndMovieTheatre_No"
             )
         else
             RPD.chooseOption(dialog,
                     self:getName(),
                     text,
-                    RPD.textById("WndPriest_Heal"):format(healCost),
+                    RPD.format("WndPriest_Heal", healCost),
                     "WndMovieTheatre_No"
             )
         end

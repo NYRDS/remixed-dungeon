@@ -28,7 +28,7 @@ return object.init{
     end,
 
     info = function(self, object, level)
-        return RPD.textById("ConcreteBlock_Description"):format(self:restoreData().str)
+        return RPD.format("ConcreteBlock_Description", self:restoreData().str)
     end,
 
     name = function(self, object, level)

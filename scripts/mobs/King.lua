@@ -42,7 +42,7 @@ return mob.init{
 
     die = function(self, cause)
         RPD.CharUtils:validateBossSlain("BOSS_SLAIN_4")
-        self:yell(RPD.textById("King_Info1"):format(RPD.Dungeon.hero:getHeroClass():title()))
+        self:yell(RPD.format("King_Info1", RPD.Dungeon.hero:getHeroClass():title()))
     end,
 
     notice = function(self)

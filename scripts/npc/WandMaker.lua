@@ -97,7 +97,7 @@ return mob.init({
                     reward:identify()
                     chr:collectAnimated(reward)
 
-                    self:say(RPD.textById("WndWandmaker_Farawell"):format(chr:className()))
+                    self:say(RPD.format("WndWandmaker_Farawell", chr:className()))
                     self:remove()
 
                     quest.complete(QUEST)
@@ -108,7 +108,7 @@ return mob.init({
                 RPD.textById("WndWandmaker_Battle"),
                 RPD.textById("WndWandmaker_NonBattle"))
             else
-                local reminder = RPD.textById(questItemName(st.alternative) .. "2"):format(chr:className())
+                local reminder = RPD.format(questItemName(st.alternative) .. "2", chr:className())
                 RPD.showQuestWindow(self, reminder)
             end
         else

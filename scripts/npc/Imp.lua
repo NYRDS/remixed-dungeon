@@ -67,7 +67,7 @@ return mob.init({
 
         if not st.given and RPD.CharUtils:isVisible(self) then
             if not data.seenBefore then
-                self:say(RPD.textById("Imp_Hey"):format(RPD.Dungeon.hero:className()))
+                self:say(RPD.format("Imp_Hey", RPD.Dungeon.hero:className()))
             end
             data.seenBefore = true
         else
@@ -95,7 +95,7 @@ return mob.init({
                     reward:identify()
                     chr:collectAnimated(reward)
 
-                    self:say(RPD.textById("Imp_Cya"):format(RPD.Dungeon.hero:className()))
+                    self:say(RPD.format("Imp_Cya", RPD.Dungeon.hero:className()))
                     self:remove()
 
                     quest.complete(QUEST)
@@ -105,7 +105,7 @@ return mob.init({
                 RPD.textById("WndImp_Message"),
                 RPD.textById("WndImp_Reward"))
             else
-                local reminder = RPD.textById(st.alternative and "Imp_Monks2" or "Imp_Golems2"):format(chr:className())
+                local reminder = RPD.format(st.alternative and "Imp_Monks2" or "Imp_Golems2", chr:className())
                 RPD.showQuestWindow(self, reminder)
             end
         else

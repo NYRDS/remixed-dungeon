@@ -44,7 +44,7 @@ return mob.init({
             end
         end
 
-        local text = RPD.textById("WndFortuneTeller_Instruction"):format(price)
+        local text = RPD.format("WndFortuneTeller_Instruction", price)
 
         if unknown > 0 then
             RPD.chooseOption(dialog,
