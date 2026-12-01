@@ -72,6 +72,7 @@
     <string name="Armor_Info2">\n\nDo sức mạnh không đủ, tốc độ di chuyển và kỹ năng phòng thủ của bạn bị giảm.</string>
     <string name="Armor_Info3">\n\nDo sức mạnh không đủ, mặc chiếc giáp này sẽ giảm tốc độ di chuyển và kỹ năng phòng thủ của bạn.</string>
     <string name="Armor_Info4">\n\nĐiển hình %1 cung cấp khả năng hấp thụ sát thương lên đến %2 điểm mỗi lần tấn công và yêu cầu %3 điểm sức mạnh.</string>
+    <string name="Armor_Info5">Chiếc giáp này có lẽ quá nặng cho bạn.</string>
     <string name="Armor_Info6">Nó được khắc chữ.</string>
     <string name="Armor_Info7b">và vì nó bị nguyền rủa, bạn không thể cởi nó ra</string>
     <string name="Armor_Info8">
@@ -84,6 +85,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ArmoredStatue_Name_Objective">tượng hoạt động</string>
     <string name="Artifact_Limit">Bạn chỉ có thể trang bị 2 hiện vật cùng lúc.</string>
     <string name="AttackDelay_Increased">Không thể vung %s theo cách này. Những nhát chém chậm chạp, hơi thở nặng nề…</string>
+    <string name="Attack_Cooldown">Thời gian hồi chiêu</string>
     <string name="Attack_Range">Tầm tấn công</string>
     <string name="AwarenessBuff_Info">Các giác quan đã nhạy bén, giúp nhận thức rõ hơn về môi trường xung quanh.</string>
     <string name="AzuterronNPC_Desc">Một nhân vật bí ẩn bị bao quanh bởi sương mù đen.</string>
@@ -483,6 +485,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Codex_ACRead">ĐỌC</string>
     <string name="Codex_Blinded">Bạn không thể đọc khi bị mù</string>
     <string name="Codex_Info">Một trong nhiều cuốn sách có thể tìm thấy ở bất kỳ thư viện nào</string>
+    <string name="Codex_Story_0">Và Ngài tạo ra Watabou Pixel Dungeon. Và Ngài nhìn vào tác phẩm của Ngài. Và Ngài thấy rằng đó là tốt!</string>
     <string name="Codex_Story_10">Glyph Entangle - Anh hùng có thể nhận được giáp thảo mộc, nhưng đồng thời cũng có thể bị rễ cây trói chân.</string>
     <string name="Codex_Story_11">Vũ khí tàn nhẫn - Khi trúng đòn thành công, có thể giết mục tiêu ngay lập tức (hoặc gây đến 2x sát thương cho boss).</string>
     <string name="Codex_Story_12">Vũ khí rực lửa - Khi đánh trúng, gây thêm sát thương cho mục tiêu và có thể đốt nó.</string>
@@ -2785,6 +2788,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

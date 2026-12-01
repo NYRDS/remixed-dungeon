@@ -1420,6 +1420,7 @@
     <string name="NatureArmorSpell_Name">Natuur Pantser</string>
     <string name="NecromancerArmor_Info">Deze pantser stelt de Nekromant in staat om maximaal twee Doodskinderen te bezweren tegen een kostprijs van 5 zielen per stuk. Deze ondoorloepige dienaars zullen hun meester volgen en zijn vijanden aanvallen. De Doodskinderen worden sterker met elk heldenniveau.</string>
     <string name="NecromancerArmor_Info2">Het dragen van deze pantser stelt de necromancer in staat de \&quot;Necrotism\&quot; vaardigheid te gebruiken, die een magische pest verspreidt die elk wezen in de buurt kan besmetten, dood of levend.</string>
+    <string name="NecromancerArmor_Name">Botpanser</string>
     <string name="NecromancerArmor_NotNecromancer">Alleen necromanten kunnen dit harnas gebruiken!</string>
     <string name="NecromancerNPC_Desc">Deze man van middelbare leeftijd lijkt zowel licht geïrriteerd als enthousiast te zijn. Hij draagt een samengesteld pantser van aan elkaar gehouden botfragmenten.</string>
     <string name="NecromancerNPC_Gender">masculine</string>
@@ -1439,6 +1440,7 @@
     <string name="Necromancy_BecameALich">Je bent een Lich geworden! Je krachten groeien en je zielcapaciteit is verdubbeld! Maar je hebt %1 krachtspunten verloren.</string>
     <string name="Necromancy_Death">Je hebt al je levenskracht uitgeput tijdens het beoefenen van necromantie.</string>
     <string name="Necromancy_NotEnoughSouls">Je hebt niet genoeg zielen om een \&quot;%1$s\&quot;-spreuk te gebruiken.</string>
+    <string name="Necromancy_ReincarnationName">Reïncarnatie</string>
     <string name="Necromancy_ReincarnationTriggered">Je krachten verwerpen de dood zelf! Maar je verloor alle verzamelde zielen en bezittingen.</string>
     <string name="Necromancy_SoulsCountLabel">Zielen</string>
     <string name="Necromancy_SummonDeathlingName">Doodling oproepen</string>
@@ -2761,6 +2763,7 @@
     <string name="gdpr_agree">Ja, ik ga akkoord</string>
     <string name="gdpr_choose">Maak uw keuze</string>
     <string name="gdpr_disagree">Nee, bedankt</string>
+    <string name="gdpr_text">Remixed Dungeon personaliseert uw advertentie-ervaring met behulp van Admob en Appodeal (verder aangeduid als advertentieaanbieders). Advertentieaanbieders en hun partners kunnen persoonsgegevens verzamelen en verwerken, zoals apparaatidentificatoren, demografische en interessegegevens, om u een op maat gemaakte advertentie-ervaring te bieden. Door in te stemmen met deze verbeterde advertentie-ervaring, zult u advertenties zien die advertentieaanbieders en hun partners als relevanter voor u achten.\n\nDoor akkoord te gaan, bevestigt u dat u ouder bent dan 16 jaar en wenst een gepersonaliseerde advertentie-ervaring.\n\n</string>
     <string name="gdpr_title">Personaliseer uw advertentie-ervaring</string>
     <string name="town_deco_INN_sign_desc">Het lijkt erop dat er een herberg in dat gebouw zit.</string>
     <string name="town_deco_INN_sign_name">Herbergsbord</string>
@@ -3001,6 +3004,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 
