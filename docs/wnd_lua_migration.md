@@ -85,7 +85,14 @@ Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
 - **LuaSandbox hides methods.** Game scripts can only call methods present in
   the generated `lua-interface-map.json` (@LuaInterface whitelists); a missing
   entry surfaces as the method being nil. `Hero.resume()` needed the
-  annotation. Static field READ/WRITE on unregistered classes is warn+allow.
+  annotation (load-bearing on html; on desktop the member checks are dead
+  code and only bindClass is gated - unregistered classes are warn+allow).
+- **Every class bound in commonClasses must be in the interface map** or html
+  dies at bind time (desktop just warns). Nested types need the processor's
+  nested-type support AND are keyed DOTTED (`Belongings.Slot`) in the map
+  while the sandbox/binds use `$`; the ReflectionSupplier regex now accepts
+  `$`. Enum CONSTANTS of bound enums are not yet exposed on html - revisit
+  when html boots (mods use `RPD.Slot.ARMOR` etc.).
 - **Spec collectors must walk every box kind.** `window.build`'s lua-side
   `collect()` registered onClicks for `h` boxes only - buttons inside the new
   `v` boxes rendered but their callbacks never fired (silent no-op clicks).
@@ -120,7 +127,27 @@ Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
   java deleted).
 - **r3 (this round)**: nested `v` boxes; `icon` accepts any Image;
   `window.options{}` helper; Icons + TrapHelper bindings; Hero.resume
-  whitelisted; WndStepOnTrap → stepOnTrap.lua, WndChasmJump → chasmJump.lua
+  annotated; WndStepOnTrap → stepOnTrap.lua, WndChasmJump → chasmJump.lua
   (java deleted; both 0 differing px at 160x58 vs the java twins before
   deletion; full Yes/No flag flows verified through the real java triggers).
-  html + android live check of ScriptedWindow - see bd ipqj.
+
+  Platform check (bd ipqj):
+  - **desktop**: full suite green on the final build, mod sweep 7/7 PASS.
+  - **android** (fdroid debug apk, API 24 emulator): dialogs open (120x53 /
+    120x58 portrait), real-trigger flows pass, screenshot vision-checked
+    (TITLE_COLOR title, clean render). `&trap` html-style entry params are
+    html-only; android uses the same /debug endpoints as desktop.
+  - **html**: the bundle builds with all r3 code, but boot was (and is)
+    broken - fixed this round: `commonClasses.lua` died at bind time since
+    the items migration (Nov 26): 8 bound classes were absent from the html
+    interface map (MasteryItem r1, TrapHelper/Icons r3, plus pre-existing
+    ClassArmor and the nested Slot/Glyph/Enchantment/Reason). Fix: the
+    annotation processor now keys NESTED annotated types by their own
+    (dotted) name instead of crediting the outer class, the ReflectionSupplier
+    regex accepts `$`, and all 8 classes carry @LuaInterface. html now boots
+    past script loading; the NEXT blocker is pre-existing debt:
+    InitHero.json hero init stack-overflows on TeaVM
+    ("bad InitHero.json ... Maximum call stack size exceeded", item creation
+    chain) - tracked in bd. Notably the desktop "sandbox" never hid members
+    (canAccessMethod/canAccessField have no callers; only bindClass is
+    gated) - Hero.resume's annotation is only load-bearing on html.

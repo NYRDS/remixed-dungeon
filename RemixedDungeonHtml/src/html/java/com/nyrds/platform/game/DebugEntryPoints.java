@@ -2,6 +2,9 @@ package com.nyrds.platform.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
+import com.nyrds.pixeldungeon.levels.objects.Trap;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.utils.GameControl;
@@ -11,7 +14,9 @@ import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.platform.util.PUtil;
 import com.watabou.pixeldungeon.Dungeon;
+import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
+import com.watabou.pixeldungeon.levels.traps.TrapHelper;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -80,6 +85,12 @@ final class DebugEntryPoints {
 		// (debug verification of the web save pipeline)
 		final boolean fSave = "1".equals(param(search, "save"));
 
+		// &trap=1[&step=1][&confirm=1]: the step-on-trap dialog check (html
+		// has no HTTP debug API - this drives the real flow from the URL)
+		final boolean fTrap = "1".equals(param(search, "trap"));
+		final boolean fStep = fTrap && "1".equals(param(search, "step"));
+		final boolean fConfirm = fTrap && "1".equals(param(search, "confirm"));
+
 		int x = -1, y = -1, cell = -1;
 		try {
 			String sx = param(search, "x");
@@ -139,7 +150,7 @@ final class DebugEntryPoints {
 					GameControl.startNewGame(fHero, fDifficulty, false);
 					PUtil.slog("EP2", "startNewGame returned");
 					fired = true;
-					if (!place && !fSave && !fFight) {
+					if (!place && !fSave && !fFight && !fTrap) {
 						return;
 					}
 					Gdx.app.postRunnable(this);
@@ -192,6 +203,88 @@ final class DebugEntryPoints {
 					return;
 				}
 				placeHero(fLevel, fX, fY, fCell);
+				if (fTrap) {
+					trapCheck(fStep, fConfirm);
+				}
+			}
+		});
+	}
+
+	// &trap=1: place a visible trap next to the hero once in the game
+	// &step=1: drive one real Hero.getCloser toward it (the step-on-trap
+	//          question - scripts/windows/stepOnTrap.lua on every platform)
+	// &confirm=1: wait for the dialog, press its Yes button (the lua
+	//             callback path), re-step and report where the hero ended up
+	private static void trapCheck(final boolean step, final boolean confirm) {
+		Level level = Dungeon.level;
+		int heroPos = Dungeon.hero.getPos();
+		int trapCell = -1;
+		// the cell to the right first, then the other straight neighbours
+		for (int d : new int[]{1, -1, -level.getWidth(), level.getWidth()}) {
+			int c = heroPos + d;
+			if (level.cellValid(c) && level.passable[c] && Actor.findChar(c) == null) {
+				trapCell = c;
+				break;
+			}
+		}
+		if (trapCell < 0) {
+			PUtil.slog("EP2", "trap: no passable neighbour of " + heroPos);
+			return;
+		}
+		level.putLevelObject(Trap.makeSimpleTrap(trapCell, LevelObjectsFactory.TOXIC_TRAP, false));
+		PUtil.slog("EP2", "trap: visible ToxicTrap at " + trapCell + ", hero at " + heroPos);
+		if (!step && !confirm) {
+			return;
+		}
+
+		final int fTrapCell = trapCell;
+		GameLoop.pushUiTask(new Runnable() {
+
+			private int polls;
+			private boolean stepped;
+			private boolean confirmed;
+			private int settle;
+
+			@Override
+			public void run() {
+				bumpPollCount();
+				if (!stepped) {
+					PUtil.slog("EP2", "trap: hero.getCloser(" + fTrapCell + ")");
+					Dungeon.hero.getCloser(fTrapCell);
+					stepped = true;
+					if (!confirm) {
+						return;
+					}
+					Gdx.app.postRunnable(this);
+					return;
+				}
+				if (!confirmed) {
+					ScriptedWindow wnd = ScriptedWindow.lastShown();
+					if (wnd == null) {
+						if (++polls > MAX_GAME_SCENE_POLLS) {
+							PUtil.slog("EP2", "trap: the step-on-trap dialog never appeared");
+							return;
+						}
+						Gdx.app.postRunnable(this);
+						return;
+					}
+					PUtil.slog("EP2", "trap: dialog is up, pressing Yes");
+					wnd.debugClick(1);
+					confirmed = true;
+					Gdx.app.postRunnable(this);
+					return;
+				}
+				// after Yes: confirmed step, re-step and let the trap fire
+				if (settle == 0) {
+					PUtil.slog("EP2", "trap: stepConfirmed=" + TrapHelper.stepConfirmed);
+					Dungeon.hero.getCloser(fTrapCell);
+				}
+				if (++settle <= 120) {
+					Gdx.app.postRunnable(this);
+					return;
+				}
+				PUtil.slog("EP2", "trap: done, hero at " + Dungeon.hero.getPos()
+						+ " hp=" + Dungeon.hero.hp() + " (trap cell " + fTrapCell + ")");
 			}
 		});
 	}
