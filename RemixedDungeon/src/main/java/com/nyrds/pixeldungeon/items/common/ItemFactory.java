@@ -8,6 +8,7 @@ import com.nyrds.pixeldungeon.items.artifacts.CandleOfMindVision;
 import com.nyrds.pixeldungeon.items.artifacts.SpellBook;
 import com.nyrds.pixeldungeon.items.books.TomeOfKnowledge;
 import com.nyrds.pixeldungeon.items.chaos.ChaosArmor;
+import com.nyrds.pixeldungeon.items.chaos.ChaosBlade;
 import com.nyrds.pixeldungeon.items.chaos.ChaosBow;
 import com.nyrds.pixeldungeon.items.chaos.ChaosCrystal;
 import com.nyrds.pixeldungeon.items.chaos.ChaosStaff;
@@ -320,6 +321,7 @@ public class ItemFactory {
         registerItemClass(WandOfTelekinesis.class);
         registerItemClass(WandOfTeleportation.class);
         registerItemClass(ChaosStaff.class);
+        registerItemClass(ChaosBlade.class);
         registerItemClass(ChaosSword.class);
         registerItemClass(Spear.class);
         registerItemClass(SacrificialSword.class);
