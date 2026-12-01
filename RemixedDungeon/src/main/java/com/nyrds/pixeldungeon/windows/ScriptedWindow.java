@@ -26,9 +26,10 @@ import org.luaj.vm2.LuaValue;
  * out with the VBox/HBox pair; the logic stays in the button callbacks, which
  * travel by id - lua closures coerce to null across the bridge on html.
  *
- * A spec is a vertical box of rows; a row is either one widget spec or
- * { h = { widgets... } } - a horizontal box. Buttons are numbered in document
- * order and the window callback receives that 1-based index.
+ * A spec is a vertical box of rows; a row is either one widget spec or a
+ * nested box: { h = { widgets... } } horizontal, { v = { widgets... } }
+ * vertical. Buttons are numbered in document order and the window callback
+ * receives that 1-based index.
  */
 @LuaInterface
 public class ScriptedWindow extends Window {
@@ -87,7 +88,7 @@ public class ScriptedWindow extends Window {
         lastShown = new WeakReference<>(this);
     }
 
-    // one spec node -> a placed component (a horizontal box for { h = {...} })
+    // one spec node -> a placed component ({ h = {...} } or { v = {...} } boxes)
     private Gizmo build(LuaValue node) {
         LuaValue h = node.get("h");
         if (h.istable()) {
@@ -100,6 +101,20 @@ public class ScriptedWindow extends Window {
                 hbox.add(child);
             }
             return hbox;
+        }
+
+        LuaValue v = node.get("v");
+        if (v.istable()) {
+            // a nested vertical box: widgets stacked tight (gap 0) inside the
+            // padded rows, like the button stack of the java WndOptions
+            VBox nested = new VBox();
+            nested.setGap(node.get("gap").optint(0));
+            for (int i = 1; i <= v.length(); i++) {
+                Gizmo child = build(v.get(i));
+                built.add(child);
+                nested.add(child);
+            }
+            return nested;
         }
 
         if (node.isuserdata()) {
@@ -130,12 +145,27 @@ public class ScriptedWindow extends Window {
 
         String image = str(node.get("image"));
         LuaValue item = node.get("icon");
-        if (item.isuserdata() && item.touserdata() instanceof Item) {
-            TitleBar titlebar = new TitleBar();
-            titlebar.icon(new ItemSprite((Item) item.touserdata()));
-            titlebar.label(str(node.get("title")));
-            titlebar.place(innerWidth);
-            return titlebar;
+        if (item.isuserdata()) {
+            Object icon = item.touserdata();
+            if (icon instanceof Item) {
+                TitleBar titlebar = new TitleBar();
+                titlebar.icon(new ItemSprite((Item) icon));
+                titlebar.label(str(node.get("title")));
+                titlebar.place(innerWidth);
+                return titlebar;
+            }
+            if (icon instanceof Image) {
+                // any ready Image: a char sprite (Char:newSprite()) or an icon
+                // (RPD.Icons.WARNING:get()); titled - a title bar, untitled - bare
+                String title = str(node.get("title"));
+                if (title.isEmpty()) {
+                    return (Image) icon;
+                }
+                TitleBar titlebar = new TitleBar((Image) icon, title);
+                titlebar.place(innerWidth);
+                return titlebar;
+            }
+            // anything else - not an icon at all, fall through to the text below
         }
         if (!image.isEmpty()) {
             String title = str(node.get("title"));

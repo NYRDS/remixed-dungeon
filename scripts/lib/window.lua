@@ -19,18 +19,23 @@
 --                     -gap to end flush with the last row
 -- rows       array    row specs, top to bottom
 --
--- A ROW is either a single WIDGET spec or a horizontal box:
+-- A ROW is either a single WIDGET spec or a nested box:
 --   dx = number  shifts the row sideways inside the padded box (default 0)
 --   { h = { widget, widget, ... },  align = "left", gap = 0 }
 --     align  "left" (default) | "center" | "right" | "width"
 --            "width" spreads the widgets edge to edge (gaps computed)
 --     gap    horizontal gap between the widgets
--- A widget inside an h box may itself be an h box: boxes nest.
+--   { v = { widget, widget, ... }, gap = 0 }
+--     gap    vertical gap between the widgets (default 0 - they touch)
+-- Widgets inside a box may themselves be boxes: boxes nest both ways.
 --
 -- WIDGETS (all strings are resolved text, not string ids - use RPD.textById)
 --   { text = "...", size = "regular"|"title", highlight = false,
 --     color = 0xCC33FF, maxWidth = <width> }          text block
 --   { icon = <Item>, title = "..." }                   title bar: item sprite + label
+--   { icon = <Image>, title = "..." }                  title bar from any ready Image
+--                    - a char sprite (chr:newSprite()) or an icon
+--                    (RPD.Icons.WARNING:get()); no title = the bare image
 --   { image = "ui/xyz_tiles.png", title = "..." }      image, or title bar when titled
 --   { button = { label = "...", onClick = function(index) end,
 --                width = <number>|"auto"|"half"|nil,
@@ -82,6 +87,10 @@ local function collect(node, callbacks)
         for _, child in ipairs(node.h) do
             collect(child, callbacks)
         end
+    elseif node.v then
+        for _, child in ipairs(node.v) do
+            collect(child, callbacks)
+        end
     elseif node.button and node.button.onClick then
         callbacks[#callbacks + 1] = node.button.onClick
     end
@@ -123,6 +132,35 @@ function window.show(spec)
     local wnd = window.build(spec)
     RPD.GameScene:show(wnd)
     return wnd
+end
+
+--- The java WndOptions shape: title (TITLE_COLOR), message, then the option
+-- buttons stacked full-width and tight (that stack is a nested v box, the
+-- rows otherwise spaced by Window.GAP = 2, same padding). The onSelect gets
+-- the 1-based option index, matching the java onSelect(index). Assumes the
+-- standard width fits the screen (the java one clamps to it via WndHelper).
+--   window.options{ title = "...", message = "...",
+--                   options = { "Yes", "No" },
+--                   onSelect = function(index) end }
+function window.options(spec)
+    local onSelect = spec.onSelect or function() end
+
+    local buttons = {}
+    for i, label in ipairs(spec.options or {}) do
+        buttons[#buttons + 1] = {
+            button = { label = label, onClick = function() onSelect(i) end }
+        }
+    end
+
+    return window.show{
+        padX = 2,
+        gap  = 2,
+        rows = {
+            { text = spec.title,    size = "title", color = 0xCC33FF },
+            { text = spec.message },
+            { v = buttons },
+        },
+    }
 end
 
 return window

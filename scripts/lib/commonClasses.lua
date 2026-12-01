@@ -336,6 +336,8 @@ local RPD = {
     Journal = luajava.bindClass("com.watabou.pixeldungeon.Journal"),
     Slot = luajava.bindClass("com.watabou.pixeldungeon.actors.hero.Belongings$Slot"),
     Chasm = luajava.bindClass("com.watabou.pixeldungeon.levels.features.Chasm"),
+    TrapHelper = luajava.bindClass("com.watabou.pixeldungeon.levels.traps.TrapHelper"),
+    Icons = luajava.bindClass("com.watabou.pixeldungeon.ui.Icons"),
     Mob   = luajava.bindClass("com.watabou.pixeldungeon.actors.mobs.Mob"),
     Heap  = luajava.bindClass("com.watabou.pixeldungeon.items.Heap"),
     -- classes behind migrated misc item kinds

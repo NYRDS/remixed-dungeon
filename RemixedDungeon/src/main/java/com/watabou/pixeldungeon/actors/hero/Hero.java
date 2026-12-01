@@ -328,6 +328,7 @@ public class Hero extends Char {
         setCurAction(null);
     }
 
+    @LuaInterface
     public void resume() {
         setCurAction(lastAction);
         lastAction = null;
