@@ -62,8 +62,10 @@ Gotchas that caused real player crashes (beta.23, 2026-11-30) — do not reintro
 
 - Strings in `RemixedDungeon/src/main/res/values*/strings_all.xml` use **positional
   printf specs** (`%1$d`, `%2$s`) — Android requires them for multi-arg resources.
-  Java's `String.format` handles `%n$`, but **LuaJ's `string.format` rejects it**
-  (crash: `invalid option '%$' to 'format'`).
+  Java's `String.format` handles `%n$`. The vendored luaj supports `%n$` too since
+  d2bbade (NYRDS/luaj branch `positional-format`), but raw `string.format` then
+  still renders StringsManager's auto-quote artifacts (`"3"`), so the next rule
+  remains the primary one.
 - Never call raw `:format` or `string.format` on `RPD.textById(...)` /
   `StringsManager:maybeId(...)` results in lua scripts. Use
   `RPD.format(id, args...)` (resolves the id, rewrites `%n$`, strips auto-quote
