@@ -390,6 +390,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ChaosCrystal_BladeFused">Vien ngoc hap thu vu khi cua ban va bien thanh hinh dang mot thanh kiem</string>
     <string name="ChaosCrystal_BowFused">Tinh thể hấp thụ cung của bạn và biến thành một cây Cung</string>
     <string name="ChaosCrystal_Fuse">DUNG HỢP</string>
+    <string name="ChaosCrystal_Info">Bạn cảm thấy các luồng năng lượng chạy qua tay bạn khi cầm nó.</string>
     <string name="ChaosCrystal_Info_1">Sức mạnh hỗn loạn chảy qua viên tinh thể này. Có lẽ nó có ích.</string>
     <string name="ChaosCrystal_Name">Huyền Tinh Kỳ Lạ</string>
     <string name="ChaosCrystal_Name_1">Tinh Thể Hỗn Loạn</string>
@@ -692,6 +693,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Eye_Kill">Tia tử thần của %s đã giết bạn...</string>
     <string name="Eye_Name">con mắt quỷ</string>
     <string name="Eye_Name_Objective">mắt ác</string>
+    <string name="Facilitations_Descriptions_0">Đột biến thể luôn bị đối xử với sự khinh bỉ và sợ hãi, nhưng sự vắng mặt của cơn đói sẽ một lần nữa cho bạn sự ưu việt, lần này trong việc chinh phục những tầng sâu của ngục.</string>
     <string name="Facilitations_Descriptions_1">Vẫn chưa rõ cha mẹ bạn là ai, nhưng khả năng hồi phục tự nhiên như troll sẽ giúp chữa lành mọi vết thương chiến đấu sắp tới.</string>
     <string name="Facilitations_Descriptions_2">Một nghiên cứu sâu sắc và kỹ lưỡng về thiên nhiên như một nguồn năng lượng sẽ cho phép bạn bổ sung dự trữ phép thuật của mình trong chuyến hành trình.</string>
     <string name="Facilitations_Descriptions_3">Siết chặt chiếc thắt lưng làm từ da quái người, được truyền lại cho mỗi thế hệ mới, bạn bước tiến về phía trước những điều chưa biết phía trước.</string>
@@ -1292,6 +1294,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Mods_AuthorSite">Trang tác giả:</string>
     <string name="Mods_CreatedBy">Tạo bởi:</string>
     <string name="Mods_Disclaimer">Mod được tạo ra bởi người chơi cho người chơi.\n\nMod đôi khi thay đổi lối chơi theo cách không thể đoán trước hoặc kỳ lạ, bạn đã được cảnh báo!\n\nĐội ngũ NYRDS không chịu trách nhiệm về nội dung, chất lượng hoặc ổn định của mod.\n\nTải về trên rủi ro của bạn và vui vẻ!</string>
+    <string name="Monk_Defense">đã chặn</string>
     <string name="Monk_Desc">Những nhà sư này là những người cuồng tín, đã dấn thân bảo vệ bí mật của thành phố khỏi kẻ xâm lược. Họ không sử dụng giáp trụ hay vũ khí nào, chỉ dựa vào nghệ thuật chiến đấu tay không.</string>
     <string name="Monk_Disarm">%1$s đã đánh rơi %2$s khỏi tay bạn!</string>
     <string name="Monk_Gender">masculine</string>
@@ -1565,6 +1568,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RaiseDead_NoKill">Bạn cần phải giết ai đó trước khi cố gắng hồi sinh.</string>
     <string name="RaiseDead_NoSpace">Hồi sinh thất bại vì không có không gian trống gần đây.</string>
     <string name="RankingsScene_NoGames">Chưa có ván chơi nào được chơi.</string>
+    <string name="RankingsScene_NoInfo">Không có thông tin bổ sung</string>
     <string name="RankingsScene_Title">Bảng Xếp Hạng Cao Nhất</string>
     <string name="RankingsScene_Total">Tổng số trò chơi đã chơi: </string>
     <string name="RatArmor_Info">Bộ giáp da làm từ da chuột. Nó có lẽ không truyền nhiễm...</string>
@@ -2792,6 +2796,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 

@@ -236,12 +236,14 @@
     <string name="BishopQuest_1_1_Prologue">De doden weigeren te rusten, mijn kind. Botten wandelen door de gevangenisgangen, en rotte dingen kruipen uit de necropolis. Leg tien onddoeten te rusten, en ik zal weten dat je geloof waar is.</string>
     <string name="BishopQuest_2_1_Epilogue">Ah, de essentie van de zon zelf... De wierook zal de lucht van deze kerk weer zoet maken. Uw toegewijdheid warmt het hart van een oude man. Neem dit drankje \u2014 ik heb het zelf gebrouwen.</string>
     <string name="BishopQuest_2_1_InProgress">Breng me _drie zonnegraszaadjes_, mijn kind. De altaar wacht.</string>
+    <string name="BishopQuest_2_1_Prologue">Voordat ik de mysteries van het priesterschap aan jou mag overdragen, moet het altaar voorbereid worden. Breng me _drie zonnegraszaadjes_ — hun gouden essentie maakt het fijste weefrook.</string>
     <string name="BishopQuest_2_2_Epilogue">Maanschein in een zaadje... hoe gelijk aan genade. De kerk zal vanavond naar zilver ruiken. Neem deze drank voor je toewijding, mijn kind.</string>
     <string name="BishopQuest_2_2_InProgress">Breng me _drie maangraszaden_, mijn kind. De altaar wacht.</string>
     <string name="BishopQuest_3_1_Epilogue">De laatste eerbetoon wordt uitgesproken, en de willige zombie stort samen tot vredige stof. Hij rust nu, werkelijk. Uw mededogen doet u eer, mijn kind — neem deze rol, u zult hem nodig hebben waar u naartoe gaat.</string>
     <string name="BishopQuest_3_1_InProgress">Breng me een getemd _zombie_, mijn kind. Behandel het zacht \u2014 het weet niet wat het doet.</string>
     <string name="BishopQuest_3_1_Prologue">Zelfs de wandelende doden verdienen genade, mijn kind. Breng me een _zombie_ die je getemd hebt — ik zal het met de behoorlijke ritelen ten rusten leggen, en zijn lijding zal een einde nemen.</string>
     <string name="BishopQuest_3_2_Epilogue">De bisschop strooit heilig water over de verontschuldigde vleermuis, mompelend een zegen. Het fluttert weg, op enigszins waardige wijze. Neem deze rol voor je geduld, mijn kind.</string>
+    <string name="BishopQuest_3_2_InProgress">Breng me een getemde _vleermuis_, mijn kind. Vrees het arme beestje niet op.</string>
     <string name="BishopQuest_4_1_Epilogue">De legers schuifelen als marionetten met doorgesneden draden — ik kan het zelfs hier voelen. Hun meester zal dit niet vergeven. Neem deze krachtstrank, mijn kind; je zult je kracht nodig hebben.</string>
     <string name="BishopQuest_4_1_InProgress">Je hebt %1$d van de %2$d doodsritters vernietigd. Breek hun wil, en de legers zullen struikelen.</string>
     <string name="BishopQuest_4_1_Prologue">Je hebt de voetvolk tot rust gelegd — nu zijn hun meesters aan de beurt. _Doodsritters_ bevelen de legers der doden, en hun wil boeit de botten aan hun tocht. Vernietig _twee doodsritters_, mijn kind.</string>
@@ -725,6 +727,7 @@
     <string name="Earthroot_Desc">Wanneer een wezen een aardewortel aanraakt, vormen de wortels een soort natuurlijk pantser eromheen.</string>
     <string name="Earthroot_Name">Aardewortel</string>
     <string name="ElfArmor_ACSpecial">ROEP VAN DE NATUUR</string>
+    <string name="ElfArmor_Desc">Met behulp van deze mantel kan de elf de krachten van de natuur roepen. Hoge gras zal in een oogwenk zelfs door vast steen groeien, wat alle vijanden in zicht onbewegelijk maakt.</string>
     <string name="ElfArmor_Name">Elfenmantel</string>
     <string name="ElfArmor_NotElf">Alleen elfen kunnen deze pantser gebruiken!</string>
     <string name="ElvenBow_Gender">masculine</string>
@@ -1657,6 +1660,7 @@
     <string name="Potion_Info">Deze fles bevat een wervelende %s vloeistof. Wie weet wat er gebeurt als het gedronken of gegooid wordt?</string>
     <string name="Potion_ItemFliesAway">%s vliegt zomaar uit je handen weg.</string>
     <string name="Potion_MoistenUseless">Het lijkt erop dat je dit drankje net hebt verspild.</string>
+    <string name="Potion_Name">%s drankje</string>
     <string name="Potion_No">Nee, ik heb mijn gedachten gewijzigd</string>
     <string name="Potion_RuneDissaperaed">Rune verdwenen van %s.</string>
     <string name="Potion_SelectForMoisten">Selecteer een item om te bevochtigen</string>
@@ -3008,6 +3012,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 
