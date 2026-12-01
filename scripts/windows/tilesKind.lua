@@ -12,7 +12,10 @@ local window = require "scripts/lib/window"
 
 local tilesKind = {}
 
-local WIDTH = 100
+-- 120, not the java 100: the buttons are stacked full-width now (the java
+-- side-by-side autos overlapped in RU), which made the window ~165 tall at
+-- 100 - past the 160-UI landscape canvas; 120 keeps every lang under it
+local WIDTH = 120
 local GAP  = 4
 
 function tilesKind.shownBefore()
@@ -34,10 +37,13 @@ function tilesKind.make()
             { h = { { text = RPD.textById("WndTilesKind_Title"), size = "title" } }, align = "center" },
             { h = { { image = "ui/xyz_tiles.png" } }, align = "center" },
             { h = { { text = RPD.textById("WndTilesKind_text") } }, align = "center" },
-            { h = {
-                { button = { label = RPD.textById("WndTilesKind_NewLook"),    width = "auto", onClick = pick(true) } },
-                { button = { label = RPD.textById("WndTilesKind_ClassicLook"), width = "auto", onClick = pick(false) } },
-            }, align = "width" },
+            -- stacked full-width: side-by-side auto buttons overlap in the
+            -- narrow window in RU ("Новый вид" cut behind "Классический вид")
+            -- - the java original had the same wart, faithful until this fix
+            { v = {
+                { button = { label = RPD.textById("WndTilesKind_NewLook"),     onClick = pick(true) } },
+                { button = { label = RPD.textById("WndTilesKind_ClassicLook"), onClick = pick(false) } },
+            }, gap = 2 },
         },
     }
 end

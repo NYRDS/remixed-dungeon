@@ -29,8 +29,10 @@ function resurrect.show(ankh)
     end
 
     return window.show{
-        width = "fullscreen",
+        width = 160, -- the java original was fullscreen-width: one long text
+                     -- line, cramped edges; 160 wraps the message to 2-3 lines
         modal = true,
+        padX  = 2,
         gap   = 2,
         -- each box counts a trailing gap: the outer rows AND the nested button
         -- stack; the java window ended exactly at the last button (-2 -2)

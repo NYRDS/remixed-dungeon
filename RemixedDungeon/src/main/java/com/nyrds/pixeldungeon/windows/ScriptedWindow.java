@@ -13,10 +13,13 @@ import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.Window;
+import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.IconTitle;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 
@@ -44,6 +47,8 @@ public class ScriptedWindow extends Window {
     private final boolean modal;
     private final List<SButton> buttons = new ArrayList<>();
     private final List<Gizmo> built = new ArrayList<>();
+    // direct parent box of each built widget (sibling-overlap checks skip these pairs)
+    private final Map<Gizmo, Gizmo> parentOf = new HashMap<>();
 
     public ScriptedWindow(LuaTable spec) {
         super();
@@ -107,6 +112,7 @@ public class ScriptedWindow extends Window {
             for (int i = 1; i <= h.length(); i++) {
                 Gizmo child = build(h.get(i));
                 built.add(child);
+                parentOf.put(child, hbox);
                 hbox.add(child);
             }
             return hbox;
@@ -121,6 +127,7 @@ public class ScriptedWindow extends Window {
             for (int i = 1; i <= v.length(); i++) {
                 Gizmo child = build(v.get(i));
                 built.add(child);
+                parentOf.put(child, nested);
                 nested.add(child);
             }
             return nested;
@@ -258,7 +265,66 @@ public class ScriptedWindow extends Window {
         return sb.toString();
     }
 
+    // debug/tests (/debug/open_window "overflow" field): widgets sticking out
+    // of the window or overlapping each other. Empty string = clean layout.
+    // The tilesKind wart this exists for: auto-width buttons in an HBox
+    // overlap when their labels need more than the window (negative computed
+    // gap in HBox.alignWidth).
+    public String overflowDump() {
+        StringBuilder sb = new StringBuilder();
+        int n = built.size();
+        for (Gizmo g : built) {
+            IPlaceable p = (IPlaceable) g;
+            float w = p.width(), h = p.height();
+            if (w <= 0 && h <= 0) {
+                continue;
+            }
+            // right/bottom edges get a 2.5px allowance: boxes count a trailing
+            // gap after every row (the padBottom convention) and the window
+            // height truncates to int - a sub-2.5px overhang is that, not a bug
+            if (p.getX() < -0.5f || p.getY() < -0.5f
+                    || p.getX() + w > width + 2.5f || p.getY() + h > height + 2.5f) {
+                sb.append(g.getClass().getSimpleName()).append(" sticks out of ")
+                  .append(width).append('x').append(height).append(' ');
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                Gizmo gi = built.get(i);
+                Gizmo gj = built.get(j);
+                if (parentOf.get(gi) == gj || parentOf.get(gj) == gi) {
+                    continue; // a box and its own child
+                }
+                IPlaceable a = (IPlaceable) gi;
+                IPlaceable b = (IPlaceable) gj;
+                if (contains(a, b) || contains(b, a)) {
+                    continue; // containment is normal
+                }
+                if (a.getX() < b.getX() + b.width() - 0.5f
+                        && b.getX() < a.getX() + a.width() - 0.5f
+                        && a.getY() < b.getY() + b.height() - 0.5f
+                        && b.getY() < a.getY() + a.height() - 0.5f) {
+                    sb.append(gi.getClass().getSimpleName()).append('+')
+                      .append(gj.getClass().getSimpleName()).append(" overlap ");
+                }
+            }
+        }
+        if (sb.length() > 0 && !overflowLogged) {
+            GLog.w("Window layout overflow: %s", sb.toString().trim());
+            overflowLogged = true;
+        }
+        return sb.length() > 0 ? sb.toString().trim() : "";
+    }
+
+    // containment with an epsilon (a nested box inside its row)
+    private static boolean contains(IPlaceable outer, IPlaceable inner) {
+        return outer.getX() <= inner.getX() + 0.5f && outer.getY() <= inner.getY() + 0.5f
+                && outer.getX() + outer.width() >= inner.getX() + inner.width() - 0.5f
+                && outer.getY() + outer.height() >= inner.getY() + inner.height() - 0.5f;
+    }
+
     private boolean shown;
+    private boolean overflowLogged;
 
     @Override
     public void hide() {

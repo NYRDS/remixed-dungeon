@@ -40,9 +40,11 @@ import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.util.ModdingMode;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Scene;
+import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Journal;
 import com.watabou.pixeldungeon.actors.Actor;
@@ -3722,6 +3724,19 @@ public class DebugEndpoints {
             resp.put("budget", WndHelper.getFullscreenWidth() + "x" + WndHelper.getAlmostFullscreenHeight());
             if (ScriptedWindow.lastShown() != null) {
                 resp.put("layout", ScriptedWindow.lastShown().layoutDump());
+                // empty = clean layout; non-empty = the all-langs autotest fails
+                resp.put("overflow", ScriptedWindow.lastShown().overflowDump());
+                // window vs screen (UI canvas): the all-langs autotest fails on
+                // false - a clean window can still be cut by the display, in
+                // either orientation. Inner window rect only: the translucent
+                // chrome shadow spilling a couple of px past the canvas is
+                // cosmetic, cut CONTENT is the bug this exists for
+                Camera ui = PixelScene.uiCamera;
+                if (ui != null) {
+                    ScriptedWindow sw = ScriptedWindow.lastShown();
+                    resp.put("screen", Math.round(ui.width) + "x" + Math.round(ui.height));
+                    resp.put("fits", sw.getWidth() <= ui.width + 0.5f && sw.getHeight() <= ui.height + 0.5f);
+                }
             }
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
         } catch (Exception e) {
@@ -3767,6 +3782,61 @@ public class DebugEndpoints {
             JSONObject resp = new JSONObject();
             resp.put("success", true);
             resp.put("result", result[0]);
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
+        } catch (Exception e) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                createErrorResponse("Internal error: " + e.getMessage()).toString());
+        }
+    }
+
+    // caveman: /debug/set_lang?lang=xx - switch the UI language exactly like
+    // the settings dialog does (GamePreferences.uiLanguage = pref + string
+    // reload + scene reset). The all-languages window audit drives this;
+    // GamePreferences is not in the lua interface map, so lua_eval can't.
+    // No (or empty) lang = read-only: return the current language.
+    // lang is validated BEFORE uiLanguage touches the pref: a bad code dies
+    // in StringsManager.useLocale (ModError) and would take the main thread
+    // (and the persisted locale) down with it.
+    public static NanoHTTPD.Response handleDebugSetLanguage(NanoHTTPD.IHTTPSession session) {
+        try {
+            String lang = "";
+            String query = session.getQueryParameterString();
+            if (query != null) {
+                for (String param : query.split("&")) {
+                    if (param.startsWith("lang=")) {
+                        lang = URLDecoder.decode(param.substring(5), "UTF-8");
+                    }
+                }
+            }
+            if (!lang.isEmpty() && !lang.matches("[a-z]{2,3}(_[A-Za-z]{2})?")) {
+                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                    "{\"error\":\"bad lang code: " + lang + "\"}");
+            }
+            // uiLanguage writes the pref BEFORE StringsManager.useLocale
+            // resolves the file - a missing strings_<lang>.json would poison
+            // the persisted locale for the next boot, so pre-check it
+            if (!lang.isEmpty() && !ModdingMode.isResourceExists("strings_" + lang + ".json")) {
+                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                    "{\"error\":\"no strings_" + lang + ".json\"}");
+            }
+            String[] error = new String[1];
+            if (!lang.isEmpty()) {
+                final String target = lang;
+                GameLoop.pushUiTaskAndWait(() -> {
+                    try {
+                        GamePreferences.uiLanguage(target);
+                    } catch (Exception e) {
+                        error[0] = e.getMessage();
+                    }
+                });
+            }
+            if (error[0] != null) {
+                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                    "{\"error\":\"switch failed: " + error[0] + "\"}");
+            }
+            JSONObject resp = new JSONObject();
+            resp.put("success", true);
+            resp.put("lang", GamePreferences.uiLanguage());
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
         } catch (Exception e) {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",

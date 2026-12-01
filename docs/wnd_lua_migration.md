@@ -70,7 +70,8 @@ Bindings added for lua dialogs: `TrapHelper`, `Icons` (commonClasses Objects).
 
 ## Spec additions (r4)
 
-- `width = "fullscreen"` - WndHelper.getFullscreenWidth() (WndResurrect).
+- `width = "fullscreen"` - WndHelper.getFullscreenWidth() (no current user:
+  r5 narrowed resurrect to 160; the key stays as a generic feature).
   NOTE: the check is `!isnumber() && =="fullscreen"` - luaj `isstring()` is
   true for numbers too.
 - `modal = true` - the back key cannot dismiss the window (WndResurrect;
@@ -90,21 +91,62 @@ then:
 
     python3 tests/http_api/window_compare.py /tmp/wndcmp [java,lua,pairs]
 
-Checks: recorded sizes of every migrated dialog (160x109, 160x139, 100x138,
-120x96, 160x58, 160x58; r4: resurrect 252x69 both variants, portal 100x85 /
+Checks: recorded sizes of every migrated dialog (160x109, 160x139, 100x165,
+120x96, 160x58, 160x58; resurrect 160x74 both variants, portal 100x85 /
 100x75 - trade is width-only, its height follows the rolled price label
 wrap), optional java-vs-lua pixel diff for windows that still have a java
 twin, then presses buttons via `/debug/window_click?index=N` and asserts the
 flows (subclass set, BlackSkull swap, imbue=SPEED + stone consumed, tiles
-pref, trap/chasm confirm flags, r4: buy partial re-show + repriced BuyAll +
+pref, trap/chasm confirm flags, buy partial re-show + repriced BuyAll +
 cancel, whole-stack sell, ankhsUsed++ on Yes, difficulty-0 No = the java
 Another-Try dialog, portal open/close).
 
+r5 deliberate deviations from the java originals (Mike ruling): tileskind
+buttons stacked full-width vertically (the java side-by-side auto buttons
+overlapped in RU - "Новый вид" truncated behind "Классический вид"; the java
+twin rendered from git shows the same overlap, verified), resurrect narrowed
+from fullscreen 252 to 160 (the java window was one long text line, cramped
+edges; now the message wraps to 2 lines).
+
 r4 pixel fidelity: resurrect + necro resurrect diff 0 px vs the java twins
 (same-session render of the old classes from a prepended classpath dir -
-see traps). Trade/portal java twins are NOT stable across sessions
-(measured 97<->90 and 77<->85 px of height, construction-time text metrics),
-so they are verified structurally (labels/order/enables/flows).
+see traps) - superseded by the r5 width change above. Trade/portal java twins
+are NOT stable across sessions (measured 97<->90 and 77<->85 px of height,
+construction-time text metrics), so they are verified structurally
+(labels/order/enables/flows).
+
+### Layout overflow + all-languages audit (r5 tooling)
+
+`ScriptedWindow.overflowDump()` (also GLog.w once per window): widgets that
+stick out of the window (2.5px right/bottom allowance for the trailing-gap
+convention and the int height truncation) or overlap a sibling (parent-child
+pairs and containment are exempt). `/debug/open_window` returns it in the
+`overflow` field; empty = clean. The same response carries "screen" (the
+visible UI canvas, e.g. 267x161 landscape / 161x267 portrait at zoom 3 on
+800x480) and "fits" (inner window rect vs that canvas - the translucent
+chrome shadow spilling a couple of px past the canvas is cosmetic, cut
+content is the bug).
+
+    python3 tests/http_api/window_all_langs.py /tmp/wnd_langs [--shots] [--langs=ru,en]
+
+All-languages autotest in BOTH orientations: resizes the desktop window
+800x480 (landscape) and 480x800 (portrait) via /debug/window_size, and for
+each of the 18 enabled UI languages switches the language live
+(/debug/set_lang - GamePreferences is not in the lua interface map), opens
+all 12 migrated windows (trade included), and fails on any non-empty
+`overflow`, a window that does not fit the screen, a language switch that
+did not actually localize the probe string, or a window that fails to open.
+With `--shots` saves `/debug/screenshot_window` PNGs to
+`<out>/<orient>/<lang>/<wnd>.png` for eyeballing. The orientation pass
+needs the windowed desktop (window resize + GL screenshots); overflow/fit
+checks alone would work headless (no GL needed) with the orientation pass
+dropped.
+
+`/debug/screenshot_window?pad=N` (desktop): PNG of the live ScriptedWindow
+cropped from a fresh frame via the window's own camera (camera.x/y = pixel
+viewport offset, camera.width/height = UI units). Neighboring stacked windows
+can bleed into the pad margin - hide the previous window before opening the
+next one for clean crops.
 
 Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
 ~/StudioProjects/remixed-dungeon-mods) against a fresh headless jar.
@@ -193,7 +235,25 @@ Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
   stepOnTrap.lua, WndChasmJump → chasmJump.lua (java deleted; both 0
   differing px at 160x58 vs the java twins before deletion; full Yes/No
   flag flows verified through the real java triggers).
-- **r4 (this round)**: WndResurrect → resurrect.lua, WndTradeItem →
+- **r5 (this round)**: tilesKind buttons stacked full-width vertically - the
+  side-by-side auto layout overlapped in RU (java twin rendered from
+  `287a519a1^` shows the same overlap, so it was faithful, but broken) - and
+  the window widened 100 → 120 (the stack at 100 was 165 tall, past the
+  160-UI landscape canvas); resurrect narrowed 252 → 160 (java was one long
+  line). Tooling: ScriptedWindow.overflowDump() (sticks-out/overlap detector,
+  +1 GLog.w per window) surfaced in /debug/open_window as "overflow" along
+  with "screen" (UI canvas) and "fits" (inner window rect vs the canvas);
+  desktop /debug/screenshot_window?pad=N crops the live ScriptedWindow via
+  its own camera; /debug/set_lang[?lang=] switches the UI language like the
+  settings dialog (validated - uiLanguage writes the pref BEFORE
+  useLocale resolves the file, a bad code would poison the persisted locale);
+  desktop /debug/window_size?w=&h= flips the desktop orientation (the game
+  is landscape = window aspect since eb539e12; the resize restarts the
+  scene). tests/http_api/window_all_langs.py - 18-language audit, both
+  orientations (12 windows each; fails on non-empty overflow, a window that
+  does not fit the screen, a language switch that did not take, or a window
+  that fails to open; --shots saves per-lang PNGs).
+- **r4**: WndResurrect → resurrect.lua, WndTradeItem →
   tradeItem.lua, WndPortal/WndPortalReturn deleted (their only user was
   portal_gate.lua, rewritten to `showTravelWindow` + PortalHelper).
   Spec: width="fullscreen", modal, onHide, icon color, size="medium".

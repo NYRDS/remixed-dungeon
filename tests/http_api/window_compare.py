@@ -55,14 +55,18 @@ def sub_class():
 
 def main():
     results = {}
-    # sizes of the java originals, recorded before they were removed
+    # sizes of the java originals, recorded before they were removed;
+    # r5 deviations on purpose (Mike ruling): tileskind buttons stacked
+    # vertically (the java side-by-side autos overlapped in RU) and the
+    # window widened 100 -> 120 (the stack at 100 was 165 tall - past the
+    # 160-UI landscape canvas), resurrect narrowed from fullscreen 252 to 160
     expected = {"chooseway_lua": "160x109", "chooseway_lua_lich": "160x139",
-                "tileskind_lua": "100x138", "balance_lua": "120x96",
+                "tileskind_lua": "120x155", "balance_lua": "120x96",
                 "stepontrap_lua": "160x58", "chasmjump_lua": "160x58",
                 # r4: resurrect/portal heights are deterministic in the lua
                 # build (the java twins drifted +-8px on wrapped text); trade
                 # heights depend on the rolled price label wrap -> width only
-                "resurrect_lua": "252x69", "resurrect_lua_necro": "252x69",
+                "resurrect_lua": "160x74", "resurrect_lua_necro": "160x74",
                 "portal_lua": "100x85", "portal_lua_return": "100x75"}
     for wnd, size in expected.items():
         r = api(f"/debug/open_window?wnd={wnd}")

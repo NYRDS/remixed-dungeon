@@ -5,9 +5,11 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.storage.FileSystem;
 import com.nyrds.util.ModdingMode;
+import com.watabou.noosa.Camera;
 import com.watabou.pixeldungeon.utils.GLog;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -78,7 +80,134 @@ public class WebServer extends BaseWebServer {
         if ("/debug/screenshot".equals(uri)) {
             return handleDebugScreenshot(session);
         }
+        if ("/debug/screenshot_window".equals(uri)) {
+            return handleDebugScreenshotWindow(session);
+        }
+        if ("/debug/window_size".equals(uri)) {
+            return handleDebugWindowSize(session);
+        }
         return super.serve(session);
+    }
+
+    // /debug/window_size?w=&h= - resize the desktop window, i.e. switch the
+    // game orientation on desktop (landscape() = width > height since
+    // eb539e12). The all-langs window audit drives it for its portrait pass;
+    // the resize restarts the scene like any window resize.
+    private Response handleDebugWindowSize(IHTTPSession session) {
+        try {
+            int w = 800;
+            int h = 480;
+            String query = session.getQueryParameterString();
+            if (query != null) {
+                for (String param : query.split("&")) {
+                    if (param.startsWith("w=")) {
+                        w = Integer.parseInt(param.substring(2));
+                    } else if (param.startsWith("h=")) {
+                        h = Integer.parseInt(param.substring(2));
+                    }
+                }
+            }
+            w = Math.max(320, Math.min(w, 4096));
+            h = Math.max(240, Math.min(h, 4096));
+            final int fw = w;
+            final int fh = h;
+            GameLoop.pushUiTaskAndWait(() -> Gdx.graphics.setWindowedMode(fw, fh));
+            return newFixedLengthResponse(Response.Status.OK, "application/json",
+                "{\"success\":true,\"w\":" + Gdx.graphics.getWidth()
+                    + ",\"h\":" + Gdx.graphics.getHeight() + "}");
+        } catch (Exception e) {
+            return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
+                "{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+
+    // /debug/screenshot_window[?pad=N] - the live ScriptedWindow cropped out
+    // of a fresh frame (tests save window images per language with this).
+    // Each window owns its own camera: camera.x/y are the pixel viewport
+    // offset (Window ctor centers it), camera.width/height are UI units.
+    private Response handleDebugScreenshotWindow(IHTTPSession session) {
+        try {
+            int padParam = 2;
+            String query = session.getQueryParameterString();
+            if (query != null) {
+                for (String param : query.split("&")) {
+                    if (param.startsWith("pad=")) {
+                        padParam = Integer.parseInt(param.substring(4));
+                    }
+                }
+            }
+            final int pad = padParam;
+
+            CountDownLatch latch = new CountDownLatch(1);
+            final byte[][] pngData = new byte[1][];
+            final String[] error = new String[1];
+
+            GameLoop.pushUiTask(() -> {
+                try {
+                    ScriptedWindow wnd = ScriptedWindow.lastShown();
+                    if (wnd == null) {
+                        error[0] = "no live ScriptedWindow";
+                        return;
+                    }
+                    Camera cam = wnd.camera;
+                    if (cam == null) {
+                        error[0] = "window camera is null";
+                        return;
+                    }
+                    int width = Gdx.graphics.getWidth();
+                    int height = Gdx.graphics.getHeight();
+
+                    // glReadPixels rows run bottom-up, camera.y too - after the
+                    // flip the window's top edge sits at height - y - h*zoom
+                    final int wx = Math.max(0, cam.x - pad);
+                    final int wy = Math.max(0, Math.round(height - cam.y - cam.height * cam.zoom) - pad);
+                    final int ww = Math.min(Math.round(cam.width * cam.zoom) + pad * 2, width - wx);
+                    final int wh = Math.min(Math.round(cam.height * cam.zoom) + pad * 2, height - wy);
+
+                    Pixmap full = Pixmap.createFromFrameBuffer(0, 0, width, height);
+                    if (full == null) {
+                        error[0] = "Failed to capture screenshot";
+                        return;
+                    }
+                    Pixmap frame = flipVertically(full);
+
+                    Pixmap crop = new Pixmap(ww, wh, frame.getFormat());
+                    crop.drawPixmap(frame, wx, wy, ww, wh, 0, 0, ww, wh);
+                    frame.dispose();
+
+                    FileHandle fileHandle = Gdx.files.local("screenshot_window_tmp.png");
+                    PixmapIO.writePNG(fileHandle, crop);
+                    pngData[0] = fileHandle.readBytes();
+                    fileHandle.delete();
+                    crop.dispose();
+                } catch (Exception e) {
+                    error[0] = "Error capturing window screenshot: " + e.getMessage();
+                } finally {
+                    latch.countDown();
+                }
+            });
+
+            if (!latch.await(5, TimeUnit.SECONDS)) {
+                return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
+                    "{\"error\":\"Timeout waiting for window screenshot\"}");
+            }
+
+            if (error[0] != null) {
+                return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
+                    "{\"error\":\"" + error[0] + "\"}");
+            }
+
+            if (pngData[0] == null) {
+                return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
+                    "{\"error\":\"Window screenshot data is null\"}");
+            }
+
+            return newFixedLengthResponse(Response.Status.OK, "image/png",
+                new ByteArrayInputStream(pngData[0]), pngData[0].length);
+        } catch (Exception e) {
+            return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
+                "{\"error\":\"" + e.getMessage() + "\"}");
+        }
     }
 
     private Response handleDebugScreenshot(IHTTPSession session) {
