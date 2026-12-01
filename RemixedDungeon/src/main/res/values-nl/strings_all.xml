@@ -648,6 +648,7 @@
     <string name="DewVial_ACDRINK">DRINK</string>
     <string name="DewVial_AutoDrink">De douwfles is leeggedronken om uw wonden te genezen.</string>
     <string name="DewVial_Collected">Je verzamelde een dauwdruppel in je dauwflesje.</string>
+    <string name="DewVial_Empty">Je dauwflesje is leeg!</string>
     <string name="DewVial_Full">Je dauwflesje is vol!</string>
     <string name="DewVial_Info">Je kunt overtollige dauw in dit kleine vat bewaren om het later te drinken. Als het flesje vol is, wordt de dauw op een moment van dodelijk gevaar automatisch verbruikt.</string>
     <string name="DewVial_Name">dauwflesje</string>
@@ -759,6 +760,7 @@
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">De doodskijk van %s heeft je gedood...</string>
     <string name="Eye_Name">boos oog</string>
+    <string name="Eye_Name_Objective">kwade oog</string>
     <string name="Facilitations_Descriptions_0">Mutanten zijn altijd met minachting en angst behandeld, maar het ontbreken van honger geeft je opnieuw de overhand, deze keer bij het veroveren van de diepten van de kerker.</string>
     <string name="Facilitations_Descriptions_1">Het is nog steeds onbekend wie je ouders waren, maar de natuurlijke troll-achtige regeneratie zal alle komende strijdlittekens helpen helen.</string>
     <string name="Facilitations_Descriptions_2">Een diepgaande en grondige studie van de natuur als energiebron stelt je in staat om je magische reserves tijdens de reis aan te vullen.</string>
@@ -1195,6 +1197,7 @@
     <string name="LastLevel_TileHighGrass">Gloeipaddenstoelen</string>
     <string name="LastLevel_TileStatue">Pilaar</string>
     <string name="LastLevel_TileWater">Koude lava</string>
+    <string name="LastRites_Info">Een begrafenisdienst gehouden over een plaats. Alle on-doden binnen twee cellen daarvan worden verbrand en verlamd.</string>
     <string name="LastRites_Name">Laatste Olieringen</string>
     <string name="LastShopLevel_TileDescDeco">Hier ontbreken verschillende tegels.</string>
     <string name="LastShopLevel_TileDescEmptySP">Dik tapijt bedekt de vloer.</string>
@@ -1488,6 +1491,7 @@
     <string name="Paralysis_Name_2">Verstomming %s</string>
     <string name="ParalyticGas_Info">Een wolk van verlammend gas wervelt hier.</string>
     <string name="Pasty_Info">Dit is een authentieke Cornish pasty met de traditionele vulling van rundvlees en aardappel.</string>
+    <string name="Pasty_Name">pasty</string>
     <string name="PetInventory_ACGiveToPet">GEEF AAN HUISDIER</string>
     <string name="PetInventory_ACTakeFromPet">NEEM VAN HUISDIER</string>
     <string name="PetInventory_CantGiveEquipped">Kan uitgerust item niet geven</string>
@@ -3004,6 +3008,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

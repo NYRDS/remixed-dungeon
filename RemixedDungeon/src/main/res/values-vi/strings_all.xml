@@ -819,6 +819,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Halls_TileDescWater">Nó trông như dung nham, nhưng nó lạnh và có thể an toàn để chạm.</string>
     <string name="Halls_TileHighGrass">Nấm than hồng</string>
     <string name="Halls_TileStatue">Cột</string>
+    <string name="Halls_TileWater">Dung nham lạnh</string>
     <string name="Haste_Info">Thần Tốc cho phép người thi triển di chuyển với tốc độ cực độ, khiến mọi thứ xung quanh dường như tĩnh止. Việc di chuyển với tốc độ như vậy tiêu tốn rất nhiều năng lượng nên chỉ có thể duy trì trong một thời gian ngắn.\n\nCác bậc thầy thành thạo có thể duy trì trạng thái Thần Tốc lâu hơn.</string>
     <string name="Haste_Name">Tốc Độ Cực Nhanh</string>
     <string name="Heal_Cast">%s đã được chữa trị.</string>
@@ -893,6 +894,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroClass_RogPerks_1">Kẻ lừa đảo nhận diện loại nhẫn ngay khi đeo nó.</string>
     <string name="HeroClass_RogPerks_2">Kẻ trộm thành thạo áo giáp nhẹ, né tránh tốt hơn khi mặc chúng.</string>
     <string name="HeroClass_RogPerks_3">Kẻ trộm thành thạo trong việc phát hiện cửa và bẫy ẩn giấu.</string>
+    <string name="HeroClass_RogPerks_4">Kẻ trộm có thể nhịn đói lâu hơn.</string>
     <string name="HeroClass_RogPerks_5">Cuộn Bản đồ Ma thuật được nhận diện ngay từ đầu.</string>
     <string name="HeroClass_War">chiến binh</string>
     <string name="HeroClass_WarPerks_1">Chiến binh bắt đầu với một thanh kiếm ngắn độc đáo. Thanh kiếm này sau đó có thể được \&quot;rèn lại\&quot; để nâng cấp một vũ khí cận chiến khác.</string>
@@ -925,6 +927,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroSubClass_NameWitchdoctor">thầy pháp</string>
     <string name="Hero_AnotherTry">Bạn đã chết.\n Bạn có muốn thử lại không?</string>
     <string name="Hero_LevelUp">lên cấp!</string>
+    <string name="Hero_LockedChest">Rương này bị khóa và bạn không có chìa khóa phù hợp</string>
     <string name="Hero_Name">bạn</string>
     <string name="Hero_Name_Objective">bạn</string>
     <string name="Hero_NewLevel">Chào mừng đến cấp độ %d! Giờ bạn khỏe mạnh và tập trung hơn. Dễ dàng đánh trúng kẻ địch và né tránh đòn tấn công của chúng hơn.</string>
@@ -1484,6 +1487,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="PotionOfInvisibility_Name">Chai Tàng Hình</string>
     <string name="PotionOfLevitation_Apply">Bạn bay lên không trung!</string>
     <string name="PotionOfLevitation_Info">Uống chất lỏng kỳ lạ này sẽ khiến bạn lơ lửng trên không, có thể trôi nhẹ nhàng qua các bẫy. Tuy nhiên, lửa và khí độc lấp đầy không khí và không thể tránh được khi đang bay.</string>
+    <string name="PotionOfLevitation_Name">Bình Levitating</string>
     <string name="PotionOfLiquidFlame_Info">Bình này chứa một hợp chất không ổn định sẽ bùng nổ thành ngọn lửa dữ dội khi tiếp xúc với không khí cởi mở.</string>
     <string name="PotionOfLiquidFlame_Name">Bình thuốc Ngọn Lửa Lỏng</string>
     <string name="PotionOfMana_Info">Bình thuốc này sẽ phục hồi năng lượng tinh thần của bạn.</string>
@@ -2788,6 +2792,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
