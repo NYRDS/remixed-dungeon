@@ -56,6 +56,26 @@ cp -rf source dest          # NOT: cp -r source dest
 - `apt-get` - use `-y` flag
 - `brew` - use `HOMEBREW_NO_AUTO_UPDATE=1` env var
 
+## Translated strings & Lua formatting
+
+Gotchas that caused real player crashes (beta.23, 2026-11-30) — do not reintroduce:
+
+- Strings in `RemixedDungeon/src/main/res/values*/strings_all.xml` use **positional
+  printf specs** (`%1$d`, `%2$s`) — Android requires them for multi-arg resources.
+  Java's `String.format` handles `%n$`, but **LuaJ's `string.format` rejects it**
+  (crash: `invalid option '%$' to 'format'`).
+- Never call raw `:format` or `string.format` on `RPD.textById(...)` /
+  `StringsManager:maybeId(...)` results in lua scripts. Use
+  `RPD.format(id, args...)` (resolves the id, rewrites `%n$`, strips auto-quote
+  artifacts) or `RPD.JavaUtils:format(...)` (java-side).
+- `json.encode({})` yields `[]` — an array, which the java entity-desc parsers
+  reject (`Not an object: []`). An empty lua table as a mob/item descriptor must
+  fall back to a dummy object; use `entityDesc()` in `scripts/lib/commonClasses.lua`
+  (RPD.spawnMob / RPD.carcass / RPD.createItem already route through it).
+- Linter: `python3 tools/lint_lua_format.py` — CI runs it in `python-tests.yml`
+  (E-rules fail the build). `--report-positionals` lists every `%n$` string id
+  and where scripts reference it.
+
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:ca08a54f -->
 ## Beads Issue Tracker
 
