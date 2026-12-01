@@ -812,6 +812,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Goo_StaInfo1">!!!</string>
     <string name="GothicArmor_Name">Áo giáp Gothic</string>
     <string name="Guts_TileDescBookshelf">Chiếc kệ sách này hoàn toàn bị bao phủ bởi mạng nhện dày đặc từ thịt, và không có cách nào để tiếp cận những cuốn sách trên nó.</string>
+    <string name="Guts_TileDescDeco">Trông như thể bức tường này đã... bị thương</string>
     <string name="Guts_TileGrass">Bụi cây khô</string>
     <string name="Guts_TileHighGrass">Bụi cây khô cao</string>
     <string name="Guts_TileWater">Chất lỏng nhầy lạ</string>
@@ -951,6 +952,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Hero_StaWeakness">Bạn cảm thấy suy yếu!</string>
     <string name="Hero_Wait">...</string>
     <string name="Hero_YouNowHave">Bây giờ bạn có %s</string>
+    <string name="HideInGrassSpell_Info">Bạn đã hoàn thiện kỹ năng trốn tìm của mình.</string>
     <string name="HideInGrassSpell_Name">Ẩn Trong Cỏ</string>
     <string name="HideInGrassSpell_NeedGrassToHide">Ngay cả tôi cũng không thể ẩn nấp ngay trước mũi.</string>
     <string name="HolyWater_Name">Nước Thánh</string>
@@ -1630,6 +1632,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RingOfEvasion_Info">Nhẫn này tăng cơ hội né tránh tấn công của kẻ thù.</string>
     <string name="RingOfEvasion_Name">Nhẫn Tránh Né</string>
     <string name="RingOfFrost_Info">Nhẫn này được chạm khắc từ băng ma thuật. Người đeo được bảo vệ bởi aura băng giá, làm chậm và gây sát thương cho kẻ thù tấn công.</string>
+    <string name="RingOfFrost_Name">Nhẫn Sương Giá</string>
     <string name="RingOfHaggler_Info">Thực ra chiếc nhẫn này không cung cấp bất kỳ hiệu ứng ma thuật nào, nhưng nó cho thấy người đeo là thành viên của Hội Đạo Chích. Thông thường họ sẵn sàng giảm giá để đổi lấy sự miễn trừ tạm thời. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ lợi ích nào.</string>
     <string name="RingOfHaggler_Name">Nhẫn của Thương gia</string>
     <string name="RingOfHaste_Name">Nhẫn Tốc Độ</string>
@@ -1657,6 +1660,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Ring_Gems_5">topaz</string>
     <string name="Ring_Gems_6">onyx</string>
     <string name="Ring_Gems_7">tourmalin</string>
+    <string name="Ring_Gems_8">ngọc bích</string>
     <string name="Ring_Gems_9">lam ngọc</string>
     <string name="Ring_Identify">bạn đã đủ quen thuộc với %1 để nhận diện nó. Nó là %2.</string>
     <string name="Ring_Info">Chiếc nhẫn kim loại này được trang trí bằng một viên đá quý lớn %s lấp lánh trong bóng tối. Ai biết nó sẽ có tác dụng gì khi đeo?</string>
@@ -2126,6 +2130,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VertigoBuff_Name">Chóng mặt</string>
     <string name="View_Distance">Tầm nhìn</string>
     <string name="VileEssence_Info">Một tinh chất đậm đặc của sự hư hỏng thu hoạch từ kẻ thù đã bị đánh bại. Chất tối đen này đập nhịp với năng lượng độc ác và rất có giá trị trong các quá trình giả kim.</string>
+    <string name="VileEssence_Name">Tinh Túy Xấu Xa</string>
     <string name="Viscosity_Txt">%s của độ nhớt</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
@@ -2490,6 +2495,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndStory_Guts">Thần Cổ bị đánh bại, vỡ vụn thành trăm mảnh nhưng chưa bị tiêu diệt hoàn toàn, đã bị phong ấn tại những tầng sâu nhất của hầm ngục. Nhưng gần đây con dấu đã bị phá vỡ, mở toang lối đi đến tổ của quỷ dữ. Những con quái vật ác mộng mà Thần Cổ tạo ra trong giấc ngủ của ngài đông đến mức chẳng còn lối thoát, chúng buộc phải hợp nhất với nhau tạo nên những đại sảnh kỳ dị này. Và khi bạn bước trên lớp thịt sống của chúng, bạn có thể cảm nhận nhịp đập trái tim của Thần Cổ vang vọng khắp nơi.</string>
     <string name="WndStory_Halls">Trong quá khứ những tầng này là vùng ngoại ô của Metropolis. Sau chiến thắng đắt giá trong cuộc chiến với vị thần cũ, người lùn quá suy yếu để dọn sạch những con quỷ còn sót lại. Dần dần quỷ đã thắt chặt quyền kiểm soát nơi này và giờ nó được gọi là Sảnh Quỷ.\n\nRất ít nhà thám hiểm từng xuống xa đến vậy...</string>
     <string name="WndStory_Metropolis">Thành phố Lục phủ Mat người lùn từng là lớn nhất trong các thành bang của người lùn. Vào thời kỳ thịnh vượng, quân đội cơ giới của người lùn đã đẩy lùi thành công cuộc xâm lược của vị thần cổ xưa và quân đoàn quỷ của ngài. Người ta nói rằng, các chiến binh trở về đã mang theo những hạt giống của sự tàn phá, và chiến thắng đó là khởi đầu của sự chấm dứt cho vương quốc dưới đất.</string>
+    <string name="WndStory_Prision">Nhiều năm trước, một ngục dưới đất được xây dựng ở đây để giam giữ những tội phạm nguy hiểm nhất. Lúc bấy giờ, đó dường như là một ý tưởng rất thông minh, bởi vì nơi này thực sự rất khó để trốn thoát. Nhưng sớm những luồng khí độc đen bắt đầu thấm ra từ bên dưới, khiến tù nhân và lính canh phát điên. Cuối cùng ngục bị bỏ hoang, mặc dù một số tù nhân vẫn bị giam giữ ở đây.</string>
     <string name="WndStory_Sewers">Hầm ngục nằm ngay dưới Thành phố, các tầng trên của nó thực sự tạo nên hệ thống thoát nước của Thành phố. Về mặt danh nghĩa là một phần của Thành phố, các tầng này không quá nguy hiểm. Không ai sẽ gọi đây là nơi an toàn, nhưng ít nhất bạn không phải đối mặt với nhiều phép thuật đen ở đây.</string>
     <string name="WndStory_Spiders">Nhiều, rất nhiều năm về trước, ở đây từng có một mỏ giàu có, đầy ắp đá ma thuật. Nhưng khi các mạch khoáng sản cạn kiệt, những người khai thác đã rời đi, để lại một mạng lưới hầm đường rộng lớn. Cuối cùng, nơi này được chiếm đóng bởi bọ cạp. Nhưng ngay cả những sinh vật nguy hiểm này, trốn trong bóng tối, cũng không đủ để khiến những kẻ dũng cảm và điên khùng khao khát kho báu có thể tìm thấy trong mỏ mà lùi bước. Vì mức độ nguy hiểm luôn tỷ lệ thuận với số lượng tin đồn về các hiện vật ma thuật. Có một lần, một phù thủy xấu xa đã đi lạc vào hầm mỏ để trốn khỏi những kẻ truy lùng. Nhưng những người mê tín không dám bước vào bóng tối. Vì vậy họ quyết định chờ đợi. Nhưng cô ấy không bao giờ xuất hiện. Có lẽ phù thủy đã tìm được lối thoát khác, có lẽ cô ấy đã lén lút vượt qua các vệ sĩ... hoặc cô ấy đã chết chóc, bị bao quanh bởi tiếng xào xạc của những sinh vật bóng tối.</string>
     <string name="WndTilesKind_ClassicLook">Giao diện cổ điển</string>
@@ -2802,6 +2808,12 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
 
 
 
