@@ -1,7 +1,7 @@
 package com.watabou.pixeldungeon.levels.traps;
 
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.LuaInterface;
+import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.levels.objects.LevelObject;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.levels.Level;

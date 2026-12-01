@@ -58,7 +58,12 @@ def main():
     # sizes of the java originals, recorded before they were removed
     expected = {"chooseway_lua": "160x109", "chooseway_lua_lich": "160x139",
                 "tileskind_lua": "100x138", "balance_lua": "120x96",
-                "stepontrap_lua": "160x58", "chasmjump_lua": "160x58"}
+                "stepontrap_lua": "160x58", "chasmjump_lua": "160x58",
+                # r4: resurrect/portal heights are deterministic in the lua
+                # build (the java twins drifted +-8px on wrapped text); trade
+                # heights depend on the rolled price label wrap -> width only
+                "resurrect_lua": "252x69", "resurrect_lua_necro": "252x69",
+                "portal_lua": "100x85", "portal_lua_return": "100x75"}
     for wnd, size in expected.items():
         r = api(f"/debug/open_window?wnd={wnd}")
         time.sleep(1.5)
@@ -148,6 +153,63 @@ def main():
     time.sleep(1.0)
     print("  click:", get("/debug/window_click?index=2").decode(),
           "flag:", lua(LUA % 'return tostring(RPD.Chasm.jumpConfirmed)'))
+
+    # ---- r4: trade (scripts/windows/tradeItem.lua + TradeHelper) ----
+    # shown-window probe: ScriptedWindow.lastShown() - none once closed
+    shown = lambda: lua('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
+                        'local w = SW:lastShown() if w == nil then return "none" end '
+                        'return w:debugLabels()')
+
+    print(lua(LUA % 'local g = luajava.newInstance("com.watabou.pixeldungeon.items.Gold", 5000) '
+                    'g:collect(RPD.Dungeon.hero:getBelongings().backpack) return "funded " .. tostring(RPD.Dungeon.hero:gold())'))
+    print("trade setup:", lua(LUA % '_G.rat = RPD.MobFactory:mobByName("Rat") '
+                                    '_G.stock = RPD.ItemFactory:itemByName("Torch") _G.stock:quantity(5) '
+                                    '_G.rat:collect(_G.stock) return "ok"'))
+    print("buy show:", lua(LUA % '_G.lastWnd = require "scripts/windows/tradeItem".show(_G.stock, _G.rat, true) return "ok"'))
+    print("  size (width must be 120):", shown())
+    print("  labels:", shown())
+    gold_before = lua(LUA % 'return tostring(RPD.Dungeon.hero:gold())')
+    print("  click Buy1:", get("/debug/window_click?index=1").decode())
+    gold_after = lua(LUA % 'return tostring(RPD.Dungeon.hero:gold())')
+    bag = lua(LUA % 'local t = RPD.Dungeon.hero:getBelongings():getItem("Torch") return "torch=" .. tostring(t and t:quantity() or 0)')
+    stock = lua(LUA % 'local t = _G.rat:getBelongings():getItem("Torch") return "stock=" .. tostring(t and t:quantity() or 0)')
+    print(f"  gold {gold_before} -> {gold_after}, {bag}, {stock}, re-shown:", shown())
+    print("  click Cancel:", get("/debug/window_click?index=3").decode())
+    print("  after cancel:", shown())
+
+    print("sell setup:", lua(LUA % '_G.goods = RPD.ItemFactory:itemByName("Sword") '
+                                   'RPD.Dungeon.hero:collect(_G.goods) return "ok"'))
+    print("sell show:", lua(LUA % '_G.lastWnd = require "scripts/windows/tradeItem".show(_G.goods, _G.rat, false) return "ok"'))
+    print("  labels:", shown())
+    gold_before = lua(LUA % 'return tostring(RPD.Dungeon.hero:gold())')
+    print("  click Sell1:", get("/debug/window_click?index=1").decode())
+    gold_after = lua(LUA % 'return tostring(RPD.Dungeon.hero:gold())')
+    bag = lua(LUA % 'local s = RPD.Dungeon.hero:getBelongings():getItem("Sword") return "sword=" .. tostring(s and s:quantity() or 0)')
+    print(f"  gold {gold_before} -> {gold_after}, {bag}, window after whole-stack sell:", shown())
+
+    # ---- r4: resurrect (scripts/windows/resurrect.lua + ResurrectHelper) ----
+    # real java trigger via the endpoint; Yes counts the ankh and resurrects
+    print("resurrect endpoint:", get("/debug/open_window?wnd=resurrect_lua").decode())
+    ankhs = lua(LUA % 'local S = luajava.bindClass("com.watabou.pixeldungeon.Statistics") return tostring(S.ankhsUsed)')
+    print("  click Yes:", get("/debug/window_click?index=1").decode())
+    time.sleep(4)  # InterlevelScene RESURRECT transition
+    ankhs2 = lua(LUA % 'local S = luajava.bindClass("com.watabou.pixeldungeon.Statistics") return tostring(S.ankhsUsed)')
+    print(f"  ankhsUsed {ankhs} -> {ankhs2}, state:", get("/debug/get_game_state").decode()[:80])
+
+    # No at difficulty 0 = deleteGame + reallyDie -> the java Another-Try dialog
+    print("resurrect No:", get("/debug/open_window?wnd=resurrect_lua").decode())
+    print("  click No:", get("/debug/window_click?index=2").decode())
+    time.sleep(2)
+    print("  alive (d0 reallyDie = another-try dialog):",
+          lua(LUA % 'return tostring(RPD.Dungeon.hero ~= nil and RPD.Dungeon.hero:isAlive())'))
+
+    # ---- r4: portal (scripts/objects/portal_gate.lua + PortalHelper) ----
+    # layout + close only: Yes would run the real RETURN travel
+    for case in ("portal_lua", "portal_lua_return"):
+        print(case, ":", get(f"/debug/open_window?wnd={case}").decode()[:80])
+        print("  shown:", shown())
+        print("  click No:", get("/debug/window_click?index=2").decode())
+        print("  after:", shown())
 
 
 if __name__ == "__main__":

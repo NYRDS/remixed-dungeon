@@ -86,7 +86,7 @@ import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
-import com.watabou.pixeldungeon.windows.WndResurrect;
+import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -1017,7 +1017,8 @@ public class CharUtils {
             return true;
         }
 
-        GameScene.show(new WndResurrect(ankh, cause));
+        // the question itself is scripts/windows/resurrect.lua (Wnd migration r4)
+        ResurrectHelper.show(ankh, cause);
         return true;
     }
 

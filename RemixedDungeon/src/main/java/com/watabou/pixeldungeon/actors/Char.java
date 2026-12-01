@@ -1715,6 +1715,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return Collections.emptySet();
     }
 
+    @LuaInterface
     public int gold() {
         Belongings belongings = getBelongings();
         Gold gold = belongings.getItem(Gold.class);

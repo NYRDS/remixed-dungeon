@@ -58,7 +58,7 @@ import com.watabou.pixeldungeon.sprites.HeroSpriteDef;
 import com.watabou.pixeldungeon.ui.AttackIndicator;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.GLog;
-import com.watabou.pixeldungeon.windows.WndResurrect;
+import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.WndSaveSlotSelect;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -595,7 +595,7 @@ public class Hero extends Char {
 
         if (!permanentDeath && getSubClass() == HeroSubClass.LICH && getSkillPoints() == getSkillPointsMax()) {
             setSkillPoints(0);
-            GameScene.show(new WndResurrect(null, cause));
+            ResurrectHelper.show(null, cause); // scripts/windows/resurrect.lua (r4)
             return;
         }
 

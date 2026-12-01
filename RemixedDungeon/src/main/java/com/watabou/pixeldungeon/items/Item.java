@@ -508,6 +508,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         return null;
     }
 
+    @LuaInterface
     public String info() {
         return desc();
     }
@@ -516,6 +517,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         return info;
     }
 
+    @LuaInterface
     public int quantity() {
         return Scrambler.descramble(quantity);
     }

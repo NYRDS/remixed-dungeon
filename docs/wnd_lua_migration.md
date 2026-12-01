@@ -17,12 +17,15 @@ closures coerce to NULL across the bridge on html.
 | WndBalance | DELETED (r2) | scripts/windows/weightBalance.lua |
 | WndStepOnTrap | DELETED (r3) | scripts/windows/stepOnTrap.lua |
 | WndChasmJump | DELETED (r3) | scripts/windows/chasmJump.lua |
+| WndResurrect | DELETED (r4) | scripts/windows/resurrect.lua + ResurrectHelper (pending-death state, confirm/decline/abort) |
+| WndTradeItem | DELETED (r4) | scripts/windows/tradeItem.lua + TradeHelper (prices/transactions/bag refresh) |
+| WndPortal + WndPortalReturn | DELETED (r4) | scripts/objects/portal_gate.lua `showTravelWindow` + PortalHelper.travel (the only user was portal_gate.lua itself) |
 | WndQuest | STAYS java | public modding API: `RPD.Objects.Ui.WndQuest` is instantiated by mods (RemixedRPG, The-epic-dungeon, Remixed-Additions, main scripts) |
 | WndTitledMessage | STAYS java | mod API (RemixedRPG `WndImageMessage` alias) + java callers (GameScene story, WndInstallingMod, WndVkPlayLink) |
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
-| WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions, WndChasmJump†). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
+| WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
-| WndMessage, WndStory, WndBadge, WndResurrect, WndTradeItem, WndInfoCell/Item, … | STAYS java (for now) | candidates for later rounds |
+| WndMessage, WndStory, WndBadge, WndInfoCell/Item, … | STAYS java (for now) | candidates for later rounds. WndBadge = the BadgeBanner shimmer effect is a java-side visual; WndMessage/WndStory/WndInfoItem are mod API |
 
 Delete rule (Mike, 2026-12-01): remove java classes not referenced in main|mods
 lua. Audit = grep -w the simple class name over java/xml (repo) + lua/json/hjson
@@ -56,6 +59,29 @@ Bindings added for lua dialogs: `TrapHelper`, `Icons` (commonClasses Objects).
   public static fields, set from lua through the bound classes (unregistered
   classes are warn+allow in the LuaSandbox; registered classes enforce the
   @LuaInterface whitelist strictly).
+- r4: `ResurrectHelper` (show/isOpen/reset/confirm/decline/abort - java owns
+  the pending-death state Dungeon.saveGame reads, plus the InterlevelScene
+  enum that lua cannot touch on html), `TradeHelper` (buyPrice/sellPrice with
+  the haggling buff, gold, titleColor, buy/sell transactions with logs,
+  restock, refreshBag, show = the lua entry the selectors call),
+  `PortalHelper.travel` (useUp dispatch + InterlevelScene RETURN). Bindings:
+  `Item.quantity/info` and `Char.gold` got @LuaInterface; TradeHelper,
+  ResurrectHelper, PortalHelper are exported in commonClasses.
+
+## Spec additions (r4)
+
+- `width = "fullscreen"` - WndHelper.getFullscreenWidth() (WndResurrect).
+  NOTE: the check is `!isnumber() && =="fullscreen"` - luaj `isstring()` is
+  true for numbers too.
+- `modal = true` - the back key cannot dismiss the window (WndResurrect;
+  default windows stay back-closable).
+- `onHide = function()` - called once when the window closes whatever closed
+  it (back press included), BEFORE the closing button's onClick (a button
+  hides first). Trade uses it for the WndBag refresh that the java
+  WndTradeItem.hide() override did.
+- icon/title-bar `color` (any icon row) - ItemSlot.UPGRADED/DEGRADED tints
+  via TradeHelper:titleColor.
+- text `size = "medium"` - GuiProperties.mediumTitleFontSize() (portal title).
 
 ## Test recipe
 
@@ -65,10 +91,20 @@ then:
     python3 tests/http_api/window_compare.py /tmp/wndcmp [java,lua,pairs]
 
 Checks: recorded sizes of every migrated dialog (160x109, 160x139, 100x138,
-120x96, 160x58, 160x58), optional java-vs-lua pixel diff for windows that
-still have a java twin, then presses buttons via `/debug/window_click?index=N`
-and asserts the flows (subclass set, BlackSkull swap, imbue=SPEED + stone
-consumed, tiles pref, trap/chasm confirm flags set/cleared).
+120x96, 160x58, 160x58; r4: resurrect 252x69 both variants, portal 100x85 /
+100x75 - trade is width-only, its height follows the rolled price label
+wrap), optional java-vs-lua pixel diff for windows that still have a java
+twin, then presses buttons via `/debug/window_click?index=N` and asserts the
+flows (subclass set, BlackSkull swap, imbue=SPEED + stone consumed, tiles
+pref, trap/chasm confirm flags, r4: buy partial re-show + repriced BuyAll +
+cancel, whole-stack sell, ankhsUsed++ on Yes, difficulty-0 No = the java
+Another-Try dialog, portal open/close).
+
+r4 pixel fidelity: resurrect + necro resurrect diff 0 px vs the java twins
+(same-session render of the old classes from a prepended classpath dir -
+see traps). Trade/portal java twins are NOT stable across sessions
+(measured 97<->90 and 77<->85 px of height, construction-time text metrics),
+so they are verified structurally (labels/order/enables/flows).
 
 Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
 ~/StudioProjects/remixed-dungeon-mods) against a fresh headless jar.
@@ -116,6 +152,32 @@ Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
   a dot call passes the first argument as self.
 - `pkill -f "Desktop[L]auncher"` and the java launch must be SEPARATE commands.
   curl to :8080 gets tinyproxy pages - use python urllib with `ProxyHandler({})`.
+- **r4 traps:**
+  - Lua `return` must be the LAST statement in its block - appending an
+    exported function AFTER `return object.init{...}` is a compile error
+    (`'<eos>' expected`); assign the module table first, return at the end.
+  - An edit that removes a require line (here: `scripts/lib/object`) kills
+    the module at first use - the error names the line of the FIRST top-level
+    statement that touches the missing local, far from the real cause.
+  - The java twins deleted from the tree can still be rendered for pixel
+    baselines: `git show HEAD:<path>` the 4 sources, javac them against the
+    dumped classpath into a dir, PREPEND that dir to the launch `-cp`. The
+    new classes dir + old windows coexist in one JVM.
+  - The java Wnd* construction metrics are racy (fonts/sprites not warm at
+    construction): the SAME java window measured 120x97 vs 120x90 and
+    100x77 vs 100x85 across sessions. Only same-session java-vs-lua pairs
+    are meaningful; text-wrapped windows differ by design (java positions
+    rows from pre-wrap metrics, the ScriptedWindow box uses honest heights).
+  - A test that calls the lua dialog module DIRECTLY skips the java helper's
+    state (ResurrectHelper.causeOfDeath = null -> decline() NPEs inside the
+    callback and the flow silently no-ops). Drive flows through the real
+    trigger (ResurrectHelper.show / TradeHelper.show / the debug endpoints).
+  - `Hero.reallyDie` on difficulty < 2 shows the java WndSaveSlotSelect
+    "Another try" dialog instead of dying - the hero staying alive after the
+    resurrect No answer IS the faithful behavior.
+  - `Item.quantity(int)` returns the item (chained), quantity() the int -
+    but from lua `item:quantity()` is the getter; `collect` may merge stacks,
+    so a fresh "goods" item can report a different quantity after collect.
 
 ## Rounds
 
@@ -125,11 +187,23 @@ Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
 - **r2 (287a519a1)**: row spec on VBox/HBox (`h` boxes, align/gap/dx);
   WndTilesKind → tilesKind.lua, WndBalance → weightBalance.lua (pixel-identical,
   java deleted).
-- **r3 (this round)**: nested `v` boxes; `icon` accepts any Image;
-  `window.options{}` helper; Icons + TrapHelper bindings; Hero.resume
-  annotated; WndStepOnTrap → stepOnTrap.lua, WndChasmJump → chasmJump.lua
-  (java deleted; both 0 differing px at 160x58 vs the java twins before
-  deletion; full Yes/No flag flows verified through the real java triggers).
+- **r3 (2faf62cc6, 7cd24ef4a + html fixes a8e3d5bca, 03b7296e0)**: nested
+  `v` boxes; `icon` accepts any Image; `window.options{}` helper; Icons +
+  TrapHelper bindings; Hero.resume annotated; WndStepOnTrap →
+  stepOnTrap.lua, WndChasmJump → chasmJump.lua (java deleted; both 0
+  differing px at 160x58 vs the java twins before deletion; full Yes/No
+  flag flows verified through the real java triggers).
+- **r4 (this round)**: WndResurrect → resurrect.lua, WndTradeItem →
+  tradeItem.lua, WndPortal/WndPortalReturn deleted (their only user was
+  portal_gate.lua, rewritten to `showTravelWindow` + PortalHelper).
+  Spec: width="fullscreen", modal, onHide, icon color, size="medium".
+  Bridges: ResurrectHelper, TradeHelper, PortalHelper; Item.quantity/info +
+  Char.gold annotated. Debug endpoints: wnd=resurrect_lua[_necro],
+  trade_buy_lua, trade_sell_lua, portal_lua[_return] (+ ScriptedWindow
+  debugLabels). Tests: window_compare.py r4 section (sizes, trade gold/
+  stock/re-show/cancel flows, sell whole-stack, resurrect Yes ankhsUsed +
+  No another-try, portal open/close). resurrect pixel diff 0 px vs the java
+  twin (same-session render of the old classes).
 
   Platform check (bd ipqj):
   - **desktop**: full suite green on the final build, mod sweep 7/7 PASS.

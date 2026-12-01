@@ -59,7 +59,7 @@ import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.BArray;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
-import com.watabou.pixeldungeon.windows.WndResurrect;
+import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -709,10 +709,10 @@ public class Dungeon {
                 Game.toast(StringsManager.getVar(R.string.Dungeon_saveIoError) + "\n" + e.getLocalizedMessage());
                 EventCollector.logException(new Exception("cannot write save", e));
             }
-        } else if (WndResurrect.instance != null) {
+        } else if (ResurrectHelper.isOpen()) {
 
-            WndResurrect.instance.hide();
-            Hero.reallyDie(hero, WndResurrect.causeOfDeath);
+            // the pending resurrect question (scripts/windows/resurrect.lua, r4)
+            ResurrectHelper.abort();
         } else {
             EventCollector.logException(new Exception(Utils.format("spurious save: %s %s", String.valueOf(level), String.valueOf(hero))));
         }

@@ -10,6 +10,7 @@ import com.nyrds.pixeldungeon.alchemy.OutputItem;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.items.Carcass;
+import com.nyrds.pixeldungeon.items.TradeHelper;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.levels.objects.Trap;
@@ -66,6 +67,7 @@ import com.watabou.pixeldungeon.ui.Icons;
 import com.watabou.pixeldungeon.ui.ItemSlot;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import com.watabou.pixeldungeon.windows.WndOptions;
@@ -3614,6 +3616,80 @@ public class DebugEndpoints {
                         }
                         LuaValue mod = LuaEngine.require(trap ? "scripts/windows/stepOnTrap" : "scripts/windows/chasmJump");
                         Window w = (Window) mod.get("show").invoke(CoerceJavaToLua.coerce(hero)).arg1().checkuserdata();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
+                    // resurrect question: lua dialog (scripts/windows/resurrect.lua,
+                    // migration r4; the java WndResurrect is gone). ResurrectHelper.show
+                    // is the real death-flow trigger; resolve the dialog with buttons -
+                    // a dismissed sample would take the abort path on the next save.
+                    // reset() first keeps repeat calls clean. "cause" = the hero itself
+                    // (any NamedEntityKind does for a layout/flow check).
+                    case "resurrect_lua":
+                    case "resurrect_lua_necro": {
+                        boolean ankh = !wndParam.endsWith("_necro");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        ResurrectHelper.reset();
+                        Item ankhItem = ankh ? ItemFactory.itemByName("Ankh") : null;
+                        Window w = ResurrectHelper.show(ankhItem, hero);
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
+                    // buy/sell dialog: lua (scripts/windows/tradeItem.lua, r4; the java
+                    // WndTradeItem is gone) via the real TradeHelper.show trigger. The
+                    // shopkeeper is an unspawned rat - only its backpack is used. Buy
+                    // stock = 5 torches; the sell sample collects a fresh sword on the hero.
+                    case "trade_buy_lua":
+                    case "trade_sell_lua": {
+                        boolean buying = wndParam.startsWith("trade_buy");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Mob shopkeeper = MobFactory.mobByName("Rat");
+                        if (buying) {
+                            Item stock = ItemFactory.itemByName("Torch");
+                            stock.quantity(5);
+                            shopkeeper.collect(stock);
+                            TradeHelper.show(stock, shopkeeper, true);
+                        } else {
+                            Item goods = ItemFactory.itemByName("Sword");
+                            hero.collect(goods);
+                            TradeHelper.show(goods, shopkeeper, false);
+                        }
+                        Window w = ScriptedWindow.lastShown();
+                        if (w == null) {
+                            result[0] = "ERROR: trade window did not open";
+                            return;
+                        }
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
+                    // portal travel question: lua (scripts/objects/portal_gate.lua, r4;
+                    // the java WndPortal/WndPortalReturn are gone). Layout check only -
+                    // the real useUp+travel flow fires from a real portal interaction.
+                    case "portal_lua":
+                    case "portal_lua_return": {
+                        boolean sender = !wndParam.endsWith("_return");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = (Window) LuaEngine.require("scripts/objects/portal_gate")
+                                .get("showTravelWindow")
+                                .invoke(new LuaValue[]{CoerceJavaToLua.coerce(hero), CoerceJavaToLua.coerce(hero),
+                                        sender ? LuaValue.TRUE : LuaValue.FALSE, CoerceJavaToLua.coerce(new Position("1", 1, 1))})
+                                .arg1().checkuserdata();
                         lastSampleWindow = w;
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();

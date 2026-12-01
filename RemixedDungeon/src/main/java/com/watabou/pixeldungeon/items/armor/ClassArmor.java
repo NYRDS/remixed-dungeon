@@ -1,8 +1,8 @@
 
 package com.watabou.pixeldungeon.items.armor;
 
-import com.nyrds.Packable;
 import com.nyrds.LuaInterface;
+import com.nyrds.Packable;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;

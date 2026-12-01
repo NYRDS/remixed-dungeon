@@ -1,7 +1,7 @@
 package com.nyrds.pixeldungeon.items.common;
 
-import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.LuaInterface;
+import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Assets;

@@ -1,9 +1,12 @@
 ---
 --- Portal gates, data-served; "target" placement = sender, else receiver.
---- WndPortal confirm calls the "useUp" hook via CustomObject.runScript.
+--- The travel question is built here (Wnd migration r4; the java WndPortal
+--- and WndPortalReturn are gone); PortalHelper:travel dispatches the "useUp"
+--- hook via CustomObject.runScript.
 ---
 
-local RPD = require "scripts/lib/commonClasses"
+local RPD    = require "scripts/lib/commonClasses"
+local window = require "scripts/lib/window"
 
 local object = require "scripts/lib/object"
 
@@ -23,17 +26,13 @@ local function activate(self, object)
     object:playObjectAnim("activation", "onActivated")
 end
 
+local M -- the module table, built at the bottom
+
 local function openTravelWindow(self, object, hero, st, target)
-    local window
-    if st.isSender then
-        window = RPD.Objects.Ui.WndPortal
-    else
-        window = RPD.Objects.Ui.WndPortalReturn
-    end
-    RPD.GameScene:show(luajava.newInstance(window, object, hero, target))
+    M.showTravelWindow(object, hero, st.isSender, target)
 end
 
-return object.init{
+M = object.init{
 
     init = function(self, object, level, data, json)
         local st = self:restoreData()
@@ -121,7 +120,7 @@ return object.init{
         RPD.GLog:w(RPD.textById("PortalGate_Activated"), {})
     end,
 
-    -- java-dispatched by WndPortal on confirm
+    -- java-dispatched by PortalHelper:travel on confirm
     useUp = function(self, object)
         local st = self:restoreData()
         if not st.infiniteUses then
@@ -152,3 +151,26 @@ return object.init{
         return RPD.textById("PortalGate_Name")
     end
 }
+
+-- the travel question itself (also the /debug window=portal_lua entry):
+-- isSender decides the text, target is the Position to travel to
+function M.showTravelWindow(object, hero, isSender, target)
+    local desc = isSender and RPD.textById("WndPortal_Info")
+                           or  RPD.textById("WndPortal_Info_Return")
+    return window.show{
+        width     = 100,
+        gap       = 2,
+        padBottom = 7, -- the java window ended 9px under the last button (BTN_HEIGHT / 2)
+        rows      = {
+            { h = { { text = RPD.textById("WndPortal_Title"), size = "medium", color = 0xCC33FF } },
+              align = "center" },
+            { text = desc },
+            { button = { label = RPD.textById("Wnd_Button_Yes"), onClick = function()
+                RPD.PortalHelper:travel(object, hero, target)
+            end } },
+            { button = { label = RPD.textById("Wnd_Button_No"), onClick = function() end } },
+        },
+    }
+end
+
+return M
