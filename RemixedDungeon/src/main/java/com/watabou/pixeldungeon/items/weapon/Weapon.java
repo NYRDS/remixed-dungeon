@@ -322,6 +322,7 @@ public class Weapon extends KindOfWeapon {
 		}
 
 		@NotNull
+		@LuaInterface
 		public static Enchantment random() {
 			loadKinds();
 			float[] chances = new float[pool.size()];

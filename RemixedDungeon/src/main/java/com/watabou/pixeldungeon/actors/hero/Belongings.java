@@ -170,6 +170,7 @@ public class Belongings implements Iterable<Item>, Bundlable {
         selectedItem = ItemsList.DUMMY;
     }
 
+    @LuaInterface
     public enum Slot {
         NONE,
         WEAPON,

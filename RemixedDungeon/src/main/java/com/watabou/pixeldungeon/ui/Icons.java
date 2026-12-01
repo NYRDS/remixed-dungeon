@@ -1,9 +1,11 @@
 package com.watabou.pixeldungeon.ui;
 
 import com.watabou.noosa.Image;
+import com.nyrds.LuaInterface;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
 
+@LuaInterface
 public enum Icons {
 
     SKULL,
@@ -66,6 +68,7 @@ public enum Icons {
 
 
 
+    @LuaInterface
     public Image get() {
         return get(this);
     }

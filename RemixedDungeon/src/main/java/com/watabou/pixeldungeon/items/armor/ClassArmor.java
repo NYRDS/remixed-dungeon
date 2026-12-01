@@ -2,6 +2,7 @@
 package com.watabou.pixeldungeon.items.armor;
 
 import com.nyrds.Packable;
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import org.jetbrains.annotations.NotNull;
 import org.luaj.vm2.LuaValue;
 
+@LuaInterface
 public class ClassArmor extends Armor {
 
 	private final int specialCostModifier = 3;
@@ -91,6 +93,7 @@ public class ClassArmor extends Armor {
 		return classArmor;
 	}
 	
+	@LuaInterface
 	public static Armor upgrade (Char owner, Armor armor ) {
 
 		ClassArmor classArmor;

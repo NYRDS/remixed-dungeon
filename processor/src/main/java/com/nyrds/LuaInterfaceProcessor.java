@@ -64,7 +64,13 @@ public class LuaInterfaceProcessor extends AbstractProcessor {
         Map<TypeElement, ClassData> classDataMap = new HashMap<>();
 
         for (Element element : roundEnv.getElementsAnnotatedWith(luaInterfaceAnnotation)) {
-            TypeElement enclosingClass = getEnclosingClass(element);
+            // a nested type carrying the annotation is a lua-binding target of its
+            // own (Belongings$Slot, Weapon$Enchantment, Armor$Glyph...) - key it
+            // by its own name; getEnclosingClass would credit the outer class
+            ElementKind kind = element.getKind();
+            TypeElement enclosingClass = kind.isClass() || kind.isInterface()
+                    ? (TypeElement) element
+                    : getEnclosingClass(element);
             if (enclosingClass == null) {
                 continue;
             }

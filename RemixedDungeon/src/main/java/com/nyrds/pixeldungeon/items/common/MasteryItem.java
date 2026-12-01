@@ -1,6 +1,7 @@
 package com.nyrds.pixeldungeon.items.common;
 
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.LuaInterface;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Assets;
@@ -17,6 +18,7 @@ import com.watabou.pixeldungeon.utils.Utils;
  * scripts/lib/chooseWay.lua (the tomes themselves are script items - TomeOfMastery,
  * BlackSkullOfMastery).
  */
+@LuaInterface
 public class MasteryItem {
 
 	public static final float TIME_TO_READ = 10;
@@ -35,6 +37,7 @@ public class MasteryItem {
 		}
 	}
 
+	@LuaInterface
 	public static void choose(Char hero, Item masteryItem, HeroSubClass way) {
 		masteryItem.detach( hero.getBelongings().backpack );
 

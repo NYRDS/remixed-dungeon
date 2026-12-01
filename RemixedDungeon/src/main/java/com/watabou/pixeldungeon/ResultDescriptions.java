@@ -9,6 +9,7 @@ import java.util.HashMap;
 @LuaInterface
 public final class ResultDescriptions {
 
+	@LuaInterface
 	public enum Reason {
 		MOB, BOSS, WAND, GLYPH, TRAP, BURNING, HUNGER, POISON, GAS, BLEEDING, OOZE, FALL, IMMURED,
 		NECROTISM, NECROMANCY, UNKNOWN, WIN

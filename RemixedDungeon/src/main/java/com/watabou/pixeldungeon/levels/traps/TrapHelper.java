@@ -1,14 +1,17 @@
 package com.watabou.pixeldungeon.levels.traps;
 
 import com.nyrds.lua.LuaEngine;
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.levels.objects.LevelObject;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.TerrainFlags;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
+@LuaInterface
 public class TrapHelper {
 
+	@LuaInterface
 	public static boolean stepConfirmed = false;
 
 	public static boolean isVisibleTrap(Level level, int cell){

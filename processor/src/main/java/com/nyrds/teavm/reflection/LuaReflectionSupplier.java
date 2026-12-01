@@ -74,7 +74,7 @@ public class LuaReflectionSupplier implements ReflectionSupplier {
                 java.util.Scanner scanner = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
                 String text = scanner.hasNext() ? scanner.next() : "";
                 java.util.regex.Matcher matcher =
-                        java.util.regex.Pattern.compile("\"([a-zA-Z0-9_.]+)\"\\s*:").matcher(text);
+                        java.util.regex.Pattern.compile("\"([a-zA-Z0-9_.$]+)\"\\s*:").matcher(text);
                 while (matcher.find()) {
                     names.add(matcher.group(1));
                 }
