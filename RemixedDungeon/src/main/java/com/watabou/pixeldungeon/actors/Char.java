@@ -1603,6 +1603,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return defMap.get(entityKind);
     }
 
+    @LuaInterface
     public boolean friendly(@NotNull Char chr) {
         return friendly(chr, 0);
     }
@@ -2281,6 +2282,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
 
+    @LuaInterface
     public String getDescription() {
         // script hook first - mobs with item-dependent descriptions (statues)
         String scriptDesc = getScript().runOptional("description", "");

@@ -43,9 +43,11 @@ import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.pixeldungeon.windows.HBox;
 import com.nyrds.pixeldungeon.windows.VHBox;
+import com.nyrds.pixeldungeon.windows.WndBuffInfo;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
+import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.tweeners.AlphaTweener;
@@ -55,6 +57,7 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.pixeldungeon.ResultDescriptions;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
+import com.watabou.pixeldungeon.actors.buffs.CharModifier;
 import com.watabou.pixeldungeon.actors.buffs.Hunger;
 import com.watabou.pixeldungeon.actors.buffs.ItemAction;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
@@ -81,12 +84,14 @@ import com.watabou.pixeldungeon.levels.traps.Electricity;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.sprites.CharSprite;
+import com.watabou.pixeldungeon.ui.BuffIndicator;
 import com.watabou.pixeldungeon.ui.Icons;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.ResurrectHelper;
+import com.watabou.pixeldungeon.windows.elements.CharTitle;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -833,6 +838,7 @@ public class CharUtils {
 	}
 
     @NotNull
+    @LuaInterface
     public static VHBox makeActionsBlock(int maxWidth, Char mob, @NotNull Char selector) {
 
         VHBox actions = new VHBox(maxWidth - 2 * Window.GAP);
@@ -857,6 +863,129 @@ public class CharUtils {
             }
         }
         return actions;
+    }
+
+
+    // ==== char-window data bridges (scripts/windows/charWnd.lua, r7c) ====
+
+    // the StatsTab title, pre-uppercased ("LEVEL 1 WARRIOR")
+    @LuaInterface
+    public static String statsTitle(@NotNull Char chr) {
+        return Utils.format(R.string.WndHero_StaTitle, chr.lvl(), chr.className()).toUpperCase();
+    }
+
+    // the StatsTab rows as "resolvedLabel|value" pairs (the 100-roll damage/
+    // defence sampling and the formatting stay java; explicit stats, no
+    // heuristics)
+    @LuaInterface
+    public static java.util.List<String> statsPairs(@NotNull Char chr) {
+        java.util.List<String> out = new ArrayList<>();
+
+        out.add(StringsManager.getVar(R.string.WndHero_Health) + "|" + chr.hp() + "/" + chr.ht());
+        out.add(StringsManager.getVar(R.string.Mana_Title) + "|" + chr.getSkillPoints() + "/" + chr.getSkillPointsMax());
+
+        int dmgMin = Integer.MAX_VALUE, dmgMax = 0;
+        int drMin = Integer.MAX_VALUE, drMax = 0;
+
+        for (int i = 0; i < 100; i++) {
+            int dmg = chr.damageRoll();
+            if (dmg < dmgMin) {
+                dmgMin = dmg;
+            }
+            if (dmg > dmgMax) {
+                dmgMax = dmg;
+            }
+
+            int dr = chr.defenceRoll(CharsList.DUMMY);
+            if (dr < drMin) {
+                drMin = dr;
+            }
+            if (dr > drMax) {
+                drMax = dr;
+            }
+        }
+
+        float timeScale = chr.timeScale();
+
+        String chrSpeed = "???";
+        String chrAttackDelay = "???";
+
+        try {
+            chrSpeed = Utils.format("%3.2f%%", chr.speed() * 100 / timeScale);
+            chrAttackDelay = Utils.format("%3.2f", chr.attackDelay() * timeScale);
+        } catch (Exception e) {
+        }
+
+        out.add(StringsManager.getVar(R.string.Typical_Damage) + "|" + Utils.format("%d - %d", dmgMin, dmgMax));
+        out.add(StringsManager.getVar(R.string.Damage_Reduction) + "|" + Utils.format("%d - %d", drMin, drMax));
+        out.add(StringsManager.getVar(R.string.Movement_Speed) + "|" + chrSpeed);
+        out.add(StringsManager.getVar(R.string.Attack_Cooldown) + "|" + chrAttackDelay);
+        out.add(StringsManager.getVar(R.string.Actions_Speed) + "|" + Utils.format("%3.2f%%", 100 / timeScale));
+        out.add(StringsManager.getVar(R.string.Attack_Range) + "|" + chr.getAttackRange());
+        out.add(StringsManager.getVar(R.string.View_Distance) + "|" + chr.getViewDistance());
+
+        if (chr instanceof Hero) {
+            Hunger hunger = chr.hunger();
+            out.add(StringsManager.getVar(R.string.WndHero_Satiety) + "|"
+                    + (int) ((Hunger.STARVING - hunger.getHungerLevel()) / Hunger.STARVING * 100) + "%");
+            out.add(StringsManager.getVar(R.string.WndHero_Stealth) + "|" + chr.stealth());
+            Hero hero = (Hero) chr;
+            out.add(StringsManager.getVar(R.string.WndHero_Awareness) + "|" + Utils.format("%3.2f%%", hero.getAwareness() * 100));
+        }
+
+        out.add(StringsManager.getVar(R.string.WndHero_AttackSkill) + "|" + chr.attackSkill(CharsList.DUMMY));
+        out.add(StringsManager.getVar(R.string.WndHero_DefenceSkill) + "|" + chr.defenseSkill(CharsList.DUMMY));
+        out.add(StringsManager.getVar(R.string.WndHero_Exp) + "|" + chr.getExpForLevelUp() + "/" + chr.expToLevel());
+        out.add("|"); // the java "+GAP" group break before STR
+        out.add(StringsManager.getVar(R.string.WndHero_Str) + "|" + chr.effectiveSTR());
+        out.add(StringsManager.getVar(R.string.WndHero_SkillLevel) + "|" + chr.skillLevel());
+
+        return out;
+    }
+
+    // the BuffsTab entries; iconless buffs (icon == BuffIndicator.NONE) only
+    // when asked (the java tab showed them in debug builds only)
+    @LuaInterface
+    public static java.util.List<CharModifier> buffList(@NotNull Char chr, boolean includeIconless) {
+        java.util.List<CharModifier> out = new ArrayList<>();
+        chr.forEachBuff(buff -> {
+            if (buff.icon() != BuffIndicator.NONE || includeIconless) {
+                out.add(buff);
+            }
+        });
+        return out;
+    }
+
+    // the 16px large buff icon, ready for the lua icon row (null: iconless)
+    @LuaInterface
+    public static Image buffIcon(@NotNull CharModifier buff) {
+        int index = buff.icon();
+        if (index == BuffIndicator.NONE) {
+            return null;
+        }
+        return new Image(TextureCache.get(buff.textureLarge()), 16, index);
+    }
+
+    // the buff tap (scripts/windows/charWnd.lua): WndBuffInfo stacks on top of
+    // the char window - the interface-typed ctor does not coerce from lua
+    @LuaInterface
+    public static void showBuffInfo(@NotNull CharModifier buff) {
+        GameScene.show(new WndBuffInfo(buff));
+    }
+
+    // the CharDescTab description: desc + blank line + capitalized state status
+    @LuaInterface
+    public static String descWithStatus(@NotNull Char chr) {
+        return chr.getDescription() + "\n\n" + Utils.capitalize(chr.getState().status(chr)) + ".";
+    }
+
+    // the laid-out CharTitle widget (avatar + name + level) for the desc tab
+    @LuaInterface
+    public static CharTitle makeTitle(@NotNull Char chr, int width) {
+        CharTitle title = new CharTitle(chr);
+        title.setPos(Window.MARGIN, Window.MARGIN);
+        title.setSize(width - Window.MARGIN, 0);
+        return title;
     }
 
     public static void tryPickUp(Char hero, @NotNull Item item) {
@@ -910,6 +1039,7 @@ public class CharUtils {
         markers.add(marker);
     }
 
+    @LuaInterface
     static public void markTarget(Char chr) {
         var marker = Icons.TARGET.get();
         chr.getSprite().getParent().add(marker);
@@ -917,6 +1047,7 @@ public class CharUtils {
         markers.add(marker);
     }
 
+    @LuaInterface
     static public void clearMarkers() {
         for (var marker : markers) {
             marker.killAndErase();

@@ -74,7 +74,12 @@
 --                width = <number>|"auto"|"half"|nil,
 --                nil = full window width, "half" = half of a two-button
 --                row (window gap 2 between them), "auto" = label width
---                enabled = true } }                     red button
+--                enabled = true, sticky = true (do NOT hide on click -
+--                the onClick opens a window on top) } }  red button
+--   { icontext = { icon = <Image>|nil, text = "...", onClick = fn } }
+--                a tappable 16px icon+label row (buff rows); the tap fires
+--                its own onClick WITHOUT hiding the window
+--   { pad = 2 }  a fixed-height invisible spacer row
 --
 -- Buttons are numbered in document order (depth first, left to right); the
 -- onClick receives that 1-based index. Pressing a button hides the window
@@ -120,7 +125,11 @@ local function register(callback)
 end
 
 -- collect onClick handlers in the same document order java numbers buttons
+-- (rows may be raw java widgets - skipped here)
 local function collect(node, callbacks)
+    if type(node) ~= "table" then
+        return
+    end
     if node.h then
         for _, child in ipairs(node.h) do
             collect(child, callbacks)
@@ -138,9 +147,24 @@ local function collect(node, callbacks)
     end
 end
 
+-- tappable icon+text rows (icontext) get their OWN callbacks - tapping does
+-- NOT hide the window (the tapped info window stacks on top)
+local function wireIconText(rows)
+    for _, row in ipairs(rows or {}) do
+        if type(row) == "table" and row.icontext then
+            row.icontext.callback = register(row.icontext.onClick)
+        end
+    end
+end
+
 -- build the Window without showing it (scenes that add it themselves)
 function window.build(spec)
     spec = spec or {}
+
+    wireIconText(spec.rows)
+    for _, tab in ipairs(spec.tabs or {}) do
+        wireIconText(tab.rows)
+    end
 
     local callbacks = {}
     for _, row in ipairs(spec.rows or {}) do

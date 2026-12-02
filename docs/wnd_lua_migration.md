@@ -25,7 +25,7 @@ closures coerce to NULL across the bridge on html.
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
 | WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
-| WndMessage, WndStory, … | STAYS java | mod API. WndInfoItem: DELETED (r6b); WndInfoCell: DELETED (r6c); WndBadge: DELETED (r6d, shimmer stays java via BadgeHelper); WndClass: DELETED (r7b) |
+| WndMessage, WndStory, … | STAYS java | mod API. WndInfoItem (r6b), WndInfoCell (r6c), WndBadge (r6d), WndClass (r7b), WndChar (r7c): DELETED. WndBuffInfo/WndCatalogus/WndJournal stay java (stacked from the char window) |
 
 Delete rule (Mike, 2026-12-01): remove java classes not referenced in main|mods
 lua. Audit = grep -w the simple class name over java/xml (repo) + lua/json/hjson
@@ -270,6 +270,27 @@ exactly per line, positions shift by one wrapped line.
 
 ## Rounds
 
+- **r7c**: WndChar → scripts/windows/charWnd.lua (java DELETED with
+  CharDescTab/StatsTab/BuffsTab). Tab order hero=Stats/Buffs/Info vs
+  mob=Info first; Info = CharTitle gizmo (CharUtils.makeTitle) +
+  highlighted desc+status (descWithStatus) + the java action buttons
+  (makeActionsBlock) for mobs; Stats rows = CharUtils.statsPairs
+  ("label|value", the 100-roll sampling stays java; the group breaks =
+  new {pad=N} spacer rows; Catalogus/Journal = new sticky buttons - click
+  runs WITHOUT hiding, the java ones stacked their windows); Buffs rows =
+  the new {icontext=...} row (16px icon + label, tap fires its own
+  callback WITHOUT hiding - CharUtils.showBuffInfo stacks WndBuffInfo;
+  luajava rejects interface-typed ctor args). hide semantics: the java
+  closed only via back/outside (readyAndIdle) and cleared markers - the
+  lua onHide does both. Registry: _G.ScriptedWindows.charWnd =
+  {window, target} (the bot branch reads .target). ENGINE: overflowDump
+  judges boxes by contentRight (BasicBox, recursive) - the alignWidth
+  spread gap counted as width made every stat row a phantom overhang.
+  Bindings: Char friendly/getDescription, clearMarkers/mark/markTarget
+  annotated; HeroClass title/getDescription/masteryBadge (r7b).
+  Twin: 180x112 == java 180x112 (hero), 180x97 mob, buffless rat buffs
+  tab empty like java; WndBuffInfo stack verified live. audit 23
+  windows x 12 combos clean.
 - **r7b**: WndClass → scripts/windows/classWnd.lua (java DELETED).
   StartScene repointed (the only caller). Perks tab = the class description;
   Mastery tab (the java unlock gate + Util.isDebug, tests use showEx) = the

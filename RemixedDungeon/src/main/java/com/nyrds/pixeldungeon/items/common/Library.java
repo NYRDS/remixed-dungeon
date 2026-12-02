@@ -13,7 +13,6 @@ import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.Utils;
-import com.watabou.pixeldungeon.windows.WndChar;
 import java.io.OutputStream;
 import java.util.Collections;
 import java.util.HashMap;
@@ -188,7 +187,9 @@ public class Library {
 
         if (category.equals(MOB)) {
             var mob = MobFactory.mobByName(clazz);
-            return new WndChar(mob, mob);
+            // the char window is scripts/windows/charWnd.lua (Wnd migration r7c)
+            return (Window) LuaEngine.require("scripts/windows/charWnd").get("show")
+                    .call(CoerceJavaToLua.coerce(mob), CoerceJavaToLua.coerce(mob)).checkuserdata();
         }
         throw new TrackedRuntimeException("unknown category: " + category);
     }

@@ -3814,6 +3814,29 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // r7c: the char window (scripts/windows/charWnd.lua; the java
+                    // WndChar is gone): the hero (Stats/Buffs/Info order) and a rat
+                    // (Info first, mob action buttons).
+                    case "charwnd_lua":
+                    case "charwnd_mob_lua": {
+                        boolean mob = wndParam.contains("_mob");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Char chr = mob ? MobFactory.mobByName("Rat") : Dungeon.hero;
+                        LuaEngine.require("scripts/windows/charWnd").get("show")
+                                .call(CoerceJavaToLua.coerce(chr), CoerceJavaToLua.coerce(Dungeon.hero));
+                        Window w = ScriptedWindow.lastShown();
+                        if (w == null) {
+                            result[0] = "ERROR: char window did not open";
+                            return;
+                        }
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);

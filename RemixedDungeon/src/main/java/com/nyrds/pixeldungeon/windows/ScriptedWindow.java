@@ -4,11 +4,13 @@ import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.RemixedDungeon;
+import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.Text;
+import com.watabou.noosa.TouchArea;
 import com.watabou.noosa.ui.Button;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Assets;
@@ -280,6 +282,30 @@ public class ScriptedWindow extends Window {
             return (Gizmo) node.touserdata();
         }
 
+        LuaValue pad = node.get("pad");
+        if (pad.isnumber()) {
+            // a fixed-height invisible spacer row (the java statSlot group gaps)
+            Component spacer = new Component(true);
+            spacer.setSize(innerWidth, (float) pad.todouble());
+            return spacer;
+        }
+
+        LuaValue iconText = node.get("icontext");
+        if (iconText.istable()) {
+            // a tappable icon+label row (the buff rows of the char window):
+            // the tap fires the row's own callback id and does NOT hide the
+            // window - the tapped info window stacks on top (java WndChar)
+            Image rowIcon = null;
+            LuaValue iconVal = iconText.get("icon");
+            if (iconVal.isuserdata()) {
+                Object o = iconVal.touserdata();
+                if (o instanceof Image) {
+                    rowIcon = (Image) o;
+                }
+            }
+            return new IconTextRow(rowIcon, str(iconText.get("text")), iconText.get("callback").optint(0));
+        }
+
         LuaValue button = node.get("button");
         if (button.istable()) {
             String label = button.get("label").tojstring();
@@ -297,6 +323,9 @@ public class ScriptedWindow extends Window {
                 btn.setSize(bWidth.isnumber() ? (float) bWidth.todouble() : innerWidth, BUTTON_HEIGHT);
             }
             btn.enable(button.get("enabled").optboolean(true));
+            // sticky = true: the click runs WITHOUT hiding (the java StatsTab
+            // Catalogus/Journal buttons open their windows on top)
+            btn.setSticky(button.get("sticky").optboolean(false));
             buttons.add(btn);
             return btn;
         }
@@ -469,6 +498,12 @@ public class ScriptedWindow extends Window {
             // height truncates to int - a sub-2.5px overhang is that, not a bug
             if (p.getX() < -0.5f || p.getY() < -0.5f
                     || p.getX() + w > width + 2.5f || p.getY() + h > height + 2.5f) {
+                // the alignWidth HBox counts its computed spread gap as width
+                // (the trailing-gap wart) - the drawn content ends at the last
+                // child, so judge those by the children, not the bookkeeping
+                if (g instanceof BasicBox && ((BasicBox) g).contentRight() <= width + 2.5f) {
+                    continue;
+                }
                 sb.append(g.getClass().getSimpleName()).append(" sticks out of ")
                   .append(width).append('x').append(height).append(' ');
             }
@@ -634,12 +669,73 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    /**
+     * A tappable icon+label row (BuffIndicator-sized, the java BuffsTab row):
+     * tap fires the row's own lua callback (registered per row in window.lua)
+     * WITHOUT hiding the window - the info window stacks on top.
+     */
+    private class IconTextRow extends Component {
+        private final float GAP = 2;
+        private final Image icon;
+        private final Text label;
+
+        IconTextRow(Image icon, String text, int callbackId) {
+            this.icon = icon;
+            float iconW = 0;
+            if (icon != null) {
+                iconW = icon.width();
+                add(icon);
+            }
+            label = PixelScene.createText(GuiProperties.regularFontSize());
+            label.text(text);
+            label.setX(iconW + GAP * 2);
+            label.setY((int) (16 - label.baseLine()) / 2);
+            add(label);
+
+            width = innerWidth;
+            height = GAP + 16;
+
+            add(new TouchArea(label) {
+                @Override
+                protected void onClick(Touchscreen.Touch touch) {
+                    GameLoop.callWindowCallback(callbackId, 0);
+                }
+            });
+            if (icon != null) {
+                add(new TouchArea(icon) {
+                    @Override
+                    protected void onClick(Touchscreen.Touch touch) {
+                        GameLoop.callWindowCallback(callbackId, 0);
+                    }
+                });
+            }
+        }
+
+        @Override
+        public void layout() {
+            super.layout();
+            float iconW = 0;
+            if (icon != null) {
+                icon.setX(GAP - 1);
+                icon.setY(0);
+                iconW = icon.width();
+            }
+            label.setX(iconW + GAP * 2);
+            label.setY((int) (16 - label.baseLine()) / 2);
+        }
+    }
+
     private class SButton extends RedButton {
         private final Runnable action;
+        private boolean sticky;
 
         SButton(String label, Runnable action) {
             super(label);
             this.action = action;
+        }
+
+        void setSticky(boolean value) {
+            sticky = value;
         }
 
         @Override
@@ -648,7 +744,9 @@ public class ScriptedWindow extends Window {
         }
 
         void click() {
-            hide();
+            if (!sticky) {
+                hide();
+            }
             action.run();
         }
 

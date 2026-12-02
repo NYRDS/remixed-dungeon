@@ -428,13 +428,6 @@ local function handleWindow(hero)
         end
     end
 
-    if wndClass:match('WndChar') then
-        local target = activeWindow:getTarget()
-        local action = RPD.CharUtils:randomAction(target, hero)
-        RPD.CharUtils:execute(target, hero, action)
-        activeWindow:hide()
-        return true
-    end
 
 
     if wndClass:match('WndItem') then

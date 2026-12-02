@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.windows;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.util.GuiProperties;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
@@ -14,7 +15,8 @@ import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.windows.IconTitle;
 import org.jetbrains.annotations.NotNull;
 
-public class WndBuffInfo extends Window {
+public @LuaInterface
+class WndBuffInfo extends Window {
 
 	private final TextureFilm film;
 

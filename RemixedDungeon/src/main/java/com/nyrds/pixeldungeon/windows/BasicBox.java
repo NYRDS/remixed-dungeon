@@ -63,6 +63,25 @@ public abstract class BasicBox extends Component{
 
     protected abstract void _measure();
 
+    // the right edge of the drawn content (children only - the boxes' width
+    // bookkeeping carries the trailing-gap/alignWidth phantom, see
+    // ScriptedWindow.overflowDump)
+    public float contentRight() {
+        float right = 0;
+        List<Gizmo> snapshot = new ArrayList<>(members);
+        for(Gizmo g : snapshot) {
+            if (g instanceof BasicBox) {
+                // nested boxes carry the same phantom in their bookkeeping -
+                // recurse into the drawn content
+                right = Math.max(right, ((BasicBox) g).contentRight());
+            } else if (g instanceof IPlaceable) {
+                IPlaceable p = (IPlaceable) g;
+                right = Math.max(right, p.getX() + p.width());
+            }
+        }
+        return right;
+    }
+
     @Override
     public void layout() {
         dirty = true;

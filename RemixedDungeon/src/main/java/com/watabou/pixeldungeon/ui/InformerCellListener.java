@@ -13,7 +13,6 @@ import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.CellSelector;
 import com.watabou.pixeldungeon.scenes.GameScene;
-import com.watabou.pixeldungeon.windows.WndChar;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import org.jetbrains.annotations.NotNull;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
@@ -40,13 +39,16 @@ public class InformerCellListener implements CellSelector.Listener {
         }
 
         if (cell == Dungeon.hero.getPos()) {
-            GameScene.show(new WndChar(Dungeon.hero, Dungeon.hero));
+            // the char window is scripts/windows/charWnd.lua (Wnd migration r7c)
+            GameScene.show((Window) LuaEngine.require("scripts/windows/charWnd").get("show")
+                    .call(CoerceJavaToLua.coerce(Dungeon.hero), CoerceJavaToLua.coerce(Dungeon.hero)).checkuserdata());
             return;
         }
 
         Mob mob = (Mob) Actor.findChar(cell);
         if (mob != null) {
-            GameScene.show(new WndChar(mob, selector));
+            GameScene.show((Window) LuaEngine.require("scripts/windows/charWnd").get("show")
+                    .call(CoerceJavaToLua.coerce(mob), CoerceJavaToLua.coerce(selector)).checkuserdata());
             return;
         }
 
