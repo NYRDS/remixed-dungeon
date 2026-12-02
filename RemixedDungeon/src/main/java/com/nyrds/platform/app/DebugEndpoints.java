@@ -3792,6 +3792,28 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // r7b: the class popup (scripts/windows/classWnd.lua; the java
+                    // WndClass is gone): perks tab; _mastery forces the mastery tab.
+                    case "classwnd_lua":
+                    case "classwnd_mastery_lua": {
+                        boolean mastery = wndParam.contains("_mastery");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        LuaEngine.require("scripts/windows/classWnd").get("showEx")
+                                .call(CoerceJavaToLua.coerce(HeroClass.WARRIOR),
+                                      mastery ? LuaValue.TRUE : LuaValue.FALSE);
+                        Window w = ScriptedWindow.lastShown();
+                        if (w == null) {
+                            result[0] = "ERROR: class window did not open";
+                            return;
+                        }
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);

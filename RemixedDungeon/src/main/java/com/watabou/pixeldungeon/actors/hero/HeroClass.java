@@ -201,6 +201,7 @@ public enum HeroClass implements CharModifier, NamedEntityKind {
         }
     }
 
+    @LuaInterface
     public Badges.Badge masteryBadge() {
         switch (this) {
             case WARRIOR:
@@ -226,6 +227,7 @@ public enum HeroClass implements CharModifier, NamedEntityKind {
     }
 
 
+    @LuaInterface
     public String title() {
         return StringsManager.getVar(titleId);
     }
@@ -256,6 +258,7 @@ public enum HeroClass implements CharModifier, NamedEntityKind {
         }
     }
 
+    @LuaInterface
     public String getDescription() {
         StringBuilder desc = new StringBuilder();
         for (val item : perks()) {

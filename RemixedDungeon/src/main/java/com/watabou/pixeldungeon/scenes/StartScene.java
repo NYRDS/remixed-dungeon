@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon.scenes;
 
+import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
@@ -35,11 +36,12 @@ import com.watabou.pixeldungeon.ui.FacilitaionButton;
 import com.watabou.pixeldungeon.ui.GameButton;
 import com.watabou.pixeldungeon.ui.IconButton;
 import com.watabou.pixeldungeon.ui.Toast;
+import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.Utils;
-import com.watabou.pixeldungeon.windows.WndClass;
 import com.watabou.pixeldungeon.windows.WndOptions;
 import com.watabou.pixeldungeon.windows.WndSaveSlotSelect;
 import java.util.ArrayList;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 public class StartScene extends PixelScene {
 
@@ -278,7 +280,9 @@ public class StartScene extends PixelScene {
 
     public void updateShield(ClassShield shield) {
         if (curShield == shield) {
-            add(new WndClass(shield.cl));
+            // the class popup is scripts/windows/classWnd.lua (Wnd migration r7b)
+            add((Window) LuaEngine.require("scripts/windows/classWnd").get("show")
+                    .call(CoerceJavaToLua.coerce(shield.cl)).checkuserdata());
             return;
         }
 

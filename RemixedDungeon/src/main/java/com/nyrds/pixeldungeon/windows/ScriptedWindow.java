@@ -120,9 +120,10 @@ public class ScriptedWindow extends Window {
             page.setGap(tab.get("gap").optint(0));
             page.setAlign(vAlign(tab.get("valign")));
             buildRows(tab.get("rows"), page);
-            float pageH = page.childsHeight() + (float) tab.get("padBottom").optdouble(0);
+            float padTop = (float) tab.get("padTop").optdouble(0);
+            float pageH = padTop + page.childsHeight() + (float) tab.get("padBottom").optdouble(0);
             maxTabH = Math.max(maxTabH, pageH);
-            page.setRect(padX, commonH, innerWidth, pageH);
+            page.setRect(padX, commonH + padTop, innerWidth, pageH);
             page.setVisible(page.setActive(false));
             built.add(page);
             pages.add(page);
@@ -155,11 +156,11 @@ public class ScriptedWindow extends Window {
             // the window hugs the rows (the WndBadge shape): widest row + the
             // padding. Buttons sized before the wrap keep the placeholder
             // innerWidth - wrap windows must not rely on that
+            // NO visibility filter: tab pages are hidden by default here
+            // (selectTab(0) runs later) - they are the content being wrapped
             float rowsW = 0;
             for (Gizmo g : built) {
-                if (g.isVisible()) {
-                    rowsW = Math.max(rowsW, ((IPlaceable) g).width());
-                }
+                rowsW = Math.max(rowsW, ((IPlaceable) g).width());
             }
             width = Math.max(1, (int) rowsW + padX * 2);
             innerWidth = Math.max(1, width - padX * 2);
@@ -455,7 +456,7 @@ public class ScriptedWindow extends Window {
         StringBuilder sb = new StringBuilder();
         int n = built.size();
         for (Gizmo g : built) {
-            if (!g.isVisible()) {
+            if (!chainVisible(g)) {
                 continue; // hidden tab pages overlap by construction - not a defect
             }
             IPlaceable p = (IPlaceable) g;
@@ -476,7 +477,7 @@ public class ScriptedWindow extends Window {
             for (int j = i + 1; j < n; j++) {
                 Gizmo gi = built.get(i);
                 Gizmo gj = built.get(j);
-                if (!gi.isVisible() || !gj.isVisible()) {
+                if (!chainVisible(gi) || !chainVisible(gj)) {
                     continue; // hidden tab pages overlap by construction
                 }
                 if (parentOf.get(gi) == gj || parentOf.get(gj) == gi) {
@@ -491,7 +492,7 @@ public class ScriptedWindow extends Window {
                         && b.getX() < a.getX() + a.width() - 0.5f
                         && a.getY() < b.getY() + b.height() - 0.5f
                         && b.getY() < a.getY() + a.height() - 0.5f) {
-                    sb.append(gi.getClass().getSimpleName()).append('+')
+                            sb.append(gi.getClass().getSimpleName()).append('+')
                       .append(gj.getClass().getSimpleName()).append(" overlap ");
                 }
             }
@@ -501,6 +502,19 @@ public class ScriptedWindow extends Window {
             overflowLogged = true;
         }
         return sb.length() > 0 ? sb.toString().trim() : "";
+    }
+
+    // the visibility CHAIN (every parent's own flag): Gizmo.isVisible walks
+    // the chain, but Visual (every Text) overrides it with a camera-bounds
+    // check that ignores the chain - hidden tab pages' texts pass it, so the
+    // overflow/tab logic must walk the flags itself
+    private static boolean chainVisible(Gizmo g) {
+        for (Gizmo p = g; p != null; p = p.getParent()) {
+            if (!p.getVisible()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // containment with an epsilon (a nested box inside its row)

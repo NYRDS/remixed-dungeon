@@ -25,7 +25,7 @@ closures coerce to NULL across the bridge on html.
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
 | WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
-| WndMessage, WndStory, … | STAYS java | mod API. WndInfoItem: DELETED (r6b); WndInfoCell: DELETED (r6c); WndBadge: DELETED (r6d, shimmer stays java via BadgeHelper) |
+| WndMessage, WndStory, … | STAYS java | mod API. WndInfoItem: DELETED (r6b); WndInfoCell: DELETED (r6c); WndBadge: DELETED (r6d, shimmer stays java via BadgeHelper); WndClass: DELETED (r7b) |
 
 Delete rule (Mike, 2026-12-01): remove java classes not referenced in main|mods
 lua. Audit = grep -w the simple class name over java/xml (repo) + lua/json/hjson
@@ -270,6 +270,23 @@ exactly per line, positions shift by one wrapped line.
 
 ## Rounds
 
+- **r7b**: WndClass → scripts/windows/classWnd.lua (java DELETED).
+  StartScene repointed (the only caller). Perks tab = the class description;
+  Mastery tab (the java unlock gate + Util.isDebug, tests use showEx) = the
+  subclass descs joined by a blank line; the mapping is the java switch
+  table. Spec: width="wrap" + padX=4 + tabWidth=55 (the java TAB_WIDTH - a
+  single tab is 55 wide, two overflow the wrapped window by 3px like java),
+  pages padTop/padBottom 4, text maxWidth WIDTH-8. `RemixedDungeon.landscape`
+  and HeroClass title/getDescription/masteryBadge annotated. SPEC FIX: wrap
+  counts rows with NO visibility filter (tab pages are hidden by default at
+  wrap time - selectTab(0) runs later). ENGINE NOTE: Visual.isVisible (all
+  Texts) is a camera-bounds check, NOT the parent visibility chain - hidden
+  pages' texts pass Gizmo-style visibility; overflowDump/wrap now walk the
+  getVisible chain themselves (chainVisible); hidden-page BUTTONS are gated
+  by isActive (the chain), which the engine's Button.hotArea checks.
+  Twin: 101x63 == java 101x63 (perks), 156x63 mastery (java max(pageW));
+  differing px 156 = the tab-label ~1px offset only, all content
+  pixel-identical. audit 21 windows x 12 combos clean.
 - **r6d**: WndBadge → scripts/windows/badge.lua (java DELETED). The
   window is content-wrapped: new spec `width = "wrap"` (widest visible row
   + padX; the vbox recentres, HBoxes re-maxWidth'd to the wrapped inner

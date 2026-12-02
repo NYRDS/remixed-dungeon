@@ -27,6 +27,7 @@ public class RemixedDungeon extends Game {
 	public static void landscape(boolean value) {
 	}
 
+	@LuaInterface
 	public static boolean landscape() {
 		if(GameLoop.width <= 0 || GameLoop.height <= 0) {
 			return true; // no resize yet, desktop windows start landscape

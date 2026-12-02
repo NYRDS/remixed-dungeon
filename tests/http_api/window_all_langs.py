@@ -42,7 +42,9 @@ WINDOWS = ["chooseway_lua", "chooseway_lua_lich", "tileskind_lua", "balance_lua"
            # r6c: cell-examine popup (scripts/windows/infoCell.lua)
            "infocell_lua",
            # r6d: badge popup (scripts/windows/badge.lua)
-           "badge_lua"]
+           "badge_lua",
+           # r7b: class popup (scripts/windows/classWnd.lua; _mastery = 2 tabs)
+           "classwnd_lua", "classwnd_mastery_lua"]
 
 LUA = 'local RPD = require "scripts/lib/commonClasses" %s'
 PROBE = LUA % 'return RPD.textById("Chasm_No")'
