@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon.ui;
 
+import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.Util;
@@ -14,9 +15,9 @@ import com.watabou.pixeldungeon.scenes.CellSelector;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.windows.WndChar;
 import com.watabou.pixeldungeon.windows.WndInfoCell;
-import com.watabou.pixeldungeon.windows.WndInfoItem;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import org.jetbrains.annotations.NotNull;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 public class InformerCellListener implements CellSelector.Listener {
     @Override
@@ -50,7 +51,9 @@ public class InformerCellListener implements CellSelector.Listener {
 
         Heap heap = level.getHeap(cell);
         if (heap != null) {
-            GameScene.show(new WndInfoItem(heap));
+            // the info popup is scripts/windows/infoItem.lua (Wnd migration r6b)
+            GameScene.show((Window) LuaEngine.require("scripts/windows/infoItem").get("showHeap")
+                    .call(CoerceJavaToLua.coerce(heap)).checkuserdata());
             return;
         }
 

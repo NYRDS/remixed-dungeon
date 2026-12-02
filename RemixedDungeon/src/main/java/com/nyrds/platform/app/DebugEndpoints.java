@@ -3716,6 +3716,41 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // r6b: the item/heap info popup (scripts/windows/infoItem.lua;
+                    // the java WndInfoItem is gone). Plain item, upgraded item
+                    // (UPGRADED label tint) and a chest heap shape.
+                    case "infoitem_lua":
+                    case "infoitem_up_lua":
+                    case "infoitem_heap_lua": {
+                        boolean heap = wndParam.contains("_heap");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Item sample = ItemFactory.itemByName("Sword");
+                        if (wndParam.endsWith("_up_lua")) {
+                            sample.upgrade(2);
+                            sample.identify();
+                        }
+                        if (heap) {
+                            Heap sampleHeap = new Heap();
+                            sampleHeap.type = Heap.Type.CHEST;
+                            LuaEngine.require("scripts/windows/infoItem").get("showHeap")
+                                    .call(CoerceJavaToLua.coerce(sampleHeap));
+                        } else {
+                            LuaEngine.require("scripts/windows/infoItem").get("show")
+                                    .call(CoerceJavaToLua.coerce(sample));
+                        }
+                        Window w = ScriptedWindow.lastShown();
+                        if (w == null) {
+                            result[0] = "ERROR: info window did not open";
+                            return;
+                        }
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);

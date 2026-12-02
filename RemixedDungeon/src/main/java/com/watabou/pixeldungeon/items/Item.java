@@ -478,6 +478,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
     }
 
     @NotNull
+    @LuaInterface
     @Override
     public String toString() {
 

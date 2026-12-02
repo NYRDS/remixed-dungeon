@@ -1,11 +1,12 @@
 package com.watabou.pixeldungeon.ui;
 
+import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.platform.EventCollector;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
-import com.watabou.pixeldungeon.windows.WndInfoItem;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 /**
  * Created by mike on 15.05.2017.
@@ -40,6 +41,8 @@ public class CatalogusListItem extends ListItem {
 
 	@Override
 	public void onClick() {
-		GameScene.show(new WndInfoItem(item));
+		// the info popup is scripts/windows/infoItem.lua (Wnd migration r6b)
+		GameScene.show((Window) LuaEngine.require("scripts/windows/infoItem").get("show")
+				.call(CoerceJavaToLua.coerce(item)).checkuserdata());
 	}
 }

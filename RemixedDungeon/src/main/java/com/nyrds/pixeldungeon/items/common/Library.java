@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.items.common;
 
+import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.storage.FileSystem;
@@ -13,7 +14,6 @@ import com.watabou.pixeldungeon.sprites.ItemSprite;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndChar;
-import com.watabou.pixeldungeon.windows.WndInfoItem;
 import java.io.OutputStream;
 import java.util.Collections;
 import java.util.HashMap;
@@ -22,6 +22,7 @@ import java.util.Map;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONObject;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 /**
  * Created by mike on 30.04.2017.
@@ -180,7 +181,9 @@ public class Library {
 
     public static Window infoWindow(String category, String clazz) {
         if (category.equals(ITEM)) {
-            return new WndInfoItem(ItemFactory.itemByName(clazz));
+            // the info popup is scripts/windows/infoItem.lua (Wnd migration r6b)
+            return (Window) LuaEngine.require("scripts/windows/infoItem").get("show")
+                    .call(CoerceJavaToLua.coerce(ItemFactory.itemByName(clazz))).checkuserdata();
         }
 
         if (category.equals(MOB)) {

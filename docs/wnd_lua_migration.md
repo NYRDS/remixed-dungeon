@@ -25,7 +25,7 @@ closures coerce to NULL across the bridge on html.
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
 | WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
-| WndMessage, WndStory, WndBadge, WndInfoCell/Item, … | STAYS java (for now) | candidates for later rounds. WndBadge = the BadgeBanner shimmer effect is a java-side visual; WndMessage/WndStory/WndInfoItem are mod API |
+| WndMessage, WndStory, WndBadge, WndInfoCell, … | STAYS java (for now) | candidates for later rounds. WndBadge = the BadgeBanner shimmer effect is a java-side visual; WndMessage/WndStory are mod API. WndInfoItem: DELETED (r6b) |
 
 Delete rule (Mike, 2026-12-01): remove java classes not referenced in main|mods
 lua. Audit = grep -w the simple class name over java/xml (repo) + lua/json/hjson
@@ -269,6 +269,27 @@ be solved. The description-zone diffs are the documented r4 reflow class
 exactly per line, positions shift by one wrapped line.
 
 ## Rounds
+
+- **r7a**: autoTestAi scripted-window dispatch (see the commit) - the bot
+  answers trap/chasm prompts again (18 chasm + 2 trap natural dispatches in
+  the proof run, levels advancing, zero lua errors), unknown scripted
+  windows take cancel semantics (last button).
+- **r6b**: WndInfoItem → scripts/windows/infoItem.lua (java DELETED).
+  Callers repointed: InformerCellListener (heap examine),
+  CatalogusListItem (catalog tap), Library.infoWindow. ScriptedWindow icon
+  gained a Heap branch (ItemSprite(Heap) - unopened chests render the chest
+  sprite; bare peek-less heaps have no Item to pass). Item.toString
+  @LuaInterface (title source). Titles capitalize via JavaUtils (the game's
+  item names are lowercase). descColor = TradeHelper:titleColor with a 0 →
+  TITLE_COLOR fallback (the java plain-title purple). Endpoint cases
+  infoitem_lua / infoitem_up_lua (green +2 title) / infoitem_heap_lua.
+  Verified: same-session twin diff - window 120x58 == java, TITLE BAR
+  PIXEL-CLEAN (the r6a title deviation did not reproduce on this build;
+  the description zone shows the r4 reflow class: multi-paragraph strings
+  shift one line, per-line ink sums identical). Audit 12 combos x 17
+  windows clean; qwen read all three shapes (chest 宝箱 + icon, +2 green
+  title, plain sword). RemixedRPG's Functions.lua bindClass("WndInfoItem")
+  is bind-only, never constructed - not a reference per the delete rule.
 
 - **r6a (this round)**: spec `id` (+ _G.ScriptedWindows registry,
   getScriptedId), scroll rows (flexible-zone maxHeight absorption), native
