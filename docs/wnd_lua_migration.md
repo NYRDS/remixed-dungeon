@@ -25,7 +25,7 @@ closures coerce to NULL across the bridge on html.
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
 | WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
-| WndMessage, WndStory, WndBadge, … | STAYS java (for now) | candidates for later rounds. WndBadge = the BadgeBanner shimmer effect is a java-side visual; WndMessage/WndStory are mod API. WndInfoItem: DELETED (r6b); WndInfoCell: DELETED (r6c) |
+| WndMessage, WndStory, … | STAYS java | mod API. WndInfoItem: DELETED (r6b); WndInfoCell: DELETED (r6c); WndBadge: DELETED (r6d, shimmer stays java via BadgeHelper) |
 
 Delete rule (Mike, 2026-12-01): remove java classes not referenced in main|mods
 lua. Audit = grep -w the simple class name over java/xml (repo) + lua/json/hjson
@@ -270,6 +270,19 @@ exactly per line, positions shift by one wrapped line.
 
 ## Rounds
 
+- **r6d**: WndBadge → scripts/windows/badge.lua (java DELETED). The
+  window is content-wrapped: new spec `width = "wrap"` (widest visible row
+  + padX; the vbox recentres, HBoxes re-maxWidth'd to the wrapped inner
+  width - buttons sized pre-wrap keep the placeholder width, wrap windows
+  must not rely on it) + new `padTop` (rows start there; symmetric with
+  padBottom). The 2x banner icon + the one-shot BadgeBanner shimmer stay
+  java (effects/BadgeHelper: icon/highlight); the shimmer was measured a
+  fast one-shot (screenshot burst 3x identical - it finishes before any
+  screenshot round-trip), qwen confirms the glow ON the lua render. Twin:
+  46x49 == java 46x49 EXACT, differing px 1034 = the yellow text row
+  rasterization only (icon + chrome pixel-identical). BadgesList repointed;
+  endpoint case badge_lua (THIS_IS_SPARTA); audit 19 windows x 12 combos
+  clean.
 - **r6c**: WndInfoCell → scripts/windows/infoCell.lua (java DELETED).
   Data (title/desc/icon incl. the object-sprite scaling, water texture and
   the debug cell dump) assembles in `levels/CellInfoHelper` (java, level

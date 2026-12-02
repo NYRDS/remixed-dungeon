@@ -15,6 +15,8 @@
 -- padX       number   horizontal padding around the rows (default 0)
 -- gap        number   vertical gap between rows (default 0)
 -- valign     string   "top" (default) | "center" | "bottom" - rows inside the box
+-- padTop     number   space above the first row (default 0; the rows start
+--                     there instead of 0)
 -- padBottom  number   height added under the last row (default 0). The box
 --                     counts a gap after every row, the last one too - use
 --                     -gap to end flush with the last row
@@ -183,6 +185,7 @@ function window.build(spec)
         padX      = spec.padX,
         gap       = spec.gap,
         valign    = spec.valign,
+        padTop    = spec.padTop,
         padBottom = spec.padBottom,
         maxHeight = spec.maxHeight,
         height    = spec.height,

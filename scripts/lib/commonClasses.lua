@@ -336,6 +336,7 @@ local RPD = {
     Chasm = luajava.bindClass("com.watabou.pixeldungeon.levels.features.Chasm"),
     TrapHelper = luajava.bindClass("com.watabou.pixeldungeon.levels.traps.TrapHelper"),
     CellInfoHelper = luajava.bindClass("com.watabou.pixeldungeon.levels.CellInfoHelper"),
+    BadgeHelper = luajava.bindClass("com.watabou.pixeldungeon.effects.BadgeHelper"),
     ResurrectHelper = luajava.bindClass("com.watabou.pixeldungeon.windows.ResurrectHelper"),
     PortalHelper = luajava.bindClass("com.nyrds.pixeldungeon.windows.PortalHelper"),
     TradeHelper = luajava.bindClass("com.nyrds.pixeldungeon.items.TradeHelper"),

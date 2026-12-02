@@ -44,6 +44,7 @@ import com.watabou.noosa.Camera;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Scene;
+import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Journal;
 import com.watabou.pixeldungeon.actors.Actor;
@@ -3764,6 +3765,25 @@ public class DebugEndpoints {
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
                             result[0] = "ERROR: info cell window did not open";
+                            return;
+                        }
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
+                    // r6d: the badge popup (scripts/windows/badge.lua; the java
+                    // WndBadge is gone): THIS_IS_SPARTA - deterministic desc + icon.
+                    case "badge_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        LuaEngine.require("scripts/windows/badge").get("show")
+                                .call(CoerceJavaToLua.coerce(Badges.Badge.THIS_IS_SPARTA));
+                        Window w = ScriptedWindow.lastShown();
+                        if (w == null) {
+                            result[0] = "ERROR: badge window did not open";
                             return;
                         }
                         lastSampleWindow = w;

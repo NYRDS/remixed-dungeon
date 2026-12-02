@@ -61,9 +61,9 @@ public class ScriptedWindow extends Window {
 
     private static final int TAB_HEIGHT = 25; // WndTabbed.tabHeight()
 
-    private final int width;
+    private int width;
     private final int padX;
-    private final int innerWidth;
+    private int innerWidth;
     private final int callbackId;
     private final int onHideId;
     private final boolean modal;
@@ -84,9 +84,12 @@ public class ScriptedWindow extends Window {
         super();
 
         LuaValue widthSpec = spec.get("width");
+        boolean wrapWidth = !widthSpec.isnumber() && widthSpec.tojstring().equals("wrap");
         // width = "fullscreen" (the string, NOT a number - luaj isstring() is
         // true for numbers too) spans the screen (WndHelper clamps to the display)
-        width = !widthSpec.isnumber() && widthSpec.tojstring().equals("fullscreen")
+        width = wrapWidth
+                ? RemixedDungeon.landscape() ? STD_WIDTH_L : STD_WIDTH_P
+                : !widthSpec.isnumber() && widthSpec.tojstring().equals("fullscreen")
                 ? WndHelper.getFullscreenWidth()
                 : widthSpec.optint(RemixedDungeon.landscape() ? STD_WIDTH_L : STD_WIDTH);
         // rows sit inside the horizontal padding
@@ -128,8 +131,10 @@ public class ScriptedWindow extends Window {
 
         // the box measures itself as the rows plus a gap after each one,
         // trailing gap included, and overrides any height set on it - so the
-        // window follows the box; padBottom trims (negative) or extends it
-        float contentH = commonH + maxTabH + (float) spec.get("padBottom").optdouble(0);
+        // window follows the box; padBottom trims (negative) or extends it,
+        // padTop adds space ABOVE the rows (content starts there)
+        float padTop = (float) spec.get("padTop").optdouble(0);
+        float contentH = padTop + commonH + maxTabH + (float) spec.get("padBottom").optdouble(0);
 
         // maxHeight caps the window; the flexible scroll zone (if any) absorbs
         // the deficit so the content scrolls instead of the window growing
@@ -146,8 +151,28 @@ public class ScriptedWindow extends Window {
             }
         }
 
+        if (wrapWidth) {
+            // the window hugs the rows (the WndBadge shape): widest row + the
+            // padding. Buttons sized before the wrap keep the placeholder
+            // innerWidth - wrap windows must not rely on that
+            float rowsW = 0;
+            for (Gizmo g : built) {
+                if (g.isVisible()) {
+                    rowsW = Math.max(rowsW, ((IPlaceable) g).width());
+                }
+            }
+            width = Math.max(1, (int) rowsW + padX * 2);
+            innerWidth = Math.max(1, width - padX * 2);
+            // rows laid out inside the wrapped width (centering, spreads)
+            for (Gizmo g : built) {
+                if (g instanceof HBox) {
+                    ((HBox) g).setMaxWidth(innerWidth);
+                }
+            }
+        }
+
         if (commonH > 0 || tabCount == 0) {
-            vbox.setRect(padX, 0, innerWidth, contentH);
+            vbox.setRect(padX, padTop, innerWidth, contentH);
             add(vbox);
         }
 
