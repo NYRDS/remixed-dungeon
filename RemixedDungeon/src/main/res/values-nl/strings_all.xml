@@ -286,6 +286,7 @@
     <string name="BlackSkull_Name">zwarte schedel</string>
     <string name="BlackSkull_Name_Awakened">ontwaakte zwarte schedel</string>
     <string name="BlackSkull_Ressurrect">De Zwarte Schedel Heeft Dode Wezens Herrezen Om Je Te Dienen!</string>
+    <string name="Blacksmith_Blood1">Hey mens! Wil je nuttig zijn, he? Neem dezen hak en _dood een vleermuis_ mee, ik heb zijn bloed op de kop nodig. Wat bedoel je, hoe ik ga betalen? Je gierigaard...\nOk, ok, ik heb geen geld om te betalen, maar ik kan wat smeden voor je. Reken je gelukkig, ik ben de enigste smid in de buurt.</string>
     <string name="Blacksmith_Completed">Oh, je bent terug... Beter laat dan nooit.</string>
     <string name="Blacksmith_Desc">Deze trol-smeder lijkt op alle andere trollen: hij is lang en slank, en zijn huid lijkt op steen qua kleur en textuur. De trol-smeder werkt met onevenredig kleine gereedschappen.</string>
     <string name="Blacksmith_GetLost">Ik heb het druk. Wegwezen!</string>
@@ -975,6 +976,7 @@
     <string name="HeroClass_Priest">priester</string>
     <string name="HeroClass_PriestPerks_0">Priesters beginnen met 12 punten Kracht en een kwartstaf.</string>
     <string name="HeroClass_PriestPerks_1">Priesters doen 25% extra schade aan de ondedaden en ontvangen 25% minder schade van hun aanvallen. Tegen demonen zijn deze bonussen gehalveerd.</string>
+    <string name="HeroClass_PriestPerks_2">Priesters gebruiken mana om Goddelike spreuken te werpen: Zegen, Heilig Water, Exorcisme, Laatste Olie, Gods Woede en Anathema.</string>
     <string name="HeroClass_PriestPerks_3">De strijdkleding van de priester kan worden opgeroepen om te Heiligen: een heilige ontlading die de onddoden in de buurt verbrandt (demonen krijgen helft schade) en de drager zegent.</string>
     <string name="HeroClass_PriestPerks_4">Scrolls van Vervloeking Verwijderen zijn van het begin af geïdentificeerd.</string>
     <string name="HeroClass_PriestPerks_5">Priesters beginnen met 12 manapunten.</string>
@@ -1572,6 +1574,7 @@
     <string name="PlagueDoctorQuest_4_2_InProgress">Haal vijf dode _Kobold Ijsbezweerders_ op! Hun bevroren lichamen bevatten de sleutel tot het ontrafelen van de geheimen van hun ijzige magie!</string>
     <string name="PlagueDoctorQuest_4_2_Prologue">*Zijn skeletvingers tikken ritmisch tegen een borrelende ketel, de lucht om hem heek dik van de pittige stank van zwavel en verwesing*\n_Kobold Ijsmagiers_! Die jammerlijke wezens, gekrocht in hun bevroren grotten, wanhopig vasthoudend aan hun ijsmagie. Ik heb er vijf nodig, hun bevroren lichamen zullen... verlichtend zijn. Hun meesterwerk van ijs, het is... eigenaardig. Ik geloof dat ze aansluiten bij een oerenergie, een kracht die sluimert onder het oppervlakte van deze wereld.</string>
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Hij staart naar de twee _succubi_, een gelukzalige glimlach verspreidt zich onder zijn masker.* Prachtig! Magnifiek! Dit zal zo veel... mogelijkheden ontsluiten! *Hij draait zich naar je toe, zijn stem dik van dankbaarheid... en iets anders.*  Je inspanningen... ze zullen niet worden vergeten. Ik ben je mijn diepste dank verschuldigd. *Zijn blik blijft een moment te lang op de _succubi_ hangen, voordat hij zich terugtrekt in zijn laboratorium, mompelend over het ontsluiten van de geheimen van verleiding.*</string>
+    <string name="PlagueDoctorQuest_5_1_InProgress">*Zijn geest dwaalt terwijl hij spreekt, zijn stem wordend zachter, nauwelijks een fluistering.* Breng me twee _succubi_... levend. Hun... kracht... het is betoverend.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Hij stottert, zijn stem kraakt als een broze tak*. A-ah, _succubi_! Twee... ja, twee, levend! Het is... hem... voor mijn onderzoek! Je ziet... hun feromonen... het is cruciaal om het delicate evenwicht te begrijpen van... ah... *Hij zwijgt, zijn botten hand reikt op om nerveus zijn masker te corrigeren, zijn ogen schieten naar jou met een koortsachtige intensiteit.* Hun... essentie... het is een puzzel... een prachtige, enigmatische puzzel! *Hij hoest hevig, probeert zijn kalmte te herwinnen.* Ik beloof, voor het brengen van twee van deze... wezens... zul je mijn eeuwige dankbaarheid hebben. Zie het als een... een gave aan kennis! Ja! Aan kennis!</string>
     <string name="PlagueDoctorQuest_AllDone">*Hij laat een droge, hijgende lach horen.* \&quot;Jouw daden hebben geheimen ontsluierd zonder maat! De verkregen kennis… het pulsert in mij, een symfonie van ontdekking. Maar kennis,\&quot; voegt hij eraan toe, zijn zinkend tot een samenzweerderig fluisteren, \&quot;kennis is macht. En macht… ah… dat is de meest bedwelmende elixer.\&quot; Hij kijkt je even intens aan, zijn amethistoogen branden met koortsachtige felheid. \&quot;Misschien,\&quot; mompelt hij, \&quot;kruisen onze paden elkaar weer. Want er zijn nog vele… mysteries… die nog ontrafeld moeten worden.\&quot;</string>
     <string name="PlagueDoctor_Desc">Het hele lichaam van deze gebochelde persoon is verborgen onder een leren jumpsuit. Ook komt er een bittere geur van medicijnen en... knoflook?</string>
@@ -2965,6 +2968,7 @@
     <string name="town_deco_stakes_desc">Deze geslepen palen zien er angstaanjagend uit, maar in feite zijn ze op zichzelf vrij nutteloos.</string>
     <string name="town_deco_stakes_name">Palissaden</string>
     <string name="town_deco_statue_blood_desc">Een majestueuze standbeeld van een engel die een kom bloed vasthoudt.</string>
+    <string name="town_deco_statue_blood_name">Engelstandbeeld</string>
     <string name="town_deco_statue_water_desc">Een majestueuze standbeeld van een engel die een kom met water vasthoudt.</string>
     <string name="town_deco_statue_water_name">Engelenstandbeeld</string>
     <string name="town_deco_stock_desc">Hier worden voedselaanvullen bewaard, evenals allerhande rommel van alle soorten en kleuren.</string>
@@ -3026,6 +3030,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

@@ -257,6 +257,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlackSkull_Name_Awakened">sọ đen thức tỉnh</string>
     <string name="BlackSkull_Ressurrect">Đỉnh Đen Đã Hồi Sinh Quái Vật Chết Để Phục Vụ Bạn!</string>
     <string name="Blacksmith_Blood1">Này, con người! Muốn giúp đỡ à? Cầm lấy cái cuốc này và _giết một con dơi_ bằng nó, ta cần máu nó trên đầu. Ý ngươi là sao, ta sẽ trả thế nào? Đồ tham lam...\nĐược rồi, được rồi, ta không có tiền, nhưng ta có thể rèn cho ngươi. Hãy coi mình may mắn, ta là thợ rèn duy nhất quanh đây.</string>
+    <string name="Blacksmith_Desc">Người thợ rèn trogl này trông giống như tất cả trogl: hắn cao và gầy, da hắn giống đá cả về màu lẫn kết cấu. Người thợ rèn trogl đang bận rộn với những công cụ nhỏ một cách không cân xứng.</string>
     <string name="Blacksmith_GetLost">Tôi đang bận. Cút đi!</string>
     <string name="Blacksmith_Gold1">Này người! Muốn làm việc hữu ích chứ? Lên cái cuốc này và đào cho ta ít _khoáng vàng đen_, _15 miếng_ là đủ rồi. Cái gì? Như thế nào mà ta trả tiền? Ngươi tham lam...\nỪ, ừ, ta không có tiền trả, nhưng ta có thể làm đồ sắt cho ngươi. Coi ngươi may mắn, ta là thợ rèn duy nhất ở đây.</string>
     <string name="Blacksmith_LooksBetter">%s của bạn trông tốt hơn bây giờ</string>
@@ -1203,6 +1204,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Mace_Name">chùy</string>
     <string name="MageArmor_ACSpecial">ĐẤT NONG</string>
     <string name="MageArmor_Desc">Mặc chiếc áo choàng lộng lẫy này, một pháp sư có thể niệm phép đất nóng chảy: mọi kẻ thù trong tầm nhìn sẽ bị thiêu cháy và đồng thời không thể di chuyển.</string>
+    <string name="MageArmor_Name">áo choàng pháp sư</string>
     <string name="MageArmor_NotMage">Chỉ phù thủy mới có thể dùng áo giáp này!</string>
     <string name="MagicArrow_Info">Mũi tên ma thuật cũ, lựa chọn đúng khi hết đạn.</string>
     <string name="MagicArrow_Name">Mũi tên phép thuật</string>
@@ -1390,6 +1392,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="PetInventory_ACGiveToPet">CHO THÚ CƯNG</string>
     <string name="PetInventory_CantGiveEquipped">Không thể đưa vật phẩm đang trang bị</string>
     <string name="PetInventory_GaveItem">Đã cho %1$s cho %2$s</string>
+    <string name="PetInventory_GiveAll">Cho tất cả</string>
     <string name="PetInventory_GiveN">Đưa %d</string>
     <string name="PetInventory_GiveToPet">Cho thú cưng</string>
     <string name="PetInventory_HeroBackpackFull">Balo của bạn đã đầy</string>
@@ -2706,6 +2709,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_pathway_desc">Một con đường bị giẫm nát trong tuyết.</string>
     <string name="town_deco_pathway_name">đường mòn</string>
     <string name="town_deco_pedestal_desc">Một giá đỡ có một cuốn sách thánh trên đó.</string>
+    <string name="town_deco_pedestal_name">Chân tượng</string>
     <string name="town_deco_pillar_desc">Ngày xưa, cột này từng đóng vai trò là đỡ đẹp đẽ và trang trí.</string>
     <string name="town_deco_pillar_name">Trụ</string>
     <string name="town_deco_pole_desc">Một cột cao được thiết kế để căng dây.</string>
@@ -2812,6 +2816,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
