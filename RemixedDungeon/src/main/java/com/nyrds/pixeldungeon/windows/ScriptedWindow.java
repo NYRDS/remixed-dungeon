@@ -13,6 +13,7 @@ import com.watabou.noosa.ui.Button;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Chrome;
+import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
@@ -286,6 +287,16 @@ public class ScriptedWindow extends Window {
                 titlebar.place(innerWidth);
                 return titlebar;
             }
+            if (icon instanceof Heap) {
+                // an unopened heap (chest/tomb/skeleton...) has no peek Item -
+                // ItemSprite(Heap) renders the heap's own sprite
+                TitleBar titlebar = new TitleBar();
+                titlebar.icon(new ItemSprite((Heap) icon));
+                titlebar.label(str(node.get("title")));
+                titleColor(node, titlebar);
+                titlebar.place(innerWidth);
+                return titlebar;
+            }
             if (icon instanceof Image) {
                 // any ready Image: a char sprite (Char:newSprite()) or an icon
                 // (RPD.Icons.WARNING:get()); titled - a title bar, untitled - bare
@@ -509,7 +520,8 @@ public class ScriptedWindow extends Window {
         return buttons.size();
     }
 
-    // debug (/debug/lua_eval): the button labels in click order
+    // debug (/debug/lua_eval + autoTestAi): the button labels in click order
+    @LuaInterface
     public String debugLabels() {
         StringBuilder sb = new StringBuilder();
         for (SButton btn : buttons) {
@@ -521,7 +533,9 @@ public class ScriptedWindow extends Window {
         return sb.toString();
     }
 
-    // debug (/debug/window_click): press the 1-based button like a touch would
+    // debug (/debug/window_click + autoTestAi): press the 1-based button like
+    // a touch would (hide first, then the lua callback)
+    @LuaInterface
     public void debugClick(int index) {
         if (index >= 1 && index <= buttons.size()) {
             buttons.get(index - 1).click();

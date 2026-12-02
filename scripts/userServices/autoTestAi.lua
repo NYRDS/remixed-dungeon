@@ -374,6 +374,60 @@ local function handleWindow(hero)
     track("windows", wndClass)
     RPD.debug("wnd: %s", wndClass)
 
+    -- Migrated windows (ScriptedWindow): dispatch by the stable script id -
+    -- class-name matching died with the java classes (WndStepOnTrap/
+    -- WndChasmJump gone since r3, the r6/r7 deletions would break next).
+    -- Lua windows have no onSelect: buttons are numbered, pressed by index
+    -- (debugClick hides the window first, then runs the callback).
+    if activeWindow.getScriptedId ~= nil then
+        local scriptedId = activeWindow:getScriptedId()
+        if scriptedId ~= nil and scriptedId ~= "" then
+            track("windows", scriptedId)
+            RPD.debug("wnd scripted: %s", scriptedId)
+
+            if scriptedId == 'stepOnTrap' then
+                -- Yes: confirm the step, the hero walks in (the java-bot
+                -- behavior: always answer the visible-trap prompt)
+                activeWindow:debugClick(1)
+                return true
+            end
+
+            if scriptedId == 'chasmJump' then
+                -- 5% jump in, otherwise dismiss (the java-bot probabilities)
+                activeWindow:debugClick(math.random() < 0.05 and 1 or 2)
+                return true
+            end
+
+            if scriptedId == 'charWnd' then
+                -- r7c registers { window = ..., target = char } under
+                -- _G.ScriptedWindows.charWnd; until then nothing to act on
+                local entry = _G.ScriptedWindows and _G.ScriptedWindows.charWnd
+                local target = entry and entry.target
+                if target ~= nil and target:valid() then
+                    local action = RPD.CharUtils:randomAction(target, hero)
+                    RPD.CharUtils:execute(target, hero, action)
+                end
+                activeWindow:hide()
+                return true
+            end
+
+            -- unknown scripted window: cancel semantics = the LAST button
+            -- (resurrect No, trade Never mind, portal No, tileskind the
+            -- second choice); buttonless windows (info popups) just hide
+            local labels = activeWindow:debugLabels()
+            if labels ~= nil and labels ~= "" then
+                local count = 1
+                for _ in labels:gmatch("|") do
+                    count = count + 1
+                end
+                activeWindow:debugClick(count)
+            else
+                activeWindow:hide()
+            end
+            return true
+        end
+    end
+
     if wndClass:match('WndChar') then
         local target = activeWindow:getTarget()
         local action = RPD.CharUtils:randomAction(target, hero)
@@ -382,11 +436,6 @@ local function handleWindow(hero)
         return true
     end
 
-    if wndClass:match('WndStepOnTrap') then
-        activeWindow:onSelect(0)
-        activeWindow:hide()
-        return true
-    end
 
     if wndClass:match('WndItem') then
         activeWindow:onSelect(0)
@@ -394,14 +443,6 @@ local function handleWindow(hero)
         return true
     end
 
-    if wndClass:match('WndChasmJump') then
-        if math.random() < 0.05 then
-            activeWindow:onSelect(0)
-        else
-            activeWindow:onSelect(1)
-        end
-        return true
-    end
 
     if wndClass:match('Potion') then
         if math.random() < 0.5 then

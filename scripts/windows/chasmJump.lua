@@ -15,6 +15,7 @@ local chasmJump = {}
 
 function chasmJump.show(hero)
     return window.options{
+        id      = "chasmJump",
         title   = RPD.textById("Chasm_Chasm"),
         message = RPD.textById("Chasm_Jump"),
         options = {

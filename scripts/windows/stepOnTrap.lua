@@ -15,6 +15,7 @@ local stepOnTrap = {}
 
 function stepOnTrap.show(hero)
     return window.options{
+        id      = "stepOnTrap",
         title   = RPD.textById("TrapWnd_Title"),
         message = RPD.textById("TrapWnd_Step"),
         options = {

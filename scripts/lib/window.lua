@@ -214,6 +214,8 @@ end
 --   window.options{ title = "...", message = "...",
 --                   options = { "Yes", "No" },
 --                   onSelect = function(index) end }
+-- id and modal pass through (scripted-id dispatch in autoTestAi, modal
+-- questions like resurrect)
 function window.options(spec)
     local onSelect = spec.onSelect or function() end
 
@@ -225,9 +227,11 @@ function window.options(spec)
     end
 
     return window.show{
-        padX = 2,
-        gap  = 2,
-        rows = {
+        padX  = 2,
+        gap   = 2,
+        id    = spec.id,
+        modal = spec.modal,
+        rows  = {
             { text = spec.title,    size = "title", color = 0xCC33FF },
             { text = spec.message },
             { v = buttons },
