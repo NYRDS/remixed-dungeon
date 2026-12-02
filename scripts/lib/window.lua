@@ -18,12 +18,29 @@
 -- padBottom  number   height added under the last row (default 0). The box
 --                     counts a gap after every row, the last one too - use
 --                     -gap to end flush with the last row
+-- maxHeight  number   cap on the window height: content taller than this is
+--                     CLIPPED and scrolls if the spec has a scroll row (the
+--                     flexible scroll zone absorbs the deficit)
+-- id         string   stable script id for the window: getScriptedId() on the
+--                     java side, and the window is registered in
+--                     _G.ScriptedWindows[id] (cleared on hide) so callers
+--                     (autoTestAi, tests) can fetch it by id
 -- modal      boolean  true = the back key cannot dismiss the window
 --                     (default false - a back press hides it)
 -- onHide     function called once when the window closes, whatever closed it
 --                     (back press included; a button press hides first, so
 --                     this runs BEFORE the button's onClick)
--- rows       array    row specs, top to bottom
+-- height     number   explicit window height (default: the content height;
+--                     with tabs: the tallest page) - the tab strip hangs
+--                     BELOW the window box either way
+-- tabs       array    tab pages replacing/next to the rows:
+--                     { { title = "...", rows = {...}, gap = 0,
+--                         padBottom = 0 }, ... } - only the selected page is
+--                     visible, the strip sits below the content (WndTabbed
+--                     look). Pages start below the common rows. Buttons
+--                     number across pages in document order (page 1 first)
+-- tabWidth   number   strip button width (default width / #tabs)
+-- rows       array    row specs, top to bottom (common rows shown with tabs)
 --
 -- A ROW is either a single WIDGET spec or a nested box:
 --   dx = number  shifts the row sideways inside the padded box (default 0)
@@ -33,7 +50,13 @@
 --     gap    horizontal gap between the widgets
 --   { v = { widget, widget, ... }, gap = 0 }
 --     gap    vertical gap between the widgets (default 0 - they touch)
--- Widgets inside a box may themselves be boxes: boxes nest both ways.
+--   { scroll = { rows = {...}, gap = 0, padBottom = 0, h = <px> } }
+--     a scroll zone (the GenericInfo pattern): rows scroll inside it. The
+--     zone takes its content height, or h. WITHOUT h it is the flexible
+--     zone (one per window): a maxHeight cap shrinks the zone, not the
+--     window. Touch/drag scrolls the content.
+-- Widgets inside a box may themselves be boxes: boxes nest both ways
+-- (scroll rows nest too - buttons inside a scroll zone stay clickable).
 --
 -- WIDGETS (all strings are resolved text, not string ids - use RPD.textById)
 --   { text = "...", size = "regular"|"title"|"medium", highlight = false,
@@ -76,6 +99,11 @@ if not _G.WindowCallbacks then
     _G.WindowCallbacks = {}
 end
 
+if not _G.ScriptedWindows then
+    -- id -> the live ScriptedWindow (spec key "id"); cleared on hide
+    _G.ScriptedWindows = {}
+end
+
 local nextCallbackId = _G.WindowCallbacksNextId or 1
 
 local function register(callback)
@@ -99,6 +127,10 @@ local function collect(node, callbacks)
         for _, child in ipairs(node.v) do
             collect(child, callbacks)
         end
+    elseif node.scroll and node.scroll.rows then
+        for _, child in ipairs(node.scroll.rows) do
+            collect(child, callbacks)
+        end
     elseif node.button and node.button.onClick then
         callbacks[#callbacks + 1] = node.button.onClick
     end
@@ -112,6 +144,11 @@ function window.build(spec)
     for _, row in ipairs(spec.rows or {}) do
         collect(row, callbacks)
     end
+    for _, tab in ipairs(spec.tabs or {}) do
+        for _, row in ipairs(tab.rows or {}) do
+            collect(row, callbacks)
+        end
+    end
 
     -- one dispatcher per window: java passes the button index
     local callbackId = 0
@@ -124,15 +161,42 @@ function window.build(spec)
         end)
     end
 
+    -- java reads onHide as a callback id. r4-r5 bug: the raw function never
+    -- crossed (it is not an int, the key stayed 0) and the hook never fired -
+    -- the trade window's bag refresh was silently dead. r6a: registered here.
+    local id = spec.id
+    local onHideFn = spec.onHide
+    if id then
+        -- the registry clears itself on hide, then the user hook runs
+        local userFn = onHideFn
+        onHideFn = function()
+            _G.ScriptedWindows[id] = nil
+            if type(userFn) == "function" then
+                userFn()
+            end
+        end
+    end
+    local onHideId = register(onHideFn)
+
     local wnd = luajava.newInstance("com.nyrds.pixeldungeon.windows.ScriptedWindow", {
         width     = spec.width,
         padX      = spec.padX,
         gap       = spec.gap,
         valign    = spec.valign,
         padBottom = spec.padBottom,
+        maxHeight = spec.maxHeight,
+        height    = spec.height,
+        tabWidth  = spec.tabWidth,
+        tabs      = spec.tabs,
+        id        = spec.id,
         rows      = spec.rows,
         callback  = callbackId,
+        onHide    = onHideId,
     })
+
+    if id then
+        _G.ScriptedWindows[id] = wnd
+    end
     return wnd
 end
 

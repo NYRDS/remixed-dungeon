@@ -221,7 +221,65 @@ Quality gates run per round: this suite + `mod_compat_sweep.sh` (in
     but from lua `item:quantity()` is the getter; `collect` may merge stacks,
     so a fresh "goods" item can report a different quantity after collect.
 
+## Spec additions (r6a)
+
+- `id = "infoItem"` - stable script id: `ScriptedWindow.getScriptedId()`
+  (java, @LuaInterface) + the live window registered as
+  `_G.ScriptedWindows[id]` (cleared on hide, via an onHide wrapper
+  window.lua installs). autoTestAi/tests identify migrated windows by it.
+- `onHide` NOW ACTUALLY WORKS - r4/r5 bug: window.build never forwarded the
+  function (java reads a callback id; `optint(function)` = 0), so the hook
+  never fired and the trade window's `TradeHelper:refreshBag` was silently
+  dead. build registers the (possibly registry-clearing-wrapped) function and
+  passes the id.
+- `maxHeight = n` - window height cap; the content clips past it.
+- `{ scroll = { rows = {...}, gap, padBottom, h } }` row - a scroll zone
+  (ScrollPane, the GenericInfo pattern). Natural height = the rows; explicit
+  `h` fixes it; WITHOUT `h` it is the FLEXIBLE zone (one per window): a
+  maxHeight cap shrinks the zone instead of the window. Scroll rows nest
+  (buttons inside stay clickable). Scroll INNER content is untracked by
+  overflowDump (clipped by design - would false-positive). Geometry vs java
+  GenericInfo: spec gap=2 padBottom=2 + the box trailing gap reproduces
+  `wndH = titlebar.bottom + txtH + 3*GAP` (verified 120x68 == java).
+- `tabs = { { title = ..., rows = {...}, gap, padBottom }, ... }` - tab
+  pages: only the selected page visible, strip BELOW the window box (same
+  placement/margins as WndTabbed.add), window height = common rows +
+  tallest page + padBottom. Camera extends by TAB_HEIGHT like
+  WndTabbed.resize. The strip reproduces Tab/LabeledTab exactly (Chrome
+  TAB_SELECTED/TAB_UNSELECTED + title-font label, unselected raised 2px +
+  am 0.6). Spec keys: `tabWidth` (default width/#tabs), `height` (explicit
+  window height). `debugSelectTab(i)` (@LuaInterface) switches for tests;
+  hidden pages' buttons cannot fire (Button hotArea checks isVisible) and
+  are excluded from overflowDump. Buttons number across pages in document
+  order (page 1 first); window.lua collect walks tabs.
+- open_window response gained `scriptedId`. New cases: `tabs_lua`,
+  `scroll_lua` (scripts/windows/specDemo.lua fixtures - tabs + the
+  infoItem/GenericInfo shape dress rehearsal; the game never shows them).
+- window_compare expected heights rebased (chooseway 109->104, lich
+  139->134, tileskind 155->145): the Guillotine packer pad-2 font fix
+  (9b2325654) tightened glyph metrics after r5 recorded the baselines -
+  the same text wraps one line less; all flows unchanged.
+
+r6a known deviation (headline for r6b): the ScriptedWindow TitleBar still
+differs from a same-session java IconTitle (measured 1608-1904 px in the
+title region, en + zh_CN, content identical, java self-noise 0) - icon/label
+metric state differs; WndInfoItem (r6b) is the consumer that forces this to
+be solved. The description-zone diffs are the documented r4 reflow class
+(java positions rows from pre-wrap metrics): zh_CN line ink sums match
+exactly per line, positions shift by one wrapped line.
+
 ## Rounds
+
+- **r6a (this round)**: spec `id` (+ _G.ScriptedWindows registry,
+  getScriptedId), scroll rows (flexible-zone maxHeight absorption), native
+  tab strip (WndTabbed look, hidden-page overflow/touch exclusion), the
+  onHide forwarding fix; specDemo.lua fixtures + tabs_lua/scroll_lua cases;
+  audit WINDOWS + scriptedId in the open_window response. Verified: scroll
+  120x68 == java WndInfoItem size, cap absorption; tabs measured uniform
+  (bg 277==277, selected ink alpha 1.0 vs 0.6), localized strip labels;
+  onHide flag proof; CJK audit subset 6 langs x 2 orientations x 14 windows
+  clean; qwen passes (labels, glyph completeness control-experimented
+  against the java twin).
 
 - **r1 (ec36776a6, 41fb80d09)**: ScriptedWindow + window.lua; WndChooseWay →
   chooseWay.lua (pixel-identical, java deleted; WndLibraryEntry/WndPortalWarning

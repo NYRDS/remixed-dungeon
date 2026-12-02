@@ -34,7 +34,9 @@ LANGS = ONLY or ["en", "ru", "fr", "pl", "es", "ko", "pt_BR", "it", "de",
 
 WINDOWS = ["chooseway_lua", "chooseway_lua_lich", "tileskind_lua", "balance_lua",
            "stepontrap_lua", "chasmjump_lua", "resurrect_lua", "resurrect_lua_necro",
-           "portal_lua", "portal_lua_return", "trade_buy", "trade_sell"]
+           "portal_lua", "portal_lua_return", "trade_buy", "trade_sell",
+           # r6a spec demos: tabs + scroll (scripts/windows/specDemo.lua)
+           "tabs_lua", "scroll_lua"]
 
 LUA = 'local RPD = require "scripts/lib/commonClasses" %s'
 PROBE = LUA % 'return RPD.textById("Chasm_No")'

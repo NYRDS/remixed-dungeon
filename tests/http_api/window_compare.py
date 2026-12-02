@@ -59,9 +59,13 @@ def main():
     # r5 deviations on purpose (Mike ruling): tileskind buttons stacked
     # vertically (the java side-by-side autos overlapped in RU) and the
     # window widened 100 -> 120 (the stack at 100 was 165 tall - past the
-    # 160-UI landscape canvas), resurrect narrowed from fullscreen 252 to 160
-    expected = {"chooseway_lua": "160x109", "chooseway_lua_lich": "160x139",
-                "tileskind_lua": "120x155", "balance_lua": "120x96",
+    # 160-UI landscape canvas), resurrect narrowed from fullscreen 252 to 160.
+    # r6a: chooseway/tileskind heights rebased 109/139/155 -> 104/134/145 -
+    # the Guillotine packer pad-2 font fix (9b2325654) tightened the glyph
+    # metrics after r5 recorded the old wrap, the same text now wraps one
+    # line less; flows are unaffected (verified below)
+    expected = {"chooseway_lua": "160x104", "chooseway_lua_lich": "160x134",
+                "tileskind_lua": "120x145", "balance_lua": "120x96",
                 "stepontrap_lua": "160x58", "chasmjump_lua": "160x58",
                 # r4: resurrect/portal heights are deterministic in the lua
                 # build (the java twins drifted +-8px on wrapped text); trade

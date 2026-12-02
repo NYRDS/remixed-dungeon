@@ -44,7 +44,6 @@ import com.watabou.noosa.Camera;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Scene;
-import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Journal;
 import com.watabou.pixeldungeon.actors.Actor;
@@ -64,6 +63,7 @@ import com.watabou.pixeldungeon.levels.RegularLevel;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.InterlevelScene;
+import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
 import com.watabou.pixeldungeon.ui.Icons;
 import com.watabou.pixeldungeon.ui.ItemSlot;
@@ -3699,6 +3699,23 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // r6a spec demos: tabs + scroll synthetic windows
+                    // (scripts/windows/specDemo.lua - fixtures, not game flows)
+                    case "tabs_lua":
+                    case "scroll_lua": {
+                        boolean tabs = wndParam.startsWith("tabs");
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        LuaValue mod = LuaEngine.require("scripts/windows/specDemo");
+                        Window w = (Window) mod.get(tabs ? "showTabs" : "showScroll")
+                                .invoke().arg1().checkuserdata();
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);
@@ -3724,6 +3741,7 @@ public class DebugEndpoints {
             resp.put("budget", WndHelper.getFullscreenWidth() + "x" + WndHelper.getAlmostFullscreenHeight());
             if (ScriptedWindow.lastShown() != null) {
                 resp.put("layout", ScriptedWindow.lastShown().layoutDump());
+                resp.put("scriptedId", ScriptedWindow.lastShown().getScriptedId());
                 // empty = clean layout; non-empty = the all-langs autotest fails
                 resp.put("overflow", ScriptedWindow.lastShown().overflowDump());
                 // window vs screen (UI canvas): the all-langs autotest fails on

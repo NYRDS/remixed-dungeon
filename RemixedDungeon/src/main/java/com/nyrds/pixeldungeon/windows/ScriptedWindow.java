@@ -2,16 +2,22 @@ package com.nyrds.pixeldungeon.windows;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
+import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.Text;
+import com.watabou.noosa.ui.Button;
 import com.watabou.noosa.ui.Component;
+import com.watabou.pixeldungeon.Assets;
+import com.watabou.pixeldungeon.Chrome;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
 import com.watabou.pixeldungeon.ui.RedButton;
+import com.watabou.pixeldungeon.ui.ScrollPane;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.IconTitle;
@@ -33,11 +39,26 @@ import org.luaj.vm2.LuaValue;
  * nested box: { h = { widgets... } } horizontal, { v = { widgets... } }
  * vertical. Buttons are numbered in document order and the window callback
  * receives that 1-based index.
+ *
+ * A row may also be { scroll = { rows = {...}, h = <px> } } - a scroll zone
+ * (ScrollPane, the GenericInfo pattern): the rows scroll inside it, the zone
+ * takes its content height or the given h. Without h it is the FLEXIBLE zone
+ * (one per window): when the spec carries maxHeight and the content is
+ * clipped, the zone absorbs the deficit so the window never grows past it.
+ *
+ * Top-level spec.tabs = { { title = ..., rows = {...} }, ... } replaces the
+ * rows with tab pages: only the selected tab's rows are visible, the strip
+ * sits below the content (WndTabbed look: Chrome TAB_SELECTED/UNSELECTED
+ * ninepatches + a centered title label), the window height follows the
+ * tallest page. Spec keys: tabWidth (default width/#tabs), height (explicit
+ * window height, else tallest page), maxHeight also applies.
  */
 @LuaInterface
 public class ScriptedWindow extends Window {
 
     private static WeakReference<ScriptedWindow> lastShown = new WeakReference<>(null);
+
+    private static final int TAB_HEIGHT = 25; // WndTabbed.tabHeight()
 
     private final int width;
     private final int padX;
@@ -45,10 +66,18 @@ public class ScriptedWindow extends Window {
     private final int callbackId;
     private final int onHideId;
     private final boolean modal;
+    private final String scriptedId;
     private final List<SButton> buttons = new ArrayList<>();
     private final List<Gizmo> built = new ArrayList<>();
     // direct parent box of each built widget (sibling-overlap checks skip these pairs)
     private final Map<Gizmo, Gizmo> parentOf = new HashMap<>();
+    // tabs: one page box per tab, strip below the content
+    private final List<VBox> pages = new ArrayList<>();
+    private final List<STab> stabs = new ArrayList<>();
+    private int selectedTab = -1;
+    // the flexible scroll zone (scroll row without h) - absorbs height clipping
+    private ScrollPane flexibleScroll;
+    private float flexNatural;
 
     public ScriptedWindow(LuaTable spec) {
         super();
@@ -65,41 +94,105 @@ public class ScriptedWindow extends Window {
         callbackId = spec.get("callback").optint(0);
         onHideId = spec.get("onHide").optint(0);
         modal = spec.get("modal").optboolean(false);
+        scriptedId = str(spec.get("id"));
         int gap = spec.get("gap").optint(0);
 
         VBox vbox = new VBox();
         vbox.setGap(gap);
         vbox.setAlign(vAlign(spec.get("valign")));
 
-        int rows = 0;
-        LuaValue specRows = spec.get("rows");
-        if (specRows.istable()) {
-            rows = specRows.length();
-            for (int i = 1; i <= rows; i++) {
-                Gizmo row = build(specRows.get(i));
-                int dx = specRows.get(i).get("dx").optint(0);
-                if (dx != 0) {
-                    // a row shifted sideways inside the padded box
-                    row = new Inset(innerWidth, row, dx);
-                }
-                built.add(row);
-                vbox.add(row);
-            }
+        buildRows(spec.get("rows"), vbox);
+
+        LuaValue tabsSpec = spec.get("tabs");
+        int tabCount = tabsSpec.istable() ? tabsSpec.length() : 0;
+
+        // common rows height (0 without rows); tab pages start below it
+        float commonH = vbox.childsHeight();
+
+        float maxTabH = 0;
+        for (int i = 1; i <= tabCount; i++) {
+            LuaValue tab = tabsSpec.get(i);
+            VBox page = new VBox();
+            page.setGap(tab.get("gap").optint(0));
+            page.setAlign(vAlign(tab.get("valign")));
+            buildRows(tab.get("rows"), page);
+            float pageH = page.childsHeight() + (float) tab.get("padBottom").optdouble(0);
+            maxTabH = Math.max(maxTabH, pageH);
+            page.setRect(padX, commonH, innerWidth, pageH);
+            page.setVisible(page.setActive(false));
+            built.add(page);
+            pages.add(page);
+            add(page);
         }
 
         // the box measures itself as the rows plus a gap after each one,
         // trailing gap included, and overrides any height set on it - so the
         // window follows the box; padBottom trims (negative) or extends it
-        float contentH = (rows > 0 ? vbox.childsHeight() : 0) + (float) spec.get("padBottom").optdouble(0);
-        vbox.setRect(padX, 0, innerWidth, contentH);
-        add(vbox);
+        float contentH = commonH + maxTabH + (float) spec.get("padBottom").optdouble(0);
 
-        resize(width, (int) contentH);
+        // maxHeight caps the window; the flexible scroll zone (if any) absorbs
+        // the deficit so the content scrolls instead of the window growing
+        LuaValue maxHS = spec.get("maxHeight");
+        if (maxHS.isnumber() && contentH > maxHS.todouble()) {
+            contentH = (float) maxHS.todouble();
+            if (flexibleScroll != null) {
+                // vbox childsHeight = sum(height + gap) per row; everything
+                // except the flexible zone must stay visible above it
+                float rest = contentH
+                        - (float) spec.get("padBottom").optdouble(0)
+                        - (commonH - flexNatural);
+                flexibleScroll.setSize(innerWidth, Math.max(0, rest));
+            }
+        }
 
+        if (commonH > 0 || tabCount == 0) {
+            vbox.setRect(padX, 0, innerWidth, contentH);
+            add(vbox);
+        }
 
+        LuaValue heightSpec = spec.get("height");
+        int wndH = heightSpec.isnumber() ? heightSpec.toint() : (int) contentH;
+        resize(width, wndH);
+
+        if (tabCount > 0) {
+            LuaValue twSpec = spec.get("tabWidth");
+            float tw = twSpec.isnumber() ? (float) twSpec.todouble() : (float) width / tabCount;
+            float tx = -chrome.marginLeft() + 1; // WndTabbed.add
+            for (int i = 1; i <= tabCount; i++) {
+                STab st = new STab(i - 1, str(tabsSpec.get(i).get("title")), tw, TAB_HEIGHT);
+                st.setRect(tx, height, tw, TAB_HEIGHT);
+                tx += tw;
+                add(st);
+                stabs.add(st);
+            }
+            selectTab(0);
+            // WndTabbed.resize: the strip hangs below the window box, the
+            // camera must cover it (recentred like the window itself)
+            camera.resize((int) chrome.width, chrome.marginTop() + height + TAB_HEIGHT);
+            camera.x = (int) (GameLoop.width - camera.screenWidth()) / 2;
+            camera.y = (int) (GameLoop.height - camera.screenHeight()) / 2;
+        }
 
         shown = true;
         lastShown = new WeakReference<>(this);
+    }
+
+    // a rows array into a vertical box (the window body or a tab page)
+    private void buildRows(LuaValue specRows, VBox box) {
+        if (!specRows.istable()) {
+            return;
+        }
+        int rows = specRows.length();
+        for (int i = 1; i <= rows; i++) {
+            Gizmo row = build(specRows.get(i));
+            int dx = specRows.get(i).get("dx").optint(0);
+            if (dx != 0) {
+                // a row shifted sideways inside the padded box
+                row = new Inset(innerWidth, row, dx);
+            }
+            built.add(row);
+            box.add(row);
+        }
     }
 
     // one spec node -> a placed component ({ h = {...} } or { v = {...} } boxes)
@@ -131,6 +224,28 @@ public class ScriptedWindow extends Window {
                 nested.add(child);
             }
             return nested;
+        }
+
+        LuaValue sc = node.get("scroll");
+        if (sc.istable()) {
+            // scroll zone (the GenericInfo pattern): the rows live in their
+            // own box inside a ScrollPane; their layout is NOT tracked for
+            // overflowDump - clipped-by-design content would false-positive
+            VBox inner = new VBox();
+            inner.setGap(sc.get("gap").optint(0));
+            int tracked = built.size();
+            buildRows(sc.get("rows"), inner);
+            built.subList(tracked, built.size()).clear(); // inner rows untracked
+            float natH = inner.childsHeight() + (float) sc.get("padBottom").optdouble(0);
+            inner.setRect(0, 0, innerWidth, natH);
+            ScrollPane sp = new ScrollPane(inner);
+            LuaValue zoneH = sc.get("h");
+            sp.setRect(0, 0, innerWidth, zoneH.isnumber() ? (float) zoneH.todouble() : natH);
+            if (!zoneH.isnumber()) {
+                flexibleScroll = sp;
+                flexNatural = natH;
+            }
+            return sp;
         }
 
         if (node.isuserdata()) {
@@ -255,12 +370,42 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // the window's stable script id (spec key "id", e.g. "infoItem"); "" when
+    // unset - lets lua callers (autoTestAi, tests) identify a migrated window
+    // regardless of which java class hosts it
+    @LuaInterface
+    public String getScriptedId() {
+        return scriptedId;
+    }
+
+    // tab switch (tests / debug endpoints; the strip itself is touchable too)
+    @LuaInterface
+    public void debugSelectTab(int index) {
+        selectTab(index);
+    }
+
+    private void selectTab(int index) {
+        if (index < 0 || index >= pages.size() || index == selectedTab) {
+            return;
+        }
+        selectedTab = index;
+        for (int j = 0; j < pages.size(); j++) {
+            boolean sel = j == index;
+            VBox page = pages.get(j);
+            page.setVisible(page.setActive(sel));
+            stabs.get(j).setSelected(sel);
+        }
+    }
+
     // debug: live child rects of the window (absolute x, y; h, w)
     public String layoutDump() {
         StringBuilder sb = new StringBuilder();
         for (Gizmo g : built) {
             IPlaceable p = (IPlaceable) g;
             sb.append(g.getClass().getSimpleName()).append(String.format("@(%.1f,%.1f %.1fx%.1f) ", p.getX(), p.getY(), p.width(), p.height()));
+        }
+        for (STab st : stabs) {
+            sb.append(String.format("Tab@(%.1f,%.1f %.1fx%.1f) ", st.getX(), st.getY(), st.width(), st.height()));
         }
         return sb.toString();
     }
@@ -274,6 +419,9 @@ public class ScriptedWindow extends Window {
         StringBuilder sb = new StringBuilder();
         int n = built.size();
         for (Gizmo g : built) {
+            if (!g.isVisible()) {
+                continue; // hidden tab pages overlap by construction - not a defect
+            }
             IPlaceable p = (IPlaceable) g;
             float w = p.width(), h = p.height();
             if (w <= 0 && h <= 0) {
@@ -292,6 +440,9 @@ public class ScriptedWindow extends Window {
             for (int j = i + 1; j < n; j++) {
                 Gizmo gi = built.get(i);
                 Gizmo gj = built.get(j);
+                if (!gi.isVisible() || !gj.isVisible()) {
+                    continue; // hidden tab pages overlap by construction
+                }
                 if (parentOf.get(gi) == gj || parentOf.get(gj) == gi) {
                     continue; // a box and its own child
                 }
@@ -450,6 +601,59 @@ public class ScriptedWindow extends Window {
 
         String labelText() {
             return text.text();
+        }
+    }
+
+    /**
+     * A tab of the strip below the content: the WndTabbed/LabeledTab look -
+     * TAB_SELECTED/TAB_UNSELECTED ninepatch, centered title label (title font),
+     * dimmed and raised by 2px when not selected. Click switches the pages.
+     */
+    private class STab extends Button {
+        private final int index;
+        private boolean selected;
+        private NinePatch bg;
+        private Text label;
+
+        STab(int index, String title, float w, float h) {
+            this.index = index;
+            bg = Chrome.get(Chrome.Type.TAB_UNSELECTED);
+            add(bg);
+            label = PixelScene.createText(GuiProperties.titleFontSize());
+            label.text(title);
+            add(label);
+            setSize(w, h);
+        }
+
+        void setSelected(boolean value) {
+            selected = value;
+            remove(bg);
+            bg = Chrome.get(value ? Chrome.Type.TAB_SELECTED : Chrome.Type.TAB_UNSELECTED);
+            add(bg);
+            sendToBack(bg);
+            // LabeledTab.select
+            label.am = value ? 1.0f : 0.6f;
+            layout();
+        }
+
+        @Override
+        public void layout() {
+            super.layout();
+            bg.setX(x);
+            bg.setY(y);
+            bg.size(width, height);
+            // LabeledTab.layout
+            label.setX(PixelScene.align(x + (width - label.width()) / 2));
+            label.setY(PixelScene.align(y + (height - label.baseLine()) / 2) - 1);
+            if (!selected) {
+                label.setY(label.getY() - 2);
+            }
+        }
+
+        @Override
+        protected void onClick() {
+            Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
+            selectTab(index);
         }
     }
 }
