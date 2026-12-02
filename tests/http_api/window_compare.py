@@ -55,6 +55,12 @@ def sub_class():
 
 def main():
     results = {}
+    # the recorded sizes are the ENGLISH wraps - pin the language, a CJK
+    # session wraps the descriptions shorter (r7d session lesson)
+    api("/debug/set_lang?lang=en")
+    time.sleep(3)
+    api("/debug/start_game")
+    time.sleep(2)
     # sizes of the java originals, recorded before they were removed;
     # r5 deviations on purpose (Mike ruling): tileskind buttons stacked
     # vertically (the java side-by-side autos overlapped in RU) and the

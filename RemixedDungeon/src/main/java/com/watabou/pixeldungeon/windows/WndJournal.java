@@ -1,6 +1,8 @@
 
 package com.watabou.pixeldungeon.windows;
 
+import com.nyrds.LuaInterface;
+
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.platform.util.StringsManager;
@@ -19,6 +21,7 @@ import com.watabou.pixeldungeon.windows.elements.LabeledTab;
 import com.watabou.pixeldungeon.windows.elements.Tab;
 import java.util.Collections;
 
+@LuaInterface
 public class WndJournal extends WndTabbed {
 
     private static final int LEVEL_ITEM_HEIGHT = 18;    // Height of a level entry

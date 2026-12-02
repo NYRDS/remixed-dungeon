@@ -76,9 +76,11 @@
 --                row (window gap 2 between them), "auto" = label width
 --                enabled = true, sticky = true (do NOT hide on click -
 --                the onClick opens a window on top) } }  red button
---   { icontext = { icon = <Image>|nil, text = "...", onClick = fn } }
---                a tappable 16px icon+label row (buff rows); the tap fires
---                its own onClick WITHOUT hiding the window
+--   { icontext = { icon = <Image>|nil, text = "...", color = 0xCCCCCC,
+--                  onClick = fn } }
+--                a tappable 16px icon+label row (buff rows, catalog list);
+--                the tap fires its own onClick WITHOUT hiding the window;
+--                nil onClick = not tappable
 --   { pad = 2 }  a fixed-height invisible spacer row
 --
 -- Buttons are numbered in document order (depth first, left to right); the
