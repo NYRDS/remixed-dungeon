@@ -1036,6 +1036,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="InterLevelScene_Returning">Đang quay lại...</string>
     <string name="IntroScene_Txt">Nhiều anh hùng đủ mọi loại đã mạo hiểm vào Ngục Trại trước bạn. Một số đã trở về với kho báu và pháp thuật, hầu hết thì không bao giờ được nghe tin tức. Nhưng không ai thành công trong việc lấy được Huyền Chương Yendor, đồ vật được cho là chôn sâu trong lòng Ngục Trại. Bạn cảm thấy mình đã sẵn sàng cho thử thách, và quan trọng hơn, bạn tin rằng may mắn đang mỉm cười với bạn. Đã đến lúc bắt đầu cuộc phiêu lưu của mình!</string>
     <string name="InventoryScroll_No">Không, tôi đã đổi ý</string>
+    <string name="InventoryScroll_Title">Chọn một vật phẩm</string>
     <string name="InventoryScroll_Warning">Bạn có thực sự muốn hủy việc sử dụng cuộn giấy này không? Nó sẽ bị tiêu hao dù sao.</string>
     <string name="InventoryScroll_Yes">Vâng, tôi chắc chắn</string>
     <string name="InvisibilityBuff_Info">Hoàn toàn vô hình, có thể giúp tránh nguy hiểm hoặc trở thành nguy hiểm.</string>
@@ -1313,6 +1314,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="MoongraceBuff_Name">Manna thiên đường</string>
     <string name="Moongrace_Desc">Những loài cây này mọc ít ỏi và được biết đến như một nguồn phép thuật tự nhiên.</string>
     <string name="Moongrace_Name">Ánh Trăng</string>
+    <string name="Movement_Speed">Tốc độ di chuyển</string>
     <string name="Multiplicity_Txt">%s của tính đa dạng</string>
     <string name="Mushroom_Eat_Message">Cái nấm này có vị kỳ lạ!</string>
     <string name="MysteryMeat_Info">Ăn ở mức độ rủi ro của riêng bạn!</string>
@@ -1497,6 +1499,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="PotionOfHealing_Apply">Vết thương của bạn đã hồi phục hoàn toàn.</string>
     <string name="PotionOfHealing_Name">Thuốc hồi phục</string>
     <string name="PotionOfInvisibility_Apply">Bạn thấy đôi tay mình trở nên vô hình!</string>
+    <string name="PotionOfInvisibility_Info">Uống thuốc này sẽ khiến bạn tạm thời vô hình. Khi vô hình, kẻ thù sẽ không thể nhìn thấy bạn. Tấn công kẻ thù, cũng như sử dụng gậy phép hoặc cuốn phép trước mắt chúng, sẽ gỡ bỏ hiệu ứng.</string>
     <string name="PotionOfInvisibility_Name">Chai Tàng Hình</string>
     <string name="PotionOfLevitation_Apply">Bạn bay lên không trung!</string>
     <string name="PotionOfLevitation_Info">Uống chất lỏng kỳ lạ này sẽ khiến bạn lơ lửng trên không, có thể trôi nhẹ nhàng qua các bẫy. Tuy nhiên, lửa và khí độc lấp đầy không khí và không thể tránh được khi đang bay.</string>
@@ -1960,6 +1963,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SpiderNest_Desc">Kén này được làm từ những sợi tơ mỏng nhất và ẩn giấu thứ gì đó đang sống bên trong.</string>
     <string name="SpiderNest_Gender">neuter</string>
     <string name="SpiderNest_Name">lòng tử cung nhện</string>
+    <string name="SpiderNest_Name_Objective">kén nhện</string>
     <string name="SpiderQueenCarapace_Info">Một mảnh vỏ của Nữ Hoàng Nhện. Bạn có thể thấy một phần tuyến nhện bên trong, trông như còn sống.</string>
     <string name="SpiderQueenCarapace_Name">Lớp giáp của Nữ Hoàng Nhện</string>
     <string name="SpiderQueen_Desc">Cơ thể một người phụ nữ xinh đẹp kết hợp với con nhện ghê tởm. Mọi sinh vật sống trong hang ổ này đều là tôi tớ của bà ta. Gặp gỡ người phụ nữ phi thường này có thể là trải nghiệm chí mạng. Vì bạn là kẻ đột nhập!</string>
@@ -2820,6 +2824,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
