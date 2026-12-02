@@ -164,6 +164,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Badges_PotionsCooked4">Đã chế biến 12 bình thuốc</string>
     <string name="Badges_PotionsCooked5">25 bình thuốc đã nấu</string>
     <string name="Badges_RareAll">Đã tiêu diệt tất cả quái vật hiếm</string>
+    <string name="Badges_RingHaggler">Đã nhận được Nhẫn của Người Mua Bán</string>
     <string name="Badges_RingThorns">Đã nhận được Nhẫn Gai</string>
     <string name="Badges_ShadowLord_Slain">Chúa Tể Bóng Tối đã bị tiêu diệt</string>
     <string name="Badges_SpiderQueen_Slain">Nữ hoàng Nhện đã bị tiêu diệt</string>
@@ -224,6 +225,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopQuest_2_2_Prologue">Lễ nhận đồ cần nhang được ban phước bởi mặt trăng, con ơi. Hãy mang cho ta _ba hạt giống hoa mỹ nhân_, thu hái nơi ánh trăng còn vương vấn trong sâu thẳm.</string>
     <string name="BishopQuest_3_1_Epilogue">Lễ chầu biệt cuối cùng được đọc, và xác sống tùy tùng tan thành bụi bình yên. Hắn đã an nghỉ thực sự. Lòng trắc ẩn làm vinh dự cho con — hãy lấy cuộn này, con sẽ cần nó nơi con đi.</string>
     <string name="BishopQuest_3_1_InProgress">Hãy mang cho ta một _zombie_ đã được thuần dưỡng, con ạ. Hãy đối xử nhẹ nhàng với nó — nó không biết mình đang làm gì.</string>
+    <string name="BishopQuest_3_1_Prologue">Ngay cả kẻ chết sống còn cũng xứng đáng được thương xót, con ơi. Mang cho ta một _zombie_ mà ngươi đã thuần phục — ta sẽ an táng nó với nghi thức đúng đắn, và nỗi đau khổ của nó sẽ chấm dứt.</string>
     <string name="BishopQuest_3_2_Epilogue">Giám mục rắc nước thánh lên con dơi đang bực bội, lẩm bẩm lời chúc phước. Nó bay đi, vẫn giữ được vẻ trang trọng nào đó. Nhận cuộn giấy này vì sự kiên nhẫn của con, con ạ.</string>
     <string name="BishopQuest_3_2_InProgress">Mang cho ta một con _dơi_ đã được thuần dưỡng, con ạ. Đừng làm sợ con vật đáng thương ấy.</string>
     <string name="BishopQuest_3_2_Prologue">Ngay cả những sinh vật bóng tối cũng xứng đáng được ban phước, con ơi. Hãy mang cho ta một con _dơi_ đã thuần phục, và ta sẽ thánh hiến nó cho ánh sáng.</string>
@@ -1139,6 +1141,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Level_TileDescHighGrass">Rừng rậm che khuất tầm nhìn.</string>
     <string name="Level_TileDescLockedDoor">Cái cửa này bị khóa, bạn cần một chìa khóa phù hợp để mở khóa nó.</string>
     <string name="Level_TileDescLockedExit">Những thanh sắt nặng chắn cầu thang dẫn xuống.</string>
+    <string name="Level_TileDescPedestal">Một bệ nhỏ.</string>
     <string name="Level_TileDescPileOfStones">Một đống đá cực kỳ nặng, trông không thể di chuyển được.</string>
     <string name="Level_TileDescSign">Bạn không thể đọc được văn bản từ đây.</string>
     <string name="Level_TileDescStatue">Ai đó muốn trang trí nơi này, nhưng rõ ràng đã thất bại.</string>
@@ -2147,9 +2150,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VileEssence_Info">Một tinh chất đậm đặc của sự hư hỏng thu hoạch từ kẻ thù đã bị đánh bại. Chất tối đen này đập nhịp với năng lượng độc ác và rất có giá trị trong các quá trình giả kim.</string>
     <string name="VileEssence_Name">Tinh Túy Xấu Xa</string>
     <string name="Viscosity_Txt">%s của độ nhớt</string>
+    <string name="VkPlayLink_failed">Không thể xác nhận giao dịch. Kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
     <string name="VkPlayLink_signIn">Đăng nhập qua VK ID</string>
+    <string name="VkPlayLink_title">Phiên bản PC của VK Play</string>
     <string name="WandHolster_Info">Bao đựng mảnh mai này làm từ da của một con vật kỳ lạ. Nó cho phép mang gọn gàng tối đa %d gậy.</string>
     <string name="WandMaker_Berry1">Ôi, thật bất ngờ và vui mừng được gặp một người tốt bụng ở một nơi như thế này! Ta đến đây tìm một nguyên liệu hiếm - một _hạt giống cây Rotberry_. Là một pháp sư, ta khá tự vệ được trước quái vật địa phương, nhưng ta lại bị lạc hướng ngay lập tức, thật xấu hổ. Cậu có thể giúp ta không? Ta rất sẵn lòng trả công bằng một trong những cây gậy phép thuật tốt nhất của ta.</string>
     <string name="WandMaker_Defense">đã hấp thụ</string>
@@ -2366,6 +2371,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndHero_StaTitle">Cấp %1$d %2$s</string>
     <string name="WndHero_Stats">Chỉ số</string>
     <string name="WndHero_Stealth">Sự khéo léo</string>
+    <string name="WndHero_Str">Sức mạnh</string>
     <string name="WndImp_Message">Ồ đúng rồi! Bạn là anh hùng của tôi!\nVề phần thưởng, tôi không có tiền mặt ngay bây giờ, nhưng tôi có thứ tốt hơn. Đây là chiếc nhẫn gia truyền của tôi: ông tôi đã lấy nó từ ngón tay của một paladin đã chết.</string>
     <string name="WndImp_Reward">Nhận chiếc nhẫn</string>
     <string name="WndInfoCell_Nothing">Không có gì ở đây.</string>
@@ -2827,6 +2833,12 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
 
 
 
