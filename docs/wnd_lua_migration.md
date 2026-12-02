@@ -25,7 +25,7 @@ closures coerce to NULL across the bridge on html.
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
 | WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
-| WndMessage, WndStory, WndBadge, WndInfoCell, … | STAYS java (for now) | candidates for later rounds. WndBadge = the BadgeBanner shimmer effect is a java-side visual; WndMessage/WndStory are mod API. WndInfoItem: DELETED (r6b) |
+| WndMessage, WndStory, WndBadge, … | STAYS java (for now) | candidates for later rounds. WndBadge = the BadgeBanner shimmer effect is a java-side visual; WndMessage/WndStory are mod API. WndInfoItem: DELETED (r6b); WndInfoCell: DELETED (r6c) |
 
 Delete rule (Mike, 2026-12-01): remove java classes not referenced in main|mods
 lua. Audit = grep -w the simple class name over java/xml (repo) + lua/json/hjson
@@ -270,6 +270,20 @@ exactly per line, positions shift by one wrapped line.
 
 ## Rounds
 
+- **r6c**: WndInfoCell → scripts/windows/infoCell.lua (java DELETED).
+  Data (title/desc/icon incl. the object-sprite scaling, water texture and
+  the debug cell dump) assembles in `levels/CellInfoHelper` (java, level
+  data - not dialog logic; TradeHelper precedent); the window is lua with
+  the scroll row - the java window had NO height cap (long descs grew past
+  the screen); the lua window caps at 120 like every info popup.
+  Spec note: padBottom=-2 (the java window ends at the text, no bottom
+  slack - unlike GenericInfo which carries 2px). Endpoint case
+  infocell_lua; audit 12 combos x 18 windows clean. Twin: window size
+  EXACT (120x34 == java same-session), title/ink runs identical; residual
+  = the accepted reflow class + a 1px chrome-edge column. The real
+  InformerCellListener flow opens the lua window (verified live; the
+  "selector is null" NPE under the debug drive predates the migration -
+  same line in the old file).
 - **r7a**: autoTestAi scripted-window dispatch (see the commit) - the bot
   answers trap/chasm prompts again (18 chasm + 2 trap natural dispatches in
   the proof run, levels advancing, zero lua errors), unknown scripted

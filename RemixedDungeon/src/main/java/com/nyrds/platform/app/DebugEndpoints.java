@@ -3751,6 +3751,27 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // r6c: the cell-examine popup (scripts/windows/infoCell.lua;
+                    // the java WndInfoCell is gone): the hero's own cell - title +
+                    // desc deterministic for layout checks.
+                    case "infocell_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        int cell = Dungeon.hero.getPos();
+                        LuaEngine.require("scripts/windows/infoCell").get("show")
+                                .call(CoerceJavaToLua.coerce(cell));
+                        Window w = ScriptedWindow.lastShown();
+                        if (w == null) {
+                            result[0] = "ERROR: info cell window did not open";
+                            return;
+                        }
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);

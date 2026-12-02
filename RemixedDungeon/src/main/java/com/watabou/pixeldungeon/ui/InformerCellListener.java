@@ -14,7 +14,6 @@ import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.CellSelector;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.windows.WndChar;
-import com.watabou.pixeldungeon.windows.WndInfoCell;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import org.jetbrains.annotations.NotNull;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
@@ -34,7 +33,9 @@ public class InformerCellListener implements CellSelector.Listener {
         }
 
         if (!Dungeon.isCellVisible(cell)) {
-            GameScene.show(new WndInfoCell(cell));
+            // the examine popup is scripts/windows/infoCell.lua (Wnd migration r6c)
+            GameScene.show((Window) LuaEngine.require("scripts/windows/infoCell").get("show")
+                    .call(CoerceJavaToLua.coerce(cell)).checkuserdata());
             return;
         }
 
@@ -57,7 +58,8 @@ public class InformerCellListener implements CellSelector.Listener {
             return;
         }
 
-        GameScene.show(new WndInfoCell(cell));
+        GameScene.show((Window) LuaEngine.require("scripts/windows/infoCell").get("show")
+                .call(CoerceJavaToLua.coerce(cell)).checkuserdata());
     }
 
     @Override
