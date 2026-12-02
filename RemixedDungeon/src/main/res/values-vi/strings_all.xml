@@ -1703,6 +1703,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RottenPasty_Name">Bánh nướng thối</string>
     <string name="RottenPumpkinPie_Info">Dù bánh bí ngon đến đâu khi còn tươi, giờ thì chắc chắn không thể ăn được.</string>
     <string name="RottenPumpkinPie_Name">bánh bí ngô thối</string>
+    <string name="RottenRation_Info">Ngày xưa đây từng là thứ có thể ăn được</string>
     <string name="RottenRation_Name">Cơm khô hỏng</string>
     <string name="RottingFist_Desc">Nắm đấm thối rữa của Thần Cổ</string>
     <string name="RottingFist_Gender">masculine</string>
@@ -2599,6 +2600,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_INN_sign_desc">Có vẻ như có một khách sạn bên trong tòa nhà đó.</string>
     <string name="town_deco_INN_sign_name">Biển hiệu khách sạn</string>
     <string name="town_deco_armoronhanger_desc">Loại giáp nào đó trên móc treo.</string>
+    <string name="town_deco_armoronhanger_name">Áo giáp</string>
     <string name="town_deco_armorstand_leather_name">Áo giáp da</string>
     <string name="town_deco_armorstand_plate_desc">Theo người buôn, bộ giáp tấm nặng nề này từng thuộc về một chiến binh vĩ đại.</string>
     <string name="town_deco_armorstand_plate_name">Áo giáp tấm</string>
@@ -2610,6 +2612,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_barrel_name">Thùng</string>
     <string name="town_deco_barrel_wine_desc">Được dùng để chứa một thức uống quý giá như rượu vang.</string>
     <string name="town_deco_barrel_wine_name">Thùng rượu</string>
+    <string name="town_deco_beige_carpet_desc">Một tấm thảm be thanh lịch được dệt từ lông gnoll mềm mại.</string>
     <string name="town_deco_beige_carpet_name">Thảm</string>
     <string name="town_deco_bell_desc">Một cái chuông giáo đường điển hình. Trông nó như đã không ai rung chuông này được khá lâu rồi, thậm chí dây treo cũng đã mất.</string>
     <string name="town_deco_bell_name">Chuông</string>
@@ -2824,6 +2827,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

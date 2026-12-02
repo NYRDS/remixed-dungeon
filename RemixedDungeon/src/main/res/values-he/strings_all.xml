@@ -467,6 +467,7 @@
     <string name="HealthDart_Gender">masculine</string>
     <string name="HeartOfDarkness_Gender">neuter</string>
     <string name="HeartOfDarkness_Name">לב החושך</string>
+    <string name="Hedgehog_ImLate">אני מאחר, אני נורא מאחר...</string>
     <string name="Hedgehog_Info3">האם אתה אוהב תה עם ריבת פטל?</string>
     <string name="Hedgehog_Info4">קח את הפאי הזה</string>
     <string name="Hedgehog_Name">קיפוד</string>
@@ -1717,6 +1718,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

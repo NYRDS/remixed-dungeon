@@ -566,6 +566,7 @@
     <string name="Codex_Story_5">Potentieel Glyph - Dit ontketent een bliksem-achtige explosie die de vijand die de speler aanviel zal beschadigen en de Held gemiddeld ongeveer de helft van de schade aan de vijand zal toebrengen.</string>
     <string name="Codex_Story_6">Metabolisme Glief - De Held wordt gedeeltelijk genezen voordat de schade van de vijand wordt toegepast, maar de honger zal aanzienlijk toenemen. Werkt alleen als je niet verhongerd bent.</string>
     <string name="Codex_Story_7">Stankglyf - De Held laat een wolk van giftige gas vrij wanneer hij geraakt wordt.</string>
+    <string name="Codex_Story_8">Viscositeitsglyf - de held krijgt de uitgestelde schade debuff, waardoor de held 1 schade per beurt ontvangt, in plaats van het hele bedrag in één keer.</string>
     <string name="Codex_Story_9">Verplaatsing Glief - Wanneer de Held wordt geraakt, bestaat de kans dat de Held naar een willekeurige zichtbare tegel wordt geteleporteerd. Deze glief werkt niet op baasniveaus.</string>
     <string name="ColdSpirit_Desc">De koude geest is de uitvlucht van vorst, in zijn zuiverste vorm. Als een gedachtenloze klomp magische energie gehoorzaamt hij de wil van de magiër die hem oproept, of handelt volgens basisinstincten.</string>
     <string name="ColdSpirit_Gender">masculine</string>
@@ -2070,6 +2071,7 @@
     <string name="Sorrowmoss_Desc">Een Treurmospriem is een bloem (geen mos) met scheermesscherpe blaadjes, bedekt met een dodelijke gif.</string>
     <string name="Sorrowmoss_Name">Treurmos</string>
     <string name="SoulShard_Gender">masculine</string>
+    <string name="SoulShard_Info">Het is een schervel afkomstig uit de resten van de Pot der Zielen. Het schittert met een mysterieuze kracht, misschien is er iemand die geïnteresseerd zou zijn in zoiets.</string>
     <string name="SoulShard_Name">zielenscherf</string>
     <string name="Spear_Gender">neuter</string>
     <string name="Spear_Info">Een slank houten stafje met een gescherpt ijzeren punt.</string>
@@ -2174,6 +2176,7 @@
     <string name="StoneBloodBuff_Name">Stenen bloed</string>
     <string name="Str_lose">-1 kracht</string>
     <string name="StrongShield_desc">Dit rechthoekige schild is bekleed met koperen platen en versierd met gekleurde stof. Het is aanzienlijk zwaarder, maar kan veel meer binnenkomende schade blokkeren.</string>
+    <string name="StrongShield_name">Broegeplateerde schild</string>
     <string name="StunBuff_Info">Verdoofd!</string>
     <string name="StunBuff_Name">Verdoofd</string>
     <string name="Stylus_ACInscribe">Inschrijven</string>
@@ -3038,6 +3041,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 

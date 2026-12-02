@@ -221,6 +221,7 @@
     <string name="Challenges_Names_6">الرموز المحرمة</string>
     <string name="Challenges_Names_8">بلا مدينة</string>
     <string name="ChampionOfAirBuff_Info">تمنح هذه السمة الكائن جوهر الرياح، مما يعزز رشاقته وبراعته في القتال. يصبح بطل الهواء خصماً هائلاً، قادراً على إطلاق هجمات سريعة ومدمرة يمكن أن تغير بسرعة مسار المعركة.</string>
+    <string name="ChampionOfAirBuff_Name">بطل الهواء</string>
     <string name="ChampionOfEarthBuff_Info">يجسد بطل الأرض قوة لا تلين، حيث تعزز هذه السمة مقاومة المخلوق للضرر وتزيد من حيويته القصوى. يجعل هذا التحول منه خصمًا مرعبًا في الأعماق الغادرة، قادرًا على صد الهجمات بسهولة وتحمل معارك مطولة بعزيمة لا تلين.</string>
     <string name="ChampionOfFireBuff_Info">\&quot;منقوعًا بغضب اللهب، تضخّم هذه السمة شراسة المخلوق وبراعته القتالية. يبرز بطل النار كخصم مخيف، مطلقًا هجمات مدمرة يمكن أن تبتلع أعداءه في لهيب حارق، وتزرع الرعب في كل من يجرؤ على معارضته.</string>
     <string name="ChampionOfFireBuff_Name">بطل النار</string>
@@ -529,6 +530,7 @@
     <string name="HungerBuff_Name1">جائع</string>
     <string name="HungerBuff_Name2">يموت من الجوع</string>
     <string name="Hunger_Hungry_0">أنت جائع.</string>
+    <string name="Hunger_Hungry_2">أنت جائع.</string>
     <string name="HuntressArmor_Desc">يمكن للصياد في مثل هذا الرداء أن يخلق مروحة من الشفرات الشبحية. سيستهدف كل من هذه الشفرات عدواً واحداً في مجال رؤية الصياد، مسبباً ضرراً يعتمد على سلاحه القريب الحالي.</string>
     <string name="HuntressArmor_Name">رداء الصياد</string>
     <string name="HuntressArmor_NoEnemies">لا يوجد أعداء في الأفق</string>
@@ -723,6 +725,7 @@
     <string name="NecromancerArmor_Info">هذا الدرع سيسمح للنكرومانسر باستدعاء ما يصل إلى اثنين من الموتى الأحياء بتكلفة 5 أرواح لكل منهما. سيتبع هذان الخادمان الميتان سيدهما ويهاجمان أعداءه. يصبح الموتى الأحياء أقوى مع كل مستوى للبطل.</string>
     <string name="NecromancerNPC_Gender">masculine</string>
     <string name="NecromancerNPC_Intro">آه! يا له من منظر نادر! زميل مغامر ليس مجرد جثة بلا حياة! لا يكاد يصدق! أوه... أعتذر، أحياناً أشعر بالحماس الشديد. ترى، أنا نِكْرومانسي (ساحر الموتى). وعلى الرغم من أن دراسة الموتى والموت نفسه هو مهنتي، إلا أن رؤية نفس الأشياء مراراً وتكراراً تصبح مرهقة للغاية في النهاية. من ناحية أخرى، هذا هو السبب بالضبط في وجودي هنا. وفقاً لحساباتي، في غضون أسابيع قليلة، في مكان ما في هذا الزنزانة بالذات، سيحدث شيء مذهل. الـ _نِكْرُوبُولِس_ (المقبرة القديمة)، مدينة الموتى القديمة، ستفتح أبوابها. و... لا يمكنني حقاً قول الكثير، لقد أضعت وقتاً كافياً كما هو الحال. أنا بحاجة للاستعداد، _عد لاحقاً_.</string>
+    <string name="NecromancerNPC_Message1">وقت قليل جداً، وقت قليل جداً...</string>
     <string name="NecromancerNPC_Message2">يجب أن أكون جاهزاً.</string>
     <string name="NecromancerNPC_Name">ساحر الموت</string>
     <string name="NecromancerRobe_Info2">هذا رداء مشبع بالسحر الأسود يسمح للنكرومانسر بأكل أرواح الوحوش المنهزمة.</string>
@@ -1423,6 +1426,9 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
 
 
 
