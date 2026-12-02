@@ -115,6 +115,7 @@
     <string name="Badges_AllWands">Alle staven geïdentificeerd</string>
     <string name="Badges_BossSlain1">De Goo is gedood</string>
     <string name="Badges_BossSlain1All">De Goo is verslagen door alle klassen</string>
+    <string name="Badges_BossSlain2">Tengu is gedood</string>
     <string name="Badges_BossSlain3">DM-300 is verslagen</string>
     <string name="Badges_BossSlain3All">DM-300 is verslagen door alle subklassen</string>
     <string name="Badges_BossSlain4">De Koning is gedood</string>
@@ -501,6 +502,7 @@
     <string name="ChargrilledMeat_Info">Het ziet eruit als een fatsoenlijke biefstuk.</string>
     <string name="ChargrilledMeat_Name">gegrild vlees</string>
     <string name="CharmBuff_Info">Geest en lichaam waren betoverd!</string>
+    <string name="CharmBuff_Name">Betoverd</string>
     <string name="CharmSpell_Cast">%s is betoverd.</string>
     <string name="CharmSpell_Info">Iedereen verdient een beetje liefde, toch?</string>
     <string name="CharmSpell_Name">Charme</string>
@@ -1000,6 +1002,7 @@
     <string name="HeroSubClass_DescGuardian">Behendige verdedigingskennis laat de _bewaker_ met een schild contrataak voeren, wat hem een geduchte vijand maakt voor wie durft deze wandelende bastion aan te vallen.</string>
     <string name="HeroSubClass_DescNone">NIET GEVONDEN</string>
     <string name="HeroSubClass_DescScout">Elven _Verkenners_ zijn meesters in sluipen. Het vertrappen van hoog gras geeft hen een tijdelijke onzichtbaarheidsboost. Ook zijn ze nog sneller dan gewone Elfen.</string>
+    <string name="HeroSubClass_DescShaman">Elfen-_Shamans_ kunnen toverstaven als melee-wapens gebruiken. Succesvolle treffers hebben een kans om de kracht van de toverstaf op een doel te activeren zonder een lading te gebruiken.</string>
     <string name="HeroSubClass_DescSnip">_Sluipschutters_ zijn in staat om zwakke punten in de bepantsering van een vijand te ontdekken, waardoor ze deze effectief negeren bij het gebruik van een afstandswapen.</string>
     <string name="HeroSubClass_DescWarL">Na het doden van een vijand consumeert de _Heksenaar_ zijn ziel. Het geneest zijn wonden en stilt zijn honger.</string>
     <string name="HeroSubClass_DescWard">Een sterke verbinding met de natuurkrachten geeft _Wachters_ het vermogen om dauwdruppels en zaden van planten te verzamelen. Ook geeft het vertrappen van hoog gras hen een tijdelijke pantserbonus.</string>
@@ -2310,6 +2313,7 @@
     <string name="VkPlayLink_linked">Reclames zijn uitgeschakeld tot %s.</string>
     <string name="VkPlayLink_noConnection">Kan de verificatie-service niet bereiken. Controleer uw internetverbinding en probeer het opnieuw.</string>
     <string name="VkPlayLink_notOwned">Voor dit VK Play-account is geen aankoop van Remixed Pixel Dungeon gevonden.</string>
+    <string name="VkPlayLink_row">VK Play: koppel de mobiele app</string>
     <string name="VkPlayLink_signIn">Aanmelden via VK ID</string>
     <string name="VkPlayLink_title">VK Play PC-versie</string>
     <string name="VkPlayLink_waiting">Wachten op aanmelden met VK ID. Voltooi dit in de browser; dit venster wordt automatisch bijgewerkt.</string>
@@ -3030,6 +3034,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

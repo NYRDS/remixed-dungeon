@@ -1133,6 +1133,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Level_TileDescChasm">Ngươi không thấy đáy.</string>
     <string name="Level_TileDescEmbers">Than hồng phủ đầy sàn.</string>
     <string name="Level_TileDescEmptyWell">Cái giếng đã cạn khô.</string>
+    <string name="Level_TileDescEntrance">Cầu thang dẫn lên tầng trên</string>
     <string name="Level_TileDescExit">Cầu thang dẫn xuống tầng sâu hơn.</string>
     <string name="Level_TileDescHighGrass">Rừng rậm che khuất tầm nhìn.</string>
     <string name="Level_TileDescLockedDoor">Cái cửa này bị khóa, bạn cần một chìa khóa phù hợp để mở khóa nó.</string>
@@ -1817,6 +1818,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ServiceManNPC_Limit_Reached">Tôi thành thật xin lỗi, nhưng bạn đã đạt giới hạn hiện tại. Nhưng bạn sẽ có thể sử dụng dịch vụ của chúng tôi lại cho mỗi cấp độ anh hùng bạn nhận được!</string>
     <string name="ServiceManNPC_Name">nhân viên</string>
     <string name="ServiceManNPC_Name_Objective">nhân viên</string>
+    <string name="ServiceManNPC_NoConnection">Tôi thành thật xin lỗi, bạn không thể sử dụng dịch vụ của chúng tôi lúc này. (Yêu cầu kết nối Internet)</string>
     <string name="ServiceManNPC_NotReady">Xin lỗi, nhưng bộ phim chưa sẵn sàng, bạn có thể thử lại sau vài phút.</string>
     <string name="ServiceManNotReadyNPC_Message">Xin lỗi, nhưng tòa nhà này chưa sẵn sàng!</string>
     <string name="Sewer_TileDescBookshelf">Kệ sách chật chội những cuốn sách rẻ tiền vô dụng. Liệu nó có thể cháy không?</string>
@@ -1934,6 +1936,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SpiderCharm_Use">DÙNG</string>
     <string name="SpiderEgg_Desc">Quả trứng mong manh này đang đập nhẹ, bên trong bạn có thể thấy thứ gì đó có nhiều chân.</string>
     <string name="SpiderEgg_Gender">neuter</string>
+    <string name="SpiderEgg_Name">trứng nhện</string>
     <string name="SpiderEgg_Name_Objective">trứng nhện</string>
     <string name="SpiderElite_Desc">Cũng như lính, nhện canh gác thề bảo vệ vương quốc của chúng. Nọc độc của vệ binh tinh nhuệ được dùng để làm mất phương hướng mục tiêu.</string>
     <string name="SpiderElite_Gender">masculine</string>
@@ -2091,6 +2094,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="TownPortal_Name">Cổng Thần Thoại</string>
     <string name="TownScript_NeedWeapon">Ta sẽ không vào hầm ngục với tay trắng!\nCó lẽ đáng ghé cửa hàng trấn trước đã?</string>
     <string name="TownShopkeeper_Desc">Anh ta là một chủ cửa hàng điển hình. Rõ ràng anh ta đã biết giá của bạn rồi.</string>
+    <string name="TownShopkeeper_Name">Người bán hàng</string>
     <string name="TownShopkeeper_Objective">người bán hàng</string>
     <string name="TownsfolkMovieNPC_Desc">Một người dân địa phương. Dù rõ ràng chỉ là thường dân, bộ quần áo của hắn lại trông rất đắt tiền.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2816,6 +2820,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
