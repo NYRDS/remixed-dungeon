@@ -354,10 +354,12 @@ public class Scroll extends Item implements UnknownItem {
 		return isKnown();
 	}
 
+	@LuaInterface
 	public static HashSet<String> getKnown() {
 		return handler.known();
 	}
 
+	@LuaInterface
 	public static HashSet<String> getUnknown() {
 		return handler.unknown();
 	}

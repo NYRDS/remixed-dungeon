@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.windows;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.platform.game.RemixedDungeon;
 
 /**
@@ -28,10 +29,12 @@ public class WndHelper {
 		return (int) (maxWidth - 14);
 	}
 
+	@LuaInterface
 	public static int getFullscreenHeight() {
 		return (int) (maxHeight - 14);
 	}
 
+	@LuaInterface
 	public static int getLimitedWidth(int limit) {
 		return Math.min(getFullscreenWidth(),limit);
 	}

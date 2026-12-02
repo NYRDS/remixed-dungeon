@@ -25,7 +25,7 @@ closures coerce to NULL across the bridge on html.
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
 | WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
-| WndMessage, WndStory, … | STAYS java | mod API. WndInfoItem (r6b), WndInfoCell (r6c), WndBadge (r6d), WndClass (r7b), WndChar (r7c): DELETED. WndBuffInfo/WndCatalogus/WndJournal stay java (stacked from the char window) |
+| WndMessage, WndStory, WndBuffInfo, WndJournal | STAYS java | mod API / stacked popups. DELETED: WndInfoItem (r6b), WndInfoCell (r6c), WndBadge (r6d), WndClass (r7b), WndChar (r7c), WndCatalogus (r7d) |
 
 Delete rule (Mike, 2026-12-01): remove java classes not referenced in main|mods
 lua. Audit = grep -w the simple class name over java/xml (repo) + lua/json/hjson
@@ -270,6 +270,20 @@ exactly per line, positions shift by one wrapped line.
 
 ## Rounds
 
+- **r7d**: WndCatalogus → scripts/windows/catalogus.lua (java DELETED;
+  InventoryTool repointed, the char-window Catalogus button opens the lua
+  window). Potions/Scrolls tabs (title "Catalogues" per page, tab labels =
+  the category), page = title + a flexible scroll zone of {icontext} rows:
+  known = ItemSprite + name (tap -> infoItem), unknown = plain sprite +
+  gray trueName, NOT tappable (the java rule), known first. Explicit
+  window height (fullscreen - strip - margin); flexible zones now a LIST
+  (one per page) absorbing any shortfall (maxHeight cap OR explicit
+  height). TRAP: never bindClass Potion/Scroll from lua - their static
+  init loads their kind scripts and re-enters the not-ready LuaEngine
+  (boot death); the kinds come from ItemFactory.catalogKinds (java side).
+  ItemSprite/@LuaInterface (bound for the row icons). Twin: 120x117 ==
+  java 120x117, overflow clean; residual = per-row label x offsets
+  (~2px) + tab labels. audit 24 windows x 12 combos clean.
 - **r7c**: WndChar → scripts/windows/charWnd.lua (java DELETED with
   CharDescTab/StatsTab/BuffsTab). Tab order hero=Stats/Buffs/Info vs
   mob=Info first; Info = CharTitle gizmo (CharUtils.makeTitle) +

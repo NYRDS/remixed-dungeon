@@ -3837,6 +3837,25 @@ public class DebugEndpoints {
                         result[2] = String.valueOf(w.getHeight());
                         return;
                     }
+                    // r7d: the catalog (scripts/windows/catalogus.lua; the java
+                    // WndCatalogus is gone): potions page, scroll zone sized by
+                    // the explicit window height.
+                    case "catalogus_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        LuaEngine.require("scripts/windows/catalogus").get("show").call();
+                        Window w = ScriptedWindow.lastShown();
+                        if (w == null) {
+                            result[0] = "ERROR: catalog window did not open";
+                            return;
+                        }
+                        lastSampleWindow = w;
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
                     case "settings": {
                         Window w = new WndSettings();
                         GameScene.show(w);

@@ -46,7 +46,9 @@ WINDOWS = ["chooseway_lua", "chooseway_lua_lich", "tileskind_lua", "balance_lua"
            # r7b: class popup (scripts/windows/classWnd.lua; _mastery = 2 tabs)
            "classwnd_lua", "classwnd_mastery_lua",
            # r7c: char window (scripts/windows/charWnd.lua; hero + mob shapes)
-           "charwnd_lua", "charwnd_mob_lua"]
+           "charwnd_lua", "charwnd_mob_lua",
+           # r7d: the catalog (scripts/windows/catalogus.lua)
+           "catalogus_lua"]
 
 LUA = 'local RPD = require "scripts/lib/commonClasses" %s'
 PROBE = LUA % 'return RPD.textById("Chasm_No")'

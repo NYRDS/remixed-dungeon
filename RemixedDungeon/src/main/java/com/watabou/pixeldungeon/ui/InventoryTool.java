@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon.ui;
 
+import com.nyrds.lua.LuaEngine;
 import com.watabou.pixeldungeon.Chrome;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
@@ -7,8 +8,8 @@ import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.windows.WndBag;
-import com.watabou.pixeldungeon.windows.WndCatalogus;
 import com.watabou.pixeldungeon.windows.elements.Tool;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 /**
  * Created by mike on 01.05.2018.
@@ -36,7 +37,9 @@ class InventoryTool extends Tool {
     }
 
     protected boolean onLongClick() {
-        GameScene.show(new WndCatalogus());
+        // the catalog is scripts/windows/catalogus.lua (Wnd migration r7d)
+        GameScene.show((Window) LuaEngine.require("scripts/windows/catalogus").get("show")
+                .call(CoerceJavaToLua.coerce(0)).checkuserdata());
         return true;
     }
 

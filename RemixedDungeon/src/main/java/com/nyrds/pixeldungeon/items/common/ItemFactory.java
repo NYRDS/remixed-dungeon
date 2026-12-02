@@ -512,6 +512,23 @@ public class ItemFactory {
         }
     }
 
+    // the catalog kinds for scripts/windows/catalogus.lua (r7d): "Potion" or
+    // "Scroll" -> known + unknown kinds (known first). Lives here: binding the
+    // Potion/Scroll classes from lua re-enters LuaEngine during their static
+    // init (they load their kind scripts).
+    @LuaInterface
+    public static List<String> catalogKinds(@NotNull String category) {
+        List<String> out = new ArrayList<>();
+        if (category.equals("Scroll")) {
+            out.addAll(Scroll.getKnown());
+            out.addAll(Scroll.getUnknown());
+        } else {
+            out.addAll(Potion.getKnown());
+            out.addAll(Potion.getUnknown());
+        }
+        return out;
+    }
+
     @LuaInterface
     public static List<String> getItemNames() {
         Set<String> names = new HashSet<>();

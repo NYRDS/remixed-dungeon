@@ -396,10 +396,12 @@ public class Potion extends Item implements UnknownItem {
 		return false;
 	}
 	
+	@LuaInterface
 	public static HashSet<String> getKnown() {
 		return handler.known();
 	}
 	
+	@LuaInterface
 	public static HashSet<String> getUnknown() {
 		return handler.unknown();
 	}

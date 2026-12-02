@@ -78,9 +78,21 @@ public class ScriptedWindow extends Window {
     private final List<VBox> pages = new ArrayList<>();
     private final List<STab> stabs = new ArrayList<>();
     private int selectedTab = -1;
-    // the flexible scroll zone (scroll row without h) - absorbs height clipping
-    private ScrollPane flexibleScroll;
-    private float flexNatural;
+    // the flexible scroll zones (scroll rows without h) - each absorbs the
+    // height shortfall of the box it lives in (the window body or a tab page)
+    private static final class FlexZone {
+        final ScrollPane zone;
+        final VBox owner;
+        final float natural;
+
+        FlexZone(ScrollPane zone, VBox owner, float natural) {
+            this.zone = zone;
+            this.owner = owner;
+            this.natural = natural;
+        }
+    }
+
+    private final List<FlexZone> flexZones = new ArrayList<>();
 
     public ScriptedWindow(LuaTable spec) {
         super();
@@ -107,6 +119,7 @@ public class ScriptedWindow extends Window {
         vbox.setGap(gap);
         vbox.setAlign(vAlign(spec.get("valign")));
 
+        currentBox = vbox;
         buildRows(spec.get("rows"), vbox);
 
         LuaValue tabsSpec = spec.get("tabs");
@@ -121,6 +134,7 @@ public class ScriptedWindow extends Window {
             VBox page = new VBox();
             page.setGap(tab.get("gap").optint(0));
             page.setAlign(vAlign(tab.get("valign")));
+            currentBox = page;
             buildRows(tab.get("rows"), page);
             float padTop = (float) tab.get("padTop").optdouble(0);
             float pageH = padTop + page.childsHeight() + (float) tab.get("padBottom").optdouble(0);
@@ -139,18 +153,18 @@ public class ScriptedWindow extends Window {
         float padTop = (float) spec.get("padTop").optdouble(0);
         float contentH = padTop + commonH + maxTabH + (float) spec.get("padBottom").optdouble(0);
 
-        // maxHeight caps the window; the flexible scroll zone (if any) absorbs
+        // maxHeight caps the window; the flexible scroll zones absorb
         // the deficit so the content scrolls instead of the window growing
         LuaValue maxHS = spec.get("maxHeight");
         if (maxHS.isnumber() && contentH > maxHS.todouble()) {
             contentH = (float) maxHS.todouble();
-            if (flexibleScroll != null) {
+            for (FlexZone fz : flexZones) {
                 // vbox childsHeight = sum(height + gap) per row; everything
                 // except the flexible zone must stay visible above it
                 float rest = contentH
                         - (float) spec.get("padBottom").optdouble(0)
-                        - (commonH - flexNatural);
-                flexibleScroll.setSize(innerWidth, Math.max(0, rest));
+                        - (fz.owner.childsHeight() - fz.natural);
+                fz.zone.setSize(innerWidth, Math.max(0, rest));
             }
         }
 
@@ -181,6 +195,19 @@ public class ScriptedWindow extends Window {
 
         LuaValue heightSpec = spec.get("height");
         int wndH = heightSpec.isnumber() ? heightSpec.toint() : (int) contentH;
+
+        // the flexible scroll zones absorb ANY shortfall (an explicit height
+        // or a maxHeight cap) - the catalogus window is sized explicitly and
+        // each list zone takes what is left of its own page
+        if (!flexZones.isEmpty() && wndH < contentH) {
+            float padB = (float) spec.get("padBottom").optdouble(0);
+            for (FlexZone fz : flexZones) {
+                float rest = wndH - padTop - padB - (fz.owner.childsHeight() - fz.natural);
+                fz.zone.setSize(innerWidth, Math.max(0, rest));
+            }
+            contentH = wndH;
+        }
+
         resize(width, wndH);
 
         if (tabCount > 0) {
@@ -205,6 +232,9 @@ public class ScriptedWindow extends Window {
         shown = true;
         lastShown = new WeakReference<>(this);
     }
+
+    // the box build() is currently filling (flexible zones register against it)
+    private VBox currentBox;
 
     // a rows array into a vertical box (the window body or a tab page)
     private void buildRows(LuaValue specRows, VBox box) {
@@ -271,8 +301,7 @@ public class ScriptedWindow extends Window {
             LuaValue zoneH = sc.get("h");
             sp.setRect(0, 0, innerWidth, zoneH.isnumber() ? (float) zoneH.todouble() : natH);
             if (!zoneH.isnumber()) {
-                flexibleScroll = sp;
-                flexNatural = natH;
+                flexZones.add(new FlexZone(sp, currentBox, natH));
             }
             return sp;
         }
@@ -303,7 +332,12 @@ public class ScriptedWindow extends Window {
                     rowIcon = (Image) o;
                 }
             }
-            return new IconTextRow(rowIcon, str(iconText.get("text")), iconText.get("callback").optint(0));
+            IconTextRow row = new IconTextRow(rowIcon, str(iconText.get("text")), iconText.get("callback").optint(0));
+            LuaValue rowColor = iconText.get("color");
+            if (rowColor.isnumber()) {
+                row.setTextColor(rowColor.toint());
+            }
+            return row;
         }
 
         LuaValue button = node.get("button");
@@ -688,6 +722,7 @@ public class ScriptedWindow extends Window {
             }
             label = PixelScene.createText(GuiProperties.regularFontSize());
             label.text(text);
+            setTextColor(0xFFFFFF);
             label.setX(iconW + GAP * 2);
             label.setY((int) (16 - label.baseLine()) / 2);
             add(label);
@@ -709,6 +744,10 @@ public class ScriptedWindow extends Window {
                     }
                 });
             }
+        }
+
+        void setTextColor(int color) {
+            label.hardlight(color);
         }
 
         @Override

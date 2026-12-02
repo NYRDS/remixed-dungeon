@@ -337,7 +337,9 @@ local RPD = {
     TrapHelper = luajava.bindClass("com.watabou.pixeldungeon.levels.traps.TrapHelper"),
     CellInfoHelper = luajava.bindClass("com.watabou.pixeldungeon.levels.CellInfoHelper"),
     BadgeHelper = luajava.bindClass("com.watabou.pixeldungeon.effects.BadgeHelper"),
-    WndCatalogus = luajava.bindClass("com.watabou.pixeldungeon.windows.WndCatalogus"),
+    ItemSprite  = luajava.bindClass("com.watabou.pixeldungeon.sprites.ItemSprite"),
+    WndHelper   = luajava.bindClass("com.nyrds.pixeldungeon.windows.WndHelper"),
+
     WndJournal   = luajava.bindClass("com.watabou.pixeldungeon.windows.WndJournal"),
     WndBuffInfo  = luajava.bindClass("com.nyrds.pixeldungeon.windows.WndBuffInfo"),
     ResurrectHelper = luajava.bindClass("com.watabou.pixeldungeon.windows.ResurrectHelper"),

@@ -30,7 +30,7 @@ local function statsTab(chr, width)
         -- the java buttons open on TOP of the char window (sticky: no hide)
         rows[2] = { h = {
             { button = { label = RPD.textById("WndHero_StaCatalogus"), width = "auto", sticky = true, onClick = function()
-                RPD.GameScene:show(RPD.WndCatalogus:new())
+                require "scripts.windows.catalogus".show()
             end } },
             { button = { label = RPD.textById("WndHero_StaJournal"), width = "auto", sticky = true, onClick = function()
                 RPD.GameScene:show(RPD.WndJournal:new())
