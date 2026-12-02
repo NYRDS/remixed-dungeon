@@ -810,6 +810,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Goo_Info3">Ọp-ọp!</string>
     <string name="Goo_Name">Nhầy</string>
     <string name="Goo_StaInfo1">!!!</string>
+    <string name="GothicArmor_Info">Bộ giáp Gothic là đỉnh cao của nghệ thuật đúc giáp.</string>
     <string name="GothicArmor_Name">Áo giáp Gothic</string>
     <string name="Guts_TileDescBookshelf">Chiếc kệ sách này hoàn toàn bị bao phủ bởi mạng nhện dày đặc từ thịt, và không có cách nào để tiếp cận những cuốn sách trên nó.</string>
     <string name="Guts_TileDescDeco">Trông như thể bức tường này đã... bị thương</string>
@@ -1501,6 +1502,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="PotionOfMana_Info">Bình thuốc này sẽ phục hồi năng lượng tinh thần của bạn.</string>
     <string name="PotionOfMana_Name">Bình Mana</string>
     <string name="PotionOfMight_Apply">Sức mạnh mới tràn qua cơ thể bạn.</string>
+    <string name="PotionOfMight_Info">Chiếc bình thần dược mạnh mẽ này sẽ chảy qua cơ bắp của bạn, vĩnh viễn tăng sức mạnh 1 điểm và máu 5 điểm.</string>
     <string name="PotionOfMight_Name">Bình Thuốc Mạnh Mẽ</string>
     <string name="PotionOfMight_StaApply">+1 lực, +5 máu</string>
     <string name="PotionOfMindVision_Apply2">Bạn có thể cảm nhận được rằng bạn là sinh vật sống duy nhất trên tầng này lúc này.</string>
@@ -1522,6 +1524,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Potion_Colors_0">ngọc lam</string>
     <string name="Potion_Colors_1">đỏ tươi</string>
     <string name="Potion_Colors_10">chàm</string>
+    <string name="Potion_Colors_11">bạc</string>
     <string name="Potion_Colors_12">epidot</string>
     <string name="Potion_Colors_13">thạch anh</string>
     <string name="Potion_Colors_15">ngọc trai</string>
@@ -2136,6 +2139,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
     <string name="VkPlayLink_signIn">Đăng nhập qua VK ID</string>
     <string name="WandHolster_Info">Bao đựng mảnh mai này làm từ da của một con vật kỳ lạ. Nó cho phép mang gọn gàng tối đa %d gậy.</string>
+    <string name="WandMaker_Berry1">Ôi, thật bất ngờ và vui mừng được gặp một người tốt bụng ở một nơi như thế này! Ta đến đây tìm một nguyên liệu hiếm - một _hạt giống cây Rotberry_. Là một pháp sư, ta khá tự vệ được trước quái vật địa phương, nhưng ta lại bị lạc hướng ngay lập tức, thật xấu hổ. Cậu có thể giúp ta không? Ta rất sẵn lòng trả công bằng một trong những cây gậy phép thuật tốt nhất của ta.</string>
     <string name="WandMaker_Defense">đã hấp thụ</string>
     <string name="WandMaker_Desc">Người đàn ông già nua nhưng vẫn khỏe mạnh này mang vẻ bối rối nhẹ. Anh ta được bảo vệ bởi một khiên phép thuật.</string>
     <string name="WandMaker_Dust1">Ôi, thật bất ngờ dễ chịu khi gặp được một người đàng hoàng ở nơi này! Tôi đến đây để tìm một nguyên liệu hiếm - _bụi xác chết_. Nó có thể thu thập từ những bộ xương, và trong dungeon có rất nhiều. Là một pháp sư, tôi hoàn toàn có thể tự vệ trước quái vật nơi đây, nhưng tôi lạc mất chỉ trong chốc lát — thật xấu hổ. Có lẽ bạn có thể giúp tôi? Tôi sẽ vui lòng trả công cho bạn bằng một trong những cây đũa phép tốt nhất của mình.</string>
@@ -2808,6 +2812,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
