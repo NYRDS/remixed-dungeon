@@ -289,16 +289,24 @@ def test_necrotism(b: Battery) -> bool:
         return json.encode({ vid = victim:getId() })
     """)
     vid = int(r["vid"])
-    b.client.wait_ticks(4)
-    r2 = b.lua_json("""
-        local h = RPD.Dungeon.hero
-        local victim = RPD.CharsList:getById(%d)
-        local v = { alive = victim ~= nil and victim:valid(),
-                    infected = victim ~= nil and victim:valid() and victim:hasBuff("Necrotism"),
-                    hp = victim and victim:valid() and victim:hp() or -1 }
-        return json.encode({ heroHurt = h:hp() < h:ht(), still = h:buff("Necrotism") ~= nil,
-                             victim = v })
-    """ % vid)
+    # caveman: wait_ticks bursts hero turns; other actors (the buff, the
+    # victim) drain on later frames, so the effect may land a few frames
+    # after the burst - probe with retries instead of asserting on timing
+    r2 = {}
+    for _ in range(4):
+        b.client.wait_ticks(4)
+        r2 = b.lua_json("""
+            local h = RPD.Dungeon.hero
+            local victim = RPD.CharsList:getById(%d)
+            local v = { alive = victim ~= nil and victim:valid(),
+                        infected = victim ~= nil and victim:valid() and victim:hasBuff("Necrotism"),
+                        hp = victim and victim:valid() and victim:hp() or -1 }
+            return json.encode({ heroHurt = h:hp() < h:ht(), still = h:buff("Necrotism") ~= nil,
+                                 victim = v })
+        """ % vid)
+        v = r2.get("victim", {})
+        if r2.get("heroHurt") is True and (v.get("infected") is True or v.get("alive") is False):
+            break
     print("   necrotism:", r, r2)
     ok &= r2.get("heroHurt") is True
     victim = r2.get("victim", {})
