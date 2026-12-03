@@ -75,7 +75,7 @@ return itemLib.init{
 
                     owner:playAttack(cell)
                     owner:spend(time_to_mine)
-                    owner:hunger():satisfy(-RPD.Buffs.Hunger.STARVING / 10)
+                    owner:hunger():satisfy(-RPD.BuffFactory.HUNGER_STARVING / 10)
 
                     if levelKind == 'CavesLevel' or levelKind == 'CavesBossLevel' then
                         RPD.Sfx.CellEmitter:center(cell):burst(RPD.Sfx.Speck:factory(RPD.Sfx.Speck.STAR), 7)

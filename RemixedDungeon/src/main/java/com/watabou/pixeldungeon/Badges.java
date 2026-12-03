@@ -569,6 +569,7 @@ public class Badges {
 		validateYASD();
 	}
 
+	@LuaInterface
 	public static void validateDeathFromHunger() {
 		Badge badge = Badge.DEATH_FROM_HUNGER;
 		local.add(badge);

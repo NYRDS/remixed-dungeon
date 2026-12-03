@@ -58,7 +58,6 @@ import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.pixeldungeon.ResultDescriptions;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.CharModifier;
-import com.watabou.pixeldungeon.actors.buffs.Hunger;
 import com.watabou.pixeldungeon.actors.buffs.ItemAction;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.hero.Hero;
@@ -237,7 +236,7 @@ public class CharUtils {
 	@LuaInterface
 	public static void healPatient(@NotNull Char patient) {
 		Potion.heal(patient, 1.0f);
-		patient.hunger().satisfy(Hunger.STARVING);
+		patient.hunger().satisfy(BuffFactory.HUNGER_STARVING);
 
 		if (patient instanceof Mob && patient.getEntityKind().equals("Brute")) {
 			Badges.validateGnollUnlocked();
@@ -925,9 +924,8 @@ public class CharUtils {
         out.add(StringsManager.getVar(R.string.View_Distance) + "|" + chr.getViewDistance());
 
         if (chr instanceof Hero) {
-            Hunger hunger = chr.hunger();
             out.add(StringsManager.getVar(R.string.WndHero_Satiety) + "|"
-                    + (int) ((Hunger.STARVING - hunger.getHungerLevel()) / Hunger.STARVING * 100) + "%");
+                    + (int) ((BuffFactory.HUNGER_STARVING - chr.hunger().getHungerLevel()) / BuffFactory.HUNGER_STARVING * 100) + "%");
             out.add(StringsManager.getVar(R.string.WndHero_Stealth) + "|" + chr.stealth());
             Hero hero = (Hero) chr;
             out.add(StringsManager.getVar(R.string.WndHero_Awareness) + "|" + Utils.format("%3.2f%%", hero.getAwareness() * 100));

@@ -3,16 +3,22 @@
 Snapshot 2026-12-03. Detail + evidence: code-dup-report-2026-12-03.md. Entities doc:
 entity_lua_migration.md. Rulings: platform-twin sharing PARKED; non-game windows stay java;
 AI states gated on benchmark; item status-handler kinds stay java by design.
+Progress 2026-12-03: ThiefFleeing + Hunger migrated (see entity_lua_migration.md tail).
 
 ## A. Migratable entity kinds
 
 - [ ] **HeroClass + HeroSubClass** → `heroesDesc/` json + script hooks (bd y2b7, P3)
       805L enum; fields already serializable-shaped; SubClass-first viable; powers via hooks
       (Priest precedent). Custom playable classes for mods.
-- [ ] **Hunger** → buff kind data/lua. 174L, last non-framework buff. Hunger-model mods.
+      2026-12-03: Hunger (its smaller sibling) is DONE — scripts/buffs/Hunger.lua +
+      CustomBuff satisfy/isHungry/isStarving/getHungerLevel bridges +
+      BuffFactory.HUNGER_HUNGRY/HUNGER_STARVING shared thresholds.
 - [ ] **Carcass** → corpse kind data. `setCarcassChance` already lua. Necromancy/loot mods.
-- [ ] **Dart + Arrow** → missile weapon kinds (minor).
-- [ ] **ThiefFleeing** → `scripts/ai` state (trivial; BlackCat/Kite precedent).
+- [x] **Dart + Arrow** — already data kinds (one framework class each + scripts/items/<Kind>.lua,
+      all per-kind subclasses deleted earlier; only MissileWeapon/Arrow/Dart frameworks remain,
+      same shape as Food/Scroll). Nothing left to migrate here.
+- [x] **ThiefFleeing** → `scripts/ai/ThiefFleeing.lua` (2026-12-03; CustomMobAi case-insensitive
+      old-save tag resolution added; seekRevenge @LuaInterface static).
 - [ ] **14 java AI states** → `scripts/ai` (bd xc7y, P3) — **GATE: benchmark first**
       (headless harness, N mobs × M turns, java vs lua state, turns/sec + alloc;
       migrate by family only within ~1.2× of java). MobAi 257L + MobItemAi 381L framework

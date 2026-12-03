@@ -1,8 +1,8 @@
 package com.nyrds.pixeldungeon.ml.actions;
 
+import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.buffs.Hunger;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.InterlevelScene;
 
@@ -23,7 +23,7 @@ public class Descend extends CharAction {
             level.onHeroDescend(dst);
             hero.clearActions();
             if (!level.isSafe()) {
-                hero.hunger().satisfy(-Hunger.STARVING / 10);
+                hero.hunger().satisfy(-BuffFactory.HUNGER_STARVING / 10);
             }
             InterlevelScene.Do(InterlevelScene.Mode.DESCEND);
             hero.spend(Char.TICK / hero.speed());

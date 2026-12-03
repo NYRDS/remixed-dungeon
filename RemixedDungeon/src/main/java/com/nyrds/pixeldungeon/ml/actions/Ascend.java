@@ -1,6 +1,7 @@
 package com.nyrds.pixeldungeon.ml.actions;
 
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.DungeonGenerator;
 import com.nyrds.pixeldungeon.utils.Position;
@@ -9,7 +10,6 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Rankings;
 import com.watabou.pixeldungeon.ResultDescriptions;
 import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.buffs.Hunger;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.InterlevelScene;
@@ -42,7 +42,7 @@ public class Ascend extends CharAction {
             } else {
                 hero.clearActions();
                 if (!level.isSafe()) {
-                    hero.hunger().satisfy(-Hunger.STARVING / 10);
+                    hero.hunger().satisfy(-BuffFactory.HUNGER_STARVING / 10);
                 }
                 InterlevelScene.Do(InterlevelScene.Mode.ASCEND);
             }

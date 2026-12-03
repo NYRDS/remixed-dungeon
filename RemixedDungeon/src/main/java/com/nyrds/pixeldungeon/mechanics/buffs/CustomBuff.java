@@ -184,6 +184,34 @@ public class CustomBuff extends Buff implements Doom {
         script.runOptionalNoRet(fn, args);
     }
 
+    // hunger model bridge (scripts/buffs/Hunger.lua): fixed-arity so lua can
+    // call them too; the script-less dummy (BuffFactory.hungerDummy) no-ops
+    @LuaInterface
+    public void satisfy(float energy) {
+        if (script == null) {
+            return;
+        }
+        script.runOptionalNoRet("satisfy", energy);
+    }
+
+    @LuaInterface
+    public boolean isHungry() {
+        return script != null && script.runOptional("isHungry", false);
+    }
+
+    @LuaInterface
+    public boolean isStarving() {
+        return script != null && script.runOptional("isStarving", false);
+    }
+
+    @LuaInterface
+    public float getHungerLevel() {
+        if (script == null) {
+            return 0f;
+        }
+        return script.runOptional("getHungerLevel", 0f);
+    }
+
     // non-varargs sibling: lua must not call varargs java methods (luaj drops
     // the trailing args) - feeds loadData with a serpent string
     public void loadScriptData(String serpentStr) {

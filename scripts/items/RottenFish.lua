@@ -24,7 +24,7 @@ return item.init{
     execute = function(self, item, hero, action)
         if action == RPD.Actions.eat then
             RPD.affectBuff(hero,RPD.Buffs.Poison,2*math.random(1, hero:lvl()))
-            hero:eat(item,RPD.Buffs.Hunger.HUNGRY / 4,"RottenFish_Taste")
+            hero:eat(item,RPD.BuffFactory.HUNGER_HUNGRY / 4,"RottenFish_Taste")
         end
     end
 }

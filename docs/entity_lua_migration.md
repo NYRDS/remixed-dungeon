@@ -3026,3 +3026,55 @@ Box facts that cost time (keep for the next windows):
   left rows with `padX`.
 - Java statics are colon-called from lua (`RPD.Dungeon:applyTilesMode(x)`);
   a dot call hands the first argument as self.
+
+## AI states + the last buffs (2026-12-03)
+
+**ThiefFleeing → `scripts/ai/ThiefFleeing.lua`** (first java AI state
+migrated; the other 12 core states are benchmark-gated, bd xc7y). The
+mob-specific shape: flee with the loot while the enemy is seen, rage into
+Hunting when cornered. `MobAi.seekRevenge` became a `public static
+@LuaInterface` method so the lua `gotDamage` hook can reuse the shared
+revenge policy (it uses no instance state; `chooseEnemy` made static for
+the same reason). Old saves store java states' all-caps tags
+("THIEFFLEEING"); `CustomMobAi` now resolves `scripts/ai/<tag>.lua`
+case-insensitively (exact match first, then a directory scan) so the same
+tag keeps serving the migrated script on case-sensitive asset filesystems.
+Live-verified: spawn/notice, blocked-flee rage parity, damage → seekRevenge
+→ HUNTING, level save/restore round trip, sweep 7/7.
+
+**Hunger → `scripts/buffs/Hunger.lua`** (the last buff in
+`BuffFactory.initBuffsMap`; the kind scan now serves it via CustomBuff).
+Model facts worth keeping:
+
+- The thresholds live in `BuffFactory.HUNGER_HUNGRY (280)` /
+  `HUNGER_STARVING (400)` — java and lua share one source
+  (`RPD.BuffFactory.HUNGER_*` from scripts; `RPD.Buffs.Hunger` is the kind
+  string now, like every other entry in that table).
+- The per-instance state (`hungerLevel`) rides the module instance's
+  `self.data` table (serpent-persisted via the buff lib's
+  saveData/loadData). The `buff` argument script functions receive is the
+  java CustomBuff object and carries no lua fields — writing `buff.data`
+  fails with "cannot set data for userdata"; the lib's getProperty/
+  setProperty helpers are also not reachable on the per-parent module
+  instance, so scripts touch `self.data` directly (Necrotism precedent).
+- Java reads the model through four fixed-arity CustomBuff bridges
+  (`satisfy(float)`, `isHungry()`, `isStarving()`, `getHungerLevel()`) —
+  varargs lua→java calls drop trailing args, so the bridge is fixed-arity
+  on purpose. `Char.hunger()` returns the CustomBuff (a shared script-less
+  dummy, `BuffFactory.hungerDummy()`, for non-heroes/NO_HUNGER — bridges
+  no-op on it).
+- `hungerLevel` was never persisted by the java class either
+  (BundleHelper packs only base Buff fields), so restore-to-0 is unchanged
+  behavior, not a regression.
+- Old bundles' "Hunger" buffs resolve through the scripts/buffs kind scan
+  with no alias work (same mechanism as every migrated buff).
+- Mod-compat notes: `RPD.Buffs.Hunger` as a class object broke with the
+  deletion — shipped scripts that read `RPD.Buffs.Hunger.HUNGRY/STARVING`
+  (fish items, WaterOfHealth, RemixedPickaxe) were repointed at
+  `RPD.BuffFactory.HUNGER_*`, and the Remixed Additions / The epic dungeon
+  mirror checkouts got the same treatment (their `immunities():add(RPD.
+  Buffs.Hunger)` call sites now pass the kind string, which actually makes
+  the CustomBuff immunity check match). Verified with a new permanent
+  battery `tests/http_api/test_hunger_buff.py` (model functions, Hero.eat
+  bridge, 60-tick accumulation on depth 2, starving damage over 120
+  ticks) plus the item_buffs battery 7/7.

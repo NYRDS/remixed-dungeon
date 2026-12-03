@@ -25,7 +25,7 @@ return well.init{
         RPD.playSound("snd_drink")
         Potion:heal(hero, 1)
         hero:getBelongings():uncurseEquipped()
-        hero:hunger():satisfy(RPD.Buffs.Hunger.STARVING)
+        hero:hunger():satisfy(RPD.BuffFactory.HUNGER_STARVING)
         RPD.Sfx.CellEmitter:get(water:pos()):start(RPD.Sfx.ShaftParticle.FACTORY, 0.2, 3)
         hero:interrupt()
         RPD.glogp(RPD.textById("WaterOfHealth_Procced"))

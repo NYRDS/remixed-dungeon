@@ -7,7 +7,6 @@ import com.nyrds.util.ModdingMode;
 import com.nyrds.util.Util;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.DummyBuff;
-import com.watabou.pixeldungeon.actors.buffs.Hunger;
 import com.watabou.pixeldungeon.utils.Utils;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -39,6 +38,17 @@ public class BuffFactory {
     public static final String COMBO = "Combo";
     public static final String OOZE = "Ooze";
     public static final String HUNGER = "Hunger";
+    // hunger thresholds (was Hunger.HUNGRY/Hunger.STARVING on the java class)
+    public static final float HUNGER_HUNGRY = 280f;
+    public static final float HUNGER_STARVING = 400f;
+
+    // inert hunger-shaped instance for chars that never hunger (non-heroes,
+    // NO_HUNGER facilitation): script-less CustomBuff, bridges no-op on it
+    private static final CustomBuff hungerDummy = new CustomBuff();
+
+    public static CustomBuff hungerDummy() {
+        return hungerDummy;
+    }
     public static final String REGENERATION = "Regeneration";
     public static final String MAGIC_REGENERATION = "ManaRegeneration";
     public static final String BLEEDING = "Bleeding";
@@ -94,10 +104,9 @@ public class BuffFactory {
     }
 
     private static void initBuffsMap() {
-        registerBuffClass(Hunger.class);
         //registerBuffClass(Charger.class);
         // item/quest-coupled buffs (Necrotism, RageBuff, the auras, the rose
-        // markers, Moongrace) are scripts/buffs/<Kind>.lua now - the scan
+        // markers, Moongrace, Hunger) are scripts/buffs/<Kind>.lua now - the scan
         // serves their kinds via CustomBuff
         // ring buffs (StoneWalking, FrostAura, and the 12 kind buffs) are served
         // by KindRingBuff via the rings' kind scripts - no class registrations

@@ -47,7 +47,6 @@ import com.watabou.pixeldungeon.Facilitations;
 import com.watabou.pixeldungeon.ResultDescriptions;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.BuffCallback;
-import com.watabou.pixeldungeon.actors.buffs.Hunger;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.hero.Doom;
 import com.watabou.pixeldungeon.actors.hero.Hero;
@@ -1163,30 +1162,27 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
     @NotNull
-    public Hunger hunger() {
+    public CustomBuff hunger() {
         if (!(this instanceof Hero)) { //fix it later
-            return new Hunger();
+            return BuffFactory.hungerDummy();
         }
 
         if (!isAlive() || Dungeon.isFacilitated(Facilitations.NO_HUNGER)) {
-            return new Hunger();
+            return BuffFactory.hungerDummy();
         }
 
-        Hunger hunger = buff(Hunger.class);
+        CustomBuff hunger = (CustomBuff) buff(BuffFactory.HUNGER);
 
         if (hunger == null) {
             EventCollector.logEvent("null_hunger_on_alive_char");
-            hunger = new Hunger();
-            hunger.attachTo(this);
+            hunger = (CustomBuff) Buff.affect(this, BuffFactory.HUNGER);
         }
 
         return hunger;
     }
 
     public boolean isStarving() {
-        Hunger hunger = hunger();
-
-        return hunger.isStarving();
+        return hunger().isStarving();
     }
 
     public int stealth() {
@@ -1648,6 +1644,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return Scrambler.descramble(magicLvl);
     }
 
+    @LuaInterface
     public boolean isEnemyInFov() {
         final Char enemy = getEnemy();
         final int enemyPos = enemy.getPos();

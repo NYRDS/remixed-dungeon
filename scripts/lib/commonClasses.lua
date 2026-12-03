@@ -45,7 +45,7 @@ local Buffs  = {
     Vertigo      = "Vertigo",
     Invisibility = "Invisibility",
     Levitation   = "Levitation",
-    Hunger       = luajava.bindClass("com.watabou.pixeldungeon.actors.buffs.Hunger"),
+    Hunger       = "Hunger",
     Poison       = "Poison",
     Frost        = "Frost",
     Burning      = "Burning",
@@ -153,6 +153,7 @@ local Dungeon   = luajava.bindClass("com.watabou.pixeldungeon.Dungeon")
 local Camera    = luajava.bindClass("com.watabou.noosa.Camera")
 
 local MobAi = luajava.bindClass("com.nyrds.pixeldungeon.ai.MobAi")
+local BuffFactory = luajava.bindClass("com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory")
 
 local Fraction = luajava.bindClass("com.watabou.pixeldungeon.actors.mobs.Fraction")
 
@@ -357,6 +358,7 @@ local RPD = {
 
     GLog = GLog,
     MobAi = MobAi,
+    BuffFactory = BuffFactory,
     Fraction = Fraction,
 
     Buffs = Buffs,
