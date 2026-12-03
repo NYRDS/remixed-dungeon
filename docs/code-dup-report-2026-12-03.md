@@ -1,0 +1,109 @@
+# Code duplication & verbosity report — 2026-12-03
+
+Tool: **jscpd 3.5.10** (token-based copy-paste detector, exact-match, whitespace-insensitive).
+
+```bash
+npm install jscpd@3.5.10   # node 12 compatible
+jscpd --min-tokens 50 --reporters json --output /tmp/jscpd_results/java \
+  RemixedDungeon/src/main/java RemixedDungeonHeadless/src/headless/java \
+  RemixedDungeonDesktop/src/libgdx/java RemixedDungeonDesktop/src/desktop/java \
+  json_clone/src/main/java processor/src/main/java
+jscpd --min-tokens 25 --format lua --reporters json --output /tmp/jscpd_results/lua scripts
+```
+
+Clustering: identical fragments grouped by normalized hash; platform twins verified by md5 + difflib.
+
+## Headline numbers
+
+| scope | files | clones ≥12L | dup lines | % |
+|---|---|---|---|---|
+| real java sources (5 modules) | 732 | 191 (≥12L) / 52 (≥25L) | 5,072 | 7.6% |
+| `scripts/` lua | 595 | 93 (≥8L) | 1,232 | 4.2% |
+
+(First raw run over the whole tree said 45.7% — that was `rundir/`, `l10ns/` copies and webapp build artifacts, not source. Always scope to real source paths.)
+
+## A. Platform twins Desktop↔Headless — top dedup opportunity
+
+31 clone entries ≥25L. **17 whole files are byte-identical** (md5-verified) between
+`RemixedDungeonDesktop/src/libgdx/java/` and `RemixedDungeonHeadless/src/headless/java/`:
+
+ModdingMode (312L), StringsManager (231L), PlatformLuajavaLib (145L), Preferences (131L),
+EventCollector (121L), Touchscreen (81L), Keys (74L), UserKey, Crypter, PlayGames,
+WebViewScene, ReportingExecutor, ConcurrencyProvider, TrackedRuntimeException, AndroidSAF,
+IapAdapter, AdsUtils.
+
+**Action:** move these into one shared source dir added to both modules via gradle
+`srcDirs` (they are the platform-neutral `com.nyrds.platform.*` abstractions — no Gdx
+imports in the identical set). 17 files, ~1.7k lines, deleted from maintenance. Each
+future fix lands once instead of twice (the Gdx2DPixmap fix had to be applied in every
+copy — this is the exact hazard).
+
+**Drifted twins (second step, needs decomposition before sharing):**
+
+| class | desktop vs headless | file-level similarity |
+|---|---|---|
+| MaskedTilemapScript | 95 vs 162L | 0.16 |
+| NoosaScript | 93 vs 153L | 0.41 |
+| BitmapData | 314 vs 383L | 0.46 |
+| Game | 240 vs 338L | 0.53 |
+| FileSystem | 306 vs 301L | 0.71 |
+| SaveUtils | 229 vs 228L | 0.74 |
+| RemixedDungeon | 77 vs 106L | 0.80 |
+
+These already drifted apart — sharing is where past one-sided fixes silently missed a copy.
+
+## B. Same-module java clones ≥25L (main module, 19 entries, 631 dup lines)
+
+- **Level painter family** (watabou heritage): `IceCavesLevel`↔`CavesLevel` ×3,
+  `CavesBossLevel`↔`CavesLevel` ×2, `CityBossLevel`↔`CityLevel`, `HallsBossLevel`↔`HallsLevel`,
+  `NecroLevel`↔`PrisonLevel`, `FakeLastLevel`↔`LastLevel` ×2 (~300L). Known painter-copy pattern;
+  fine to leave unless a level family gets another copy.
+- `Blob`↔`ScriptBlob` 40L (tile/evolve plumbing) — candidate to push down into Blob base.
+- `DeathStroke`↔`Devour` 34L — two effect classes differing only in params/strings.
+- `Armor`↔`Weapon` 30L (kind/upgrade plumbing).
+- `ElmoParticle`↔`FlameParticle`, `JSONPropertyIgnore`↔`JSONPropertyName` (vendored),
+  `DashboardItem`↔`ModsButton`, `AllowStatisticsCollectionScene`↔`WelcomeScene` — minor.
+
+## C. Lua clones (scripts/, ≥8L)
+
+- **`buffs/ChaosShieldLeft.lua` = `buffs/ShieldLeft.lua` verbatim + appended block**
+  (72L shared): copy-extend instead of inherit. The buff lib already supports extension —
+  ChaosShieldLeft should build on ShieldLeft, not re-embed it.
+- `painters/LuaCustomPainter.lua`↔`LuaStandardPainter.lua` 44L.
+- `mobs/KoboldIcemancer.lua`↔`mobs/Warlock.lua` 31L (zapping-AI boilerplate; `depthScaled`
+  defense-scaling helper is the shared shape).
+- `mobs/GoldenStatue.lua`↔`mobs/Statue.lua` 28L (same `depthScaled` family).
+- Small n=3 idioms: `npc/Townsfolk*` ×3 (6L identical block), `items/HeartOfDarkness` +
+  `RatKingCrown` + `RatSkull` ×3 (6L activate/deactivate artifact-buff attach/detach —
+  could become one `ItemUtils` helper pair).
+
+## D. Verbosity hotspots
+
+God files (main java): `DebugEndpoints` **5,804L**, `Char` 2,629L, `Level` 2,373L,
+`BaseWebServer` 1,692L, `ModEditorEndpoints` 1,687L, `Dungeon` 1,286L, `Hero` 1,234L,
+`Mob` 1,230L, `GameScene` 1,219L. (DebugEndpoints/ModEditorEndpoints are debug surface —
+size accepted per current policy, listed only for scale.)
+
+Longest methods: `GameScene.createGameScene` 259L, `ItemFactory.initItemsMap` 249L,
+`BaseWebServer.serve` 219L, `TitleScene.create` 214L, `Speck.setEvolutionByType` 191L,
+`Icons.get` 183L, `StartScene.create` 183L, `ScriptBlob.evolve` 177L,
+`ScriptedWindow.build` 166L.
+
+Lua god files: `sunfish.lua` 2,462L (vendored, fine), `Chess.lua` 897L,
+`autoTestAi.lua` 755L, `commonClasses.lua` 718L (lib keeps growing — watch it).
+Longest lua fn: `alchemy_recipes.registerCustomRecipes` 96L.
+
+## E. Negative result — previous hunt is complete
+
+No exact-match idiom family with n≥4 occurrences (4–15L) exists anywhere in java or lua.
+The 13 raw `scripts/windows` require call sites hunted last session are all gone —
+`ScriptedWindow.show/showMethod` is the only remaining reference pattern. Remaining small
+repetitions have drifted (variable renames), so exact-match tooling can't find more; the
+rest of the dedup value is in sections A–C.
+
+## Suggested order of attack
+
+1. Shared source dir for the 17 byte-identical platform twins (biggest win, zero behavior change).
+2. Lua copy-extend fixes: ChaosShieldLeft → extend ShieldLeft; shared painter base; `depthScaled` helper into `lib/mob.lua`; artifact attach/detact helper into `ItemUtils`.
+3. `Blob`↔`ScriptBlob` + `DeathStroke`↔`Devour` extractions.
+4. Drifted twin decomposition (Game/FileSystem/SaveUtils/GL scripts) — only with a plan per class.
