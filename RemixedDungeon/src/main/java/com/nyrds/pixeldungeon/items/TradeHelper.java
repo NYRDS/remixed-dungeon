@@ -1,9 +1,9 @@
 package com.nyrds.pixeldungeon.items;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.hero.Hero;
@@ -14,8 +14,6 @@ import com.watabou.pixeldungeon.ui.ItemSlot;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
-import org.luaj.vm2.LuaValue;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 /**
  * Bridge for the buy/sell dialog (scripts/windows/tradeItem.lua, Wnd
@@ -128,7 +126,6 @@ public class TradeHelper {
 
     // the java trigger (was: GameScene.show(new WndTradeItem(item, shop, buy)))
     public static void show(Item item, ItemOwner shop, boolean buying) {
-        LuaEngine.require("scripts/windows/tradeItem").get("show").invoke(new LuaValue[]{
-                CoerceJavaToLua.coerce(item), CoerceJavaToLua.coerce(shop), CoerceJavaToLua.coerce(buying)});
+        ScriptedWindow.show("tradeItem", item, shop, buying);
     }
 }

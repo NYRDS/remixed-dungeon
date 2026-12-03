@@ -1,7 +1,9 @@
 package com.nyrds.pixeldungeon.windows;
 
 import com.nyrds.LuaInterface;
+import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Touchscreen;
@@ -31,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
+import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 /**
  * Modal dialog laid out from a lua spec table (scripts/lib/window.lua is the
@@ -615,6 +618,24 @@ public class ScriptedWindow extends Window {
         if (!modal) {
             super.onBackPressed();
         }
+    }
+
+    public static Window show(String name, Object... args) {
+        return showMethod(name, "show", args);
+    }
+
+    public static Window showMethod(String name, String method, Object... args) {
+        String scriptFile = "scripts/windows/" + name;
+        EventCollector.setSessionData("script", scriptFile);
+        LuaValue[] luaArgs = new LuaValue[args.length];
+        for (int i = 0; i < args.length; i++) {
+            luaArgs[i] = args[i] == null ? LuaValue.NIL : CoerceJavaToLua.coerce(args[i]);
+        }
+        LuaValue ret = LuaEngine.require(scriptFile)
+                .get(method)
+                .invoke(luaArgs)
+                .arg1();
+        return ret.isuserdata(Window.class) ? (Window) ret.touserdata(Window.class) : null;
     }
 
     // debug: the live scripted window (the last shown one if it is still up), else null

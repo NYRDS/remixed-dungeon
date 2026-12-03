@@ -1,7 +1,7 @@
 package com.watabou.pixeldungeon.ui;
 
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.Util;
 import com.watabou.noosa.Image;
@@ -15,7 +15,6 @@ import com.watabou.pixeldungeon.scenes.CellSelector;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import org.jetbrains.annotations.NotNull;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 public class InformerCellListener implements CellSelector.Listener {
     @Override
@@ -32,36 +31,28 @@ public class InformerCellListener implements CellSelector.Listener {
         }
 
         if (!Dungeon.isCellVisible(cell)) {
-            // the examine popup is scripts/windows/infoCell.lua (Wnd migration r6c)
-            GameScene.show((Window) LuaEngine.require("scripts/windows/infoCell").get("show")
-                    .call(CoerceJavaToLua.coerce(cell)).checkuserdata());
+            GameScene.show(ScriptedWindow.show("infoCell", cell));
             return;
         }
 
         if (cell == Dungeon.hero.getPos()) {
-            // the char window is scripts/windows/charWnd.lua (Wnd migration r7c)
-            GameScene.show((Window) LuaEngine.require("scripts/windows/charWnd").get("show")
-                    .call(CoerceJavaToLua.coerce(Dungeon.hero), CoerceJavaToLua.coerce(Dungeon.hero)).checkuserdata());
+            GameScene.show(ScriptedWindow.show("charWnd", Dungeon.hero, Dungeon.hero));
             return;
         }
 
         Mob mob = (Mob) Actor.findChar(cell);
         if (mob != null) {
-            GameScene.show((Window) LuaEngine.require("scripts/windows/charWnd").get("show")
-                    .call(CoerceJavaToLua.coerce(mob), CoerceJavaToLua.coerce(selector)).checkuserdata());
+            GameScene.show(ScriptedWindow.show("charWnd", mob, selector));
             return;
         }
 
         Heap heap = level.getHeap(cell);
         if (heap != null) {
-            // the info popup is scripts/windows/infoItem.lua (Wnd migration r6b)
-            GameScene.show((Window) LuaEngine.require("scripts/windows/infoItem").get("showHeap")
-                    .call(CoerceJavaToLua.coerce(heap)).checkuserdata());
+            GameScene.show(ScriptedWindow.showMethod("infoItem", "showHeap", heap));
             return;
         }
 
-        GameScene.show((Window) LuaEngine.require("scripts/windows/infoCell").get("show")
-                .call(CoerceJavaToLua.coerce(cell)).checkuserdata());
+        GameScene.show(ScriptedWindow.show("infoCell", cell));
     }
 
     @Override

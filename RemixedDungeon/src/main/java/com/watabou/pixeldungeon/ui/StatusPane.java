@@ -1,8 +1,8 @@
 
 package com.watabou.pixeldungeon.ui;
 
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.input.Touchscreen.Touch;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.Camera;
@@ -26,7 +26,6 @@ import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndHats;
 import com.watabou.pixeldungeon.windows.WndInGameMenu;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 public class StatusPane extends Component {
 
@@ -83,9 +82,7 @@ public class StatusPane extends Component {
                 if (!sprite.isVisible()) {
                     Camera.main.focusOn(sprite);
                 }
-                // the char window is scripts/windows/charWnd.lua (Wnd migration r7c)
-                GameScene.show((Window) LuaEngine.require("scripts/windows/charWnd").get("show")
-                        .call(CoerceJavaToLua.coerce(hero), CoerceJavaToLua.coerce(hero)).checkuserdata());
+                GameScene.show(ScriptedWindow.show("charWnd", hero, hero));
             }
         });
 

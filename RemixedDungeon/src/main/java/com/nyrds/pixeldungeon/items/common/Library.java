@@ -1,7 +1,7 @@
 package com.nyrds.pixeldungeon.items.common;
 
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.storage.FileSystem;
 import com.nyrds.platform.util.TrackedRuntimeException;
@@ -21,7 +21,6 @@ import java.util.Map;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONObject;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 /**
  * Created by mike on 30.04.2017.
@@ -180,16 +179,12 @@ public class Library {
 
     public static Window infoWindow(String category, String clazz) {
         if (category.equals(ITEM)) {
-            // the info popup is scripts/windows/infoItem.lua (Wnd migration r6b)
-            return (Window) LuaEngine.require("scripts/windows/infoItem").get("show")
-                    .call(CoerceJavaToLua.coerce(ItemFactory.itemByName(clazz))).checkuserdata();
+            return ScriptedWindow.show("infoItem", ItemFactory.itemByName(clazz));
         }
 
         if (category.equals(MOB)) {
             var mob = MobFactory.mobByName(clazz);
-            // the char window is scripts/windows/charWnd.lua (Wnd migration r7c)
-            return (Window) LuaEngine.require("scripts/windows/charWnd").get("show")
-                    .call(CoerceJavaToLua.coerce(mob), CoerceJavaToLua.coerce(mob)).checkuserdata();
+            return ScriptedWindow.show("charWnd", mob, mob);
         }
         throw new TrackedRuntimeException("unknown category: " + category);
     }

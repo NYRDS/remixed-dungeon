@@ -1,16 +1,14 @@
 package com.watabou.pixeldungeon.windows;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Statistics;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.InterlevelScene;
 import com.watabou.pixeldungeon.ui.Window;
-import org.luaj.vm2.LuaValue;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 /**
  * Bridge for the resurrect question (scripts/windows/resurrect.lua, Wnd
@@ -28,9 +26,7 @@ public class ResurrectHelper {
     // returns the shown window for debug endpoints
     public static Window show(Item ankh, NamedEntityKind cause) {
         causeOfDeath = cause;
-        openWindow = (Window) LuaEngine.require("scripts/windows/resurrect").get("show")
-                .invoke(new LuaValue[]{ankh == null ? LuaValue.NIL : CoerceJavaToLua.coerce(ankh)})
-                .arg1().checkuserdata();
+        openWindow = ScriptedWindow.show("resurrect", ankh);
         return openWindow;
     }
 

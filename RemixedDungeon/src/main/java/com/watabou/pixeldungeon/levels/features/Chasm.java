@@ -1,9 +1,9 @@
 
 package com.watabou.pixeldungeon.levels.features;
 import com.nyrds.LuaInterface;
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.noosa.Camera;
@@ -23,17 +23,14 @@ import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Random;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 @LuaInterface
 public class Chasm implements Doom {
 
 	public static boolean jumpConfirmed = false;
 	
-	// the question itself is scripts/windows/chasmJump.lua (Wnd migration r3);
-	// window modules are direct-called: module.show(hero), no self
 	public static void heroJump( final Hero hero ) {
-		LuaEngine.require("scripts/windows/chasmJump").get("show").call(CoerceJavaToLua.coerce(hero));
+		ScriptedWindow.show("chasmJump", hero);
 	}
 
 	public static void charFall(int pos, Char chr) {

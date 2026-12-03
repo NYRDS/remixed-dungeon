@@ -1,7 +1,7 @@
 
 package com.watabou.pixeldungeon.ui;
 
-import com.nyrds.lua.LuaEngine;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Image;
@@ -12,7 +12,6 @@ import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.effects.BadgeBanner;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import java.util.ArrayList;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 public class BadgesList extends ScrollPane {
 
@@ -96,9 +95,7 @@ public class BadgesList extends ScrollPane {
 		public boolean onClick( float x, float y ) {
 			if (inside( x, y )) {
 				Sample.INSTANCE.play( Assets.SND_CLICK, 0.7f, 0.7f, 1.2f );
-				// the badge popup is scripts/windows/badge.lua (Wnd migration r6d)
-				LuaEngine.require("scripts/windows/badge").get("show")
-						.call(CoerceJavaToLua.coerce(badge));
+				ScriptedWindow.show("badge", badge);
 				return true;
 			} else {
 				return false;

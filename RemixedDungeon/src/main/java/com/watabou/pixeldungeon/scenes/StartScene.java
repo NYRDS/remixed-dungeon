@@ -1,6 +1,5 @@
 package com.watabou.pixeldungeon.scenes;
 
-import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
@@ -9,6 +8,7 @@ import com.nyrds.pixeldungeon.mobs.npc.ServiceManNPC;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.GameControl;
 import com.nyrds.pixeldungeon.windows.HBox;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.WndDifficultyOptions;
 import com.nyrds.pixeldungeon.windows.WndLocalModInstall;
 import com.nyrds.platform.game.Game;
@@ -36,12 +36,10 @@ import com.watabou.pixeldungeon.ui.FacilitaionButton;
 import com.watabou.pixeldungeon.ui.GameButton;
 import com.watabou.pixeldungeon.ui.IconButton;
 import com.watabou.pixeldungeon.ui.Toast;
-import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndOptions;
 import com.watabou.pixeldungeon.windows.WndSaveSlotSelect;
 import java.util.ArrayList;
-import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 
 public class StartScene extends PixelScene {
 
@@ -280,9 +278,7 @@ public class StartScene extends PixelScene {
 
     public void updateShield(ClassShield shield) {
         if (curShield == shield) {
-            // the class popup is scripts/windows/classWnd.lua (Wnd migration r7b)
-            add((Window) LuaEngine.require("scripts/windows/classWnd").get("show")
-                    .call(CoerceJavaToLua.coerce(shield.cl)).checkuserdata());
+            add(ScriptedWindow.show("classWnd", shield.cl));
             return;
         }
 
