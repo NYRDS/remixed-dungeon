@@ -883,6 +883,7 @@
     <string name="GoldenStatue_Name">gouden standbeeld</string>
     <string name="GoldenStatue_Name_Objective">gouden standbeeld</string>
     <string name="GoldenSword_Gender">masculine</string>
+    <string name="GoldenSword_Info">Normaal worden wapens gemaakt van zacht metaal zoals goud niet meer dan decoratie beschouwd. Toch lijkt dit zwaard prima in staat om door dingen heen te snijden.</string>
     <string name="GoldenSword_Name">gouden zwaard</string>
     <string name="Golem_Defense">geblokkeerd</string>
     <string name="Golem_Desc">De Dwergen probeerden hun kennis van mechanismen te combineren met hun nieuw gevonden kracht van elementaire binding. Ze gebruikten aardgeesten als de \&quot;ziel\&quot; voor de mechanische lichamen van golems, waarvan werd aangenomen dat ze het meest controleerbaar waren. Ondanks dit kon de kleinste fout in het ritueel een uitbraak veroorzaken.</string>
@@ -900,6 +901,7 @@
     <string name="GothicArmor_Info">Een gotische pantser is de hoogtepunt van de kunst van pantser smeden.</string>
     <string name="GothicArmor_Name">Gotisch pantser</string>
     <string name="Guts_TileDescBookshelf">Deze boekenplank is volledig bedekt met dik vleesachtig weefsel, en er is geen manier om een van de boeken erop te bereiken.</string>
+    <string name="Guts_TileDescDeco">Het lijkt alsof deze plek... gewond is</string>
     <string name="Guts_TileDescEntrance">Een gapende opening in het plafond leidt naar de bovenverdiepingen</string>
     <string name="Guts_TileDescExit">Gapend gat in de vloer leidt naar de lagere niveaus.</string>
     <string name="Guts_TileGrass">Droge struik</string>
@@ -2699,6 +2701,7 @@
     <string name="WndSettings_ClassicFont">Klassiek lettertype</string>
     <string name="WndSettings_ExperementalFont">Nieuw lettertype</string>
     <string name="WndSettings_FpsLimit">FPS-limiet</string>
+    <string name="WndSettings_GameplaySettings">Spelinstellingen</string>
     <string name="WndSettings_Handedness">Handpreferentie</string>
     <string name="WndSettings_Immersive">Immersieve modus</string>
     <string name="WndSettings_InGameUiSettings">Interface-instellingen</string>
@@ -3054,6 +3057,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 

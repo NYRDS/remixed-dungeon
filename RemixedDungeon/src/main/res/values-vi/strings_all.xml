@@ -283,6 +283,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlessedBuff_Name">Được Chúc Phước</string>
     <string name="BlessingSpell_Name">Chúc phúc</string>
     <string name="BlindnessBuff_Name">Mù</string>
+    <string name="BloodTransfusion_Drained">Bản chất sự sống chảy từ thú cưng của bạn vào bạn.</string>
     <string name="BloodTransfusion_FullHP">Máu của bạn đã đầy.</string>
     <string name="BloodTransfusion_Info">Hút gần như toàn bộ máu từ mục tiêu để chữa lành bản thân. Một nghi thức đen tối của sự hy sinh và sinh tồn.</string>
     <string name="BloodTransfusion_Name">Truyền máu</string>
@@ -382,6 +383,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ChampionOfEarthBuff_Name">Nhà vô địch Đất</string>
     <string name="ChampionOfFireBuff_Info">\&quot;Được thâu nhục bởi cơn giận của ngọn lửa, đặc tính này khuếch đại sự dữ dằn và khả năng chiến đấu của sinh vật. Võ sĩ Lửa nổi lên như một đối thủ đáng sợ, tung ra những đòn tấn công tàn khốc có thể bao quanh kẻ thù trong ngọn lửa thiêu rực, khiến tất cả những kẻ dám chống đối đều run rợn.\&quot;</string>
     <string name="ChampionOfFireBuff_Name">Nhà Vô Địch Lửa</string>
+    <string name="ChampionOfWaterBuff_Info">Chiến Binh Nước thể hiện sức mạnh bất khuất của đại dương, tăng cường khả năng chịu đựng và kiên cường của sinh vật. Kết quả là nó trở thành một đối thủ kiên cường, có khả năng chịu đựng đợt tấn công không ngừng nghỉ và đứng vững như một người bảo vệ bất khuất trước nghịch cảnh.</string>
     <string name="ChampionOfWaterBuff_Name">Vô Địch Nước</string>
     <string name="ChaosArmor_Info">Áo giáp này gồm các tấm màu đỏ máu được khâu lại bằng dây xích đỏ đậm. Chúng phát ra năng lượng hỗn loạn khi bạn chạm vào.</string>
     <string name="ChaosArmor_Name">áo giáp hỗn loạn</string>
@@ -452,6 +454,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_StaStunned">choáng váng</string>
     <string name="Char_StaVision">tầm nhìn</string>
     <string name="Char_Stole_0">%1 đã trộm %2 từ %3!</string>
+    <string name="Char_Stole_1">%1$s đã lấy %2$s từ %3$s!</string>
     <string name="Char_Stole_2">%1$s đã cắp %2$s từ %3$s!</string>
     <string name="Char_YouMissed">%1 %2 đòn tấn công của bạn</string>
     <string name="ChargrilledMeat_Name">thịt nướng than hoa</string>
@@ -2838,6 +2841,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
