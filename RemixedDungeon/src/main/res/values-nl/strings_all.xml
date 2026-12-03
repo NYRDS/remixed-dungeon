@@ -159,6 +159,7 @@
     <string name="Badges_LevelReached1">Niveau 6 bereikt</string>
     <string name="Badges_LevelReached2">Niveau 12 bereikt</string>
     <string name="Badges_LevelReached3">Niveau 18 bereikt</string>
+    <string name="Badges_LevelReached4">Level 24 bereikt</string>
     <string name="Badges_LevelReached5">Niveau 30 bereikt</string>
     <string name="Badges_Lich_Slain">Lich gedood</string>
     <string name="Badges_MonsterSlain1">10 vijanden gedood</string>
@@ -2338,6 +2339,7 @@
     <string name="VkPlayLink_desc">Remixed Pixel Dungeon voor PC gekocht op VK Play? Meld je aan met dezelfde VK ID en advertenties in deze mobiele versie worden uitgeschakeld.</string>
     <string name="VkPlayLink_done">Klaar! Reclames zijn uitgeschakeld tot %s.</string>
     <string name="VkPlayLink_doneDesktop">Gedaan! Account gekoppeld. Meld je aan met dezelfde VK ID in de mobiele versie om advertenties daar uit te schakelen.</string>
+    <string name="VkPlayLink_failed">De aankoop kon niet worden bevestigd. Controleer uw internetverbinding en probeer het opnieuw.</string>
     <string name="VkPlayLink_idle"/>
     <string name="VkPlayLink_linked">Reclames zijn uitgeschakeld tot %s.</string>
     <string name="VkPlayLink_noConnection">Kan de verificatie-service niet bereiken. Controleer uw internetverbinding en probeer het opnieuw.</string>
@@ -2443,6 +2445,7 @@
     <string name="WarriorArmor_Prompt">Kies een richting om te springen</string>
     <string name="WaterElemental_Desc">Water elementalen komen voor bij grote watermassa\'s. Meestal dwalen deze magisch gebonden golven gewoon rond.</string>
     <string name="WaterElemental_Gender">masculine</string>
+    <string name="WaterElemental_Name">waterelementaal</string>
     <string name="WaterElemental_Name_Objective">waterelementair</string>
     <string name="WaterOfAwareness_Info">De kracht van kennis straalt vanuit het water van deze bron. Neem een slok om alle geheimen van je uitrusting te onthullen.</string>
     <string name="WaterOfAwareness_Procced">Terwijl je een slok neemt, voel je de kennis in je geest vloeien. Je weet nu alles over je uitgeruste items. Ook waan je alle items op het niveau en weet al zijn geheimen.</string>
@@ -2614,6 +2617,7 @@
     <string name="WndLibrary_Levels_Btn">Kerker</string>
     <string name="WndLibrary_Mobs_Btn">Monsters</string>
     <string name="WndLocalModInstall_pick">Kies mod-map</string>
+    <string name="WndLocalModInstall_text">Selecteer de map om de mod vanuit te installeren.</string>
     <string name="WndLocalModInstall_title">Mod installeren vanuit lokale map</string>
     <string name="WndModInstall_InstallingMod">Mod installeren</string>
     <string name="WndModInstall_PleaseUpdate">Gelieve Remixed Dungeon te updaten voordat u deze mod installeert</string>
@@ -3067,6 +3071,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

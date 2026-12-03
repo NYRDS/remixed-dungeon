@@ -129,6 +129,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Badges_GamesPlayed5">Đã chơi 5000 ván</string>
     <string name="Badges_GnollUnlocked">Gnoll đã được mở khóa</string>
     <string name="Badges_GoldCollected5">Đã thu thập 35000 vàng</string>
+    <string name="Badges_GoldColleted1">Đã thu thập 100 vàng</string>
     <string name="Badges_GoldColleted2">Đã thu thập 500 vàng.</string>
     <string name="Badges_GoldColleted3">Đã thu thập 2500 vàng</string>
     <string name="Badges_GoldColleted4">Đã thu thập 7500 vàng</string>
@@ -244,6 +245,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlackCat_Gender">feminine</string>
     <string name="BlackCat_Name">Mèo đen</string>
     <string name="BlackCat_Name_Objective">con mèo</string>
+    <string name="BlackCat_Phrases_0">Urrrrrr</string>
     <string name="BlackCat_Phrases_1">Meo...</string>
     <string name="BlackCat_Phrases_2">Meo meo!</string>
     <string name="BlackSkullOfMastery_BecomeLichDesc">Lich là một thuật sư tử thi đã đạt đến đỉnh cao của khả năng mình. Sinh tồn giữa sự sống và cái chết, Lich xuất sắc trong thuật hồi sinh, nhưng kỹ năng chiến đấu của hắn thấp hơn rất nhiều so với người thường.</string>
@@ -2163,6 +2165,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VileEssence_Info">Một tinh chất đậm đặc của sự hư hỏng thu hoạch từ kẻ thù đã bị đánh bại. Chất tối đen này đập nhịp với năng lượng độc ác và rất có giá trị trong các quá trình giả kim.</string>
     <string name="VileEssence_Name">Tinh Túy Xấu Xa</string>
     <string name="Viscosity_Txt">%s của độ nhớt</string>
+    <string name="VkPlayLink_desc">Đã mua Remixed Pixel Dungeon cho PC trên VK Play? Đăng nhập bằng cùng VK ID và quảng cáo trong phiên bản di động này sẽ bị tắt.</string>
     <string name="VkPlayLink_failed">Không thể xác nhận giao dịch. Kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
@@ -2726,6 +2729,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_ladder_name">Cây thang</string>
     <string name="town_deco_library_books_desc">Vẫn còn tốt hơn sách từ ngục.</string>
     <string name="town_deco_library_books_name">Vật liệu đọc</string>
+    <string name="town_deco_library_sign_desc">Có vẻ như có một thư viện bên trong tòa nhà đó.</string>
     <string name="town_deco_library_sign_name">Biển thư viện</string>
     <string name="town_deco_locked_door_desc">Có điều gì phía sau cánh cửa đó nhỉ?</string>
     <string name="town_deco_locked_door_name">Cửa khóa</string>
@@ -2851,6 +2855,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
