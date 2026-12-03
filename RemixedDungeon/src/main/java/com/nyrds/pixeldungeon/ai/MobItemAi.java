@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.ai;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
@@ -34,6 +35,7 @@ public class MobItemAi {
     private static final String AC_THROW = "Item_ACThrow";
     private static final String AC_ZAP   = "Wand_ACZap";
 
+    @LuaInterface
     public static boolean tryUseItem(Mob mob, Context context) {
         if (!mob.isHumanoid()) {
             return false;

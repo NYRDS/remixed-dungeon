@@ -3102,3 +3102,43 @@ Measurement caveats worth keeping: staged rats must get a real
 corner themselves against level bounds and hand off to
 Hunting→Wandering — that is java-faithful behavior, not script churn,
 so sustained-lua evidence comes from the Kite config.
+
+## AI states family (2026-12-03, SHIPPED — bd 7olm)
+
+All 12 stock states are `scripts/ai/<Name>.lua` now; the java classes and
+the `registerAiState` block are gone — `getStateByTag` serves every state
+via CustomMobAi. MobAi stays as the shared-policy framework
+(`seekRevenge`, `chooseEnemy`, `chooseNearestChar`, `huntEnemy`,
+`returnToOwnerIfTooFar` are public static @LuaInterface so lua states
+reuse them; their internals resolve states by tag strings, never
+`.class`).
+
+Port notes worth keeping:
+
+- The states are faithful line ports; the per-state quirks (Guard's post
+  cell riding getTarget, KillOrder's missing early-return after the
+  dead-enemy hand-off, ThiefFleeing's rage-on-block) are preserved as-is.
+- `instanceof <StateClass>` checks became tag comparisons
+  (`"Sleeping".equalsIgnoreCase(getState().getTag())` — old saves may
+  carry the all-caps java tag while CustomMobAi answers the resolved
+  script name); the 33 external `getStateByClass(X.class)` call sites
+  became `getStateByTag("X")`.
+- `RemoteControlled`'s mob-only guard uses `me.getKind` (Mob-only
+  method) as the lua-side proxy for the java `instanceof Mob`; guard the
+  humanoid item-use branches with `me.isHumanoid and me:isHumanoid()`
+  (Hero is a Char, has no isHumanoid).
+- `ControlledAi` distinguishes Move/Attack actions via
+  `curAction:getClass():getSimpleName()` (no instanceof from lua).
+- `Horrified`'s `source instanceof Char` became
+  `CharUtils.sourceChar(src)` (valid Char or the dummy).
+- `MobItemAi` is bound in commonClasses (`RPD.MobItemAi:tryUseItem(me,
+  RPD.MobItemAi.Context.X)`); `MobItemAi.tryUseItem`, `Mob.isHumanoid`,
+  `Dungeon.observe`, `Char.curAction` (lombok accessors) gained
+  @LuaInterface.
+- Verified live on the headless harness: spawn→Sleeping, hurt→Hunting,
+  terror→Horrified (+act persistence), Amok→RunningAmok (+act), Guard
+  hold+status, MoveOrder step, KillOrder engage/hand-off, thief flow,
+  level save/restore round trip across states, zero script errors in
+  the logs; benchmark re-run on the all-lua engine: 264-270 turns/sec,
+  no GC delta (same as pre-migration); item_buffs 7/7, hunger 4/4;
+  sweep 7/7.

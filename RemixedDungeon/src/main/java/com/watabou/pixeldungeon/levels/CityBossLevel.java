@@ -216,8 +216,7 @@ public class CityBossLevel extends BossLevel {
 				if (!cellValid(c) || !passable[c]) continue;
 				var mob = MobFactory.mobByName(servantTypes[Random.Int(servantTypes.length)]);
 				mob.setFraction(com.watabou.pixeldungeon.actors.mobs.Fraction.NEUTRAL);
-				mob.setState(com.nyrds.pixeldungeon.ai.MobAi.getStateByClass(
-					com.nyrds.pixeldungeon.ai.Passive.class));
+				mob.setState(com.nyrds.pixeldungeon.ai.MobAi.getStateByTag("Passive"));
 				mob.setPos(c);
 				// caveman: servants carry useful items — dropped when they die
 				// (palace staff hold potions/scrolls/gear of the court).
@@ -470,8 +469,7 @@ public class CityBossLevel extends BossLevel {
 				}
 				if (mob.friendly(Dungeon.hero)) {
 					mob.setFraction(com.watabou.pixeldungeon.actors.mobs.Fraction.DUNGEON);
-					mob.setState(com.nyrds.pixeldungeon.ai.MobAi.getStateByClass(
-						com.nyrds.pixeldungeon.ai.Hunting.class));
+					mob.setState(com.nyrds.pixeldungeon.ai.MobAi.getStateByTag("Hunting"));
 					mob.beckon(Dungeon.hero.getPos());
 				}
 			}

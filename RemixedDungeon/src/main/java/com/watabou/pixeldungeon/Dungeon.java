@@ -4,7 +4,6 @@ import com.google.common.base.Optional;
 import com.nyrds.LuaInterface;
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.game.ModQuirks;
@@ -504,7 +503,7 @@ public class Dungeon {
         // caveman: remote-controlled followers keep their injected state -
         // the driver owns them, Wandering would silently free them
         if (!mob.isRemoteControlled()) {
-            mob.setState(MobAi.getStateByClass(Wandering.class));
+            mob.setState(MobAi.getStateByTag("Wandering"));
         }
         level.spawnMob(mob);
     }
@@ -1004,6 +1003,7 @@ public class Dungeon {
     }
 
 
+    @LuaInterface
     public static void observe() {
         GameScene.observeRequest();
     }

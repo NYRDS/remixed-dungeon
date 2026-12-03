@@ -2,7 +2,6 @@ package com.nyrds.pixeldungeon.mobs.common;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.watabou.pixeldungeon.actors.Char;
@@ -22,7 +21,7 @@ public class MobSpawner {
 		}
 
 		mob.setPos(position);
-		mob.setState(MobAi.getStateByClass(Wandering.class));
+		mob.setState(MobAi.getStateByTag("Wandering"));
 		level.spawnMob(mob);
 		return mob;
 	}
@@ -30,7 +29,7 @@ public class MobSpawner {
 	static public void spawnJarOfSouls(@NotNull Level level, int position) {
 		Mob mob = MobFactory.mobByName(MobFactory.JAR_OF_SOULS);
 		mob.setPos(position);
-		mob.setState(MobAi.getStateByClass(Wandering.class));
+		mob.setState(MobAi.getStateByTag("Wandering"));
 		level.spawnMob(mob);
 	}
 

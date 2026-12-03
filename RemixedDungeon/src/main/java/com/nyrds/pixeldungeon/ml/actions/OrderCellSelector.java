@@ -1,10 +1,6 @@
 package com.nyrds.pixeldungeon.ml.actions;
 
-import com.nyrds.pixeldungeon.ai.Guard;
-import com.nyrds.pixeldungeon.ai.KillOrder;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.MoveOrder;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.watabou.noosa.Image;
@@ -35,7 +31,7 @@ class OrderCellSelector implements CellSelector.Listener {
         }
 
         if (Actor.findChar(cell) == selector) { // ordered onto the player's own cell: follow me, not attack the player
-            target.setState(MobAi.getStateByClass(Wandering.class));
+            target.setState(MobAi.getStateByTag("Wandering"));
             target.setEnemy(CharsList.DUMMY);
             target.setTarget(cell);
             target.say(Utils.format(R.string.Mob_FollowMe));
@@ -43,7 +39,7 @@ class OrderCellSelector implements CellSelector.Listener {
         }
 
         if (Actor.findChar(cell) == target) { // ordered onto its own cell: hold this place
-            target.setState(MobAi.getStateByClass(Guard.class));
+            target.setState(MobAi.getStateByTag("Guard"));
             target.setEnemy(CharsList.DUMMY);
             target.setTarget(cell);
             target.say(Utils.format(R.string.Mob_Guarding));
@@ -53,7 +49,7 @@ class OrderCellSelector implements CellSelector.Listener {
         CharAction action = CharUtils.actionForCell(target, cell, target.level());
 
         if (action instanceof Move) {
-            target.setState(MobAi.getStateByClass(MoveOrder.class));
+            target.setState(MobAi.getStateByTag("MoveOrder"));
             target.setTarget(cell);
             target.say(Utils.format(R.string.Mob_GoingTo));
             return;
@@ -65,7 +61,7 @@ class OrderCellSelector implements CellSelector.Listener {
 
         if (action instanceof Attack) {
             Attack attack = (Attack) action;
-            target.setState(MobAi.getStateByClass(KillOrder.class));
+            target.setState(MobAi.getStateByTag("KillOrder"));
             target.setEnemy(attack.target);
             // caveman: name the victim, not the pet twice. objective case for ru grammar
             target.say(Utils.format(R.string.Mob_Attacking, attack.target.getName_objective()));

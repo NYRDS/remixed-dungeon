@@ -1,6 +1,5 @@
 package com.watabou.pixeldungeon.items.armor;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.audio.Sample;
@@ -38,7 +37,7 @@ class TeleportCellListener implements CellSelector.Listener {
             for (Mob mob : level.getCopyOfMobsArray()) {
                 if (level.fieldOfView[mob.getPos()] && !mob.isNpc()) {
                     Buff.prolong( mob, BuffFactory.BLINDNESS, 2 );
-                    mob.setState(MobAi.getStateByClass(Wandering.class));
+                    mob.setState(MobAi.getStateByTag("Wandering"));
                     mob.getSprite().emitter().burst( Speck.factory( Speck.LIGHT ), 4 );
                 }
             }

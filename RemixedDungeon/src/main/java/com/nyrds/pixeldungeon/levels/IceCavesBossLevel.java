@@ -1,6 +1,5 @@
 package com.nyrds.pixeldungeon.levels;
 
-import com.nyrds.pixeldungeon.ai.Hunting;
 import com.nyrds.pixeldungeon.ai.MobAi;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.ml.R;
@@ -114,7 +113,7 @@ public class IceCavesBossLevel extends BossLevel {
 			Mob mob = boss;
 
 			for (int i = 0; i < 2; i++){
-				mob.setState(MobAi.getStateByClass(Hunting.class));
+				mob.setState(MobAi.getStateByTag("Hunting"));
 
 				// caveman: bounded pick — the old do/while could accept nothing
 				// (chasm fall lands the hero mid-arena, whole hall in FOV) and

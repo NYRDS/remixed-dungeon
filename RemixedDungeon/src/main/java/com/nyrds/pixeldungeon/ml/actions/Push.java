@@ -1,6 +1,5 @@
 package com.nyrds.pixeldungeon.ml.actions;
 
-import com.nyrds.pixeldungeon.ai.Hunting;
 import com.nyrds.pixeldungeon.ai.MobAi;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
@@ -17,7 +16,7 @@ public class Push extends CharAction {
     @Override
     public void act(Char hero) {
         if(!(target.getOwnerId() == hero.getId())) {
-            target.setState(MobAi.getStateByClass(Hunting.class));
+            target.setState(MobAi.getStateByTag("Hunting"));
             target.setTarget(hero.getPos());
             target.setEnemy(hero);
             target.notice();

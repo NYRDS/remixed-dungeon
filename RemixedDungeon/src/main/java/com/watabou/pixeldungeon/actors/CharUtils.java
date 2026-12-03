@@ -3,10 +3,7 @@ package com.watabou.pixeldungeon.actors;
 
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.ai.Hunting;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Sleeping;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.ModQuirks;
 import com.nyrds.pixeldungeon.items.CustomItem;
@@ -274,7 +271,7 @@ public class CharUtils {
         }
 
         wraith.setPos(pos);
-        wraith.setState(MobAi.getStateByClass(Hunting.class));
+        wraith.setState(MobAi.getStateByTag("Hunting"));
         level.spawnMob(wraith, WRAITH_SPAWN_DELAY);
 
         final CharSprite sprite = wraith.getSprite();
@@ -369,8 +366,18 @@ public class CharUtils {
     }
 
     /**
-     * Terror.recover: fresh terror (less than full duration left) breaks on damage.
+     * Valid Char behind a damage/buff source, or the dummy (Horrified fear
+     * source: the terror caster when it is a char, nearest enemy otherwise).
      */
+    @LuaInterface
+    public static Char sourceChar(@NotNull NamedEntityKind src) {
+        if (src instanceof Char && ((Char) src).valid()) {
+            return (Char) src;
+        }
+        return CharsList.DUMMY;
+    }
+
+    @LuaInterface
     public static void terrorRecover(Char ch) {
         Buff terror = ch.buff(BuffFactory.TERROR);
         if (terror != null && terror.cooldown() < 10f) {
@@ -596,7 +603,7 @@ public class CharUtils {
             if (target.friendly(controlTarget)) {
                 return new Interact(target);
             } else {
-                if (!(target.state instanceof Sleeping) || target.hasBuff(BuffFactory.ANESTHESIA)) {
+                if (!"Sleeping".equalsIgnoreCase(target.state.getTag()) || target.hasBuff(BuffFactory.ANESTHESIA)) {
                     return new Attack(target);
                 } else {
 
@@ -1085,7 +1092,7 @@ public class CharUtils {
         }
         m.hp(m.ht());
         m.setPos(pos);
-        m.setState(MobAi.getStateByClass(Hunting.class));
+        m.setState(MobAi.getStateByTag("Hunting"));
         level.spawnMob(m, 1);
 
         m.getSprite().turnTo(pos, Dungeon.hero.getPos());
@@ -1114,7 +1121,7 @@ public class CharUtils {
 
             Mob mimic = MobFactory.mobByName(mimicKind);
             mimic.setPos(spawnPos);
-            mimic.setState(MobAi.getStateByClass(Wandering.class));
+            mimic.setState(MobAi.getStateByTag("Wandering"));
             mimic.adjustStats(Dungeon.depth);
 
             level.spawnMob(mimic);

@@ -7,7 +7,6 @@ import com.nyrds.Packable;
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.lua.LuaUtils;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.items.DummyItem;
 import com.nyrds.pixeldungeon.items.Treasury;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
@@ -989,7 +988,7 @@ public abstract class Level implements Bundlable {
 		mob.setPos(pos);
 
 		if (!passable[pos]) {
-			mob.setState(MobAi.getStateByClass(Wandering.class));
+			mob.setState(MobAi.getStateByTag("Wandering"));
 		}
 
 	}

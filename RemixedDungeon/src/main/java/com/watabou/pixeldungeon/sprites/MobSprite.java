@@ -1,7 +1,6 @@
 
 package com.watabou.pixeldungeon.sprites;
 
-import com.nyrds.pixeldungeon.ai.Sleeping;
 import com.watabou.noosa.Animation;
 import com.watabou.noosa.tweeners.AlphaTweener;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
@@ -18,7 +17,7 @@ public class MobSprite extends CharSprite {
 		ch.ifPresent( chr -> {
 			if (chr instanceof Mob) {
 				Mob mob = (Mob) chr;
-				sleeping = mob.getState() instanceof Sleeping;
+				sleeping = "Sleeping".equalsIgnoreCase(mob.getState().getTag());
 				controlled = mob.isPet();
 			}
 		});

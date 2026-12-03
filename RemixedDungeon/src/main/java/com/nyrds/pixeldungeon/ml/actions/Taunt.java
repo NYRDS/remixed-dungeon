@@ -1,6 +1,5 @@
 package com.nyrds.pixeldungeon.ml.actions;
 
-import com.nyrds.pixeldungeon.ai.Hunting;
 import com.nyrds.pixeldungeon.ai.MobAi;
 import com.nyrds.platform.audio.Sample;
 import com.watabou.pixeldungeon.Assets;
@@ -17,7 +16,7 @@ public class Taunt extends CharAction {
     @Override
     public void act(Char hero) {
 
-        target.setState(MobAi.getStateByClass(Hunting.class));
+        target.setState(MobAi.getStateByTag("Hunting"));
         target.setTarget(hero.getPos());
         target.setEnemy(hero);
         target.notice();

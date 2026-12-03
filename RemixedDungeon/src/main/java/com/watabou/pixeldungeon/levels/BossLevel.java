@@ -2,7 +2,6 @@ package com.watabou.pixeldungeon.levels;
 
 import com.nyrds.Packable;
 import com.nyrds.pixeldungeon.ai.AiState;
-import com.nyrds.pixeldungeon.ai.Hunting;
 import com.nyrds.pixeldungeon.ai.MobAi;
 import com.nyrds.pixeldungeon.levels.objects.LevelObject;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
@@ -129,7 +128,7 @@ public abstract class BossLevel extends RegularLevel {
     }
 
     protected void spawnBoss(int pos) {
-        spawnBoss(pos, MobAi.getStateByClass(Hunting.class));
+        spawnBoss(pos, MobAi.getStateByTag("Hunting"));
     }
 
     protected void spawnBoss(int pos, AiState state) {

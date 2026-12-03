@@ -6,7 +6,6 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.CharsList;
-import com.nyrds.platform.EventCollector;
 import com.watabou.pixeldungeon.Challenges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
@@ -27,20 +26,8 @@ public abstract class MobAi implements AiState {
 
     private static final Map<String, AiState> aiStateInstances = new HashMap<>();
 
-    static {
-        registerAiState(Passive.class);
-        registerAiState(Sleeping.class);
-        registerAiState(Wandering.class);
-        registerAiState(Hunting.class);
-        registerAiState(Fleeing.class);
-        registerAiState(Horrified.class);
-        registerAiState(RunningAmok.class);
-        registerAiState(ControlledAi.class);
-        registerAiState(MoveOrder.class);
-        registerAiState(KillOrder.class);
-        registerAiState(Guard.class);
-        registerAiState(RemoteControlled.class);
-    }
+    // all stock AI states are scripts/ai/<Name>.lua now - getStateByTag
+    // serves them via CustomMobAi (case-insensitive old-save tag resolution)
 
     @Override
     @LuaInterface
@@ -72,10 +59,10 @@ public abstract class MobAi implements AiState {
         }
 
         if (me.isEnemyInFov()) {
-            me.setState(MobAi.getStateByClass(Hunting.class));
+            me.setState(MobAi.getStateByTag("Hunting"));
         } else {
             me.setTarget(me.respawnCell(me.level()));
-            me.setState(MobAi.getStateByClass(Wandering.class));
+            me.setState(MobAi.getStateByTag("Wandering"));
         }
     }
 
@@ -111,7 +98,7 @@ public abstract class MobAi implements AiState {
             if (mob.isPet() || !hero.getHeroClass().friendlyTo(mob.getEntityKind())) {
                 continue;
             }
-            mob.setState(MobAi.getStateByClass(Hunting.class));
+            mob.setState(MobAi.getStateByTag("Hunting"));
             mob.setTarget(hero.getPos());
             mob.setEnemy(hero);
             mob.notice();
@@ -123,7 +110,8 @@ public abstract class MobAi implements AiState {
         return Utils.format(R.string.MobAi_status, me.getName(), getTag());
     }
 
-    protected Char chooseNearestChar(@NotNull Char me) {
+    @LuaInterface
+    public static Char chooseNearestChar(@NotNull Char me) {
 
         Char bestEnemy = CharsList.DUMMY;
         int dist = me.level().getLength();
@@ -151,7 +139,8 @@ public abstract class MobAi implements AiState {
     }
 
 
-    protected static Char chooseEnemy(@NotNull Char me, float attentionFactor) {
+    @LuaInterface
+    public static Char chooseEnemy(@NotNull Char me, float attentionFactor) {
 
         attentionFactor *= me.getAttentionFactor();
         attentionFactor *= GameLoop.getDifficultyFactor();
@@ -182,7 +171,8 @@ public abstract class MobAi implements AiState {
         return bestEnemy;
     }
 
-    protected void huntEnemy(@NotNull Char me) {
+    @LuaInterface
+    public static void huntEnemy(@NotNull Char me) {
 
         final Char enemy = me.getEnemy();
 
@@ -192,7 +182,7 @@ public abstract class MobAi implements AiState {
 
             me.setTarget(enemyPos);
             me.notice();
-            me.setState(getStateByClass(Hunting.class));
+            me.setState(getStateByTag("Hunting"));
 
             if (me.getOwnerId()==me.getId() && Dungeon.isChallenged(Challenges.SWARM_INTELLIGENCE)) {
                 for (Mob mob : me.level().getCopyOfMobsArray()) {
@@ -200,14 +190,15 @@ public abstract class MobAi implements AiState {
                         mob.setEnemy(enemy);
                         mob.setTarget(enemyPos);
                         mob.notice();
-                        mob.setState(getStateByClass(Hunting.class));
+                        mob.setState(getStateByTag("Hunting"));
                     }
                 }
             }
         }
     }
 
-    public boolean returnToOwnerIfTooFar(@NotNull Char me, int maxDist) {
+    @LuaInterface
+    public static boolean returnToOwnerIfTooFar(@NotNull Char me, int maxDist) {
         final Level level = me.level();
         final int ownerPos = me.getOwnerPos();
 
@@ -215,20 +206,12 @@ public abstract class MobAi implements AiState {
             &&  level.distance(me.getTarget(), ownerPos)>maxDist
         ) {
             me.setTarget(ownerPos);
-            me.setState(getStateByClass(Wandering.class));
+            me.setState(getStateByTag("Wandering"));
 
             me.doStepTo(me.getTarget());
             return true;
         }
         return false;
-    }
-
-    private static void registerAiState(@NotNull Class<? extends AiState> stateClass) {
-        try {
-            aiStateInstances.put(stateClass.getSimpleName().toUpperCase(Locale.ROOT), stateClass.newInstance());
-        } catch (InstantiationException | IllegalAccessException e) {
-            EventCollector.logException(e);
-        }
     }
 
     public static @NotNull AiState getStateByTag(@NotNull String stateTag) {

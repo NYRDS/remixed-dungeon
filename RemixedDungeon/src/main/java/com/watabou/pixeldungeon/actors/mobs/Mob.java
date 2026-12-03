@@ -5,13 +5,7 @@ import com.nyrds.LuaInterface;
 import com.nyrds.Packable;
 import com.nyrds.generated.BundleHelper;
 import com.nyrds.pixeldungeon.ai.AiState;
-import com.nyrds.pixeldungeon.ai.Horrified;
-import com.nyrds.pixeldungeon.ai.Hunting;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.RemoteControlled;
-import com.nyrds.pixeldungeon.ai.RunningAmok;
-import com.nyrds.pixeldungeon.ai.Sleeping;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.game.ModQuirks;
 import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.items.Treasury;
@@ -254,7 +248,7 @@ public class Mob extends Char implements IZapper {
     }
 
     public boolean isRemoteControlled() {
-        return MobAi.getStateByClass(RemoteControlled.class)
+        return MobAi.getStateByTag("RemoteControlled")
             .getTag().equals(getState().getTag());
     }
 
@@ -390,7 +384,7 @@ public class Mob extends Char implements IZapper {
             }
         }
 
-        if (isBoss && !battleMusic.isEmpty() && getState() instanceof Hunting) {
+        if (isBoss && !battleMusic.isEmpty() && "Hunting".equalsIgnoreCase(getState().getTag())) {
             MusicManager.INSTANCE.play(battleMusic, true);
         }
 
@@ -485,14 +479,14 @@ public class Mob extends Char implements IZapper {
 
         if (BuffFactory.AMOK.equals(buff.getEntityKind())) {
             getSprite().showStatus(CharSprite.NEGATIVE, TXT_RAGE);
-            setState(MobAi.getStateByClass(RunningAmok.class));
+            setState(MobAi.getStateByTag("RunningAmok"));
         } else if (BuffFactory.TERROR.equals(buff.getEntityKind())) {
-            setState(MobAi.getStateByClass(Horrified.class));
+            setState(MobAi.getStateByTag("Horrified"));
         } else if (BuffFactory.SLEEP.equals(buff.getEntityKind())) {
             new Flare(4, 32).color(0x44ffff, true).show(getSprite(), 2f);
 
             // Use regular Sleeping AI (it will handle pain immunity internally)
-            setState(MobAi.getStateByClass(Sleeping.class));
+            setState(MobAi.getStateByTag("Sleeping"));
             postpone(1.5f); // was Sleep.SWS
         }
         return true;
@@ -819,7 +813,7 @@ public class Mob extends Char implements IZapper {
 
         clone.hp(Math.max((hp() - damage) / 2, 1));
         clone.setPos(cell);
-        clone.setState(MobAi.getStateByClass(Hunting.class));
+        clone.setState(MobAi.getStateByTag("Hunting"));
 
         clone.ensureOpenDoor();
 
@@ -886,7 +880,7 @@ public class Mob extends Char implements IZapper {
 			return;
 		}
 		notice();
-		setState(MobAi.getStateByClass(Wandering.class));
+		setState(MobAi.getStateByTag("Wandering"));
 		setTarget(cell);
 	}
 

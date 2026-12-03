@@ -1,7 +1,6 @@
 package com.watabou.pixeldungeon.actors;
 
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Wandering;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Statistics;
 import com.watabou.pixeldungeon.actors.hero.Hero;
@@ -33,7 +32,7 @@ public class RespawnerActor extends Actor {
             if (hostileMobsCount < level.nMobs()) {
                 Mob mob = level.createMob();
                 if (level.cellValid(mob.getPos())) {
-                    mob.setState(MobAi.getStateByClass(Wandering.class));
+                    mob.setState(MobAi.getStateByTag("Wandering"));
                     level.spawnMob(mob);
                     if (Statistics.amuletObtained) {
                         mob.beckon(hero.getPos());

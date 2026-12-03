@@ -4,7 +4,6 @@ package com.watabou.pixeldungeon.actors.hero;
 import com.nyrds.LuaInterface;
 import com.nyrds.Packable;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Sleeping;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.levels.objects.LevelObject;
@@ -842,7 +841,7 @@ public class Hero extends Char {
             if (getControlTarget() instanceof Mob) {
                 Mob controlledMob = (Mob) getControlTarget();
                 controlledMob.releasePet();
-                controlledMob.setState(MobAi.getStateByClass(Sleeping.class));
+                controlledMob.setState(MobAi.getStateByTag("Sleeping"));
             }
             Camera.main.panFollow(controlTarget.getSprite(), 5f);
         }

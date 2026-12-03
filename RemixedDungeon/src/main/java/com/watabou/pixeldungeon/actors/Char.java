@@ -9,8 +9,6 @@ import com.nyrds.lua.LuaEngine;
 import com.nyrds.lua.LuaUtils;
 import com.nyrds.pixeldungeon.ai.AiState;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.Passive;
-import com.nyrds.pixeldungeon.ai.Sleeping;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.ModQuirks;
 import com.nyrds.pixeldungeon.items.ItemOwner;
@@ -138,7 +136,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     @NotNull
     protected ArrayList<Char> visibleEnemies = new ArrayList<>();
-    protected AiState state = MobAi.getStateByClass(Sleeping.class);
+    protected AiState state = MobAi.getStateByTag("Sleeping");
 
     @Setter
     private Belongings belongings;
@@ -222,6 +220,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     private Map<String, Number> spellsUsage = new HashMap<>();
 
+    @LuaInterface
     @Setter
     @Getter
     private CharAction curAction = null;
@@ -2202,7 +2201,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     @LuaInterface
     public AiState getState() {
-        return MobAi.getStateByClass(Passive.class);
+        return MobAi.getStateByTag("Passive");
     }
 
     public void assignNextId() {
