@@ -3078,3 +3078,27 @@ Model facts worth keeping:
   battery `tests/http_api/test_hunger_buff.py` (model functions, Hero.eat
   bridge, 60-tick accumulation on depth 2, starving damage over 120
   ticks) plus the item_buffs battery 7/7.
+
+## AI states benchmark (bd xc7y gate, 2026-12-03 — PASSED)
+
+`tests/http_api/benchmark_ai_states.py`: N=120 rats staged in a ring on
+Prison depth 2, 400 turns via the real turn flow (`wait_ticks` =
+`spendAndNext`), identical protocol per configuration:
+
+| config | turns/sec | note |
+|---|---|---|
+| java Hunting (converges to java Wandering) | 262 | baseline |
+| scripts/ai/Kite.lua (sustained lua act, verified 120/120 Kite after 400 turns) | 262 | 1.00x |
+| scripts/ai/ThiefFleeing.lua (full-lua act; caged rats rage out to Wandering — faithful java parity, so this measures the dispatch + first acts) | 266 | 0.99x |
+
+Verdict per Mike's decision rule: lua state act cost ≈ 1.0x of java
+(gate 1.2x) — **the scripts/ai family migration is unblocked**. Turn
+cost is dominated by pathfinding; one luaj act call + a few boundary
+crossings per mob-turn are noise. Allocation: no measurable young-GC
+delta in any config over the timed window.
+
+Measurement caveats worth keeping: staged rats must get a real
+`setTarget` or the lua states fall through on tick 1; fleeing states
+corner themselves against level bounds and hand off to
+Hunting→Wandering — that is java-faithful behavior, not script churn,
+so sustained-lua evidence comes from the Kite config.
