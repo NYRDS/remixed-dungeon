@@ -1787,6 +1787,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ScrollOfSummoning_Info_2">Quái vật đã đáp lại lời triệu hồi của bạn!</string>
     <string name="ScrollOfSummoning_Name">Cuộn triệu hồi</string>
     <string name="ScrollOfTeleportation_Info">Chữ phép trên trang giấy này ngay lập tức đưa người đọc đến một vị trí ngẫu nhiên trên tầng ngục. Nó có thể dùng để thoát khỏi tình huống nguy hiểm, nhưng người đọc thiếu may mắn có thể rơi vào nơi còn nguy hiểm hơn.</string>
+    <string name="ScrollOfTeleportation_Name">Cuộn Dịch Chuyển</string>
     <string name="ScrollOfTeleportation_NoTeleport">Sức mạnh ma pháp của nơi này ngăn cản việc dịch chuyển của bạn!</string>
     <string name="ScrollOfTeleportation_NoTeleport2">Aura ma thuật mạnh mẽ ở nơi này ngăn %s\n    không thể dịch chuyển!</string>
     <string name="ScrollOfTeleportation_Teleport">Trong nháy mắt, bạn đã được dịch chuyển đến một vị trí khác trên cấp độ này.</string>
@@ -2596,6 +2597,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="YogsHeart_Name_Objective">trái tim Yog</string>
     <string name="YogsTeeth_Desc">Cái miệng khổng lồ của Thần Cổ được lấp đầy những chiếc răng sắc như dao cạo. Một biểu hiện rất phù hợp cho khao khát phá hủy và nuốt chửng tất cả sinh vật của ngài.</string>
     <string name="YogsTeeth_Gender">masculine</string>
+    <string name="YogsTeeth_Name">Răng của Yog</string>
     <string name="YogsTeeth_Name_Objective">răng của Yog</string>
     <string name="ZombieGnoll_Desc">Cơ thể biến dạng, gãy đổ của gnoll zombie không còn giống người hay linh chó nữa. Còn lại chỉ là một đống thịt thối và xương, đầy lòng thù ghét khao khát giết chóc và nhấn nhá.</string>
     <string name="ZombieGnoll_Gender">masculine</string>
@@ -2618,6 +2620,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_INN_sign_name">Biển hiệu khách sạn</string>
     <string name="town_deco_armoronhanger_desc">Loại giáp nào đó trên móc treo.</string>
     <string name="town_deco_armoronhanger_name">Áo giáp</string>
+    <string name="town_deco_armorstand_leather_desc">Bộ giáp da đáng tin cậy sẽ là một khoản mua hàng tuyệt vời trước khi mạo hiểm vào ngục tối.</string>
     <string name="town_deco_armorstand_leather_name">Áo giáp da</string>
     <string name="town_deco_armorstand_plate_desc">Theo người buôn, bộ giáp tấm nặng nề này từng thuộc về một chiến binh vĩ đại.</string>
     <string name="town_deco_armorstand_plate_name">Áo giáp tấm</string>
@@ -2844,6 +2847,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 
