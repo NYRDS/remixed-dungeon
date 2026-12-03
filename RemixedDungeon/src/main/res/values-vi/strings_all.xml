@@ -1552,6 +1552,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Potion_Colors_7">ngà</string>
     <string name="Potion_Colors_8">hổ phách</string>
     <string name="Potion_Colors_9">nâu đen</string>
+    <string name="Potion_Harmfull">Chai thuốc độc hại!</string>
     <string name="Potion_Info">Bình này chứa chất lỏng xoáy màu %s. Ai biết nó sẽ làm gì khi uống hoặc ném?</string>
     <string name="Potion_ItemFliesAway">%s vừa bay vụt khỏi tay bạn.</string>
     <string name="Potion_MoistenUseless">Có vẻ bạn vừa lãng phí bình thuốc này.</string>
@@ -1796,6 +1797,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ScrollOfTerror_Info3">Cuộn giấy phát ra một tia sáng đỏ rực và lũ quái vật bỏ chạy!</string>
     <string name="ScrollOfUpgrade_Info">Cuộn giấy này sẽ nâng cấp một vật phẩm duy nhất, cải thiện chất lượng của nó. Một cây đũa phép sẽ tăng sức mạnh và số lượng điện tích; một vũ khí sẽ gây thêm sát thương hoặc tìm điểm yếu thường xuyên hơn; một bộ giáp sẽ đỡ thêm nhiều đòn; hiệu quả của chiếc nhẫn lên người đeo sẽ được tăng cường. Vũ khí và giáp cũng sẽ yêu cầu ít sức mạnh hơn để sử dụng, và mọi lời nguyền trên vật phẩm sẽ được hóa giải.</string>
     <string name="ScrollOfUpgrade_InvTitle">Chọn một vật phẩm để nâng cấp</string>
+    <string name="ScrollOfUpgrade_LooksBetter">%s của bạn trông tốt hơn rồi</string>
     <string name="ScrollOfWeaponUpgrade_Info">Cuộn này sẽ nâng cấp một vũ khí cận chiến, cải thiện chất lượng của nó. Khác với Cuộn Nâng Cấp thông thường, phiên bản chuyên biệt này sẽ không bao giờ phá hủy phép thuật đang có trên vũ khí. Ngược lại, nó có thể phù phép ngẫu nhiên cho một vũ khí chưa có phép thuật.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Chọn vũ khí để nâng cấp</string>
     <string name="ScrollOfWeaponUpgrade_LooksBetter">%s của bạn trông tốt hơn bây giờ</string>
@@ -2163,6 +2165,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VkPlayLink_title">Phiên bản PC của VK Play</string>
     <string name="WandHolster_Info">Bao đựng mảnh mai này làm từ da của một con vật kỳ lạ. Nó cho phép mang gọn gàng tối đa %d gậy.</string>
     <string name="WandMaker_Berry1">Ôi, thật bất ngờ và vui mừng được gặp một người tốt bụng ở một nơi như thế này! Ta đến đây tìm một nguyên liệu hiếm - một _hạt giống cây Rotberry_. Là một pháp sư, ta khá tự vệ được trước quái vật địa phương, nhưng ta lại bị lạc hướng ngay lập tức, thật xấu hổ. Cậu có thể giúp ta không? Ta rất sẵn lòng trả công bằng một trong những cây gậy phép thuật tốt nhất của ta.</string>
+    <string name="WandMaker_Berry2">Tìm được hạt Rotberry chưa, %s? Chưa? Đừng lo, tôi không vội.</string>
     <string name="WandMaker_Defense">đã hấp thụ</string>
     <string name="WandMaker_Desc">Người đàn ông già nua nhưng vẫn khỏe mạnh này mang vẻ bối rối nhẹ. Anh ta được bảo vệ bởi một khiên phép thuật.</string>
     <string name="WandMaker_Dust1">Ôi, thật bất ngờ dễ chịu khi gặp được một người đàng hoàng ở nơi này! Tôi đến đây để tìm một nguyên liệu hiếm - _bụi xác chết_. Nó có thể thu thập từ những bộ xương, và trong dungeon có rất nhiều. Là một pháp sư, tôi hoàn toàn có thể tự vệ trước quái vật nơi đây, nhưng tôi lạc mất chỉ trong chốc lát — thật xấu hổ. Có lẽ bạn có thể giúp tôi? Tôi sẽ vui lòng trả công cho bạn bằng một trong những cây đũa phép tốt nhất của mình.</string>
@@ -2841,6 +2844,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

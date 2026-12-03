@@ -511,6 +511,7 @@
     <string name="CharmSpell_Name">Charme</string>
     <string name="Chasm_Chasm">Afgrond</string>
     <string name="Chasm_Info">Je viel naar je dood...</string>
+    <string name="Chasm_No">Nee, ik heb het me anders overgenomen</string>
     <string name="Chasm_Yes">Ja, ik weet wat ik doe</string>
     <string name="Chess_Stalemate">Pat! De Koning verlaat het bord en laat je passeren.</string>
     <string name="Chess_YouLose">Je verliest!</string>
@@ -2327,6 +2328,7 @@
     <string name="View_Distance">Zichtafstand</string>
     <string name="VileEssence_Info">Een geconcentreerde essentie van corruptie, geoogst van een verslagen vijand. Deze donkere substantie pulseert met kwaadaardige energie en wordt zeer gewaardeerd in alchemistische processen.</string>
     <string name="VileEssence_Name">Verachtelijke Essentie</string>
+    <string name="Viscosity_Status">uitgesteld %d</string>
     <string name="Viscosity_Txt">%s van viscositeit</string>
     <string name="VkPlayLink_desc">Remixed Pixel Dungeon voor PC gekocht op VK Play? Meld je aan met dezelfde VK ID en advertenties in deze mobiele versie worden uitgeschakeld.</string>
     <string name="VkPlayLink_done">Klaar! Reclames zijn uitgeschakeld tot %s.</string>
@@ -2897,6 +2899,7 @@
     <string name="town_deco_fence_desc">Een houten hekwerk bedekt met sneeuw.</string>
     <string name="town_deco_fence_name">Schutting</string>
     <string name="town_deco_filmtape_desc">Interessant wat dit stuk bevat.</string>
+    <string name="town_deco_filmtape_name">Film</string>
     <string name="town_deco_fireplace_desc">Uitstekend om je mee op te warmen in zo\'n koude plek als deze.</string>
     <string name="town_deco_fireplace_name">Open haard</string>
     <string name="town_deco_firewood_desc">Een onmisbaar ding bij zulke streng vorst.</string>
@@ -3057,6 +3060,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 
