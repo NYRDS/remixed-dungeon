@@ -49,13 +49,14 @@ public class RemixedDungeon extends Game {
 		com.watabou.utils.Bundle.addKindAlias(
 				"Claymore",
 				"com.nyrds.pixeldungeon.items.guts.weapon.melee.BroadSword");
-		// remix 24
-		com.watabou.utils.Bundle.addAlias(
-				com.nyrds.pixeldungeon.items.accessories.Bowknot.class,
+		// remix 24 - accessories are desc kinds now (no java classes), alias the
+		// old accessory FQNs straight to their kind strings
+		com.watabou.utils.Bundle.addKindAlias(
+				"Bowknot",
 				"com.nyrds.pixeldungeon.items.accessories.BowTie");
 		// remix 24
-		com.watabou.utils.Bundle.addAlias(
-				com.nyrds.pixeldungeon.items.accessories.Nightcap.class,
+		com.watabou.utils.Bundle.addKindAlias(
+				"Nightcap",
 				"com.nyrds.pixeldungeon.items.accessories.SleepyHat");
 		// remix 27.2.beta — the tome is a script item now, alias to its kind
 		com.watabou.utils.Bundle.addKindAlias(
