@@ -705,6 +705,7 @@
     <string name="Dungeon_NoTips">De tekst is onleesbaar...</string>
     <string name="Dungeon_Tips_0">Overschat je kracht niet, gebruik wapens en uitrusting die je aankunt.</string>
     <string name="Dungeon_Tips_1">Niet alle deuren in de kerker zijn meteen zichtbaar. Als je vastzit, zoek naar verborgen deuren.</string>
+    <string name="Dungeon_Tips_10">Pixel-Mart. Geld uitgeven. Langer leven.</string>
     <string name="Dungeon_Tips_11">Als je door meerdere monsters tegelijk wordt aangevallen, probeer dan achter een deur terug te trekken.</string>
     <string name="Dungeon_Tips_12">Als je brandt en zweeft, kun je het vuur niet in water uithassen.</string>
     <string name="Dungeon_Tips_13">Het heeft geen zin om meer dan één Ankh tegelijk te bezitten, omdat je ze bij wederopstanding verliest.</string>
@@ -801,6 +802,7 @@
     <string name="FireElemental_Name_Objective">vuurelementair</string>
     <string name="Fire_Info">Hier woedt een vuur.</string>
     <string name="Fire_Name_1">Vlamend %s</string>
+    <string name="Fire_Name_2">Loderend %s</string>
     <string name="Firebloom_Desc">Als iets een Vuurbloom aanraakt, barst het in vlammen uit.</string>
     <string name="Firebloom_Name">Vuurbloem</string>
     <string name="Foliage_Info">Lichtstralen doorboren de duisternis van de ondergrondse tuin.</string>
@@ -998,6 +1000,7 @@
     <string name="HeroClass_RogPerks_0">Schurken beginnen met een Ring van Schaduwen+1.</string>
     <string name="HeroClass_RogPerks_1">Schurken identificeren het type van een ring bij het uitrusten ervan.</string>
     <string name="HeroClass_RogPerks_2">Schurken zijn bedreven in lichte bepantsering en ontwijken aanvallen er beter in.</string>
+    <string name="HeroClass_RogPerks_3">Roovers zijn handig in het ontdekken van verborgen deuren en vallen.</string>
     <string name="HeroClass_RogPerks_4">Schurken kunnen langer zonder voedsel.</string>
     <string name="HeroClass_RogPerks_5">Schurken herkennen Scrolls van Magische Kaartvorming vanaf het begin.</string>
     <string name="HeroClass_War">krijger</string>
@@ -2497,6 +2500,7 @@
     <string name="WizardHat_Info">Een prachtige zijden hoed versierd met sterornamenten. In oude tijden geloofden sommigen dat de grootste tovenaars speciaal gemaakte kleding droegen die hun magische krachten versterkten. Deze hoed verhoogt echter niet daadwerkelijk je magische vaardigheden, maar voelt alsof hij dat wel doet wanneer je hem draagt.</string>
     <string name="WizardHat_Name">Toverhoed</string>
     <string name="WndBag_BuySubtitle">(Je hebt %dg)</string>
+    <string name="WndBlacksmith_Prompt">OK, een deal is een deal, dat is wat ik voor je kan doen: ik kan 2 items herveren en ze omzetten in één van betere kwaliteit.</string>
     <string name="WndBlacksmith_Reforge">Hersmelt ze</string>
     <string name="WndBlacksmith_Select">Selecteer een item om te hersmeden</string>
     <string name="WndCatalogus_Potions">Drankjes</string>
@@ -3063,6 +3067,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

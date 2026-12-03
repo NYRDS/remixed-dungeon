@@ -326,6 +326,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CagedKobold_Message3">Tôi ghét tất cả mọi thứ về cái lồng này</string>
     <string name="CagedKobold_Name">kobold trong lồng</string>
     <string name="CagedKobold_Name_Objective">kobold bị nhốt</string>
+    <string name="CagedKobold_Quest_End">Oh, cảm ơn bạn, cảm ơn rất nhiều! Làm sao bạn tìm được chìa khóa? Bạn... bạn đã phá hủy vũ khí?! Đó là không thể tin nổi! Bạn biết sao không, tôi nói sẽ giúp bạn, và tôi nghĩ tôi biết cách tốt nhất. Tôi sẽ ở lại với bạn một lúc. * Kobold bị giam đã biến thành một ngọn nến</string>
     <string name="Calm_Cast">%s bình tĩnh lại.</string>
     <string name="Calm_Info">Có rất nhiều sinh vật đang bị kích động xung quanh, hãy giúp chúng.</string>
     <string name="Calm_Name">Bình Tĩnh</string>
@@ -459,6 +460,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_YouMissed">%1 %2 đòn tấn công của bạn</string>
     <string name="ChargrilledMeat_Name">thịt nướng than hoa</string>
     <string name="CharmBuff_Info">Tâm trí và cơ thể đã bị mê hoặc!</string>
+    <string name="CharmBuff_Name">Bị Truyền Tĩnh</string>
     <string name="CharmSpell_Cast">%s bị quyến rũ.</string>
     <string name="CharmSpell_Info">Mọi người đều cần chút tình yêu, phải không?</string>
     <string name="CharmSpell_Name">Mê Hoặc</string>
@@ -1035,6 +1037,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Instability_Name_1">Bất ổn %s</string>
     <string name="Instability_Name_2">Bất ổn %s</string>
     <string name="InterLevelScene_Ascending">Đang lên...</string>
+    <string name="InterLevelScene_Descending">Đang xuống...</string>
     <string name="InterLevelScene_ErrorGeneric">Đã có lỗi xảy ra...</string>
     <string name="InterLevelScene_Falling">Đang rơi...</string>
     <string name="InterLevelScene_FileNotFound">Không tìm thấy tập tin. Với một số lý do...</string>
@@ -1826,6 +1829,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SeedPouch_Name">túi hạt giống</string>
     <string name="Senior_Desc">Những tu sĩ này là những tín đồ cuồng tín, đã hiến mình để bảo vệ bí mật thành phố khỏi mọi kẻ ngoại bang. Họ không dùng giáp hay vũ khí, chỉ dựa vào nghệ thuật chiến đấu tay không. Tu sĩ này đã thành thạo nghệ thuật vô hiệu hóa đối thủ.</string>
     <string name="Senior_Gender">masculine</string>
+    <string name="Senior_Name_Objective">lao tăng già</string>
     <string name="ServantNPC_Gender">feminine</string>
     <string name="ServantNPC_Name">nhân viên khách sạn</string>
     <string name="ServantNPC_Name_Objective">nhân viên khách sạn</string>
@@ -2847,6 +2851,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
