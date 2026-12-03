@@ -13,7 +13,6 @@ import com.nyrds.pixeldungeon.ai.RunningAmok;
 import com.nyrds.pixeldungeon.ai.Sleeping;
 import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.game.ModQuirks;
-import com.nyrds.pixeldungeon.items.Carcass;
 import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.items.Treasury;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
@@ -194,7 +193,7 @@ public class Mob extends Char implements IZapper {
         return maxLvl;
     }
 
-    private Carcass carcassRef;
+    private Item carcassRef;
 
     // visual hint for MobSprite: a carcass replaced the corpse, fade it quicker
     private boolean droppedCarcass = false;
@@ -1205,7 +1204,7 @@ public class Mob extends Char implements IZapper {
         if(carcassRef != null) {
             return carcassRef;
         }
-        carcassRef = new Carcass(this);
+        carcassRef = ItemFactory.itemByName(ItemFactory.CARCASS_OF + getEntityKind());
         return carcassRef;
     }
 

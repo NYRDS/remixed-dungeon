@@ -1,7 +1,7 @@
 package com.nyrds.pixeldungeon.alchemy;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.items.Carcass;
+import com.nyrds.pixeldungeon.items.CustomItem;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.platform.EventCollector;
@@ -113,7 +113,7 @@ public class AlchemyRecipes {
             
             // Create the recipe: 5x carcass + Xx VileEssence = mob
             List<InputItem> inputs = new ArrayList<>();
-            inputs.add(new InputItem(Carcass.CARCASS_OF + mobName, 5)); // 5x mob carcass
+            inputs.add(new InputItem(ItemFactory.CARCASS_OF + mobName, 5)); // 5x mob carcass
             inputs.add(new InputItem("VileEssence", vileEssenceReq));   // Variable VileEssence based on mob power
             
             List<OutputItem> outputs = new ArrayList<>();
@@ -123,7 +123,7 @@ public class AlchemyRecipes {
             if (addRecipe(inputs, outputs)) {
                 // Optionally log the generated recipe for debugging
                 // GLog.debug("Generated resurrection recipe: 5x %s + %dx VileEssence = 1x %s", 
-                //           Carcass.CARCASS_OF + mobName, vileEssenceReq, mobName);
+                //           ItemFactory.CARCASS_OF + mobName, vileEssenceReq, mobName);
             }
         }
     }
@@ -191,9 +191,9 @@ public class AlchemyRecipes {
      */
     public static EntityType determineEntityType(String entityName) {
         // Check if it's a carcass (which is treated as a mob input)
-        if (entityName.startsWith(Carcass.CARCASS_OF)) {
+        if (entityName.startsWith(ItemFactory.CARCASS_OF)) {
             // Extract the mob name from the carcass
-            String mobName = entityName.substring(Carcass.CARCASS_OF.length());
+            String mobName = entityName.substring(ItemFactory.CARCASS_OF.length());
             if (MobFactory.hasMob(mobName)) {
                 return EntityType.CARCASS;
             }
@@ -218,9 +218,9 @@ public class AlchemyRecipes {
      */
     private static boolean isEntityValid(String entityName, EntityType entityType) {
         // Check if it's a carcass (which is a valid input)
-        if (entityName.startsWith(Carcass.CARCASS_OF)) {
+        if (entityName.startsWith(ItemFactory.CARCASS_OF)) {
             // Extract the mob name from the carcass and check if it's valid
-            String mobName = entityName.substring(Carcass.CARCASS_OF.length());
+            String mobName = entityName.substring(ItemFactory.CARCASS_OF.length());
             return MobFactory.hasMob(mobName);
         }
 
@@ -320,9 +320,9 @@ public class AlchemyRecipes {
     private static List<InputItem> normalizeInput(List<InputItem> input) {
         List<InputItem> normalized = new ArrayList<>();
         for (InputItem item : input) {
-            if (item.getName().startsWith(Carcass.CARCASS_OF)) {
+            if (item.getName().startsWith(ItemFactory.CARCASS_OF)) {
                 // Extract the mob name from the carcass
-                String mobName = item.getName().substring(Carcass.CARCASS_OF.length());
+                String mobName = item.getName().substring(ItemFactory.CARCASS_OF.length());
                 normalized.add(new InputItem(mobName, item.getCount()));
             } else {
                 normalized.add(item);
@@ -485,8 +485,8 @@ public class AlchemyRecipes {
         for (Item item : hero.getBelongings()) {
             String itemName = item.getEntityKind();
             int value = item.quantity();
-            if (item instanceof Carcass) {
-                value *= ((Carcass) item).upgradeMultiplier();
+            if (ItemFactory.isCarcass(item) && item instanceof CustomItem) {
+                value *= ((CustomItem) item).runScriptInt("upgradeMultiplier", 1);
             }
             inventory.put(itemName, inventory.getOrDefault(itemName, 0) + value);
         }

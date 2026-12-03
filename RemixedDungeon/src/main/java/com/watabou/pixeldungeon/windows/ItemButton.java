@@ -1,8 +1,8 @@
 package com.watabou.pixeldungeon.windows;
 
 import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
-import com.nyrds.pixeldungeon.items.Carcass;
 import com.nyrds.pixeldungeon.items.ItemUtils;
+import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.platform.audio.Sample;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
@@ -170,7 +170,7 @@ class ItemButton extends ItemSlot {
                         enableItem=(item instanceof Arrow);
                         break;
                     case CARCASS:
-                        enableItem=(item instanceof Carcass);
+                        enableItem=ItemFactory.isCarcass(item);
                         break;
                     case ENTITY_NAMES:
                         if (wndBag.getEntityNames() != null) {

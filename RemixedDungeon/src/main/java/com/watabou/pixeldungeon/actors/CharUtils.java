@@ -9,9 +9,9 @@ import com.nyrds.pixeldungeon.ai.Sleeping;
 import com.nyrds.pixeldungeon.ai.Wandering;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.ModQuirks;
-import com.nyrds.pixeldungeon.items.Carcass;
 import com.nyrds.pixeldungeon.items.CustomItem;
 import com.nyrds.pixeldungeon.items.Treasury;
+import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.levels.cellCondition;
 import com.nyrds.pixeldungeon.levels.objects.LevelObject;
 import com.nyrds.pixeldungeon.mechanics.CommonActions;
@@ -640,7 +640,7 @@ public class CharUtils {
         Heap heap;
         if ((heap = level.getHeap(cell)) != null) {
             if (heap.type == Heap.Type.HEAP) {
-                if (heap.peek() instanceof Carcass && actor.getPos() != heap.pos) {
+                if (ItemFactory.isCarcass(heap.peek()) && actor.getPos() != heap.pos) {
                     return new MapItemAction(cell);
                 } else {
                     return new PickUp(cell);

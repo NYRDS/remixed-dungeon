@@ -3,6 +3,7 @@ package com.nyrds.pixeldungeon.windows;
 import com.nyrds.pixeldungeon.alchemy.AlchemyRecipe;
 import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
 import com.nyrds.pixeldungeon.alchemy.OutputItem;
+import com.nyrds.pixeldungeon.items.CustomItem;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
@@ -402,8 +403,8 @@ public class WndItemAlchemy extends Window {
 
                 for (Item inventoryItem : hero.getBelongings()) {
                     if (inventoryItem.getEntityKind().equals(ingredientName) && removedUnits < requiredQty) {
-                        int multiplier = (inventoryItem instanceof com.nyrds.pixeldungeon.items.Carcass)
-                                ? ((com.nyrds.pixeldungeon.items.Carcass) inventoryItem).upgradeMultiplier()
+                        int multiplier = (inventoryItem instanceof CustomItem && ItemFactory.isCarcass(inventoryItem))
+                                ? ((CustomItem) inventoryItem).runScriptInt("upgradeMultiplier", 1)
                                 : 1;
                         int unitsNeeded = requiredQty - removedUnits;
                         int itemsFromStack = (int) Math.ceil((double) unitsNeeded / multiplier);

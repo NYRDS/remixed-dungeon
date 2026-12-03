@@ -1,7 +1,6 @@
 package com.nyrds.pixeldungeon.windows;
 
 import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
-import com.nyrds.pixeldungeon.items.Carcass;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.utils.CharsList;
@@ -90,10 +89,12 @@ public class TransmutationCircle extends Image {
                 }
             } else if (type == AlchemyRecipes.EntityType.CARCASS) {
                 Item item = ItemFactory.itemByName(input);
-                if (item instanceof Carcass) {
-                    Carcass body = (Carcass) item;
-                    Mob m = (Mob) body.src;
-                    if (m != null) weight += (m.ht() * 3);
+                if (ItemFactory.isCarcass(item)) {
+                    String mobKind = input.startsWith(ItemFactory.CARCASS_OF)
+                            ? input.substring(ItemFactory.CARCASS_OF.length()) : input;
+                    if (MobFactory.hasMob(mobKind)) {
+                        weight += (MobFactory.mobByName(mobKind).ht() * 3);
+                    }
                     organic = true;
                 }
             }

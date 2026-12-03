@@ -1,7 +1,6 @@
 package com.nyrds.pixeldungeon.items.common;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.items.Carcass;
 import com.nyrds.pixeldungeon.items.CustomItem;
 import com.nyrds.pixeldungeon.items.Treasury;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
@@ -11,6 +10,7 @@ import com.nyrds.platform.game.Game;
 import com.nyrds.platform.util.TrackedRuntimeException;
 import com.nyrds.util.JsonHelper;
 import com.nyrds.util.ModdingMode;
+import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.Codex;
 import com.watabou.pixeldungeon.items.Gold;
@@ -54,6 +54,9 @@ import org.json.JSONObject;
 public class ItemFactory {
 
     public static final String GOLD = "Gold";
+    // carcass composite kinds: "Carcass of <mobKind>" (was Carcass.java constants)
+    public static final String CARCASS = "Carcass";
+    public static final String CARCASS_OF = "Carcass of ";
     public static final String AMULET = "Amulet";
     public static final String CANDY_OF_DEATH = "CandyOfDeath";
     public static final String SPELL_BOOK = "SpellBook";
@@ -366,8 +369,8 @@ public class ItemFactory {
         if (isValidItemClass(itemClass)) {
             return true;
         }
-        if (itemClass.startsWith(Carcass.CARCASS_OF)) {
-            return MobFactory.hasMob(itemClass.substring(Carcass.CARCASS_OF.length()));
+        if (itemClass.startsWith(CARCASS_OF)) {
+            return MobFactory.hasMob(itemClass.substring(CARCASS_OF.length()));
         }
         return ModdingMode.isResourceExists("scripts/items/" + itemClass + ".lua");
     }
@@ -390,8 +393,8 @@ public class ItemFactory {
             if (itemJavaClass != null && itemJavaClass != CustomItem.class) {
                 return itemJavaClass.newInstance();
             }
-            if (itemClass.startsWith(Carcass.CARCASS_OF)) {
-                return new Carcass(MobFactory.mobByName(itemClass.substring(Carcass.CARCASS_OF.length())));
+            if (itemClass.startsWith(CARCASS_OF)) {
+                return makeCarcass(itemClass.substring(CARCASS_OF.length()));
             }
             return new CustomItem(itemClass);
         } catch (Exception e) {
@@ -420,17 +423,8 @@ public class ItemFactory {
                 }
             }
 
-            if (selectedItemClass.startsWith(Carcass.CARCASS_OF))  {
-                String mobKind  = selectedItemClass.substring(Carcass.CARCASS_OF.length());
-                if (MobFactory.hasMob(mobKind)) {
-                    try {
-                        return new Carcass(MobFactory.mobByName(mobKind));
-                    } catch (Exception e) {
-                        EventCollector.logException(e, mobKind);
-                        return new Carcass(new Mob(MobFactory.SNAIL));
-                    }
-                }
-                return new Carcass(new Mob(MobFactory.SNAIL));
+            if (selectedItemClass.startsWith(CARCASS_OF))  {
+                return makeCarcass(selectedItemClass.substring(CARCASS_OF.length()));
             }
 
             try {
@@ -444,6 +438,32 @@ public class ItemFactory {
         } catch (InstantiationException | IllegalAccessException e) {
             throw new TrackedRuntimeException("itemFactory", e);
         }
+    }
+
+    /**
+     * The carcass data kind: scripts/items/Carcass.lua via CustomItem, with
+     * the source char wired in (java Carcass ctor parity: registered as an
+     * actor that ticks its ttl). Unknown mob kinds fall back to a snail.
+     */
+    @NotNull
+    private static Item makeCarcass(@NotNull String mobKind) {
+        Mob src = MobFactory.hasMob(mobKind)
+                ? MobFactory.mobByName(mobKind)
+                : new Mob(MobFactory.SNAIL);
+        Item item = new CustomItem(CARCASS);
+        ((CustomItem) item).runScriptVoid("setSrc", src);
+        Actor.add(item);
+        item.spend(10);
+        return item;
+    }
+
+    /**
+     * Kind-based carcass check for the remaining java sites (was
+     * {@code instanceof Carcass}): "Carcass" itself and every
+     * "Carcass of <mobKind>" composite.
+     */
+    public static boolean isCarcass(@NotNull Item item) {
+        return item.getEntityKind().startsWith(CARCASS);
     }
 
     public static String itemNameByClass(Class<? extends Item> clazz) {

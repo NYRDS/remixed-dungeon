@@ -1475,6 +1475,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return false;
     }
 
+    @LuaInterface
     public abstract CharSprite newSprite();
 
     @LuaInterface

@@ -9,7 +9,7 @@ import com.nyrds.pixeldungeon.alchemy.InputItem;
 import com.nyrds.pixeldungeon.alchemy.OutputItem;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
-import com.nyrds.pixeldungeon.items.Carcass;
+import com.nyrds.pixeldungeon.items.CustomItem;
 import com.nyrds.pixeldungeon.items.TradeHelper;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
@@ -2813,8 +2813,8 @@ public class DebugEndpoints {
                         // Find and remove items from inventory
                         for (Item item : Dungeon.hero.getBelongings()) {
                             if (item.getEntityKind().equals(name) && toRemove > 0) {
-                                int multiplier = (item instanceof Carcass)
-                                        ? ((Carcass) item).upgradeMultiplier()
+                                int multiplier = (item instanceof CustomItem && ItemFactory.isCarcass(item))
+                                        ? ((CustomItem) item).runScriptInt("upgradeMultiplier", 1)
                                         : 1;
                                 int itemsNeeded = (int) Math.ceil((double) toRemove / multiplier);
                                 int toConsume = Math.min(item.quantity(), itemsNeeded);
@@ -3596,12 +3596,11 @@ public class DebugEndpoints {
                     case "tileskind_lua":
                     case "balance_lua": {
                         boolean tiles = wndParam.startsWith("tileskind");
-                        LuaValue mod = LuaEngine.require(tiles ? "scripts/windows/tilesKind" : "scripts/windows/weightBalance");
-                        LuaValue make = mod.get(tiles ? "make" : "show");
-                        LuaValue[] args = tiles ? new LuaValue[0] : new LuaValue[]{
-                            CoerceJavaToLua.coerce(ItemFactory.itemByName("Sword")),
-                            CoerceJavaToLua.coerce(ItemFactory.itemByName("Weightstone"))};
-                        Window w = (Window) make.invoke(args).arg1().checkuserdata();
+                        Window w = tiles
+                                ? ScriptedWindow.showMethod("tilesKind", "make")
+                                : ScriptedWindow.show("weightBalance",
+                                        ItemFactory.itemByName("Sword"),
+                                        ItemFactory.itemByName("Weightstone"));
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
@@ -3617,8 +3616,7 @@ public class DebugEndpoints {
                         if (lastSampleWindow != null) {
                             lastSampleWindow.hide();
                         }
-                        LuaValue mod = LuaEngine.require(trap ? "scripts/windows/stepOnTrap" : "scripts/windows/chasmJump");
-                        Window w = (Window) mod.get("show").invoke(CoerceJavaToLua.coerce(hero)).arg1().checkuserdata();
+                        Window w = ScriptedWindow.show(trap ? "stepOnTrap" : "chasmJump", hero);
                         lastSampleWindow = w;
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();
@@ -3708,9 +3706,7 @@ public class DebugEndpoints {
                         if (lastSampleWindow != null) {
                             lastSampleWindow.hide();
                         }
-                        LuaValue mod = LuaEngine.require("scripts/windows/specDemo");
-                        Window w = (Window) mod.get(tabs ? "showTabs" : "showScroll")
-                                .invoke().arg1().checkuserdata();
+                        Window w = ScriptedWindow.showMethod("specDemo", tabs ? "showTabs" : "showScroll");
                         lastSampleWindow = w;
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
@@ -3735,11 +3731,9 @@ public class DebugEndpoints {
                         if (heap) {
                             Heap sampleHeap = new Heap();
                             sampleHeap.type = Heap.Type.CHEST;
-                            LuaEngine.require("scripts/windows/infoItem").get("showHeap")
-                                    .call(CoerceJavaToLua.coerce(sampleHeap));
+                            ScriptedWindow.showMethod("infoItem", "showHeap", sampleHeap);
                         } else {
-                            LuaEngine.require("scripts/windows/infoItem").get("show")
-                                    .call(CoerceJavaToLua.coerce(sample));
+                            ScriptedWindow.show("infoItem", sample);
                         }
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
@@ -3760,8 +3754,7 @@ public class DebugEndpoints {
                             lastSampleWindow.hide();
                         }
                         int cell = Dungeon.hero.getPos();
-                        LuaEngine.require("scripts/windows/infoCell").get("show")
-                                .call(CoerceJavaToLua.coerce(cell));
+                        ScriptedWindow.show("infoCell", cell);
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
                             result[0] = "ERROR: info cell window did not open";
@@ -3779,8 +3772,7 @@ public class DebugEndpoints {
                         if (lastSampleWindow != null) {
                             lastSampleWindow.hide();
                         }
-                        LuaEngine.require("scripts/windows/badge").get("show")
-                                .call(CoerceJavaToLua.coerce(Badges.Badge.THIS_IS_SPARTA));
+                        ScriptedWindow.show("badge", Badges.Badge.THIS_IS_SPARTA);
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
                             result[0] = "ERROR: badge window did not open";
@@ -3800,9 +3792,7 @@ public class DebugEndpoints {
                         if (lastSampleWindow != null) {
                             lastSampleWindow.hide();
                         }
-                        LuaEngine.require("scripts/windows/classWnd").get("showEx")
-                                .call(CoerceJavaToLua.coerce(HeroClass.WARRIOR),
-                                      mastery ? LuaValue.TRUE : LuaValue.FALSE);
+                        ScriptedWindow.showMethod("classWnd", "showEx", HeroClass.WARRIOR, mastery);
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
                             result[0] = "ERROR: class window did not open";
@@ -3824,8 +3814,7 @@ public class DebugEndpoints {
                             lastSampleWindow.hide();
                         }
                         Char chr = mob ? MobFactory.mobByName("Rat") : Dungeon.hero;
-                        LuaEngine.require("scripts/windows/charWnd").get("show")
-                                .call(CoerceJavaToLua.coerce(chr), CoerceJavaToLua.coerce(Dungeon.hero));
+                        ScriptedWindow.show("charWnd", chr, Dungeon.hero);
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
                             result[0] = "ERROR: char window did not open";
@@ -3844,7 +3833,7 @@ public class DebugEndpoints {
                         if (lastSampleWindow != null) {
                             lastSampleWindow.hide();
                         }
-                        LuaEngine.require("scripts/windows/catalogus").get("show").call();
+                        ScriptedWindow.show("catalogus");
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
                             result[0] = "ERROR: catalog window did not open";

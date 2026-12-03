@@ -12,6 +12,7 @@ import com.nyrds.util.ModError;
 import com.watabou.noosa.Image;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
+import com.watabou.pixeldungeon.actors.hero.Doom;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.CellSelector;
@@ -27,7 +28,7 @@ import org.luaj.vm2.LuaValue;
  * Created by mike on 26.05.2018.
  * This file is part of Remixed Pixel Dungeon.
  */
-public class CustomItem extends EquipableItem implements IActingItem {
+public class CustomItem extends EquipableItem implements IActingItem, Doom {
 
     @Packable
     public String scriptFile = Utils.EMPTY_STRING;
@@ -355,9 +356,29 @@ public class CustomItem extends EquipableItem implements IActingItem {
         script.run("onThrow", cell, thrower, enemy);
     }
 
+    // composite kinds ("Carcass of Rat") come from the script; the plain
+    // kinds answer the script file as before
     @Override
     public String getEntityKind() {
-        return scriptFile;
+        if (script == null) {
+            return scriptFile;
+        }
+        return script.runOptional("entityKind", scriptFile);
+    }
+
+    // java callers poking script-only state (Carcass src wiring on restore)
+    public void runScriptVoid(String fn, Object... args) {
+        script.runOptionalNoRet(fn, args);
+    }
+
+    // value-returning sibling (Carcass upgradeMultiplier)
+    public int runScriptInt(String fn, int defaultValue) {
+        return script.runOptional(fn, defaultValue);
+    }
+
+    @Override
+    public void onHeroDeath() {
+        script.runOptionalNoRet("onHeroDeath");
     }
 
     @Override

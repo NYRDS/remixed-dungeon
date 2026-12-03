@@ -703,6 +703,7 @@ public class CharSprite extends CompositeMovieClip implements Tweener.Listener, 
         return avatar;
     }
 
+    @LuaInterface
     public Image carcass() {
         if (carcass == null) {
             carcass = snapshot(die.frames[die.frames.length - 1]);
