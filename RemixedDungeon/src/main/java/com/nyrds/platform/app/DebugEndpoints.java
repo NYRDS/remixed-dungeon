@@ -2,7 +2,6 @@ package com.nyrds.platform.app;
 
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.ai.RemoteControlled;
 import com.nyrds.pixeldungeon.alchemy.AlchemyRecipe;
 import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
 import com.nyrds.pixeldungeon.alchemy.InputItem;
@@ -5325,7 +5324,7 @@ public class DebugEndpoints {
                     applyStance(mob, finalStance);
                     mob.remoteRevertAfter = finalRevertAfter;
                     mob.remoteIdleTurns = 0;
-                    mob.setState(MobAi.getStateByClass(RemoteControlled.class));
+                    mob.setState(MobAi.getStateByTag("RemoteControlled"));
                     mobId[0] = mob.getId();
                 } catch (Exception e) {
                     error[0] = "spawn failed: " + e.getMessage();
@@ -5410,7 +5409,7 @@ public class DebugEndpoints {
                         mob.remoteRevertAfter = 10;
                     }
                     mob.remoteIdleTurns = 0;
-                    mob.setState(MobAi.getStateByClass(RemoteControlled.class));
+                    mob.setState(MobAi.getStateByTag("RemoteControlled"));
                 } catch (Exception e) {
                     error[0] = "possess failed: " + e.getMessage();
                     GLog.n(error[0]);
