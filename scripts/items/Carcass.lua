@@ -53,6 +53,10 @@ local function upgradeMultiplier(self, item)
 end
 
 return itemLib.init{
+    -- exported for the java alchemy hooks (AlchemyRecipes/DebugEndpoints call
+    -- it as a module method; a local is invisible to hasMethod and the
+    -- multiplier silently falls back to 1)
+    upgradeMultiplier = upgradeMultiplier,
     desc = function()
         return {
             image      = 1,
