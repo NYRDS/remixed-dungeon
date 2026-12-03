@@ -221,6 +221,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Giám mục</string>
     <string name="BishopNPC_Name_Objective">giám mục</string>
+    <string name="BishopQuest_2_1_Epilogue">Ách, tinh túy của mặt trời... Nhàng hương sẽ lại làm cho không khí trong nhà thờ này ngọt ngào. Sự tận tụy của con làm ấm lòng ông già này. Hãy nhận bình thuốc này — chính ta đã tự điều chế.</string>
     <string name="BishopQuest_2_1_Prologue">Trước khi ta có thể truyền cho ngươi những bí mật của chức linh, bàn thờ phải được chuẩn bị. Hãy mang cho ta _ba hạt giống sungrass_ — tinh túy vàng của chúng tạo nên loại hương thượng hạng nhất.</string>
     <string name="BishopQuest_2_2_Epilogue">Ánh trăng trong một hạt giống... như chính ân điển. Đêm nay nhà thờ sẽ có mùi bạc. Hãy nhận thuốc này cho sự tận tụy của con, con ơi.</string>
     <string name="BishopQuest_2_2_InProgress">Mang cho ta _ba hạt giống hoa mỹ nhân_, con yêu quý của ta. Bàn thờ đang chờ đợi.</string>
@@ -601,9 +602,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="DeferedDamageBuff_Info">Cơn đau đã biến thành cơn đau chậm, làm giảm sát thương nhận được một lần.\nSát thương còn lại để nhận %d</string>
     <string name="DeferedDamageBuff_Name">Sát thương hoãn lại (%d)</string>
     <string name="DeferedDamage_Killed_Txt">%s đã giết bạn...</string>
+    <string name="DevourBuff_Name">Nuốt chửng</string>
     <string name="DewVial_ACDRINK">UỐNG</string>
     <string name="DewVial_AutoDrink">Lọ sương đã được dùng hết để chữa lành vết thương của bạn.</string>
     <string name="DewVial_Collected">Bạn đã nhặt một giọt sương vào lọ sương.</string>
+    <string name="DewVial_Empty">Lọ sương của bạn đã trống!</string>
     <string name="DewVial_Full">Lọ hơi sương đã đầy!</string>
     <string name="DewVial_Name">lọ sương</string>
     <string name="Dewdrop_Info">Một giọt sương trong vắt.</string>
@@ -1910,6 +1913,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Sign_CantRead">Bạn không biết đọc.</string>
     <string name="SkeletonKey_Info">Cái chìa khóa này trông rất nghiêm trọng: đầu nó được đúc hình cái sọ. Có lẽ nó có thể mở được cánh cửa quan trọng nào đó.</string>
     <string name="SkeletonKey_Name">chìa khóa xương</string>
+    <string name="Skeleton_Defense">đã chặn</string>
     <string name="Skeleton_Desc">Bộ xương được tạo thành từ xương của những nhà thám hiểm và cư dân không may của hầm ngục, được hồi sinh bởi luồng ma thuật ác từ sâu bên dưới. Khi bị tổn thương đủ nhiều, chúng sẽ tan rã thành một vụ nổ xương.</string>
     <string name="Skeleton_Gender">masculine</string>
     <string name="Skeleton_Killed">Bạn đã bị giết bởi vụ nổ xương...</string>
@@ -2861,6 +2865,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 

@@ -163,6 +163,7 @@
     <string name="Badges_LevelReached4">Level 24 bereikt</string>
     <string name="Badges_LevelReached5">Niveau 30 bereikt</string>
     <string name="Badges_Lich_Slain">Lich gedood</string>
+    <string name="Badges_MasteryCombo">7-hit combo</string>
     <string name="Badges_MonsterSlain1">10 vijanden gedood</string>
     <string name="Badges_MonsterSlain2">50 vijanden verslagen</string>
     <string name="Badges_MonsterSlain3">150 vijanden gedood</string>
@@ -593,6 +594,7 @@
     <string name="ConcreteBlock_Name">Zwaar betonnen blok</string>
     <string name="ConfusionGas_Info">Hier zweeft een wolk verwarrend gas.</string>
     <string name="CorpseDustBuff_Info">Aanvallen worden aanzienlijk versterkt voor wie vervuld is met bloedlust, waardoor ze bijzonder gevaarlijk worden.</string>
+    <string name="CorpseDustBuff_Name">Bloedlust</string>
     <string name="CorpseDust_Info">De bal van lijkstof verschijnt naar buiten hin niet van een gewone stofbal. Je weet echter op een of andere manier dat het beter is om er zo snel mogelijk van af te komen.</string>
     <string name="CorpseDust_Info2">Misschien omdat het er maar aan vast te houden je al ongerust en boos maakt.</string>
     <string name="CorpseDust_Name">lijkenstof</string>
@@ -767,6 +769,7 @@
     <string name="Exhumation_Name">Exhumatie</string>
     <string name="Exhumation_NoGrave">Hier is geen graf om een Exhumatie uit te voeren.</string>
     <string name="Exhumation_Ok">Ik zal u gehoorzamen.</string>
+    <string name="Exorcism_Info">Een verbannend krachtwoord. Het doet zware heilige schade aan één vijand — verdubbeld tegen de ontdode, die ook vertraagd worden.</string>
     <string name="Exorcism_Name">Exorcisme</string>
     <string name="ExplodingSkull_Desc">Deze zwevende, brandende schedel lijkt extreem kwetsbaar, alsof hij op elk moment in stukken kan bersten.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
@@ -1207,6 +1210,7 @@
     <string name="Knuckles_Name">boksbeugel</string>
     <string name="KoboldIcemancer_Desc">Kobold IJsbezweerders waren de elite van de samenleving. Vooraanstaande krijgers, tovenaars en bovenal wetenschappers. Oude ijsmesters grepen de kunst van het bevelen over ijs, en creëerden complexe mechanismen versterkt met speciale spreuken.</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
+    <string name="KoboldIcemancer_Killed">%s\' ijskogel heeft je gedood...</string>
     <string name="KoboldIcemancer_Name">kobold ijsmagier</string>
     <string name="KoboldIcemancer_Name_Objective">kobold ijstovenaar</string>
     <string name="Kobold_Desc">Er werd aangenomen dat kobolds niets meer waren dan een legende. Als voorouders van de gewone gnolls woonden kobolds in de diepste en koudste grotten. Er wordt ook verteld dat hun ras techniek en machinebouw beheerste lang voordat de dwergen dat deden.</string>
@@ -3078,6 +3082,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 
