@@ -123,3 +123,40 @@ rest of the dedup value is in sections A–C.
   (Dart/Arrow only), ThiefFleeing → scripts/ai; AI states pending benchmark gate (bd xc7y).
   WndTitledMessage descendants = 4 thin windows (WndError/WndInstallingMod/WndQuest/WndVkPlayLink);
   WndError must stay java (crash-path UI when lua itself is broken).
+- **Quests already lua (2026-12-03):** all 7 campaign quests in `scripts/lib/quest.lua`;
+  java surface = QuestBridge (27L, only callers = 6 level painters → dies with level tree)
+  + WndQuest as generic ads-shared dialog. Lua already opens it (`RPD.Objects.Ui.WndQuest`).
+- **Lua→lua bridges (2026-12-03):** exactly one (QuestBridge, see above). All other
+  java→lua sites are direction-correct engine code (save-format storage hooks, combat
+  hook dispatch, kind/trap/window framework bases, debug eval).
+- **Final census (2026-12-03):** see "Remaining migratable & collapsible" below.
+
+## Remaining migratable & collapsible (final, 2026-12-03)
+
+### A. Migratable entity kinds (java classes that can become data/lua)
+
+| class(es) | LOC | → becomes | moddability win | bd |
+|---|---|---|---|---|
+| `HeroClass` + `HeroSubClass` (enums) | 805 | `heroesDesc/` json + script hooks; serializable fields already shaped (armorKind, Set<String> immunities/resistances/forbiddenActions/friendlyMobs); powers via hooks (Priest precedent); SubClass-first viable | custom playable classes for mods — last hardcoded identity family | y2b7 P3 |
+| `Hunger` (last non-framework buff) | 174 | buff kind data/lua | hunger-model mods | — |
+| `Carcass` (corpse item) | ~100 | corpse kind data (setCarcassChance already lua) | corpse/loot/necromancy mods | — |
+| `Dart`, `Arrow` (missile leaves) | ~150 | missile weapon kinds | minor | — |
+| `ThiefFleeing` (one mob-specific AI leaf) | 44 | `scripts/ai` state | trivial | — |
+| 14 java AI states | ~1300 | `scripts/ai` states | custom AI for mods | xc7y P3 — **benchmark gate first** (turns/sec harness, ~1.2x rule) |
+| `WndInstallingMod`, `WndVkPlayLink`, WndQuest flow | ~150 | ScriptedWindow spec | UI parity | — |
+
+### B. Collapsible trees
+
+| tree | size | action |
+|---|---|---|
+| Level tree | 21 concrete levels + 28 painters (~49 files) | collapse onto CustomLevel/LuaPainter + levelsDesc; blobs pattern (java keeps layout gen/Patch noise); kills painter-family dupes + QuestBridge + 6 level call sites; kind-tag save restore + old-save alias first | bd 0p9e P3 |
+| `QuestBridge` | 27L | dissolves inside level tree (lua→lua path already live: NPC scripts require quest.lua directly) |
+| Accessory tree | was 24 leaves | **DONE** 148a94e66 |
+| Item status-handler kinds (Ring/Wand/Scrolls) | ~15 files | stays java BY DESIGN (standing ruling) |
+| Hero vs Mob | Hero 1234L | endgame `hero-is-just-a-mob` goal — campaign, not a round |
+
+### C. Stays java (verified minimal or out of scope)
+
+- Framework bases: Buff×7, Blob×5, Plant×2, Mob framework ×4, objects 0 — already minimal.
+- Effects 59 + sprites 13 — hot-path visuals (excluded by criteria).
+- scenes 18, ui 54, windows framework core — not entities / widget layer.
