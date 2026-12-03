@@ -2195,6 +2195,7 @@
     <string name="StartScene_UnlockElf">Για να ξεκλειδώσεις αυτήν την κλάση ήρωα, εξόντωσε τον Βασιλιά Νάνο με οποιαδήποτε άλλη κλάση.</string>
     <string name="StartScene_UnlockGnoll">Για να ξεκλειδώσεις αυτήν την κλάση ήρωα, θα πρέπει να πείσεις τον ιερέα της πόλης να θεραπεύσει το κτηνώδες γκνολ.</string>
     <string name="StartScene_UnlockNecromancer">Για να ξεκλειδώσεις αυτήν την κλάση ήρωα, εξόντωσε τον Απέθαντο Επικαλεστή με οποιαδήποτε άλλη κλάση.</string>
+    <string name="StartScene_UnlockPriest">Για να ξεκλειδώσετε τον Ιερέα — ολοκληρώστε την αποστολή του Επισκόπου στην Εκκλησία</string>
     <string name="StartScene_Warning">Η τρέχουσα πρόοδος του παιχνιδιού θα διαγραφεί.</string>
     <string name="StartScene_WinGame">Για να ξεκλειδώσεις τις Προκλήσεις, νίκησε το παιχνίδι με οποιαδήποτε κλάση ήρωα.</string>
     <string name="StartScene_Yes">Ναι, έναρξη νέου παιχνιδιού</string>
@@ -3107,6 +3108,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

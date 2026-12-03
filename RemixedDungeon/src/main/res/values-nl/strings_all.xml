@@ -2989,6 +2989,7 @@
     <string name="town_deco_shelving_desc">Een indrukwekkend groot rek, waarvan de planken gevuld zijn met diverse dranken en versnaperingen.</string>
     <string name="town_deco_shelving_name">rekken</string>
     <string name="town_deco_shieldboard_desc">Verschillende schilden hangen op het bord. Nog niet te koop.</string>
+    <string name="town_deco_shieldboard_name">Schilden</string>
     <string name="town_deco_shop_sign_desc">Het lijkt erop dat er een winkel in dat gebouw zit.</string>
     <string name="town_deco_shop_sign_name">Winkelbord</string>
     <string name="town_deco_skullboard_desc">Deze schedel vangt het moment van onverwachte gruwel perfect.</string>
@@ -3071,6 +3072,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 
 
 

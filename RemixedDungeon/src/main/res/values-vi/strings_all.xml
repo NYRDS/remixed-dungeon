@@ -1932,6 +1932,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SociologistNPC_Hi">Chào bạn!\nBạn có muốn tham gia khảo sát của chúng tôi không? (Cần truy cập Internet)\nÝ kiến của bạn rất quan trọng!</string>
     <string name="SociologistNPC_InternetRequired">Xin lỗi, nhưng nếu không có quyền truy cập Internet, bạn không thể tham gia khảo sát của chúng tôi</string>
     <string name="SociologistNPC_Name">Nhà xã hội học</string>
+    <string name="SociologistNPC_Name_Objective">Nhà xã hội học</string>
     <string name="Sorrowmoss_Desc">Sorrowmoss là một loài hoa (không phải rêu) có cánh hoa sắc bén như dao, bôi lắp nọc độc chết người.</string>
     <string name="Sorrowmoss_Name">Rêu Buồn</string>
     <string name="SoulShard_Gender">masculine</string>
@@ -2855,6 +2856,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

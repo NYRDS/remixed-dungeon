@@ -2415,6 +2415,7 @@ Die Statue ist aus Stein während das _%s_ echt aussieht.</string>
     <string name="VkPlayLink_failed">Der Kauf konnte nicht bestätigt werden. Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
     <string name="VkPlayLink_idle">NICHT GEFUNDEN</string>
     <string name="VkPlayLink_linked">Werbung ist deaktiviert bis %s.</string>
+    <string name="VkPlayLink_needGameCenter">Starten Sie das Spiel über die VK Play-App (Game Center) — sie stellt das für die Verknüpfung erforderliche Kauf-Ticket bereit.</string>
     <string name="VkPlayLink_noConnection">Der Verifizierungsdienst kann nicht erreicht werden. Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
     <string name="VkPlayLink_notOwned">Das VK Play-Konto hat keinen Remixed Pixel Dungeon-Kauf.</string>
     <string name="VkPlayLink_row">VK Play PC: Werbung deaktivieren</string>
@@ -3131,6 +3132,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 
