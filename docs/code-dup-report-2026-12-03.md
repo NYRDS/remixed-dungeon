@@ -122,7 +122,8 @@ rest of the dedup value is in sections A–C.
   (bd 0p9e, blobs-pattern ruling captured), HeroClass/HeroSubClass (bd y2b7), item leaf tail
   (Dart/Arrow only), ThiefFleeing → scripts/ai; AI states pending benchmark gate (bd xc7y).
   WndTitledMessage descendants = 4 thin windows (WndError/WndInstallingMod/WndQuest/WndVkPlayLink);
-  WndError must stay java (crash-path UI when lua itself is broken).
+  WndError must stay java (crash-path UI when lua itself is broken); WndInstallingMod/WndVkPlayLink
+  and other non-game windows stay java (Mike ruling 2026-12-03).
 - **Quests already lua (2026-12-03):** all 7 campaign quests in `scripts/lib/quest.lua`;
   java surface = QuestBridge (27L, only callers = 6 level painters → dies with level tree)
   + WndQuest as generic ads-shared dialog. Lua already opens it (`RPD.Objects.Ui.WndQuest`).
@@ -143,7 +144,7 @@ rest of the dedup value is in sections A–C.
 | `Dart`, `Arrow` (missile leaves) | ~150 | missile weapon kinds | minor | — |
 | `ThiefFleeing` (one mob-specific AI leaf) | 44 | `scripts/ai` state | trivial | — |
 | 14 java AI states | ~1300 | `scripts/ai` states | custom AI for mods | xc7y P3 — **benchmark gate first** (turns/sec harness, ~1.2x rule) |
-| `WndInstallingMod`, `WndVkPlayLink`, WndQuest flow | ~150 | ScriptedWindow spec | UI parity | — |
+| ~~WndInstallingMod / WndVkPlayLink / WndQuest flow~~ | — | **RULED OUT (Mike 2026-12-03): non-game windows stay java**; WndQuest is the ads-shared java base, quest dialogs already lua-driven | none | — |
 
 ### B. Collapsible trees
 
