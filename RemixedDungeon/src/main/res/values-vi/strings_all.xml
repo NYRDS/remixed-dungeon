@@ -657,6 +657,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Dungeon_Tips_9">Đừng để Tengu thoát ra!</string>
     <string name="DwarfToken_Info">Nhiều lùn và một số tác phẩm lớn hơn của họ mang theo những mảnh kim loại nhỏ này với mục đích không rõ. Có thể chúng là trang sức hoặc loại định danh nào đó. Lùn là dân tộc kỳ lạ.</string>
     <string name="DwarfToken_Name">huy hiệu người lùn</string>
+    <string name="EarthElemental_Desc">Nguyên tố Đất là những khối đất được điều khiển bởi các sức mạnh tự nhiên tập trung.</string>
     <string name="EarthElemental_Gender">masculine</string>
     <string name="EarthElemental_Name">nguyên tố đất</string>
     <string name="EarthElemental_Name_Objective">nguyên tố đất</string>
@@ -2440,6 +2441,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndPortal_Info">Cổng này sẽ cho phép bạn quay lại thị trấn. Nó có vẻ khá không ổn định, và có lẽ sẽ không hoạt động quá lâu.\nBạn có muốn sử dụng nó không?</string>
     <string name="WndPortal_Info_Return">Cổng truyền tàng này sẽ đưa bạn trở lại hang động.\nBạn có muốn sử dụng nó không?</string>
     <string name="WndPortal_Warning_Info">Bạn chưa sử dụng cổng trên tầng này. Sau khi rời đi, bạn sẽ không thể sử dụng cổng này nữa!\nBạn có chắc muốn rời đi không?</string>
+    <string name="WndPortal_Warning_Title">Cảnh báo Cổng!</string>
     <string name="WndPremiumSettings_banners">Chọn chất liệu cờ</string>
     <string name="WndPremiumSettings_chrome">Chọn vật liệu giao diện</string>
     <string name="WndPremiumSettings_gold">vàng</string>
@@ -2836,6 +2838,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

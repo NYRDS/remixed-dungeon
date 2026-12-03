@@ -186,6 +186,7 @@
     <string name="Badges_StrengthAttained5">21 punten Kracht bereikt</string>
     <string name="Badges_Supporter">Bedankt voor je steun!</string>
     <string name="Badges_ThisIsSparta">Dit is Sparta!!!</string>
+    <string name="Badges_Victory">Amulet van Yendor verkregen</string>
     <string name="Badges_VictoryAll">Amulet van Yendor verkregen door alle klassen</string>
     <string name="Badges_Yasd">Dood door vuur, gif, giftig gas &amp;amp; honger</string>
     <string name="Badges_Yog_Slain">Yog-Dzewa verslagen</string>
@@ -2326,6 +2327,7 @@
     <string name="VileEssence_Name">Verachtelijke Essentie</string>
     <string name="Viscosity_Txt">%s van viscositeit</string>
     <string name="VkPlayLink_desc">Remixed Pixel Dungeon voor PC gekocht op VK Play? Meld je aan met dezelfde VK ID en advertenties in deze mobiele versie worden uitgeschakeld.</string>
+    <string name="VkPlayLink_done">Klaar! Reclames zijn uitgeschakeld tot %s.</string>
     <string name="VkPlayLink_doneDesktop">Gedaan! Account gekoppeld. Meld je aan met dezelfde VK ID in de mobiele versie om advertenties daar uit te schakelen.</string>
     <string name="VkPlayLink_idle"/>
     <string name="VkPlayLink_linked">Reclames zijn uitgeschakeld tot %s.</string>
@@ -3052,6 +3054,8 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
 
 
 
