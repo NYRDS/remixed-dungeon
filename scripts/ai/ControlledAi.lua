@@ -22,7 +22,7 @@ return ai.init({
                 return
             end
 
-            local actionClass = curAction:getClass():getSimpleName()
+            local actionClass = curAction:simpleName()
 
             if actionClass == "Move" then
                 if me:getPos() ~= dst then

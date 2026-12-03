@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.ml.actions;
 
+import com.nyrds.LuaInterface;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
@@ -8,6 +9,13 @@ import com.watabou.pixeldungeon.levels.Level;
 public abstract class CharAction {
 	
 	public int dst;
+
+	// lua can't call getClass (the script sandbox blocks java.lang.Class):
+	// class-name discriminator for script AI dispatch (scripts/ai/ControlledAi)
+	@LuaInterface
+	public String simpleName() {
+		return getClass().getSimpleName();
+	}
 
 	abstract public void act(Char hero);
 
