@@ -110,3 +110,16 @@ rest of the dedup value is in sections A–C.
 3. Level painter family — only if a level family gets another copy.
 
 (Platform-twin sharing: ruled out for now, see section A.)
+
+## Outcome log
+
+- **Accessory tree collapsed (2026-12-03, done):** 24 leaf classes deleted, kind data in
+  `accessoriesDesc/<Kind>.json` (image index, cover flags, `nonIap`, doctor-quest `badge`,
+  Rudolph `forbiddenClass`); `Accessory.java` data-backed; kind names stay = IAP SKU list +
+  pref keys + string ids. Non-moddable by design (Mike ruling): builtin-only reads
+  (`getInputStreamBuiltIn`) + the existing `isModdingAllowed` "accessories" path guard.
+- **Class-tree census (2026-12-03, chat):** remaining simplifiable trees = level tree
+  (bd 0p9e, blobs-pattern ruling captured), HeroClass/HeroSubClass (bd y2b7), item leaf tail
+  (Dart/Arrow only), ThiefFleeing → scripts/ai; AI states pending benchmark gate (bd xc7y).
+  WndTitledMessage descendants = 4 thin windows (WndError/WndInstallingMod/WndQuest/WndVkPlayLink);
+  WndError must stay java (crash-path UI when lua itself is broken).

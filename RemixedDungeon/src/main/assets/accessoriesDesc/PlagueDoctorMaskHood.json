@@ -1,0 +1,8 @@
+{
+ "image": 24,
+ "coverHair": true,
+ "coverFacialHair": true,
+ "coverItems": false,
+ "nonIap": true,
+ "badge": "DOCTOR_QUEST_COMPLETED"
+}

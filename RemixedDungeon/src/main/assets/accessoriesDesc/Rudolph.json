@@ -1,0 +1,8 @@
+{
+ "image": 15,
+ "coverHair": true,
+ "coverFacialHair": false,
+ "coverItems": false,
+ "nonIap": false,
+ "forbiddenClass": "GNOLL"
+}

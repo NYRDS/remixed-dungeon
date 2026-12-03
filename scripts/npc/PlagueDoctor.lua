@@ -99,7 +99,7 @@ return mob.init({
         local questVariant = data["questVariant"]
 
         if data['needToGiveSpecialReward'] then
-            RPD.PlagueDoctorMask:questCompleted()
+            RPD.Accessory:questCompleted()
 
             data['needToGiveSpecialReward'] = false
             mob.storeData(self, data)
