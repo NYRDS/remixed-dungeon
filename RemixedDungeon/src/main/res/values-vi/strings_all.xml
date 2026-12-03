@@ -74,6 +74,7 @@
     <string name="Armor_Info4">\n\nĐiển hình %1 cung cấp khả năng hấp thụ sát thương lên đến %2 điểm mỗi lần tấn công và yêu cầu %3 điểm sức mạnh.</string>
     <string name="Armor_Info5">Chiếc giáp này có lẽ quá nặng cho bạn.</string>
     <string name="Armor_Info6">Nó được khắc chữ.</string>
+    <string name="Armor_Info7a">\n\nB\u1ea1n \u0111ang m\u1eafc %1$s%2$s.</string>
     <string name="Armor_Info7b">và vì nó bị nguyền rủa, bạn không thể cởi nó ra</string>
     <string name="Armor_Info8">
 
@@ -460,6 +461,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_Stole_1">%1$s đã lấy %2$s từ %3$s!</string>
     <string name="Char_Stole_2">%1$s đã cắp %2$s từ %3$s!</string>
     <string name="Char_YouMissed">%1 %2 đòn tấn công của bạn</string>
+    <string name="ChargrilledMeat_Info">Trông nó như một mi\u1ebfng b\u00edt t\u1ebft ngon.</string>
     <string name="ChargrilledMeat_Name">thịt nướng than hoa</string>
     <string name="CharmBuff_Info">Tâm trí và cơ thể đã bị mê hoặc!</string>
     <string name="CharmBuff_Name">Bị Truyền Tĩnh</string>
@@ -794,6 +796,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="GnollCostume_Name">Trang phục Gnoll</string>
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="GnollTamahawk_Info">Một chiếc Rìu Tomahawk truyền thống được tạo ra bởi các bậc thầy Gnoll, nơi mỗi bộ lạc có thiết kế độc đáo riêng. Chiếc Rìu này nhẹ hơn một chút so với các đối thủ của nó.</string>
+    <string name="Gnoll_BecomeGuardianDesc">Tr\u1edf th\u00e0nh Ng\u01b0\u1eddi G\u00e1c</string>
     <string name="Gnoll_Desc">Gnoll là những nhân loại giống linh cẩu. Chúng sống trong cống và ngục tối, thỉnh thoảng lên bề mặt để cướp phá. Trinh sát Gnoll là thành viên bình thường của bầy, không mạnh mẽ như kẻ cục súc và không thông minh như pháp sư.</string>
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">gnoll trinh sát</string>
@@ -1071,6 +1074,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="JarOfSouls_Name">hũ linh hồn</string>
     <string name="JarOfSouls_Name_Objective">bình chứa linh hồn</string>
     <string name="Javelin_Gender">neuter</string>
+    <string name="Javelin_Info">D\u1ed1an kim lo\u1ea1i n\u00e0y \u0111\u01b0\u1ee3c c\u0103n b\u1eb1ng \u0111\u1ec3 gi\u1eefa cho l\u01b0\u1edba m\u01b0\u1eddi t\u00eam lu\u00f4n h\u01b0\u1edbng v\u1ec1 ph\u00eda tr\u01b0\u1edbc khi bay qua kh\u00f4ng trung v\u1ec1 ph\u00eda con m\u1ed3i c\u1ee7a n\u00f3</string>
     <string name="Javelin_Name">phi tiêu</string>
     <string name="Journal_Alchemy">Nồi giả kim thuật</string>
     <string name="Journal_Azuterron">Người lạ</string>
@@ -2788,6 +2792,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_skulls_name">Đầu lâu</string>
     <string name="town_deco_slush_desc">Đống tuyết này bắt đầu tan chảy, biến nơi xung quanh nó thành bùn nhão.</string>
     <string name="town_deco_slush_name">Bùn lầy</string>
+    <string name="town_deco_snow_desc">M\u1ea1c d\u00f9 n\u01a1i n\u00e0y n\u1ed5i ti\u1ebfng \u1edf \u0111\u1ed9i v\u1edbi phi\u00eau l\u01b0u gi\u1ea3, nh\u01b0ng \u1edf \u0111\u00e2y c\u00f3 nhi\u1ec1u tuy\u1ebft m\u1ed9t c\u00e1ch \u0111\u00e1ng ng\u1ea1c nhi\u00ean. C\u00f3 v\u1ebd nh\u01b0 r\u1ea5t \u00edt ng\u01b0\u1eddi \u0111i l\u1ea1i tr\u00ean nh\u1eefng con \u0111\u01b0\u1eddng n\u00e0y</string>
     <string name="town_deco_snow_name">Tuyết</string>
     <string name="town_deco_snowdrift_desc">Đó là một đống tuyết khá lớn và rõ ràng không ai định dọn nó.</string>
     <string name="town_deco_snowdrift_name">Tuyết trôi</string>
@@ -2856,6 +2861,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 
