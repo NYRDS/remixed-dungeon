@@ -22,7 +22,9 @@ Clustering: identical fragments grouped by normalized hash; platform twins verif
 
 (First raw run over the whole tree said 45.7% — that was `rundir/`, `l10ns/` copies and webapp build artifacts, not source. Always scope to real source paths.)
 
-## A. Platform twins Desktop↔Headless — top dedup opportunity
+## A. Platform twins Desktop↔Headless — RULED OUT for now (Mike 2026-12-03)
+
+Parked — not pursued. Data kept here for reference in case it's revived.
 
 31 clone entries ≥25L. **17 whole files are byte-identical** (md5-verified) between
 `RemixedDungeonDesktop/src/libgdx/java/` and `RemixedDungeonHeadless/src/headless/java/`:
@@ -103,7 +105,8 @@ rest of the dedup value is in sections A–C.
 
 ## Suggested order of attack
 
-1. Shared source dir for the 17 byte-identical platform twins (biggest win, zero behavior change).
-2. Lua copy-extend fixes: ChaosShieldLeft → extend ShieldLeft; shared painter base; `depthScaled` helper into `lib/mob.lua`; artifact attach/detact helper into `ItemUtils`.
-3. `Blob`↔`ScriptBlob` + `DeathStroke`↔`Devour` extractions.
-4. Drifted twin decomposition (Game/FileSystem/SaveUtils/GL scripts) — only with a plan per class.
+1. Lua copy-extend fixes (bd remixed-dungeon-kjis): ChaosShieldLeft → extend ShieldLeft; shared painter base; `depthScaled` helper into `lib/mob.lua`; artifact attach/detact helper into `ItemUtils`.
+2. `Blob`↔`ScriptBlob` + `DeathStroke`↔`Devour` extractions.
+3. Level painter family — only if a level family gets another copy.
+
+(Platform-twin sharing: ruled out for now, see section A.)
