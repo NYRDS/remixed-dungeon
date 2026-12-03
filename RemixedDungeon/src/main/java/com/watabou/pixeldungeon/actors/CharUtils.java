@@ -15,7 +15,6 @@ import com.nyrds.pixeldungeon.mechanics.CommonActions;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.mechanics.PetInventoryManager;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
-import com.nyrds.pixeldungeon.mechanics.buffs.CustomBuff;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.ml.actions.Ascend;
 import com.nyrds.pixeldungeon.ml.actions.Attack;
@@ -431,9 +430,7 @@ public class CharUtils {
      */
     public static void refreshShadows(Char hero) {
         Buff shadows = Buff.affect(hero, BuffFactory.SHADOWS);
-        if (shadows instanceof CustomBuff) {
-            ((CustomBuff) shadows).runScriptVoid("prolong");
-        }
+        shadows.runScriptVoid("prolong");
     }
 
     /**
@@ -441,9 +438,7 @@ public class CharUtils {
      */
     public static void ignite(Char ch) {
         Buff burning = Buff.affect(ch, BuffFactory.BURNING);
-        if (burning instanceof CustomBuff) {
-            ((CustomBuff) burning).runScriptVoid("reignite", durationFactor(ch) * 8f);
-        }
+        burning.runScriptVoid("reignite", durationFactor(ch) * 8f);
     }
 
     /**

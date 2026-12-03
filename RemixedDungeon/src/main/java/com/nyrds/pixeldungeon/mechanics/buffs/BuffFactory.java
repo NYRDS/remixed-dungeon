@@ -8,11 +8,9 @@ import com.nyrds.util.Util;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.DummyBuff;
 import com.watabou.pixeldungeon.utils.Utils;
-import java.util.HashMap;
+import com.watabou.utils.Bundle;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
-import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -23,14 +21,13 @@ public class BuffFactory {
     public static final String CHAMPION_OF_WATER = "ChampionOfWater";
     public static final String CHAMPION_OF_AIR = "ChampionOfAir";
     public static final String ANESTHESIA = "Anesthesia";
-    static private final Map<String, Class<? extends Buff>> buffList = new HashMap<>();
 
-    static private final Set<String> customBuffs = new HashSet<>();
+    private static final Set<String> customBuffs = new HashSet<>();
 
     public static final String GASES_IMMUNITY = "GasesImmunity";
 
     // vanilla buff kinds; stable across the java -> lua migration (a dying
-    // java class leaves the string behind, CustomBuff picks the kind up)
+    // java class leaves the string behind, script Buff picks the kind up)
     public static final String BURNING = "Burning";
     public static final String BARKSKIN = "Barkskin";
     public static final String POISON = "Poison";
@@ -43,10 +40,10 @@ public class BuffFactory {
     public static final float HUNGER_STARVING = 400f;
 
     // inert hunger-shaped instance for chars that never hunger (non-heroes,
-    // NO_HUNGER facilitation): script-less CustomBuff, bridges no-op on it
-    private static final CustomBuff hungerDummy = new CustomBuff();
+    // NO_HUNGER facilitation): script-less Buff, bridges no-op on it
+    private static final Buff hungerDummy = new Buff();
 
-    public static CustomBuff hungerDummy() {
+    public static Buff hungerDummy() {
         return hungerDummy;
     }
     public static final String REGENERATION = "Regeneration";
@@ -92,71 +89,39 @@ public class BuffFactory {
 
 
     static {
-        initBuffsMap();
+        // ancient (pre entityKind) saves packed script buffs as
+        // ...mechanics.buffs.CustomBuff - alias the FQN to the merged class
+        Bundle.addAlias(Buff.class, "com.nyrds.pixeldungeon.mechanics.buffs.CustomBuff");
 
         for(String buffFile: ModdingMode.listResources("scripts/buffs", (dir, name) -> name.endsWith(".lua"))) {
             customBuffs.add(buffFile.replace(".lua", Utils.EMPTY_STRING));
         }
     }
 
-    private static void registerBuffClass(Class<? extends Buff> buffClass) {
-        buffList.put(buffClass.getSimpleName(), buffClass);
-    }
-
-    private static void initBuffsMap() {
-        //registerBuffClass(Charger.class);
-        // item/quest-coupled buffs (Necrotism, RageBuff, the auras, the rose
-        // markers, Moongrace, Hunger) are scripts/buffs/<Kind>.lua now - the scan
-        // serves their kinds via CustomBuff
-        // ring buffs (StoneWalking, FrostAura, and the 12 kind buffs) are served
-        // by KindRingBuff via the rings' kind scripts - no class registrations
-
-
-    }
-
     private static boolean hasBuffForName(String name) {
-        if(customBuffs.contains(name)) {
-            return true;
-        }
-
-        if (buffList.get(name) != null) {
-            return true;
-        }
-
-        return false;
+        return customBuffs.contains(name);
     }
 
     public static Set<String> getAllBuffsNames() {
-        var ret = new HashSet<String>();
-
-        ret.addAll(customBuffs);
-        ret.addAll(buffList.keySet());
-
-        return ret;
+        return new HashSet<>(customBuffs);
     }
 
     @NotNull
-    @SneakyThrows
     public static Buff getBuffByName(String name) {
         if(hasBuffForName(name)) {
-            Class<? extends Buff> buffClass = buffList.get(name);
-            if (buffClass == null) {
-                return new CustomBuff(name);
-            }
-            return buffClass.newInstance();
+            return new Buff(name);
         }
 
         if (!Util.isDebug()) {
             return DummyBuff.instance;
         }
 
-
         throw new ModError(name, new Exception("Unknown Buff:"+name));
     }
 
     /**
      * Gated resolver for save-restore: null unless the buff is known, never
-     * a CustomBuff/DummyBuff guess.
+     * a DummyBuff guess.
      */
     @Nullable
     public static Buff tryByName(String name) {

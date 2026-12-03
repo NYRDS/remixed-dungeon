@@ -14,7 +14,6 @@ import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.levels.objects.Trap;
 import com.nyrds.pixeldungeon.mechanics.PetInventoryManager;
-import com.nyrds.pixeldungeon.mechanics.buffs.CustomBuff;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellFactory;
 import com.nyrds.pixeldungeon.ml.actions.Attack;
@@ -4890,7 +4889,7 @@ public class DebugEndpoints {
             final boolean finalBuffSrc = buffSrc;
             GameLoop.pushUiTaskAndWait(() -> {
                 if (finalBuffSrc) {
-                    finalVictim.damage(finalDmg, new CustomBuff("Burning"));
+                    finalVictim.damage(finalDmg, new Buff("Burning"));
                 } else {
                     Mob attacker = findMobById(finalSrcId);
                     if (attacker != null) {

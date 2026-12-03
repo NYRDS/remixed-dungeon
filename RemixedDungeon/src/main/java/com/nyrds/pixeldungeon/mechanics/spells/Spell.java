@@ -3,6 +3,7 @@ package com.nyrds.pixeldungeon.mechanics.spells;
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.ml.actions.UseSpell;
@@ -24,8 +25,15 @@ import lombok.Getter;
 import lombok.val;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.TestOnly;
+import org.luaj.vm2.LuaTable;
+import org.luaj.vm2.LuaValue;
 
 
+/**
+ * Spell: desc-driven script spell (scripts/spells/&lt;Kind&gt;.lua - the
+ * former CustomSpell, folded in here: no java spell class is registered
+ * anymore). The implicit no-arg state exists for subclasses' field init.
+ */
 public class Spell implements NamedEntityKind {
 
     protected      int level             = 1;
@@ -47,19 +55,69 @@ public class Spell implements NamedEntityKind {
     protected int image = 0;
     protected int imageSize = 16;
 
+    // desc-kind plumbing (null never happens today: all spells are script ones)
+    protected String scriptFile;
+
+    private LuaScript script;
+
     private SpellItem spellItem;
+
+    public Spell(String scriptFile) {
+        this.scriptFile = scriptFile;
+
+        script = new LuaScript("scripts/spells/" + scriptFile, this);
+
+        LuaTable desc = script.run("spellDesc").checktable();
+
+        image = desc.rawget("image").checkint();
+        imageSize = desc.rawget("imageSize").optint(imageSize);
+        imageFile = desc.rawget("imageFile").checkjstring();
+        name = StringsManager.maybeId(desc.rawget("name").checkjstring());
+        info = StringsManager.maybeId(desc.rawget("info").checkjstring());
+        magicAffinity = StringsManager.maybeId(desc.rawget("magicAffinity").checkjstring());
+        targetingType = desc.rawget("targetingType").checkjstring();
+        cooldown      = (float) desc.rawget("cooldown").checkdouble();
+
+        level = (int) desc.rawget("level").checkdouble();
+        spellCost = (int) desc.rawget("spellCost").checkdouble();
+        castTime  = (float) desc.rawget("castTime").checkdouble();
+    }
 
     @LuaInterface
     public boolean cast(@NotNull Char chr, int cell) {
-        return true;
+        if (script == null) {
+            return true;
+        }
+        boolean ret = script.run("castOnCell", chr, cell).optboolean(false);
+        if(ret) {
+            castCallback(chr);
+        }
+        return ret;
     }
 
     protected boolean cast(@NotNull Char chr, @NotNull Char target) {
-        return true;
+        if (script == null) {
+            return true;
+        }
+        boolean ret = script.run("castOnChar", chr, target).optboolean(false);
+        if(ret) {
+            castCallback(chr);
+        }
+        return ret;
     }
 
+
+    // script veto hook: return false to deny the cast; anything else lets the
+    // java base checks (cooldown, SP, possession) decide
     @LuaInterface
     public boolean canCast(@NotNull final Char chr, boolean reallyCast) {
+
+        if (script != null && script.hasMethod("canCast")) {
+            LuaValue verdict = script.run("canCast", chr, reallyCast);
+            if (verdict.isboolean() && !verdict.toboolean()) {
+                return false;
+            }
+        }
 
         float timeToCast = chr.spellCooldown(getEntityKind())-cooldown;
         if(timeToCast < 0) {
@@ -120,6 +178,14 @@ public class Spell implements NamedEntityKind {
 
         chr.spend(castTime);
         chr.getSprite().zap(chr.getPos());
+
+        if (script != null) {
+            boolean ret = script.run("cast", chr).optboolean(false);
+            if(ret) {
+                castCallback(chr);
+            }
+            return ret;
+        }
         return true;
     }
 
@@ -205,6 +271,14 @@ public class Spell implements NamedEntityKind {
     }
 
     public String desc() {
+        // descText(self, spell) returning a string replaces the static Info text
+        // (dynamic descriptions, e.g. SummonDeathling's level-scaled summon limit)
+        if (script != null && script.hasMethod("descText")) {
+            LuaValue text = script.run("descText");
+            if (text.isstring()) {
+                return text.tojstring();
+            }
+        }
         return info;
     }
 
@@ -223,6 +297,9 @@ public class Spell implements NamedEntityKind {
     }
 
     protected int getImage() {
+        if (script != null) {
+            return script.runOptional("image", image, Dungeon.hero);
+        }
         return image;
     }
 
@@ -326,6 +403,9 @@ public class Spell implements NamedEntityKind {
 
     @Override
     public String getEntityKind() {
+        if (scriptFile != null) {
+            return scriptFile;
+        }
         return getClass().getSimpleName();
     }
 

@@ -22,7 +22,6 @@ import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKindWithId;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
-import com.nyrds.pixeldungeon.mechanics.buffs.CustomBuff;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
 import com.nyrds.pixeldungeon.ml.R;
@@ -437,10 +436,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     // caveman: functional invisibility sources - on master every invisibility
     // is a lua buff (Invisibility/Shadows/Cloak), each wearing the INVISIBLE
-    // sprite state, so the CustomBuff count alone is the full set
+    // sprite state, so counting INVISIBLE sprite states over all buffs is the
+    // full set (script-less buffs report NONE)
     private int invisibilitySources() {
         int n = 0;
-        for (CustomBuff b : buffs(CustomBuff.class)) {
+        for (Buff b : buffs()) {
             if (b.charSpriteStatus() == CharSprite.State.INVISIBLE) {
                 n++;
             }
@@ -1161,7 +1161,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
     @NotNull
-    public CustomBuff hunger() {
+    public Buff hunger() {
         if (!(this instanceof Hero)) { //fix it later
             return BuffFactory.hungerDummy();
         }
@@ -1170,11 +1170,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             return BuffFactory.hungerDummy();
         }
 
-        CustomBuff hunger = (CustomBuff) buff(BuffFactory.HUNGER);
+        Buff hunger = buff(BuffFactory.HUNGER);
 
         if (hunger == null) {
             EventCollector.logEvent("null_hunger_on_alive_char");
-            hunger = (CustomBuff) Buff.affect(this, BuffFactory.HUNGER);
+            hunger = Buff.affect(this, BuffFactory.HUNGER);
         }
 
         return hunger;

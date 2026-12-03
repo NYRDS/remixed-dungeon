@@ -6,9 +6,7 @@ import com.watabou.pixeldungeon.Challenges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
@@ -17,13 +15,22 @@ import org.luaj.vm2.LuaTable;
 
 public class SpellFactory {
 
-	static private Map<String, Class<? extends Spell>> mSpellsList;
-	static private Map<String,ArrayList<String>> mSpellsByAffinity;
-
+	// spell categories live in scripts/spells/CustomSpellsList.lua; every spell
+	// is a script one - the former java class registry is gone (folded into Spell)
 	static private final LuaScript script = new LuaScript("scripts/spells/SpellsByAffinity", null);
 
 	static private final Set<String> forbiddenSpells = new HashSet<>();
 
+	// loadSpells requires every spell module once, before any registry read
+	// (same lazy ordering the old java class registry had)
+	static private boolean spellsLoaded = false;
+
+	private static void ensureSpellsLoaded() {
+		if (!spellsLoaded) {
+			spellsLoaded = true;
+			script.run("loadSpells", null);
+		}
+	}
 
 	public static boolean hasSpellForName (String name) {
 		return getAllSpells().contains(name);
@@ -33,25 +40,17 @@ public class SpellFactory {
 	@SneakyThrows
 	public static Spell getSpellByName(String name) {
 		if(hasSpellForName(name)) {
-			Class<? extends Spell> spellClass = getSpellsList().get(name);
-			if (spellClass == null) {
-				return new CustomSpell(name);
-			}
-			return spellClass.newInstance();
-		} else {
-			return getSpellByName(Random.element(getSpellsByAffinity(SpellHelper.AFFINITY_COMMON)));
+			return new Spell(name);
 		}
+		return getSpellByName(Random.element(getSpellsByAffinity(SpellHelper.AFFINITY_COMMON)));
 	}
 
 	@NotNull
 	public static ArrayList<String> getSpellsByAffinity(String affinity) {
+		ensureSpellsLoaded();
 		LuaTable luaList = script.run("getSpellsList", affinity).checktable();
 
 		ArrayList<String> spellList = new ArrayList<>();
-
-		if(getSpellsByAffinity().containsKey(affinity)) {
-			spellList.addAll(getSpellsByAffinity().get(affinity));
-		}
 
 		for (int i = 1;i<=luaList.length();i++) {
 			spellList.add(luaList.rawget(i).checkjstring());
@@ -65,13 +64,10 @@ public class SpellFactory {
 	@NotNull
 	@LuaInterface
 	public static ArrayList<String> getAllSpells() {
+		ensureSpellsLoaded();
 		LuaTable luaList = script.run("getSpellsList").checktable();
 
 		ArrayList<String> spellList = new ArrayList<>();
-
-		for(var aff: getSpellsByAffinity().values()) {
-			spellList.addAll(aff);
-		}
 
 		for (int i = 1;i<=luaList.length();i++) {
 			spellList.add(luaList.rawget(i).checkjstring());
@@ -85,23 +81,6 @@ public class SpellFactory {
 	@LuaInterface
 	public static Spell getRandomSpell() {
 		return getSpellByName(Random.element(getAllSpells()));
-	}
-
-	private static Map<String, ArrayList<String>> getSpellsByAffinity() {
-		getSpellsList();
-		return mSpellsByAffinity;
-	}
-
-	private static Map<String, Class<? extends Spell>> getSpellsList() {
-
-		if(mSpellsList == null) {
-			mSpellsList = new HashMap<>();
-			mSpellsByAffinity = new HashMap<>();
-
-			script.run("loadSpells",null);
-		}
-
-		return mSpellsList;
 	}
 
 	public static void forbid(String spell) {

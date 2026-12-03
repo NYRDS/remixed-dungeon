@@ -3,9 +3,12 @@ package com.nyrds.pixeldungeon.ai;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
-import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.platform.EventCollector;
+import com.nyrds.platform.util.StringsManager;
 import com.nyrds.pixeldungeon.utils.CharsList;
+import com.nyrds.util.ModdingMode;
 import com.watabou.pixeldungeon.Challenges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
@@ -14,25 +17,90 @@ import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.levels.Level;
-import com.watabou.pixeldungeon.utils.Utils;
+import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.utils.Random;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * The script AI state (scripts/ai/&lt;Name&gt;.lua): every stock state is lua
+ * now, so the former abstract java-state base and its sole child CustomMobAi
+ * are folded together here.
+ */
 @LuaInterface
-public abstract class MobAi implements AiState {
+public class MobAi implements AiState {
 
     private static final Map<String, AiState> aiStateInstances = new HashMap<>();
 
-    // all stock AI states are scripts/ai/<Name>.lua now - getStateByTag
-    // serves them via CustomMobAi (case-insensitive old-save tag resolution)
+    final String scriptFile;
+
+    private final LuaScript script;
+
+    // scripts/ai file names by upper-cased tag - old saves carry java states'
+    // all-caps tags ("THIEFFLEEING") that must resolve to the migrated
+    // scripts/ai/<Name>.lua even though asset lookup is case-sensitive
+    private static Map<String, String> aiScripts;
+
+    public MobAi(String scriptFile) {
+        this.scriptFile = resolveScriptName(scriptFile);
+        script = new LuaScript("scripts/ai/" +this.scriptFile, this);
+    }
+
+    private static String resolveScriptName(String tag) {
+        if (ModdingMode.isResourceExists("scripts/ai/" + tag + ".lua")) {
+            return tag;
+        }
+        if (aiScripts == null) {
+            aiScripts = new HashMap<>();
+            for (String file : ModdingMode.listResources("scripts/ai", (dir, name) -> name.endsWith(".lua"))) {
+                String name = file.substring(0, file.length() - 4);
+                aiScripts.put(name.toUpperCase(Locale.ROOT), name);
+            }
+        }
+        return aiScripts.getOrDefault(tag.toUpperCase(Locale.ROOT), tag);
+    }
+
+    // a broken mob AI must not kill the game: log and skip the turn instead of
+    // letting the error escape into the update loop (fatal on the desktop runner)
+    private void actGuarded(Char me) {
+        try {
+            script.run("act", me);
+        } catch (Exception e) {
+            EventCollector.logException(e, "MobAi:" + scriptFile + ":act");
+            GLog.toFile("mob ai error: script=%s handler=act : %s", scriptFile, e.getMessage());
+        }
+    }
 
     @Override
-    @LuaInterface
-    public String getTag() {
-        return getClass().getSimpleName().toUpperCase(Locale.ROOT);
+    public void act(@NotNull Char me) {
+        actGuarded(me);
+    }
+
+    @Override
+    public void gotDamage(Char me, NamedEntityKind src, int dmg) {
+        try {
+            script.run("gotDamage", me, src, dmg);
+        } catch (Exception e) {
+            EventCollector.logException(e, "MobAi:" + scriptFile + ":gotDamage");
+            GLog.toFile("mob ai error: script=%s handler=gotDamage : %s", scriptFile, e.getMessage());
+        }
+    }
+
+	@Override
+	@LuaInterface
+	public String getTag() {
+		return scriptFile;
+	}
+
+    @Override
+    public String status(Char me) {
+        return StringsManager.maybeId(script.runOptional("status","CustomAi:"+scriptFile, me));
+    }
+
+    @Override
+    public void onDie(@NotNull Char me) { // do nothing, we are dead already...
     }
 
     @LuaInterface
@@ -103,11 +171,6 @@ public abstract class MobAi implements AiState {
             mob.setEnemy(hero);
             mob.notice();
         }
-    }
-
-    @Override
-    public String status(Char me) {
-        return Utils.format(R.string.MobAi_status, me.getName(), getTag());
     }
 
     @LuaInterface
@@ -222,19 +285,10 @@ public abstract class MobAi implements AiState {
             return aiState;
         }
 
-        aiState = new CustomMobAi(stateTag);
+        aiState = new MobAi(stateTag);
 
         aiStateInstances.put(tag, aiState);
 
         return aiState;
-    }
-
-
-    public static AiState getStateByClass(@NotNull Class<? extends AiState> stateClass) {
-        return aiStateInstances.get(stateClass.getSimpleName().toUpperCase(Locale.ROOT));
-    }
-
-    @Override
-    public void onDie(@NotNull Char me) { // do nothing, we are dead already...
     }
 }
