@@ -33,7 +33,6 @@ public abstract class MobAi implements AiState {
         registerAiState(Wandering.class);
         registerAiState(Hunting.class);
         registerAiState(Fleeing.class);
-        registerAiState(ThiefFleeing.class);
         registerAiState(Horrified.class);
         registerAiState(RunningAmok.class);
         registerAiState(ControlledAi.class);
@@ -49,7 +48,8 @@ public abstract class MobAi implements AiState {
         return getClass().getSimpleName().toUpperCase(Locale.ROOT);
     }
 
-    protected void seekRevenge(Char me, NamedEntityKind src) {
+    @LuaInterface
+    public static void seekRevenge(Char me, NamedEntityKind src) {
         if(src == me) { //no selfharm
             return;
         }
@@ -151,7 +151,7 @@ public abstract class MobAi implements AiState {
     }
 
 
-    protected Char chooseEnemy(@NotNull Char me, float attentionFactor) {
+    protected static Char chooseEnemy(@NotNull Char me, float attentionFactor) {
 
         attentionFactor *= me.getAttentionFactor();
         attentionFactor *= GameLoop.getDifficultyFactor();
