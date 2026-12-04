@@ -246,6 +246,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Bishop_remove_curse">Gỡ lời nguyền - %d g</string>
     <string name="Bishop_text">Ngày đêm con cầu nguyện cho ngươi, đứa trẻ của ta.</string>
     <string name="Bishop_title">Giám mục</string>
+    <string name="BlackCat_AiStatus">Con mèo này đang làm những việc thường ngày của mèo</string>
     <string name="BlackCat_Desc">Đây là một con mèo đen</string>
     <string name="BlackCat_Gender">feminine</string>
     <string name="BlackCat_Name">Mèo đen</string>
@@ -900,6 +901,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroClass_GnollPerks_4">Gnoll không tấn công Gnoll khác trừ khi bị khiêu khích</string>
     <string name="HeroClass_HunPerks_0">Thợ săn bắt đầu với 15 điểm Sức khỏe.</string>
     <string name="HeroClass_HunPerks_1">Các Nữ Thợ Săn bắt đầu với một bumerang độc đáo có thể nâng cấp.</string>
+    <string name="HeroClass_HunPerks_2">Nữ săn bắn thành thạo với vũ khí tầm xa và nhận thưởng sát thương cho sức mạnh vượt quá yêu cầu khi sử dụng chúng.</string>
     <string name="HeroClass_HunPerks_3">Các Nữ Thợ Săn hồi phục nhiều máu hơn từ giọt sương.</string>
     <string name="HeroClass_HunPerks_4">Các Nữ Săn Bắt có thể cảm nhận quái vật lân cận ngay cả khi chúng bị che khuất bởi chướng ngại vật.</string>
     <string name="HeroClass_Mag">pháp sư</string>
@@ -911,6 +913,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroClass_MagPerks_5">Cuộn giấy Nhận diện đã được nhận diện ngay từ đầu.</string>
     <string name="HeroClass_Necromancer">pháp sư</string>
     <string name="HeroClass_NecromancerPerks_0">Necromancer bắt đầu với 15 điểm Sức khỏe.</string>
+    <string name="HeroClass_NecromancerPerks_1">Pháp sư gọi hồn sử dụng mana để thi triển pháp thuật Chết chóc.</string>
     <string name="HeroClass_NecromancerPerks_2">Pháp sư gọi hồn bắt đầu với một chiếc áo choàng độc đáo, cấp 1 điểm mana cho mỗi sinh vật bị tiêu diệt.</string>
     <string name="HeroClass_NecromancerPerks_3">Pháp sư gọi hồn bắt đầu với một chiếc chìa khóa xương cấp 7.</string>
     <string name="HeroClass_None">thường dân</string>
@@ -1121,6 +1124,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="KoboldIcemancer_Desc">Kobold Icemancer (Pháp sư băng Kobold) là tinh hoa của xã hội. Những chiến binh nổi bật, pháp sư và quan trọng hơn hết là các nhà khoa học. Các bậc thầy băng cổ đại nắm vững nghệ thuật chi phối băng, tạo ra các cơ chế phức tạp được tăng cường bằng các phép thuật đặc biệt.</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">Bolt băng của %s đã giết bạn...</string>
+    <string name="KoboldIcemancer_Name">kobold băng pháp sư</string>
     <string name="KoboldIcemancer_Name_Objective">kobold băng thuật</string>
     <string name="Kobold_Desc">Người ta tin rằng Kobold chỉ là truyền thuyết. Là tổ tiên của loài quỷ lùn, kobold cư ngụ trong những hang động sâu và lạnh nhất. Người ta cũng kể rằng giống loài này đã làm chủ kỹ nghệ và máy móc từ lâu trước khi người lùn làm được điều đó.</string>
     <string name="Kobold_Gender">masculine</string>
@@ -2369,6 +2373,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndDonate_gold">vàng</string>
     <string name="WndDonate_goldDonate">quyên góp vàng</string>
     <string name="WndDonate_goldDonateText">Cảm ơn sự giúp đỡ của bạn</string>
+    <string name="WndDonate_notConnected">không có kết nối :(</string>
     <string name="WndDonate_royal">hoàng gia</string>
     <string name="WndDonate_royalDonate">quyên góp hoàng gia</string>
     <string name="WndDonate_royalDonateText">Tôi không muốn nghe có vẻ kỳ lạ, nhưng bằng cách này, bạn thực sự đang nuôi sống các nhà phát triển.</string>
@@ -2401,6 +2406,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndHats_EquipButton">Trang bị</string>
     <string name="WndHats_InfoButton">Xem xét</string>
     <string name="WndHats_ListTitle">Danh sách Phụ kiện</string>
+    <string name="WndHats_NoConnectionMsg">Không thể kết nối với Google Play.</string>
     <string name="WndHats_Purchased">Đã có!</string>
     <string name="WndHats_SlotTitle">Đã trang bị</string>
     <string name="WndHats_UnequipButton">Tháo ra</string>
@@ -2838,6 +2844,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_stock_desc">Thực phẩm được cất giữ ở đây, cùng với một đống đồ linh tinh đủ loại và màu sắc.</string>
     <string name="town_deco_stock_name">kho</string>
     <string name="town_deco_stone_wall_broken_desc">Bức tường đá cũ, trong tình trạng tồi tệ</string>
+    <string name="town_deco_stone_wall_broken_name">Bức tường gãy</string>
     <string name="town_deco_stone_wall_desc">Không hiểu sao bức tường này lại tỏa ra hơi ấm và có vẻ hơi ẩm.</string>
     <string name="town_deco_stone_wall_name">Tường đá</string>
     <string name="town_deco_stones_desc">Chỉ là một đống đá.</string>
@@ -2888,6 +2895,13 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
 
 
 

@@ -2361,6 +2361,8 @@
     <string name="VileEssence_Name">邪恶精华</string>
     <string name="Viscosity_Status">延缓 %d 点伤害</string>
     <string name="Viscosity_Txt">粘稠之%s</string>
+    <string name="VkPlayLink_doneDesktop">完成！账号已关联。在移动版中使用相同的 VK ID 登录即可禁用广告。</string>
+    <string name="VkPlayLink_linked">广告已禁用至 %s。</string>
     <string name="WandHolster_Info">这个精致的法杖套是用一种珍稀动物的皮毛制成的。它最多可以放进 %d 支法杖</string>
     <string name="WandHolster_Name">法杖套</string>
     <string name="WandMaker_Berry1">哦，在这地方遇到一个正常人对我来说真是个惊喜！我来这儿的原因是为了寻找一枚腐莓种子。作为一名魔法使用者，我有能力击败这里的生物，但我所剩的时间不多了，这就很尴尬了啊。没准你可以帮我？我很乐意用我最好的一根法杖来交换。</string>
@@ -3089,6 +3091,8 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
+
 
 
 
