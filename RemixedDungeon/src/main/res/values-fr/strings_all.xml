@@ -2244,6 +2244,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="StartScene_UnlockElf">Pour débloquer cette classe, vaincs le Roi avec n\'importe quelle autre classe</string>
     <string name="StartScene_UnlockGnoll">Pour débloquer cette classe, vous devez persuader le prêtre de la ville de guérir un Gnoll brutal.</string>
     <string name="StartScene_UnlockNecromancer">Pour débloquer cette classe, tuez la Liche avec un aventurier d\'une autre classe.</string>
+    <string name="StartScene_UnlockPriest">Pour débloquer Prêtre — terminez la quête de l\'Évêque dans l\'Église</string>
     <string name="StartScene_Warning">Votre progression actuelle sera perdue.</string>
     <string name="StartScene_WinGame">Pour débloquer les \"Challenges\", finissez le jeu avec n\'importe quel personnage.</string>
     <string name="StartScene_Yes">Oui, une nouvelle partie</string>
@@ -2400,6 +2401,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="VileEssence_Name">Essence Vile</string>
     <string name="Viscosity_Status">%d différée</string>
     <string name="Viscosity_Txt">%s visqueuse</string>
+    <string name="VkPlayLink_desc">Acheté Remixed Pixel Dungeon sur PC via VK Play ? Connectez-vous avec le même identifiant VK et la publicité dans cette version mobile sera désactivée.</string>
     <string name="VkPlayLink_done">Terminé ! Les publicités sont désactivées jusqu\'au %s.</string>
     <string name="VkPlayLink_doneDesktop">Terminé ! Compte lié. Connectez-vous avec le même VK ID sur la version mobile pour désactiver les publicités là-bas.</string>
     <string name="VkPlayLink_failed">Impossible de confirmer l\'achat. Vérifiez votre connexion Internet et réessayez.</string>
@@ -3152,6 +3154,8 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
+
 
 
 

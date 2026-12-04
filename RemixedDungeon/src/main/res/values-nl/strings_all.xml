@@ -1188,6 +1188,7 @@
     <string name="Journal_Alchemy">Alchemieketel</string>
     <string name="Journal_Azuterron">Onbekende</string>
     <string name="Journal_Caged_Kobold">Kobold in een kooi</string>
+    <string name="Journal_Garden">Tuin</string>
     <string name="Journal_Ghost">Verdrietige geest</string>
     <string name="Journal_Imp">Ambitieuze ketter</string>
     <string name="Journal_PlagueDoctorNPC">pestdokter</string>
@@ -1988,6 +1989,7 @@
     <string name="Scroll_Runes_3">YNGVI</string>
     <string name="Scroll_Runes_4">GYFU</string>
     <string name="Scroll_Runes_5">RAIDO</string>
+    <string name="Scroll_Runes_6">ISAZ</string>
     <string name="Scroll_Runes_7">MANNAZ</string>
     <string name="Scroll_Runes_8">NAUDIZ</string>
     <string name="Scroll_Runes_9">BERKANAN</string>
@@ -3093,6 +3095,8 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
 
 
 
