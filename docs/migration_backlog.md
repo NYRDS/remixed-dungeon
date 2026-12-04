@@ -71,6 +71,11 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
 - Effects 59 + sprites 13 — hot-path visuals.
 - Non-game windows: mod installer, store links (WndVkPlayLink), ads UI (WndQuest base,
   WndDontLikeAds, WndMovieTheatre, ServiceManNPC), WndError (crash-path) — Mike ruling 2026-12-03.
+- Not-for-modding game-flow windows (Mike ruling 2026-12-04): WndSaveSlotSelect
+  (484L), WndInGameMenu (143L), WndMenuCommon (113L), WndSettingsInGame (98L),
+  WndRanking (353L) — stay java. Remaining layer-3 window candidates:
+  WndBag (475L, keystone — item flows + mod UIs), WndItem, WndJournal,
+  WndStory.
 - Scenes/ui/windows widget core — not entities.
 - QuestBridge — dies automatically inside the level-tree round; quests already lua
   (scripts/lib/quest.lua, all 7 campaign quests).
