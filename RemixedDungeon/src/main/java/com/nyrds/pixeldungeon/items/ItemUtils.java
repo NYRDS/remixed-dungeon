@@ -42,10 +42,6 @@ import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.Glyph;
 import com.watabou.pixeldungeon.items.bags.Bag;
-import com.watabou.pixeldungeon.items.food.Food;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -114,7 +110,7 @@ public class ItemUtils {
 
 	@LuaInterface
 	public static boolean isFood(@NotNull Item item) {
-		return item instanceof Food;
+		return item.isFoodFamily();
 	}
 
 	// hero-script gates: Gladiator combo / Battlemage+Shaman wand procs
@@ -794,8 +790,8 @@ public class ItemUtils {
 	 */
 	@LuaInterface
 	public static Item chaosFuseResult(@NotNull Item item) {
-		if (item instanceof Scroll) {
-			Item newItem = new ScrollOfWeaponUpgrade();
+		if (item.isScrollFamily()) {
+			Item newItem = ItemFactory.itemByName(Item.SCROLL_WEAPON_UPGRADE);
 			GLog.p(StringsManager.getVar(R.string.ChaosCrystal_ScrollFused), newItem.name());
 			return newItem;
 		}
@@ -873,10 +869,10 @@ public class ItemUtils {
 		if (EquipableItem.isMeleeFamily(item)) {
 			return "MeleeWeapon";
 		}
-		if (item instanceof Scroll) {
+		if (item.isScrollFamily()) {
 			return "Scroll";
 		}
-		if (item instanceof Potion) {
+		if (item.isPotionFamily()) {
 			return "Potion";
 		}
 		if (item instanceof EquipableItem && ((EquipableItem) item).isRing()) {

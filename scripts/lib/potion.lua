@@ -26,7 +26,16 @@ potion.desc = function(self)
     return {}
 end
 
+-- init wraps the kind's desc so every desc call carries the family key:
+-- family = "potion" (java dispatch reads it from the desc; a missing
+-- family is a kind-authoring error and logs).
 potion.init = function(desc)
+    local kindDesc = desc.desc
+    desc.desc = function(self, ...)
+        local d = kindDesc and kindDesc(self, ...) or {}
+        d.family = "potion"
+        return d
+    end
     setmetatable(desc, potion)
     return desc
 end

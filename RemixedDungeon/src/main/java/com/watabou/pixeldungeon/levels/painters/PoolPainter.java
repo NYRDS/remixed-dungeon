@@ -10,7 +10,6 @@ import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -59,7 +58,7 @@ public class PoolPainter extends Painter {
 		level.putLevelObject( LevelObjectsFactory.PEDESTAL, pos);
 
 		
-		level.addItemToSpawn( ItemFactory.itemByName(Potion.INVISIBILITY) );
+		level.addItemToSpawn( ItemFactory.itemByName(Item.POTION_INVISIBILITY) );
 		
 		for (int i=0; i < NPIRANHAS; i++) {
 			Mob piranha = MobFactory.mobByName(MobFactory.PIRANHA);

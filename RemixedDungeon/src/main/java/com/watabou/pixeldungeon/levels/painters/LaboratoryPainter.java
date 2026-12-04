@@ -8,7 +8,6 @@ import com.watabou.pixeldungeon.actors.blobs.Blob;
 import com.watabou.pixeldungeon.actors.blobs.BlobFactory;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -58,7 +57,7 @@ public class LaboratoryPainter extends Painter {
 	private static Item prize( Level level ) {
 		
 		Item prize = level.itemToSpanAsPrize();
-		if (prize instanceof Potion) {
+		if (prize.isPotionFamily()) {
 			return prize;
 		} else if (prize != ItemsList.DUMMY) {
 			level.addItemToSpawn( prize );

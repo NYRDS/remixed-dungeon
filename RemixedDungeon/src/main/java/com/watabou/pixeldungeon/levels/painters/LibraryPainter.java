@@ -7,8 +7,6 @@ import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.scrolls.BlankScroll;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -69,7 +67,7 @@ public class LibraryPainter extends Painter {
 			level.drop(prize(level), pos, Heap.Type.HEAP);
 
 			if (Random.Int(4) == 0) {
-				level.drop(new BlankScroll(), pos, Heap.Type.HEAP);
+				level.drop(ItemFactory.itemByName(Item.SCROLL_BLANK), pos, Heap.Type.HEAP);
 			} else {
 				if (Random.Int(4) == 0) {
 					level.drop(ItemFactory.itemByName("Codex"), pos, Heap.Type.HEAP);
@@ -84,7 +82,7 @@ public class LibraryPainter extends Painter {
 	private static Item prize(Level level) {
 
 		Item prize = level.itemToSpanAsPrize();
-		if (prize instanceof Scroll) {
+		if (prize.isScrollFamily()) {
 			return prize;
 		} else if (prize != ItemsList.DUMMY) {
 			level.addItemToSpawn(prize);

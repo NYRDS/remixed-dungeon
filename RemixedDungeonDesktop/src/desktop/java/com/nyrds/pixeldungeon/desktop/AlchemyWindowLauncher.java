@@ -10,8 +10,7 @@ import com.nyrds.platform.game.RemixedDungeon;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.items.EquipableItem;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
+import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 
@@ -66,8 +65,8 @@ public class AlchemyWindowLauncher extends RemixedDungeon {
             // This must happen AFTER the framework is initialized to avoid null Gdx.files
             EquipableItem.initWandWoods();
             EquipableItem.initRingGems();
-            Scroll.initLabels();
-            Potion.initColors();
+            Item.initScrollLabels();
+            Item.initPotionColors();
 
             // Initialize the hero to avoid null pointer exceptions
             Dungeon.hero = new Hero();

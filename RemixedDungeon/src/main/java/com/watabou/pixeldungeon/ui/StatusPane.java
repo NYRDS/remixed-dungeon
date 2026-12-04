@@ -18,7 +18,7 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.effects.Speck;
 import com.watabou.pixeldungeon.effects.particles.BloodParticle;
-import com.watabou.pixeldungeon.items.keys.Key;
+import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.PixelScene;
@@ -136,7 +136,7 @@ public class StatusPane extends Component {
         depth.hardlight(0xCACFC2);
         add(depth);
 
-        Key.countIronKeys();
+        Item.countIronKeys();
         keys = new BitmapText(PixelScene.getFont1x());
         keys.hardlight(0xCACFC2);
         add(keys);
@@ -287,7 +287,7 @@ public class StatusPane extends Component {
             level.setY(PixelScene.align(27.5f - level.baseLine() / 2));
         }
 
-        int k = Key.curDepthQuantity;
+        int k = Item.curDepthKeys;
         if (k != lastKeys) {
             lastKeys = k;
             keys.text(Integer.toString(lastKeys));

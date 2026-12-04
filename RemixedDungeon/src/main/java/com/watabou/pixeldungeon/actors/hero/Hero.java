@@ -40,10 +40,6 @@ import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.effects.CheckedCell;
 import com.watabou.pixeldungeon.effects.SpellSprite;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.food.Food;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.levels.features.Chasm;
@@ -340,8 +336,8 @@ public class Hero extends Char {
         var itemText = item.name();
 
         if (item.announcePickUp()) {
-            if ((ScrollOfUpgrade.KIND.equals(item.getEntityKind()) && item.isIdentified())
-                    || (item instanceof Potion && Potion.STRENGTH.equals(item.getEntityKind()) && ((Potion) item).isKnown())) {
+            if ((Item.SCROLL_UPGRADE.equals(item.getEntityKind()) && item.isIdentified())
+                    || (item.isPotionFamily() && Item.POTION_STRENGTH.equals(item.getEntityKind()) && item.isKnown())) {
                 itemText = Text.color(item.name(), CharSprite.POSITIVE);
             }
         }
@@ -716,14 +712,14 @@ public class Hero extends Char {
                             GameScene.discoverTile(p);
                             level.set(p, Terrain.discover(oldValue));
                             GameScene.updateMapPair(p);
-                            Scroll.discoverStatic(p);
+                            Item.discoverStatic(p);
                             smthFound = true;
                         }
 
                         LevelObject obj = level.getTopLevelObject(p);
                         if (obj != null && obj.secret()) {
                             obj.discover();
-                            Scroll.discoverStatic(p);
+                            Item.discoverStatic(p);
                             smthFound = true;
                         }
                     }
@@ -818,10 +814,10 @@ public class Hero extends Char {
             }
         } else if (heroClass == HeroClass.MAGE) {
             getBelongings().charge(false);
-            Scroll.chargeFx(this);
+            Item.chargeFx(this);
         }
 
-        doOperate(Food.TIME_TO_EAT);
+        doOperate(Item.TIME_TO_EAT);
 
         SpellSprite.show(this, SpellSprite.FOOD);
         Sample.INSTANCE.play(Assets.SND_EAT);

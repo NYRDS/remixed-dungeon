@@ -8,7 +8,7 @@ import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.Heap;
-import com.watabou.pixeldungeon.items.keys.Key;
+import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.utils.GLog;
 
@@ -28,7 +28,7 @@ public class OpenChest extends CharAction {
             if (heap != null && (heap.type == Heap.Type.CHEST || heap.type == Heap.Type.TOMB || heap.type == Heap.Type.SKELETON
                     || heap.type == Heap.Type.LOCKED_CHEST || heap.type == Heap.Type.CRYSTAL_CHEST || heap.type == Heap.Type.MIMIC)) {
 
-                final Key[] theKey = {null};
+                final Item[] theKey = {null};
 
                 if (heap.type == Heap.Type.LOCKED_CHEST || heap.type == Heap.Type.CRYSTAL_CHEST) {
 
@@ -45,7 +45,7 @@ public class OpenChest extends CharAction {
                     theKey[0].removeItemFrom(hero);
                 }
 
-                hero.doOperate(Key.TIME_TO_UNLOCK, dst, () -> {
+                hero.doOperate(Item.TIME_TO_UNLOCK, dst, () -> {
                     switch (heap.type) {
                         case TOMB:
                             Sample.INSTANCE.play(Assets.SND_TOMB);

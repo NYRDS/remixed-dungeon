@@ -50,9 +50,6 @@ import com.watabou.pixeldungeon.effects.particles.FlowParticle;
 import com.watabou.pixeldungeon.effects.particles.WindParticle;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.food.Food;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.levels.features.Chasm;
 import com.watabou.pixeldungeon.levels.features.Door;
 import com.watabou.pixeldungeon.levels.features.HighGrass;
@@ -617,11 +614,11 @@ public abstract class Level implements Bundlable {
 		if (!isBossLevel()) {
 			addItemToSpawn(Treasury.getLevelTreasury().random(Treasury.Category.FOOD));
 			if (Dungeon.posNeeded()) {
-				addItemToSpawn(ItemFactory.itemByName(Potion.STRENGTH));
+				addItemToSpawn(ItemFactory.itemByName(Item.POTION_STRENGTH));
 				Dungeon.potionOfStrength++;
 			}
 			if (Dungeon.soeNeeded()) {
-				addItemToSpawn(new ScrollOfUpgrade());
+				addItemToSpawn(ItemFactory.itemByName(Item.SCROLL_UPGRADE));
 				Dungeon.scrollsOfUpgrade++;
 			}
 			if (Dungeon.asNeeded()) {
@@ -634,7 +631,7 @@ public abstract class Level implements Bundlable {
 			}
 
 			if (Random.Int(15) == 0 && Dungeon.depth > 5) {
-				addItemToSpawn(ItemFactory.itemByName(Food.PSEUDO_PASTY));
+				addItemToSpawn(ItemFactory.itemByName(Item.FOOD_PSEUDO_PASTY));
 			}
 
 			if (Random.Int(2) == 0) {

@@ -41,10 +41,6 @@ public class RemixedDungeon extends Game {
 	public RemixedDungeon() {
 		super(TitleScene.class);
 
-		// remix 0.5
-		com.watabou.utils.Bundle.addAlias(
-				com.watabou.pixeldungeon.items.food.Food.class,
-				"com.watabou.pixeldungeon.items.food.Food");
 		// remix 23.2.alpha — weapons are data now, alias to the Claymore kind
 		com.watabou.utils.Bundle.addKindAlias(
 				"Claymore",

@@ -28,7 +28,16 @@ scroll.identifyTail = function(self, scrollItem, reader)
     reader:spend(1) -- Scroll.TIME_TO_READ
 end
 
+-- init wraps the kind's desc so every desc call carries the family key:
+-- family = "scroll" (java dispatch reads it from the desc; a missing
+-- family is a kind-authoring error and logs).
 scroll.init = function(desc)
+    local kindDesc = desc.desc
+    desc.desc = function(self, ...)
+        local d = kindDesc and kindDesc(self, ...) or {}
+        d.family = "scroll"
+        return d
+    end
     setmetatable(desc, scroll)
     return desc
 end

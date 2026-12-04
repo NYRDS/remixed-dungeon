@@ -16,8 +16,6 @@ import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -412,7 +410,7 @@ public class Badges {
 
 	public static void validateAllPotionsIdentified() {
 		if (Dungeon.hero.isAlive() &&
-				!local.contains(Badge.ALL_POTIONS_IDENTIFIED) && Potion.allKnown()) {
+				!local.contains(Badge.ALL_POTIONS_IDENTIFIED) && Item.allPotionsKnown()) {
 
 			Badge badge = Badge.ALL_POTIONS_IDENTIFIED;
 			local.add(badge);
@@ -424,7 +422,7 @@ public class Badges {
 
 	public static void validateAllScrollsIdentified() {
 		if (Dungeon.hero.isAlive() &&
-				!local.contains(Badge.ALL_SCROLLS_IDENTIFIED) && Scroll.allKnown()) {
+				!local.contains(Badge.ALL_SCROLLS_IDENTIFIED) && Item.allScrollsKnown()) {
 
 			Badge badge = Badge.ALL_SCROLLS_IDENTIFIED;
 			local.add(badge);

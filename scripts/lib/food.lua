@@ -36,7 +36,16 @@ food.desc = function(self)
     return {}
 end
 
+-- init wraps the kind's desc so every desc call carries the family key:
+-- family = "food" (java dispatch reads it from the desc; a missing
+-- family is a kind-authoring error and logs).
 food.init = function(desc)
+    local kindDesc = desc.desc
+    desc.desc = function(self, ...)
+        local d = kindDesc and kindDesc(self, ...) or {}
+        d.family = "food"
+        return d
+    end
     setmetatable(desc, food)
     return desc
 end

@@ -7,7 +7,6 @@ import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -60,7 +59,7 @@ public class TrapsPainter extends Painter {
 			level.drop( prize( level ), pos, Heap.Type.HEAP );
 		}
 		
-		level.addItemToSpawn( ItemFactory.itemByName(Potion.LEVITATION) );
+		level.addItemToSpawn( ItemFactory.itemByName(Item.POTION_LEVITATION) );
 	}
 	
 	private static Item prize( Level level ) {

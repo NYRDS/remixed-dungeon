@@ -7,10 +7,6 @@ import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.food.Food;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfIdentify;
 import com.watabou.pixeldungeon.levels.LastShopLevel;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
@@ -98,24 +94,24 @@ public class ShopPainter extends Painter {
 					case 2:
 						break;
 				}
-				stock( level, shopkeeper, ItemFactory.itemByName(Potion.HEALING) );
-				stock( level, shopkeeper, ItemFactory.itemByName(Potion.EXPERIENCE));
-				stock( level, shopkeeper, ItemFactory.itemByName(Potion.MIGHT));
+				stock( level, shopkeeper, ItemFactory.itemByName(Item.POTION_HEALING) );
+				stock( level, shopkeeper, ItemFactory.itemByName(Item.POTION_EXPERIENCE));
+				stock( level, shopkeeper, ItemFactory.itemByName(Item.POTION_MIGHT));
 				break;
 		}
 
-		stock( level, shopkeeper, ItemFactory.itemByName(Potion.HEALING) );
+		stock( level, shopkeeper, ItemFactory.itemByName(Item.POTION_HEALING) );
 		for (int i=0; i < 2; i++) {
 			stock( level, shopkeeper, Treasury.getLevelTreasury().random( Treasury.Category.POTION ) );
 		}
 
-		stock( level, shopkeeper, new ScrollOfIdentify() );
-		stock( level, shopkeeper, ItemFactory.itemByName(Scroll.REMOVE_CURSE) );
-		stock( level, shopkeeper, ItemFactory.itemByName(Scroll.MAGIC_MAPPING) );
+		stock( level, shopkeeper, ItemFactory.itemByName(Item.SCROLL_IDENTIFY) );
+		stock( level, shopkeeper, ItemFactory.itemByName(Item.SCROLL_REMOVE_CURSE) );
+		stock( level, shopkeeper, ItemFactory.itemByName(Item.SCROLL_MAGIC_MAPPING) );
 		stock( level, shopkeeper, Treasury.getLevelTreasury().random( Treasury.Category.SCROLL ) );
 
-		stock( level, shopkeeper, ItemFactory.itemByName(Food.OVERPRICED_RATION) );
-		stock( level, shopkeeper, ItemFactory.itemByName(Food.OVERPRICED_RATION) );
+		stock( level, shopkeeper, ItemFactory.itemByName(Item.FOOD_OVERPRICED_RATION) );
+		stock( level, shopkeeper, ItemFactory.itemByName(Item.FOOD_OVERPRICED_RATION) );
 
 		stock( level, shopkeeper, ItemFactory.itemByName("Ankh") );
 

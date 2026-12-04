@@ -12,9 +12,6 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.food.Food;
-import com.watabou.pixeldungeon.items.scrolls.BlankScroll;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.plants.Seed;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.ui.ItemSlot;
@@ -150,13 +147,13 @@ class ItemButton extends ItemSlot {
                         enableItem=(item instanceof Seed);
                         break;
                     case INSCRIBABLE:
-                        enableItem=(EquipableItem.isArmorFamily(item) || item instanceof BlankScroll);
+                        enableItem=(EquipableItem.isArmorFamily(item) || Item.SCROLL_BLANK.equals(item.getEntityKind()));
                         break;
                     case MOISTABLE:
-                        enableItem=(EquipableItem.isArrowKind(item) || item instanceof Scroll || (item instanceof Food && ((Food) item).isRotten()));
+                        enableItem=(EquipableItem.isArrowKind(item) || item.isScrollFamily() || item.isRotten());
                         break;
                     case FUSEABLE:
-                        enableItem=(item instanceof Scroll || EquipableItem.isMeleeFamily(item) || EquipableItem.isArmorFamily(item) || EquipableItem.isBowKind(item) || EquipableItem.isWandFamily(item) || EquipableItem.isShieldFamily(item));
+                        enableItem=(item.isScrollFamily() || EquipableItem.isMeleeFamily(item) || EquipableItem.isArmorFamily(item) || EquipableItem.isBowKind(item) || EquipableItem.isWandFamily(item) || EquipableItem.isShieldFamily(item));
                         break;
                     case UPGRADABLE_WEAPON:
                         enableItem=((EquipableItem.isMeleeFamily(item) || EquipableItem.isMissileFamily(item)) && (item.isUpgradable()));

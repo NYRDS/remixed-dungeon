@@ -45,8 +45,6 @@ import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.Glyph;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.DeadEndLevel;
 import com.watabou.pixeldungeon.levels.Level;
@@ -216,8 +214,8 @@ public class Dungeon {
 
                 EquipableItem.initWandWoods();
                 EquipableItem.initRingGems();
-                Scroll.initLabels();
-                Potion.initColors();
+                Item.initScrollLabels();
+                Item.initPotionColors();
 
                 depth = 0;
 
@@ -624,8 +622,8 @@ public class Dungeon {
         Journal.storeInBundle(bundle);
         Logbook.storeInBundle(bundle);
 
-        Scroll.save(bundle);
-        Potion.save(bundle);
+        Item.saveScrollStatus(bundle);
+        Item.savePotionStatus(bundle);
         EquipableItem.saveWandStatus(bundle);
         EquipableItem.saveRingStatus(bundle);
         QuickSlot.save(bundle);
@@ -776,8 +774,8 @@ public class Dungeon {
 
         // item status handlers must exist before pets are constructed:
         // mob loot defs (json or ctor) may build potions/wands/scrolls/rings
-        Scroll.restore(bundle);
-        Potion.restore(bundle);
+        Item.restoreScrollStatus(bundle);
+        Item.restorePotionStatus(bundle);
         EquipableItem.restoreWandStatus(bundle);
         EquipableItem.restoreRingStatus(bundle);
         QuickSlot.restore(bundle);

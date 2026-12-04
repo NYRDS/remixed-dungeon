@@ -267,7 +267,8 @@ local RPD = {
     -- discover sparkle lives on the Scroll framework now. Old callers used
     -- RPD.ScrollOfMagicMapping:discover(cell) - RPD.Scroll:discoverStatic(cell)
     -- is the replacement.
-    Scroll = luajava.bindClass("com.watabou.pixeldungeon.items.scrolls.Scroll"),
+    -- Scroll folded into Item root (scroll family); statics live on Item
+    Scroll = luajava.bindClass("com.watabou.pixeldungeon.items.Item"),
     Accessory = Accessory,
     GameControl = GameControl,
     AlchemyPot = AlchemyPot,

@@ -5,7 +5,7 @@ import android.annotation.SuppressLint;
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.Treasury;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellFactory;
-import com.watabou.pixeldungeon.items.potions.Potion;
+import com.watabou.pixeldungeon.items.Item;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -49,7 +49,7 @@ public class Challenges {
 
 		Objects.requireNonNull(forbiddenCategories.get(NO_FOOD)).add(Treasury.Category.FOOD.name());
 		Objects.requireNonNull(forbiddenCategories.get(NO_ARMOR)).add(Treasury.Category.ARMOR.name());
-		Objects.requireNonNull(forbiddenCategories.get(NO_HEALING)).add(Potion.HEALING);
+		Objects.requireNonNull(forbiddenCategories.get(NO_HEALING)).add(Item.POTION_HEALING);
 		Objects.requireNonNull(forbiddenCategories.get(NO_HERBALISM)).add(Treasury.Category.SEED.name());
 		Objects.requireNonNull(forbiddenCategories.get(NO_HERBALISM)).add("Dewdrop");
 		Objects.requireNonNull(forbiddenCategories.get(NO_HERBALISM)).add("DewVial");

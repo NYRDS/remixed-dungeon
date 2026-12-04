@@ -41,7 +41,6 @@ import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.effects.Flare;
 import com.watabou.pixeldungeon.effects.Pushing;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.features.Chasm;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
@@ -983,7 +982,7 @@ public class Mob extends Char implements IZapper {
             // java Boss ctor semantics: uncapturable, death/psionic-blast proof
             canBePet = false;
             addResistanceKind(Enchantment.KIND_DEATH);
-            addResistanceKind(Scroll.PSIONIC_BLAST);
+            addResistanceKind(Item.SCROLL_PSIONIC_BLAST);
         }
 
         battleMusic = classDesc.optString("battleMusic", "");

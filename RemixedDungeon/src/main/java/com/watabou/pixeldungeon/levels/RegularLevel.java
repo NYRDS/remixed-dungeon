@@ -9,7 +9,6 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.levels.Room.Type;
 import com.watabou.pixeldungeon.levels.painters.ExitPainter;
 import com.watabou.pixeldungeon.levels.painters.Painter;
@@ -700,7 +699,7 @@ public abstract class RegularLevel extends CustomLevel {
 
 		for (Item item : itemsToSpawn) {
 			int cell = randomDropCell();
-			if (ScrollOfUpgrade.KIND.equals(item.getEntityKind())) {
+			if (Item.SCROLL_UPGRADE.equals(item.getEntityKind())) {
 
 				while (!isCellSafeForPrize(cell)) {
 					cell = randomDropCell();

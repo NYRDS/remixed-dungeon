@@ -7,7 +7,7 @@ import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.items.keys.Key;
+import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -22,7 +22,7 @@ public class Unlock extends CharAction {
     public void act(@NotNull Char hero) {
         Level level = hero.level();
         if (level.adjacent(hero.getPos(), dst)) {
-            Key theKey = null;
+            Item theKey = null;
             int door = level.map[dst];
 
             if (door == Terrain.LOCKED_DOOR) {
@@ -45,7 +45,7 @@ public class Unlock extends CharAction {
                         EventCollector.logException("trying to unlock tile:" + door);
                 }
 
-                hero.doOperate(Key.TIME_TO_UNLOCK, dst, () -> {
+                hero.doOperate(Item.TIME_TO_UNLOCK, dst, () -> {
                     GameScene.updateMapPair(dst);
                     hero.next();
                 });

@@ -14,7 +14,6 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.effects.SpellSprite;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.bags.Bag;
-import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.TerrainFlags;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -151,7 +150,7 @@ public class Seed extends Item {
 		} else if (action.equals(CommonActions.AC_EAT)) {
 			detach(chr.getBelongings().backpack);
 
-			chr.doOperate(Food.TIME_TO_EAT);
+			chr.doOperate(Item.TIME_TO_EAT);
 
 			SpellSprite.show(chr, SpellSprite.FOOD);
 			Sample.INSTANCE.play(Assets.SND_EAT);

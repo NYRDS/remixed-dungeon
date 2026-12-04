@@ -9,7 +9,6 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.levels.CommonLevel;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -221,7 +220,7 @@ public class SpiderLevel extends CommonLevel {
 
 		for (Item item : itemsToSpawn) {
 			int cell = randomRespawnCell();
-			if (ScrollOfUpgrade.KIND.equals(item.getEntityKind())) {
+			if (Item.SCROLL_UPGRADE.equals(item.getEntityKind())) {
 
 				while (!isCellSafeForPrize(cell)) {
 					cell = randomRespawnCell();

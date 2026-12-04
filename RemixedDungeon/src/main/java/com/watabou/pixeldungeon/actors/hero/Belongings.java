@@ -19,8 +19,6 @@ import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.bags.Bag;
-import com.watabou.pixeldungeon.items.keys.Key;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -356,21 +354,13 @@ public class Belongings implements Iterable<Item>, Bundlable {
     }
 
 
-    @SuppressWarnings("unchecked")
     @Nullable
-    public <T extends Key> T getKey(Class<T> kind, int depth, @NotNull String levelId) {
-        return getKey(kind.getSimpleName(), depth, levelId);
-    }
-
-    @SuppressWarnings("unchecked")
-    @Nullable
-    public <T extends Key> T getKey(@NotNull String kind, int depth, @NotNull String levelId) {
+    public Item getKey(@NotNull String kind, int depth, @NotNull String levelId) {
         for (Item item : backpack) {
-            if (item instanceof Key && kind.equals(item.getEntityKind())) {
-                Key key = (Key) item;
-                if (levelId.equals(key.levelId)
-                        || (Utils.UNKNOWN.equals(key.levelId) && key.getDepth() == depth)) {
-                    return (T) key;
+            if (item.isKeyFamily() && kind.equals(item.getEntityKind())) {
+                if (levelId.equals(item.keyLevelId)
+                        || (Utils.UNKNOWN.equals(item.keyLevelId) && item.keyDepth() == depth)) {
+                    return item;
                 }
             }
         }
@@ -421,7 +411,7 @@ public class Belongings implements Iterable<Item>, Bundlable {
     public void uncurseEquipped() {
         boolean procced = false;
         for (Slot slot : new Slot[]{Slot.ARMOR, Slot.WEAPON, Slot.LEFT_HAND, Slot.ARTIFACT, Slot.LEFT_ARTIFACT}) {
-            procced = Scroll.uncurseItem(procced, getItemFromSlot(slot));
+            procced = Item.uncurseItem(procced, getItemFromSlot(slot));
         }
         if (procced) {
             owner.getSprite().emitter().start(ShadowParticle.UP, 0.05f, 10);
@@ -430,7 +420,7 @@ public class Belongings implements Iterable<Item>, Bundlable {
 
     public void curseEquipped() {
         for (Slot slot : new Slot[]{Slot.ARMOR, Slot.WEAPON, Slot.LEFT_HAND, Slot.ARTIFACT, Slot.LEFT_ARTIFACT}) {
-            Scroll.curseItem(owner, getItemFromSlot(slot));
+            Item.curseItem(owner, getItemFromSlot(slot));
         }
     }
 

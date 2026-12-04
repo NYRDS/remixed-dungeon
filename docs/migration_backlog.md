@@ -47,19 +47,20 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
       sites.
 - [ ] **Item framework fold** (Mike GO 2026-12-04; slices bd z98f/a
       SHIPPED 4e904534b, i3pa/b SHIPPED 7e011c769 + shields btr2 SHIPPED
-      329621c12, iph1/c SHIPPED, 6sds/d SHIPPED, f58f/e open) —
-      family classes fold into two bases: EquipableItem absorbed
-      Artifact/Ring/UsableArtifact (a), the weapon family incl.
+      329621c12, iph1/c SHIPPED, 6sds/d SHIPPED, f58f/e SHIPPED) —
+      COMPLETE: the family classes fold into two bases — EquipableItem
+      absorbed Artifact/Ring/UsableArtifact (a), the weapon family incl.
       missiles/bows (b, 7 classes), Armor+ClassArmor (c, 2 classes +
       Glyph top-level) and Wand+Zapper (d, 2 classes); Item root absorbs
       Potion/Scroll/Food/Key/Codex
-      (e; potions are NOT equipable). FAMILY comes from the kind script
+      Potion/Scroll/Food/Key/Codex (e; potions are NOT equipable — root
+      families instantiate plain Item). FAMILY comes from the kind script
       desc ("family" key injected by the scripts/lib builders; Mike
-      ruling: no hardcoded kind lists in java) — probeFamily routes
-      ItemFactory: family → EquipableItem, else CustomItem; mods can add
-      real weapon kinds by declaring the key. instanceof-family chains →
-      static family gates. End state: Item + EquipableItem + thin
-      CustomItem.
+      ruling: no hardcoded kind lists in java) — probeFamily (now on
+      Item) routes ItemFactory: root families → Item, equipable families
+      → EquipableItem, else CustomItem; mods can add real families by
+      declaring the key. instanceof-family chains → static family gates.
+      End state reached: Item + EquipableItem + thin CustomItem.
 - [x] **Accessory tree** — DONE 148a94e66 (24 leaves → accessoriesDesc, non-moddable iap).
 - [ ] **Hero vs Mob** — endgame `hero-is-just-a-mob` goal doc; campaign, not a round.
 

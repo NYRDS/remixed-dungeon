@@ -27,8 +27,6 @@ import com.watabou.pixeldungeon.actors.hero.HeroSubClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.levels.DeadEndLevel;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -74,8 +72,8 @@ public class FactorySpriteGenerator extends RemixedDungeon {
         try {
             EquipableItem.initWandWoods();
             EquipableItem.initRingGems();
-            Scroll.initLabels();
-            Potion.initColors();
+            Item.initScrollLabels();
+            Item.initPotionColors();
         } catch (Exception e) {
             GLog.w("Error initializing static handlers: %s", e.getMessage());
         }

@@ -72,7 +72,6 @@ import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.levels.traps.Electricity;
@@ -231,7 +230,7 @@ public class CharUtils {
 	// the deleted WndPriest.doHeal for a single patient
 	@LuaInterface
 	public static void healPatient(@NotNull Char patient) {
-		Potion.heal(patient, 1.0f);
+		Item.heal(patient, 1.0f);
 		patient.hunger().satisfy(BuffFactory.HUNGER_STARVING);
 
 		if (patient instanceof Mob && patient.getEntityKind().equals("Brute")) {
@@ -239,7 +238,7 @@ public class CharUtils {
 		}
 	}
 
-	// the deleted WndFortuneTeller identify click (ScrollOfIdentify.identify)
+	// the deleted WndFortuneTeller identify click (Item.identifyItem)
 	@LuaInterface
 	public static void identifyItem(@NotNull Char chr, @NotNull Item item) {
 		GameScene.addToMobLayer(new Identification(chr.getSprite().center().offset(0, -16)));
@@ -482,7 +481,7 @@ public class CharUtils {
 
             @Override
             public String actionText(Item srcItem) {
-                if (srcItem instanceof Potion) {
+                if (srcItem.isPotionFamily()) {
                     return Utils.format(R.string.Frost_Shatter, srcItem.toString());
                 }
                 return null;

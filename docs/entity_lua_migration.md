@@ -3434,3 +3434,38 @@ Gates: 4-platform compile; battery suites match the pre-fold signature
 (batch5 5/0, item_buffs 7/0, doctor 7/7, blood, glyphs_enchants 8/0,
 all_spells 38/38, level_navigation, alchemy = bd x47s set); mod sweep
 7/7 (1238 kinds).
+
+## Root families fold — slice (e), bd f58f (2026-12-04)
+
+Potion (647L) + UpgradablePotion (dead, nothing served it), Scroll (414L)
++ InventoryScroll + BlankScroll + ScrollOf{Identify,Upgrade,WeaponUpgrade}
++ ScrollUse, Food (208L), Key (78L) and Codex (82L) folded into Item root.
+The kind/family/kindScript plumbing and the desc "family" probe moved down
+from EquipableItem to Item; root families (potion/scroll/food/key/codex —
+constants FAMILY_*) route ItemFactory to `new Item(kind)`, equipable
+families to `new EquipableItem(kind)`, everything else stays CustomItem.
+End state reached: Item + EquipableItem (+ thin CustomItem).
+
+The identification handlers (potion colors / scroll runes,
+ItemStatusHandlerKinds with legacy com.watabou...potions|scrolls bundle
+keys) are Item statics now; badges use allPotionsKnown/allScrollsKnown.
+The three selection-driven scrolls became kind scripts (desc "mode" +
+"inventoryTitle" keys drive the shared InventoryScroll flow, the
+onItemSelected hook bridges the three-line effects — the hook contract the
+scroll builder docs already promised); BlankScroll and Codex are kind
+scripts too. Key/codex @Packable keys ("levelId", "codexId", "text")
+kept verbatim; bare base FQNs (items.potions.Potion etc.) alias to the
+canonical kinds (healing/identify/ration/iron key — the old no-arg ctor
+semantics). Kind constants moved to Item (POTION_*/SCROLL_*/FOOD_*),
+RPD.Scroll retargeted to Item so the script statics surface is unchanged.
+
+Two static-init traps found by the battery on the way in: constructing
+the heal-shim during Item.<clinit> raced CharsList's static init
+(owner null -> NPE in setDefaultAction) — it is lazy now; and the
+field-init getEntityKind answered itemNameByClass("Item") noise per
+root-family construction — mirrors the EquipableItem placeholder now.
+
+Gates: 4-platform compile; battery suites (batch5 5/0 incl legacy saves,
+item_buffs 7/0, doctor 7/7, glyphs_enchants 8/0, all_spells 38/38,
+hunger, seeds, level_navigation, blood, alchemy = bd x47s set);
+mod_compat_sweep 7/7.

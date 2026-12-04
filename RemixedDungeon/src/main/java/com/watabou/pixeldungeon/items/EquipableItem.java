@@ -11,7 +11,6 @@ import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
@@ -40,7 +39,6 @@ import com.watabou.pixeldungeon.items.armor.Glyph;
 import com.watabou.pixeldungeon.items.armor.TeleportCellListener;
 import com.watabou.pixeldungeon.items.armor.WarriorLeap;
 import com.watabou.pixeldungeon.items.rings.KindRingBuff;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
 import com.watabou.pixeldungeon.scenes.CellSelector;
@@ -147,8 +145,6 @@ public class EquipableItem extends Item implements UnknownItem {
 
 	// which family's machinery applies to this instance: "ring", "melee",
 	// "bow", "missile", "arrow" or "dart"; null = plain base behavior
-	@Nullable
-	protected String kind;
 
 	// family names - the desc "family" key values, injected by the
 	// scripts/lib builders (ring.lua/shields.lua/weapon.lua)
@@ -163,8 +159,6 @@ public class EquipableItem extends Item implements UnknownItem {
 	public static final String FAMILY_CLASS_ARMOR = "classArmor";
 	public static final String FAMILY_WAND        = "wand";
 
-	@Nullable
-	protected String family;
 
 	// kind-string gates for the remaining java sites (were instanceofs)
 	public static boolean isMeleeFamily(@Nullable Item item) {
@@ -207,47 +201,12 @@ public class EquipableItem extends Item implements UnknownItem {
 		return item instanceof EquipableItem && FAMILY_WAND.equals(((EquipableItem) item).family);
 	}
 
-	// kind-string gates for the remaining java sites (were instanceofs);
-	// the family itself comes from the kind script desc ("family" key,
-	// injected by the scripts/lib builders) - see probeFamily
-	private static final java.util.concurrent.ConcurrentHashMap<String, String> familyCache =
-			new java.util.concurrent.ConcurrentHashMap<>();
-
-/**
- * The family a kind script declares in its desc ("family" key): "ring",
- * "melee", "bow", "missile", "arrow" or "dart"; null = not an
- * EquipableItem kind (the factory serves it as a CustomItem). Cached per
- * kind - it decides both factory routing and the EquipableItem ctor
- * dispatch, and mods can add whole weapon families by declaring the key.
- */
-@Nullable
-public static String probeFamily(@NotNull String kind) {
-	String cached = familyCache.get(kind);
-	if (cached != null) {
-		return cached.isEmpty() ? null : cached;
+	// the desc "family" probe lives on Item (both the equipable families and
+	// the root families route through it) - see Item.probeFamily
+	@Nullable
+	public static String probeFamily(@NotNull String kind) {
+		return Item.probeFamily(kind);
 	}
-	String family = probeFamilyUncached(kind);
-	familyCache.put(kind, family == null ? Utils.EMPTY_STRING : family);
-	return family;
-}
-
-@Nullable
-private static String probeFamilyUncached(@NotNull String kind) {
-	try {
-		// target = DUMMY: mod desc functions dereference the bound item
-		// (item:level() for scaling); a null target nils them out
-		LuaScript probe = new LuaScript("scripts/items/" + kind, ItemsList.DUMMY);
-		if (!probe.hasMethod("desc")) {
-			return null;
-		}
-		LuaValue desc = probe.run("desc").checktable();
-		LuaValue family = desc.rawget("family");
-		return family.isnil() ? null : family.tojstring();
-	} catch (Exception e) {
-		EventCollector.logException(e, "probeFamily: " + kind);
-		return null;
-	}
-}
 
 	// ---- ring family (was Ring.java) ----
 
@@ -390,8 +349,6 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	private double baseMin = 1;
 	private EquipableItem firedFrom;
 
-	// per-kind LuaScript shared by every family (ring ctor and weapon ctors)
-	private LuaScript kindScript;
 
 	// ---- armor family state (was Armor) ----
 
@@ -2533,7 +2490,7 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (item != null && isMeleeFamily(item)) {
 			selector.getBelongings().removeItem(this);
 			Sample.INSTANCE.play(Assets.SND_EVOKE);
-			ScrollOfUpgrade.upgrade(selector);
+			Item.upgradeFx(selector);
 			ItemUtils.evoke(selector);
 			GLog.w(StringsManager.getVar(R.string.ShortSword_Reforged), item.name());
 			((EquipableItem) item).safeUpgrade();
@@ -2834,7 +2791,7 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (item != null) {
 			selector.getBelongings().removeItem(this);
 			Sample.INSTANCE.play( Assets.SND_EVOKE );
-			ScrollOfUpgrade.upgrade( selector );
+			Item.upgradeFx( selector );
 			ItemUtils.evoke( selector );
 			GLog.w(StringsManager.getVar(R.string.WandOfMagicMissile_Desinchanted), item.name() );
 			item.upgrade();

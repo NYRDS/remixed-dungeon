@@ -12,19 +12,10 @@ import com.nyrds.util.JsonHelper;
 import com.nyrds.util.ModdingMode;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
-import com.watabou.pixeldungeon.items.Codex;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.bags.Bag;
-import com.watabou.pixeldungeon.items.food.Food;
-import com.watabou.pixeldungeon.items.keys.Key;
-import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.scrolls.BlankScroll;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfIdentify;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
 import com.watabou.pixeldungeon.plants.Seed;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -99,11 +90,7 @@ public class ItemFactory {
 
         registerItemClass(Gold.class);
 
-        // data keys and bags: Key/Bag kind ctors, images from scripts
-        registerItemClass(Key.class);
-        registerItemKind("IronKey", Key::new);
-        registerItemKind("GoldenKey", Key::new);
-        registerItemKind("SkeletonKey", Key::new);
+        // data keys and bags: Bag kind ctors, images from scripts
         registerItemClass(Bag.class);
         registerItemKind("Keyring", Bag::new);
         registerItemKind("PotionBelt", Bag::new);
@@ -112,64 +99,10 @@ public class ItemFactory {
         registerItemKind("SeedPouch", Bag::new);
         registerItemKind("WandHolster", Bag::new);
 
-        // the framework classes themselves resolve as kinds (name lookup
-        // during Item field init runs before the kind ctor arg lands; bare
-        // instances restore as their canonical kind: ration/healing/identify)
-        registerItemClass(Food.class);
-        registerItemClass(Potion.class);
-        registerItemClass(Scroll.class);
+        // root-family data kinds (potion/scroll/food/key/codex) route through
+        // the desc "family" probe -> new Item(kind); their scripts/items/
+        // <Kind>.lua declare the family via the lib builders
 
-        // data foods: one Food framework + scripts/items/<Kind>.lua each
-        registerItemKind(Food.RATION, Food::new);
-        registerItemKind(Food.OVERPRICED_RATION, Food::new);
-        registerItemKind(Food.PASTY, Food::new);
-        registerItemKind(Food.PSEUDO_PASTY, Food::new);
-        registerItemKind(Food.MYSTERY_MEAT, Food::new);
-        registerItemKind(Food.CHARGRILLED_MEAT, Food::new);
-        registerItemKind(Food.FROZEN_CARPACCIO, Food::new);
-        registerItemKind(Food.ROTTEN_MEAT, Food::new);
-        registerItemKind(Food.ROTTEN_PASTY, Food::new);
-        registerItemKind(Food.ROTTEN_RATION, Food::new);
-        registerItemKind(Food.CANDY_OF_DEATH, Food::new);
-
-        // data scrolls: one Scroll framework + scripts/items/<Kind>.lua each
-        // (Identify/Upgrade/WeaponUpgrade keep thin java classes - inventory
-        // selection UI; BlankScroll too)
-        registerItemClass(BlankScroll.class);
-        registerItemClass(ScrollOfWeaponUpgrade.class);
-        registerItemClass(ScrollOfIdentify.class);
-        registerItemClass(ScrollOfUpgrade.class);
-        // caveman: LibraryPainter drops Codex; the ctor answers getEntityKind()
-        // so the class->kind map must exist ("Unregistered entry items.Codex",
-        // kind degraded to NoItem otherwise)
-        registerItemClass(Codex.class);
-        registerItemKind(Scroll.MAGIC_MAPPING, Scroll::new);
-        registerItemKind(Scroll.RECHARGING, Scroll::new);
-        registerItemKind(Scroll.REMOVE_CURSE, Scroll::new);
-        registerItemKind(Scroll.TELEPORTATION, Scroll::new);
-        registerItemKind(Scroll.CHALLENGE, Scroll::new);
-        registerItemKind(Scroll.TERROR, Scroll::new);
-        registerItemKind(Scroll.LULLABY, Scroll::new);
-        registerItemKind(Scroll.PSIONIC_BLAST, Scroll::new);
-        registerItemKind(Scroll.MIRROR_IMAGE, Scroll::new);
-        registerItemKind(Scroll.DOMINATION, Scroll::new);
-        registerItemKind(Scroll.SUMMONING, Scroll::new);
-        registerItemKind(Scroll.CURSE, Scroll::new);
-
-        // data potions: one Potion framework + scripts/items/<Kind>.lua each
-        registerItemKind(Potion.HEALING, Potion::new);
-        registerItemKind(Potion.EXPERIENCE, Potion::new);
-        registerItemKind(Potion.TOXIC_GAS, Potion::new);
-        registerItemKind(Potion.LIQUID_FLAME, Potion::new);
-        registerItemKind(Potion.STRENGTH, Potion::new);
-        registerItemKind(Potion.PARALYTIC_GAS, Potion::new);
-        registerItemKind(Potion.LEVITATION, Potion::new);
-        registerItemKind(Potion.MIND_VISION, Potion::new);
-        registerItemKind(Potion.PURITY, Potion::new);
-        registerItemKind(Potion.INVISIBILITY, Potion::new);
-        registerItemKind(Potion.MIGHT, Potion::new);
-        registerItemKind(Potion.FROST, Potion::new);
-        registerItemKind(Potion.MANA, Potion::new);
         // data rings: kind-parameterized EquipableItem + scripts/items/<Kind>.lua each
         // data wands: EquipableItem wand family + scripts/items/<Kind>.lua each
         // (routes by the desc "family" key; MagicMissile always-known;
@@ -186,10 +119,13 @@ public class ItemFactory {
         // cloth / warrior armor
         Bundle.addKindAlias("ClothArmor", "com.watabou.pixeldungeon.items.armor.Armor");
         Bundle.addKindAlias("WarriorArmor", "com.watabou.pixeldungeon.items.armor.ClassArmor");
-        registerItemKind(Food.PUMPKIN_PIE, Food::new);
-        registerItemKind(Food.ROTTEN_PUMPKIN_PIE, Food::new);
-        registerItemKind(Food.CHRISTMAS_TURKEY, Food::new);
-
+        // bare root-family base FQNs from per-class-era saves land on their
+        // canonical kinds (the old no-arg ctor semantics: healing potion /
+        // identify scroll / ration / iron key)
+        Bundle.addKindAlias(Item.POTION_HEALING, "com.watabou.pixeldungeon.items.potions.Potion");
+        Bundle.addKindAlias(Item.SCROLL_IDENTIFY, "com.watabou.pixeldungeon.items.scrolls.Scroll");
+        Bundle.addKindAlias(Item.FOOD_RATION, "com.watabou.pixeldungeon.items.food.Food");
+        Bundle.addKindAlias("IronKey", "com.watabou.pixeldungeon.items.keys.Key");
         // data seeds: one Seed framework + scripts/items/<Kind>.lua each
         // (dotted kinds load through the dofile/asInstance path - require's
         // searchpath maps every dot to a separator)
@@ -224,7 +160,7 @@ public class ItemFactory {
         Bundle.addKindAlias("Pickaxe", "com.watabou.pixeldungeon.items.quest.Pickaxe");
         Bundle.addKindAlias("ChaosStaff", "com.nyrds.pixeldungeon.items.chaos.ChaosStaff");
 
-        registerItemKind(Food.CANDY, Food::new);
+
 
 
 
@@ -275,10 +211,15 @@ public class ItemFactory {
             if (itemClass.startsWith(CARCASS_OF)) {
                 return makeCarcass(itemClass.substring(CARCASS_OF.length()));
             }
-            // kinds whose desc declares a family are EquipableItem-served
-            // (melee/bow/missile/arrow/dart/ring); everything else is a
-            // CustomItem
-            if (EquipableItem.probeFamily(itemClass) != null) {
+            // kinds whose desc declares a family are family-served:
+            // root families (potion/scroll/food/key/codex) -> Item,
+            // equipable families (melee/bow/.../wand) -> EquipableItem;
+            // everything else is a CustomItem
+            String family = Item.probeFamily(itemClass);
+            if (family != null) {
+                if (Item.isRootFamily(family)) {
+                    return new Item(itemClass);
+                }
                 return new EquipableItem(itemClass);
             }
             return new CustomItem(itemClass);
@@ -312,7 +253,11 @@ public class ItemFactory {
                 return makeCarcass(selectedItemClass.substring(CARCASS_OF.length()));
             }
 
-            if (EquipableItem.probeFamily(selectedItemClass) != null) {
+            String family = Item.probeFamily(selectedItemClass);
+            if (family != null) {
+                if (Item.isRootFamily(family)) {
+                    return new Item(selectedItemClass);
+                }
                 return new EquipableItem(selectedItemClass);
             }
 
@@ -429,11 +374,11 @@ public class ItemFactory {
     public static List<String> catalogKinds(@NotNull String category) {
         List<String> out = new ArrayList<>();
         if (category.equals("Scroll")) {
-            out.addAll(Scroll.getKnown());
-            out.addAll(Scroll.getUnknown());
+            out.addAll(Item.getKnownScrolls());
+            out.addAll(Item.getUnknownScrolls());
         } else {
-            out.addAll(Potion.getKnown());
-            out.addAll(Potion.getUnknown());
+            out.addAll(Item.getKnownPotions());
+            out.addAll(Item.getUnknownPotions());
         }
         return out;
     }

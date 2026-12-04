@@ -6,7 +6,6 @@ import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.levels.painters.Painter;
@@ -61,7 +60,7 @@ public class TownShopLevel extends Level {
 		stock( shopkeeper, kmd1("Quarterstaff") );
 
 		for (int i = 0; i <3; i++){
-			stock( shopkeeper, ItemFactory.itemByName(Food.OVERPRICED_RATION) );
+			stock( shopkeeper, ItemFactory.itemByName(Item.FOOD_OVERPRICED_RATION) );
 			Item dart = ItemFactory.itemByName("Dart");
 			dart.quantity(5);
 			stock( shopkeeper, dart.identify() );
