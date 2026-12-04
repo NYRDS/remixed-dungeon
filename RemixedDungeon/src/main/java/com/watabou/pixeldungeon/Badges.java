@@ -14,9 +14,9 @@ import com.nyrds.util.ModdingBase;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.scenes.PixelScene;
@@ -437,7 +437,7 @@ public class Badges {
 
 	public static void validateAllRingsIdentified() {
 		if (Dungeon.hero.isAlive() &&
-				!local.contains(Badge.ALL_RINGS_IDENTIFIED) && Ring.allKnown()) {
+				!local.contains(Badge.ALL_RINGS_IDENTIFIED) && EquipableItem.allRingsKnown()) {
 
 			Badge badge = Badge.ALL_RINGS_IDENTIFIED;
 			local.add(badge);
@@ -695,7 +695,7 @@ public class Badges {
 	}
 
 	public static void validateRingOfHaggler() {
-		if (!local.contains(Badge.RING_OF_HAGGLER) && Ring.isKindKnown("RingOfHaggler")) {
+		if (!local.contains(Badge.RING_OF_HAGGLER) && EquipableItem.isRingKindKnown("RingOfHaggler")) {
 			Badge badge = Badge.RING_OF_HAGGLER;
 			local.add(badge);
 			displayBadge(badge);
@@ -703,7 +703,7 @@ public class Badges {
 	}
 
 	public static void validateRingOfThorns() {
-		if (!local.contains(Badge.RING_OF_THORNS) && Ring.isKindKnown("RingOfThorns")) {
+		if (!local.contains(Badge.RING_OF_THORNS) && EquipableItem.isRingKindKnown("RingOfThorns")) {
 			Badge badge = Badge.RING_OF_THORNS;
 			local.add(badge);
 			displayBadge(badge);

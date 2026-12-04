@@ -10,6 +10,7 @@ import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Doom;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.ui.BuffIndicator;
 import com.watabou.pixeldungeon.utils.GLog;
@@ -38,7 +39,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     private static final Set<String> EMPTY_STRING_SET = new HashSet<>();
 
-    public KindRingBuff(@NotNull Ring source, @NotNull String buffKind) {
+    public KindRingBuff(@NotNull EquipableItem source, @NotNull String buffKind) {
         this.buffKind = buffKind;
         level(source.level());
         setSource(source);
@@ -49,13 +50,13 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
         return "artifactBuff" + buffKind;
     }
 
-    private Ring ring() {
+    private EquipableItem ring() {
         if (getSourceId() == EntityIdSource.INVALID_ID) {
             return null;
         }
         Item item = ItemsList.getById(getSourceId());
-        if (item instanceof Ring) {
-            return (Ring) item;
+        if (item instanceof EquipableItem && ((EquipableItem) item).isRing()) {
+            return (EquipableItem) item;
         }
         return null;
     }
@@ -63,7 +64,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
     @Override
     public boolean attachTo(@NotNull Char target) {
 
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (target.getHeroClass() == HeroClass.ROGUE && ring != null && !ring.isKnown()) {
             ring.setKnown();
             GLog.i(StringsManager.getVar(R.string.Ring_BuffKnown), ring.trueName());
@@ -76,7 +77,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
     @Override
     public void act() {
 
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring != null) {
             ring.tickTowardsIdentify(this);
         }
@@ -86,7 +87,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public int regenerationBonus(Char chr) {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return 0;
         }
@@ -95,7 +96,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public int stealthBonus(Char chr) {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return 0;
         }
@@ -104,7 +105,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public int attackSkillBonus(Char chr) {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return 0;
         }
@@ -113,7 +114,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public int defenceSkillBonus(Char chr) {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return 0;
         }
@@ -122,7 +123,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public float hasteLevel(Char chr) {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return 0;
         }
@@ -131,7 +132,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public Set<String> resistances(Char chr) {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return EMPTY_STRING_SET;
         }
@@ -143,7 +144,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
     }
 
     public float durationFactor() {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return 1f;
         }
@@ -152,7 +153,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public int defenceProc(Char defender, Char enemy, int damage) {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return damage;
         }
@@ -161,7 +162,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public int icon() {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null) {
             return BuffIndicator.NONE;
         }
@@ -172,7 +173,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
     // the hooks keep the Buff defaults (maybeId of "<kind>Buff_Name/Info")
     @Override
     public String name() {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null || !ring.kindScript().hasMethod("name")) {
             return super.name();
         }
@@ -181,7 +182,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public String desc() {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring == null || !ring.kindScript().hasMethod("info")) {
             return super.desc();
         }
@@ -190,7 +191,7 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
 
     @Override
     public void onHeroDeath() {
-        Ring ring = ring();
+        EquipableItem ring = ring();
         if (ring != null) {
             ring.kindScript().runOptionalNoRet("onHeroDeath", this);
         }

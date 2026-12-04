@@ -1,10 +1,14 @@
 # Migration backlog — remaining migratable & collapsible java
 
-Snapshot 2026-12-03 (updated same day after the entities-migration session).
+Snapshot 2026-12-03, updated 2026-12-04 (item framework fold round).
 Detail + evidence: code-dup-report-2026-12-03.md. Entities doc:
 entity_lua_migration.md. Rulings: platform-twin sharing PARKED; non-game
 windows stay java; AI states gated on benchmark (PASSED, migrated); item
-status-handler kinds stay java by design.
+status-handler kinds stay java — SUPERSEDED 2026-12-04 by Mike GO on the
+item framework fold: the family classes fold into Item/EquipableItem
+(bd z98f/i3pa/iph1/6sds/f58f); the un-ID MACHINERY
+(ItemStatusHandlerKinds) stays java, kind-keyed, legacy bundle keys
+verbatim.
 
 Session 2026-12-03 SHIPPED: ThiefFleeing, Hunger, Carcass, all 12 AI
 states (details in entity_lua_migration.md tail). Session 2026-12-04
@@ -41,6 +45,16 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
       + old-save alias → pilot SewerLevel+SewerBossLevel → batch by
       family. Kills painter-family dupes + QuestBridge + its 6 level call
       sites.
+- [ ] **Item framework fold** (Mike GO 2026-12-04; slices bd z98f/a,
+      i3pa/b, iph1/c, 6sds/d, f58f/e) — family classes fold into two
+      bases: EquipableItem absorbs Artifact/Ring/UsableArtifact (a),
+      Weapon family incl. missiles/bows (b), Armor+ClassArmor (c),
+      Wand+Zapper (d); Item root absorbs Potion/Scroll/Food/Key/Codex
+      (e; potions are NOT equipable). Ring machinery guards on
+      kind != null (kind-parameterized ctor via registerItemKind);
+      ~13 classes deleted, instanceof-family chains → kind checks
+      (isRing/transmutationClass pattern). End state: Item +
+      EquipableItem + thin CustomItem.
 - [x] **Accessory tree** — DONE 148a94e66 (24 leaves → accessoriesDesc, non-moddable iap).
 - [ ] **Hero vs Mob** — endgame `hero-is-just-a-mob` goal doc; campaign, not a round.
 
@@ -48,7 +62,9 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
 
 - Framework bases: Buff ×7, Blob ×5, Plant ×2, mob framework ×4, AI
   framework (MobAi + MobItemAi) — already minimal, lua states delegate to them.
-- Item status-handler kinds (Ring/Wand/Scrolls, ~15 files) — standing ruling.
+- Item un-ID machinery (ItemStatusHandler/ItemStatusHandlerKinds) — java
+  static family state; in the framework fold the family classes die but
+  this machinery stays (kind-keyed, legacy bundle keys verbatim).
 - Effects 59 + sprites 13 — hot-path visuals.
 - Non-game windows: mod installer, store links (WndVkPlayLink), ads UI (WndQuest base,
   WndDontLikeAds, WndMovieTheatre, ServiceManNPC), WndError (crash-path) — Mike ruling 2026-12-03.

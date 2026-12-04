@@ -41,11 +41,11 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.Armor;
 import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.items.weapon.Weapon;
@@ -216,7 +216,7 @@ public class Dungeon {
                 reset();
 
                 Wand.initWoods();
-                Ring.initGems();
+                EquipableItem.initRingGems();
                 Scroll.initLabels();
                 Potion.initColors();
 
@@ -628,7 +628,7 @@ public class Dungeon {
         Scroll.save(bundle);
         Potion.save(bundle);
         Wand.save(bundle);
-        Ring.save(bundle);
+        EquipableItem.saveRingStatus(bundle);
         QuickSlot.save(bundle);
 
         Bundle badges = new Bundle();
@@ -780,7 +780,7 @@ public class Dungeon {
         Scroll.restore(bundle);
         Potion.restore(bundle);
         Wand.restore(bundle);
-        Ring.restore(bundle);
+        EquipableItem.restoreRingStatus(bundle);
         QuickSlot.restore(bundle);
 
         restoredFollowers.clear();

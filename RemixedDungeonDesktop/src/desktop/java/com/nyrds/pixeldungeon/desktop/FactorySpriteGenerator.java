@@ -29,7 +29,6 @@ import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.ClassArmor;
 import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.levels.DeadEndLevel;
@@ -76,7 +75,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
         // This mimics part of what happens in Dungeon.init()
         try {
             Wand.initWoods();
-            Ring.initGems();
+            EquipableItem.initRingGems();
             Scroll.initLabels();
             Potion.initColors();
         } catch (Exception e) {

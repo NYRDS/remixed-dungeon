@@ -9,8 +9,8 @@ import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.hero.Hero;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.scenes.PixelScene;
@@ -66,7 +66,7 @@ public class AlchemyWindowLauncher extends RemixedDungeon {
             // This mimics part of what happens in Dungeon.init()
             // This must happen AFTER the framework is initialized to avoid null Gdx.files
             Wand.initWoods();
-            Ring.initGems();
+            EquipableItem.initRingGems();
             Scroll.initLabels();
             Potion.initColors();
 

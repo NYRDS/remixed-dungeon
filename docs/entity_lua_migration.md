@@ -3242,3 +3242,40 @@ NONE). Suites: doctor 7/7, all_spells green, blood 6/6; priest_spells
 java __className; weapons are MeleeWeapon-framework kinds since the items
 batches - now checks entityKind); the remaining pre-existing priest
 ceremony-class-name check unchanged.
+
+## Item framework fold, slice (a): Artifact/Ring/UsableArtifact -> EquipableItem (2026-12-04, bd z98f)
+
+Mike GO 2026-12-04 on folding the remaining java item frameworks into two
+bases (EquipableItem for the equipable families, Item root for the
+rest; slices z98f/a, i3pa/b, iph1/c, 6sds/d, f58f/e). Slice (a) shipped:
+Artifact (36L), Ring (273L) and the dead UsableArtifact (12L) are gone;
+EquipableItem carries the whole ring family behind kind != null guards.
+
+Shape: ring kinds are registered as kind-parameterized factories
+(ItemFactory.registerItemKind, kind -> new EquipableItem(kind), 14 kinds
+incl. the always-known Frost/StoneWalking). `isRing()` (kind != null)
+replaces `instanceof Ring`; every ring method guards on it and takes the
+plain base path for weapon/armor instances (their folds land in slices
+b-d). The un-ID machinery moved verbatim as EquipableItem statics
+(initRingGems/saveRingStatus/restoreRingStatus/isRingKindKnown/
+allRingsKnown) - ItemStatusHandlerKinds stays java, kind-keyed, legacy
+"class com.watabou...rings.<Kind>" bundle keys untouched, so old saves
+and the Dungeon save/restore call sites resolve identically. EquipableItem
+slot() went concrete (ARTIFACT default; weapon/armor subclasses still
+override). KindRingBuff retargeted to EquipableItem (ring() resolves via
+isRing()); Bones dropped its dead `instanceof Artifact && !instanceof
+Ring` clause (no Artifact-but-not-Ring instance existed); ItemUtils
+transmutationClass ring branch is kind-based; Dungeon/Badges/desktop
+AlchemyWindowLauncher/FactorySpriteGenerator retargeted. Lua contract
+unchanged: same hooks (desc/random/afterEquip/doPickUp + the KindRingBuff
+queries), scripts/lib/ring.lua untouched.
+
+UsableArtifact was fully dead: nothing registered or instantiated it;
+SpiderCharm.lua defines its own SpiderCharm_Use.
+
+Verified: desktop/android-fdroid/headless/html compile; battery
+test_alchemy (7 fails = the bd x47s pre-existing carcass set, exact
+signature match, no causal path - carcass is CustomItem-based and
+untouched), test_items_batch5 5/0 (incl. legacy FQN saves), test_item_buffs
+7/0, test_all_spells green, test_doctor_spells 7/7, test_blood_transfusion
+6/0, test_level_navigation all-pass; mod sweep GATE PASS 7/7 (Remixed Additions 177, RPG 137, epic dungeon 403, Conundrum 126, D.U.N.G.E.O.N 128, Maze 136, Faith 131 kinds - 0 ctor fails, 0 silent class fails).

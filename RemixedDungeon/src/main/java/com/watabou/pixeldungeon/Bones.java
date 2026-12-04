@@ -6,10 +6,9 @@ import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.storage.FileSystem;
 import com.watabou.pixeldungeon.actors.Char;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.rings.Artifact;
-import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -34,7 +33,7 @@ public class Bones {
 
 		item = hero.getBelongings().randomEquipped();
 
-		if (item == ItemsList.DUMMY || (item instanceof Artifact && !(item instanceof Ring))) {
+		if (item == ItemsList.DUMMY) {
 			int gold = Math.max(1, hero.gold());
 			item = new Gold( Random.IntRange( 1, gold) );
 		}
@@ -96,8 +95,8 @@ public class Bones {
 					}
 				}
 				
-				if (item instanceof Ring) {
-					((Ring)item).syncGem();
+				if (item instanceof EquipableItem && ((EquipableItem) item).isRing()) {
+					((EquipableItem) item).syncGem();
 				}
 				
 				return Treasury.getLevelTreasury().check(item);

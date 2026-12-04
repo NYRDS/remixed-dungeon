@@ -13,6 +13,7 @@ import com.nyrds.util.ModdingMode;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.Codex;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.Armor;
@@ -21,7 +22,6 @@ import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.keys.Key;
 import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.items.scrolls.BlankScroll;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfIdentify;
@@ -178,22 +178,21 @@ public class ItemFactory {
         registerItemKind(Potion.MIGHT, Potion::new);
         registerItemKind(Potion.FROST, Potion::new);
         registerItemKind(Potion.MANA, Potion::new);
-        // data rings: one Ring framework + scripts/items/<Kind>.lua each
+        // data rings: kind-parameterized EquipableItem + scripts/items/<Kind>.lua each
         // (RingOfFrost/RingOfStoneWalking included, always-known kinds)
-        registerItemClass(Ring.class);
-        registerItemKind("RingOfMending", Ring::new);
-        registerItemKind("RingOfDetection", Ring::new);
-        registerItemKind("RingOfShadows", Ring::new);
-        registerItemKind("RingOfPower", Ring::new);
-        registerItemKind("RingOfHerbalism", Ring::new);
-        registerItemKind("RingOfAccuracy", Ring::new);
-        registerItemKind("RingOfEvasion", Ring::new);
-        registerItemKind("RingOfSatiety", Ring::new);
-        registerItemKind("RingOfHaste", Ring::new);
-        registerItemKind("RingOfHaggler", Ring::new);
-        registerItemKind("RingOfElements", Ring::new);
-        registerItemKind("RingOfThorns", Ring::new);
-        registerItemKind("RingOfStoneWalking", Ring::new);
+        registerItemKind("RingOfMending", EquipableItem::new);
+        registerItemKind("RingOfDetection", EquipableItem::new);
+        registerItemKind("RingOfShadows", EquipableItem::new);
+        registerItemKind("RingOfPower", EquipableItem::new);
+        registerItemKind("RingOfHerbalism", EquipableItem::new);
+        registerItemKind("RingOfAccuracy", EquipableItem::new);
+        registerItemKind("RingOfEvasion", EquipableItem::new);
+        registerItemKind("RingOfSatiety", EquipableItem::new);
+        registerItemKind("RingOfHaste", EquipableItem::new);
+        registerItemKind("RingOfHaggler", EquipableItem::new);
+        registerItemKind("RingOfElements", EquipableItem::new);
+        registerItemKind("RingOfThorns", EquipableItem::new);
+        registerItemKind("RingOfStoneWalking", EquipableItem::new);
         // data wands: one Wand framework + scripts/items/<Kind>.lua each
         // (MagicMissile always-known; Icebolt/Shadowbolt are non-handler kinds;
         // ChaosStaff stays a java subclass with no kind script)
@@ -343,7 +342,7 @@ public class ItemFactory {
         Bundle.addKindAlias("Pickaxe", "com.watabou.pixeldungeon.items.quest.Pickaxe");
         Bundle.addKindAlias("ChaosStaff", "com.nyrds.pixeldungeon.items.chaos.ChaosStaff");
 
-        registerItemKind("RingOfFrost", Ring::new);
+        registerItemKind("RingOfFrost", EquipableItem::new);
         registerItemKind(Food.CANDY, Food::new);
         registerItemKind("WandOfShadowbolt", Wand::new);
 

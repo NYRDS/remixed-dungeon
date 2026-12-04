@@ -44,7 +44,6 @@ import com.watabou.pixeldungeon.items.armor.Armor;
 import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.potions.Potion;
-import com.watabou.pixeldungeon.items.rings.Ring;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
 import com.watabou.pixeldungeon.items.wands.Wand;
@@ -885,7 +884,7 @@ public class ItemUtils {
 		if (item instanceof Potion) {
 			return "Potion";
 		}
-		if (item instanceof Ring) {
+		if (item instanceof EquipableItem && ((EquipableItem) item).isRing()) {
 			return "Ring";
 		}
 		if (item instanceof Wand) {
