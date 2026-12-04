@@ -154,6 +154,7 @@
     <string name="Brute_Desc">ברוטים הם הגדולים, החזקים והקשוחים ביותר מכל הגנולים. כשהם נפצעים קשה, הם משתוללים וגורמים נזק רב עוד יותר לאויביהם.</string>
     <string name="Brute_Enraged">%s נכנס לזעם!</string>
     <string name="Brute_Gender">masculine</string>
+    <string name="Brute_Name">גנול ברוט</string>
     <string name="BurningBuff_Info">הגוף לכוד בלהבות בוערות!</string>
     <string name="BurningBuff_Name">בוער</string>
     <string name="BurningFist_Gender">masculine</string>
@@ -1718,6 +1719,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

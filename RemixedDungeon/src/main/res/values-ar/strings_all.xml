@@ -401,6 +401,7 @@
     <string name="Fadeleaf_Name">ورقة البهتان</string>
     <string name="FetidRat_Desc">هذا الجرذ الجرابي أكبر بكثير من الجرذ العادي. تحيط به سحابة كريهة الرائحة.</string>
     <string name="FetidRat_Gender">feminine</string>
+    <string name="FetidRat_Name">فأر نتني</string>
     <string name="Fez_Info">إنه غطاء رأس على شكل مخروط مقطوع مصنوع من القماش الأحمر، مع بومبوم مربوط في الأعلى. ولا، لا يجعل العالم ثلاثي الأبعاد.</string>
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireElemental_Desc">العناصر النارية المتجولة هي منتج ثانوي لاستدعاء كيانات أعظم. فطبيعتها الفوضوية تجعل السيطرة عليها مستحيلة حتى لأقوى علماء الشياطين.</string>
@@ -437,6 +438,7 @@
     <string name="Ghost_Rose1">مرحباً أيها المغامر... يوماً ما كنت مثلك - قوياً واثقاً... والآن أنا ميت... لكنني لا أستطيع مغادرة هذا المكان... ليس قبل أن أستعيد _الوردة المجففة_ الخاصة بي... إنها مهمة جداً لي... سرقها مني وحش ما من جثتي...</string>
     <string name="Ghost_Rose2">من فضلك... ساعدني... ابحث عن الوردة...</string>
     <string name="Glaive_Gender">feminine</string>
+    <string name="Glaive_Info">رمح يتكون من شفرة سيف في نهاية عمود.</string>
     <string name="GnollArmor_ACSpecial">هَيْمَن</string>
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="GnollTamahawk_Name">tomahawk الغنول</string>
@@ -1426,6 +1428,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

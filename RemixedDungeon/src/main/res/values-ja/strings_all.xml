@@ -772,6 +772,7 @@
     <string name="Exhumation_Name">エクスヒュメーション</string>
     <string name="Exhumation_NoGrave">ここに墓はない。</string>
     <string name="Exhumation_Ok">あなたに従います。</string>
+    <string name="Exorcism_Name">エクソシズム</string>
     <string name="ExplodingSkull_Desc">この浮遊し、燃えている頭蓋骨は非常にもろく、今にも粉々になりそうだ。</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">爆発する頭蓋骨</string>
@@ -3116,6 +3117,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 
