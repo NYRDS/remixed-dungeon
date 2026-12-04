@@ -291,6 +291,24 @@ mob.fillStats = function(self,mob)
     return not not (self.stats and self.stats(mob))
 end
 
+-- depth-scaled combat stats shared verbatim by Statue/GoldenStatue;
+-- ArmoredStatue overrides def/atk on purpose (see its script). data.born
+-- gates the first full heal so restores keep their saved hp.
+mob.depthScaled = function(self, data)
+    local depth = RPD.Dungeon.depth
+
+    self:setBaseDefenseSkill(4 + depth)
+    self:setBaseAttackSkill(4 + depth)
+    self:setDmgMin(math.floor(depth / 4) + 1)
+    self:setDmgMax(depth)
+    self:ht(15 + depth * 5)
+
+    if not data.born then
+        data.born = true
+        self:hp(self:ht())
+    end
+end
+
 mob.onSelectCell = function(self, mob)
     return not not (self.selectCell and self.selectCell(mob))
 end

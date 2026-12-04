@@ -11,26 +11,11 @@ local mob = require "scripts/lib/mob"
 -- fallbacks first, then this runs; saved hp is applied from the bundle over
 -- anything the ctor-time fillStats did).
 
-local function depthScaled(self, data)
-    local depth = RPD.Dungeon.depth
-
-    self:setBaseDefenseSkill(4 + depth)
-    self:setBaseAttackSkill(4 + depth)
-    self:setDmgMin(math.floor(depth / 4) + 1)
-    self:setDmgMax(depth)
-    self:ht(15 + depth * 5)
-
-    if not data.born then
-        data.born = true
-        self:hp(self:ht())
-    end
-end
-
 return mob.init{
     stats = function(self)
         local data = mob.restoreData(self)
 
-        depthScaled(self, data)
+        mob.depthScaled(self, data)
 
         if data.gearGranted then
             return

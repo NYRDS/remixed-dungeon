@@ -71,7 +71,7 @@ public class LuaEngine implements ResourceFinder {
 
 	static private      LuaEngine engine              = new LuaEngine();
 
-	// bumped on reset(), lets static lua-table caches (LuaPainter) drop tables of the dead engine
+	// bumped on reset(), lets static lua-table caches drop tables of the dead engine
 	static private volatile int generation;
 
     private final WeakHashMap<String, LuaTable> modules = new WeakHashMap<>();

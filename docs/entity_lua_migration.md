@@ -18,14 +18,18 @@ script/data — Freezing.java and Plant.java are executor/base classes).
 
 Candidates, ranked, with verified numbers:
 
-1. **bd kjis — lua dup cleanup** (RE-VERIFIED, scope corrected): only
-   three real items remain — ChaosShieldLeft (166L) still duplicates all
-   80 ShieldLeft lines but interleaved around the chaos block (extend,
-   not copy); LuaCustomPainter/LuaStandardPainter share 46L (extract
-   base); the Statue trio share a verbatim `depthScaled` local helper
-   (hoist to mob.lua). DROPPED: KoboldIcemancer/Warlock never matched the
-   depthScaled shape; artifact attach/detach has no dup left (the
-   ItemUtils bridges exist, the 3 items just call the pair twice).
+1. **bd kjis — lua dup cleanup** — DONE 2026-12-04: ShieldLeft gained an
+   `onBlock(buff, enemy, lvl, buffLevel)` no-op hook after a successful
+   block; ChaosShieldLeft copies ShieldLeft's hooks at load time (java
+   raw-gets module fields — metatable inheritance is invisible to it) and
+   overrides only onBlock. Statue/GoldenStatue use `mob.depthScaled`;
+   ArmoredStatue keeps its own helper (deliberately different def/atk
+   formulas — the "trio shares a verbatim helper" census claim was wrong).
+   The painter item was DROPPED with Mike's approval: the whole lua-painter
+   system was dead (LuaPainter.java zero callers, lua got a discarded map
+   snapshot, room.doors never populated, RPD.setCell existed only via
+   LuaCustomPainter's monkey-patch) — LuaPainter.java + all four
+   scripts/painters/*.lua deleted, docs/map_generation.md trimmed.
 2. **bd itja — levelObjects→lua**: 19 descs in assets/levelObjects/
    (path correction: not "levelObjectsDesc"), zero kind scripts, behavior
    in 7 java files (CustomObject/Deco/Trap/Presser/ITrigger/

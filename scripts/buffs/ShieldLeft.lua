@@ -69,6 +69,11 @@ return buff.init{
                     buffLevel = 1 --non item source somehow
                 end
 
+                -- ChaosShieldLeft overrides this: random effect per block
+                if self.onBlock then
+                    self:onBlock(buff, enemy, lvl, buffLevel)
+                end
+
                 return math.max(damage - shields.blockDamage(lvl,buffLevel), 0)
             else
                 RPD.topEffect(buff.target:getPos(),"shield_broken")
