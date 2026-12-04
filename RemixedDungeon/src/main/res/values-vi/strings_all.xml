@@ -813,6 +813,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Gnoll_Name_Objective">trinh thám gnoll</string>
     <string name="GodWrath_Info">Lửa thiêng của phán quyết thần thánh. Nó gây sát thương thiêng nặng nề cho một kẻ thù đơn lẻ — không sinh vật nào, bình thường hay quái vật, thoát khỏi cơn giận của trời cao.</string>
     <string name="Gold_Collect">Thu thập đồng xu vàng để chi tiêu sau đó tại cửa hàng.</string>
+    <string name="Gold_Info">Một đống %d đồng xu vàng.</string>
     <string name="Gold_Info1">Một đồng xu vàng.</string>
     <string name="Gold_Name">vàng</string>
     <string name="GoldenKey_Info">Những khía trên chiếc chìa khóa vàng này rất nhỏ và tinh xảo. Có lẽ nó có thể mở ổ khóa của một chiếc rương nào đó?</string>
@@ -839,6 +840,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="GothicArmor_Name">Áo giáp Gothic</string>
     <string name="Guts_TileDescBookshelf">Chiếc kệ sách này hoàn toàn bị bao phủ bởi mạng nhện dày đặc từ thịt, và không có cách nào để tiếp cận những cuốn sách trên nó.</string>
     <string name="Guts_TileDescDeco">Trông như thể bức tường này đã... bị thương</string>
+    <string name="Guts_TileDescExit">Hố hở trong sàn nhà dẫn xuống các tầng thấp hơn</string>
     <string name="Guts_TileGrass">Bụi cây khô</string>
     <string name="Guts_TileHighGrass">Bụi cây khô cao</string>
     <string name="Guts_TileWater">Chất lỏng nhầy lạ</string>
@@ -2078,6 +2080,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SuspiciousRat_Gender">feminine</string>
     <string name="SuspiciousRat_Info1">Con chuột đáng ngờ đang co giật dữ dội.</string>
     <string name="SuspiciousRat_Name">chuột đáng ngờ</string>
+    <string name="SuspiciousRat_Name_Objective">Con chuột đáng ngờ</string>
     <string name="Swarm_Defense">né tránh</string>
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">bầy ruồi</string>
@@ -2489,6 +2492,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndPremiumSettings_silver">bạc</string>
     <string name="WndPremiumSettings_status">Chọn chất liệu thanh trạng thái</string>
     <string name="WndPremiumSettings_std">tiêu chuẩn</string>
+    <string name="WndPremiumSettings_toolbar">Chọn vật liệu thanh công cụ</string>
     <string name="WndPriest_Heal">chữa trị - %d vàng</string>
     <string name="WndPriest_Heal_Minions">Chữa trị tất cả tùy tùng của bạn - Chỉ %d vàng!</string>
     <string name="WndPriest_Instruction2_f">Chào con gái của ta, chào mừng đến với nhà thờ thánh của Santa Thần Sâu vĩ đại!</string>
@@ -2512,6 +2516,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndRanking_StaTitle">Cấp %1 %2</string>
     <string name="WndRanking_Stats">Thống kê</string>
     <string name="WndResurrect_Message">Bạn đã chết, nhưng bạn được trao thêm một cơ hội để đánh bại hầm ngục này. Bạn có chấp nhận không?</string>
+    <string name="WndResurrect_No">Không, tôi bỏ cuộc</string>
     <string name="WndResurrect_Yes">Có, tôi sẽ chiến đấu!</string>
     <string name="WndSadGhostNecro_No">Không, để nó nói.</string>
     <string name="WndSadGhostNecro_Persuaded">Linh hồn buồn đã bị chi phối!</string>
@@ -2880,6 +2885,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 

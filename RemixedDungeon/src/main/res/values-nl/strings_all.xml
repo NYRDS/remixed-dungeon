@@ -531,6 +531,7 @@
     <string name="City_TileDescEmptySP">Een dik tapijt bedekt de vloer.</string>
     <string name="City_TileDescEntrance">Een helling leidt omhoog naar de bovenste verdieping.</string>
     <string name="City_TileDescExit">Een helling leidt naar beneden naar de lagere verdieping.</string>
+    <string name="City_TileDescStatue">De standbeeld beeldt een dwerg in een heroïsche houding.</string>
     <string name="City_TileHighGrass">Hoge bloeiende bloemen</string>
     <string name="City_TileWater">Verdacht gekleurd water</string>
     <string name="ClassArmor_Desc">Het ding ziet er geweldig uit!</string>
@@ -647,6 +648,7 @@
     <string name="DashSpell_Name">Das</string>
     <string name="DashSpell_OnSelf">Ik kan niet ter plekke een sprint maken.</string>
     <string name="DashSpell_TooFar">Ik kan niet zo ver dasen.</string>
+    <string name="DeathKnight_Desc">Op het eerste gezicht is dit een machtige krijger in zware pantser, en alleen een dode glimlach verraadt hem. De doodridder is een manifestatie van de ziel van een ridder die zijn geloften niet nakwam. En in zijn vervloekte staat zal hij altijd ronddwalen op zoek naar verlossing in de strijd, de onschuldigen doden, onthouden wie hij beschermde.</string>
     <string name="DeathKnight_Gender">masculine</string>
     <string name="DeathKnight_Name">doodridder</string>
     <string name="DeathKnight_Name_Objective">doodridder</string>
@@ -664,6 +666,7 @@
     <string name="DeferedDamageBuff_Info">De pijn is omgezet in vertraagde pijn, wat de schade die op een keer wordt opgelopen vermindert.\nOvergebleven schade om te ontvangen %d</string>
     <string name="DeferedDamageBuff_Name">Uitgestelde schade (%d)</string>
     <string name="DeferedDamage_Killed_Txt">%s heeft je gedood...</string>
+    <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Verslinden</string>
     <string name="DewVial_ACDRINK">DRINK</string>
     <string name="DewVial_AutoDrink">De douwfles is leeggedronken om uw wonden te genezen.</string>
@@ -697,6 +700,7 @@
     <string name="DriedRoseBuff_Name">Charmant</string>
     <string name="DriedRoseCursedBuff_Info">De roos ziet er mooi uit, maar niet erg charmant.</string>
     <string name="DriedRoseCursedBuff_Name">Verliefd</string>
+    <string name="DriedRose_Info">Deze roos is lang geleden uitgedroogd, maar op een of andere manier heeft hij al zijn blaadjes behouden.</string>
     <string name="DriedRose_Info2">En het heeft zijn sfeer niet verloren. Het ziet er zo mooi uit dat je het voor altijd wilt bewaren.</string>
     <string name="DriedRose_Name">gedroogde roos</string>
     <string name="Drink_ACDrink">DRINKEN</string>
@@ -718,6 +722,7 @@
     <string name="Dungeon_Tips_12">Als je brandt en zweeft, kun je het vuur niet in water uithassen.</string>
     <string name="Dungeon_Tips_13">Het heeft geen zin om meer dan één Ankh tegelijk te bezitten, omdat je ze bij wederopstanding verliest.</string>
     <string name="Dungeon_Tips_14">GEVAAR! Zware machines kunnen letsel, verlies van ledematen of de dood veroorzaken!</string>
+    <string name="Dungeon_Tips_15">Pixel-Mart. Een veiliger leven in de kerker.</string>
     <string name="Dungeon_Tips_16">Wanneer je een getoverde wapen verbetert, is er een kans dat de toverij vernietigd wordt.</string>
     <string name="Dungeon_Tips_17">Een Bron van Transmutatie kan je een voorwerp geven dat je op geen enkele andere manier kunt verkrijgen.</string>
     <string name="Dungeon_Tips_18">De enige manier om een wapen te betoveren is door het te verbeteren met een Schrift van Wapenverbetering.</string>
@@ -767,6 +772,7 @@
     <string name="EnslavedSoul_Name">geslavernijde ziel</string>
     <string name="EnslavedSoul_Name_Objective">geënslaafde ziel</string>
     <string name="Entanglement_Txt">%s van verstrengeling</string>
+    <string name="EquipableItem_ACEquip">UITRUSTEN</string>
     <string name="EquipableItem_ACUnequip">UITRUSTEN</string>
     <string name="EquipableItem_Unequip">Je kunt de vervloekte %s niet verwijderen!</string>
     <string name="Exhumation_Info">Het openen van een graf is op zichzelf een sinistere daad, maar niet genoeg voor iemand die de Dood zelf dient. De uitvoerder van dit Donkere Ritueel heeft een grote kans (en die zal groeien met de beheersing van de uitvoerder) om een arme ziel van iemand die hier ligt te onderwerpen.</string>
@@ -1353,6 +1359,7 @@
     <string name="MagicArrow_Name">Magische pijl</string>
     <string name="MagicTorch_Info">Een spreuk die licht produceert, om de donkere verdiepingen van de kerker te verlichten.</string>
     <string name="MagicTorch_Name">Magische fakkel</string>
+    <string name="MailArmor_Desc">In elkaar grepende metalen ringen vormen een stevig maar flexibel pantser.</string>
     <string name="MailArmor_Name">maliënkolder</string>
     <string name="ManaPotion_Info">Deze drank herstelt je spirituele energie.</string>
     <string name="ManaPotion_Name">Mana Drankje</string>
@@ -1635,6 +1642,7 @@
     <string name="Poison_Name_1">Giftig %s</string>
     <string name="Poison_Name_2">Vergiftigde %s</string>
     <string name="PortalExit_Desc">Deze portal brengt je naar het eerste niveau van de %s.</string>
+    <string name="PortalExit_Desc_IceCaves">IJsgrotten</string>
     <string name="PortalExit_Desc_Necropolis">Necropolis</string>
     <string name="PortalExit_Desc_SpiderNest">Spinennest</string>
     <string name="PortalGate_Activated">De oude portaal is ontwaakt!</string>
@@ -1690,6 +1698,7 @@
     <string name="Potion_ACDrink">DRINKEN</string>
     <string name="Potion_ACMoisten">BEVOCHTIGEN</string>
     <string name="Potion_ArrowMoisten">Pijlen succesvol bevochtigd.</string>
+    <string name="Potion_Beneficial">Nuttige drank</string>
     <string name="Potion_Colors_0">turkoois</string>
     <string name="Potion_Colors_1">karmozijn</string>
     <string name="Potion_Colors_10">indigo</string>
@@ -2261,6 +2270,7 @@
     <string name="TenguLiver_Name">Tengu Lever</string>
     <string name="Tengu_Desc">Tengu zijn leden van de oude moordenaarsclan, die ook Tengu heet. Deze moordenaars zijn bekend om hun uitgebreide gebruik van shurikens en vallen.</string>
     <string name="Tengu_Gender">masculine</string>
+    <string name="Tengu_Info1">Eindelijk vrij...</string>
     <string name="Tengu_Info2">Gepakt, %s!</string>
     <string name="Tengu_Info3">Toegesnapt, %s!</string>
     <string name="Tengu_Name">tengu</string>
@@ -2284,6 +2294,7 @@
     <string name="TomeOfKnowledge_Name">Boek van Kennis</string>
     <string name="TomeOfMastery_ACRead">LEZEN</string>
     <string name="TomeOfMastery_Blinded">Je kunt niet lezen terwijl je geblind bent</string>
+    <string name="TomeOfMastery_Choose">Je hebt de weg van de %s gekozen!</string>
     <string name="TomeOfMastery_Info">Dit versleten leerboek is niet zo dik, maar je hebt het gevoel dat je er veel uit kunt halen. Onthoud er wel dat het lezen van deze tome enige tijd in beslag kan nemen.</string>
     <string name="TomeOfMastery_Name">Boek der Meesterschap</string>
     <string name="TomeOfMastery_WayAlreadyChosen">Je kunt je gekozen pad niet meer veranderen!</string>
@@ -2344,6 +2355,8 @@
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name">ondode dwerg</string>
     <string name="Undead_Name_Objective">on-dode dwerg</string>
+    <string name="Ushanka_Info">Warm en comfortabele oesjanka-hoed, versierd met een klassieke rode ster. Een perfecte metgezel voor een kameraad die vecht tegen het kwade en koude kerker.</string>
+    <string name="Ushanka_Name">Oesjanka</string>
     <string name="Using_Failed_Because_Blind">Je kunt \\&quot;%s\\&quot; niet gebruiken terwijl je verblind bent.</string>
     <string name="Using_Failed_Because_Magic">Krachtige magie voorkomt dat je \&quot;%s\&quot; gebruikt.</string>
     <string name="VampireSkull_Info">Deze masker is gemaakt van een volledig natuurlijke vampierschedel. Eigenlijk is het een vampierschedel... schedel van een grootkopige vampier. Griezelig.</string>
@@ -2389,6 +2402,7 @@
     <string name="WandOfBlink_Info">Deze toverstaf stelt je in staat om je te teleporteren in de gekozen richting. Wezens en levenloze obstakels blokkeren de teleportatie.</string>
     <string name="WandOfBlink_Name">Toverstaf van Blinken</string>
     <string name="WandOfDisintegration_Info">Deze staf straalt een bundel vernietigende energie uit, die alle wezens op zijn pad doorboort. Hoe meer slachtoffers het raakt, des te meer schade het aan elk van hen toebrengt.</string>
+    <string name="WandOfDisintegration_Name">Staf van Disintegratie</string>
     <string name="WandOfFirebolt_Info">Deze staf ontdoet uitbarstingen van magisch vuur. Het zal brandbare terrein ontbranden en een wezen dat het raakt schaden en verbranden.</string>
     <string name="WandOfFirebolt_Info1">Je verbrandde jezelf met je eigen Toverstaf van Vuurpijl...</string>
     <string name="WandOfFirebolt_Name">Toverstaf van Vuurpijl</string>
@@ -2559,6 +2573,7 @@
     <string name="WndDonate_ruby">robijn</string>
     <string name="WndDonate_rubyDonate">rubijndonatie</string>
     <string name="WndDonate_rubyDonateText">Uw vrijgevigheid helpt ons Remixed Dungeon verder te verbeteren!</string>
+    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">zilver</string>
     <string name="WndDonate_silverDonate">zilverdonatie</string>
     <string name="WndDonate_silverDonateText">Elke donatie helpt de ontwikkeling van het project</string>
@@ -2654,6 +2669,7 @@
     <string name="WndMovieTheatre_Ok">U heeft met succes een \&quot;beloningsvideo\&quot; bekeken!</string>
     <string name="WndMovieTheatre_Sorry">Er is iets misgegaan en we konden uw beloning niet bezorgen...</string>
     <string name="WndMovieTheatre_Thank_You">Dank u voor uw deelname!</string>
+    <string name="WndMovieTheatre_Title">Bioscoop</string>
     <string name="WndMovieTheatre_Watch">een advertentie bekijken</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">Selecteer huisdier</string>
@@ -2745,6 +2761,7 @@
     <string name="WndSettings_SelectLanguage">Selecteer taal</string>
     <string name="WndSettings_Sound">Geluidseffecten</string>
     <string name="WndSettings_SwitchLand">Naar liggend scherm</string>
+    <string name="WndSettings_SwitchPort">Overschakelen naar portret</string>
     <string name="WndSettings_TextScaleDefault">Standaardlettertype</string>
     <string name="WndSettings_ThirdQuickslot">Derde sneltoets</string>
     <string name="WndSettings_UiScale">Schaal van de interface</string>
@@ -3095,6 +3112,23 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
