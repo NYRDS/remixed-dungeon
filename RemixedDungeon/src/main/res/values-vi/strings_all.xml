@@ -483,6 +483,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="City_TileDescDeco">Ở đây thiếu một vài viên gạch.</string>
     <string name="City_TileDescEmptySP">Một tấm thảm dày phủ kín sàn.</string>
     <string name="City_TileDescEntrance">Một lối dốc dẫn lên tầng trên.</string>
+    <string name="City_TileDescExit">Một con dốc dẫn xuống tầng dưới.</string>
     <string name="City_TileDescStatue">Tượng đài miêu tả một lùn người đứng trong tư thế anh hùng.</string>
     <string name="City_TileHighGrass">Cây bụi hoa nở cao</string>
     <string name="City_TileWater">Nước có màu đáng nghi</string>
@@ -701,6 +702,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Exhumation_Name">Khơi mộ</string>
     <string name="Exhumation_NoGrave">Không có ngôi mộ nào ở đây để thực hiện Khai Quật.</string>
     <string name="Exhumation_Ok">Tôi sẽ tuân lệnh.</string>
+    <string name="Exorcism_Info">Một lời huyền bí tru ma. Nó gây sát thương thánh trọng đại cho một kẻ thù — gấp đôi đối với quỷ dữ, cũng bị làm chậm.</string>
     <string name="Exorcism_Name">Trừ tà</string>
     <string name="ExplodingSkull_Desc">Đầu lâu bay này đang bốc lửa, có vẻ cực kỳ mong manh, dường như nó sẽ bùng nổ bất cứ lúc nào.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
@@ -747,6 +749,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="FortuneTellerNPC_Gender">feminine</string>
     <string name="FortuneTellerNPC_Name">người xem bói</string>
     <string name="FortuneTellerNPC_Name_Objective">bà giải điềm</string>
+    <string name="FreezeGlobe_Info">Làm đóng băng nhân vật được chọn, khiến họ không thể thực hiện hành động nào trong một khoảng thời gian ngắn.</string>
     <string name="FreezeGlobe_Name">Đóng băng</string>
     <string name="FriedFish_Info">Cá chiên, trông ngon</string>
     <string name="FriedFish_Name">cá chiên</string>
@@ -862,6 +865,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HealthArrow_Info">Đầu mũi tên này được phủ bởi thuốc hồi máu.</string>
     <string name="HealthArrow_Name">Mũi tên Chữa lành</string>
     <string name="HealthDart_Gender">masculine</string>
+    <string name="HealthDart_Info">Mũi tên này có đầu được tẩm thuốc chữa bệnh.</string>
     <string name="HealthDart_Name">Mũi tên chữa trị</string>
     <string name="Heap_Mimic">Đây là một kẻ giả dạng!</string>
     <string name="HeartOfDarkness_Gender">neuter</string>
@@ -950,6 +954,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroSubClass_NameWard">trùm phu</string>
     <string name="HeroSubClass_NameWitchdoctor">thầy pháp</string>
     <string name="Hero_AnotherTry">Bạn đã chết.\n Bạn có muốn thử lại không?</string>
+    <string name="Hero_Leave">Không thể đơn giản rời khỏi Remixed Dungeon.</string>
     <string name="Hero_LevelUp">lên cấp!</string>
     <string name="Hero_LockedChest">Rương này bị khóa và bạn không có chìa khóa phù hợp</string>
     <string name="Hero_Name">bạn</string>
@@ -2489,6 +2494,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndRanking_Items">Vật phẩm</string>
     <string name="WndRanking_StaAlchemy">Thuốc đã nấu</string>
     <string name="WndRanking_StaAnkhs">Ankhs Đã Dùng</string>
+    <string name="WndRanking_StaChallenges">Thử thách</string>
     <string name="WndRanking_StaDepth">Độ sâu tối đa</string>
     <string name="WndRanking_StaDuration">Thời gian chơi</string>
     <string name="WndRanking_StaEnemies">Quái vật bị tiêu diệt</string>
@@ -2867,6 +2873,12 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
 
 
 

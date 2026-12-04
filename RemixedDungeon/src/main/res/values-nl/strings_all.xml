@@ -513,6 +513,7 @@
     <string name="CharmSpell_Name">Charme</string>
     <string name="Chasm_Chasm">Afgrond</string>
     <string name="Chasm_Info">Je viel naar je dood...</string>
+    <string name="Chasm_Jump">Wil je echt in de afgrond springen? Je kunt er waarschijnlijk omkomen.</string>
     <string name="Chasm_No">Nee, ik heb het me anders overgenomen</string>
     <string name="Chasm_Yes">Ja, ik weet wat ik doe</string>
     <string name="Chess_Stalemate">Pat! De Koning verlaat het bord en laat je passeren.</string>
@@ -805,6 +806,7 @@
     <string name="FireElemental_Name">vuurelementair</string>
     <string name="FireElemental_Name_Objective">vuurelementair</string>
     <string name="Fire_Info">Hier woedt een vuur.</string>
+    <string name="Fire_Name_0">Vlammen %s</string>
     <string name="Fire_Name_1">Vlamend %s</string>
     <string name="Fire_Name_2">Loderend %s</string>
     <string name="Firebloom_Desc">Als iets een Vuurbloom aanraakt, barst het in vlammen uit.</string>
@@ -942,6 +944,7 @@
     <string name="HealthArrow_Info">De punt van deze pijl is bedekt met een genezende drank.</string>
     <string name="HealthArrow_Name">Genezende pijl</string>
     <string name="HealthDart_Gender">masculine</string>
+    <string name="HealthDart_Info">De punt van deze dart is bedekt met een genezende drank.</string>
     <string name="HealthDart_Name">Genezing dart</string>
     <string name="Heap_Mimic">Dit is een mimic!</string>
     <string name="HeartOfDarkness_Gender">neuter</string>
@@ -1291,6 +1294,7 @@
     <string name="Level_TilePedestal">Voetstuk</string>
     <string name="Level_TilePileOfStones">Een stapel stenen</string>
     <string name="Level_TilePoisonTrap">Gifpijl-val</string>
+    <string name="Level_TileSign">Bord</string>
     <string name="Level_TileStatue">Standbeeld</string>
     <string name="Level_TileSummoningTrap">Oproepval</string>
     <string name="Level_TileToxicTrap">Giftig gas val</string>
@@ -1953,6 +1957,7 @@
     <string name="ScrollOfTeleportation_Teleport2">In een oogwenk werd %s geteleporteerd naar een andere locatie in het niveau.</string>
     <string name="ScrollOfTerror_Info">Een flits rood licht zal alle wezens in je zicht met angst overmannen, waardoor ze omkeren en vluchten. Een vluchtende vijand aanvallen haalt het effect weg.</string>
     <string name="ScrollOfTerror_Info1">De perkamentrol flitst met een fel rood licht</string>
+    <string name="ScrollOfTerror_Info2">De rol geeft een fel rode lichtflits af en de %s vlucht!</string>
     <string name="ScrollOfTerror_Info3">De rol zendt een felle flits van rood licht uit en de monsters vluchten!</string>
     <string name="ScrollOfTerror_Name">Scroll van Schrik</string>
     <string name="ScrollOfUpgrade_Info">Deze scroll zal een enkel item upgraden, wat de kwaliteit verbetert. Een staf zal in kracht en aantal ladingen toenemen; een wapen zal meer schade veroorzaken of vaker zijn doel raken; een rüsting zal extra aanvallen weerstaan; het effect van een ring op de drager zal intensiveren. Wapens en rüstingen zullen ook minder kracht vereisen om te gebruiken, en alle vloeken op het item zullen worden opgeheven.</string>
@@ -3083,6 +3088,11 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
 
 
 
