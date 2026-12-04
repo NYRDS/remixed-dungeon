@@ -25,12 +25,12 @@ import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.effects.CellEmitter;
 import com.watabou.pixeldungeon.effects.Speck;
 import com.watabou.pixeldungeon.effects.Splash;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.ItemStatusHandler;
 import com.watabou.pixeldungeon.items.ItemStatusHandlerKinds;
 import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.weapon.missiles.Arrow;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
@@ -461,8 +461,8 @@ public class Potion extends Item implements UnknownItem {
 	private final WndBag.Listener itemSelector = (item, selector) -> {
 		if (item != null) {
 
-			if(item instanceof Arrow) {
-				moistenArrow ((Arrow) item, item.getOwner());
+			if(EquipableItem.isArrowKind(item)) {
+				moistenArrow ((EquipableItem) item, item.getOwner());
 			}
 
 			if(item instanceof Scroll) {
@@ -571,7 +571,7 @@ public class Potion extends Item implements UnknownItem {
 		setKnown();
 	}
 
-	protected int reallyMoistArrows(Arrow arrow,Char owner) {
+	protected int reallyMoistArrows(EquipableItem arrow,Char owner) {
 		int quantity = detachMoistenItems(arrow, (int) (10*qualityFactor()));
 		moistenEffective(owner);
         GLog.i(StringsManager.getVar(R.string.Potion_ArrowMoisten));
@@ -602,7 +602,7 @@ public class Potion extends Item implements UnknownItem {
 		moistenUseless(owner);
 	}
 	
-	protected void moistenArrow(Arrow arrow, Char owner) {
+	protected void moistenArrow(EquipableItem arrow, Char owner) {
 		if (kindScript.hasMethod("moistenArrow")) {
 			LuaValue ret = kindScript.run("moistenArrow", arrow, owner);
 			if (ret.isstring()) {

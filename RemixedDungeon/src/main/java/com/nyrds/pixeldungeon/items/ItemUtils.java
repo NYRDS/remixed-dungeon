@@ -47,11 +47,7 @@ import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
 import com.watabou.pixeldungeon.items.wands.Wand;
-import com.watabou.pixeldungeon.items.weapon.Weapon;
-import com.watabou.pixeldungeon.items.weapon.Weapon.Enchantment;
-import com.watabou.pixeldungeon.items.weapon.melee.KindOfBow;
-import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
-import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.levels.traps.Electricity;
@@ -108,7 +104,7 @@ public class ItemUtils {
 	// weightstone balance: Weapon.imbue is a public field lua cannot assign
 	@LuaInterface
 	public static void imbueWeapon(@NotNull Item weapon, boolean forSpeed) {
-		((Weapon) weapon).imbue = forSpeed ? Weapon.Imbue.SPEED : Weapon.Imbue.ACCURACY;
+		((EquipableItem) weapon).imbue = forSpeed ? EquipableItem.Imbue.SPEED : EquipableItem.Imbue.ACCURACY;
 	}
 
 	// class-family gate for scripts (lua has no instanceof)
@@ -126,7 +122,7 @@ public class ItemUtils {
 	// (the dummy item answers false, empty slots included)
 	@LuaInterface
 	public static boolean isMeleeWeapon(@NotNull Item item) {
-		return item instanceof MeleeWeapon;
+		return EquipableItem.isMeleeFamily(item);
 	}
 
 	@LuaInterface
@@ -194,15 +190,15 @@ public class ItemUtils {
 		return candidate instanceof EquipableItem
 				&& ((EquipableItem) candidate).goodForMelee()
 				&& usableAsWeapon((EquipableItem) candidate)
-				&& !(candidate instanceof MissileWeapon)
+				&& !EquipableItem.isMissileFamily(candidate)
 				&& candidate.level() >= 0;
 	}
 
 	// only real melee weapons take enchantments
 	@LuaInterface
 	public static void enchantStatueWeapon(@NotNull EquipableItem weapon) {
-		if (weapon instanceof MeleeWeapon) {
-			((MeleeWeapon) weapon).enchant(Enchantment.random());
+		if (EquipableItem.isMeleeFamily(weapon)) {
+			((EquipableItem) weapon).enchant(Enchantment.random());
 		}
 	}
 
@@ -805,15 +801,15 @@ public class ItemUtils {
 			return newItem;
 		}
 
-		if (item instanceof KindOfBow) {
+		if (EquipableItem.isBowKind(item)) {
 			Item newItem = ItemFactory.itemByName("ChaosBow");
 			GLog.p(StringsManager.getVar(R.string.ChaosCrystal_BowFused));
 			return newItem;
 		}
 
-		if (item instanceof MeleeWeapon) {
+		if (EquipableItem.isMeleeFamily(item)) {
 			Item newItem;
-			if (((MeleeWeapon) item).blockSlot() == Belongings.Slot.LEFT_HAND) {
+			if (((EquipableItem) item).blockSlot() == Belongings.Slot.LEFT_HAND) {
 				newItem = ItemFactory.itemByName("ChaosSword");
 				GLog.p(StringsManager.getVar(R.string.ChaosCrystal_SwordFused));
 			} else {
@@ -875,7 +871,7 @@ public class ItemUtils {
 	 */
 	@LuaInterface
 	public static String transmutationClass(@NotNull Item item) {
-		if (item instanceof MeleeWeapon) {
+		if (EquipableItem.isMeleeFamily(item)) {
 			return "MeleeWeapon";
 		}
 		if (item instanceof Scroll) {

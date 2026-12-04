@@ -4,10 +4,10 @@ package com.watabou.pixeldungeon.levels.painters;
 import com.nyrds.pixeldungeon.items.Treasury;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -60,7 +60,7 @@ public class RatKingPainter extends Painter {
 		switch (Random.Int( 10 )) {
 		case 0:
 			prize = Treasury.getLevelTreasury().random( Treasury.Category.WEAPON );
-			if (prize instanceof MissileWeapon) {
+			if (EquipableItem.isMissileFamily(prize)) {
 				prize.quantity( 1 );
 			} else {
 				prize.degrade( Random.Int( 3 ) );

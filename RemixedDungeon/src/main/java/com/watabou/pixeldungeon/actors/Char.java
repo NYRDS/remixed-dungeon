@@ -57,10 +57,7 @@ import com.watabou.pixeldungeon.effects.Speck;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.weapon.Weapon;
-import com.watabou.pixeldungeon.items.weapon.melee.KindOfBow;
-import com.watabou.pixeldungeon.items.weapon.missiles.Arrow;
-import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.levels.features.Door;
@@ -588,7 +585,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         }
     }
 
-    public boolean shoot(Char enemy, MissileWeapon wep) {
+    public boolean shoot(Char enemy, EquipableItem wep) {
 
         rangedWeapon = wep;
 
@@ -599,7 +596,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
     public boolean bowEquipped() {
-        return getItemFromSlot(Belongings.Slot.WEAPON) instanceof KindOfBow;
+        return EquipableItem.isBowKind(getItemFromSlot(Belongings.Slot.WEAPON));
     }
 
     @LuaInterface
@@ -710,13 +707,22 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return getCloserIfVisible(enemy.getPos());
     }
 
+    private Item arrowInBackpack() {
+        for (Item item : getBelongings()) {
+            if (EquipableItem.isArrowKind(item)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
     public boolean actBowAttack(Char enemy) {
 
-        KindOfBow kindOfBow = (KindOfBow) getItemFromSlot(Belongings.Slot.WEAPON);
+        EquipableItem kindOfBow = getItemFromSlot(Belongings.Slot.WEAPON);
 
         Item arrow = getBelongings().getItem(kindOfBow.arrowType());
         if (arrow == null || arrow.quantity() == 0) {
-            arrow = getBelongings().getItem(Arrow.class);
+            arrow = arrowInBackpack();
         }
 
         if (arrow != null && arrow.quantity() > 0) { // We have arrows!
@@ -2080,8 +2086,8 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             }
         }
 
-        if (getItemFromSlot(Belongings.Slot.WEAPON) instanceof KindOfBow) {
-            if (getBelongings().getItem(Arrow.class) != null) {
+        if (EquipableItem.isBowKind(getItemFromSlot(Belongings.Slot.WEAPON))) {
+            if (arrowInBackpack() != null) {
                 return enemy.getPos() == Ballistica.cast(getPos(), enemy.getPos(), false, true);
             }
         }
@@ -2543,7 +2549,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             addImmunity(BuffFactory.STUN);
             addImmunity("ToxicGas");
             addImmunity(BuffFactory.TERROR);
-            addImmunity(Weapon.Enchantment.KIND_DEATH);
+            addImmunity(Enchantment.KIND_DEATH);
             addImmunity(BuffFactory.AMOK);
             addImmunity(BuffFactory.BLINDNESS);
             addImmunity(BuffFactory.SLEEP);
@@ -2558,7 +2564,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             removeImmunity(BuffFactory.STUN);
             removeImmunity("ToxicGas");
             removeImmunity(BuffFactory.TERROR);
-            removeImmunity(Weapon.Enchantment.KIND_DEATH);
+            removeImmunity(Enchantment.KIND_DEATH);
             removeImmunity(BuffFactory.AMOK);
             removeImmunity(BuffFactory.BLINDNESS);
             removeImmunity(BuffFactory.SLEEP);

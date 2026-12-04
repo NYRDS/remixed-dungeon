@@ -6,6 +6,7 @@ local potion  = require "scripts/lib/potion"
 local weapon  = require "scripts/lib/weapon"
 
 return weapon.init{
+    family = "dart",
     desc = function()
         return {
             image     = 14,

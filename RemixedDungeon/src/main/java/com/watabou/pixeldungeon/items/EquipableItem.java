@@ -2,49 +2,79 @@
 package com.watabou.pixeldungeon.items;
 
 import com.nyrds.LuaInterface;
+import com.nyrds.Packable;
+import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.mechanics.CommonActions;
 import com.nyrds.pixeldungeon.mechanics.LuaScript;
+import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.platform.EventCollector;
+import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
+import com.watabou.noosa.Image;
+import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.Dungeon;
+import com.watabou.pixeldungeon.DungeonTilemap;
+import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
+import com.watabou.pixeldungeon.actors.hero.Hero;
+import com.watabou.pixeldungeon.actors.hero.HeroClass;
+import com.watabou.pixeldungeon.effects.KusarigamaChain;
 import com.watabou.pixeldungeon.items.rings.KindRingBuff;
+import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
+import com.watabou.pixeldungeon.items.weapon.Enchantment;
+import com.watabou.pixeldungeon.mechanics.Ballistica;
+import com.watabou.pixeldungeon.scenes.CellSelector;
+import com.watabou.pixeldungeon.scenes.GameScene;
+import com.watabou.pixeldungeon.sprites.CharSprite;
+import com.watabou.pixeldungeon.sprites.Glowing;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
+import com.watabou.pixeldungeon.sprites.MissileSprite;
+import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
+import com.watabou.pixeldungeon.windows.WndBag;
+import com.watabou.pixeldungeon.windows.WndOptions;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.luaj.vm2.LuaValue;
 
 /**
  * The one equipable framework base. 2026-12-04 fold: absorbed
- * Artifact/Ring/UsableArtifact (the ring family was the first slice; weapon,
- * armor and wand machinery follow in the same base and their classes die in
- * their own slices). Belongings slots are EquipableItem-typed, so nothing
- * outside dispatches on the family classes anymore.
+ * Artifact/Ring/UsableArtifact (slice a), then KindOfWeapon/Weapon/
+ * MeleeWeapon/KindOfBow/MissileWeapon/Arrow/Dart (slice b) - the weapon,
+ * bow, missile, arrow and dart families are kind-parameterized
+ * EquipableItem factories now; Armor+ClassArmor (slice c) and Wand+Zapper
+ * (slice d) follow in the same base. Belongings slots are
+ * EquipableItem-typed, so nothing outside dispatches on the family
+ * classes anymore.
  *
- * Ring kinds are registered as kind-parameterized factories
- * (ItemFactory.registerItemKind, kind -> new EquipableItem(kind)):
- * kind != null marks a ring instance, and every ring-specific method below
- * guards on it - weapon/armor instances (kind == null) take the plain base
- * behavior until their folds land.
+ * Every family kind is registered through the kind-parameterized ctor
+ * (ItemFactory.registerItemKind -> new EquipableItem(kind)); the
+ * {@link #family} field says which family's machinery applies, and every
+ * family method guards on it - plain instances (family == null) take the
+ * base behavior. Family kind lists live here and are the single source:
+ * ItemFactory registers whole families from them.
  *
- * Ring data/behavior per kind lives in scripts/items/<Kind>.lua built with
- * scripts/lib/ring.lua (was 14 per-ring java classes). Kind == the legacy
- * class simple name, so name/info resources and old saves resolve unchanged;
- * the identification handler keeps the legacy
- * "class com.watabou...rings.<Kind>" bundle keys verbatim. The equipped buff
- * is {@link KindRingBuff} - runtime-only, kind string "artifactBuff<Buff>"
- * exactly as the per-class buffs had.
+ * Ring data/behavior per kind lives in scripts/items/&lt;Kind&gt;.lua built
+ * with scripts/lib/ring.lua (was 14 per-ring java classes). Kind == the
+ * legacy class simple name, so name/info resources and old saves resolve
+ * unchanged; the identification handler keeps the legacy
+ * "class com.watabou...rings.&lt;Kind&gt;" bundle keys verbatim. The
+ * equipped buff is {@link KindRingBuff} - runtime-only, kind string
+ * "artifactBuff&lt;Buff&gt;" exactly as the per-class buffs had.
  *
  * Ring lua hooks (all optional, self = the script table, item = the ring):
  *   desc(self)                 -> { buff, price, upgradable, identified,
@@ -52,12 +82,26 @@ import org.luaj.vm2.LuaValue;
  *   random(self, item)         -> truthy = handled (Haggler/Thorns level(+1))
  *   afterEquip(self, item, chr)  -> post-equip effect (Detection: search)
  *   doPickUp(self, item, chr)    -> truthy = fully handled; nil/false = default collect
- *                                   (Haggler/Thorns: identify + badge, then default)
  *   regenerationBonus / stealthBonus / attackSkillBonus / defenceSkillBonus
  *   hasteLevel(self, item, buff, chr) -> buff level bonus queries
  *   resistances(self, item, buff, chr) -> table of resisted buff kind strings
  *   durationFactor(self, item, buff)   -> Elements duration scaler
  *   defenceProc(self, item, buff, defender, enemy, damage) -> damage
+ *
+ * Melee/bow hooks (self = script table, item = the weapon):
+ *   desc(self) -> { tier, acu, dly, STR, min, max, enchatable, reforger,
+ *                   upgradeNoop, chainAttack, puller, upgradable, twoHanded,
+ *                   image, imageFile } (bow adds anim, default "bow")
+ *   typicalSTR / attackProc / postAttack / range / anim / visualName /
+ *   ownerTakesDamage / ownerDoesDamage(self, item, ...)
+ * Bow adds: acuFactor/dlyFactor/dmgFactor(self, item, level),
+ *   onMiss(self, item, user)
+ *
+ * Missile/arrow/dart hooks: desc(self) -> { STR, min, max, dly, image,
+ *   imageFile, dropsToFloorOnThrow, incendiary, returnsToHand,
+ *   rerollForbiddenEnchants, upgradable, notUsableInMelee, time2equip };
+ *   arrows read baseDly/baseMin/baseMax; randomQty(self, item, which);
+ *   pricePerUnit / price / info / isFliesStraight / isFliesFastRotating
  */
 public class EquipableItem extends Item {
 
@@ -65,10 +109,103 @@ public class EquipableItem extends Item {
 	private static final String TXT_STRENGTH    = ":%d";
 	private static final String TXT_TYPICAL_STR = "%d?";
 
+	public static final float TIME_TO_EQUIP = 1f;
+
+	// attack animation kinds (was KindOfWeapon constants)
+	public static final String SWORD_ATTACK = "sword";
+	public static final String SPEAR_ATTACK = "spear";
+	public static final String BOW_ATTACK   = "bow";
+	public static final String STAFF_ATTACK = "staff";
+	public static final String HEAVY_ATTACK = "heavy";
+	public static final String WAND_ATTACK  = STAFF_ATTACK;
+	public static final String KUSARIGAMA_ATTACK  = "kusarigama";
+	public static final String CROSSBOW_ATTACK = "crossbow";
+
 	protected int gender;
 
 	@NotNull
 	protected Belongings.Slot equipedTo = Belongings.Slot.NONE;
+
+	// ---- family plumbing ----
+
+	// which family's machinery applies to this instance: "ring", "melee",
+	// "bow", "missile", "arrow" or "dart"; null = plain base behavior
+	@Nullable
+	protected String kind;
+
+	@Nullable
+	protected String family;
+
+	// kind-string gates for the remaining java sites (were instanceofs)
+	public static boolean isMeleeFamily(@Nullable Item item) {
+		return item instanceof EquipableItem && "melee".equals(((EquipableItem) item).family);
+	}
+
+	public static boolean isBowKind(@Nullable Item item) {
+		return item instanceof EquipableItem && "bow".equals(((EquipableItem) item).family);
+	}
+
+	public static boolean isMissileFamily(@Nullable Item item) {
+		if (!(item instanceof EquipableItem)) {
+			return false;
+		}
+		String f = ((EquipableItem) item).family;
+		return "missile".equals(f) || "arrow".equals(f) || "dart".equals(f);
+	}
+
+	public static boolean isArrowKind(@Nullable Item item) {
+		return item instanceof EquipableItem && "arrow".equals(((EquipableItem) item).family);
+	}
+
+	public static boolean isDartKind(@Nullable Item item) {
+		return item instanceof EquipableItem && "dart".equals(((EquipableItem) item).family);
+	}
+
+	public static boolean isWeaponFamily(@Nullable Item item) {
+		return item instanceof EquipableItem && ((EquipableItem) item).isWeaponFamilyInst();
+	}
+
+	// kind-string gates for the remaining java sites (were instanceofs);
+	// the family itself comes from the kind script desc ("family" key,
+	// injected by the scripts/lib builders) - see probeFamily
+	private static final java.util.concurrent.ConcurrentHashMap<String, String> familyCache =
+			new java.util.concurrent.ConcurrentHashMap<>();
+
+/**
+ * The family a kind script declares in its desc ("family" key): "ring",
+ * "melee", "bow", "missile", "arrow" or "dart"; null = not an
+ * EquipableItem kind (the factory serves it as a CustomItem). Cached per
+ * kind - it decides both factory routing and the EquipableItem ctor
+ * dispatch, and mods can add whole weapon families by declaring the key.
+ */
+@Nullable
+public static String probeFamily(@NotNull String kind) {
+	String cached = familyCache.get(kind);
+	if (cached != null) {
+		return cached.isEmpty() ? null : cached;
+	}
+	String family = probeFamilyUncached(kind);
+	familyCache.put(kind, family == null ? Utils.EMPTY_STRING : family);
+	return family;
+}
+
+@Nullable
+private static String probeFamilyUncached(@NotNull String kind) {
+	try {
+		// target = DUMMY: mod desc functions dereference the bound item
+		// (item:level() for scaling); a null target nils them out
+		LuaScript probe = new LuaScript("scripts/items/" + kind, ItemsList.DUMMY);
+		if (!probe.hasMethod("desc")) {
+			return null;
+		}
+		LuaValue desc = probe.run("desc").checktable();
+		LuaValue family = desc.rawget("family");
+		return family.isnil() ? null : family.tojstring();
+	} catch (Exception e) {
+		EventCollector.logException(e, "probeFamily: " + kind);
+		return null;
+	}
+}
 
 	// ---- ring family (was Ring.java) ----
 
@@ -140,36 +277,112 @@ public class EquipableItem extends Item {
 		return ringHandler.known().size() == rings.length - 2;
 	}
 
-	// kind-string gate for the remaining java sites (was instanceof Ring)
-	public static boolean isRingKind(String kind) {
-		return kind != null && (handledRingKinds.contains(kind) || alwaysKnownRingKinds.contains(kind));
-	}
-
-	// ---- ring instance state (kind != null) ----
-
-	@Nullable
-	protected String kind;
+	// ---- ring instance state ----
 
 	private String gem;
 
 	private int ticksToKnow = 200;
 
-	// per-instance wrapper around the shared per-kind module (see Food)
-	private LuaScript kindScript;
-
 	private String buffName  = Utils.EMPTY_STRING;
 	private boolean alwaysKnown;
-	private boolean upgradable   = true;
-	private float basePrice      = 80;
+	private boolean ringUpgradable = true;
+	private float basePrice        = 80;
 
-	// legacy newInstance path; plain instances are inert (kind == null)
+	// ---- weapon family state (was KindOfWeapon/Weapon/MeleeWeapon/...) ----
+
+	protected String animation_class = NO_ANIMATION;
+
+	public int MIN = 0;
+	public int MAX = 1;
+
+	private int STR = 10;
+	public float ACU = 1;
+	public float DLY = 1f;
+
+	protected boolean enchatable = true;
+
+	public enum Imbue {
+		NONE, SPEED, ACCURACY
+	}
+
+	public Imbue imbue = Imbue.NONE;
+
+	private int hitsToKnow = 20;
+
+	@Getter
+	@Packable
+	public Enchantment enchantment;
+
+	// melee (was MeleeWeapon)
+	private int tierValue = 1;
+	private boolean reforger;
+	private boolean upgradeNoop;
+	private boolean chainAttack;
+	private boolean puller;
+	private boolean kindTwoHanded;
+
+	@LuaInterface
+	public static final String AC_REFORGE = "ShortSword_ACReforge";
+	private static final String AC_PULL = "Kusarigama_Pull";
+	private static final float TIME_TO_REFORGE = 2f;
+	private static final float TIME_TO_IMPALE = 1.5f;
+
+	// bow (was KindOfBow)
+	private static final String AC_CHOOSE_ARROWS = "KindOfBow_ChooseArrows";
+	private String arrowType = "Arrow";
+
+	// missile (was MissileWeapon)
+	private boolean dropsToFloorOnThrow;
+	private boolean incendiary;
+	private boolean returnsToHand;
+	private boolean rerollForbiddenEnchants;
+	private boolean kindUsableInMelee = true;
+	private float kindTime2equip = -1;
+	@NotNull
+	private Belongings.Slot throwSlot = Belongings.Slot.NONE;
+
+	// arrow (was Arrow)
+	private double baseAcu = 1;
+	private double baseDly = 1;
+	private double baseMax = 1;
+	private double baseMin = 1;
+	private EquipableItem firedFrom;
+
+	// per-kind LuaScript shared by every family (ring ctor and weapon ctors)
+	private LuaScript kindScript;
+
+	// legacy newInstance path; plain instances are inert (family == null)
 	public EquipableItem() {
 	}
 
 	public EquipableItem(@NotNull String kind) {
 		this.kind = kind;
+		family = probeFamily(kind);
+		if ("ring".equals(family)) {
+			initRing();
+		} else {
+			initWeapon(kind);
+		}
+	}
+
+	@Nullable
+	public String family() {
+		return family;
+	}
+
+	// true for ring instances created through the kind-parameterized ctor
+	// (was instanceof Ring)
+	public boolean isRing() {
+		return "ring".equals(family);
+	}
+
+	private boolean inHandler() {
+		return !alwaysKnown && handledRingKinds.contains(kind);
+	}
+
+	private void initRing() {
 		kindScript = new LuaScript("scripts/items/" + kind, this);
-		applyKind();
+		applyRingKind();
 		if (alwaysKnown) {
 			// never in the unknown flow: self-identify without touching the
 			// ring handler
@@ -178,17 +391,7 @@ public class EquipableItem extends Item {
 		syncGem();
 	}
 
-	// true for ring instances created through the kind-parameterized ctor
-	// (was instanceof Ring)
-	public boolean isRing() {
-		return kind != null;
-	}
-
-	private boolean inHandler() {
-		return !alwaysKnown && handledRingKinds.contains(kind);
-	}
-
-	private void applyKind() {
+	private void applyRingKind() {
 		// Item's name/info initialize before the kind is known - re-resolve
 		name = getClassParam("Name", StringsManager.getVar(R.string.Item_Name), false);
 		info = getClassParam("Info", StringsManager.getVar(R.string.Item_Info), false);
@@ -197,10 +400,10 @@ public class EquipableItem extends Item {
 			return;
 		}
 		LuaValue desc = kindScript.run("desc").checktable();
-		buffName    = desc.rawget("buff").optjstring(Utils.EMPTY_STRING);
-		basePrice   = (float) desc.rawget("price").optdouble(80);
-		upgradable  = desc.rawget("upgradable").optboolean(true);
-		alwaysKnown = desc.rawget("identified").optboolean(false);
+		buffName      = desc.rawget("buff").optjstring(Utils.EMPTY_STRING);
+		basePrice     = (float) desc.rawget("price").optdouble(80);
+		ringUpgradable = desc.rawget("upgradable").optboolean(true);
+		alwaysKnown   = desc.rawget("identified").optboolean(false);
 
 		int imageOverride = desc.rawget("image").optint(-1);
 		if (imageOverride >= 0) {
@@ -235,6 +438,238 @@ public class EquipableItem extends Item {
 		}
 	}
 
+	// ---- weapon family init (was the MeleeWeapon/KindOfBow/MissileWeapon/
+	// ---- Arrow/Dart kind ctors; desc key sets differ per family) ----
+
+	private void initWeapon(@NotNull String weaponKind) {
+		kindScript = new LuaScript("scripts/items/" + weaponKind, "scripts/lib/emptykind", this);
+
+		gender = Utils.genderFromString(getClassParam("Gender", "neuter", true));
+
+		name = getClassParam("Name", StringsManager.getVar(R.string.Item_Name), false);
+		info = getClassParam("Info", StringsManager.getVar(R.string.Item_Info), false);
+
+		if ("bow".equals(family)) {
+			// was a KindOfBow instance initializer
+			imageFile = "items/ranged.png";
+		}
+		if (isMissileFamilyInst()) {
+			// was MissileWeapon instance initializers
+			stackable = true;
+			setLevelKnown(true);
+			setDefaultAction(AC_THROW);
+			if ("dart".equals(family)) {
+				// was Dart instance initializers
+				image = 1;
+				imageFile = "items/ammo.png";
+				MIN = 1;
+				MAX = 4;
+			}
+		} else {
+			// was MeleeWeapon instance initializer
+			setDefaultAction(CommonActions.AC_EQUIP);
+		}
+
+		if (!kindScript.hasMethod("desc")) {
+			return;
+		}
+		LuaValue desc = kindScript.run("desc").checktable();
+
+		if (isMeleeFamilyInst()) {
+			// was MeleeWeapon.<init>(String): tier/acu/dly + behavior flags
+			tierValue = desc.rawget("tier").optint(1);
+			ACU = (float) desc.rawget("acu").optdouble(1);
+			DLY = (float) desc.rawget("dly").optdouble(1);
+			enchatable = desc.rawget("enchatable").optboolean(true);
+			reforger = desc.rawget("reforger").optboolean(false);
+			upgradeNoop = desc.rawget("upgradeNoop").optboolean(false);
+			chainAttack = desc.rawget("chainAttack").optboolean(false);
+			puller = desc.rawget("puller").optboolean(false);
+			upgradableKind = desc.rawget("upgradable").optboolean(true);
+			kindTwoHanded = desc.rawget("twoHanded").optboolean(false);
+
+			setSTR(desc.rawget("STR").optint(typicalSTR()));
+			MIN = desc.rawget("min").optint(min());
+			MAX = desc.rawget("max").optint(max());
+			if ("bow".equals(family)) {
+				// was KindOfBow.<init>(String)
+				animation_class = kindScript.runOptional("anim", BOW_ATTACK);
+			}
+		} else {
+			// was MissileWeapon.<init>(String)
+			setSTR(desc.rawget("STR").optint(10));
+			MIN = desc.rawget("min").optint(1);
+			MAX = desc.rawget("max").optint(4);
+			DLY = (float) desc.rawget("dly").optdouble(1);
+
+			dropsToFloorOnThrow = desc.rawget("dropsToFloorOnThrow").optboolean(false);
+			incendiary = desc.rawget("incendiary").optboolean(false);
+			returnsToHand = desc.rawget("returnsToHand").optboolean(false);
+			rerollForbiddenEnchants = desc.rawget("rerollForbiddenEnchants").optboolean(false);
+			upgradableKind = desc.rawget("upgradable").optboolean(false);
+			kindUsableInMelee = !desc.rawget("notUsableInMelee").optboolean(false);
+			kindTime2equip = (float) desc.rawget("time2equip").optdouble(-1);
+
+			if ("arrow".equals(family)) {
+				// was Arrow.<init>(String): base stats for bow-scaling
+				setSTR(9);
+				baseDly = desc.rawget("baseDly").optdouble(1.0);
+				baseMin = desc.rawget("baseMin").optdouble(1.0);
+				baseMax = desc.rawget("baseMax").optdouble(1.0);
+				updateStatsForInfo();
+			}
+			if ("dart".equals(family)) {
+				// was Dart.<init>(String)
+				image = kindScript.runOptional("image", 1);
+				setSTR(kindScript.runOptional("STR", 10));
+				MIN = kindScript.runOptional("min", 1);
+				MAX = kindScript.runOptional("max", 4);
+			}
+		}
+
+		int imageOverride = desc.rawget("image").optint(-1);
+		if (imageOverride >= 0) {
+			image = imageOverride;
+		}
+		LuaValue imageFileOverride = desc.rawget("imageFile");
+		if (!imageFileOverride.isnil()) {
+			imageFile = imageFileOverride.tojstring();
+		}
+	}
+
+	// shared kind-upgradable flag (melee desc "upgradable" default true,
+	// missile default false)
+	private boolean upgradableKind;
+
+	private boolean isMeleeFamilyInst() {
+		return "melee".equals(family) || "bow".equals(family);
+	}
+
+	private boolean isMissileFamilyInst() {
+		return "missile".equals(family) || "arrow".equals(family) || "dart".equals(family);
+	}
+
+	private boolean isWeaponFamilyInst() {
+		return "melee".equals(family) || "bow".equals(family) || isMissileFamilyInst();
+	}
+
+	// ---- weapon melee-formula helpers (was MeleeWeapon) ----
+
+	private int min() {
+		return tier();
+	}
+
+	private int max() {
+		if ("bow".equals(family)) {
+			// was KindOfBow.max
+			return min();
+		}
+		return (int) ((tier() * tier() - tier() + 10) / ACU * DLY);
+	}
+
+	// the effective tier for kind-built weapons
+	private int tier() {
+		return tierValue;
+	}
+
+	private void setSTR(int STR) {
+		this.STR = STR;
+	}
+
+	private void updateStatsForInfo() {
+		// was Arrow.updateStatsForInfo
+		MAX = (int) baseMax;
+		MIN = (int) baseMin;
+		ACU = (float) baseAcu;
+		DLY = (float) baseDly;
+	}
+
+	public void useArrowType(EquipableItem arrow) {
+		// was KindOfBow.useArrowType: the bow only records the arrow's kind
+		arrowType = arrow.getEntityKind();
+	}
+
+	public String arrowType() {
+		return arrowType;
+	}
+
+	public double acuFactor() {
+		if ("bow".equals(family)) {
+			return kindScript.runOptional("acuFactor", 1.0, level());
+		}
+		return 1;
+	}
+
+	public double dlyFactor() {
+		if ("bow".equals(family)) {
+			return kindScript.runOptional("dlyFactor", 1.0, level());
+		}
+		return 1;
+	}
+
+	public double dmgFactor() {
+		if ("bow".equals(family)) {
+			return kindScript.runOptional("dmgFactor", 1.0, level());
+		}
+		return 1;
+	}
+
+	public void onMiss(Char user) {
+		if ("bow".equals(family) && kindScript.hasMethod("onMiss")) {
+			kindScript.runOptionalNoRet("onMiss", user);
+		}
+	}
+
+	// was Arrow.activateSpecial
+	public boolean activateSpecial(Char attacker, Char defender, int damage) {
+		if (firedFrom != null) {
+			return true;
+		}
+		return Random.Float(1f) < 0.25f;
+	}
+
+	// ---- weapon enchants (was Weapon.enchant family) ----
+
+	public EquipableItem enchant(@Nullable Enchantment ench) {
+		if (isWeaponFamilyInst()) {
+			if (enchatable) {
+				if (ench != null && "missile".equals(family) && rerollForbiddenEnchants) {
+					// Boomerang: no Piercing/Swing
+					while (ench != null
+							&& (Enchantment.KIND_PIERCING.equals(ench.getEntityKind())
+							|| Enchantment.KIND_SWING.equals(ench.getEntityKind()))) {
+						ench = Enchantment.random();
+					}
+				}
+				enchantment = ench;
+			} else {
+				enchantment = null;
+			}
+		}
+		return this;
+	}
+
+	public boolean isEnchanted() {
+		return isWeaponFamilyInst() && getEnchantment() != null;
+	}
+
+	@Nullable
+	public Enchantment getEnchantment() {
+		return isWeaponFamilyInst() ? enchantment : null;
+	}
+
+	// was Weapon.usedForHit: level reveals itself through use
+	public void usedForHit() {
+		if (!isWeaponFamilyInst()) {
+			return;
+		}
+		if (!isLevelKnown() && --hitsToKnow <= 0) {
+			setLevelKnown(true);
+			GLog.i(StringsManager.getVar(R.string.Weapon_Identify), name(), toString());
+			Badges.validateItemLevelAcquired(this);
+		}
+	}
+
 	@Override
 	public String getEntityKind() {
 		if (kind != null) {
@@ -245,59 +680,210 @@ public class EquipableItem extends Item {
 
 	@Override
 	public String name() {
-		if (kind == null || alwaysKnown) {
-			return super.name();
+		if (isWeaponFamilyInst() && getEnchantment() != null) {
+			// was Weapon.name: the enchantment prefixes the weapon name
+			return getEnchantment().name(super.name(), gender);
 		}
-		return isKnown() ? name : Utils.format(R.string.Ring_Name, gem);
+		if (isRing()) {
+			return isKnown() ? name : Utils.format(R.string.Ring_Name, gem);
+		}
+		return super.name();
 	}
 
 	@Override
 	public String desc() {
-		if (kind == null || alwaysKnown) {
-			return super.desc();
+		if (isRing() && !alwaysKnown) {
+			return isKnown() ? StringsManager.getVar(kind + "_Info") : Utils.format(R.string.Ring_Info, gem);
 		}
-		return isKnown() ? StringsManager.getVar(kind + "_Info") : Utils.format(R.string.Ring_Info, gem);
+		return super.desc();
 	}
 
 	@Override
 	public String info() {
-		if (kind == null || alwaysKnown) {
-			return super.info();
+		if (isRing()) {
+			if (alwaysKnown) {
+				return super.info();
+			}
+			if (isEquipped(Dungeon.hero)) {
+				return Utils.format(R.string.Ring_Info3a, desc(), name(), (isCursed() ? StringsManager.getVar(R.string.Ring_Info3b) : "."));
+			} else if (isCursed() && isCursedKnown()) {
+				return Utils.format(R.string.Ring_Info4, desc(), name());
+			} else {
+				return desc();
+			}
 		}
-		if (isEquipped(Dungeon.hero)) {
-			return Utils.format(R.string.Ring_Info3a, desc(), name(), (isCursed() ? StringsManager.getVar(R.string.Ring_Info3b) : "."));
-		} else if (isCursed() && isCursedKnown()) {
-			return Utils.format(R.string.Ring_Info4, desc(), name());
+		if ("bow".equals(family)) {
+			// was KindOfBow.info
+			return StringsManager.getVar(R.string.Bow_Info1) + desc();
+		}
+		if ("melee".equals(family)) {
+			return meleeInfo();
+		}
+		if (isMissileFamilyInst()) {
+			return missileInfo();
+		}
+		return super.info();
+	}
+
+	// was MeleeWeapon.info
+	private String meleeInfo() {
+		final String p = "\n\n";
+
+		StringBuilder info = new StringBuilder(desc());
+
+		String typical  = StringsManager.getVar(R.string.MeleeWeapon_Info1b);
+		String upgraded = StringsManager.getVar(R.string.MeleeWeapon_Info1c);
+		String degraded = StringsManager.getVar(R.string.MeleeWeapon_Info1d);
+		String quality = isLevelKnown() && level() != 0 ? (level() > 0 ? upgraded : degraded) : typical;
+		info.append(p);
+		info.append(Utils.capitalize(Utils.format(R.string.MeleeWeapon_Info1a, name, quality, tier())));
+		info.append(" ");
+
+		final Hero hero = Dungeon.hero;
+		if (isLevelKnown()) {
+			info.append(Utils.format(R.string.MeleeWeapon_Info2a, (MIN + (MAX - MIN) / 2)));
 		} else {
-			return desc();
+			info.append(Utils.format(R.string.MeleeWeapon_Info2b, (min() + (max() - min()) / 2), typicalSTR()));
+			if (typicalSTR() > hero.effectiveSTR()) {
+				info.append(" ").append(StringsManager.getVar(R.string.MeleeWeapon_Info2c));
+			}
 		}
+
+		quality = Utils.EMPTY_STRING;
+		info.append(" ");
+		if (DLY != 1f) {
+			quality += (DLY < 1f ? StringsManager.getVar(R.string.MeleeWeapon_Info3b) : StringsManager.getVar(R.string.MeleeWeapon_Info3c));
+			if (ACU != 1f) {
+				quality += " ";
+				if ((ACU > 1f) == (DLY < 1f)) {
+					quality += StringsManager.getVar(R.string.MeleeWeapon_Info3d);
+				} else {
+					quality += StringsManager.getVar(R.string.MeleeWeapon_Info3e);
+				}
+				quality += " ";
+				quality += ACU > 1f ? StringsManager.getVar(R.string.MeleeWeapon_Info3f) : StringsManager.getVar(R.string.MeleeWeapon_Info3g);
+			}
+			info.append(Utils.format(StringsManager.getVar(R.string.MeleeWeapon_Info3a), quality));
+		} else if (ACU != 1f) {
+			quality += ACU > 1f ? StringsManager.getVar(R.string.MeleeWeapon_Info3f) : StringsManager.getVar(R.string.MeleeWeapon_Info3g);
+			info.append(Utils.format(StringsManager.getVar(R.string.MeleeWeapon_Info3a), quality));
+		}
+
+		info.append(" ");
+		switch (imbue) {
+			case SPEED:
+				info.append(StringsManager.getVar(R.string.MeleeWeapon_Info4a));
+				break;
+			case ACCURACY:
+				info.append(StringsManager.getVar(R.string.MeleeWeapon_Info4b));
+				break;
+			case NONE:
+		}
+
+		info.append(" ");
+		if (getEnchantment() != null) {
+			info.append(StringsManager.getVar(R.string.MeleeWeapon_Info5));
+		}
+
+		if (isLevelKnown() && hero.getBelongings().backpack.items.contains(this)) {
+			info.append(p);
+			if (requiredSTR() > hero.effectiveSTR()) {
+				info.append(Utils.format(R.string.MeleeWeapon_Info6a, name));
+			}
+			if (requiredSTR() < hero.effectiveSTR()) {
+				info.append(Utils.format(R.string.MeleeWeapon_Info6b, name));
+			}
+		}
+
+		if (isEquipped(hero)) {
+			info.append(p);
+			info.append(Utils.format(R.string.MeleeWeapon_Info7a, name, (isCursed() ? StringsManager.getVar(R.string.MeleeWeapon_Info7b) : Utils.EMPTY_STRING)));
+		} else {
+			if (isCursedKnown() && isCursed()) {
+				info.append(p);
+				info.append(Utils.format(R.string.MeleeWeapon_Info7c, name));
+			}
+		}
+
+		return info.toString();
+	}
+
+	// was MissileWeapon.info
+	private String missileInfo() {
+		String descText = desc();
+		if (kindScript != null) {
+			descText = kindScript.runOptional("info", descText);
+		}
+		StringBuilder info = new StringBuilder(descText);
+
+		info.append(Utils.format(R.string.MissileWeapon_Info1, MIN + (MAX - MIN) / 2));
+		info.append(" ");
+
+		final Char hero = Dungeon.hero;
+
+		if (hero.getBelongings().backpack.items.contains(this)) {
+			int effectiveSTR = hero.effectiveSTR();
+			int requiredSTR = requiredSTR();
+			if (requiredSTR > effectiveSTR) {
+				info.append(Utils.format(R.string.MissileWeapon_Info2, name));
+			}
+			if (requiredSTR < effectiveSTR) {
+				info.append(Utils.format(R.string.MissileWeapon_Info3, name));
+			}
+		}
+
+		if (isEquipped(hero)) {
+			info.append(Utils.format(R.string.MissileWeapon_Info4, name));
+		}
+
+		return info.toString();
+	}
+
+	@NotNull
+	@Override
+	public String toString() {
+		if (isWeaponFamilyInst() && isLevelKnown()) {
+			// was Weapon.toString
+			return Utils.format("%s: \"%d\"", super.toString(), STR);
+		}
+		return super.toString();
 	}
 
 	@Override
 	public boolean isIdentified() {
-		if (kind == null) {
-			return super.isIdentified();
+		if (isMissileFamilyInst()) {
+			// was MissileWeapon.isIdentified
+			return true;
 		}
-		return super.isIdentified() && isKnown();
+		if (isRing()) {
+			return super.isIdentified() && isKnown();
+		}
+		return super.isIdentified();
 	}
 
 	@Override
 	public boolean isUpgradable() {
-		if (kind == null) {
-			return super.isUpgradable();
+		if (isMeleeFamilyInst()) {
+			return upgradableKind;
 		}
-		return upgradable;
+		if (isMissileFamilyInst()) {
+			return upgradableKind;
+		}
+		if (isRing()) {
+			return ringUpgradable;
+		}
+		return super.isUpgradable();
 	}
 
 	public boolean isKnown() {
-		if (kind == null || alwaysKnown) {
+		if (!isRing() || alwaysKnown) {
 			return true;
 		}
 		return ringHandler.isKnown(kind);
 	}
 
 	public void setKnown() {
-		if (kind == null) {
+		if (!isRing()) {
 			return;
 		}
 		if (!isKnown()) {
@@ -309,7 +895,7 @@ public class EquipableItem extends Item {
 
 	@Override
 	public Item identify() {
-		if (kind != null) {
+		if (isRing()) {
 			setKnown();
 		}
 		return super.identify();
@@ -317,18 +903,77 @@ public class EquipableItem extends Item {
 
 	@Override
 	public Item upgrade() {
-		super.upgrade();
+		// NOT this.upgrade(false): subclasses override the boolean variant
+		// (Armor.inscribe flow) - a virtual redispatch ping-pongs with their
+		// super.upgrade() and stack-overflows (Faith ArmoredStatue sweep catch)
+		return upgradeImpl(false);
+	}
 
-		if (kind == null) {
-			return this;
+	public Item upgrade(boolean enchant) {
+		return upgradeImpl(enchant);
+	}
+
+	private Item upgradeImpl(boolean enchant) {
+		if (isMeleeFamilyInst()) {
+			if (upgradeNoop) {
+				// TitanSword: level never changes
+				return this;
+			}
+			setSTR(Math.max(2, requiredSTR() - 1));
+			MIN++;
+			MAX += tier();
+		} else if (isMissileFamilyInst() && returnsToHand) {
+			// Boomerang: MIN+1, MAX+2 per upgrade
+			MIN += 1;
+			MAX += 2;
 		}
 
-		Buff.detachAllBySource(getOwner(), this);
+		if (isWeaponFamilyInst()) {
+			// was Weapon.upgrade(boolean)
+			if (getEnchantment() != null) {
+				if (!enchant && Random.Int(level()) > 0 && !Dungeon.isLoading()) {
+					GLog.w(StringsManager.getVar(R.string.Weapon_Incompatible));
+					enchant(null);
+				}
+			} else {
+				if (enchant) {
+					enchant(Enchantment.random());
+				}
+			}
+		}
 
-		Buff buff = buff();
-		if (buff != null) {
-			buff.setSource(this);
-			buff.attachTo(getOwner());
+		return baseUpgrade();
+	}
+
+	public Item safeUpgrade() {
+		return upgrade(getEnchantment() != null);
+	}
+
+	@Override
+	public Item degrade() {
+		if (isMeleeFamilyInst()) {
+			setSTR(requiredSTR() + 1);
+			MIN = Math.max(MIN - 1, 0);
+			MAX = Math.max(MAX - tier(), 1);
+		} else if (isMissileFamilyInst() && returnsToHand) {
+			MIN -= 1;
+			MAX -= 2;
+		}
+		return super.degrade();
+	}
+
+	// Item.upgrade plus the ring buff re-attach (was Ring.upgrade)
+	private Item baseUpgrade() {
+		super.upgrade();
+
+		if (isRing()) {
+			Buff.detachAllBySource(getOwner(), this);
+
+			Buff buff = buff();
+			if (buff != null) {
+				buff.setSource(this);
+				buff.attachTo(getOwner());
+			}
 		}
 
 		return this;
@@ -336,23 +981,49 @@ public class EquipableItem extends Item {
 
 	@Override
 	public Item random() {
-		if (kind == null) {
-			return super.random();
-		}
-		if (kindScript.hasMethod("random") && kindScript.run("random").toboolean()) {
+		if (isRing()) {
+			if (kindScript.hasMethod("random") && kindScript.run("random").toboolean()) {
+				return this;
+			}
+			level(Random.Int(1, 3));
+			if (Random.Float() < 0.3f) {
+				level(-level());
+				setCursed(true);
+			}
 			return this;
 		}
-		level(Random.Int(1, 3));
-		if (Random.Float() < 0.3f) {
-			level(-level());
-			setCursed(true);
+		if ("melee".equals(family)) {
+			// was MeleeWeapon.random: Weapon random roll + enchant chance
+			ItemUtils.random(this);
+			if (Random.Int(10 + level()) == 0) {
+				enchant(Enchantment.random());
+			}
+			return this;
 		}
-		return this;
+		if (isMissileFamilyInst()) {
+			// was MissileWeapon.random
+			if (kindScript.hasMethod("randomQty")) {
+				LuaValue lo = kindScript.run("randomQty", 0);
+				LuaValue hi = kindScript.run("randomQty", 1);
+				quantity(Random.Int(lo.toint(), hi.toint()));
+				return this;
+			}
+			if ("dart".equals(family)) {
+				quantity(Random.Int(5, 15));
+				return this;
+			}
+			if ("arrow".equals(family)) {
+				quantity(Random.Int(15, 30));
+				return this;
+			}
+			return this;
+		}
+		return super.random();
 	}
 
 	@Nullable
 	public KindRingBuff buff() {
-		if (kind == null || buffName.isEmpty()) {
+		if (!isRing() || buffName.isEmpty()) {
 			return null;
 		}
 		return new KindRingBuff(this, buffName);
@@ -360,32 +1031,479 @@ public class EquipableItem extends Item {
 
 	@Override
 	public int price() {
-		if (kind == null) {
-			return super.price();
+		if (isRing()) {
+			return adjustPrice((int) basePrice);
 		}
-		return adjustPrice((int) basePrice);
+		if ("melee".equals(family)) {
+			// was MeleeWeapon.price
+			int price = 20 * (1 << (tier() - 1));
+			if (getEnchantment() != null) {
+				price *= 1.5;
+			}
+			return adjustPrice(price);
+		}
+		if ("dart".equals(family)) {
+			return quantity() * 2;
+		}
+		if (isMissileFamilyInst()) {
+			// was MissileWeapon.price
+			if (kindScript.hasMethod("pricePerUnit")) {
+				return (int) (kindScript.runOptional("pricePerUnit", 2) * quantity());
+			}
+			if (kindScript.hasMethod("price")) {
+				return kindScript.runOptional("price", 100);
+			}
+		}
+		return super.price();
+	}
+
+	public int requiredSTR() {
+		if (isWeaponFamilyInst()) {
+			// was Weapon.requiredSTR
+			return STR;
+		}
+		return 0;
+	}
+
+	public int typicalSTR() {
+		if ("melee".equals(family) || "bow".equals(family)) {
+			// was MeleeWeapon.typicalSTR
+			return kindScript.runOptional("typicalSTR", 8 + tier() * 2);
+		}
+		return 0;
+	}
+
+	@Override
+	public Glowing glowing() {
+		if (isWeaponFamilyInst() && getEnchantment() != null) {
+			// was Weapon.glowing
+			return getEnchantment().glowing();
+		}
+		return super.glowing();
+	}
+
+	@Override
+	public void fromJson(JSONObject itemDesc) throws JSONException {
+		super.fromJson(itemDesc);
+
+		if (isWeaponFamilyInst() && itemDesc.has("enchantment")) {
+			// was Weapon.fromJson
+			enchantment = Enchantment.byKind(itemDesc.getString("enchantment"));
+		}
+	}
+
+	// kind-owned attack proc (melee kinds with the hook skip the enchant
+	// path entirely - GoldenSword semantics)
+	private int meleeAttackProc(Char attacker, Char defender, int damage) {
+		damage = kindScript.runOptional("attackProc", damage, attacker, defender, damage);
+		usedForHit();
+		return damage;
+	}
+
+	public void attackProc(Char attacker, Char defender, int damage) {
+		if ("melee".equals(family)) {
+			if (kindScript.hasMethod("attackProc")) {
+				meleeAttackProc(attacker, defender, damage);
+				return;
+			}
+			weaponAttackProc(attacker, defender, damage);
+			return;
+		}
+		if (isMissileFamilyInst()) {
+			// was MissileWeapon.attackProc: kind proc first, then the base
+			// relay + hand-throw detach
+			int baseDamage = damage;
+			if (kindScript.hasMethod("attackProc")) {
+				baseDamage = kindScript.runOptional("attackProc", damage, attacker, defender, damage);
+			}
+
+			weaponAttackProc(attacker, defender, baseDamage);
+
+			if (returnsToHand && attacker.rangedWeapon == this) {
+				circleBack(defender.getPos(), attacker);
+			}
+
+			if ("arrow".equals(family) && firedFrom != null && firedFrom.isEnchanted()) {
+				firedFrom.getEnchantment().proc(firedFrom, attacker, defender, baseDamage);
+			}
+
+			if (!attacker.rangedWeapon.valid() && stackable) {
+				if (!attacker.getBelongings().isEquipped(this)) {
+					if (quantity() == 1) {
+						doUnequip(attacker, false, false);
+					} else {
+						detach(null);
+					}
+				}
+			}
+		}
+	}
+
+	// was Weapon.attackProc: enchant proc + hit-identify
+	private void weaponAttackProc(Char attacker, Char defender, int damage) {
+		if (getEnchantment() != null) {
+			getEnchantment().proc(this, attacker, defender, damage);
+		}
+		usedForHit();
+	}
+
+	public void preAttack(Char tgt) {
+		if ("melee".equals(family) && chainAttack && tgt != null) {
+			// Kusarigama: draw the chain when striking beyond melee reach
+			Char user = getOwner();
+			if (user.level().distance(user.getPos(), tgt.getPos()) > 1) {
+				drawChain(tgt.getPos(), user);
+			}
+		}
+	}
+
+	// was Kusarigama.drawChain
+	private void drawChain(int tgt, Char caster) {
+		CharSprite casterSprite = caster.getSprite();
+
+		casterSprite.zap(tgt);
+		casterSprite
+				.getParent()
+				.add(new KusarigamaChain(casterSprite.center(),
+						DungeonTilemap.tileCenterToWorld(tgt)));
+	}
+
+	public void postAttack(Char tgt) {
+		if ("melee".equals(family) && kindScript.hasMethod("postAttack")) {
+			kindScript.runOptionalNoRet("postAttack", tgt);
+		}
+	}
+
+	@Override
+	public void ownerTakesDamage(int damage) {
+		if ("melee".equals(family)) {
+			kindScript.runOptionalNoRet("ownerTakesDamage", damage);
+			return;
+		}
+		super.ownerTakesDamage(damage);
+	}
+
+	@Override
+	public void ownerDoesDamage(int damage) {
+		if ("melee".equals(family)) {
+			kindScript.runOptionalNoRet("ownerDoesDamage", damage);
+			return;
+		}
+		super.ownerDoesDamage(damage);
+	}
+
+	public int damageRoll(Char user) {
+		if (isWeaponFamilyInst()) {
+			int damage = Random.NormalIntRange(MIN, MAX);
+			// was Weapon.damageRoll: excess-STR bonuses
+			int exStr = user.effectiveSTR() - STR;
+
+			if (exStr > 0) {
+				if (user.rangedWeapon.valid() && (user.getHeroClass() == HeroClass.HUNTRESS)) {
+					damage += Random.IntRange(0, exStr);
+				}
+
+				if (user.getHeroClass() == HeroClass.GNOLL) {
+					damage += Random.IntRange(0, exStr);
+				}
+			}
+			return damage;
+		}
+		return 0;
+	}
+
+	public float accuracyFactor(Char user) {
+		if (!isWeaponFamilyInst()) {
+			return 1f;
+		}
+		// was Weapon.accuracyFactor
+		int encumbrance = STR - user.effectiveSTR();
+
+		if (isMissileFamilyInst() || "bow".equals(family)) {
+			if (user.getHeroClass() == HeroClass.WARRIOR) {
+				encumbrance += 3;
+			} else if (user.getHeroClass() == HeroClass.DOCTOR) {
+				encumbrance += 5;
+			} else if (user.getHeroClass() == HeroClass.HUNTRESS) {
+				encumbrance -= 2;
+			}
+		}
+
+		if ("melee".equals(family)) {
+			// bows are excluded (they carry family "bow")
+			if (user.getHeroClass() == HeroClass.ELF) {
+				encumbrance += 3;
+			}
+		}
+
+		if (encumbrance > 0 && Math.random() < 0.05) {
+			user.yell(Utils.format(R.string.Accuracy_Decreased, name()));
+		}
+
+		return
+				(encumbrance > 0 ? (float) (ACU / Math.pow(1.5, encumbrance)) : ACU) *
+				(imbue == Imbue.ACCURACY ? 1.5f : 1.0f);
+	}
+
+	public float attackDelayFactor(Char user) {
+		if (!isWeaponFamilyInst()) {
+			return 1f;
+		}
+		// was Weapon.attackDelayFactor
+		int encumbrance = STR - user.effectiveSTR();
+		if ((isMissileFamilyInst() || "bow".equals(family)) && user.getHeroClass() == HeroClass.HUNTRESS) {
+			encumbrance -= 2;
+		}
+
+		if (encumbrance > 0 && Math.random() < 0.05) {
+			user.yell(Utils.format(R.string.AttackDelay_Increased, name()));
+		}
+
+		return
+				(encumbrance > 0 ? (float) (DLY * Math.pow(1.2, encumbrance)) : DLY) *
+				(imbue == Imbue.SPEED ? 0.6f : 1.0f);
+	}
+
+	public int range() {
+		if ("melee".equals(family)) {
+			return kindScript.runOptional("range", 1);
+		}
+		return 1;
+	}
+
+	public String getAttackAnimationClass() {
+		if (isWeaponFamilyInst()) {
+			if ("melee".equals(family) || isMissileFamilyInst()) {
+				String anim = kindScript.runOptional("anim", Utils.EMPTY_STRING);
+				if (!anim.isEmpty()) {
+					return anim;
+				}
+			}
+			if (animation_class != null && !NO_ANIMATION.equals(animation_class)) {
+				return animation_class;
+			}
+			return NO_ANIMATION;
+		}
+		return NO_ANIMATION;
+	}
+
+	public String getVisualName() {
+		if ("melee".equals(family) || isMissileFamilyInst()) {
+			return kindScript.runOptional("visualName", getEntityKind());
+		}
+		return getEntityKind();
+	}
+
+	@Override
+	public boolean isFliesStraight() {
+		if ("missile".equals(family) || "dart".equals(family)) {
+			return kindScript.runOptional("isFliesStraight", super.isFliesStraight());
+		}
+		if ("arrow".equals(family)) {
+			return true;
+		}
+		return super.isFliesStraight();
+	}
+
+	@Override
+	public boolean isFliesFastRotating() {
+		if (isMissileFamilyInst()) {
+			return kindScript.runOptional("isFliesFastRotating", super.isFliesFastRotating());
+		}
+		return super.isFliesFastRotating();
+	}
+
+	@Override
+	public int image() {
+		if (isMissileFamilyInst() && kindScript.hasMethod("image")) {
+			return kindScript.run("image").toint();
+		}
+		return super.image();
+	}
+
+	@Override
+	public String imageFile() {
+		if ("arrow".equals(family)) {
+			return "items/ammo.png";
+		}
+		return super.imageFile();
 	}
 
 	@Override
 	public String bag() {
-		if (kind != null) {
+		if (isRing()) {
 			return "Keyring";
+		}
+		if (isMissileFamilyInst()) {
+			return "Quiver";
 		}
 		return super.bag();
 	}
 
+	// was MissileWeapon.onThrow (plus the Arrow bow-scaling branch)
 	@Override
-	public boolean doPickUp(@NotNull Char hero) {
-		if (kind != null && kindScript.hasMethod("doPickUp") && kindScript.run("doPickUp", hero).toboolean()) {
-			return true;
+	protected void onThrow(int cell, @NotNull Char thrower, Char target) {
+		if (isMissileFamilyInst()) {
+			if ("arrow".equals(family)) {
+				arrowOnThrow(cell, thrower, target);
+				return;
+			}
+			if (dropsToFloorOnThrow && target != null && target.valid() && target != thrower) {
+				thrower.shoot(target, this);
+				dropTo(cell, thrower);
+				return;
+			}
+			if (incendiary && (target == null || !target.valid() || target == thrower)) {
+				// IncendiaryDart: seed a fire blob on a flammable landing cell
+				if (thrower.level().flammable[cell]) {
+					GameScene.add(com.watabou.pixeldungeon.actors.blobs.Blob.seed(cell, 4, "Fire"));
+				} else {
+					super.onThrow(cell, thrower, target);
+				}
+				return;
+			}
+			if (target == null || !target.valid() || target == thrower) {
+				super.onThrow(cell, thrower, target);
+			} else {
+				if (!thrower.shoot(target, this)) {
+					miss(cell, thrower, target);
+				}
+			}
+			return;
 		}
-		return super.doPickUp(hero);
+		super.onThrow(cell, thrower, target);
 	}
 
-	// ---- end ring family ----
+	// was Arrow.onThrow: scale with the firing bow
+	private void arrowOnThrow(int cell, @NotNull Char thrower, Char enemy) {
+		if (thrower.bowEquipped()) {
+			if (thrower.level().adjacent(thrower.getPos(), cell)
+					&& thrower.getHeroClass() != HeroClass.ELF) {
+				miss(cell, thrower, enemy);
+				return;
+			}
+
+			EquipableItem bow = thrower.getItemFromSlot(Belongings.Slot.WEAPON);
+			if (!isBowKind(bow)) {
+				miss(cell, thrower, enemy);
+				return;
+			}
+			firedFrom = bow;
+
+			MAX = (int) (baseMax * firedFrom.dmgFactor());
+			MIN = (int) (baseMin * firedFrom.dmgFactor());
+			ACU = (float) (baseAcu * firedFrom.acuFactor());
+			DLY = (float) (baseDly * firedFrom.dlyFactor());
+
+			float sDelta = thrower.effectiveSTR() - firedFrom.requiredSTR();
+
+			if (sDelta > 2) {
+				MAX += MIN + sDelta;
+			}
+
+			if (thrower.getHeroClass() == HeroClass.ELF) {
+				ACU *= 1.1f;
+				DLY *= 0.9f;
+			}
+
+			firedFrom.usedForHit();
+			firedFrom.useArrowType(this);
+
+			super.onThrow(cell, thrower, enemy);
+		} else {
+			miss(cell, thrower, enemy);
+		}
+	}
+
+	// was MissileWeapon.miss
+	private void miss(int cell, Char thrower, Char enemy) {
+		if (returnsToHand) {
+			circleBack(cell, thrower);
+			return;
+		}
+
+		if ("arrow".equals(family) && firedFrom != null) {
+			firedFrom.onMiss(thrower);
+		}
+
+		super.onThrow(cell, thrower, enemy);
+	}
 
 	@Override
-	public void _execute(@NotNull Char chr, @NotNull String action ) {
+	public Item burn(int cell) {
+		if ("arrow".equals(family)) {
+			// was Arrow.burn
+			return null;
+		}
+		return super.burn(cell);
+	}
+
+	@Override
+	public void cast(@NotNull Char user, int dst) {
+		if (isMissileFamilyInst() && returnsToHand) {
+			throwSlot = getOwner().getBelongings().itemSlot(this);
+		}
+		super.cast(user, dst);
+	}
+
+	// was Boomerang.circleBack: the thrown weapon flies back to the thrower
+	private void circleBack(int from, @NotNull final Char owner) {
+
+		((MissileSprite) owner.getSprite().getParent()
+				.recycle(MissileSprite.class)).reset(from, owner.getPos(),
+				this, () -> {
+					// First, return the item to its original inventory slot if it was equipped
+					if (throwSlot != null && throwSlot != Belongings.Slot.NONE) {
+						owner.getBelongings().setItemForSlot(this, throwSlot);
+					} else {
+						owner.collect(this);
+					}
+
+					// Then, if it was in a quickslot, place it back in the quickslot as well
+					int qsIndex = getQuickSlotIndex();
+					if (qsIndex >= 0) {
+						Item quickslotItem = QuickSlot.getEarlyLoadItem(qsIndex);
+						if (quickslotItem == null || quickslotItem == this) {
+							// Quickslot is available, set the boomerang back to it
+							QuickSlot.selectItem(this, qsIndex);
+						}
+						// If quickslot is occupied by another item, just leave it in the inventory
+					}
+					QuickSlot.refresh(owner);
+				});
+	}
+
+	private boolean notUsableInMelee() {
+		if (isMissileFamilyInst()) {
+			return !kindUsableInMelee;
+		}
+		return true;
+	}
+
+	// was MeleeWeapon._execute reforge/puller + KindOfBow choose-arrows
+	@Override
+	public void _execute(@NotNull Char chr, @NotNull String action) {
+		if ("melee".equals(family)) {
+			if (reforger && AC_REFORGE.equals(action)) {
+				chr.getBelongings().setSelectedItem(this);
+				GameScene.selectItem(chr, reforgeSelector, WndBag.Mode.WEAPON, StringsManager.getVar(R.string.ShortSword_Select));
+				return;
+			}
+			if (puller && AC_PULL.equals(action)) {
+				chr.selectCell(impaler);
+				return;
+			}
+		}
+		if ("bow".equals(family) && AC_CHOOSE_ARROWS.equals(action)) {
+			GameScene.selectItem(chr,
+					(item, selector) -> {
+						if (item != null && isArrowKind(item)) {
+							useArrowType((EquipableItem) item);
+						}
+					},
+					WndBag.Mode.ARROWS, StringsManager.getVar(R.string.KindOfBow_SelectArrowKind));
+			return;
+		}
 		switch (action) {
 			case CommonActions.AC_EQUIP:
 				doEquip(chr);
@@ -400,57 +1518,252 @@ public class EquipableItem extends Item {
 	}
 
 	@Override
-	public void doDrop(@NotNull Char hero ) {
-		if (!isEquipped( hero ) || doUnequip( hero, false, false )) {
-			super.doDrop( hero );
-		}
-	}
+	public ArrayList<String> actions(Char hero) {
+		ArrayList<String> actions = super.actions(hero);
 
-	@Override
-	public void cast(final @NotNull Char user, int dst ) {
+		actions.add(isEquipped(hero) ? CommonActions.AC_UNEQUIP : CommonActions.AC_EQUIP);
 
-		if (isEquipped( user )) {
-			if (quantity() == 1 && !this.doUnequip( user, false, false )) {
-				return;
+		if (isMeleeFamilyInst()) {
+			if (reforger && !isEquipped(hero)) {
+				actions.add(AC_REFORGE);
+			}
+			if (puller && isEquipped(hero)) {
+				actions.add(AC_PULL);
+			}
+		} else if ("bow".equals(family)) {
+			boolean hasArrows = false;
+			for (Item item : hero.getBelongings().backpack.items) {
+				if (isArrowKind(item)) {
+					hasArrows = true;
+					break;
+				}
+			}
+			if (isEquipped(hero) && hasArrows) {
+				actions.add(AC_CHOOSE_ARROWS);
+				setDefaultAction(AC_CHOOSE_ARROWS);
+			} else {
+				setDefaultAction(CommonActions.AC_EQUIP);
+			}
+		} else if (isMissileFamilyInst()) {
+			// was MissileWeapon.actions
+			if (!Utils.isOneOf(hero.getHeroClass(), HeroClass.HUNTRESS, HeroClass.ROGUE, HeroClass.GNOLL)) {
+				actions.remove(CommonActions.AC_EQUIP);
+				actions.remove(CommonActions.AC_UNEQUIP);
 			}
 		}
 
-		super.cast( user, dst );
-	}
-
-	public float time2equip(@NotNull Char hero ) {
-		return time2equipBase()/(hero.speed()+0.01f);
-	}
-
-
-	public float time2equipBase() {
-		return 1;
-	}
-
-	@Override
-	public ArrayList<String> actions(Char hero ) {
-		ArrayList<String> actions = super.actions( hero );
-		actions.add(isEquipped(hero) ? CommonActions.AC_UNEQUIP : CommonActions.AC_EQUIP);
 		return actions;
 	}
 
 	//Equip condition
-	public boolean doEquip(@NotNull Char hero ) {
+	public boolean doEquip(@NotNull Char hero) {
+		if (isMissileFamilyInst() && notUsableInMelee()) {
+			// was MissileWeapon.doEquip: confirm throwing-only weapons
+			final WndBag wndBag = WndBag.getInstance();
+			if (wndBag == null) {
+				return false;
+			}
+
+			wndBag.setItemsActive(false);
+
+			wndBag.add(
+					new WndOptions(StringsManager.getVar(R.string.MissileWeapon_Missiles),
+							StringsManager.getVar(R.string.MissileWeapon_Sure),
+							StringsManager.getVar(R.string.MissileWeapon_Yes),
+							StringsManager.getVar(R.string.MissileWeapon_No)) {
+
+						@Override
+						public void onSelect(int index) {
+							if (index == 0) {
+								baseDoEquip(hero);
+							}
+							wndBag.updateItems();
+						}
+
+						// the bag list is disabled while this dialog is up: re-enable on
+						// every way out, not just the buttons (outside tap exits via hide())
+						@Override
+						public void hide() {
+							wndBag.setItemsActive(true);
+							super.hide();
+						}
+					}
+			);
+			return false;
+		}
+		return baseDoEquip(hero);
+	}
+
+	private boolean baseDoEquip(@NotNull Char hero) {
 		Belongings belongings = hero.getBelongings();
 		if (!belongings.equip(this, slot(belongings))) {
 			return false;
 		}
-		if (kind != null) {
+		if (isRing()) {
 			// was Ring.doEquip: post-equip kind effect (Detection: search)
 			kindScript.runOptionalNoRet("afterEquip", hero);
 		}
 		return true;
 	}
 
+	@Override
+	public boolean doPickUp(@NotNull Char hero) {
+		if (isRing() && kindScript.hasMethod("doPickUp") && kindScript.run("doPickUp", hero).toboolean()) {
+			return true;
+		}
+		return super.doPickUp(hero);
+	}
+
+	// rings equip to the artifact slots; melee/missile kinds use the
+	// weapon/left-hand blocked-slot logic, bows always the weapon slot
+	// (was the abstract Artifact.slot / KindOfWeapon.slot / KindOfBow.slot)
+	public Belongings.Slot slot(Belongings belongings) {
+		if ("bow".equals(family)) {
+			return Belongings.Slot.WEAPON;
+		}
+		if (isMeleeFamilyInst() || isMissileFamilyInst()) {
+			if (belongings.slotBlocked(Belongings.Slot.WEAPON)
+					&& belongings.slotBlocked(Belongings.Slot.LEFT_HAND)) {
+				return Belongings.Slot.WEAPON;
+			}
+			if (belongings.slotBlocked(Belongings.Slot.WEAPON)) {
+				return Belongings.Slot.LEFT_HAND;
+			}
+			return Belongings.Slot.WEAPON;
+		}
+		return Belongings.Slot.ARTIFACT;
+	}
+
+	public Belongings.Slot blockSlot() {
+		if ("bow".equals(family)) {
+			return Belongings.Slot.LEFT_HAND;
+		}
+		if ("melee".equals(family) && kindTwoHanded) {
+			return Belongings.Slot.LEFT_HAND;
+		}
+		return Belongings.Slot.NONE;
+	}
+
+	public boolean goodForMelee() {
+		if ("bow".equals(family)) {
+			return false;
+		}
+		return true;
+	}
+
+	public void equippedCursed() {
+		if (isRing()) {
+			// was Artifact.equippedCursed (rings say it in their own words)
+			GLog.n(Utils.format(R.string.Ring_Info2, name()));
+			return;
+		}
+		GLog.n(StringsManager.getVar(R.string.KindOfWeapon_EquipCursed), name());
+	}
+
+	// was Weapon.storeInBundle (imbue) + MeleeWeapon storeInBundle (luaData)
+	private static final String LUA_DATA = "luaData";
+	private static final String KEY_IMBUE = "imbue";
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		if (isWeaponFamilyInst()) {
+			bundle.put(KEY_IMBUE, imbue);
+		}
+		if (isMeleeFamilyInst()) {
+			bundle.put(LUA_DATA, kindScript.run("saveData").checkjstring());
+		}
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		if (isWeaponFamilyInst()) {
+			imbue = bundle.getEnum(KEY_IMBUE, Imbue.class);
+		}
+		if (isMeleeFamilyInst()) {
+			String luaData = bundle.optString(LUA_DATA, null);
+			if (luaData != null) {
+				kindScript.run("loadData", luaData);
+			} else {
+				// kind migrated from a java class: read legacy fields straight
+				// from the bundle (ChaosSword/Blade charge, chaos image reselect)
+				kindScript.runOptionalNoRet("loadLegacy", bundle);
+			}
+		}
+	}
+
+	// was MeleeWeapon.reforgeSelector: consume another melee weapon for a
+	// safe upgrade
+	private final WndBag.Listener reforgeSelector = (item, selector) -> {
+		if (item != null && isMeleeFamily(item)) {
+			selector.getBelongings().removeItem(this);
+			Sample.INSTANCE.play(Assets.SND_EVOKE);
+			ScrollOfUpgrade.upgrade(selector);
+			ItemUtils.evoke(selector);
+			GLog.w(StringsManager.getVar(R.string.ShortSword_Reforged), item.name());
+			((EquipableItem) item).safeUpgrade();
+			selector.spend(TIME_TO_REFORGE);
+			Badges.validateItemLevelAcquired(item);
+		}
+		selector.updateSprite();
+		QuickSlot.refresh(selector);
+	};
+
+	// was Kusarigama.KusarigamaCellListener: yank the aimed char one cell
+	// toward the wielder, chain-drawing regardless of hit
+	private final CellSelector.Listener impaler = new CellSelector.Listener() {
+		@Override
+		public void onSelect(Integer target, @NotNull Char selector) {
+
+			if (target != null) {
+				selector.spend(TIME_TO_IMPALE);
+				int hitCell = Ballistica.cast(selector.getPos(), target, false, true);
+
+				if (hitCell == selector.getPos()) {
+					return;
+				}
+
+				if (selector.level().distance(selector.getPos(), hitCell) < 4) {
+					Char chr = Actor.findChar(hitCell);
+
+					if (chr != null && chr.isMovable()) {
+						chr.placeTo(Ballistica.trace[1]);
+						chr.getSprite().move(chr.getPos(), Ballistica.trace[1]);
+
+						selector.observe();
+					}
+
+					drawChain(hitCell, selector);
+				} else {
+					drawChain(Ballistica.trace[4], selector);
+				}
+			}
+		}
+
+		@Override
+		public String prompt() {
+			return StringsManager.getVar(R.string.Item_DirThrow);
+		}
+
+		@Override
+		public Image icon() {
+			return null;
+		}
+
+		public boolean mayBeCanceled() {
+			return true;
+		}
+	};
+
+	// ---- end weapon family ----
+
+	// ---- shared equipable machinery ----
+
 	//on equip
 	public void activate(@NotNull Char ch) {
 		equipedTo = ch.getBelongings().itemSlot(this);
-		if (kind != null) {
+		if (isRing()) {
 			// was Artifact.activate: the equipped ring's buff attaches by
 			// source and detaches on unequip (EquipableItem.deactivate)
 			Buff buff = buff();
@@ -463,7 +1776,7 @@ public class EquipableItem extends Item {
 
 	public void deactivate(@NotNull Char ch) {
 		equipedTo = Belongings.Slot.NONE;
-		Buff.detachAllBySource(ch,this);
+		Buff.detachAllBySource(ch, this);
 	}
 
 	@LuaInterface
@@ -471,87 +1784,48 @@ public class EquipableItem extends Item {
 		return equipedTo.name();
 	}
 
+	@Override
+	public void doDrop(@NotNull Char hero) {
+		if (!isEquipped(hero) || doUnequip(hero, false, false)) {
+			super.doDrop(hero);
+		}
+	}
+
+	public float time2equip(@NotNull Char hero) {
+		return time2equipBase() / (hero.speed() + 0.01f);
+	}
+
+	public float time2equipBase() {
+		if (isMissileFamilyInst() && kindTime2equip >= 0) {
+			return kindTime2equip;
+		}
+		return 1;
+	}
+
 	protected boolean doUnequip(Char hero, boolean collect, boolean single) {
 
 		if (isCursed()) {
-			GLog.w(StringsManager.getVar(R.string.EquipableItem_Unequip), name() );
+			GLog.w(StringsManager.getVar(R.string.EquipableItem_Unequip), name());
 			return false;
 		}
 
 		Belongings belongings = hero.getBelongings();
 
-		if(!belongings.unequip(this)) {
+		if (!belongings.unequip(this)) {
 			return false;
 		}
 
-		hero.spend( time2equip( hero ) );
+		hero.spend(time2equip(hero));
 
-		if (collect && !collect( belongings.backpack )) {
+		if (collect && !collect(belongings.backpack)) {
 			doDrop(hero);
 		}
 
 		return true;
 	}
 
-	public boolean doUnequip( Char hero, boolean collect ) {
-		return doUnequip( hero, collect, true );
-	}
-
-	public String getVisualName() {
-		return getEntityKind();
-	}
-
-	// rings equip to the artifact slots; weapon/armor kinds override
-	// (was the abstract Artifact.slot)
-	public Belongings.Slot slot(Belongings belongings) {
-		return Belongings.Slot.ARTIFACT;
-	}
-
-	public int typicalSTR() {
-		return 0;
-	}
-
-	public Belongings.Slot blockSlot() {
-		return Belongings.Slot.NONE;
-	}
-
-	public float accuracyFactor(Char user) {
-		return 1f;
-	}
-
-	//dual
-	public float attackDelayFactor(Char user) {
-		return 1f;
-	}
-
-	//dual
-	public int damageRoll(Char user) {
-		return 0;
-	}
-
-	//dual
-	public void attackProc(Char attacker, Char defender, int damage ) {
-	}
-
-	public String getAttackAnimationClass() {
-		return NO_ANIMATION;
-	}
-
-	public boolean goodForMelee() {
-		return true;
-	}
-
-	public void equippedCursed() {
-		if (kind != null) {
-			// was Artifact.equippedCursed (rings say it in their own words)
-			GLog.n(Utils.format(R.string.Ring_Info2, name()));
-			return;
-		}
-		GLog.n(StringsManager.getVar(R.string.KindOfWeapon_EquipCursed), name() );
-	}
-
-	public int requiredSTR() {
-		return 0;
+	public boolean doUnequip(Char hero, boolean collect) {
+		return doUnequip(hero, collect, true);
 	}
 
 	public int effectiveDr() {
@@ -563,7 +1837,7 @@ public class EquipableItem extends Item {
 	}
 
 	//Armor visuals
-	public boolean hasHelmet(){
+	public boolean hasHelmet() {
 		return false;
 	}
 	public boolean hasCollar() {
@@ -572,17 +1846,8 @@ public class EquipableItem extends Item {
 	public boolean isCoveringHair() {
 		return false;
 	}
-	public boolean isCoveringFacialHair() {return false;}
-
-	//former SpecialWeapon
-	public int range() {
-		return 1;
-	}
-
-	public void preAttack(Char tgt ) {
-	}
-
-	public void postAttack(Char tgt ) {
+	public boolean isCoveringFacialHair() {
+		return false;
 	}
 
 	public boolean statsRequirementsSatisfied() {
@@ -599,6 +1864,6 @@ public class EquipableItem extends Item {
 	}
 
 	public String unknownStatsText() {
-		return  Utils.format(TXT_TYPICAL_STR, typicalSTR());
+		return Utils.format(TXT_TYPICAL_STR, typicalSTR());
 	}
 }

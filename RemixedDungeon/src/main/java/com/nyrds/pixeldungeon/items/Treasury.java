@@ -7,8 +7,8 @@ import com.nyrds.util.JsonHelper;
 import com.nyrds.util.ModError;
 import com.watabou.pixeldungeon.Challenges;
 import com.watabou.pixeldungeon.Dungeon;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
@@ -183,7 +183,7 @@ public class Treasury {
         Item ret;
         do {
             ret = bestOf(Category.WEAPON, n);
-        } while (ret instanceof MissileWeapon);
+        } while (EquipableItem.isMissileFamily(ret));
         return ret;
     }
 

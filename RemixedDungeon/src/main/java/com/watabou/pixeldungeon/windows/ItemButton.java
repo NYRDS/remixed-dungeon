@@ -9,6 +9,7 @@ import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.actors.Char;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.Armor;
@@ -16,10 +17,6 @@ import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.scrolls.BlankScroll;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
-import com.watabou.pixeldungeon.items.weapon.melee.KindOfBow;
-import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
-import com.watabou.pixeldungeon.items.weapon.missiles.Arrow;
-import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.watabou.pixeldungeon.plants.Seed;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.ui.ItemSlot;
@@ -143,7 +140,7 @@ class ItemButton extends ItemSlot {
                         enableItem=(item.price() > 0) && (!item.isEquipped(owner) || !item.isCursed());
                         break;
                     case WEAPON:
-                        enableItem=(!(item instanceof KindOfBow) && (item instanceof MissileWeapon || item instanceof MeleeWeapon));
+                        enableItem=(!(EquipableItem.isBowKind(item)) && (EquipableItem.isMissileFamily(item) || EquipableItem.isMeleeFamily(item)));
                         break;
                     case ARMOR:
                         enableItem=(item instanceof Armor);
@@ -158,16 +155,16 @@ class ItemButton extends ItemSlot {
                         enableItem=(item instanceof Armor || item instanceof BlankScroll);
                         break;
                     case MOISTABLE:
-                        enableItem=(item instanceof Arrow || item instanceof Scroll || (item instanceof Food && ((Food) item).isRotten()));
+                        enableItem=(EquipableItem.isArrowKind(item) || item instanceof Scroll || (item instanceof Food && ((Food) item).isRotten()));
                         break;
                     case FUSEABLE:
-                        enableItem=(item instanceof Scroll || item instanceof MeleeWeapon || item instanceof Armor || item instanceof KindOfBow || item instanceof Wand || item.getEntityKind().contains("Shield"));
+                        enableItem=(item instanceof Scroll || EquipableItem.isMeleeFamily(item) || item instanceof Armor || EquipableItem.isBowKind(item) || item instanceof Wand || item.getEntityKind().contains("Shield"));
                         break;
                     case UPGRADABLE_WEAPON:
-                        enableItem=((item instanceof MeleeWeapon || item instanceof MissileWeapon) && (item.isUpgradable()));
+                        enableItem=((EquipableItem.isMeleeFamily(item) || EquipableItem.isMissileFamily(item)) && (item.isUpgradable()));
                         break;
                     case ARROWS:
-                        enableItem=(item instanceof Arrow);
+                        enableItem=(EquipableItem.isArrowKind(item));
                         break;
                     case CARCASS:
                         enableItem=ItemFactory.isCarcass(item);

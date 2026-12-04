@@ -40,7 +40,6 @@ import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.bags.Bag;
-import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -655,10 +654,10 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         QuickSlot.target(this, enemy);
 
         float delay = TIME_TO_THROW;
-        if (this instanceof MissileWeapon) {
+        if (EquipableItem.isMissileFamily(this)) {
 
             // FIXME
-            delay *= ((MissileWeapon) this).attackDelayFactor(user);
+            delay *= ((EquipableItem) this).attackDelayFactor(user);
             if (enemy != null && enemy.hasBuff(BuffFactory.SNIPER_MARK)) {
                 delay *= 0.5f;
             }

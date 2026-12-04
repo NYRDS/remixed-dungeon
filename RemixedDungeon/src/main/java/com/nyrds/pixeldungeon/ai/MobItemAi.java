@@ -18,7 +18,6 @@ import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.Armor;
 import com.watabou.pixeldungeon.items.wands.Wand;
-import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.watabou.pixeldungeon.utils.GLog;
 import java.util.ArrayList;
 
@@ -281,12 +280,12 @@ public class MobItemAi {
             return 0;
         }
 
-        if (equip instanceof MeleeWeapon) {
+        if (EquipableItem.isMeleeFamily(equip)) {
             Item current = mob.getBelongings().getItemFromSlot(Belongings.Slot.WEAPON);
-            if (!(current instanceof MeleeWeapon)) {
+            if (!EquipableItem.isMeleeFamily(current)) {
                 return 0.2f;
             }
-            if (((MeleeWeapon) equip).MAX > ((MeleeWeapon) current).MAX) {
+            if (((EquipableItem) equip).MAX > ((EquipableItem) current).MAX) {
                 return 0.2f;
             }
             return 0;

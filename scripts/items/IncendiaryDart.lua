@@ -5,6 +5,7 @@ local RPD     = require "scripts/lib/commonClasses"
 local weapon  = require "scripts/lib/weapon"
 
 return weapon.init{
+    family = "dart",
     desc = function()
         return {
             image     = 3,

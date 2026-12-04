@@ -45,16 +45,19 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
       + old-save alias → pilot SewerLevel+SewerBossLevel → batch by
       family. Kills painter-family dupes + QuestBridge + its 6 level call
       sites.
-- [ ] **Item framework fold** (Mike GO 2026-12-04; slices bd z98f/a,
-      i3pa/b, iph1/c, 6sds/d, f58f/e) — family classes fold into two
-      bases: EquipableItem absorbs Artifact/Ring/UsableArtifact (a),
-      Weapon family incl. missiles/bows (b), Armor+ClassArmor (c),
-      Wand+Zapper (d); Item root absorbs Potion/Scroll/Food/Key/Codex
-      (e; potions are NOT equipable). Ring machinery guards on
-      kind != null (kind-parameterized ctor via registerItemKind);
-      ~13 classes deleted, instanceof-family chains → kind checks
-      (isRing/transmutationClass pattern). End state: Item +
-      EquipableItem + thin CustomItem.
+- [ ] **Item framework fold** (Mike GO 2026-12-04; slices bd z98f/a
+      SHIPPED 4e904534b, i3pa/b SHIPPED, iph1/c, 6sds/d, f58f/e open) —
+      family classes fold into two bases: EquipableItem absorbed
+      Artifact/Ring/UsableArtifact (a) and the weapon family incl.
+      missiles/bows (b, 7 more classes); Armor+ClassArmor (c),
+      Wand+Zapper (d) next; Item root absorbs Potion/Scroll/Food/Key/Codex
+      (e; potions are NOT equipable). FAMILY comes from the kind script
+      desc ("family" key injected by the scripts/lib builders; Mike
+      ruling: no hardcoded kind lists in java) — probeFamily routes
+      ItemFactory: family → EquipableItem, else CustomItem; mods can add
+      real weapon kinds by declaring the key. instanceof-family chains →
+      static family gates. End state: Item + EquipableItem + thin
+      CustomItem.
 - [x] **Accessory tree** — DONE 148a94e66 (24 leaves → accessoriesDesc, non-moddable iap).
 - [ ] **Hero vs Mob** — endgame `hero-is-just-a-mob` goal doc; campaign, not a round.
 

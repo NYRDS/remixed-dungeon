@@ -28,10 +28,10 @@ import com.watabou.pixeldungeon.effects.DeathRay;
 import com.watabou.pixeldungeon.effects.MagicMissile;
 import com.watabou.pixeldungeon.effects.particles.PurpleParticle;
 import com.watabou.pixeldungeon.effects.particles.SnowParticle;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.ItemStatusHandler;
 import com.watabou.pixeldungeon.items.ItemStatusHandlerKinds;
-import com.watabou.pixeldungeon.items.KindOfWeapon;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -75,7 +75,7 @@ import org.luaj.vm2.LuaValue;
  * "shadow"); the special flows ("deathray","lightning","blink") stay
  * java-side, and grid-sweep zaps are @LuaInterface bridges on ItemUtils.
  */
-public class Wand extends KindOfWeapon implements UnknownItem {
+public class Wand extends EquipableItem implements UnknownItem {
 
     private static final String AC_ZAP = "Wand_ACZap";
 

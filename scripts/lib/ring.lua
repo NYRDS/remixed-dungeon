@@ -33,6 +33,12 @@ ring.desc = function(self)
 end
 
 ring.init = function(desc)
+    local kindDesc = desc.desc
+    desc.desc = function(self, ...)
+        local d = kindDesc and kindDesc(self, ...) or {}
+        d.family = "ring"
+        return d
+    end
     setmetatable(desc, ring)
     return desc
 end

@@ -28,11 +28,6 @@ import com.watabou.pixeldungeon.items.scrolls.ScrollOfIdentify;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
 import com.watabou.pixeldungeon.items.wands.Wand;
-import com.watabou.pixeldungeon.items.weapon.melee.KindOfBow;
-import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
-import com.watabou.pixeldungeon.items.weapon.missiles.Arrow;
-import com.watabou.pixeldungeon.items.weapon.missiles.Dart;
-import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.watabou.pixeldungeon.plants.Seed;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -179,20 +174,6 @@ public class ItemFactory {
         registerItemKind(Potion.FROST, Potion::new);
         registerItemKind(Potion.MANA, Potion::new);
         // data rings: kind-parameterized EquipableItem + scripts/items/<Kind>.lua each
-        // (RingOfFrost/RingOfStoneWalking included, always-known kinds)
-        registerItemKind("RingOfMending", EquipableItem::new);
-        registerItemKind("RingOfDetection", EquipableItem::new);
-        registerItemKind("RingOfShadows", EquipableItem::new);
-        registerItemKind("RingOfPower", EquipableItem::new);
-        registerItemKind("RingOfHerbalism", EquipableItem::new);
-        registerItemKind("RingOfAccuracy", EquipableItem::new);
-        registerItemKind("RingOfEvasion", EquipableItem::new);
-        registerItemKind("RingOfSatiety", EquipableItem::new);
-        registerItemKind("RingOfHaste", EquipableItem::new);
-        registerItemKind("RingOfHaggler", EquipableItem::new);
-        registerItemKind("RingOfElements", EquipableItem::new);
-        registerItemKind("RingOfThorns", EquipableItem::new);
-        registerItemKind("RingOfStoneWalking", EquipableItem::new);
         // data wands: one Wand framework + scripts/items/<Kind>.lua each
         // (MagicMissile always-known; Icebolt/Shadowbolt are non-handler kinds;
         // ChaosStaff stays a java subclass with no kind script)
@@ -213,62 +194,12 @@ public class ItemFactory {
         // data melee weapons + bows: MeleeWeapon/KindOfBow frameworks +
         // scripts/items/<Kind>.lua each
         // with the mine flow; ShortSword is a reforger kind)
-        registerItemClass(MeleeWeapon.class);
-        registerItemKind("Dagger", MeleeWeapon::new);
-        registerItemKind("Knuckles", MeleeWeapon::new);
         // the fused chaos wand (was chaos/ChaosStaff.java, class-served with a
         // Class.forName restore - the kind registry serves old saves now)
         registerItemKind("ChaosStaff", Wand::new);
-        registerItemKind("ShortSword", MeleeWeapon::new);
-        registerItemKind("Quarterstaff", MeleeWeapon::new);
-        registerItemKind("Spear", MeleeWeapon::new);
-        registerItemKind("SacrificialSword", MeleeWeapon::new);
-        registerItemKind("Sword", MeleeWeapon::new);
-        registerItemKind("Mace", MeleeWeapon::new);
-        registerItemKind("GoldenSword", MeleeWeapon::new);
-        registerItemKind("Kusarigama", MeleeWeapon::new);
-        registerItemKind("Longsword", MeleeWeapon::new);
-        registerItemKind("BattleAxe", MeleeWeapon::new);
-        registerItemKind("WarHammer", MeleeWeapon::new);
-        registerItemKind("Glaive", MeleeWeapon::new);
-        registerItemKind("Claymore", MeleeWeapon::new);
-        registerItemKind("Halberd", MeleeWeapon::new);
-        registerItemKind("TitanSword", MeleeWeapon::new);
-        registerItemKind("ElvenDagger", MeleeWeapon::new);
-        registerItemKind("ChaosBlade", MeleeWeapon::new);
-        registerItemKind("ChaosSword", MeleeWeapon::new);
-        registerItemClass(KindOfBow.class);
-        registerItemKind("WoodenBow", KindOfBow::new);
-        registerItemKind("ElvenBow", KindOfBow::new);
-        registerItemKind("CompoundBow", KindOfBow::new);
-        registerItemKind("RubyBow", KindOfBow::new);
-        registerItemKind("ChaosBow", KindOfBow::new);
-        registerItemKind("WoodenCrossbow", KindOfBow::new);
-        registerItemKind("CompositeCrossbow", KindOfBow::new);
-        registerItemKind("RubyCrossbow", KindOfBow::new);
         // data missiles: MissileWeapon/Arrow/Dart frameworks + scripts each
-        registerItemClass(MissileWeapon.class);
-        registerItemKind("Shuriken", MissileWeapon::new);
-        registerItemKind("Javelin", MissileWeapon::new);
-        registerItemKind("Tamahawk", MissileWeapon::new);
-        registerItemKind("GnollTamahawk", MissileWeapon::new);
-        registerItemKind("Boomerang", MissileWeapon::new);
-        registerItemClass(Arrow.class);
-        registerItemKind("CommonArrow", Arrow::new);
-        registerItemKind("FireArrow", Arrow::new);
-        registerItemKind("FrostArrow", Arrow::new);
-        registerItemKind("ParalysisArrow", Arrow::new);
-        registerItemKind("PoisonArrow", Arrow::new);
-        registerItemKind("HealthArrow", Arrow::new);
-        registerItemKind("AmokArrow", Arrow::new);
         // caveman: the framework class itself must answer getEntityKind()
         // during construction (every dart drop hit "Unregistered entry")
-        registerItemClass(Dart.class);
-        registerItemKind("Dart", Dart::new);
-        registerItemKind("CurareDart", Dart::new);
-        registerItemKind("IncendiaryDart", Dart::new);
-        registerItemKind("HealthDart", Dart::new);
-        registerItemKind("AmokDart", Dart::new);
         // data armors: Armor/ClassArmor frameworks + scripts/items/<Kind>.lua each
         registerItemClass(Armor.class);
         registerItemKind("ClothArmor", Armor::new);
@@ -342,7 +273,6 @@ public class ItemFactory {
         Bundle.addKindAlias("Pickaxe", "com.watabou.pixeldungeon.items.quest.Pickaxe");
         Bundle.addKindAlias("ChaosStaff", "com.nyrds.pixeldungeon.items.chaos.ChaosStaff");
 
-        registerItemKind("RingOfFrost", EquipableItem::new);
         registerItemKind(Food.CANDY, Food::new);
         registerItemKind("WandOfShadowbolt", Wand::new);
 
@@ -395,6 +325,12 @@ public class ItemFactory {
             if (itemClass.startsWith(CARCASS_OF)) {
                 return makeCarcass(itemClass.substring(CARCASS_OF.length()));
             }
+            // kinds whose desc declares a family are EquipableItem-served
+            // (melee/bow/missile/arrow/dart/ring); everything else is a
+            // CustomItem
+            if (EquipableItem.probeFamily(itemClass) != null) {
+                return new EquipableItem(itemClass);
+            }
             return new CustomItem(itemClass);
         } catch (Exception e) {
             EventCollector.logException(e, itemClass);
@@ -424,6 +360,10 @@ public class ItemFactory {
 
             if (selectedItemClass.startsWith(CARCASS_OF))  {
                 return makeCarcass(selectedItemClass.substring(CARCASS_OF.length()));
+            }
+
+            if (EquipableItem.probeFamily(selectedItemClass) != null) {
+                return new EquipableItem(selectedItemClass);
             }
 
             try {

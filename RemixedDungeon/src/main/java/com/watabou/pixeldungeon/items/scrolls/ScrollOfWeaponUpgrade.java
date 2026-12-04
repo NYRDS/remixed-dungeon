@@ -6,8 +6,8 @@ import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.effects.Speck;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.weapon.Weapon;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.WndBag;
 
@@ -28,7 +28,7 @@ public class ScrollOfWeaponUpgrade extends InventoryScroll {
 	@Override
 	protected void onItemSelected(Item item, Char selector) {
 		
-		Weapon weapon = (Weapon)item;
+		EquipableItem weapon = (EquipableItem)item;
 		
 		uncurseAndFx(selector, weapon);
 		weapon.upgrade( true );

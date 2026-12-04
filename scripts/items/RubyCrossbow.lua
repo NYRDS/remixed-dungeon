@@ -7,6 +7,7 @@ local itemLib  = require "scripts/lib/item"
 local weapon   = require "scripts/lib/weapon"
 
 return weapon.init{
+    family = "bow",
     desc = function()
         return {
             tier      = 6,

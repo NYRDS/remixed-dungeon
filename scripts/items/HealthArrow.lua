@@ -8,6 +8,7 @@ local potion  = require "scripts/lib/potion"
 local weapon  = require "scripts/lib/weapon"
 
 return weapon.init{
+    family = "arrow",
     desc = function()
         return {
             baseMin   = 1,

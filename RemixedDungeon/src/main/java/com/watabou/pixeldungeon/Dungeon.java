@@ -48,7 +48,7 @@ import com.watabou.pixeldungeon.items.armor.Armor;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
-import com.watabou.pixeldungeon.items.weapon.Weapon;
+import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.DeadEndLevel;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
@@ -145,8 +145,8 @@ public class Dungeon {
             if (Armor.Glyph.hasKind(kind)) {
                 return new Armor.Glyph(kind);
             }
-            if (Weapon.Enchantment.hasKind(kind)) {
-                return new Weapon.Enchantment(kind);
+            if (Enchantment.hasKind(kind)) {
+                return new Enchantment(kind);
             }
             return null;
         });

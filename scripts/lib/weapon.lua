@@ -32,7 +32,17 @@ weapon.desc = function(self)
     return {}
 end
 
+-- family declares which EquipableItem machinery the kind uses:
+-- "melee" | "bow" | "missile" | "arrow" | "dart" (java dispatch reads it
+-- from the desc; a missing family is a kind-authoring error and logs).
+-- init wraps the kind's desc so every desc call carries the family key.
 weapon.init = function(desc)
+    local kindDesc = desc.desc
+    desc.desc = function(self, ...)
+        local d = kindDesc and kindDesc(self, ...) or {}
+        d.family = desc.family
+        return d
+    end
     setmetatable(desc, weapon)
     return desc
 end

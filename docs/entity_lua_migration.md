@@ -3279,3 +3279,47 @@ signature match, no causal path - carcass is CustomItem-based and
 untouched), test_items_batch5 5/0 (incl. legacy FQN saves), test_item_buffs
 7/0, test_all_spells green, test_doctor_spells 7/7, test_blood_transfusion
 6/0, test_level_navigation all-pass; mod sweep GATE PASS 7/7 (Remixed Additions 177, RPG 137, epic dungeon 403, Conundrum 126, D.U.N.G.E.O.N 128, Maze 136, Faith 131 kinds - 0 ctor fails, 0 silent class fails).
+
+## Item framework fold, slice (b): the weapon family -> EquipableItem (2026-12-04, bd i3pa)
+
+KindOfWeapon (44L), Weapon (428L incl. the Enchantment nested class),
+MeleeWeapon (510L), KindOfBow (127L), MissileWeapon (423L), Arrow (122L),
+Dart (46L) are gone - all weapon kinds are kind-parameterized
+EquipableItem factories dispatched by a FAMILY field read from the kind
+script desc (Mike ruling: no hardcoded kind lists in java - "item data
+should contain its kind"). scripts/lib/weapon.lua's init now requires and
+injects a `family` key ("melee"|"bow"|"missile"|"arrow"|"dart"; 45 kind
+scripts carry one line each), ring.init injects "ring" automatically;
+EquipableItem.probeFamily(kind) reads the desc (cached per kind) and the
+same probe routes ItemFactory: family -> EquipableItem, no family ->
+CustomItem. Mods can add REAL weapon kinds by declaring the key (before:
+CustomItem fallback only).
+
+Shape: family-guarded sections on EquipableItem (STR/ACU/DLY/MIN/MAX,
+imbue, enchantment, tier melee formulas, reforger/puller/chain, bow
+arrow-coupling + scaling factors, missile throw flow incl. boomerang
+circle-back + incendiary + arrows' firedFrom scaling, darts). The
+Enchantment nested class is now the top-level
+items/weapon/Enchantment.java (same @LuaInterface surface, commonClasses
+bind retargeted). Wand retargeted straight onto EquipableItem (slice d
+will fold its body). External instanceof sites (Char/Belongings-adjacent
+ItemButton/QuickSlot/RatKingPainter/MobItemAi/Treasury/ItemUtils/Potion/
+Item) retarget to static family gates: isMeleeFamily/isBowKind/
+isMissileFamily/isArrowKind/isDartKind/isWeaponFamily. Belongings slots
+were already EquipableItem-typed (untouched).
+
+Sweep-driven fixes: (1) commonClasses.lua bound the deleted Weapon
+$Enchantment FQN at require time - every mod boot logged a class-load
+failure (retargeted to the top-level class); (2) probeFamily ran mod
+desc functions with a null item target - mod scripts dereference
+item:level() (probe now binds ItemsList.DUMMY); (3) THE BIG ONE:
+EquipableItem.upgrade() no-arg redispatched VIRTUALLY into
+upgrade(boolean), which Armor overrides - Armor.upgrade() ->
+super.upgrade() -> EquipableItem.upgrade() -> Armor.upgrade(boolean) ->
+stack overflow on every armor ScrollOfUpgrade (Faith's ArmoredStatue
+caught it; battery had no armor-upgrade flow). upgrade() now calls a
+private upgradeImpl directly.
+
+Verified: 4-platform compile; mod sweep GATE PASS 7/7 (1238 kinds, 0
+ctor fails, 0 silent class fails); battery on the final jar (see bd
+note).

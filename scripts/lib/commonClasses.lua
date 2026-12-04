@@ -251,7 +251,7 @@ local ResultReason = luajava.bindClass("com.watabou.pixeldungeon.ResultDescripti
 local Electricity = luajava.bindClass("com.watabou.pixeldungeon.levels.traps.Electricity")
 local Lightning = luajava.bindClass("com.watabou.pixeldungeon.effects.Lightning")
 local ArmorGlyph = luajava.bindClass("com.watabou.pixeldungeon.items.armor.Armor$Glyph")
-local Enchantment = luajava.bindClass("com.watabou.pixeldungeon.items.weapon.Weapon$Enchantment")
+local Enchantment = luajava.bindClass("com.watabou.pixeldungeon.items.weapon.Enchantment")
 
 local RPD = {
     RemixedDungeon = RemixedDungeon,

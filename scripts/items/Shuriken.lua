@@ -6,6 +6,7 @@ local serpent = require "scripts/lib/serpent"
 local weapon  = require "scripts/lib/weapon"
 
 return weapon.init{
+    family = "missile",
     desc = function()
         return {
             STR       = 13,
