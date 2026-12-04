@@ -30,10 +30,15 @@ Candidates, ranked, with verified numbers:
    snapshot, room.doors never populated, RPD.setCell existed only via
    LuaCustomPainter's monkey-patch) — LuaPainter.java + all four
    scripts/painters/*.lua deleted, docs/map_generation.md trimmed.
-2. **bd itja — levelObjects→lua**: 19 descs in assets/levelObjects/
-   (path correction: not "levelObjectsDesc"), zero kind scripts, behavior
-   in 7 java files (CustomObject/Deco/Trap/Presser/ITrigger/
-   LevelObjectsFactory). Established desc+kind-script pattern applies.
+2. **bd itja — levelObjects→lua** — ALREADY SHIPPED (batches 20/21,
+   4159d7cd8/1379557a3, verified live 2026-12-04): the census was stale —
+   kind scripts live in `scripts/objects/` (not `scripts/levelObjects/`)
+   and have for a while. 14 descs are script-backed CustomObject kinds
+   (13 registered + portalGate; 706L lua), 5 are pure-data Deco (candle,
+   chests 1-3, Unknown). Remaining java = framework/executor only
+   (CustomObject dispatcher, Deco appearance base, Trap executor +
+   scripts/traps/*.lua, LevelObject/LevelObjectsFactory registry,
+   Presser/ITrigger interfaces) — stays java per the FFI ruling.
 3. **bd x47s** (bug, prerequisite): the 7 alchemy carcass-count failures
    block any confident alchemy→data migration (AlchemyRecipes package,
    672L) — fix first, then move recipes to data.
