@@ -1,0 +1,7 @@
+{
+  "title": "HeroClass_Necromancer",
+  "perks": "HeroClass_NecromancerPerks",
+  "armorKind": "NecromancerArmor",
+  "masteryBadge": "MASTERY_NECROMANCER",
+  "tomeGivesMastery": false
+}

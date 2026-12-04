@@ -1,0 +1,6 @@
+{
+  "title": "HeroSubClass_NameShaman",
+  "desc": "HeroSubClass_DescShaman",
+  "armorKind": "ShamanArmor",
+  "subClassOf": "ELF"
+}

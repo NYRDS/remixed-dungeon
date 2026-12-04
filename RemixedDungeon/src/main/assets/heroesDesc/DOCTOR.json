@@ -1,0 +1,7 @@
+{
+  "title": "HeroClass_Doctor",
+  "perks": "HeroClass_PlagueDoctorPerks",
+  "armorKind": "DoctorArmor",
+  "masteryBadge": "MASTERY_DOCTOR",
+  "tomeGivesMastery": false
+}

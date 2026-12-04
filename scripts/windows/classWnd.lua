@@ -13,18 +13,6 @@ local window = require "scripts/lib/window"
 
 local classWnd = {}
 
--- the java WndClass switch: class -> subclass descs joined by a blank line
--- (NECROMANCER lists LICH alone)
-local SUB_CLASSES = {
-    WARRIOR     = { "GLADIATOR",   "BERSERKER"   },
-    MAGE        = { "BATTLEMAGE",  "WARLOCK"     },
-    ROGUE       = { "FREERUNNER",  "ASSASSIN"    },
-    HUNTRESS    = { "SNIPER",      "WARDEN"      },
-    ELF         = { "SCOUT",       "SHAMAN"      },
-    NECROMANCER = { "LICH" },
-    GNOLL       = { "GUARDIAN",    "WITCHDOCTOR" },
-}
-
 function classWnd.showEx(cl, mastery)
     -- the java WIDTH_P/L; the text wraps at WIDTH - 2*MARGIN
     local width = RPD.RemixedDungeon:landscape() and 160 or 112
@@ -41,19 +29,23 @@ function classWnd.showEx(cl, mastery)
     }
 
     if mastery then
-        local names = SUB_CLASSES[cl:getEntityKind()] or {}
-        local text = RPD.Char:getSubClassByName(names[1]):desc()
-        if names[2] then
-            text = text .. "\n\n" .. RPD.Char:getSubClassByName(names[2]):desc()
+        -- subclasses of this class (heroesDesc subClassOf data), descs
+        -- joined by a blank line
+        local subs = cl:getSubClasses()
+        if subs:size() > 0 then
+            local text = RPD.Char:getSubClassByName(subs:get(0)):desc()
+            if subs:size() > 1 then
+                text = text .. "\n\n" .. RPD.Char:getSubClassByName(subs:get(1)):desc()
+            end
+            tabs[2] = {
+                title     = RPD.textById("WndClass_Mastery"),
+                padTop    = 4,
+                padBottom = 4,
+                rows      = {
+                    { text = text, highlight = true, maxWidth = width - 8 },
+                },
+            }
         end
-        tabs[2] = {
-            title     = RPD.textById("WndClass_Mastery"),
-            padTop    = 4,
-            padBottom = 4,
-            rows      = {
-                { text = text, highlight = true, maxWidth = width - 8 },
-            },
-        }
     end
 
     return window.show{

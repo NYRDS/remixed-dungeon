@@ -771,6 +771,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     }
 
+    @LuaInterface
     @NotNull
     public EquipableItem getActiveWeapon() {
         if (rangedWeapon.valid()) {
@@ -780,6 +781,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return getItemFromSlot(Belongings.Slot.WEAPON);
     }
 
+    @LuaInterface
     @NotNull
     public EquipableItem getSecondaryWeapon() {
         EquipableItem leftItem = getItemFromSlot(Belongings.Slot.LEFT_HAND);
@@ -1640,6 +1642,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return false;
     }
 
+    @LuaInterface
     public int skillLevel() {
         return Scrambler.descramble(magicLvl);
     }

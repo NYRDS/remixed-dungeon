@@ -812,18 +812,13 @@ public class Hero extends Char {
 
         GLog.i(message);
 
-        switch (heroClass) {
-            case WARRIOR:
-                if (hp() < ht()) {
-                    heal(5, food);
-                }
-                break;
-            case MAGE:
-                getBelongings().charge(false);
-                Scroll.chargeFx(this);
-                break;
-            default:
-                break;
+        if (heroClass == HeroClass.WARRIOR) {
+            if (hp() < ht()) {
+                heal(5, food);
+            }
+        } else if (heroClass == HeroClass.MAGE) {
+            getBelongings().charge(false);
+            Scroll.chargeFx(this);
         }
 
         doOperate(Food.TIME_TO_EAT);

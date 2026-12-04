@@ -387,6 +387,7 @@ public class CharUtils {
     /**
      * Gladiator combo counter; count rides in the buff level.
      */
+    @LuaInterface
     public static int comboHit(Char holder, int damage) {
         Buff combo = Buff.affect(holder, BuffFactory.COMBO);
         int count = combo.level() + 1;

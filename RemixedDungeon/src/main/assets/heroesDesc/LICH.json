@@ -1,0 +1,18 @@
+{
+  "title": "HeroSubClass_NameLich",
+  "desc": "BlackSkullOfMastery_BecomeLichDesc",
+  "armorKind": "NecromancerArmor",
+  "subClassOf": "NECROMANCER",
+  "immunities": [
+    "Paralysis",
+    "ToxicGas",
+    "Terror",
+    "Death",
+    "Amok",
+    "Blindness",
+    "Sleep",
+    "Poison",
+    "Vertigo",
+    "Bleeding"
+  ]
+}

@@ -7,18 +7,20 @@ windows stay java; AI states gated on benchmark (PASSED, migrated); item
 status-handler kinds stay java by design.
 
 Session 2026-12-03 SHIPPED: ThiefFleeing, Hunger, Carcass, all 12 AI
-states (details in entity_lua_migration.md tail). **Section A is now
-complete except HeroClass/HeroSubClass.**
+states (details in entity_lua_migration.md tail). Session 2026-12-04
+SHIPPED: HeroClass + HeroSubClass (heroesDesc registries + scripts/heroes,
+bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
 
 ## A. Migratable entity kinds
 
-- [ ] **HeroClass + HeroSubClass** → heroes migration (bd y2b7, P3)
-      805L enums; SHAPE RULED (Mike 2026-12-03): `heroesDesc/<Kind>.json`
-      (title, armorKind, masteryBadge, gender, immunities/resistances/
-      forbiddenActions/friendlyMobs, perks) + `scripts/heroes/<Kind>.lua`
-      hooks (attackProc/afterDamage/spellCasted, Priest precedent); enums
-      become a name-resolving data registry, old saves restore by name.
-      Separate round — touches ~dozens of getHeroClass() sites.
+- [x] **HeroClass + HeroSubClass** — DONE 2026-12-04 (bd y2b7): both enums
+      → name-resolving registries over `heroesDesc/<Kind>.json` (classes +
+      subclasses share the dir, `subClassOf` marks subclass defs) +
+      `scripts/heroes/<Kind>.lua` CharModifier hooks (14 kinds carry
+      scripts). Statics preserved (`== HeroClass.GNOLL` still works), old
+      saves restore by name, loadout stays in hero/initHeroes.json (its
+      identity sets moved out). Engine == comparison sites stay java keyed
+      on the constants. Details in entity_lua_migration.md "Heroes batch".
 - [x] **Carcass** — DONE a42e2cc92 (scripts/items/Carcass.lua via
       CustomItem; composite "Carcass of X" kinds via entityKind script
       hook + ItemFactory.makeCarcass; CustomItem gained Doom +

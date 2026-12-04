@@ -1,0 +1,6 @@
+{
+  "title": "HeroSubClass_NameWitchdoctor",
+  "desc": "HeroSubClass_DescWitchdoctor",
+  "armorKind": "WitchdoctorArmor",
+  "subClassOf": "GNOLL"
+}

@@ -251,6 +251,7 @@ public class Wand extends KindOfWeapon implements UnknownItem {
         super._execute(chr, action);
     }
 
+    @LuaInterface
     public void zapCell(Char chr, int cell) {
         getDestinationCell(chr.getPos(), cell);
         onZap(cell);
@@ -565,14 +566,17 @@ public class Wand extends KindOfWeapon implements UnknownItem {
         return cell;
     }
 
+    @LuaInterface
     public int curCharges() {
         return Scrambler.descramble(curCharges);
     }
 
+    @LuaInterface
     public void curCharges(int curCharges) {
         this.curCharges = Scrambler.scramble(curCharges);
     }
 
+    @LuaInterface
     public int maxCharges() {
         return Scrambler.descramble(maxCharges);
     }
@@ -581,6 +585,7 @@ public class Wand extends KindOfWeapon implements UnknownItem {
         this.maxCharges = Scrambler.scramble(maxCharges);
     }
 
+    @LuaInterface
     public boolean affectTarget() {
         return kindScript.runOptional("affectTarget", true);
     }

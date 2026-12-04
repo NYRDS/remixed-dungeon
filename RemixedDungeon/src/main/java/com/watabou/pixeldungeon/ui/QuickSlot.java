@@ -279,6 +279,7 @@ public class QuickSlot extends Button implements WndBag.Listener, WndHeroSpells.
 
     private static boolean refreshRequested;
 
+    @LuaInterface
     public static void refresh(Char owner) {
         if(owner!=Dungeon.hero) {
             return;

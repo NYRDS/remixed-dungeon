@@ -145,7 +145,10 @@ def test_hero_setup(tester: PriestSpellTester) -> bool:
         success = False
 
     weapon = hero.get("weapon", {})
-    if "Quarterstaff" in weapon.get("__className", ""):
+    # weapons are data kinds on the MeleeWeapon framework since the items
+    # batches - identity is the kind string, __className is the framework
+    weapon_kind = weapon.get("entityKind", "") or weapon.get("__className", "")
+    if "Quarterstaff" in weapon_kind:
         print("✓ Weapon: Quarterstaff equipped")
     else:
         print(f"✗ Weapon: {weapon.get('__className', 'None')} (expected Quarterstaff)")

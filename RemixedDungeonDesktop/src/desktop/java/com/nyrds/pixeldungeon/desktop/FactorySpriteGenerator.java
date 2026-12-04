@@ -555,30 +555,12 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                 Hero hero = new Hero(2); // Using difficulty 2 which is normal
                 hero.setHeroClass(heroClass);
 
-                // Equip the appropriate class armor for this class
+                // Equip the appropriate class armor for this class (kind data)
                 ClassArmor classArmor = null;
-                switch (heroClass) {
-                    case WARRIOR:
-                        classArmor = (ClassArmor) ItemFactory.itemByName("WarriorArmor");
-                        break;
-                    case MAGE:
-                        classArmor = (ClassArmor) ItemFactory.itemByName("MageArmor");
-                        break;
-                    case ROGUE:
-                        classArmor = (ClassArmor) ItemFactory.itemByName("RogueArmor");
-                        break;
-                    case HUNTRESS:
-                        classArmor = (ClassArmor) ItemFactory.itemByName("HuntressArmor");
-                        break;
-                    case ELF:
-                        classArmor = (ClassArmor) ItemFactory.itemByName("ElfArmor");
-                        break;
-                    case NECROMANCER:
-                        classArmor = (ClassArmor) ItemFactory.itemByName("NecromancerArmor");
-                        break;
-                    case GNOLL:
-                        classArmor = (ClassArmor) ItemFactory.itemByName("GnollArmor");
-                        break;
+                try {
+                    classArmor = heroClass.classArmor();
+                } catch (Exception e) {
+                    // class with no class armor
                 }
 
                 if (classArmor != null) {
@@ -594,72 +576,62 @@ public class FactorySpriteGenerator extends RemixedDungeon {
 
                 // Equip a basic weapon based on class archetype
                 Item basicItem = null;
-                switch (heroClass) {
-                    case WARRIOR:
+                if (heroClass == HeroClass.WARRIOR) {
                         // Warriors get a basic sword
                         if (validItemNames.contains("ShortSword")) {
                             basicItem = ItemFactory.itemByName("ShortSword");
                         } else if (validItemNames.contains("Dagger")) {
                             basicItem = ItemFactory.itemByName("Dagger");
                         }
-                        break;
-                    case MAGE:
+                } else if (heroClass == HeroClass.MAGE) {
                         // Mages get a basic wand
                         if (validItemNames.contains("WandOfMagicMissile")) {
                             basicItem = ItemFactory.itemByName("WandOfMagicMissile");
                         } else if (validItemNames.contains("WandOfFirebolt")) {
                             basicItem = ItemFactory.itemByName("WandOfFirebolt");
                         }
-                        break;
-                    case ROGUE:
+                } else if (heroClass == HeroClass.ROGUE) {
                         // Rogues get a basic dagger
                         if (validItemNames.contains("Dagger")) {
                             basicItem = ItemFactory.itemByName("Dagger");
                         } else if (validItemNames.contains("Shuriken")) {
                             basicItem = ItemFactory.itemByName("Shuriken");
                         }
-                        break;
-                    case HUNTRESS:
+                } else if (heroClass == HeroClass.HUNTRESS) {
                         // Huntresses get a basic ranged weapon
                         if (validItemNames.contains("Dart")) {
                             basicItem = ItemFactory.itemByName("Dart");
                         } else if (validItemNames.contains("Shuriken")) {
                             basicItem = ItemFactory.itemByName("Shuriken");
                         }
-                        break;
-                    case ELF:
+                } else if (heroClass == HeroClass.ELF) {
                         // Elves get a versatile weapon
                         if (validItemNames.contains("ElvenDagger")) {
                             basicItem = ItemFactory.itemByName("ElvenDagger");
                         } else if (validItemNames.contains("Quarterstaff")) {
                             basicItem = ItemFactory.itemByName("Quarterstaff");
                         }
-                        break;
-                    case NECROMANCER:
+                } else if (heroClass == HeroClass.NECROMANCER) {
                         // Necromancers get an appropriate weapon
                         if (validItemNames.contains("Knuckles")) {
                             basicItem = ItemFactory.itemByName("Knuckles");
                         } else if (validItemNames.contains("Mace")) {
                             basicItem = ItemFactory.itemByName("Mace");
                         }
-                        break;
-                    case GNOLL:
+                } else if (heroClass == HeroClass.GNOLL) {
                         // Gnolls get an appropriate weapon
                         if (validItemNames.contains("ShortSword")) {
                             basicItem = ItemFactory.itemByName("ShortSword");
                         } else if (validItemNames.contains("Dagger")) {
                             basicItem = ItemFactory.itemByName("Dagger");
                         }
-                        break;
-                    case PRIEST:
-                    case DOCTOR:
+                } else {
                         // Generic melee weapon for other classes
                         if (validItemNames.contains("Quarterstaff")) {
                             basicItem = ItemFactory.itemByName("Quarterstaff");
                         } else if (validItemNames.contains("Knuckles")) {
                             basicItem = ItemFactory.itemByName("Knuckles");
                         }
-                        break;
                 }
 
                 if (basicItem instanceof EquipableItem) {
@@ -711,46 +683,15 @@ public class FactorySpriteGenerator extends RemixedDungeon {
 
 
         // Also generate combinations of hero classes and subclasses
-        // Only for valid class|subclass combinations as defined in WndClass.java
+        // Only for valid class|subclass combinations (heroesDesc subClassOf data)
         for (HeroClass heroClass : HeroClass.values()) {
             if (heroClass == HeroClass.NONE) continue;
 
-            for (HeroSubClass heroSubClass : HeroSubClass.values()) {
-                if (heroSubClass == HeroSubClass.NONE) continue;
+            for (String subKind : heroClass.getSubClasses()) {
+                HeroSubClass heroSubClass = HeroSubClass.valueOf(subKind);
 
-                // Check if this is a valid class-subclass combination
-                boolean isValidCombination = false;
-                switch (heroClass) {
-                    case WARRIOR:
-                        isValidCombination = (heroSubClass == HeroSubClass.GLADIATOR || heroSubClass == HeroSubClass.BERSERKER);
-                        break;
-                    case MAGE:
-                        isValidCombination = (heroSubClass == HeroSubClass.BATTLEMAGE || heroSubClass == HeroSubClass.WARLOCK);
-                        break;
-                    case ROGUE:
-                        isValidCombination = (heroSubClass == HeroSubClass.FREERUNNER || heroSubClass == HeroSubClass.ASSASSIN);
-                        break;
-                    case HUNTRESS:
-                        isValidCombination = (heroSubClass == HeroSubClass.SNIPER || heroSubClass == HeroSubClass.WARDEN);
-                        break;
-                    case ELF:
-                        isValidCombination = (heroSubClass == HeroSubClass.SCOUT || heroSubClass == HeroSubClass.SHAMAN);
-                        break;
-                    case NECROMANCER:
-                        isValidCombination = (heroSubClass == HeroSubClass.LICH);
-                        break;
-                    case GNOLL:
-                        isValidCombination = (heroSubClass == HeroSubClass.GUARDIAN || heroSubClass == HeroSubClass.WITCHDOCTOR);
-                        break;
-                    case PRIEST:
-                    case DOCTOR:
-                        // These classes currently have no subclasses
-                        break;
-                }
-
-                if (isValidCombination) {
-                    try {
-                        GLog.i("Attempting to create hero class+subclass combination: %s+%s", heroClass.name(), heroSubClass.name());
+                try {
+                    GLog.i("Attempting to create hero class+subclass combination: %s+%s", heroClass.name(), heroSubClass.name());
 
                         // Create a temporary hero instance with this class and subclass combination
                         Hero hero = new Hero(2); // Using difficulty 2 which is normal
@@ -762,51 +703,13 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                         hero.setSubClass(heroSubClass);
                         GLog.i("Hero subclass set to: %s", heroSubClass.name());
 
-                        // Equip the appropriate class armor for this combination
+                        // Equip the class armor of the parent class (kind data)
                         ClassArmor classArmor = null;
-                        switch (heroClass) {
-                            case WARRIOR:
-                                if (heroSubClass == HeroSubClass.GLADIATOR || heroSubClass == HeroSubClass.BERSERKER) {
-                                    classArmor = (ClassArmor) ItemFactory.itemByName("WarriorArmor");
-                                    GLog.i("Equipping WarriorArmor for %s+%s", heroClass.name(), heroSubClass.name());
-                                }
-                                break;
-                            case MAGE:
-                                if (heroSubClass == HeroSubClass.BATTLEMAGE || heroSubClass == HeroSubClass.WARLOCK) {
-                                    classArmor = (ClassArmor) ItemFactory.itemByName("MageArmor");
-                                    GLog.i("Equipping MageArmor for %s+%s", heroClass.name(), heroSubClass.name());
-                                }
-                                break;
-                            case ROGUE:
-                                if (heroSubClass == HeroSubClass.FREERUNNER || heroSubClass == HeroSubClass.ASSASSIN) {
-                                    classArmor = (ClassArmor) ItemFactory.itemByName("RogueArmor");
-                                    GLog.i("Equipping RogueArmor for %s+%s", heroClass.name(), heroSubClass.name());
-                                }
-                                break;
-                            case HUNTRESS:
-                                if (heroSubClass == HeroSubClass.SNIPER || heroSubClass == HeroSubClass.WARDEN) {
-                                    classArmor = (ClassArmor) ItemFactory.itemByName("HuntressArmor");
-                                    GLog.i("Equipping HuntressArmor for %s+%s", heroClass.name(), heroSubClass.name());
-                                }
-                                break;
-                            case ELF:
-                                if (heroSubClass == HeroSubClass.SCOUT || heroSubClass == HeroSubClass.SHAMAN) {
-                                    classArmor = (ClassArmor) ItemFactory.itemByName("ElfArmor");
-                                    GLog.i("Equipping ElfArmor for %s+%s", heroClass.name(), heroSubClass.name());
-                                }
-                                break;
-                            case NECROMANCER:
-                                if (heroSubClass == HeroSubClass.LICH) {
-                                    classArmor = (ClassArmor) ItemFactory.itemByName("NecromancerArmor");
-                                    GLog.i("Equipping NecromancerArmor for %s+%s", heroClass.name(), heroSubClass.name());
-                                }
-                                break;
-                            case GNOLL:
-                                if (heroSubClass == HeroSubClass.GUARDIAN || heroSubClass == HeroSubClass.WITCHDOCTOR) {
-                                    classArmor = (ClassArmor) ItemFactory.itemByName("GnollArmor");
-                                    GLog.i("Equipping GnollArmor for %s+%s", heroClass.name(), heroSubClass.name());
-                                }
-                                break;
+                        try {
+                            classArmor = heroClass.classArmor();
+                            GLog.i("Equipping %s for %s+%s", classArmor.getEntityKind(), heroClass.name(), heroSubClass.name());
+                        } catch (Exception e) {
+                            // class with no class armor
                         }
 
                         if (classArmor != null) {
@@ -832,8 +735,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
 
                         // Add a random weapon based on class archetype using ItemFactory
                         Item randomItem = null;
-                        switch (heroClass) {
-                            case WARRIOR:
+                        if (heroClass == HeroClass.WARRIOR) {
                                 // Warriors get melee weapons
                                 String[] warriorItems = {
                                     "ShortSword",
@@ -850,7 +752,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid warrior item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -861,8 +762,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random warrior item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                            case GNOLL:
+                    } else if (heroClass == HeroClass.GNOLL) {
                                 // For Witch Doctor subclass, use wands since they focus on magical abilities
                                 if (heroSubClass == HeroSubClass.WITCHDOCTOR) {
                                     String[] wandItems = {
@@ -881,7 +781,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                         if (validItemNames.contains(item)) {
                                             randomItem = ItemFactory.itemByName(item);
                                             GLog.i("Found valid wand item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                            break;
                                         } else {
                                             GLog.i("Wand item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                         }
@@ -912,7 +811,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                         if (validItemNames.contains(item)) {
                                             randomItem = ItemFactory.itemByName(item);
                                             GLog.i("Found valid gnoll item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                            break;
                                         } else {
                                             GLog.i("Gnoll item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                         }
@@ -924,8 +822,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                         GLog.i("Selected random gnoll item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                     }
                                 }
-                                break;
-                            case MAGE:
+                    } else if (heroClass == HeroClass.MAGE) {
                                 // Mages get wands
                                 String[] mageWands = {
                                     "WandOfDisintegration",
@@ -943,7 +840,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid mage wand: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Mage wand %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -954,9 +850,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random mage wand: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                            case ROGUE:
-                            case HUNTRESS:
+                    } else if (heroClass == HeroClass.ROGUE || heroClass == HeroClass.HUNTRESS) {
                                 // Rogues and Huntresses get ranged or light melee
                                 String[] rogueHuntItems = {
                                     "Dagger",
@@ -970,7 +864,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid rogue/huntress item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Rogue/huntress item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -981,8 +874,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random rogue/huntress item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                            case ELF:
+                    } else if (heroClass == HeroClass.ELF) {
                                 // Elves get versatile weapons
                                 String[] elfItems = {
                                     "ElvenDagger",
@@ -995,7 +887,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid elf item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Elf item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -1006,8 +897,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random elf item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                            case NECROMANCER:
+                    } else if (heroClass == HeroClass.NECROMANCER) {
                                 // Necromancers get necromancy-themed items
                                 String[] necroItems = {
                                     "Knuckles",
@@ -1021,7 +911,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid necromancer item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Necromancer item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -1032,8 +921,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random necromancer item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                            case PRIEST:
+                    } else if (heroClass == HeroClass.PRIEST) {
                                 // Priests get religious-themed items
                                 String[] priestItems = {
                                     "Quarterstaff",
@@ -1046,7 +934,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid priest item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Priest item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -1057,8 +944,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random priest item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                            case DOCTOR:
+                    } else if (heroClass == HeroClass.DOCTOR) {
                                 // Doctors get medical-themed items
                                 String[] doctorItems = {
                                     "Quarterstaff",
@@ -1071,7 +957,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid doctor item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Doctor item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -1082,8 +967,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random doctor item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                            default:
+                    } else {
                                 // Other classes get generic melee
                                 String[] genericItems = {
                                     "Dagger",
@@ -1097,7 +981,6 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     if (validItemNames.contains(item)) {
                                         randomItem = ItemFactory.itemByName(item);
                                         GLog.i("Found valid generic item: %s for %s+%s", item, heroClass.name(), heroSubClass.name());
-                                        break;
                                     } else {
                                         GLog.i("Generic item %s not found in validItemNames for %s+%s", item, heroClass.name(), heroSubClass.name());
                                     }
@@ -1108,8 +991,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                                     randomItem = ItemFactory.itemByName(randomItemName);
                                     GLog.i("Selected random generic item: %s for %s+%s", randomItemName, heroClass.name(), heroSubClass.name());
                                 }
-                                break;
-                        }
+                    }
 
                         if (randomItem != null) {
                             GLog.i("Random item selected: %s for %s+%s", randomItem.getEntityKind(), heroClass.name(), heroSubClass.name());
@@ -1172,13 +1054,10 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                         } else {
                             GLog.w("HeroSprite is null for hero class+subclass: %s+%s", heroClass.name(), heroSubClass.name());
                         }
-                    } catch (Exception e) {
-                        GLog.w("Error creating or saving hero class+subclass sprite for %s+%s: %s", heroClass.name(), heroSubClass.name(), e.getMessage());
-                        EventCollector.logException(e);
-                        errorCount++;
-                    }
-                } else {
-                    GLog.i("Skipping invalid hero class+subclass combination: %s+%s", heroClass.name(), heroSubClass.name());
+                } catch (Exception e) {
+                    GLog.w("Error creating or saving hero class+subclass sprite for %s+%s: %s", heroClass.name(), heroSubClass.name(), e.getMessage());
+                    EventCollector.logException(e);
+                    errorCount++;
                 }
             }
         }

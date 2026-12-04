@@ -61,8 +61,8 @@
         "kind": "ScrollOfIdentify"
       }
     ],
-    "maxSp":15,
-    "sp":15,
+    "maxSp": 15,
+    "sp": 15,
     "isSpellUser": true,
     "magicAffinity": "Elemental"
   },
@@ -127,10 +127,6 @@
         "spell": "MagicArrow"
       }
     ],
-
-    "immunities": [
-      "Roots"
-    ],
     "magicAffinity": "Elf",
     "str": 9,
     "hp": 15
@@ -183,34 +179,8 @@
         "spell": "Roar"
       }
     ],
-    "forbiddenActions": [
-      "Scroll_ACRead",
-      "TomeOfMastery_ACRead",
-      "Stylus_ACInscribe"
-    ],
-    "friendlyMobs": [
-      "Gnoll",
-      "Shaman",
-      "Brute",
-      "Shielded",
-      "ShamanElder"
-    ],
     "str": 15,
     "hp": 5
-  },
-  "LICH": {
-    "immunities": [
-      "Paralysis",
-      "ToxicGas",
-      "Terror",
-      "Death",
-      "Amok",
-      "Blindness",
-      "Sleep",
-      "Poison",
-      "Vertigo",
-      "Bleeding"
-    ]
   },
   "PRIEST": {
     "weapon": {
@@ -226,7 +196,7 @@
       {
         "kind": "ScrollOfRemoveCurse"
       }
-      ],
+    ],
     "maxSp": 12,
     "sp": 12,
     "magicAffinity": "Priest",
@@ -256,7 +226,7 @@
     ],
     "quickslot": [
       {
-        "spell":"Anesthesia"
+        "spell": "Anesthesia"
       }
     ],
     "magicAffinity": "PlagueDoctor"

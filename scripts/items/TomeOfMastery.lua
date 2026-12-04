@@ -1,29 +1,14 @@
 ---
 --- TomeOfMastery: choose a subclass (was items/TomeOfMastery.java). The
---- class->ways table mirrors the java switch; the completion (detach, fx,
---- subclass set) is MasteryItem.choose, driven by the lua chooseWay dialog.
+--- offered ways are the class's subclasses (heroesDesc subClassOf data via
+--- getSubClasses); the completion (detach, fx, subclass set) is
+--- MasteryItem.choose, driven by the lua chooseWay dialog.
 ---
 local RPD     = require "scripts/lib/commonClasses"
 local itemLib   = require "scripts/lib/item"
 local chooseWay = require "scripts/lib/chooseWay"
 
 local AC_READ = "TomeOfMastery_ACRead"
-
--- classes that never get the generic mastery paths
-local noMastery = {
-    NECROMANCER = true,
-    GNOLL       = true,
-    DOCTOR      = true,
-    PRIEST      = true,
-}
-
-local waysByClass = {
-    WARRIOR  = { "GLADIATOR",  "BERSERKER" },
-    MAGE     = { "BATTLEMAGE", "WARLOCK" },
-    ROGUE    = { "FREERUNNER", "ASSASSIN" },
-    HUNTRESS = { "SNIPER",     "WARDEN" },
-    ELF      = { "SCOUT",      "SHAMAN" },
-}
 
 return itemLib.init{
     desc = function()
@@ -55,18 +40,19 @@ return itemLib.init{
             return
         end
 
-        local heroClass = chr:getHeroClass():name()
-        if noMastery[heroClass] or not waysByClass[heroClass] then
+        -- tomeGivesMastery is false for classes with their own mastery item
+        -- (necromancer: BlackSkullOfMastery, gnoll: TenguLiver) or none
+        local ways = chr:getHeroClass():getSubClasses()
+        if not chr:getHeroClass():tomeGivesMastery() or ways:size() < 2 then
             RPD.glogw(RPD.textById("TomeOfMastery_WayAlreadyChosen"))
             return
         end
 
-        local ways = waysByClass[heroClass]
-        chooseWay.show(chr, item, chr:getSubClassByName(ways[1]), chr:getSubClassByName(ways[2]))
+        chooseWay.show(chr, item, chr:getSubClassByName(ways:get(0)), chr:getSubClassByName(ways:get(1)))
     end,
 
     onPickUp = function(self, item, chr)
-        if not noMastery[chr:getHeroClass():name()] then
+        if chr:getHeroClass():tomeGivesMastery() then
             RPD.Badges:validateMastery(chr:getHeroClass())
         end
     end,

@@ -81,6 +81,12 @@ public class ModdingMode extends ModdingBase {
         }
     }
 
+    // built-in-only read (no mod overlay) - accessoriesDesc etc. are
+    // non-moddable; mirrors the desktop twin
+    public static InputStream getInputStreamBuiltIn(String fileName) {
+        return getInputStream(fileName);
+    }
+
     public static String getResource(String fileName) {
         if (!Assets.exists(fileName)) {
             return null;

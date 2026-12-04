@@ -123,6 +123,18 @@ public class ItemUtils {
 		return item instanceof Food;
 	}
 
+	// hero-script gates: Gladiator combo / Battlemage+Shaman wand procs
+	// (the dummy item answers false, empty slots included)
+	@LuaInterface
+	public static boolean isMeleeWeapon(@NotNull Item item) {
+		return item instanceof MeleeWeapon;
+	}
+
+	@LuaInterface
+	public static boolean isWand(@NotNull Item item) {
+		return item instanceof Wand;
+	}
+
 	// was SpiderCharm's Actor.addDelayed(new Pushing(..), -1): luajava cannot
 	// coerce a freshly constructed tweener to the Actor parameter
 	@LuaInterface

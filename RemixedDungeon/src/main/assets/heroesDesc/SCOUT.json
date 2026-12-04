@@ -1,0 +1,6 @@
+{
+  "title": "HeroSubClass_NameScout",
+  "desc": "HeroSubClass_DescScout",
+  "armorKind": "ScoutArmor",
+  "subClassOf": "ELF"
+}

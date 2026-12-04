@@ -24,17 +24,10 @@ public class MasteryItem {
 	public static final float TIME_TO_READ = 10;
 
 	// the generic tome serves only the classes without their own mastery item
-	// (necromancer: BlackSkullOfMastery, gnoll/doctor/priest: none)
+	// (heroesDesc "tomeGivesMastery" flag: necromancer has BlackSkullOfMastery,
+	// gnoll TenguLiver, doctor/priest none)
 	public static boolean tomeGivesMasteryTo(Char hero) {
-		switch (hero.getHeroClass()) {
-			case NECROMANCER:
-			case GNOLL:
-			case DOCTOR:
-			case PRIEST:
-				return false;
-			default:
-				return true;
-		}
+		return hero.getHeroClass().tomeGivesMastery();
 	}
 
 	@LuaInterface

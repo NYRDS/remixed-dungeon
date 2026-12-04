@@ -111,17 +111,12 @@ public class Weapon extends KindOfWeapon {
 		int encumbrance = STR - user.effectiveSTR();
 		
 		if (this instanceof MissileWeapon || this instanceof KindOfBow) {
-			switch (user.getHeroClass()) {
-			case WARRIOR:
+			if (user.getHeroClass() == HeroClass.WARRIOR) {
 				encumbrance += 3;
-				break;
-			case DOCTOR:
+			} else if (user.getHeroClass() == HeroClass.DOCTOR) {
 				encumbrance += 5;
-				break;
-			case HUNTRESS:
+			} else if (user.getHeroClass() == HeroClass.HUNTRESS) {
 				encumbrance -= 2;
-				break;
-			default:
 			}
 		}
 		

@@ -1,0 +1,7 @@
+{
+  "title": "HeroClass_Priest",
+  "perks": "HeroClass_PriestPerks",
+  "armorKind": "PriestArmor",
+  "masteryBadge": "MASTERY_PRIEST",
+  "tomeGivesMastery": false
+}

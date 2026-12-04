@@ -1,0 +1,19 @@
+{
+  "title": "HeroClass_Gnoll",
+  "perks": "HeroClass_GnollPerks",
+  "armorKind": "GnollArmor",
+  "masteryBadge": "MASTERY_GNOLL",
+  "forbiddenActions": [
+    "Scroll_ACRead",
+    "TomeOfMastery_ACRead",
+    "Stylus_ACInscribe"
+  ],
+  "friendlyMobs": [
+    "Gnoll",
+    "Shaman",
+    "Brute",
+    "Shielded",
+    "ShamanElder"
+  ],
+  "tomeGivesMastery": false
+}

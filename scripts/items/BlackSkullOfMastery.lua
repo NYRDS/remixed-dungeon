@@ -41,7 +41,8 @@ return itemLib.init{
         end
 
         if chr:getHeroClass():name() == "NECROMANCER" then
-            chooseWay.show(chr, item, chr:getSubClassByName("LICH"))
+            local ways = chr:getHeroClass():getSubClasses()
+            chooseWay.show(chr, item, chr:getSubClassByName(ways:get(0)))
         else
             RPD.glogw("Error: How did you get this item?! You're not supposed to be able to obtain it!!")
         end

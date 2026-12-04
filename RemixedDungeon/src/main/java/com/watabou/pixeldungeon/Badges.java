@@ -614,34 +614,13 @@ public class Badges {
 		displayBadge(badge);
 
 		if (badge == Badge.BOSS_SLAIN_1) {
-			switch (Dungeon.hero.getHeroClass()) {
-				case WARRIOR:
-					badge = Badge.BOSS_SLAIN_1_WARRIOR;
-					break;
-				case MAGE:
-					badge = Badge.BOSS_SLAIN_1_MAGE;
-					break;
-				case ROGUE:
-					badge = Badge.BOSS_SLAIN_1_ROGUE;
-					break;
-				case HUNTRESS:
-					badge = Badge.BOSS_SLAIN_1_HUNTRESS;
-					break;
-				case ELF:
-					badge = Badge.BOSS_SLAIN_1_ELF;
-					break;
-				case NECROMANCER:
-					badge = Badge.BOSS_SLAIN_1_NECROMANCER;
-					break;
-				case GNOLL:
-					badge = Badge.BOSS_SLAIN_1_GNOLL;
-					break;
-				case PRIEST:
-					badge = Badge.BOSS_1_SLAIN_PRIEST;
-					break;
-				case DOCTOR:
-					badge = Badge.BOSS_SLAIN_1_DOCTOR;
-					break;
+			// per-class followup badge named after the class kind; PRIEST keeps
+			// its pre-existing transposed constant (persisted by name in saves)
+			String cls = Dungeon.hero.getHeroClass().name();
+			try {
+				badge = Badge.valueOf(cls.equals("PRIEST") ? "BOSS_1_SLAIN_PRIEST" : "BOSS_SLAIN_1_" + cls);
+			} catch (IllegalArgumentException ignored) {
+				// class with no per-class boss badge: BOSS_SLAIN_1 stays
 			}
 			local.add(badge);
 			if (!global.contains(badge)) {
@@ -665,42 +644,10 @@ public class Badges {
 				}
 			}
 		} else if (badge == Badge.BOSS_SLAIN_3) {
-			switch (Dungeon.hero.getSubClass()) {
-				case GLADIATOR:
-					badge = Badge.BOSS_SLAIN_3_GLADIATOR;
-					break;
-				case BERSERKER:
-					badge = Badge.BOSS_SLAIN_3_BERSERKER;
-					break;
-				case WARLOCK:
-					badge = Badge.BOSS_SLAIN_3_WARLOCK;
-					break;
-				case BATTLEMAGE:
-					badge = Badge.BOSS_SLAIN_3_BATTLEMAGE;
-					break;
-				case FREERUNNER:
-					badge = Badge.BOSS_SLAIN_3_FREERUNNER;
-					break;
-				case ASSASSIN:
-					badge = Badge.BOSS_SLAIN_3_ASSASSIN;
-					break;
-				case SNIPER:
-					badge = Badge.BOSS_SLAIN_3_SNIPER;
-					break;
-				case WARDEN:
-					badge = Badge.BOSS_SLAIN_3_WARDEN;
-					break;
-				case SHAMAN:
-					badge = Badge.BOSS_SLAIN_3_SHAMAN;
-					break;
-				case SCOUT:
-					badge = Badge.BOSS_SLAIN_3_SCOUT;
-					break;
-				case LICH:
-					badge = Badge.BOSS_SLAIN_3_LICH;
-					break;
-				default:
-					return;
+			try {
+				badge = Badge.valueOf("BOSS_SLAIN_3_" + Dungeon.hero.getSubClass().name());
+			} catch (IllegalArgumentException e) {
+				return; // subclass with no per-subclass boss badge
 			}
 			local.add(badge);
 			if (!global.contains(badge)) {
@@ -731,36 +678,12 @@ public class Badges {
 	}
 
 	public static void validateMastery(@NotNull HeroClass heroClass) {
-
-		Badge badge = null;
-		switch (heroClass) {
-			case WARRIOR:
-				badge = Badge.MASTERY_WARRIOR;
-				break;
-			case MAGE:
-				badge = Badge.MASTERY_MAGE;
-				break;
-			case ROGUE:
-				badge = Badge.MASTERY_ROGUE;
-				break;
-			case HUNTRESS:
-				badge = Badge.MASTERY_HUNTRESS;
-				break;
-			case ELF:
-				badge = Badge.MASTERY_ELF;
-				break;
-			case NECROMANCER:
-				badge = Badge.MASTERY_NECROMANCER;
-				break;
-			case GNOLL:
-				badge = Badge.MASTERY_GNOLL;
-				break;
+		Badge badge = heroClass.masteryBadge();
+		if (badge == null || global.contains(badge)) {
+			return;
 		}
-
-		if (!global.contains(badge)) {
-			global.add(badge);
-			setSaveNeeded(true);
-		}
+		global.add(badge);
+		setSaveNeeded(true);
 	}
 
 	public static void validateMasteryCombo(int n) {
@@ -837,34 +760,10 @@ public class Badges {
 		Badge badge = Badge.VICTORY;
 		displayBadge(badge);
 
-		switch (Dungeon.hero.getHeroClass()) {
-			case WARRIOR:
-				badge = Badge.VICTORY_WARRIOR;
-				break;
-			case MAGE:
-				badge = Badge.VICTORY_MAGE;
-				break;
-			case ROGUE:
-				badge = Badge.VICTORY_ROGUE;
-				break;
-			case HUNTRESS:
-				badge = Badge.VICTORY_HUNTRESS;
-				break;
-			case ELF:
-				badge = Badge.VICTORY_ELF;
-				break;
-			case NECROMANCER:
-				badge = Badge.VICTORY_NECROMANCER;
-				break;
-			case GNOLL:
-				badge = Badge.VICTORY_GNOLL;
-				break;
-			case PRIEST:
-				badge = Badge.VICTORY_PRIEST;
-				break;
-			case DOCTOR:
-				badge = Badge.VICTORY_DOCTOR;
-				break;
+		try {
+			badge = Badge.valueOf("VICTORY_" + Dungeon.hero.getHeroClass().name());
+		} catch (IllegalArgumentException ignored) {
+			// class with no victory badge: VICTORY stays
 		}
 		local.add(badge);
 		if (!global.contains(badge)) {

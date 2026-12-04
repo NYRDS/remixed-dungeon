@@ -26,7 +26,8 @@ return item.init{
 
     execute = function(self, item, hero, action)
         if action == RPD.Actions.eat then
-            chooseWay.show(hero, item, hero:getSubClassByName("GUARDIAN"), hero:getSubClassByName("WITCHDOCTOR"))
+            local ways = hero:getHeroClass():getSubClasses()
+            chooseWay.show(hero, item, hero:getSubClassByName(ways:get(0)), hero:getSubClassByName(ways:get(1)))
         end
     end,
 

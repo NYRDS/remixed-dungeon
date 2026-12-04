@@ -1,74 +1,181 @@
 
 package com.watabou.pixeldungeon.actors.hero;
+
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
-import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
-import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.JsonHelper;
+import com.nyrds.util.ModError;
 import com.nyrds.util.ModdingMode;
 import com.watabou.noosa.Image;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.CharUtils;
-import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.CharModifier;
-import com.watabou.pixeldungeon.effects.Wound;
-import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.armor.ClassArmor;
-import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.wands.Wand;
-import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.ui.BuffIndicator;
-import com.watabou.pixeldungeon.ui.QuickSlot;
+import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.Random;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
-import lombok.SneakyThrows;
+
+import org.jetbrains.annotations.NotNull;
 import org.json.JSONObject;
 
-public enum HeroSubClass implements CharModifier {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-    NONE(R.string.HeroSubClass_NameNone, R.string.HeroSubClass_DescNone, "ClassArmor"),
-    GLADIATOR(R.string.HeroSubClass_NameGlad, R.string.HeroSubClass_DescGlad, "GladiatorArmor"),
-    BERSERKER(R.string.HeroSubClass_NameBers, R.string.HeroSubClass_DescBers, "BerserkArmor"),
-    WARLOCK(R.string.HeroSubClass_NameWarL, R.string.HeroSubClass_DescWarL, "WarlockArmor"),
-    BATTLEMAGE(R.string.HeroSubClass_NameBatM, R.string.HeroSubClass_DescBatM, "BattleMageArmor"),
-    ASSASSIN(R.string.HeroSubClass_NameAssa, R.string.HeroSubClass_DescAssa, "AssasinArmor"),
-    FREERUNNER(R.string.HeroSubClass_NameFreR, R.string.HeroSubClass_DescFreR, "FreeRunnerArmor"),
-    SNIPER(R.string.HeroSubClass_NameSnip, R.string.HeroSubClass_DescSnip, "SniperArmor"),
-    WARDEN(R.string.HeroSubClass_NameWard, R.string.HeroSubClass_DescWard, "WardenArmor"),
-    SCOUT(R.string.HeroSubClass_NameScout, R.string.HeroSubClass_DescScout, "ScoutArmor"),
-    SHAMAN(R.string.HeroSubClass_NameShaman, R.string.HeroSubClass_DescShaman, "ShamanArmor"),
-    LICH(R.string.HeroSubClass_NameLich, R.string.BlackSkullOfMastery_BecomeLichDesc, "NecromancerArmor"),
-    WITCHDOCTOR(R.string.HeroSubClass_NameWitchdoctor, R.string.HeroSubClass_DescWitchdoctor, "WitchdoctorArmor"),
-    GUARDIAN(R.string.HeroSubClass_NameGuardian, R.string.HeroSubClass_DescGuardian, "GuardianArmor");
+import lombok.SneakyThrows;
 
-    private final Integer titleId;
-    private final Integer descId;
-    private final String armorClass;
+
+/**
+ * Former enum, now a data-backed registry: kinds load from
+ * heroesDesc/&lt;Kind&gt;.json (entries carrying "subClassOf") + optional
+ * scripts/heroes/&lt;Kind&gt;.lua for the CharModifier powers. Mods add
+ * subclasses by shipping a heroesDesc json. Old saves restore by name via
+ * valueOf. NONE has no json - it marks "no subclass picked".
+ */
+public class HeroSubClass implements CharModifier {
+
+    private static final String SUBCLASS = "subClass";
+
+    private static final String HEROES_DESC = "heroesDesc";
+
+    // vanilla kinds, registry order = the old enum ordinal order; mod kinds
+    // found in heroesDesc are appended after these.
+    private static final String[] VANILLA_ORDER = {
+            "NONE", "GLADIATOR", "BERSERKER", "WARLOCK", "BATTLEMAGE",
+            "ASSASSIN", "FREERUNNER", "SNIPER", "WARDEN", "SCOUT",
+            "SHAMAN", "LICH", "WITCHDOCTOR", "GUARDIAN"};
+
+    private static final Map<String, HeroSubClass> kinds = new HashMap<>();
+    private static HeroSubClass[] valuesCache;
+
+    static {
+        Map<String, JSONObject> scanned = new HashMap<>();
+        for (String file : ModdingMode.listResources(HEROES_DESC, (dir, name) -> name.endsWith(".json"))) {
+            String kind = file.replace(".json", Utils.EMPTY_STRING);
+            if (!isSubClassDesc(kind)) {
+                continue; // classes belong to the HeroClass registry
+            }
+            scanned.put(kind, JsonHelper.readJsonFromAsset(HEROES_DESC + "/" + file));
+        }
+
+        List<HeroSubClass> ordered = new ArrayList<>();
+        for (String vanilla : VANILLA_ORDER) {
+            if (vanilla.equals("NONE")) {
+                ordered.add(new HeroSubClass("NONE", "HeroSubClass_NameNone", "HeroSubClass_DescNone", "ClassArmor", null));
+                continue;
+            }
+            JSONObject desc = scanned.remove(vanilla);
+            if (desc == null) {
+                throw new ModError("heroesDesc/" + vanilla + ".json is missing");
+            }
+            ordered.add(fromDesc(vanilla, desc));
+        }
+        List<String> modKinds = new ArrayList<>(scanned.keySet());
+        Collections.sort(modKinds);
+        for (String modKind : modKinds) {
+            ordered.add(fromDesc(modKind, scanned.get(modKind)));
+        }
+
+        for (int i = 0; i < ordered.size(); i++) {
+            kinds.put(ordered.get(i).name(), ordered.get(i));
+        }
+        valuesCache = ordered.toArray(new HeroSubClass[0]);
+    }
+
+    private final String kind;
+    private final String titleId; // string id
+    private final String descId;  // string id
+    private final String armorKind;
+    private final String parentClass; // HeroClass kind this belongs to, null for NONE
 
     private final Set<String> immunities = new HashSet<>();
     private final Set<String> resistances = new HashSet<>();
 
-    HeroSubClass(Integer titleId, Integer descId, String armorClass) {
+    private LuaScript script;
+    private boolean scriptTried;
+
+    // the vanilla constants, resolved from the registry - identity comparison
+    // (== HeroSubClass.WARLOCK) keeps working everywhere it did before
+    public static final HeroSubClass NONE = byName("NONE");
+    public static final HeroSubClass GLADIATOR = byName("GLADIATOR");
+    public static final HeroSubClass BERSERKER = byName("BERSERKER");
+    public static final HeroSubClass WARLOCK = byName("WARLOCK");
+    public static final HeroSubClass BATTLEMAGE = byName("BATTLEMAGE");
+    public static final HeroSubClass ASSASSIN = byName("ASSASSIN");
+    public static final HeroSubClass FREERUNNER = byName("FREERUNNER");
+    public static final HeroSubClass SNIPER = byName("SNIPER");
+    public static final HeroSubClass WARDEN = byName("WARDEN");
+    public static final HeroSubClass SCOUT = byName("SCOUT");
+    public static final HeroSubClass SHAMAN = byName("SHAMAN");
+    public static final HeroSubClass LICH = byName("LICH");
+    public static final HeroSubClass WITCHDOCTOR = byName("WITCHDOCTOR");
+    public static final HeroSubClass GUARDIAN = byName("GUARDIAN");
+
+    private HeroSubClass(@NotNull String kind, @NotNull String titleId, @NotNull String descId, @NotNull String armorKind, String parentClass) {
+        this.kind = kind;
         this.titleId = titleId;
         this.descId = descId;
-        this.armorClass = armorClass;
+        this.armorKind = armorKind;
+        this.parentClass = parentClass;
+    }
 
-        try {
-            if (HeroClass.initHeroes.has(name())) {
-                JSONObject classDesc = HeroClass.initHeroes.getJSONObject(name());
-                JsonHelper.readStringSet(classDesc, Char.IMMUNITIES, immunities);
-                JsonHelper.readStringSet(classDesc, Char.RESISTANCES, resistances);
-            }
-        } catch (Exception e) {
-            throw ModdingMode.modException("bad InitHero.json", e);
+    @SneakyThrows
+    private static HeroSubClass fromDesc(@NotNull String kind, @NotNull JSONObject desc) {
+        HeroSubClass sc = new HeroSubClass(kind,
+                desc.getString("title"),
+                desc.getString("desc"),
+                desc.optString("armorKind", "ClassArmor"),
+                desc.getString("subClassOf"));
+
+        JsonHelper.readStringSet(desc, Char.IMMUNITIES, sc.immunities);
+        JsonHelper.readStringSet(desc, Char.RESISTANCES, sc.resistances);
+        return sc;
+    }
+
+    // a heroesDesc entry is a subclass def iff it names its parent class
+    static boolean isSubClassDesc(String kind) {
+        return JsonHelper.tryReadJsonFromAssets(HEROES_DESC + "/" + kind + ".json").has("subClassOf");
+    }
+
+    private static HeroSubClass byName(String name) {
+        HeroSubClass ret = kinds.get(name);
+        if (ret == null) {
+            throw new IllegalStateException("HeroSubClass registry is not initialized: " + name);
         }
+        return ret;
+    }
+
+    @NotNull
+    public static HeroSubClass[] values() {
+        return valuesCache;
+    }
+
+    public static HeroSubClass valueOf(@NotNull String name) {
+        HeroSubClass ret = kinds.get(name);
+        if (ret == null) {
+            throw new IllegalArgumentException("No such hero subclass: " + name);
+        }
+        return ret;
+    }
+
+    // subclasses whose subClassOf equals the given class kind, registry order
+    static List<String> forClass(String className) {
+        List<String> out = new ArrayList<>();
+        for (HeroSubClass sc : valuesCache) {
+            if (className.equals(sc.parentClass)) {
+                out.add(sc.name());
+            }
+        }
+        return out;
     }
 
     public String title() {
@@ -79,12 +186,10 @@ public enum HeroSubClass implements CharModifier {
         return StringsManager.getVar(descId);
     }
 
-    private static final String SUBCLASS = "subClass";
-
     public void storeInBundle(Bundle bundle) {
         bundle.put(SUBCLASS, toString());
-        bundle.put(this + Char.IMMUNITIES, immunities.toArray(new String[0]));
-        bundle.put(this + Char.RESISTANCES, resistances.toArray(new String[0]));
+        bundle.put(name() + Char.IMMUNITIES, immunities.toArray(new String[0]));
+        bundle.put(name() + Char.RESISTANCES, resistances.toArray(new String[0]));
     }
 
     public static HeroSubClass restoreFromBundle(Bundle bundle) {
@@ -104,160 +209,126 @@ public enum HeroSubClass implements CharModifier {
 
     @SneakyThrows
     public ClassArmor classArmor() {
-        return (ClassArmor) ItemFactory.itemByName(armorClass);
+        return (ClassArmor) ItemFactory.itemByName(armorKind);
+    }
+
+    private LuaScript script() {
+        if (!scriptTried) {
+            scriptTried = true;
+            if (ModdingMode.isResourceExists("scripts/heroes/" + kind + ".lua")) {
+                script = new LuaScript("scripts/heroes/" + kind, this);
+            }
+        }
+        return script;
     }
 
     @Override
     public int drBonus(Char chr) {
-        return 0;
+        if (script() == null) {
+            return 0;
+        }
+        return script().runOptional("drBonus", 0, chr);
     }
 
     @Override
     public int stealthBonus(Char chr) {
-        return 0;
+        if (script() == null) {
+            return 0;
+        }
+        return script().runOptional("stealthBonus", 0, chr);
     }
 
     @Override
     public float speedMultiplier(Char chr) {
-        return 1;
+        if (script() == null) {
+            return 1;
+        }
+        return script().runOptional("speedMultiplier", 1.f, chr);
     }
 
     @Override
     public int defenceProc(Char defender, Char enemy, int damage) {
-        EquipableItem primaryItem = defender.getItemFromSlot(Belongings.Slot.WEAPON);
-        EquipableItem secondaryItem = defender.getItemFromSlot(Belongings.Slot.LEFT_HAND);
-
-        switch (this) {
-            case GUARDIAN:
-                final int skillLevel = defender.skillLevel();
-                if (primaryItem.getEntityKind().contains("Shield") || secondaryItem.getEntityKind().contains("Shield")) {
-                    enemy.damage((int) (Random.Float(1, skillLevel + 1) / (skillLevel + 3) * damage), defender);
-                }
-                break;
-            default:
+        if (script() == null) {
+            return damage;
         }
-
-        return Math.max(damage, 0);
+        return script().runOptional("defenceProc", damage, defender, enemy, damage);
     }
 
     @Override
     public int attackProc(Char attacker, Char defender, int damage) {
-        EquipableItem primaryItem = attacker.getActiveWeapon();
-        EquipableItem secondaryItem = attacker.getItemFromSlot(Belongings.Slot.LEFT_HAND);
-
-        switch (this) {
-            case GLADIATOR:
-                if (primaryItem instanceof MeleeWeapon) {
-                    damage += CharUtils.comboHit(attacker, damage);
-                }
-                break;
-            case BATTLEMAGE:
-                if (primaryItem instanceof Wand) {
-                    Wand wand = (Wand) primaryItem;
-                    if (wand.curCharges() < wand.maxCharges() && damage > 0) {
-
-                        wand.curCharges(wand.curCharges() + 1);
-                        QuickSlot.refresh(attacker);
-
-                        Scroll.chargeFx(attacker);
-                    }
-                    damage += wand.curCharges();
-                }
-                break;
-            case SNIPER:
-                if (attacker.rangedWeapon.valid()) {
-                    Buff.prolong(defender, BuffFactory.SNIPER_MARK, attacker.attackDelay() * 1.1f);
-                }
-                break;
-            case SHAMAN:
-                if (primaryItem instanceof Wand) {
-                    Wand wand = (Wand) primaryItem;
-                    if (wand.affectTarget()) {
-                        if (Random.Int(4) == 0) {
-                            wand.zapCell(attacker, defender.getPos());
-                        }
-                    }
-                }
-                break;
-            case ASSASSIN:
-                if (!defender.enemySeen) {
-                    damage += Random.Int(1, damage);
-                    Wound.hit(defender);
-                }
-
-                break;
-            default:
+        if (script() == null) {
+            return damage;
         }
-
-        return damage;
+        return script().runOptional("attackProc", damage, attacker, defender, damage);
     }
 
     @Override
     public int charGotDamage(int damage, NamedEntityKind src, Char target) {
-        return damage;
+        if (script() == null) {
+            return damage;
+        }
+        return script().runOptional("damage", damage, damage, src, target);
     }
 
     @Override
     public void afterDamage(int damage, NamedEntityKind src, Char target) {
-        switch (this) {
-            case BERSERKER:
-                // caveman: must observe the post-hit HP - the old charGotDamage
-                // site ran before hp() was reduced, so the hit that crossed the
-                // rage threshold never triggered it (beta.13 report).
-                // 0.4f literal: the Fury class is gone on master, value kept
-                if (0 < target.hp() && target.hp() <= target.ht() * 0.4f) {
-                    if (!target.hasBuff(BuffFactory.FURY)) {
-                        Buff.affect(target, BuffFactory.FURY);
-                    }
-                }
-                break;
-            default:
+        if (script() != null) {
+            script().runOptionalNoRet("afterDamage", damage, src, target);
         }
     }
 
     @Override
     public int regenerationBonus(Char chr) {
-        return 0;
+        if (script() == null) {
+            return 0;
+        }
+        return script().runOptional("regenerationBonus", 0, chr);
     }
 
     @Override
     public int manaRegenerationBonus(Char chr) {
-        return 0;
+        if (script() == null) {
+            return 0;
+        }
+        return script().runOptional("manaRegenerationBonus", 0, chr);
     }
 
     @Override
     public void charAct(Char chr) {
+        if (script() != null) {
+            script().runOptionalNoRet("charAct", chr);
+        }
     }
 
     @Override
     public void spellCasted(Char caster, Spell spell) {
-        switch (this) {
-            case WITCHDOCTOR:
-                Buff.affect(caster, "ManaShield", caster.skillLevel());
-                break;
-            default:
+        if (script() != null) {
+            script().runOptionalNoRet("spellCasted", caster, spell);
         }
     }
 
     @Override
     public int dewBonus(Char chr) {
-        switch (this) {
-            case WARDEN:
-            case SHAMAN:
-                return 1;
-            default:
-                return 0;
+        if (script() == null) {
+            return 0;
         }
+        return script().runOptional("dewBonus", 0, chr);
     }
 
     @Override
     public int defenceSkillBonus(Char chr) {
-        return 0;
+        if (script() == null) {
+            return 0;
+        }
+        return script().runOptional("defenceSkillBonus", 0, chr);
     }
 
     @Override
     public int attackSkillBonus(Char chr) {
-        return 0;
+        if (script() == null) {
+            return 0;
+        }
+        return script().runOptional("attackSkillBonus", 0, chr);
     }
 
     @Override
@@ -281,6 +352,11 @@ public enum HeroSubClass implements CharModifier {
     }
 
     @Override
+    public String name() {
+        return kind;
+    }
+
+    @Override
     public String textureSmall() {
         return Assets.BUFFS_SMALL;
     }
@@ -297,10 +373,14 @@ public enum HeroSubClass implements CharModifier {
 
     @Override
     public float hasteLevel(Char chr) {
-        if (this == HeroSubClass.SCOUT) {
-            return 1;
+        if (script() == null) {
+            return 0;
         }
-        return 0;
+        return script().runOptional("hasteLevel", 0.f, chr);
     }
 
+    @Override
+    public String toString() {
+        return name();
+    }
 }

@@ -1,0 +1,9 @@
+{
+  "title": "HeroClass_Elf",
+  "perks": "HeroClass_ElfPerks",
+  "armorKind": "ElfArmor",
+  "masteryBadge": "MASTERY_ELF",
+  "immunities": [
+    "Roots"
+  ]
+}

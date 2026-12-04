@@ -3142,3 +3142,103 @@ Port notes worth keeping:
   the logs; benchmark re-run on the all-lua engine: 264-270 turns/sec,
   no GC delta (same as pre-migration); item_buffs 7/7, hunger 4/4;
   sweep 7/7.
+
+## Heroes batch (2026-12-04): HeroClass + HeroSubClass enums → data registries (bd y2b7)
+
+The last gameplay-identity entity family went data, per Mike's ruling
+(heroesDesc json + scripts/heroes lua hooks, enums become name-resolving
+registries). Both `HeroClass` (NONE..DOCTOR) and `HeroSubClass`
+(NONE..GUARDIAN) are now regular classes; the 22 vanilla kinds load from
+`heroesDesc/<Kind>.json` (both families share the dir; an entry with
+`subClassOf` is a subclass def, everything else is a class def). NONE for
+both is a built-in registry member with no json (marks "no game" / "no
+subclass"). Mods add playable classes/subclasses by shipping
+heroesDesc/<Kind>.json (+ scripts/heroes/<Kind>.lua for powers); mod kinds
+append after the vanilla registry order.
+
+Json keys - classes: `title` (string id), `perks` (string-array id),
+`armorKind`, `masteryBadge` (Badges.Badge enum name), `gender`
+(FEMININE|default MASCULINE), `tag` (save-file key; default lowercase kind,
+HUNTRESS carries its forever-"ranger"), `tomeGivesMastery` (default true;
+false on NECROMANCER/GNOLL/DOCTOR/PRIEST - the Tome serves only classes
+without their own mastery item), plus the four sets
+`immunities/resistances/forbiddenActions/friendlyMobs`. Subclasses:
+`subClassOf` (parent class kind - also drives `getSubClasses()` on the
+class, replacing the four hardcoded class→ways copies), `title`, `desc`,
+`armorKind`, sets. `classIndex()` = registry order - 1 (NONE=-1): the
+avatar sprite frame + GamePreferences.lastClass indices are stable because
+vanilla order is the old enum order. `values()`/`valueOf()`/`random()`
+preserve enum semantics (valueOf throws on unknown, exactly like before);
+`name()`/`toString()`/`getEntityKind()` = kind; identity comparison
+(`== HeroClass.GNOLL`) keeps working via the static vanilla constants.
+
+Behavior = CharModifier script dispatch, mirroring the Buff pattern: each
+hook is `script()==null → java default` else `runOptional("hook",
+default, ...)`. Hook keys match the method names (`drBonus`, `stealthBonus`,
+`speedMultiplier`, `hasteLevel`, `defenceSkillBonus`, `attackSkillBonus`,
+`defenceProc(self,cls,defender,enemy,damage)`, `attackProc(self,cls,
+attacker,defender,damage)`, `damage` (= charGotDamage, self,cls,dmg,src,
+target), `afterDamage`, `regenerationBonus`, `manaRegenerationBonus`,
+`charAct`, `spellCasted`, `dewBonus`); scripts/heroes/<Kind>.lua returns
+`hero.init{...}` (scripts/lib/hero.lua - the hooks table verbatim; a
+missing FILE is the normal no-powers case). 14 vanilla kinds carry
+scripts: PRIEST (undead/demon proc + reduction), DOCTOR (BoneSaw accuracy
+gate + yell), HUNTRESS/ELF (dew +1, ELF haste 1), and the ten powered
+subclasses (GLADIATOR combo, BERSERKER Fury-below-40%, BATTLEMAGE wand
+charge regen + charge-count bonus damage, SNIPER mark on ranged hits,
+SHAMAN 1/4 wand zap + dew, ASSASSIN unseen backstab, GUARDIAN shield
+reflect, WITCHDOCTOR ManaShield-on-cast, WARDEN dew, SCOUT haste). The
+engine == comparison sites (sprint, awareness, missile STR, wand charge,
+exp-on-kill, level-up perks, LICH resurrection, sprite descriptors, ...)
+STAY java keyed on the vanilla constants - they are engine
+special-cases, not class powers.
+
+Loadout stays in `hero/initHeroes.json` (gear/quickslots/str/hp/sp/
+magicAffinity, `allowed()` gate = an entry exists) - the ruling's
+heroesDesc list is identity only; the four identity sets were STRIPPED
+from initHeroes.json + initHeroesDebug.json (ELF Roots, GNOLL
+forbidden/friendly, the whole LICH entry). Save format unchanged:
+`class`/`subClass` name strings + affinity + the four set arrays under the
+same keys - old saves restore by name through the registries; unknown
+subclass name still falls back NONE, unknown class name still throws
+(pre-existing). Badges: the three per-class/subclass switches
+(validateMastery/validateBossSlain ×2/validateVictory) became
+`Badge.valueOf("<PREFIX>" + kind)` name lookups with the enum-missing
+fallbacks (BOSS_1_SLAIN_PRIEST keeps its transposed constant - badges
+persist by name). MasteryItem.tomeGivesMasteryTo + TomeOfMastery.lua's
+noMastery/waysByClass + classWnd.lua SUB_CLASSES + FactorySpriteGenerator's
+validity/armor switches + TenguLiver/BlackSkullOfMastery way lists now all
+read the registry data (`tomeGivesMastery()`, `getSubClasses()`,
+`classArmor()`); the four copies are one. PlayTest×3 use HeroClass.random();
+Utils.randomEnum died. New @LuaInterface: Wand curCharges(int)/maxCharges/
+affectTarget/zapCell, CharUtils.comboHit, QuickSlot.refresh,
+Char.skillLevel/getActiveWeapon/getSecondaryWeapon, ItemUtils.isMeleeWeapon/
+isWand. Drive-by: html ModdingMode gained getInputStreamBuiltIn (the
+accessory round forgot the html twin - pre-existing red).
+
+Modding notes: a mod class needs a heroesDesc/<Kind>.json, an
+initHeroes.json section (the editor edits it; mod overlay = whole-file
+override as before) and an avatars.png column (ClassShield frames by
+classIndex); heroesDesc jsons edit through the mod editor's generic json
+fallback. Registry scan = ModdingMode.listResources("heroesDesc") so mod
+kinds merge automatically.
+
+Verified headless (debug rig): registry enumeration (order/tags/classIndex/
+allowed/titles), subclass map via getSubClasses (WARRIOR=GLADIATOR+
+BERSERKER ... GNOLL=WITCHDOCTOR+GUARDIAN), LICH 10 immunities + ELF Roots +
+GNOLL sets from json, tome flags, mastery badges, PRIEST E2E (real
+Char.attack chain on a skeleton: proc + reduction exact: attackProc 20→25,
+charGotDamage 20→15, non-undead 20→20), DOCTOR -5, ELF/HUNTRESS/WARDEN/
+SHAMAN dew 1 + ELF/SCOUT haste 1 + WARRIOR 0, BERSERKER Fury raised by
+afterDamage below 40%, GUARDIAN shield reflect (rat 8→2, damage taken
+unchanged), BATTLEMAGE 5→7 with charge 1→2 regen + no-op on non-wand,
+SNIPER mark gated on ranged, ASSASSIN unseen 10→14, WITCHDOCTOR
+ManaShield-on-cast, SHAMAN wand zap landed through the real wand script
+(8→5 after 11 rolls), MasteryItem.choose completion (subclass set + tome
+consumed), HUNTRESS fresh-game→descend→reload restore by name (gender 2),
+valueOf unknown throws / subclass unknown throws (restore falls back
+NONE). Suites: doctor 7/7, all_spells green, blood 6/6; priest_spells
+9/10 with a stale pre-existing assertion FIXED (weapon check expected the
+java __className; weapons are MeleeWeapon-framework kinds since the items
+batches - now checks entityKind); the remaining pre-existing priest
+ceremony-class-name check unchanged.

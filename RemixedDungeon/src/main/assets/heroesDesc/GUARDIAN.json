@@ -1,0 +1,6 @@
+{
+  "title": "HeroSubClass_NameGuardian",
+  "desc": "HeroSubClass_DescGuardian",
+  "armorKind": "GuardianArmor",
+  "subClassOf": "GNOLL"
+}
