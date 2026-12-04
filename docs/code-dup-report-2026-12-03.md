@@ -68,6 +68,17 @@ These already drifted apart — sharing is where past one-sided fixes silently m
 
 ## C. Lua clones (scripts/, ≥8L)
 
+> **Verified addendum 2026-12-04** (re-measured with a diff SequenceMatcher; bd kjis
+> re-texted): the ChaosShieldLeft claim is real but the shape changed — all 80 ShieldLeft
+> lines now appear interleaved around the chaos block (head 0-71 + tail 157-166), so
+> "verbatim head + appended block" is stale; extend-fix still applies. The
+> KoboldIcemancer↔Warlock pairing is WRONG — neither file touches `setBaseDefenseSkill`;
+> the exact `depthScaled` helper is duplicated only across the Statue trio
+> (Statue/GoldenStatue/ArmoredStatue), and the broader depth-scaled-defense shape spans
+> 10 mob scripts with *differing formulas* — not mechanical dedup, skip. The artifact
+> attach/detach item is dead — `ItemUtils.attachArtifactBuff/detachArtifactBuff` shipped
+> since; the 3 items only call the pair. Still valid: painter base (46L common).
+
 - **`buffs/ChaosShieldLeft.lua` = `buffs/ShieldLeft.lua` verbatim + appended block**
   (72L shared): copy-extend instead of inherit. The buff lib already supports extension —
   ChaosShieldLeft should build on ShieldLeft, not re-embed it.

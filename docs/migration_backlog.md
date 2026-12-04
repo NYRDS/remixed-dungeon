@@ -1,14 +1,16 @@
 # Migration backlog — remaining migratable & collapsible java
 
-Snapshot 2026-12-03, updated 2026-12-04 (item framework fold round).
-Detail + evidence: code-dup-report-2026-12-03.md. Entities doc:
-entity_lua_migration.md. Rulings: platform-twin sharing PARKED; non-game
-windows stay java; AI states gated on benchmark (PASSED, migrated); item
-status-handler kinds stay java — SUPERSEDED 2026-12-04 by Mike GO on the
-item framework fold: the family classes fold into Item/EquipableItem
-(bd z98f/i3pa/iph1/6sds/f58f); the un-ID MACHINERY
-(ItemStatusHandlerKinds) stays java, kind-keyed, legacy bundle keys
-verbatim.
+Snapshot 2026-12-03, updated 2026-12-04 (item framework fold + class-armor
+specials + verified census rounds). Detail + evidence:
+code-dup-report-2026-12-03.md (+ its 2026-12-04 verification addendum).
+Entities doc: entity_lua_migration.md — see its "Remaining migration
+surface — verified census (2026-12-04)" for the authoritative next-up
+table. Rulings: platform-twin sharing PARKED; non-game windows stay java;
+AI states gated on benchmark (PASSED, migrated); item status-handler kinds
+stay java — SUPERSEDED 2026-12-04 by Mike GO on the item framework fold:
+the family classes fold into Item/EquipableItem (bd
+z98f/i3pa/iph1/6sds/f58f); the un-ID MACHINERY (ItemStatusHandlerKinds)
+stays java, kind-keyed, legacy bundle keys verbatim.
 
 Session 2026-12-03 SHIPPED: ThiefFleeing, Hunger, Carcass, all 12 AI
 states (details in entity_lua_migration.md tail). Session 2026-12-04
@@ -39,7 +41,9 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
 
 ## B. Collapsible trees
 
-- [ ] **Level tree** (bd 0p9e, P3) — 21 concrete levels + 28 painters →
+- [ ] **Level tree** (bd 0p9e, P3) — 24 *Level.java (16 built-in watabou
+      + 8 nyrds incl. CustomLevel/PredesignedLevel, verified 2026-12-04)
+      + 28 painters →
       CustomLevel/LuaPainter + levelsDesc, blobs pattern (java keeps room
       layout gen, Patch noise, terrain init). Order: kind-tag save restore
       + old-save alias → pilot SewerLevel+SewerBossLevel → batch by
@@ -52,7 +56,6 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
       absorbed Artifact/Ring/UsableArtifact (a), the weapon family incl.
       missiles/bows (b, 7 classes), Armor+ClassArmor (c, 2 classes +
       Glyph top-level) and Wand+Zapper (d, 2 classes); Item root absorbs
-      Potion/Scroll/Food/Key/Codex
       Potion/Scroll/Food/Key/Codex (e; potions are NOT equipable — root
       families instantiate plain Item). FAMILY comes from the kind script
       desc ("family" key injected by the scripts/lib builders; Mike
@@ -61,6 +64,15 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
       → EquipableItem, else CustomItem; mods can add real families by
       declaring the key. instanceof-family chains → static family gates.
       End state reached: Item + EquipableItem + thin CustomItem.
+- [x] **Class-armor specials** — DONE 2026-12-04 (bd xlmk, 19fd9ac7e):
+      the 7 desc dispatch flags (mageSpecial/…/leaper/teleporter), the 5
+      ItemUtils bridges, WarriorLeap and TeleportCellListener are gone;
+      all special implementations live in
+      scripts/lib/classArmorSpecials.lua, each kind script declares
+      doSpecial (+ cellSelected/leapLanded for the selector specials);
+      desc key "special" renamed "specialAction"; java keeps only
+      EquipableItem.leapTo + CharUtils.volleyAttack (closure choreography)
+      and the new EquipableItem.selectCell kind-script cell bridge.
 - [x] **Accessory tree** — DONE 148a94e66 (24 leaves → accessoriesDesc, non-moddable iap).
 - [ ] **Hero vs Mob** — endgame `hero-is-just-a-mob` goal doc; campaign, not a round.
 
