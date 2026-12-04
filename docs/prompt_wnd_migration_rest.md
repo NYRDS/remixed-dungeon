@@ -2,7 +2,7 @@
 
 You are executing the continuation of the Wnd→lua migration in
 `~/StudioProjects/remixed-dungeon` (master line). Rounds r1–r5 are DONE and
-PUSHED (state table: `docs/wnd_lua_migration.md` — read it first, it is kept
+PUSHED (state table: `docs/entity_lua_migration.md (Appendix B)` — read it first, it is kept
 current). Your own vision is not available; every claim routes through
 deterministic tooling (sections below) PLUS the fleet vision model
 **qwen3.8-flash on vtrm5** (recipe in "Visual offload" below) for genuinely
@@ -15,7 +15,7 @@ TodoWrite/markdown TODOs. Commit per round (own files only, `spotlessApply`
 first), and at session end PUSH — that is mandatory per AGENTS.md
 (`git pull --rebase --autostash`, `bd dolt push`, `git push`; dirty tree with
 `.PVS-Studio`/`wiki-data` is normal, never stage it). Update
-`docs/wnd_lua_migration.md` (state table + rounds) and the project memory after
+`docs/entity_lua_migration.md (Appendix B)` (state table + rounds) and the project memory after
 each landed round.
 
 ## Scope
@@ -129,7 +129,7 @@ round report — it is your only eyes and the reader will sanity-check it).
 `scripts/lib/window.lua` (+ its header spec doc) and
 `RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/windows/ScriptedWindow.java`
 are the two halves; every spec key lands in both, and
-`docs/wnd_lua_migration.md` "Spec additions" section.
+`docs/entity_lua_migration.md (Appendix B)` "Spec additions" section.
 
 1. `scroll = true` row option (or a `{ scroll = { rows... } }` wrapper — pick
    the shape that fits ScriptedWindow cleanly): content taller than the window
