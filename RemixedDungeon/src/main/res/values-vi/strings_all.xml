@@ -2104,6 +2104,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="TomeOfKnowledge_Name">Sách Kiến Thức</string>
     <string name="TomeOfMastery_ACRead">ĐỌC</string>
     <string name="TomeOfMastery_Blinded">Bạn không thể đọc khi bị mù.</string>
+    <string name="TomeOfMastery_Choose">Bạn đã chọn con đường của %s!</string>
     <string name="TomeOfMastery_Info">Cuốn sách da cũ này không quá dày, nhưng bạn cảm thấy có thể học được rất nhiều điều từ nó. Hãy nhớ rằng việc đọc bộ sách này có thể mất một chút thời gian.</string>
     <string name="TomeOfMastery_Name">Cuốn sách thành thạo</string>
     <string name="TomeOfMastery_WayAlreadyChosen">Bạn không thể thay đổi con đường đã chọn!</string>
@@ -2175,6 +2176,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VileEssence_Name">Tinh Túy Xấu Xa</string>
     <string name="Viscosity_Txt">%s của độ nhớt</string>
     <string name="VkPlayLink_desc">Đã mua Remixed Pixel Dungeon cho PC trên VK Play? Đăng nhập bằng cùng VK ID và quảng cáo trong phiên bản di động này sẽ bị tắt.</string>
+    <string name="VkPlayLink_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_failed">Không thể xác nhận giao dịch. Kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
@@ -2865,6 +2867,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 
