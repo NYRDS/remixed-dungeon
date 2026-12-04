@@ -3499,3 +3499,55 @@ Gates: 4-platform compile; battery suites (batch5 5/0 incl legacy saves,
 item_buffs 7/0, doctor 7/7, glyphs_enchants 8/0, all_spells 38/38,
 hunger, seeds, level_navigation, blood, alchemy = bd x47s set);
 mod_compat_sweep 7/7.
+
+## Remaining migration surface — verified census (2026-12-04)
+
+Re-verified against code after the class-armor specials round (bd xlmk).
+Corrections to the 12-03 assumptions are flagged. Entity-kind leftovers:
+ZERO concrete java kinds anywhere (buffs = framework bases only: Buff/
+FlavourBuff/DummyBuff; mobs = ServiceManNPC (ads ruling) + MobFactory
+registry; artifacts = only the IActingItem interface; quests = lua
+npc scripts, e.g. WandMaker.lua; blobs/plants/traps/spells/items all
+script/data — Freezing.java and Plant.java are executor/base classes).
+
+Candidates, ranked, with verified numbers:
+
+1. **bd kjis — lua dup cleanup** (RE-VERIFIED, scope corrected): only
+   three real items remain — ChaosShieldLeft (166L) still duplicates all
+   80 ShieldLeft lines but interleaved around the chaos block (extend,
+   not copy); LuaCustomPainter/LuaStandardPainter share 46L (extract
+   base); the Statue trio share a verbatim `depthScaled` local helper
+   (hoist to mob.lua). DROPPED: KoboldIcemancer/Warlock never matched the
+   depthScaled shape; artifact attach/detach has no dup left (the
+   ItemUtils bridges exist, the 3 items just call the pair twice).
+2. **bd itja — levelObjects→lua**: 19 descs in assets/levelObjects/
+   (path correction: not "levelObjectsDesc"), zero kind scripts, behavior
+   in 7 java files (CustomObject/Deco/Trap/Presser/ITrigger/
+   LevelObjectsFactory). Established desc+kind-script pattern applies.
+3. **bd x47s** (bug, prerequisite): the 7 alchemy carcass-count failures
+   block any confident alchemy→data migration (AlchemyRecipes package,
+   672L) — fix first, then move recipes to data.
+4. **Layer-3 windows** (approved 12-04), verified sizes: WndBag 475L
+   (keystone — every inventory selection flows through it) → WndItem
+   166L → WndJournal 209L → WndStory 101L. Total 951L.
+5. **bd 0p9e — levels collapse**: verified 24 *Level.java (16 built-in
+   watabou + 8 nyrds incl. CustomLevel/PredesignedLevel) + 28 painters
+   (27 + 1). Biggest rock; the save-bundle kind-tag blocker stands.
+6. **Hero.java 1223L / Belongings 790L** — the hero-is-just-a-mob
+   endgame; explicitly not next.
+
+CORRECTED (stale census claim): HeroClass/HeroSubClass are NOT migration
+candidates — they were converted to desc-driven registries in the heroes
+batch (bd y2b7, 2026-12-04): classes/subclasses scan heroesDesc/*.json
+(VANILLA_ORDER pins save-file tags, GamePreferences.lastClass indices and
+avatar frames; mod kinds auto-append), titles/perks/armorKind/masteryBadge
+come from the desc, loadouts from hero/initHeroes.json (quickslot/
+knownItems/allies sections), old saves restore by name.
+
+Stays java by design (unchanged from the end-state classification):
+computation-expensive layer (tick engine, AI-state dispatch, blob
+diffusion, FOV, rendering/effects/particles), the FFI/structural layer
+(kind frameworks Item/EquipableItem/CustomItem, factories, bundle
+machinery, AI-state classes), platform-coupled (ServiceManNPC,
+accessories, Gold), Door.leave heap guard (ruling), and the five
+menu/save windows (12-04 ruling).
