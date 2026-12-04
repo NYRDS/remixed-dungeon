@@ -67,6 +67,9 @@ return itemLib.init{
                             -- on a 0 desc price (not sellable) before the
                             -- script's price() function is consulted
             identified = true,
+            stackable  = true, -- the java class had it in its init block; without
+                               -- it every corpse eats a backpack slot and the
+                               -- 20-carcass alchemy recipes overflow the pack
         }
     end,
 

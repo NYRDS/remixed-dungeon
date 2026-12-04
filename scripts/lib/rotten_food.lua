@@ -31,6 +31,11 @@ rotten.init = function(desc)
         end
         return base
     end
+    -- route through food.init: it injects the food family key (root-family
+    -- dispatch -> stackable/AC_EAT); restore the rotten-first method fallback
+    -- afterwards (food.init would otherwise leave desc's metatable on food and
+    -- the molder/onExecute hooks would stop resolving)
+    food.init(desc)
     setmetatable(desc, rotten)
     return desc
 end
