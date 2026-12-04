@@ -36,8 +36,6 @@ import com.watabou.pixeldungeon.effects.MagicMissile;
 import com.watabou.pixeldungeon.effects.particles.PurpleParticle;
 import com.watabou.pixeldungeon.effects.particles.SnowParticle;
 import com.watabou.pixeldungeon.items.armor.Glyph;
-import com.watabou.pixeldungeon.items.armor.TeleportCellListener;
-import com.watabou.pixeldungeon.items.armor.WarriorLeap;
 import com.watabou.pixeldungeon.items.rings.KindRingBuff;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
@@ -45,6 +43,7 @@ import com.watabou.pixeldungeon.scenes.CellSelector;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.sprites.Glowing;
+import com.watabou.pixeldungeon.sprites.HeroSpriteDef;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.pixeldungeon.sprites.MissileSprite;
 import com.watabou.pixeldungeon.ui.QuickSlot;
@@ -560,10 +559,9 @@ public class EquipableItem extends Item implements UnknownItem {
 			return;
 		}
 		LuaValue desc = kindScript.run("desc").checktable();
-		specialAction  = desc.rawget("special").optjstring(Utils.EMPTY_STRING);
+		specialAction  = desc.rawget("specialAction").optjstring(Utils.EMPTY_STRING);
 		classArmorSTR  = desc.rawget("STR").optint(0);
 		classArmorDR   = desc.rawget("DR").optint(0);
-		readSpecialFlags(desc);
 		setDefaultAction(special());
 	}
 
@@ -649,48 +647,80 @@ public class EquipableItem extends Item implements UnknownItem {
 		return classArmor;
 	}
 
-	// special flow: kind script hook first (NecromancerArmor), then the desc
-	// flags routed to the java bridges (batch 4d built the bridges and the
-	// flags but left them unwired - every non-necromancer special was a
-	// silent no-op that still spent skill points)
-	private boolean mageSpecial;
-	private boolean huntressSpecial;
-	private boolean elfSpecial;
-	private boolean gnollSpecial;
-	private boolean priestSpecial;
-	private boolean leaper;
-	private boolean teleporter;
-
-	private void readSpecialFlags(LuaValue desc) {
-		mageSpecial     = desc.rawget("mageSpecial").optboolean(false);
-		huntressSpecial = desc.rawget("huntressSpecial").optboolean(false);
-		elfSpecial      = desc.rawget("elfSpecial").optboolean(false);
-		gnollSpecial    = desc.rawget("gnollSpecial").optboolean(false);
-		priestSpecial   = desc.rawget("priestSpecial").optboolean(false);
-		leaper          = desc.rawget("leaper").optboolean(false);
-		teleporter      = desc.rawget("teleporter").optboolean(false);
-	}
-
+	// special flow: the kind script owns it - doSpecial hook, helpers live in
+	// scripts/lib/classArmorSpecials.lua (NecromancerArmor/DoctorArmor define
+	// their own inline)
 	public void doSpecial(@NotNull Char user) {
-		if (kindScript.hasMethod("doSpecial")) {
-			kindScript.runOptionalNoRet("doSpecial", user);
+		if (specialAction.isEmpty()) {
 			return;
 		}
-		if (mageSpecial) {
-			ItemUtils.mageSpecial(user);
-		} else if (huntressSpecial) {
-			ItemUtils.huntressVolley(user);
-		} else if (elfSpecial) {
-			ItemUtils.elfRegrowth(user);
-		} else if (gnollSpecial) {
-			ItemUtils.gnollDomination(user);
-		} else if (priestSpecial) {
-			ItemUtils.priestBlast(user);
-		} else if (leaper) {
-			user.selectCell(WarriorLeap.INSTANCE);
-		} else if (teleporter) {
-			user.selectCell(new TeleportCellListener());
+		if (!kindScript.hasMethod("doSpecial")) {
+			EventCollector.logException(Utils.format(
+					"class armor %s declares specialAction '%s' but no doSpecial hook", getEntityKind(), specialAction));
+			return;
 		}
+		kindScript.runOptionalNoRet("doSpecial", user);
+	}
+
+	// cell-selection bridge for kind scripts (sibling of CustomItem's private
+	// listener, but dispatching on the kind script with the wearer passed
+	// through: lua sees cellSelected(self, item, user, action, cell))
+	@LuaInterface
+	public void selectCell(String action, String prompt) {
+		getOwner().selectCell(new KindScriptCellListener(this, action, prompt));
+	}
+
+	private static class KindScriptCellListener implements CellSelector.Listener {
+
+		private final EquipableItem item;
+		private final String action;
+		private final String prompt;
+
+		KindScriptCellListener(EquipableItem item, String action, String prompt) {
+			this.item = item;
+			this.action = action;
+			this.prompt = prompt;
+		}
+
+		@Override
+		public void onSelect(Integer cell, @NotNull Char selector) {
+			// the script's owner (item) is injected as arg 2 by LuaScript:
+			// lua sees cellSelected(self, item, user, action, cell)
+			if (cell != null) {
+				item.kindScript.runOptionalNoRet("cellSelected", selector, action, cell);
+			} else {
+				item.kindScript.runOptionalNoRet("cellCanceled", selector, action);
+			}
+		}
+
+		@Override
+		public String prompt() {
+			return StringsManager.maybeId(prompt);
+		}
+
+		@Override
+		public Image icon() {
+			return null;
+		}
+
+		public boolean mayBeCanceled() {
+			return true;
+		}
+	}
+
+	// class-armor leap: the jump animation and its completion callback are
+	// java (lua closures coerce to null as sprite Callbacks - extraAttack
+	// pattern); placeTo/press/observe then dispatch the kind script's
+	// leapLanded(self, item, user, dest, origin) for the landing effects
+	@LuaInterface
+	public void leapTo(@NotNull Char user, int dest) {
+		final int origin = user.getPos();
+		((HeroSpriteDef) user.getSprite()).jump(origin, dest, () -> {
+			user.placeTo(dest);
+			user.level().press(dest, user);
+			user.observe();
+			kindScript.runOptionalNoRet("leapLanded", user, dest, origin);
+		});
 	}
 
 	private boolean inHandler() {

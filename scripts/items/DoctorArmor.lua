@@ -14,7 +14,7 @@ return armor.classInit{
             upgradable = false,
             identified = true,
             price     = 0,
-            special   = "DoctorSpecial",
+            specialAction = "DoctorSpecial",
             gateClass = "DOCTOR",
             hasHelmet = true,
             hasCollar = true,

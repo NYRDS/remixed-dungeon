@@ -101,6 +101,7 @@ local PseudoBlobs = {
 }
 
 local Ballistica = luajava.bindClass("com.watabou.pixeldungeon.mechanics.Ballistica")
+local ShadowCaster = luajava.bindClass("com.watabou.pixeldungeon.mechanics.ShadowCaster")
 local Challenges = luajava.bindClass("com.watabou.pixeldungeon.Challenges")
 
 local actions = {
@@ -358,6 +359,8 @@ local RPD = {
     ClassArmor   = luajava.bindClass("com.watabou.pixeldungeon.items.EquipableItem"),
 
     Ballistica = Ballistica,
+    ShadowCaster = ShadowCaster,
+    Level = luajava.bindClass("com.watabou.pixeldungeon.levels.Level"),
     Challenges = Challenges,
 
     GLog = GLog,

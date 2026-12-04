@@ -1,8 +1,9 @@
 ---
 --- WarriorArmor: class-armor data kind (was armor/WarriorArmor.java). The special action id and
---- equip gate live in the desc; the special itself is the framework flag.
+--- equip gate live in the desc; the special itself is the doSpecial hook (scripts/lib/classArmorSpecials.lua).
 ---
 local armor  = require "scripts/lib/armor"
+local classArmorSpecials = require "scripts/lib/classArmorSpecials"
 
 return armor.classInit{
     desc = function()
@@ -12,9 +13,20 @@ return armor.classInit{
             upgradable = false,
             identified = true,
             price     = 0,
-            special   = "WarriorArmor_ACSpecial",
+            specialAction = "WarriorArmor_ACSpecial",
             gateClass = "WARRIOR",
-            leaper    = true,
         }
+    end,
+    doSpecial = function(self, item, user)
+        classArmorSpecials.leap(item, user)
+    end,
+    cellSelected = function(self, item, user, action, cell)
+        if cell == nil then
+            return
+        end
+        classArmorSpecials.leapTo(item, user, cell)
+    end,
+    leapLanded = function(self, item, user, dest, origin)
+        classArmorSpecials.leapShock(user, origin)
     end,
 }

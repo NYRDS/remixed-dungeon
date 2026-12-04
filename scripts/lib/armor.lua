@@ -6,14 +6,15 @@
 ---
 --- Armor desc -> { tier, image, imageFile, hasHelmet, hasCollar, coverHair,
 ---     coverFacialHair, drBonus, visualName, price, upgradable, identified,
----     noAsh, STR, DR, special, gateClass, gateSub }
+---     noAsh, STR, DR, gateClass, gateSub }
 --- hooks (all optional): defenceProc, effectiveDr, visualName, afterEquip,
 ---     beforeUnequip, charDied, saveData/loadData/loadLegacy
 ---
---- Class-armor desc adds: special (action id), STR, DR and the special
---- dispatch flags (mageSpecial/huntressSpecial/elfSpecial/gnollSpecial/
---- priestSpecial/leaper/teleporter) routed to the java bridges; a doSpecial
---- hook overrides them all.
+--- Class-armor desc adds: specialAction (button action id), STR, DR. The
+--- special itself is a doSpecial(self, item, user) hook - shared helpers in
+--- scripts/lib/classArmorSpecials.lua; selector specials (leap/blink) also
+--- get cellSelected(self, item, user, action, cell) / leapLanded(self, item,
+--- user, dest, origin) dispatched via EquipableItem:selectCell.
 ---
 
 local item = require "scripts/lib/item"

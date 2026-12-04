@@ -1,10 +1,11 @@
 ---
 --- PriestArmor: class-armor data kind (was armor/PriestArmor.java). The special action id,
 --- equip gate and visual flags live in the desc; the special itself is the
---- framework flag ("leaper"/"teleporter"/...) or a hook below.
+--- doSpecial hook below (shared implementation: classArmorSpecials.lua).
 ---
 local RPD    = require "scripts/lib/commonClasses"
 local armor  = require "scripts/lib/armor"
+local classArmorSpecials = require "scripts/lib/classArmorSpecials"
 
 return armor.classInit{
     desc = function()
@@ -14,10 +15,11 @@ return armor.classInit{
             upgradable = false,
             identified = true,
             price     = 0,
-            special   = "PriestArmor_ACSpecial",
+            specialAction = "PriestArmor_ACSpecial",
             gateClass = "PRIEST",
-            priestSpecial = true,
         }
     end,
-    -- doSpecial dispatches to the framework's priestSpecial bridge
+    doSpecial = function(self, item, user)
+        classArmorSpecials.blast(item, user)
+    end,
 }

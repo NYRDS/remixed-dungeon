@@ -78,6 +78,7 @@ import com.watabou.pixeldungeon.levels.traps.Electricity;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.sprites.CharSprite;
+import com.watabou.pixeldungeon.sprites.MissileSprite;
 import com.watabou.pixeldungeon.ui.BuffIndicator;
 import com.watabou.pixeldungeon.ui.Icons;
 import com.watabou.pixeldungeon.ui.RedButton;
@@ -86,6 +87,7 @@ import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.elements.CharTitle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -93,6 +95,7 @@ import java.util.List;
 import java.util.Set;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.luaj.vm2.LuaValue;
 
 
 public class CharUtils {
@@ -436,9 +439,44 @@ public class CharUtils {
     /**
      * Burning.reignite: fresh full duration on the existing (script) buff.
      */
+    @LuaInterface
     public static void ignite(Char ch) {
         Buff burning = Buff.affect(ch, BuffFactory.BURNING);
         burning.runScriptVoid("reignite", durationFactor(ch) * 8f);
+    }
+
+    // huntress volley choreography (was ItemUtils.huntressVolley): missile
+    // flight, attack on arrival, spend after the last lands. lua builds the
+    // candidate list (FoV + range, scripts/lib/classArmorSpecials.lua); java
+    // owns the sprite Callbacks - lua closures coerce to null there.
+    @LuaInterface
+    public static void volleyAttack(@NotNull Char user, @NotNull LuaValue targets) {
+        Item proto = ItemFactory.itemByName("Shuriken");
+        java.util.Map<Callback, Char> inFlight = new java.util.HashMap<>();
+
+        for (int i = 1; i <= targets.length(); i++) {
+            Char target = (Char) targets.get(i).checkuserdata(Char.class);
+
+            Callback callback = new Callback() {
+                @Override
+                public void call() {
+                    user.attack( inFlight.get( this ) );
+                    inFlight.remove( this );
+                    if (inFlight.isEmpty()) {
+                        user.spend( user.attackDelay() );
+                    }
+                }
+            };
+
+            ((MissileSprite) user.getSprite().getParent().recycle( MissileSprite.class )).
+                reset( user.getPos(), target.getPos(), proto, callback );
+
+            inFlight.put( callback, target );
+        }
+
+        if (!inFlight.isEmpty()) {
+            user.getSprite().zap( user.getPos() );
+        }
     }
 
     /**

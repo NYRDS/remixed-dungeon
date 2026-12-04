@@ -1,7 +1,7 @@
 ---
 --- NecromancerArmor: class-armor data kind (was armor/NecromancerArmor.java). The special action id,
 --- equip gate and visual flags live in the desc; the special itself is the
---- framework flag ("leaper"/"teleporter"/...) or a hook below.
+--- doSpecial hook below (all other class armors: classArmorSpecials.lua).
 ---
 local RPD     = require "scripts/lib/commonClasses"
 local NecrotismDuration = 3 -- Necrotism.duration constant
@@ -16,7 +16,7 @@ return armor.classInit{
             upgradable = false,
             identified = true,
             price     = 0,
-            special   = "Necrotism_ACSpecial",
+            specialAction = "Necrotism_ACSpecial",
             gateClass = "NECROMANCER",
             hasHelmet = true,
         }

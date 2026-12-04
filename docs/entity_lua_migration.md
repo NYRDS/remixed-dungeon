@@ -3400,6 +3400,36 @@ saves, item_buffs 7/0, all_spells 38/38, doctor 7/7, blood 6/0,
 level_navigation all-pass, glyphs_enchants 8/0, alchemy = bd x47s
 pre-existing 7-fail signature); mod sweep 7/7 (1238 kinds).
 
+## Class-armor specials → kind scripts, bd xlmk (2026-12-04)
+
+Follow-up to slice (c): the seven desc special-dispatch flags
+(mageSpecial/huntressSpecial/elfSpecial/gnollSpecial/priestSpecial/
+leaper/teleporter) are gone, and with them the ItemUtils bridges
+(mageSpecial/huntressVolley/elfRegrowth/gnollDomination/priestBlast,
+-133L) plus WarriorLeap.java and TeleportCellListener.java. All special
+implementations now live in the kind-script layer:
+scripts/lib/classArmorSpecials.lua (mage/volley/regrowth/domination/
+blast/leap/leapTo/leapShock/blink/blinkTo), each of the 21 kind scripts
+declaring a doSpecial(self, item, user) hook that delegates (Necromancer
+and Doctor keep their own inline hooks). desc key "special" is renamed
+to "specialAction" (button action id — matches the java field name).
+
+Java keeps only the two pieces of sprite choreography lua can't express
+(lua closures coerce to null as java Callbacks — extraAttack pattern):
+EquipableItem.leapTo (HeroSpriteDef jump, then dispatches the kind
+script's leapLanded(self, item, user, dest, origin)) and
+CharUtils.volleyAttack (MissileSprite flight + attack-on-arrival +
+spend-after-last; lua builds the FoV+range candidate list).
+EquipableItem.selectCell(action, prompt) is the kind-script cell-select
+bridge (sibling of CustomItem's private listener; contract
+cellSelected(self, item, user, action, cell) / optional cellCanceled).
+CharUtils.ignite gained @LuaInterface; commonClasses exports
+RPD.ShadowCaster (volley/domination range) and RPD.Level (NEIGHBOURS8
+for the leap shockwave).
+
+Gates: 4-platform compile; battery suites = pre-fold signature;
+mod sweep 7/7; live probes of every special family (see commit).
+
 ## Wand fold — slice (d), bd 6sds (2026-12-04)
 
 Wand (684L) and Zapper (46L) are gone; the wand family is EquipableItem
