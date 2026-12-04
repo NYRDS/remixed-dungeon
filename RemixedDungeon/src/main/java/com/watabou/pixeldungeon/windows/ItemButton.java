@@ -158,7 +158,7 @@ class ItemButton extends ItemSlot {
                         enableItem=(EquipableItem.isArrowKind(item) || item instanceof Scroll || (item instanceof Food && ((Food) item).isRotten()));
                         break;
                     case FUSEABLE:
-                        enableItem=(item instanceof Scroll || EquipableItem.isMeleeFamily(item) || item instanceof Armor || EquipableItem.isBowKind(item) || item instanceof Wand || item.getEntityKind().contains("Shield"));
+                        enableItem=(item instanceof Scroll || EquipableItem.isMeleeFamily(item) || item instanceof Armor || EquipableItem.isBowKind(item) || item instanceof Wand || EquipableItem.isShieldFamily(item));
                         break;
                     case UPGRADABLE_WEAPON:
                         enableItem=((EquipableItem.isMeleeFamily(item) || EquipableItem.isMissileFamily(item)) && (item.isUpgradable()));

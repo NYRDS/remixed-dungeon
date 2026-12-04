@@ -3323,3 +3323,32 @@ private upgradeImpl directly.
 Verified: 4-platform compile; mod sweep GATE PASS 7/7 (1238 kinds, 0
 ctor fails, 0 silent class fails); battery on the final jar (see bd
 note).
+
+## Shield family + named family constants (2026-12-04, Mike feedback round on slice b)
+
+Mike follow-ups on slice (b): (1) no magic strings - the family names are
+now public constants on EquipableItem (FAMILY_RING/MELEE/BOW/MISSILE/
+ARROW/DART/SHIELD), every java comparison uses them; (2) shields belong
+to the fold - the 5 stock shields (Wooden/Tough/Strong/Royal/Chaos) were
+CustomItem-served via item.init + scripts/lib/shields.lua helpers, with
+the quickslot gate matching kinds by `getEntityKind().contains("Shield")`
+magic string. Now: shields.lua gained shields.init (desc wrapper
+injecting family="shield" - same pattern as ring.init), the 5 scripts
+build with it, and EquipableItem routes family=shield: slot() carries
+makeShield's blocked-slot logic verbatim (off-hand, weapon-slot fallback),
+activate runs the lua makeShield.activate hook (ShieldLeft buff attach
+with the STR recharge - unchanged lua), and the combat hooks the old
+CustomItem path partially dropped (attackProc spend-in-weapon-mode,
+goodForMelee, damageRoll bash, ownerTakesDamage/DoesDamage for
+ChaosShield's charge cycle) dispatch properly. ItemButton FUSEABLE gate
+swapped to isShieldFamily. Drive-by: EquipableItem.getEntityKind no
+longer falls through to ItemFactory.itemNameByClass during the Item ctor
+field init (before the kind ctor assigns the kind) - every ring/weapon
+construction was logging "Unregistered entry" noise since slice (a).
+
+Live-verified on headless: WoodenShield routes EquipableItem
+(family method present), slot resolves LEFT_HAND (weapon-slot fallback
+when the off-hand is blocked, makeShield parity), price/upgradable/
+requiredSTR wired through the desc hooks.
+
+Gates: 4-platform compile; mod sweep + battery on the final jar (see bd).

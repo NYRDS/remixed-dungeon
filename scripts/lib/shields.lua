@@ -4,7 +4,8 @@
 --- DateTime: 11/5/19 11:02 PM
 ---
 
-local RPD = require "scripts/lib/commonClasses"
+local RPD  = require "scripts/lib/commonClasses"
+local item = require "scripts/lib/item"
 
 local shields = {}
 
@@ -52,6 +53,20 @@ end
 ---@param str number
 shields.waitAfterBlockTime = function(shieldLevel, str)
     return math.max(str - strForLevel[tier(shieldLevel)], 0)
+end
+
+-- family-declared builder (was item.init = CustomItem tail): kinds built
+-- with shields.init are EquipableItem-served, family "shield" - the block
+-- flow (buff attach + recharge) and combat hooks stay lua-side below.
+shields.init = function(desc)
+    local kindDesc = desc.desc
+    desc.desc = function(self, ...)
+        local d = kindDesc and kindDesc(self, ...) or {}
+        d.family = "shield"
+        return d
+    end
+    setmetatable(desc, item)
+    return desc
 end
 
 ---@param baseDesc string

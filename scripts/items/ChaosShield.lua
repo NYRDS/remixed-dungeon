@@ -62,7 +62,7 @@ baseDesc.image = function(self, item)
 end
 
 
-local ret = item.init(baseDesc)
+local ret = shields.init(baseDesc)
 
 
 return ret

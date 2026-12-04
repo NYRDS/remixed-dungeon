@@ -28,4 +28,4 @@ baseDesc.desc = function (self, item)
     }
 end
 
-return item.init(baseDesc)
+return shields.init(baseDesc)
