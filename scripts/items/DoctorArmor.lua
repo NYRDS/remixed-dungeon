@@ -30,7 +30,7 @@ return armor.classInit{
         -- miasma cloud centered on the doctor (was DoctorArmor.doSpecial)
         RPD.placeBlob(RPD.Blobs.MiasmaGas, user:getPos(), 100)
         RPD.Sfx.CellEmitter:center(user:getPos()):burst(RPD.Sfx.Speck:factory(RPD.Sfx.Speck.MIASMA), 10)
-        user:doOperate(RPD.Actor:TICK())
+        user:doOperate(RPD.Actor.TICK)
     end,
     afterEquip = function(self, item, hero)
         -- the built-in beaked mask is the real one: permanent gas immunity

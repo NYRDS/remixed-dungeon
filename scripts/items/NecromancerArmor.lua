@@ -23,7 +23,7 @@ return armor.classInit{
     end,
     doSpecial = function(self, item, user)
         -- Necrotism self-buff, one charge (was NecromancerArmor.doSpecial)
-        user:doOperate(RPD.Actor:TICK())
+        user:doOperate(RPD.Actor.TICK)
         local necro = RPD.affectBuff(user, "Necrotism")
         if necro ~= nil then
             necro:level(1)

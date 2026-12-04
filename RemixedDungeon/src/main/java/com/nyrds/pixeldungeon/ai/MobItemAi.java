@@ -16,7 +16,6 @@ import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.utils.GLog;
 import java.util.ArrayList;
 
@@ -67,10 +66,10 @@ public class MobItemAi {
             Char enemy = mob.getEnemy();
             int target = enemy.valid() ? enemy.getPos() : mob.getPos();
 
-            if (bestAction.equals(AC_ZAP) && bestItem instanceof Wand) {
+            if (bestAction.equals(AC_ZAP) && EquipableItem.isWandFamily(bestItem)) {
                 // Wands go through selectCell() in execute() which is a no-op for mobs.
                 // Use mobWandUseCharged which fires the effect AND consumes charge + time.
-                ((Wand) bestItem).mobWandUseCharged(mob, target);
+                ((EquipableItem) bestItem).mobWandUseCharged(mob, target);
             } else if (bestAction.equals(AC_THROW)) {
                 // Thrown items also go through selectCell() in execute().
                 // cast() detaches the item, spends time, and fires onThrow directly.
@@ -172,8 +171,8 @@ public class MobItemAi {
                 if (action.equals(CommonActions.AC_READ) && item.getEntityKind().equals(ItemFactory.SPELL_BOOK)) {
                     return spellBookScore(mob, item, context);
                 }
-                if (action.equals(AC_ZAP) && item instanceof Wand) {
-                    return wandScore(mob, (Wand) item, context);
+                if (action.equals(AC_ZAP) && EquipableItem.isWandFamily(item)) {
+                    return wandScore(mob, (EquipableItem) item, context);
                 }
                 return 0;
         }
@@ -254,7 +253,7 @@ public class MobItemAi {
 
     private static float rechargeScore(Mob mob) {
         Item weapon = mob.getBelongings().getItemFromSlot(Belongings.Slot.WEAPON);
-        if (weapon instanceof Wand && ((Wand) weapon).curCharges() == 0) {
+        if (EquipableItem.isWandFamily(weapon) && ((EquipableItem) weapon).curCharges() == 0) {
             return 0.2f;
         }
         return 0;
@@ -342,7 +341,7 @@ public class MobItemAi {
 
     // --- Wand helper ---
 
-    private static float wandScore(Mob mob, Wand wand, Context context) {
+    private static float wandScore(Mob mob, EquipableItem wand, Context context) {
         // WandOfBlink is a utility wand — deals no damage, only repositions.
         // Score it only in FLEEING (blink away from enemy), never in COMBAT.
         if ("WandOfBlink".equals(wand.getEntityKind())) {

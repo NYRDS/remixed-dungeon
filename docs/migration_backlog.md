@@ -47,11 +47,11 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
       sites.
 - [ ] **Item framework fold** (Mike GO 2026-12-04; slices bd z98f/a
       SHIPPED 4e904534b, i3pa/b SHIPPED 7e011c769 + shields btr2 SHIPPED
-      329621c12, iph1/c SHIPPED, 6sds/d, f58f/e open) —
+      329621c12, iph1/c SHIPPED, 6sds/d SHIPPED, f58f/e open) —
       family classes fold into two bases: EquipableItem absorbed
       Artifact/Ring/UsableArtifact (a), the weapon family incl.
-      missiles/bows (b, 7 classes) and Armor+ClassArmor (c, 2 classes +
-      Glyph top-level); Wand+Zapper (d) next; Item root absorbs
+      missiles/bows (b, 7 classes), Armor+ClassArmor (c, 2 classes +
+      Glyph top-level) and Wand+Zapper (d, 2 classes); Item root absorbs
       Potion/Scroll/Food/Key/Codex
       (e; potions are NOT equipable). FAMILY comes from the kind script
       desc ("family" key injected by the scripts/lib builders; Mike

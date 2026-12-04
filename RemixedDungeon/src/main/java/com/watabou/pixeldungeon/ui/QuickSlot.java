@@ -25,7 +25,6 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -232,7 +231,7 @@ public class QuickSlot extends Button implements WndBag.Listener, WndHeroSpells.
         updateTargetingState();
 
         if (!targeting) {
-            if (lastItem instanceof Wand || EquipableItem.isWeaponFamily(lastItem)) {
+            if (EquipableItem.isWandFamily(lastItem) || EquipableItem.isWeaponFamily(lastItem)) {
                 lastTarget = hero.getNearestEnemy();
                 updateTargetingState();
             }

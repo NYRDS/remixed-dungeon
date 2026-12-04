@@ -4,27 +4,38 @@ package com.watabou.pixeldungeon.items;
 import com.nyrds.LuaInterface;
 import com.nyrds.Packable;
 import com.nyrds.pixeldungeon.items.ItemUtils;
+import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.pixeldungeon.items.common.UnknownItem;
 import com.nyrds.pixeldungeon.mechanics.CommonActions;
 import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
+import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
+import com.nyrds.util.Scrambler;
+import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
+import com.watabou.noosa.particles.Emitter;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
+import com.watabou.pixeldungeon.actors.CharUtils;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.actors.hero.HeroSubClass;
+import com.watabou.pixeldungeon.effects.DeathRay;
 import com.watabou.pixeldungeon.effects.KusarigamaChain;
+import com.watabou.pixeldungeon.effects.MagicMissile;
+import com.watabou.pixeldungeon.effects.particles.PurpleParticle;
+import com.watabou.pixeldungeon.effects.particles.SnowParticle;
 import com.watabou.pixeldungeon.items.armor.Glyph;
 import com.watabou.pixeldungeon.items.armor.TeleportCellListener;
 import com.watabou.pixeldungeon.items.armor.WarriorLeap;
@@ -44,6 +55,7 @@ import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndOptions;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -108,7 +120,7 @@ import org.luaj.vm2.LuaValue;
  *   arrows read baseDly/baseMin/baseMax; randomQty(self, item, which);
  *   pricePerUnit / price / info / isFliesStraight / isFliesFastRotating
  */
-public class EquipableItem extends Item {
+public class EquipableItem extends Item implements UnknownItem {
 
 	public static final String NO_ANIMATION = "none";
 	private static final String TXT_STRENGTH    = ":%d";
@@ -149,6 +161,7 @@ public class EquipableItem extends Item {
 	public static final String FAMILY_SHIELD  = "shield";
 	public static final String FAMILY_ARMOR       = "armor";
 	public static final String FAMILY_CLASS_ARMOR = "classArmor";
+	public static final String FAMILY_WAND        = "wand";
 
 	@Nullable
 	protected String family;
@@ -189,6 +202,9 @@ public class EquipableItem extends Item {
 	}
 	public static boolean isClassArmorFamily(@Nullable Item item) {
 		return item instanceof EquipableItem && FAMILY_CLASS_ARMOR.equals(((EquipableItem) item).family);
+	}
+	public static boolean isWandFamily(@Nullable Item item) {
+		return item instanceof EquipableItem && FAMILY_WAND.equals(((EquipableItem) item).family);
 	}
 
 	// kind-string gates for the remaining java sites (were instanceofs);
@@ -405,6 +421,70 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	private int classArmorSTR;
 	private int classArmorDR;
 
+	// ---- wand family (was Wand.java) ----
+
+	// legacy class package: identification bundle keys keep this exact form
+	private static final String WAND_LEGACY_PACKAGE = "com.watabou.pixeldungeon.items.wands";
+
+	private static final String[] wands = {"WandOfTeleportation",
+			"WandOfSlowness", "WandOfFirebolt", "WandOfPoison",
+			"WandOfRegrowth", "WandOfBlink", "WandOfLightning",
+			"WandOfAmok", "WandOfTelekinesis", "WandOfFlock",
+			"WandOfDisintegration", "WandOfAvalanche"};
+
+	private static final Integer[] wandImages = {ItemSpriteSheet.WAND_HOLLY,
+			ItemSpriteSheet.WAND_YEW, ItemSpriteSheet.WAND_EBONY,
+			ItemSpriteSheet.WAND_CHERRY, ItemSpriteSheet.WAND_TEAK,
+			ItemSpriteSheet.WAND_ROWAN, ItemSpriteSheet.WAND_WILLOW,
+			ItemSpriteSheet.WAND_MAHOGANY, ItemSpriteSheet.WAND_BAMBOO,
+			ItemSpriteSheet.WAND_PURPLEHEART, ItemSpriteSheet.WAND_OAK,
+			ItemSpriteSheet.WAND_BIRCH};
+
+	private static final Set<String> handledWandKinds = new HashSet<>(Arrays.asList(wands));
+
+	private static ItemStatusHandlerKinds wandHandler;
+
+	public static void initWandWoods() {
+		wandHandler = new ItemStatusHandlerKinds(WAND_LEGACY_PACKAGE, wands, wandImages);
+	}
+
+	public static void saveWandStatus(Bundle bundle) {
+		wandHandler.save(bundle);
+	}
+
+	public static void restoreWandStatus(Bundle bundle) {
+		wandHandler = new ItemStatusHandlerKinds(WAND_LEGACY_PACKAGE, wands, wandImages, bundle);
+	}
+
+	public static boolean allWandsKnown() {
+		return wandHandler.known().size() == wands.length;
+	}
+
+	@LuaInterface
+	public static final String AC_ZAP = "Wand_ACZap";
+	public static final String AC_DISENCHANT = "WandOfMagicMissile_ACDisenchant";
+
+	private static final float TIME_TO_ZAP = 1f;
+	static final float TIME_TO_CHARGE = 40f;
+	private static final float TIME_TO_DISENCHANT = 2f;
+
+	private String wandWood;
+
+	private int maxCharges = Scrambler.scramble(2);
+	private int curCharges = Scrambler.scramble(2);
+
+	@Packable
+	public boolean curChargeKnown = false;
+
+	// per-kind data from the desc table
+	private String wandFx = "blue";
+	private boolean wandHitChars = true;
+	private boolean wandHitObjects = false;
+	private boolean wandAlwaysKnown;
+	private boolean wandDisenchants;
+	private float wandBasePrice = 50;
+	private int wandInitialCharges = 2;
+
 	// legacy newInstance path; plain instances are inert (family == null)
 	public EquipableItem() {
 	}
@@ -420,6 +500,8 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			initArmor();
 		} else if (FAMILY_CLASS_ARMOR.equals(family)) {
 			initClassArmor();
+		} else if (FAMILY_WAND.equals(family)) {
+			initWand();
 		} else {
 			initWeapon(kind);
 		}
@@ -526,6 +608,62 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		classArmorDR   = desc.rawget("DR").optint(0);
 		readSpecialFlags(desc);
 		setDefaultAction(special());
+	}
+
+	// ---- wand family init (was Wand.<init>(String)) ----
+
+	private void initWand() {
+		if (kindScript == null) {
+			kindScript = new LuaScript("scripts/items/" + kind, this);
+		}
+		setDefaultAction(AC_ZAP);
+		animation_class = WAND_ATTACK;
+
+		applyWandKind();
+
+		maxCharges = Scrambler.scramble(wandInitialCharges);
+		curCharges = Scrambler.scramble(Scrambler.descramble(maxCharges));
+
+		if (handledWandKinds.contains(kind)) {
+			initWandSpecifics();
+		}
+	}
+
+	private void applyWandKind() {
+		// Item's name/info initialize before the kind is known - re-resolve
+		name = getClassParam("Name", StringsManager.getVar(R.string.Item_Name), false);
+		info = getClassParam("Info", StringsManager.getVar(R.string.Item_Info), false);
+
+		if (!kindScript.hasMethod("desc")) {
+			return;
+		}
+		LuaValue desc = kindScript.run("desc").checktable();
+		wandFx            = desc.rawget("fx").optjstring("blue");
+		wandHitChars      = desc.rawget("hitChars").optboolean(true);
+		wandHitObjects    = desc.rawget("hitObjects").optboolean(false);
+		wandInitialCharges = desc.rawget("initialCharges").optint(2);
+		wandAlwaysKnown   = desc.rawget("identified").optboolean(false);
+		wandDisenchants   = desc.rawget("disenchants").optboolean(false);
+		wandBasePrice     = (float) desc.rawget("price").optdouble(50);
+
+		int imageOverride = desc.rawget("image").optint(-1);
+		if (imageOverride >= 0) {
+			image = imageOverride;
+		}
+		LuaValue imageFileOverride = desc.rawget("imageFile");
+		if (!imageFileOverride.isnil()) {
+			imageFile = imageFileOverride.tojstring();
+		}
+	}
+
+	private void initWandSpecifics() {
+		// handler is null until initWandWoods()/restoreWandStatus() runs;
+		// followers' belongings are bundle-restored before that on web, where
+		// the null-deref is a JS error that escapes catch(Exception)
+		if (wandHandler != null) {
+			image = wandHandler.index(kind);
+			wandWood = StringsManager.getVars(R.array.Wand_Wood_Types)[ItemStatusHandler.indexByImage(image, wandImages)];
+		}
 	}
 
 	// the class-armor special action id ("XxxArmor_ACSpecial")
@@ -783,6 +921,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		return FAMILY_ARMOR.equals(family) || FAMILY_CLASS_ARMOR.equals(family);
 	}
 
+	private boolean isWandFamilyInst() {
+		return FAMILY_WAND.equals(family);
+	}
+
 	// ---- weapon melee-formula helpers (was MeleeWeapon) ----
 
 	private int min() {
@@ -924,6 +1066,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			// was Armor.name: the glyph prefixes the armor name
 			return glyph.name(super.name());
 		}
+		if (isWandFamilyInst()) {
+			// was Wand.name: unidentified wands go by their wood
+			return wandKnown() ? name : Utils.format(R.string.Wand_Name, wandWood);
+		}
 		return super.name();
 	}
 
@@ -937,6 +1083,23 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public String info() {
+		if (isWandFamilyInst()) {
+			// was Wand.info: wood text until known; MAGE/SHAMAN see the
+			// melee stats (the damageRoll call reveals the level)
+			StringBuilder info = new StringBuilder(wandKnown() ? desc()
+					: Utils.format(R.string.Wand_Wood, wandWood));
+			Char owner = getOwner();
+			if (owner.getHeroClass() == HeroClass.MAGE || owner.getSubClass() == HeroSubClass.SHAMAN) {
+				damageRoll(owner);
+				info.append("\n\n");
+				if (isLevelKnown()) {
+					info.append(Utils.format(R.string.Wand_Damage, MIN + (MAX - MIN) / 2));
+				} else {
+					info.append(StringsManager.getVar(R.string.Wand_Weapon));
+				}
+			}
+			return info.toString();
+		}
 		if (isArmorFamilyInst()) {
 			// was Armor.info
 			return armorInfo();
@@ -1129,6 +1292,18 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		return info.toString();
 	}
 
+	@Override
+	public String status() {
+		if (isWandFamilyInst()) {
+			// was Wand.status: the charge counter
+			if (isLevelKnown()) {
+				return (curChargeKnown ? curCharges() : "?") + "/" + maxCharges();
+			}
+			return Utils.EMPTY_STRING;
+		}
+		return super.status();
+	}
+
 	@NotNull
 	@Override
 	public String toString() {
@@ -1140,6 +1315,15 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			// was Armor.toString
 			return Utils.format(R.string.Armor_ToString, super.toString(), requiredSTR());
 		}
+		if (isWandFamilyInst()) {
+			// was Wand.toString: charge counter suffix
+			StringBuilder sb = new StringBuilder(super.toString());
+			String status = status();
+			if (!status.equals(Utils.EMPTY_STRING)) {
+				sb.append(" (").append(status).append(")");
+			}
+			return sb.toString();
+		}
 		return super.toString();
 	}
 
@@ -1148,6 +1332,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isMissileFamilyInst()) {
 			// was MissileWeapon.isIdentified
 			return true;
+		}
+		if (isWandFamilyInst()) {
+			// was Wand.isIdentified
+			return super.isIdentified() && wandKnown() && curChargeKnown;
 		}
 		if (FAMILY_CLASS_ARMOR.equals(family)) {
 			// was ClassArmor.isIdentified
@@ -1184,6 +1372,9 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	public boolean isKnown() {
+		if (isWandFamilyInst()) {
+			return wandKnown();
+		}
 		if (!isRing() || alwaysKnown) {
 			return true;
 		}
@@ -1191,6 +1382,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	public void setKnown() {
+		if (isWandFamilyInst()) {
+			setWandKnown();
+			return;
+		}
 		if (!isRing()) {
 			return;
 		}
@@ -1203,6 +1398,16 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public Item identify() {
+		if (isWandFamilyInst()) {
+			// was Wand.identify: wand kinds + charge knowledge
+			setWandKnown();
+			curChargeKnown = true;
+			super.identify();
+
+			QuickSlot.refresh(getOwner());
+
+			return this;
+		}
 		if (isRing()) {
 			setKnown();
 		}
@@ -1211,6 +1416,15 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public Item upgrade() {
+		if (isWandFamilyInst()) {
+			// was Wand.upgrade: charges grow with the level
+			super.upgrade();
+
+			maxCharges(Math.max(Math.min(maxCharges() + 1, 9), maxCharges()));
+			curCharges(Math.max(curCharges(), maxCharges()));
+
+			return this;
+		}
 		// NOT this.upgrade(false): subclasses override the boolean variant
 		// (Armor.inscribe flow) - a virtual redispatch ping-pongs with their
 		// super.upgrade() and stack-overflows (Faith ArmoredStatue sweep catch)
@@ -1274,6 +1488,15 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public Item degrade() {
+		if (isWandFamilyInst()) {
+			// was Wand.degrade
+			super.degrade();
+
+			maxCharges(Math.max(maxCharges() - 1, 0));
+			curCharges(Math.min(curCharges(), maxCharges()));
+
+			return this;
+		}
 		if (isMeleeFamilyInst()) {
 			setSTR(requiredSTR() + 1);
 			MIN = Math.max(MIN - 1, 0);
@@ -1304,6 +1527,17 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public Item random() {
+		if (isWandFamilyInst()) {
+			// was Wand.random
+			if (Random.Float() < 0.5f) {
+				upgrade();
+				if (Random.Float() < 0.15f) {
+					upgrade();
+				}
+			}
+
+			return this;
+		}
 		if (isArmorFamilyInst()) {
 			// was Armor.random: level roll + 10% glyph
 			ItemUtils.random(this);
@@ -1362,6 +1596,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public int price() {
+		if (isWandFamilyInst()) {
+			// was Wand.price
+			return adjustPrice((int) wandBasePrice);
+		}
 		if (FAMILY_CLASS_ARMOR.equals(family)) {
 			// was ClassArmor.price
 			return 0;
@@ -1470,6 +1708,14 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	public void fromJson(JSONObject itemDesc) throws JSONException {
 		super.fromJson(itemDesc);
 
+		if (isWandFamilyInst()) {
+			// was Wand.fromJson: desc-authored charge floors
+			maxCharges(Math.min(wandInitialCharges + level(), 9));
+			curCharges(maxCharges());
+
+			curCharges(itemDesc.optInt("charges", curCharges()));
+			maxCharges(itemDesc.optInt("maxCharges", maxCharges()));
+		}
 		if (isWeaponFamilyInst() && itemDesc.has("enchantment")) {
 			// was Weapon.fromJson
 			enchantment = Enchantment.byKind(itemDesc.getString("enchantment"));
@@ -1568,6 +1814,12 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public void ownerTakesDamage(int damage) {
+		if (isWandFamilyInst()) {
+			// was Wand.ownerTakesDamage: chaos charge hook, then the base
+			kindScript.runOptionalNoRet("ownerTakesDamage", damage);
+			super.ownerTakesDamage(damage);
+			return;
+		}
 		if (FAMILY_MELEE.equals(family) || isShieldFamilyInst()) {
 			kindScript.runOptionalNoRet("ownerTakesDamage", damage);
 			return;
@@ -1587,6 +1839,12 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public void ownerDoesDamage(int damage) {
+		if (isWandFamilyInst()) {
+			// was Wand.ownerDoesDamage
+			kindScript.runOptionalNoRet("ownerDoesDamage", damage);
+			super.ownerDoesDamage(damage);
+			return;
+		}
 		if (FAMILY_MELEE.equals(family) || isShieldFamilyInst()) {
 			kindScript.runOptionalNoRet("ownerDoesDamage", damage);
 			return;
@@ -1595,27 +1853,41 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	public int damageRoll(Char user) {
+		if (isWandFamilyInst()) {
+			// was Wand.damageRoll: staff tier scales with the level, then the
+			// regular weapon roll (folding this also FIXES wand bash: the
+			// slice-b retarget left it returning 0 for family-less instances)
+			float tier = 1 + effectiveLevel() / 3.0f;
+			MIN = (int) (tier + user.skillLevel());
+			MAX = (int) ((tier * tier - tier + 10) / 2 + user.skillLevel() * tier + effectiveLevel());
+
+			return weaponDamageRoll(user);
+		}
 		if (isShieldFamilyInst()) {
 			// shield bash (shield-as-weapon mode)
 			return kindScript.runOptional("damageRoll", 0, user);
 		}
 		if (isWeaponFamilyInst()) {
-			int damage = Random.NormalIntRange(MIN, MAX);
-			// was Weapon.damageRoll: excess-STR bonuses
-			int exStr = user.effectiveSTR() - STR;
-
-			if (exStr > 0) {
-				if (user.rangedWeapon.valid() && (user.getHeroClass() == HeroClass.HUNTRESS)) {
-					damage += Random.IntRange(0, exStr);
-				}
-
-				if (user.getHeroClass() == HeroClass.GNOLL) {
-					damage += Random.IntRange(0, exStr);
-				}
-			}
-			return damage;
+			return weaponDamageRoll(user);
 		}
 		return 0;
+	}
+
+	// was Weapon.damageRoll: the base roll plus excess-STR bonuses
+	private int weaponDamageRoll(Char user) {
+		int damage = Random.NormalIntRange(MIN, MAX);
+		int exStr = user.effectiveSTR() - STR;
+
+		if (exStr > 0) {
+			if (user.rangedWeapon.valid() && (user.getHeroClass() == HeroClass.HUNTRESS)) {
+				damage += Random.IntRange(0, exStr);
+			}
+
+			if (user.getHeroClass() == HeroClass.GNOLL) {
+				damage += Random.IntRange(0, exStr);
+			}
+		}
+		return damage;
 	}
 
 	public float accuracyFactor(Char user) {
@@ -1700,6 +1972,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	public String getVisualName() {
+		if (isWandFamilyInst()) {
+			// was Wand.getVisualName: the shared wand sprite
+			return "Wand";
+		}
 		if (FAMILY_MELEE.equals(family) || isMissileFamilyInst()) {
 			return kindScript.runOptional("visualName", getEntityKind());
 		}
@@ -1752,6 +2028,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		}
 		if (isMissileFamilyInst()) {
 			return "Quiver";
+		}
+		if (isWandFamilyInst()) {
+			// was Wand.bag
+			return "WandHolster";
 		}
 		return super.bag();
 	}
@@ -1901,8 +2181,23 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	// was MeleeWeapon._execute reforge/puller + KindOfBow choose-arrows
+	// + Wand._execute zap/disenchant
 	@Override
 	public void _execute(@NotNull Char chr, @NotNull String action) {
+		if (isWandFamilyInst() && action.equals(AC_ZAP)) {
+			// was Wand._execute: aim the zap
+			chr.getBelongings().setSelectedItem(this);
+			chr.selectCell(zapper);
+			return;
+		}
+
+		if (isWandFamilyInst() && action.equals(AC_DISENCHANT)) {
+			// was Wand._execute: the disenchant target picker
+			chr.getBelongings().setSelectedItem(this);
+			GameScene.selectItem(chr, disenchantSelector, WndBag.Mode.WAND, StringsManager.getVar(R.string.WandOfMagicMissile_SelectWand));
+			return;
+		}
+
 		if (FAMILY_CLASS_ARMOR.equals(family) && action.equals(special())) {
 			// was ClassArmor._execute: the armor special costs skill points
 			int cost = chr.getSkillPointsMax() / SPECIAL_COST_MODIFIER;
@@ -1959,6 +2254,30 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		ArrayList<String> actions = super.actions(hero);
 
 		actions.add(isEquipped(hero) ? CommonActions.AC_UNEQUIP : CommonActions.AC_EQUIP);
+
+		if (isWandFamilyInst()) {
+			// was Wand.actions: zap availability, mage-only equip, disenchant
+			if (curCharges() > 0 || !curChargeKnown) {
+				actions.add(AC_ZAP);
+			}
+
+			actions.remove(CommonActions.AC_EQUIP);
+			actions.remove(CommonActions.AC_UNEQUIP);
+
+			if (hero.getHeroClass() == HeroClass.MAGE
+					|| hero.getSubClass() == HeroSubClass.SHAMAN) {
+
+				if (isEquipped(hero)) {
+					actions.add(CommonActions.AC_UNEQUIP);
+				} else {
+					actions.add(CommonActions.AC_EQUIP);
+				}
+			}
+
+			if (wandDisenchants && effectiveLevel() > 0) {
+				actions.add(AC_DISENCHANT);
+			}
+		}
 
 		if (FAMILY_CLASS_ARMOR.equals(family)
 				&& hero.getSkillPoints() >= hero.getSkillPointsMax() / SPECIAL_COST_MODIFIER + 1
@@ -2081,6 +2400,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			// was Armor.slot
 			return Belongings.Slot.ARMOR;
 		}
+		if (isWandFamilyInst()) {
+			// was Wand.slot
+			return Belongings.Slot.WEAPON;
+		}
 		if (isShieldFamilyInst()) {
 			// was shields.makeShield.slot: shield goes to the off-hand,
 			// falls back to the weapon slot when the off-hand is blocked
@@ -2110,7 +2433,8 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	public Belongings.Slot blockSlot() {
-		if (FAMILY_BOW.equals(family)) {
+		if (FAMILY_BOW.equals(family) || isWandFamilyInst()) {
+			// was Wand.blockSlot (staves occupy the off-hand)
 			return Belongings.Slot.LEFT_HAND;
 		}
 		if (FAMILY_MELEE.equals(family) && kindTwoHanded) {
@@ -2150,6 +2474,8 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	private static final String KEY_IMBUE = "imbue";
 	private static final String KEY_CA_STR = "STR";
 	private static final String KEY_CA_DR  = "DR";
+	private static final String KEY_WAND_MAX_CHARGES = "maxCharges";
+	private static final String KEY_WAND_CUR_CHARGES = "curCharges";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
@@ -2157,7 +2483,14 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isWeaponFamilyInst()) {
 			bundle.put(KEY_IMBUE, imbue);
 		}
-		if (isMeleeFamilyInst() || isArmorFamilyInst()) {
+		if (isWandFamilyInst()) {
+			// was Wand.storeInBundle: charges + optional script state
+			bundle.put(KEY_WAND_MAX_CHARGES, maxCharges());
+			bundle.put(KEY_WAND_CUR_CHARGES, curCharges());
+			if (kindScript.hasMethod("saveData")) {
+				bundle.put(LUA_DATA, kindScript.run("saveData").checkjstring());
+			}
+		} else if (isMeleeFamilyInst() || isArmorFamilyInst()) {
 			bundle.put(LUA_DATA, kindScript.run("saveData").checkjstring());
 		}
 		if (FAMILY_CLASS_ARMOR.equals(family)) {
@@ -2177,7 +2510,12 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			classArmorSTR = bundle.optInt(KEY_CA_STR, classArmorSTR);
 			classArmorDR = bundle.optInt(KEY_CA_DR, classArmorDR);
 		}
-		if (isMeleeFamilyInst() || isArmorFamilyInst()) {
+		if (isWandFamilyInst()) {
+			// was Wand.restoreFromBundle
+			maxCharges(bundle.getInt(KEY_WAND_MAX_CHARGES));
+			curCharges(bundle.getInt(KEY_WAND_CUR_CHARGES));
+		}
+		if (isWandFamilyInst() || isMeleeFamilyInst() || isArmorFamilyInst()) {
 			String luaData = bundle.optString(LUA_DATA, null);
 			if (luaData != null) {
 				kindScript.run("loadData", luaData);
@@ -2253,6 +2591,293 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	};
 
 	// ---- end weapon family ----
+
+	// ---- wand family (was Wand.java) ----
+
+	@LuaInterface
+	public void zapCell(Char chr, int cell) {
+		// was Wand.zapCell: scripted zaps skip the selector flow
+		getDestinationCell(chr.getPos(), cell);
+		onZap(cell);
+	}
+
+	private void onZap(int cell) {
+		onZap(cell, Actor.findChar(cell));
+	}
+
+	private void onZap(int cell, Char victim) {
+		kindScript.runOptionalNoRet("zap", cell, victim);
+	}
+
+	// level + the RingOfPower bonus (wand-specific effective level)
+	public int effectiveLevel() {
+		return level() + getOwner().buffLevel(BuffFactory.RING_OF_POWER);
+	}
+
+	public boolean wandKnown() {
+		if (wandAlwaysKnown || !handledWandKinds.contains(kind)) {
+			return true;
+		}
+		return wandHandler.isKnown(kind);
+	}
+
+	public void setWandKnown() {
+		if (!wandKnown() && wandHandler != null) {
+			wandHandler.know(kind);
+		}
+
+		Badges.validateAllWandsIdentified();
+	}
+
+	@LuaInterface
+	public void mobWandUse(Char user, final int tgt) {
+
+		if (user.invalid()) {
+			EventCollector.logException(Utils.format("%s attempt of use by invalid char", getEntityKind()));
+			return;
+		}
+
+		setOwner(user);
+		final int cell = getDestinationCell(user.getPos(), tgt);
+		wandFx(cell, () -> onZap(cell));
+	}
+
+	// Like mobWandUse, but consumes a charge and spends time.
+	// Use this for mobs that carry wands as inventory items (MobItemAi).
+	// mobWandUse stays free for Crystal/BlackCat/blinkTo which have infinite use.
+	public void mobWandUseCharged(Char user, final int tgt) {
+		// Spend BEFORE firing the effect: a zap can damage the caster (chain lightning arcing back,
+		// blink into a hazard), and that self-damage -> gotDamage -> seekRevenge calls setState()
+		// without spending. Spending first guarantees Mob.act's time-progress check passes even
+		// when the zap triggers a state flip, preventing the WANDERING<->HUNTING ping-pong that
+		// trips the "really confused" breaker.
+		user.spend(TIME_TO_ZAP);
+		mobWandUse(user, tgt);
+		curCharges(curCharges() - 1);
+	}
+
+	// was Wand.fx: the missile visuals; the special flows stay java-side
+	private void wandFx(int cell, Callback callback) {
+		switch (wandFx) {
+			case "deathray":
+				// WandOfDisintegration: the ray draws to the clamped end of the
+				// beam and the zap fires immediately (no missile wait)
+				int rayCell = Ballistica.trace[Math.min(Ballistica.distance, effectiveLevel() + 4) - 1];
+				getOwner().getSprite().getParent().add(new DeathRay(getOwner().getPos(), rayCell));
+				callback.call();
+				return;
+			case "lightning":
+				// WandOfLightning: all arc damage happens inside the fx pass,
+				// then the Lightning visual completes the callback
+				ItemUtils.lightningArc(this, cell, callback);
+				return;
+			case "blink":
+				getOwner().getSprite().setVisible(false);
+				MagicMissile.whiteLight(getOwner().getSprite().getParent(), getOwner().getPos(), cell, callback);
+				Sample.INSTANCE.play(Assets.SND_ZAP);
+				return;
+			default:
+				magicMissileByName(wandFx, getOwner().getSprite().getParent(), getOwner().getPos(), cell, callback);
+				Sample.INSTANCE.play(Assets.SND_ZAP);
+		}
+	}
+
+	private static void magicMissileByName(String fxKind, Group parent, int from, int to, Callback callback) {
+		switch (fxKind) {
+			case "purple":     MagicMissile.purpleLight(parent, from, to, callback); return;
+			case "earth":      MagicMissile.earth(parent, from, to, callback);      return;
+			case "white":      MagicMissile.whiteLight(parent, from, to, callback); return;
+			case "fire":       MagicMissile.fire(parent, from, to, callback);       return;
+			case "wool":       MagicMissile.wool(parent, from, to, callback);       return;
+			case "poison":     MagicMissile.poison(parent, from, to, callback);     return;
+			case "foliage":    MagicMissile.foliage(parent, from, to, callback);    return;
+			case "slowness":   MagicMissile.slowness(parent, from, to, callback);   return;
+			case "force":      MagicMissile.force(parent, from, to, callback);      return;
+			case "coldLight":  MagicMissile.coldLight(parent, from, to, callback);  return;
+			case "ice":        MagicMissile.ice(parent, from, to, callback);        return;
+			case "shadow":     MagicMissile.shadow(parent, from, to, callback);     return;
+			case "blue":
+			default:           MagicMissile.blueLight(parent, from, to, callback);  return;
+		}
+	}
+
+	private void wandUsed() {
+		curCharges(curCharges() - 1);
+		QuickSlot.refresh(getOwner());
+
+		getOwner().spend(TIME_TO_ZAP);
+	}
+
+	private void wandEffect(final int cell, Char selector) {
+		setWandKnown();
+
+		Char victim = Actor.findChar(cell);
+
+		QuickSlot.target(this, victim);
+
+		if (curCharges() > 0) {
+			wandFx(cell, () -> onZap(cell, victim));
+			wandUsed();
+			CharUtils.dispelInvisibility(selector);
+		} else {
+
+			selector.spend(TIME_TO_ZAP);
+			GLog.w(StringsManager.getVar(R.string.Wand_Fizzles));
+			setLevelKnown(true);
+
+			if (Random.Int(5) == 0) {
+				identify();
+			}
+
+			QuickSlot.refresh(getOwner());
+		}
+
+	}
+
+	private int getDestinationCell(int src, int target) {
+		int cell;
+		if (!Dungeon.level.cellValid(target)) {
+			cell = src;
+		} else {
+			cell = Ballistica.cast(src, target, true, wandHitChars, wandHitObjects);
+		}
+
+		if (kindScript.hasMethod("destCell")) {
+			LuaValue ret = kindScript.run("destCell", src, target);
+			if (ret.isnumber()) {
+				return ret.toint();
+			}
+		}
+		return cell;
+	}
+
+	@LuaInterface
+	public int curCharges() {
+		return Scrambler.descramble(curCharges);
+	}
+
+	@LuaInterface
+	public void curCharges(int curCharges) {
+		this.curCharges = Scrambler.scramble(curCharges);
+	}
+
+	@LuaInterface
+	public int maxCharges() {
+		return Scrambler.descramble(maxCharges);
+	}
+
+	public void maxCharges(int maxCharges) {
+		this.maxCharges = Scrambler.scramble(maxCharges);
+	}
+
+	@LuaInterface
+	public boolean affectTarget() {
+		return kindScript.runOptional("affectTarget", true);
+	}
+
+	// was SimpleWand.createRandomSimpleWand: the eight battle wands
+	// (Crystal.lua random-drop helper)
+	@LuaInterface
+	public static EquipableItem createRandomSimpleWand() {
+		String[] simpleWands = {"WandOfAmok", "WandOfAvalanche", "WandOfDisintegration",
+				"WandOfFirebolt", "WandOfLightning", "WandOfPoison", "WandOfRegrowth",
+				"WandOfSlowness"};
+		return (EquipableItem) ItemFactory.itemByName(Random.element(simpleWands));
+	}
+
+	@Override
+	protected void act() {
+		if (isWandFamilyInst()) {
+			// was Wand.act: the recharge tick
+			if (curCharges() < maxCharges()) {
+				curCharges(curCharges() + 1);
+				QuickSlot.refresh(getOwner());
+			}
+
+			float time2charge = getOwner().getHeroClass() == HeroClass.MAGE ? TIME_TO_CHARGE
+					/ (float) Math.sqrt(1 + effectiveLevel())
+					: TIME_TO_CHARGE;
+			time2charge -= (float) 0;
+			spend(time2charge);
+			return;
+		}
+		super.act();
+	}
+
+	// idle particles (Icebolt: snow, Shadowbolt: purple); the scripts name
+	// the factory, the framework owns the java-side Factory objects
+	@Override
+	public Emitter.Factory emitter() {
+		if (isWandFamilyInst()) {
+			String emitterName = kindScript.runOptional("emitter", Utils.EMPTY_STRING);
+			if ("SnowParticle".equals(emitterName)) {
+				return SnowParticle.FACTORY;
+			}
+			if ("PurpleParticle".equals(emitterName)) {
+				return PurpleParticle.FACTORY;
+			}
+		}
+		return super.emitter();
+	}
+
+	@Override
+	public float emitterInterval() {
+		if (isWandFamilyInst()) {
+			return kindScript.runOptional("emitterInterval", super.emitterInterval());
+		}
+		return super.emitterInterval();
+	}
+
+	// --- WandOfMagicMissile disenchant flow, kind-flag gated ---
+
+	private final WndBag.Listener disenchantSelector = (item, selector) -> {
+		if (item != null) {
+			selector.getBelongings().removeItem(this);
+			Sample.INSTANCE.play( Assets.SND_EVOKE );
+			ScrollOfUpgrade.upgrade( selector );
+			ItemUtils.evoke( selector );
+			GLog.w(StringsManager.getVar(R.string.WandOfMagicMissile_Desinchanted), item.name() );
+			item.upgrade();
+			selector.spend( TIME_TO_DISENCHANT );
+			Badges.validateItemLevelAcquired( item );
+		}
+		selector.updateSprite();
+		QuickSlot.refresh(selector);
+	};
+
+	// was Zapper: the wand target-selection listener (AC_ZAP flow)
+	private final CellSelector.Listener zapper = new CellSelector.Listener() {
+		@Override
+		public void onSelect(Integer target, @NotNull Char selector) {
+
+			if (target != null) {
+				if (target == selector.getPos()) {
+					GLog.i(StringsManager.getVar(R.string.Wand_SelfTarget));
+					return;
+				}
+
+				final int cell = getDestinationCell(selector.getPos(), target);
+				selector.getSprite().zap(cell);
+				wandEffect(cell, selector);
+			}
+		}
+
+		@Override
+		public String prompt() {
+			return StringsManager.getVar(R.string.Wand_Prompt);
+		}
+
+		@Override
+		public Image icon() {
+			return null;
+		}
+
+		public boolean mayBeCanceled() {
+			return true;
+		}
+	};
+
+	// ---- end wand family ----
 
 	// ---- shared equipable machinery ----
 

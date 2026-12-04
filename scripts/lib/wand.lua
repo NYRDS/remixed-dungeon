@@ -31,7 +31,16 @@ wand.desc = function(self)
     return {}
 end
 
+-- init wraps the kind's desc so every desc call carries the family key:
+-- family = "wand" (java dispatch reads it from the desc; a missing family
+-- is a kind-authoring error and logs).
 wand.init = function(desc)
+    local kindDesc = desc.desc
+    desc.desc = function(self, ...)
+        local d = kindDesc and kindDesc(self, ...) or {}
+        d.family = "wand"
+        return d
+    end
     setmetatable(desc, wand)
     return desc
 end

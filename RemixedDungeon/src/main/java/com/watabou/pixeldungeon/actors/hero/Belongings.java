@@ -21,7 +21,6 @@ import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.items.keys.Key;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -493,8 +492,8 @@ public class Belongings implements Iterable<Item>, Bundlable {
         int count = 0;
 
         for (Item item : this) {
-            if (item instanceof Wand) {
-                Wand wand = (Wand) item;
+            if (EquipableItem.isWandFamily(item)) {
+                EquipableItem wand = (EquipableItem) item;
                 if (wand.curCharges() < wand.maxCharges()) {
                     wand.curCharges(full ? wand.maxCharges() : wand.curCharges() + 1);
                     count++;
@@ -509,8 +508,8 @@ public class Belongings implements Iterable<Item>, Bundlable {
 
     public void discharge() {
         for (Item item : this) {
-            if (item instanceof Wand) {
-                Wand wand = (Wand) item;
+            if (EquipableItem.isWandFamily(item)) {
+                EquipableItem wand = (EquipableItem) item;
                 if (wand.curCharges() > 0) {
                     wand.curCharges(wand.curCharges() - 1);
                     QuickSlot.refresh(owner);
@@ -532,7 +531,7 @@ public class Belongings implements Iterable<Item>, Bundlable {
     public int wandCount() {
         int n = 0;
         for (Item item : this) {
-            if (item instanceof Wand) {
+            if (EquipableItem.isWandFamily(item)) {
                 n++;
             }
         }

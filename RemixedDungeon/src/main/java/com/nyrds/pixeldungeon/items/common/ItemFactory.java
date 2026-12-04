@@ -25,7 +25,6 @@ import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfIdentify;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.plants.Seed;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -172,29 +171,12 @@ public class ItemFactory {
         registerItemKind(Potion.FROST, Potion::new);
         registerItemKind(Potion.MANA, Potion::new);
         // data rings: kind-parameterized EquipableItem + scripts/items/<Kind>.lua each
-        // data wands: one Wand framework + scripts/items/<Kind>.lua each
-        // (MagicMissile always-known; Icebolt/Shadowbolt are non-handler kinds;
-        // ChaosStaff stays a java subclass with no kind script)
-        registerItemClass(Wand.class);
-        registerItemKind("WandOfTeleportation", Wand::new);
-        registerItemKind("WandOfSlowness", Wand::new);
-        registerItemKind("WandOfFirebolt", Wand::new);
-        registerItemKind("WandOfPoison", Wand::new);
-        registerItemKind("WandOfRegrowth", Wand::new);
-        registerItemKind("WandOfBlink", Wand::new);
-        registerItemKind("WandOfLightning", Wand::new);
-        registerItemKind("WandOfAmok", Wand::new);
-        registerItemKind("WandOfTelekinesis", Wand::new);
-        registerItemKind("WandOfFlock", Wand::new);
-        registerItemKind("WandOfDisintegration", Wand::new);
-        registerItemKind("WandOfAvalanche", Wand::new);
-        registerItemKind("WandOfMagicMissile", Wand::new);
+        // data wands: EquipableItem wand family + scripts/items/<Kind>.lua each
+        // (routes by the desc "family" key; MagicMissile always-known;
+        // Icebolt/Shadowbolt non-handler kinds; ChaosStaff has a kind script)
         // data melee weapons + bows: MeleeWeapon/KindOfBow frameworks +
         // scripts/items/<Kind>.lua each
         // with the mine flow; ShortSword is a reforger kind)
-        // the fused chaos wand (was chaos/ChaosStaff.java, class-served with a
-        // Class.forName restore - the kind registry serves old saves now)
-        registerItemKind("ChaosStaff", Wand::new);
         // data missiles: MissileWeapon/Arrow/Dart frameworks + scripts each
         // caveman: the framework class itself must answer getEntityKind()
         // during construction (every dart drop hit "Unregistered entry")
@@ -207,7 +189,6 @@ public class ItemFactory {
         registerItemKind(Food.PUMPKIN_PIE, Food::new);
         registerItemKind(Food.ROTTEN_PUMPKIN_PIE, Food::new);
         registerItemKind(Food.CHRISTMAS_TURKEY, Food::new);
-        registerItemKind("WandOfIcebolt", Wand::new);
 
         // data seeds: one Seed framework + scripts/items/<Kind>.lua each
         // (dotted kinds load through the dofile/asInstance path - require's
@@ -244,7 +225,6 @@ public class ItemFactory {
         Bundle.addKindAlias("ChaosStaff", "com.nyrds.pixeldungeon.items.chaos.ChaosStaff");
 
         registerItemKind(Food.CANDY, Food::new);
-        registerItemKind("WandOfShadowbolt", Wand::new);
 
 
 

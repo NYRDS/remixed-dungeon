@@ -18,7 +18,6 @@ import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -449,7 +448,7 @@ public class Badges {
 
 	public static void validateAllWandsIdentified() {
 		if (Dungeon.hero.isAlive() &&
-				!local.contains(Badge.ALL_WANDS_IDENTIFIED) && Wand.allKnown()) {
+				!local.contains(Badge.ALL_WANDS_IDENTIFIED) && EquipableItem.allWandsKnown()) {
 
 			Badge badge = Badge.ALL_WANDS_IDENTIFIED;
 			local.add(badge);

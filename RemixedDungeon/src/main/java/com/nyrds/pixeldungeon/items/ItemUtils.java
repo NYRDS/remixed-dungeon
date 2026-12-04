@@ -46,7 +46,6 @@ import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfWeaponUpgrade;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -127,7 +126,7 @@ public class ItemUtils {
 
 	@LuaInterface
 	public static boolean isWand(@NotNull Item item) {
-		return item instanceof Wand;
+		return EquipableItem.isWandFamily(item);
 	}
 
 	// was SpiderCharm's Actor.addDelayed(new Pushing(..), -1): luajava cannot
@@ -253,7 +252,7 @@ public class ItemUtils {
 	// (PathFinder/Ballistica maps), java.util collections, and sprite/actor
 	// layer access. Each bridge is an exact port of the old kind's onZap/fx.
 
-	private static void wandSelfKillReport(Wand wand) {
+	private static void wandSelfKillReport(EquipableItem wand) {
 		// the shared self-kill fail report (Avalanche/Firebolt/Lightning/
 		// MagicMissile/Icebolt): owner==hero && dead -> Dungeon.fail(WAND)
 		if ((wand.getOwner() instanceof Hero) && !wand.getOwner().isAlive()) {
@@ -266,7 +265,7 @@ public class ItemUtils {
 	 * WandOfAvalanche.onZap: rockfall around the impact.
 	 */
 	@LuaInterface
-	public static void avalancheZap(Wand wand, int cell) {
+	public static void avalancheZap(EquipableItem wand, int cell) {
 		Sample.INSTANCE.play( Assets.SND_ROCKS );
 
 		int level = wand.effectiveLevel();
@@ -299,7 +298,7 @@ public class ItemUtils {
 	 * WandOfRegrowth.onZap: grass along the beam, Regrowth blob at the target.
 	 */
 	@LuaInterface
-	public static void regrowthZap(Wand wand, int cell) {
+	public static void regrowthZap(EquipableItem wand, int cell) {
 		Level level = Dungeon.level;
 		for (int i = 1; i < Ballistica.distance-1; i++) {
 			int p = Ballistica.trace[i];
@@ -328,7 +327,7 @@ public class ItemUtils {
 	 * doors/barricades/high grass.
 	 */
 	@LuaInterface
-	public static void disintegrationZap(Wand wand, int cell) {
+	public static void disintegrationZap(EquipableItem wand, int cell) {
 		boolean terrainAffected = false;
 
 		int level = wand.effectiveLevel();
@@ -379,7 +378,7 @@ public class ItemUtils {
 	 * WandOfFirebolt.onZap: fire seeds along the beam, ignite + burn the victim.
 	 */
 	@LuaInterface
-	public static void fireboltZap(Wand wand, int cell) {
+	public static void fireboltZap(EquipableItem wand, int cell) {
 		int wandLevel = wand.effectiveLevel();
 		Level level = wand.getOwner().level();
 		for (int i=1; i < Ballistica.distance - 1; i++) {
@@ -410,7 +409,7 @@ public class ItemUtils {
 	 * WandOfFlock.onZap: a ring of sheep around the impact.
 	 */
 	@LuaInterface
-	public static void flockZap(Wand wand, int cell) {
+	public static void flockZap(EquipableItem wand, int cell) {
 		int spellLevel = wand.effectiveLevel();
 
 		int n = spellLevel + 2;
@@ -462,7 +461,7 @@ public class ItemUtils {
 	 * Lightning visual completes the callback (was WandOfLightning.hit/fx).
 	 */
 	@LuaInterface
-	public static void lightningArc(Wand wand, int cell, Callback callback) {
+	public static void lightningArc(EquipableItem wand, int cell, Callback callback) {
 		int[] points = new int[20];
 		int nPoints = 0;
 		ArrayList<Char> affected = new ArrayList<>();
@@ -482,7 +481,7 @@ public class ItemUtils {
 		wandSelfKillReport(wand);
 	}
 
-	private static int lightningHit(Wand wand, Char ch, int damage, ArrayList<Char> affected, int[] points, int nPoints) {
+	private static int lightningHit(EquipableItem wand, Char ch, int damage, ArrayList<Char> affected, int[] points, int nPoints) {
 		if (damage < 1) {
 			return nPoints;
 		}
@@ -518,7 +517,7 @@ public class ItemUtils {
 	 * opens chests and discharges traps along its path.
 	 */
 	@LuaInterface
-	public static void telekinesisZap(Wand wand, int cell, Char victim) {
+	public static void telekinesisZap(EquipableItem wand, int cell, Char victim) {
 		boolean mapUpdated = false;
 		int maxDistance = wand.effectiveLevel() + 4;
 		// caveman: the beam trace was computed at aim time, but onZap runs when the
@@ -584,7 +583,7 @@ public class ItemUtils {
 		}
 	}
 
-	private static void telekinesisTransport(Wand wand, Heap heap) {
+	private static void telekinesisTransport(EquipableItem wand, Heap heap) {
 		Item item = heap.pickUp();
 		Char owner = wand.getOwner();
 		item = item.pick(owner, heap.pos);
@@ -825,7 +824,7 @@ public class ItemUtils {
 			return newItem;
 		}
 
-		if (item instanceof Wand) {
+		if (EquipableItem.isWandFamily(item)) {
 			Item newItem = ItemFactory.itemByName("ChaosStaff");
 			GLog.p(StringsManager.getVar(R.string.ChaosCrystal_StaffFused));
 			return newItem;
@@ -883,7 +882,7 @@ public class ItemUtils {
 		if (item instanceof EquipableItem && ((EquipableItem) item).isRing()) {
 			return "Ring";
 		}
-		if (item instanceof Wand) {
+		if (EquipableItem.isWandFamily(item)) {
 			return "Wand";
 		}
 		if (item instanceof Seed) {

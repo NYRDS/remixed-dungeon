@@ -12,7 +12,6 @@ import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 
@@ -65,7 +64,7 @@ public class AlchemyWindowLauncher extends RemixedDungeon {
             // Initialize static handlers that are required for item creation
             // This mimics part of what happens in Dungeon.init()
             // This must happen AFTER the framework is initialized to avoid null Gdx.files
-            Wand.initWoods();
+            EquipableItem.initWandWoods();
             EquipableItem.initRingGems();
             Scroll.initLabels();
             Potion.initColors();

@@ -3399,3 +3399,38 @@ Gates: 4-platform compile; battery 8 suites (batch5 5/0 incl legacy
 saves, item_buffs 7/0, all_spells 38/38, doctor 7/7, blood 6/0,
 level_navigation all-pass, glyphs_enchants 8/0, alchemy = bd x47s
 pre-existing 7-fail signature); mod sweep 7/7 (1238 kinds).
+
+## Wand fold — slice (d), bd 6sds (2026-12-04)
+
+Wand (684L) and Zapper (46L) are gone; the wand family is EquipableItem
+dispatch on the desc "family" key (FAMILY_WAND), injected by the
+scripts/lib/wand.lua builder (one builder change covers all 16 kinds —
+12 handler + MagicMissile + Icebolt/Shadowbolt + ChaosStaff). The
+per-run wood identification handler (ItemStatusHandlerKinds, legacy
+com.watabou...wands bundle keys) moves to EquipableItem statics
+(initWandWoods/saveWandStatus/restoreWandStatus/allWandsKnown). The zap
+flow (Zapper listener, AC_ZAP selectCell) and the WandOfMagicMissile
+disenchant picker fold in as EquipableItem listeners. isKnown/setKnown
+now dispatch ring-vs-wand behind the UnknownItem contract (HeroClass
+loadout knownItems calls setKnown).
+
+Two live bugs found and fixed: (1) wand bash damage returned 0 since the
+slice-b retarget — Wand.damageRoll computed MIN/MAX then called
+super.damageRoll which gated on isWeaponFamilyInst (false for the then
+family-less subclass) — the weapon roll is extracted to
+weaponDamageRoll and wands roll again (live: 3-5 per hit); (2)
+RPD.Actor:TICK() (calling a static int field as a function) crashed both
+the DoctorArmor (new) and NecromancerArmor (pre-existing — the
+necromancer special died on use since batch 4d) lua specials — both use
+RPD.Actor.TICK now.
+
+Live-probed: all 16 kinds route the wand family (Firebolt/Blink unknown
+wood flow, MagicMissile always-known with 3 charges from desc,
+Icebolt/Shadowbolt/ChaosStaff non-handler known); zap E2E through the
+real selector (charges 2->1); mobWandUseCharged charge spend; bash
+rolls; wood-name identification flip; SimpleWand surface unchanged.
+
+Gates: 4-platform compile; battery suites match the pre-fold signature
+(batch5 5/0, item_buffs 7/0, doctor 7/7, blood, glyphs_enchants 8/0,
+all_spells 38/38, level_navigation, alchemy = bd x47s set); mod sweep
+7/7 (1238 kinds).

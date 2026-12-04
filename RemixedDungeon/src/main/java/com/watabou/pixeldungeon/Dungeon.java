@@ -47,7 +47,6 @@ import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.armor.Glyph;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
-import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
 import com.watabou.pixeldungeon.levels.DeadEndLevel;
 import com.watabou.pixeldungeon.levels.Level;
@@ -215,7 +214,7 @@ public class Dungeon {
 
                 reset();
 
-                Wand.initWoods();
+                EquipableItem.initWandWoods();
                 EquipableItem.initRingGems();
                 Scroll.initLabels();
                 Potion.initColors();
@@ -627,7 +626,7 @@ public class Dungeon {
 
         Scroll.save(bundle);
         Potion.save(bundle);
-        Wand.save(bundle);
+        EquipableItem.saveWandStatus(bundle);
         EquipableItem.saveRingStatus(bundle);
         QuickSlot.save(bundle);
 
@@ -779,7 +778,7 @@ public class Dungeon {
         // mob loot defs (json or ctor) may build potions/wands/scrolls/rings
         Scroll.restore(bundle);
         Potion.restore(bundle);
-        Wand.restore(bundle);
+        EquipableItem.restoreWandStatus(bundle);
         EquipableItem.restoreRingStatus(bundle);
         QuickSlot.restore(bundle);
 
