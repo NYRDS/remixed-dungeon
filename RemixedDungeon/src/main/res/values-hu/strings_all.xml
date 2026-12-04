@@ -768,6 +768,7 @@ Micsoda Maszk! Mennyi Álca! Wow!</string>
     <string name="Exhumation_Name">Sírfelbontás</string>
     <string name="Exhumation_NoGrave">Itt nincs sír hogy elvégezd a Sírfelbontást.</string>
     <string name="Exhumation_Ok">Engedelmeskedek neked.</string>
+    <string name="Exorcism_Info">Egy elbocsátó hatalom szava. Nehéz szent sebzést okoz egyetlen ellenfélnek — kettős a míggazemberek ellen, akik emellett meg is lassulnak.</string>
     <string name="ExplodingSkull_Desc">Ez a lebegő, lángoló koponya nagyon törékenynek látszik, bármelyik pillanatban darabokra robbanhat.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">robbanó koponya</string>
@@ -3072,6 +3073,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

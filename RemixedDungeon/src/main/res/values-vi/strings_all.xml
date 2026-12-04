@@ -153,6 +153,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Badges_LevelReached4">Đạt cấp 24</string>
     <string name="Badges_LevelReached5">Đã đạt cấp 30</string>
     <string name="Badges_Lich_Slain">Đã hạ Lich</string>
+    <string name="Badges_MasteryCombo">Combo 7 đòn</string>
     <string name="Badges_MonsterSlain1">10 kẻ thù đã bị tiêu diệt</string>
     <string name="Badges_MonsterSlain2">50 kẻ địch đã bị tiêu diệt</string>
     <string name="Badges_MonsterSlain3">Đã giết 150 kẻ thù</string>
@@ -1278,6 +1279,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="MeleeWeapon_Info4a">Nó đã được cân bằng để nhanh hơn.</string>
     <string name="MeleeWeapon_Info4b">Nó đã được cân bằng để tăng độ chính xác.</string>
     <string name="MeleeWeapon_Info5">Nó đã được phù phép.</string>
+    <string name="MeleeWeapon_Info6a">Do sức mạnh không đủ, độ chính xác và tốc độ tấn công của bạn với %s bị giảm.</string>
     <string name="MeleeWeapon_Info6b">Do sức mạnh dư thừa, sát thương tấn công của bạn với %s này được tăng lên.</string>
     <string name="MeleeWeapon_Info7a">Bạn cầm %1 sẵn sàng%2.</string>
     <string name="MeleeWeapon_Info7b">, và vì nó bị nguyền, bạn không thể buông nó ra</string>
@@ -2194,6 +2196,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VkPlayLink_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_failed">Không thể xác nhận giao dịch. Kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
+    <string name="VkPlayLink_noConnection">Không thể kết nối đến dịch vụ xác minh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
     <string name="VkPlayLink_signIn">Đăng nhập qua VK ID</string>
     <string name="VkPlayLink_title">Phiên bản PC của VK Play</string>
@@ -2885,6 +2888,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 
