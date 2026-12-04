@@ -227,8 +227,9 @@ FQN as before.
 
 Feasibility: mostly built already. `luajava.newInstance` constructs real
 scene2d windows from lua in production today (`scripts/lib/itemSelector.lua`
-builds WndBag with mode+title; Stylus/ArmorKit/CurseItem consume it
-cross-platform), and `RemixedDungeon.luaCallByGlobalId(callbackId, args…)`
+builds WndBag with mode+title; verified consumers: ArmorKit, Stylus,
+Weightstone, Blacksmith, FortuneTeller, spells/CurseItem.lua,
+ItemSelectorExample), and `RemixedDungeon.luaCallByGlobalId(callbackId, args…)`
 is a GENERIC lua-callback dispatcher in the platform layer —
 `LuaWndBagListener` is just one consumer of it. Windows run on the game
 thread (same thread as every lua hook), so no threading bridge; headless
