@@ -46,11 +46,13 @@ bd y2b7). **Section A is now COMPLETE — every entity kind is json/lua.**
       family. Kills painter-family dupes + QuestBridge + its 6 level call
       sites.
 - [ ] **Item framework fold** (Mike GO 2026-12-04; slices bd z98f/a
-      SHIPPED 4e904534b, i3pa/b SHIPPED, iph1/c, 6sds/d, f58f/e open) —
+      SHIPPED 4e904534b, i3pa/b SHIPPED 7e011c769 + shields btr2 SHIPPED
+      329621c12, iph1/c SHIPPED, 6sds/d, f58f/e open) —
       family classes fold into two bases: EquipableItem absorbed
-      Artifact/Ring/UsableArtifact (a) and the weapon family incl.
-      missiles/bows (b, 7 more classes); Armor+ClassArmor (c),
-      Wand+Zapper (d) next; Item root absorbs Potion/Scroll/Food/Key/Codex
+      Artifact/Ring/UsableArtifact (a), the weapon family incl.
+      missiles/bows (b, 7 classes) and Armor+ClassArmor (c, 2 classes +
+      Glyph top-level); Wand+Zapper (d) next; Item root absorbs
+      Potion/Scroll/Food/Key/Codex
       (e; potions are NOT equipable). FAMILY comes from the kind script
       desc ("family" key injected by the scripts/lib builders; Mike
       ruling: no hardcoded kind lists in java) — probeFamily routes

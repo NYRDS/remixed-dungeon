@@ -16,8 +16,6 @@ import com.watabou.pixeldungeon.items.Codex;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.armor.Armor;
-import com.watabou.pixeldungeon.items.armor.ClassArmor;
 import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.keys.Key;
@@ -200,40 +198,12 @@ public class ItemFactory {
         // data missiles: MissileWeapon/Arrow/Dart frameworks + scripts each
         // caveman: the framework class itself must answer getEntityKind()
         // during construction (every dart drop hit "Unregistered entry")
-        // data armors: Armor/ClassArmor frameworks + scripts/items/<Kind>.lua each
-        registerItemClass(Armor.class);
-        registerItemKind("ClothArmor", Armor::new);
-        registerItemKind("LeatherArmor", Armor::new);
-        registerItemKind("MailArmor", Armor::new);
-        registerItemKind("ScaleArmor", Armor::new);
-        registerItemKind("PlateArmor", Armor::new);
-        registerItemKind("GothicArmor", Armor::new);
-        registerItemKind("RatArmor", Armor::new);
-        registerItemKind("SpiderArmor", Armor::new);
-        registerItemKind("NecromancerRobe", Armor::new);
-        registerItemKind("ChaosArmor", Armor::new);
-        registerItemClass(ClassArmor.class);
-        registerItemKind("WarriorArmor", ClassArmor::new);
-        registerItemKind("GladiatorArmor", ClassArmor::new);
-        registerItemKind("BerserkArmor", ClassArmor::new);
-        registerItemKind("MageArmor", ClassArmor::new);
-        registerItemKind("BattleMageArmor", ClassArmor::new);
-        registerItemKind("WarlockArmor", ClassArmor::new);
-        registerItemKind("RogueArmor", ClassArmor::new);
-        registerItemKind("AssasinArmor", ClassArmor::new);
-        registerItemKind("FreeRunnerArmor", ClassArmor::new);
-        registerItemKind("HuntressArmor", ClassArmor::new);
-        registerItemKind("SniperArmor", ClassArmor::new);
-        registerItemKind("WardenArmor", ClassArmor::new);
-        registerItemKind("ElfArmor", ClassArmor::new);
-        registerItemKind("ScoutArmor", ClassArmor::new);
-        registerItemKind("ShamanArmor", ClassArmor::new);
-        registerItemKind("GnollArmor", ClassArmor::new);
-        registerItemKind("GuardianArmor", ClassArmor::new);
-        registerItemKind("WitchdoctorArmor", ClassArmor::new);
-        registerItemKind("DoctorArmor", ClassArmor::new);
-        registerItemKind("NecromancerArmor", ClassArmor::new);
-        registerItemKind("PriestArmor", ClassArmor::new);
+        // data armors: EquipableItem armor/classArmor families + scripts each
+        // (routes by the desc "family" key - see EquipableItem.probeFamily)
+        // bare Armor/ClassArmor base-class FQNs from old saves land on stock
+        // cloth / warrior armor
+        Bundle.addKindAlias("ClothArmor", "com.watabou.pixeldungeon.items.armor.Armor");
+        Bundle.addKindAlias("WarriorArmor", "com.watabou.pixeldungeon.items.armor.ClassArmor");
         registerItemKind(Food.PUMPKIN_PIE, Food::new);
         registerItemKind(Food.ROTTEN_PUMPKIN_PIE, Food::new);
         registerItemKind(Food.CHRISTMAS_TURKEY, Food::new);

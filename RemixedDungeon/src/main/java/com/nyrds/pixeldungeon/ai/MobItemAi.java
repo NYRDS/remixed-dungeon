@@ -16,7 +16,6 @@ import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.armor.Armor;
 import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.utils.GLog;
 import java.util.ArrayList;
@@ -291,12 +290,12 @@ public class MobItemAi {
             return 0;
         }
 
-        if (equip instanceof Armor) {
+        if (EquipableItem.isArmorFamily(equip)) {
             Item current = mob.getBelongings().getItemFromSlot(Belongings.Slot.ARMOR);
-            if (!(current instanceof Armor)) {
+            if (!EquipableItem.isArmorFamily(current)) {
                 return 0.2f;
             }
-            if (((Armor) equip).effectiveDr() > ((Armor) current).effectiveDr()) {
+            if (((EquipableItem) equip).effectiveDr() > ((EquipableItem) current).effectiveDr()) {
                 return 0.2f;
             }
             return 0;

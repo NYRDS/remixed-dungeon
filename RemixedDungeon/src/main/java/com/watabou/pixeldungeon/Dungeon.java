@@ -44,7 +44,7 @@ import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.armor.Armor;
+import com.watabou.pixeldungeon.items.armor.Glyph;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
@@ -142,8 +142,8 @@ public class Dungeon {
         // armor glyphs + weapon enchantments (kind sets are disjoint - one
         // system serves both; kinds live in scripts/glyphs + scripts/enchants)
         Bundle.registerEntityResolver("glyph", kind -> {
-            if (Armor.Glyph.hasKind(kind)) {
-                return new Armor.Glyph(kind);
+            if (Glyph.hasKind(kind)) {
+                return new Glyph(kind);
             }
             if (Enchantment.hasKind(kind)) {
                 return new Enchantment(kind);

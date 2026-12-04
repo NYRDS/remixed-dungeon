@@ -18,7 +18,12 @@ import com.watabou.pixeldungeon.scenes.CellSelector;
 import com.watabou.pixeldungeon.utils.GLog;
 import org.jetbrains.annotations.NotNull;
 
-class TeleportCellListener implements CellSelector.Listener {
+/**
+ * Rogue/FreeRunner armor special: blink to an aimed visible cell, blinding
+ * every seen hostile (was RogueArmor's inner listener; dispatched by the
+ * EquipableItem class-armor family via the desc "teleporter" flag).
+ */
+public class TeleportCellListener implements CellSelector.Listener {
 
     @Override
     public void onSelect(Integer target, @NotNull Char selector) {

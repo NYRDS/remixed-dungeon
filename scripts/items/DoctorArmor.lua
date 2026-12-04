@@ -1,12 +1,12 @@
 ---
 --- DoctorArmor: class-armor data kind (was armor/DoctorArmor.java). The special action id,
 --- equip gate and visual flags live in the desc; the special itself is the
---- framework flag ("leaper"/"teleporter"/...) or a hook below.
+--- doSpecial hook below.
 ---
 local RPD    = require "scripts/lib/commonClasses"
-local weapon = require "scripts/lib/weapon"
+local armor  = require "scripts/lib/armor"
 
-return weapon.init{
+return armor.classInit{
     desc = function()
         return {
             tier      = 6,
@@ -20,8 +20,17 @@ return weapon.init{
             hasCollar = true,
             coverHair = true,
             coverFacialHair = true,
-            visualName = PlagueDoctorArmor,
         }
+    end,
+    visualName = function(self, item)
+        -- custom sprite sheet (was DoctorArmor.getVisualName)
+        return "PlagueDoctorArmor"
+    end,
+    doSpecial = function(self, item, user)
+        -- miasma cloud centered on the doctor (was DoctorArmor.doSpecial)
+        RPD.placeBlob(RPD.Blobs.MiasmaGas, user:getPos(), 100)
+        RPD.Sfx.CellEmitter:center(user:getPos()):burst(RPD.Sfx.Speck:factory(RPD.Sfx.Speck.MIASMA), 10)
+        user:doOperate(RPD.Actor:TICK())
     end,
     afterEquip = function(self, item, hero)
         -- the built-in beaked mask is the real one: permanent gas immunity

@@ -2,9 +2,9 @@
 --- HuntressArmor: class-armor data kind (was armor/HuntressArmor.java). The special action id and
 --- equip gate live in the desc; the special itself is the framework flag.
 ---
-local weapon = require "scripts/lib/weapon"
+local armor  = require "scripts/lib/armor"
 
-return weapon.init{
+return armor.classInit{
     desc = function()
         return {
             tier      = 6,

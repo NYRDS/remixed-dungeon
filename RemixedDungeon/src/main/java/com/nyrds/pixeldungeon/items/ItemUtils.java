@@ -40,7 +40,7 @@ import com.watabou.pixeldungeon.effects.particles.SparkParticle;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.armor.Armor;
+import com.watabou.pixeldungeon.items.armor.Glyph;
 import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.potions.Potion;
@@ -149,15 +149,15 @@ public class ItemUtils {
 	// current one, log and inscribe. False when the item is not armor.
 	@LuaInterface
 	public static boolean inscribeRandomGlyph(@NotNull Item candidate) {
-		if (!(candidate instanceof Armor)) {
+		if (!EquipableItem.isArmorFamily(candidate)) {
 			return false;
 		}
-		Armor armor = (Armor) candidate;
+		EquipableItem armor = (EquipableItem) candidate;
 
 		String oldGlyphKind = armor.glyph != null ? armor.glyph.getEntityKind() : null;
-		Armor.Glyph glyph = Armor.Glyph.random();
+		Glyph glyph = Glyph.random();
 		while (glyph != null && glyph.getEntityKind().equals(oldGlyphKind)) {
-			glyph = Armor.Glyph.random();
+			glyph = Glyph.random();
 		}
 		if (glyph == null) {
 			// empty random pool (mods only) - keep the java no-glyph semantics
@@ -213,8 +213,8 @@ public class ItemUtils {
 	// only classed armor takes glyphs
 	@LuaInterface
 	public static void inscribeStatueArmor(@NotNull EquipableItem armor) {
-		if (armor instanceof Armor) {
-			((Armor) armor).inscribe(Armor.Glyph.random());
+		if (EquipableItem.isArmorFamily(armor)) {
+			armor.inscribe(Glyph.random());
 		}
 	}
 
@@ -819,7 +819,7 @@ public class ItemUtils {
 			return newItem;
 		}
 
-		if (item instanceof Armor) {
+		if (EquipableItem.isArmorFamily(item)) {
 			Item newItem = ItemFactory.itemByName("ChaosArmor");
 			GLog.p(StringsManager.getVar(R.string.ChaosCrystal_ArmorFused));
 			return newItem;

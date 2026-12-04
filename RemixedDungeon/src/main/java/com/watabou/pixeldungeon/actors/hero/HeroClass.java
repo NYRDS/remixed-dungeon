@@ -23,8 +23,8 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Facilitations;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.CharModifier;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.armor.ClassArmor;
 import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.ui.BuffIndicator;
 import com.watabou.pixeldungeon.ui.QuickSlot;
@@ -409,8 +409,8 @@ public class HeroClass implements CharModifier, NamedEntityKind {
     }
 
     @SneakyThrows
-    public ClassArmor classArmor() {
-        return (ClassArmor) com.nyrds.pixeldungeon.items.common.ItemFactory.itemByName(armorKind);
+    public EquipableItem classArmor() {
+        return (EquipableItem) com.nyrds.pixeldungeon.items.common.ItemFactory.itemByName(armorKind);
     }
 
     @LuaInterface

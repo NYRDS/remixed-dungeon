@@ -6,9 +6,9 @@
 local RPD     = require "scripts/lib/commonClasses"
 local NecrotismDuration = 3 -- Necrotism.duration constant
 local serpent = require "scripts/lib/serpent"
-local weapon = require "scripts/lib/weapon"
+local armor  = require "scripts/lib/armor"
 
-return weapon.init{
+return armor.classInit{
     desc = function()
         return {
             tier      = 6,

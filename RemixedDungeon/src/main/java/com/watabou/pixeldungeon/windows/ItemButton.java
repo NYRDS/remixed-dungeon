@@ -12,7 +12,6 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.armor.Armor;
 import com.watabou.pixeldungeon.items.food.Food;
 import com.watabou.pixeldungeon.items.scrolls.BlankScroll;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
@@ -143,7 +142,7 @@ class ItemButton extends ItemSlot {
                         enableItem=(!(EquipableItem.isBowKind(item)) && (EquipableItem.isMissileFamily(item) || EquipableItem.isMeleeFamily(item)));
                         break;
                     case ARMOR:
-                        enableItem=(item instanceof Armor);
+                        enableItem=EquipableItem.isArmorFamily(item);
                         break;
                     case WAND:
                         enableItem=item instanceof Wand;
@@ -152,13 +151,13 @@ class ItemButton extends ItemSlot {
                         enableItem=(item instanceof Seed);
                         break;
                     case INSCRIBABLE:
-                        enableItem=(item instanceof Armor || item instanceof BlankScroll);
+                        enableItem=(EquipableItem.isArmorFamily(item) || item instanceof BlankScroll);
                         break;
                     case MOISTABLE:
                         enableItem=(EquipableItem.isArrowKind(item) || item instanceof Scroll || (item instanceof Food && ((Food) item).isRotten()));
                         break;
                     case FUSEABLE:
-                        enableItem=(item instanceof Scroll || EquipableItem.isMeleeFamily(item) || item instanceof Armor || EquipableItem.isBowKind(item) || item instanceof Wand || EquipableItem.isShieldFamily(item));
+                        enableItem=(item instanceof Scroll || EquipableItem.isMeleeFamily(item) || EquipableItem.isArmorFamily(item) || EquipableItem.isBowKind(item) || item instanceof Wand || EquipableItem.isShieldFamily(item));
                         break;
                     case UPGRADABLE_WEAPON:
                         enableItem=((EquipableItem.isMeleeFamily(item) || EquipableItem.isMissileFamily(item)) && (item.isUpgradable()));

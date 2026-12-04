@@ -13,7 +13,7 @@ import com.watabou.noosa.Image;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.CharModifier;
-import com.watabou.pixeldungeon.items.armor.ClassArmor;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.ui.BuffIndicator;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -204,8 +204,8 @@ public class HeroSubClass implements CharModifier {
     }
 
     @SneakyThrows
-    public ClassArmor classArmor() {
-        return (ClassArmor) ItemFactory.itemByName(armorKind);
+    public EquipableItem classArmor() {
+        return (EquipableItem) ItemFactory.itemByName(armorKind);
     }
 
     private LuaScript script() {

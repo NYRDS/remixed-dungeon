@@ -4,9 +4,9 @@
 --- framework flag ("leaper"/"teleporter"/...) or a hook below.
 ---
 local RPD    = require "scripts/lib/commonClasses"
-local weapon = require "scripts/lib/weapon"
+local armor  = require "scripts/lib/armor"
 
-return weapon.init{
+return armor.classInit{
     desc = function()
         return {
             tier      = 6,
@@ -16,7 +16,8 @@ return weapon.init{
             price     = 0,
             special   = "PriestArmor_ACSpecial",
             gateClass = "PRIEST",
+            priestSpecial = true,
         }
     end,
-    -- doSpecial stays on the framework (priestSpecial bridge)
+    -- doSpecial dispatches to the framework's priestSpecial bridge
 }

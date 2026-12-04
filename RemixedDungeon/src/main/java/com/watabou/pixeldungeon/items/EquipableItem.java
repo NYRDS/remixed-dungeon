@@ -6,6 +6,7 @@ import com.nyrds.Packable;
 import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.mechanics.CommonActions;
 import com.nyrds.pixeldungeon.mechanics.LuaScript;
+import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.platform.EventCollector;
@@ -22,7 +23,11 @@ import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
+import com.watabou.pixeldungeon.actors.hero.HeroSubClass;
 import com.watabou.pixeldungeon.effects.KusarigamaChain;
+import com.watabou.pixeldungeon.items.armor.Glyph;
+import com.watabou.pixeldungeon.items.armor.TeleportCellListener;
+import com.watabou.pixeldungeon.items.armor.WarriorLeap;
 import com.watabou.pixeldungeon.items.rings.KindRingBuff;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.items.weapon.Enchantment;
@@ -142,6 +147,8 @@ public class EquipableItem extends Item {
 	public static final String FAMILY_ARROW   = "arrow";
 	public static final String FAMILY_DART    = "dart";
 	public static final String FAMILY_SHIELD  = "shield";
+	public static final String FAMILY_ARMOR       = "armor";
+	public static final String FAMILY_CLASS_ARMOR = "classArmor";
 
 	@Nullable
 	protected String family;
@@ -176,6 +183,12 @@ public class EquipableItem extends Item {
 	}
 	public static boolean isShieldFamily(@Nullable Item item) {
 		return item instanceof EquipableItem && FAMILY_SHIELD.equals(((EquipableItem) item).family);
+	}
+	public static boolean isArmorFamily(@Nullable Item item) {
+		return item instanceof EquipableItem && ((EquipableItem) item).isArmorFamilyInst();
+	}
+	public static boolean isClassArmorFamily(@Nullable Item item) {
+		return item instanceof EquipableItem && FAMILY_CLASS_ARMOR.equals(((EquipableItem) item).family);
 	}
 
 	// kind-string gates for the remaining java sites (were instanceofs);
@@ -364,6 +377,34 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	// per-kind LuaScript shared by every family (ring ctor and weapon ctors)
 	private LuaScript kindScript;
 
+	// ---- armor family state (was Armor) ----
+
+	private int armorTier = 1;
+	private int armorDrBonus;
+	private int armorPrice = -1;
+	private boolean armorNoAsh;
+	private String gateClass = Utils.EMPTY_STRING;
+	private String gateSub   = Utils.EMPTY_STRING;
+
+	// armor visuals (field-backed since slice c; base stubs answered false)
+	private boolean hasHelmetFlag;
+	private boolean hasCollarFlag;
+	private boolean coverHairFlag;
+	private boolean coverFacialHairFlag;
+
+	@Packable
+	public Glyph glyph;
+
+	// ---- class-armor family state (was ClassArmor) ----
+
+	private static final int SPECIAL_COST_MODIFIER = 3;
+
+	private String specialAction = Utils.EMPTY_STRING;
+	// beta.8 packed these @Packable as "STR"/"DR" - keys kept verbatim by
+	// manual bundle IO (the weapon family owns the packable-by-name STR slot)
+	private int classArmorSTR;
+	private int classArmorDR;
+
 	// legacy newInstance path; plain instances are inert (family == null)
 	public EquipableItem() {
 	}
@@ -375,6 +416,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			initRing();
 		} else if (FAMILY_SHIELD.equals(family)) {
 			initShield();
+		} else if (FAMILY_ARMOR.equals(family)) {
+			initArmor();
+		} else if (FAMILY_CLASS_ARMOR.equals(family)) {
+			initClassArmor();
 		} else {
 			initWeapon(kind);
 		}
@@ -420,6 +465,136 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		LuaValue imageFileOverride = desc.rawget("imageFile");
 		if (!imageFileOverride.isnil()) {
 			imageFile = imageFileOverride.tojstring();
+		}
+	}
+
+	// ---- armor family init (was Armor.<init>(String kind) / ClassArmor
+	// ---- kind ctors; desc key sets differ per family) ----
+
+	private void initArmor() {
+		kindScript = new LuaScript("scripts/items/" + kind, "scripts/lib/emptykind", this);
+		imageFile = "items/armor.png";
+
+		name = getClassParam("Name", StringsManager.getVar(R.string.Item_Name), false);
+		info = getClassParam("Info", StringsManager.getVar(R.string.Item_Info), false);
+
+		hitsToKnow = 10;
+
+		if (!kindScript.hasMethod("desc")) {
+			return;
+		}
+		LuaValue desc = kindScript.run("desc").checktable();
+
+		armorTier          = desc.rawget("tier").optint(1);
+		hasHelmetFlag      = desc.rawget("hasHelmet").optboolean(false);
+		hasCollarFlag      = desc.rawget("hasCollar").optboolean(false);
+		coverHairFlag      = desc.rawget("coverHair").optboolean(false);
+		coverFacialHairFlag = desc.rawget("coverFacialHair").optboolean(false);
+		armorDrBonus       = desc.rawget("drBonus").optint(0);
+		armorPrice         = desc.rawget("price").optint(-1);
+		upgradableKind     = desc.rawget("upgradable").optboolean(true);
+		armorNoAsh         = desc.rawget("noAsh").optboolean(false);
+		gateClass          = desc.rawget("gateClass").optjstring(Utils.EMPTY_STRING);
+		gateSub            = desc.rawget("gateSub").optjstring(Utils.EMPTY_STRING);
+
+		int imageOverride = desc.rawget("image").optint(-1);
+		if (imageOverride >= 0) {
+			image = imageOverride;
+		}
+		LuaValue imageFileOverride = desc.rawget("imageFile");
+		if (!imageFileOverride.isnil()) {
+			imageFile = imageFileOverride.tojstring();
+		}
+
+		if (desc.rawget("identified").optboolean(false)) {
+			identify();
+		}
+	}
+
+	private void initClassArmor() {
+		initArmor();
+		setLevelKnown(true);
+		setCursedKnown(true);
+
+		if (!kindScript.hasMethod("desc")) {
+			setDefaultAction(special());
+			return;
+		}
+		LuaValue desc = kindScript.run("desc").checktable();
+		specialAction  = desc.rawget("special").optjstring(Utils.EMPTY_STRING);
+		classArmorSTR  = desc.rawget("STR").optint(0);
+		classArmorDR   = desc.rawget("DR").optint(0);
+		readSpecialFlags(desc);
+		setDefaultAction(special());
+	}
+
+	// the class-armor special action id ("XxxArmor_ACSpecial")
+	public String special() {
+		return specialAction;
+	}
+
+	// was ClassArmor.upgrade static: the ArmorKit flow (lua
+	// RPD.ClassArmor:upgrade(owner, armor)) - build the wearer's class armor
+	// carrying the sacrificed armor's STR/DR + glyph
+	public static EquipableItem upgrade(@NotNull Char owner, @NotNull EquipableItem armor) {
+		EquipableItem classArmor;
+		if (owner.getSubClass() == HeroSubClass.NONE) {
+			classArmor = owner.getHeroClass().classArmor();
+		} else {
+			classArmor = owner.getSubClass().classArmor();
+		}
+
+		classArmor.setOwner(owner);
+		classArmor.classArmorSTR = armor.requiredSTR();
+		classArmor.classArmorDR = armor.effectiveDr();
+
+		if (isArmorFamily(armor)) {
+			classArmor.inscribe(armor.glyph);
+		}
+		return classArmor;
+	}
+
+	// special flow: kind script hook first (NecromancerArmor), then the desc
+	// flags routed to the java bridges (batch 4d built the bridges and the
+	// flags but left them unwired - every non-necromancer special was a
+	// silent no-op that still spent skill points)
+	private boolean mageSpecial;
+	private boolean huntressSpecial;
+	private boolean elfSpecial;
+	private boolean gnollSpecial;
+	private boolean priestSpecial;
+	private boolean leaper;
+	private boolean teleporter;
+
+	private void readSpecialFlags(LuaValue desc) {
+		mageSpecial     = desc.rawget("mageSpecial").optboolean(false);
+		huntressSpecial = desc.rawget("huntressSpecial").optboolean(false);
+		elfSpecial      = desc.rawget("elfSpecial").optboolean(false);
+		gnollSpecial    = desc.rawget("gnollSpecial").optboolean(false);
+		priestSpecial   = desc.rawget("priestSpecial").optboolean(false);
+		leaper          = desc.rawget("leaper").optboolean(false);
+		teleporter      = desc.rawget("teleporter").optboolean(false);
+	}
+
+	public void doSpecial(@NotNull Char user) {
+		if (kindScript.hasMethod("doSpecial")) {
+			kindScript.runOptionalNoRet("doSpecial", user);
+			return;
+		}
+		if (mageSpecial) {
+			ItemUtils.mageSpecial(user);
+		} else if (huntressSpecial) {
+			ItemUtils.huntressVolley(user);
+		} else if (elfSpecial) {
+			ItemUtils.elfRegrowth(user);
+		} else if (gnollSpecial) {
+			ItemUtils.gnollDomination(user);
+		} else if (priestSpecial) {
+			ItemUtils.priestBlast(user);
+		} else if (leaper) {
+			user.selectCell(WarriorLeap.INSTANCE);
+		} else if (teleporter) {
+			user.selectCell(new TeleportCellListener());
 		}
 	}
 
@@ -604,6 +779,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		return FAMILY_SHIELD.equals(family);
 	}
 
+	private boolean isArmorFamilyInst() {
+		return FAMILY_ARMOR.equals(family) || FAMILY_CLASS_ARMOR.equals(family);
+	}
+
 	// ---- weapon melee-formula helpers (was MeleeWeapon) ----
 
 	private int min() {
@@ -741,6 +920,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isRing()) {
 			return isKnown() ? name : Utils.format(R.string.Ring_Name, gem);
 		}
+		if (isArmorFamilyInst() && glyph != null) {
+			// was Armor.name: the glyph prefixes the armor name
+			return glyph.name(super.name());
+		}
 		return super.name();
 	}
 
@@ -754,6 +937,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public String info() {
+		if (isArmorFamilyInst()) {
+			// was Armor.info
+			return armorInfo();
+		}
 		if (isShieldFamilyInst()) {
 			// was shields.makeShield.info: shield vs shield-as-weapon display
 			return kindScript.runOptional("info", super.info());
@@ -781,6 +968,51 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			return missileInfo();
 		}
 		return super.info();
+	}
+
+	// was Armor.info
+	private String armorInfo() {
+		final String p = "\n\n";
+
+		StringBuilder info = new StringBuilder(desc());
+
+		String name = name();
+
+		final Char hero = Dungeon.hero;
+
+		if (isLevelKnown()) {
+			info.append(p);
+			info.append(Utils.capitalize(Utils.format(R.string.Armor_Info1, name, Math.max(effectiveDr(), 0))));
+
+			if (requiredSTR() > hero.effectiveSTR()) {
+				if (isEquipped(hero)) {
+					info.append(StringsManager.getVar(R.string.Armor_Info2));
+				} else {
+					info.append(StringsManager.getVar(R.string.Armor_Info3));
+				}
+			}
+		} else {
+			info.append(Utils.format(R.string.Armor_Info4, name, typicalDR(), typicalSTR()));
+			if (typicalSTR() > hero.effectiveSTR()) {
+				info.append(" ");
+				info.append(StringsManager.getVar(R.string.Armor_Info5));
+			}
+		}
+		info.append(" ");
+		if (glyph != null) {
+			info.append(StringsManager.getVar(R.string.Armor_Info6));
+		}
+
+		if (isEquipped(hero)) {
+			info.append(Utils.format(R.string.Armor_Info7a, name,
+					(isCursed() ? StringsManager.getVar(R.string.Armor_Info7b) : Utils.EMPTY_STRING)));
+		} else {
+			if (isCursedKnown() && isCursed()) {
+				info.append(Utils.format(R.string.Armor_Info8, name));
+			}
+		}
+
+		return info.toString();
 	}
 
 	// was MeleeWeapon.info
@@ -904,6 +1136,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			// was Weapon.toString
 			return Utils.format("%s: \"%d\"", super.toString(), STR);
 		}
+		if (isArmorFamilyInst() && isLevelKnown()) {
+			// was Armor.toString
+			return Utils.format(R.string.Armor_ToString, super.toString(), requiredSTR());
+		}
 		return super.toString();
 	}
 
@@ -911,6 +1147,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	public boolean isIdentified() {
 		if (isMissileFamilyInst()) {
 			// was MissileWeapon.isIdentified
+			return true;
+		}
+		if (FAMILY_CLASS_ARMOR.equals(family)) {
+			// was ClassArmor.isIdentified
 			return true;
 		}
 		if (isRing()) {
@@ -928,6 +1168,13 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			return upgradableKind;
 		}
 		if (isMissileFamilyInst()) {
+			return upgradableKind;
+		}
+		if (FAMILY_CLASS_ARMOR.equals(family)) {
+			// was ClassArmor.isUpgradable
+			return false;
+		}
+		if (isArmorFamilyInst()) {
 			return upgradableKind;
 		}
 		if (isRing()) {
@@ -975,6 +1222,21 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	private Item upgradeImpl(boolean enchant) {
+		if (isArmorFamilyInst()) {
+			// was Armor.upgrade(boolean): a ScrollOfUpgrade rolls the glyph
+			// away unless the inscribe flag came from a Stylus
+			if (glyph != null) {
+				if (!enchant && Random.Int(level()) > 0 && !Dungeon.isLoading()) {
+					GLog.w(StringsManager.getVar(R.string.Armor_Incompatible));
+					inscribe(null);
+				}
+			} else {
+				if (enchant) {
+					inscribe(Glyph.random());
+				}
+			}
+			return baseUpgrade();
+		}
 		if (isMeleeFamilyInst()) {
 			if (upgradeNoop) {
 				// TitanSword: level never changes
@@ -1042,6 +1304,14 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public Item random() {
+		if (isArmorFamilyInst()) {
+			// was Armor.random: level roll + 10% glyph
+			ItemUtils.random(this);
+			if (Random.Int(10) == 0) {
+				inscribe(Glyph.random());
+			}
+			return this;
+		}
 		if (isRing()) {
 			if (kindScript.hasMethod("random") && kindScript.run("random").toboolean()) {
 				return this;
@@ -1092,6 +1362,21 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	@Override
 	public int price() {
+		if (FAMILY_CLASS_ARMOR.equals(family)) {
+			// was ClassArmor.price
+			return 0;
+		}
+		if (isArmorFamilyInst()) {
+			// was Armor.price: kind price wins, else the tier formula
+			if (armorPrice >= 0) {
+				return armorPrice;
+			}
+			int price = 10 * (1 << (armorTier - 1));
+			if (glyph != null) {
+				price *= 1.5;
+			}
+			return adjustPrice(price);
+		}
 		if (isShieldFamilyInst()) {
 			return shieldPrice >= 0 ? adjustPrice(shieldPrice) : super.price();
 		}
@@ -1125,6 +1410,14 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isShieldFamilyInst()) {
 			return kindScript.runOptional("requiredSTR", 0);
 		}
+		if (FAMILY_CLASS_ARMOR.equals(family)) {
+			// was ClassArmor.requiredSTR (ArmorKit-carried value)
+			return classArmorSTR;
+		}
+		if (isArmorFamilyInst()) {
+			// was Armor.requiredSTR
+			return Math.max(typicalSTR() - level(), 2);
+		}
 		if (isWeaponFamilyInst()) {
 			// was Weapon.requiredSTR
 			return STR;
@@ -1136,11 +1429,23 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isShieldFamilyInst()) {
 			return kindScript.runOptional("typicalSTR", 0);
 		}
+		if (isArmorFamilyInst()) {
+			// was Armor.typicalSTR
+			return 7 + armorTier * 2;
+		}
 		if (FAMILY_MELEE.equals(family) || FAMILY_BOW.equals(family)) {
 			// was MeleeWeapon.typicalSTR
 			return kindScript.runOptional("typicalSTR", 8 + tier() * 2);
 		}
 		return 0;
+	}
+
+	// was Armor.typicalDR
+	public int typicalDR() {
+		if (!isArmorFamilyInst()) {
+			return 0;
+		}
+		return armorTier * 2 + armorDrBonus;
 	}
 
 	@Override
@@ -1149,7 +1454,16 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			// was Weapon.glowing
 			return getEnchantment().glowing();
 		}
+		if (isArmorFamilyInst() && glyph != null) {
+			// was Armor.glowing
+			return glyph.glowing();
+		}
 		return super.glowing();
+	}
+
+	// was Armor.inscribe
+	public void inscribe(@Nullable Glyph glyph) {
+		this.glyph = glyph;
 	}
 
 	@Override
@@ -1159,6 +1473,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isWeaponFamilyInst() && itemDesc.has("enchantment")) {
 			// was Weapon.fromJson
 			enchantment = Enchantment.byKind(itemDesc.getString("enchantment"));
+		}
+		if (isArmorFamilyInst() && itemDesc.has("glyph")) {
+			// was Armor.fromJson
+			glyph = Glyph.byKind(itemDesc.getString("glyph"));
 		}
 	}
 
@@ -1255,6 +1573,16 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			return;
 		}
 		super.ownerTakesDamage(damage);
+	}
+
+	// NecromancerRobe: killed foes grant a skill point (Item.charDied pipeline)
+	@Override
+	public void charDied(@NotNull Char chr, @NotNull NamedEntityKind cause) {
+		if (isArmorFamilyInst() && kindScript.hasMethod("charDied")) {
+			kindScript.runOptionalNoRet("charDied", chr, cause);
+			return;
+		}
+		super.charDied(chr, cause);
 	}
 
 	@Override
@@ -1373,6 +1701,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	public String getVisualName() {
 		if (FAMILY_MELEE.equals(family) || isMissileFamilyInst()) {
+			return kindScript.runOptional("visualName", getEntityKind());
+		}
+		if (isArmorFamilyInst()) {
+			// was Armor.getVisualName: EquipableItem base answers getEntityKind
 			return kindScript.runOptional("visualName", getEntityKind());
 		}
 		return getEntityKind();
@@ -1519,6 +1851,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			// was Arrow.burn
 			return null;
 		}
+		if (isArmorFamilyInst() && armorNoAsh) {
+			// was Armor.burn: ClothArmor burns away without leaving an ash pile
+			return null;
+		}
 		return super.burn(cell);
 	}
 
@@ -1567,6 +1903,23 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	// was MeleeWeapon._execute reforge/puller + KindOfBow choose-arrows
 	@Override
 	public void _execute(@NotNull Char chr, @NotNull String action) {
+		if (FAMILY_CLASS_ARMOR.equals(family) && action.equals(special())) {
+			// was ClassArmor._execute: the armor special costs skill points
+			int cost = chr.getSkillPointsMax() / SPECIAL_COST_MODIFIER;
+
+			if (chr.getSkillPoints() < cost) {
+				GLog.w(StringsManager.getVar(R.string.ClassArmor_LowMana));
+				return;
+			}
+			if (!isEquipped(chr)) {
+				GLog.w(StringsManager.getVar(R.string.ClassArmor_NotEquipped));
+				return;
+			}
+
+			doSpecial(chr);
+			chr.spendSkillPoints(cost);
+			return;
+		}
 		if (FAMILY_MELEE.equals(family)) {
 			if (reforger && AC_REFORGE.equals(action)) {
 				chr.getBelongings().setSelectedItem(this);
@@ -1607,6 +1960,13 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 		actions.add(isEquipped(hero) ? CommonActions.AC_UNEQUIP : CommonActions.AC_EQUIP);
 
+		if (FAMILY_CLASS_ARMOR.equals(family)
+				&& hero.getSkillPoints() >= hero.getSkillPointsMax() / SPECIAL_COST_MODIFIER + 1
+				&& isEquipped(hero)) {
+			// was ClassArmor.actions
+			actions.add(special());
+		}
+
 		if (isMeleeFamilyInst()) {
 			if (reforger && !isEquipped(hero)) {
 				actions.add(AC_REFORGE);
@@ -1641,6 +2001,17 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	//Equip condition
 	public boolean doEquip(@NotNull Char hero) {
+		if (isArmorFamilyInst()) {
+			// was Armor.doEquip: hero-class/subclass gates (NecromancerRobe)
+			if (!gateClass.isEmpty() && !gateClass.equals(hero.getHeroClass().name())) {
+				GLog.w(StringsManager.getVar(R.string.NecromancerArmor_NotNecromancer));
+				return false;
+			}
+			if (!gateSub.isEmpty() && !gateSub.equals(hero.getSubClass().name())) {
+				GLog.w(StringsManager.getVar(R.string.NecromancerArmor_NotNecromancer));
+				return false;
+			}
+		}
 		if (isMissileFamilyInst() && notUsableInMelee()) {
 			// was MissileWeapon.doEquip: confirm throwing-only weapons
 			final WndBag wndBag = WndBag.getInstance();
@@ -1687,6 +2058,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			// was Ring.doEquip: post-equip kind effect (Detection: search)
 			kindScript.runOptionalNoRet("afterEquip", hero);
 		}
+		if (isArmorFamilyInst()) {
+			// was Armor.doEquip: post-equip kind effect (Doctor gas immunity)
+			kindScript.runOptionalNoRet("afterEquip", hero);
+		}
 		return true;
 	}
 
@@ -1702,6 +2077,10 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	// weapon/left-hand blocked-slot logic, bows always the weapon slot
 	// (was the abstract Artifact.slot / KindOfWeapon.slot / KindOfBow.slot)
 	public Belongings.Slot slot(Belongings belongings) {
+		if (isArmorFamilyInst()) {
+			// was Armor.slot
+			return Belongings.Slot.ARMOR;
+		}
 		if (isShieldFamilyInst()) {
 			// was shields.makeShield.slot: shield goes to the off-hand,
 			// falls back to the weapon slot when the off-hand is blocked
@@ -1757,12 +2136,20 @@ private static String probeFamilyUncached(@NotNull String kind) {
 			GLog.n(Utils.format(R.string.Ring_Info2, name()));
 			return;
 		}
+		if (isArmorFamilyInst()) {
+			// was Armor.equippedCursed
+			GLog.n(StringsManager.getVar(R.string.Armor_EquipCursed), name());
+			return;
+		}
 		GLog.n(StringsManager.getVar(R.string.KindOfWeapon_EquipCursed), name());
 	}
 
-	// was Weapon.storeInBundle (imbue) + MeleeWeapon storeInBundle (luaData)
+	// was Weapon.storeInBundle (imbue) + MeleeWeapon/Armor storeInBundle (luaData)
+	// + ClassArmor storeInBundle (STR/DR keys kept verbatim for old saves)
 	private static final String LUA_DATA = "luaData";
 	private static final String KEY_IMBUE = "imbue";
+	private static final String KEY_CA_STR = "STR";
+	private static final String KEY_CA_DR  = "DR";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
@@ -1770,8 +2157,12 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isWeaponFamilyInst()) {
 			bundle.put(KEY_IMBUE, imbue);
 		}
-		if (isMeleeFamilyInst()) {
+		if (isMeleeFamilyInst() || isArmorFamilyInst()) {
 			bundle.put(LUA_DATA, kindScript.run("saveData").checkjstring());
+		}
+		if (FAMILY_CLASS_ARMOR.equals(family)) {
+			bundle.put(KEY_CA_STR, classArmorSTR);
+			bundle.put(KEY_CA_DR, classArmorDR);
 		}
 	}
 
@@ -1781,7 +2172,12 @@ private static String probeFamilyUncached(@NotNull String kind) {
 		if (isWeaponFamilyInst()) {
 			imbue = bundle.getEnum(KEY_IMBUE, Imbue.class);
 		}
-		if (isMeleeFamilyInst()) {
+		if (FAMILY_CLASS_ARMOR.equals(family)) {
+			// optInt-with-current-value, matching the old @Packable defaults
+			classArmorSTR = bundle.optInt(KEY_CA_STR, classArmorSTR);
+			classArmorDR = bundle.optInt(KEY_CA_DR, classArmorDR);
+		}
+		if (isMeleeFamilyInst() || isArmorFamilyInst()) {
 			String luaData = bundle.optString(LUA_DATA, null);
 			if (luaData != null) {
 				kindScript.run("loadData", luaData);
@@ -1909,6 +2305,11 @@ private static String probeFamilyUncached(@NotNull String kind) {
 
 	protected boolean doUnequip(Char hero, boolean collect, boolean single) {
 
+		if (isArmorFamilyInst()) {
+			// was Armor.doUnequip: pre-unequip kind effect
+			kindScript.runOptionalNoRet("beforeUnequip", hero);
+		}
+
 		if (isCursed()) {
 			GLog.w(StringsManager.getVar(R.string.EquipableItem_Unequip), name());
 			return false;
@@ -1934,25 +2335,51 @@ private static String probeFamilyUncached(@NotNull String kind) {
 	}
 
 	public int effectiveDr() {
+		if (FAMILY_CLASS_ARMOR.equals(family)) {
+			// was ClassArmor.effectiveDr (ArmorKit-carried value)
+			return classArmorDR;
+		}
+		if (isArmorFamilyInst()) {
+			// was Armor.effectiveDr
+			int dr = armorTier * 2 + level() * armorTier + (glyph != null ? armorTier : 0) + armorDrBonus;
+			return kindScript.runOptional("effectiveDr", dr);
+		}
 		return 0;
 	}
 
 	public int defenceProc(Char attacker, Char defender, int damage) {
+		if (isArmorFamilyInst()) {
+			// was Armor.defenceProc: kind hook, glyph proc, use-identify
+			if (kindScript.hasMethod("defenceProc")) {
+				damage = kindScript.runOptional("defenceProc", damage, attacker, defender, damage);
+			}
+			if (glyph != null) {
+				damage = glyph.defenceProc(this, attacker, defender, damage);
+			}
+			if (!isLevelKnown()) {
+				if (--hitsToKnow <= 0) {
+					setLevelKnown(true);
+					GLog.w(StringsManager.getVar(R.string.Armor_Identify), name(), toString());
+					Badges.validateItemLevelAcquired(this);
+				}
+			}
+			return damage;
+		}
 		return damage;
 	}
 
 	//Armor visuals
 	public boolean hasHelmet() {
-		return false;
+		return isArmorFamilyInst() && hasHelmetFlag;
 	}
 	public boolean hasCollar() {
-		return false;
+		return isArmorFamilyInst() && hasCollarFlag;
 	}
 	public boolean isCoveringHair() {
-		return false;
+		return isArmorFamilyInst() && coverHairFlag;
 	}
 	public boolean isCoveringFacialHair() {
-		return false;
+		return isArmorFamilyInst() && coverFacialHairFlag;
 	}
 
 	public boolean statsRequirementsSatisfied() {

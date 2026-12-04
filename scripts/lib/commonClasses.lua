@@ -250,7 +250,7 @@ local ResultDescriptions = luajava.bindClass("com.watabou.pixeldungeon.ResultDes
 local ResultReason = luajava.bindClass("com.watabou.pixeldungeon.ResultDescriptions$Reason")
 local Electricity = luajava.bindClass("com.watabou.pixeldungeon.levels.traps.Electricity")
 local Lightning = luajava.bindClass("com.watabou.pixeldungeon.effects.Lightning")
-local ArmorGlyph = luajava.bindClass("com.watabou.pixeldungeon.items.armor.Armor$Glyph")
+local ArmorGlyph = luajava.bindClass("com.watabou.pixeldungeon.items.armor.Glyph")
 local Enchantment = luajava.bindClass("com.watabou.pixeldungeon.items.weapon.Enchantment")
 
 local RPD = {
@@ -352,7 +352,9 @@ local RPD = {
     Heap  = luajava.bindClass("com.watabou.pixeldungeon.items.Heap"),
     -- classes behind migrated misc item kinds
     AmuletScene  = luajava.bindClass("com.watabou.pixeldungeon.scenes.AmuletScene"),
-    ClassArmor   = luajava.bindClass("com.watabou.pixeldungeon.items.armor.ClassArmor"),
+    -- ClassArmor folded into EquipableItem (armor family); the old name
+    -- stays for script/mod compat (ArmorKit static upgrade lives there)
+    ClassArmor   = luajava.bindClass("com.watabou.pixeldungeon.items.EquipableItem"),
 
     Ballistica = Ballistica,
     Challenges = Challenges,

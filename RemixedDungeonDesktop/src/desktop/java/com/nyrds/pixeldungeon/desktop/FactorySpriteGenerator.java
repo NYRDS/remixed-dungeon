@@ -27,7 +27,6 @@ import com.watabou.pixeldungeon.actors.hero.HeroSubClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.items.armor.ClassArmor;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
 import com.watabou.pixeldungeon.items.wands.Wand;
@@ -555,7 +554,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                 hero.setHeroClass(heroClass);
 
                 // Equip the appropriate class armor for this class (kind data)
-                ClassArmor classArmor = null;
+                EquipableItem classArmor = null;
                 try {
                     classArmor = heroClass.classArmor();
                 } catch (Exception e) {
@@ -703,7 +702,7 @@ public class FactorySpriteGenerator extends RemixedDungeon {
                         GLog.i("Hero subclass set to: %s", heroSubClass.name());
 
                         // Equip the class armor of the parent class (kind data)
-                        ClassArmor classArmor = null;
+                        EquipableItem classArmor = null;
                         try {
                             classArmor = heroClass.classArmor();
                             GLog.i("Equipping %s for %s+%s", classArmor.getEntityKind(), heroClass.name(), heroSubClass.name());

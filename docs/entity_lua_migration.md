@@ -3352,3 +3352,50 @@ when the off-hand is blocked, makeShield parity), price/upgradable/
 requiredSTR wired through the desc hooks.
 
 Gates: 4-platform compile; mod sweep + battery on the final jar (see bd).
+
+## Armor fold — slice (c), bd iph1 (2026-12-04)
+
+Armor (533L) and ClassArmor (173L) are gone; the armor and class-armor
+families are EquipableItem dispatch on the desc "family" key (constants
+FAMILY_ARMOR / FAMILY_CLASS_ARMOR), builders in scripts/lib/armor.lua
+(armor.init / armor.classInit — all 31 kind scripts swapped off
+weapon.init, ChaosArmor keeps the weapon require for the chaos helpers).
+
+Stat restoration: the Armor kind ctor had never read desc "tier" — every
+kind armor behaved as tier 1 (LeatherArmor typicalSTR 9 instead of 11,
+price 10 instead of 20). initArmor reads tier; the stock armors now match
+their beta.8 per-class stats exactly (verified live: Cloth 9/2/10g →
+Plate 17/10/160g).
+
+Class-armor specials: batch 4d had built the ItemUtils bridges
+(mageSpecial/huntressVolley/elfRegrowth/gnollDomination/priestBlast) and
+kept the desc flags (leaper/teleporter/...), but left them unwired —
+17 of 21 class armors had no-op specials that still spent skill points.
+doSpecial now runs the script hook first (NecromancerArmor), then routes
+the flags to the bridges; WarriorLeap and TeleportCellListener
+(rogue blink) are the selectCell specials, kept as java listeners
+(interactive targeting, same pattern as the Kusarigama impaler).
+DoctorArmor got a lua doSpecial (miasma cloud — was a java override,
+never bridged) plus its visualName hook restored (the desc carried a
+bareword `visualName = PlagueDoctorArmor` that evaluated to nil).
+PriestArmor declares priestSpecial (sanctifying blast).
+
+Compat: beta.8 saved glyph bundles resolve through the glyph entity
+resolver by derived kind — script kinds equal the old class simple names
+verbatim. Bare Armor/ClassArmor base FQNs land via addKindAlias on
+ClothArmor/WarriorArmor. Class-armor STR/DR keep their legacy bundle keys
+("STR"/"DR" — manually packed; the packable-by-name STR slot belongs to
+the weapon family). Glyph moved to top-level items/armor/Glyph.java
+(Enchantment pattern); commonClasses retargeted, with RPD.ClassArmor
+aliasing EquipableItem so script/mod `RPD.ClassArmor:upgrade(owner,
+armor)` (the ArmorKit static) keeps working.
+
+Live-probed: all 31 kinds route EquipableItem; tier stats/price formula;
+glyph inscribe (name prefix + glowing + effectiveDr +tier); equip gates
+both paths; leaper special E2E (skill 10→7, selector cancel clean);
+miasma special E2E (blob seeded); STR/DR/luaData bundle keys.
+
+Gates: 4-platform compile; battery 8 suites (batch5 5/0 incl legacy
+saves, item_buffs 7/0, all_spells 38/38, doctor 7/7, blood 6/0,
+level_navigation all-pass, glyphs_enchants 8/0, alchemy = bd x47s
+pre-existing 7-fail signature); mod sweep 7/7 (1238 kinds).
