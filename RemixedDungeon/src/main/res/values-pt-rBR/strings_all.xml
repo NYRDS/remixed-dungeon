@@ -241,7 +241,7 @@
     <string name="BishopNPC_Name">Bispo</string>
     <string name="BishopNPC_Name_Objective">Bispo</string>
     <string name="BishopQuest_1_1_Epilogue">Abençoo você, meu filho — os mortos inquietos dormem tranquilos esta noite por sua causa. Mas a praga da não-morte vai mais fundo que os ossos. Volte a mim quando estiver pronto para a próxima prova, e pegue esta poção para seus ferimentos.</string>
-    <string name="BishopQuest_1_1_InProgress">Você pôs %1 de %2 mortos-vivos para descansar, minha criança. Continue.</string>
+    <string name="BishopQuest_1_1_InProgress">Você pôs %1$d de %2$d mortos-vivos para descansar, minha criança. Continue.</string>
     <string name="BishopQuest_2_1_InProgress">Traga-me _três sementes de grama-solar_, meu filho. O altar aguarda.</string>
     <string name="BishopQuest_2_1_Prologue">Antes que eu possa passar os mistérios do sacerdócio para você, o altar deve ser preparado. Traga-me _três sementes de capim-sol_ — sua essência dourada faz o melhor incenso.</string>
     <string name="BishopQuest_2_2_InProgress">Traga-me _três sementes de graça lunar_, meu filho. O altar aguarda.</string>

@@ -258,7 +258,7 @@
     <string name="BishopQuest_4_2_InProgress">Je hebt %1$d van de %2$d geketende zielen bevrijd. Laat ze niet langer dienen.</string>
     <string name="BishopQuest_4_2_Prologue">Er zijn gebonden doden evenals wandelende botten, mijn kind. _Gekluisterde zielen_ — arme zielen in ketens van eeuwige slavernij, die de levenden haten voor de vrijheid die ze verloren. Hun verdriet is een wapen. Bevrijd _vier gekluisterde zielen_ ervan.</string>
     <string name="BishopQuest_5_1_Epilogue">Des Heren werk is voltooid! Vanaf deze dag mag je de weg van een priester bewandelen. Neem deze zegen en deze almoezen, mijn kind — je hebt ze verdiend.</string>
-    <string name="BishopQuest_5_1_InProgress">Verbannen _twee succubi_, mijn kind — %1 van %2 verbannen. Bewaak je ziel; hun gefluister is zoet gif.</string>
+    <string name="BishopQuest_5_1_InProgress">Verbannen _twee succubi_, mijn kind — %1$d van %2$d verbannen. Bewaak je ziel; hun gefluister is zoet gif.</string>
     <string name="BishopQuest_5_1_Prologue">Er blijft één proef, de zwaarste van allen. De hel heeft uw werk opgemerkt, mijn kind, en heeft zijn dochters gestuurd. _Succubi_ wandelen de diepe hallen, en hun gefluister is zoet gif. Verbannen _twee succubi_, en ik zal de mysteries van het priesterschap aan u doorgeven.</string>
     <string name="BishopQuest_AllDone">Je hebt de lange weg bewandeld, mijn kind, en de kerk vergeet niet. Mijn deur staat altijd open voor jou.</string>
     <string name="Bishop_QuestCompleted">Priesterklasse ontgrendeld</string>
@@ -2135,7 +2135,7 @@
     <string name="Spells_NotEnoughSP">Je hebt niet genoeg mana om de spreuk \&quot;%1$s\&quot; te casten.</string>
     <string name="Spells_NotInOwnBody">Je kunt %s niet uitvoeren terwijl je ziel gescheiden is van je lichaam.</string>
     <string name="Spells_NotTooFast">%s is nog niet klaar voor gebruik</string>
-    <string name="Spells_SummonLimitReached">%1: oproeplimiet bereikt (huidig maximum: %2)!</string>
+    <string name="Spells_SummonLimitReached">%1$s: oproeplimiet bereikt (huidig maximum: %2$d)!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Deze pantser is gemaakt van oude spinnep chitine en een soort kleding. Wat verrassend is, lijkt het nog steeds werkende spinnepklieren te bevatten. Als je de platen hard genoeg indrukt, schieten ze web uit. En getande zolen laten je vrij bewegen op dergelijke web.</string>
     <string name="SpiderArmor_Name">spinnenpantser</string>
