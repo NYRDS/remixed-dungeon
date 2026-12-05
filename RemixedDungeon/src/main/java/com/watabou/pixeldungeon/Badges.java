@@ -331,7 +331,7 @@ public class Badges {
 
 		Badge []badges = {Badge.LEVEL_REACHED_1,Badge.LEVEL_REACHED_2,Badge.LEVEL_REACHED_3,Badge.LEVEL_REACHED_4,Badge.LEVEL_REACHED_5};
 		int []limits = {6,12,18,24,30};
-		Badge badge = awardBadge(badges, limits, Dungeon.hero.lvl());
+		Badge badge = awardBadge(badges, limits, Dungeon.hero().lvl());
 		
 		displayBadge(badge);
 	}
@@ -356,7 +356,7 @@ public class Badges {
 
 		Badge []badges = {Badge.STRENGTH_ATTAINED_1,Badge.STRENGTH_ATTAINED_2,Badge.STRENGTH_ATTAINED_3,Badge.STRENGTH_ATTAINED_4,Badge.STRENGTH_ATTAINED_5};
 		int []limits = {13,15,17,19,21};
-		Badge badge = awardBadge(badges, limits, Dungeon.hero.STR());
+		Badge badge = awardBadge(badges, limits, Dungeon.hero().STR());
 
 		displayBadge(badge);
 	}
@@ -409,7 +409,7 @@ public class Badges {
 	}
 
 	public static void validateAllPotionsIdentified() {
-		if (Dungeon.hero.isAlive() &&
+		if (Dungeon.hero().isAlive() &&
 				!local.contains(Badge.ALL_POTIONS_IDENTIFIED) && Item.allPotionsKnown()) {
 
 			Badge badge = Badge.ALL_POTIONS_IDENTIFIED;
@@ -421,7 +421,7 @@ public class Badges {
 	}
 
 	public static void validateAllScrollsIdentified() {
-		if (Dungeon.hero.isAlive() &&
+		if (Dungeon.hero().isAlive() &&
 				!local.contains(Badge.ALL_SCROLLS_IDENTIFIED) && Item.allScrollsKnown()) {
 
 			Badge badge = Badge.ALL_SCROLLS_IDENTIFIED;
@@ -433,7 +433,7 @@ public class Badges {
 	}
 
 	public static void validateAllRingsIdentified() {
-		if (Dungeon.hero.isAlive() &&
+		if (Dungeon.hero().isAlive() &&
 				!local.contains(Badge.ALL_RINGS_IDENTIFIED) && EquipableItem.allRingsKnown()) {
 
 			Badge badge = Badge.ALL_RINGS_IDENTIFIED;
@@ -445,7 +445,7 @@ public class Badges {
 	}
 
 	public static void validateAllWandsIdentified() {
-		if (Dungeon.hero.isAlive() &&
+		if (Dungeon.hero().isAlive() &&
 				!local.contains(Badge.ALL_WANDS_IDENTIFIED) && EquipableItem.allWandsKnown()) {
 
 			Badge badge = Badge.ALL_WANDS_IDENTIFIED;
@@ -613,7 +613,7 @@ public class Badges {
 		if (badge == Badge.BOSS_SLAIN_1) {
 			// per-class followup badge named after the class kind; PRIEST keeps
 			// its pre-existing transposed constant (persisted by name in saves)
-			String cls = Dungeon.hero.getHeroClass().name();
+			String cls = Dungeon.hero().getHeroClass().name();
 			try {
 				badge = Badge.valueOf(cls.equals("PRIEST") ? "BOSS_1_SLAIN_PRIEST" : "BOSS_SLAIN_1_" + cls);
 			} catch (IllegalArgumentException ignored) {
@@ -642,7 +642,7 @@ public class Badges {
 			}
 		} else if (badge == Badge.BOSS_SLAIN_3) {
 			try {
-				badge = Badge.valueOf("BOSS_SLAIN_3_" + Dungeon.hero.getSubClass().name());
+				badge = Badge.valueOf("BOSS_SLAIN_3_" + Dungeon.hero().getSubClass().name());
 			} catch (IllegalArgumentException e) {
 				return; // subclass with no per-subclass boss badge
 			}
@@ -758,7 +758,7 @@ public class Badges {
 		displayBadge(badge);
 
 		try {
-			badge = Badge.valueOf("VICTORY_" + Dungeon.hero.getHeroClass().name());
+			badge = Badge.valueOf("VICTORY_" + Dungeon.hero().getHeroClass().name());
 		} catch (IllegalArgumentException ignored) {
 			// class with no victory badge: VICTORY stays
 		}

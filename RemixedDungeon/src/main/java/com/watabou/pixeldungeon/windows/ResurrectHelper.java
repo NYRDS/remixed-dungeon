@@ -55,7 +55,7 @@ public class ResurrectHelper {
     public static void decline() {
         openWindow = null;
         Dungeon.deleteGame(false);
-        Hero.reallyDie(Dungeon.hero, causeOfDeath);
+        Hero.reallyDie(Dungeon.hero(), causeOfDeath);
     }
 
     // a save was requested while the question is up (was: hide + reallyDie in
@@ -66,6 +66,6 @@ public class ResurrectHelper {
         }
         openWindow.hide();
         openWindow = null;
-        Hero.reallyDie(Dungeon.hero, causeOfDeath);
+        Hero.reallyDie(Dungeon.hero(), causeOfDeath);
     }
 }

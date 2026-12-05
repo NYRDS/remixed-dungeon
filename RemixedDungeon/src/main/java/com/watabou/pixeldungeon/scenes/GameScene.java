@@ -179,7 +179,7 @@ public class GameScene extends PixelScene {
             throw new TrackedRuntimeException("Trying to create GameScene when level is nil!");
         }
 
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
 
         if (hero.invalid()) {
             // caveman: Crashlytics c212c8b3, chronic since 31.1 - restore sometimes leaves
@@ -527,7 +527,7 @@ public class GameScene extends PixelScene {
                 level.tileNameByCell(i);
             }
 
-            GLog.debug(Dungeon.hero.immunities().toString());
+            GLog.debug(Dungeon.hero().immunities().toString());
             //GLog.toFile(StringsManager.missingStrings.toString());
 
             if (!(level instanceof TestLevel) && !ModdingBase.inMod()) {
@@ -580,7 +580,7 @@ public class GameScene extends PixelScene {
             return;
         }
 
-        final Hero hero = Dungeon.hero;
+        final Hero hero = Dungeon.hero();
 
         if (hero.invalid()) {
             return;
@@ -629,8 +629,8 @@ public class GameScene extends PixelScene {
 
     @Override
     protected void onMenuPressed() {
-        if (Dungeon.hero.isReady()) {
-            selectItem(Dungeon.hero, null, WndBag.Mode.ALL, null);
+        if (Dungeon.hero().isReady()) {
+            selectItem(Dungeon.hero(), null, WndBag.Mode.ALL, null);
         }
     }
 
@@ -642,7 +642,7 @@ public class GameScene extends PixelScene {
             return;
         }
 
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
 
 
         if (!hero.isReady()) {
@@ -1007,7 +1007,7 @@ public class GameScene extends PixelScene {
     }
 
     public static void bossSlain() {
-        if (isSceneReady() && Dungeon.hero.isAlive()) {
+        if (isSceneReady() && Dungeon.hero().isAlive()) {
             Banner bossSlain = new Banner(BannerSprites.get(BannerSprites.Type.BOSS_SLAIN));
             bossSlain.show(0xFFFFFF, 0.3f, 5f);
             showBanner(bossSlain);
@@ -1061,7 +1061,7 @@ public class GameScene extends PixelScene {
 
     public static WndBag selectItemFromBag(WndBag.Listener listener, Bag bag, WndBag.Mode mode, String title) {
         cancelCellSelector();
-        WndBag wnd = new WndBag(Dungeon.hero.getBelongings(), bag, listener, mode, title);
+        WndBag wnd = new WndBag(Dungeon.hero().getBelongings(), bag, listener, mode, title);
         scene.add(wnd);
         return wnd;
     }
@@ -1090,7 +1090,7 @@ public class GameScene extends PixelScene {
     }
 
     static public boolean cancel() {
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
 
         if (hero.valid()) {
             hero.next();
@@ -1107,7 +1107,7 @@ public class GameScene extends PixelScene {
     }
 
     public static void ready() {
-        selectCell(defaultCellListener, Dungeon.hero);
+        selectCell(defaultCellListener, Dungeon.hero());
         QuickSlot.cancel();
     }
 
@@ -1119,7 +1119,7 @@ public class GameScene extends PixelScene {
             if (reset) {
                 toolbar.destroy();
 
-                toolbar = new Toolbar(Dungeon.hero);
+                toolbar = new Toolbar(Dungeon.hero());
                 toolbar.camera = uiCamera;
             }
 

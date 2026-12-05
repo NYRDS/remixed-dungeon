@@ -18,7 +18,7 @@ public class RespawnerActor extends Actor {
     @Override
     protected void act() {
 
-        final Hero hero = Dungeon.hero;
+        final Hero hero = Dungeon.hero();
 
         if(hero.isAlive()) {
 

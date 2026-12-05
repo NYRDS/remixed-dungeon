@@ -23,7 +23,7 @@ public class WndInGameMenu extends WndMenuCommon {
 	@Override
 	protected void createItems() {
 
-		Hero hero = Dungeon.hero;
+		Hero hero = Dungeon.hero();
 
 		if (hero.invalid()) {
 			GameLoop.switchScene(TitleScene.class);

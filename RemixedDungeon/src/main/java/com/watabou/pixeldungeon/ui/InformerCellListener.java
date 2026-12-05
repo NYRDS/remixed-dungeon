@@ -35,8 +35,8 @@ public class InformerCellListener implements CellSelector.Listener {
             return;
         }
 
-        if (cell == Dungeon.hero.getPos()) {
-            GameScene.show(ScriptedWindow.show("charWnd", Dungeon.hero, Dungeon.hero));
+        if (cell == Dungeon.hero().getPos()) {
+            GameScene.show(ScriptedWindow.show("charWnd", Dungeon.hero(), Dungeon.hero()));
             return;
         }
 

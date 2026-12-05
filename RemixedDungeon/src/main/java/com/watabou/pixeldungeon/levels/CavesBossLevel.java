@@ -149,7 +149,7 @@ public class CavesBossLevel extends BossLevel {
 		
 		super.pressHero( cell, hero );
 
-		if (!enteredArena && outsideEntranceRoom( cell ) && hero == Dungeon.hero) {
+		if (!enteredArena && outsideEntranceRoom( cell ) && hero == Dungeon.hero()) {
 
 			enteredArena = true;
 

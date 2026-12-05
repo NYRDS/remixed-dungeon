@@ -79,8 +79,8 @@ public class HeadlessTurnLimitedGame extends QuickModTest {
                             level.create();
 
                             // Initialize hero and other dungeon state for our test level
-                            if (com.watabou.pixeldungeon.Dungeon.hero == null) {
-                                com.watabou.pixeldungeon.Dungeon.hero = new com.watabou.pixeldungeon.actors.hero.Hero(com.nyrds.pixeldungeon.game.GameLoop.getDifficulty());
+                            if (com.watabou.pixeldungeon.Dungeon.hero() == null) {
+                                com.watabou.pixeldungeon.Dungeon.setHero(new com.watabou.pixeldungeon.actors.hero.Hero(com.nyrds.pixeldungeon.game.GameLoop.getDifficulty()));
                             }
 
                             GLog.i("Initialized TestLevel: %s", levelClass);
@@ -101,8 +101,8 @@ public class HeadlessTurnLimitedGame extends QuickModTest {
                             level.create();
 
                             // Initialize hero and other dungeon state for our test level
-                            if (com.watabou.pixeldungeon.Dungeon.hero == null) {
-                                com.watabou.pixeldungeon.Dungeon.hero = new com.watabou.pixeldungeon.actors.hero.Hero(com.nyrds.pixeldungeon.game.GameLoop.getDifficulty());
+                            if (com.watabou.pixeldungeon.Dungeon.hero() == null) {
+                                com.watabou.pixeldungeon.Dungeon.setHero(new com.watabou.pixeldungeon.actors.hero.Hero(com.nyrds.pixeldungeon.game.GameLoop.getDifficulty()));
                             }
 
                             GLog.i("Initialized custom level: %s", levelClass);

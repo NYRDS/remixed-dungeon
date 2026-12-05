@@ -27,7 +27,7 @@ public class WndRecipeChecker extends Window {
         // Calculate player's inventory
         Map<String, Integer> playerInventory = new HashMap<>();
         // Access the hero's belongings through the proper public method
-        for (Item item : Dungeon.hero.getBelongings().backpack.items) {
+        for (Item item : Dungeon.hero().getBelongings().backpack.items) {
             String itemName = item.getClass().getSimpleName();
             playerInventory.put(itemName, playerInventory.getOrDefault(itemName, 0) + item.quantity());
         }

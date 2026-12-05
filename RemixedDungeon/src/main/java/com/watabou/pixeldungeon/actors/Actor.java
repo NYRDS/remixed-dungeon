@@ -28,6 +28,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -51,6 +52,11 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     public float prevTime = -1;
 
     private boolean added = false;
+
+    // transient insertion sequence number - the deterministic tie-break for
+    // scheduling when two actors wake at the same time (identity hash order of
+    // the `all` set is not reproducible across runs)
+    private int seqKey;
 
     public static void setRealTimeMultiplier(float realTimeMultiplier) {
         Actor.realTimeMultiplier = realTimeMultiplier;
@@ -274,7 +280,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
                 min = a;
             }
         }
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
         boolean heroIn = hero != null && all.contains(hero);
         return "min=" + (min == null ? "null" : min.getClass().getSimpleName() + "@"
             + min.time + " alive=" + (min instanceof Char ? ((Char) min).isAlive() : "?"))
@@ -291,6 +297,8 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         }
         return hist;
     }
+    private static int actorSeq = 0;
+
     private static Actor current;
 
     private static float now = 0;
@@ -299,10 +307,13 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         time = now;
     }
 
-    public static final Multimap<Integer, Char> chars = MultimapBuilder.hashKeys().hashSetValues().build();
+    // linkedHashValues: neighbor/target scans iterate this - set order would
+    // make targeting ties nondeterministic
+    public static final Multimap<Integer, Char> chars = MultimapBuilder.hashKeys().linkedHashSetValues().build();
 
     public static void clearActors() {
         now = 0;
+        actorSeq = 0;
         chars.clear();
 
         for (Actor a : all) {
@@ -316,7 +327,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     }
 
     public static void fixTime() {
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
 
         if (hero.valid() && all.contains(hero)) {
             Statistics.duration = hero.actorTime();
@@ -336,7 +347,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     public static void init(@NotNull Level level) {
         clearActors();
 
-        addDelayed(Dungeon.hero, -Float.MIN_VALUE);
+        addDelayed(Dungeon.hero(), -Float.MIN_VALUE);
 
         for (Mob mob : level.mobs) {
             mob.regenSprite();
@@ -396,7 +407,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     }
 
     public static void processTurnBased(float elapsed) {
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
         if(!hero.isAlive()) {
             if(Util.isDebug()) {
                 return;
@@ -490,6 +501,12 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         all.removeAll(toRemove);
         copyOfAll = all.toArray(new Actor[0]);
 
+        // deterministic scan order (was HashSet order): time, then insertion seq
+        Arrays.sort(copyOfAll, (a1, a2) -> {
+            int result = Float.compare(a1.time, a2.time);
+            return result != 0 ? result : Integer.compare(a1.seqKey, a2.seqKey);
+        });
+
 
         for (Actor actor : copyOfAll) {
 
@@ -549,13 +566,14 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             }
             // caveman: exact ties fell to HashSet order - a pet could act
             // before the hero after a click. hero wins ties.
-            if (a1 == Dungeon.hero) {
+            if (a1 == Dungeon.hero()) {
                 return -1;
             }
-            if (a2 == Dungeon.hero) {
+            if (a2 == Dungeon.hero()) {
                 return 1;
             }
-            return 0;
+            // remaining ties fall back to insertion order, not set order
+            return Integer.compare(a1.seqKey, a2.seqKey);
         });
 
         return toActBeforeHero.get(0);
@@ -583,6 +601,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             return;
         }
 
+        actor.seqKey = ++actorSeq;
         all.add(actor);
 
         if(actor.time < new_time) {
@@ -618,11 +637,11 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
 
     @LuaInterface
     public static boolean heroMotionInProgress() {
-        if(!Dungeon.hero.valid()) {
+        if(!Dungeon.hero().valid()) {
             return false;
         }
 
-        return Dungeon.hero.getSprite().doingSomething();
+        return Dungeon.hero().getSprite().doingSomething();
     }
 
     @LuaInterface

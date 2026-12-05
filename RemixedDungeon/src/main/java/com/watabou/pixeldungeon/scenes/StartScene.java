@@ -129,7 +129,7 @@ public class StartScene extends PixelScene {
         btnLoad = new GameButton(StringsManager.getVar(R.string.StartScene_Load)) {
             @Override
             protected void onClick() {
-                Dungeon.hero = CharsList.DUMMY_HERO;
+                Dungeon.setHero(CharsList.DUMMY_HERO);
                 Dungeon.heroClass = curShield.cl;
 
                 GameLoop.addToScene(new LoadGameOptions());

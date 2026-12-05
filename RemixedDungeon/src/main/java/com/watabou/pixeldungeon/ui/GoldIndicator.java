@@ -51,7 +51,7 @@ public class GoldIndicator extends Component {
 			
 		}
 
-		int gold = Dungeon.hero.gold();
+		int gold = Dungeon.hero().gold();
 
 		if (gold != lastValue && !GamePreferences.toolStyle().equals(Tool.Size.Tiny.name())) {
 			

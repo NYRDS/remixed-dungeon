@@ -120,7 +120,7 @@ public class CharUtils {
     }
 
     public static void checkDeathReport(Char attacker, @NotNull Char victim, String desc) {
-        if (!victim.isAlive() && victim == Dungeon.hero) {
+        if (!victim.isAlive() && victim == Dungeon.hero()) {
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB),
                     Utils.indefinite(attacker.getName()), Dungeon.depth));
             GLog.n(desc, attacker.getName());
@@ -154,7 +154,7 @@ public class CharUtils {
         enemy.getSprite().centerEmitter().burst(SparkParticle.FACTORY, 3);
         enemy.getSprite().flash();
 
-        if (enemy == Dungeon.hero) {
+        if (enemy == Dungeon.hero()) {
             Camera.main.shake(2, 0.3f);
         }
     }
@@ -1128,7 +1128,7 @@ public class CharUtils {
         m.setState(MobAi.getStateByTag("Hunting"));
         level.spawnMob(m, 1);
 
-        m.getSprite().turnTo(pos, Dungeon.hero.getPos());
+        m.getSprite().turnTo(pos, Dungeon.hero().getPos());
 
         if (isVisible(m)) {
             CellEmitter.get(pos).burst(Speck.factory(Speck.STAR), 10);

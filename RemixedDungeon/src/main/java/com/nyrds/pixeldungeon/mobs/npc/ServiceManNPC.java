@@ -74,7 +74,7 @@ public class ServiceManNPC extends Mob {
     }
 
     private static int getLimit() {
-        return 4 + Dungeon.hero.lvl();
+        return 4 + Dungeon.hero().lvl();
     }
 
     public static void resetLimit() {

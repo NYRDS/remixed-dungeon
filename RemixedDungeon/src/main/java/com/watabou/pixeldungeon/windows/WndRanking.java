@@ -133,7 +133,7 @@ public class WndRanking extends WndTabbed {
         public StatsTab() {
             super();
 
-            Hero hero = Dungeon.hero;
+            Hero hero = Dungeon.hero();
             String heroClass = hero.className();
 
             IconTitle title = new IconTitle();
@@ -230,7 +230,7 @@ public class WndRanking extends WndTabbed {
             list = new ScrollableList(new Component());
             add(list);
 
-            Belongings stuff = Dungeon.hero.getBelongings();
+            Belongings stuff = Dungeon.hero().getBelongings();
             addItem(stuff.getItemFromSlot(Belongings.Slot.WEAPON));
             addItem(stuff.getItemFromSlot(Belongings.Slot.LEFT_HAND));
             addItem(stuff.getItemFromSlot(Belongings.Slot.ARMOR));

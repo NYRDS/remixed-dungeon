@@ -1,6 +1,6 @@
 package com.nyrds.lua;
 
-import java.util.Random;
+import com.watabou.utils.Random;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.LibFunction;
 import org.luaj.vm2.lib.jse.JseMathLib;
@@ -16,15 +16,16 @@ public class RpdMathLib extends JseMathLib {
         return math;
     }
 
+    // routes through the seeded game stream (watabou.utils.Random) - a private
+    // java.util.Random here would silently break lockstep determinism
     static class random extends LibFunction {
-        final Random random = new Random();
         public LuaValue call() {
-            return valueOf( random.nextDouble() );
+            return valueOf( Random.nextStreamDouble() );
         }
         public LuaValue call(LuaValue a) {
             int m = a.checkint();
             if (m<1) argerror(1, "interval is empty");
-            return valueOf( 1 + random.nextInt(m) );
+            return valueOf( 1 + Random.nextStreamInt(m) );
         }
         public LuaValue call(LuaValue a, LuaValue b) {
             int m = a.checkint();
@@ -38,7 +39,7 @@ public class RpdMathLib extends JseMathLib {
                 n = n ^ m ^ (m = n);
             }
 
-            return valueOf( m + random.nextInt(n+1-m) );
+            return valueOf( m + Random.nextStreamInt(n+1-m) );
         }
 
     }

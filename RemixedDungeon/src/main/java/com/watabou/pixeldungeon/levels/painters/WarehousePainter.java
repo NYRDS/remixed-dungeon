@@ -21,7 +21,7 @@ public class WarehousePainter extends Painter {
 		
 		for (int i=room.left + 1; i < room.right; i++) {
 			for (int j=room.top + 1; j < room.bottom; j++) {
-				if(Math.random() < 0.5) {
+				if(Random.Float() < 0.5) {
 					level.addLevelObject(LevelObjectsFactory.createCustomObject(level, LevelObjectsFactory.BARREL, level.cell(i, j)));
 				} else {
 					Item prize = Random.oneOf(Treasury.getLevelTreasury().random(Treasury.Category.BULLETS),

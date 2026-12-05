@@ -92,8 +92,33 @@ public class Dungeon {
     @Getter
     private static int facilitations;
 
+    /**
+     * Deprecated mutable field - kept ONLY so lua mods keep working: they read
+     * the hero via luajava reflection (RPD.Dungeon.hero) which resolves real
+     * static fields. In-tree code must use {@link #hero()} and assign through
+     * {@link #setHero(Hero)} so the backing store can become a registry later
+     * without touching call sites.
+     */
+    @Deprecated
     @NotNull
     public static Hero hero = CharsList.DUMMY_HERO;
+
+    /**
+     * Canonical hero access. Never null: the empty state is the DummyHero
+     * sentinel (valid() == false).
+     */
+    @NotNull
+    public static Hero hero() {
+        return hero;
+    }
+
+    /**
+     * The only sanctioned way to (re)point the hero - new game, load, reset,
+     * rankings preview swap all funnel through here.
+     */
+    public static void setHero(@NotNull Hero newHero) {
+        hero = newHero;
+    }
 
     public static Level level;
     public static String levelId;
@@ -103,6 +128,28 @@ public class Dungeon {
     private static long lastSaveTimestamp;
 
     public static String gameId;
+
+    // seed of the deterministic game RNG stream (Random.seedNewGame); kept so
+    // every save/load round-trip resumes the same stream a peer would derive
+    private static long rngSeed;
+
+    // one-shot seed override consumed by the next init() - deterministic tests
+    // force it before startNewGame so even the first level gen is reproducible
+    private static long forcedNextSeed = 0;
+
+    public static void forceNextGameSeed(long seed) {
+        forcedNextSeed = seed;
+    }
+
+    public static long getRngSeed() {
+        return rngSeed;
+    }
+
+    // re-point the live stream (debug/test seeding); persisted on next save
+    public static void setRngSeed(long seed) {
+        rngSeed = seed;
+        Random.seedNewGame(seed);
+    }
 
     private static boolean realtime;
 
@@ -199,7 +246,7 @@ public class Dungeon {
         chasmItems.clear();
         chasmItemDepths.clear();
 
-        hero = CharsList.DUMMY_HERO;
+        setHero(CharsList.DUMMY_HERO);
     }
 
     public static void init() {
@@ -209,6 +256,14 @@ public class Dungeon {
                 SaveUtils.deleteLevels(heroClass);
 
                 gameId = String.valueOf(SystemTime.now());
+
+                if (forcedNextSeed != 0) {
+                    rngSeed = forcedNextSeed;
+                    forcedNextSeed = 0;
+                } else {
+                    rngSeed = new java.util.Random().nextLong();
+                }
+                Random.seedNewGame(rngSeed);
 
                 reset();
 
@@ -229,7 +284,7 @@ public class Dungeon {
 
                 Room.shuffleTypes();
 
-                hero = new Hero(GameLoop.getDifficulty());
+                setHero(new Hero(GameLoop.getDifficulty()));
 
                 heroClass.initHero(hero);
 
@@ -279,7 +334,7 @@ public class Dungeon {
 
                 level = DungeonGenerator.createLevel(pos);
 
-                Dungeon.hero.setPos(level.entrance);
+                Dungeon.hero().setPos(level.entrance);
 
                 Statistics.qualifiedForNoKilling = !DungeonGenerator.getLevelProperty(level.levelId, "isSafe", false);
             } finally {
@@ -548,6 +603,9 @@ public class Dungeon {
     private static final String CHASM_ITEMS = "chasmItems";
     private static final String CHASM_ITEMS_DEPTHS = "chasmItemsDepths";
     private static final String GAME_ID = "game_id";
+    // bundle has no long support - the run seed travels as a hi/lo int pair
+    private static final String RNG_SEED_HI = "rngSeedHi";
+    private static final String RNG_SEED_LO = "rngSeedLo";
     private static final String MOVE_TIMEOUT = "move_timeout";
     private static final String LAST_USED_ID = "lastUsedId";
     private static final String MOD = "mod";
@@ -564,89 +622,96 @@ public class Dungeon {
     }
 
     public static void saveGame(String fileName) throws IOException {
-        Bundle bundle = new Bundle();
+        Random.enterDeterministicScope();
+        try {
+            Bundle bundle = new Bundle();
 
-        bundle.put(GAME_ID, gameId);
-        bundle.put(VERSION, GameLoop.version);
-        bundle.put(HERO, hero);
-        bundle.put(DEPTH, depth);
+            bundle.put(GAME_ID, gameId);
+            bundle.put(VERSION, GameLoop.version);
+            bundle.put(HERO, hero);
+            bundle.put(DEPTH, depth);
 
-        // hero-owned pets live in level.mobs in memory but are persisted here,
-        // never inside level save files
-        List<Mob> heroPets = new ArrayList<>();
-        if (level != null) {
-            for (Mob mob : level.mobs) {
-                if (mob.getOwner() instanceof Hero) {
-                    mob.levelId = level.levelId; // stamp the level the pet's pos belongs to
+            bundle.put(RNG_SEED_HI, (int) (rngSeed >> 32));
+            bundle.put(RNG_SEED_LO, (int) rngSeed);
+
+            // hero-owned pets live in level.mobs in memory but are persisted here,
+            // never inside level save files
+            List<Mob> heroPets = new ArrayList<>();
+            if (level != null) {
+                for (Mob mob : level.mobs) {
+                    if (mob.getOwner() instanceof Hero) {
+                        mob.levelId = level.levelId; // stamp the level the pet's pos belongs to
+                        heroPets.add(mob);
+                    }
+                }
+            }
+            for (Mob mob : restoredFollowers) {
+                if (!heroPets.contains(mob)) {
                     heroPets.add(mob);
                 }
             }
-        }
-        for (Mob mob : restoredFollowers) {
-            if (!heroPets.contains(mob)) {
-                heroPets.add(mob);
+            bundle.put(PETS, heroPets);
+
+            bundle.put(CHASM_ITEMS, chasmItems);
+            int[] chasmDepths = new int[chasmItemDepths.size()];
+            for (int i = 0; i < chasmDepths.length; i++) {
+                chasmDepths[i] = chasmItemDepths.get(i);
             }
+            bundle.put(CHASM_ITEMS_DEPTHS, chasmDepths);
+
+            bundle.put(POS, potionOfStrength);
+            bundle.put(SOU, scrollsOfUpgrade);
+            bundle.put(AS, arcaneStyli);
+            bundle.put(DV, dewVial);
+            bundle.put(WT, transmutation);
+
+            bundle.put(REALTIME, realtime);
+            bundle.put(CHALLENGES, getChallenges());
+            bundle.put(FACILITATIONS, facilitations);
+
+            int count = 0;
+            int[] ids = new int[chapters.size()];
+            for (Integer id : chapters) {
+                ids[count++] = id;
+            }
+            bundle.put(CHAPTERS, ids);
+
+            // quest statics bundle node (QUESTS) is gone - all quest state lives
+            // in scripts/lib/quest.lua storage (SCRIPTS_DATA bundle node)
+
+            Room.storeRoomsInBundle(bundle);
+
+            Statistics.storeInBundle(bundle);
+            Journal.storeInBundle(bundle);
+            Logbook.storeInBundle(bundle);
+
+            Item.saveScrollStatus(bundle);
+            Item.savePotionStatus(bundle);
+            EquipableItem.saveWandStatus(bundle);
+            EquipableItem.saveRingStatus(bundle);
+            QuickSlot.save(bundle);
+
+            Bundle badges = new Bundle();
+            Badges.saveLocal(badges);
+            bundle.put(BADGES, badges);
+
+            bundle.put(MOVE_TIMEOUT, moveTimeoutIndex);
+
+            bundle.put(SCRIPTS_DATA,
+                    LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeGameData").call().checkjstring());
+
+            bundle.put(LAST_USED_ID, EntityIdSource.getNextId());
+            CharsList.storeInBundle(bundle);
+            bundle.put(MOD, ModdingBase.activeMod());
+
+            OutputStream output = FileSystem.getOutputStream(fileName);
+            Bundle.write(bundle, output);
+            output.close();
+
+            saveModData();
+        } finally {
+            Random.exitDeterministicScope();
         }
-        bundle.put(PETS, heroPets);
-
-        bundle.put(CHASM_ITEMS, chasmItems);
-        int[] chasmDepths = new int[chasmItemDepths.size()];
-        for (int i = 0; i < chasmDepths.length; i++) {
-            chasmDepths[i] = chasmItemDepths.get(i);
-        }
-        bundle.put(CHASM_ITEMS_DEPTHS, chasmDepths);
-
-        bundle.put(POS, potionOfStrength);
-        bundle.put(SOU, scrollsOfUpgrade);
-        bundle.put(AS, arcaneStyli);
-        bundle.put(DV, dewVial);
-        bundle.put(WT, transmutation);
-
-        bundle.put(REALTIME, realtime);
-        bundle.put(CHALLENGES, getChallenges());
-        bundle.put(FACILITATIONS, facilitations);
-
-        int count = 0;
-        int[] ids = new int[chapters.size()];
-        for (Integer id : chapters) {
-            ids[count++] = id;
-        }
-        bundle.put(CHAPTERS, ids);
-
-        // quest statics bundle node (QUESTS) is gone - all quest state lives
-        // in scripts/lib/quest.lua storage (SCRIPTS_DATA bundle node)
-
-        Room.storeRoomsInBundle(bundle);
-
-        Statistics.storeInBundle(bundle);
-        Journal.storeInBundle(bundle);
-        Logbook.storeInBundle(bundle);
-
-        Item.saveScrollStatus(bundle);
-        Item.savePotionStatus(bundle);
-        EquipableItem.saveWandStatus(bundle);
-        EquipableItem.saveRingStatus(bundle);
-        QuickSlot.save(bundle);
-
-        Bundle badges = new Bundle();
-        Badges.saveLocal(badges);
-        bundle.put(BADGES, badges);
-
-        bundle.put(MOVE_TIMEOUT, moveTimeoutIndex);
-
-        bundle.put(SCRIPTS_DATA,
-                LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeGameData").call().checkjstring());
-
-        bundle.put(LAST_USED_ID, EntityIdSource.getNextId());
-        CharsList.storeInBundle(bundle);
-        bundle.put(MOD, ModdingBase.activeMod());
-
-        OutputStream output = FileSystem.getOutputStream(fileName);
-        Bundle.write(bundle, output);
-        output.close();
-
-        saveModData();
-
     }
 
     private static void saveModData() throws IOException {
@@ -728,7 +793,7 @@ public class Dungeon {
             return;
         }
 
-        if(! Dungeon.hero.isAlive()) {
+        if(! Dungeon.hero().isAlive()) {
             return;
         }
 
@@ -755,6 +820,8 @@ public class Dungeon {
     }
 
     private static void loadGameFromBundle(Bundle bundle, boolean fullLoad) {
+        Random.enterDeterministicScope();
+        try {
 
         String saveMod = bundle.optString(MOD, ModdingBase.REMIXED);
         String activeMod = ModdingBase.activeMod();
@@ -769,6 +836,17 @@ public class Dungeon {
         }
 
         Dungeon.gameId = bundle.optString(GAME_ID, Utils.UNKNOWN);
+
+        // resume the deterministic stream from the saved seed; saves older than
+        // the seed feature derive a stable per-save seed from the gameId
+        if (bundle.contains(RNG_SEED_HI) || bundle.contains(RNG_SEED_LO)) {
+            rngSeed = ((long) bundle.optInt(RNG_SEED_HI, 0) << 32)
+                    | (bundle.optInt(RNG_SEED_LO, 0) & 0xFFFFFFFFL);
+        } else {
+            rngSeed = Dungeon.gameId.hashCode();
+        }
+        Random.seedNewGame(rngSeed);
+
         EntityIdSource.setLastUsedId(bundle.optInt(LAST_USED_ID, 1));
         CharsList.restoreFromBundle(bundle);
 
@@ -827,8 +905,9 @@ public class Dungeon {
 
         String version = bundle.getString(VERSION);
 
-        hero = (Hero) bundle.get(HERO);
-        if (hero == null) {
+        setHero((Hero) bundle.get(HERO));
+        if (hero() == null) {
+            setHero(CharsList.DUMMY_HERO);
             throw new TrackedRuntimeException("no hero in bundle");
         }
 
@@ -847,6 +926,9 @@ public class Dungeon {
         }
 
         moveTimeoutIndex = GamePreferences.limitTimeoutIndex(bundle.optInt(MOVE_TIMEOUT, Integer.MAX_VALUE));
+        } finally {
+            Random.exitDeterministicScope();
+        }
     }
 
     private static void loadGame(String fileName, boolean fullLoad) throws IOException {
@@ -890,7 +972,7 @@ public class Dungeon {
                 String levelId = next.levelId;
 
                 if (Dungeon.level != null) {
-                    CharsList.remove(Dungeon.hero.getId());
+                    CharsList.remove(Dungeon.hero().getId());
                     for (var mob : Dungeon.level.mobs) {
                         CharsList.remove(mob.getId());
                     }

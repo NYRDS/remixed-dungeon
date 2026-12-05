@@ -37,7 +37,6 @@ import com.watabou.utils.Rect;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 
@@ -245,7 +244,9 @@ public class Room extends Rect implements Graph.Node, Bundlable {
 	}
 	
 	public static void shuffleTypes() {
-		Collections.shuffle(SPECIALS);
+		// Collections.shuffle would consume its own unseeded Random and bypass
+		// the deterministic game stream
+		Random.shuffle(SPECIALS);
 	}
 	
 	public static void useType( Type type ) {

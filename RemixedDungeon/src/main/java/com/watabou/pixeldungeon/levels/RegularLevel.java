@@ -19,6 +19,7 @@ import com.watabou.utils.Random;
 import com.watabou.utils.Rect;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import lombok.SneakyThrows;
@@ -28,7 +29,7 @@ import org.jetbrains.annotations.NotNull;
 public abstract class RegularLevel extends CustomLevel {
 
 	@NotNull
-	protected HashSet<Room> rooms = new HashSet<>();
+	protected HashSet<Room> rooms = new LinkedHashSet<>(); // insertion-ordered: levelgen picks are order-sensitive
 
 	private final ArrayList<Room> exits = new ArrayList<>();
 
@@ -392,7 +393,7 @@ public abstract class RegularLevel extends CustomLevel {
 			split(new Rect(rect.left, rect.top, rect.right, vh));
 			split(new Rect(rect.left, vh, rect.right, rect.bottom));
 
-		} else if ((Math.random() <= (minRoomSize * minRoomSize / rect.square()) && w <= maxRoomSize && h <= maxRoomSize) || w < minRoomSize || h < minRoomSize) {
+		} else if ((Random.Float() <= (minRoomSize * minRoomSize / rect.square()) && w <= maxRoomSize && h <= maxRoomSize) || w < minRoomSize || h < minRoomSize) {
 
 			rooms.add((Room) new Room().set(rect));
 
@@ -770,7 +771,7 @@ public abstract class RegularLevel extends CustomLevel {
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 
-		rooms = new HashSet<>(bundle.getCollection("rooms", Room.class));
+		rooms = new LinkedHashSet<>(bundle.getCollection("rooms", Room.class));
 		for (Room r : rooms) {
 			if (r.type == Type.WEAK_FLOOR) {
 				weakFloorCreated = true;

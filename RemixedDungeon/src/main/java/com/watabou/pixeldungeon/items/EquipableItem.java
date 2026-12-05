@@ -1099,7 +1099,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			if (alwaysKnown) {
 				return super.info();
 			}
-			if (isEquipped(Dungeon.hero)) {
+			if (isEquipped(Dungeon.hero())) {
 				return Utils.format(R.string.Ring_Info3a, desc(), name(), (isCursed() ? StringsManager.getVar(R.string.Ring_Info3b) : "."));
 			} else if (isCursed() && isCursedKnown()) {
 				return Utils.format(R.string.Ring_Info4, desc(), name());
@@ -1128,7 +1128,7 @@ public class EquipableItem extends Item implements UnknownItem {
 
 		String name = name();
 
-		final Char hero = Dungeon.hero;
+		final Char hero = Dungeon.hero();
 
 		if (isLevelKnown()) {
 			info.append(p);
@@ -1179,7 +1179,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		info.append(Utils.capitalize(Utils.format(R.string.MeleeWeapon_Info1a, name, quality, tier())));
 		info.append(" ");
 
-		final Hero hero = Dungeon.hero;
+		final Hero hero = Dungeon.hero();
 		if (isLevelKnown()) {
 			info.append(Utils.format(R.string.MeleeWeapon_Info2a, (MIN + (MAX - MIN) / 2)));
 		} else {
@@ -1259,7 +1259,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		info.append(Utils.format(R.string.MissileWeapon_Info1, MIN + (MAX - MIN) / 2));
 		info.append(" ");
 
-		final Char hero = Dungeon.hero;
+		final Char hero = Dungeon.hero();
 
 		if (hero.getBelongings().backpack.items.contains(this)) {
 			int effectiveSTR = hero.effectiveSTR();
@@ -1904,7 +1904,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			}
 		}
 
-		if (encumbrance > 0 && Math.random() < 0.05) {
+		if (encumbrance > 0 && Random.Float() < 0.05) {
 			user.yell(Utils.format(R.string.Accuracy_Decreased, name()));
 		}
 
@@ -1926,7 +1926,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			encumbrance -= 2;
 		}
 
-		if (encumbrance > 0 && Math.random() < 0.05) {
+		if (encumbrance > 0 && Random.Float() < 0.05) {
 			user.yell(Utils.format(R.string.AttackDelay_Increased, name()));
 		}
 

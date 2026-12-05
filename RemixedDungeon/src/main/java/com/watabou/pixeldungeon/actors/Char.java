@@ -81,6 +81,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -212,7 +213,8 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     protected final Set<String> immunities = new HashSet<>();
     protected final Set<String> resistances = new HashSet<>();
 
-    protected final Set<Buff> buffs = new HashSet<>();
+    // insertion-ordered: deterministic buff act/detach/save order for lockstep
+    protected final Set<Buff> buffs = new LinkedHashSet<>();
 
     private Map<String, Number> spellsUsage = new HashMap<>();
 
@@ -281,7 +283,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
         boolean newMob = false;
 
-        if (checkEnemyVisibility(visible, Dungeon.hero)) {
+        if (checkEnemyVisibility(visible, Dungeon.hero())) {
             newMob = true;
         }
 
@@ -561,7 +563,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                 enemySprite.bloodBurstA(mySprite.center(), effectiveDamage);
                 enemySprite.flash();
 
-                if (!enemy.isAlive() && enemy != Dungeon.hero) {
+                if (!enemy.isAlive() && enemy != Dungeon.hero()) {
                     GLog.i(StringsManager.getVars(R.array.Char_Defeat)[getGender()], getName(), enemy.getName_objective());
                 }
             }
@@ -573,7 +575,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             if (visibleFight) {
                 String defense = enemy.defenseVerb();
                 enemy.showStatus(CharSprite.NEUTRAL, defense);
-                if (this == Dungeon.hero) {
+                if (this == Dungeon.hero()) {
                     GLog.i(StringsManager.getVar(R.string.Char_YouMissed), enemy.getName(), defense);
                 } else {
                     GLog.i(StringsManager.getVar(R.string.Char_SmbMissed), enemy.getName(), defense, getName());
@@ -1211,7 +1213,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             Door.enter(getPos());
         }
 
-        if (this != Dungeon.hero) {
+        if (this != Dungeon.hero()) {
             getSprite().setVisible(Dungeon.isCellVisible(cell) && invisible >= 0);
         }
     }

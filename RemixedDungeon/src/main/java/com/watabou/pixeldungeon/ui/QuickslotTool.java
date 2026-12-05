@@ -37,7 +37,7 @@ class QuickslotTool extends Tool {
             Spell.SpellItem spell = (Spell.SpellItem)slot.getQuickslotItem();
             cooldownMeter.setX(base.getX());
             cooldownMeter.setY(base.getY());
-            cooldownMeter.size(base.width(), base.height() * (1 - spell.spell().getCooldownFactor(Dungeon.hero)));
+            cooldownMeter.size(base.width(), base.height() * (1 - spell.spell().getCooldownFactor(Dungeon.hero())));
             cooldownMeter.setVisible(true);
         } else {
             cooldownMeter.setVisible(false);

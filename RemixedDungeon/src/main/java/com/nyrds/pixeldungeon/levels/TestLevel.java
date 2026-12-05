@@ -125,7 +125,7 @@ public class TestLevel extends RegularLevel {
 	public void runEquipTest() {
 		List<Item> items = ItemFactory.allItems();
 
-		int oldDifficulty = Dungeon.hero.getDifficulty();
+		int oldDifficulty = Dungeon.hero().getDifficulty();
 
 		Hero hero = new Hero(2);
 
@@ -176,7 +176,7 @@ public class TestLevel extends RegularLevel {
 		hero.resetBelongings(initial);
 		hero.postpone(0);
 
-		Dungeon.hero.setDifficulty(oldDifficulty);
+		Dungeon.hero().setDifficulty(oldDifficulty);
 	}
 
 	protected void testItemActions(Hero hero, Item item) {

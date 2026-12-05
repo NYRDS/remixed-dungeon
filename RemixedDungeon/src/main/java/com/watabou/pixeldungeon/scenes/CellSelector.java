@@ -50,7 +50,7 @@ public class CellSelector extends TouchArea implements IWindow {
 	}
 	
 	public void select( int cell ) {
-		Hero hero = Dungeon.hero;
+		Hero hero = Dungeon.hero();
 
 		enabled = hero.isAlive();
 

@@ -34,7 +34,7 @@ public class MovieRewardTask implements Runnable {
                 if(needReward) {
                     GLog.p(StringsManager.getVar(R.string.WndMovieTheatre_Ok));
                     if(Hero.movieRewardPrize != null) {
-                        Dungeon.hero.collect(Hero.movieRewardPrize);
+                        Dungeon.hero().collect(Hero.movieRewardPrize);
                         Hero.movieRewardPrize = ItemsList.DUMMY;
                     }
 

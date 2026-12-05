@@ -308,7 +308,7 @@ public class CityBossLevel extends BossLevel {
 		}
 		// caveman: expose whether hero is armed for PalaceServants.lua.
 		if ("heroIsArmed".equals(key)) {
-			return heroUnarmed(Dungeon.hero) ? "false" : "true";
+			return heroUnarmed(Dungeon.hero()) ? "false" : "true";
 		}
 		return super.getProperty(key, defVal);
 	}
@@ -350,7 +350,7 @@ public class CityBossLevel extends BossLevel {
 		// With HALL_HEIGHT=16 the board bottom ring ends 3 rows before the wall; place the hero there.
 		int heroCell = cell(left + size / 2, top + size + 1);
 		if (cellValid(heroCell) && passable[heroCell]) {
-			CharUtils.appear(Dungeon.hero, heroCell);
+			CharUtils.appear(Dungeon.hero(), heroCell);
 		}
 
 		GameScene.updateMap();
@@ -415,7 +415,7 @@ public class CityBossLevel extends BossLevel {
 
 		super.pressHero( cell, hero );
 
-		if (!enteredArena && outsideEntranceRoom( cell ) && hero == Dungeon.hero) {
+		if (!enteredArena && outsideEntranceRoom( cell ) && hero == Dungeon.hero()) {
 
 			enteredArena = true;
 
@@ -467,10 +467,10 @@ public class CityBossLevel extends BossLevel {
 				if (mob.getOwner() instanceof Hero) {
 					continue;
 				}
-				if (mob.friendly(Dungeon.hero)) {
+				if (mob.friendly(Dungeon.hero())) {
 					mob.setFraction(com.watabou.pixeldungeon.actors.mobs.Fraction.DUNGEON);
 					mob.setState(com.nyrds.pixeldungeon.ai.MobAi.getStateByTag("Hunting"));
-					mob.beckon(Dungeon.hero.getPos());
+					mob.beckon(Dungeon.hero().getPos());
 				}
 			}
 		}

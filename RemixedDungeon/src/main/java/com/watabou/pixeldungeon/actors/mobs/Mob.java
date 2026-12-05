@@ -378,8 +378,8 @@ public class Mob extends Char implements IZapper {
                 }
             }
 
-            if (Dungeon.hero != null) {
-                getSprite().turnTo(pos, Dungeon.hero.getPos());
+            if (Dungeon.hero() != null) {
+                getSprite().turnTo(pos, Dungeon.hero().getPos());
             }
         }
 
@@ -737,7 +737,7 @@ public class Mob extends Char implements IZapper {
 
         Badges.validateRare(this);
 
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
 
         if (isPet()) { // pets die quietly otherwise - the hero often can't even see the fight
             GLog.n(Utils.format(R.string.Mob_PetDied, getName()));
@@ -1152,7 +1152,7 @@ public class Mob extends Char implements IZapper {
     @LuaInterface
     public void loot(Object loot, float lootChance) {
 
-        if (Dungeon.hero.lvl() > maxLvl + 2 + lvl() && !isBoss) {
+        if (Dungeon.hero().lvl() > maxLvl + 2 + lvl() && !isBoss) {
             return;
         }
 

@@ -122,7 +122,7 @@ public class Tui {
 				attack(arg);
 				return true;
 			case "pick":
-				action(new PickUp(Dungeon.hero.getPos()));
+				action(new PickUp(Dungeon.hero().getPos()));
 				return true;
 			case "unlock":
 				action(new Unlock(cellFromDir(arg)));
@@ -189,10 +189,10 @@ public class Tui {
 	private int cellFromDir(String arg) {
 		int[] d = DIRS.get(arg.toLowerCase());
 		if (d == null) {
-			return Dungeon.hero.getPos();
+			return Dungeon.hero().getPos();
 		}
 		Level level = Dungeon.level;
-		int pos = Dungeon.hero.getPos();
+		int pos = Dungeon.hero().getPos();
 		int x = pos % level.getWidth() + d[0];
 		int y = pos / level.getWidth() + d[1];
 		return level.cellValid(x, y) ? x + y * level.getWidth() : pos;
@@ -217,7 +217,7 @@ public class Tui {
 
 	private int stairsCell(boolean down) {
 		Level level = Dungeon.level;
-		int pos = Dungeon.hero.getPos();
+		int pos = Dungeon.hero().getPos();
 		if (down && level.isExit(pos)) {
 			return pos;
 		}
@@ -241,34 +241,34 @@ public class Tui {
 	}
 
 	private void action(com.nyrds.pixeldungeon.ml.actions.CharAction action) {
-		if (Dungeon.hero == null || Dungeon.level == null) {
+		if (Dungeon.hero() == null || Dungeon.level == null) {
 			System.out.println("no game running");
 			return;
 		}
-		GameLoop.pushUiTask(() -> Dungeon.hero.nextAction(action));
+		GameLoop.pushUiTask(() -> Dungeon.hero().nextAction(action));
 	}
 
 	private void waitTurns(int turns) {
 		for (int i = 0; i < turns; i++) {
-			if (Dungeon.hero == null) {
+			if (Dungeon.hero() == null) {
 				System.out.println("no game running");
 				return;
 			}
-			if (!Dungeon.hero.isAlive()) {
+			if (!Dungeon.hero().isAlive()) {
 				System.out.println("hero died while waiting");
 				return;
 			}
-			GameLoop.pushUiTaskAndWait(() -> Dungeon.hero.spendAndNext(1f));
+			GameLoop.pushUiTaskAndWait(() -> Dungeon.hero().spendAndNext(1f));
 		}
 		System.out.println("waited " + turns + " turns");
 	}
 
 	private void printStatus() {
-		if (Dungeon.hero == null || Dungeon.level == null) {
+		if (Dungeon.hero() == null || Dungeon.level == null) {
 			System.out.println("no game running");
 			return;
 		}
-		Hero hero = Dungeon.hero;
+		Hero hero = Dungeon.hero();
 		Level level = Dungeon.level;
 		int pos = hero.getPos();
 		System.out.printf("%s  hp %d/%d  depth %d (%s)  pos %d,%d  lvl %d  exp/next %d%n",
@@ -295,7 +295,7 @@ public class Tui {
 						mob.name(),
 						mob.hp(), mob.ht(),
 						pos % level.getWidth(), pos / level.getWidth(),
-						mob.friendly(Dungeon.hero) ? " (friendly)" : "");
+						mob.friendly(Dungeon.hero()) ? " (friendly)" : "");
 			}
 		}
 		if (!any) {
@@ -304,12 +304,12 @@ public class Tui {
 	}
 
 	private void printInv() {
-		if (Dungeon.hero == null) {
+		if (Dungeon.hero() == null) {
 			System.out.println("no game running");
 			return;
 		}
 		int i = 1;
-		for (Item item : Dungeon.hero.getBelongings().backpack.items) {
+		for (Item item : Dungeon.hero().getBelongings().backpack.items) {
 			System.out.printf("%2d) %-24s %s%n", i++, item.name(), item.status() != null ? "[" + item.status() + "]" : "");
 		}
 	}
@@ -322,7 +322,7 @@ public class Tui {
 		Level level = Dungeon.level;
 		int width = level.getWidth();
 		int height = level.getHeight();
-		int heroPos = Dungeon.hero != null ? Dungeon.hero.getPos() : -1;
+		int heroPos = Dungeon.hero() != null ? Dungeon.hero().getPos() : -1;
 
 		StringBuilder sb = new StringBuilder();
 		for (int y = 0; y < height; y++) {
@@ -348,7 +348,7 @@ public class Tui {
 		if (Dungeon.visible[cell]) {
 			for (Mob mob : Dungeon.level.mobs) {
 				if (mob.getPos() == cell) {
-					return mob.friendly(Dungeon.hero) ? 'p' : 'g';
+					return mob.friendly(Dungeon.hero()) ? 'p' : 'g';
 				}
 			}
 			if (level.isExit(cell)) {

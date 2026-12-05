@@ -38,8 +38,8 @@ import com.watabou.pixeldungeon.levels.SewerBossLevel;
 import com.watabou.pixeldungeon.levels.SewerLevel;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndStory;
+import com.watabou.utils.Random;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -335,32 +335,39 @@ public class DungeonGenerator {
 	@NotNull
 	@SneakyThrows
 	public static Level createLevel(@NotNull Position pos) {
-		Actor.clearActors();
-		String newLevelKind = getLevelKind(pos.levelId);
-		Class<? extends Level> levelClass = mLevelKindList.get(newLevelKind);
+		// level generation consumes the seeded stream even when called outside
+		// the logic step (scene create on the render thread)
+		Random.enterDeterministicScope();
+		try {
+			Actor.clearActors();
+			String newLevelKind = getLevelKind(pos.levelId);
+			Class<? extends Level> levelClass = mLevelKindList.get(newLevelKind);
 
-		if (levelClass == null) {
-			ModError.doReport(newLevelKind, new Exception("unknown level kind"));
-			levelClass = DeadEndLevel.class;
+			if (levelClass == null) {
+				ModError.doReport(newLevelKind, new Exception("unknown level kind"));
+				levelClass = DeadEndLevel.class;
+			}
+
+			String levelId = pos.levelId;
+
+			Level ret = createFromId(levelId,levelClass);
+
+			JSONObject levelDesc = mLevels.getJSONObject(levelId);
+
+			int xs = 32;
+			int ys = 32;
+			if(levelDesc.has("size")) {
+				JSONArray levelSize = levelDesc.getJSONArray("size");
+				xs = levelSize.optInt(0, 32);
+				ys = levelSize.optInt(1, 32);
+			}
+
+			ret.create(xs, ys);
+
+			return ret;
+		} finally {
+			Random.exitDeterministicScope();
 		}
-
-		String levelId = pos.levelId;
-
-		Level ret = createFromId(levelId,levelClass);
-
-		JSONObject levelDesc = mLevels.getJSONObject(levelId);
-
-		int xs = 32;
-		int ys = 32;
-		if(levelDesc.has("size")) {
-			JSONArray levelSize = levelDesc.getJSONArray("size");
-			xs = levelSize.optInt(0, 32);
-			ys = levelSize.optInt(1, 32);
-		}
-
-		ret.create(xs, ys);
-
-		return ret;
 	}
 
 	public static void showStory(Level level) {
@@ -431,7 +438,7 @@ public class DungeonGenerator {
 			ret.add(levelIds.getString(i));
 		}
 
-		Collections.shuffle(ret);
+		Random.shuffle(ret);
 
 		return ret;
 	}

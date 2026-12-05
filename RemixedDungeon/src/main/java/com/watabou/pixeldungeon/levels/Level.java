@@ -71,6 +71,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -485,7 +486,7 @@ public abstract class Level implements Bundlable {
 	public String levelId;
 
 	private Set<ScriptedActor>                    scripts = new HashSet<>();
-	public  Set<Mob>                              mobs    = new HashSet<>();
+	public  Set<Mob>                              mobs    = new LinkedHashSet<>(); // insertion-ordered: deterministic iteration for lockstep
 	public  Map<String, Blob>                     blobs   = new HashMap<>();
 	private Map<Integer, Heap>                    heaps   = new HashMap<>();
 	public final Map<Integer,Map<Integer,LevelObject>> objects = new HashMap<>();
@@ -717,7 +718,7 @@ public abstract class Level implements Bundlable {
 	public void restoreFromBundle(Bundle bundle) {
 
 		scripts = new HashSet<>();
-		mobs = new HashSet<>();
+		mobs = new LinkedHashSet<>();
 		heaps = new HashMap<>();
 		blobs = new HashMap<>();
 
@@ -1029,7 +1030,7 @@ public abstract class Level implements Bundlable {
 	@LuaInterface
 	@TestOnly
 	public int randomTestDestination() {
-		return getNearestTerrain(Dungeon.hero.getPos(), new RandomDestinationForAutoTest());
+		return getNearestTerrain(Dungeon.hero().getPos(), new RandomDestinationForAutoTest());
 	}
 
 	public int randomDestination() {

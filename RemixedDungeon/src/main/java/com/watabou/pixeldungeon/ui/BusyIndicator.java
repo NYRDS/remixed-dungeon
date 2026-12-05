@@ -17,6 +17,6 @@ public class BusyIndicator extends Image {
 	@Override
 	public void update() {
 		super.update();
-		setVisible(Dungeon.hero.isAlive() && !Dungeon.hero.isReady());
+		setVisible(Dungeon.hero().isAlive() && !Dungeon.hero().isReady());
 	}
 }

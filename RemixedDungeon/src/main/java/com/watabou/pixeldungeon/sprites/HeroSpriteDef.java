@@ -105,7 +105,7 @@ public abstract class HeroSpriteDef extends MobSpriteDef {
     }
 
     private void focusCamera(Char chr, float panSpeed) {
-        if (chr == Dungeon.hero) {
+        if (chr == Dungeon.hero()) {
             Camera.main.panFollow(this, panSpeed);
         }
     }

@@ -114,11 +114,11 @@ public class CustomLayerTilemap extends DungeonTilemap {
         super.updateVertices();
 
         //FIXME
-        if(Dungeon.hero.invalid()) {
+        if(Dungeon.hero().invalid()) {
             return;
         }
 
-        PointF hpos = Dungeon.hero.getSprite().worldCoords();
+        PointF hpos = Dungeon.hero().getSprite().worldCoords();
         float hx = hpos.x;
         float hy = hpos.y;
 

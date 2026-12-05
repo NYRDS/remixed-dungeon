@@ -69,7 +69,7 @@ public class AlchemyWindowLauncher extends RemixedDungeon {
             Item.initPotionColors();
 
             // Initialize the hero to avoid null pointer exceptions
-            Dungeon.hero = new Hero();
+            Dungeon.setHero(new Hero());
         } catch (Exception e) {
             GLog.w("Error initializing static handlers: " + e.getMessage());
         }

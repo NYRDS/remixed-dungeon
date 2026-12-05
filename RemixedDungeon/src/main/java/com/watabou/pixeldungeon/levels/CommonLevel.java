@@ -5,14 +5,14 @@ import com.nyrds.platform.EventCollector;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.utils.Random;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 abstract public class CommonLevel extends Level {
 
 	abstract protected int nTraps();
 
-	public static final Map<String, Float> traps = new HashMap<>();
+	public static final Map<String, Float> traps = new LinkedHashMap<>(); // deterministic key order
 	static {
 		traps.put("ToxicTrap",1f);
 		traps.put("FireTrap",1f);

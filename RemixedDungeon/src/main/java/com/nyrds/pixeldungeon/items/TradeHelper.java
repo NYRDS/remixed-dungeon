@@ -31,7 +31,7 @@ public class TradeHelper {
     // what the customer pays (shop.priceSell, halved from 2g up when haggling)
     public static int buyPrice(Item item, ItemOwner shop) {
         int price = shop.priceSell(item);
-        if (Dungeon.hero.hasBuff(BuffFactory.RING_OF_HAGGLING) && price >= 2) {
+        if (Dungeon.hero().hasBuff(BuffFactory.RING_OF_HAGGLING) && price >= 2) {
             price /= 2;
         }
         return price;
@@ -40,7 +40,7 @@ public class TradeHelper {
     // what the customer gets for selling (shop.priceBuy, +50% when haggling)
     public static int sellPrice(Item item, ItemOwner shop) {
         int price = shop.priceBuy(item);
-        if (Dungeon.hero.hasBuff(BuffFactory.RING_OF_HAGGLING)) {
+        if (Dungeon.hero().hasBuff(BuffFactory.RING_OF_HAGGLING)) {
             price *= 1.5f;
         }
         return price;
@@ -48,7 +48,7 @@ public class TradeHelper {
 
     // hero gold, for the lua enable states
     public static int gold() {
-        return Dungeon.hero.gold();
+        return Dungeon.hero().gold();
     }
 
     // title colors for known item levels: 0 = none, ItemSlot.UPGRADED/DEGRADED
@@ -85,12 +85,12 @@ public class TradeHelper {
         Item bought = item.detach(shop.getBelongings().backpack, quantity);
 
         int price = buyPrice(bought, shop);
-        Dungeon.hero.spendGold(price);
+        Dungeon.hero().spendGold(price);
 
         GLog.i(StringsManager.getVar(R.string.WndTradeItem_Bought), bought.name(), price);
 
-        if (!bought.doPickUp(Dungeon.hero)) {
-            bought.doDrop(Dungeon.hero);
+        if (!bought.doPickUp(Dungeon.hero())) {
+            bought.doDrop(Dungeon.hero());
         }
         return bought == item;
     }
@@ -99,7 +99,7 @@ public class TradeHelper {
     // Returns: 0 = partial stack (lua re-shows), 1 = whole stack gone,
     // 2 = cannot unequip (just close).
     public static int sell(Item item, ItemOwner shop, int quantity) {
-        Hero customer = Dungeon.hero;
+        Hero customer = Dungeon.hero();
         if (item.isEquipped(customer) && !((EquipableItem) item).doUnequip(customer, false)) {
             return 2;
         }

@@ -165,7 +165,7 @@ final class DebugEntryPoints {
 					Gdx.app.postRunnable(this);
 					return;
 				}
-				if (Dungeon.hero == null || Dungeon.hero.invalid() || Dungeon.level == null) {
+				if (Dungeon.hero() == null || Dungeon.hero().invalid() || Dungeon.level == null) {
 					if (++polls > MAX_GAME_SCENE_POLLS) {
 						PUtil.slog("EP2", "entrypoint: hero never became valid, placement skipped");
 						return;
@@ -217,7 +217,7 @@ final class DebugEntryPoints {
 	//             callback path), re-step and report where the hero ended up
 	private static void trapCheck(final boolean step, final boolean confirm) {
 		Level level = Dungeon.level;
-		int heroPos = Dungeon.hero.getPos();
+		int heroPos = Dungeon.hero().getPos();
 		int trapCell = -1;
 		// the cell to the right first, then the other straight neighbours
 		for (int d : new int[]{1, -1, -level.getWidth(), level.getWidth()}) {
@@ -250,7 +250,7 @@ final class DebugEntryPoints {
 				bumpPollCount();
 				if (!stepped) {
 					PUtil.slog("EP2", "trap: hero.getCloser(" + fTrapCell + ")");
-					Dungeon.hero.getCloser(fTrapCell);
+					Dungeon.hero().getCloser(fTrapCell);
 					stepped = true;
 					if (!confirm) {
 						return;
@@ -277,14 +277,14 @@ final class DebugEntryPoints {
 				// after Yes: confirmed step, re-step and let the trap fire
 				if (settle == 0) {
 					PUtil.slog("EP2", "trap: stepConfirmed=" + TrapHelper.stepConfirmed);
-					Dungeon.hero.getCloser(fTrapCell);
+					Dungeon.hero().getCloser(fTrapCell);
 				}
 				if (++settle <= 120) {
 					Gdx.app.postRunnable(this);
 					return;
 				}
-				PUtil.slog("EP2", "trap: done, hero at " + Dungeon.hero.getPos()
-						+ " hp=" + Dungeon.hero.hp() + " (trap cell " + fTrapCell + ")");
+				PUtil.slog("EP2", "trap: done, hero at " + Dungeon.hero().getPos()
+						+ " hp=" + Dungeon.hero().hp() + " (trap cell " + fTrapCell + ")");
 			}
 		});
 	}
@@ -348,7 +348,7 @@ final class DebugEntryPoints {
 			PUtil.slog("EP2", "fight: no empty cell next to mob");
 			return;
 		}
-		Dungeon.hero.teleportTo(new Position(level.levelId, cell));
+		Dungeon.hero().teleportTo(new Position(level.levelId, cell));
 		target.setState("HUNTING");
 
 		PUtil.slog("EP2", "fight: hero teleported to " + cell + " vs " + target.getEntityKind());
@@ -373,7 +373,7 @@ final class DebugEntryPoints {
 				strikes++;
 				try {
 					PUtil.slog("EP2", "fight: strike " + strikes);
-					Dungeon.hero.attack(fTarget);
+					Dungeon.hero().attack(fTarget);
 				} catch (Exception e) {
 					PUtil.slog("EP2", "fight: strike failed: " + e.getMessage());
 				}
@@ -394,7 +394,7 @@ final class DebugEntryPoints {
 				position = new Position(target, -1);
 			}
 			PUtil.slog("EP2", "placing hero at " + target + " x=" + x + " y=" + y + " cell=" + cell);
-			Dungeon.hero.teleportTo(position);
+			Dungeon.hero().teleportTo(position);
 			PUtil.slog("EP2", "hero placed");
 		} catch (Exception e) {
 			PUtil.slog("EP2", "placement failed: " + e.getMessage());

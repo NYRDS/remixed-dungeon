@@ -332,7 +332,7 @@ public class WndBag extends WndTabbed {
 			if(txtSubTitle != null) {
 				txtSubTitle.killAndErase();
 			}
-			txtSubTitle = PixelScene.createMultiline( Utils.format(R.string.WndBag_BuySubtitle, Dungeon.hero.gold()) , GuiProperties.titleFontSize());
+			txtSubTitle = PixelScene.createMultiline( Utils.format(R.string.WndBag_BuySubtitle, Dungeon.hero().gold()) , GuiProperties.titleFontSize());
 			txtSubTitle.maxWidth(panelWidth);
 			txtSubTitle.setX(PixelScene.align((panelWidth - txtSubTitle.width()) / 2));
 			if(txtSubTitle.getX() <0) {
@@ -422,7 +422,7 @@ public class WndBag extends WndTabbed {
 	@Override
 	public void onBackPressed() {
 		if (listener != null) {
-			listener.onSelect( null, Dungeon.hero);
+			listener.onSelect( null, Dungeon.hero());
 		}
 		super.onBackPressed();
 	}

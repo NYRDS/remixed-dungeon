@@ -202,8 +202,8 @@ public class ItemSprite extends MovieClip {
 
 		// a disguised mimic under mind vision is sensed as a creature: render it
 		// as an unknown box instead of the chest it pretends to be
-		if (heap != null && heap.type == Heap.Type.MIMIC && Dungeon.hero != null) {
-			boolean exposed = Dungeon.hero.buffLevel(BuffFactory.MIND_VISION) > 0;
+		if (heap != null && heap.type == Heap.Type.MIMIC && Dungeon.hero() != null) {
+			boolean exposed = Dungeon.hero().buffLevel(BuffFactory.MIND_VISION) > 0;
 			if (exposed != mimicExposed) {
 				mimicExposed = exposed;
 				if (exposed) {

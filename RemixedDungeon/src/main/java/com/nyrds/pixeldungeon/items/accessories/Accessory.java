@@ -205,13 +205,13 @@ public class Accessory {
         Preferences.INSTANCE.put(Accessory.class.getSimpleName(), kind);
 
         if (GameScene.isSceneReady()) {
-            Dungeon.hero.updateSprite();
+            Dungeon.hero().updateSprite();
         }
     }
 
     public static void unequip() {
         Preferences.INSTANCE.put(Accessory.class.getSimpleName(), Utils.EMPTY_STRING);
-        Dungeon.hero.updateSprite();
+        Dungeon.hero().updateSprite();
     }
 
     static public @Nullable Accessory equipped() {

@@ -29,7 +29,7 @@ public class GameControl {
 
         GameLoop.setDifficulty(difficulty);
 
-        Dungeon.hero = CharsList.DUMMY_HERO;
+        Dungeon.setHero(CharsList.DUMMY_HERO);
         Dungeon.level = null;
         Dungeon.heroClass = HeroClass.valueOf(className);
 

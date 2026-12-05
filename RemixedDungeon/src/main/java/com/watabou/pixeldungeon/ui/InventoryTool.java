@@ -27,7 +27,7 @@ class InventoryTool extends Tool {
 
     @Override
     protected void onClick() {
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
         //if(hero.isReady()) {
             Belongings belongings = hero.getBelongings();
             GameScene.show(new WndBag(belongings, belongings.backpack,

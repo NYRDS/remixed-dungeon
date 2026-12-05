@@ -63,9 +63,9 @@ public class AttackIndicator extends Tag {
 			return;
 		}
 
-		if (Dungeon.hero.isAlive()) {
+		if (Dungeon.hero().isAlive()) {
 
-			if (!Dungeon.hero.isReady()) {
+			if (!Dungeon.hero().isReady()) {
 				enable( false );
 			}		
 			

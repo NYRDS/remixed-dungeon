@@ -30,7 +30,7 @@ import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.Map;
 import lombok.Getter;
@@ -74,7 +74,8 @@ public class Heap implements Bundlable, NamedEntityKind, HasPositionOnLevel {
     @Getter
     public Type type = Type.HEAP;
 
-    public static final Map<Type, Float> regularHeaps = new HashMap<>();
+    // LinkedHashMap: enum hashCode is identity-based, HashMap order would vary per run
+    public static final Map<Type, Float> regularHeaps = new LinkedHashMap<>();
 
     static {
         regularHeaps.put(Type.SKELETON, 1f);
@@ -83,7 +84,7 @@ public class Heap implements Bundlable, NamedEntityKind, HasPositionOnLevel {
         regularHeaps.put(Type.HEAP, 14f);
     }
 
-    public static final Map<Type, Float> sageHeaps = new HashMap<>();
+    public static final Map<Type, Float> sageHeaps = new LinkedHashMap<>();
 
     static {
         sageHeaps.put(Type.SKELETON, 1f);

@@ -82,8 +82,8 @@ public class HeadlessLauncher {
 		// level load (InterlevelScene) is async - wait for the hero to actually stand in the world
 		long deadline = System.currentTimeMillis() + 30000;
 		while (System.currentTimeMillis() < deadline) {
-			if (Dungeon.hero != null && Dungeon.level != null) {
-				System.out.println("Game ready: " + Dungeon.hero.className()
+			if (Dungeon.hero() != null && Dungeon.level != null) {
+				System.out.println("Game ready: " + Dungeon.hero().className()
 						+ " on depth " + Dungeon.depth);
 				return;
 			}
@@ -136,7 +136,7 @@ public class HeadlessLauncher {
 					return;
 				}
 
-				if (Dungeon.hero != null && !Dungeon.hero.isAlive()) {
+				if (Dungeon.hero() != null && !Dungeon.hero().isAlive()) {
 					if (flags.quitOnDeath) {
 						GLog.i("Headless: hero died after %d turns", turnsPassed);
 						Game.exit(2);
@@ -145,9 +145,9 @@ public class HeadlessLauncher {
 					continue;
 				}
 
-				if (flags.turns >= 0 && Dungeon.hero != null && Dungeon.hero.isAlive()) {
+				if (flags.turns >= 0 && Dungeon.hero() != null && Dungeon.hero().isAlive()) {
 					// turn-based mode: time only moves when the hero acts - actively wait one turn
-					GameLoop.pushUiTaskAndWait(() -> Dungeon.hero.spendAndNext(1f));
+					GameLoop.pushUiTaskAndWait(() -> Dungeon.hero().spendAndNext(1f));
 					turnsPassed++;
 
 					if (turnsPassed >= flags.turns) {

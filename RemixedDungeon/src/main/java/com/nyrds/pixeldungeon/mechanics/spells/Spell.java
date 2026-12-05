@@ -129,7 +129,7 @@ public class Spell implements NamedEntityKind {
             return false;
         }
 
-        if (chr == Dungeon.hero) {
+        if (chr == Dungeon.hero()) {
             final Hero hero = (Hero) chr;
 
             if(hero.getControlTarget().getId()!=hero.getId()) {
@@ -238,7 +238,7 @@ public class Spell implements NamedEntityKind {
 
 	// casting a spell from a spellbook reveals the book to the caster
 	private void identifySourceBook(Char chr) {
-		if (chr != Dungeon.hero) {
+		if (chr != Dungeon.hero()) {
 			return;
 		}
 		EquipableItem artifact = chr.getBelongings().getItemFromSlot(Belongings.Slot.ARTIFACT);
@@ -252,7 +252,7 @@ public class Spell implements NamedEntityKind {
 
 	// an unidentified book hides its spell icon in the targeting prompt
 	public Image castIcon(@NotNull Char caster) {
-		if (caster == Dungeon.hero) {
+		if (caster == Dungeon.hero()) {
 			EquipableItem artifact = caster.getBelongings().getItemFromSlot(Belongings.Slot.ARTIFACT);
 			if (artifact != null && artifact.getEntityKind().equals(ItemFactory.SPELL_BOOK)) {
 				String bookSpell = ItemUtils.spellBookSpell(artifact);
@@ -298,7 +298,7 @@ public class Spell implements NamedEntityKind {
 
     protected int getImage() {
         if (script != null) {
-            return script.runOptional("image", image, Dungeon.hero);
+            return script.runOptional("image", image, Dungeon.hero());
         }
         return image;
     }
@@ -369,7 +369,7 @@ public class Spell implements NamedEntityKind {
                 @Override
                 public Item quickSlotContent() {
                     if (spellCost() > 0)
-                        quantity(Dungeon.hero.getSkillPoints()/spellCost());
+                        quantity(Dungeon.hero().getSkillPoints()/spellCost());
 
                     quantity(1);
                     return this;
@@ -378,9 +378,9 @@ public class Spell implements NamedEntityKind {
                 @Override
                 public boolean usableByHero() {
                     if (spellCost() > 0)
-                        return quantity() > 0 && canCast(Dungeon.hero, false);
+                        return quantity() > 0 && canCast(Dungeon.hero(), false);
                     else
-                        return canCast(Dungeon.hero, false);
+                        return canCast(Dungeon.hero(), false);
                 }
 
                 @Override

@@ -97,7 +97,7 @@ public class HallsBossLevel extends BossLevel {
 		
 		super.pressHero( cell, hero );
 		
-		if (!enteredArena && hero == Dungeon.hero && cell != entrance) {
+		if (!enteredArena && hero == Dungeon.hero() && cell != entrance) {
 			
 			enteredArena = true;
 			

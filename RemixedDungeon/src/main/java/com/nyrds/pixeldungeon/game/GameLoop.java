@@ -26,6 +26,7 @@ import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.scenes.InterlevelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
+import com.watabou.utils.Random;
 import com.watabou.utils.SystemTime;
 import java.util.Map;
 import java.util.Queue;
@@ -259,8 +260,16 @@ public class GameLoop {
         synchronized (stepLock) {
             if (framesSinceInit > 2) {
                 Runnable task;
-                while ((task = uiTasks.poll()) != null) {
-                    task.run();
+                // uiTasks are UI-originated game mutations (window buttons, debug
+                // endpoints) - part of the causal chain, so they draw from the
+                // seeded stream like the logic step itself
+                Random.enterDeterministicScope();
+                try {
+                    while ((task = uiTasks.poll()) != null) {
+                        task.run();
+                    }
+                } finally {
+                    Random.exitDeterministicScope();
                 }
 
                 if (!Game.softPaused && loadingOrSaving.get() == 0) {
@@ -363,31 +372,38 @@ public class GameLoop {
     }
 
     private void runUpdateStep() {
-        synchronized (stepLock) {
+        // input dispatch + scene update are THE game-logic scope: everything
+        // inside consumes the seeded stream, visuals outside never do
+        Random.enterDeterministicScope();
+        try {
+            synchronized (stepLock) {
 
-            Keys.processEvent(new KeyEvent(Keys.Key.BEGIN_OF_FRAME, KeyEvent.ACTION_DOWN));
+                Keys.processEvent(new KeyEvent(Keys.Key.BEGIN_OF_FRAME, KeyEvent.ACTION_DOWN));
 
-            while (!motionEvents.isEmpty()) {
-                val event = motionEvents.poll();
-                if (event != null) {
-                    Touchscreen.processEvent(event);
+                while (!motionEvents.isEmpty()) {
+                    val event = motionEvents.poll();
+                    if (event != null) {
+                        Touchscreen.processEvent(event);
+                    }
                 }
-            }
 
-            while (!keysEvents.isEmpty()) {
-                val event = keysEvents.poll();
-                if (event != null) {
-                    Keys.processEvent(event);
+                while (!keysEvents.isEmpty()) {
+                    val event = keysEvents.poll();
+                    if (event != null) {
+                        Keys.processEvent(event);
+                    }
                 }
-            }
 
-            Keys.processEvent(new KeyEvent(Keys.Key.END_OF_FRAME, KeyEvent.ACTION_DOWN));
+                Keys.processEvent(new KeyEvent(Keys.Key.END_OF_FRAME, KeyEvent.ACTION_DOWN));
 
-            elapsed = timeScale * step * 0.001f;
-            if (scene != null) {
-                scene.update();
+                elapsed = timeScale * step * 0.001f;
+                if (scene != null) {
+                    scene.update();
+                }
+                Camera.updateAll();
             }
-            Camera.updateAll();
+        } finally {
+            Random.exitDeterministicScope();
         }
     }
 

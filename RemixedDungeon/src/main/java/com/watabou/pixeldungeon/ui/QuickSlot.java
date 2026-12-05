@@ -110,11 +110,11 @@ public class QuickSlot extends Button implements WndBag.Listener, WndHeroSpells.
                     }
                     if (quickslotItem.valid()) {
 
-                        if (!Dungeon.hero.isAlive()) {
+                        if (!Dungeon.hero().isAlive()) {
                             return;
                         }
 
-                        quickslotItem.execute(Dungeon.hero);
+                        quickslotItem.execute(Dungeon.hero());
                     }
                 }
             }
@@ -280,7 +280,7 @@ public class QuickSlot extends Button implements WndBag.Listener, WndHeroSpells.
 
     @LuaInterface
     public static void refresh(Char owner) {
-        if(owner!=Dungeon.hero) {
+        if(owner!=Dungeon.hero()) {
             return;
         }
 
@@ -374,7 +374,7 @@ public class QuickSlot extends Button implements WndBag.Listener, WndHeroSpells.
                 selectItem(ItemFactory.itemByName(classes[i]).quickSlotContent(), i);
             }
         }
-        refresh(Dungeon.hero);
+        refresh(Dungeon.hero());
     }
 
     public static void selectItem(Item object, int n) {

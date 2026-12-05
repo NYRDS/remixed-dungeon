@@ -477,7 +477,7 @@ public class ItemUtils {
 			return nPoints;
 		}
 
-		if (ch == Dungeon.hero) {
+		if (ch == Dungeon.hero()) {
 			Camera.main.shake( 2, 0.3f );
 		}
 

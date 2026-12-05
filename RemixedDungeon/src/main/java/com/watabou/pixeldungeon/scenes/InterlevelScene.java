@@ -64,6 +64,9 @@ public class InterlevelScene extends PixelScene {
         @Override
         public void run() {
             CountDownLatch latchRef = levelLoadedLatch;
+            // level gen/load/switch consume the seeded stream even though this
+            // runs off the logic step thread - keep it deterministic
+            com.watabou.utils.Random.enterDeterministicScope();
             try {
                 switch (mode) {
                     case DESCEND:
@@ -94,6 +97,7 @@ public class InterlevelScene extends PixelScene {
                     rescue(new Exception(e));
                 }
             } finally {
+                com.watabou.utils.Random.exitDeterministicScope();
                 if (latchRef != null) {
                     latchRef.countDown();
                 }
@@ -104,7 +108,7 @@ public class InterlevelScene extends PixelScene {
     static public void Do(InterlevelScene.Mode mode) {
 
         Level level = Dungeon.level;
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
 
         if(GameLoop.scene() instanceof GameScene && level !=null && hero.valid()) { // not game start
             hero.getSprite().completeForce();
@@ -244,7 +248,7 @@ public class InterlevelScene extends PixelScene {
 
         Collection<Mob> followers = CharsList.emptyMobList;
 
-        if (Dungeon.hero.invalid()) {
+        if (Dungeon.hero().invalid()) {
             Dungeon.level = null;
             Dungeon.init();
         } else {
@@ -276,7 +280,7 @@ public class InterlevelScene extends PixelScene {
 
         Actor.fixTime();
 
-        Dungeon.hero._stepBack();
+        Dungeon.hero()._stepBack();
         Dungeon.onHeroLeaveLevel();
         Dungeon.save(false); // for auto save
 
@@ -376,7 +380,7 @@ public class InterlevelScene extends PixelScene {
 
             Level level = Dungeon.loadLevel(restorePos);
 
-            Dungeon.switchLevel(level, Dungeon.hero.getPos(), Dungeon.takeRestoredFollowers());
+            Dungeon.switchLevel(level, Dungeon.hero().getPos(), Dungeon.takeRestoredFollowers());
 
         } catch (Exception e) {
             rescue(e);
@@ -389,7 +393,7 @@ public class InterlevelScene extends PixelScene {
 
         Actor.fixTime();
 
-        Hero hero = Dungeon.hero;
+        Hero hero = Dungeon.hero();
 
         if (Dungeon.bossLevel()) {
             hero.resurrect();

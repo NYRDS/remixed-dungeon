@@ -93,7 +93,7 @@ public class DangerIndicator extends Tag {
 		if(enemies > 0) {
 			enemyIndex++;
 			enemyIndex %= enemies;
-			Char target = Dungeon.hero.visibleEnemy(enemyIndex);
+			Char target = Dungeon.hero().visibleEnemy(enemyIndex);
 
 			HealthIndicator.instance.target(target == HealthIndicator.instance.target() ? null : target);
 

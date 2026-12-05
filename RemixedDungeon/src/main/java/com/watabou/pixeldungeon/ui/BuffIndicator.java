@@ -84,7 +84,7 @@ public class BuffIndicator extends Component {
 		updateCount = 0;
 
 		this.ch = ch;
-		if (ch == Dungeon.hero) {
+		if (ch == Dungeon.hero()) {
 			heroInstance = this;
 		}
 	}

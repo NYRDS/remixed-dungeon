@@ -61,7 +61,7 @@ public class SpiderLevel extends CommonLevel {
 			
 			chambers.add(chamber);
 		}
-		if(Math.random() > 0.5) {
+		if(Random.Float() > 0.5) {
 			for (int i = 1; i < chambers.size(); ++i) {
 				connectChambers(chambers.get(i-1), chambers.get(i));
 			}

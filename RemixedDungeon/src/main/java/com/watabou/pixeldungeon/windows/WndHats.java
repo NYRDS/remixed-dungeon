@@ -129,7 +129,7 @@ public class WndHats extends Window {
             String buttonText = StringsManager.getVar(R.string.WndHats_InfoButton);
 			final Accessory finalAccessory = accessory;
 
-			if (accessory.haveIt() && accessory.usableBy(Dungeon.hero)) {
+			if (accessory.haveIt() && accessory.usableBy(Dungeon.hero())) {
                 buttonText = StringsManager.getVar(R.string.WndHats_EquipButton);
 			}
 

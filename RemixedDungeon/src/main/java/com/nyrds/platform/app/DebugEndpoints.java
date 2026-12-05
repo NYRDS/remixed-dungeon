@@ -248,8 +248,8 @@ public class DebugEndpoints {
                     Mob mob = MobFactory.mobByName(finalMobType);
                     mob.pos = finalX + finalY * Dungeon.level.getWidth();
 
-                    if (finalOwned && Dungeon.hero != null) {
-                        mob.makePet(Dungeon.hero);
+                    if (finalOwned && Dungeon.hero() != null) {
+                        mob.makePet(Dungeon.hero());
                     }
 
                     // use level.spawnMob - it does Actor.addDelayed + sprite + onSpawn.
@@ -491,7 +491,7 @@ public class DebugEndpoints {
             }
 
             // Check if game state is initialized
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
@@ -506,7 +506,7 @@ public class DebugEndpoints {
                     // Create the item using the factory
                     Item item = ItemFactory.itemByName(finalItemType);
 
-                    Char target = Dungeon.hero;
+                    Char target = Dungeon.hero();
                     String targetName = "hero";
                     if (finalTargetId >= 0) {
                         Char byId = CharsList.getById(finalTargetId);
@@ -667,7 +667,7 @@ public class DebugEndpoints {
                     String.format("{\"error\":\"Unknown hero class: %s\"}", heroClass));
             }
 
-            if (Dungeon.hero != null && Dungeon.level != null) {
+            if (Dungeon.hero() != null && Dungeon.level != null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game already in progress\"}");
             }
@@ -704,6 +704,7 @@ public class DebugEndpoints {
             String query = session.getQueryParameterString();
             String heroClass = "WARRIOR"; // Default hero class (using enum name)
             int difficulty = 0; // Default difficulty
+            long forcedSeed = 0; // optional deterministic seed (tests)
 
             if (query != null && !query.isEmpty()) {
                 String[] params = query.split("&");
@@ -715,6 +716,12 @@ public class DebugEndpoints {
                             difficulty = Integer.parseInt(URLDecoder.decode(param.substring(11), "UTF-8")); // Remove "difficulty=" prefix
                         } catch (NumberFormatException e) {
                             // Use default difficulty if parsing fails
+                        }
+                    } else if (param.startsWith("seed=")) {
+                        try {
+                            forcedSeed = Long.parseLong(URLDecoder.decode(param.substring(5), "UTF-8"));
+                        } catch (NumberFormatException e) {
+                            // invalid seed -> fall back to random
                         }
                     }
                 }
@@ -737,6 +744,7 @@ public class DebugEndpoints {
             // caveman: startNewGame swaps Dungeon statics and switches scenes - game thread only
             final String finalHeroClass = heroClass;
             final int finalDifficulty = difficulty;
+            final long finalForcedSeed = forcedSeed;
             final String[] error = new String[1];
 
             GameLoop.pushUiTaskAndWait(() -> {
@@ -744,6 +752,11 @@ public class DebugEndpoints {
                     // debug default: skip the intro story scene (it waits for
                     // user input forever in headless tests); &intro=1 shows it
                     GamePreferences.intro(false);
+                    if (finalForcedSeed != 0) {
+                        // must precede startNewGame: level gen runs async in
+                        // InterlevelScene and draws from the seeded stream
+                        Dungeon.forceNextGameSeed(finalForcedSeed);
+                    }
                     // Call the startNewGame method - using the correct method from GameControl
                     GameControl.startNewGame(finalHeroClass, finalDifficulty, false);
                 } catch (Exception e) {
@@ -769,25 +782,25 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleDebugGetGameState(NanoHTTPD.IHTTPSession session) {
         try {
             // Check if game state is initialized
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game state not initialized - start a game first\"}");
             }
 
             // caveman: use public accessors. raw fields HP/HT/lvl are Scrambler-encoded
             // (reflection here returned garbage like -2081372377) and Hero has no 'lvl'.
-            int heroLvl = Dungeon.hero.lvl();
-            int heroHp = Dungeon.hero.hp();
-            int heroHt = Dungeon.hero.ht();
+            int heroLvl = Dungeon.hero().lvl();
+            int heroHp = Dungeon.hero().hp();
+            int heroHt = Dungeon.hero().ht();
 
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
             String jsonString = String.format(
                 "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d},\"depth\":%d}",
-                Dungeon.hero.className(),
+                Dungeon.hero().className(),
                 heroLvl,
                 heroHp,
                 heroHt,
-                Dungeon.hero.actorTime(),
+                Dungeon.hero().actorTime(),
                 Actor.localTime(),
                 Dungeon.depth,
                 Dungeon.level.getWidth(),
@@ -814,7 +827,7 @@ public class DebugEndpoints {
             GameLoop.headless,
             loop != null ? loop.framesSinceInit : -1,
             sc != null ? sc.getClass().getSimpleName() : "none",
-            Dungeon.hero != null
+            Dungeon.hero() != null
         );
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", json);
     }
@@ -822,13 +835,13 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleDebugGetHeroInfo(NanoHTTPD.IHTTPSession session) {
         try {
             // Check if game state is initialized
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
 
             Bundle heroBundle = new Bundle();
-            Dungeon.hero.storeInBundle(heroBundle);
+            Dungeon.hero().storeInBundle(heroBundle);
             
             String jsonString = heroBundle.serialize();
             
@@ -890,7 +903,7 @@ public class DebugEndpoints {
                     int width = Dungeon.level.getWidth();
                     int mobX = mob.pos % width;
                     int mobY = mob.pos / width;
-                    boolean owned = mob.getOwnerId() == (Dungeon.hero != null ? Dungeon.hero.getId() : -1);
+                    boolean owned = mob.getOwnerId() == (Dungeon.hero() != null ? Dungeon.hero().getId() : -1);
                     mobJson += String.format(",\"id\":%d,\"pos\":%d,\"x\":%d,\"y\":%d,\"owned\":%b,\"type\":\"%s\"}",
                         mob.getId(), mob.pos, mobX, mobY, owned, mob.getEntityKind());
                 }
@@ -958,7 +971,7 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleDebugGetInventory(NanoHTTPD.IHTTPSession session) {
         try {
             // Check if game state is initialized
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
@@ -966,7 +979,7 @@ public class DebugEndpoints {
             // Access belongings using reflection
             Field belongingsField = Char.class.getDeclaredField("belongings");
             belongingsField.setAccessible(true);
-            Belongings belongings = (Belongings) belongingsField.get(Dungeon.hero);
+            Belongings belongings = (Belongings) belongingsField.get(Dungeon.hero());
 
             // Create JSON response for inventory
             StringBuilder inventoryJson = new StringBuilder("{");
@@ -1044,7 +1057,7 @@ public class DebugEndpoints {
             }
 
             // Check if game state is initialized
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
@@ -1053,7 +1066,7 @@ public class DebugEndpoints {
             switch (stat.toLowerCase()) {
                 case "hp": {
                     // caveman: hp writes fire UI observers - game thread only
-                    final Hero hero = Dungeon.hero;
+                    final Hero hero = Dungeon.hero();
                     final int finalValue = value;
                     GameLoop.pushUiTaskAndWait(() -> hero.hp(Math.min(finalValue, hero.ht())));
                     return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
@@ -1302,7 +1315,7 @@ public class DebugEndpoints {
                     }
 
                     // Switch to the new level
-                    int startPos = Dungeon.hero.pos; // Keep hero at the same position
+                    int startPos = Dungeon.hero().pos; // Keep hero at the same position
                     Dungeon.switchLevel(newLevel, startPos, mobs);
                 } catch (Exception e) {
                     error[0] = e.getMessage();
@@ -1326,16 +1339,13 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleDebugGetDungeonSeed(NanoHTTPD.IHTTPSession session) {
         try {
             // Check if game state is initialized
-            if (Dungeon.hero == null) {
+            if (!Dungeon.hero().valid()) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Dungeon not initialized - start a game first\"}");
             }
 
-            // Since there doesn't appear to be a seed field in the Dungeon class,
-            // we'll return a message indicating this
-            String jsonString = String.format("{\"seed\":%d}", System.currentTimeMillis()); // Use current time as a placeholder
-            
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
+                String.format("{\"seed\":%d}", Dungeon.getRngSeed()));
         } catch (Exception e) {
             GLog.w("Error in handleDebugGetDungeonSeed: " + e.getMessage());
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
@@ -1366,10 +1376,13 @@ public class DebugEndpoints {
                     "{\"error\":\"Missing or invalid seed parameter\"}");
             }
 
-            // Note: Setting the seed directly isn't possible after game start
-            // This would require restarting the game with the new seed
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
-                String.format("{\"error\":\"Setting seed after game start is not supported. Restart the game with the new seed.\"}"));
+            // seed the live deterministic stream - the whole point of the seed
+            // system; the value persists in the next save via rngSeedHi/Lo
+            final long finalSeed = seed;
+            GameLoop.pushUiTaskAndWait(() -> Dungeon.setRngSeed(finalSeed));
+
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
+                String.format("{\"success\":true,\"seed\":%d}", seed));
         } catch (Exception e) {
             GLog.w("Error in handleDebugSetDungeonSeed: " + e.getMessage());
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
@@ -1512,7 +1525,7 @@ public class DebugEndpoints {
             }
 
             // Check if game state is initialized
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game state not initialized - start a game first\"}");
             }
@@ -1539,12 +1552,12 @@ public class DebugEndpoints {
                     // This will trigger the appropriate action based on what's at that cell
                     // Use the hero's move method to move to the cell if it's passable
                     if (Dungeon.level.passable[finalCellPos]) {
-                        Dungeon.hero.move(finalCellPos - Dungeon.hero.pos);
+                        Dungeon.hero().move(finalCellPos - Dungeon.hero().pos);
                     } else {
                         // If not passable, check if there's a character to attack
                         Char ch = Actor.findChar(finalCellPos);
                         if (ch != null && ch instanceof Mob) {
-                            Dungeon.hero.attack(ch);
+                            Dungeon.hero().attack(ch);
                         }
                     }
                     
@@ -1627,7 +1640,7 @@ public class DebugEndpoints {
             GameLoop.pushUiTask(() -> {
                 try {
                     // Check if the game state is initialized in the main thread
-                    if (Dungeon.hero == null || Dungeon.level == null) {
+                    if (Dungeon.hero() == null || Dungeon.level == null) {
                         error[0] = "Game state not initialized - start a game first";
                         GLog.n(error[0]);
                     } else {
@@ -1635,7 +1648,7 @@ public class DebugEndpoints {
                         if (spell != null) {
                             // For targeted spells, we'll use the castOnRandomTarget method which selects an appropriate target
                             // This bypasses the UI targeting and directly casts on a random valid target
-                            spell.castOnRandomTarget(Dungeon.hero);
+                            spell.castOnRandomTarget(Dungeon.hero());
                             GLog.i("Casting spell '" + finalSpellName + "'");
                         } else {
                             error[0] = "Spell not found: " + finalSpellName;
@@ -1712,7 +1725,7 @@ public class DebugEndpoints {
 
             GameLoop.pushUiTask(() -> {
                 try {
-                    if (Dungeon.hero == null || Dungeon.level == null) {
+                    if (Dungeon.hero() == null || Dungeon.level == null) {
                         error[0] = "Game state not initialized";
                     } else {
                         Spell spell = SpellFactory.getSpellByName(finalSpellName);
@@ -1728,14 +1741,14 @@ public class DebugEndpoints {
                                     || entityKind.toLowerCase().contains(finalMobType.toLowerCase())
                                     || finalMobType.toLowerCase().contains(entityKind.toLowerCase());
                                 if (typeMatches) {
-                                    if (!finalOwnedOnly || mob.getOwnerId() == Dungeon.hero.getId()) {
+                                    if (!finalOwnedOnly || mob.getOwnerId() == Dungeon.hero().getId()) {
                                         targetMob = mob;
                                         break;
                                     }
                                 }
                             }
                             if (targetMob != null) {
-                                spell.castOnTarget(Dungeon.hero, targetMob);
+                                spell.castOnTarget(Dungeon.hero(), targetMob);
                                 success[0] = true;
                                 GLog.i("Casting spell '" + finalSpellName + "' on " + finalMobType);
                             } else {
@@ -1819,7 +1832,7 @@ public class DebugEndpoints {
             GameLoop.pushUiTask(() -> {
                 try {
                     // Check if the game state is initialized in the main thread
-                    if (Dungeon.hero == null || Dungeon.level == null) {
+                    if (Dungeon.hero() == null || Dungeon.level == null) {
                         error[0] = "Game state not initialized - start a game first";
                         GLog.n(error[0]);
                     } else {
@@ -1839,11 +1852,11 @@ public class DebugEndpoints {
                                         break;
                                     }
                                 }
-                                if (target == null && Dungeon.hero.pos == targetCell) {
-                                    target = Dungeon.hero;
+                                if (target == null && Dungeon.hero().pos == targetCell) {
+                                    target = Dungeon.hero();
                                 }
                                 if (target != null) {
-                                    spell.castOnTarget(Dungeon.hero, target);
+                                    spell.castOnTarget(Dungeon.hero(), target);
                                     GLog.i("Casting spell '" + finalSpellName + "' on target at (" + finalTargetX + "," + finalTargetY + ")");
                                 } else {
                                     error[0] = "No character found at (" + finalTargetX + "," + finalTargetY + ")";
@@ -1994,18 +2007,18 @@ public class DebugEndpoints {
 
     public static NanoHTTPD.Response handleDebugGetHeroPosition(NanoHTTPD.IHTTPSession session) {
         try {
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
 
-            int pos = Dungeon.hero.getPos();
+            int pos = Dungeon.hero().getPos();
             int x = pos % Dungeon.level.getWidth();
             int y = pos / Dungeon.level.getWidth();
 
             String jsonString = String.format(
                 "{\"x\":%d,\"y\":%d,\"pos\":%d,\"class\":\"%s\"}",
-                x, y, pos, Dungeon.hero.getHeroClass().name()
+                x, y, pos, Dungeon.hero().getHeroClass().name()
             );
 
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
@@ -2035,7 +2048,7 @@ public class DebugEndpoints {
                 }
             }
 
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game not initialized - start a game first\"}");
             }
@@ -2063,7 +2076,7 @@ public class DebugEndpoints {
             
             GameLoop.pushUiTask(() -> {
                 try {
-                    Dungeon.hero.nextAction(new Move(targetCell));
+                    Dungeon.hero().nextAction(new Move(targetCell));
                     GLog.i("Moving hero to cell %d", targetCell);
                 } catch (Exception e) {
                     error[0] = "Error moving hero: " + e.getMessage();
@@ -2117,7 +2130,7 @@ public class DebugEndpoints {
                 }
             }
 
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game not initialized - start a game first\"}");
             }
@@ -2153,7 +2166,7 @@ public class DebugEndpoints {
             
             GameLoop.pushUiTask(() -> {
                 try {
-                    Dungeon.hero.nextAction(new Attack(targetMob));
+                    Dungeon.hero().nextAction(new Attack(targetMob));
                     GLog.i("Hero attacking %s at cell %d", targetMob.getEntityKind(), targetCell);
                 } catch (Exception e) {
                     error[0] = "Error attacking: " + e.getMessage();
@@ -2204,7 +2217,7 @@ public class DebugEndpoints {
                 }
             }
 
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     createErrorResponse("No hero in game").toString());
             }
@@ -2220,7 +2233,7 @@ public class DebugEndpoints {
                 try {
                     for (int i = 0; i < finalTicks; i++) {
                         // Process one game tick
-                        Dungeon.hero.spendAndNext(1f);
+                        Dungeon.hero().spendAndNext(1f);
                     }
                     GLog.i("Waited %d ticks", finalTicks);
                 } catch (Exception e) {
@@ -2292,7 +2305,7 @@ public class DebugEndpoints {
                     "{\"error\":\"Missing 'id' parameter\"}");
             }
 
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game not initialized - start a game first\"}");
             }
@@ -2446,7 +2459,7 @@ public class DebugEndpoints {
                     "{\"error\":\"Missing 'id' parameter\"}");
             }
 
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game not initialized - start a game first\"}");
             }
@@ -2489,7 +2502,7 @@ public class DebugEndpoints {
     // the pendingFollowers roster restore, like a crash+reload
     public static NanoHTTPD.Response handleDebugReloadGame(NanoHTTPD.IHTTPSession session) {
         try {
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game not initialized - start a game first\"}");
             }
@@ -2729,7 +2742,7 @@ public class DebugEndpoints {
                     "{\"error\":\"Missing ingredient parameters. Use ingredient=NAME for each ingredient.\"}");
             }
 
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
@@ -2790,7 +2803,7 @@ public class DebugEndpoints {
             GameLoop.pushUiTaskAndWait(() -> {
                 try {
                     // Check if hero has required ingredients (on the game thread)
-                    Map<String, Integer> heroInventory = AlchemyRecipes.buildAlchemyInventory(Dungeon.hero);
+                    Map<String, Integer> heroInventory = AlchemyRecipes.buildAlchemyInventory(Dungeon.hero());
 
                     for (InputItem ingredient : recipeInputs) {
                         String name = ingredient.getName();
@@ -2809,7 +2822,7 @@ public class DebugEndpoints {
                         int toRemove = ingredient.getCount() * finalTimes;
 
                         // Find and remove items from inventory
-                        for (Item item : Dungeon.hero.getBelongings()) {
+                        for (Item item : Dungeon.hero().getBelongings()) {
                             if (item.getEntityKind().equals(name) && toRemove > 0) {
                                 int multiplier = (item instanceof CustomItem && ItemFactory.isCarcass(item))
                                         ? ((CustomItem) item).runScriptInt("upgradeMultiplier", 1)
@@ -2820,7 +2833,7 @@ public class DebugEndpoints {
                                 item.quantity(item.quantity() - toConsume);
                                 toRemove -= toConsume * multiplier;
                                 if (item.quantity() <= 0) {
-                                    Dungeon.hero.getBelongings().removeItem(item);
+                                    Dungeon.hero().getBelongings().removeItem(item);
                                 }
                             }
                         }
@@ -2836,7 +2849,7 @@ public class DebugEndpoints {
                             for (int i = 0; i < output.getCount() * finalTimes; i++) {
                                 Item item = ItemFactory.itemByName(output.getName());
                                 if (item != null) {
-                                    Dungeon.hero.getBelongings().collect(item);
+                                    Dungeon.hero().getBelongings().collect(item);
                                 }
                             }
                         } else if (entityType == AlchemyRecipes.EntityType.MOB) {
@@ -2844,13 +2857,13 @@ public class DebugEndpoints {
                             for (int i = 0; i < output.getCount() * finalTimes; i++) {
                                 Mob mob = MobFactory.mobByName(output.getName());
                                 if (mob != null && Dungeon.level != null) {
-                                    int cell = Dungeon.level.getEmptyCellNextTo(Dungeon.hero.getPos());
+                                    int cell = Dungeon.level.getEmptyCellNextTo(Dungeon.hero().getPos());
                                     if (Dungeon.level.cellValid(cell)) {
                                         mob.setPos(cell);
-                                        mob.makePet(Dungeon.hero);
-                                        Dungeon.level.spawnMob(mob, -1, Dungeon.hero.getPos());
+                                        mob.makePet(Dungeon.hero());
+                                        Dungeon.level.spawnMob(mob, -1, Dungeon.hero().getPos());
                                     } else {
-                                        Dungeon.level.animatedDrop(mob.carcass(), Dungeon.hero.getPos());
+                                        Dungeon.level.animatedDrop(mob.carcass(), Dungeon.hero().getPos());
                                     }
                                 }
                             }
@@ -2888,12 +2901,12 @@ public class DebugEndpoints {
 
     public static NanoHTTPD.Response handleAlchemyGetInventory(NanoHTTPD.IHTTPSession session) {
         try {
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
 
-            Map<String, Integer> inventory = AlchemyRecipes.buildAlchemyInventory(Dungeon.hero);
+            Map<String, Integer> inventory = AlchemyRecipes.buildAlchemyInventory(Dungeon.hero());
 
             StringBuilder json = new StringBuilder("{\"count\":").append(inventory.size()).append(",\"inventory\":[");
 
@@ -2949,7 +2962,7 @@ public class DebugEndpoints {
                     "{\"error\":\"Missing item type parameter\"}");
             }
 
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
@@ -2969,7 +2982,7 @@ public class DebugEndpoints {
                             if (finalLevel > 0) {
                                 item.upgrade(finalLevel);
                             }
-                            Dungeon.hero.getBelongings().collect(item);
+                            Dungeon.hero().getBelongings().collect(item);
                         }
                     }
                     GLog.i("Gave %dx %s +%d to hero", finalCount, finalItemType, finalLevel);
@@ -3068,7 +3081,7 @@ public class DebugEndpoints {
                     "{\"error\":\"Missing item or action parameter\"}");
             }
 
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
             }
@@ -3082,7 +3095,7 @@ public class DebugEndpoints {
 
             GameLoop.pushUiTaskAndWait(() -> {
                 try {
-                    Item item = Dungeon.hero.getBelongings().getItem(finalItemKind);
+                    Item item = Dungeon.hero().getBelongings().getItem(finalItemKind);
                     if (item == null) {
                         error[0] = "no item of kind: " + finalItemKind;
                         return;
@@ -3093,9 +3106,9 @@ public class DebugEndpoints {
                             error[0] = "no level";
                             return;
                         }
-                        item.cast(Dungeon.hero, Dungeon.level.cell(castCellX, castCellY));
+                        item.cast(Dungeon.hero(), Dungeon.level.cell(castCellX, castCellY));
                     } else {
-                        item.execute(Dungeon.hero, finalAction);
+                        item.execute(Dungeon.hero(), finalAction);
                     }
                 } catch (Exception e) {
                     error[0] = e.getMessage();
@@ -3139,7 +3152,7 @@ public class DebugEndpoints {
 
             GameLoop.pushUiTaskAndWait(() -> {
                 if (finalId.equals("hero")) {
-                    target[0] = Dungeon.hero;
+                    target[0] = Dungeon.hero();
                     return;
                 }
                 try {
@@ -3193,7 +3206,7 @@ public class DebugEndpoints {
 
             GameLoop.pushUiTaskAndWait(() -> {
                 if (finalId.equals("hero")) {
-                    target[0] = Dungeon.hero;
+                    target[0] = Dungeon.hero();
                     return;
                 }
                 try {
@@ -3473,7 +3486,7 @@ public class DebugEndpoints {
                     "{\"error\":\"Missing wnd parameter (petbag|petoptions|petselect|herobag|optionstest)\"}");
             }
 
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Game state not initialized - start a game first\"}");
             }
@@ -3482,7 +3495,7 @@ public class DebugEndpoints {
             final String[] result = new String[3];
 
             GameLoop.pushUiTaskAndWait(() -> {
-                Hero hero = Dungeon.hero;
+                Hero hero = Dungeon.hero();
                 switch (wndParam) {
                     case "petbag":
                     case "petoptions":
@@ -3751,7 +3764,7 @@ public class DebugEndpoints {
                         if (lastSampleWindow != null) {
                             lastSampleWindow.hide();
                         }
-                        int cell = Dungeon.hero.getPos();
+                        int cell = Dungeon.hero().getPos();
                         ScriptedWindow.show("infoCell", cell);
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
@@ -3811,8 +3824,8 @@ public class DebugEndpoints {
                         if (lastSampleWindow != null) {
                             lastSampleWindow.hide();
                         }
-                        Char chr = mob ? MobFactory.mobByName("Rat") : Dungeon.hero;
-                        ScriptedWindow.show("charWnd", chr, Dungeon.hero);
+                        Char chr = mob ? MobFactory.mobByName("Rat") : Dungeon.hero();
+                        ScriptedWindow.show("charWnd", chr, Dungeon.hero());
                         Window w = ScriptedWindow.lastShown();
                         if (w == null) {
                             result[0] = "ERROR: char window did not open";
@@ -4206,12 +4219,12 @@ public class DebugEndpoints {
     // caveman: alive/pos/action poll - lets a driver WAIT instead of sleep()
     public static NanoHTTPD.Response handleDebugHeroStatus(NanoHTTPD.IHTTPSession session) {
         try {
-            if (Dungeon.hero == null) {
+            if (Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     createErrorResponse("Hero not initialized - start a game first").toString());
             }
 
-            var hero = Dungeon.hero;
+            var hero = Dungeon.hero();
             int pos = hero.getPos();
             int x = -1, y = -1;
             if (Dungeon.level != null) {
@@ -4251,12 +4264,12 @@ public class DebugEndpoints {
     // visible mobs + items + stairs + hero vitals, all from the same tick.
     public static NanoHTTPD.Response handleDebugObserve(NanoHTTPD.IHTTPSession session) {
         try {
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     createErrorResponse("Game state not initialized - start a game first").toString());
             }
 
-            var hero = Dungeon.hero;
+            var hero = Dungeon.hero();
             Level level = Dungeon.level;
             int width = level.getWidth();
             int height = level.getHeight();
@@ -4393,14 +4406,14 @@ public class DebugEndpoints {
                 }
             }
 
-            if (Dungeon.hero == null || Dungeon.level == null) {
+            if (Dungeon.hero() == null || Dungeon.level == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     createErrorResponse("Game not initialized - start a game first").toString());
             }
 
             final Char actor;
             if (charId < 0) {
-                actor = Dungeon.hero;
+                actor = Dungeon.hero();
             } else {
                 Mob puppet = findMobById(charId);
                 if (puppet == null) {
@@ -4414,7 +4427,7 @@ public class DebugEndpoints {
                 actor = puppet;
             }
 
-            final boolean heroPath = (actor == Dungeon.hero);
+            final boolean heroPath = (actor == Dungeon.hero());
             if (heroPath ? !actor.isReady() : actor.getCurAction() != null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.CONFLICT, "application/json",
                     createErrorResponse("Char is busy, poll char_status/hero_status until action==idle").toString());
@@ -4466,7 +4479,7 @@ public class DebugEndpoints {
                     }
 
                     if (heroPath) {
-                        Dungeon.hero.handle(targetCell);
+                        Dungeon.hero().handle(targetCell);
                     } else {
                         actor.nextAction(action);
                     }
@@ -4476,7 +4489,7 @@ public class DebugEndpoints {
                     // tick per loop (same primitive as /debug/wait_ticks). bounded.
                     int guard = 0;
                     while (guard++ < 20 && actor.isAlive() && actor.getCurAction() != null) {
-                        Hero hero = Dungeon.hero;
+                        Hero hero = Dungeon.hero();
                         if (hero != null && hero.isAlive() && hero.getCurAction() == null && !Dungeon.realtime()) {
                             hero.spendAndNext(Actor.TICK);
                         }
@@ -4623,13 +4636,13 @@ public class DebugEndpoints {
         }
 
         Mob pet = findMobById(id);
-        if (pet == null || Dungeon.level == null || Dungeon.hero == null) {
+        if (pet == null || Dungeon.level == null || Dungeon.hero() == null) {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                 createErrorResponse("need id, game running").toString());
         }
 
         final Mob finalPet = pet;
-        GameLoop.pushUiTaskAndWait(() -> Mob.makePet(finalPet, Dungeon.hero.getId()));
+        GameLoop.pushUiTaskAndWait(() -> Mob.makePet(finalPet, Dungeon.hero().getId()));
 
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
             String.format("{\"success\":true,\"pet\":\"%s\",\"id\":%d}", finalPet.getEntityKind(), id));
@@ -4748,7 +4761,7 @@ public class DebugEndpoints {
             final int finalCell = cell;
             GameLoop.pushUiTaskAndWait(() -> {
                 // the real production flow: tap on owned pet enters order mode, tap on target cell issues it
-                new Interact(finalPet).act(Dungeon.hero);
+                new Interact(finalPet).act(Dungeon.hero());
                 GameScene.handleCell(finalCell);
             });
 
@@ -4778,7 +4791,7 @@ public class DebugEndpoints {
             }
 
             Mob target = findMobById(id);
-            if (target == null || Dungeon.hero == null) {
+            if (target == null || Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     createErrorResponse("need id, game running").toString());
             }
@@ -4786,7 +4799,7 @@ public class DebugEndpoints {
             final Mob finalTarget = target;
             GameLoop.pushUiTaskAndWait(() -> {
                 // the real production flow: tap on a mob = Interact CharAction
-                new Interact(finalTarget).act(Dungeon.hero);
+                new Interact(finalTarget).act(Dungeon.hero());
             });
 
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
@@ -4819,7 +4832,13 @@ public class DebugEndpoints {
 
             final boolean ran = GameLoop.pushUiTaskAndWait(() -> {
                 try {
-                    result[0] = com.nyrds.lua.LuaEngine.eval(lua).tojstring();
+                    // scripted actions draw from the seeded game stream (see run_lua)
+                    com.watabou.utils.Random.enterDeterministicScope();
+                    try {
+                        result[0] = com.nyrds.lua.LuaEngine.eval(lua).tojstring();
+                    } finally {
+                        com.watabou.utils.Random.exitDeterministicScope();
+                    }
                 } catch (Throwable t) {
                     // Throwable on purpose: luaj OrphanedThread/StackOverflowError are
                     // Errors, and an Exception-only catch left them as silent nil results
@@ -5082,7 +5101,7 @@ public class DebugEndpoints {
 
             Char chr;
             if ("hero".equals(idParam)) {
-                chr = Dungeon.hero;
+                chr = Dungeon.hero();
             } else if (idParam != null) {
                 chr = findMobById(Integer.parseInt(idParam));
             } else {
@@ -5239,15 +5258,15 @@ public class DebugEndpoints {
     }
 
     private static Char findCharByIdOrHero(int id) {
-        if (id == -1 && Dungeon.hero != null && Dungeon.hero.valid()) {
-            return Dungeon.hero;
+        if (id == -1 && Dungeon.hero() != null && Dungeon.hero().valid()) {
+            return Dungeon.hero();
         }
         return findMobById(id);
     }
 
     private static void applyStance(Mob mob, String stance) {
-        if ("friend".equalsIgnoreCase(stance) && Dungeon.hero != null) {
-            mob.makePet(Dungeon.hero);
+        if ("friend".equalsIgnoreCase(stance) && Dungeon.hero() != null) {
+            mob.makePet(Dungeon.hero());
         }
         // "foe" = untouched dungeon mob - nothing to do
     }
@@ -5294,7 +5313,7 @@ public class DebugEndpoints {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     createErrorResponse("Game state not initialized - start a game first").toString());
             }
-            if ("friend".equalsIgnoreCase(stance) && Dungeon.hero == null) {
+            if ("friend".equalsIgnoreCase(stance) && Dungeon.hero() == null) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     createErrorResponse("stance=friend needs a hero").toString());
             }
@@ -5691,11 +5710,18 @@ public class DebugEndpoints {
         CountDownLatch latch = new CountDownLatch(1);
         GameLoop.pushUiTask(() -> {
             try {
-                LuaValue chunk = LuaEngine.getGlobals().load(
-                        new java.io.ByteArrayInputStream(finalCode.getBytes()),
-                        "=debug_run_lua", "t", LuaEngine.getGlobals());
-                LuaValue ret = chunk.call();
-                result[0] = ret.tojstring();
+                // scripted actions stand in for player input - they must draw from
+                // the seeded game stream or headless determinism tests diverge
+                com.watabou.utils.Random.enterDeterministicScope();
+                try {
+                    LuaValue chunk = LuaEngine.getGlobals().load(
+                            new java.io.ByteArrayInputStream(finalCode.getBytes()),
+                            "=debug_run_lua", "t", LuaEngine.getGlobals());
+                    LuaValue ret = chunk.call();
+                    result[0] = ret.tojstring();
+                } finally {
+                    com.watabou.utils.Random.exitDeterministicScope();
+                }
             } catch (Exception e) {
                 // caveman: lua-side vm errors carry their message but lose the java
                 // frames - append the whole cause chain so /debug/run_lua can root

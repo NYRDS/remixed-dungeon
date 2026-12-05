@@ -437,7 +437,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 
 		var levelId = DungeonGenerator.getCurrentLevelId();
 
-		for (Item item : Dungeon.hero.getBelongings().backpack) {
+		for (Item item : Dungeon.hero().getBelongings().backpack) {
 			if (item.isKeyFamily() && "IronKey".equals(item.getEntityKind())
 					&& ((Item) item).keyLevelId.equals(levelId)) {
 				curDepthKeys++;
@@ -706,7 +706,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 				}
 			}
 		}
-		boolean heroAffected = PathFinder.distance[Dungeon.hero.getPos()] < Integer.MAX_VALUE;
+		boolean heroAffected = PathFinder.distance[Dungeon.hero().getPos()] < Integer.MAX_VALUE;
 
 		if (procd) {
 			splash(cell);
@@ -1550,7 +1550,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
             items.add(this);
             items.sort(itemComparator);
 
-            if (owner == Dungeon.hero && owner.isAlive()) {
+            if (owner == Dungeon.hero() && owner.isAlive()) {
                 Badges.validateItemLevelAcquired(this);
                 QuickSlot.refresh(getOwner());
             }
@@ -1558,7 +1558,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
             return true;
         }
 
-        if (owner == Dungeon.hero && owner.isAlive()) {
+        if (owner == Dungeon.hero() && owner.isAlive()) {
             GLog.n(StringsManager.getVar(R.string.Item_PackFull), name());
         }
 
@@ -2183,7 +2183,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
     }
 
     public boolean usableByHero() {
-        return quantity() >= 1 && (Dungeon.hero.getItem(getEntityKind()).valid() || isEquipped(Dungeon.hero));
+        return quantity() >= 1 && (Dungeon.hero().getItem(getEntityKind()).valid() || isEquipped(Dungeon.hero()));
     }
 
     public boolean announcePickUp() {

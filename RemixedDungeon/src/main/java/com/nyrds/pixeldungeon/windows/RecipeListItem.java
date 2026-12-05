@@ -136,7 +136,7 @@ public class RecipeListItem extends Component implements IClickable {
     private boolean checkHeroHasItem(Item item) {
         // Check if the hero exists and has the item in their inventory
         // Use the public checkItem method to see if the hero has this item
-        Item heroItem = Dungeon.hero.checkItem(item.getEntityKind());
+        Item heroItem = Dungeon.hero().checkItem(item.getEntityKind());
 
         // If the returned item is not a dummy, it means the hero has it
         return heroItem.valid();

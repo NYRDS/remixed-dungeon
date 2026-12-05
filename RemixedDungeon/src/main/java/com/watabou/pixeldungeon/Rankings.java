@@ -43,7 +43,7 @@ public enum Rankings {
 		
 		load();
 
-		Hero hero = Dungeon.hero;
+		Hero hero = Dungeon.hero();
 
 		Record rec = new Record();
 		
@@ -148,7 +148,7 @@ public enum Rankings {
 		double difficultyC = Math.pow(1.4f, GameLoop.getDifficulty());
 
 		return (int) (difficultyC * challengesC * facilitationsC * winC * ( Statistics.goldCollected
-									+ (Dungeon.hero.lvl() * Statistics.deepestFloor * 100)
+									+ (Dungeon.hero().lvl() * Statistics.deepestFloor * 100)
 									- Statistics.duration
 									+ (Statistics.enemiesSlain * 25)
 									+ (Statistics.foodEaten * 111)

@@ -61,7 +61,7 @@ public class Bag extends Item implements Iterable<Item> {
 				}
 			}
 
-			if(getOwner() == Dungeon.hero) {
+			if(getOwner() == Dungeon.hero()) {
 				Badges.validateAllBagsBought(this);
 			}
 			

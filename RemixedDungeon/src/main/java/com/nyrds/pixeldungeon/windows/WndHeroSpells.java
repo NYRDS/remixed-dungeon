@@ -29,7 +29,7 @@ public class WndHeroSpells extends Window {
 
         resize(WndHelper.getLimitedWidth(120), WndHelper.getFullscreenHeight() - WINDOW_MARGIN);
         this.listener = listener;
-        this.hero = Dungeon.hero;
+        this.hero = Dungeon.hero();
 
         String affinity = hero.getHeroClass().getMagicAffinity();
 
