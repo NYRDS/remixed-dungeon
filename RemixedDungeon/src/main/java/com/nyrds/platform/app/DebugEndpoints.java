@@ -603,14 +603,13 @@ public class DebugEndpoints {
             GameLoop.pushUiTaskAndWait(() -> {
                 try {
                     if (spawnMob) {
-                        // Spawn a mob
+                        // Spawn a mob: Level.spawnMob registers it in level.mobs,
+                        // the actor queue and the cell map - a bare Actor.occupyCell
+                        // leaves a mob that never acts (bd gz92)
                         Mob mob = MobFactory.mobByName(finalEntityValue);
 
-                        // Set the mob's position
-                        mob.pos = finalCellPos;
-
-                        // Add the mob to the game
-                        Actor.occupyCell(mob);
+                        mob.setPos(finalCellPos);
+                        Dungeon.level.spawnMob(mob);
                     } else {
                         // Spawn an item
                         Item item = ItemFactory.itemByName(finalEntityValue);

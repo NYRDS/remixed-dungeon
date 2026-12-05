@@ -5,12 +5,11 @@
 # same seed + same player actions => identical game state, also across a
 # save/reload.
 #
-# Legs (three JVMs, same seed, same script: idle turns -> adjacent-cell
-# moves -> idle turns, starting in town; the first descend out of town is a
-# scripted intro scene, so there are no hostile mobs and no combat rolls here -
-# the moves drive searching/trap/heap rolls):
+# Legs (three JVMs, same seed, same script: idle turns -> adjacent-cell moves
+# -> combat (armed hero kills a spawned hostile rat + a poison buff tick)
+# -> idle turns, starting in town):
 #   twin   : run 1 vs run 2 - identical snapshots
-#   reload : run 3 saves after the moves and reloads mid-way - RNG state must
+#   reload : run 3 saves after phase 1 and reloads mid-way - RNG state must
 #            survive the load untouched, and the final snapshot must equal the
 #            uninterrupted runs
 # Each snapshot also carries the RNG stream position and the count of
@@ -46,8 +45,8 @@ mkdir -p "$WORK"
 
 NOPROXY=(env -u http_proxy -u https_proxy -u ALL_PROXY -u all_proxy)
 
-# canonical state snapshot: rng position/depth/map/mobs/hero - identical text on
-# identical game states (heaps are private to Level and not included)
+# canonical state snapshot: rng position/depth/map/mobs/hero/heaps - identical
+# text on identical game states
 SNAP_LUA='local RPD = require "scripts/lib/commonClasses"
 local D = RPD.Dungeon
 local L = D.level
@@ -80,6 +79,19 @@ local bnames = {}
 for i=1,bf:size() do bnames[#bnames+1] = tostring(bt[i]:getEntityKind()) end
 table.sort(bnames)
 P[#P+1] = "buffs="..table.concat(bnames,",")
+local heaps = L:allHeaps():toArray()
+local hn = L:allHeaps():size()
+local hrows = {}
+for i=1,hn do
+  local heap = heaps[i]
+  local items = heap.items:toArray()
+  local is = {}
+  for j=1,#items do is[#is+1] = items[j]:getEntityKind() end
+  table.sort(is)
+  hrows[#hrows+1] = heap:getPos().."|"..table.concat(is,",")
+end
+table.sort(hrows)
+P[#P+1] = "heaps="..table.concat(hrows,";")
 return table.concat(P,"\n")'
 
 # passable neighbour cells of the hero (0-based cells), ascending
@@ -101,6 +113,59 @@ table.sort(c)
 return table.concat(c,",")
 EOF
 }
+
+# is the hero on stage (Actor.current == hero)? while false the turn loop is
+# still running and Hero.handle() silently no-ops (isReady()=myMove() gate) -
+# every handle in the combat leg must be preceded by settle() (bd gz92)
+mymove_lua='local RPD = require "scripts/lib/commonClasses" return tostring(RPD.Dungeon.hero:myMove())'
+
+# arm the hero (unarmed lvl-1 attackSkill=1 can barely hit), heal to full,
+# then spawn a Rat next to the hero with a guaranteed RatSkull loot override
+# (loot rides desc -> fromJson -> collect -> animatedDrop at the rat cell),
+# pinned to the hero via HUNTING state - town has no hostile mobs of its own
+combat_setup_lua() {
+  cat <<'EOF'
+local RPD = require "scripts/lib/commonClasses"
+local D = RPD.Dungeon
+local L = D.level
+local hero = D.hero
+hero:heal(50, hero)
+local sword = RPD.createItem('ShortSword')
+hero:collect(sword)
+sword:doEquip(hero)
+local p = hero:getPos()
+local w = L:getWidth()
+local cell = nil
+for dy=-1,1 do for dx=-1,1 do
+  if not (dx==0 and dy==0) and cell == nil then
+    local i = p + dx + dy*w
+    if i>=0 and i<L:getLength() and L.passable[i] and L:isPassable(i) then cell = i end
+  end
+end end
+if cell == nil then return 'NO_CELL' end
+local rat = RPD.spawnMob('Rat', cell, {loot={kind='RatSkull'}, lootChance=1})
+RPD.setAi(rat, "HUNTING")
+rat:setEnemy(hero)
+return 'rat@' .. rat:getPos()
+EOF
+}
+
+find_rat_lua='local RPD = require "scripts/lib/commonClasses"
+local D = RPD.Dungeon
+local L = D.level
+local m = L.mobs:toArray()
+for i=1,L.mobs:size() do
+  if m[i]:getEntityKind()=="Rat" then return "rat@" .. m[i]:getPos() end
+end
+return "RAT_GONE"'
+
+# heal back to full, then a short Poison - exercises buff attach + tick rolls
+# on the seeded stream without threatening the hero (ticks ~2-4 dmg below)
+buff_lua='local RPD = require "scripts/lib/commonClasses"
+local D = RPD.Dungeon
+RPD.Dungeon.hero:heal(50, RPD.Dungeon.hero)
+RPD.affectBuff(RPD.Dungeon.hero, "Poison", 3)
+return "poisoned"'
 
 json_field() { # file key -> value of "key":<json scalar>
   python3 -I -c '
@@ -216,6 +281,50 @@ walk() { # port steps - one adjacent-cell move per step, a few turns in between
   [[ "$pos_before" =~ ^[0-9]+$ && "$moved" =~ ^[0-9]+$ && "$pos_before" != "$moved" ]] || WALK_FAILED=1
 }
 
+settle() { # port - wait for the hero-on-stage barrier; nothing advances the
+  # world while it holds, so state here is timing-independent
+  local port=$1 probe
+  for i in $(seq 1 16); do
+    curl_get "$port" "/debug/run_lua" "code=$mymove_lua" > "$WORK/settle.json"
+    probe=$(lua_result "$WORK/settle.json")
+    [ "$probe" = "true" ] && return 0
+    sleep 0.5
+  done
+  echo "   settle: hero never became ready (last probe: $probe)"
+  return 1
+}
+
+combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
+  # until it dies (cap 24: ~25% hit chance per round, miss-all ~0.1%), then a
+  # heal + short Poison for the buff-tick rolls. Every roll lands on the game
+  # stream: attack/defense/damage, death dropAll + carcass, loot spawn drop,
+  # poison ticks.
+  local port=$1 rounds rat res
+  settle "$port" || { COMBAT_FAILED=1; return; }
+  curl_get "$port" "/debug/run_lua" "code=$(combat_setup_lua | tr '\n' ' ')" > "$WORK/spawn.json"
+  res=$(lua_result "$WORK/spawn.json")
+  [[ "$res" == rat@* ]] || { echo "combat: spawn failed: $res"; COMBAT_FAILED=1; return; }
+  echo "   combat: hostile rat $res"
+  for rounds in $(seq 1 24); do
+    settle "$port" || { COMBAT_FAILED=1; return; }
+    curl_get "$port" "/debug/run_lua" "code=$find_rat_lua" > "$WORK/rat.json"
+    res=$(lua_result "$WORK/rat.json")
+    [ "$res" = "RAT_GONE" ] && break
+    [[ "$res" == rat@* ]] || { echo "combat: rat probe failed: $res"; COMBAT_FAILED=1; return; }
+    rat=${res#rat@}
+    curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($rat) return 'attacked'" > "$WORK/atk.json"
+    curl_get "$port" "/debug/wait_ticks" "ticks=2" > /dev/null
+  done
+  curl_get "$port" "/debug/run_lua" "code=$find_rat_lua" > "$WORK/rat.json"
+  res=$(lua_result "$WORK/rat.json")
+  [ "$res" = "RAT_GONE" ] || { echo "combat: rat survived 24 rounds"; COMBAT_FAILED=1; return; }
+  echo "   combat: rat killed after $rounds rounds"
+  curl_get "$port" "/debug/run_lua" "code=$buff_lua" > "$WORK/buff.json"
+  res=$(lua_result "$WORK/buff.json")
+  [ "$res" = "poisoned" ] || { echo "combat: buff leg failed: $res"; COMBAT_FAILED=1; return; }
+  idle "$port" 3
+}
+
 snapshot() { # port tag-outfile -> text snapshot incl. rng position
   local port=$1 out=$2
   curl_get "$port" "/debug/run_lua" "code=$SNAP_LUA" > "$WORK/snap.raw"
@@ -234,9 +343,10 @@ rng_state() { # port -> stream position
   json_field "$WORK/state.json" state
 }
 
-play_phase1() { # port: idle turns, moves
+play_phase1() { # port: idle turns, moves, combat
   idle "$1" "$TICKS"
   walk "$1" "$WALK_STEPS"
+  combat "$1"
 }
 play_phase2() { # port: idle turns
   idle "$1" "$TICKS"
@@ -244,6 +354,7 @@ play_phase2() { # port: idle turns
 
 FAIL=0
 WALK_FAILED=0
+COMBAT_FAILED=0
 
 # ---- run 1 + run 2: twin runs
 for tag in r1 r2; do
@@ -257,6 +368,8 @@ for tag in r1 r2; do
 done
 
 [ $WALK_FAILED -eq 0 ] || { echo "walk: hero never moved - the action leg proved nothing"; FAIL=1; }
+[ $COMBAT_FAILED -eq 0 ] || { echo "combat: leg did not complete - no verdict on combat determinism"; FAIL=1; }
+grep -q "RatSkull" "$WORK/r1.snap.txt" || { echo "combat: no RatSkull heap in the final snapshot - loot leg vacuous"; FAIL=1; }
 
 H1=$(sha256sum "$WORK/r1.snap.txt" | cut -d' ' -f1)
 H2=$(sha256sum "$WORK/r2.snap.txt" | cut -d' ' -f1)
