@@ -238,6 +238,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopQuest_3_2_Prologue">Ngay cả những sinh vật bóng tối cũng xứng đáng được ban phước, con ơi. Hãy mang cho ta một con _dơi_ đã thuần phục, và ta sẽ thánh hiến nó cho ánh sáng.</string>
     <string name="BishopQuest_4_1_InProgress">Bạn đã tiêu diệt %1$d trong %2$d kỵ sĩ tử thần. Hãy làm gãy ý chí của chúng, và các đạo quân sẽ chao đảo.</string>
     <string name="BishopQuest_4_2_Epilogue">Khi kẻ cuối cùng được an táng, chuông nhà thờ tự động vang lên — dấu hiệu tốt lành, con ạ. Hãy nhận bình thuốc sức mạnh này; thử thách cuối cùng sẽ đòi hỏi rất nhiều từ con.</string>
+    <string name="BishopQuest_4_2_InProgress">Bạn đã giải phóng %1$d trong %2$d linh hồn bị nô lệ. Đừng để chúng phục vụ nữa.</string>
     <string name="BishopQuest_5_1_Prologue">Một thử thách còn lại, khó khăn nhất trong tất cả. Địa ngục đã để ý đến công việc của con, con yêu, và nó đã phái những con gái của nó. _Succubi_ lang thang ở các sảnh sâu, và tiếng thì thầm của chúng là nốt độc ngọt ngào. Trừ _hai succubi_, và ta sẽ truyền cho con những huyền bí của chức linh mục.</string>
     <string name="Bishop_QuestCompleted">Lớp Linh mục đã được mở khóa</string>
     <string name="Bishop_bye">Tôi sẽ cầu nguyện cho con ơi.</string>
@@ -1894,6 +1895,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ShadowsBuff_Info">Khó phát hiện thứ gì đó giữa bóng tối.</string>
     <string name="ShadowsBuff_Name">Hòa vào bóng tối</string>
     <string name="ShamanElder_Gender">masculine</string>
+    <string name="ShamanElder_Name">thầy pháp lão</string>
     <string name="ShamanElder_Name_Objective">lão shaman</string>
     <string name="Shaman_Desc">Những gnoll thông minh nhất có thể làm chủ phép thuật shaman. Các shaman gnoll ưa thích các phép chiến đấu để bù đắp cho sự thiếu sức mạnh, không ngần ngại sử dụng chúng với những kẻ nghi ngờ vị trí của họ trong bộ tộc.</string>
     <string name="Shaman_Gender">masculine</string>
@@ -2904,6 +2906,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

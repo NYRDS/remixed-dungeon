@@ -1112,6 +1112,7 @@
     <string name="VertigoBuff_Info">תחושת הסחרחורת מקשה על הליכה ישרה!</string>
     <string name="VileEssence_Info">جوهر فساد مركّز تم حصاده من عدو مهزوم. هذه المادة الداكنة تنبض بطاقة خبيثة وتُقدَّر كثيراً في العمليات الكيميائية.</string>
     <string name="VileEssence_Name">תמצית נתעבת</string>
+    <string name="VkPlayLink_row">VK Play: קשר את האפליקציה לנייד</string>
     <string name="WandHolster_Info">מחזיק דק זה עשוי מעור של חיה אקזוטית. הוא מאפשר לשאת באופן קומפקטי עד %d שרביטים.</string>
     <string name="WandHolster_Name">נרתיק שרביטים</string>
     <string name="WandMaker_Defense">נבלע</string>
@@ -1724,6 +1725,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

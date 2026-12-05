@@ -521,6 +521,7 @@
     <string name="Hero_Search">بحث</string>
     <string name="Hero_StaBleeding">أنت تنزف!</string>
     <string name="Hero_StaBurning">لقد اشتعلت בך النار!</string>
+    <string name="Hero_StaCripple">أنت مشلول!</string>
     <string name="Hero_StaFurious">غاضب</string>
     <string name="Hero_StaFury">لقد أصبحت متوحشًا!</string>
     <string name="Hero_StaRoots">لا يمكنك التحرك!</string>
@@ -1124,6 +1125,7 @@
     <string name="TownsfolkSilentNPC_Message2">...</string>
     <string name="TownsfolkSilentNPC_Name">سكان المدينة</string>
     <string name="TownsfolkSilentNPC_Name_Objective">سكان البلدة</string>
+    <string name="ToxicGas_Info">سحابة خضراء من الغاز السام تتداول هنا.</string>
     <string name="ToxicGland_Name">غدة سامة</string>
     <string name="TrapWnd_Step">هل تريد حقاً خطو على هذا الفخ؟ قد تموت.</string>
     <string name="TrapWnd_Title">فخ</string>
@@ -1433,6 +1435,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

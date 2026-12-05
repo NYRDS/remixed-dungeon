@@ -2362,6 +2362,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="VileEssence_Name">Elkártevő esszencia</string>
     <string name="Viscosity_Status">%d sebzést késleltetett</string>
     <string name="Viscosity_Txt">Nyúlós %s</string>
+    <string name="VkPlayLink_noConnection">Nem érhető el az ellenőrzési szolgáltatás. Ellenőrizd az internetkapcsolatot, és próbáld újra.</string>
     <string name="VkPlayLink_title">VK Play PC verzió</string>
     <string name="WandHolster_Info">Ez a vékony kis tartó valami egzotikus állat bőréből készült. Lehetővé teszi hogy kompakt módon tárolj maximum %d pálcát.</string>
     <string name="WandHolster_Name">Pálcatáska</string>
@@ -3077,6 +3078,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 
