@@ -5,7 +5,7 @@ import com.nyrds.LuaInterface;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class WebParticle extends PixelParticle {
@@ -31,7 +31,7 @@ public class WebParticle extends PixelParticle {
 		this.setY(y);
 		
 		left = lifespan;
-		setAngle(Random.Float( 360 ));
+		setAngle(RandomVisual.Float( 360 ));
 	}
 	
 	@Override

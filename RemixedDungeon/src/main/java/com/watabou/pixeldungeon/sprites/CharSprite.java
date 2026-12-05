@@ -33,7 +33,7 @@ import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -74,7 +74,7 @@ public class CharSprite extends CompositeMovieClip implements Tweener.Listener, 
     public void fall() {
 
         setOrigin(width * charScale/ 2, height * charScale- DungeonTilemap.SIZE / 2);
-        angularSpeed = Random.Int(2) == 0 ? -720 : 720;
+        angularSpeed = RandomVisual.Int(2) == 0 ? -720 : 720;
 
         if (hasParent()) {
             getParent().add(new FallTweener(this));
@@ -132,7 +132,7 @@ public class CharSprite extends CompositeMovieClip implements Tweener.Listener, 
                     layer = owner.getSpriteLayer();
 
                     place(chr.getPos());
-                    turnTo(chr.getPos(), Random.Int(chr.level().getLength()));
+                    turnTo(chr.getPos(), RandomVisual.Int(chr.level().getLength()));
 
                     removeAllStates();
 

@@ -26,7 +26,7 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import java.util.AbstractMap;
 import java.util.HashMap;
 import java.util.Map;
@@ -123,33 +123,33 @@ public class Speck extends Image {
                 break;
 
             case STAR:
-                speed.polar(Random.Float(2 * 3.1415926f), Random.Float(128));
+                speed.polar(RandomVisual.Float(2 * 3.1415926f), RandomVisual.Float(128));
                 acc.set(0, 128);
-                angle = Random.Float(360);
-                angularSpeed = Random.Float(-360, +360);
+                angle = RandomVisual.Float(360);
+                angularSpeed = RandomVisual.Float(-360, +360);
                 lifespan = 1f;
                 break;
 
             case MIST:
-                speed.polar(Random.Float(2 * 3.1415926f), Random.Float(3));
-                angle = Random.Float(360);
-                angularSpeed = Random.Float(-3.6f, +3.6f);
+                speed.polar(RandomVisual.Float(2 * 3.1415926f), RandomVisual.Float(3));
+                angle = RandomVisual.Float(360);
+                angularSpeed = RandomVisual.Float(-3.6f, +3.6f);
                 lifespan = 2f;
                 break;
 
             case FORGE:
-                speed.polar(Random.Float(-3.1415926f, 0), Random.Float(64));
+                speed.polar(RandomVisual.Float(-3.1415926f, 0), RandomVisual.Float(64));
                 acc.set(0, 128);
-                angle = Random.Float(360);
-                angularSpeed = Random.Float(-360, +360);
+                angle = RandomVisual.Float(360);
+                angularSpeed = RandomVisual.Float(-360, +360);
                 lifespan = 0.51f;
                 break;
 
             case EVOKE:
-                speed.polar(Random.Float(-3.1415926f, 0), 50);
+                speed.polar(RandomVisual.Float(-3.1415926f, 0), 50);
                 acc.set(0, 50);
-                angle = Random.Float(360);
-                angularSpeed = Random.Float(-180, +180);
+                angle = RandomVisual.Float(360);
+                angularSpeed = RandomVisual.Float(-180, +180);
                 lifespan = 1f;
                 break;
 
@@ -162,20 +162,20 @@ public class Speck extends Image {
                 break;
 
             case MASTERY:
-                speed.set(Random.Int(2) == 0 ? Random.Float(-128, -64) : Random.Float(+64, +128), 0);
+                speed.set(RandomVisual.Int(2) == 0 ? RandomVisual.Float(-128, -64) : RandomVisual.Float(+64, +128), 0);
                 angularSpeed = speed.x < 0 ? -180 : +180;
                 acc.set(-speed.x, 0);
                 lifespan = 0.5f;
                 break;
 
             case LIGHT:
-                angle = Random.Float(360);
+                angle = RandomVisual.Float(360);
                 angularSpeed = 90;
                 lifespan = 1f;
                 break;
 
             case DISCOVER:
-                angle = Random.Float(360);
+                angle = RandomVisual.Float(360);
                 angularSpeed = 90;
                 lifespan = 0.5f;
                 am = 0;
@@ -191,9 +191,9 @@ public class Speck extends Image {
 
             case BONE:
                 lifespan = 0.2f;
-                speed.polar(Random.Float(2 * 3.1415926f), 24 / lifespan);
+                speed.polar(RandomVisual.Float(2 * 3.1415926f), 24 / lifespan);
                 acc.set(0, 128);
-                angle = Random.Float(360);
+                angle = RandomVisual.Float(360);
                 angularSpeed = 360;
                 break;
 
@@ -201,103 +201,103 @@ public class Speck extends Image {
                 lifespan = 0.5f;
                 speed.set(0, -200);
                 acc.set(0, -2 * speed.y / lifespan);
-                angle = Random.Float(360);
+                angle = RandomVisual.Float(360);
                 angularSpeed = 360;
                 break;
 
             case WOOL:
                 lifespan = 0.5f;
                 speed.set(0, -50);
-                angle = Random.Float(360);
-                angularSpeed = Random.Float(-360, +360);
+                angle = RandomVisual.Float(360);
+                angularSpeed = RandomVisual.Float(-360, +360);
                 break;
 
             case ROCK:
-                angle = Random.Float(360);
-                angularSpeed = Random.Float(-360, +360);
-                scale.set(Random.Float(1, 2));
+                angle = RandomVisual.Float(360);
+                angularSpeed = RandomVisual.Float(-360, +360);
+                scale.set(RandomVisual.Float(1, 2));
                 speed.set(0, 64);
                 lifespan = 0.2f;
                 break;
 
             case NOTE:
-                angularSpeed = Random.Float(-30, +30);
+                angularSpeed = RandomVisual.Float(-30, +30);
                 speed.polar((angularSpeed - 90) * PointF.G2R, 30);
                 lifespan = 1f;
                 break;
 
             case CHANGE:
-                angle = Random.Float(360);
-                speed.polar((angle - 90) * PointF.G2R, Random.Float(4, 12));
+                angle = RandomVisual.Float(360);
+                speed.polar((angle - 90) * PointF.G2R, RandomVisual.Float(4, 12));
                 lifespan = 1.5f;
                 break;
 
             case HEART:
-                speed.set(Random.Int(-10, +10), -40);
-                angularSpeed = Random.Float(-45, +45);
+                speed.set(RandomVisual.Int(-10, +10), -40);
+                angularSpeed = RandomVisual.Float(-45, +45);
                 lifespan = 1f;
                 break;
 
             case BUBBLE:
                 speed.set(0, -15);
-                scale.set(Random.Float(0.8f, 1));
-                lifespan = Random.Float(0.8f, 1.5f);
+                scale.set(RandomVisual.Float(0.8f, 1));
+                lifespan = RandomVisual.Float(0.8f, 1.5f);
                 break;
 
             case STEAM:
-                speed.y = -Random.Float(20, 30);
-                angularSpeed = Random.Float(+180);
-                angle = Random.Float(360);
+                speed.y = -RandomVisual.Float(20, 30);
+                angularSpeed = RandomVisual.Float(+180);
+                angle = RandomVisual.Float(360);
                 lifespan = 1f;
                 break;
 
             case JET:
                 speed.y = +32;
                 acc.y = -64;
-                angularSpeed = Random.Float(180, 360);
-                angle = Random.Float(360);
+                angularSpeed = RandomVisual.Float(180, 360);
+                angle = RandomVisual.Float(360);
                 lifespan = 0.5f;
                 break;
 
             case TOXIC:
                 hardlight(0x50FF60);
                 angularSpeed = 30;
-                angle = Random.Float(360);
-                lifespan = Random.Float(1f, 3f);
+                angle = RandomVisual.Float(360);
+                lifespan = RandomVisual.Float(1f, 3f);
                 break;
 
             case PARALYSIS:
                 hardlight(0xFFFF66);
                 angularSpeed = -30;
-                angle = Random.Float(360);
-                lifespan = Random.Float(1f, 3f);
+                angle = RandomVisual.Float(360);
+                lifespan = RandomVisual.Float(1f, 3f);
                 break;
 
             case CONFUSION:
-                hardlight(Random.Int(0x1000000) | 0x000080);
-                angularSpeed = Random.Float(-20, +20);
-                angle = Random.Float(360);
-                lifespan = Random.Float(1f, 3f);
+                hardlight(RandomVisual.Int(0x1000000) | 0x000080);
+                angularSpeed = RandomVisual.Float(-20, +20);
+                angle = RandomVisual.Float(360);
+                lifespan = RandomVisual.Float(1f, 3f);
                 break;
 
             case MIASMA:
                 hardlight(0xA0C050); // Sickly yellow-green
                 angularSpeed = 20;
-                angle = Random.Float(360);
-                lifespan = Random.Float(1f, 3f);
+                angle = RandomVisual.Float(360);
+                lifespan = RandomVisual.Float(1f, 3f);
                 break;
 
             case DUST:
                 hardlight(0xFFFF66);
-                angle = Random.Float(360);
-                speed.polar(Random.Float(2 * 3.1415926f), Random.Float(16, 48));
+                angle = RandomVisual.Float(360);
+                speed.polar(RandomVisual.Float(2 * 3.1415926f), RandomVisual.Float(16, 48));
                 lifespan = 0.5f;
                 break;
 
             case COIN:
 
             case MAGIC:
-                speed.polar(-PointF.PI * Random.Float(0.3f, 0.7f), Random.Float(48, 96));
+                speed.polar(-PointF.PI * RandomVisual.Float(0.3f, 0.7f), RandomVisual.Float(48, 96));
                 acc.y = 256;
                 lifespan = -speed.y / acc.y * 2;
                 break;

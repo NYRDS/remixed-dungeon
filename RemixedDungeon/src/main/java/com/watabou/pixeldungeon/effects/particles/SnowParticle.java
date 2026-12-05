@@ -5,7 +5,7 @@ import com.nyrds.LuaInterface;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class SnowParticle extends PixelParticle {
@@ -18,7 +18,7 @@ public class SnowParticle extends PixelParticle {
 	};
 	
 	public SnowParticle() {
-		speed.set( 0, Random.Float( 5, 8 ) );
+		speed.set( 0, RandomVisual.Float( 5, 8 ) );
 		lifespan = 1.2f;
 	}
 	

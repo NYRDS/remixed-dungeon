@@ -21,6 +21,7 @@ import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndError;
+import com.watabou.utils.Random;
 import java.util.Collection;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
@@ -66,7 +67,7 @@ public class InterlevelScene extends PixelScene {
             CountDownLatch latchRef = levelLoadedLatch;
             // level gen/load/switch consume the seeded stream even though this
             // runs off the logic step thread - keep it deterministic
-            com.watabou.utils.Random.enterDeterministicScope();
+            Random.enterDeterministicScope();
             try {
                 switch (mode) {
                     case DESCEND:
@@ -97,7 +98,7 @@ public class InterlevelScene extends PixelScene {
                     rescue(new Exception(e));
                 }
             } finally {
-                com.watabou.utils.Random.exitDeterministicScope();
+                Random.exitDeterministicScope();
                 if (latchRef != null) {
                     latchRef.countDown();
                 }

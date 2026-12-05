@@ -129,16 +129,18 @@ public class Dungeon {
 
     public static String gameId;
 
-    // seed of the deterministic game RNG stream (Random.seedNewGame); kept so
-    // every save/load round-trip resumes the same stream a peer would derive
+    // seed the run started from (kept for debug/display); the authoritative
+    // stream position is Random.getState(), persisted below
     private static long rngSeed;
 
     // one-shot seed override consumed by the next init() - deterministic tests
     // force it before startNewGame so even the first level gen is reproducible
-    private static long forcedNextSeed = 0;
+    private static long forcedNextSeed;
+    private static boolean forcedNextSeedSet = false;
 
     public static void forceNextGameSeed(long seed) {
         forcedNextSeed = seed;
+        forcedNextSeedSet = true;
     }
 
     public static long getRngSeed() {
@@ -149,6 +151,10 @@ public class Dungeon {
     public static void setRngSeed(long seed) {
         rngSeed = seed;
         Random.seedNewGame(seed);
+    }
+
+    public static long getRngState() {
+        return Random.getState();
     }
 
     private static boolean realtime;
@@ -247,6 +253,7 @@ public class Dungeon {
         chasmItemDepths.clear();
 
         setHero(CharsList.DUMMY_HERO);
+        Actor.resetSeq();
     }
 
     public static void init() {
@@ -257,11 +264,12 @@ public class Dungeon {
 
                 gameId = String.valueOf(SystemTime.now());
 
-                if (forcedNextSeed != 0) {
+                if (forcedNextSeedSet) {
                     rngSeed = forcedNextSeed;
-                    forcedNextSeed = 0;
+                    forcedNextSeedSet = false;
                 } else {
-                    rngSeed = new java.util.Random().nextLong();
+                    // unguessable-enough per-run seed without a second Random class
+                    rngSeed = System.nanoTime() ^ (SystemTime.now() << 32);
                 }
                 Random.seedNewGame(rngSeed);
 
@@ -606,6 +614,11 @@ public class Dungeon {
     // bundle has no long support - the run seed travels as a hi/lo int pair
     private static final String RNG_SEED_HI = "rngSeedHi";
     private static final String RNG_SEED_LO = "rngSeedLo";
+    // exact stream position at save time - a load resumes here instead of
+    // replaying the run from its first roll
+    private static final String RNG_STATE_HI = "rngStateHi";
+    private static final String RNG_STATE_LO = "rngStateLo";
+    private static final String ACTOR_SEQ = "actor_seq";
     private static final String MOVE_TIMEOUT = "move_timeout";
     private static final String LAST_USED_ID = "lastUsedId";
     private static final String MOD = "mod";
@@ -633,6 +646,11 @@ public class Dungeon {
 
             bundle.put(RNG_SEED_HI, (int) (rngSeed >> 32));
             bundle.put(RNG_SEED_LO, (int) rngSeed);
+
+            long rngState = Random.getState();
+            bundle.put(RNG_STATE_HI, (int) (rngState >> 32));
+            bundle.put(RNG_STATE_LO, (int) rngState);
+            bundle.put(ACTOR_SEQ, Actor.nextSeq());
 
             // hero-owned pets live in level.mobs in memory but are persisted here,
             // never inside level save files
@@ -823,109 +841,116 @@ public class Dungeon {
         Random.enterDeterministicScope();
         try {
 
-        String saveMod = bundle.optString(MOD, ModdingBase.REMIXED);
-        String activeMod = ModdingBase.activeMod();
+            String saveMod = bundle.optString(MOD, ModdingBase.REMIXED);
+            String activeMod = ModdingBase.activeMod();
 
-        if (fullLoad && !saveMod.equals(activeMod)) {
-            EventCollector.logException(new Exception(
-                    Utils.format("loading save from another mod (save: %s, active: %s)", saveMod, activeMod)));
-        }
-
-        if(fullLoad) {
-            reset();
-        }
-
-        Dungeon.gameId = bundle.optString(GAME_ID, Utils.UNKNOWN);
-
-        // resume the deterministic stream from the saved seed; saves older than
-        // the seed feature derive a stable per-save seed from the gameId
-        if (bundle.contains(RNG_SEED_HI) || bundle.contains(RNG_SEED_LO)) {
-            rngSeed = ((long) bundle.optInt(RNG_SEED_HI, 0) << 32)
-                    | (bundle.optInt(RNG_SEED_LO, 0) & 0xFFFFFFFFL);
-        } else {
-            rngSeed = Dungeon.gameId.hashCode();
-        }
-        Random.seedNewGame(rngSeed);
-
-        EntityIdSource.setLastUsedId(bundle.optInt(LAST_USED_ID, 1));
-        CharsList.restoreFromBundle(bundle);
-
-        // item status handlers must exist before pets are constructed:
-        // mob loot defs (json or ctor) may build potions/wands/scrolls/rings
-        Item.restoreScrollStatus(bundle);
-        Item.restorePotionStatus(bundle);
-        EquipableItem.restoreWandStatus(bundle);
-        EquipableItem.restoreRingStatus(bundle);
-        QuickSlot.restore(bundle);
-
-        restoredFollowers.clear();
-        for (Mob mob : bundle.getCollection(PETS, Mob.class)) {
-            if (mob != null && mob.valid() && !CharsList.isDestroyed(mob.getId())) {
-                restoredFollowers.add(mob);
-            }
-        }
-
-        chasmItems.clear();
-        chasmItems.addAll(bundle.getCollection(CHASM_ITEMS, Item.class));
-        chasmItemDepths.clear();
-        for (int d : bundle.getIntArray(CHASM_ITEMS_DEPTHS)) {
-            chasmItemDepths.add(d);
-        }
-
-        potionOfStrength = bundle.getInt(POS);
-        scrollsOfUpgrade = bundle.getInt(SOU);
-        arcaneStyli = bundle.getInt(AS);
-        dewVial = bundle.getBoolean(DV);
-        transmutation = bundle.getInt(WT);
-
-        realtime = bundle.getBoolean(REALTIME);
-        setChallenges(bundle.optInt(CHALLENGES, 0));
-        setFacilitations(bundle.optInt(FACILITATIONS, 0));
-
-        if (fullLoad) {
-            chapters = new HashSet<>();
-            int[] ids = bundle.getIntArray(CHAPTERS);
-            for (int id : ids) {
-                chapters.add(id);
+            if (fullLoad && !saveMod.equals(activeMod)) {
+                EventCollector.logException(new Exception(
+                        Utils.format("loading save from another mod (save: %s, active: %s)", saveMod, activeMod)));
             }
 
-            // old saves carry a QUESTS node with the java quest statics - it
-            // is simply not read anymore; lua quest state resets silently
-            // (accepted 16c ruling)
+            if(fullLoad) {
+                reset();
+            }
 
-            Room.restoreRoomsFromBundle(bundle);
-        }
+            Dungeon.gameId = bundle.optString(GAME_ID, Utils.UNKNOWN);
 
-        Bundle badges = bundle.getBundle(BADGES);
-        if (!badges.isNull()) {
-            Badges.loadLocal(badges);
-        } else {
-            Badges.reset();
-        }
+            // seed the stream from the saved seed (saves older than the seed feature
+            // derive a stable per-save seed from the gameId), then jump to the exact
+            // position saved with it. Saves that carry a seed but no position rewind
+            // to the run's first roll - the only such builds never shipped.
+            if (bundle.contains(RNG_SEED_HI) || bundle.contains(RNG_SEED_LO)) {
+                rngSeed = ((long) bundle.optInt(RNG_SEED_HI, 0) << 32)
+                        | (bundle.optInt(RNG_SEED_LO, 0) & 0xFFFFFFFFL);
+            } else {
+                rngSeed = Dungeon.gameId.hashCode();
+            }
+            Random.seedNewGame(rngSeed);
+            if (bundle.contains(RNG_STATE_HI) || bundle.contains(RNG_STATE_LO)) {
+                Random.setState(((long) bundle.optInt(RNG_STATE_HI, 0) << 32)
+                        | (bundle.optInt(RNG_STATE_LO, 0) & 0xFFFFFFFFL));
+            }
 
-        String version = bundle.getString(VERSION);
+            EntityIdSource.setLastUsedId(bundle.optInt(LAST_USED_ID, 1));
+            CharsList.restoreFromBundle(bundle);
+        Actor.reserveSeq(bundle.optInt(ACTOR_SEQ, 0));
 
-        setHero((Hero) bundle.get(HERO));
-        if (hero() == null) {
-            setHero(CharsList.DUMMY_HERO);
-            throw new TrackedRuntimeException("no hero in bundle");
-        }
+            // item status handlers must exist before pets are constructed:
+            // mob loot defs (json or ctor) may build potions/wands/scrolls/rings
+            Item.restoreScrollStatus(bundle);
+            Item.restorePotionStatus(bundle);
+            EquipableItem.restoreWandStatus(bundle);
+            EquipableItem.restoreRingStatus(bundle);
+            QuickSlot.restore(bundle);
 
-        depth = bundle.getInt(DEPTH);
+            restoredFollowers.clear();
+            for (Mob mob : bundle.getCollection(PETS, Mob.class)) {
+                if (mob != null && mob.valid() && !CharsList.isDestroyed(mob.getId())) {
+                    restoredFollowers.add(mob);
+                }
+            }
 
-        Statistics.restoreFromBundle(bundle);
-        Journal.restoreFromBundle(bundle);
-        Logbook.restoreFromBundle(bundle);
-        try {
-            LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("deserializeGameData").call(bundle.getString(SCRIPTS_DATA));
-        } catch (Exception e) {
-            // web luaj throws on serpent's intentionally-failing first compile
-            // attempt instead of returning nil - degrade to default storage
-            // state like the lua-side "or {}" fallback would
-            EventCollector.logEvent("lua_deserializeGameData_failed");
-        }
+            chasmItems.clear();
+            chasmItems.addAll(bundle.getCollection(CHASM_ITEMS, Item.class));
+            chasmItemDepths.clear();
+            for (int d : bundle.getIntArray(CHASM_ITEMS_DEPTHS)) {
+                chasmItemDepths.add(d);
+            }
 
-        moveTimeoutIndex = GamePreferences.limitTimeoutIndex(bundle.optInt(MOVE_TIMEOUT, Integer.MAX_VALUE));
+            potionOfStrength = bundle.getInt(POS);
+            scrollsOfUpgrade = bundle.getInt(SOU);
+            arcaneStyli = bundle.getInt(AS);
+            dewVial = bundle.getBoolean(DV);
+            transmutation = bundle.getInt(WT);
+
+            realtime = bundle.getBoolean(REALTIME);
+            setChallenges(bundle.optInt(CHALLENGES, 0));
+            setFacilitations(bundle.optInt(FACILITATIONS, 0));
+
+            if (fullLoad) {
+                chapters = new HashSet<>();
+                int[] ids = bundle.getIntArray(CHAPTERS);
+                for (int id : ids) {
+                    chapters.add(id);
+                }
+
+                // old saves carry a QUESTS node with the java quest statics - it
+                // is simply not read anymore; lua quest state resets silently
+                // (accepted 16c ruling)
+
+                Room.restoreRoomsFromBundle(bundle);
+            }
+
+            Bundle badges = bundle.getBundle(BADGES);
+            if (!badges.isNull()) {
+                Badges.loadLocal(badges);
+            } else {
+                Badges.reset();
+            }
+
+            String version = bundle.getString(VERSION);
+
+            setHero((Hero) bundle.get(HERO));
+            if (hero() == null) {
+                setHero(CharsList.DUMMY_HERO);
+                throw new TrackedRuntimeException("no hero in bundle");
+            }
+
+            depth = bundle.getInt(DEPTH);
+
+            Statistics.restoreFromBundle(bundle);
+            Journal.restoreFromBundle(bundle);
+            Logbook.restoreFromBundle(bundle);
+            try {
+                LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("deserializeGameData").call(bundle.getString(SCRIPTS_DATA));
+            } catch (Exception e) {
+                // web luaj throws on serpent's intentionally-failing first compile
+                // attempt instead of returning nil - degrade to default storage
+                // state like the lua-side "or {}" fallback would
+                EventCollector.logEvent("lua_deserializeGameData_failed");
+            }
+
+            moveTimeoutIndex = GamePreferences.limitTimeoutIndex(bundle.optInt(MOVE_TIMEOUT, Integer.MAX_VALUE));
         } finally {
             Random.exitDeterministicScope();
         }

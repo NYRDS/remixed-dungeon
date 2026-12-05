@@ -7,7 +7,7 @@ import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Visual;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import org.jetbrains.annotations.NotNull;
 
 @LuaInterface
@@ -78,7 +78,7 @@ public class Emitter extends Group {
 		this.quantity = quantity;
 
 		count = 0;
-		time = Random.Float( interval );
+		time = RandomVisual.Float( interval );
 
 		on = true;
 	}
@@ -108,14 +108,14 @@ public class Emitter extends Group {
 			factory.emit(
 					this,
 					index,
-					x + Random.Float( width ),
-					y + Random.Float( height ) );
+					x + RandomVisual.Float( width ),
+					y + RandomVisual.Float( height ) );
 		} else {
 			factory.emit(
 					this,
 					index,
-					target.x + target.visualOffsetX() + Random.Float( target.visualWidth() ),
-					target.y + target.visualOffsetY() + Random.Float( target.visualHeight() ) );
+					target.x + target.visualOffsetX() + RandomVisual.Float( target.visualWidth() ),
+					target.y + target.visualOffsetY() + RandomVisual.Float( target.visualHeight() ) );
 		}
 	}
 

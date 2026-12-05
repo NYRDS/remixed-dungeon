@@ -10,7 +10,7 @@ import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class WindParticle extends PixelParticle {
@@ -22,14 +22,14 @@ public class WindParticle extends PixelParticle {
 		}
 	};
 	
-	private static float angle = Random.Float( PointF.PI * 2 );
+	private static float angle = RandomVisual.Float( PointF.PI * 2 );
 	private static PointF speed = new PointF().polar( angle, 5 );
 	
 	private final float size;
 	
 	public WindParticle() {
-		lifespan = Random.Float( 1, 2 );
-		setScale( size = Random.Float( 3 ) );
+		lifespan = RandomVisual.Float( 1, 2 );
+		setScale( size = RandomVisual.Float( 3 ) );
 	}
 	
 	public void reset( float x, float y ) {
@@ -43,7 +43,7 @@ public class WindParticle extends PixelParticle {
 		this.setX(x - super.speed.x * lifespan / 2);
 		this.setY(y - super.speed.y * lifespan / 2);
 		
-		angle += Random.Float( -0.1f, +0.1f );
+		angle += RandomVisual.Float( -0.1f, +0.1f );
 		speed = new PointF().polar( angle, 5 );
 		
 		am = 0;
@@ -72,7 +72,7 @@ public class WindParticle extends PixelParticle {
 			x = p.x;
 			y = p.y;
 			
-			delay = Random.Float( 5 );
+			delay = RandomVisual.Float( 5 );
 		}
 		
 		@Override
@@ -84,11 +84,11 @@ public class WindParticle extends PixelParticle {
 				
 				if ((delay -= GameLoop.elapsed) <= 0) {
 					
-					delay = Random.Float( 5 );
+					delay = RandomVisual.Float( 5 );
 					
 					((WindParticle)recycle( WindParticle.class )).reset( 
-						x + Random.Float( DungeonTilemap.SIZE ), 
-						y + Random.Float( DungeonTilemap.SIZE ) );
+						x + RandomVisual.Float( DungeonTilemap.SIZE ), 
+						y + RandomVisual.Float( DungeonTilemap.SIZE ) );
 				}
 			}
 		}

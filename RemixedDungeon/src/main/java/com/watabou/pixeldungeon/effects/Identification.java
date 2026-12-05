@@ -4,7 +4,7 @@ import com.nyrds.platform.gl.Gl;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 public class Identification extends Group {
 
@@ -52,7 +52,7 @@ public class Identification extends Group {
 			float x1 = x0 + mx * 3;
 			float y1 = y0 + my * 3;
 
-			PointF p = new PointF().polar( Random.Float( 2 * PointF.PI ), 8 );
+			PointF p = new PointF().polar( RandomVisual.Float( 2 * PointF.PI ), 8 );
 			x0 += p.x;
 			y0 += p.y;
 

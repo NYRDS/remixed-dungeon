@@ -4,7 +4,7 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.ColorMath;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 public class AlchemyParticle extends PixelParticle {
 
@@ -39,12 +39,12 @@ public class AlchemyParticle extends PixelParticle {
 		left = lifespan;
 
 		// Random size for variety
-		size = Random.Float(1.5f, 3.0f);
+		size = RandomVisual.Float(1.5f, 3.0f);
 
 		// Random speed and direction with more dynamic movement
 		speed.set(
-			Random.Float(-20, 20),
-			Random.Float(-10, 10)
+			RandomVisual.Float(-20, 20),
+			RandomVisual.Float(-10, 10)
 		);
 	}
 

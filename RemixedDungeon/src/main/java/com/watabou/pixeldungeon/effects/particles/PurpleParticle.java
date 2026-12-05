@@ -6,7 +6,7 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.ColorMath;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class PurpleParticle extends PixelParticle {
@@ -47,7 +47,7 @@ public class PurpleParticle extends PixelParticle {
 		setX(x);
 		setY(y);
 		
-		speed.set( Random.Float( -5, +5 ), Random.Float( -5, +5 ) );
+		speed.set( RandomVisual.Float( -5, +5 ), RandomVisual.Float( -5, +5 ) );
 		
 		left = lifespan;
 	}
@@ -58,7 +58,7 @@ public class PurpleParticle extends PixelParticle {
 		setX(x);
 		setY(y);
 		
-		speed.polar( Random.Float( 360 ), Random.Float( 16, 32 ) );
+		speed.polar( RandomVisual.Float( 360 ), RandomVisual.Float( 16, 32 ) );
 		
 		left = lifespan;
 	}

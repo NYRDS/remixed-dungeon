@@ -7,7 +7,7 @@ import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.utils.ColorMath;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class LeafParticle extends PixelParticle.Shrinking {
@@ -45,9 +45,9 @@ public class LeafParticle extends PixelParticle.Shrinking {
 		this.setX(x);
 		this.setY(y);
 		
-		speed.set( Random.Float( -8, +8 ), -20 );
+		speed.set( RandomVisual.Float( -8, +8 ), -20 );
 		
 		left = lifespan;
-		size = Random.Float( 2, 3 );
+		size = RandomVisual.Float( 2, 3 );
 	}
 }

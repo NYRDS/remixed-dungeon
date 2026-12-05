@@ -8,7 +8,7 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.pixeldungeon.actors.blobs.Blob;
 import com.watabou.pixeldungeon.levels.Level;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class BlobEmitter extends Emitter {
@@ -39,8 +39,8 @@ public class BlobEmitter extends Emitter {
 
 		for (int i = 0; i < level.getLength(); i++) {
 			if (blob.cur[i] > 0 && Dungeon.isCellVisible(i)) {
-				float x = ((level.cellX(i)) + Random.Float()) * size;
-				float y = ((level.cellY(i)) + Random.Float()) * size;
+				float x = ((level.cellX(i)) + RandomVisual.Float()) * size;
+				float y = ((level.cellY(i)) + RandomVisual.Float()) * size;
 
 				y+= Gizmo.isometricShift();
 				factory.emit( this, index, x, y );

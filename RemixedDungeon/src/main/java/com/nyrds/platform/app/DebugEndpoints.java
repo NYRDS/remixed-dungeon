@@ -76,6 +76,7 @@ import com.watabou.pixeldungeon.windows.WndSettings;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
 import com.watabou.pixeldungeon.windows.elements.GenericInfo;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Random;
 import fi.iki.elonen.NanoHTTPD;
 import java.lang.reflect.Field;
 import java.net.URLDecoder;
@@ -1344,8 +1345,13 @@ public class DebugEndpoints {
                     "{\"error\":\"Dungeon not initialized - start a game first\"}");
             }
 
+            // state = exact stream position (must be identical before a save and
+            // after the load of that save); outOfScopeDraws counts game-stream
+            // draws taken outside a deterministic scope - anything but 0 in a
+            // fresh run is a determinism leak
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
-                String.format("{\"seed\":%d}", Dungeon.getRngSeed()));
+                String.format("{\"seed\":%d,\"state\":%d,\"outOfScopeDraws\":%d}",
+                    Dungeon.getRngSeed(), Dungeon.getRngState(), Random.getOutOfScopeDraws()));
         } catch (Exception e) {
             GLog.w("Error in handleDebugGetDungeonSeed: " + e.getMessage());
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
@@ -4833,11 +4839,11 @@ public class DebugEndpoints {
             final boolean ran = GameLoop.pushUiTaskAndWait(() -> {
                 try {
                     // scripted actions draw from the seeded game stream (see run_lua)
-                    com.watabou.utils.Random.enterDeterministicScope();
+                    Random.enterDeterministicScope();
                     try {
                         result[0] = com.nyrds.lua.LuaEngine.eval(lua).tojstring();
                     } finally {
-                        com.watabou.utils.Random.exitDeterministicScope();
+                        Random.exitDeterministicScope();
                     }
                 } catch (Throwable t) {
                     // Throwable on purpose: luaj OrphanedThread/StackOverflowError are
@@ -5712,7 +5718,7 @@ public class DebugEndpoints {
             try {
                 // scripted actions stand in for player input - they must draw from
                 // the seeded game stream or headless determinism tests diverge
-                com.watabou.utils.Random.enterDeterministicScope();
+                Random.enterDeterministicScope();
                 try {
                     LuaValue chunk = LuaEngine.getGlobals().load(
                             new java.io.ByteArrayInputStream(finalCode.getBytes()),
@@ -5720,7 +5726,7 @@ public class DebugEndpoints {
                     LuaValue ret = chunk.call();
                     result[0] = ret.tojstring();
                 } finally {
-                    com.watabou.utils.Random.exitDeterministicScope();
+                    Random.exitDeterministicScope();
                 }
             } catch (Exception e) {
                 // caveman: lua-side vm errors carry their message but lose the java

@@ -15,7 +15,7 @@ import com.watabou.pixeldungeon.ResultDescriptions;
 import com.watabou.pixeldungeon.effects.Flare;
 import com.watabou.pixeldungeon.effects.Speck;
 import com.watabou.pixeldungeon.ui.RedButton;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 public class AmuletScene extends PixelScene {
 
@@ -111,7 +111,7 @@ public class AmuletScene extends PixelScene {
 		super.update();
 		
 		if ((timer -= GameLoop.elapsed) < 0) {
-			timer = Random.Float( 0.5f, 5f );
+			timer = RandomVisual.Float( 0.5f, 5f );
 			
 			Speck star = (Speck)recycle( Speck.class );
 			star.reset( 0, amulet.getX() + 10.5f, amulet.getY() + 5.5f, Speck.DISCOVER );

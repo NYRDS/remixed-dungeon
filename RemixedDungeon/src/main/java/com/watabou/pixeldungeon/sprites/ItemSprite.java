@@ -21,7 +21,7 @@ import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import lombok.val;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -135,7 +135,7 @@ public class ItemSprite extends MovieClip {
 
 		if (getVisible() && heap != null && heap.peek() instanceof Gold) {
 			CellEmitter.center(heap.pos).burst(Speck.factory(Speck.COIN), 5);
-			Sample.INSTANCE.play(Assets.SND_GOLD, 1, 1, Random.Float(0.9f, 1.1f));
+			Sample.INSTANCE.play(Assets.SND_GOLD, 1, 1, RandomVisual.Float(0.9f, 1.1f));
 		}
 	}
 

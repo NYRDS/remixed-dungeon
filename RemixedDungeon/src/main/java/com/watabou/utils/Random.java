@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -16,40 +17,94 @@ import org.jetbrains.annotations.Nullable;
 @LuaInterface
 public class Random {
 
-	// the seeded stream consumed by game logic - seeded per run via seedNewGame(),
-	// advanced only while a deterministic scope is open (logic step, level gen)
-	private static final java.util.Random gameRng = new java.util.Random();
+	// The seeded game stream: SplitMix64 over an owned state word. java.util.Random
+	// keeps its seed private, so the stream position could not be saved - every
+	// load rewound the run to its first roll. Plain long arithmetic, identical on
+	// every platform.
+	private static final AtomicLong state = new AtomicLong();
 
-	// unseeded stream for render-thread visuals (particles, sprites) - must never
-	// advance the game stream or lockstep determinism breaks
-	private static final java.util.Random visualRng = new java.util.Random();
+	private static final long GOLDEN = 0x9E3779B97F4A7C15L;
 
-	// deterministic scope nesting; logic runs on a single thread but save/load may
-	// run concurrently with nothing, so an atomic counter is cheap insurance
-	private static final AtomicInteger deterministicScope = new AtomicInteger();
+	// Draws taken outside any deterministic scope are not reproducible - they go
+	// to an unseeded stream and are counted, so a leak shows up instead of
+	// silently desyncing a peer. Visuals must use RandomVisual, not this path.
+	private static final java.util.Random outOfScopeRng = new java.util.Random();
+	private static final AtomicInteger outOfScopeDraws = new AtomicInteger();
+
+	// Scope nesting is per thread: the level loader and the ranking preview run
+	// on their own threads, and a global counter would make an unscoped thread
+	// (render, ui) draw from the game stream whenever some other thread is inside
+	// a scope.
+	private static final ThreadLocal<int[]> scopeDepth = ThreadLocal.withInitial(() -> new int[1]);
 
 	public static void enterDeterministicScope() {
-		deterministicScope.incrementAndGet();
+		scopeDepth.get()[0]++;
 	}
 
 	public static void exitDeterministicScope() {
-		if (deterministicScope.decrementAndGet() < 0) {
-			deterministicScope.set(0);
+		int[] depth = scopeDepth.get();
+		if (--depth[0] < 0) {
+			depth[0] = 0;
 			com.watabou.pixeldungeon.utils.GLog.w("Random: unbalanced exitDeterministicScope");
 		}
 	}
 
-	// seed the game stream for a new run or a resumed save
+	// seed the game stream for a new run
 	public static void seedNewGame(long seed) {
-		gameRng.setSeed(seed);
+		state.set(seed);
+	}
+
+	// exact stream position - persisted in the game bundle, restored on load
+	public static long getState() {
+		return state.get();
+	}
+
+	public static void setState(long newState) {
+		state.set(newState);
+	}
+
+	public static int getOutOfScopeDraws() {
+		return outOfScopeDraws.get();
+	}
+
+	private static long nextLong() {
+		if (scopeDepth.get()[0] <= 0) {
+			// first offenders with their call site - a gameplay leak is otherwise invisible
+			if (outOfScopeDraws.incrementAndGet() <= 3) {
+				StackTraceElement[] trace = new Exception().getStackTrace();
+				com.watabou.pixeldungeon.utils.GLog.toFile("Random: draw outside deterministic scope: %s -> %s",
+						trace.length > 2 ? trace[2] : "?", trace.length > 3 ? trace[3] : "?");
+			}
+			return outOfScopeRng.nextLong();
+		}
+		long z = state.getAndAdd(GOLDEN);
+		z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+		z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+		return z ^ (z >>> 31);
 	}
 
 	private static double nextDouble() {
-		return (deterministicScope.get() > 0 ? gameRng : visualRng).nextDouble();
+		return (nextLong() >>> 11) * 0x1.0p-53;
 	}
 
+	// java.util.Random.nextInt(bound) algorithm over the 31 high bits
+	// (rejection sampling, unbiased like the original)
 	private static int nextInt(int bound) {
-		return (deterministicScope.get() > 0 ? gameRng : visualRng).nextInt(bound);
+		if (bound <= 0) {
+			throw new IllegalArgumentException("bound must be positive");
+		}
+		int r = (int) (nextLong() >>> 33);
+		int m = bound - 1;
+		if ((bound & m) == 0) {
+			return (int) ((bound * (long) r) >> 31);
+		}
+		int u = r;
+		while (true) {
+			int val = u % bound;
+			if (u - val + m >= 0) {
+				return val;
+			}
+		}
 	}
 
 	// scoped-stream accessors for the lua math.random binding (RpdMathLib)

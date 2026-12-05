@@ -7,7 +7,7 @@ import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class Splash {
@@ -58,8 +58,8 @@ public class Splash {
 		public void emit( Emitter emitter, int index, float x, float y ) {
 			PixelParticle p = (PixelParticle)emitter.recycle( PixelParticle.Shrinking.class );
 			
-			p.reset( x, y, color, 4, Random.Float( 0.5f, 1.0f ) );
-			p.speed.polar( Random.Float( dir - cone / 2, dir + cone / 2 ), Random.Float( 40, 80 ) );
+			p.reset( x, y, color, 4, RandomVisual.Float( 0.5f, 1.0f ) );
+			p.speed.polar( RandomVisual.Float( dir - cone / 2, dir + cone / 2 ), RandomVisual.Float( 40, 80 ) );
 			p.acc.set( 0, +100 );
 		}
 	}

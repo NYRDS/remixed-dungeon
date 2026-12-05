@@ -13,7 +13,7 @@ import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.utils.Callback;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class Lightning extends Group {
@@ -122,8 +122,8 @@ public class Lightning extends Group {
 				float ex = cx[i+1];
 				float ey = cy[i+1];
 
-				float x2 = (sx + ex) / 2 + Random.Float( -4, +4 );
-				float y2 = (sy + ey) / 2 + Random.Float( -4, +4 );
+				float x2 = (sx + ex) / 2 + RandomVisual.Float( -4, +4 );
+				float y2 = (sy + ey) / 2 + RandomVisual.Float( -4, +4 );
 
 				float dx = x2 - sx;
 				float dy = y2 - sy;

@@ -5,7 +5,7 @@ import com.nyrds.LuaInterface;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.utils.Utils;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class WndQuest extends WndTitledMessage {
@@ -15,6 +15,6 @@ public class WndQuest extends WndTitledMessage {
 	}
 
 	public WndQuest( Char questgiver, int ... phrases ) {
-        this(questgiver, StringsManager.getVar(phrases[Random.Int(0, phrases.length)]));
+        this(questgiver, StringsManager.getVar(phrases[RandomVisual.Int(0, phrases.length)]));
 	}
 }

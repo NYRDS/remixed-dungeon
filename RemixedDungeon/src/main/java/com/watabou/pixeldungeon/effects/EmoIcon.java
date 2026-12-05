@@ -6,7 +6,7 @@ import com.watabou.noosa.Image;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.ui.Icons;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 public class EmoIcon extends Image {
 
@@ -64,7 +64,7 @@ public class EmoIcon extends Image {
 			timeScale = 0.5f;
 
 			setOrigin( width / 2, height / 2 );
-			setScale( Random.Float( 1, maxSize ) );
+			setScale( RandomVisual.Float( 1, maxSize ) );
 		}
 	}
 	
@@ -80,7 +80,7 @@ public class EmoIcon extends Image {
 			timeScale = 2;
 
 			setOrigin( 2.5f, height - 2.5f );
-			setScale( Random.Float( 1, maxSize ) );
+			setScale( RandomVisual.Float( 1, maxSize ) );
 		}
 	}
 	
@@ -96,7 +96,7 @@ public class EmoIcon extends Image {
 			timeScale = 0.5f;
 
 			setOrigin( -1f, height / 2 );
-			setScale( Random.Float( 1, maxSize ) );
+			setScale( RandomVisual.Float( 1, maxSize ) );
 		}
 	}
 

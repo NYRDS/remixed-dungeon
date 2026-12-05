@@ -135,17 +135,22 @@ public class Bundle {
                 clName = aliases.get(clName);
             }
 
-            Bundlable object = resolveByEntityKind();
-            if (object == null) {
-                object = resolveByDerivedKind(clName);
-            }
-            if (object == null) {
-                object = (Bundlable) Class.forName(clName).newInstance();
-            }
+            restoring++;
+            try {
+                Bundlable object = resolveByEntityKind();
+                if (object == null) {
+                    object = resolveByDerivedKind(clName);
+                }
+                if (object == null) {
+                    object = (Bundlable) Class.forName(clName).newInstance();
+                }
 
-            BundleHelper.UnPack(object, this);
-            object.restoreFromBundle(this);
-            return object;
+                BundleHelper.UnPack(object, this);
+                object.restoreFromBundle(this);
+                return object;
+            } finally {
+                restoring--;
+            }
 
         } catch (Exception e) {
             if(Util.isDebug()) {
@@ -154,6 +159,16 @@ public class Bundle {
             EventCollector.logException(e, clName);
             return null;
         }
+    }
+
+    // nesting depth of objects being built from a bundle: a constructor that
+    // rolls random stats (Mob level) must skip the roll here - the bundle
+    // overwrites the stat anyway, and the draw would move the game RNG stream
+    // by an amount that depends on how many objects a load happens to build
+    private static int restoring = 0;
+
+    public static boolean isRestoring() {
+        return restoring > 0;
     }
 
     @Nullable

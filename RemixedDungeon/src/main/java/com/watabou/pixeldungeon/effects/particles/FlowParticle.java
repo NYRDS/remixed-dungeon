@@ -10,7 +10,7 @@ import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class FlowParticle extends PixelParticle {
@@ -25,7 +25,7 @@ public class FlowParticle extends PixelParticle {
 	public FlowParticle() {
 		lifespan = 0.6f;
 		acc.set( 0, 32 );
-		angularSpeed = Random.Float( -360, +360 );
+		angularSpeed = RandomVisual.Float( -360, +360 );
 	}
 	
 	public void reset( float x, float y ) {
@@ -68,7 +68,7 @@ public class FlowParticle extends PixelParticle {
 			x = p.x;
 			y = p.y + DungeonTilemap.SIZE - 1;
 			
-			delay = Random.Float( DELAY );
+			delay = RandomVisual.Float( DELAY );
 		}
 		
 		@Override
@@ -80,10 +80,10 @@ public class FlowParticle extends PixelParticle {
 				
 				if ((delay -= GameLoop.elapsed) <= 0) {
 					
-					delay = Random.Float( DELAY );
+					delay = RandomVisual.Float( DELAY );
 					
 					((FlowParticle)recycle( FlowParticle.class )).reset( 
-						x + Random.Float( DungeonTilemap.SIZE ), y );
+						x + RandomVisual.Float( DungeonTilemap.SIZE ), y );
 				}
 			}
 		}

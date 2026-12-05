@@ -7,7 +7,7 @@ import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.ColorMath;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class ShadowParticle extends PixelParticle.Shrinking {
@@ -39,7 +39,7 @@ public class ShadowParticle extends PixelParticle.Shrinking {
 		this.setX(x);
 		this.setY(y);
 		
-		speed.set( Random.Float( -5, +5 ), Random.Float( -5, +5 ) );
+		speed.set( RandomVisual.Float( -5, +5 ), RandomVisual.Float( -5, +5 ) );
 		
 		size = 6;
 		left = lifespan = 0.5f;
@@ -51,7 +51,7 @@ public class ShadowParticle extends PixelParticle.Shrinking {
 		size = 8;
 		left = lifespan = 0.5f;
 		
-		speed.polar( Random.Float( 2 * PointF.PI ), Random.Float( 16, 32 ) );
+		speed.polar( RandomVisual.Float( 2 * PointF.PI ), RandomVisual.Float( 16, 32 ) );
 		this.setX(x - speed.x * lifespan);
 		this.setY(y - speed.y * lifespan);
 	}
@@ -59,7 +59,7 @@ public class ShadowParticle extends PixelParticle.Shrinking {
 	public void resetUp( float x, float y ) {
 		revive();
 		
-		speed.set( Random.Float( -8, +8 ), Random.Float( -32, -48 ) );
+		speed.set( RandomVisual.Float( -8, +8 ), RandomVisual.Float( -32, -48 ) );
 		this.setX(x);
 		this.setY(y);
 		

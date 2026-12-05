@@ -6,7 +6,7 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.ColorMath;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class PoisonParticle extends PixelParticle {
@@ -47,7 +47,7 @@ public class PoisonParticle extends PixelParticle {
 		
 		left = lifespan;
 		
-		speed.polar( Random.Float( 3.1415926f ), Random.Float( 6 ) );
+		speed.polar( RandomVisual.Float( 3.1415926f ), RandomVisual.Float( 6 ) );
 	}
 	
 	public void resetSplash( float x, float y ) {
@@ -58,7 +58,7 @@ public class PoisonParticle extends PixelParticle {
 		
 		left = lifespan;
 		
-		speed.polar( Random.Float( 3.1415926f ), Random.Float( 10, 20 ) );
+		speed.polar( RandomVisual.Float( 3.1415926f ), RandomVisual.Float( 10, 20 ) );
 	}
 	
 	@Override

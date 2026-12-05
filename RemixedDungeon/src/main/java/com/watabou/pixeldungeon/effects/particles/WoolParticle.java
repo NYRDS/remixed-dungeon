@@ -6,7 +6,7 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.ColorMath;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class WoolParticle extends PixelParticle.Shrinking {
@@ -30,9 +30,9 @@ public class WoolParticle extends PixelParticle.Shrinking {
 		this.setX(x);
 		this.setY(y);
 		
-		left = lifespan = Random.Float( 0.6f, 1f );
+		left = lifespan = RandomVisual.Float( 0.6f, 1f );
 		size = 5;
 		
-		speed.set( Random.Float( -10, +10 ), Random.Float( -10, +10 ) );
+		speed.set( RandomVisual.Float( -10, +10 ), RandomVisual.Float( -10, +10 ) );
 	}
 }

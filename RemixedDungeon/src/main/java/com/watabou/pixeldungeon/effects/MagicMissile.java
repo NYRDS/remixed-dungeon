@@ -18,7 +18,7 @@ import com.watabou.pixeldungeon.effects.particles.WoolParticle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.ColorMath;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import org.jetbrains.annotations.Nullable;
 
 @LuaInterface
@@ -191,7 +191,7 @@ public class MagicMissile extends Emitter {
 			color( 0x88CCFF );
 			lifespan = 0.5f;
 			
-			speed.set( Random.Float( -10, +10 ), Random.Float( -10, +10 ) );
+			speed.set( RandomVisual.Float( -10, +10 ), RandomVisual.Float( -10, +10 ) );
 		}
 		
 		public void reset( float x, float y ) {
@@ -237,7 +237,7 @@ public class MagicMissile extends Emitter {
 			left = lifespan;
 			size = 4;
 			
-			speed.set( Random.Float( -10, +10 ), Random.Float( -10, +10 ) );
+			speed.set( RandomVisual.Float( -10, +10 ), RandomVisual.Float( -10, +10 ) );
 		}
 	}
 	
@@ -309,7 +309,7 @@ public class MagicMissile extends Emitter {
 			left = lifespan;
 			
 			acc.set( 0 );
-			speed.set( Random.Float( -20, +20 ), Random.Float( -20, +20 ) );
+			speed.set( RandomVisual.Float( -20, +20 ), RandomVisual.Float( -20, +20 ) );
 		}
 		
 		@Override
@@ -345,7 +345,7 @@ public class MagicMissile extends Emitter {
 			left = lifespan;
 			
 			acc.set( 0 );
-			speed.set( Random.Float( -40, +40 ), Random.Float( -40, +40 ) );
+			speed.set( RandomVisual.Float( -40, +40 ), RandomVisual.Float( -40, +40 ) );
 		}
 		
 		@Override

@@ -6,7 +6,7 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class EnergyParticle extends PixelParticle {
@@ -26,7 +26,7 @@ public class EnergyParticle extends PixelParticle {
 		lifespan = 1f;
 		color( 0xFFFFAA );
 		
-		speed.polar( Random.Float( 2 * PointF.PI ), Random.Float( 24, 32 ) );
+		speed.polar( RandomVisual.Float( 2 * PointF.PI ), RandomVisual.Float( 24, 32 ) );
 	}
 	
 	public void reset( float x, float y ) {
@@ -44,6 +44,6 @@ public class EnergyParticle extends PixelParticle {
 		
 		float p = left / lifespan;
 		am = p < 0.5f ? p * p * 4 : (1 - p) * 2; 
-		size( Random.Float( 5 * left / lifespan ) );
+		size( RandomVisual.Float( 5 * left / lifespan ) );
 	}
 }

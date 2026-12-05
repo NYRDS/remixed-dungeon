@@ -4,7 +4,7 @@ import com.nyrds.LuaInterface;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class DarknessParticle extends PixelParticle.Shrinking {
@@ -34,7 +34,7 @@ public class DarknessParticle extends PixelParticle.Shrinking {
 		this.setX(x);
 		this.setY(y);
 
-		float offs = -Random.Float(lifespan);
+		float offs = -RandomVisual.Float(lifespan);
 		left = lifespan - offs;
 	}
 

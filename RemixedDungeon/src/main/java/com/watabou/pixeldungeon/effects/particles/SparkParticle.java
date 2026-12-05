@@ -5,7 +5,7 @@ import com.nyrds.LuaInterface;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class SparkParticle extends PixelParticle {
@@ -33,14 +33,14 @@ public class SparkParticle extends PixelParticle {
 		this.setX(x);
 		this.setY(y);
 		
-		left = lifespan = Random.Float( 0.5f, 1.0f );
+		left = lifespan = RandomVisual.Float( 0.5f, 1.0f );
 		
-		speed.polar( Random.Float( 3.1415926f ), Random.Float( 20, 40 ) );
+		speed.polar( RandomVisual.Float( 3.1415926f ), RandomVisual.Float( 20, 40 ) );
 	}
 	
 	@Override
 	public void update() {
 		super.update();
-		size( Random.Float( 5 * left / lifespan ) );
+		size( RandomVisual.Float( 5 * left / lifespan ) );
 	}
 }

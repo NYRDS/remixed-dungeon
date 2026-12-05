@@ -27,7 +27,7 @@ import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.ui.Archs;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.utils.Point;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import java.nio.FloatBuffer;
 
 public class SurfaceScene extends PixelScene {
@@ -75,10 +75,10 @@ public class SurfaceScene extends PixelScene {
 		
 		if (!dayTime) {
 			for (int i=0; i < NSTARS; i++) {
-				float size = Random.Float();
+				float size = RandomVisual.Float();
 				ColorBlock star = new ColorBlock( size, size, 0xFFFFFFFF );
-				star.setX(Random.Float( WIDTH ) - size / 2);
-				star.setY(Random.Float( HEIGHT ) - size / 2);
+				star.setX(RandomVisual.Float( WIDTH ) - size / 2);
+				star.setY(RandomVisual.Float( HEIGHT ) - size / 2);
 				star.am = size * (1 - star.getY() / HEIGHT);
 				window.add( star );
 			}
@@ -86,7 +86,7 @@ public class SurfaceScene extends PixelScene {
 		
 		float range = HEIGHT * 2 / 3;
 		for (int i=0; i < NCLOUDS; i++) {
-			Cloud cloud = new Cloud( (NCLOUDS - 1 - i) * (range / NCLOUDS) + Random.Float( range / NCLOUDS ), dayTime );
+			Cloud cloud = new Cloud( (NCLOUDS - 1 - i) * (range / NCLOUDS) + RandomVisual.Float( range / NCLOUDS ), dayTime );
 			window.add( cloud );
 		}
 		
@@ -233,7 +233,7 @@ public class SurfaceScene extends PixelScene {
 			
 			int index;
 			do {
-				index = Random.Int( 3 );
+				index = RandomVisual.Int( 3 );
 			} while (index == lastIndex);
 			
 			switch (index) {
@@ -253,7 +253,7 @@ public class SurfaceScene extends PixelScene {
 			this.setY(y);
 			
 			setScale( 1 - y / HEIGHT );
-			setX(Random.Float( WIDTH + width() ) - width());
+			setX(RandomVisual.Float( WIDTH + width() ) - width());
 			speed.x = scale.x * (dayTime ? +8 : -8);
 			
 			if (dayTime) {
@@ -327,7 +327,7 @@ public class SurfaceScene extends PixelScene {
 		private final float tx;
 		private final float ty;
 
-		private double a = Random.Float(5);
+		private double a = RandomVisual.Float(5);
 		private double angle;
 
 		private final boolean forward;
@@ -336,7 +336,7 @@ public class SurfaceScene extends PixelScene {
 
 			super(Assets.SURFACE);
 
-			frame(88 + Random.Int(4) * WIDTH, 60, WIDTH, HEIGHT);
+			frame(88 + RandomVisual.Int(4) * WIDTH, 60, WIDTH, HEIGHT);
 
 			this.tx = tx;
 			this.ty = ty;
@@ -347,7 +347,7 @@ public class SurfaceScene extends PixelScene {
 		@Override
 		public void update() {
 			super.update();
-			a += Random.Float(GameLoop.elapsed * 5);
+			a += RandomVisual.Float(GameLoop.elapsed * 5);
 			angle = (2 + Math.cos(a)) * (forward ? +0.2 : -0.2);
 
 			setScaleY ((float) Math.cos(angle));

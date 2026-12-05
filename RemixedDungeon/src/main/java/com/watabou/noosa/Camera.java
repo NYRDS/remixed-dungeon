@@ -6,7 +6,7 @@ import com.watabou.glwrap.Matrix;
 import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.utils.Point;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import java.util.ArrayList;
 import org.jetbrains.annotations.NotNull;
 
@@ -206,8 +206,8 @@ public class Camera extends Gizmo {
 
 		if ((shakeTime -= GameLoop.elapsed) > 0) {
 			float damping = shakeTime / shakeDuration;
-			shakeX = Random.Float( -shakeMagX, +shakeMagX ) * damping;
-			shakeY = Random.Float( -shakeMagY, +shakeMagY ) * damping;
+			shakeX = RandomVisual.Float( -shakeMagX, +shakeMagX ) * damping;
+			shakeY = RandomVisual.Float( -shakeMagY, +shakeMagY ) * damping;
 		} else {
 			shakeX = 0;
 			shakeY = 0;

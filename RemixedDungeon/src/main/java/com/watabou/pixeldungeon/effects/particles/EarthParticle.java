@@ -6,7 +6,7 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.Emitter.Factory;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.ColorMath;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 @LuaInterface
 public class EarthParticle extends PixelParticle {	
@@ -20,7 +20,7 @@ public class EarthParticle extends PixelParticle {
 	
 	public EarthParticle() {
 		color( ColorMath.random( 0x444444, 0x777766 ) );
-		setAngle(Random.Float( -30, 30 ));
+		setAngle(RandomVisual.Float( -30, 30 ));
 		
 		lifespan = 0.5f;
 	}

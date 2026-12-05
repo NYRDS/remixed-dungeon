@@ -53,9 +53,11 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
 
     private boolean added = false;
 
-    // transient insertion sequence number - the deterministic tie-break for
-    // scheduling when two actors wake at the same time (identity hash order of
-    // the `all` set is not reproducible across runs)
+    // insertion sequence number - the deterministic tie-break for scheduling
+    // when two actors wake at the same time (identity hash order of the `all`
+    // set is not reproducible across runs). Persisted: an actor restored from a
+    // save must keep its place in the tie order, or play after a load diverges
+    // from uninterrupted play.
     private int seqKey;
 
     public static void setRealTimeMultiplier(float realTimeMultiplier) {
@@ -246,10 +248,29 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
 
     @Override
     public void storeInBundle(Bundle bundle) {
+        bundle.put(SEQ, seqKey);
     }
 
     @Override
     public void restoreFromBundle(Bundle bundle) {
+        seqKey = bundle.optInt(SEQ, 0);
+        reserveSeq(seqKey);
+    }
+
+    // the run-wide counter is part of the game state: keys already handed out to
+    // actors that died before the save must not be reused below a live actor's key
+    public static void reserveSeq(int used) {
+        if (used > actorSeq) {
+            actorSeq = used;
+        }
+    }
+
+    public static int nextSeq() {
+        return actorSeq + 1;
+    }
+
+    public static void resetSeq() {
+        actorSeq = 0;
     }
 
     @Override
@@ -298,6 +319,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         return hist;
     }
     private static int actorSeq = 0;
+    private static final String SEQ = "actor_seq";
 
     private static Actor current;
 
@@ -313,7 +335,9 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
 
     public static void clearActors() {
         now = 0;
-        actorSeq = 0;
+        // actorSeq is NOT reset here: level switches restore actors from level
+        // files with their keys, and fresh keys must stay above them. Only a new
+        // run (Dungeon.reset) starts the counter over.
         chars.clear();
 
         for (Actor a : all) {
@@ -601,8 +625,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             return;
         }
 
-        actor.seqKey = ++actorSeq;
-        all.add(actor);
+        register(actor);
 
         if(actor.time < new_time) {
             actor.time = new_time;
@@ -614,13 +637,31 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             CharsList.add(ch, ch.getId());
 
             chars.put(ch.getPos(), ch);
-            all.addAll(ch.buffs());
+            // buffs and items are actors in the same queue - without a key their
+            // ties fell back to set order
+            for (Actor buff : ch.buffs()) {
+                if (!all.contains(buff)) {
+                    register(buff);
+                }
+            }
             for (var item : ch.getBelongings()) {
-                all.add(item);
+                if (!all.contains(item)) {
+                    register(item);
+                }
             }
         }
 
 
+    }
+
+    // every queue insert goes through here so no actor sits in the queue with key 0
+    private static void register(Actor actor) {
+        if (actor.seqKey == 0) {
+            actor.seqKey = ++actorSeq;
+        } else if (actor.seqKey > actorSeq) {
+            actorSeq = actor.seqKey;
+        }
+        all.add(actor);
     }
 
     public static void remove(Actor actor) {

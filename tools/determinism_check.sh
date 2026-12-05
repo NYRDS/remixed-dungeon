@@ -1,27 +1,57 @@
 #!/bin/bash
-# determinism_check.sh — boot two fresh headless games with the same forced
-# seed, run an identical scripted action sequence on each, compare a full
-# state snapshot hash. Verifies the seeded-RNG lockstep groundwork (bd ndad):
-# same seed + same player actions => identical game state.
+# determinism_check.sh — boot fresh headless games with the same forced seed,
+# run identical scripted action sequences, compare full state snapshot hashes.
+# Verifies the seeded-RNG lockstep groundwork (bd ndad, r8k0, y0t4):
+# same seed + same player actions => identical game state, also across a
+# save/reload.
 #
-# PASS = both runs produce identical snapshots (map + mobs + hero + heaps).
+# Legs (three JVMs, same seed, same script: idle turns -> adjacent-cell
+# moves -> idle turns, starting in town; the first descend out of town is a
+# scripted intro scene, so there are no hostile mobs and no combat rolls here -
+# the moves drive searching/trap/heap rolls):
+#   twin   : run 1 vs run 2 - identical snapshots
+#   reload : run 3 saves after the moves and reloads mid-way - RNG state must
+#            survive the load untouched, and the final snapshot must equal the
+#            uninterrupted runs
+# Each snapshot also carries the RNG stream position and the count of
+# game-stream draws taken outside a deterministic scope (must be 0).
+#
 # Usage: bash tools/determinism_check.sh [seed] [ticks]
+#   BASE_PORT (default 8093), WORK (default /tmp/rpd_det_check) override env.
+# PASS = all legs match.
 set -u
-REPO=/home/mike/StudioProjects/remixed-dungeon
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 JAR=$REPO/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar
 SEED=${1:-12345}
-TICKS=${2:-30}
-WORK=/tmp/rpd_det_check
+TICKS=${2:-20}
+WALK_STEPS=${WALK_STEPS:-12}
+BASE_PORT=${BASE_PORT:-8093}
+WORK=${WORK:-/tmp/rpd_det_check}
 [ -f "$JAR" ] || { echo "NO JAR: $JAR (build :RemixedDungeonHeadless:headlessShadowJar first)"; exit 1; }
+
+# static guard: visual code must not draw from the seeded stream at all
+# (bd r8k0) - its draws follow frame time and camera, not game logic
+LEAK_SITES=$(grep -rn -E '(^|[^A-Za-z0-9_.])Random\.(Float|Int|IntRange|NormalIntRange|oneOf|element|index|chances|shuffle)\(' \
+  "$REPO"/RemixedDungeon/src/main/java/com/watabou/noosa \
+  "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects \
+  "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites \
+  "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/AmuletScene.java \
+  "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/SurfaceScene.java)
+if [ -n "$LEAK_SITES" ]; then
+  echo "seeded Random used in visual code - use RandomVisual:"
+  echo "$LEAK_SITES"
+  exit 1
+fi
 mkdir -p "$WORK"
 
-# canonical state snapshot: seed/depth/map/mobs/hero/heaps - identical text
-# on identical game states
+NOPROXY=(env -u http_proxy -u https_proxy -u ALL_PROXY -u all_proxy)
+
+# canonical state snapshot: rng position/depth/map/mobs/hero - identical text on
+# identical game states (heaps are private to Level and not included)
 SNAP_LUA='local RPD = require "scripts/lib/commonClasses"
 local D = RPD.Dungeon
 local L = D.level
 local P = {}
-P[#P+1] = "seed="..tostring(D:getRngSeed())
 P[#P+1] = "depth="..tostring(D.depth)
 P[#P+1] = "lid="..tostring(L.levelId)
 local map = L.map
@@ -43,7 +73,7 @@ local ms = {}
 for i=1,#rows do ms[#ms+1] = rows[i].s end
 P[#P+1] = "mobs="..table.concat(ms,";")
 local h = D.hero
-P[#P+1] = "hero="..h:getEntityKind().."|"..h:getPos().."|"..h:hp().."|"..tostring(h:getHeroClass())
+P[#P+1] = "hero="..h:getEntityKind().."|"..h:getPos().."|"..h:hp().."|"..h:gold().."|"..tostring(h:getHeroClass())
 local bf = h:buffs()
 local bt = bf:toArray()
 local bnames = {}
@@ -52,80 +82,94 @@ table.sort(bnames)
 P[#P+1] = "buffs="..table.concat(bnames,",")
 return table.concat(P,"\n")'
 
-run_one() {
+# passable neighbour cells of the hero (0-based cells), ascending
+cell_lua() {
+  cat <<EOF
+local RPD = require "scripts/lib/commonClasses"
+local D = RPD.Dungeon
+local L = D.level
+local p = D.hero:getPos()
+local w = L:getWidth()
+local c = {}
+for dy=-1,1 do for dx=-1,1 do
+  if not (dx==0 and dy==0) then
+    local i = p + dx + dy*w
+    if i>=0 and i<L:getLength() and L.passable[i] then c[#c+1]=i end
+  end
+end end
+table.sort(c)
+return table.concat(c,",")
+EOF
+}
+
+json_field() { # file key -> value of "key":<json scalar>
+  python3 -I -c '
+import json,sys
+d=json.load(open(sys.argv[1]))
+sys.stdout.write(str(d.get(sys.argv[2],"")))' "$1" "$2"
+}
+
+lua_result() { # file -> result field as text
+  python3 -I -c '
+import json,sys
+d=json.load(open(sys.argv[1]))
+sys.stdout.write(str(d.get("result",d.get("error","<no result>"))))' "$1"
+}
+
+curl_get() {
+  if [ $# -ge 3 ]; then
+    "${NOPROXY[@]}" curl -s -m 15 -G "http://127.0.0.1:$1$2" --data-urlencode "$3"
+  else
+    "${NOPROXY[@]}" curl -s -m 15 "http://127.0.0.1:$1$2"
+  fi
+}
+
+wait_ready() { # port tag -> 0 when level is loaded and the hero is valid
+  local port=$1 tag=$2
+  for i in $(seq 1 30); do
+    sleep 2
+    curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' return RPD.Dungeon.level ~= nil and RPD.Dungeon.hero:valid()" \
+      > "$WORK/$tag.ready"
+    grep -q '"result":"true"' "$WORK/$tag.ready" && return 0
+  done
+  echo "RUN $tag: level never loaded, last probe: $(head -c 300 "$WORK/$tag.ready")"
+  return 1
+}
+
+start_run() { # port tag
   local port=$1 tag=$2
   local log="$WORK/$tag.out"
   ( cd "$REPO/rundir" && exec java --add-opens java.base/java.util=ALL-UNNAMED \
       -jar "$JAR" --webserver=$port --mod=Remixed --fps=60 ) > "$log" 2>&1 &
   echo $! > "$WORK/$tag.pid"
 
-  # wait for the debug server
   local up=0
   for i in $(seq 1 25); do
     sleep 2
-    env -u http_proxy -u https_proxy -u ALL_PROXY -u all_proxy \
-      curl -s -m 3 "http://127.0.0.1:$port/debug/get_recent_logs" >/dev/null 2>&1 && { up=1; break; }
+    curl_get "$port" "/debug/get_recent_logs" > /dev/null && { up=1; break; }
   done
-  if [ $up -eq 0 ]; then echo "RUN $tag: server never came up (see $log)"; return 1; fi
+  [ $up -eq 1 ] || { echo "RUN $tag: server never came up (see $log)"; return 1; }
 
   # fresh deterministic game (seed forced before level gen); retry: the first
   # ui-task drain may lag right after boot
   # bones.dat is shared file state that level gen injects as entities - clear
-  # it so run B starts with the same external inputs as run A
+  # it so every run starts with the same external inputs
   rm -f "$REPO/rundir/saves/bones.dat"
   local ok=0
   for try in 1 2 3; do
-    curl_post "$port/debug/start_game?class=WARRIOR&difficulty=0&seed=$SEED" > "$WORK/$tag.start.json"
-    if grep -q '"success":true' "$WORK/$tag.start.json"; then ok=1; break; fi
+    "${NOPROXY[@]}" curl -s -m 90 "http://127.0.0.1:$port/debug/start_game?class=WARRIOR&difficulty=0&seed=$SEED" > "$WORK/$tag.start.json"
+    grep -q '"success":true' "$WORK/$tag.start.json" && { ok=1; break; }
     echo "RUN $tag: start_game attempt $try failed: $(head -c 200 "$WORK/$tag.start.json")"
     sleep 5
   done
   [ $ok -eq 1 ] || { echo "RUN $tag: start_game never succeeded"; return 1; }
-
-  # let the level finish loading
-  local ready=0
-  for i in $(seq 1 20); do
-    sleep 2
-    curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' return RPD.Dungeon.level ~= nil and RPD.Dungeon.hero:valid()" \
-      > "$WORK/$tag.ready"
-    rc=$?
-    [ $rc -ne 0 ] && echo "RUN $tag: probe curl rc=$rc" >> "$WORK/$tag.ready"
-    if grep -q '"result":"true"' "$WORK/$tag.ready"; then ready=1; break; fi
-  done
-  if [ $ready -eq 0 ]; then echo "RUN $tag: level never loaded, last probe: $(head -c 300 "$WORK/$tag.ready")"; return 1; fi
-
-  # identical scripted action sequence: advance the world clock N turns
-  for t in $(seq 1 $TICKS); do
-    curl_get "$port" "/debug/wait_ticks" "ticks=1" > /dev/null
-    sleep 0.2
-  done
-  # give the loop time to drain the last turns
-  sleep 3
-
-  curl_get "$port" "/debug/run_lua" "code=$SNAP_LUA" > "$WORK/$tag.snap.raw"
-  python3 - "$WORK/$tag.snap.raw" "$WORK/$tag.snap.txt" <<'EOF'
-import json,sys
-d=json.load(open(sys.argv[1]))
-open(sys.argv[2],"w").write(d.get("result",d.get("error","<no result>")))
-EOF
+  wait_ready "$port" "$tag" || return 1
+  # class init at boot draws before any game exists - only draws after the
+  # game started count as leaks
+  curl_get "$port" "/debug/get_dungeon_seed" > "$WORK/$tag.base.json"
 }
 
-curl_get() {
-  if [ $# -ge 3 ]; then
-    env -u http_proxy -u https_proxy -u ALL_PROXY -u all_proxy \
-      curl -s -m 15 -G "http://127.0.0.1:$1$2" --data-urlencode "$3"
-  else
-    env -u http_proxy -u https_proxy -u ALL_PROXY -u all_proxy \
-      curl -s -m 15 -G "http://127.0.0.1:$1$2"
-  fi
-}
-
-curl_post() {
-  env -u http_proxy -u https_proxy -u ALL_PROXY -u all_proxy \
-    curl -s -m 90 "http://127.0.0.1:$1"
-}
-
-stop_one() {
+stop_run() {
   local tag=$1
   if [ -f "$WORK/$tag.pid" ]; then
     kill "$(cat "$WORK/$tag.pid")" 2>/dev/null
@@ -135,27 +179,120 @@ stop_one() {
   fi
 }
 
-echo "== run A (port 8093, seed $SEED, $TICKS ticks)"
-if ! run_one 8093 a; then
-  [ "${KEEP:-0}" = "1" ] || stop_one a
-  echo "run A failed - instance ${KEEP:-0}"
-  [ "${KEEP:-0}" = "1" ] && echo "instance kept alive on port 8093 for manual inspection"
-  exit 1
-fi
-stop_one a
-echo "== run B (port 8094, seed $SEED, $TICKS ticks)"
-run_one 8094 b || { stop_one b; exit 1; }
-stop_one b
+idle() { # port turns - advance the world clock turn by turn
+  local port=$1 turns=$2
+  for t in $(seq 1 "$turns"); do
+    curl_get "$port" "/debug/wait_ticks" "ticks=1" > /dev/null
+    sleep 0.2
+  done
+  sleep 3
+}
 
-HA=$(sha256sum "$WORK/a.snap.txt" | cut -d' ' -f1)
-HB=$(sha256sum "$WORK/b.snap.txt" | cut -d' ' -f1)
-echo "hash A: $HA"
-echo "hash B: $HB"
-if [ "$HA" = "$HB" ]; then
+hero_pos() { # port -> hero cell
+  curl_get "$1" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' return RPD.Dungeon.hero:getPos()" > "$WORK/pos.json"
+  lua_result "$WORK/pos.json"
+}
+
+walk() { # port steps - one adjacent-cell move per step, a few turns in between
+  local port=$1 steps=$2
+  local pos_before moved trail=""
+  pos_before=$(hero_pos "$port")
+  for s in $(seq 1 "$steps"); do
+    curl_get "$port" "/debug/run_lua" "code=$(cell_lua)" > "$WORK/cell.json"
+    local cell pos
+    for cell in $(lua_result "$WORK/cell.json" | tr ',' ' '); do
+      [[ "$cell" =~ ^[0-9]+$ ]] || continue
+      pos=$(hero_pos "$port")
+      # hero:handle(cell) = the tap flow minus the window: acts at once
+      curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($cell) return RPD.Dungeon.hero:getPos()" > "$WORK/move.json"
+      trail="$trail $(lua_result "$WORK/move.json")"
+      idle "$port" 1
+      [ "$(hero_pos "$port")" != "$pos" ] && break
+    done
+    idle "$port" 1
+  done
+  moved=$(hero_pos "$port")
+  echo "   walk: hero $pos_before ->$trail"
+  [[ "$pos_before" =~ ^[0-9]+$ && "$moved" =~ ^[0-9]+$ && "$pos_before" != "$moved" ]] || WALK_FAILED=1
+}
+
+snapshot() { # port tag-outfile -> text snapshot incl. rng position
+  local port=$1 out=$2
+  curl_get "$port" "/debug/run_lua" "code=$SNAP_LUA" > "$WORK/snap.raw"
+  curl_get "$port" "/debug/get_dungeon_seed" > "$WORK/snap.rng"
+  local position leaks
+  position=$(json_field "$WORK/snap.rng" state)
+  leaks=$(json_field "$WORK/snap.rng" outOfScopeDraws)
+  {
+    echo "rng=$position/$((leaks - $(json_field "$WORK/$(basename "$out" .snap.txt).base.json" outOfScopeDraws)))"
+    lua_result "$WORK/snap.raw"
+  } > "$out"
+}
+
+rng_state() { # port -> stream position
+  curl_get "$1" "/debug/get_dungeon_seed" > "$WORK/state.json"
+  json_field "$WORK/state.json" state
+}
+
+play_phase1() { # port: idle turns, moves
+  idle "$1" "$TICKS"
+  walk "$1" "$WALK_STEPS"
+}
+play_phase2() { # port: idle turns
+  idle "$1" "$TICKS"
+}
+
+FAIL=0
+WALK_FAILED=0
+
+# ---- run 1 + run 2: twin runs
+for tag in r1 r2; do
+  port=$((BASE_PORT++))
+  echo "== run $tag (port $port, seed $SEED)"
+  start_run "$port" "$tag" || { stop_run "$tag"; echo "DETERMINISM: FAIL (run $tag did not start)"; exit 1; }
+  play_phase1 "$port"
+  play_phase2 "$port"
+  snapshot "$port" "$WORK/$tag.snap.txt"
+  stop_run "$tag"
+done
+
+[ $WALK_FAILED -eq 0 ] || { echo "walk: hero never moved - the action leg proved nothing"; FAIL=1; }
+
+H1=$(sha256sum "$WORK/r1.snap.txt" | cut -d' ' -f1)
+H2=$(sha256sum "$WORK/r2.snap.txt" | cut -d' ' -f1)
+echo "twin:   r1=$H1"
+echo "        r2=$H2"
+[ "$H1" = "$H2" ] || { echo "twin: MISMATCH"; diff "$WORK/r1.snap.txt" "$WORK/r2.snap.txt" | head -20; FAIL=1; }
+
+# ---- run 3: save + reload between the phases
+port=$BASE_PORT
+echo "== run r3 (port $port, seed $SEED) with save/reload after the moves"
+start_run "$port" r3 || { stop_run r3; echo "DETERMINISM: FAIL (run r3 did not start)"; exit 1; }
+play_phase1 "$port"
+S_BEFORE=$(rng_state "$port")
+curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon:save(true) return 'saved'" > "$WORK/r3.save.json"
+grep -q '"result":"saved"' "$WORK/r3.save.json" || echo "RUN r3: save answer: $(head -c 200 "$WORK/r3.save.json")"
+curl_get "$port" "/debug/reload_game" > "$WORK/r3.reload.json"
+grep -q '"success":true' "$WORK/r3.reload.json" || echo "RUN r3: reload answer: $(head -c 200 "$WORK/r3.reload.json")"
+wait_ready "$port" r3 || { stop_run r3; echo "DETERMINISM: FAIL (reload never finished)"; exit 1; }
+S_AFTER=$(rng_state "$port")
+echo "reload: rng position before save=$S_BEFORE after load=$S_AFTER"
+[ "$S_BEFORE" = "$S_AFTER" ] || { echo "reload: RNG POSITION CHANGED BY LOAD"; FAIL=1; }
+play_phase2 "$port"
+snapshot "$port" "$WORK/r3.snap.txt"
+stop_run r3
+
+H3=$(sha256sum "$WORK/r3.snap.txt" | cut -d' ' -f1)
+echo "reload: r3=$H3"
+[ "$H3" = "$H1" ] || { echo "reload: DIVERGED FROM UNINTERRUPTED PLAY"; diff "$WORK/r1.snap.txt" "$WORK/r3.snap.txt" | head -20; FAIL=1; }
+
+OUT=$(head -1 "$WORK/r1.snap.txt" | sed -E 's#.*/##')
+[ "$OUT" = "0" ] || { echo "leak:   $OUT game-stream draws outside a deterministic scope during play (see RePdLogFile.log)"; FAIL=1; }
+
+if [ $FAIL -eq 0 ]; then
   echo "DETERMINISM: PASS"
   exit 0
 else
-  echo "DETERMINISM: FAIL - snapshot diff:"
-  diff "$WORK/a.snap.txt" "$WORK/b.snap.txt" | head -20
+  echo "DETERMINISM: FAIL"
   exit 1
 fi

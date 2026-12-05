@@ -218,7 +218,8 @@ public class Mob extends Char implements IZapper {
         // fillStats lua script overrides later in the ctor chain
         baseStr = getClassDef().optInt("baseStr", baseStr);
         getScript().run("fillStats");
-        if (ModQuirks.mobLeveling) {
+        // no roll while the bundle is about to hand us the saved level
+        if (ModQuirks.mobLeveling && !Bundle.isRestoring()) {
             lvl(Random.Int(1, (int) RemixedDungeon.getDifficultyFactor() + 1));
         }
     }

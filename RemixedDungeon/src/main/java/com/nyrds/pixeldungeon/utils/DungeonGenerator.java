@@ -40,6 +40,7 @@ import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndStory;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -438,7 +439,10 @@ public class DungeonGenerator {
 			ret.add(levelIds.getString(i));
 		}
 
-		Random.shuffle(ret);
+		// presentation order only (title scene ticker, level list debug endpoint) -
+		// scene.lua re-requests it every title frame, so it must never touch the
+		// seeded game stream
+		Collections.shuffle(ret);
 
 		return ret;
 	}
