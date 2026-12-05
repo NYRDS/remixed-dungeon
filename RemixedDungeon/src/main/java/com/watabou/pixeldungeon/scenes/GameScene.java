@@ -89,7 +89,6 @@ import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndInGameMenu;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
-import com.watabou.utils.Random;
 import java.util.HashSet;
 import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
@@ -351,7 +350,7 @@ public class GameScene extends PixelScene {
         }
 
         if (level instanceof RegularLevel
-                && ((RegularLevel) level).secretDoors > Random.IntRange(3, 4)) {
+                && ((RegularLevel) level).secretHint) {
             GLog.w(StringsManager.getVar(R.string.GameScene_Secrets));
         }
         if (Dungeon.nightMode && !Dungeon.bossLevel()) {

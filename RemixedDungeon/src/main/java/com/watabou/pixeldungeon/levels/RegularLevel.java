@@ -39,6 +39,11 @@ public abstract class RegularLevel extends CustomLevel {
 
 	public int secretDoors;
 
+	// the "you sense secrets" hint decision, rolled once at level gen (in the
+	// deterministic scope) - the old roll lived in GameScene create and drew
+	// the game stream outside any scope on every scene entry (bd swhl)
+	public boolean secretHint;
+
 	protected boolean placeEntranceAndExit() {
 		int distance;
 		int retry = 0;
@@ -113,6 +118,8 @@ public abstract class RegularLevel extends CustomLevel {
 		paintGrass();
 
 		placeTraps();
+
+		secretHint = secretDoors > Random.IntRange(3, 4);
 
 		return true;
 	}
@@ -765,6 +772,7 @@ public abstract class RegularLevel extends CustomLevel {
 		super.storeInBundle(bundle);
 		bundle.put("rooms", rooms);
 		bundle.put("exits", exits);
+		bundle.put("secretHint", secretHint);
 	}
 
 	@Override
@@ -781,6 +789,8 @@ public abstract class RegularLevel extends CustomLevel {
 
 		exits.clear();
 		exits.addAll(bundle.getCollection("exits", Room.class));
+
+		secretHint = bundle.optBoolean("secretHint", false);
 
 		//TODO hack for pre 29.2
 		for (Room r:rooms) {

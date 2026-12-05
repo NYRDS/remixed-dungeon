@@ -135,7 +135,7 @@ public class Bundle {
                 clName = aliases.get(clName);
             }
 
-            restoring++;
+            restoring.set(restoring.get() + 1);
             try {
                 Bundlable object = resolveByEntityKind();
                 if (object == null) {
@@ -149,7 +149,7 @@ public class Bundle {
                 object.restoreFromBundle(this);
                 return object;
             } finally {
-                restoring--;
+                restoring.set(restoring.get() - 1);
             }
 
         } catch (Exception e) {
@@ -164,11 +164,14 @@ public class Bundle {
     // nesting depth of objects being built from a bundle: a constructor that
     // rolls random stats (Mob level) must skip the roll here - the bundle
     // overwrites the stat anyway, and the draw would move the game RNG stream
-    // by an amount that depends on how many objects a load happens to build
-    private static int restoring = 0;
+    // by an amount that depends on how many objects a load happens to build.
+    // ThreadLocal: the level loader thread and the logic thread can restore
+    // at once - a plain shared counter would let one side's finally drop the
+    // flag to 0 while the other is still building objects (bd swhl)
+    private static final ThreadLocal<Integer> restoring = ThreadLocal.withInitial(() -> 0);
 
     public static boolean isRestoring() {
-        return restoring > 0;
+        return restoring.get() > 0;
     }
 
     @Nullable
