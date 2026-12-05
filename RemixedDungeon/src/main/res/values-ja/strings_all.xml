@@ -2359,6 +2359,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="VileEssence_Name">邪悪なエッセンス</string>
     <string name="Viscosity_Status">遅延%d</string>
     <string name="Viscosity_Txt">遅延の %s</string>
+    <string name="VkPlayLink_idle">VK IDでサインインして購入をリンクし、広告を無効にします。</string>
     <string name="WandHolster_Info">エキゾチックな動物の革を使用したスリムなホルダー。 %d 本までの杖をコンパクトに収納することが出来る。</string>
     <string name="WandHolster_Name">ワンドホルスター</string>
     <string name="WandMaker_Berry1">ああ、こんなところでまともな人に会えるなんて、なんと嬉しい驚きだろうか！私は希少材料である「ロットベリーの種」を採りに来たんだ。魔法の使い手だから、そこらのモンスターから身を守ることはできるんだが、恥ずかしながら、あっという間に道に迷ってしまってね。どうにも探索は苦手だ。すまないが代わりに探してきてはくれないだろうか？そうしたらお礼に私の杖を1本差し上げよう。</string>
@@ -3117,6 +3118,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

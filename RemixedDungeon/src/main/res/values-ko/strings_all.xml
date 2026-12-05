@@ -291,6 +291,7 @@
     <string name="Bleeding_Death">출혈로 인해 사망하였습니다.</string>
     <string name="BlessedBuff_Info">이 축복에 정확함과 회피가 깃들길 바랍니다!</string>
     <string name="BlessedBuff_Name">축복받은</string>
+    <string name="BlessingSpell_Info">어떤 영혼이든 은총으로 감싸는 조용한 기도: 잠시 동안 공격력과 방어력이 향상됩니다. 불경한 자들은 이를 받을 수 없습니다 — 언데드와 악마들은 대신 거룩한 말씀에 짓눌리게 됩니다.</string>
     <string name="BlindnessBuff_Info">완전히 실명하여 주변의 소리만 들을 수 있습니다.</string>
     <string name="BlindnessBuff_Name">실명</string>
     <string name="BloodTransfusion_Drained">생명력이 당신의 펫에게서 당신에게로 흘러들어옵니다.</string>
@@ -3087,6 +3088,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

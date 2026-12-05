@@ -2303,6 +2303,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WaterElemental_Name_Objective">nguyên tố nước</string>
     <string name="WaterOfAwareness_Procced">Khi bạn nhấp một ngụm, bạn cảm thấy kiến thức tràn vào tâm trí. Bạn giờ biết mọi thứ về các vật phẩm đang trang bị. Ngoài ra, bạn cảm nhận được tất cả vật phẩm trên tầng và biết tất cả bí mật của nó.</string>
     <string name="WaterOfHealth_Info">Sức mạnh của sức khỏe tỏa ra từ nước của giếng này. Hãy nhấp một ngụm để chữa lành vết thương và thỏa mãn cơn đói.</string>
+    <string name="WaterOfHealth_Procced">Khi bạn uống một ngụm, bạn cảm thấy vết thương của mình lành hoàn toàn.</string>
     <string name="WaterOfTransmutation_Info">Sức mạnh của sự biến đổi tỏa ra từ nước của giếng này. Hãy ném một vật phẩm vào giếng để biến nó thành thứ khác.</string>
     <string name="WeaknessBuff_Info">Sự yếu đuối bao quanh cơ thể, khiến ai đó trở thành mục tiêu dễ dàng hơn.</string>
     <string name="WeaknessBuff_Name">Yếu</string>
@@ -2899,6 +2900,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

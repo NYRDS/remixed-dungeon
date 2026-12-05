@@ -244,12 +244,6 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Bishop</string>
     <string name="BishopNPC_Name_Objective">Bishop</string>
-    <string name="Bishop_bye">I will pray for you my child.</string>
-    <string name="Bishop_great_bless">Great bless - %d g</string>
-    <string name="Bishop_lesser_bless">Lesser bless - %d g</string>
-    <string name="Bishop_no_money">You can\'t pay for it.</string>
-    <string name="Bishop_not_interested">Leave</string>
-    <string name="Bishop_QuestCompleted">Priest class unlocked</string>
     <string name="BishopQuest_1_1_Epilogue">Bless you, my child — the restless dead sleep soundly tonight because of you. But the plague of undeath runs deeper than bones. Return to me when you are ready for the next trial, and take this potion for your wounds.</string>
     <string name="BishopQuest_1_1_InProgress">You have laid %1$d of %2$d undead to rest, my child. Keep going.</string>
     <string name="BishopQuest_1_1_Prologue">The dead refuse to rest, my child. Bones walk the prison halls, and rotten things crawl out of the necropolis. Lay ten of the undead to rest, and I will know your faith is true.</string>
@@ -275,6 +269,12 @@
     <string name="BishopQuest_5_1_InProgress">Banish _two succubi_, my child — %1$d of %2$d banished. Guard your soul; their whispers are sweet poison.</string>
     <string name="BishopQuest_5_1_Prologue">One trial remains, the hardest of them all. Hell has taken notice of your work, my child, and it has sent its daughters. _Succubi_ walk the deep halls, and their whispers are sweet poison. Banish _two succubi_, and I will pass the mysteries of the priesthood on to you.</string>
     <string name="BishopQuest_AllDone">You have walked the long road, my child, and the church does not forget. My door is always open to you.</string>
+    <string name="Bishop_QuestCompleted">Priest class unlocked</string>
+    <string name="Bishop_bye">I will pray for you my child.</string>
+    <string name="Bishop_great_bless">Great bless - %d g</string>
+    <string name="Bishop_lesser_bless">Lesser bless - %d g</string>
+    <string name="Bishop_no_money">You can\'t pay for it.</string>
+    <string name="Bishop_not_interested">Leave</string>
     <string name="Bishop_remove_curse">Remove curse - %d g</string>
     <string name="Bishop_text">Days and nights I pray for you my child.</string>
     <string name="Bishop_title">Bishop</string>
@@ -325,6 +325,9 @@
     <string name="Bleeding_Death">You bled to death...</string>
     <string name="BlessedBuff_Info">May precision and evasion come for those touched by the blessing!</string>
     <string name="BlessedBuff_Name">Blessed</string>
+    <string name="BlessingSpell_Cast">%s is blessed.</string>
+    <string name="BlessingSpell_Info">A quiet prayer that wraps any soul in grace: attack and defense are improved for a while. The unholy cannot receive it — undead and demons are instead weighed down by the holy word.</string>
+    <string name="BlessingSpell_Name">Blessing</string>
     <string name="BlindnessBuff_Info">Completely blinded, only the sounds around can be heard.</string>
     <string name="BlindnessBuff_Name">Blinded</string>
     <string name="BloodTransfusion_Drained">The life essence flows from your pet into you.</string>
@@ -339,9 +342,6 @@
     <string name="BoneSaw_Info">A precision-engineered surgical saw designed for rapid dissection. Its damage and attack speed grow deadlier with the Plague Doctor’s skill. Critical hits carve extra harvestable parts from enemies, and it strikes with ruthless efficiency against paralyzed foes.</string>
 
     <string name="BoneSaw_Name">Bone Saw</string>
-    <string name="BlessingSpell_Cast">%s is blessed.</string>
-    <string name="BlessingSpell_Info">A quiet prayer that wraps any soul in grace: attack and defense are improved for a while. The unholy cannot receive it — undead and demons are instead weighed down by the holy word.</string>
-    <string name="BlessingSpell_Name">Blessing</string>
     <string name="BoneShard_Info">A sharp shard of bone harvested from a defeated enemy. These shards are surprisingly durable and useful in crafting.</string>
     <string name="BoneShard_Name">Bone Shard</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -391,14 +391,14 @@
     <string name="Carcass_Devoured">\&quot;You have devoured corpse of %s!\&quot;</string>
     <string name="Carcass_DissectFailed">You dissect the %s but find nothing of value.</string>
     <string name="Carcass_DissectMessage">You dissect the carcass and obtain a %s.</string>
-    <string name="Carcass_DissectResult_One">From the %1$s you obtain one item.</string>
     <string name="Carcass_DissectResult_Many">From the %1$s you obtain %2$d items.</string>
-    <string name="Carcass_SelectItem">Select an item</string>
+    <string name="Carcass_DissectResult_One">From the %1$s you obtain one item.</string>
     <string name="Carcass_Info">remains of totally dead %s.</string>
     <string name="Carcass_Kick">This %s is totally dead, no need to kick it.</string>
     <string name="Carcass_Name">remains of %s</string>
     <string name="Carcass_Necromancy">\&quot;You have raised corpse of %s!\&quot;</string>
     <string name="Carcass_Necromancy_Failed">\&quot;Your attempt to raise corpse of %s failed!\&quot;</string>
+    <string name="Carcass_SelectItem">Select an item</string>
     <string name="Carcass_TooFarToDissect">You need to be closer to dissect the carcass.</string>
     <string name="Caves_TileDescBookshelf">Who would need a bookshelf in a cave?</string>
     <string name="Caves_TileDescDeco">A vein of some ore is visible on the wall. Gold?</string>
@@ -529,8 +529,13 @@
     <string name="Chasm_Jump">Do you really want to jump into the chasm? You can probably die.</string>
     <string name="Chasm_No">No, I changed my mind</string>
     <string name="Chasm_Yes">Yes, I know what I\'m doing</string>
+    <string name="Chess_Stalemate">Stalemate! The King yields the field and lets you pass.</string>
+    <string name="Chess_YouLose">You Lose!</string>
+    <string name="Chess_YouWin">You Win!</string>
+    <string name="Chess_YourMove">Click on the board — it is your move, Hero</string>
     <string name="ChristmasTurkey_Info">The best way to celebrate the Dungeonmas, is to eat a piece of baked turkey. In order to celebrate the day when monsters invaded the dungeon. Which in the end, attracted an incredible amount of tourists and travelers from all around the world, improving the economic situation in the region.</string>
     <string name="ChristmasTurkey_Name">festive turkey</string>
+    <string name="CityBossLevel_ChessSign">Lay down your arms — the King will test your mind, not your might.</string>
     <string name="City_TileDescBookshelf">The rows of books on different disciplines fill the bookshelf.</string>
     <string name="City_TileDescDeco">Several tiles are missing here.</string>
     <string name="City_TileDescEmptySP">Thick carpet covers the floor.</string>
@@ -1234,22 +1239,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="King_Info1">You cannot kill me, %s... I am... immortal...</string>
     <string name="King_Info2">Arise, slaves!</string>
     <string name="King_Info3">How dare you!</string>
-    <string name="CityBossLevel_ChessSign">Lay down your arms — the King will test your mind, not your might.</string>
-    <string name="PalaceServant_Monk_1">The King\'s peace must not be disturbed.</string>
-    <string name="PalaceServant_Monk_2">Meditate on your trespass, surface dweller.</string>
-    <string name="PalaceServant_Monk_3">We guard the throne. Do not test us.</string>
-    <string name="PalaceServant_Warlock_1">My magic serves the crown, not you.</string>
-    <string name="PalaceServant_Warlock_2">You bring steel to a sanctuary?</string>
-    <string name="PalaceServant_Warlock_3">The King\'s patience is not endless.</string>
-    <string name="PalaceServant_Golem_1">...</string>
-    <string name="PalaceServant_Golem_2">This hall is sacred.</string>
-    <string name="PalaceServant_Golem_3">*low rumble*</string>
-    <string name="PalaceServants_Hostile">The palace servants turn on you!</string>
-    <string name="NeutralKing_Hostile">The King turns on you!</string>
-    <string name="Chess_YouWin">You Win!</string>
-    <string name="Chess_YouLose">You Lose!</string>
-    <string name="Chess_Stalemate">Stalemate! The King yields the field and lets you pass.</string>
-    <string name="Chess_YourMove">Click on the board — it is your move, Hero</string>
     <string name="King_Name">King of Dwarves</string>
     <string name="King_Name_Objective">King of Dwarves</string>
     <string name="Knuckles_Gender">masculine</string>
@@ -1282,6 +1271,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LastLevel_TileHighGrass">Emberfungi</string>
     <string name="LastLevel_TileStatue">Pillar</string>
     <string name="LastLevel_TileWater">Cold lava</string>
+    <string name="LastRites_Info">A funeral service held over a place. All undead within two cells of it are burned and crippled.</string>
+    <string name="LastRites_Name">Last Rites</string>
     <string name="LastShopLevel_TileDescDeco">Several tiles are missing here.</string>
     <string name="LastShopLevel_TileDescEmptySP">Thick carpet covers the floor.</string>
     <string name="LastShopLevel_TileDescEntrance">A ramp leads up to the upper depth.</string>
@@ -1315,7 +1306,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Level_TileDescPedestal">A small pedestal.</string>
     <string name="Level_TileDescPileOfStones">A pile of extremely heavy stones, looks unmovable.</string>
     <string name="Level_TileDescSign">A wooden sign. Something is written on it.</string>
-    <string name="Sign_CantRead">You can\'t read.</string>
     <string name="Level_TileDescStatue">Someone wanted to adorn this place, but failed, obviously.</string>
     <string name="Level_TileDescTrap">Stepping onto a hidden pressure plate will activate the trap.</string>
     <string name="Level_TileDescWater">In case of burning step into the water to extinguish the fire.</string>
@@ -1348,8 +1338,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Level_TileWell">Well</string>
     <string name="LevitationBuff_Info">The body hovers above the ground, avoiding traps and other earthly dangers.</string>
     <string name="LevitationBuff_Name">Levitating</string>
-    <string name="LastRites_Info">A funeral service held over a place. All undead within two cells of it are burned and crippled.</string>
-    <string name="LastRites_Name">Last Rites</string>
     <string name="LibrarianNPC_Desc">A very shy person, wearing an awkward looking sweater and a thick pair of glasses.</string>
     <string name="LibrarianNPC_Gender">masculine</string>
     <string name="LibrarianNPC_Message_Instruction">H-hello. Welcome to the Library. Here you can find the information about all sort of things, that can be found in the dungeon... actually we can only provide knowledge that was discovered by adventurers. It... it\'s kind of embarrassing. So each time you visit us, probably, there will be new things to read.</string>
@@ -1471,8 +1459,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mob_FollowMe">Following you!</string>
     <string name="Mob_GoingTo">Already going!</string>
     <string name="Mob_Guarding">Guarding this place!</string>
-    <string name="Mob_PetDied">Your pet died: %s</string>
     <string name="Mob_ItemUse">%1$s uses %2$s</string>
+    <string name="Mob_PetDied">Your pet died: %s</string>
     <string name="Mob_ReadyForOrder">%s ready for your order.</string>
     <string name="Mob_StaAmokStatus">This %1$s is running amok</string>
     <string name="Mob_StaControlledStatus">This %s is under unholy possession</string>
@@ -1552,6 +1540,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Necrotism_Death">You died from necrotism...</string>
     <string name="NekoEars_Info">Sometimes you want to wash off all that monster blood and dirt from yourself and just feel cute and fluffy... Or at the very least you can wear cute cat ears.</string>
     <string name="NekoEars_Name">Neko Ears</string>
+    <string name="NeutralKing_Hostile">The King turns on you!</string>
     <string name="Nightcap_Info">Conquering dungeons in the night must be a very tiring task. How about putting on this warm, cosy hat and just relax, and let the whole world wait.</string>
     <string name="Nightcap_Name">Nightcap</string>
     <string name="Nightmare_Desc">A grotesque creature that looks like a bunch of flesh-made tentacles. Nightmares are the incarnation of the Old God\'s sinister thoughts.</string>
@@ -1568,6 +1557,16 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="OverpricedRation_Info">It looks exactly like a standard ration of food but smaller.</string>
     <string name="OverpricedRation_Message">That food tasted Ok.</string>
     <string name="OverpricedRation_Name">overpriced food ration</string>
+    <string name="PalaceServant_Golem_1">...</string>
+    <string name="PalaceServant_Golem_2">This hall is sacred.</string>
+    <string name="PalaceServant_Golem_3">*low rumble*</string>
+    <string name="PalaceServant_Monk_1">The King\'s peace must not be disturbed.</string>
+    <string name="PalaceServant_Monk_2">Meditate on your trespass, surface dweller.</string>
+    <string name="PalaceServant_Monk_3">We guard the throne. Do not test us.</string>
+    <string name="PalaceServant_Warlock_1">My magic serves the crown, not you.</string>
+    <string name="PalaceServant_Warlock_2">You bring steel to a sanctuary?</string>
+    <string name="PalaceServant_Warlock_3">The King\'s patience is not endless.</string>
+    <string name="PalaceServants_Hostile">The palace servants turn on you!</string>
     <string name="ParalysisArrow_Gender">feminine</string>
     <string name="ParalysisArrow_Info">This arrow is coated in curare.</string>
     <string name="ParalysisArrow_Name">paralyzing arrow</string>
@@ -1589,8 +1588,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PetInventory_GiveToPet">Give to Pet</string>
     <string name="PetInventory_HeroBackpackFull">Your backpack is full</string>
     <string name="PetInventory_PetBackpackFull">Pet\'s backpack is full</string>
-    <string name="PetInventory_TakeFromPet">Take from Pet</string>
     <string name="PetInventory_TakeAll">Take all</string>
+    <string name="PetInventory_TakeFromPet">Take from Pet</string>
     <string name="PetInventory_TakeN">Take %d</string>
     <string name="PetInventory_Title">Pet Inventory</string>
     <string name="PetInventory_TooFar">Too far from pet</string>
@@ -1759,6 +1758,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Potion_SureDrink">Are you sure you want to drink it? In most cases you should throw such potions at your enemies.</string>
     <string name="Potion_SureThrow">Are you sure you want to throw it? In most cases it makes sense to drink it.</string>
     <string name="Potion_Yes">Yes, I know what I\'m doing</string>
+    <string name="PriestArmor_ACSpecial">SANCTIFY</string>
+    <string name="PriestArmor_Desc">These battle vestments of the priesthood can be called upon to Sanctify: all undead near the wearer are burned by holy light, while the priest receives a blessing.</string>
+    <string name="PriestArmor_NotPriest">Only priests can use this armor!</string>
     <string name="Prison_TileDescBookshelf">This is probably a vestige of a prison library. Might it burn?</string>
     <string name="Prison_TileDescDeco">There are old blood stains on the floor.</string>
     <string name="Prison_TileWater">Dark cold water.</string>
@@ -1775,9 +1777,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">A staff of hardwood, its ends are shod with iron.</string>
     <string name="Quarterstaff_Name">quarterstaff</string>
-    <string name="PriestArmor_ACSpecial">SANCTIFY</string>
-    <string name="PriestArmor_Desc">These battle vestments of the priesthood can be called upon to Sanctify: all undead near the wearer are burned by holy light, while the priest receives a blessing.</string>
-    <string name="PriestArmor_NotPriest">Only priests can use this armor!</string>
     <string name="QuickSlot_SelectSlot">Select quick slot for it</string>
     <string name="QuickSlot_SelectedItem">Select an item for the quickslot</string>
     <string name="Quiver_Gender">masculine</string>
@@ -2116,6 +2115,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Star-shaped pieces of metal with razor-sharp blades do significant damage to their targets. They can be thrown at a very high rate.</string>
     <string name="Shuriken_Name">shuriken</string>
+    <string name="Sign_CantRead">You can\'t read.</string>
     <string name="SkeletonKey_Info">This key looks serious: its head is shaped like a skull. Probably it can open some serious door.</string>
     <string name="SkeletonKey_Name">skeleton key</string>
     <string name="Skeleton_Defense">blocked</string>
@@ -2244,11 +2244,11 @@ Your opinion matters!</string>
     <string name="StartScene_Really">Do you really want to start new game?</string>
     <string name="StartScene_Unlock">To unlock this character class, slay the DM-300 boss with any other class</string>
     <string name="StartScene_UnlockDoctor">To unlock Plague Doctor - complete quest of old Plague Doctor</string>
-    <string name="StartScene_UnlockPriest">To unlock Priest - complete the Bishop\'s quest in the Church</string>
-
     <string name="StartScene_UnlockElf">To unlock this character class, slay the King boss with any other class</string>
     <string name="StartScene_UnlockGnoll">To unlock this class you must persuade the town priest to heal the Gnoll Brute</string>
     <string name="StartScene_UnlockNecromancer">To unlock this character class, slay the Lich with any other class.</string>
+    <string name="StartScene_UnlockPriest">To unlock Priest - complete the Bishop\'s quest in the Church</string>
+
     <string name="StartScene_Warning">Your current game progress will be erased.</string>
     <string name="StartScene_WinGame">To unlock \&quot;Challenges\&quot;, win the game with any character class.</string>
     <string name="StartScene_Yes">Yes, start new game</string>
@@ -2404,6 +2404,22 @@ Your opinion matters!</string>
     <string name="VileEssence_Name">Vile Essence</string>
     <string name="Viscosity_Status">deferred %d</string>
     <string name="Viscosity_Txt">%s of viscosity</string>
+    <string name="VkPlayLink_desc">Bought Remixed Pixel Dungeon for PC on VK Play? Sign in with the same VK ID and ads in this mobile version will be disabled.</string>
+    <string name="VkPlayLink_done">Done! Ads are disabled until %s.</string>
+    <string name="VkPlayLink_doneDesktop">Done! Account linked. Sign in with the same VK ID in the mobile version to disable ads there.</string>
+
+
+    <string name="VkPlayLink_failed">Could not confirm the purchase. Check your internet connection and try again.</string>
+    <string name="VkPlayLink_idle">Sign in with your VK ID to link your purchase and disable ads.</string>
+    <string name="VkPlayLink_linked">Ads are disabled until %s.</string>
+    <string name="VkPlayLink_needGameCenter">Launch the game through the VK Play app (Game Center) — it provides the purchase ticket needed for linking.</string>
+    <string name="VkPlayLink_noConnection">Cannot reach the verification service. Check your internet connection and try again.</string>
+
+    <string name="VkPlayLink_notOwned">The VK Play account has no Remixed Pixel Dungeon purchase.</string>
+    <string name="VkPlayLink_row">VK Play: link the mobile app</string>
+    <string name="VkPlayLink_signIn">Sign in via VK ID</string>
+    <string name="VkPlayLink_title">VK Play PC version</string>
+    <string name="VkPlayLink_waiting">Waiting for the VK ID sign-in. Finish it in the browser; this window updates automatically.</string>
     <string name="WandHolster_Info">This slim holder is made of leather of some exotic animal. It allows to compactly carry up to %d wands.</string>
     <string name="WandHolster_Name">wand holster</string>
     <string name="WandMaker_Berry1">Oh, what a pleasant surprise to meet a decent person in such place! I came here for a rare ingredient - a _Rotberry seed_. Being a magic user, I\'m quite able to defend myself against local monsters, but I\'m getting lost in no time, it\'s very embarrassing. Probably you could help me? I would be happy to pay for your service with one of my best wands.</string>
@@ -3163,20 +3179,5 @@ Your opinion matters!</string>
     <string name="town_table_fortune_ball_name">Crystal ball</string>
     <string name="town_table_fortune_desc">This table is covered with a silk cloth. You can see various tarot cards laid out in a peculiar order.</string>
     <string name="town_table_fortune_name">Table</string>
-
-    <string name="VkPlayLink_row">VK Play: link the mobile app</string>
-    <string name="VkPlayLink_title">VK Play PC version</string>
-    <string name="VkPlayLink_desc">Bought Remixed Pixel Dungeon for PC on VK Play? Sign in with the same VK ID and ads in this mobile version will be disabled.</string>
-    <string name="VkPlayLink_signIn">Sign in via VK ID</string>
-    <string name="VkPlayLink_idle"></string>
-    <string name="VkPlayLink_waiting">Waiting for the VK ID sign-in. Finish it in the browser; this window updates automatically.</string>
-    <string name="VkPlayLink_done">Done! Ads are disabled until %s.</string>
-    <string name="VkPlayLink_linked">Ads are disabled until %s.</string>
-    <string name="VkPlayLink_failed">Could not confirm the purchase. Check your internet connection and try again.</string>
-    <string name="VkPlayLink_noConnection">Cannot reach the verification service. Check your internet connection and try again.</string>
-
-    <string name="VkPlayLink_needGameCenter">Launch the game through the VK Play app (Game Center) — it provides the purchase ticket needed for linking.</string>
-    <string name="VkPlayLink_notOwned">The VK Play account has no Remixed Pixel Dungeon purchase.</string>
-    <string name="VkPlayLink_doneDesktop">Done! Account linked. Sign in with the same VK ID in the mobile version to disable ads there.</string>
 
 </resources>
