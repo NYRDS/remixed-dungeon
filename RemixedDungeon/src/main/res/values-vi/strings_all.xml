@@ -255,6 +255,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlackCat_Phrases_1">Meo...</string>
     <string name="BlackCat_Phrases_2">Meo meo!</string>
     <string name="BlackSkullOfMastery_BecomeLichDesc">Lich là một thuật sư tử thi đã đạt đến đỉnh cao của khả năng mình. Sinh tồn giữa sự sống và cái chết, Lich xuất sắc trong thuật hồi sinh, nhưng kỹ năng chiến đấu của hắn thấp hơn rất nhiều so với người thường.</string>
+    <string name="BlackSkullOfMastery_Info">Đây là một hiện vật cổ xưa, được chế tác bởi các pháp sư tử thi đầu tiên để thu hồn những kẻ đã ngã. Cảm nhận được năng lực tử thi pháp của ngươi, nó đã tự bảo vệ mình bằng một phép thuật mạnh mẽ. Nhưng vì phép thuật đó thuộc về thời cổ xưa, cấu trúc thô sơ của nó khá dễ bị phá vỡ.</string>
     <string name="BlackSkullOfMastery_Lich">Trở thành Lich</string>
     <string name="BlackSkullOfMastery_Name">Kẻ Mang Linh Hồn</string>
     <string name="BlackSkullOfMastery_Necromancer">Phá vỡ phép thuật</string>
@@ -2898,6 +2899,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

@@ -2260,6 +2260,7 @@
     <string name="StartScene_UnlockElf">Щоб розблокувати цей клас персонажа, переможи боса Короля дварфів будь-яким іншим класом</string>
     <string name="StartScene_UnlockGnoll">Для розблокування даного класу необхідно переконати священика вилікувати Гнолла-громилу</string>
     <string name="StartScene_UnlockNecromancer">Щоб відкрити цей клас персонажа, убийте ліча будь-яким іншим класом.</string>
+    <string name="StartScene_UnlockPriest">Щоб розблокувати Священика — виконайте квест Єпископа у Церкві</string>
     <string name="StartScene_Warning">Твій поточний ігровий прогрес буде втрачено.</string>
     <string name="StartScene_WinGame">Щоб відкрити \&quot;Випробування\&quot;, пройдіть гру будь-яким персонажем.</string>
     <string name="StartScene_Yes">Так, розпочати нову гру</string>
@@ -3135,6 +3136,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

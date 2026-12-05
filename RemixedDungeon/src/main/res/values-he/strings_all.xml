@@ -579,6 +579,7 @@
     <string name="King_Gender">masculine</string>
     <string name="King_Info3">איך אתה מעז!</string>
     <string name="Knuckles_Gender">masculine</string>
+    <string name="Knuckles_Name">קסטת</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="Kobold_Gender">masculine</string>
     <string name="Kobold_Name">קובולד</string>
@@ -1719,6 +1720,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

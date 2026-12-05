@@ -1428,6 +1428,7 @@
     <string name="Mob_FollowMe">跟随你！</string>
     <string name="Mob_GoingTo">已经在路上了！</string>
     <string name="Mob_ItemUse">%1$s 使用 %2$s</string>
+    <string name="Mob_PetDied">你的宠物死了：%s</string>
     <string name="Mob_ReadyForOrder">%s已准备执行你的命令</string>
     <string name="Mob_StaAmokStatus">这个%1$s正在发狂</string>
     <string name="Mob_StaControlledStatus">这个%s已被邪恶的力量所控制</string>
@@ -3092,6 +3093,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

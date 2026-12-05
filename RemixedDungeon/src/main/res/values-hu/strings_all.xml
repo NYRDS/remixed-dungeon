@@ -61,6 +61,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Amulet_ACEnd">VÉGE A JÁTÉKNAK</string>
     <string name="Amulet_Info">Yendor Amulettje a leghatalmasabb ismert ereklye aminek eredete a mai napig ismeretlen. Azt beszélik hogy viselőjének minden kívánságát teljesítheti persze csak akkor ha annak akaratereje elég erős ahhoz hogy írányítani tudja az amulet rettentő hatalmát.</string>
     <string name="Amulet_Name">Yendor Amulettje</string>
+    <string name="Anathema_Info">Egy kizárás szava. A megjelölt ellenség minden forrásból eggyel felével több sébeket kap — a élőhalottak és démonok továbbra is megjelölve maradnak.</string>
     <string name="AnesthesiaBuff_Info">Fájdalmat nem érez, és a támadásokból sem ébred fel, de továbbra is sérülést szenved.\n</string>
     <string name="AnesthesiaBuff_Name">Anesztézia</string>
     <string name="Anesthesia_Cast">%s mély, álom nélküli álomba esik.</string>
@@ -3074,6 +3075,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 
