@@ -304,6 +304,7 @@
     <string name="Bleeding_Death">你流血過多而死……</string>
     <string name="BlessedBuff_Info">祝願那些被祝福的人們精準度和閃避增加！</string>
     <string name="BlessedBuff_Name">祝福</string>
+    <string name="BlessingSpell_Cast">%s 受到祝福。</string>
     <string name="BlindnessBuff_Info">완전히 눈이 감겨, 주변의 소리만 들릴 뿐이다.</string>
     <string name="BlindnessBuff_Name">目盲</string>
     <string name="BloodTransfusion_Drained">生命精華從您的寵物流向您。</string>
@@ -3101,6 +3102,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 
