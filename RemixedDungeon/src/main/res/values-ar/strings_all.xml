@@ -793,6 +793,7 @@
     <string name="PlagueDoctor_Name_Objective">طبيب الطاعون</string>
     <string name="Plant_ACPlant">ازرع</string>
     <string name="Plant_Info">ارمِ هذه البذرة في المكان الذي تريد أن تنمو فيه %1.\n\n%2</string>
+    <string name="Plant_Seed">بذرة %s</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="Poison_Death">مِتَّ مِن السم...</string>
     <string name="PortalExit_Desc_IceCaves">كهوف الجليد</string>
@@ -1435,6 +1436,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

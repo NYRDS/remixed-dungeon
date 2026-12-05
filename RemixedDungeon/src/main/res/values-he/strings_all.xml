@@ -483,6 +483,7 @@
     <string name="HeroClass_HunPerks_1">ציידות מתחילות עם בומרנג ייחודי שניתן לשדרג.</string>
     <string name="HeroClass_HunPerks_3">ציידות מרוויחות יותר בריאות מטללים.</string>
     <string name="HeroClass_HunPerks_4">ציידות חשות מפלצות סמוכות אפילו אם הן מוסתרות מאחורי מכשולים.</string>
+    <string name="HeroClass_MagPerks_2">כשנאכל, כל פריט מזון משחזר 1 טעינה לכל השרביטים במלאי.</string>
     <string name="HeroClass_MagPerks_4">מכשפים משתמשים במאנה כדי להטיל כישופים יסודיים.</string>
     <string name="HeroClass_MagPerks_5">מגילות הזיהוי כבר מזוהות מההתחלה.</string>
     <string name="HeroClass_NecromancerPerks_0">נקרומנטרים מתחילים עם 15 נקודות בריאות.</string>
@@ -1725,6 +1726,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

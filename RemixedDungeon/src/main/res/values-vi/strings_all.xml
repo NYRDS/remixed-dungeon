@@ -1332,6 +1332,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Mob_Died">Bạn nghe thấy thứ gì đó đã chết ở phía xa</string>
     <string name="Mob_FollowMe">Đi theo bạn!</string>
     <string name="Mob_GoingTo">Đang đi rồi!</string>
+    <string name="Mob_Guarding">Đang gác lại nơi này!</string>
     <string name="Mob_ItemUse">%1$s sử dụng %2$s</string>
     <string name="Mob_PetDied">Thú cưng của bạn đã chết: %s</string>
     <string name="Mob_ReadyForOrder">%s sẵn sàng cho lệnh của bạn.</string>
@@ -2906,6 +2907,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
