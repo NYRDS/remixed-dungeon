@@ -364,6 +364,7 @@
     <string name="Drunkard_Phrase_3">هذا الجعة طعمها زي التراب</string>
     <string name="Drunkard_Phrase_4">زززززز...</string>
     <string name="Dungeon_Tips_14">خطر! الآلات الثقيلة يمكن أن تسبب الإصابة، بتر الأطراف أو الموت!</string>
+    <string name="Dungeon_Tips_15">بيكسل مارت. حياة أكثر أماناً في الزنزانة.</string>
     <string name="Dungeon_Tips_16">عند ترقية سلاح مسحور، هناك احتمال لتدمير ذلك السحر.</string>
     <string name="Dungeon_Tips_17">بئر التحويل يمكن أن يمنحك عنصرا لا يمكن الحصول عليه بأي طريقة أخرى.</string>
     <string name="Dungeon_Tips_18">الطريقة الوحيدة لسحر سلاح هي ترقيته باستخدام مخطوطة ترقية سلاح.</string>
@@ -1430,6 +1431,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

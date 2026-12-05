@@ -959,6 +959,7 @@
     <string name="ShieldInfoTemplate">מגן זה יחסום עד %1$d נזק נכנס. עם סיכוי של %2$d %%. ייקח %3$3.1f שניות להתאושש לאחר חסימה מוצלחת.</string>
     <string name="ShieldWeaponInfo">כאשר משתמשים בו כנשק, המגן יגרום נזק של %1$d בממוצע.</string>
     <string name="Shielded_Gender">masculine</string>
+    <string name="ShootInEye_Info">השתמש בכישורי הקליעה יוצאי הדופן שלך כדי לירות באויב ישר בעין, אם יש לו כמובן.</string>
     <string name="ShootInEye_Name">ירי בעין</string>
     <string name="Shopkeeper_Buy">בחר פריט לקנייה</string>
     <string name="Shopkeeper_Name">סוחר</string>
@@ -1721,6 +1722,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
