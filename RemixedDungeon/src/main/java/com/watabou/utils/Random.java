@@ -98,12 +98,14 @@ public class Random {
 		if ((bound & m) == 0) {
 			return (int) ((bound * (long) r) >> 31);
 		}
+		// a rejected draw must fetch fresh bits - reusing them spins forever
 		int u = r;
 		while (true) {
 			int val = u % bound;
 			if (u - val + m >= 0) {
 				return val;
 			}
+			u = (int) (nextLong() >>> 33);
 		}
 	}
 

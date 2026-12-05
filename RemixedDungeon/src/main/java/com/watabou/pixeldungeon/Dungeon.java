@@ -873,7 +873,11 @@ public class Dungeon {
 
             EntityIdSource.setLastUsedId(bundle.optInt(LAST_USED_ID, 1));
             CharsList.restoreFromBundle(bundle);
-        Actor.reserveSeq(bundle.optInt(ACTOR_SEQ, 0));
+            // a rankings preview must not move the live run's counter - new actors
+            // would get keys above what a peer that never opened rankings hands out
+            if (fullLoad) {
+                Actor.reserveSeq(bundle.optInt(ACTOR_SEQ, 0));
+            }
 
             // item status handlers must exist before pets are constructed:
             // mob loot defs (json or ctor) may build potions/wands/scrolls/rings

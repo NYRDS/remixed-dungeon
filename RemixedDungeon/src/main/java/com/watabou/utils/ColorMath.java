@@ -40,7 +40,8 @@ public class ColorMath {
 	}
 	
 	public static int random( int a, int b ) {
-		return interpolate( a, b, Random.Float() );
+		// callers are particles/emitters only - never advance the seeded game stream
+		return interpolate( a, b, RandomVisual.Float() );
 	}
 
 }
