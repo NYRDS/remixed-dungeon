@@ -18,7 +18,7 @@
 #   RUSTORE_PRIVATE_KEY_BASE64 - private key of the same API key (the base64 body of the
 #                               downloaded file; a raw -----BEGIN ... PEM also works)
 #   DISCORD_CI_HOOK           - Discord webhook credentials as "<id>/<token>" (the value
-#                               appends to https://discordapp.com/api/webhooks/ - same
+#                               appends to https://discord.com/api/webhooks/ - same
 #                               format as the old Bitrise DISCORD_CI_HOOK secret, copy it
 #                               1:1). Unset -> the notification step skips with a notice.
 # The build step overwrites the committed test keystore and templates in the workspace.
@@ -381,7 +381,7 @@ jobs:
             echo "::notice::DISCORD_CI_HOOK secret is not set - skipping Discord notification (see play-release.yml header)"
             exit 0
           fi
-          URL="https://discordapp.com/api/webhooks/$HOOK"
+          URL="https://discord.com/api/webhooks/$HOOK"
 
           STORE_FIELDS=()
           if [ "$PLAY_RESULT" = success ]; then
