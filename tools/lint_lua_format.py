@@ -9,17 +9,27 @@ NOT — a raw `textById(...):format(x, y)` on a positional string dies with
 (commonClasses.lua — rewrites %n$ and strips quote artifacts) or
 RPD.JavaUtils:format (java-side).
 
-Rules:
+Rules (lua call sites):
   E1  `RPD.textById(...):format(...)` / `textById(...):format(...)` /
       `StringsManager:maybeId(...):format(...)` — raw format on a text lookup.
   E2  `string.format(RPD.textById(...), ...)` — same via string.format.
   W1  `:format(...)` where the receiver is a bare identifier (variable) —
       manual review: make sure the variable can never hold translated text.
 
+Rules (string resources — the plain run also scans values*/strings_all.xml):
+  E3  invalid printf spec — a bare %1 marker with no $ and no conversion
+      (the mangled-translation shape, beta.25 crash 2026-12-04: fr BishopQuest
+      "%1 sur %2" reached LuaJ as width-1 + junk -> "invalid option '% '")
+      in a string id that scripts/ references — that id is formatted with
+      args on some path, so the spec WILL be parsed.
+  W2  same invalid spec in an id scripts/ never references — display-only
+      today (java text views render raw), fix on touch.
+
 Literals like ("%02d"):format(x) are fine (the code owns the format).
 
 Usage:
-  python3 tools/lint_lua_format.py [root ...]        # default: scripts/
+  python3 tools/lint_lua_format.py [root ...]        # default: scripts/ + res
+  python3 tools/lint_lua_format.py --lua-only [root ...]   # skip the res scan
   python3 tools/lint_lua_format.py --report-positionals [res_dir scripts_dir]
 
 Exit 1 on any E-rule hit.
@@ -109,6 +119,93 @@ def lint_roots(roots):
     return all_errors, all_warnings
 
 
+def _bad_printf_specs(text):
+    """(argnum, junk) pairs for %<digits> markers that cannot parse as a
+    printf spec: digits not followed by $ / flags / . / conversion letter.
+    Also flags a lone %%-escape lookalike... no: plain '%' + junk with no
+    digits is prose (e.g. "50% in più") and is NOT flagged here."""
+    conv = set('doxXfeEgGaAs')
+    flags = '-+ #0'
+    out = []
+    i, n = 0, len(text)
+    while i < n:
+        if text[i] != '%':
+            i += 1
+            continue
+        if text.startswith('%%', i):
+            i += 2
+            continue
+        j = i + 1
+        k = j
+        while k < n and text[k].isdigit():
+            k += 1
+        digits = text[j:k]
+        if digits and k < n and text[k] == '$':
+            i = k + 1                      # proper positional %n$
+            continue
+        if k < n and text[k] == '.':
+            k += 1
+            while k < n and text[k].isdigit():
+                k += 1
+        junk = None
+        if k >= n:
+            if digits:
+                junk = '<end>'
+        elif text[k] in conv:
+            i = k + 1
+            continue                       # conversion (width) — valid
+        elif text[k] in flags:
+            k2 = k
+            while k2 < n and (text[k2] in flags or text[k2].isdigit() or text[k2] == '.'):
+                k2 += 1
+            if k2 < n and text[k2] in conv:
+                i = k2 + 1
+                continue                   # flags+width+conversion — valid
+            if digits:
+                junk = text[k2] if k2 < n else '<end>'
+                k = k2
+            # no digits: '%' + flags + junk is prose artifact territory, skip
+        elif digits:
+            junk = text[k]
+        if junk is not None:
+            out.append((digits, junk))
+            i = k + 1
+        else:
+            i += 1
+    return out
+
+
+def check_strings(res_dir, scripts_dir):
+    """E3/W2: invalid printf specs in values*/strings_all.xml, crossed with
+    which ids scripts/ actually reference (those get formatted somewhere)."""
+    entry = re.compile(r'<string name="([^"]+)"[^>]*>(.*?)</string>', re.S)
+    hits = []                              # (locale, id, specs, body)
+    for f in sorted(glob.glob(os.path.join(res_dir, 'values*', 'strings_all.xml'))):
+        locale = os.path.basename(os.path.dirname(f))
+        for m in entry.finditer(open(f, encoding='utf8', errors='replace').read()):
+            bad = _bad_printf_specs(m.group(2))
+            if bad:
+                hits.append((locale, m.group(1), bad, m.group(2)[:60]))
+    refs = {}
+    for _, sid, _, _ in hits:
+        if sid in refs:
+            continue
+        found = []
+        for f in glob.glob(os.path.join(scripts_dir, '**', '*.lua'), recursive=True):
+            if f'"{sid}"' in open(f, encoding='utf8', errors='replace').read():
+                found.append(os.path.relpath(f, scripts_dir))
+        refs[sid] = found
+    errors, warnings = [], []
+    for locale, sid, specs, body in hits:
+        where = f'{locale}/{sid} {specs} "{body}"'
+        if refs[sid]:
+            errors.append((0, f'{res_dir}/{locale}', 'E3 invalid %n spec in script-formatted string ('
+                           + ', '.join(refs[sid]) + '): ' + where))
+        else:
+            warnings.append((0, f'{res_dir}/{locale}', 'W2 invalid %n spec, unreferenced: ' + where))
+    return errors, warnings
+
+
 def report_positionals(res_dir, scripts_dir):
     """Info report: which string ids carry %n$ specs and where scripts/ references them."""
     import collections
@@ -140,13 +237,24 @@ def main():
         scripts_dir = args[2] if len(args) > 2 else 'scripts'
         report_positionals(res_dir, scripts_dir)
         return 0
+    lua_only = bool(args) and args[0] == '--lua-only'
+    if lua_only:
+        args = args[1:]
     roots = args if args else ['scripts']
     errors, warnings = lint_roots(roots)
+    scanned = list(roots)
+    if not lua_only:
+        res_dir = 'RemixedDungeon/src/main/res'
+        if os.path.isdir(res_dir):
+            e, w = check_strings(res_dir, roots[0] if roots else 'scripts')
+            errors += e
+            warnings += w
+            scanned.append(res_dir)
     for ln, f, msg in errors:
         print(f"ERROR {f}:{ln}: {msg}")
     for ln, f, msg in warnings:
         print(f"warn  {f}:{ln}: {msg}")
-    print(f"\n{len(errors)} errors, {len(warnings)} warnings (scan: {', '.join(roots)})")
+    print(f"\n{len(errors)} errors, {len(warnings)} warnings (scan: {', '.join(scanned)})")
     return 1 if errors else 0
 
 
