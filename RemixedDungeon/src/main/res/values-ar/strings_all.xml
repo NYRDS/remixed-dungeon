@@ -453,6 +453,7 @@
     <string name="GoldenStatue_Name">تمثال ذهبي</string>
     <string name="GoldenStatue_Name_Objective">تمثال ذهبي</string>
     <string name="GoldenSword_Gender">masculine</string>
+    <string name="GoldenSword_Name">سيف ذهبي</string>
     <string name="Golem_Desc">حاول القزم دمج معرفتهم بالآليات مع قوتهم المكتشفة حديثاً في ربط العناصر. استخدموا أرواح الأرض كـ \&quot;روح\&quot; لأجساد الغوليم الميكانيكية، والتي كان يُعتقد أنها الأكثر قابلية للسيطرة. على الرغم من ذلك، فإن أصغر خطأ في الطقوس قد يتسبب في اندلاع.</string>
     <string name="Golem_Gender">masculine</string>
     <string name="Golem_Name">غول</string>
@@ -1429,6 +1430,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

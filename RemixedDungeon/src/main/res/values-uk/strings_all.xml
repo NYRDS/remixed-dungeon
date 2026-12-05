@@ -2134,6 +2134,7 @@
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Гострі як бритва металеві зірки завдають суттєвої шкоди своїм цілям. Їх можна кидати з великою швидкістю.</string>
     <string name="Shuriken_Name">сюрикен</string>
+    <string name="Sign_CantRead">Ти не вмієш читати.</string>
     <string name="SkeletonKey_Info">Цей ключ виглядає досить вагомо: тримач вирізьблено у формі черепа. Можливо він відмикає якісь важливі двері.</string>
     <string name="SkeletonKey_Name">ключ-скелет</string>
     <string name="Skeleton_Defense">прикрився</string>
@@ -3137,6 +3138,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

@@ -1174,6 +1174,7 @@
     <string name="WndDonate_goldDonateText">תודה על עזרתך</string>
     <string name="WndDonate_royalDonateText">אני לא רוצה להישמע מוזר, אבל בכך שאתה עושה את זה, אתה ממש מאכיל את המפתחים.</string>
     <string name="WndDonate_ruby">אודם</string>
+    <string name="WndDonate_rubyDonate">תרומת רובי</string>
     <string name="WndDonate_silver">כסף</string>
     <string name="WndDonate_silverDonate">תרומת כסף</string>
     <string name="WndDonate_silverDonateText">כל תרומה תעזור לפיתוח הפרויקט</string>
@@ -1720,6 +1721,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

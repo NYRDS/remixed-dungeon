@@ -2543,6 +2543,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndSadGhost_Wepon">Vũ khí ma</string>
     <string name="WndSaveSlotSelect_Delete_No">Không</string>
     <string name="WndSaveSlotSelect_Delete_Title">Bạn có chắc chắn muốn xóa trạng thái lưu này?</string>
+    <string name="WndSaveSlotSelect_Delete_Yes">Có, xóa nó!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Tải tự động lưu</string>
     <string name="WndSaveSlotSelect_SelectSlot">Chọn ô lưu</string>
     <string name="WndSaveSlotSelect_dontLike">Không thích quảng cáo? Hãy quyên góp bất kỳ số tiền nào, và chúng sẽ biến mất. Mãi mãi.</string>
@@ -2900,6 +2901,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
