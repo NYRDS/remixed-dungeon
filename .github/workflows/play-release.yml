@@ -17,11 +17,21 @@
 #   RUSTORE_KEY_ID            - RuStore Public API key id (console.rustore.ru -> API-ключи)
 #   RUSTORE_PRIVATE_KEY_BASE64 - private key of the same API key (the base64 body of the
 #                               downloaded file; a raw -----BEGIN ... PEM also works)
+#   DISCORD_CI_HOOK           - Discord webhook credentials as "<id>/<token>" (the value
+#                               appends to https://discordapp.com/api/webhooks/ - same
+#                               format as the old Bitrise DISCORD_CI_HOOK secret, copy it
+#                               1:1). Unset -> the notification step skips with a notice.
 # The build step overwrites the committed test keystore and templates in the workspace.
 #
 # Job layout: `build` builds the androidGooglePlay release ONCE (artifact
 # googlePlay-apk), then `play` and `rustore` publish it independently - a failure
 # in either store upload doesn't affect the other.
+#
+# `release-apk` attaches the googlePlay APK to the GitHub release the `build`
+# workflow (action.yml) creates for the tag - same public artifact the Bitrise
+# install page used to serve. `discord` then posts the CI-bot notification with
+# the APK link (replaces the Bitrise fix workflow's discord step); it always
+# runs and reports store outcomes, never fails the release itself.
 #
 # The `rustore` job uploads the googlePlay APK (NOT the ruStore flavor: its
 # IapAdapter is a stub and its billing strings are placeholders) to RuStore as a
@@ -316,3 +326,92 @@ jobs:
 
           echo "RuStore draft $VERSION_ID created (publishType=MANUAL, no moderation submitted)."
           echo "Next step is manual: review + Submit for Moderation in https://console.rustore.ru/apps/1813367487/versions"
+
+  # Attach the googlePlay APK to the public GitHub release that action.yml's
+  # `build` workflow creates for the tag (fdroid APK + AppImage). Order-safe:
+  # appends the asset if the release exists, creates it if it doesn't.
+  release-apk:
+    name: Attach googlePlay APK to GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      apk_url: ${{ steps.url.outputs.apk_url }}
+    steps:
+      - name: Download built APK
+        uses: actions/download-artifact@v4
+        with:
+          name: googlePlay-apk
+          path: apk
+
+      - name: Attach APK to the tag release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: apk/*.apk
+
+      - name: Record APK download URL
+        id: url
+        env:
+          APK_NAME: RemixedDungeon-android-googlePlay-release.apk
+        run: |
+          echo "apk_url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${APK_NAME}" >> "$GITHUB_OUTPUT"
+
+  # Discord notification - replaces the Bitrise `fix` workflow's discord step:
+  # "CI bot" posts the tag with a Download APK embed once the release is up.
+  # Runs regardless of store outcomes (fields show which stores made it) and
+  # never fails the release: a lost notification is not a failed upload.
+  discord:
+    name: Notify Discord
+    needs: [play, rustore, release-apk]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post release notification
+        env:
+          HOOK: ${{ secrets.DISCORD_CI_HOOK }}
+          TAG: ${{ github.ref_name }}
+          PLAY_RESULT: ${{ needs.play.result }}
+          RUSTORE_RESULT: ${{ needs.rustore.result }}
+          APK_URL: ${{ needs.release-apk.outputs.apk_url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::DISCORD_CI_HOOK secret is not set - skipping Discord notification (see play-release.yml header)"
+            exit 0
+          fi
+          URL="https://discordapp.com/api/webhooks/$HOOK"
+
+          STORE_FIELDS=()
+          if [ "$PLAY_RESULT" = success ]; then
+            STORE_FIELDS+=('{"name":"Google Play","value":"beta track, 0.2% rollout"}')
+          else
+            STORE_FIELDS+=("{\"name\":\"Google Play\",\"value\":\":x: $PLAY_RESULT\"}")
+          fi
+          if [ "$RUSTORE_RESULT" = success ]; then
+            STORE_FIELDS+=('{"name":"RuStore","value":"draft (manual publish)"}')
+          else
+            STORE_FIELDS+=("{\"name\":\"RuStore\",\"value\":\":x: $RUSTORE_RESULT\"}")
+          fi
+          FIELDS_JSON=$(printf '%s\n' "${STORE_FIELDS[@]}" | jq -s .)
+
+          if [ "$PLAY_RESULT" = success ]; then
+            CONTENT="$TAG was build and will be available to alpha testers on Google Play soon"
+          else
+            CONTENT=":x: $TAG release FAILED on Google Play: $RUN_URL"
+          fi
+
+          jq -n --arg username "CI bot" --arg content "$CONTENT" \
+            --arg embed_title "Download APK" --arg embed_url "$APK_URL" \
+            --argjson fields "$FIELDS_JSON" \
+            '{username: $username, content: $content,
+              embeds: [{title: $embed_title, url: $embed_url, fields: $fields}]}' > payload.json
+
+          STATUS=$(curl -s -o discord_resp.json -w '%{http_code}' \
+            -H "Content-Type: application/json" -X POST -d @payload.json "$URL" || true)
+          if [ "$STATUS" != 200 ] && [ "$STATUS" != 204 ]; then
+            echo "::warning::Discord notification failed (HTTP $STATUS): $(cat discord_resp.json 2>/dev/null | head -c 200)"
+          else
+            echo "Discord notification posted (HTTP $STATUS)"
+          fi
