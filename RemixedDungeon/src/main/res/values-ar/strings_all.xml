@@ -945,6 +945,7 @@
     <string name="ScrollOfRecharging_Info1b">اندفاع من الطاقة يمر عبر حقيبتك، يعيد شحن عصيك السحرية</string>
     <string name="ScrollOfTeleportation_Teleport">في غمضة عين، تم نقلك فجأة إلى موقع آخر من المستوى.</string>
     <string name="ScrollOfTeleportation_Teleport2">في لمح البصر تم نقل %s إلى موقع آخر في المستوى.</string>
+    <string name="ScrollOfTerror_Info1">يصدر المخطوط وميضاً أحمر مبهراً</string>
     <string name="ScrollOfTerror_Info2">يصدر المخطوطة وميضاً ساطعاً من الضوء الأحمر ويهرب %s!</string>
     <string name="ScrollOfTerror_Info3">يصدر المخطوط وميضاً أحمر ساطعاً وتفر الوحوش!</string>
     <string name="ScrollOfUpgrade_LooksBetter">أصبح %s بالتأكيد يبدو أفضل الآن</string>
@@ -1237,6 +1238,7 @@
     <string name="WndLibrary_Mobs_Btn">وحوش</string>
     <string name="WndLocalModInstall_text">اختر الدليل لتثبيت المود منه</string>
     <string name="WndLocalModInstall_title">تثبيت التعديل من دليل محلي</string>
+    <string name="WndModSelect_AreYouSure">جاري حذف المود: %s، هل أنت متأكد؟</string>
     <string name="WndModSelect_ReallyDelete">حذف حقاً؟</string>
     <string name="WndMovieTheatre_Instruction">مرحباً بك في مسرح الأفلام الخاص بنا! نقدم خدمة مميزة حيث يمكنك مشاهدة فيلم خاص يسمى \&quot;إعلان\&quot; مجاناً. وإذا شاهدته بالكامل، ستحصل على مكافأة قدرها %d عملة ذهبية!</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
@@ -1431,6 +1433,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

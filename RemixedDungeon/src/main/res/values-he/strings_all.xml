@@ -1111,6 +1111,7 @@
     <string name="VampireSkull_Info">המסכה הזו עשויה מגולגולת של ערפד טבעית לחלוטין. למעשה זהו גולגולת... גולגולת של ערפד בעל ראש גדול. מצמרר.</string>
     <string name="VertigoBuff_Info">תחושת הסחרחורת מקשה על הליכה ישרה!</string>
     <string name="VileEssence_Info">جوهر فساد مركّز تم حصاده من عدو مهزوم. هذه المادة الداكنة تنبض بطاقة خبيثة وتُقدَّر كثيراً في العمليات الكيميائية.</string>
+    <string name="VileEssence_Name">תמצית נתעבת</string>
     <string name="WandHolster_Info">מחזיק דק זה עשוי מעור של חיה אקזוטית. הוא מאפשר לשאת באופן קומפקטי עד %d שרביטים.</string>
     <string name="WandHolster_Name">נרתיק שרביטים</string>
     <string name="WandMaker_Defense">נבלע</string>
@@ -1311,6 +1312,7 @@
     <string name="town_deco_armorstand_leather_desc">שריון עור אמין יהיה רכישה מצוינת לפני היציאה לצינוק.</string>
     <string name="town_deco_armorstand_plate_desc">לדברי הסוחר, שריון הלוחות הכבד הזה היה פעם שייך ללוחם גדול.</string>
     <string name="town_deco_banner_desc">כרזה אלגנטית המתארת את סמלי המסבאה הזו.</string>
+    <string name="town_deco_barrel_name">חבית</string>
     <string name="town_deco_barrel_wine_desc">משמשת לאחסון משקה יקר ערך כמו יין.</string>
     <string name="town_deco_barrel_wine_name">חבית יין</string>
     <string name="town_deco_beige_carpet_desc">שטיח בז\' אלגנטי שנארג מצמר גנול רך.</string>
@@ -1722,6 +1724,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 

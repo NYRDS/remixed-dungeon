@@ -1444,6 +1444,7 @@
     <string name="Mob_StaControlledStatus">這個%s被邪惡的力量所控制</string>
     <string name="Mob_StaFleeingStatus">這個%s正在逃跑</string>
     <string name="Mob_StaFleeingStatus2">這個 %1$s 正在逃離 %2$s</string>
+    <string name="Mob_StaGuardStatus">此 %s 正在守衛</string>
     <string name="Mob_StaHuntingStatus">這個%s正在追獵</string>
     <string name="Mob_StaHuntingStatus2">這個 %1$s 正在搜索 %2$s</string>
     <string name="Mob_StaPassiveStatus">這個%s是和平的</string>
@@ -3103,6 +3104,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

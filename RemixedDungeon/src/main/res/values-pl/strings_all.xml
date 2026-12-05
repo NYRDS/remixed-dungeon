@@ -1031,6 +1031,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="HeroClass_PlagueDoctorPerks_3">Mikstury [yellow:Gaz Paraliżujący] i [yellow:Gaz Toksyczny] są wstępnie zidentyfikowane.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Lekarz plagi traci na  celności podczas używania każdej broni oprócz piły chirurgicznej i nie może używać broni dystansowej.</string>
     <string name="HeroClass_Priest">Kapłan</string>
+    <string name="HeroClass_PriestPerks_0">Kapłani zaczynają z 12 punktami Siły i bojowym posohiem.</string>
     <string name="HeroClass_PriestPerks_1">Kapłani zadają o 25% więcej obrażeń nieżyci i otrzymują o 25% mniej obrażeń od ich ataków. Przeciwko demonom te bonusy są zmniejszone o połowę.</string>
     <string name="HeroClass_PriestPerks_2">Kapłani używają many do rzucania zaklęć boskich: Błogosławieństwo, Święta Woda, Ekskorcyzm i Ostatnie Olejenia.</string>
     <string name="HeroClass_PriestPerks_3">Bożne szaty sacerdota mogą zostać wzywane do Uświęcenia: święta fala, która spala nieumarłych w pobliżu (demony otrzymują połowę obrażeń) i błogosławi nosiciela.</string>
@@ -2407,6 +2408,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="VkPlayLink_idle">NIE ZNALEZIONO</string>
     <string name="VkPlayLink_linked">Reklamy są wyłączone do %s.</string>
     <string name="VkPlayLink_noConnection">Nie można połączyć się z usługą weryfikacji. Sprawdź połączenie internetowe i spróbuj ponownie.</string>
+    <string name="VkPlayLink_notOwned">Konto VK Play nie ma zakupu Remixed Pixel Dungeon.</string>
     <string name="VkPlayLink_row">VK Play PC: wyłącz reklamy</string>
     <string name="VkPlayLink_waiting">Oczekiwanie na logowanie przez VK ID. Zakończ je w przeglądarce; to okno zaktualizuje się automatycznie.</string>
     <string name="WandHolster_Info">Ten smukły uchwyt jest wykonany ze skóry jakiegoś egzotycznego zwierzęcia. Pozwala na przechowywanie %d kosturów.</string>
@@ -3162,6 +3164,8 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
+
 
 
 
