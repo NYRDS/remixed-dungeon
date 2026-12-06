@@ -318,6 +318,7 @@
     <string name="CurareDart_Gender">masculine</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">إصلاح DM-300 ذاتي!</string>
+    <string name="DM300_Info2">فشلت المهمة. يتم إيقاف التشغيل.</string>
     <string name="DM300_Name">DM-300</string>
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Name">خنجر</string>
@@ -1440,6 +1441,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

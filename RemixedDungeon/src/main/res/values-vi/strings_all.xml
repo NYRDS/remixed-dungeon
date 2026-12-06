@@ -515,6 +515,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Codex_ACRead">ĐỌC</string>
     <string name="Codex_Blinded">Bạn không thể đọc khi bị mù</string>
     <string name="Codex_Info">Một trong nhiều cuốn sách có thể tìm thấy ở bất kỳ thư viện nào</string>
+    <string name="Codex_Name">Codex</string>
     <string name="Codex_Story_0">Và Ngài tạo ra Watabou Pixel Dungeon. Và Ngài nhìn vào tác phẩm của Ngài. Và Ngài thấy rằng đó là tốt!</string>
     <string name="Codex_Story_10">Glyph Entangle - Anh hùng có thể nhận được giáp thảo mộc, nhưng đồng thời cũng có thể bị rễ cây trói chân.</string>
     <string name="Codex_Story_11">Vũ khí tàn nhẫn - Khi trúng đòn thành công, có thể giết mục tiêu ngay lập tức (hoặc gây đến 2x sát thương cho boss).</string>
@@ -2911,6 +2912,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

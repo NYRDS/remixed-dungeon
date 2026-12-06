@@ -988,6 +988,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="HeroClass_PlagueDoctorPerks_3">Ramuan [yellow:Gas Paralisis] dan [yellow:Gas Toksik] sudah dikenali sebelumnya.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Plague Doctors suffer great accuracy penalties without beloved Bone Saw in hand and cannot use ranged weapons.</string>
     <string name="HeroClass_Priest">Imam</string>
+    <string name="HeroClass_PriestPerks_5">Pendeta memulai dengan 12 poin mana.</string>
     <string name="HeroClass_Rog">penjahat</string>
     <string name="HeroClass_RogPerks_0">Penjahat mulai dengan cincin kegelapan+1.</string>
     <string name="HeroClass_RogPerks_1">Penjahat dapat mengetahui cincin secara langsung saat memakainya.</string>
@@ -3087,6 +3088,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 
