@@ -332,6 +332,14 @@ public class CharUtils {
 
         chSprite.emitter().start(Speck.factory(Speck.LIGHT), 0.2f, 3);
         Sample.INSTANCE.play(Assets.SND_TELEPORT);
+
+        // a teleported hero has a new field of view; appear() places the
+        // sprite instantly (no motion callback to refresh it), and it may run
+        // on a sprite callback - observe() only posts a request, the passive
+        // search roll must not be made from here
+        if (ch instanceof Hero && !Dungeon.isLoading()) {
+            ch.observe();
+        }
     }
 
     // was WandOfTeleportation.teleport - a random-respawn-cell teleport with

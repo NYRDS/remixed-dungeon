@@ -112,7 +112,7 @@ local c = {}
 for dy=-1,1 do for dx=-1,1 do
   if not (dx==0 and dy==0) then
     local i = p + dx + dy*w
-    if i>=0 and i<L:getLength() and L.passable[i] then c[#c+1]=i end
+    if i>=0 and i<L:getLength() and L:isPassable(i) then c[#c+1]=i end
   end
 end end
 table.sort(c)
@@ -145,7 +145,7 @@ local cell = nil
 for dy=-1,1 do for dx=-1,1 do
   if not (dx==0 and dy==0) and cell == nil then
     local i = p + dx + dy*w
-    if i>=0 and i<L:getLength() and L.passable[i] and L:isPassable(i) then cell = i end
+    if i>=0 and i<L:getLength() and L:isPassable(i) then cell = i end
   end
 end end
 if cell == nil then return 'NO_CELL' end
@@ -391,7 +391,7 @@ for c=0,L:getLength()-1 do
   if L:isExit(c) and L:exitIndex(c)==2 then
     for dy=-1,1 do for dx=-1,1 do
       local i = c + dx + dy*w
-      if i>=0 and i<L:getLength() and L.passable[i] and not (RPD.Actor:findChar(i)) then
+      if i>=0 and i<L:getLength() and L:isPassable(i) and not (RPD.Actor:findChar(i)) then
         D.hero:teleportTo(i)
         return 'door@' .. c
       end

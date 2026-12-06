@@ -35,6 +35,38 @@ opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 failed = []
 
 
+# F3: puts the inactive WARRIOR next to a free cell, stamps a hazard on it,
+# and calls the hero's getCloser directly (the jump/trap prompt needs the
+# game thread, a direct call shows whether the hero enters it)
+FOLLOWER_HAZARD = """
+local function jarr(j) local t=j:toArray() local r={} for i=1,j:size() do r[i]=t[i] end return r end
+local D=RPD.Dungeon local L=D.level local w=L:getWidth()
+local ai=(function() for i=0,D:heroes():size()-1 do local h=D:heroes():get(i)
+  if tostring(h:getHeroClass():name())=='WARRIOR' then return h end end end)()
+if not ai then return 'noai' end
+local p=D.hero:getPos()
+for c=0,L:getLength()-1 do
+  if c~=p and L:isPassable(c) and not RPD.Actor:findChar(c) and L:distance(c,p)>6 then
+    for _,d in ipairs({{1,0},{-1,0},{0,1},{0,-1}}) do
+      local i=c+d[1]+d[2]*w
+      if i>=0 and i<L:getLength() and i~=p and L:isPassable(i) and not RPD.Actor:findChar(i) then
+        ai:teleportTo(i)
+        if not ai:getCloser(c) or ai:getPos()~=c then return 'CONTROL_NOSTEP' end
+        ai:teleportTo(i)
+        local saved=@ARR@[c+1]
+        @ARR@[c+1]=@VAL@
+        local before=ai:getPos()
+        local stepped=ai:getCloser(c)
+        @ARR@[c+1]=saved
+        if stepped or ai:getPos()~=before then return 'STEPPED' end
+        return 'refused'
+      end
+    end
+  end
+end
+return 'none'
+"""
+
 def check(cond, what):
     print(("  ok   " if cond else "  FAIL ") + what)
     if not cond:
@@ -82,7 +114,7 @@ def free_neighbour(expr):
     return lua(
         "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local p=(%s) "
         "for dy=-1,1 do for dx=-1,1 do local c=p+dx+dy*w "
-        "if (dx~=0 or dy~=0) and c>=0 and c<L:getLength() and L.passable[c] and not RPD.Actor:findChar(c) then "
+        "if (dx~=0 or dy~=0) and c>=0 and c<L:getLength() and L:isPassable(c) and not RPD.Actor:findChar(c) then "
         "return c %% w .. ' ' .. math.floor(c / w) end end end return ''" % expr)
 
 
@@ -208,7 +240,7 @@ def run():
     res = lua(
         "local D=RPD.Dungeon local p=D.hero:getPos() local L=D.level local w=L:getWidth() local c=-1 "
         "for dy=-1,1 do for dx=-1,1 do local q=p+dx+dy*w "
-        "if (dx~=0 or dy~=0) and q>=0 and q<L:getLength() and L.passable[q] and not RPD.Actor:findChar(q) then c=q dx=9 dy=9 end end end "
+        "if (dx~=0 or dy~=0) and q>=0 and q<L:getLength() and L:isPassable(q) and not RPD.Actor:findChar(q) then c=q dx=9 dy=9 end end end "
         "if c<0 then return 'NOCELL' end "
         "D.hero:handle(c) local ok=D:switchToHero(D:heroes():get(1)) "
         "return tostring(ok)")
@@ -241,7 +273,7 @@ def run():
         "local D=RPD.Dungeon local L=D.level local w=L:getWidth() "
         "for c=0,L:getLength()-1 do if L:isExit(c) and L:exitIndex(c)==2 then "
         "for dy=-1,1 do for dx=-1,1 do local i=c+dx+dy*w "
-        "if i>=0 and i<L:getLength() and L.passable[i] and not RPD.Actor:findChar(i) then "
+        "if i>=0 and i<L:getLength() and L:isPassable(i) and not RPD.Actor:findChar(i) then "
         "D.hero:teleportTo(i) D.hero:handle(c) return 'door '..c end end end end end return 'no door'")
     print("  " + door)
     time.sleep(6)
@@ -268,7 +300,7 @@ def run():
         "local D=RPD.Dungeon local L=D.level local me=D.hero "
         "local w=D:heroes():get(1) "
         "local best=-1 for c=0,L:getLength()-1 do "
-        "if L.passable[c] and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
+        "if L:isPassable(c) and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
         "w:teleportTo(best) return best")
     time.sleep(1.5)
     settle()
@@ -299,7 +331,7 @@ def run():
     zone = lua(
         "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local me=D.hero "
         "local best=-1 for c=0,L:getLength()-1 do "
-        "if L.passable[c] and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then "
+        "if L:isPassable(c) and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then "
         "local clear=true for _,m in ipairs(jarr(L.mobs)) do "
         "if not m:friendly(me) and L:distance(m:getPos(),c)<6 then clear=false end end "
         "if clear then best=c end end end return best")
@@ -312,7 +344,7 @@ def run():
         "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' then rat=m end end "
         "if not rat then return 'norat' end "
         "local p=%d local c=-1 for dy=-1,1 do for dx=-1,1 do local q=p+dx+dy*w "
-        "if (dx~=0 or dy~=0) and q>=0 and q<L:getLength() and L.passable[q] and not RPD.Actor:findChar(q) then c=q end end end "
+        "if (dx~=0 or dy~=0) and q>=0 and q<L:getLength() and L:isPassable(q) and not RPD.Actor:findChar(q) then c=q end end end "
         "if c<0 then return 'nocell' end "
         "rat:teleportTo(c) rat:hp(1) return 'rat@'..c" % int(zone))
     check(placed.startswith("rat@"), "rat pinned next to the ai hero, 1 hp (%s)" % placed)
@@ -332,7 +364,7 @@ def run():
         "local D=RPD.Dungeon local L=D.level local me=D.hero "
         "local w=D:heroes():get(1) "
         "local best=-1 for c=0,L:getLength()-1 do "
-        "if L.passable[c] and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
+        "if L:isPassable(c) and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
         "w:teleportTo(best) return best")
     time.sleep(1.5)
     settle()
@@ -346,17 +378,25 @@ def run():
     print("  follow setup: " + where0)
     # per-tick drives: one big wait_ticks(5) leaves the companion ~1 step
     # (sprite-motion gating paces the ai hero's queue), small ticks advance it
+    steps = 0
+    last_pos = int(where0.split()[1].split("=")[1])
     for _ in range(12):
         get("wait_ticks", ticks=1)
         time.sleep(1.0)
+        now_pos = int(lua("local D=RPD.Dungeon return D:heroes():get(1):getPos()"))
+        if now_pos != last_pos:
+            steps += 1
+        last_pos = now_pos
+        if os.environ.get("PC_TRACE"):   # companion trace for pacing debugging
+            print("    ai=%d dist=%s" % (now_pos, lua(
+                "local D=RPD.Dungeon local L=D.level local w=D:heroes():get(1) "
+                "return tostring(L:distance(w:getPos(), D.hero:getPos()))")))
     settle()
-    dist = lua(
-        "local D=RPD.Dungeon local L=D.level return tostring("
-        "L:distance(D:heroes():get(1):getPos(), D.hero:getPos()))")
-    # the companion closes at ~1 step per few ticks (sprite pacing, corners);
-    # the gate is decisive progress, not exact pace
-    check(int(dist) <= int(where0.split()[0]) - 2,
-          "aiMode hero follows the active hero (%s -> dist %s)" % (where0.split()[0], dist))
+    # the gate is decisive movement, not straight-line closeness: the far cell
+    # may sit at the far end of a corridor, where each step barely shortens
+    # the line distance while the path shrinks by one. One step per turn is
+    # the expected pace (HeroParty stepTo pays the step once)
+    check(steps >= 4, "aiMode hero follows the active hero (%d steps in 12 turns)" % steps)
     # aiMode survives save/reload (optBoolean default false keeps old saves)
     get("reload_game")
     for _ in range(20):
@@ -369,6 +409,21 @@ def run():
               "if tostring(h:getHeroClass():name())=='WARRIOR' then return h end end end)() "
               "return tostring(w ~= nil and w:isAiMode())") == "true",
           "aiMode flag survives save/reload")
+
+    print("F3 aiMode follower vs player prompts")
+    # a hero nobody controls must not enter the player's jump / trap confirm
+    # prompts: next to a pit or a visible trap it simply does not step there
+    # (the party AI then falls back to the party). The hazard is stamped onto
+    # a free cell so the check is never vacuous; a control leg first proves
+    # the follower does step onto the same cell while it is plain floor.
+    # java arrays are 1-based from lua: L.pit[c+1] / L.map[c+1] = java cell c
+    for kind, arr, val in (("pit", "L.pit", "true"),
+                           ("visible trap", "L.map", "17")):   # 17 = Terrain.TOXIC_TRAP
+        res = lua((FOLLOWER_HAZARD.replace("@ARR@", arr).replace("@VAL@", val)))
+        if res == "none":
+            print("  SKIPPED: no free cell pair far from the active hero (%s)" % kind)
+        else:
+            check(res == "refused", "aiMode follower does not step onto a %s (%s)" % (kind, res))
 
     print("G death of one hero")
     damage_until_dead("WARRIOR")   # passive

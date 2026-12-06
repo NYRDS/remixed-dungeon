@@ -68,7 +68,6 @@ public class InterlevelScene extends PixelScene {
             // level gen/load/switch consume the seeded stream even though this
             // runs off the logic step thread - keep it deterministic
             Random.enterDeterministicScope();
-            GLog.toFile("LevelChanger: mode=%s rng-in=%d thread=%s", mode, Random.getState(), Thread.currentThread().getName());
             try {
                 switch (mode) {
                     case DESCEND:
@@ -90,7 +89,6 @@ public class InterlevelScene extends PixelScene {
                         fall();
                         break;
                 }
-                GLog.toFile("LevelChanger: done rng-out=%d", Random.getState());
             } catch (Throwable e) {
                 GLog.w("LevelChanger error: %s", e.toString());
                 EventCollector.logException(e, "LevelChanger/" + mode);

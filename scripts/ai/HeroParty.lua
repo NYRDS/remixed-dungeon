@@ -10,12 +10,13 @@ local ai = require "scripts/lib/ai"
 local LEASH = 4   -- max chase distance from the active hero
 local FOLLOW = 2  -- start following when further than this
 
-local function activeHero(me)
-    local hero = RPD.Dungeon.hero
-    if hero:valid() and hero:getId() ~= me:getId() and hero:isAlive() then
-        return hero
-    end
-    return nil
+-- NOT Char.doStepTo: it pays the step time itself and Hero.getCloser pays it
+-- again (the player-hero convention), so a hero stepping through doStepTo
+-- moved at half speed - one step per two turns. getCloser alone is the whole
+-- step. A refused step costs nothing here: the act then changes no time and
+-- the same state, so runAiStateAct idles the turn (TICK)
+local function stepTo(me, cell)
+    return me:level():cellValid(cell) and me:getCloser(cell) == true
 end
 
 return ai.init({
@@ -30,7 +31,7 @@ return ai.init({
 
         if dist > LEASH then
             me:setEnemy(RPD.CharsList.DUMMY)
-            me:doStepTo(hero:getPos())
+            stepTo(me, hero:getPos())
             return
         end
 
@@ -47,17 +48,17 @@ return ai.init({
                 me:doAttack(enemy)
             else
                 me:setTarget(enemy:getPos())
-                if not me:doStepTo(me:getTarget()) then
+                if not stepTo(me, me:getTarget()) then
                     -- way to the enemy is blocked: fall back to the party
                     me:setEnemy(RPD.CharsList.DUMMY)
-                    me:doStepTo(hero:getPos())
+                    stepTo(me, hero:getPos())
                 end
             end
             return
         end
 
         if dist > FOLLOW then
-            me:doStepTo(hero:getPos())
+            stepTo(me, hero:getPos())
         end
         -- adjacent to the active hero and nothing in sight: idle turn
     end,

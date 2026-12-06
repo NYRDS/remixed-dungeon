@@ -692,6 +692,11 @@ public class Hero extends Char {
     public void move(int step) {
         super.move(step);
 
+        // perception refresh for every kind of step, in the queue: it must not
+        // run from the sprite's motion-complete callback (wall-clock frame
+        // order, races queued mob draws)
+        refreshPerception();
+
         if (!isFlying()) {
 
             if (level().water[getPos()]) {
@@ -702,12 +707,23 @@ public class Hero extends Char {
         }
     }
 
+    // observe + the passive search roll; every hero does it on every step
+    // (aiMode companions included - ruled 2026-12-06, intended party
+    // perception). Game-thread only: search draws the seeded stream
+    private void refreshPerception() {
+        if (Dungeon.isLoading()) {
+            return;
+        }
+        observe();
+        search(false);
+    }
+
     @Override
     public void onMotionComplete() {
-        // observe+search moved into Hero.getCloser: this callback fires on the
-        // sprite's frame, in wall-clock order, racing the queued mob draws and
-        // shuffling the seeded stream differently on every client (twin runs
-        // diverged on exactly this)
+        // no game work here: this callback fires on the sprite's frame, in
+        // wall-clock frame order, racing the queued mob draws and shuffling
+        // the seeded stream differently on every client (twin runs diverged on
+        // exactly this). Perception refresh lives in move()/getCloser.
         super.onMotionComplete();
     }
 
@@ -1113,6 +1129,14 @@ public class Hero extends Char {
 
         if (level.adjacent(getPos(), target)) {
             if (Actor.findChar(target) == null) {
+                // the jump / trap prompts below are for the player-controlled
+                // hero only - a hero nobody controls (aiMode companion) must not
+                // enter them: it just does not step there and the party AI
+                // falls back to the party
+                if (!Dungeon.isActiveHero(this)
+                        && (level.pit[target] || TrapHelper.isVisibleTrap(level, target))) {
+                    return false;
+                }
                 if (!hasBuff(BuffFactory.BLINDNESS)) {
                     if (level.pit[target] && !isFlying() && !Chasm.jumpConfirmed) {
                         Chasm.heroJump(this);
@@ -1206,8 +1230,7 @@ public class Hero extends Char {
                     if (!mob.swapPosition(this)) {
                         return false;
                     }
-                    observe();
-                    search(false);
+                    refreshPerception();
                     return true;
                 }
             }
@@ -1219,13 +1242,9 @@ public class Hero extends Char {
                 damage(dmg, wallWalkerBuff);
             }
 
-            spend(1 / speed());
+            // perception already refreshed by move(step)
 
-            // perception refresh runs in the queue right after the step: the
-            // sprite's motion-complete callback cannot be used for game-stream
-            // work - it races queued mob draws in wall-clock frame order
-            observe();
-            search(false);
+            spend(1 / speed());
 
             return true;
         }
