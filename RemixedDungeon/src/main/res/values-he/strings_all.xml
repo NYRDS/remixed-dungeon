@@ -1386,6 +1386,7 @@
     <string name="town_deco_wall_candles_desc">נרות כבויים, שמהם עדיין נודף ניחוח נעים.</string>
     <string name="town_deco_wall_candles_name">נרות</string>
     <string name="town_deco_wall_desc">קיר פשוט עשוי בולי עץ.</string>
+    <string name="town_deco_wall_name">קיר</string>
     <string name="town_deco_wallpaper_name">טפט</string>
     <string name="town_deco_window_name">חלון</string>
     <string name="town_deco_wood_wall_desc">קיר בולי עץ בעל מראה חזק.</string>
@@ -1726,6 +1727,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

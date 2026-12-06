@@ -1090,6 +1090,7 @@
     <string name="Tamahawk_Info">على الرغم من أن هذا الفأس الرمي ليس ثقيلاً جداً، إلا أنه لا يزال يتطلب قوة كبيرة لاستخدامه بفعالية.</string>
     <string name="Tamahawk_Name">فأس توماهوك</string>
     <string name="Tengu_Gender">masculine</string>
+    <string name="Tengu_Info2">أمسكت بك، %s!</string>
     <string name="Thief_Carries">\n\n%1 يحمل _%2. مسروق بالطبع.</string>
     <string name="Thief_Desc">المستويات الأعمق من الزنزانة كانت دائماً ملاذاً لجميع أنواع المجرمين. ليس كل منهم استطاع الحفاظ على عقله أثناء فترات طويلة بعيدة عن ضوء النهار. منذ زمن بعيد، نسي هؤلاء اللصوص وقطاع الطرق المجانين من هم ولماذا يسرقون.</string>
     <string name="Thief_Gender">masculine</string>
@@ -1436,6 +1437,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
