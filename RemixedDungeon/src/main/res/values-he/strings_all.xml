@@ -862,6 +862,7 @@
     <string name="RingOfThorns_Name">טבעת קוצים</string>
     <string name="Ring_Gems_0">יהלום</string>
     <string name="Ring_Gems_1">אופל</string>
+    <string name="Ring_Gems_9">ספיר</string>
     <string name="Ring_Identify">כעת אתה מכיר מספיק את %1$s כדי לזהות אותו. זהו %2$s.</string>
     <string name="Ring_Info2">ה-%1$s שלך מתהדק סביב האצבע שלך בכאב</string>
     <string name="Roar_Name">שאגה</string>
@@ -1175,6 +1176,7 @@
     <string name="WndCryptoDonate_ton">TON</string>
     <string name="WndCryptoDonate_warningText">אזהרה: תמיד אמת את הכתובת לפני שליחת כספים. עסקאות מטבעות קריפטוגרפיים אינן הפיכות!</string>
     <string name="WndDonate_commonDonateText">Remixed Dungeon - חינמי לכולם ויישאר כך תמיד.\n\nעם זאת, אתה יכול לעזור לנו לשפר את המשחק עוד יותר.\n\nבנוסף לתודתנו הכנה תקבל כמה שיפורים קוסמטיים.</string>
+    <string name="WndDonate_gold">זהב</string>
     <string name="WndDonate_goldDonateText">תודה על עזרתך</string>
     <string name="WndDonate_royalDonateText">אני לא רוצה להישמע מוזר, אבל בכך שאתה עושה את זה, אתה ממש מאכיל את המפתחים.</string>
     <string name="WndDonate_ruby">אודם</string>
@@ -1233,6 +1235,7 @@
     <string name="WndPriest_Instruction_f">ברוכה הבאה בתי, ברוכה הבאה לכנסייה הקדושה של סנטה הגדול, אדון המעמקים! לצערי איני יכול לאפשר לך לעבור כרגע, כי המבנה נמצא בשיפוץ, אבל אם את זקוקה לעזרה, אני יכול לספק שירותי ריפוי ואוכל רק עבור %d מטבעות זהב!</string>
     <string name="WndPriest_Instruction_m">ברוך הבא בני, ברוך הבא לכנסייה הקדושה של סנטה הגדול, אדון המעמקים! לצערי איני יכול לאפשר לך לעבור כרגע, כי המבנה נמצא בשיפוץ, אבל אם אתה זקוק לעזרה, אני יכול לספק שירותי ריפוי ואוכל רק עבור %d מטבעות זהב!</string>
     <string name="WndRanking_StaChallenges">אתגרים</string>
+    <string name="WndRanking_StaEnemies">מפלצות שנהרגו</string>
     <string name="WndRanking_StaGold">זהב שנאסף</string>
     <string name="WndRanking_StaStr">כוח</string>
     <string name="WndRanking_StaTitle">רמה %1 %2</string>
@@ -1727,6 +1730,9 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 
 

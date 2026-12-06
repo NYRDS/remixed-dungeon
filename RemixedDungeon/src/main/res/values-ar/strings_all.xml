@@ -668,6 +668,7 @@
     <string name="LloidsBeacon_Preventing">هالة سحرية قوية موجودة هنا تمنعك من استخدام منارة لويد!</string>
     <string name="LloidsBeacon_Set">\n\nتم ضبط هذا المنارة في مكان ما على المستوى %d من Remixed Dungeon.</string>
     <string name="Longsword_Gender">masculine</string>
+    <string name="Longsword_Info">يفرض هذا السيف الشاهق ضرراً هائلاً بوضع ثقله في كل ضربة.</string>
     <string name="Longsword_Name">سيف طويل</string>
     <string name="Luck_Name_0">محظوظ %s</string>
     <string name="Mace_Gender">feminine</string>
@@ -768,6 +769,7 @@
     <string name="Pickaxe_InsufficientStr">قوة غير كافية للتعدين!</string>
     <string name="Pickaxe_Name">كريكة</string>
     <string name="Piranha_Gender">feminine</string>
+    <string name="PirateSet_Info">آر! هل تملك الشجاعة للانضمام إلى رفاقنا!? أم أنك مجرد فأر يابسة آخر؟ آمل أن لا، لأن هذا الشيء للقراصنة فقط في النهاية، آه، أعني.. آر!</string>
     <string name="PlagueDoctorMaskHood_Name">قناع طبيب الطاعون مع غطاء رأس</string>
     <string name="PlagueDoctorMask_Info">هذه... هذه ليست مجرد قناع. إنها... حاجز. درع ضد قوى التحلل التي يحاربها طبيب الطاعون بلا كلل. صُنعت من أجود خشب الأبنوس، منحوتة بدقة بجمجمة نهمة. محاجر عينيها المجوفة مملوءة بالأحجار الكريمة الأرجوانية التي تنبض بخفة، مثل الجمر المحتضر. كل نفس تأخذه، كل كلمة تنطقها، تمر عبر شبكة متاهة من الأنابيب والفلاتر. مزيج من الأعشاب القوية والتوابل الغريبة يعطر الهواء بداخله، يخفي رائحة الموت التي تلتصق بك كالكفن.</string>
     <string name="PlagueDoctorNPC_After_Quest">سأريهم، سأريهم جميعاً!</string>
@@ -1331,6 +1333,7 @@
     <string name="YogsTeeth_Gender">masculine</string>
     <string name="YogsTeeth_Name">أسنان يوغ</string>
     <string name="ZombieGnoll_Gender">masculine</string>
+    <string name="ZombieMask_Info">هل تمنيت يوماً أن تبدو مثل بطل أموات فشل في مهمته مراراً وتكراراً؟ حسناً، إليك فرصتك.</string>
     <string name="Zombie_Gender">masculine</string>
     <string name="deco_candle_name">شمعة</string>
     <string name="gdpr_agree">نعم، أوافق</string>
@@ -1437,6 +1440,9 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
 
 
 

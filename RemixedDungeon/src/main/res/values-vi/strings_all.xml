@@ -817,6 +817,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="GnollTamahawk_Info">Một chiếc Rìu Tomahawk truyền thống được tạo ra bởi các bậc thầy Gnoll, nơi mỗi bộ lạc có thiết kế độc đáo riêng. Chiếc Rìu này nhẹ hơn một chút so với các đối thủ của nó.</string>
     <string name="Gnoll_BecomeGuardianDesc">Tr\u1edf th\u00e0nh Ng\u01b0\u1eddi G\u00e1c</string>
+    <string name="Gnoll_BecomeWitchdoctorDesc">Trở thành Y sĩ</string>
     <string name="Gnoll_Desc">Gnoll là những nhân loại giống linh cẩu. Chúng sống trong cống và ngục tối, thỉnh thoảng lên bề mặt để cướp phá. Trinh sát Gnoll là thành viên bình thường của bầy, không mạnh mẽ như kẻ cục súc và không thông minh như pháp sư.</string>
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">gnoll trinh sát</string>
@@ -1988,6 +1989,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Spell_SelectAChar">Chọn một mục tiêu.</string>
     <string name="Spells_NotEnoughSP">Bạn không đủ mana để thi triển phép \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">Bạn không thể thực hiện %s khi linh hồn bạn tách rời khỏi cơ thể.</string>
+    <string name="Spells_NotTooFast">%s chưa sẵn sàng để sử dụng</string>
     <string name="Spells_SummonLimitReached">%1$s: đã đạt giới hạn triệu hồi (Tối đa hiện tại: %2$d)!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Bộ giáp này được làm từ lớp vỏ chitin cũ của nhện và một số loại vải. Đáng ngạc nhiên nhất là nó dường như vẫn chứa các tuyến nhện hoạt động. Nếu bạn ấn mạnh vào các tấm, chúng sẽ bắn ra mạng nhện. Và đế giày có răng cưa cho phép bạn di chuyển tự do trên loại mạng đó.</string>
@@ -2828,6 +2830,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_shelf_full_name">Kệ sách</string>
     <string name="town_deco_shelf_name">Các kệ sách</string>
     <string name="town_deco_shelving_desc">Một giá đồ to lớn, trên kệ có nhiều loại đồ uống và đồ ăn nhẹ.</string>
+    <string name="town_deco_shelving_name">Kệ để đồ</string>
     <string name="town_deco_shieldboard_desc">Các loại khiên treo trên bảng. Chưa được bán.</string>
     <string name="town_deco_shieldboard_name">Khiên</string>
     <string name="town_deco_shop_sign_desc">Dường như có một cửa hàng bên trong tòa nhà đó.</string>
@@ -2908,6 +2911,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 
