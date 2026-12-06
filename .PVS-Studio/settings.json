@@ -40,7 +40,6 @@
   "traceSpoonLogFileName": "spoon.log",
   "check-license": false,
   "logging": "OFF",
-  "project": "/home/mike/StudioProjects/remixed-dungeon",
   "type": "sources",
   "disableDiag": false
 }
