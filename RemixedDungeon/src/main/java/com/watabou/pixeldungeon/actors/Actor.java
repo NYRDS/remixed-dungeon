@@ -371,7 +371,11 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     public static void init(@NotNull Level level) {
         clearActors();
 
-        addDelayed(Dungeon.hero(), -Float.MIN_VALUE);
+        for (Hero partyHero : Dungeon.heroes()) {
+            if (partyHero.valid()) {
+                addDelayed(partyHero, -Float.MIN_VALUE);
+            }
+        }
 
         for (Mob mob : level.mobs) {
             mob.regenSprite();
@@ -590,11 +594,9 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             }
             // caveman: exact ties fell to HashSet order - a pet could act
             // before the hero after a click. hero wins ties.
-            if (a1 == Dungeon.hero()) {
-                return -1;
-            }
-            if (a2 == Dungeon.hero()) {
-                return 1;
+            boolean hero1 = a1 instanceof Hero, hero2 = a2 instanceof Hero;
+            if (hero1 != hero2) {
+                return hero1 ? -1 : 1;
             }
             // remaining ties fall back to insertion order, not set order
             return Integer.compare(a1.seqKey, a2.seqKey);
@@ -678,11 +680,12 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
 
     @LuaInterface
     public static boolean heroMotionInProgress() {
-        if(!Dungeon.hero().valid()) {
-            return false;
+        for (Hero partyHero : Dungeon.heroes()) {
+            if (partyHero.valid() && partyHero.getSprite().doingSomething()) {
+                return true;
+            }
         }
-
-        return Dungeon.hero().getSprite().doingSomething();
+        return false;
     }
 
     @LuaInterface

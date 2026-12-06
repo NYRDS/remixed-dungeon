@@ -85,6 +85,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
@@ -3136,6 +3137,62 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleDebugScreenshot(NanoHTTPD.IHTTPSession session) {
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.NOT_IMPLEMENTED, "application/json",
             "{\"error\":\"Screenshot not supported on this platform\"}");
+    }
+
+    // /debug/party?class=WARRIOR[&x=&y=] - add a hero to the party; without
+    // params lists it. switch=N (1-based index) hands control to hero N.
+    // /debug/party_hero?class=WARRIOR - hero_status-shaped dump of that party member
+    public static NanoHTTPD.Response handleDebugParty(NanoHTTPD.IHTTPSession session) {
+        try {
+            String className = null;
+            int switchTo = 0;
+            String query = session.getQueryParameterString();
+            if (query != null) {
+                for (String param : query.split("&")) {
+                    if (param.startsWith("class=")) {
+                        className = URLDecoder.decode(param.substring(6), "UTF-8");
+                    }
+                    if (param.startsWith("switch=")) {
+                        switchTo = Integer.parseInt(param.substring(7));
+                    }
+                }
+            }
+
+            final String cls = className;
+            final int target = switchTo;
+            final boolean[] added = new boolean[1];
+            final boolean[] switched = new boolean[1];
+
+            GameLoop.pushUiTaskAndWait(() -> {
+                if (cls != null) {
+                    Hero companion = new Hero(GameLoop.getDifficulty());
+                    HeroClass.valueOf(cls).initHero(companion);
+                    added[0] = Dungeon.addHero(companion, Level.INVALID_CELL);
+                }
+                if (target > 0 && target <= Dungeon.heroes().size()) {
+                    switched[0] = Dungeon.switchToHero(Dungeon.heroes().get(target - 1));
+                }
+            });
+
+            StringBuilder sb = new StringBuilder("{\"added\":").append(added[0])
+                .append(",\"switched\":").append(switched[0]).append(",\"heroes\":[");
+            boolean first = true;
+            for (Hero partyHero : Dungeon.heroes()) {
+                if (!first) {
+                    sb.append(',');
+                }
+                first = false;
+                sb.append(String.format(Locale.ROOT,
+                    "{\"id\":%d,\"class\":\"%s\",\"active\":%b,\"alive\":%b,\"pos\":%d,\"hp\":%d,\"time\":%.2f}",
+                    partyHero.getId(), partyHero.getHeroClass().name(), Dungeon.isActiveHero(partyHero),
+                    partyHero.isAlive(), partyHero.getPos(), partyHero.hp(), partyHero.actorTime()));
+            }
+            sb.append("]}");
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", sb.toString());
+        } catch (Exception e) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                createErrorResponse(e.getMessage()).toString());
+        }
     }
 
     // caveman: /debug/char_flags?id= (id may be "hero") - undead/naturalUndead/demon/hasBodyParts probe

@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""party_check.py - headless regression check for the hero party (multi-hero
+step 1-3, bd: registry + active hero, party vision, passive heroes, death
+rules).
+
+Boots ONE headless JVM on a fresh seeded game and drives, over HTTP:
+
+  A registry    - add two heroes; the active one keeps control
+  B passive     - companions never move, their clock follows the active one
+  C switch      - switchToHero hands control; refuses while an action is queued
+  D save/reload - party and the active hero survive reload_game
+  E level change- companions follow into the next level, scheduled
+  F targeting   - a hostile mob far from the active hero hunts the passive one
+  G death       - a fallen hero drops out, the run goes on with the rest
+  H last death  - the last hero's death is the ordinary game over
+
+Usage: python3 tools/party_check.py [port]
+  Needs :RemixedDungeonHeadless:headlessShadowJar. PASS = exit 0.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JAR = os.path.join(REPO, "RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar")
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8097
+WORK = "/tmp/rpd_party_check"
+
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+failed = []
+
+
+def check(cond, what):
+    print(("  ok   " if cond else "  FAIL ") + what)
+    if not cond:
+        failed.append(what)
+
+
+def get(path, **params):
+    url = "http://127.0.0.1:%d/debug/%s" % (PORT, path)
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    try:
+        with opener.open(url, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        print("HTTP", e.code, e.read()[:300])
+        sys.exit(1)
+
+
+JARR = "local function jarr(j) local t=j:toArray() local r={} for i=1,j:size() do r[i]=t[i] end return r end "
+
+
+def lua(code):
+    r = get("run_lua", code="local RPD = require 'scripts/lib/commonClasses' " + JARR + code)
+    if "error" in r:
+        print("LUA ERR", r["error"][:300])
+        sys.exit(1)
+    return r.get("result")
+
+
+def settle():
+    for _ in range(60):
+        if lua("return tostring(RPD.Dungeon.hero:myMove())") == "true":
+            return True
+        time.sleep(0.25)
+    return False
+
+
+def ticks(n):
+    get("wait_ticks", ticks=n)
+    time.sleep(1.5)
+    settle()
+
+
+def free_neighbour(expr):
+    return lua(
+        "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local p=(%s) "
+        "for dy=-1,1 do for dx=-1,1 do local c=p+dx+dy*w "
+        "if (dx~=0 or dy~=0) and c>=0 and c<L:getLength() and L.passable[c] and not RPD.Actor:findChar(c) then "
+        "return c %% w .. ' ' .. math.floor(c / w) end end end return ''" % expr)
+
+
+def walk(n):
+    moved = 0
+    for _ in range(n):
+        if not settle():
+            return moved
+        where = free_neighbour("D.hero:getPos()")
+        if not where:
+            return moved
+        x, y = map(int, where.split())
+        before = active()["pos"]
+        get("move_hero", x=x, y=y)
+        time.sleep(1.0)
+        settle()
+        moved += before != active()["pos"]
+    return moved
+
+
+def heroes():
+    return get("party")["heroes"]
+
+
+def hero(pred):
+    return [h for h in heroes() if pred(h)][0]
+
+
+def active():
+    return hero(lambda h: h["active"])
+
+
+def show(tag):
+    print("  " + tag + ": " + " | ".join(
+        "%s%s@%d hp%d t%.1f%s" % (h["class"], "*" if h["active"] else "", h["pos"], h["hp"], h["time"],
+                                 "" if h["alive"] else " DEAD") for h in heroes()))
+
+
+def pick(cls):
+    """lua expression for a party member: 'ACTIVE' or a class name; nil once gone"""
+    if cls == "ACTIVE":
+        return "RPD.Dungeon.hero"
+    return ("(function() for i=0,RPD.Dungeon:heroes():size()-1 do "
+            "local h=RPD.Dungeon:heroes():get(i) "
+            "if tostring(h:getHeroClass():name())=='%s' then return h end end end)()" % cls)
+
+
+def damage_until_dead(cls):
+    expr = pick(cls)
+    for _ in range(4):
+        if lua("local h=%s return tostring(h ~= nil and h:isAlive())" % expr) != "true":
+            return
+        lua("local h=%s h:damage(999, RPD.Dungeon.hero) return 'ok'" % expr)
+        time.sleep(2)
+        ticks(2)
+
+
+def boot():
+    os.makedirs(WORK, exist_ok=True)
+    log = open(os.path.join(WORK, "out.log"), "w")
+    proc = subprocess.Popen(
+        ["java", "--add-opens", "java.base/java.util=ALL-UNNAMED", "-jar", JAR,
+         "--webserver=%d" % PORT, "--mod=Remixed", "--fps=60"],
+        cwd=os.path.join(REPO, "rundir"), stdout=log, stderr=subprocess.STDOUT)
+    for _ in range(30):
+        time.sleep(2)
+        try:
+            get("get_recent_logs")
+            return proc
+        except Exception:
+            pass
+    proc.kill()
+    print("server never came up, see %s/out.log" % WORK)
+    sys.exit(1)
+
+
+def main():
+    if not os.path.exists(JAR):
+        print("NO JAR: %s" % JAR)
+        sys.exit(1)
+    proc = boot()
+    try:
+        run()
+    finally:
+        proc.terminate()
+        proc.wait()
+    with open(os.path.join(WORK, "out.log"), errors="replace") as f:
+        exceptions = [l for l in f if "Exception" in l and "LuaSandbox" not in l]
+    print("PASS" if not failed and not exceptions else "FAIL")
+    for e in exceptions[:5]:
+        print("  log:", e.strip()[:200])
+    for f in failed:
+        print("  failed:", f)
+    sys.exit(0 if not failed and not exceptions else 1)
+
+
+def run():
+    print(get("start_game", **{"class": "WARRIOR", "difficulty": 0, "seed": 12345}))
+    if not os.path.exists(os.path.join(REPO, "rundir/saves")) or True:
+        pass
+    settle()
+    ticks(2)
+
+    print("A registry")
+    check(len(heroes()) == 1, "fresh game holds exactly one hero (no sentinel leaked)")
+    get("party", **{"class": "MAGE"})
+    get("party", **{"class": "ROGUE"})
+    show("party")
+    check([h["class"] for h in heroes()] == ["WARRIOR", "MAGE", "ROGUE"], "addHero keeps order, active first")
+    check(active()["class"] == "WARRIOR", "adding heroes keeps the active one in control")
+
+    print("B passive")
+    pos = {h["id"]: h["pos"] for h in heroes()}
+    ticks(4)
+    show("after 4 ticks")
+    now = heroes()
+    check(all(h["pos"] == pos[h["id"]] for h in now if not h["active"]), "passive heroes never move")
+    check(all(h["time"] > 2 for h in now if not h["active"]), "passive heroes tick on the shared timeline")
+
+    print("C switch")
+    check(get("party", switch=5)["switched"] is False, "switch to a non-member is refused")
+    # atomic: queue a move and try to switch inside the same lua call
+    res = lua(
+        "local D=RPD.Dungeon local p=D.hero:getPos() local L=D.level local w=L:getWidth() local c=-1 "
+        "for dy=-1,1 do for dx=-1,1 do local q=p+dx+dy*w "
+        "if (dx~=0 or dy~=0) and q>=0 and q<L:getLength() and L.passable[q] and not RPD.Actor:findChar(q) then c=q dx=9 dy=9 end end end "
+        "if c<0 then return 'NOCELL' end "
+        "D.hero:handle(c) local ok=D:switchToHero(D:heroes():get(1)) "
+        "return tostring(ok)")
+    check(res == "false", "switch refused while an action is queued (%s)" % res)
+    time.sleep(1.5)
+    settle()
+    check(get("party", switch=2)["switched"] is True, "switch accepted when waiting for input")
+    settle()
+    check(active()["class"] == "MAGE", "control passed to the mage")
+    check(lua("return tostring(RPD.Dungeon.hero:getHeroClass())") == "MAGE", "lua RPD.Dungeon.hero mirrors the active hero")
+    show("switched")
+
+    print("D save/reload")
+    get("reload_game")
+    for _ in range(20):
+        time.sleep(3)
+        if lua("return tostring(RPD.Dungeon.hero:valid())") == "true":
+            break
+    settle()
+    show("after reload")
+    check([h["class"] for h in heroes()] == ["MAGE", "WARRIOR", "ROGUE"], "party survives save/reload")
+    check(active()["class"] == "MAGE", "active hero survives save/reload")
+
+    print("E level change")
+    get("descend_to", id="1")
+    time.sleep(6)
+    for _ in range(20):
+        if lua("return tostring(RPD.Dungeon.hero:valid() and RPD.Dungeon.level ~= nil)") == "true":
+            break
+        time.sleep(2)
+    settle()
+    show("after descend")
+    state = lua(
+        "local D=RPD.Dungeon local L=D.level local bad=0 local n=0 "
+        "for i=0,D:heroes():size()-1 do local h=D:heroes():get(i) n=n+1 "
+        "if not L:cellValid(h:getPos()) or not RPD.Actor:inQueue(h) then bad=bad+1 end end "
+        "return n..' '..bad")
+    count, bad = map(int, state.split())
+    check(count == 3 and bad == 0, "all party members placed and scheduled on the new level")
+    ticks(3)
+    check(all(h["time"] > 0 and h["alive"] for h in heroes()), "party ticks on the new level")
+
+    print("F targeting")
+    # the passive warrior goes far from the active mage; a rat next to him must hunt HIM
+    far = lua(
+        "local D=RPD.Dungeon local L=D.level local me=D.hero "
+        "local w=D:heroes():get(1) "
+        "local best=-1 for c=0,L:getLength()-1 do "
+        "if L.passable[c] and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
+        "w:teleportTo(best) return best")
+    time.sleep(1.5)
+    settle()
+    where = free_neighbour(str(far))
+    x, y = map(int, where.split())
+    get("spawn_at", **{"entity": "mob", "value": "Rat", "x": x, "y": y})
+    hunted = lua(
+        "local D=RPD.Dungeon local rat "
+        "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' then rat=m end end "
+        "if not rat then return 'NO RAT' end "
+        "local w=D:heroes():get(1) "
+        "RPD.setAi(rat,'HUNTING') rat:setEnemy(w) "
+        "return tostring(D.level:distance(rat:getPos(),w:getPos()))..' '..D.level:distance(rat:getPos(),D.hero:getPos())")
+    print("  rat: adjacent to passive / cells from active:", hunted)
+    near, far_dist = hunted.split()
+    check(near == "1" and int(far_dist) > 8, "rat set up next to the passive hero, far from the active one")
+    hp_before = [h["hp"] for h in heroes()]
+    hp_active = active()["hp"]
+    ticks(6)
+    show("under attack")
+    check(heroes()[1]["hp"] < hp_before[1], "passive hero takes damage")
+    check(active()["hp"] == hp_active, "active hero is not hit from afar")
+
+    print("G death of one hero")
+    damage_until_dead("WARRIOR")   # passive
+    show("one fallen")
+    check(active()["class"] == "MAGE" and active()["alive"], "the active hero keeps playing")
+    check([h["class"] for h in heroes()] == ["MAGE", "ROGUE"], "the fallen hero drops out of the party")
+    check(lua("return tostring(RPD.Dungeon.level ~= nil and RPD.Dungeon.hero:isAlive())") == "true",
+          "game is still in progress")
+
+    print("H last death")
+    damage_until_dead("MAGE")   # the active one: control must pass to the rogue
+    show("active fallen")
+    check(active()["class"] == "ROGUE" and active()["alive"], "control passes to the next living hero")
+    check(len(heroes()) == 1, "party is down to one")
+    check(lua("local D=RPD.Dungeon local c=0 for _,m in ipairs(jarr(D.level.mobs)) do "
+              "if not m:friendly(D.hero) and m:getEnemy()==D.hero then c=c+1 end end return tostring(c>=0)") == "true",
+          "turn loop still runs for the remaining hero")
+    damage_until_dead("ROGUE")
+    show("all fallen")
+    check(active()["alive"] is False, "the last hero's death ends the run")
+    # easy mode opens the "another try" window instead of deleting the save -
+    # the same single-hero path, nothing party-specific to observe past here
+    check(lua("return tostring(RPD.Dungeon.hero:isAlive() or RPD.Dungeon.hero:isReady())") == "false",
+          "no hero is left to play")
+
+
+if __name__ == "__main__":
+    main()

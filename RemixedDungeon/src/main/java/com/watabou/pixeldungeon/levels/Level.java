@@ -59,6 +59,7 @@ import com.watabou.pixeldungeon.plants.Plant;
 import com.watabou.pixeldungeon.plants.Seed;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.InterlevelScene;
+import com.watabou.pixeldungeon.utils.BArray;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundlable;
@@ -1555,6 +1556,11 @@ public abstract class Level implements Bundlable {
 		}
 	}
 
+	// party vision: every living player hero's own view, OR-ed. Mobs pick
+	// targets through fieldOfView (MobAi.chooseEnemy), so the union is what
+	// lets an enemy notice an inactive hero standing away from the active one
+	private boolean[] partyFov;
+
 	public void updateFieldOfView(Char c) {
 
 		//GLog.i("fov: %s",c.toString());
@@ -1564,6 +1570,26 @@ public abstract class Level implements Bundlable {
 			return;
 		}
 
+		if (c instanceof Hero && Dungeon.hasHeroParty()) {
+			if (partyFov == null || partyFov.length != fieldOfView.length) {
+				partyFov = new boolean[fieldOfView.length];
+			}
+			Arrays.fill(fieldOfView, false);
+			for (Hero partyHero : Dungeon.heroes()) {
+				if (!partyHero.isAlive() || !cellValid(partyHero.getPos())) {
+					continue;
+				}
+				updateFieldOfViewImpl(partyHero, partyFov);
+				BArray.or(fieldOfView, partyFov, fieldOfView);
+			}
+			return;
+		}
+
+		updateFieldOfViewImpl(c, fieldOfView);
+	}
+
+	private void updateFieldOfViewImpl(Char c, boolean[] fov) {
+
 		int cx = cellX(c.getPos());
 		int cy = cellY(c.getPos());
 
@@ -1571,9 +1597,9 @@ public abstract class Level implements Bundlable {
 		boolean sighted = !(c.buffLevel(BuffFactory.BLINDNESS) > 0) && c.isAlive();
 
 		if (sighted) {
-			ShadowCaster.castShadow(cx, cy, fieldOfView, viewDistance);
+			ShadowCaster.castShadow(cx, cy, fov, viewDistance);
 		} else {
-			Arrays.fill(fieldOfView, false);
+			Arrays.fill(fov, false);
 		}
 
 		int sense = c.buffLevel(BuffFactory.MIND_VISION);
@@ -1587,12 +1613,12 @@ public abstract class Level implements Bundlable {
 			int len = bx - ax + 1;
 			int pos = ax + ay * getWidth();
 			for (int y = ay; y <= by; y++, pos += getWidth()) {
-				Arrays.fill(fieldOfView, pos, pos + len, true);
+				Arrays.fill(fov, pos, pos + len, true);
 			}
 
 			int from = cell(ax, ay), to = cell(bx, by);
 			for (; from < to; from++) {
-				fieldOfView[from] &= discoverable[from];
+				fov[from] &= discoverable[from];
 			}
 		}
 

@@ -120,7 +120,7 @@ public class CharUtils {
     }
 
     public static void checkDeathReport(Char attacker, @NotNull Char victim, String desc) {
-        if (!victim.isAlive() && victim == Dungeon.hero()) {
+        if (!victim.isAlive() && Dungeon.isPlayerHero(victim)) {
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB),
                     Utils.indefinite(attacker.getName()), Dungeon.depth));
             GLog.n(desc, attacker.getName());

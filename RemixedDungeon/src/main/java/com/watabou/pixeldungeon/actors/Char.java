@@ -563,7 +563,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                 enemySprite.bloodBurstA(mySprite.center(), effectiveDamage);
                 enemySprite.flash();
 
-                if (!enemy.isAlive() && enemy != Dungeon.hero()) {
+                if (!enemy.isAlive() && !Dungeon.isPlayerHero(enemy)) {
                     GLog.i(StringsManager.getVars(R.array.Char_Defeat)[getGender()], getName(), enemy.getName_objective());
                 }
             }
@@ -1213,7 +1213,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             Door.enter(getPos());
         }
 
-        if (this != Dungeon.hero()) {
+        if (!Dungeon.isPlayerHero(this)) {
             getSprite().setVisible(Dungeon.isCellVisible(cell) && invisible >= 0);
         }
     }

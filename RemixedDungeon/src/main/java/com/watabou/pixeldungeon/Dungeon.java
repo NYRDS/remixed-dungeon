@@ -118,6 +118,130 @@ public class Dungeon {
      */
     public static void setHero(@NotNull Hero newHero) {
         hero = newHero;
+        if (!newHero.valid()) {
+            // DummyHero sentinel is a real Hero instance - never a party member
+            return;
+        }
+        party.remove(newHero);
+        party.add(0, newHero);
+    }
+
+    // Player heroes, index 0 = active (the one `hero` points to). Single-hero
+    // games hold exactly one entry, which is why every `hero()` read stays
+    // correct. Rulings (Mike 2026-12-06): switch on demand, inactive hero is
+    // fully passive, separate backpacks, the run ends with the LAST hero.
+    @NotNull
+    private static final List<Hero> party = new ArrayList<>();
+
+    @LuaInterface
+    @NotNull
+    public static List<Hero> heroes() {
+        return party;
+    }
+
+    public static boolean hasHeroParty() {
+        return party.size() > 1;
+    }
+
+    public static boolean isPlayerHero(@NotNull Char ch) {
+        return ch instanceof Hero && party.contains(ch);
+    }
+
+    public static boolean isActiveHero(@NotNull Hero h) {
+        return hero == h;
+    }
+
+    /**
+     * Puts a second (third...) hero into the game next to the active one.
+     * Returns false when the party is full or no free cell exists.
+     */
+    @LuaInterface
+    public static boolean addHero(@NotNull Hero newHero, int cell) {
+        if (party.size() >= MAX_PARTY_SIZE || level == null || party.contains(newHero)) {
+            return false;
+        }
+
+        if (!level.cellValid(cell)) {
+            cell = level.getEmptyCellNextTo(hero.getPos());
+        }
+        if (!level.cellValid(cell)) {
+            return false;
+        }
+
+        party.add(newHero);
+
+        newHero.levelId = level.levelId;
+        newHero.setViewDistance(level.getViewDistance());
+        newHero.setPos(cell);
+
+        if (Actor.inQueue(newHero)) {
+            Actor.remove(newHero);
+        }
+        Actor.add(newHero);
+        newHero.regenSprite();
+        return true;
+    }
+
+    /**
+     * Hands control to another party hero. Valid only while the active hero
+     * is waiting for input - switching mid-action would strand its curAction.
+     * The caller refreshes the scene UI (it is bound to the active hero).
+     */
+    @LuaInterface
+    public static boolean switchToHero(@NotNull Hero newHero) {
+        if (newHero == hero || !newHero.isAlive() || !party.contains(newHero)) {
+            return false;
+        }
+        // isReady() is also true with an action already queued (the hero is on
+        // stage and about to run it) - that action must not be stranded
+        if (hero.valid() && hero.isAlive()
+                && (!hero.isReady() || hero.getCurAction() != null || hero.restoreHealth)) {
+            return false;
+        }
+
+        hero.interrupt();
+        hero.clearActions();
+
+        Actor.fixTime();
+        setHero(newHero);
+        Actor.fixTime();
+        observe();
+
+        // scene UI (toolbar, status pane, indicators) is bound to the hero it
+        // was built around - rebuild it around the new one
+        if (GameLoop.scene() instanceof GameScene) {
+            GameLoop.resetScene();
+        }
+        return true;
+    }
+
+    public static final int MAX_PARTY_SIZE = 4;
+
+    /**
+     * Inactive party heroes follow the active one between levels: dropped on
+     * a free cell next to it. Call after the active hero has its new pos.
+     */
+    private static void placeCompanions(@NotNull Level level) {
+        for (Hero companion : party) {
+            if (companion == hero || !companion.valid()) {
+                continue;
+            }
+            companion.levelId = level.levelId;
+            companion.setViewDistance(level.getViewDistance());
+            int cell = level.getEmptyCellNextTo(hero.getPos());
+            if (!level.cellValid(cell)) {
+                cell = level.getEmptyNonStairsCellNextTo(hero.getPos());
+            }
+            if (!level.cellValid(cell)) {
+                EventCollector.logException(new Exception("party: no free cell for " + companion.getEntityKind()));
+                cell = hero.getPos();
+            }
+            companion.setPos(cell);
+            if (Actor.inQueue(companion)) {
+                Actor.freeCell(companion);
+                Actor.occupyCell(companion);
+            }
+        }
     }
 
     public static Level level;
@@ -252,6 +376,7 @@ public class Dungeon {
         chasmItems.clear();
         chasmItemDepths.clear();
 
+        party.clear();
         setHero(CharsList.DUMMY_HERO);
         Actor.resetSeq();
     }
@@ -444,6 +569,8 @@ public class Dungeon {
             hero.setPos(level.getRandomTerrainCell(Terrain.EMPTY));
         }
 
+        placeCompanions(level);
+
         // Every hero-owned pet follows its owner on any level change (Mob.followOnLevelChanged),
         // and followers are removed from the level they leave, so a pet restored together with
         // the destination level is always a stale copy of a follower. Same goes for any mob
@@ -597,6 +724,7 @@ public class Dungeon {
 
     private static final String VERSION = "version";
     public static final String HERO = "hero";
+    private static final String HEROES = "heroes";
     public static final String DEPTH = "depth";
     private static final String LEVEL = "level";
     private static final String POS = "potionsOfStrength";
@@ -642,6 +770,11 @@ public class Dungeon {
             bundle.put(GAME_ID, gameId);
             bundle.put(VERSION, GameLoop.version);
             bundle.put(HERO, hero);
+            // inactive party heroes ride along; the active one stays under HERO
+            // so old loaders and the rankings preview keep working
+            List<Hero> companions = new ArrayList<>(party);
+            companions.remove(hero);
+            bundle.put(HEROES, companions);
             bundle.put(DEPTH, depth);
 
             bundle.put(RNG_SEED_HI, (int) (rngSeed >> 32));
@@ -938,6 +1071,14 @@ public class Dungeon {
             if (hero() == null) {
                 setHero(CharsList.DUMMY_HERO);
                 throw new TrackedRuntimeException("no hero in bundle");
+            }
+
+            party.clear();
+            party.add(hero());
+            for (Hero companion : bundle.getCollection(HEROES, Hero.class)) {
+                if (companion != null && companion != hero()) {
+                    party.add(companion);
+                }
             }
 
             depth = bundle.getInt(DEPTH);

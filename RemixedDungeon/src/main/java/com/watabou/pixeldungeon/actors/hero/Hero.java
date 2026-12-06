@@ -263,6 +263,14 @@ public class Hero extends Char {
             super.act();
         }
 
+        // inactive party hero: fully passive - buffs tick on the shared
+        // timeline, it never takes input and never parks the loop on ready
+        if (!Dungeon.isActiveHero(this)) {
+            setCurAction(null);
+            spendAndNext(TICK);
+            return;
+        }
+
         observe();
 
         if (paralysed) {
@@ -598,6 +606,35 @@ public class Hero extends Char {
         super.die(cause);
 
         if (permanentDeath || !CharUtils.ankhResurrect(this, cause)) {
+            // party: the run ends with the LAST hero, a fallen one just drops
+            // out - control passes to the next living member
+            if (Dungeon.hasHeroParty()) {
+                fallInParty(cause);
+                return;
+            }
+            Dungeon.deleteGame(false);
+            Hero.reallyDie(this, cause);
+        }
+    }
+
+    private void fallInParty(@NotNull NamedEntityKind cause) {
+        Actor.remove(this);
+
+        if (Dungeon.isActiveHero(this)) {
+            for (Hero companion : Dungeon.heroes()) {
+                if (companion != this && companion.isAlive()) {
+                    Dungeon.setHero(companion);
+                    break;
+                }
+            }
+        }
+        Dungeon.heroes().remove(this);
+
+        super.die(cause);
+
+        // last one standing fell - ordinary game over
+        if (!Dungeon.hero().isAlive()) {
+            Actor.fixTime();
             Dungeon.deleteGame(false);
             Hero.reallyDie(this, cause);
         }
@@ -904,7 +941,7 @@ public class Hero extends Char {
         if(Dungeon.realtime()) {
             return isAlive();
         }
-        return isAlive() && myMove();
+        return isAlive() && myMove() && Dungeon.isActiveHero(this);
     }
 
     public int getDifficulty() {
