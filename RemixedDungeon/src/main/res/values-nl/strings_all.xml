@@ -1443,6 +1443,7 @@
     <string name="Mob_StaFleeingStatus">Deze %s vlucht</string>
     <string name="Mob_StaFleeingStatus2">Deze %1$s vlucht voor %2$s</string>
     <string name="Mob_StaGuardStatus">Deze %s bewaakt</string>
+    <string name="Mob_StaHeroPartyStatus">Deze %s volgt de groep</string>
     <string name="Mob_StaHuntingStatus">Deze %s jaagt</string>
     <string name="Mob_StaHuntingStatus2">Deze %1$s jaagt op %2$s</string>
     <string name="Mob_StaPassiveStatus">Deze %s is passief</string>
@@ -3112,6 +3113,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 
 
 

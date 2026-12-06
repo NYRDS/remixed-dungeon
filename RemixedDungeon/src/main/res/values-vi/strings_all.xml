@@ -950,6 +950,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroClass_War">chiến binh</string>
     <string name="HeroClass_WarPerks_1">Chiến binh bắt đầu với một thanh kiếm ngắn độc đáo. Thanh kiếm này sau đó có thể được \&quot;rèn lại\&quot; để nâng cấp một vũ khí cận chiến khác.</string>
     <string name="HeroClass_WarPerks_2">Chiến binh kém thành thạo hơn với vũ khí tầm xa.</string>
+    <string name="HeroClass_WarPerks_3">Khi ăn, bất kỳ món thức ăn nào cũng hồi phục một ít sức khỏe.</string>
     <string name="HeroClass_WarPerks_4">Các bình thuốc Sức Mạnh được nhận dạng ngay từ đầu.</string>
     <string name="HeroSubClass_DescAssa">Khi thực hiện một đòn tấn công bất ngờ, _Sát Thủ_ gây thêm sát thương lên mục tiêu của mình.</string>
     <string name="HeroSubClass_DescBers">Khi bị thương nặng, _Berzerker_ rơi vào trạng thái cuồng nộ dữ dội, tăng đáng kể lượng sát thương gây ra.</string>
@@ -2919,6 +2920,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

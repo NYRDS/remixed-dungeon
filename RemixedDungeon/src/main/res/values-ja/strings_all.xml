@@ -242,6 +242,7 @@
     <string name="BishopQuest_3_2_InProgress">手懐けた_コウモリ_を連れて来なさい、我が子よ。可哀想な生き物を驚かせないように。</string>
     <string name="BishopQuest_4_1_Epilogue">軍勢は糸を切られた操り人形のようによろめく —— ここからでも感じ取れる。主はこれを許さぬじゃろう。この強靭のポーションを受け取れ、我が子よ；お前には力が必要じゃ。</string>
     <string name="BishopQuest_4_2_Prologue">歩く骸骨だけでなく、縛られた死者もおる、我が子よ。_奴隷の魂_ —— 自由を奪われ、生者を憎みつつ、終わりなき奉仕に鎖で繋がれた哀れな魂たちじゃ。彼らの悲しみこそが武器となる。_4人の奴隷の魂_を解き放ってやるのじゃ。</string>
+    <string name="BishopQuest_5_1_Prologue">残りの試練は一つ、それも最も困難なものだ。地獄は汝の業を認め、我が子よ、その娘たちを遣わした。_サキュバス_たちが深き回廊を歩み、彼女たちの囁きは甘き毒となる。_二体のサキュバス_を祓い払え、然らば汝に司祭の奥義を授けよう。</string>
     <string name="BishopQuest_AllDone">長き道を歩みましたね、我が子よ。教会は忘れません。私の扉は常にあなたのために開いています。</string>
     <string name="Bishop_bye">あなたのために祈りましょう。</string>
     <string name="Bishop_great_bless">大いなる祝福 - %dg</string>
@@ -3119,6 +3120,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

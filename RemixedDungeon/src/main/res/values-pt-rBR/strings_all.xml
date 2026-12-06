@@ -2385,6 +2385,7 @@ outro local do nível.</string>
     <string name="Viscosity_Status">deferido %d</string>
     <string name="Viscosity_Txt">%s de viscosidade</string>
     <string name="VkPlayLink_desc">Comprou Remixed Pixel Dungeon para PC no VK Play? Entre com o mesmo VK ID e os anúncios nesta versão móvel serão desativados.</string>
+    <string name="VkPlayLink_doneDesktop">Pronto! Conta vinculada. Entre com o mesmo VK ID na versão móvel para desativar os anúncios lá.</string>
     <string name="VkPlayLink_failed">Não foi possível confirmar a compra. Verifique sua conexão com a internet e tente novamente.</string>
     <string name="VkPlayLink_noConnection">Não é possível alcançar o serviço de verificação. Verifique sua conexão com a internet e tente novamente.</string>
     <string name="VkPlayLink_waiting">Aguardando o login via VK ID. Conclua-o no navegador; esta janela será atualizada automaticamente.</string>
@@ -3132,6 +3133,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 
