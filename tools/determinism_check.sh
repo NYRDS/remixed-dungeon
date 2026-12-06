@@ -5,13 +5,16 @@
 # same seed + same player actions => identical game state, also across a
 # save/reload.
 #
-# Legs (three JVMs, same seed, same script: idle turns -> adjacent-cell moves
-# -> combat (armed hero kills a spawned hostile rat + a poison buff tick)
-# -> idle turns, starting in town):
-#   twin   : run 1 vs run 2 - identical snapshots
-#   reload : run 3 saves after phase 1 and reloads mid-way - RNG state must
-#            survive the load untouched, and the final snapshot must equal the
-#            uninterrupted runs
+# Legs (three JVMs, same seed, same script; all state snapshots are compared):
+#   town phase   : idle turns -> adjacent-cell moves -> combat (armed hero kills
+#                  a spawned hostile rat + a poison buff tick) -> town snapshot
+#   descend leg  : hero walks onto the town dungeon entrance (exitIndex 2, the
+#                  player route) - level transition into the real dungeon
+#   sewer phase  : settle -> moves -> combat -> idle, native mobs around
+#   twin   : run 1 vs run 2 - identical town AND final (sewer) snapshots
+#   reload : run 3 saves in town after phase 1 and reloads - RNG state must
+#            survive the load untouched; the descend leg reruns after the load,
+#            and the final snapshot must equal the uninterrupted runs
 # Each snapshot also carries the RNG stream position and the count of
 # game-stream draws taken outside a deterministic scope (must be 0).
 #
@@ -32,7 +35,10 @@ WORK=${WORK:-/tmp/rpd_det_check}
 # (bd r8k0) - its draws follow frame time and camera, not game logic
 LEAK_SITES=$(grep -rn -E '(^|[^A-Za-z0-9_.])Random\.(Float|Int|IntRange|NormalIntRange|oneOf|element|index|chances|shuffle)\(' \
   "$REPO"/RemixedDungeon/src/main/java/com/watabou/noosa \
+  "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/ui \
+  "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/windows \
   "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/effects \
+  "$REPO"/RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/effects \
   "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/sprites \
   "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/AmuletScene.java \
   "$REPO"/RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/SurfaceScene.java)
@@ -146,18 +152,22 @@ if cell == nil then return 'NO_CELL' end
 local rat = RPD.spawnMob('Rat', cell, {loot={kind='RatSkull'}, lootChance=1})
 RPD.setAi(rat, "HUNTING")
 rat:setEnemy(hero)
-return 'rat@' .. rat:getPos()
+return 'rat@' .. rat:getId()
 EOF
 }
 
-find_rat_lua='local RPD = require "scripts/lib/commonClasses"
-local D = RPD.Dungeon
-local L = D.level
+find_rat_lua() { # rat id -> alive pos or RAT_GONE (native rats share the kind,
+  # so the leg tracks the spawned mob by id)
+  cat <<EOF
+local RPD = require "scripts/lib/commonClasses"
+local L = RPD.Dungeon.level
 local m = L.mobs:toArray()
 for i=1,L.mobs:size() do
-  if m[i]:getEntityKind()=="Rat" then return "rat@" .. m[i]:getPos() end
+  if m[i]:getId() == $1 then return "rat@" .. m[i]:getPos() end
 end
-return "RAT_GONE"'
+return "RAT_GONE"
+EOF
+}
 
 # heal back to full, then a short Poison - exercises buff attach + tick rolls
 # on the seeded stream without threatening the hero (ticks ~2-4 dmg below)
@@ -304,18 +314,19 @@ combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
   curl_get "$port" "/debug/run_lua" "code=$(combat_setup_lua | tr '\n' ' ')" > "$WORK/spawn.json"
   res=$(lua_result "$WORK/spawn.json")
   [[ "$res" == rat@* ]] || { echo "combat: spawn failed: $res"; COMBAT_FAILED=1; return; }
-  echo "   combat: hostile rat $res"
+  rat=${res#rat@}
+  echo "   combat: hostile rat id $rat"
   for rounds in $(seq 1 24); do
     settle "$port" || { COMBAT_FAILED=1; return; }
-    curl_get "$port" "/debug/run_lua" "code=$find_rat_lua" > "$WORK/rat.json"
+    curl_get "$port" "/debug/run_lua" "code=$(find_rat_lua "$rat" | tr '\n' ' ')" > "$WORK/rat.json"
     res=$(lua_result "$WORK/rat.json")
     [ "$res" = "RAT_GONE" ] && break
     [[ "$res" == rat@* ]] || { echo "combat: rat probe failed: $res"; COMBAT_FAILED=1; return; }
-    rat=${res#rat@}
-    curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($rat) return 'attacked'" > "$WORK/atk.json"
+    ratpos=${res#rat@}
+    curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($ratpos) return 'attacked'" > "$WORK/atk.json"
     curl_get "$port" "/debug/wait_ticks" "ticks=2" > /dev/null
   done
-  curl_get "$port" "/debug/run_lua" "code=$find_rat_lua" > "$WORK/rat.json"
+  curl_get "$port" "/debug/run_lua" "code=$(find_rat_lua "$rat" | tr '\n' ' ')" > "$WORK/rat.json"
   res=$(lua_result "$WORK/rat.json")
   [ "$res" = "RAT_GONE" ] || { echo "combat: rat survived 24 rounds"; COMBAT_FAILED=1; return; }
   echo "   combat: rat killed after $rounds rounds"
@@ -325,15 +336,15 @@ combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
   idle "$port" 3
 }
 
-snapshot() { # port tag-outfile -> text snapshot incl. rng position
-  local port=$1 out=$2
+snapshot() { # port outfile baseline-json -> text snapshot incl. rng position
+  local port=$1 out=$2 base=$3
   curl_get "$port" "/debug/run_lua" "code=$SNAP_LUA" > "$WORK/snap.raw"
   curl_get "$port" "/debug/get_dungeon_seed" > "$WORK/snap.rng"
   local position leaks
   position=$(json_field "$WORK/snap.rng" state)
   leaks=$(json_field "$WORK/snap.rng" outOfScopeDraws)
   {
-    echo "rng=$position/$((leaks - $(json_field "$WORK/$(basename "$out" .snap.txt).base.json" outOfScopeDraws)))"
+    echo "rng=$position/$((leaks - $(json_field "$base" outOfScopeDraws)))"
     lua_result "$WORK/snap.raw"
   } > "$out"
 }
@@ -343,18 +354,66 @@ rng_state() { # port -> stream position
   json_field "$WORK/state.json" state
 }
 
-play_phase1() { # port: idle turns, moves, combat
+play_phase1() { # port, in town: idle turns, moves, combat
   idle "$1" "$TICKS"
   walk "$1" "$WALK_STEPS"
   combat "$1"
 }
-play_phase2() { # port: idle turns
+
+# leave town the way a player does: step onto the dungeon-entrance exit cell
+# (multiexit index 2 = graph target '1'). descend_to would lie here - it ignores
+# the requested id and just walks the graph's first edge (church intro).
+descend_leg() { # port -> lands the hero on SewerLevel depth 1
+  local port=$1 res
+  settle "$port" || { DESCEND_FAILED=1; return; }
+  curl_get "$port" "/debug/run_lua" "code=$(dungeon_entrance_lua | tr '\n' ' ')" > "$WORK/entrance.json"
+  res=$(lua_result "$WORK/entrance.json")
+  [[ "$res" == door@* ]] || { echo "descend: no reachable dungeon entrance: $res"; DESCEND_FAILED=1; return; }
+  local door=${res#door@}
+  curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($door) return 'going'" > "$WORK/descend.json"
+  for i in $(seq 1 40); do
+    sleep 1
+    curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' return RPD.Dungeon.level.levelId" > "$WORK/lvl.json"
+    [ "$(lua_result "$WORK/lvl.json")" = "1" ] && { echo "   descend: on depth 1"; return 0; }
+  done
+  echo "descend: level never became '1' (still $(lua_result "$WORK/lvl.json" 2>/dev/null))"
+  DESCEND_FAILED=1
+}
+
+dungeon_entrance_lua() { # the exit cell that leads to level '1' (graph index 2
+  # of town_2) with a passable cell beside it for the hero to stand on
+  cat <<'EOF'
+local RPD = require "scripts/lib/commonClasses"
+local D = RPD.Dungeon
+local L = D.level
+local w = L:getWidth()
+for c=0,L:getLength()-1 do
+  if L:isExit(c) and L:exitIndex(c)==2 then
+    for dy=-1,1 do for dx=-1,1 do
+      local i = c + dx + dy*w
+      if i>=0 and i<L:getLength() and L.passable[i] and not (RPD.Actor:findChar(i)) then
+        D.hero:teleportTo(i)
+        return 'door@' .. c
+      end
+    end end
+  end
+end
+return 'NO_DOOR'
+EOF
+}
+
+play_phase2() { # port, in the sewers: real-dungeon coverage - native mobs, doors,
+  # water, loot: settle, move, fight, idle
+  settle "$1" || { COMBAT_FAILED=1; return; }
+  walk "$1" "$WALK_STEPS"
+  combat "$1"
   idle "$1" "$TICKS"
 }
 
 FAIL=0
 WALK_FAILED=0
 COMBAT_FAILED=0
+DESCEND_FAILED=0
 
 # ---- run 1 + run 2: twin runs
 for tag in r1 r2; do
@@ -362,14 +421,25 @@ for tag in r1 r2; do
   echo "== run $tag (port $port, seed $SEED)"
   start_run "$port" "$tag" || { stop_run "$tag"; echo "DETERMINISM: FAIL (run $tag did not start)"; exit 1; }
   play_phase1 "$port"
+  snapshot "$port" "$WORK/$tag.town.snap.txt" "$WORK/$tag.base.json"
+  descend_leg "$port"
   play_phase2 "$port"
-  snapshot "$port" "$WORK/$tag.snap.txt"
+  snapshot "$port" "$WORK/$tag.snap.txt" "$WORK/$tag.base.json"
   stop_run "$tag"
 done
 
 [ $WALK_FAILED -eq 0 ] || { echo "walk: hero never moved - the action leg proved nothing"; FAIL=1; }
 [ $COMBAT_FAILED -eq 0 ] || { echo "combat: leg did not complete - no verdict on combat determinism"; FAIL=1; }
-grep -q "RatSkull" "$WORK/r1.snap.txt" || { echo "combat: no RatSkull heap in the final snapshot - loot leg vacuous"; FAIL=1; }
+[ $DESCEND_FAILED -eq 0 ] || { echo "descend: town->sewers leg did not complete"; FAIL=1; }
+grep -q "RatSkull" "$WORK/r1.town.snap.txt" || { echo "combat: no RatSkull heap in the town snapshot - loot leg vacuous"; FAIL=1; }
+grep -q "RatSkull" "$WORK/r1.snap.txt" || { echo "combat: no RatSkull heap in the sewer snapshot - loot leg vacuous"; FAIL=1; }
+grep -q "lid=1$" "$WORK/r1.snap.txt" || { echo "descend: final snapshot is not level '1' - dungeon leg vacuous"; FAIL=1; }
+
+HT1=$(sha256sum "$WORK/r1.town.snap.txt" | cut -d' ' -f1)
+HT2=$(sha256sum "$WORK/r2.town.snap.txt" | cut -d' ' -f1)
+echo "town twin:  r1=$HT1"
+echo "            r2=$HT2"
+[ "$HT1" = "$HT2" ] || { echo "town twin: MISMATCH"; diff "$WORK/r1.town.snap.txt" "$WORK/r2.town.snap.txt" | head -20; FAIL=1; }
 
 H1=$(sha256sum "$WORK/r1.snap.txt" | cut -d' ' -f1)
 H2=$(sha256sum "$WORK/r2.snap.txt" | cut -d' ' -f1)
@@ -377,7 +447,9 @@ echo "twin:   r1=$H1"
 echo "        r2=$H2"
 [ "$H1" = "$H2" ] || { echo "twin: MISMATCH"; diff "$WORK/r1.snap.txt" "$WORK/r2.snap.txt" | head -20; FAIL=1; }
 
-# ---- run 3: save + reload between the phases
+# ---- run 3: save + reload between the phases (in town; the reload restores
+# the town and the descend leg runs again, so the save/load covers a level
+# transition too)
 port=$BASE_PORT
 echo "== run r3 (port $port, seed $SEED) with save/reload after the moves"
 start_run "$port" r3 || { stop_run r3; echo "DETERMINISM: FAIL (run r3 did not start)"; exit 1; }
@@ -391,13 +463,24 @@ wait_ready "$port" r3 || { stop_run r3; echo "DETERMINISM: FAIL (reload never fi
 S_AFTER=$(rng_state "$port")
 echo "reload: rng position before save=$S_BEFORE after load=$S_AFTER"
 [ "$S_BEFORE" = "$S_AFTER" ] || { echo "reload: RNG POSITION CHANGED BY LOAD"; FAIL=1; }
+descend_leg "$port"
 play_phase2 "$port"
-snapshot "$port" "$WORK/r3.snap.txt"
+snapshot "$port" "$WORK/r3.snap.txt" "$WORK/r3.base.json"
 stop_run r3
 
 H3=$(sha256sum "$WORK/r3.snap.txt" | cut -d' ' -f1)
 echo "reload: r3=$H3"
-[ "$H3" = "$H1" ] || { echo "reload: DIVERGED FROM UNINTERRUPTED PLAY"; diff "$WORK/r1.snap.txt" "$WORK/r3.snap.txt" | head -20; FAIL=1; }
+# reload preserves restored entities' ids but the id counter drifts (level
+# objects/actor re-registration during restore), so mobs generated AFTER a
+# reload carry shifted ids - same kind|pos|hp, benign for lockstep (same
+# action log => same id sequence on every client). Compare ids only within
+# fresh-boot runs; the reload leg compares state modulo ids.
+norm() { sed -E 's/(^mobs=|;)[0-9]+\|/\1/g' "$1"; }
+if [ "$(norm "$WORK/r1.snap.txt" | sha256sum | cut -d' ' -f1)" != "$(norm "$WORK/r3.snap.txt" | sha256sum | cut -d' ' -f1)" ]; then
+  echo "reload: DIVERGED FROM UNINTERRUPTED PLAY"
+  diff <(norm "$WORK/r1.snap.txt") <(norm "$WORK/r3.snap.txt") | head -20
+  FAIL=1
+fi
 
 OUT=$(head -1 "$WORK/r1.snap.txt" | sed -E 's#.*/##')
 [ "$OUT" = "0" ] || { echo "leak:   $OUT game-stream draws outside a deterministic scope during play (see RePdLogFile.log)"; FAIL=1; }

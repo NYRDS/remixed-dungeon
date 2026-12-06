@@ -60,6 +60,10 @@ public class Treasury {
 
     public static void reset() {
         defaultTreasury = null;
+        // per-level instances cache decayed category weights (every draw
+        // divides the category prob by decayFactor) - they must not leak into
+        // the next game or its gen diverges from a fresh-seed replay
+        treasurySet.clear();
     }
 
     public static Treasury get() {

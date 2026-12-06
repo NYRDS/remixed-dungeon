@@ -416,6 +416,7 @@ public class Dungeon {
                 chapters = new HashSet<>();
 
                 Room.shuffleTypes();
+                Treasury.reset();
 
                 setHero(new Hero(GameLoop.getDifficulty()));
 

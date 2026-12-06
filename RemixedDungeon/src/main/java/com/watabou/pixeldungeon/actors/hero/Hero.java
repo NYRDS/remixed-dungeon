@@ -56,6 +56,7 @@ import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.WndSaveSlotSelect;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import com.watabou.utils.SystemTime;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -155,6 +156,15 @@ public class Hero extends Char {
     private static final String SP = "sp";
     private static final String MAX_SP = "maxsp";
     private static final String MAGIC_LEVEL = "magicLvl";
+    private static final String AIMODE = "aiMode";
+
+    // default ai state of an aiMode party hero (scripts/ai/HeroParty.lua)
+    public static final String HERO_AI_STATE = "HeroParty";
+
+    // when true, this hero acts on its own while it is not the active hero
+    // (fights nearby hostiles, follows the party) - suspended while the hero
+    // is under player control
+    private boolean aiMode = false;
 
     @Override
     public void storeInBundle(Bundle bundle) {
@@ -173,6 +183,8 @@ public class Hero extends Char {
         bundle.put(MAX_SP, getSkillPointsMax());
 
         bundle.put(MAGIC_LEVEL, skillLevel());
+
+        bundle.put(AIMODE, aiMode);
     }
 
     @Override
@@ -196,6 +208,8 @@ public class Hero extends Char {
         maxSp = Scrambler.scramble(bundle.optInt(MAX_SP, 10));
 
         setSkillLevel(bundle.getInt(MAGIC_LEVEL));
+
+        aiMode = bundle.optBoolean(AIMODE, false); // saves predating aiMode stay manual
     }
 
     @Override
@@ -264,10 +278,15 @@ public class Hero extends Char {
         }
 
         // inactive party hero: fully passive - buffs tick on the shared
-        // timeline, it never takes input and never parks the loop on ready
+        // timeline, it never takes input and never parks the loop on ready.
+        // With aiMode on it plays itself instead: runs its ai state like a mob.
         if (!Dungeon.isActiveHero(this)) {
             setCurAction(null);
-            spendAndNext(TICK);
+            if (aiMode && !paralysed) {
+                runAiStateAct();
+            } else {
+                spendAndNext(TICK);
+            }
             return;
         }
 
@@ -676,7 +695,7 @@ public class Hero extends Char {
         if (!isFlying()) {
 
             if (level().water[getPos()]) {
-                Sample.INSTANCE.play(Assets.SND_WATER, 1, 1, Random.Float(0.8f, 1.25f));
+                Sample.INSTANCE.play(Assets.SND_WATER, 1, 1, RandomVisual.Float(0.8f, 1.25f));
             } else {
                 Sample.INSTANCE.play(Assets.SND_STEP);
             }
@@ -685,9 +704,10 @@ public class Hero extends Char {
 
     @Override
     public void onMotionComplete() {
-        observe();
-        search(false);
-
+        // observe+search moved into Hero.getCloser: this callback fires on the
+        // sprite's frame, in wall-clock order, racing the queued mob draws and
+        // shuffling the seeded stream differently on every client (twin runs
+        // diverged on exactly this)
         super.onMotionComplete();
     }
 
@@ -937,6 +957,52 @@ public class Hero extends Char {
         readyAndIdle();
     }
 
+    @LuaInterface
+    public void setAiMode(boolean value) {
+        aiMode = value;
+        if (aiMode) {
+            setState(MobAi.getStateByTag(HERO_AI_STATE));
+        }
+    }
+
+    @LuaInterface
+    public boolean isAiMode() {
+        return aiMode;
+    }
+
+    // aiMode act: dispatch the current ai state like Mob.act does, with the
+    // same no-time-spent guard - a wedged state must not stall the actor queue.
+    // Reads the state FIELD: Char.getState() is a Passive stub, only Mob
+    // overrides it with the real state
+    private void runAiStateAct() {
+        if (MobAi.getStateByTag("Sleeping").getTag().equals(state.getTag())) {
+            // heroes idle in the default Sleeping state; ai mode starts at the
+            // party state unless someone set a specific one via RPD.setAi
+            setState(MobAi.getStateByTag(HERO_AI_STATE));
+        }
+
+        float timeBeforeAct = actorTime();
+        String aiTag = state.getTag();
+
+        for (int i = 0; i < 5; i++) {
+            state.act(this);
+            if (actorTime() != timeBeforeAct) {
+                return;
+            }
+            String newTag = state.getTag();
+            if (aiTag.equals(newTag)) { // decided to idle this turn
+                spendAndNext(TICK);
+                return;
+            }
+            aiTag = newTag;
+        }
+
+        EventCollector.logException(String.format(
+                "hero %s really confused! ai states=%s", getEntityKind(), aiTag));
+        GLog.w("Hero %s cannot decide what to do", getEntityKind());
+        spendAndNext(TICK);
+    }
+
     public boolean isReady() {
         if(Dungeon.realtime()) {
             return isAlive();
@@ -1092,8 +1158,17 @@ public class Hero extends Char {
             boolean[] v = level.visited;
             boolean[] m = level.mapped;
             boolean[] passable = new boolean[len];
-            for (int i = 0; i < len; i++) {
-                passable[i] = p[i] && (v[i] || m[i]);
+            if (aiMode && !Dungeon.isActiveHero(this)) {
+                // ai companion: mob-style pathing - it walks toward its hero
+                // through the whole level, not just the cells the party has
+                // explored (it has no map knowledge of its own)
+                for (int i = 0; i < len; i++) {
+                    passable[i] = p[i];
+                }
+            } else {
+                for (int i = 0; i < len; i++) {
+                    passable[i] = p[i] && (v[i] || m[i]);
+                }
             }
 
             step = Dungeon.findPath(this, target, passable, level.fieldOfView);
@@ -1132,6 +1207,7 @@ public class Hero extends Char {
                         return false;
                     }
                     observe();
+                    search(false);
                     return true;
                 }
             }
@@ -1144,6 +1220,12 @@ public class Hero extends Char {
             }
 
             spend(1 / speed());
+
+            // perception refresh runs in the queue right after the step: the
+            // sprite's motion-complete callback cannot be used for game-stream
+            // work - it races queued mob draws in wall-clock frame order
+            observe();
+            search(false);
 
             return true;
         }

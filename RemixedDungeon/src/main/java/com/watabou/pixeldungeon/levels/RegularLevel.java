@@ -18,6 +18,7 @@ import com.watabou.utils.Graph;
 import com.watabou.utils.Random;
 import com.watabou.utils.Rect;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -111,7 +112,6 @@ public abstract class RegularLevel extends CustomLevel {
 		}
 
 		assignRoomType();
-
 
 		paint();
 		paintWater();
@@ -259,6 +259,7 @@ public abstract class RegularLevel extends CustomLevel {
 		exits.clear();
 		//paintedRoom.clear();
 
+		Room.resetIndexing();
 		split(new Rect(0, 0, getWidth() - 1, getHeight() - 1));
 
 		if (rooms.size() < 8) {
@@ -278,6 +279,12 @@ public abstract class RegularLevel extends CustomLevel {
 	protected void assignRoomType() {
 
 		List<Room.Type> specials = new ArrayList<>(Room.SPECIALS);
+		// the static list's order carries every previous gen's useType
+		// reordering - canonicalize it first, then reshuffle from the game
+		// stream, so a gen's picks depend only on the stream position, not on
+		// run history (a same-seeded replay must pick the same specials)
+		Collections.sort(specials);
+		Random.shuffle(specials);
 
 		int specialRooms = 0;
 

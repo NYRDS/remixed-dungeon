@@ -6,7 +6,7 @@ import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 public class IceVein extends Group {
 
@@ -19,7 +19,7 @@ public class IceVein extends Group {
 
         this.pos = pos;
 
-        delay = Random.Float( 2 );
+        delay = RandomVisual.Float( 2 );
     }
 
     @Override
@@ -31,12 +31,12 @@ public class IceVein extends Group {
 
             if ((delay -= GameLoop.elapsed) <= 0) {
 
-                delay = Random.Float();
+                delay = RandomVisual.Float();
 
                 PointF p = DungeonTilemap.tileToWorld( pos );
                 ((IceSparkle)recycle( IceSparkle.class )).reset(
-                    p.x + Random.Float( DungeonTilemap.SIZE ),
-                    p.y + Random.Float( DungeonTilemap.SIZE ) );
+                    p.x + RandomVisual.Float( DungeonTilemap.SIZE ),
+                    p.y + RandomVisual.Float( DungeonTilemap.SIZE ) );
             }
         }
     }

@@ -1467,6 +1467,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mob_StaFleeingStatus">This %s is fleeing</string>
     <string name="Mob_StaFleeingStatus2">This %1$s is fleeing from %2$s</string>
     <string name="Mob_StaGuardStatus">This %s is guarding</string>
+    <string name="Mob_StaHeroPartyStatus">This %s is following the party</string>
     <string name="Mob_StaHuntingStatus">This %s is hunting</string>
     <string name="Mob_StaHuntingStatus2">This %1$s is hunting %2$s</string>
     <string name="Mob_StaPassiveStatus">This %s is passive</string>

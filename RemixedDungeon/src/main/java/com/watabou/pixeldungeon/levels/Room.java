@@ -41,12 +41,39 @@ import java.util.HashMap;
 import java.util.HashSet;
 
 public class Room extends Rect implements Graph.Node, Bundlable {
-	
+
 	public final HashSet<Room>       neighbours = new HashSet<>();
 	public final HashMap<Room, Door> connected  = new HashMap<>();
-	
+
 	public int distance;
 	public int price = 1;
+
+	// stable identity for the hash-based room structures above: Rect's
+	// identity hashCode made their iteration order vary between JVM runs,
+	// which reshuffled the level-gen draw sequence (different maps from one
+	// seed). Construction order during a gen is deterministic, so a plain
+	// counter gives every room of a build a unique stable index.
+	private static int nextIndex;
+	private final int index;
+
+	public Room() {
+		index = nextIndex++;
+	}
+
+	// called before every room build so indices restart from a fixed value
+	public static void resetIndexing() {
+		nextIndex = 0;
+	}
+
+	@Override
+	public int hashCode() {
+		return index;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		return obj instanceof Room && ((Room) obj).index == index;
+	}
 
 	public enum Type {
 		NULL( null ),

@@ -6,7 +6,7 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.scenes.PixelScene;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 import java.util.ArrayList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -90,7 +90,10 @@ public class AttackIndicator extends Tag {
 			if (candidates.isEmpty()) {
 				lastTarget = null;
 			} else {
-				target( Random.element( candidates ));
+				// which enemy to highlight is a UI affordance - never touch the
+				// seeded game stream (its draw order must stay identical across
+				// clients, and UI-less clients do not pick a highlight at all)
+				target( RandomVisual.element( candidates ));
 				flash();
 			}
 		} else {

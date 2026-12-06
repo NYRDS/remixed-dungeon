@@ -8,7 +8,7 @@ import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.utils.ColorMath;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 public class WaterSink extends Emitter {
 
@@ -44,7 +44,7 @@ public class WaterSink extends Emitter {
             if ((rippleDelay -= GameLoop.elapsed) <= 0) {
                 int width = Dungeon.level.getWidth();
                 GameScene.ripple(pos + width).setY(GameScene.ripple(pos + width).getY() - DungeonTilemap.SIZE / 2);
-                rippleDelay = Random.Float(0.2f, 0.3f);
+                rippleDelay = RandomVisual.Float(0.2f, 0.3f);
             }
         }
     }
@@ -67,7 +67,7 @@ public class WaterSink extends Emitter {
             this.setX(x);
             this.setY(y);
 
-            speed.set(Random.Float(-2, +2), 0);
+            speed.set(RandomVisual.Float(-2, +2), 0);
 
             left = lifespan = 0.5f;
         }

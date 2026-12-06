@@ -5,7 +5,7 @@ import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 public class Smoke extends Emitter {
 
@@ -44,7 +44,7 @@ public class Smoke extends Emitter {
             super();
 
             color( 0x000000 );
-            speed.set( Random.Float( 8 ), -Random.Float( 8 ) );
+            speed.set( RandomVisual.Float( 8 ), -RandomVisual.Float( 8 ) );
         }
 
         public void reset( float x, float y ) {

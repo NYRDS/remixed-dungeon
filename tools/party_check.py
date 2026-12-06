@@ -233,10 +233,21 @@ def run():
     check(active()["class"] == "MAGE", "active hero survives save/reload")
 
     print("E level change")
-    get("descend_to", id="1")
+    # the player route out of town: step onto the dungeon-entrance exit cell.
+    # descend_to would land in the scripted church intro - it ignores its id
+    # and just walks the graph's first edge - and that level has no path
+    # between its rooms for the follow tests in F2
+    door = lua(
+        "local D=RPD.Dungeon local L=D.level local w=L:getWidth() "
+        "for c=0,L:getLength()-1 do if L:isExit(c) and L:exitIndex(c)==2 then "
+        "for dy=-1,1 do for dx=-1,1 do local i=c+dx+dy*w "
+        "if i>=0 and i<L:getLength() and L.passable[i] and not RPD.Actor:findChar(i) then "
+        "D.hero:teleportTo(i) D.hero:handle(c) return 'door '..c end end end end end return 'no door'")
+    print("  " + door)
     time.sleep(6)
     for _ in range(20):
-        if lua("return tostring(RPD.Dungeon.hero:valid() and RPD.Dungeon.level ~= nil)") == "true":
+        if lua("return tostring(RPD.Dungeon.hero:valid() and RPD.Dungeon.level ~= nil "
+               "and RPD.Dungeon.level.levelId == '1')") == "true":
             break
         time.sleep(2)
     settle()
@@ -280,6 +291,84 @@ def run():
     show("under attack")
     check(heroes()[1]["hp"] < hp_before[1], "passive hero takes damage")
     check(active()["hp"] == hp_active, "active hero is not hit from afar")
+
+    print("F2 ai mode")
+    # an aiMode passive hero fights for itself and follows the party
+    # put the passive warrior and the rat into a mob-free zone so the rat is
+    # the only hostile in sight (chooseEnemy picks the nearest one)
+    zone = lua(
+        "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local me=D.hero "
+        "local best=-1 for c=0,L:getLength()-1 do "
+        "if L.passable[c] and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then "
+        "local clear=true for _,m in ipairs(jarr(L.mobs)) do "
+        "if not m:friendly(me) and L:distance(m:getPos(),c)<6 then clear=false end end "
+        "if clear then best=c end end end return best")
+    check(int(zone) > 0, "mob-free far cell found")
+    lua("local w=RPD.Dungeon:heroes():get(1) w:teleportTo(%s) return 'ok'" % zone)
+    time.sleep(1.5)
+    settle()
+    placed = lua(
+        "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local rat "
+        "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' then rat=m end end "
+        "if not rat then return 'norat' end "
+        "local p=%d local c=-1 for dy=-1,1 do for dx=-1,1 do local q=p+dx+dy*w "
+        "if (dx~=0 or dy~=0) and q>=0 and q<L:getLength() and L.passable[q] and not RPD.Actor:findChar(q) then c=q end end end "
+        "if c<0 then return 'nocell' end "
+        "rat:teleportTo(c) rat:hp(1) return 'rat@'..c" % int(zone))
+    check(placed.startswith("rat@"), "rat pinned next to the ai hero, 1 hp (%s)" % placed)
+    lua("local D=RPD.Dungeon local w=D:heroes():get(1) w:setAiMode(true) "
+        "return tostring(w:isAiMode())..' '..w:getState():getTag()")
+    ticks(6)
+    # native rats share the kind, so count hostiles near the ai hero: our
+    # 1-hp rat must be gone from its zone
+    near = int(lua(
+        "local D=RPD.Dungeon local L=D.level local w=D:heroes():get(1) local near=0 "
+        "for _,m in ipairs(jarr(L.mobs)) do "
+        "if not m:friendly(w) and L:distance(m:getPos(),w:getPos())<3 then near=near+1 end end "
+        "return near"))
+    check(near == 0, "aiMode hero finished the 1-hp rat (%d hostiles still near)" % near)
+    # follow: send the ai hero away from the active one, it must close in
+    far2 = lua(
+        "local D=RPD.Dungeon local L=D.level local me=D.hero "
+        "local w=D:heroes():get(1) "
+        "local best=-1 for c=0,L:getLength()-1 do "
+        "if L.passable[c] and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
+        "w:teleportTo(best) return best")
+    time.sleep(1.5)
+    settle()
+    # heal first: an injured hero spends its idle turns resting
+    # (restoreHealth), which halves the follow pace
+    lua("local D=RPD.Dungeon D:heroes():get(1):heal(50, D:heroes():get(1)) return 'ok'")
+    where0 = lua(
+        "local D=RPD.Dungeon local L=D.level return L:distance(D:heroes():get(1):getPos(), D.hero:getPos())"
+        "..' ai='..D:heroes():get(1):getPos()..' act='..D.hero:getPos()"
+        "..' aim='..tostring(D:heroes():get(1):isAiMode())")
+    print("  follow setup: " + where0)
+    # per-tick drives: one big wait_ticks(5) leaves the companion ~1 step
+    # (sprite-motion gating paces the ai hero's queue), small ticks advance it
+    for _ in range(12):
+        get("wait_ticks", ticks=1)
+        time.sleep(1.0)
+    settle()
+    dist = lua(
+        "local D=RPD.Dungeon local L=D.level return tostring("
+        "L:distance(D:heroes():get(1):getPos(), D.hero:getPos()))")
+    # the companion closes at ~1 step per few ticks (sprite pacing, corners);
+    # the gate is decisive progress, not exact pace
+    check(int(dist) <= int(where0.split()[0]) - 2,
+          "aiMode hero follows the active hero (%s -> dist %s)" % (where0.split()[0], dist))
+    # aiMode survives save/reload (optBoolean default false keeps old saves)
+    get("reload_game")
+    for _ in range(20):
+        time.sleep(3)
+        if lua("return tostring(RPD.Dungeon.hero:valid())") == "true":
+            break
+    settle()
+    check(lua("local w=(function() for i=0,RPD.Dungeon:heroes():size()-1 do "
+              "local h=RPD.Dungeon:heroes():get(i) "
+              "if tostring(h:getHeroClass():name())=='WARRIOR' then return h end end end)() "
+              "return tostring(w ~= nil and w:isAiMode())") == "true",
+          "aiMode flag survives save/reload")
 
     print("G death of one hero")
     damage_until_dead("WARRIOR")   # passive
