@@ -236,6 +236,7 @@
     <string name="CharAction_Give">לתת</string>
     <string name="CharAction_PetInventory">מלאי</string>
     <string name="CharAction_Push">לדחוף</string>
+    <string name="CharAction_Scare">להפחיד</string>
     <string name="CharAction_Steal">לגנוב</string>
     <string name="CharAction_Take">לקחת</string>
     <string name="CharInfo_Level">זהו %2$s ברמה %1$d.</string>
@@ -1731,6 +1732,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
