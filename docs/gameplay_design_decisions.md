@@ -61,7 +61,10 @@ Rules for co-op multiplayer, decided 2026-12-07 (Mike) while planning the lockst
 - **Separate records for MP.** Badges, rankings and unlocks are kept apart from single-player; nothing is unlocked by playing MP.
 - **A fallen hero leaves a corpse that may be resurrected.** Death in MP is not final removal: the body stays on the level and is a resurrection target (per-hero revive chain still applies on the way down).
 - **Order collisions resolve through the timeline.** Each hero gets a small random offset on its actor time at the start (drawn from the seeded game stream, so every client gets the same offsets). Same-tick orders then never tie: the timeline decides who acts first (picks the item, enters the cell). No explicit tie-break in the order log.
-- Open (not ruled): session settings in MP (host's difficulty/challenges for everyone?), party-size balance scaling, trust model (lockstep = every client holds the full state and the seed).
+- **Same difficulty for everyone.** Difficulty is one value for the whole MP session, never a per-client setting. (Who sets it - host - is an implementation detail, not ruled.)
+- **Balance is deferred.** Party-size scaling of levels and mobs is left for later; no balance work in the MP groundwork.
+- **Trust first.** First version is lockstep between trusted clients, no server authority and no anti-cheat; state-hash exchange may be added later as a desync check (optional).
+- Not ruled: who sets the session difficulty; competitive (versus) play.
 
 ## Heroes & naming
 - 2026-12-06 — **Every hero searches on every step.** Mike's ruling on the review of 7afc68014: `Hero.getCloser` runs the passive search roll in the queue after each step for *all* heroes, aiMode companions included, instead of in the sprite callback. Party-wide hidden detection therefore scales with party size — a follower reveals hidden doors, traps and chars near itself — and that is intended party perception, not a bug. Search stays on the seeded game stream (same rule for MP: a function of game state only, never of which client evaluates it). (ruled, code unchanged; bd ugr0 closed on this ruling)
