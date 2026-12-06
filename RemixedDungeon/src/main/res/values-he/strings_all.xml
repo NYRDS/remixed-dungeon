@@ -135,6 +135,7 @@
     <string name="Blacksmith_Desc">נפח הטרול הזה נראה כמו שכל הטרולים נראים: הוא גבוה ורזה, ועורו דומה לאבן הן בצבע והן במרקם. נפח הטרול מתעסק עם כלים קטנים באופן לא פרופורציונלי.</string>
     <string name="Blacksmith_Gold1">היי, בן אדם! רוצה להיות מועיל, אה? קח את המעדר הזה ותחפור לי קצת _עפרת זהב אפלה_, _15 חתיכות_ יספיקו. למה אתה מתכוון, איך אני אשלם? אתה חמדן...\nבסדר, בסדר, אין לי כסף לשלם, אבל אני יכול לעשות עבודת נפחות בשבילך. תחשיב את עצמך בר מזל, אני הנפח היחיד בסביבה.</string>
     <string name="Blacksmith_LooksBetter">ה%s שלך נראה הרבה יותר טוב עכשיו</string>
+    <string name="Blacksmith_Txt2">אתה צוחק עליי? איפה המעדר שלי?!</string>
     <string name="Blacksmith_Txt3">עופרת זהב כהה. 15 חתיכות. ברצינות, זה כזה קשה?</string>
     <string name="Blacksmith_Verify1">בחר 2 פריטים שונים, לא את אותו פריט פעמיים!</string>
     <string name="Blacksmith_Verify4">אני לא עובד עם פריטים מקוללים!</string>
@@ -911,6 +912,7 @@
     <string name="ScrollOfIdentify_Name">מגילת זיהוי</string>
     <string name="ScrollOfLullaby_Info1">המגילה משמיעה מנגינה מרגיעה.</string>
     <string name="ScrollOfLullaby_Info3">המגילה משמיעה מנגינה מרגיעה והמפלצות נרדמות!</string>
+    <string name="ScrollOfMagicMapping_Layout">כעת אתה מודע לפריסת הקומה.</string>
     <string name="ScrollOfMagicMapping_Name">מגילת מיפוי קסם</string>
     <string name="ScrollOfMirrorImage_Info">הלחש על מגילה זו ייצור תאומים אשלייתיים של הקורא, שירדפו אחר אויביו.</string>
     <string name="ScrollOfPsionicBlast_Info">מגילה זו מכילה אנרגיה הרסנית, שניתן לרתום אותה בכוח הנפש כדי להסב נזק עצום לכל היצורים בשדה הראייה. הבזק אור נלווה יעוור זמנית את כולם באזור ההשפעה, כולל קורא המגילה.</string>
@@ -1732,6 +1734,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 
