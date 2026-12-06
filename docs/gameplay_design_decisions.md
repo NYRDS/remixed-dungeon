@@ -54,8 +54,9 @@ Rules:
 - long-standing — Depth scaling uses the mob's *origin-level depth* (elementals, Wraith, Crystal), not the hero's current depth.
 - long-standing — Lua mob `act()` is a pre-act policy hook: return value is discarded, never spend time inside `act`; ranged attacks come from `attackRange` in json; reactive behavior is gated by state set in `act`.
 
-## Multiplayer (co-op)
-Rules for co-op multiplayer, decided 2026-12-07 (Mike) while planning the lockstep groundwork; none of it is implemented yet.
+## Multiplayer (co-op and versus)
+Rules for multiplayer, decided 2026-12-07 (Mike) while planning the lockstep groundwork; none of it is implemented yet.
+- **Co-op and versus are both options, and a player may turn hostile at any time.** There is no separate mode to pick: one MP game, and hostility is a per-hero state a player switches on (and off) whenever they like. Consequence of "trust first": every client holds the full state, so in a hostile fight nothing is hidden from the other side (no fog-of-war secrecy between players).
 - **Realtime is skipped.** MP is turn-based lockstep only; the mode of an MP game is a session property, never a client's local preference.
 - **IAPs are purely cosmetic - a state flag.** Nothing bought affects gameplay. If a gameplay-affecting perk ever exists, it applies to one hero only, never to the whole party.
 - **Separate records for MP.** Badges, rankings and unlocks are kept apart from single-player; nothing is unlocked by playing MP.
@@ -64,7 +65,6 @@ Rules for co-op multiplayer, decided 2026-12-07 (Mike) while planning the lockst
 - **Same difficulty for everyone.** Difficulty is one value for the whole MP session, never a per-client setting. (Who sets it - host - is an implementation detail, not ruled.)
 - **Balance is deferred.** Party-size scaling of levels and mobs is left for later; no balance work in the MP groundwork.
 - **Trust first.** First version is lockstep between trusted clients, no server authority and no anti-cheat; state-hash exchange may be added later as a desync check (optional).
-- Not ruled: who sets the session difficulty; competitive (versus) play.
 
 ## Heroes & naming
 - 2026-12-06 — **Every hero searches on every step.** Mike's ruling on the review of 7afc68014: `Hero.getCloser` runs the passive search roll in the queue after each step for *all* heroes, aiMode companions included, instead of in the sprite callback. Party-wide hidden detection therefore scales with party size — a follower reveals hidden doors, traps and chars near itself — and that is intended party perception, not a bug. Search stays on the seeded game stream (same rule for MP: a function of game state only, never of which client evaluates it). (ruled, code unchanged; bd ugr0 closed on this ruling)
