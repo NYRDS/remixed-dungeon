@@ -1206,6 +1206,7 @@
     <string name="WndHero_Str">כוח</string>
     <string name="WndImp_Message">הו כן! אתה הגיבור שלי!\nבנוגע לגמול שלך, אין לי מזומן איתי כרגע, אבל יש לי משהו טוב יותר בשבילך. זו טבעת ירושה משפחתית: סבא שלי לקח אותה מאצבעו של פלדין מת.</string>
     <string name="WndImp_Reward">קח את הטבעת</string>
+    <string name="WndInfoItem_Inside">אתה רואה %s בפנים, אבל כדי לפתוח את התיבה אתה צריך מפתח זהב.</string>
     <string name="WndInfoItem_NeedKey">אבל כדי לפתוח אותו תצטרך מפתח זהב.</string>
     <string name="WndInfoItem_Owner">קבר עתיק זה עשוי להכיל משהו שימושי, אבל הבעלים שלו בוודאי יתנגד לבדיקה.</string>
     <string name="WndInfoItem_Remains">זה כל מה שנותר מאחד מקודמיך. אולי כדאי לבדוק אם יש שם חפצים יקרי ערך.</string>
@@ -1333,6 +1334,7 @@
     <string name="town_deco_carpet_desc">שטיח אדום מפואר השמור לאורחים מיוחדים.</string>
     <string name="town_deco_chest_name">תיבה</string>
     <string name="town_deco_church_sign_desc">נראה שיש כנסייה בתוך הבניין הזה.</string>
+    <string name="town_deco_church_sign_name">שלט כנסייה</string>
     <string name="town_deco_common_door_desc">הרפתקן מנומס לא צריך לפלוש לרכוש פרטי, בלי הזמנה כמובן.</string>
     <string name="town_deco_counter_desc">שומר על מרחק טוב בינך לבין האדם שעומד מאחוריו.</string>
     <string name="town_deco_counter_name">דלפק</string>
@@ -1371,6 +1373,7 @@
     <string name="town_deco_pole_name">עמוד</string>
     <string name="town_deco_poster_desc">מודעות המכריזות על הקרנות עתידיות בקולנוע.</string>
     <string name="town_deco_red_carpet_desc">השמועה אומרת ששטיחים אדומים דומים מקשטים את אולמות המטרופולין הגמדי.</string>
+    <string name="town_deco_rope_desc">חבל מפותל ידנית.</string>
     <string name="town_deco_rope_name">חבל</string>
     <string name="town_deco_rug_name">שטיח</string>
     <string name="town_deco_shelf_full_desc">פריטים שונים מונחים על המדף הזה.</string>
@@ -1734,6 +1737,9 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 
 

@@ -91,6 +91,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Attack_Cooldown">Thời gian hồi chiêu</string>
     <string name="Attack_Range">Tầm tấn công</string>
     <string name="AwarenessBuff_Info">Các giác quan đã nhạy bén, giúp nhận thức rõ hơn về môi trường xung quanh.</string>
+    <string name="AwarenessBuff_Name">Nhận thức</string>
     <string name="AzuterronNPC_Desc">Một nhân vật bí ẩn bị bao quanh bởi sương mù đen.</string>
     <string name="AzuterronNPC_Gender">masculine</string>
     <string name="AzuterronNPC_Name">Người lạ</string>
@@ -2106,6 +2107,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SuspiciousRat_Name">chuột đáng ngờ</string>
     <string name="SuspiciousRat_Name_Objective">Con chuột đáng ngờ</string>
     <string name="Swarm_Defense">né tránh</string>
+    <string name="Swarm_Desc">Đám rây chết người ầm ầm gầm rú với sự phẫn nộ. Mỗi đòn tấn công không phải phép thuật sẽ chia nó thành hai đám rây nhỏ hơn nhưng cũng nguy hiểm như nhau.</string>
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">bầy ruồi</string>
     <string name="Swarm_Name_Objective">bầy ruồi</string>
@@ -2222,6 +2224,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
     <string name="VkPlayLink_signIn">Đăng nhập qua VK ID</string>
     <string name="VkPlayLink_title">Phiên bản PC của VK Play</string>
+    <string name="VkPlayLink_waiting">Đang chờ đăng nhập VK ID. Hoàn tất trong trình duyệt; cửa sổ này cập nhật tự động.</string>
     <string name="WandHolster_Info">Bao đựng mảnh mai này làm từ da của một con vật kỳ lạ. Nó cho phép mang gọn gàng tối đa %d gậy.</string>
     <string name="WandMaker_Berry1">Ôi, thật bất ngờ và vui mừng được gặp một người tốt bụng ở một nơi như thế này! Ta đến đây tìm một nguyên liệu hiếm - một _hạt giống cây Rotberry_. Là một pháp sư, ta khá tự vệ được trước quái vật địa phương, nhưng ta lại bị lạc hướng ngay lập tức, thật xấu hổ. Cậu có thể giúp ta không? Ta rất sẵn lòng trả công bằng một trong những cây gậy phép thuật tốt nhất của ta.</string>
     <string name="WandMaker_Berry2">Tìm được hạt Rotberry chưa, %s? Chưa? Đừng lo, tôi không vội.</string>
@@ -2916,6 +2919,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 
