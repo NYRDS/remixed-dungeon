@@ -264,6 +264,36 @@ def run():
     check([h["class"] for h in heroes()] == ["MAGE", "WARRIOR", "ROGUE"], "party survives save/reload")
     check(active()["class"] == "MAGE", "active hero survives save/reload")
 
+    print("D2 vision split (MP step 3, bd 5mmz)")
+    # java arrays are 1-based from lua. Sole player: flagging a companion
+    # hostile must not narrow anything (the viewer set "own heroes only" is
+    # still the whole party), and the presentation cache (Dungeon.visible)
+    # must keep matching the sim union (level.fieldOfView) while friendly
+    VIS_COUNT = ("local D=RPD.Dungeon local n=0 "
+                 "for i=1,D.visible.length do if D.visible[i] then n=n+1 end end "
+                 "local f=0 for i=1,D.level.fieldOfView.length do "
+                 "if D.level.fieldOfView[i] then f=f+1 end end return n..' '..f")
+    before = lua(VIS_COUNT)
+    lua("local D=RPD.Dungeon D:heroes():get(1):setHostile(true) D:observe() "
+        "return tostring(D:heroes():get(1):isHostile())")
+    time.sleep(1.5)
+    settle()
+    get("wait_ticks", ticks=1)
+    time.sleep(1.5)
+    after = lua(VIS_COUNT)
+    check(after == before, "hostile companion does not narrow the sole player's vision (%s -> %s)" % (before, after))
+    vis, fov = map(int, before.split())
+    check(vis > 0 and vis == fov, "presentation cache matches the sim union while friendly (%d vs %d)" % (vis, fov))
+    get("reload_game")
+    for _ in range(20):
+        time.sleep(3)
+        if lua("return tostring(RPD.Dungeon.hero:valid())") == "true":
+            break
+    settle()
+    check(lua("return tostring(RPD.Dungeon:heroes():get(1):isHostile())") == "true",
+          "hostility flag survives save/reload as game state")
+    lua("local D=RPD.Dungeon D:heroes():get(1):setHostile(false) return 'peace'")
+
     print("E level change")
     # the player route out of town: step onto the dungeon-entrance exit cell.
     # descend_to would land in the scripted church intro - it ignores its id

@@ -143,6 +143,34 @@ public class Dungeon {
         return party.size() > 1;
     }
 
+    // MP step 3b (bd 5mmz): does anyone in the session play against the rest?
+    // Per-hero game state (Hero.isHostile). Today's session is one player's
+    // party, so only this list can flip the narrowing; foreign players' heroes
+    // fold in here with the transport (vlzi step 8).
+    public static boolean anyHostile() {
+        for (Hero h : party) {
+            if (h.isHostile()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // MP step 3b (bd 5mmz): the heroes whose eyes this client may look
+    // through. Ruled 2026-12-07: party union while everyone is friendly, the
+    // local player's own heroes only once anyone is hostile (allies' sight
+    // would be free scouting). Gates presentation only - rendering, minimap,
+    // GLog, cell selection - never the simulation. Alive/valid filtering is
+    // the caller's job (use sites differ).
+    @NotNull
+    public static List<Hero> viewerSet() {
+        // party IS this player's own heroes, and every hero in today's session
+        // is ours - both ruled branches yield the same list. observeImpl()'s
+        // hostile branch already unions per-viewer, so when foreign heroes
+        // arrive with the transport (vlzi step 8) only this list changes.
+        return party;
+    }
+
     public static boolean isPlayerHero(@NotNull Char ch) {
         return ch instanceof Hero && party.contains(ch);
     }
@@ -190,6 +218,13 @@ public class Dungeon {
     @LuaInterface
     public static boolean switchToHero(@NotNull Hero newHero) {
         if (newHero == hero || !newHero.isAlive() || !party.contains(newHero)) {
+            return false;
+        }
+        // MP step 3b (bd 5mmz): control moves only within the viewer set -
+        // looking through a hero outside it would be free scouting. No-op
+        // today (viewerSet() == party, checked above); binds the rule before
+        // foreign heroes exist.
+        if (!viewerSet().contains(newHero)) {
             return false;
         }
         // isReady() is also true with an action already queued (the hero is on
@@ -292,8 +327,14 @@ public class Dungeon {
     public static final List<Item>   chasmItems = new ArrayList<>();
     public static final List<Integer> chasmItemDepths = new ArrayList<>();
 
-    // Hero's field of view
+    // Local viewer set's field of view (MP step 3, bd 5mmz): presentation
+    // cache - the union of what the heroes this client may look through see.
+    // Simulation vision (what mobs notice) is Level.fieldOfView, a different
+    // array on purpose: presentation never feeds back into the simulation.
     public static boolean[] visible;
+
+    // scratch for per-viewer FoV while unioning the viewer set
+    private static boolean[] viewerFovScratch;
 
     public static boolean nightMode;
 
@@ -337,6 +378,7 @@ public class Dungeon {
         int size = w * h;
 
         visible = new boolean[size];
+        viewerFovScratch = new boolean[size];
         passable = new boolean[size];
 
         Arrays.fill(visible, false);
@@ -1259,10 +1301,34 @@ public class Dungeon {
     }
 
     public static void observeImpl() {
+        // simulation vision: what mobs can notice - union over the living
+        // heroes plus the active eyes, untouched by hostility (a hostile hero
+        // is still noticed by mobs). Per-viewer inside Level.updateFieldOfView
+        // (MP step 3a).
         level.updateFieldOfView(hero.getControlTarget());
 
-        System.arraycopy(level.fieldOfView, 0, visible, 0, visible.length);
+        if (level.noFogOfWar() || level.fovRevealAll()) {
+            Arrays.fill(visible, true);
+        } else if (anyHostile()) {
+            // versus vision (MP step 3b): union over this player's viewer set
+            // only, computed per viewer - allies' sight must not leak in once
+            // someone plays against the rest
+            Arrays.fill(visible, false);
+            for (Hero viewer : viewerSet()) {
+                if (!viewer.isAlive() || !level.cellValid(viewer.getPos())) {
+                    continue;
+                }
+                level.computeViewerFov(viewer, viewerFovScratch);
+                BArray.or(visible, viewerFovScratch, visible);
+            }
+        } else {
+            // friendly co-op: the sim union already is the viewer union
+            System.arraycopy(level.fieldOfView, 0, visible, 0, visible.length);
+        }
 
+        // exploration memory accumulates from the viewer set's vision; keeping
+        // per-viewer-set mapped once hostile (hiding ally-explored cells) needs
+        // saved per-set state - deferred to the order-log step (bd 062h)
         BArray.or(level.mapped, visible, level.mapped);
 
         GameScene.afterObserve();

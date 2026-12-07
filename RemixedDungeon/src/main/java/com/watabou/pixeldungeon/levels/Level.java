@@ -315,6 +315,14 @@ public abstract class Level implements Bundlable {
 		return DungeonGenerator.getLevelProperty(levelId, "noFogOfWar", false);
 	}
 
+	// MP step 3 (bd 5mmz): levels that force the whole floor into view for
+	// everyone (CityBossLevel chess arena). Queryable separately from the sim
+	// union so Dungeon.observeImpl can apply the reveal on every vision branch
+	// - the hostile viewer-set union must not lose it.
+	public boolean fovRevealAll() {
+		return false;
+	}
+
 	public String tileNameByCell(int cell) {
 		int tile = getTileType(cell);
 		return tileName(tile);
@@ -1586,6 +1594,17 @@ public abstract class Level implements Bundlable {
 		}
 
 		updateFieldOfViewImpl(c, fieldOfView);
+	}
+
+	// MP step 3a (bd 5mmz): pure per-viewer FoV - exactly `viewer`'s own sight
+	// on this level, written into the caller-owned array, no shared state
+	// touched. Both vision consumers build on it: updateFieldOfView (the
+	// mob-noticing union) and Dungeon.observeImpl (the local viewer set's
+	// presentation cache). ShadowCaster reads the active level internally, so
+	// the function is pure for the level it is called on - lockstep keeps that
+	// level identical on every client.
+	public void computeViewerFov(Char viewer, boolean[] fov) {
+		updateFieldOfViewImpl(viewer, fov);
 	}
 
 	private void updateFieldOfViewImpl(Char c, boolean[] fov) {

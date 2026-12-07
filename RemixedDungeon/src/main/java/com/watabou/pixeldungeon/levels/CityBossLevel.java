@@ -291,13 +291,20 @@ public class CityBossLevel extends BossLevel {
 	@Override
 	public void updateFieldOfView(Char c) {
 		super.updateFieldOfView(c);
-		// caveman: during chess, force ALL cells visible. observeImpl copies fieldOfView -> visible,
-		// so we set fieldOfView here (not visible — that gets overwritten by the arraycopy).
+		// caveman: during chess, mobs notice across the whole board - the sim
+		// union is forced open here (presentation reveal is fovRevealAll)
 		if (chessBoardOrigin != INVALID_CELL) {
 			for (int i = 0; i < getLength(); i++) {
 				fieldOfView[i] = true;
 			}
 		}
+	}
+
+	@Override
+	public boolean fovRevealAll() {
+		// caveman: during chess the whole floor is shown, on every vision
+		// branch of Dungeon.observeImpl (bd 5mmz)
+		return chessBoardOrigin != INVALID_CELL;
 	}
 
 	@Override

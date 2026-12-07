@@ -157,6 +157,7 @@ public class Hero extends Char {
     private static final String MAX_SP = "maxsp";
     private static final String MAGIC_LEVEL = "magicLvl";
     private static final String AIMODE = "aiMode";
+    private static final String HOSTILE = "hostile";
 
     // default ai state of an aiMode party hero (scripts/ai/HeroParty.lua)
     public static final String HERO_AI_STATE = "HeroParty";
@@ -165,6 +166,12 @@ public class Hero extends Char {
     // (fights nearby hostiles, follows the party) - suspended while the hero
     // is under player control
     private boolean aiMode = false;
+
+    // MP step 3 (bd 5mmz): per-hero hostility, plain game state (ruled
+    // 2026-12-07: a player may turn hostile at any time). State only here -
+    // the set-hostile/peace orders and the friendly() dispatch change land
+    // with the order log (bd 062h, vlzi step 4).
+    private boolean hostile = false;
 
     @Override
     public void storeInBundle(Bundle bundle) {
@@ -185,6 +192,7 @@ public class Hero extends Char {
         bundle.put(MAGIC_LEVEL, skillLevel());
 
         bundle.put(AIMODE, aiMode);
+        bundle.put(HOSTILE, hostile);
     }
 
     @Override
@@ -210,6 +218,7 @@ public class Hero extends Char {
         setSkillLevel(bundle.getInt(MAGIC_LEVEL));
 
         aiMode = bundle.optBoolean(AIMODE, false); // saves predating aiMode stay manual
+        hostile = bundle.optBoolean(HOSTILE, false); // saves predating MP are all-friendly
     }
 
     @Override
@@ -984,6 +993,18 @@ public class Hero extends Char {
     @LuaInterface
     public boolean isAiMode() {
         return aiMode;
+    }
+
+    // hostility toggle: game state only until the order log lands (bd 062h) -
+    // nothing in the simulation dispatch reads it yet
+    @LuaInterface
+    public void setHostile(boolean value) {
+        hostile = value;
+    }
+
+    @LuaInterface
+    public boolean isHostile() {
+        return hostile;
     }
 
     // aiMode act: dispatch the current ai state like Mob.act does, with the
