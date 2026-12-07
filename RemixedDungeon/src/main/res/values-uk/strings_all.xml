@@ -2427,6 +2427,7 @@
     <string name="Viscosity_Txt">%s в\'язкості</string>
     <string name="VkPlayLink_done">Готово! Реклама вимкнена до %s.</string>
     <string name="VkPlayLink_failed">Не вдалося підтвердити покупку. Перевірте інтернет-з\'єднання і спробуйте ще раз.</string>
+    <string name="VkPlayLink_linked">Реклама вимкнена до %s.</string>
     <string name="VkPlayLink_signIn">Увійти через VK ID</string>
     <string name="VkPlayLink_waiting">Очікуємо входу через VK ID. Завершіть його у браузері — вікно оновиться автоматично.</string>
     <string name="WandHolster_Info">Це - тонкий пенал зі шкіри екзотичної тварини. Він дозволяє компактно тримати до %d паличок.</string>
@@ -3146,6 +3147,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

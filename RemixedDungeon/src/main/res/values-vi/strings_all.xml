@@ -2217,6 +2217,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">Bạn không thể sử dụng \\&quot;%s\\&quot; khi đang bị mù.</string>
     <string name="Using_Failed_Because_Magic">Một phép thuật mạnh mẽ ngăn cản bạn sử dụng \&quot;%s\&quot;.</string>
+    <string name="VampireSkull_Info">Mặt nạ này được làm từ hộp sọ vampire hoàn toàn tự nhiên. Thực tế nó là hộp sọ vampire... hộp sọ của vampire to đầu. Ghê rợn.</string>
     <string name="VertigoBuff_Info">Cảm giác choáng váng khiến đi thẳng trở nên khó khăn!</string>
     <string name="VertigoBuff_Name">Chóng mặt</string>
     <string name="View_Distance">Tầm nhìn</string>
@@ -2926,6 +2927,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

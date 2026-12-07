@@ -61,6 +61,7 @@
     <string name="Amulet_ACEnd">ゲーム終了</string>
     <string name="Amulet_Info">イェンダーの魔除けは起源不明の最も強力なアーティファクトとして知られている。この魔除けは、持ち主が十分に強い意志の力で\&quot;説得\&quot;することが出来れば、どんな願いでも叶えることができると言われている。</string>
     <string name="Amulet_Name">イェンダーの魔除け</string>
+    <string name="Anathema_Name">アナテマ</string>
     <string name="AnesthesiaBuff_Info">痛みを感じず攻撃からも目覚めないが、ダメージは受け続ける。</string>
     <string name="AnesthesiaBuff_Name">麻酔</string>
     <string name="Anesthesia_Cast">%sは深く、夢も見ない眠りに落ちた。</string>
@@ -3122,6 +3123,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

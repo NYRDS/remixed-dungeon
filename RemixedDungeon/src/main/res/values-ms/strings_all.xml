@@ -876,6 +876,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">peninjau gnoll</string>
     <string name="Gnoll_Name_Objective">peninjau gnoll</string>
+    <string name="GodWrath_Info">Api suci penghakiman ilahi. Ia mengakibatkan kerosakan suci yang berat kepada satu musuh — tidak ada makhluk, biasa atau ganas, yang lolos dari murka syurga.</string>
     <string name="Gold_Collect">Kutip syiling emas untuk digunakan semasa membeli-belah dikedai.</string>
     <string name="Gold_Info">Selonggok %d syiling emas/</string>
     <string name="Gold_Info1">Satu syiling emas.</string>
@@ -3053,6 +3054,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

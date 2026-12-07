@@ -1007,6 +1007,7 @@
     <string name="HeroClass_PlagueDoctorPerks_3">[yellow:麻痹气体]和[yellow:毒气]药水已预先识别。</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Lekarze zarazy nie mogą używać broni dystansowej i mają ogromne kary za celność bez Szczęki Złamaniny.</string>
     <string name="HeroClass_Priest">牧师</string>
+    <string name="HeroClass_PriestPerks_2">牧师使用法力施放神圣法术：祝福、圣水、驱魔、终极仪式、神之愤怒和诅咒。</string>
     <string name="HeroClass_PriestPerks_4">从一开始就能识别解除诅咒卷轴。</string>
     <string name="HeroClass_PriestPerks_5">牧師開局擁有12點法力值。</string>
     <string name="HeroClass_Rog">盗贼</string>
@@ -3096,6 +3097,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

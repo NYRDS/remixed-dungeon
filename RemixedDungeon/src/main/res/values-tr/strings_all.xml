@@ -257,6 +257,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BishopQuest_3_1_Epilogue">Son dualar okundu, ve itaatkar zombi huzurlu bir toza dönüştü. Artık gerçekten dinleniyor. Şefkatin seni onurlandırır, çocukluğum — bu pergameni al, nereye gidersen orada lazım olacak.</string>
     <string name="BishopQuest_3_1_InProgress">Bana eğitilmiş bir _zombi_ getir, çocuğum. Onu nazikçe davran — ne yaptığını bilmiyor.</string>
     <string name="BishopQuest_3_1_Prologue">Yürüyen ölüler bile merhamet hak eder, yavrum. Bana evcilleştirmiş olduğun bir _zombi_ getir — onu uygun törenlerle toprağa vereceğim, ve acısı sona erecek.</string>
+    <string name="BishopQuest_3_2_Epilogue">Piskopos, öfkeli yarasaya kutsal su serperken dualar eder. Yarasa bir türlü itibar içinde uçar gider. Sabrın için bu pergameni al, çocukluğum.</string>
     <string name="BishopQuest_3_2_InProgress">Bana yavru bir _yarasa_ getir, çocuklarım. Yavru canavarı korkutma.</string>
     <string name="BishopQuest_3_2_Prologue">Hatta karanlık yaratıklar da bir bereket layık, yavrum. Bana bir _yarasa_ getir ki sen yetiştirdin, ben onu nurlandırırım.</string>
     <string name="BishopQuest_4_1_Epilogue">Lejyonlar iplerini kesilmiş kuklalar gibi titriyor — bunu buradan bile hissedebiliyorum. Onların efendisi bunu affetmeyecek. Bu güç iksirini al, yavrum; gücene ihtiyacın olacak.</string>
@@ -3153,6 +3154,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

@@ -922,6 +922,7 @@
     <string name="ScrollOfPsionicBlast_Info">מגילה זו מכילה אנרגיה הרסנית, שניתן לרתום אותה בכוח הנפש כדי להסב נזק עצום לכל היצורים בשדה הראייה. הבזק אור נלווה יעוור זמנית את כולם באזור ההשפעה, כולל קורא המגילה.</string>
     <string name="ScrollOfRecharging_Name">מגילת טעינה</string>
     <string name="ScrollOfRemoveCurse_Info">הכתובת על המגילה הזו תסיר מיד מהנשק, השריון, הטבעות והפריטים הנישאים של הקורא כל קסם רע שעלול למנוע מהלובש להסיר אותם.</string>
+    <string name="ScrollOfRemoveCurse_NoProced">התיק שלך זורח באור מטהר, אבל שום דבר לא קורה.</string>
     <string name="ScrollOfTeleportation_NoTeleport">אאורה קסומה חזקה של המקום הזה מונעת ממך לטלפורט!</string>
     <string name="ScrollOfTeleportation_Teleport2">בהרף עין %s טלפורטו למיקום אחר ברמה.</string>
     <string name="ScrollOfTerror_Info">הבזק של אור אדום ישתלט על כל היצורים בשדה הראייה שלך בפחד, והם יסתובבו ויברחו. תקיפת אויב בורח תסיר את ההשפעה.</string>
@@ -1745,6 +1746,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

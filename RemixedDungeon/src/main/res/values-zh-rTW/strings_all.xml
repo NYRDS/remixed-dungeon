@@ -2220,6 +2220,7 @@
     <string name="StartScene_UnlockElf">使用其他角色擊殺矮人之王來解鎖此角色</string>
     <string name="StartScene_UnlockGnoll">控制一只豺狼暴徒，並且帶它回小鎮找牧師治療解鎖</string>
     <string name="StartScene_UnlockNecromancer">使用其他角色擊敗巫妖來解鎖這個角色。</string>
+    <string name="StartScene_UnlockPriest">解鎖牧師 - 在教堂完成主教的任務</string>
     <string name="StartScene_Warning">您當前的所有進度會被清除。</string>
     <string name="StartScene_WinGame">使用任意角色完成遊戲來解鎖「挑戰」。</string>
     <string name="StartScene_Yes">是的，重新開始</string>
@@ -3106,6 +3107,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 
