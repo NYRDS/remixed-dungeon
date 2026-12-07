@@ -1390,6 +1390,7 @@
     <string name="town_deco_shieldboard_desc">מגינים שונים תלויים על הלוח. עדיין לא למכירה.</string>
     <string name="town_deco_shieldboard_name">מגנים</string>
     <string name="town_deco_skulls_desc">גולגולות מלוטשות השייכות ליצורים מהצינוק.</string>
+    <string name="town_deco_snowdrift_desc">זהו תלולית שלג גדולה למדי, וככל הנראה אף אחד לא מתכוון לנקות אותה.</string>
     <string name="town_deco_statue_blood_desc">פסל מפואר של מלאך המחזיק קערת דם.</string>
     <string name="town_deco_stock_desc">מצבורי מזון מאוחסנים כאן, יחד עם ערמה של גרוטאות מכל מיני סוגים וצבעים.</string>
     <string name="town_deco_stock_name">מלאי</string>
@@ -1746,6 +1747,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

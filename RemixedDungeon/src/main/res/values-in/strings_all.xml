@@ -1707,6 +1707,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Potion_SureDrink">Apa Anda yakin untuk meminum ini? Di kebanyakan keadaan Anda harusnya melemparkan ramuan seperti ini ke musuh Anda.</string>
     <string name="Potion_SureThrow">Apakah Anda yakin untuk melempar ini? Di kebanyakan keadaan lebih masuk akal untuk meminum ini.</string>
     <string name="Potion_Yes">Ya, saya tahu apa yang saya lakukan</string>
+    <string name="PriestArmor_ACSpecial">MENYUCIKAN</string>
     <string name="Prison_TileDescBookshelf">Ini mungkin sisa-sisa perpustakaan penjara. Mungkinkah itu terbakar?</string>
     <string name="Prison_TileDescDeco">Ada ceceran darah di atas lantai.</string>
     <string name="Prison_TileWater">Air gelap yang dingin.</string>
@@ -3091,6 +3092,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

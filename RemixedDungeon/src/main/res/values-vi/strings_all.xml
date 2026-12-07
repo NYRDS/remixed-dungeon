@@ -1417,6 +1417,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="NecrotismBuff_Name">Hoại tử</string>
     <string name="Necrotism_ACSpecial">HOẠI TỬ</string>
     <string name="Necrotism_Death">Bạn đã chết vì hoại tử...</string>
+    <string name="NekoEars_Info">Đôi khi bạn muốn rửa sạch máu quái vật và bùn đất trên người mình và chỉ muốn cảm thấy dễ thương và xù xù... Hoặc ít nhất bạn có thể đeo tai mèo dễ thương.</string>
     <string name="NekoEars_Name">Tai Mèo</string>
     <string name="NeutralKing_Hostile">Nhà Vua quay lại tấn công bạn!</string>
     <string name="Nightcap_Info">Chinh phục hầm ngục vào ban đêm chắc hẳn là rất mệt mỏi. Hãy đội chiếc mũ ấm áp, dễ chịu này và thư giãn — để cả thế giới đợi chờ.</string>
@@ -2927,6 +2928,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

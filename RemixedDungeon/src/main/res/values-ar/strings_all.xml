@@ -1176,6 +1176,7 @@
     <string name="WandOfRegrowth_Info1">لم يحدث شيء</string>
     <string name="WandOfRegrowth_Name">عصا التجدد</string>
     <string name="WandOfSlowness_Info">تجعل هذه العصا الكائن المستهدف يتحرك ويهاجم بنصف سرعته المعتادة حتى ينتهي التأثير.</string>
+    <string name="WandOfTelekinesis_Info">موجات القوة السحرية من هذه العصا ستؤثر على جميع الخلايا في طريقها، مما يؤدي إلى تشغيل الفخاخ، وسحق النباتات العالية، وفتح الأبواب المغلقة وإغلاق المفتوحة. كما أنها تدفع الوحوش إلى الخلف.</string>
     <string name="WandOfTeleportation_Info2">لم يحدث شيء</string>
     <string name="Wand_ACZap">زَاب</string>
     <string name="Wand_Damage">عند استخدام هذه العصا كسلاح قتال قريب، يبلغ متوسط ضررها %d نقطة لكل ضربة.</string>
@@ -1456,6 +1457,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

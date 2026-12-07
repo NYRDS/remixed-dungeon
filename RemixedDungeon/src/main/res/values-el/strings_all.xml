@@ -2362,6 +2362,7 @@
     <string name="VkPlayLink_doneDesktop">Ολοκληρώθηκε! Ο λογαριασμός συνδέθηκε. Συνδεθείτε με το ίδιο VK ID στη κινητή έκδοση για να απενεργοποιήσετε τις διαφημίσεις εκεί.</string>
     <string name="VkPlayLink_idle">Συνδεθείτε με το VK ID σας για να συνδέσετε την αγορά σας και να απενεργοποιήσετε τις διαφημίσεις.</string>
     <string name="VkPlayLink_notOwned">Ο λογαριασμός VK Play δεν έχει αγορά του Remixed Pixel Dungeon.</string>
+    <string name="VkPlayLink_row">VK Play: συνδέστε την κινητή εφαρμογή</string>
     <string name="VkPlayLink_waiting">Αναμονή για την είσοδο μέσω VK ID. Ολοκληρώστε την στο πρόγραμμα περιήγησης· αυτό το παράθυρο ενημερώνεται αυτόματα.</string>
     <string name="WandHolster_Info">Αυτή η λεπτή θήκη είναι φτιαγμένη από το δέρμα κάποιου εξωτικού ζώου. Σου επιτρέπει να κουβαλάς μέχρι και %d ραβδιά.</string>
     <string name="WandHolster_Name">θήκη ραβδιών</string>
@@ -3119,6 +3120,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 
