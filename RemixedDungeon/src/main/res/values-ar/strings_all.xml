@@ -724,6 +724,7 @@
     <string name="Mob_Died">تسمع صوت شيء مات في البعيد</string>
     <string name="Mob_GoingTo">سائرة بالفعل!</string>
     <string name="Mob_ItemUse">%1$s يستخدم %2$s</string>
+    <string name="Mob_StaAmokStatus">هذا %1$s في حالة هياج</string>
     <string name="Mob_StaFleeingStatus">هذا %s يهرب</string>
     <string name="Mob_StaFleeingStatus2">هذا %1$s يهرب من %2$s</string>
     <string name="Mob_StaHuntingStatus">هذا %s يصطاد</string>
@@ -1457,6 +1458,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

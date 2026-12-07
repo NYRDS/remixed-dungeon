@@ -1720,6 +1720,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Potion_SureDrink">Biztos meg akarod inni? Legtöbb esetben az ilyen italokat hozzá vágnád az ellenségeidhez.</string>
     <string name="Potion_SureThrow">Biztos el akarod dobni? Legtöbb esetben az a legésszerűbb ha megiszod.</string>
     <string name="Potion_Yes">Igen, tudom mit csinálok</string>
+    <string name="PriestArmor_ACSpecial">MEGSZENTEL</string>
     <string name="Prison_TileDescBookshelf">Ez valószínűleg egyfajta börtön könyvtár. Éghető?</string>
     <string name="Prison_TileDescDeco">Odaszáradt vér borítja a padlót.</string>
     <string name="Prison_TileWater">Fagyasztóan hideg víz.</string>
@@ -3086,6 +3087,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

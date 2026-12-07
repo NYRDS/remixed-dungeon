@@ -1561,6 +1561,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="PotionOfFrost_Info">Khi tiếp xúc với không khí cởi trời, hóa chất này sẽ bay hơi thành một đám mây đóng băng, khiến bất kỳ sinh vật nào chạm vào nó bị đóng băng ngay tại chỗ, không thể hành động hay di chuyển.</string>
     <string name="PotionOfFrost_Name">Bình thuốc Băng giá</string>
     <string name="PotionOfHealing_Apply">Vết thương của bạn đã hồi phục hoàn toàn.</string>
+    <string name="PotionOfHealing_Info">Một loại thuốc tiên sẽ ngay lập tức hồi phục hoàn toàn sức khỏe và trị độc cho bạn.</string>
     <string name="PotionOfHealing_Name">Thuốc hồi phục</string>
     <string name="PotionOfInvisibility_Apply">Bạn thấy đôi tay mình trở nên vô hình!</string>
     <string name="PotionOfInvisibility_Info">Uống thuốc này sẽ khiến bạn tạm thời vô hình. Khi vô hình, kẻ thù sẽ không thể nhìn thấy bạn. Tấn công kẻ thù, cũng như sử dụng gậy phép hoặc cuốn phép trước mắt chúng, sẽ gỡ bỏ hiệu ứng.</string>
@@ -2928,6 +2929,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
