@@ -1471,6 +1471,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Mob_StaFleeingStatus">%s ucieka w popłochu</string>
     <string name="Mob_StaFleeingStatus2">%1$s ucieka przed %2$s</string>
     <string name="Mob_StaGuardStatus">Ten %s pilnuje</string>
+    <string name="Mob_StaHeroPartyStatus">Ten %1$s podąża za grupą</string>
     <string name="Mob_StaHuntingStatus">%s poluje</string>
     <string name="Mob_StaHuntingStatus2"> %1$s poluje na%2$s</string>
     <string name="Mob_StaPassiveStatus">%s jest przyjazny</string>
@@ -2404,6 +2405,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="VileEssence_Name">Podła Esencja</string>
     <string name="Viscosity_Status">rozłożone %d</string>
     <string name="Viscosity_Txt">%s cierpienia</string>
+    <string name="VkPlayLink_desc">Kupiłeś Remixed Pixel Dungeon na PC przez VK Play? Zaloguj się tym samym VK ID, a reklamy w tej wersji mobilnej zostaną wyłączone.</string>
     <string name="VkPlayLink_done">Gotowe! Reklamy są wyłączone do %s.</string>
     <string name="VkPlayLink_doneDesktop">Gotowe! Konto połączone. Zaloguj się tym samym VK ID w wersji mobilnej, aby wyłączyć tam reklamy.</string>
     <string name="VkPlayLink_failed">Nie udało się potwierdzić zakupu. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
@@ -2413,6 +2415,8 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="VkPlayLink_noConnection">Nie można połączyć się z usługą weryfikacji. Sprawdź połączenie internetowe i spróbuj ponownie.</string>
     <string name="VkPlayLink_notOwned">Konto VK Play nie ma zakupu Remixed Pixel Dungeon.</string>
     <string name="VkPlayLink_row">VK Play PC: wyłącz reklamy</string>
+    <string name="VkPlayLink_signIn">Zaloguj się przez VK ID</string>
+    <string name="VkPlayLink_title">Wersja PC VK Play</string>
     <string name="VkPlayLink_waiting">Oczekiwanie na logowanie przez VK ID. Zakończ je w przeglądarce; to okno zaktualizuje się automatycznie.</string>
     <string name="WandHolster_Info">Ten smukły uchwyt jest wykonany ze skóry jakiegoś egzotycznego zwierzęcia. Pozwala na przechowywanie %d kosturów.</string>
     <string name="WandHolster_Name">kabura na kostury</string>
@@ -3167,6 +3171,10 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
+
+
+
 
 
 

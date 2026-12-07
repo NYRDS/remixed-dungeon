@@ -186,6 +186,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Badges_Yasd">Chết vì lửa, độc, khí độc &amp;amp; đói</string>
     <string name="Badges_Yog_Slain">Yog-Dzewa đã bị tiêu diệt</string>
     <string name="Bag_ACOpen">MỞ</string>
+    <string name="Bandit_Desc">Các tầng sâu của hầm ngục luôn là nơi trú ẩn cho mọi loại tội phạm. Không phải ai cũng có thể giữ vững tinh thần trong những thời gian dài xa ánh sáng ban ngày. Lâu nay, những tên cướp và kướp điên loạn này đã quên mất họ là ai và tại sao họ cướp bóc. Kẻ cướp này dường như đã bôi một thứ gì đó lên chiếc匕 của hắn!</string>
     <string name="Bandit_Gender">masculine</string>
     <string name="Bandit_Name">tên cướp điên</string>
     <string name="BardNPC_Desc">Nhạc sĩ thị trấn đang chơi đàn luýt của mình.</string>
@@ -635,6 +636,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Displacement_Txt">%s الخدمة</string>
     <string name="DoctorArmor_Info">Bộ giáp này của bác sĩ dịch bệnh cho phép sử dụng khả năng \&quot;Đám Mây Miasma\&quot;, giải phóng khí độc gây độc, làm yếu và làm mất phương hướng cho kẻ địch. Bác sĩ, được bảo vệ bởi mặt nạ, miễn nhiễm với các hiệu ứng này.</string>
     <string name="DoctorArmor_Name">Trang phục bác sĩ</string>
+    <string name="DoctorArmor_NotDoctor">Chỉ có bác sĩ dịch mới có thể sử dụng bộ giáp này!</string>
     <string name="DoctorSpecial">Đám Mây Miasma</string>
     <string name="DogeMask_Info">Bạn có từng muốn cải trang thành Doge nổi tiếng? Bây giờ là cơ hội của bạn!\nCái Mặt nạ Đấy! Nhiều Cải Trang! Wow!</string>
     <string name="DogeMask_Name">Mặt nạ Doge</string>
@@ -696,6 +698,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Earthroot_Desc">Khi một sinh vật chạm vào Earthroot, rễ của nó tạo ra một loại giáp tự nhiên xung quanh nó.</string>
     <string name="ElfArmor_ACSpecial">TIẾNG GỌI CỦA THIÊN NHIÊN</string>
     <string name="ElfArmor_Desc">Với sự giúp đỡ của chiếc áo choàng này, yêu tinh có thể triệu hồi lực lượng của chính thiên nhiên. Cỏ cao sẽ mọc trong chớp mắt ngay cả qua đá cứng, làm bất động tất cả kẻ thù trong tầm nhìn.</string>
+    <string name="ElfArmor_Name">Áo choàng tinh linh</string>
     <string name="ElvenBow_Gender">masculine</string>
     <string name="ElvenBow_Info">Một ví dụ xuất sắc về nghệ thuật chế tạo của người elf. Rõ ràng nó hiệu quả và chính xác hơn một cây cung gỗ thông thường.</string>
     <string name="ElvenBow_Name">cung của yêu tinh</string>
@@ -710,6 +713,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="EncumbranceBuff_Name">Gánh nặng</string>
     <string name="EnslavedSoul_Desc">Bạn gần như có thể nhìn xuyên qua bóng ma này. Và mặc dù nó trông giống một chiếc hộp sọ, đôi khi trong tích tắc một khuôn mặt hiện ra, ngập tràn đau đớn và khổ sở.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
+    <string name="EnslavedSoul_Name">linh hồn nô lệ</string>
     <string name="EnslavedSoul_Name_Objective">linh hồn bị nô lệ</string>
     <string name="Entanglement_Txt">%s vướng víu</string>
     <string name="EquipableItem_ACEquip">TRANG BỊ</string>
@@ -837,6 +841,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="GoldenStatue_Name">tượng vàng</string>
     <string name="GoldenStatue_Name_Objective">bức tượng vàng</string>
     <string name="GoldenSword_Gender">masculine</string>
+    <string name="GoldenSword_Info">Thường thì vũ khí làm từ kim loại mềm như vàng chỉ được coi là trang trí. Tuy nhiên, con dao này dường như có thể cắt tốt thay vì chỉ để xem.</string>
     <string name="GoldenSword_Name">kiếm vàng</string>
     <string name="Golem_Defense">đã chặn</string>
     <string name="Golem_Desc">Người lùn đã cố gắng kết hợp kiến thức cơ khí của họ với sức mạnh mới tìm thấy được của việc ràng buộc nguyên tố. Họ sử dụng linh hồn của đất làm \&quot;linh hồn\&quot; cho thân thể cơ khí của golem, được cho là dễ kiểm soát nhất trong tất cả. Mặc dù vậy, sai sót nhỏ nhất trong nghi thức cũng có thể gây ra bùng nổ.</string>
@@ -1131,6 +1136,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="King_Info1">Bạn không thể giết được tôi, %s... Tôi là... bất tử...</string>
     <string name="King_Info2">Dậy đi, lũ nô lệ!</string>
     <string name="King_Info3">Ngươi dám!</string>
+    <string name="King_Name_Objective">Vua của người lùn</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Một mảnh sắt được uốn cong để vừa khít quanh các ngón tay.</string>
     <string name="Knuckles_Name">cặp đấm</string>
@@ -2920,6 +2926,12 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
 
 
 

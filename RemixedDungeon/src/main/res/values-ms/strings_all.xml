@@ -296,6 +296,7 @@
     <string name="Bleeding_Death">Anda mati kerana pendarahan...</string>
     <string name="BlessedBuff_Info">Semoga ketepatan dan pengelakan datang kepada mereka yang disentuh berkat!</string>
     <string name="BlessedBuff_Name">Diberkati</string>
+    <string name="BlessingSpell_Info">Doa yang tenang yang membungkus jiwa dalam keberkatan: serangan dan pertahanan diperbaiki untuk sementara. Najis tidak boleh menerimanya — makhluk tak bertubuh dan iblis dibebani oleh kata suci.</string>
     <string name="BlindnessBuff_Info">Sepenuhnya dibutakan, hanya bunyi di sekeliling yang boleh didengar.</string>
     <string name="BlindnessBuff_Name">Menjadi Buta</string>
     <string name="BloodTransfusion_Drained">Esensi kehidupan mengalir dari peliharaan anda ke dalam diri anda.</string>
@@ -2337,6 +2338,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="VileEssence_Name">Esensi Keji</string>
     <string name="Viscosity_Status">ditangguh %d</string>
     <string name="Viscosity_Txt">%s kelikatan</string>
+    <string name="VkPlayLink_signIn">Log masuk melalui VK ID</string>
     <string name="VkPlayLink_waiting">Menunggu masuk log VK ID. Selesaikannya di pelayar; tetingkap ini dikemas kini secara automatik.</string>
     <string name="WandHolster_Info">Sarung tongkat sakti nipis ini diperbuat daripada kulit haiwan eksotik. Ia dapat membawa sehingga %d batang tongkat sakti.</string>
     <string name="WandHolster_Name">sarung tongkat sakti</string>
@@ -3051,6 +3053,8 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 
 

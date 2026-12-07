@@ -79,6 +79,7 @@
     <string name="Badges_ItemLvl1">הושג פריט ברמה 3</string>
     <string name="Badges_ItemLvl3">הושג פריט ברמה 9</string>
     <string name="Badges_ItemLvl4">הושג פריט ברמה 12</string>
+    <string name="Badges_LevelReached3">הושגה רמה 18</string>
     <string name="Badges_LevelReached4">הגיע לרמה 24</string>
     <string name="Badges_LevelReached5">הגעת לרמה 30</string>
     <string name="Badges_Lich_Slain">ליץ\' הובס</string>
@@ -610,6 +611,7 @@
     <string name="Level_TileDescChasm">אינך יכול לראות את התחתית.</string>
     <string name="Level_TileDescHighGrass">צמחייה צפופה חוסמת את המבט</string>
     <string name="Level_TileDescLockedDoor">הדלת הזו נעולה, אתה צריך מפתח תואם כדי לפתוח אותה.</string>
+    <string name="Level_TileDescTrap">דריכה על פלטת לחץ נסתרת תפעיל את המלכודת.</string>
     <string name="Level_TileEntrance">כניסה לעומק</string>
     <string name="Level_TileExit">יציאה מהעומק</string>
     <string name="Level_TileHighGrass">דשא גבוה</string>
@@ -770,6 +772,7 @@
     <string name="PlagueDoctorQuest_5_1_InProgress">*מחשבותיו נודדות כשהוא מדבר, קולו נעשה שקט יותר, בקושי לחישה.* הביא לי שתי _סוקובוסיות_… בחיים. כוחן... זה מפתה.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*הוא מגמגם, קולו נסדק כמו ענף שביר*. א-א-ה, _סוקוביות_! שתיים... כן, שתיים, בחיים! זה... הממ... למחקר שלי! אתה מבין... הפורומונים שלהן... זה חיוני להבנת האיזון העדין של... אה... *הוא משתתק, ידו הגרומה עולה בעצבנות לתקן את המסכה, עיניו נורות לעברך בעוצמה קדחתנית*. המהות שלהן... זה פאזל... פאזל יפה, מסתורי! *הוא משתעל באלימות, מנסה להחזיר את שלוותו*. אני מבטיח, עבור הבאת שתיים מה... היצורים האלה... תהיה לך הכרת התודה הנצחית שלי. תחשוב על זה כעל... מתנה לידע! כן! לידע!</string>
     <string name="PlagueDoctorQuest_AllDone">*הוא פולט צחוק יבש וצורמני.* \&quot;מעשיך, הם חשפו סודות מעבר לכל מידה! הידע שנרכש... הוא פועם בתוכי, סימפוניה של גילויים. אבל ידע,\&quot; הוא מוסיף, קולו צונח ללחישה קונספירטיבית, \&quot;ידע הוא כוח. וכוח... אה... זהו השיקוי המשכר ביותר.\&quot; הוא נועץ בך מבט לרגע, עיניו האמתיסטיות בוערות באינטנסיביות קדחתנית. \&quot;אולי,\&quot; הוא ממלמל, \&quot;דרכינו יצטלבו שוב. כי עדיין יש... תעלומות... רבות... שטרם נפתרו.\&quot;</string>
+    <string name="PlagueDoctor_Desc">כל גופו של האדם הגיבן הזה מוסתר מתחת לחליפת עור. בנוסף, ממנו עולה ריח מר של תרופות ו... שום?</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">רופא מגפה</string>
     <string name="PlateArmor_Desc">לוחות מתכת עצומים מחוברים יחד לחליפה המספקת הגנה ללא תחרות לכל הרפתקן חזק מספיק לשאת את משקלה המדהים.</string>
@@ -832,6 +835,7 @@
     <string name="RatArmor_Info">שריון עור העשוי מעור עכברוש. כנראה שזה לא מדבק...</string>
     <string name="RatArmor_Name">שריון חולדות</string>
     <string name="RatHide_Name">עור חולדה</string>
+    <string name="RatKingCrownBuff_Name">עכבריות</string>
     <string name="RatKing_Gender">masculine</string>
     <string name="RatKing_Info1">אני לא ישן!</string>
     <string name="RatKing_Info2">מה זה? אין לי זמן לשטויות האלה. הממלכה שלי לא תשלוט בעצמה!</string>
@@ -921,6 +925,7 @@
     <string name="ScrollOfTeleportation_NoTeleport">אאורה קסומה חזקה של המקום הזה מונעת ממך לטלפורט!</string>
     <string name="ScrollOfTeleportation_Teleport2">בהרף עין %s טלפורטו למיקום אחר ברמה.</string>
     <string name="ScrollOfTerror_Info">הבזק של אור אדום ישתלט על כל היצורים בשדה הראייה שלך בפחד, והם יסתובבו ויברחו. תקיפת אויב בורח תסיר את ההשפעה.</string>
+    <string name="ScrollOfTerror_Info1">המגילה פולטת הבזק אדום בוהק</string>
     <string name="ScrollOfTerror_Info3">המגילה פולטת הבזק בהיר של אור אדום והמפלצות נמלטות!</string>
     <string name="ScrollOfUpgrade_InvTitle">בחר פריט לשדרוג</string>
     <string name="ScrollOfUpgrade_Name">מגילת שדרוג</string>
@@ -935,6 +940,7 @@
     <string name="SeedPouch_Name">כיס זרעים</string>
     <string name="Senior_Desc">הנזירים הללו הם קנאים, שהקדישו את עצמם להגנה על סודות עירם מפני כל זר. הם אינם משתמשים בשום שריון או כלי נשק, ומסתמכים אך ורק על אומנות הלחימה בידיים חשופות. נזיר זה השתלט על אומנות נטרול יריביו.</string>
     <string name="Senior_Gender">masculine</string>
+    <string name="ServantNPC_Desc">משרת פונדק עסוק מאוד.</string>
     <string name="ServantNPC_Gender">feminine</string>
     <string name="ServantNPC_Name">מלצרית פונדק</string>
     <string name="ServantNPC_Name_Objective">מלצרית פונדק</string>
@@ -1175,6 +1181,7 @@
     <string name="Welcome_Text_31_1">    remix.31.1\n\n    - משחקיות:\n\n    -- התאמות אישיות חדשות!\n\n    -- סוג עכביש חדש!\n\n    -- עכבישי-פסי כעת מחזקים עכבישים אחרים במקום להחליש את הגיבור.\n\n    - תיקוני באגים\n\n    </string>
     <string name="WindGust_Name">משב רוח</string>
     <string name="WndCatalogus_Title">קטלוגים</string>
+    <string name="WndCryptoDonate_bitcoin">ביטקוין</string>
     <string name="WndCryptoDonate_copyAddress">העתק כתובת</string>
     <string name="WndCryptoDonate_openWallet">פתח ארנק</string>
     <string name="WndCryptoDonate_ton">TON</string>
@@ -1339,6 +1346,7 @@
     <string name="town_deco_counter_desc">שומר על מרחק טוב בינך לבין האדם שעומד מאחוריו.</string>
     <string name="town_deco_counter_name">דלפק</string>
     <string name="town_deco_crate_bottles_name">ארגז בירה</string>
+    <string name="town_deco_crate_scrolls_desc">הארגז הזה מלא עד אפס מקום בידע סודי.</string>
     <string name="town_deco_curtains_name">וילונות</string>
     <string name="town_deco_door_name">דלת</string>
     <string name="town_deco_entrance_desc">כניסה זו מובילה לרמות העליונות של הצינוק.</string>
@@ -1737,6 +1745,14 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
+
+
+
+
 
 
 

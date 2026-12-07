@@ -202,6 +202,7 @@
     <string name="Candy_Name">حلوى</string>
     <string name="Candy_Warning_2">لقد أفرطت حقًا هذه المرة. بطنك يؤلمك لأنك أكلت الكثير من الحلوى.</string>
     <string name="Capotain_Name">قبعة بيوريتانية</string>
+    <string name="Carcass_Devoured">لقد التهمت جثة %1$s!</string>
     <string name="Carcass_DissectResult_Many">حصلت على %2$d عناصر من %1$s.</string>
     <string name="Carcass_DissectResult_One">حصلت على عنصر واحد من %1$s.</string>
     <string name="Carcass_Name">بقايا %s</string>
@@ -288,6 +289,7 @@
     <string name="Codex_ACRead">قراءة</string>
     <string name="Codex_Story_10">غليف التشابك - قد يحصل البطل على درع عشبي، لكنه في الوقت نفسه قد تُقيّده الجذور.</string>
     <string name="Codex_Story_12">سلاح مشتعل - عند ضربة ناجحة، يلحق ضررًا إضافيًا بالهدف وقد يحرقه.</string>
+    <string name="Codex_Story_13">سلاح إلدريتش - عند الضربة الناجحة، قد يهرب العدو في رعب.</string>
     <string name="Codex_Story_15">سلاح مصاص دماء - عند الضربة الناجحة، قد يشفي البطل لجزء من الضرر الموجه للعدو.</string>
     <string name="Codex_Story_16">سلاح محظوظ - يتجاهل درع العدو تقريباً بالكامل، ويسبب ضرراً أكبر بكثير.</string>
     <string name="Codex_Story_17">سلاح مخدر - عند الضرب بنجاح، قد يشل الهدف.</string>
@@ -327,6 +329,7 @@
     <string name="Damage_Reduction">تقليل الضرر</string>
     <string name="DarkGold_Info">يُسمى هذا المعدن \&quot;المظلم\&quot; ليس بسبب لونه (فهو لا يختلف عن الذهب العادي)، بل لأنه يذوب في ضوء النهار، مما يجعله عديم الفائدة على السطح.</string>
     <string name="DarkGold_Name">خام الذهب الداكن</string>
+    <string name="DarkSacrifice_Resist">ليس لك سلطة عليّ!</string>
     <string name="DarkVeilBuff_Info">حجاب من الظلام يحيط بالمالك، يستدعي روحًا في كل مرة يُصاب فيها الضرر.</string>
     <string name="Darkness_Info">يبدو وكأنه قطع من الظلام الأبدي تطفو في الهواء</string>
     <string name="Dart_Gender">masculine</string>
@@ -434,6 +437,7 @@
     <string name="FuryBuff_Name">جنون</string>
     <string name="GameScene_Grass">رائحة النباتات تفوح في الهواء.</string>
     <string name="GameScene_NightMode">احذر، فالمتاهة أكثر خطورة في الليل!</string>
+    <string name="GameScene_Secrets">الأجواء توحي بأن هذا الطابق يخفي العديد من الأسرار.</string>
     <string name="GameScene_Water">تسمع صوت الماء يتطاير حولك.</string>
     <string name="GameScene_WelcomeBack">مرحباً بعودتك إلى المستوى %d من Remixed Dungeon!</string>
     <string name="GasImmuneBuff_Name">مناعة الغاز</string>
@@ -604,6 +608,7 @@
     <string name="King_Defense">صدّ</string>
     <string name="King_Desc">كان آخر ملوك الأقزام معروفاً بفهمه العميق لعمليات الحياة والموت. لقد أقنع أعضاء بلاطه بالمشاركة في طقس كان من المفترض أن يمنحهم الشباب الأبدي. في النهاية كان هو الوحيد الذي حصل عليه - وجيش من الموتى الأحياء كمكافأة إضافية.</string>
     <string name="King_Gender">masculine</string>
+    <string name="King_Name">ملك الأقزام</string>
     <string name="King_Name_Objective">ملك الأقزام</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="KoboldIcemancer_Desc">كان سحرة الجليد من الكوبولدز النخبة في المجتمع. محاربون بارزون، سحرة، والأهم من ذلك، علماء. أتقن أساتذة الجليد القدامى فن التحكم في الجليد، وخلقوا آليات معقدة معززة بتعاويذ خاصة.</string>
@@ -1055,6 +1060,7 @@
     <string name="SpiderMind_Name">عنكبوت نفسي</string>
     <string name="SpiderNest_Desc">هذا الشرنقة مصنوعة من أرفع خيوط الحرير وتخفي شيئاً حيّاً بداخلها.</string>
     <string name="SpiderNest_Gender">neuter</string>
+    <string name="SpiderQueenCarapace_Info">قطعة من درع ملكة العناكب. يمكنك رؤية جزء من غدة عنكبوت بداخلها، تبدو وكأنها حية تقريباً.</string>
     <string name="SpiderQueen_Gender">feminine</string>
     <string name="SpiderServant_Desc">الجنود هم الوحدات الأكثر عددًا في جحر العنكبوت. وُلدوا لحماية أراضيهم. تطورت مخالب الجنود بغدد سامة لتسميم أعدائهم.</string>
     <string name="SpiderServant_Gender">masculine</string>
@@ -1171,6 +1177,7 @@
     <string name="WandOfSlowness_Info">تجعل هذه العصا الكائن المستهدف يتحرك ويهاجم بنصف سرعته المعتادة حتى ينتهي التأثير.</string>
     <string name="WandOfTeleportation_Info2">لم يحدث شيء</string>
     <string name="Wand_ACZap">زَاب</string>
+    <string name="Wand_Damage">عند استخدام هذه العصا كسلاح قتال قريب، يبلغ متوسط ضررها %d نقطة لكل ضربة.</string>
     <string name="Wand_Name">عصا %s</string>
     <string name="Wand_Prompt">اختر اتجاهًا للإطلاق</string>
     <string name="Wand_SelfTarget">لا يمكنك استهداف نفسك</string>
@@ -1206,6 +1213,7 @@
     <string name="WndBlacksmith_Reforge">أعد تشكيلهم</string>
     <string name="WndCatalogus_Scrolls">اللُفافات</string>
     <string name="WndCatalogus_Title">الكتالوجات</string>
+    <string name="WndClass_Mastery">إتقان</string>
     <string name="WndCryptoDonate_bitcoin">بيتكوين</string>
     <string name="WndCryptoDonate_copyAddress">نسخ العنوان</string>
     <string name="WndCryptoDonate_ethereum">إيثيريوم</string>
@@ -1260,6 +1268,7 @@
     <string name="WndPlayGames_RestoreProgress">استعادة تقدم اللعبة</string>
     <string name="WndPlayGames_Show_Badges">إظهار الشارات</string>
     <string name="WndPlayGames_Show_Error">فشلت العملية. حدث خطأ ما...</string>
+    <string name="WndPlayGames_Show_Ok">نجاح!</string>
     <string name="WndPortal_Title">البوابة</string>
     <string name="WndPortal_Warning_Info">لم تستخدم البوابة في هذا المستوى. بعد المغادرة، لن تتمكن من استخدام هذه البوابة مرة أخرى!\nهل أنت متأكد من أنك تريد المغادرة؟</string>
     <string name="WndPremiumSettings_banners">اختر مادة اللافتات</string>
@@ -1446,6 +1455,15 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
+
+
+
+
 
 
 

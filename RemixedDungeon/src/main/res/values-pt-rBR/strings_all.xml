@@ -249,6 +249,7 @@
     <string name="BishopQuest_2_2_InProgress">Traga-me _três sementes de graça lunar_, meu filho. O altar aguarda.</string>
     <string name="BishopQuest_3_1_Epilogue">Os últimos ritos são ditos, e o zumbi dócil colapsa em poeira pacífica. Agora ele descansa, verdadeiramente. Sua compaixão o honra, meu filho — pegue este pergaminho, você vai precisar dele para onde vai.</string>
     <string name="BishopQuest_3_1_Prologue">Até os mortos-vivos merecem misericórdia, meu filho. Traga-me um _zumbi_ que você domou — eu o porei para descansar com os ritos apropriados, e seu tormento acabará.</string>
+    <string name="BishopQuest_3_2_Epilogue">O bispo asperge água benta sobre o morcego indignado, murmurando uma bênção. Ele voa embora, de alguma forma digno. Pegue este pergaminho pela sua paciência, meu filho.</string>
     <string name="BishopQuest_3_2_InProgress">Traga-me um _morcego_ domesticado, meu filho. Não assuste a pobre criatura.</string>
     <string name="BishopQuest_3_2_Prologue">Até as bestas das trevas merecem uma bênção, meu filho. Traga-me um _morcego_ que você tenha domado, e eu o consagrarei à luz.</string>
     <string name="BishopQuest_4_1_Epilogue">As legiões cambaleiam como marionetes com cordas cortadas — posso sentir isso mesmo daqui. O mestre delas não vai perdoar isso. Tome esta poção de força, meu filho; você vai precisar da sua força.</string>
@@ -1454,6 +1455,7 @@ Parede
     <string name="Mob_StaFleeingStatus">%s está fugindo</string>
     <string name="Mob_StaFleeingStatus2">%1$s está fugindo de %2$s</string>
     <string name="Mob_StaGuardStatus">Este %s está guardando</string>
+    <string name="Mob_StaHeroPartyStatus">Este %1$s está seguindo o grupo</string>
     <string name="Mob_StaHuntingStatus">%s está caçando</string>
     <string name="Mob_StaHuntingStatus2">%1$s está caçando %2$s</string>
     <string name="Mob_StaPassiveStatus">%s é passivo</string>
@@ -2387,7 +2389,9 @@ outro local do nível.</string>
     <string name="VkPlayLink_desc">Comprou Remixed Pixel Dungeon para PC no VK Play? Entre com o mesmo VK ID e os anúncios nesta versão móvel serão desativados.</string>
     <string name="VkPlayLink_doneDesktop">Pronto! Conta vinculada. Entre com o mesmo VK ID na versão móvel para desativar os anúncios lá.</string>
     <string name="VkPlayLink_failed">Não foi possível confirmar a compra. Verifique sua conexão com a internet e tente novamente.</string>
+    <string name="VkPlayLink_idle">Faça login com seu VK ID para vincular sua compra e desativar anúncios.</string>
     <string name="VkPlayLink_noConnection">Não é possível alcançar o serviço de verificação. Verifique sua conexão com a internet e tente novamente.</string>
+    <string name="VkPlayLink_notOwned">A conta do VK Play não possui compra de Remixed Pixel Dungeon.</string>
     <string name="VkPlayLink_waiting">Aguardando o login via VK ID. Conclua-o no navegador; esta janela será atualizada automaticamente.</string>
     <string name="WandHolster_Info">Este suporte fino é feito de couro de algum animal exótico. Ele permite levar de forma compacta até %d varinhas.</string>
     <string name="WandHolster_Name">estojo de varinhas</string>
@@ -3133,6 +3137,10 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
+
+
 
 
 

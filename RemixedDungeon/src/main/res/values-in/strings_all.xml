@@ -61,6 +61,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Amulet_ACEnd">AKHIRI PERMAINAN</string>
     <string name="Amulet_Info">Jimat Yendor adalah harta terkenal terkuat dengan asal muasal yang tidak diketahui. Dikatakan bahwa jimat ini dapat memenuhi semua permintaan jika kekuatan keinginan pemiliknya cukup kuat untuk \&quot;menarik\&quot;nya melakukan hal itu.</string>
     <string name="Amulet_Name">Jimat Yendor</string>
+    <string name="Anathema_Info">Kata pengutamaan. Musuh yang ditandai menerima 1,5 kali lipat kerusakan dari setiap sumber — tak bertubuh dan iblis tetap tertanda lebih lama.</string>
     <string name="AnesthesiaBuff_Info">Tidak merasakan sakit dan tidak akan bangun dari serangan, tetapi tetap menerima kerusakan.</string>
     <string name="AnesthesiaBuff_Name">Anestesi</string>
     <string name="Anesthesia_Cast">%s jatuh ke dalam tidur yang dalam dan tanpa mimpi.</string>
@@ -988,6 +989,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="HeroClass_PlagueDoctorPerks_3">Ramuan [yellow:Gas Paralisis] dan [yellow:Gas Toksik] sudah dikenali sebelumnya.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Plague Doctors suffer great accuracy penalties without beloved Bone Saw in hand and cannot use ranged weapons.</string>
     <string name="HeroClass_Priest">Imam</string>
+    <string name="HeroClass_PriestPerks_0">Pastor memulai dengan 12 poin Kekuatan dan sebuah tongkat panjang.</string>
     <string name="HeroClass_PriestPerks_5">Pendeta memulai dengan 12 poin mana.</string>
     <string name="HeroClass_Rog">penjahat</string>
     <string name="HeroClass_RogPerks_0">Penjahat mulai dengan cincin kegelapan+1.</string>
@@ -3088,6 +3090,8 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 
 
