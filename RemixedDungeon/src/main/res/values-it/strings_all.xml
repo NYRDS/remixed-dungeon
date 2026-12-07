@@ -2380,6 +2380,7 @@ Potrebbe bruciare?</string>
     <string name="VkPlayLink_linked">La pubblicità è disabilitata fino al %s.</string>
     <string name="VkPlayLink_noConnection">Impossibile raggiungere il servizio di verifica. Controlla la connessione internet e riprova.</string>
     <string name="VkPlayLink_row">VK Play: collega l\'app mobile</string>
+    <string name="VkPlayLink_title">VK Play versione PC</string>
     <string name="VkPlayLink_waiting">In attesa dell\'accesso tramite VK ID. Completalo nel browser; questa finestra si aggiorna automaticamente.</string>
     <string name="WandHolster_Info">Questa sottile custodia è fatta di pelle di qualche animale esotico. Ti permette di trasportare compattamente fino a %d bacchette.</string>
     <string name="WandHolster_Name">custodia per bacchette</string>
@@ -3112,6 +3113,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

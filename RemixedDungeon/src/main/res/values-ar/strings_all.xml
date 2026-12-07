@@ -368,6 +368,7 @@
     <string name="DrunkardNPC_Gender">masculine</string>
     <string name="DrunkardNPC_Name">سكران</string>
     <string name="Drunkard_Phrase_1">مَزِيدُ سُكْرٍ مِنَ الْفَضْلِ!</string>
+    <string name="Drunkard_Phrase_2">من يحتاج للماء والبيرة موجودة</string>
     <string name="Drunkard_Phrase_3">هذا الجعة طعمها زي التراب</string>
     <string name="Drunkard_Phrase_4">زززززز...</string>
     <string name="Dungeon_Tips_14">خطر! الآلات الثقيلة يمكن أن تسبب الإصابة، بتر الأطراف أو الموت!</string>
@@ -738,6 +739,7 @@
     <string name="Mushroom_Eat_Message">هذا الفطر طعمه غريب!</string>
     <string name="MysteryMeat_Info2">لا تستطيع أن تشعر بساقيك!</string>
     <string name="MysteryMeat_Message">كان طعم ذلك الطعام... غريباً.</string>
+    <string name="MysteryMeat_Name">لحم غامض</string>
     <string name="NatureArmorSpell_Name">درع الطبيعة</string>
     <string name="NecromancerArmor_Info">هذا الدرع سيسمح للنكرومانسر باستدعاء ما يصل إلى اثنين من الموتى الأحياء بتكلفة 5 أرواح لكل منهما. سيتبع هذان الخادمان الميتان سيدهما ويهاجمان أعداءه. يصبح الموتى الأحياء أقوى مع كل مستوى للبطل.</string>
     <string name="NecromancerNPC_Gender">masculine</string>
@@ -1458,6 +1460,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

@@ -302,6 +302,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Bleeding_Death">Elvéreztél...</string>
     <string name="BlessedBuff_Info">A pontosság és a kitérés szálljon azokra, akiket megérintett az áldás!</string>
     <string name="BlessedBuff_Name">Megáldott</string>
+    <string name="BlessingSpell_Info">Egy csendes ima, ami kegyelembe burkolja bármely lelket: a támadás és a védelem egy ideig javul. A szentelen nem fogadhatja el — az élőhalottak és a démonok helyette a szent szó nehézségére szorulnak.</string>
     <string name="BlessingSpell_Name">Áldás</string>
     <string name="BlindnessBuff_Info">Teljes vakság, csak a körülötte lévő hangok hallhatók.</string>
     <string name="BlindnessBuff_Name">Megvakult</string>
@@ -1071,6 +1072,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="HideInGrassSpell_Info">You perfected your Hide-and-seek mastery.</string>
     <string name="HideInGrassSpell_Name">Bújócska a fűben</string>
     <string name="HideInGrassSpell_NeedGrassToHide">Még én sem tudok elrejtőzni a nyílt színen.</string>
+    <string name="HolyWater_Info">Egy csapót szentvíz. Megégti és lassítja az élőhalottakat a célmezőn és a körülötte lévő mezőkön.</string>
     <string name="HolyWater_Name">Szentvíz</string>
     <string name="Horror_Name_0">Hátborzongató %s</string>
     <string name="Horror_Name_1">Hátborzongató %s</string>
@@ -3087,6 +3089,8 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
+
 
 
 

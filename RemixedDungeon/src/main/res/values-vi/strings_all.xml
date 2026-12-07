@@ -219,6 +219,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BellaNPC_Message">Tôi không quan tâm đến những kẻ phàm nhân như bạn!</string>
     <string name="BellaNPC_Name">Bella</string>
     <string name="BellaNPC_Name_Objective">Bella</string>
+    <string name="BellaNPC_No">Không, không cùng bạn</string>
     <string name="BellaNPC_Yes_End_Game">Chắc chắn rồi (Kết thúc trò chơi)</string>
     <string name="Belongings_CantWearBoth">Bạn không thể trang bị %1$s và %2$s cùng một lúc!</string>
     <string name="Belongings_Name">ba lô</string>
@@ -1121,6 +1122,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Journal_Imp">Kẻ quỷ tham lam</string>
     <string name="Journal_PlagueDoctorNPC">Bác sĩ dịch hạch</string>
     <string name="Journal_ScarecrowNPC">Người gác điền</string>
+    <string name="Journal_Statue">tượng hoạt động</string>
     <string name="Journal_Troll">Thợ rèn Troll</string>
     <string name="Journal_Wandmaker">Thợ chế tạo đũa phép cũ</string>
     <string name="Journal_WellAwareness">Giếng Nhận Thức</string>
@@ -1527,6 +1529,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="PlagueDoctor_Desc">Cả cơ thể của người gù lưng này bị che giấu dưới một bộ đồ nhảy da. Ngoài ra, từ người ấy tỏa ra mùi thuốc đắng và... tỏi?</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">y sĩ đen</string>
+    <string name="PlagueDoctor_Name_Objective">bác sĩ dịch hạch</string>
     <string name="Plant_ACPlant">TRỒNG</string>
     <string name="Plant_Info">Ném hạt giống này vào nơi bạn muốn trồng %1$s.\n\n%2$s</string>
     <string name="Plant_Seed">hạt giống %s</string>
@@ -1823,6 +1826,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ScrollOfLullaby_Info1">Cuộn giấy phát ra giai điệu dịu dàng.</string>
     <string name="ScrollOfLullaby_Info2">Cuộn giấy vang lên giai điệu dịu dàng và %s đã chìm vào giấc ngủ!</string>
     <string name="ScrollOfLullaby_Info3">Cuộn giấy phát ra giai điệu êm dịu và quái vật ngủ say!</string>
+    <string name="ScrollOfLullaby_Name">Cuộn bài ru</string>
     <string name="ScrollOfMagicMapping_Info">Khi đọc cuộn giấy này, một hình ảnh rõ nét như pha lê sẽ khắc sâu vào trí nhớ của bạn, cho bạn biết bố cục chính xác của tầng và tiết lộ mọi bí mật ẩn giấu. Vị trí của vật phẩm và sinh vật vẫn chưa được biết.</string>
     <string name="ScrollOfMagicMapping_Layout">Bạn đã nhận thức được bố cục tầng này.</string>
     <string name="ScrollOfMagicMapping_Name">Cuộn Bản Đồ Phép Thuật</string>
@@ -2105,6 +2109,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="SummonBeast_AtYourCommand">Theo lệnh của bạn!</string>
     <string name="SummonBeast_Info">Cố gắng triệu hồi một bầy thú dữ dội phục vụ cho mệnh lệnh của bạn.\nKết quả thực tế có thể khác biệt.</string>
     <string name="SummonBeast_Name">Gọi Thú</string>
+    <string name="SummonDeathling_Info">Triệu hồi một tùy tùng bất tử. HP và sát thương của Nhóc Tử Thần tăng theo cấp độ anh hùng. \n\nGiới hạn triệu hồi: %1$d (+ 1 mỗi Cấp Độ Ma Thuật)</string>
     <string name="SungrassBuff_Info">Rễ đã mọc từ mặt đất, cung cấp các loại thảo dược chữa bệnh.</string>
     <string name="SungrassBuff_Name">Chữa lành thảo dược</string>
     <string name="Sungrass_Desc">Cỏ mặt trời nổi tiếng nhờ nhựa cây có tác dụng chữa lành.</string>
@@ -2449,6 +2454,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndHero_Depth">Độ sâu tối đa</string>
     <string name="WndHero_Exp">Kinh nghiệm</string>
     <string name="WndHero_Gold">Vàng đã thu thập</string>
+    <string name="WndHero_Health">Sức khỏe</string>
     <string name="WndHero_Info">Thông tin</string>
     <string name="WndHero_Satiety">Độ no</string>
     <string name="WndHero_StaCatalogus">Danh mục</string>
@@ -2929,6 +2935,12 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
 
 
 
