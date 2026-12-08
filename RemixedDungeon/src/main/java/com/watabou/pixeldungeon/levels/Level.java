@@ -1532,34 +1532,40 @@ public abstract class Level implements Bundlable {
 		}
 	}
 
-	private void markFovCellSafe(int p) {
-		if (p > 0 && p < fieldOfView.length) {
-			fieldOfView[p] = true;
+	// every helper below takes the caller's fov array (bd jgxi): writing the
+	// hardcoded fieldOfView field broke computeViewerFov's pure per-viewer
+	// contract - special senses mutated the shared union from a presentation
+	// call and never reached the per-viewer array at all
+	private void markFovCellSafe(int p, boolean[] fov) {
+		if (p > 0 && p < fov.length) {
+			fov[p] = true;
 		}
 	}
 
-	private void updateFovForObjectAt(int p) {
+	private void updateFovForObjectAt(int p, boolean[] fov) {
 		for (int a : NEIGHBOURS9) {
             if(!cellValid(p+a)) {
                 continue;
             }
-			markFovCellSafe(p + a);
+			markFovCellSafe(p + a, fov);
 		}
 	}
 
 	// pets extend the hero's sight only while the hero actually sees the pet,
 	// and never into cells the level keeps hidden - otherwise a pet parked
 	// out of sight (e.g. at the stairs after descend) burns a lit 3x3 patch
-	// into the explored map
-	private void updateFovForPetAt(int p) {
-		if (!cellValid(p) || !fieldOfView[p] || !discoverable[p]) {
+	// into the explored map. Gated on the caller's fov: the shared
+	// fieldOfView here made the gate read the party union's state instead of
+	// this viewer's own sight.
+	private void updateFovForPetAt(int p, boolean[] fov) {
+		if (!cellValid(p) || !fov[p] || !discoverable[p]) {
 			return;
 		}
 
 		for (int a : NEIGHBOURS9) {
 			int cell = p + a;
 			if (cellValid(cell) && discoverable[cell]) {
-				markFovCellSafe(cell);
+				markFovCellSafe(cell, fov);
 			}
 		}
 	}
@@ -1643,34 +1649,34 @@ public abstract class Level implements Bundlable {
 
 		if(c instanceof Hero) {
 			for (Integer mobId: c.getPets()) {
-				updateFovForPetAt(CharsList.getById(mobId).getPos());
+				updateFovForPetAt(CharsList.getById(mobId).getPos(), fov);
 			}
 		}
 
 		if (c.isAlive()) {
 			if (c.buffLevel(BuffFactory.MIND_VISION) > 0) {
 				for (Mob mob : mobs) {
-					updateFovForObjectAt(mob.getPos());
+					updateFovForObjectAt(mob.getPos(), fov);
 				}
 				// a disguised mimic is a creature, not loot - mind vision senses
 				// it through walls like any other mob (beta.13 report: mimics
 				// stayed hidden under the Potion of Mind Vision)
 				for (Heap heap : heaps.values()) {
 					if (heap.type == Heap.Type.MIMIC) {
-						updateFovForObjectAt(heap.pos);
+						updateFovForObjectAt(heap.pos, fov);
 					}
 				}
 			} else if (c.getHeroClass() == HeroClass.HUNTRESS) {
 				for (Mob mob : mobs) {
 					int p = mob.getPos();
 					if (distance(c.getPos(), p) == 2) {
-						updateFovForObjectAt(p);
+						updateFovForObjectAt(p, fov);
 					}
 				}
 			}
 			if (c.buffLevel(BuffFactory.AWARENESS)>0) {
 				for (Heap heap : heaps.values()) {
-					updateFovForObjectAt(heap.pos);
+					updateFovForObjectAt(heap.pos, fov);
 				}
 			}
 		}
