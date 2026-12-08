@@ -198,6 +198,11 @@ public class Dungeon {
 
         party.add(newHero);
 
+        // MP step 3 (bd 5mmz): collision tie-break offset - same draw as
+        // init() does for the first hero; lua-added heroes otherwise keep
+        // offset 0 and win/lose every hero tie by seqKey
+        newHero.initTurnOffset();
+
         newHero.levelId = level.levelId;
         newHero.setViewDistance(level.getViewDistance());
         newHero.setPos(cell);

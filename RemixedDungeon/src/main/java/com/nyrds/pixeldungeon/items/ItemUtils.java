@@ -54,7 +54,6 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.jetbrains.annotations.NotNull;
 
 public class ItemUtils {
@@ -489,7 +488,9 @@ public class ItemUtils {
 
 		points[nPoints++] = ch.getPos();
 
-		HashSet<Char> ns = new HashSet<>();
+		// stable iteration order: a HashSet here makes Random.element pick
+		// different arc targets on different clients (identity hash order)
+		ArrayList<Char> ns = new ArrayList<>();
 		for (int i=0; i < Level.NEIGHBOURS8.length; i++) {
 			Char n = Actor.findChar( ch.getPos() + Level.NEIGHBOURS8[i] );
 			if (n != null && !affected.contains( n )) {
