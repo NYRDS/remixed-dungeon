@@ -117,6 +117,7 @@
     <string name="BardNPC_Name_Objective">شاعراً</string>
     <string name="BarkskinBuff_Name">لحاء الجلد</string>
     <string name="Barrel_Name">برميل</string>
+    <string name="Barrel_Pumpkin_Name">يقطين</string>
     <string name="Bat_Desc">هؤلاء السكان السريعون والعنيدون في قباب الكهوف قد يهزمون خصوماً أكبر بكثير من خلال تجديد صحتهم مع كل ضربة ناجحة.</string>
     <string name="Bat_Gender">masculine</string>
     <string name="Bat_Name">خفاش مصاص دماء</string>
@@ -1410,6 +1411,7 @@
     <string name="town_deco_flowerinthepot_desc">زهرة زينة ذات نكهة حلوة</string>
     <string name="town_deco_flowerinthepot_name">زهرة في وعاء</string>
     <string name="town_deco_glass_stained_name">زجاج ملون</string>
+    <string name="town_deco_grave_name">قبر</string>
     <string name="town_deco_hay_name">قش</string>
     <string name="town_deco_ladder_desc">سلم قديم، يبدو غير موثوق به.</string>
     <string name="town_deco_library_books_name">مادة للقراءة</string>
@@ -1464,5 +1466,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 </resources>

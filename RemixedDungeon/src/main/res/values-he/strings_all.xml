@@ -45,6 +45,7 @@
     <string name="Amulet_Info">האמולט של ינדור הוא הארטיפקט החזק ביותר הידוע ממקור לא ידוע. נאמר שהוא יכול להגשים כל משאלה אם רצונו של הבעלים חזק מספיק כדי \&quot;לשכנע\&quot; אותו לעשות זאת.</string>
     <string name="ArmorKit_Name">ערכת שריון</string>
     <string name="ArmorKit_Upgraded">החלת ערכת שריון לשדרוג %s שלך</string>
+    <string name="Armor_Info2">\n\nבגלל כוחך הלא מספיק, מהירות התנועה וכישור ההגנה שלך פחתו.</string>
     <string name="Armor_Info3">\n\nבגלל כוחך הלא מספיק, לבישת שריון זה תפחית את מהירות התנועה ואת יכולת ההגנה שלך.</string>
     <string name="Armor_Info7a">\n\nאתה לובש את ה-%1$s%2$s.</string>
     <string name="Armor_Info7b">ובמכיוון שהיא מקוללת, אתה חסר אונים להסירה</string>
@@ -850,6 +851,7 @@
     <string name="Rat_Name">חולדת כיס</string>
     <string name="Rat_Name_Objective">חולדת כיס</string>
     <string name="Ration_Info">אין כאן שום דבר מפואר: בשר מיובש, כמה ביסקוויטים — דברים כאלה.</string>
+    <string name="Ration_Name">מנת מזון</string>
     <string name="RawFish_Info">דג נא, אכול על אחריותך</string>
     <string name="RawFish_Taste">דגיגי!</string>
     <string name="RegenerationBuff_Info">הפונקציה לריפוי טבעי ממומשת בצורת באף כדי להקל על הדברים.</string>
@@ -1752,5 +1754,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 </resources>

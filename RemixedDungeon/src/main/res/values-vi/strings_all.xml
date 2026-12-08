@@ -688,6 +688,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Dungeon_Tips_7">Đói không đau, nhưng đói cực độ thì đau.</string>
     <string name="Dungeon_Tips_8">Tấn công bất ngờ có cơ hội trúng đích cao hơn. Ví dụ, bạn có thể phục kích kẻ thù phía sau cánh cửa đóng khi biết nó đang tiến lại.</string>
     <string name="Dungeon_Tips_9">Đừng để Tengu thoát ra!</string>
+    <string name="Dungeon_saveIoError">Khi cố gắng tạo tệp lưu:</string>
     <string name="DwarfToken_Info">Nhiều lùn và một số tác phẩm lớn hơn của họ mang theo những mảnh kim loại nhỏ này với mục đích không rõ. Có thể chúng là trang sức hoặc loại định danh nào đó. Lùn là dân tộc kỳ lạ.</string>
     <string name="DwarfToken_Name">huy hiệu người lùn</string>
     <string name="EarthElemental_Desc">Nguyên tố Đất là những khối đất được điều khiển bởi các sức mạnh tự nhiên tập trung.</string>
@@ -1968,6 +1969,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Skeleton_Desc">Bộ xương được tạo thành từ xương của những nhà thám hiểm và cư dân không may của hầm ngục, được hồi sinh bởi luồng ma thuật ác từ sâu bên dưới. Khi bị tổn thương đủ nhiều, chúng sẽ tan rã thành một vụ nổ xương.</string>
     <string name="Skeleton_Gender">masculine</string>
     <string name="Skeleton_Killed">Bạn đã bị giết bởi vụ nổ xương...</string>
+    <string name="Skeleton_Name">bộ xương</string>
     <string name="Skeleton_Name_Objective">bộ xương</string>
     <string name="SleepBuff_Info">Hoàn toàn ngủ say.</string>
     <string name="SlowBuff_Info">Cảm giác chậm chạp khiến người ta chậm hơn bình thường.</string>
@@ -2936,6 +2938,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

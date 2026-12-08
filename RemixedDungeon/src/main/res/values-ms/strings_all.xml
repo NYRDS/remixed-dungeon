@@ -239,6 +239,7 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Uskup</string>
     <string name="BishopNPC_Name_Objective">Uskup</string>
+    <string name="BishopQuest_1_1_Epilogue">Tuhan memberkati engkau, anakku — orang mati yang gelisah tidur dengan tenang malam ini berkatmu. Tapi wabah keabadian lebih dalam dari tulang. Kembalilah padaku apabila engkau bersedia untuk ujian seterusnya, dan ambil ubat ini untuk lukamu.</string>
     <string name="BishopQuest_1_1_InProgress">Anda telah memberi kedamaian kepada %1$d daripada %2$d mayat hidup, anakku. Teruskan.</string>
     <string name="BishopQuest_3_1_Epilogue">Ritus terakhir diucapkan, dan zombie penurut runtuh menjadi debu yang damai. Dia kini beristirahat dengan sebenarnya. Belas kasihmu menghormatimu, anakku — ambil gulungan ini, awak akan memerlukannya di mana awak akan pergi.</string>
     <string name="BishopQuest_4_2_InProgress">Anda telah membebaskan %1$d daripada %2$d jiwa terhambar. Biarkan mereka tidak berkhidmat lagi.</string>
@@ -1229,6 +1230,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="LastLevel_TileHighGrass">Kulat bara</string>
     <string name="LastLevel_TileStatue">Tiang</string>
     <string name="LastLevel_TileWater">Lahar sejuk</string>
+    <string name="LastRites_Name">Ritus Terakhir</string>
     <string name="LastShopLevel_TileDescDeco">Beberapa jubin tidak kelihatan di sini.</string>
     <string name="LastShopLevel_TileDescEmptySP">Permaidani tebal ini menutupi keseluruhan lantai.</string>
     <string name="LastShopLevel_TileDescEntrance">Tanjakan menuju ke bahagian atas kedalaman.</string>
@@ -3056,5 +3058,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 </resources>
