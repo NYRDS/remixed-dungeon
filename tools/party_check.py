@@ -455,6 +455,39 @@ def run():
         else:
             check(res == "refused", "aiMode follower does not step onto a %s (%s)" % (kind, res))
 
+    print("I turn offsets + two heroes on consecutive ticks (MP step 3, bd 5mmz)")
+    # ruled 2026-12-07: each hero draws a small collision offset from the
+    # seeded stream when it joins the run; Actor.nextActor uses it as the
+    # tie-break among equal-time heroes
+    OFFS = ("local n={} for i=0,RPD.Dungeon:heroes():size()-1 do "
+            "local h=RPD.Dungeon:heroes():get(i) n[#n+1]=tostring(h:getTurnOffset()) "
+            "end return table.concat(n,' ')")
+    offs = [float(x) for x in lua(OFFS).split()]
+    check(len(offs) == 3 and all(0 < o <= 0.1 for o in offs),
+          "every hero carries a seeded turn offset in (0,0.1] (%s)" % offs)
+    check(len(set(offs)) == len(offs), "turn offsets are pairwise distinct")
+    # two heroes act on consecutive turns: the active hero spends on its
+    # orders, and the scheduler carries the companions up to that turn - the
+    # party never spreads more than one tick (a companion may run ahead of the
+    # parked active hero, but nobody is starved on the shared timeline)
+    t_act0 = active()["time"]
+    moved = walk(2)
+    check(moved == 2, "active hero executed 2 ordered steps")
+    t_act1 = active()["time"]
+    check(t_act1 > t_act0, "active hero spent time on its orders (%.1f -> %.1f)" % (t_act0, t_act1))
+    times = [h["time"] for h in heroes()]
+    check(max(times) - min(times) <= 1.0 + 1e-3,
+          "party stays on a shared timeline, nobody starved (%s)" % ["%.1f" % t for t in times])
+    # the offset is game state: same draw after a save/reload round-trip
+    before = lua(OFFS)
+    get("reload_game")
+    for _ in range(20):
+        time.sleep(3)
+        if lua("return tostring(RPD.Dungeon.hero:valid())") == "true":
+            break
+    settle()
+    check(lua(OFFS) == before, "turn offsets survive save/reload (%s)" % before)
+
     print("G death of one hero")
     damage_until_dead("WARRIOR")   # passive
     show("one fallen")

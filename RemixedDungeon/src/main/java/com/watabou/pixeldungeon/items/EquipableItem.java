@@ -2134,30 +2134,44 @@ public class EquipableItem extends Item implements UnknownItem {
 	}
 
 	// was Boomerang.circleBack: the thrown weapon flies back to the thrower
+	// MP lockstep (bd 5mmz S2d): turn-based, the return is settled HERE (the
+	// item is back in inventory at throw time); the flight is cosmetics.
+	// Realtime keeps the collect-on-arrival pacing.
 	private void circleBack(int from, @NotNull final Char owner) {
+
+		if (!Dungeon.realtime()) {
+			returnToHand(owner);
+
+			((MissileSprite) owner.getSprite().getParent()
+					.recycle(MissileSprite.class)).reset(from, owner.getPos(),
+					this, null);
+			return;
+		}
 
 		((MissileSprite) owner.getSprite().getParent()
 				.recycle(MissileSprite.class)).reset(from, owner.getPos(),
-				this, () -> {
-					// First, return the item to its original inventory slot if it was equipped
-					if (throwSlot != null && throwSlot != Belongings.Slot.NONE) {
-						owner.getBelongings().setItemForSlot(this, throwSlot);
-					} else {
-						owner.collect(this);
-					}
+				this, () -> returnToHand(owner));
+	}
 
-					// Then, if it was in a quickslot, place it back in the quickslot as well
-					int qsIndex = getQuickSlotIndex();
-					if (qsIndex >= 0) {
-						Item quickslotItem = QuickSlot.getEarlyLoadItem(qsIndex);
-						if (quickslotItem == null || quickslotItem == this) {
-							// Quickslot is available, set the boomerang back to it
-							QuickSlot.selectItem(this, qsIndex);
-						}
-						// If quickslot is occupied by another item, just leave it in the inventory
-					}
-					QuickSlot.refresh(owner);
-				});
+	private void returnToHand(@NotNull final Char owner) {
+		// First, return the item to its original inventory slot if it was equipped
+		if (throwSlot != null && throwSlot != Belongings.Slot.NONE) {
+			owner.getBelongings().setItemForSlot(this, throwSlot);
+		} else {
+			owner.collect(this);
+		}
+
+		// Then, if it was in a quickslot, place it back in the quickslot as well
+		int qsIndex = getQuickSlotIndex();
+		if (qsIndex >= 0) {
+			Item quickslotItem = QuickSlot.getEarlyLoadItem(qsIndex);
+			if (quickslotItem == null || quickslotItem == this) {
+				// Quickslot is available, set the boomerang back to it
+				QuickSlot.selectItem(this, qsIndex);
+			}
+			// If quickslot is occupied by another item, just leave it in the inventory
+		}
+		QuickSlot.refresh(owner);
 	}
 
 	private boolean notUsableInMelee() {

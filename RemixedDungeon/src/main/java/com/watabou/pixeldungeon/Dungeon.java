@@ -462,6 +462,10 @@ public class Dungeon {
 
                 setHero(new Hero(GameLoop.getDifficulty()));
 
+                // MP step 3 (bd 5mmz): the run's collision tie-break offset,
+                // drawn here while the seeded stream is the run's own
+                hero.initTurnOffset();
+
                 heroClass.initHero(hero);
 
                 hero.levelId = DungeonGenerator.getEntryLevel();

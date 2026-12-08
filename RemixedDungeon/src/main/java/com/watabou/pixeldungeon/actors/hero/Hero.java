@@ -10,6 +10,7 @@ import com.nyrds.pixeldungeon.levels.objects.LevelObject;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.ml.actions.CharAction;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.EntityIdSource;
@@ -158,6 +159,7 @@ public class Hero extends Char {
     private static final String MAGIC_LEVEL = "magicLvl";
     private static final String AIMODE = "aiMode";
     private static final String HOSTILE = "hostile";
+    private static final String TURN_OFFSET = "turnOffset";
 
     // default ai state of an aiMode party hero (scripts/ai/HeroParty.lua)
     public static final String HERO_AI_STATE = "HeroParty";
@@ -172,6 +174,25 @@ public class Hero extends Char {
     // the set-hostile/peace orders and the friendly() dispatch change land
     // with the order log (bd 062h, vlzi step 4).
     private boolean hostile = false;
+
+    // MP step 3 (bd 5mmz, ruled 2026-12-07): small per-hero offset drawn once
+    // from the seeded stream when the hero joins the run. Not added to actor
+    // time (that would reshuffle level-entry order vs the mobs); it is the
+    // collision tie-break among equal-time heroes in Actor.nextActor - the
+    // timeline resolves who acts first without a stable "hero 1 always wins".
+    private float turnOffset = 0f;
+
+    // called exactly where a hero joins a run (new game / companion add):
+    // one draw per hero lifetime, then it rides the save
+    public void initTurnOffset() {
+        if (turnOffset == 0f) {
+            turnOffset = Random.Float(0.01f, 0.10f);
+        }
+    }
+
+    public float getTurnOffset() {
+        return turnOffset;
+    }
 
     @Override
     public void storeInBundle(Bundle bundle) {
@@ -193,6 +214,7 @@ public class Hero extends Char {
 
         bundle.put(AIMODE, aiMode);
         bundle.put(HOSTILE, hostile);
+        bundle.put(TURN_OFFSET, turnOffset);
     }
 
     @Override
@@ -219,6 +241,7 @@ public class Hero extends Char {
 
         aiMode = bundle.optBoolean(AIMODE, false); // saves predating aiMode stay manual
         hostile = bundle.optBoolean(HOSTILE, false); // saves predating MP are all-friendly
+        turnOffset = bundle.optFloat(TURN_OFFSET, 0f); // saves predating MP tie-break by seqKey
     }
 
     @Override
@@ -339,6 +362,10 @@ public class Hero extends Char {
 
         GLog.debug("action: %s", getCurAction());
 
+        // from here on the queued action is executing: a hit may interrupt the
+        // rest of it (a multi-step Move)
+        curActionStarted = true;
+
         getCurAction().act(this);
     }
 
@@ -356,6 +383,7 @@ public class Hero extends Char {
         }
 
         setCurAction(null);
+        curActionStarted = false;
     }
 
     @LuaInterface
@@ -363,8 +391,24 @@ public class Hero extends Char {
         setCurAction(lastAction);
         lastAction = null;
 
+        // a resumed action is a continuation - it may be interrupted again
+        curActionStarted = true;
+
         getControlTarget().setCurAction(getCurAction());
         getControlTarget().act();
+    }
+
+    // queued-but-not-yet-started actions survive a hit: with attacks resolving
+    // at queue time (bd 5mmz S2d) an enemy counter can land before the hero's
+    // turn inside the same input window - the animation deferral used to hide
+    // that, and a tap eaten by an unstarted action's interrupt is a regression.
+    // A started action (the remaining steps of a Move) still interrupts.
+    private boolean curActionStarted = false;
+
+    @Override
+    public void nextAction(CharAction action) {
+        curActionStarted = false;
+        super.nextAction(action);
     }
 
     public void itemPickedUp(Item item) {
@@ -411,7 +455,10 @@ public class Hero extends Char {
 
         setControlTarget(this);
 
-        if (!myMove()) {
+        if (!myMove() && curActionStarted) {
+            // see curActionStarted: a queued-but-unstarted action keeps its
+            // turn when a counter lands first (the old animation deferral
+            // guaranteed that order); only started actions interrupt
             interrupt();
         }
 

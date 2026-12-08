@@ -695,18 +695,38 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
             spend(attackDelay());
 
-            final int enemyPos = enemy.getPos();
-            final boolean realtime = Dungeon.realtime();
-
-            if (Dungeon.isCellVisible(enemyPos) && !realtime) {
-                getSprite().attack(enemyPos);
-            } else {
-                onAttackComplete();
-            }
+            meleeAnimated(enemy, enemy.getPos());
 
             return false;
         }
         return getCloserIfVisible(enemy.getPos());
+    }
+
+    // MP lockstep (bd 5mmz S2d): one melee resolution entry for hero and mob.
+    // Turn-based: the attack resolves at queue time; the swing animation is
+    // cosmetics and, when it plays, releases the parked actor on completion
+    // (CharSprite.onComplete). Realtime keeps its legacy callback pacing.
+    private void meleeAnimated(Char enemy, int enemyPos) {
+        final boolean realtime = Dungeon.realtime();
+
+        if (realtime) {
+            if (Dungeon.isCellVisible(enemyPos)) {
+                getSprite().attack(enemyPos);
+            } else {
+                onAttackComplete();
+                next();
+            }
+            return;
+        }
+
+        final boolean animated = hasSprite() && Dungeon.isCellVisible(enemyPos);
+        if (animated) {
+            getSprite().attack(enemyPos);
+        }
+        onAttackComplete();
+        if (!animated) {
+            next();
+        }
     }
 
     private Item arrowInBackpack() {
@@ -1247,6 +1267,12 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         next();
     }
 
+    // MP lockstep (bd 5mmz S2d): resolution only - the attack lands HERE, in
+    // queue order, never on the sprite's animation callback (wall-clock frame
+    // order, machine-paced: twins diverge on slow frames). Releasing the turn
+    // loop (`next()`) is the caller's business: while the swing animation
+    // plays the loop stays parked and is released by CharSprite.onComplete -
+    // visible pacing unchanged, computation pacing-independent.
     @LuaInterface
     public void onAttackComplete() {
         if (isAlive()) {
@@ -1264,7 +1290,6 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
             CharUtils.dispelInvisibility(this);
         }
-        next();
     }
 
     @LuaInterface
@@ -1292,20 +1317,36 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
         final int pos = getPos();
         final int enemyPos = enemy.getPos();
-        final boolean realtime = Dungeon.realtime();
 
         if (level().distance(pos, enemyPos) <= 1) {
-            if (Dungeon.isCellVisible(enemyPos) && !realtime) {
-                getSprite().attack(enemyPos);
-            } else {
-                onAttackComplete();
-            }
+            meleeAnimated(enemy, enemyPos);
         } else {
-            if (Dungeon.isPathVisible(pos, enemyPos) && !realtime) {
+            zapAnimated(pos, enemyPos);
+        }
+    }
+
+    // MP lockstep (bd 5mmz S2d): ranged resolution entry, same contract as
+    // meleeAnimated - the zap lands in queue order, the animation is
+    // cosmetics. Realtime keeps its legacy callback pacing.
+    private void zapAnimated(int pos, int enemyPos) {
+        final boolean realtime = Dungeon.realtime();
+
+        if (realtime) {
+            if (Dungeon.isPathVisible(pos, enemyPos)) {
                 getSprite().zap(enemyPos);
             } else {
                 onZapComplete();
             }
+            return;
+        }
+
+        final boolean animated = hasSprite() && Dungeon.isPathVisible(pos, enemyPos);
+        if (animated) {
+            getSprite().zap(enemyPos);
+        }
+        onZapComplete();
+        if (!animated) {
+            next();
         }
     }
 

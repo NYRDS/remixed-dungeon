@@ -357,7 +357,18 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             Statistics.duration = hero.actorTime();
         }
 
-        float heroTime = hero.actorTime();
+        // MP step 3 (bd 5mmz): pivot on the whole party - the slowest hero
+        // defines `now`, so the clamp can never pull a hero's pending turn
+        // forward. One hero: identical to the old active-hero pivot.
+        float heroTime = Float.MAX_VALUE;
+        for (Hero partyHero : Dungeon.heroes()) {
+            if (partyHero.valid()) {
+                heroTime = Math.min(heroTime, partyHero.actorTime());
+            }
+        }
+        if (heroTime == Float.MAX_VALUE) {
+            heroTime = hero.actorTime();
+        }
 
         now = heroTime;
 
@@ -434,6 +445,13 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         act();
     }
 
+    // MP lockstep contract (bd 5mmz S2d, vlzi step 3d): every early return
+    // below is a PRESENTATION THROTTLE - it may delay when the next turn
+    // runs, never what it computes. The simulation itself is pacing-free:
+    // attacks/throws/zaps resolve at queue time (Char.meleeAnimated /
+    // zapAnimated / Item.cast), sprite callbacks only release parked actors,
+    // and no branch here reads wall-clock state (Hero.timeout()'s escape is
+    // an opt-in accessibility limit, default off = Infinity).
     public static void processTurnBased(float elapsed) {
         Hero hero = Dungeon.hero();
         if(!hero.isAlive()) {
@@ -597,6 +615,16 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             boolean hero1 = a1 instanceof Hero, hero2 = a2 instanceof Hero;
             if (hero1 != hero2) {
                 return hero1 ? -1 : 1;
+            }
+            if (hero1) {
+                // MP step 3 (bd 5mmz, ruled 2026-12-07): two heroes acting at
+                // the same time are separated by the per-hero start offset
+                // drawn once from the seeded stream - the timeline decides
+                // who acts first, not a stable "hero 1 always wins"
+                int byOffset = Float.compare(((Hero) a1).getTurnOffset(), ((Hero) a2).getTurnOffset());
+                if (byOffset != 0) {
+                    return byOffset;
+                }
             }
             // remaining ties fall back to insertion order, not set order
             return Integer.compare(a1.seqKey, a2.seqKey);

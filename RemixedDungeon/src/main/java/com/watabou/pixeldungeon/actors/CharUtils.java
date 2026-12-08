@@ -208,11 +208,26 @@ public class CharUtils {
 
     // extra-attack-anim bridge for lua mobs (Monk kick): lua can't hand
     // java a closure as a Callback - the coercion yields null silently -
-    // so the sprite callback is built java-side and the attack completes
-    // through the standard onAttackComplete flow when the anim ends
+    // so the sprite callback is built java-side.
+    // MP lockstep (bd 5mmz S2d): turn-based, the attack resolves HERE in
+    // queue order and the anim only releases the parked actor on completion
+    // (or immediately when the sprite lacks the anim). Realtime keeps the
+    // legacy resolve-on-anim-callback pacing.
     @LuaInterface
     public static void extraAttack(@NotNull Char ch, String anim) {
-        ch.getSprite().playExtra(anim, ch::onAttackComplete);
+        if (Dungeon.realtime()) {
+            // legacy realtime pacing, unchanged (incl. the silent no-op when
+            // the sprite lacks the anim)
+            ch.getSprite().playExtra(anim, ch::onAttackComplete);
+            return;
+        }
+
+        ch.onAttackComplete();
+        if (ch.getSprite().hasExtra(anim)) {
+            ch.getSprite().playExtra(anim, ch::next);
+        } else {
+            ch.next();
+        }
     }
 
     // Wraith spawn moved here from the deleted Wraith class (mob-lua migration,
@@ -457,32 +472,54 @@ public class CharUtils {
     // flight, attack on arrival, spend after the last lands. lua builds the
     // candidate list (FoV + range, scripts/lib/classArmorSpecials.lua); java
     // owns the sprite Callbacks - lua closures coerce to null there.
+    // MP lockstep (bd 5mmz S2d): turn-based, every attack and the spend land
+    // HERE in queue order; the missiles are cosmetics. Realtime keeps the
+    // legacy staggered-on-arrival pacing.
     @LuaInterface
     public static void volleyAttack(@NotNull Char user, @NotNull LuaValue targets) {
         Item proto = ItemFactory.itemByName("Shuriken");
-        java.util.Map<Callback, Char> inFlight = new java.util.HashMap<>();
 
-        for (int i = 1; i <= targets.length(); i++) {
-            Char target = (Char) targets.get(i).checkuserdata(Char.class);
+        if (Dungeon.realtime()) {
+            java.util.Map<Callback, Char> inFlight = new java.util.HashMap<>();
 
-            Callback callback = new Callback() {
-                @Override
-                public void call() {
-                    user.attack( inFlight.get( this ) );
-                    inFlight.remove( this );
-                    if (inFlight.isEmpty()) {
-                        user.spend( user.attackDelay() );
+            for (int i = 1; i <= targets.length(); i++) {
+                Char target = (Char) targets.get(i).checkuserdata(Char.class);
+
+                Callback callback = new Callback() {
+                    @Override
+                    public void call() {
+                        user.attack( inFlight.get( this ) );
+                        inFlight.remove( this );
+                        if (inFlight.isEmpty()) {
+                            user.spend( user.attackDelay() );
+                        }
                     }
-                }
-            };
+                };
 
-            ((MissileSprite) user.getSprite().getParent().recycle( MissileSprite.class )).
-                reset( user.getPos(), target.getPos(), proto, callback );
+                ((MissileSprite) user.getSprite().getParent().recycle( MissileSprite.class )).
+                    reset( user.getPos(), target.getPos(), proto, callback );
 
-            inFlight.put( callback, target );
+                inFlight.put( callback, target );
+            }
+
+            if (!inFlight.isEmpty()) {
+                user.getSprite().zap( user.getPos() );
+            }
+            return;
         }
 
-        if (!inFlight.isEmpty()) {
+        final int count = targets.length();
+        for (int i = 1; i <= count; i++) {
+            Char target = (Char) targets.get(i).checkuserdata(Char.class);
+
+            user.attack(target);
+
+            ((MissileSprite) user.getSprite().getParent().recycle( MissileSprite.class )).
+                reset( user.getPos(), target.getPos(), proto, null );
+        }
+
+        if (count > 0) {
+            user.spend( user.attackDelay() );
             user.getSprite().zap( user.getPos() );
         }
     }

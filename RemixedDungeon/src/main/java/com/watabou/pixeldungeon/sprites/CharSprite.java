@@ -184,7 +184,13 @@ public class CharSprite extends CompositeMovieClip implements Tweener.Listener, 
             play(extras.get(key));
         }
     }
-    
+
+    // can playExtra(key, cb) actually play? callers that hang a release (or a
+    // legacy resolution) on the callback must know when no callback will fire
+    public boolean hasExtra(String key) {
+        return extras.containsKey(key);
+    }
+
     public void playExtra(String key, Callback callback) {
         if (extras.containsKey(key)) {
             if (callback != null) {
@@ -634,14 +640,19 @@ public class CharSprite extends CompositeMovieClip implements Tweener.Listener, 
                     }
 
                     if (anim == attack) {
+                        // MP lockstep (bd 5mmz S2d): the attack resolved at
+                        // queue time (Char.meleeAnimated) - the finished swing
+                        // only releases the parked actor
                         if (!realtime) {
-                            chr.onAttackComplete();
+                            chr.next();
                         }
                         resetIfNotDying();
                         return;
                     } else if (anim == zap) {
+                        // same contract: zap resolved in queue order
+                        // (Char.zapAnimated / Item.cast); release only
                         if (!realtime) {
-                            chr.onZapComplete();
+                            chr.next();
                         }
                         resetIfNotDying();
                         return;

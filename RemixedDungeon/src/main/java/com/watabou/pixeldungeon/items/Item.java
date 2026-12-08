@@ -1984,10 +1984,20 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
                 recycle(MissileSprite.class));
 
         int finalCell = cell;
-        sprite.reset(pos, cell, this, () -> {
+        if (Dungeon.realtime()) {
+            // legacy realtime pacing: spend + effects land on missile arrival
+            sprite.reset(pos, cell, this, () -> {
+                user.spend(finalDelay);
+                item.onThrow(finalCell, user, enemy);
+            });
+        } else {
+            // MP lockstep (bd 5mmz S2d): the throw settles HERE, in queue
+            // order - the spend and every onThrow roll must not wait on the
+            // missile sprite's wall-clock arrival. The missile is cosmetics.
             user.spend(finalDelay);
             item.onThrow(finalCell, user, enemy);
-        });
+            sprite.reset(pos, cell, this, null);
+        }
     }
 
     @NotNull

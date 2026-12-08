@@ -3167,6 +3167,8 @@ public class DebugEndpoints {
                 if (cls != null) {
                     Hero companion = new Hero(GameLoop.getDifficulty());
                     HeroClass.valueOf(cls).initHero(companion);
+                    // MP step 3 (bd 5mmz): companion collision tie-break offset
+                    companion.initTurnOffset();
                     added[0] = Dungeon.addHero(companion, Level.INVALID_CELL);
                 }
                 if (target > 0 && target <= Dungeon.heroes().size()) {

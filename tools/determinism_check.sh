@@ -79,6 +79,8 @@ for i=1,#rows do ms[#ms+1] = rows[i].s end
 P[#P+1] = "mobs="..table.concat(ms,";")
 local h = D.hero
 P[#P+1] = "hero="..h:getEntityKind().."|"..h:getPos().."|"..h:hp().."|"..h:gold().."|"..tostring(h:getHeroClass())
+-- MP step 3 (bd 5mmz): the seeded collision offset must draw identically in twin runs
+P[#P+1] = "turnOffset="..tostring(h:getTurnOffset())
 local bf = h:buffs()
 local bt = bf:toArray()
 local bnames = {}
@@ -269,6 +271,8 @@ hero_pos() { # port -> hero cell
 }
 
 walk() { # port steps - one adjacent-cell move per step, a few turns in between
+  # bd 5mmz S2d / c996: settle on the ready barrier before every handle, so
+  # each tap lands on the same sim state regardless of machine frame pacing
   local port=$1 steps=$2
   local pos_before moved trail=""
   pos_before=$(hero_pos "$port")
@@ -277,6 +281,7 @@ walk() { # port steps - one adjacent-cell move per step, a few turns in between
     local cell pos
     for cell in $(lua_result "$WORK/cell.json" | tr ',' ' '); do
       [[ "$cell" =~ ^[0-9]+$ ]] || continue
+      settle "$port" || { WALK_FAILED=1; return; }
       pos=$(hero_pos "$port")
       # hero:handle(cell) = the tap flow minus the window: acts at once
       curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($cell) return RPD.Dungeon.hero:getPos()" > "$WORK/move.json"
@@ -309,6 +314,11 @@ combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
   # heal + short Poison for the buff-tick rolls. Every roll lands on the game
   # stream: attack/defense/damage, death dropAll + carcass, loot spawn drop,
   # poison ticks.
+  # bd 5mmz S2d: attacks resolve at queue time now - the old animation pacing
+  # silently ate every other swing of a speed-2 mob (a restarted anim never
+  # fires the pending onComplete), so the rat's DPS ~doubled and the lvl-1
+  # hero can lose the dice race. The leg exercises combat rolls, not a fair
+  # fight: top the hero up every round so the outcome stays deterministic.
   local port=$1 rounds rat res
   settle "$port" || { COMBAT_FAILED=1; return; }
   curl_get "$port" "/debug/run_lua" "code=$(combat_setup_lua | tr '\n' ' ')" > "$WORK/spawn.json"
@@ -318,6 +328,9 @@ combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
   echo "   combat: hostile rat id $rat"
   for rounds in $(seq 1 24); do
     settle "$port" || { COMBAT_FAILED=1; return; }
+    # top the hero up (no RNG in heal) so the rat's now-fully-landing swings
+    # cannot end the leg early - see the pacing note above
+    curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:heal(50, RPD.Dungeon.hero) return 'healed'" > /dev/null
     curl_get "$port" "/debug/run_lua" "code=$(find_rat_lua "$rat" | tr '\n' ' ')" > "$WORK/rat.json"
     res=$(lua_result "$WORK/rat.json")
     [ "$res" = "RAT_GONE" ] && break
