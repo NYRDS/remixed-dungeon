@@ -324,14 +324,90 @@ def run():
     ticks(3)
     check(all(h["time"] > 0 and h["alive"] for h in heroes()), "party ticks on the new level")
 
+    print("D2b special senses in the per-viewer fov (bd jgxi)")
+    # computeViewerFov must be pure: the special senses (mind vision mob
+    # marks, pet 3x3) must land in the CALLER's array. Before the fix they
+    # wrote the shared fieldOfView field, so the presentation cache
+    # (Dungeon.visible = union of per-viewer scratches) never saw them while
+    # the sim union did - vis < fov is the bug signature. Needs fog of war,
+    # so it runs on the sewer (town is noFogOfWar = everything visible =
+    # nothing to prove).
+    # far rat, out of everyone's sight: its 3x3 only appears via the sense
+    mvfar = lua(
+        "local D=RPD.Dungeon local L=D.level local me=D.hero "
+        "local best=-1 for c=0,L:getLength()-1 do "
+        "if L:isPassable(c) and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
+        "return best")
+    check(int(mvfar) > 0, "far cell for the mind-vision rat found")
+    mvwhere = free_neighbour(str(mvfar))
+    mvx, mvy = map(int, mvwhere.split())
+    get("spawn_at", **{"entity": "mob", "value": "Rat", "x": mvx, "y": mvy})
+    time.sleep(1.0)
+    settle()
+    base = lua(VIS_COUNT)
+    base_vis, base_fov = map(int, base.split())
+    check(base_vis == base_fov, "friendly cache matches the union before the buff (%s)" % base)
+    lua("local D=RPD.Dungeon RPD.Buffs.Buff:prolong(D.hero, 'MindVision', 1000) "
+        "D:observe() return 'mv on'")
+    time.sleep(1.5)
+    settle()
+    mv = lua(VIS_COUNT)
+    mv_vis, mv_fov = map(int, mv.split())
+    check(mv_vis > base_vis, "mind vision marks reach the presentation cache (%d -> %d)" % (base_vis, mv_vis))
+    check(mv_vis == mv_fov, "mind vision marks match the sim union (%d vs %d)" % (mv_vis, mv_fov))
+    lua("local D=RPD.Dungeon RPD.removeBuff(D.hero, 'MindVision') D:observe() return 'mv off'")
+    time.sleep(1.0)
+    settle()
+    base2 = lua(VIS_COUNT)
+    base2_vis, base2_fov = map(int, base2.split())
+    check(base2_vis == base2_fov, "cache matches the union with the buff gone (%s)" % base2)
+
+    print("D2c pet sight gating (bd jgxi)")
+    # pets extend the hero's sight only while the hero actually sees the pet,
+    # and the gate must read the caller's array. The active (first) hero's
+    # pass runs on a false-filled union, so a gate on the FIELD never fired
+    # for her at all - the pet patch was missing from both caches; the fix
+    # makes it reach BOTH (increase) and keeps vis == fov.
+    petcell = lua(
+        "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local me=D.hero "
+        "local best=-1 for c=0,L:getLength()-1 do "
+        "if L:isPassable(c) and not RPD.Actor:findChar(c) and L.fieldOfView[c+1] "
+        "and L:distance(c,me:getPos())>4 then "
+        "local patch=false for dy=-1,1 do for dx=-1,1 do local q=c+dx+dy*w "
+        "if q>=0 and q<L:getLength() and not L.fieldOfView[q+1] and L.discoverable[q+1] "
+        "then patch=true end end end "
+        "if patch then best=c end end end return best")
+    check(int(petcell) > 0, "visible pet cell with an unseen 3x3 neighbour found")
+    pet = lua(
+        "local D=RPD.Dungeon local L=D.level local rat "
+        "for _,m in ipairs(jarr(L.mobs)) do if m:getEntityKind()=='Rat' and not m:isPet() then rat=m end end "
+        "if not rat then return 'norat' end "
+        "local c=%d rat:teleportTo(c) RPD.Mob:makePet(rat, D.hero:getId()) "
+        "D:observe() return 'pet@'..c" % int(petcell))
+    check(pet.startswith("pet@"), "rat re-pinned where its 3x3 pokes past the hero's sight, made the hero's pet (%s)" % pet)
+    time.sleep(1.5)
+    settle()
+    petv = lua(VIS_COUNT)
+    pet_vis, pet_fov = map(int, petv.split())
+    check(pet_vis > base2_vis, "seen pet extends the presentation cache (%d -> %d)" % (base2_vis, pet_vis))
+    check(pet_vis == pet_fov, "pet sight matches the sim union (%d vs %d)" % (pet_vis, pet_fov))
+    lua("local D=RPD.Dungeon local L=D.level local rat "
+        "for _,m in ipairs(jarr(L.mobs)) do if m:getEntityKind()=='Rat' and m:isPet() then "
+        "rat=m end end if rat then rat:teleportTo(%s) end return 'pet parked'" % mvfar)
+    time.sleep(1.0)
+    settle()
+
     print("F targeting")
-    # the passive warrior goes far from the active mage; a rat next to him must hunt HIM
+    # the passive warrior goes far from the active mage; a rat next to him must hunt HIM.
+    # The rat is chunky (50hp, topped-up warrior) so the dice race can't kill it
+    # before its first landed hit - the warrior's Sleeping->seekRevenge
+    # retaliation used to win that race and make this check flaky.
     far = lua(
         "local D=RPD.Dungeon local L=D.level local me=D.hero "
         "local w=D:heroes():get(1) "
         "local best=-1 for c=0,L:getLength()-1 do "
         "if L:isPassable(c) and not RPD.Actor:findChar(c) and L:distance(c,me:getPos())>8 then best=c end end "
-        "w:teleportTo(best) return best")
+        "w:teleportTo(best) w:heal(50, w) return best")
     time.sleep(1.5)
     settle()
     where = free_neighbour(str(far))
@@ -339,25 +415,47 @@ def run():
     get("spawn_at", **{"entity": "mob", "value": "Rat", "x": x, "y": y})
     hunted = lua(
         "local D=RPD.Dungeon local rat "
-        "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' then rat=m end end "
+        "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' and not m:isPet() then rat=m end end "
         "if not rat then return 'NO RAT' end "
         "local w=D:heroes():get(1) "
-        "RPD.setAi(rat,'HUNTING') rat:setEnemy(w) "
+        "RPD.setAi(rat,'HUNTING') rat:setEnemy(w) rat:hp(50) rat:heal(50, rat) "
         "return tostring(D.level:distance(rat:getPos(),w:getPos()))..' '..D.level:distance(rat:getPos(),D.hero:getPos())")
     print("  rat: adjacent to passive / cells from active:", hunted)
     near, far_dist = hunted.split()
     check(near == "1" and int(far_dist) > 8, "rat set up next to the passive hero, far from the active one")
     hp_before = [h["hp"] for h in heroes()]
     hp_active = active()["hp"]
-    ticks(6)
+    for _ in range(30):   # a landed hit within 30 ticks (~15 rat attacks) is near-certain
+        get("wait_ticks", ticks=1)
+        time.sleep(1.0)
+        now_hp = heroes()[1]["hp"]
+        if now_hp < hp_before[1]:
+            break
+        # keep the rat at 50hp (hp() setter bypasses the ht cap, heal() can't)
+        # and the warrior topped up: the leg races the rat's dice, not deaths
+        lua("local D=RPD.Dungeon local w=D:heroes():get(1) local rat "
+            "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' then rat=m end end "
+            "if rat then rat:hp(50) end w:heal(50, w) return 'ok'")
     show("under attack")
-    check(heroes()[1]["hp"] < hp_before[1], "passive hero takes damage")
+    check(now_hp < hp_before[1], "passive hero takes damage")
     check(active()["hp"] == hp_active, "active hero is not hit from afar")
+    # cleanup: the chunky rat must not chase the warrior into the next legs
+    # (last non-pet Rat = the one we just spawned; the D2c pet stays alive)
+    lua("local D=RPD.Dungeon local rat "
+        "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' and not m:isPet() then rat=m end end "
+        "if rat then rat:damage(999, D.hero) end return 'rat cleared'")
+    time.sleep(1.0)
+    settle()
 
     print("F2 ai mode")
-    # an aiMode passive hero fights for itself and follows the party
-    # put the passive warrior and the rat into a mob-free zone so the rat is
-    # the only hostile in sight (chooseEnemy picks the nearest one)
+    # an aiMode passive hero fights for itself and follows the party.
+    # Decisiveness rules (206m): aiMode goes on BEFORE the hostile is placed,
+    # so HeroParty.act has already run (and idled) before any damage; and the
+    # state tag is asserted after every phase - gotDamage used to seekRevenge
+    # the hero into Hunting/Wandering, which still killed the rat and still
+    # stepped (half speed), so the old step-count gate could not tell
+    # HeroParty.act from that fallback at all.
+    # put the passive warrior into a mob-free zone far from the active hero
     zone = lua(
         "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local me=D.hero "
         "local best=-1 for c=0,L:getLength()-1 do "
@@ -369,18 +467,36 @@ def run():
     lua("local w=RPD.Dungeon:heroes():get(1) w:teleportTo(%s) return 'ok'" % zone)
     time.sleep(1.5)
     settle()
+    lua("local D=RPD.Dungeon local w=D:heroes():get(1) w:setAiMode(true) return 'ok'")
+    time.sleep(0.5)
+    settle()
+    tag0 = lua("local w=RPD.Dungeon:heroes():get(1) return w:getState():getTag()")
+    check(tag0 == "HeroParty", "aiMode hero runs the HeroParty state (%s)" % tag0)
+    # pin a fresh 1-hp rat next to the ai hero's CURRENT cell - it may have
+    # already started following while settling (a broken act idles in place
+    # instead, so the kill below can only come from HeroParty.act). Fresh
+    # spawn, not "first Rat in mobs": F1's rat may be dead (the warrior
+    # retaliates) and natives may be absent.
+    ratwin = free_neighbour(str(lua("local D=RPD.Dungeon return D:heroes():get(1):getPos()")))
+    rx, ry = map(int, ratwin.split())
+    get("spawn_at", **{"entity": "mob", "value": "Rat", "x": rx, "y": ry})
     placed = lua(
-        "local D=RPD.Dungeon local L=D.level local w=L:getWidth() local rat "
-        "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' then rat=m end end "
+        "local D=RPD.Dungeon local rat "
+        "for _,m in ipairs(jarr(D.level.mobs)) do if m:getEntityKind()=='Rat' and not m:isPet() then rat=m end end "
         "if not rat then return 'norat' end "
-        "local p=%d local c=-1 for dy=-1,1 do for dx=-1,1 do local q=p+dx+dy*w "
-        "if (dx~=0 or dy~=0) and q>=0 and q<L:getLength() and L:isPassable(q) and not RPD.Actor:findChar(q) then c=q end end end "
-        "if c<0 then return 'nocell' end "
-        "rat:teleportTo(c) rat:hp(1) return 'rat@'..c" % int(zone))
+        "local w=D:heroes():get(1) RPD.setAi(rat,'HUNTING') rat:setEnemy(w) rat:hp(1) "
+        "return 'rat@'..rat:getPos()")
     check(placed.startswith("rat@"), "rat pinned next to the ai hero, 1 hp (%s)" % placed)
-    lua("local D=RPD.Dungeon local w=D:heroes():get(1) w:setAiMode(true) "
-        "return tostring(w:isAiMode())..' '..w:getState():getTag()")
-    ticks(6)
+    for _ in range(6):   # per-tick trace of the ai hero while the rat window runs
+        get("wait_ticks", ticks=1)
+        time.sleep(1.0)
+        print("    ratwin: " + lua(
+            "local D=RPD.Dungeon local w=D:heroes():get(1) local n=D:heroes():size() "
+            "local rat local rtag,rhp='GONE','' for _,m in ipairs(jarr(D.level.mobs)) do "
+            "if m:getEntityKind()=='Rat' and not m:isPet() then rat=m rtag=m:getState():getTag() rhp=m:hp() end end "
+            "return 'n='..n..' tag='..w:getState():getTag()..' aim='..tostring(w:isAiMode())"
+            "..' whp'..w:hp()..'@'..w:getPos()..' rat='..tostring(rtag)..' hp'..tostring(rhp)"
+            "..'@'..tostring(rat and rat:getPos() or -1)"))
     # native rats share the kind, so count hostiles near the ai hero: our
     # 1-hp rat must be gone from its zone
     near = int(lua(
@@ -389,6 +505,8 @@ def run():
         "if not m:friendly(w) and L:distance(m:getPos(),w:getPos())<3 then near=near+1 end end "
         "return near"))
     check(near == 0, "aiMode hero finished the 1-hp rat (%d hostiles still near)" % near)
+    tag1 = lua("local w=RPD.Dungeon:heroes():get(1) return w:getState():getTag()")
+    check(tag1 == "HeroParty", "fights from inside HeroParty, never ejected (%s)" % tag1)
     # follow: send the ai hero away from the active one, it must close in
     far2 = lua(
         "local D=RPD.Dungeon local L=D.level local me=D.hero "
@@ -427,6 +545,12 @@ def run():
     # the line distance while the path shrinks by one. One step per turn is
     # the expected pace (HeroParty stepTo pays the step once)
     check(steps >= 4, "aiMode hero follows the active hero (%d steps in 12 turns)" % steps)
+    # stepping with the tag still HeroParty means the steps came from
+    # HeroParty.act itself - a dead script idles (MobAi.actGuarded swallows
+    # the error into an idle TICK), so this pair of checks is what proves the
+    # state is alive, not just that the hero moved somehow
+    tagf = lua("local w=RPD.Dungeon:heroes():get(1) return w:getState():getTag()")
+    check(tagf == "HeroParty", "still HeroParty after the follow window (%s)" % tagf)
     # aiMode survives save/reload (optBoolean default false keeps old saves)
     get("reload_game")
     for _ in range(20):
