@@ -1378,7 +1378,19 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             getSprite().operate(cell);
             onComplete.call();
         } else {
-            getSprite().operate(cell, onComplete);
+            // MP lockstep (bd cvrq): the operate settles HERE, in queue order
+            // - heap.open rolls and unlocks must not wait on the animation's
+            // last frame (CharSprite.onComplete operate branch). The anim is
+            // release-only; without a sprite no completion ever fires, so
+            // release directly. The closures end in hero.next() - a no-op
+            // once current has moved on (Actor.next guards current==this).
+            if (hasSprite()) {
+                getSprite().operate(cell);
+            }
+            onComplete.call();
+            if (!hasSprite()) {
+                onOperateComplete();
+            }
         }
     }
 

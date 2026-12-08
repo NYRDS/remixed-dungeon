@@ -17,10 +17,21 @@ local function kickAttack(self, enemy, chance)
     self:spend(self:attackDelay())
     self:getSprite():turnTo(self:getPos(), enemy:getPos())
 
-    if RPD.Dungeon:isCellVisible(enemy:getPos()) and not RPD.Dungeon:realtime() then
-        RPD.CharUtils:extraAttack(self, "kick")
+    if RPD.Dungeon:realtime() then
+        -- realtime keeps the legacy pacing: resolve on the extra-anim
+        -- callback; an invisible target resolves without any anim
+        if RPD.Dungeon:isCellVisible(enemy:getPos()) then
+            RPD.CharUtils:extraAttack(self, "kick")
+        else
+            self:onAttackComplete()
+        end
     else
-        self:onAttackComplete()
+        -- MP lockstep (bd cvrq): extraAttack resolves + releases in queue
+        -- order regardless of visibility - the anim is cosmetics. The old
+        -- invisible branch ended in onAttackComplete alone, which no longer
+        -- releases the queue (S2) - a Senior kicking an unseen target parked
+        -- forever.
+        RPD.CharUtils:extraAttack(self, "kick")
     end
     return true
 end

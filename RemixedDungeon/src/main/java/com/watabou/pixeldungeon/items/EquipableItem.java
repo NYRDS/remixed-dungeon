@@ -715,12 +715,20 @@ public class EquipableItem extends Item implements UnknownItem {
 	@LuaInterface
 	public void leapTo(@NotNull Char user, int dest) {
 		final int origin = user.getPos();
-		((HeroSpriteDef) user.getSprite()).jump(origin, dest, () -> {
+		final Runnable landing = () -> {
 			user.placeTo(dest);
 			user.level().press(dest, user);
 			user.observe();
 			kindScript.runOptionalNoRet("leapLanded", user, dest, origin);
-		});
+		};
+		if (Dungeon.realtime()) {
+			((HeroSpriteDef) user.getSprite()).jump(origin, dest, landing::run);
+		} else {
+			// MP lockstep (bd cvrq): the landing settles HERE, in queue order
+			// - the jump tween is cosmetics (null callback)
+			((HeroSpriteDef) user.getSprite()).jump(origin, dest, null);
+			landing.run();
+		}
 	}
 
 	private boolean inHandler() {
@@ -2657,8 +2665,30 @@ public class EquipableItem extends Item implements UnknownItem {
 		curCharges(curCharges() - 1);
 	}
 
-	// was Wand.fx: the missile visuals; the special flows stay java-side
+	// was Wand.fx: the missile visuals; the special flows stay java-side.
+	// MP lockstep (bd cvrq): turn-based resolves the zap HERE, in queue order
+	// (mirror Char.meleeAnimated / Item.cast) - the missile/arc visuals run
+	// with a null callback and complete nothing on arrival. Realtime keeps
+	// the legacy frame-paced completion (WandOfBlink's zap un-hides the
+	// sprite, so firing it under a hidden sprite is safe too).
 	private void wandFx(int cell, Callback callback) {
+		if (!Dungeon.realtime()) {
+			switch (wandFx) {
+				case "lightning":
+					ItemUtils.lightningArc(this, cell, null);
+					break;
+				case "blink":
+					getOwner().getSprite().setVisible(false);
+					MagicMissile.whiteLight(getOwner().getSprite().getParent(), getOwner().getPos(), cell, null);
+					Sample.INSTANCE.play(Assets.SND_ZAP);
+					break;
+				default:
+					magicMissileByName(wandFx, getOwner().getSprite().getParent(), getOwner().getPos(), cell, null);
+					Sample.INSTANCE.play(Assets.SND_ZAP);
+			}
+			callback.call();
+			return;
+		}
 		switch (wandFx) {
 			case "deathray":
 				// WandOfDisintegration: the ray draws to the clamped end of the

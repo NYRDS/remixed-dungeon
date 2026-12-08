@@ -179,6 +179,55 @@ RPD.Dungeon.hero:heal(50, RPD.Dungeon.hero)
 RPD.affectBuff(RPD.Dungeon.hero, "Poison", 3)
 return "poisoned"'
 
+# bd cvrq gate: wand zaps resolve at queue time in turn-based (magic missile
+# -> default missile branch, lightning -> arc + chain target pick, whose
+# neighbor set must be stably ordered - bd zx8h). Zaps land via mobWandUse:
+# no charge/spend side effects, just the fx pass + onZap rolls in-queue.
+wand_zap_lua() {
+  cat <<EOF
+local RPD = require "scripts/lib/commonClasses"
+local D = RPD.Dungeon
+local L = D.level
+local rat = nil
+local m = L.mobs:toArray()
+for i=1,L.mobs:size() do
+  if m[i]:getId() == $1 then rat = m[i] end
+end
+if rat == nil then return "RAT_GONE" end
+RPD.Dungeon.hero:heal(50, RPD.Dungeon.hero)
+local wand = RPD.createItem("$2")
+wand:mobWandUse(D.hero, rat:getPos())
+return "zapped@" .. rat:getPos()
+EOF
+}
+
+wand_zap() { # port - zap a fresh hostile rat until it dies (cap 12): magic
+  # missile first, lightning for the finish; the chain arc may jump to the
+  # hero (adjacent) - the heal inside wand_zap_lua keeps the leg
+  # deterministic. Reuses combat_setup_lua for the rat (a second ShortSword
+  # rides the same deterministic collect/equip path in both twins).
+  local port=$1 rounds rat res wand
+  settle "$port" || { COMBAT_FAILED=1; return; }
+  curl_get "$port" "/debug/run_lua" "code=$(combat_setup_lua | tr '\n' ' ')" > "$WORK/spawn.json"
+  res=$(lua_result "$WORK/spawn.json")
+  [[ "$res" == rat@* ]] || { echo "wand_zap: spawn failed: $res"; COMBAT_FAILED=1; return; }
+  rat=${res#rat@}
+  for rounds in $(seq 1 12); do
+    settle "$port" || { COMBAT_FAILED=1; return; }
+    wand=WandOfMagicMissile
+    [ $((rounds % 2)) -eq 0 ] && wand=WandOfLightning
+    curl_get "$port" "/debug/run_lua" "code=$(wand_zap_lua "$rat" "$wand" | tr '\n' ' ')" > "$WORK/zap.json"
+    res=$(lua_result "$WORK/zap.json")
+    [ "$res" = "RAT_GONE" ] && break
+    [[ "$res" == zapped@* ]] || { echo "wand_zap: zap failed: $res"; COMBAT_FAILED=1; return; }
+    curl_get "$port" "/debug/wait_ticks" "ticks=2" > /dev/null
+  done
+  curl_get "$port" "/debug/run_lua" "code=$(find_rat_lua "$rat" | tr '\n' ' ')" > "$WORK/rat.json"
+  res=$(lua_result "$WORK/rat.json")
+  [ "$res" = "RAT_GONE" ] || { echo "combat: wand zaps failed to kill the rat in 12 rounds"; COMBAT_FAILED=1; return; }
+  echo "   combat: rat zapped down after $rounds wand rounds"
+}
+
 json_field() { # file key -> value of "key":<json scalar>
   python3 -I -c '
 import json,sys
@@ -346,6 +395,7 @@ combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
   curl_get "$port" "/debug/run_lua" "code=$buff_lua" > "$WORK/buff.json"
   res=$(lua_result "$WORK/buff.json")
   [ "$res" = "poisoned" ] || { echo "combat: buff leg failed: $res"; COMBAT_FAILED=1; return; }
+  wand_zap "$port"
   idle "$port" 3
 }
 

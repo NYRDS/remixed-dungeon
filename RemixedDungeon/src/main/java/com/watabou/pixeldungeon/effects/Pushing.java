@@ -4,6 +4,7 @@ package com.watabou.pixeldungeon.effects;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.EventCollector;
 import com.watabou.noosa.Visual;
+import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -30,6 +31,15 @@ public class Pushing extends Actor {
 	protected void act() {
 		if (effect == null) {
 			effect = new Effect();
+		}
+		if (!Dungeon.realtime() && ch.valid()) {
+			// MP lockstep (bd cvrq): the pushed char lands HERE, in queue
+			// order - Level.spawnMob relies on this landing to move the mob
+			// off fromCell, and a frame-paced one made that transient stretch
+			// over wall-clock frames (c996 class). The glide below is
+			// presentation-only. (Headless chars have no sprite: the old
+			// Effect guard skipped the landing entirely.)
+			ch.placeTo(to);
 		}
 		deactivateActor();
 	}
@@ -89,9 +99,16 @@ public class Pushing extends Actor {
 				GLog.debug("pushing %s (%d) %d->%d complete", ch, ch.getPos(), from, to);
 				killAndErase();
 				Actor.remove( Pushing.this );
-				ch.placeTo(to);
-				sprite.place(to);
-				next();
+				if (Dungeon.realtime()) {
+					// legacy frame-paced landing (see Pushing.act)
+					ch.placeTo(to);
+					sprite.place(to);
+					next();
+				} else {
+					// MP lockstep: landed in Pushing.act already - snap the
+					// sprite to the destination and go
+					sprite.place(to);
+				}
 			}
 		}
 	}
