@@ -5,7 +5,9 @@
 local RPD   = require "scripts/lib/commonClasses"
 local well  = require "scripts/lib/wellbase"
 
-local Potion = luajava.bindClass("com.watabou.pixeldungeon.items.potions.Potion")
+-- was Potion.heal; the potions package folded into the Item root, the static
+-- heal shim lives on Item (RPD.Scroll binds it). No bindClass of deleted
+-- classes from lua here - it broke the ScriptBlob init for the whole well.
 
 return well.init{
     desc = function()
@@ -23,7 +25,7 @@ return well.init{
 
     affectHero = function(self, water, hero)
         RPD.playSound("snd_drink")
-        Potion:heal(hero, 1)
+        RPD.Scroll:heal(hero, 1)
         hero:getBelongings():uncurseEquipped()
         hero:hunger():satisfy(RPD.BuffFactory.HUNGER_STARVING)
         RPD.Sfx.CellEmitter:get(water:pos()):start(RPD.Sfx.ShaftParticle.FACTORY, 0.2, 3)
