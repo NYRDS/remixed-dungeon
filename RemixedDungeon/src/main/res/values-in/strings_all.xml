@@ -991,6 +991,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Plague Doctors suffer great accuracy penalties without beloved Bone Saw in hand and cannot use ranged weapons.</string>
     <string name="HeroClass_Priest">Imam</string>
     <string name="HeroClass_PriestPerks_0">Pastor memulai dengan 12 poin Kekuatan dan sebuah tongkat panjang.</string>
+    <string name="HeroClass_PriestPerks_3">Jubah pertempuran Pastor dapat dipanggil untuk Menguduskan: ledakan suci yang membakar kumat di sekitarnya (iblis menerima setengah kerusakan) dan memberkati pemakainya.</string>
     <string name="HeroClass_PriestPerks_5">Pendeta memulai dengan 12 poin mana.</string>
     <string name="HeroClass_Rog">penjahat</string>
     <string name="HeroClass_RogPerks_0">Penjahat mulai dengan cincin kegelapan+1.</string>
@@ -3095,6 +3096,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

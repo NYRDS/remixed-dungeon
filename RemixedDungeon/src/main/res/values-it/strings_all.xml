@@ -2379,6 +2379,7 @@ Potrebbe bruciare?</string>
     <string name="Viscosity_Status">differito %d</string>
     <string name="Viscosity_Txt">%s della viscosità</string>
     <string name="VkPlayLink_failed">Impossibile confermare l\'acquisto. Controlla la connessione internet e riprova.</string>
+    <string name="VkPlayLink_idle">Accedi con il tuo VK ID per collegare l\'acquisto e disabilitare la pubblicità.</string>
     <string name="VkPlayLink_linked">La pubblicità è disabilitata fino al %s.</string>
     <string name="VkPlayLink_noConnection">Impossibile raggiungere il servizio di verifica. Controlla la connessione internet e riprova.</string>
     <string name="VkPlayLink_row">VK Play: collega l\'app mobile</string>
@@ -3115,6 +3116,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

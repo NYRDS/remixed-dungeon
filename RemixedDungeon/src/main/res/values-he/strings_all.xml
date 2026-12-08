@@ -1192,6 +1192,7 @@
     <string name="WndCatalogus_Title">קטלוגים</string>
     <string name="WndCryptoDonate_bitcoin">ביטקוין</string>
     <string name="WndCryptoDonate_copyAddress">העתק כתובת</string>
+    <string name="WndCryptoDonate_currency">מטבע</string>
     <string name="WndCryptoDonate_openWallet">פתח ארנק</string>
     <string name="WndCryptoDonate_ton">TON</string>
     <string name="WndCryptoDonate_warningText">אזהרה: תמיד אמת את הכתובת לפני שליחת כספים. עסקאות מטבעות קריפטוגרפיים אינן הפיכות!</string>
@@ -1755,6 +1756,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

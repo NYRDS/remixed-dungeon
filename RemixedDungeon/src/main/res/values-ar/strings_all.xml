@@ -500,6 +500,7 @@
     <string name="HeroClass_Elf">الجان</string>
     <string name="HeroClass_ElfPerks_2">يبدأ الجني بعبادة خشبية محسنة وحزمة من الأسهم.</string>
     <string name="HeroClass_ElfPerks_5">الجان أقل مهارة في استخدام أسلحة القتال القريب.</string>
+    <string name="HeroClass_Gnoll">غنول</string>
     <string name="HeroClass_GnollPerks_1">الغنول يبدأ بـ 5 نقاط صحة</string>
     <string name="HeroClass_GnollPerks_2">يبدأ الغنول بدون أي درع ولكن مع فأس حربية فريدة</string>
     <string name="HeroClass_GnollPerks_3">لا يستطيع الغنول القراءة أو الكتابة.</string>
@@ -1466,6 +1467,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
