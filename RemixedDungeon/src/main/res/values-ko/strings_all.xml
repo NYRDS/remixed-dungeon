@@ -237,6 +237,7 @@
     <string name="BishopQuest_2_1_Epilogue">아, 태양의 정수라니... 향이 다시 이 교회의 공기를 달콤하게 하겠군. 그대의 헌신이 늙은이의 마음을 따뜻하게 하오. 이 물약을 받게 — 내가 직접 만들었소.</string>
     <string name="BishopQuest_2_1_InProgress">저에게 _해바라기 씨앗 세 개_를 가져오세요, 제 아이여. 제단이 기다리고 있습니다.</string>
     <string name="BishopQuest_2_2_InProgress">_월광초 씨앗 세 알_을 가져오너라. 제단이 기다리고 있다.</string>
+    <string name="BishopQuest_3_1_Prologue">걷는 시체들도 자비를 받을 자격이 있단다, 내 아이야. 네가 길들인 _좀비_를 데려오너라 — 내가 제대로 된 의식으로 편히 쉬게 해주마, 그럼 그 고통도 끝날 것이다.</string>
     <string name="BishopQuest_3_2_InProgress">길들여진 _박쥐_를 데려오너라, 내 아이야. 불쌍한 생물을 놀라게 하지 마라.</string>
     <string name="BishopQuest_3_2_Prologue">어둠의 짐승들도 축복을 받을 자격이 있다, 내 아이여. 네가 길들인 _박쥐_를 가져오너라, 내가 그것을 빛으로 축성하리라.</string>
     <string name="BishopQuest_4_1_Epilogue">군단들이 끈이 끊어진 마리오네트처럼 비틀거립니다 — 이곳에서도 느낄 수 있소. 그들의 주인이 이를 용서하지 않을 것이오. 이 용력의 물약을 받으시오, 내 아이여; 그대에게 힘이 필요할 것이오.</string>
@@ -3096,6 +3097,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

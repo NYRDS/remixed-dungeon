@@ -1379,6 +1379,7 @@
     <string name="town_deco_library_sign_name">שלט ספרייה</string>
     <string name="town_deco_magenta_carpet_desc">הגוון המגנטה של שטיח זה מעלה מחשבות על יין מקומי.</string>
     <string name="town_deco_magenta_carpet_name">שטיח</string>
+    <string name="town_deco_misc_desc">ערימה של זבל ותכשיטים זולים.</string>
     <string name="town_deco_movies_door_desc">דלת זו נראית עשויה היטב במיוחד. סביר להניח שהיא מובילה למשהו מדהים.</string>
     <string name="town_deco_movies_door_name">דלת</string>
     <string name="town_deco_mud_desc">אדמה מופשרת באזור קפוא-עד זה.</string>
@@ -1756,6 +1757,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

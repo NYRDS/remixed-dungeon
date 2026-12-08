@@ -2350,6 +2350,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Viscosity_Txt">%s kelekatan</string>
     <string name="VkPlayLink_done">Selesai! Iklan dinonaktifkan hingga %s.</string>
     <string name="VkPlayLink_doneDesktop">Selesai! Akun tertaut. Masuk dengan VK ID yang sama di versi mobile untuk menonaktifkan iklan di sana.</string>
+    <string name="VkPlayLink_idle">Masuk dengan ID VK Anda untuk menautkan pembelian dan menonaktifkan iklan.</string>
     <string name="VkPlayLink_notOwned">Akun VK Play tidak memiliki pembelian Remixed Pixel Dungeon.</string>
     <string name="WandHolster_Info">Pemegang ramping ini terbuat dari kulit beberapa hewan eksotis. Ini memungkinkan untuk membawa hingga %d tongkat secara kompak.</string>
     <string name="WandHolster_Name">sarung tongkat</string>
@@ -3096,6 +3097,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

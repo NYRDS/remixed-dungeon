@@ -782,6 +782,7 @@
     <string name="PetInventory_TakeFromPet">خذ من الحيوان الأليف</string>
     <string name="PetInventory_TakeN">خذ %d</string>
     <string name="PetInventory_Title">مخزن الحيوانات الأليفة</string>
+    <string name="PetInventory_ViewManage">إدارة</string>
     <string name="Pickaxe_ACMine">تعدين</string>
     <string name="Pickaxe_Gender">feminine</string>
     <string name="Pickaxe_InsufficientStr">قوة غير كافية للتعدين!</string>
@@ -1467,6 +1468,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

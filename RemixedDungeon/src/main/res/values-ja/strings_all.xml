@@ -242,6 +242,7 @@
     <string name="BishopNPC_Name_Objective">司教</string>
     <string name="BishopQuest_1_1_Epilogue">祝福あれ、わが子よ。汝のおかげで彷徨う死者たちは今夜安らかに眠る。されど不死の疫病は骨より深い。次の試練に備えし時、再び来たれ。この薬で傷を癒せ。</string>
     <string name="BishopQuest_1_1_Prologue">死者は眠りを拒む、わが子よ。骨が牢獄の回廊を歩き、腐敗したものが墓地から這い出る。不死者10体を弔い、汝の信仰の真実を示せ。</string>
+    <string name="BishopQuest_2_1_Epilogue">ああ、太陽そのもののエッセンス……香がまたこの教会の空気を甘く満たすでしょう。あなたの献身が老人の心を温めます。この薬を受け取ってください——私が自分で調合したものです。</string>
     <string name="BishopQuest_2_2_Prologue">入門の儀式には月祝福の香が必要じゃ、わが子よ。_三つのムーングレースの種_を持って来い、深淵に月光が留まる場所で集められたものじゃ。</string>
     <string name="BishopQuest_3_1_InProgress">手懐けた_ゾンビ_を連れて来なさい、我が子よ。優しく接してやりなさい —— 奴は自分が何をしているか分かっておらぬ。</string>
     <string name="BishopQuest_3_2_InProgress">手懐けた_コウモリ_を連れて来なさい、我が子よ。可哀想な生き物を驚かせないように。</string>
@@ -3127,6 +3128,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 
