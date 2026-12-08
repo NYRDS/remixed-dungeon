@@ -256,6 +256,7 @@
     <string name="BishopQuest_3_1_Epilogue">Gli ultimi riti sono stati detti, e il docile zombie crolla in polvere pacifica. Ora riposa davvero. La tua compassione ti onora, figlio mio — prendi questo rotolo, ti servirà dove stai andando.</string>
     <string name="BishopQuest_3_1_InProgress">Portami uno _zombie_ addomesticato, figlio mio. Trattalo con gentilezza — non sa cosa fa.</string>
     <string name="BishopQuest_3_1_Prologue">Anche i morti che camminano meritano pietà, figlio mio. Portami uno _zombie_ che hai addomesticato — gli darò degna sepoltura con i riti appropriati, e le sue sofferenze avranno fine.</string>
+    <string name="BishopQuest_3_2_InProgress">Portami un _pipistrello_ addomesticato, figlio mio. Non spaventare la povera creatura.</string>
     <string name="BishopQuest_3_2_Prologue">Anche le bestie delle tenebre meritano una benedizione, figlio mio. Portami un _pipistrello_ che hai addomesticato, e lo consacrerò alla luce.</string>
     <string name="BishopQuest_4_1_Epilogue">Le legioni barcollano come marionette con i fili tagliati — lo sento anche da qui. Il loro padrone non perdonerà questo. Prendi questa pozione di forza, figlio mio; avrai bisogno della tua forza.</string>
     <string name="BishopQuest_4_1_InProgress">Hai distrutto %1$d su %2$d cavalieri della morte. Spezza la loro volontà, e le legioni vacilleranno.</string>
@@ -3116,6 +3117,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

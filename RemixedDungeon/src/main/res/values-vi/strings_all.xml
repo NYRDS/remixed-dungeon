@@ -858,6 +858,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Goo_Info2">sụp... sụp...</string>
     <string name="Goo_Info3">Ọp-ọp!</string>
     <string name="Goo_Name">Nhầy</string>
+    <string name="Goo_Name_Objective">Nhầy</string>
     <string name="Goo_StaInfo1">!!!</string>
     <string name="GothicArmor_Info">Bộ giáp Gothic là đỉnh cao của nghệ thuật đúc giáp.</string>
     <string name="GothicArmor_Name">Áo giáp Gothic</string>
@@ -2941,6 +2942,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
