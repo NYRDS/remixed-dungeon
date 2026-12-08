@@ -233,6 +233,7 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">성직자</string>
     <string name="BishopNPC_Name_Objective">성직자</string>
+    <string name="BishopQuest_2_1_Epilogue">아, 태양의 정수라니... 향이 다시 이 교회의 공기를 달콤하게 하겠군. 그대의 헌신이 늙은이의 마음을 따뜻하게 하오. 이 물약을 받게 — 내가 직접 만들었소.</string>
     <string name="BishopQuest_2_1_InProgress">저에게 _해바라기 씨앗 세 개_를 가져오세요, 제 아이여. 제단이 기다리고 있습니다.</string>
     <string name="BishopQuest_2_2_InProgress">_월광초 씨앗 세 알_을 가져오너라. 제단이 기다리고 있다.</string>
     <string name="BishopQuest_3_2_InProgress">길들여진 _박쥐_를 데려오너라, 내 아이야. 불쌍한 생물을 놀라게 하지 마라.</string>
@@ -3093,6 +3094,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

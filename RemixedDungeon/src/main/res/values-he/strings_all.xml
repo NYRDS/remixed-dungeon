@@ -567,6 +567,7 @@
     <string name="InterLevelScene_Returning">חוזר...</string>
     <string name="InventoryScroll_No">לא, שיניתי את דעתי</string>
     <string name="InvisibilityBuff_Info">בלתי נראה לחלוטין, מה שיכול לעזור להימנע מסכנות או להפוך לאחת.</string>
+    <string name="InvisibilityBuff_Name">בלתי נראה</string>
     <string name="Item_ACDrop">להפיל</string>
     <string name="Item_ACPickup">לקחת</string>
     <string name="Item_DirThrow">בחר כיוון זריקה</string>
@@ -1754,6 +1755,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

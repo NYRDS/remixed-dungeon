@@ -244,12 +244,6 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Епископ</string>
     <string name="BishopNPC_Name_Objective">Епископа</string>
-    <string name="Bishop_bye">Я буду молиться за тебя, дитя моё.</string>
-    <string name="Bishop_great_bless">Великое Благословение - %d g</string>
-    <string name="Bishop_lesser_bless">Малое благословение - %d g</string>
-    <string name="Bishop_no_money">Ты не можешь заплатить за это.</string>
-    <string name="Bishop_not_interested">Уйти</string>
-    <string name="Bishop_QuestCompleted">Класс «Священник» разблокирован</string>
     <string name="BishopQuest_1_1_Epilogue">Благословляю тебя, дитя моё — этой ночью беспокойные мертвецы спят спокойно благодаря тебе. Но язва нежити сидит глубже костей. Возвращайся, когда будешь готов к следующему испытанию, а пока возьми это зелье — для ран.</string>
     <string name="BishopQuest_1_1_InProgress">Ты упокоил %1$d из %2$d нежитей, дитя моё. Продолжай.</string>
     <string name="BishopQuest_1_1_Prologue">Мёртвые не желают упокоиться, дитя моё. Кости ходят по тюремным коридорам, а гниль ползёт из некрополя. Упокой десять нежитей, и я увижу, что вера твоя крепка.</string>
@@ -275,6 +269,12 @@
     <string name="BishopQuest_5_1_InProgress">Изгони _двух суккубов_, дитя моё — изгнано %1$d из %2$d. Храни свою душу: их шёпот — сладкий яд.</string>
     <string name="BishopQuest_5_1_Prologue">Осталось одно испытание — самое трудное. Ад заметил твои труды, дитя моё, и послал своих дочерей. _Суккубы_ ходят по глубоким залам, и шёпот их — сладкий яд. Изгони _двух суккубов_, и я посвящу тебя в тайны священства.</string>
     <string name="BishopQuest_AllDone">Ты прошёл долгий путь, дитя моё, и церковь этого не забудет. Моя дверь всегда открыта для тебя.</string>
+    <string name="Bishop_QuestCompleted">Класс «Священник» разблокирован</string>
+    <string name="Bishop_bye">Я буду молиться за тебя, дитя моё.</string>
+    <string name="Bishop_great_bless">Великое Благословение - %d g</string>
+    <string name="Bishop_lesser_bless">Малое благословение - %d g</string>
+    <string name="Bishop_no_money">Ты не можешь заплатить за это.</string>
+    <string name="Bishop_not_interested">Уйти</string>
     <string name="Bishop_remove_curse">Снять проклятье - %d g</string>
     <string name="Bishop_text">Дни и ночи я молюсь о твоей душе, дитя моё.</string>
     <string name="Bishop_title">Епископ</string>
@@ -325,6 +325,9 @@
     <string name="Bleeding_Death">Ты истёк кровью...</string>
     <string name="BlessedBuff_Info">Да прибудет точность и уклонение для тех, кого коснулось благословение!</string>
     <string name="BlessedBuff_Name">Благословлён</string>
+    <string name="BlessingSpell_Cast">%s получает благословение.</string>
+    <string name="BlessingSpell_Info">Тихая молитва, окутывающая любую душу благодатью: на некоторое время улучшаются атака и защита. Нечисть не вместит её — нежить и демоны вместо этого отягощаются святым словом.</string>
+    <string name="BlessingSpell_Name">Благословение</string>
     <string name="BlindnessBuff_Info">Полностью ослеплен, разве что слышны звуки вокруг.</string>
     <string name="BlindnessBuff_Name">Ослеплён</string>
     <string name="BloodTransfusion_Drained">Жизненная эссенция перетекает от вашего питомца к вам.</string>
@@ -338,9 +341,6 @@
     <string name="BodyArmorSpell_Name">Тело-щит</string>
     <string name="BoneSaw_Info">Хирургическая пила тонкой работы, созданная для быстрого вскрытия. Её урон и скорость атаки растут с мастерством Чумного доктора. Критические удары выбивают дополнительные собираемые части, безжалостно эффективна против парализованных врагов.</string>
     <string name="BoneSaw_Name">Костяная пила</string>
-    <string name="BlessingSpell_Cast">%s получает благословение.</string>
-    <string name="BlessingSpell_Info">Тихая молитва, окутывающая любую душу благодатью: на некоторое время улучшаются атака и защита. Нечисть не вместит её — нежить и демоны вместо этого отягощаются святым словом.</string>
-    <string name="BlessingSpell_Name">Благословение</string>
     <string name="BoneShard_Info">Острый осколок кости, добытый из побеждённого врага. Эти осколки удивительно прочны и полезны в изготовлении.</string>
     <string name="BoneShard_Name">Осколок кости</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -390,14 +390,14 @@
     <string name="Carcass_Devoured">Ты пожрал труп %s!</string>
     <string name="Carcass_DissectFailed">Вы рассекли %s, но не нашли ничего ценного.</string>
     <string name="Carcass_DissectMessage">Вы разобрали тушу и получили %s.</string>
-    <string name="Carcass_DissectResult_One">Из %1$s вы получили один предмет.</string>
     <string name="Carcass_DissectResult_Many">Из %1$s вы получили предметов: %2$d.</string>
-    <string name="Carcass_SelectItem">Выберите предмет</string>
+    <string name="Carcass_DissectResult_One">Из %1$s вы получили один предмет.</string>
     <string name="Carcass_Info">Останки абсолютно мертвого монстра %s.</string>
     <string name="Carcass_Kick">Это существо, %s, совершенно мертво, нет смысла бить его дальше.</string>
     <string name="Carcass_Name">Останки %s</string>
     <string name="Carcass_Necromancy">Ты поднял нежить %s!</string>
     <string name="Carcass_Necromancy_Failed">Твоя попытка поднять нежить %s провалилась!</string>
+    <string name="Carcass_SelectItem">Выберите предмет</string>
     <string name="Carcass_TooFarToDissect">Вам нужно подойти ближе, чтобы разобрать тушу.</string>
     <string name="Caves_TileDescBookshelf">Кому в подземелье мог понадобится книжный шкаф?</string>
     <string name="Caves_TileDescDeco">На стене виднеется открытая жила какой-то руды. Золото?</string>
@@ -528,6 +528,10 @@
     <string name="Chasm_Jump">Ты уверен, что хочешь спрыгнуть вниз, ты можешь разбиться.</string>
     <string name="Chasm_No">Нет, я передумал</string>
     <string name="Chasm_Yes">Да, я знаю, что делаю</string>
+    <string name="Chess_Stalemate">Пат! Король покидает поле боя и пропускает вас.</string>
+    <string name="Chess_YouLose">Вы проиграли!</string>
+    <string name="Chess_YouWin">Вы победили!</string>
+    <string name="Chess_YourMove">Кликните по доске — ваш ход, Герой</string>
     <string name="ChristmasTurkey_Info">Лучший способ отпраздновать \&quot;Подземьество\&quot; это съесть кусочек печённой индейки. Для того чтобы отпраздновать день, когда монстры наводнили подземелье. Что привлекло невероятное количество туристов и путешественников со всего света, улучшая экономическую ситуацию в регионе.</string>
     <string name="ChristmasTurkey_Name">праздничная индейка</string>
     <string name="CityBossLevel_ChessSign">Покладите оружие — Король испытает ваш ум, а не силу.</string>
@@ -1265,6 +1269,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LastLevel_TileHighGrass">Углегриб</string>
     <string name="LastLevel_TileStatue">Столб</string>
     <string name="LastLevel_TileWater">Холодная лава</string>
+    <string name="LastRites_Info">Заупокойная служба, отслуженная над местом. Вся нежить в двух клетках от него сгорает и лишается сил.</string>
+    <string name="LastRites_Name">Отпевание</string>
     <string name="LastShopLevel_TileDescDeco">Здесь недостаёт нескольких плиток.</string>
     <string name="LastShopLevel_TileDescEmptySP">Пол укрыт плотным ковром.</string>
     <string name="LastShopLevel_TileDescEntrance">Лестница в преисподнюю.</string>
@@ -1298,7 +1304,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Level_TileDescPedestal">Небольшой пьедестал.</string>
     <string name="Level_TileDescPileOfStones">Груда огромных камней, никак не сдвинуть. </string>
     <string name="Level_TileDescSign">Деревянный знак. На нём что-то написано.</string>
-    <string name="Sign_CantRead">Ты не умеешь читать.</string>
     <string name="Level_TileDescStatue">Декоратор у этого места не самый лучший.</string>
     <string name="Level_TileDescTrap">Встав на прижимную плиту, ты активируешь ловушку.</string>
     <string name="Level_TileDescWater">Если загоришься, зайди в воду, чтобы потухнуть.</string>
@@ -1331,8 +1336,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Level_TileWell">Источник</string>
     <string name="LevitationBuff_Info">Тело парит над землей, позволяя избежать ловушек и других земных опасностей.</string>
     <string name="LevitationBuff_Name">Левитирующий</string>
-    <string name="LastRites_Info">Заупокойная служба, отслуженная над местом. Вся нежить в двух клетках от него сгорает и лишается сил.</string>
-    <string name="LastRites_Name">Отпевание</string>
     <string name="LibrarianNPC_Desc">Весьма стеснительная персона, одетая в неуклюжего вида свитер и носящая очки с очень толстыми стёклами.</string>
     <string name="LibrarianNPC_Gender">masculine</string>
     <string name="LibrarianNPC_Message_Instruction">З-здравствуйте. Добро пожаловать в библиотеку. Здесь вы можете найти информацию о самых разных диковинах, которые могут быть найдены в подземелье... н-на самом деле мы можем предоставить лишь те знания, которые нам принесли сами герои. Да... даже немного стыдно в этом признаваться. Но зато, с каждым вашим визитом, у нас будут появляться новые записи, я надеюсь...</string>
@@ -1455,14 +1458,15 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mob_FollowMe">Следую за тобой!</string>
     <string name="Mob_GoingTo">Уже бегу!</string>
     <string name="Mob_Guarding">Охраняю это место!</string>
-    <string name="Mob_PetDied">Погиб питомец: %s</string>
     <string name="Mob_ItemUse">%1$s использует %2$s</string>
+    <string name="Mob_PetDied">Погиб питомец: %s</string>
     <string name="Mob_ReadyForOrder">Субъект %s готов к вашим указаниям.</string>
     <string name="Mob_StaAmokStatus">%1$s в безумной ярости</string>
     <string name="Mob_StaControlledStatus">Воля существа %s сломлена одержимостью </string>
     <string name="Mob_StaFleeingStatus">%s спасается бегством</string>
     <string name="Mob_StaFleeingStatus2">%1$s убегает от %2$s</string>
     <string name="Mob_StaGuardStatus">%s стоит на страже</string>
+    <string name="Mob_StaHeroPartyStatus">Этот %1$s следует за группой</string>
     <string name="Mob_StaHuntingStatus">%s охотится</string>
     <string name="Mob_StaHuntingStatus2">%1$s охотится на %2$s</string>
     <string name="Mob_StaPassiveStatus">%s бездельничает</string>
@@ -1536,6 +1540,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Necrotism_Death">Вы умерли от некротизма...</string>
     <string name="NekoEars_Info">Иногда хочется смыть с себя останки монстров и грязищу и просто чувствовать себя кавайным и пушистым... Ну или можно ограничится ношением кавайных кошачьих ушек.</string>
     <string name="NekoEars_Name">Нэко-ушки</string>
+    <string name="NeutralKing_Hostile">Король обращается против вас!</string>
     <string name="Nightcap_Info">Покорять подземелья в ночную пору должно быть крайне утомительным занятием. Как насчёт того, чтобы  надеть эту уютную тёплую шапочку, расслабиться, и пусть весь мир подождёт.</string>
     <string name="Nightcap_Name">Ночной колпак</string>
     <string name="Nightmare_Desc">Омерзительное создание, выглядящее как пучок  щупалец сделанных из плоти. Кошмары являются воплощением зловещих мыслей Старого Бога.</string>
@@ -1555,18 +1560,13 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PalaceServant_Golem_1">...</string>
     <string name="PalaceServant_Golem_2">Этот зал священен.</string>
     <string name="PalaceServant_Golem_3">*низкое гудение*</string>
-    <string name="PalaceServants_Hostile">Слуги дворца обращаются против вас!</string>
-    <string name="NeutralKing_Hostile">Король обращается против вас!</string>
-    <string name="Chess_YouWin">Вы победили!</string>
-    <string name="Chess_YouLose">Вы проиграли!</string>
-    <string name="Chess_Stalemate">Пат! Король покидает поле боя и пропускает вас.</string>
-    <string name="Chess_YourMove">Кликните по доске — ваш ход, Герой</string>
     <string name="PalaceServant_Monk_1">Мир короля нельзя нарушать.</string>
     <string name="PalaceServant_Monk_2">Размысли о своём проступке, житель поверхности.</string>
     <string name="PalaceServant_Monk_3">Мы сторожим трон. Не испытывай нас.</string>
     <string name="PalaceServant_Warlock_1">Моя магия служит короне, а не тебе.</string>
     <string name="PalaceServant_Warlock_2">Ты приносишь сталь в святилище?</string>
     <string name="PalaceServant_Warlock_3">Терпение короля не бесконечно.</string>
+    <string name="PalaceServants_Hostile">Слуги дворца обращаются против вас!</string>
     <string name="ParalysisArrow_Gender">feminine</string>
     <string name="ParalysisArrow_Info">Эта стрела испускает лёгкий, но такой знакомый запах кураре.</string>
     <string name="ParalysisArrow_Name">парализующая стрела</string>
@@ -1588,8 +1588,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PetInventory_GiveToPet">Отдать питомцу</string>
     <string name="PetInventory_HeroBackpackFull">Ваш рюкзак полон</string>
     <string name="PetInventory_PetBackpackFull">Рюкзак питомца полон</string>
-    <string name="PetInventory_TakeFromPet">Забрать у питомца</string>
     <string name="PetInventory_TakeAll">Забрать всё</string>
+    <string name="PetInventory_TakeFromPet">Забрать у питомца</string>
     <string name="PetInventory_TakeN">Забрать %d</string>
     <string name="PetInventory_Title">Инвентарь питомца</string>
     <string name="PetInventory_TooFar">Слишком далеко от питомца</string>
@@ -1758,6 +1758,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Potion_SureDrink">Ты уверен, что стоит это пить? Обычно такие зелья кидают во врагов.</string>
     <string name="Potion_SureThrow">Ты уверен, что стоит это кидать? Как правило, подобные зелья выпивают.</string>
     <string name="Potion_Yes">Да, я знаю, на что иду</string>
+    <string name="PriestArmor_ACSpecial">ОСВЯЩЕНИЕ</string>
+    <string name="PriestArmor_Desc">Эти боевые облачения священства позволяют совершить Освящение: вся нежить рядом со священником сгорает в святом свете, а сам он получает благословение.</string>
+    <string name="PriestArmor_NotPriest">Только священники могут использовать эту броню!</string>
     <string name="Prison_TileDescBookshelf">Похоже на останки тюремной библиотеки. Интересно, загорится?</string>
     <string name="Prison_TileDescDeco">Пол заляпан кровью.</string>
     <string name="Prison_TileWater">Тёмная холодная вода.</string>
@@ -1774,9 +1777,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Посох из твёрдого дерева, его концы окованы железом.</string>
     <string name="Quarterstaff_Name">боевой посох</string>
-    <string name="PriestArmor_ACSpecial">ОСВЯЩЕНИЕ</string>
-    <string name="PriestArmor_Desc">Эти боевые облачения священства позволяют совершить Освящение: вся нежить рядом со священником сгорает в святом свете, а сам он получает благословение.</string>
-    <string name="PriestArmor_NotPriest">Только священники могут использовать эту броню!</string>
     <string name="QuickSlot_SelectSlot">Выберете слот для этого</string>
     <string name="QuickSlot_SelectedItem">Выбери предмет для быстрой ячейки</string>
     <string name="Quiver_Gender">masculine</string>
@@ -2130,6 +2130,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Острые как бритва металлические звёздочки наносят существенный урон своим целям. Их можно метать с большой скоростью.</string>
     <string name="Shuriken_Name">сюрикен</string>
+    <string name="Sign_CantRead">Ты не умеешь читать.</string>
     <string name="SkeletonKey_Info">Весьма внушительный ключ: с головкой в форме черепа. Пожалуй он смог бы открыть некую внушительную дверь.</string>
     <string name="SkeletonKey_Name">ключ-скелет</string>
     <string name="Skeleton_Defense">заблокировано</string>
@@ -2254,10 +2255,10 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="StartScene_Really">Вы точно хотите начать новую игру?</string>
     <string name="StartScene_Unlock">Чтобы открыть этот класс персонажа, убейте босса ДМ-300 любым другим классом</string>
     <string name="StartScene_UnlockDoctor">Чтобы открыть Чумного Доктора - выполните задание старого Чумного Доктора</string>
-    <string name="StartScene_UnlockPriest">Чтобы открыть Священника - выполните задание Епископа в Церкви</string>
     <string name="StartScene_UnlockElf">Чтобы открыть этот класс персонажа, убейте босса Царь Дворфов любым другим классом</string>
     <string name="StartScene_UnlockGnoll">Чтобы разблокировать этот класс, вам нужно убедить городского священика подлатать Гнолла-Громилу</string>
     <string name="StartScene_UnlockNecromancer">Чтобы открыть этот класс, убейте Лича любым другим классом.</string>
+    <string name="StartScene_UnlockPriest">Чтобы открыть Священника - выполните задание Епископа в Церкви</string>
     <string name="StartScene_Warning">Прогресс текущей игры будет потерян.</string>
     <string name="StartScene_WinGame">Чтобы открыть \&quot;Испытания\&quot;, пройдите игру любым персонажем.</string>
     <string name="StartScene_Yes">Да, начать новую игру</string>
@@ -2413,6 +2414,22 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="VileEssence_Name">Презренная субстанция</string>
     <string name="Viscosity_Status">отложено %d</string>
     <string name="Viscosity_Txt">%s вязкости</string>
+    <string name="VkPlayLink_desc">Купили Remixed Pixel Dungeon для ПК в VK Play? Войдите через тот же VK ID — и реклама в мобильной версии отключится.</string>
+    <string name="VkPlayLink_done">Готово! Реклама отключена до %s.</string>
+    <string name="VkPlayLink_doneDesktop">Готово! Аккаунт привязан. Войдите через тот же VK ID в мобильной версии — реклама там отключится.</string>
+
+
+    <string name="VkPlayLink_failed">Не удалось подтвердить покупку. Проверьте интернет и попробуйте снова.</string>
+    <string name="VkPlayLink_idle"/>
+    <string name="VkPlayLink_linked">Реклама отключена до %s.</string>
+    <string name="VkPlayLink_needGameCenter">Запустите игру через приложение VK Play (Game Center) — оно выдаёт билет покупки, который нужен для привязки.</string>
+    <string name="VkPlayLink_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>
+
+    <string name="VkPlayLink_notOwned">Для этого аккаунта VK Play покупка Remixed Pixel Dungeon не найдена.</string>
+    <string name="VkPlayLink_row">VK Play: привязать мобильное приложение</string>
+    <string name="VkPlayLink_signIn">Войти через VK ID</string>
+    <string name="VkPlayLink_title">ПК-версия VK Play</string>
+    <string name="VkPlayLink_waiting">Ожидаем вход через VK ID. Завершите его в браузере — окно обновится автоматически.</string>
     <string name="WandHolster_Info">Изящное изделие, сработанное из кожи экзотического зверя, уместит в себе волшебные палочки в количестве до %d.</string>
     <string name="WandHolster_Name">чехол для палочек</string>
     <string name="WandMaker_Berry1">О, какой приятный сюрприз, встретить достойного человека в таком месте! Я пришёл сюда в поисках редкого ингредиента, _семян Гниловики_. Как человек, осведомлённый в магии, я вполне справляюсь с местными монстрами, но заблудиться для меня - раз плюнуть, стыдоба, честное слово. Не поможешь старику? Я с радостью оплачу твои старания одной из своих лучших волшебных палочек.</string>
@@ -3189,20 +3206,5 @@ No, there was no place for her in the light, not anymore. She turned from the me
 
 
 
-
-    <string name="VkPlayLink_row">VK Play: привязать мобильное приложение</string>
-    <string name="VkPlayLink_title">ПК-версия VK Play</string>
-    <string name="VkPlayLink_desc">Купили Remixed Pixel Dungeon для ПК в VK Play? Войдите через тот же VK ID — и реклама в мобильной версии отключится.</string>
-    <string name="VkPlayLink_signIn">Войти через VK ID</string>
-    <string name="VkPlayLink_idle"></string>
-    <string name="VkPlayLink_waiting">Ожидаем вход через VK ID. Завершите его в браузере — окно обновится автоматически.</string>
-    <string name="VkPlayLink_done">Готово! Реклама отключена до %s.</string>
-    <string name="VkPlayLink_linked">Реклама отключена до %s.</string>
-    <string name="VkPlayLink_failed">Не удалось подтвердить покупку. Проверьте интернет и попробуйте снова.</string>
-    <string name="VkPlayLink_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>
-
-    <string name="VkPlayLink_needGameCenter">Запустите игру через приложение VK Play (Game Center) — оно выдаёт билет покупки, который нужен для привязки.</string>
-    <string name="VkPlayLink_notOwned">Для этого аккаунта VK Play покупка Remixed Pixel Dungeon не найдена.</string>
-    <string name="VkPlayLink_doneDesktop">Готово! Аккаунт привязан. Войдите через тот же VK ID в мобильной версии — реклама там отключится.</string>
 
 </resources>

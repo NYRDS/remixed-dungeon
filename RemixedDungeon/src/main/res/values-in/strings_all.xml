@@ -244,6 +244,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Uskup</string>
     <string name="BishopNPC_Name_Objective">Uskup</string>
+    <string name="BishopQuest_3_2_Epilogue">Uskup menyiram air suci ke atas kelelawar yang marah, sambil bergumam berkah. Ia terbang pergi, entah bagaimana dengan martabat. Ambil gulungan ini untuk kesabaranmu, anakku.</string>
     <string name="BishopQuest_3_2_InProgress">Bawakan seekor kelelawar yang jinak, anakku. Jangan menakut-nakuti makhluk malang itu.</string>
     <string name="BishopQuest_3_2_Prologue">Bahkan binatang kegelapan pun layak mendapat berkah, anakku. Bawalah kelelawar yang telah kamu jinakkan, dan aku akan menguduskannya untuk cahaya.</string>
     <string name="BishopQuest_4_1_InProgress">Anda telah membunuh %1$d dari %2$d Ksatria Kematian. Hancurkan keinginan mereka, dan legion akan goyah.</string>
@@ -3094,6 +3095,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

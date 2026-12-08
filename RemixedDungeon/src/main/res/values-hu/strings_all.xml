@@ -888,6 +888,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">gnoll felderítő</string>
     <string name="Gnoll_Name_Objective">gnoll felderítő</string>
+    <string name="GodWrath_Name">Isten haragja</string>
     <string name="Gold_Collect">gyűjtsd az arany tallérokat, hogy később elkölthesd őket a boltban.</string>
     <string name="Gold_Info">Egy rakás \&quot;%d\&quot; arany tallér</string>
     <string name="Gold_Info1">Egy arany tallér.</string>
@@ -3090,6 +3091,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 
