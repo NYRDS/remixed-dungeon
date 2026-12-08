@@ -3,6 +3,7 @@ package com.watabou.pixeldungeon.actors.hero;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.Packable;
+import com.nyrds.pixeldungeon.ai.AiState;
 import com.nyrds.pixeldungeon.ai.MobAi;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
@@ -1040,6 +1041,16 @@ public class Hero extends Char {
     @LuaInterface
     public boolean isAiMode() {
         return aiMode;
+    }
+
+    // the honest state for heroes: Char.getState() is a Passive stub (only
+    // Mob overrides it with the real state), which silently routed the hero's
+    // gotDamage dispatch (Char.damage) to Passive.lua's seekRevenge - every
+    // hit ejected the aiMode hero from the party state. The state FIELD stays
+    // authoritative here (bd 206m).
+    @Override
+    public AiState getState() {
+        return state;
     }
 
     // hostility toggle: game state only until the order log lands (bd 062h) -
