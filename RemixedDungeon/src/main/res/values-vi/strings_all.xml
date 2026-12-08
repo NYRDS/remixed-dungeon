@@ -1205,6 +1205,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Level_TileDescWater">Nếu đang cháy, bước vào nước để dập tắt lửa.</string>
     <string name="Level_TileDescWell">Một cái giếng bí ẩn. Bạn có thể cảm nhận sức mạnh ma thuật phát ra từ nó.</string>
     <string name="Level_TileEmbers">Than tàn đỏ</string>
+    <string name="Level_TileEmptyWell">Giếng khô</string>
     <string name="Level_TileEntrance">Lối vào sâu</string>
     <string name="Level_TileExit">Lối ra sâu</string>
     <string name="Level_TileFireTrap">Bẫy lửa</string>
@@ -2935,6 +2936,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
