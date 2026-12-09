@@ -1229,6 +1229,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="LastLevel_TileHighGrass">Jamur berbara</string>
     <string name="LastLevel_TileStatue">Tiang</string>
     <string name="LastLevel_TileWater">Lava dingin</string>
+    <string name="LastRites_Info">Sebuah upacara pemakaman yang diadakan di atas sebuah tempat. Semua tak hidup dalam dua sel dari itu dibakar dan dilukai.</string>
     <string name="LastRites_Name">Upacara Terakhir</string>
     <string name="LastShopLevel_TileDescDeco">Beberapa ubin copot di sini.</string>
     <string name="LastShopLevel_TileDescEmptySP">Karpet tebal menutupi lantai.</string>
@@ -3103,6 +3104,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

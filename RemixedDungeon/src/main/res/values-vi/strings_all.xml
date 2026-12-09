@@ -1220,6 +1220,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Level_TileExit">Lối ra sâu</string>
     <string name="Level_TileFireTrap">Bẫy lửa</string>
     <string name="Level_TileFloor">Sàn</string>
+    <string name="Level_TileGrass">Cỏ</string>
     <string name="Level_TileHighGrass">Cỏ cao</string>
     <string name="Level_TileInactiveTrap">Bẫy đã kích hoạt</string>
     <string name="Level_TileLightningTrap">bẫy sét</string>
@@ -2965,6 +2966,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
