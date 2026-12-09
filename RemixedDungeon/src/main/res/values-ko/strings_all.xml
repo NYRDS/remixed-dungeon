@@ -242,6 +242,7 @@
     <string name="BishopQuest_3_2_InProgress">길들여진 _박쥐_를 데려오너라, 내 아이야. 불쌍한 생물을 놀라게 하지 마라.</string>
     <string name="BishopQuest_3_2_Prologue">어둠의 짐승들도 축복을 받을 자격이 있다, 내 아이여. 네가 길들인 _박쥐_를 가져오너라, 내가 그것을 빛으로 축성하리라.</string>
     <string name="BishopQuest_4_1_Epilogue">군단들이 끈이 끊어진 마리오네트처럼 비틀거립니다 — 이곳에서도 느낄 수 있소. 그들의 주인이 이를 용서하지 않을 것이오. 이 용력의 물약을 받으시오, 내 아이여; 그대에게 힘이 필요할 것이오.</string>
+    <string name="BishopQuest_4_1_InProgress">%1 / %2 죽음의 기사를 처치했습니다. 그들의 의지를 꺾으면, 군단은 비틀거릴 것입니다.</string>
     <string name="BishopQuest_4_1_Prologue">너는 보병들을 안식시켰으니 — 이제 그들의 주인차례다. _데스 나이트_가 죽은 자들의 군단을 지휘하며, 그들의 의지가 뼈들을 행진하게 묶는다. _데스 나이트 둘_을 처치해라, 내 아이야.</string>
     <string name="BishopQuest_4_2_Prologue">뼈만 걸어다니는 게 아니라, 묶인 죽은 자들도 있다, 내 아이여. _노예화된 영혼들_ — 잃어버린 자유를 원망하며 산 자들을 증오하는, 영원한 예속에 사슬로 묶인 가여운 영혼들. 그들의 슬픔이 무기가 된다. _네 노예화된 영혼들_을 거기서 풀어주거라.</string>
     <string name="BishopQuest_5_1_Prologue">마지막 시련이 남았습니다, 가장 힘든 것으로. 지옥이 그대의 일을 주시하고, 그 딸들을 보냈습니다, 내 아이여. _서큐버스_들이 깊은 전당을 거닐고, 그들의 속삭임은 달콤한 독입니다. _두 서큐버스_를 추방하시오, 그러면 사제의 신비를 그대에게 전수하겠소.</string>
@@ -3102,6 +3103,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

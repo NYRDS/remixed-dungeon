@@ -2385,6 +2385,7 @@
     <string name="VkPlayLink_done">完成！廣告已停用，直至 %s。</string>
     <string name="VkPlayLink_notOwned">VK Play 帳號未購買 Remixed Pixel Dungeon。</string>
     <string name="VkPlayLink_row">VK Play: 關聯行動應用程式</string>
+    <string name="VkPlayLink_title">VK Play 電腦版</string>
     <string name="WandHolster_Info">這個法杖套是由一些有異國情調的動物皮革製成的，它可以裝入%d 枝法杖。</string>
     <string name="WandHolster_Name">法杖套</string>
     <string name="WandMaker_Berry1">哦，在這地方遇到一個正常人對我來說真是個驚喜！我來這的原因是為了尋找一枚腐梅種子。作為一個魔法使用者，我有能力擊敗這裏的生物，但我所剩的時間不多了，這就很尷尬了啊。沒準你可以幫我？我很樂意用我的一根最好的法杖來交換它。</string>
@@ -3113,6 +3114,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

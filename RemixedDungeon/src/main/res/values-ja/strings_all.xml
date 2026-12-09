@@ -1730,6 +1730,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Potion_SureDrink">本当に飲むのか？ほとんどの場合、このようなポーションは敵に投げつけるべきだ。</string>
     <string name="Potion_SureThrow">本当に投げるのか？ほとんどの場合、このようなポーションは飲むことに意味がある。</string>
     <string name="Potion_Yes">ああ、自分が何をしているかは分かっている</string>
+    <string name="PriestArmor_NotPriest">この防具を装備できるのは司祭だけです！</string>
     <string name="Prison_TileDescBookshelf">これはおそらく刑務所の図書館の名残だろう。燃えるのでは？</string>
     <string name="Prison_TileDescDeco">床には古い血痕がある。</string>
     <string name="Prison_TileWater">暗く冷たい水。</string>
@@ -3134,6 +3135,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 
