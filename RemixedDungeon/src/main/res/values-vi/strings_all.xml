@@ -959,6 +959,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroClass_RogPerks_4">Kẻ trộm có thể nhịn đói lâu hơn.</string>
     <string name="HeroClass_RogPerks_5">Cuộn Bản đồ Ma thuật được nhận diện ngay từ đầu.</string>
     <string name="HeroClass_War">chiến binh</string>
+    <string name="HeroClass_WarPerks_0">Chiến binh bắt đầu với 11 điểm Sức mạnh.</string>
     <string name="HeroClass_WarPerks_1">Chiến binh bắt đầu với một thanh kiếm ngắn độc đáo. Thanh kiếm này sau đó có thể được \&quot;rèn lại\&quot; để nâng cấp một vũ khí cận chiến khác.</string>
     <string name="HeroClass_WarPerks_2">Chiến binh kém thành thạo hơn với vũ khí tầm xa.</string>
     <string name="HeroClass_WarPerks_3">Khi ăn, bất kỳ món thức ăn nào cũng hồi phục một ít sức khỏe.</string>
@@ -1937,6 +1938,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Sheep_Name">cừu</string>
     <string name="Sheep_Name_Objective">cừu</string>
     <string name="ShieldBuffNotReady_Info">Khiên của bạn chưa sẵn sàng để chặn đòn tấn công tiếp theo.</string>
+    <string name="ShieldBuffNotReady_Name">Khiên chưa sẵn sàng</string>
     <string name="ShieldBuffReady_Info">Khiên của bạn đã sẵn sàng để chặn đòn tấn công tiếp theo.</string>
     <string name="ShieldBuffReady_Name">Khiên đã sẵn sàng</string>
     <string name="ShieldInfoTemplate">Chiếc khiên này sẽ chặn tới %1$d sát thương đến. Với cơ hội %2$d %%. Sẽ mất %3$3.1f giây để hồi phục sau khi chặn thành công.</string>
@@ -2242,6 +2244,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Viscosity_Txt">%s của độ nhớt</string>
     <string name="VkPlayLink_desc">Đã mua Remixed Pixel Dungeon cho PC trên VK Play? Đăng nhập bằng cùng VK ID và quảng cáo trong phiên bản di động này sẽ bị tắt.</string>
     <string name="VkPlayLink_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
+    <string name="VkPlayLink_doneDesktop">Xong! Tài khoản đã liên kết. Đăng nhập cùng VK ID trên phiên bản di động để tắt quảng cáo ở đó.</string>
     <string name="VkPlayLink_failed">Không thể xác nhận giao dịch. Kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_noConnection">Không thể kết nối đến dịch vụ xác minh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
@@ -2945,6 +2948,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

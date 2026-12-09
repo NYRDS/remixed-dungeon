@@ -1227,6 +1227,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="LastLevel_TileHighGrass">Jamur berbara</string>
     <string name="LastLevel_TileStatue">Tiang</string>
     <string name="LastLevel_TileWater">Lava dingin</string>
+    <string name="LastRites_Name">Upacara Terakhir</string>
     <string name="LastShopLevel_TileDescDeco">Beberapa ubin copot di sini.</string>
     <string name="LastShopLevel_TileDescEmptySP">Karpet tebal menutupi lantai.</string>
     <string name="LastShopLevel_TileDescEntrance">Tanjakan yang membawa ke tempat yang lebih tinggi.</string>
@@ -2352,6 +2353,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="VkPlayLink_doneDesktop">Selesai! Akun tertaut. Masuk dengan VK ID yang sama di versi mobile untuk menonaktifkan iklan di sana.</string>
     <string name="VkPlayLink_idle">Masuk dengan ID VK Anda untuk menautkan pembelian dan menonaktifkan iklan.</string>
     <string name="VkPlayLink_notOwned">Akun VK Play tidak memiliki pembelian Remixed Pixel Dungeon.</string>
+    <string name="VkPlayLink_waiting">Menunggu masuk dengan VK ID. Selesaikan di browser; jendela ini memperbarui otomatis.</string>
     <string name="WandHolster_Info">Pemegang ramping ini terbuat dari kulit beberapa hewan eksotis. Ini memungkinkan untuk membawa hingga %d tongkat secara kompak.</string>
     <string name="WandHolster_Name">sarung tongkat</string>
     <string name="WandMaker_Berry1">Oh, kejutan yang menyenangkan bertemu orang yang baik di tempat seperti itu! Saya datang ke sini untuk bahan langka - _Benih Rotberry_. Menjadi pengguna sihir, aku cukup bisa membela diri melawan monster lokal, tapi aku tersesat dalam waktu singkat, itu sangat memalukan. Mungkin Anda bisa membantu saya? Saya akan dengan senang hati membayar layanan Anda dengan salah satu tongkat terbaik saya.</string>
@@ -3097,6 +3099,8 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 
 

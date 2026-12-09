@@ -265,6 +265,7 @@
     <string name="BishopQuest_5_1_Epilogue">L\'opera del Signore è compiuta! Da oggi puoi intraprendere la via del sacerdote. Accetta questa benedizione e queste elemosine, figlio mio — te le sei meritate.</string>
     <string name="BishopQuest_5_1_InProgress">Bandisci _due succubi_, figlio mio — %1$d di %2$d bandite. Custodisci la tua anima; i loro sussurri sono un dolce veleno.</string>
     <string name="BishopQuest_5_1_Prologue">Resta una prova, la più difficile di tutte. L\'Inferno ha notato il tuo operato, figlio mio, e ha inviato le sue figlie. _Le Succubi_ camminano nelle sale profonde, e i loro sussurri sono dolce veleno. Bandisci _due succubi_, e ti svelerò i misteri del sacerdozio.</string>
+    <string name="BishopQuest_AllDone">Hai percorso una lunga strada, figlio mio, e la chiesa non dimentica. La mia porta è sempre aperta per te.</string>
     <string name="Bishop_bye">Pregherò per te, figlio mio.</string>
     <string name="Bishop_great_bless">Grande benedizione %d g</string>
     <string name="Bishop_lesser_bless">Benedizione minore - %d g</string>
@@ -3118,6 +3119,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

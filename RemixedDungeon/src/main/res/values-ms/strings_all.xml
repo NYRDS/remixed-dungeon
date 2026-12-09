@@ -242,6 +242,7 @@
     <string name="BishopQuest_1_1_Epilogue">Tuhan memberkati engkau, anakku — orang mati yang gelisah tidur dengan tenang malam ini berkatmu. Tapi wabah keabadian lebih dalam dari tulang. Kembalilah padaku apabila engkau bersedia untuk ujian seterusnya, dan ambil ubat ini untuk lukamu.</string>
     <string name="BishopQuest_1_1_InProgress">Anda telah memberi kedamaian kepada %1$d daripada %2$d mayat hidup, anakku. Teruskan.</string>
     <string name="BishopQuest_3_1_Epilogue">Ritus terakhir diucapkan, dan zombie penurut runtuh menjadi debu yang damai. Dia kini beristirahat dengan sebenarnya. Belas kasihmu menghormatimu, anakku — ambil gulungan ini, awak akan memerlukannya di mana awak akan pergi.</string>
+    <string name="BishopQuest_3_1_InProgress">Bawakan kepada saya _zombie_ yang telah dijinakkan, anakku. Rawat dia dengan lembut — dia tidak tahu apa yang dia buat.</string>
     <string name="BishopQuest_4_2_InProgress">Anda telah membebaskan %1$d daripada %2$d jiwa terhambar. Biarkan mereka tidak berkhidmat lagi.</string>
     <string name="BishopQuest_5_1_Prologue">Satu ujian lagi tersisa, yang paling sukar di antara semua. Neraka telah memperhatikan kerja anda, anakku, dan ia telah menghantar anak-anak perempuannya. _Sukubi_ berjalan di dewan-dewan yang dalam, dan bisikan mereka adalah racun yang manis. Usirkan _dua sukubi_, dan saya akan menyerahkan misteri-misteri keimaman kepada anda.</string>
     <string name="Bishop_bye">Saya akan mendoakan kesejahteraan kamu.</string>
@@ -1066,6 +1067,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="HideInGrassSpell_Name">Sembunyi-Dalam-Rumput</string>
     <string name="HideInGrassSpell_NeedGrassToHide">Saya pun tidak dapat bersembunyi di tempat terbuka.</string>
     <string name="HolyWater_Info">Semburan air suci. Ia membakar dan memperlambat mayat hidup di petak sasaran dan sekelilingnya.</string>
+    <string name="HolyWater_Name">Air Suci</string>
     <string name="Horror_Name_0">Eldritch %s</string>
     <string name="Horror_Name_1">Eldritch %s</string>
     <string name="Horror_Name_2">Eldritch %s</string>
@@ -3058,6 +3060,8 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 
 

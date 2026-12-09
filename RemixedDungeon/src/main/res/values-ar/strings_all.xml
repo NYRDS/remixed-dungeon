@@ -312,6 +312,7 @@
     <string name="CompositeCrossbow_Name">قوس نشاب مركب</string>
     <string name="CompoundBow_Gender">masculine</string>
     <string name="CompoundBow_Info">السهام المنطلقة من هذا القوس المركب تسبب قدراً كبيراً من الضرر وتتمتع بدقة أفضل من القوس الخشبي على حساب بعض السرعة.</string>
+    <string name="ConcreteBlock_Description">يبدو أن هذا البلوك يتطلب %d نقطة قوة لدفعه</string>
     <string name="CorpseDust_Info2">ربما لأن مجرد حمله يجعلك تشعر بالقلق والغضب.</string>
     <string name="CorpseExplosion_Info">يحول الجثة إلى سحابة قاتلة من الغاز السام، تنشر المرض والسم على جميع الأعداء القريبين.</string>
     <string name="CorpseExplosion_Name">انفجار الجثة</string>
@@ -328,6 +329,7 @@
     <string name="DM300_Info2">فشلت المهمة. يتم إيقاف التشغيل.</string>
     <string name="DM300_Info3">تم اكتشاف أفراد غير مصرح لهم.</string>
     <string name="DM300_Name">DM-300</string>
+    <string name="DM300_Name_Objective">DM-300</string>
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Name">خنجر</string>
     <string name="Damage_Reduction">تقليل الضرر</string>
@@ -347,6 +349,7 @@
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">ميت صغير</string>
     <string name="Deathling_Name_Objective">ميت صغير</string>
+    <string name="DeepSnail_Desc">يمكن رؤية هذا النوع من الرخويات غالبًا بالقرب من مصادر المياه وهو أسرع بكثير من الحلزون العادي. لكن احذر من عضاته، فقد يكون لها تأثير غير سار على بشرتك.</string>
     <string name="DeepSnail_Gender">masculine</string>
     <string name="DeepSnail_Name">حلزون عميق</string>
     <string name="DeferedDamageBuff_Info">تم تحويل الألم إلى ألم بطيء، مما يقلل الضرر المتلقى دفعة واحدة.\nالضرر المتبقي لتلقيه %d</string>
@@ -805,6 +808,7 @@
     <string name="PlagueDoctorQuest_1_2_InProgress">عشر حلزونات، عشر همسات من الهاوية! سيتم تحليل مخاطهم، وستفحص جوهرهم. الأسرار التي يحملونها في متناول اليد.</string>
     <string name="PlagueDoctorQuest_1_2_Prologue"> *يسعل بعنف* أتشو!\n _الحلزونات_... تزحف. تفرز المخاط. وتهمس بأسرار عصر منسي. أحتاج إليها، _عشرة_ منها، أصدافها لا تزال سليمة. هل تظن أن _خمسين قطعة ذهبية_ فقط تكفي لمثل هذه المعرفة الثمينة؟\n به! لا يهم. المعلومات التي تحملها قد تكون المفتاح لإيقاف هذا الوباء. أو... قد تقودنا إلى شيء أكثر رعباً. أنتم تقررون.</string>
     <string name="PlagueDoctorQuest_3_2_Epilogue">*يلقي برأسه للوراء ويطلق قهقهة هستيرية، صوتها يتردد في مختبره الرطب* رائع! _فارس الموت_، واقف أمامنا! القوة المنبعثة من كيانه... مسكرة! *يلتفت نحوك، عيناه تلمعان بشدة محمومة* ولك، مكافأة تليق ببسالتك: _جرعة القوة_! لتمنحك القوة لهزيمة أي عدو! الآن... لندرس موضوعنا. جوهره ذاته يخفي أسراراً يمكن أن تعيد كتابة قوانين الحياة ذاتها! *يقترب من _فارس الموت_ بابتسامة مجنونة، ممسكاً بقارورة من سائل أخضر يفور*</string>
+    <string name="PlagueDoctorQuest_3_2_InProgress">هذا ليس مجرد وحش! إنه شهادة حية على قوة السحر الأسود! امسك واحدًا حيًا وسليمًا! فارس الموت هذا... إنه المفتاح!</string>
     <string name="PlagueDoctorQuest_3_2_Prologue">فارس موت! *صوته يتشقق من الحماسة، وأصابعه العظمية ترتجف وهو يمسك قارورة فقاعية مملوءة بسائل عكر فوسفوري*. يا له من كائن… منارة للحياة بعد الموت! القبض على واحد، حياً… سيكون… هائلاً. تخيل الأسرار التي يمكننا فكها! القوة التي تتدفق في عروقه الهيكلية! نعم، فارس موت! إنه حاسم لبحثي! لأنه سيسمح لنا بالغوص أعمق… في ألغاز الحياة… والموت نفسه!</string>
     <string name="PlagueDoctorQuest_4_1_InProgress">خمسة _أقزام_سحرة_، أجسادهم لا تزال تنبض بصدى ضعيف للسحر الأسود! أحضرهم لي، وسأكافئك بـ _جرعة_قوة_ التي ستمنحك قوة عشرة رجال!</string>
     <string name="PlagueDoctorQuest_4_2_InProgress">أحضر خمسة _كوبولدز-مجمدين_ ميتين! أجسادهم المتجمدة تحمل المفتاح لفتح أسرار سحرهم المبرد!</string>
@@ -838,6 +842,7 @@
     <string name="PotionOfMight_Name">جرعة القوة</string>
     <string name="PotionOfMight_StaApply">+1 قوة، +5 صحة</string>
     <string name="PotionOfMindVision_Apply2">تشعر لسبب ما بأنك الكائن الحي الوحيد في هذا المستوى حاليًا.</string>
+    <string name="PotionOfMindVision_Name">جرعة رؤية العقل</string>
     <string name="PotionOfPurity_Info">سيعمل هذا الترياق بسرعة على تحييد جميع الغازات الضارة في نطاق التأثير. شربه سيمنحك مناعة مؤقتة ضد هذه الغازات.</string>
     <string name="PotionOfStrength_Name">جرعة القوة</string>
     <string name="Potion_ACMoisten">ترطيب</string>
@@ -1015,6 +1020,7 @@
     <string name="Shaman_ZapMiss">*يلعن باللغة الغنولية</string>
     <string name="Sheep_Desc">هذه خروف سحري. ما الذي يجعله سحرياً؟ لا يمكنك قتله. سيبقى في مكانه حتى يختفي سحرياً، بينما يمضغ الطعام بنظرة خالية.</string>
     <string name="Sheep_Gender">feminine</string>
+    <string name="Sheep_Name">خروف</string>
     <string name="ShieldBuffReady_Info">درعك جاهز لمنع الهجوم القادم.</string>
     <string name="ShieldBuffReady_Name">الدرع جاهز</string>
     <string name="ShieldWeaponInfo">عند استخدامه كسلاح، سيُلحق هذا الدرع ضررًا بمعدل %1$d في المتوسط.</string>
@@ -1399,6 +1405,7 @@
     <string name="town_deco_common_bed_desc">سرير عادي.</string>
     <string name="town_deco_common_bed_name">سرير</string>
     <string name="town_deco_common_door_desc">المغامر ذو الأخلاق الحميدة لا يجب أن يغزو ممتلكات خاصة، بدون دعوة بالطبع.</string>
+    <string name="town_deco_counter_desc">يحافظ على مسافة جيدة بينك وبين الشخص الواقف خلفه.</string>
     <string name="town_deco_counter_name">كونتر</string>
     <string name="town_deco_crate_bottles_name">صندوق بيرة</string>
     <string name="town_deco_crossroad_desc">عمود خشبي بسيط عليه لوائح على شكل سهم، وقد باهت النص عليها منذ زمن طويل، ربما بسبب قسوة الطقس.</string>
@@ -1470,6 +1477,13 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
+
+
 
 
 

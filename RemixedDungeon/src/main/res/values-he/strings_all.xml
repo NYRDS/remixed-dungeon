@@ -43,6 +43,7 @@
     <string name="AmokDart_Name">חץ הטירוף</string>
     <string name="AmuletScene_Exit">בואו נקרא לזה יום</string>
     <string name="AmuletScene_Stay">עדיין לא סיימתי</string>
+    <string name="AmuletScene_Txt">סוף סוף אתה מחזיק בידיך את קמע ינדור. באמצעות כוחו אתה יכול להשתלט על העולם או להביא שלום ושגשוג לאנשים או כל דבר אחר. בכל מקרה, חייך ישתנו לנצח והמשחק יסתיים כאן. או שאתה יכול להישאר בן תמותה פשוט עוד קצת.</string>
     <string name="Amulet_Info">האמולט של ינדור הוא הארטיפקט החזק ביותר הידוע ממקור לא ידוע. נאמר שהוא יכול להגשים כל משאלה אם רצונו של הבעלים חזק מספיק כדי \&quot;לשכנע\&quot; אותו לעשות זאת.</string>
     <string name="ArmorKit_Name">ערכת שריון</string>
     <string name="ArmorKit_Upgraded">החלת ערכת שריון לשדרוג %s שלך</string>
@@ -500,6 +501,7 @@
     <string name="HeroClass_Priest">כומר</string>
     <string name="HeroClass_PriestPerks_5">כהנים מתחילים עם 12 נקודות מאנה.</string>
     <string name="HeroClass_Rog">נוכל</string>
+    <string name="HeroClass_RogPerks_1">נוכלים מזהים את סוג הטבעת כשהם עונדים אותה.</string>
     <string name="HeroClass_WarPerks_2">לוחמים פחות מיומנים בנשק טווח.</string>
     <string name="HeroClass_WarPerks_3">כל פריט מזון משחזר מעט בריאות כאשר נאכל.</string>
     <string name="HeroSubClass_DescAssa">כאשר מבצעים התקפה מפתיעה, ה_מתנקש_ גורם נזק נוסף למטרתו.</string>
@@ -556,6 +558,7 @@
     <string name="Ignite_Name">הצתה</string>
     <string name="ImpShopkeeper_Name">אימפ שאפתן</string>
     <string name="Imp_Cya">נתראה, %s!</string>
+    <string name="Imp_Desc">אימפים הם שדים נחותים. הם אינם ידועים בכוחם או בכישרונם הקסום, אבל הם די חכמים וחברתיים. אימפים רבים מעדיפים לחיות בקרב יצורים שאינם שדים.</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="InnKeeperNPC_Desc">בעל האכסניה גאה בעצמו.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
@@ -1759,6 +1762,9 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 
 
