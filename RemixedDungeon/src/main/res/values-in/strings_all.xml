@@ -2068,6 +2068,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Potongan-potongan logam berbentuk bintang dengan mata pisau yang sangat tajam menyebabkan serangan berarti saat mereka menyentuh target. Mereka dapat dilempar dengan sangat cepat.</string>
     <string name="Shuriken_Name">piau</string>
+    <string name="Sign_CantRead">Kamu tidak bisa membaca.</string>
     <string name="SkeletonKey_Info">Kunci ini terlihat serius: kepalanya berbentuk seperti tengkorak. Mungkin itu bisa membuka pintu yang serius.</string>
     <string name="SkeletonKey_Name">kunci tengkorak</string>
     <string name="Skeleton_Defense">tertahan</string>
@@ -3101,6 +3102,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

@@ -1008,6 +1008,7 @@
     <string name="HeroClass_PlagueDoctorPerks_3">[yellow:麻痺ガス]と[yellow:毒ガス]のポーションは事前に特定されています。</string>
     <string name="HeroClass_PlagueDoctorPerks_4">ペストドクターは、愛用の解剖のこぎりを手にしていないと命中精度に大きなペナルティを受ける。また、射撃武器を使うことができない。</string>
     <string name="HeroClass_Priest">聖職者</string>
+    <string name="HeroClass_PriestPerks_3">司祭の戦闘法衣は「聖別」を発動できる: 周囲のアンデッドを燃やす聖なるバースト（悪魔は半減ダメージ）を放ち、着用者を祝福する。</string>
     <string name="HeroClass_Rog">ローグ</string>
     <string name="HeroClass_RogPerks_0">ローグはスタート時に影のリング+1を持っている。</string>
     <string name="HeroClass_RogPerks_1">ローグは装着時にリングの種類を特定する。</string>
@@ -3129,6 +3130,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

@@ -1635,6 +1635,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Potion_SureThrow">Bạn có chắc chắn muốn ném nó đi? Trong hầu hết các trường hợp, việc uống nó là hợp lý hơn.</string>
     <string name="Potion_Yes">Vâng, tôi biết tôi đang làm gì</string>
     <string name="PriestArmor_ACSpecial">THÁNH HIÓA</string>
+    <string name="PriestArmor_Desc">Những bộ áo giáp chiến đấu của dòng dõi linh mục có thể được triệu gọi để Thánh Hóa: tất cả sinh vật bất tử gần người mặc bị thiêu rụi bằng ánh sáng thánh, trong khi linh mục nhận được phước lành.</string>
     <string name="PriestArmor_NotPriest">Chỉ các linh mục mới có thể sử dụng bộ giáp này!</string>
     <string name="Prison_TileDescBookshelf">Đây có lẽ là dấu tích của một thư viện nhà tù. Liệu nó có cháy không?</string>
     <string name="Prison_TileDescDeco">Có những vết máu cũ trên sàn.</string>
@@ -2956,6 +2957,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
