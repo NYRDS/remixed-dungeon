@@ -229,6 +229,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Giám mục</string>
     <string name="BishopNPC_Name_Objective">giám mục</string>
+    <string name="BishopQuest_1_1_Epilogue">Chúa ban phước cho con, con yêu quý — những kẻ chết không yên nghỉ ngơi yên giấc hôm nay nhờ con. Nhưng dịch bệnh của kẻ bất tử đi sâu hơn xương cốt. Hãy quay lại gặp ta khi con sẵn sàng cho thử thách tiếp theo, và hãy nhận bình thuốc này cho vết thương của con.</string>
     <string name="BishopQuest_1_1_Prologue">Các kẻ chết từ chối an nghỉ, con ạ. Xương cốt đi lại trong hành lang tù, và những thứ thối rữa bò ra từ thành chết. Cho mười具 xác sống an nghỉ, và ta sẽ biết niềm tin của con là chân chính.</string>
     <string name="BishopQuest_2_1_Epilogue">Ách, tinh túy của mặt trời... Nhàng hương sẽ lại làm cho không khí trong nhà thờ này ngọt ngào. Sự tận tụy của con làm ấm lòng ông già này. Hãy nhận bình thuốc này — chính ta đã tự điều chế.</string>
     <string name="BishopQuest_2_1_InProgress">Hãy mang cho ta _ba hạt sungrass_, con ơi. Bàn thờ đang chờ đợi.</string>
@@ -1212,6 +1213,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Level_TileDescPileOfStones">Một đống đá cực kỳ nặng, trông không thể di chuyển được.</string>
     <string name="Level_TileDescSign">Bạn không thể đọc được văn bản từ đây.</string>
     <string name="Level_TileDescStatue">Ai đó muốn trang trí nơi này, nhưng rõ ràng đã thất bại.</string>
+    <string name="Level_TileDescTrap">Khi bước lên một tấm ván ép ẩn, bẫy sẽ được kích hoạt.</string>
     <string name="Level_TileDescWater">Nếu đang cháy, bước vào nước để dập tắt lửa.</string>
     <string name="Level_TileDescWell">Một cái giếng bí ẩn. Bạn có thể cảm nhận sức mạnh ma thuật phát ra từ nó.</string>
     <string name="Level_TileEmbers">Than tàn đỏ</string>
@@ -2966,6 +2968,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

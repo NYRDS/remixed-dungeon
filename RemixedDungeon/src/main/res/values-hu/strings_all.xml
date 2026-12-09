@@ -2384,6 +2384,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="VkPlayLink_done">Kész! A reklámok letiltva %s-ig.</string>
     <string name="VkPlayLink_idle">Jelentkezzen be a VK azonosítójával a vásárlás összekapcsolásához és a reklámok letiltásához.</string>
     <string name="VkPlayLink_linked">A reklámok le vannak tiltva %s-ig.</string>
+    <string name="VkPlayLink_needGameCenter">Indítsd el a játékot a VK Play alkalmazáson keresztül (Game Center) — ez biztosítja a összekapcsoláshoz szükséges vásárlási jegyet.</string>
     <string name="VkPlayLink_noConnection">Nem érhető el az ellenőrzési szolgáltatás. Ellenőrizd az internetkapcsolatot, és próbáld újra.</string>
     <string name="VkPlayLink_title">VK Play PC verzió</string>
     <string name="WandHolster_Info">Ez a vékony kis tartó valami egzotikus állat bőréből készült. Lehetővé teszi hogy kompakt módon tárolj maximum %d pálcát.</string>
@@ -3100,6 +3101,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

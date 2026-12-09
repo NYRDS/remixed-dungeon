@@ -876,6 +876,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">gnoll pengintai</string>
     <string name="Gnoll_Name_Objective">gnoll pengintai</string>
+    <string name="GodWrath_Info">Api suci dari penghakiman ilahi. Memberikan kerusakan suci yang berat kepada satu musuh — tidak ada makhluk, biasa maupun monster, yang terlepas dari murka surga.</string>
     <string name="Gold_Collect">Kumpulkan koin emas untuk dipakai di toko nanti.</string>
     <string name="Gold_Info">Sebuah tumpukan %d koin emas.</string>
     <string name="Gold_Info1">Satu koin emas.</string>
@@ -3104,6 +3105,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

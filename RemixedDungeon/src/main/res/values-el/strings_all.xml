@@ -308,6 +308,7 @@
     <string name="Bleeding_Death">Πέθανες από αιμορραγία...</string>
     <string name="BlessedBuff_Info">Είθε η ακρίβεια και η αποφυγή να ακούσουν το κάλεσμα αυτών που αγγίχτηκαν από την ευλογία!</string>
     <string name="BlessedBuff_Name">Ευλογία</string>
+    <string name="BlessingSpell_Cast">Το %1 ευλογείται.</string>
     <string name="BlindnessBuff_Info">Παντελής τύφλωση. Μόνο οι ήχοι μπορούν να γίνουν αντιληπτοί.</string>
     <string name="BlindnessBuff_Name">Τύφλωση</string>
     <string name="BloodTransfusion_Drained">Η ζωτική ουσία ρέει από το κατοικίδιό σας σε εσάς.</string>
@@ -3127,6 +3128,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

@@ -2377,6 +2377,7 @@
     <string name="VkPlayLink_linked">广告已禁用至 %s。</string>
     <string name="VkPlayLink_needGameCenter">通过 VK Play 应用（Game Center）启动游戏 — 它提供链接所需的购买凭证。</string>
     <string name="VkPlayLink_noConnection">无法连接验证服务。请检查您的网络连接并重试。</string>
+    <string name="VkPlayLink_row">VK Play: 关联移动应用</string>
     <string name="VkPlayLink_signIn">通过 VK ID 登录</string>
     <string name="VkPlayLink_waiting">正在等待 VK ID 登录完成。请在浏览器中完成登录；此窗口将自动更新。</string>
     <string name="WandHolster_Info">这个精致的法杖套是用一种珍稀动物的皮毛制成的。它最多可以放进 %d 支法杖</string>
@@ -3107,6 +3108,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

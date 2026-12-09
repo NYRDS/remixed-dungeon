@@ -530,6 +530,7 @@
     <string name="Hero_AnotherTry">מתת.\n האם תרצה לנסות שוב?</string>
     <string name="Hero_Name">אתה</string>
     <string name="Hero_Name_Objective">אותך</string>
+    <string name="Hero_NoticedSmth">הבחנת במשהו</string>
     <string name="Hero_Search">חיפוש</string>
     <string name="Hero_StaBleeding">אתה מדמם!</string>
     <string name="Hero_StaBurning">אתה נדלקת!</string>
@@ -1784,6 +1785,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
