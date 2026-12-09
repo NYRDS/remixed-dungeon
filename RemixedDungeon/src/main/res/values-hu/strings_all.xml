@@ -250,6 +250,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BishopQuest_4_2_Prologue">Nemcsak járó csontvázak vannak, gyermekem, hanem kötött halottak is. _Szolgálatba fogyt lelkek_ — szegény lelkek, láncolva a végtelen szolgálatba, gyülölnek az élőket az elveszett szabadságukért. A gyászuk egy fegyver. Szabadíts fel _négy szolgálatba fogyt lelkét_ tőle.</string>
     <string name="BishopQuest_5_1_Epilogue">Az Úr munkája elkészült! Mától fogva te is bejárhatod a pap útját. Fogadd el ezt az áldást és ezeket az ajándékokat, gyermekem — megérdemelted őket.</string>
     <string name="BishopQuest_AllDone">Bejártad a hosszú utat, gyermekem, és az egyház nem felejti el. Az ajtóm mindig nyitva áll előtted.</string>
+    <string name="Bishop_QuestCompleted">Pap osztály feloldva</string>
     <string name="Bishop_bye">Imádkozni fogok érted gyermekem.</string>
     <string name="Bishop_great_bless">Nagy Áldás - %d g</string>
     <string name="Bishop_lesser_bless">Gyenge áldás - %d g</string>
@@ -3097,6 +3098,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

@@ -547,6 +547,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ColdSpirit_Gender">masculine</string>
     <string name="ColdSpirit_Name">linh hồn lạnh</string>
     <string name="ColdSpirit_Name_Objective">linh hồn lạnh</string>
+    <string name="ComboBuff_Info">Cuộc tấn công tiếp theo sẽ là một đòn combo.</string>
     <string name="ComboBuff_Name">Liên hoàn</string>
     <string name="Combo_Combo">%d combo đánh trúng!</string>
     <string name="CommonArrow_Gender">feminine</string>
@@ -2957,6 +2958,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
