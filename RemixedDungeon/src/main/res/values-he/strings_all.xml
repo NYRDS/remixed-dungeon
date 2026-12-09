@@ -135,6 +135,7 @@
     <string name="BlackSkullOfMastery_RemainHumanDesc">או אם תשבור את הכישוף תוכל להשתמש בחפץ זה כמתוכנן.</string>
     <string name="BlackSkull_Gender">masculine</string>
     <string name="BlackSkull_Info">גולגולת אובסידיאן קטנה. היא הייתה מקור כוחה של נקרופוליס, אך לאחר תבוסת הליצ\' נראה שהיא איבדה את כל כוחה. עם זאת, כשאתה מחזיק אותה בידיך, מחשבה מוזרה חולפת בראשך: \&quot;היא רעבה\&quot;.</string>
+    <string name="BlackSkull_Name">גולגולת שחורה</string>
     <string name="BlackSkull_Ressurrect">הגולגולת השחורה הקימה את המפלצת המתה כדי לשרת אותך!</string>
     <string name="Blacksmith_Completed">אוי, חזרת... עדיף מאוחר מאשר אף פעם.</string>
     <string name="Blacksmith_Desc">נפח הטרול הזה נראה כמו שכל הטרולים נראים: הוא גבוה ורזה, ועורו דומה לאבן הן בצבע והן במרקם. נפח הטרול מתעסק עם כלים קטנים באופן לא פרופורציונלי.</string>
@@ -443,6 +444,7 @@
     <string name="Glaive_Gender">feminine</string>
     <string name="Glaive_Name">גלייב</string>
     <string name="GnollArmor_ACSpecial">להשתלט</string>
+    <string name="GnollArmor_Info">בעלי חליפת סגן הגנול (Gnoll-Lieutenant) ידועים ביכולתם לשכנע אפילו המונים זועמים במיוחד, להיות משרתים נאמנים של הכתר.</string>
     <string name="GnollCostume_Name">תחפושת גנול</string>
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="Gnoll_Desc">גנולים הם דמויי צבועים. הם שוכנים בביובים ובמבוכים, ויוצאים לפשוט על פני השטח מדי פעם. סיירי הגנולים הם חברים רגילים בלהקה, הם לא חזקים כמו בריונים ולא חכמים כמו שאמאנים.</string>
@@ -722,6 +724,7 @@
     <string name="Necrotism_Gender">feminine</string>
     <string name="NekoEars_Name">אוזני נeko</string>
     <string name="NeutralKing_Hostile">המלך פונה נגדך!</string>
+    <string name="Nightcap_Info">כיבוש צינוקים בלילה חייב להיות משימה מעייפת מאוד. מה דעתך לשים את הכובע החם והנעים הזה ופשוט להירגע, ולתת לכל העולם לחכות.</string>
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name_Objective">סיוט</string>
     <string name="Ooze_Death">%s בולע אותך...</string>
@@ -913,6 +916,7 @@
     <string name="RunicSkull_Gender">masculine</string>
     <string name="RunicSkull_Name">גולגולת רונית</string>
     <string name="SacrificialSword_Gender">masculine</string>
+    <string name="SacrificialSword_Name">חרב ההקרבה</string>
     <string name="SantaHat_Info">שום דבר לא מכניס אותך למצב רוח של \&quot;מבוכים\&quot; כמו הכובע האדום המשיי של סנטה, אדון המעמקים.</string>
     <string name="ScaleArmor_Name">שריון קשקשים</string>
     <string name="ScarecrowNPC_Gender">neuter</string>
@@ -1155,6 +1159,7 @@
     <string name="WandOfIcebolt_Info">שרביט זה יורה כדור קרח הגורם נזק קל למטרה. יש גם סיכוי להאט או אפילו להקפיא את האויב.</string>
     <string name="WandOfIcebolt_Info1">הרגת את עצמך עם שרביט הקרח שלך...</string>
     <string name="WandOfIcebolt_Name">שרביט קרח</string>
+    <string name="WandOfMagicMissile_Desinchanted">אתה הסרת את הקסם משרביט טיל הקסם והשתמשת במהותו כדי לשדרג את ה-%s שלך.</string>
     <string name="WandOfMagicMissile_Info">שרביט זה משגר טילים של אנרגיה קסומה טהורה, וגורם נזק בינוני למטרה.</string>
     <string name="WandOfMagicMissile_Info1">הרגת את עצמך עם שרביט טילי הקסם שלך...</string>
     <string name="WandOfMagicMissile_SelectWand">בחר שרביט לשדרוג</string>
@@ -1248,6 +1253,7 @@
     <string name="WndLibrary_Mobs_Btn">מפלצות</string>
     <string name="WndLocalModInstall_text">בחר תיקייה להתקנת מוד ממנה.</string>
     <string name="WndLocalModInstall_title">התקן מוד ממחלקה מקומית</string>
+    <string name="WndModInstall_InstallingMod">מתקין מוד</string>
     <string name="WndModInstall_Version">גרסה</string>
     <string name="WndMovieTheatre_Instruction_2">צפית %1$d מתוך %2$d פעמים. תקבל הזדמנות נוספת לצפות בסרטון עבור כל רמה חדשה שתשיג.</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
@@ -1342,6 +1348,7 @@
     <string name="ZombieGnoll_Info">גנול-זומבי קם מהמתים!</string>
     <string name="ZombieMask_Name">מסיכת זומבי</string>
     <string name="Zombie_Gender">masculine</string>
+    <string name="deco_candle_name">נר</string>
     <string name="gdpr_agree">כן, אני מסכים</string>
     <string name="gdpr_choose">אנא בחרו</string>
     <string name="gdpr_title">התאם אישית את חוויית הפרסום שלך</string>
@@ -1416,9 +1423,11 @@
     <string name="town_deco_stock_name">מלאי</string>
     <string name="town_deco_stone_wall_desc">איכשהו הקיר הזה פולט חום ונראה קצת רטוב.</string>
     <string name="town_deco_stones_desc">סתם ערימת אבנים</string>
+    <string name="town_deco_stool_sturdy_desc">שרפרף רגיל עשוי עץ עמיד.</string>
     <string name="town_deco_stool_sturdy_name">שרפרף</string>
     <string name="town_deco_stove_desc">תנור זה מעניק חמימות נעימה</string>
     <string name="town_deco_tile_desc">המרצפות האלו שחוקות מאוד מהזמן.</string>
+    <string name="town_deco_tile_name">אריח</string>
     <string name="town_deco_trapdoor_desc">לאן זה עשוי להוביל.</string>
     <string name="town_deco_tree_desc">מתעוררת תחושה מוזרה כשמביטים בעץ החי והשליו הזה. הרי לא רחוק מכאן שוכן מבוך מלא באימה ומוות.</string>
     <string name="town_deco_vat_name">מיכל</string>
@@ -1767,6 +1776,15 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
+
+
+
+
+
 
 
 

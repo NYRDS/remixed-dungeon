@@ -923,6 +923,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroClass_GnollPerks_2">Gnoll bắt đầu không có giáp nào nhưng có một cái rìu tomahawk độc nhất</string>
     <string name="HeroClass_GnollPerks_3">Gnoll không thể đọc hoặc viết.</string>
     <string name="HeroClass_GnollPerks_4">Gnoll không tấn công Gnoll khác trừ khi bị khiêu khích</string>
+    <string name="HeroClass_Hun">Nữ săn bắn</string>
     <string name="HeroClass_HunPerks_0">Thợ săn bắt đầu với 15 điểm Sức khỏe.</string>
     <string name="HeroClass_HunPerks_1">Các Nữ Thợ Săn bắt đầu với một bumerang độc đáo có thể nâng cấp.</string>
     <string name="HeroClass_HunPerks_2">Nữ săn bắn thành thạo với vũ khí tầm xa và nhận thưởng sát thương cho sức mạnh vượt quá yêu cầu khi sử dụng chúng.</string>
@@ -1339,6 +1340,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="MindVisionBuff_Name">Tầm nhìn tâm trí</string>
     <string name="MirrorImage_Desc">Ảo ảnh này mang sự tương đồng rất lớn với bạn, nhưng nó nhợt nhạt hơn và run rẩy một chút.</string>
     <string name="MirrorImage_Gender">masculine</string>
+    <string name="MirrorImage_Name">bản sao gương</string>
     <string name="MirrorImage_Name_Objective">hình ảnh gương</string>
     <string name="MissileWeapon_Info1">\n\nSát thương trung bình của vũ khí này bằng %d điểm mỗi lần đánh.</string>
     <string name="MissileWeapon_Info2">Vì thể lực không đủ, độ chính xác và tốc độ tấn công của bạn với %1$s này bị giảm.</string>
@@ -1363,6 +1365,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Mob_StaControlledStatus">%s này đang bị ám bởi ma quỷ</string>
     <string name="Mob_StaFleeingStatus">%s đang bỏ chạy</string>
     <string name="Mob_StaFleeingStatus2">Cái %1$s này đang chạy trốn khỏi %2$s</string>
+    <string name="Mob_StaGuardStatus">%s đang canh gác</string>
     <string name="Mob_StaHuntingStatus">Đây %s đang săn bắn</string>
     <string name="Mob_StaHuntingStatus2">%1$s đang săn %2$s</string>
     <string name="Mob_StaPassiveStatus">%s đang thụ động</string>
@@ -1925,6 +1928,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Shadow_Name_Objective">bóng ma</string>
     <string name="ShadowsBuff_Info">Khó phát hiện thứ gì đó giữa bóng tối.</string>
     <string name="ShadowsBuff_Name">Hòa vào bóng tối</string>
+    <string name="ShamanElder_Desc">Con gnoll cụ thể này trông già hơn nhiều so với các shaman khác và chắc chắn có địa vị cao hơn trong bộ lạc. Một vòng khí kỳ lạ dần hình thành quanh hắn, có vẻ như nó phản chiếu mọi thứ chạm vào nó.</string>
     <string name="ShamanElder_Gender">masculine</string>
     <string name="ShamanElder_Name">thầy pháp lão</string>
     <string name="ShamanElder_Name_Objective">lão shaman</string>
@@ -2952,6 +2956,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
