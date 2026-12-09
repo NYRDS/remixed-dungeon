@@ -1749,6 +1749,7 @@ Parede
     <string name="Potion_SureDrink">Tem certeza de que quer beber? Na maioria dos casos você deve jogar tais poções em seus inimigos.</string>
     <string name="Potion_SureThrow">Tem certeza de que quer jogá-lo? Na maioria dos casos, faz sentido para beber.</string>
     <string name="Potion_Yes">Sim, eu sei o que estou fazendo</string>
+    <string name="PriestArmor_Desc">Estas vestes de batalha do sacerdócio podem ser invocadas para Santificar: todos os mortos-vivos perto do usuário são queimados pela luz sagrada, enquanto o sacerdote recebe uma bênção.</string>
     <string name="PriestArmor_NotPriest">Apenas sacerdotes podem usar esta armadura!</string>
     <string name="Prison_TileDescBookshelf">Isto é provavelmente um vestígio de uma biblioteca da prisão. Será que pega fogo?</string>
     <string name="Prison_TileDescDeco">Há manchas de sangue velho no chão.</string>
@@ -3143,6 +3144,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

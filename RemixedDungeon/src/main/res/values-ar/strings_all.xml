@@ -1171,6 +1171,7 @@
     <string name="VertigoBuff_Name">دوار</string>
     <string name="VileEssence_Info">جوهر مركز من الفساد تم حصاده من عدو مهزوم. ينبض هذا الجوهر المظلم بطاقة خبيثة ويُقدّر كثيرًا في العمليات الكيميائية.</string>
     <string name="Viscosity_Txt">%s من اللزوجة</string>
+    <string name="VkPlayLink_row">VK Play: ربط التطبيق المحمول</string>
     <string name="WandHolster_Info">حامل رفيع هذا مصنوع من جلد حيوان غريب. يسمح بحمل ما يصل إلى %d عصا بشكل مضغوط.</string>
     <string name="WandHolster_Name">حافظة العصي</string>
     <string name="WandMaker_Defense">امتص</string>
@@ -1477,6 +1478,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

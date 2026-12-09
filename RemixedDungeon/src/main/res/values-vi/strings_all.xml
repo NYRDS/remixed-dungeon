@@ -2160,6 +2160,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Thief_Desc">Các tầng sâu của hầm ngục luôn là nơi trốn tránh cho mọi loại tội phạm. Không phải ai cũng giữ được tinh thần rõ ràng khi xa ánh sáng mặt trời lâu ngày. Lâu lắm rồi, những tên trộm cướp điên khùng này đã quên mất họ là ai và tại sao chúng trộm cướp.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name">tên trộm điên</string>
+    <string name="Thief_Name_Objective">kẻ trộm điên khùng</string>
     <string name="Thief_Stole">%1 đã lấy trộm %2 của bạn!</string>
     <string name="TitleScene_Badges">Huy hiệu</string>
     <string name="TitleScene_Highscores">Bảng xếp hạng</string>
@@ -2902,6 +2903,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_stone_wall_name">Tường đá</string>
     <string name="town_deco_stones_desc">Chỉ là một đống đá.</string>
     <string name="town_deco_stones_name">Đá</string>
+    <string name="town_deco_stool_broken_desc">Cái ghế này đã cũ nát.</string>
     <string name="town_deco_stool_broken_name">Ghế đẩu bị hỏng</string>
     <string name="town_deco_stool_sturdy_desc">Một chiếc ghế đẩu thông thường được làm từ loại gỗ chịu đựng được.</string>
     <string name="town_deco_stool_sturdy_name">Ghế đẩu</string>
@@ -2948,6 +2950,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

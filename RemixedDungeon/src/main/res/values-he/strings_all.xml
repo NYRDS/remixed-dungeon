@@ -618,6 +618,7 @@
     <string name="Level_TileChasm">תהום</string>
     <string name="Level_TileDescAlchemy">השלך כמה זרעים כאן כדי לרקוח שיקוי.</string>
     <string name="Level_TileDescChasm">אינך יכול לראות את התחתית.</string>
+    <string name="Level_TileDescEmptyWell">הבאר התייבשה.</string>
     <string name="Level_TileDescHighGrass">צמחייה צפופה חוסמת את המבט</string>
     <string name="Level_TileDescLockedDoor">הדלת הזו נעולה, אתה צריך מפתח תואם כדי לפתוח אותה.</string>
     <string name="Level_TileDescTrap">דריכה על פלטת לחץ נסתרת תפעיל את המלכודת.</string>
@@ -1762,6 +1763,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

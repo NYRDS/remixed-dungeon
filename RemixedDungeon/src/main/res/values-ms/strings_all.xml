@@ -1417,6 +1417,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Mob_Died">Anda dengar ada benda yang mati dari jauh</string>
     <string name="Mob_GoingTo">Sudah pergi!</string>
     <string name="Mob_ItemUse">%1$s menggunakan %2$s</string>
+    <string name="Mob_PetDied">Haiwan peliharaan anda mati: %s</string>
     <string name="Mob_ReadyForOrder">%s sedia menerima arahan anda.</string>
     <string name="Mob_StaAmokStatus">%1$s ini sedang mengamok</string>
     <string name="Mob_StaControlledStatus">%s ini di bawah pengaruhi kegelapan</string>
@@ -3060,6 +3061,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

@@ -1539,6 +1539,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="PetInventory_GiveToPet">Beri ke hewan peliharaan</string>
     <string name="PetInventory_HeroBackpackFull">Ranselmu penuh</string>
     <string name="PetInventory_PetBackpackFull">Ransel hewan peliharaan penuh</string>
+    <string name="PetInventory_TakeAll">Ambil semua</string>
     <string name="PetInventory_TakeFromPet">Ambil dari hewan peliharaan</string>
     <string name="PetInventory_TakeN">Ambil %d</string>
     <string name="PetInventory_Title">Inventaris hewan peliharaan</string>
@@ -3099,6 +3100,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

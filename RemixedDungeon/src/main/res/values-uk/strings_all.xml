@@ -1040,6 +1040,7 @@
     <string name="HeroClass_PlagueDoctorPerks_3">Зілля [yellow:Паралізуючого газу] та [yellow:Токсичного газу] ідентифіковані з самого початку.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Чумні доктори зазнають великих штрафів до влучності без улюбленої Кісткової пили в руках і не можуть використовувати дистанційну зброю.</string>
     <string name="HeroClass_Priest">Жрець</string>
+    <string name="HeroClass_PriestPerks_0">Священики починають гру з 12 очками Сили та бойовим посохом.</string>
     <string name="HeroClass_PriestPerks_1">Священики завдають на 25% більше шкоди нежиті та отримують на 25% менше шкоди від їх атак. Проти демонів ці бонуси зменшуються вдвічі.</string>
     <string name="HeroClass_PriestPerks_2">Священники використовують ману для кастування Божеських заклинань: Благословення, Свята Вода, Екзорцизм, Останні обряди, Гнів Божий та Анафема.</string>
     <string name="HeroClass_PriestPerks_3">Бойовий одяг Священика може бути викликаний для Освячення: свята спалаха, що палить нежить поруч (демони отримують половину ураження) і благословляє носія.</string>
@@ -3153,6 +3154,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

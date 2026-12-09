@@ -2363,6 +2363,7 @@
     <string name="VileEssence_Name">Ασθενές Ουσία</string>
     <string name="Viscosity_Status">Αναβεβλημένη %d</string>
     <string name="Viscosity_Txt">%s αναβλητικότητας</string>
+    <string name="VkPlayLink_desc">Αγοράσατε το Remixed Pixel Dungeon για PC στο VK Play; Συνδεθείτε με το ίδιο VK ID και οι διαφημίσεις σε αυτή την κινητή έκδοση θα απενεργοποιηθούν.</string>
     <string name="VkPlayLink_doneDesktop">Ολοκληρώθηκε! Ο λογαριασμός συνδέθηκε. Συνδεθείτε με το ίδιο VK ID στη κινητή έκδοση για να απενεργοποιήσετε τις διαφημίσεις εκεί.</string>
     <string name="VkPlayLink_idle">Συνδεθείτε με το VK ID σας για να συνδέσετε την αγορά σας και να απενεργοποιήσετε τις διαφημίσεις.</string>
     <string name="VkPlayLink_notOwned">Ο λογαριασμός VK Play δεν έχει αγορά του Remixed Pixel Dungeon.</string>
@@ -3124,6 +3125,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 
