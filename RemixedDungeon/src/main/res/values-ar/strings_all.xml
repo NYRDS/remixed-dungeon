@@ -289,6 +289,7 @@
     <string name="CityBossLevel_ChessSign">ضع أسلحتك — الملك سيختبر عقلك، لا قوتك.</string>
     <string name="City_TileDescDeco">يفتقر هذا المكان لعدة بلاط.</string>
     <string name="City_TileDescEntrance">منحدر يؤدي إلى العمق العلوي.</string>
+    <string name="City_TileDescStatue">التمثال يصور قزمًا يقف في وضع بطولي.</string>
     <string name="Claymore_Gender">masculine</string>
     <string name="CloakSpell_Name">العباءة</string>
     <string name="Codex_ACRead">قراءة</string>
@@ -357,6 +358,7 @@
     <string name="DeferedDamageBuff_Info">تم تحويل الألم إلى ألم بطيء، مما يقلل الضرر المتلقى دفعة واحدة.\nالضرر المتبقي لتلقيه %d</string>
     <string name="DewVial_Empty">قارورة الندى خاصتك فارغة!</string>
     <string name="DewVial_Full">قارورة الندى ممتلئة!</string>
+    <string name="DewVial_Info">يمكنك تخزين الندى الزائد في هذا الإناء الصغير لشربه لاحقًا. إذا كان القارورة ممتلئة، في لحظة خطر مميت، سيتم استهلاك الندى تلقائيًا.</string>
     <string name="DewVial_Name">قارورة ندى</string>
     <string name="DieHardBuff_Name">الموت الصعب</string>
     <string name="DieHardSpell_Info">سيزيد مؤقتاً من تجديدك مما يجعلك قوياً حقاً.</string>
@@ -727,6 +729,7 @@
     <string name="MimicPie_Name">ميميكي</string>
     <string name="MimicPie_Name_Objective">ميميكي</string>
     <string name="Mimic_Gender">masculine</string>
+    <string name="Mimic_Name_Objective">المموه</string>
     <string name="MirrorImage_Desc">هذا الوهم يشبهك كثيرًا، لكنه شاحب بعض الشيء ويومض قليلاً.</string>
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">ثنائي</string>
@@ -767,6 +770,7 @@
     <string name="Necrotism_Death">مُتَّ مِن التنخر...</string>
     <string name="NeutralKing_Hostile">الملك ينقلب عليك!</string>
     <string name="Nightmare_Gender">masculine</string>
+    <string name="Nightmare_Name">كابوس</string>
     <string name="OozeBuff_Info">الطين الكاوي يأكل اللحم!</string>
     <string name="OozeBuff_Name">طين كاوي</string>
     <string name="Ooze_Death">%s يبتلعك...</string>
@@ -819,6 +823,7 @@
     <string name="PlagueDoctorQuest_4_1_InProgress">خمسة _أقزام_سحرة_، أجسادهم لا تزال تنبض بصدى ضعيف للسحر الأسود! أحضرهم لي، وسأكافئك بـ _جرعة_قوة_ التي ستمنحك قوة عشرة رجال!</string>
     <string name="PlagueDoctorQuest_4_2_InProgress">أحضر خمسة _كوبولدز-مجمدين_ ميتين! أجسادهم المتجمدة تحمل المفتاح لفتح أسرار سحرهم المبرد!</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*تتشتت أفكاره وهو يتحدث، ويصبح صوته أكثر هدوءاً، بالكاد همس.* أحضر لي اثنتين من *السُّكُّبات*... أحياء. قوتهن... آسر.</string>
+    <string name="PlagueDoctorQuest_5_1_Prologue">*يتمتم، صوته يتكسر مثل غصن هش*. أ-أه، _سوكوبوس_! اثنتان... نعم، اثنتان، حيتان! إنه... همهمة... لأجل بحثي! أنت ترى... فرموناتهما... إنه أمر حاسم لفهم التوازن الدقيق لـ... آه... *يتوقف، يده العظمية تمتد لتعديل قناعه بتوتر، عيناه تحدقان בך בעוצמה קדחנית.* جوهرهما... إنه لغز... لغز جميل، غامض! *يسعل بعنف، محاولًا استعادة رباطة جأشه.* أعدك، لإحضارك اثنين من هؤلاء... الكائنات... ستحظى بامتنانِي الأبدي. اعتبره... نعمة للمعرفة! نعم! من أجل المعرفة!</string>
     <string name="PlagueDoctorQuest_AllDone">*أطلق ضحكة جافة وصاخبة.* \&quot;أفعالك، لقد كشفت أسرارًا لا تُقاس! المعرفة المكتسبة... تنبض بداخلي، سمفونية من الاكتشاف. لكن المعرفة،\&quot; يضيفها بصوت منخفض، همس متآمر، \&quot;المعرفة هي قوة. والقوة... آه... إنها إكسير مسكر للغاية.\&quot; يحدق فيك بتركيز للحظة، وعيناه الجمشتية تحترقان بشدة حماسية. \&quot;ربما،\&quot; يهمس، \&quot;ستتقاطع طرقنا مرة أخرى. فما زالت هناك... ألغاز... تنتظر كشفها.\&quot;</string>
     <string name="PlagueDoctor_Desc">جسد هذا الشخص الحدباء بأكمله مخفي تحت بذلة جلدية. كما تفوح منه رائحة مرّة من الأدوية و... الثوم؟</string>
     <string name="PlagueDoctor_Gender">masculine</string>
@@ -985,6 +990,7 @@
     <string name="ScrollOfTerror_Info1">يصدر المخطوط وميضاً أحمر مبهراً</string>
     <string name="ScrollOfTerror_Info2">يصدر المخطوطة وميضاً ساطعاً من الضوء الأحمر ويهرب %s!</string>
     <string name="ScrollOfTerror_Info3">يصدر المخطوط وميضاً أحمر ساطعاً وتفر الوحوش!</string>
+    <string name="ScrollOfTerror_Name">سجل الرعب</string>
     <string name="ScrollOfUpgrade_LooksBetter">أصبح %s بالتأكيد يبدو أفضل الآن</string>
     <string name="ScrollOfUpgrade_Name">مخطوطة ترقية</string>
     <string name="ScrollOfWeaponUpgrade_Info">سيؤدي هذا المخطوطة إلى ترقية سلاح قتال قريب، مما يحسن جودته. على عكس مخطوطة الترقية العادية، لن يدمر هذا الإصدار المتخصص أي سحر على السلاح. بل على العكس، قادر على إضفاء سحر عشوائي على سلاح غير مسحور.</string>
@@ -1111,6 +1117,7 @@
     <string name="Stylus_Info">هذا القلم السحري مصنوع من حجر داكن وصلب جداً. يمكنك به نقش رمز أو رونه، لكن القلم هو من يختار ما سينقش، ليس أنت.</string>
     <string name="Succubus_Desc">الشياطين المارقة هي شياطين تبدو كفتاة غواية (بطريقة قوطية قليلاً). باستخدام سحرها، تستطيع الساحرة أن تسحر البطل، الذي يصبح غير قادر على مهاجمة أي شيء حتى يزول تأثير السحر.</string>
     <string name="Succubus_Gender">masculine</string>
+    <string name="Succubus_Name">سوكوبوس</string>
     <string name="SummonBeast_AtYourCommand">يأتي الوحش بأمرك!</string>
     <string name="SummonBeast_Info">محاولة استدعاء حشد من الوحوش الجبارة تحت أمرك.\nقد تختلف النتائج الفعلية.</string>
     <string name="SummonBeast_Name">نداء الوحش</string>
@@ -1489,6 +1496,13 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
+
+
 
 
 

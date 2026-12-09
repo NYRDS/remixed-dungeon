@@ -291,6 +291,7 @@
     <string name="Codex_Story_15">נשק ערפדי - במכה מוצלחת, עשוי לרפא את הגיבור בחלק מהנזק שנגרם לאויב.</string>
     <string name="Codex_Story_16">נשק בר מזל - כמעט מתעלם לחלוטין משריון האויב, וגורם להרבה יותר נזק.</string>
     <string name="Codex_Story_17">נשק מהמם - במכה מוצלחת, עלול לשתק את המטרה.</string>
+    <string name="Codex_Story_2">גליף החיבה - האויב יוקסם לכמה תורות, בעוד הגיבור יוקסם גם כן לכמה תורות, אך לעולם לא יותר מהאויב.</string>
     <string name="Codex_Story_20">נשק מקפיא - בפגיעה מוצלחת, עלול להאט את המטרה ולמנוע ממנה להישרף.</string>
     <string name="Codex_Story_21">נשק פראי - בעת פגיעה מוצלחת, עלול לגרום נזק לכל האויבים הסמוכים למטרה.</string>
     <string name="Codex_Story_22">ספר זה כתוב בשפה של שדים</string>
@@ -317,7 +318,9 @@
     <string name="CrippleBuff_Name">נכה</string>
     <string name="Crystal_Desc">גביש גדול ומבריק מרחף באוויר. כנראה שהוא מלא בקסם חזק.</string>
     <string name="Crystal_Gender">masculine</string>
+    <string name="Crystal_Name_Objective">גביש מרחף</string>
     <string name="CurareDart_Gender">masculine</string>
+    <string name="DM300_Desc">מכונה זו נוצרה על ידי הגמדים לפני כמה מאות שנים. מאוחר יותר, הגמדים החלו להחליף מכונות בגולמים, אלמנטלים ואפילו שדים. בסופו של דבר זה הוביל להידרדרות הציוויליזציה שלהם. ה-DM-300 ומכונות דומות שימשו בדרך כלל לבנייה וכרייה, ובמקרים מסוימים, להגנה על העיר.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">DM-300 מתקן את עצמו!</string>
     <string name="DM300_Info2">המשימה נכשלה. כיבוי.</string>
@@ -336,6 +339,7 @@
     <string name="DeathKnight_Gender">masculine</string>
     <string name="DeathKnight_Name">אביר המוות</string>
     <string name="Death_Name_1">מוות %s</string>
+    <string name="Death_Name_2">אפלה %s</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name_Objective">נפטר קטן</string>
     <string name="DeepSnail_Gender">masculine</string>
@@ -420,6 +424,7 @@
     <string name="FortuneTellerNPC_Gender">feminine</string>
     <string name="FortuneTellerNPC_Name">מגדת עתידות</string>
     <string name="FreezeGlobe_Info">מקפיא את הדמות שנבחרה, ומונע ממנה לבצע כל פעולה למשך זמן קצר.</string>
+    <string name="FreezeGlobe_Name">הקפאה</string>
     <string name="FriedFish_Name">דג מטוגן</string>
     <string name="FrostArrow_Gender">feminine</string>
     <string name="FrostAuraBuff_Name">הילת כפור</string>
@@ -535,6 +540,7 @@
     <string name="Hero_StaRoots">אינך יכול לזוז!</string>
     <string name="Hero_StaVertigo">הכל מסתובב סביבך!</string>
     <string name="Hero_Wait">...</string>
+    <string name="HideInGrassSpell_NeedGrassToHide">אפילו אני לא יכול להסתתר במישור גלוי.</string>
     <string name="Horror_Name_1">אימתני %s</string>
     <string name="HungerBuff_Info1">אתה רעב!</string>
     <string name="HungerBuff_Info2">אתה גווע ברעב! אתה צריך לאכול!</string>
@@ -869,6 +875,7 @@
     <string name="ResultDescriptions_Boss">הובס על ידי ה-%1 ברמה %2</string>
     <string name="ResultDescriptions_Gas">מת מגז רעיל בשלב %d</string>
     <string name="ResultDescriptions_Hunger">מת מרעב בקומה %d</string>
+    <string name="ResultDescriptions_Ooze">נרצח על ידי ריר מאכל ברמה %d</string>
     <string name="ResultDescriptions_Poison">מת מרעל בקומה %d</string>
     <string name="ResultDescriptions_Trap">נהרג על ידי פריקת %1$s ברמה %2$d</string>
     <string name="ResultDescriptions_Unknown">מת בנסיבות מסתוריות בשלב %d</string>
@@ -1776,6 +1783,13 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
+
+
+
 
 
 

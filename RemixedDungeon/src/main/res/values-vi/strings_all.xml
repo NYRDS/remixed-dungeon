@@ -1686,6 +1686,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RatKing_Name_Objective">vua chuột</string>
     <string name="RatSkullBuff_Info">Mùi hôi nồng nặc khiến tất cả các loài gặm nhấm xung quanh khiếp sợ, làm chúng phải bỏ chạy khỏi người mang chiếc sọ này.</string>
     <string name="RatSkullBuff_Name">Kẻ giết chuột</string>
+    <string name="RatSkull_Info">Nó có thể là một chiến lợi phẩm săn bắn đẹp, nhưng nó có mùi quá hôi để treo lên tường.</string>
     <string name="RatSkull_Name">hộp sọ chuột khổng lồ</string>
     <string name="Rat_Desc">Chuột túi hung hãn nhưng khá yếu, thường sống trong cống rãnh. Chúng chỉ nguy hiểm khi số lượng lớn.</string>
     <string name="Rat_Gender">feminine</string>
@@ -2255,6 +2256,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="VkPlayLink_doneDesktop">Xong! Tài khoản đã liên kết. Đăng nhập cùng VK ID trên phiên bản di động để tắt quảng cáo ở đó.</string>
     <string name="VkPlayLink_failed">Không thể xác nhận giao dịch. Kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
+    <string name="VkPlayLink_needGameCenter">Khởi chạy trò chơi thông qua ứng dụng VK Play (Game Center) — nó cung cấp vé mua hàng cần thiết để liên kết.</string>
     <string name="VkPlayLink_noConnection">Không thể kết nối đến dịch vụ xác minh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
     <string name="VkPlayLink_row">VK Play PC: tắt quảng cáo</string>
     <string name="VkPlayLink_signIn">Đăng nhập qua VK ID</string>
@@ -2630,6 +2632,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndSettings_ZoomIn">+</string>
     <string name="WndSettings_ZoomOut">-</string>
     <string name="WndSettings_moveTimeout">Thời gian chờ di chuyển: %s</string>
+    <string name="WndSpells_Level">Cấp độ phép thuật: </string>
     <string name="WndSpells_Title">Phép thuật</string>
     <string name="WndStory_Caves">Những hang động, trải dài dưới nhà tù bị bỏ hoang, thưa thớt người ở. Chúng nằm quá sâu để Thành phố có thể khai thác và quá nghèo khoáng sản để khiến người lùn quan tâm. Trong quá khứ từng có một trạm giao thương ở đây trên tuyến đường giữa hai quốc gia này, nhưng nó đã tiêu tan từ khi Đô thị Lùn sụp đổ. Giờ đây chỉ còn những con gnoll phổ biến và các loài thú dưới đất sinh sống ở đây.</string>
     <string name="WndStory_Guts">Thần Cổ bị đánh bại, vỡ vụn thành trăm mảnh nhưng chưa bị tiêu diệt hoàn toàn, đã bị phong ấn tại những tầng sâu nhất của hầm ngục. Nhưng gần đây con dấu đã bị phá vỡ, mở toang lối đi đến tổ của quỷ dữ. Những con quái vật ác mộng mà Thần Cổ tạo ra trong giấc ngủ của ngài đông đến mức chẳng còn lối thoát, chúng buộc phải hợp nhất với nhau tạo nên những đại sảnh kỳ dị này. Và khi bạn bước trên lớp thịt sống của chúng, bạn có thể cảm nhận nhịp đập trái tim của Thần Cổ vang vọng khắp nơi.</string>
@@ -2958,6 +2961,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 
