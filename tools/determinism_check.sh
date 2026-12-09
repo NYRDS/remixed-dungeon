@@ -336,6 +336,11 @@ walk() { # port steps - one adjacent-cell move per step, a few turns in between
       curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($cell) return RPD.Dungeon.hero:getPos()" > "$WORK/move.json"
       trail="$trail $(lua_result "$WORK/move.json")"
       idle "$port" 1
+      # keep the action leg about MOVES, not survival: seed 999's sewer
+      # spawns swarm the unarmed walk and the hero deterministically died
+      # mid-walk before the combat leg could arm it (the heal draws no RNG,
+      # so twins stay identical). Dead heroes also wedge myMove forever.
+      curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' local h=RPD.Dungeon.hero if h:isAlive() then h:heal(50, h) end return 'healed'" > /dev/null
       [ "$(hero_pos "$port")" != "$pos" ] && break
     done
     idle "$port" 1
