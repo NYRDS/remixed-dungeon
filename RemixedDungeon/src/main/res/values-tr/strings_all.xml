@@ -2409,6 +2409,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="VkPlayLink_failed">Satın alma onaylanamadı. İnternet bağlantınızı kontrol edin ve tekrar deneyin.</string>
     <string name="VkPlayLink_idle">VK Kimliğinizle giriş yaparak satın alımınızı bağlayın ve reklamları devre dışı bırakın.</string>
     <string name="VkPlayLink_linked">Reklamlar %s tarihine kadar devre dışı.</string>
+    <string name="VkPlayLink_needGameCenter">Oyunu VK Play uygulaması (Game Center) üzerinden başlatın — bu, bağlama gerekli olan satın alma biletini sağlar.</string>
     <string name="VkPlayLink_noConnection">Doğrulama servisine ulaşılamıyor. İnternet bağlantınızı kontrol edin ve tekrar deneyin.</string>
     <string name="VkPlayLink_notOwned">VK Play hesabının Remixed Pixel Dungeon satın alımı yok.</string>
     <string name="VkPlayLink_row">VK Play: mobil uygulamayı bağlayın</string>
@@ -3161,6 +3162,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

@@ -62,6 +62,7 @@
     <string name="AttackDelay_Increased">لا يمكنك استخدام %s بهذه الطريقة. تأرجحات بطيئة، وأنفاس ثقيلة…</string>
     <string name="Attack_Cooldown">فترة إعادة الهجوم</string>
     <string name="Attack_Range">مدى الهجوم</string>
+    <string name="AwarenessBuff_Info">لقد حدّت الحواس، مما يمنح وعياً أكبر بالمحيط.</string>
     <string name="AzuterronNPC_Gender">masculine</string>
     <string name="AzuterronNPC_Name_Objective">غريباً</string>
     <string name="AzuterronNPC_Quest_Reminder">ساعدني وسأساعدك.</string>
@@ -325,6 +326,7 @@
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">إصلاح DM-300 ذاتي!</string>
     <string name="DM300_Info2">فشلت المهمة. يتم إيقاف التشغيل.</string>
+    <string name="DM300_Info3">تم اكتشاف أفراد غير مصرح لهم.</string>
     <string name="DM300_Name">DM-300</string>
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Name">خنجر</string>
@@ -1468,6 +1470,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

@@ -1022,6 +1022,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="HeroClass_PriestPerks_1">I sacerdoti infliggono il 25% di danni bonus ai non morti e subiscono il 25% di danni in meno dai loro attacchi. Contro i demoni questi bonus sono dimezzati.</string>
     <string name="HeroClass_PriestPerks_3">Le vesti da battaglia del sacerdote possono essere invocate per Santificare: un\'esplosione sacra che brucia i non morti nelle vicinanze (i demoni subiscono metà danno) e benedice chi le indossa.</string>
     <string name="HeroClass_PriestPerks_4">Le pergamene di Rimozione Maledizione sono identificate fin dall\'inizio.</string>
+    <string name="HeroClass_PriestPerks_5">I sacerdoti iniziano con 12 punti mana.</string>
     <string name="HeroClass_Rog">furfante</string>
     <string name="HeroClass_RogPerks_0">I furfanti iniziano con un anello di Ombre +1.</string>
     <string name="HeroClass_RogPerks_1">I furfanti identificano il tipo di un anello equipaggiandolo.</string>
@@ -3117,6 +3118,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

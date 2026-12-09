@@ -231,6 +231,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopNPC_Name_Objective">giám mục</string>
     <string name="BishopQuest_1_1_Prologue">Các kẻ chết từ chối an nghỉ, con ạ. Xương cốt đi lại trong hành lang tù, và những thứ thối rữa bò ra từ thành chết. Cho mười具 xác sống an nghỉ, và ta sẽ biết niềm tin của con là chân chính.</string>
     <string name="BishopQuest_2_1_Epilogue">Ách, tinh túy của mặt trời... Nhàng hương sẽ lại làm cho không khí trong nhà thờ này ngọt ngào. Sự tận tụy của con làm ấm lòng ông già này. Hãy nhận bình thuốc này — chính ta đã tự điều chế.</string>
+    <string name="BishopQuest_2_1_InProgress">Hãy mang cho ta _ba hạt sungrass_, con ơi. Bàn thờ đang chờ đợi.</string>
     <string name="BishopQuest_2_1_Prologue">Trước khi ta có thể truyền cho ngươi những bí mật của chức linh, bàn thờ phải được chuẩn bị. Hãy mang cho ta _ba hạt giống sungrass_ — tinh túy vàng của chúng tạo nên loại hương thượng hạng nhất.</string>
     <string name="BishopQuest_2_2_Epilogue">Ánh trăng trong một hạt giống... như chính ân điển. Đêm nay nhà thờ sẽ có mùi bạc. Hãy nhận thuốc này cho sự tận tụy của con, con ơi.</string>
     <string name="BishopQuest_2_2_InProgress">Mang cho ta _ba hạt giống hoa mỹ nhân_, con yêu quý của ta. Bàn thờ đang chờ đợi.</string>
@@ -1898,6 +1899,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ServantNPC_Name_Objective">nhân viên khách sạn</string>
     <string name="ServiceManNPC_Desc">Một công nhân thông thường của các cơ sở địa phương.</string>
     <string name="ServiceManNPC_Gender">masculine</string>
+    <string name="ServiceManNPC_Limit">Tôi xin lỗi, nhưng mỗi phiêu lưu gia mới chỉ có thể xem tối đa %d phim.</string>
     <string name="ServiceManNPC_Limit_Reached">Tôi thành thật xin lỗi, nhưng bạn đã đạt giới hạn hiện tại. Nhưng bạn sẽ có thể sử dụng dịch vụ của chúng tôi lại cho mỗi cấp độ anh hùng bạn nhận được!</string>
     <string name="ServiceManNPC_Name">nhân viên</string>
     <string name="ServiceManNPC_Name_Objective">nhân viên</string>
@@ -2943,6 +2945,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

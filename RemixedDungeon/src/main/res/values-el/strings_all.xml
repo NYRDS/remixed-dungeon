@@ -1073,6 +1073,7 @@
     <string name="HideInGrassSpell_Info">Έχεις τελειοποιήσει την ειδικότητά σου στο κρυφτό.</string>
     <string name="HideInGrassSpell_Name">Κάλυψη στα χόρτα</string>
     <string name="HideInGrassSpell_NeedGrassToHide">Ούτε καν εγώ δεν μπορώ να κρυφτώ σε κοινή θέα.</string>
+    <string name="HolyWater_Info">Ένα σπλάσμα ἁγίου ὕδατος. Καίει καὶ βραδύνει την άσαρκωτη στον στόχο και γύρω του.</string>
     <string name="Horror_Name_0">%s φρικαλεότητας</string>
     <string name="Horror_Name_1">%s φρικαλεότητας</string>
     <string name="Horror_Name_2">%s φρικαλεότητας</string>
@@ -3123,6 +3124,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

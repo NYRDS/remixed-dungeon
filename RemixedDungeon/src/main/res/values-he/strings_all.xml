@@ -6,6 +6,7 @@
     <string name="Abilities_Default">יכולת ראשית</string>
     <string name="Abilities_Elemental">כישופים יסודיים</string>
     <string name="Abilities_Necromancy">נקרומנסיה</string>
+    <string name="Abilities_Priest">כשפים אלוהיים</string>
     <string name="AboutScene_Code">קוד:</string>
     <string name="AboutScene_Email_Us">שלחו לנו אימייל:</string>
     <string name="AboutScene_Graphics">גרפיקה:</string>
@@ -1213,6 +1214,7 @@
     <string name="WndGame_Exit">צא מ-Remixed Dungeon</string>
     <string name="WndGame_Ranking">דירוגים</string>
     <string name="WndGame_Return">חזרה למשחק</string>
+    <string name="WndGame_Start">התחל משחק חדש</string>
     <string name="WndHats_BackButton">חזרה</string>
     <string name="WndHats_ListTitle">רשימת אביזרים</string>
     <string name="WndHats_UnequipButton">הסר כובע</string>
@@ -1757,6 +1759,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 
