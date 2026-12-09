@@ -453,6 +453,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CharAction_Taunt">khiêu khích</string>
     <string name="CharInfo_Level">Đây là %2$s cấp %1$d.</string>
     <string name="Char_Defeat_0">%1 đã đánh bại %2</string>
+    <string name="Char_Defeat_1">%1 đã đánh bại %2</string>
     <string name="Char_Defeat_2">%1 đã đánh bại %2</string>
     <string name="Char_Hit_0">%1$s đánh trúng %2$s</string>
     <string name="Char_Hit_1">%1$s đánh %2$s</string>
@@ -1687,6 +1688,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RatSkullBuff_Info">Mùi hôi nồng nặc khiến tất cả các loài gặm nhấm xung quanh khiếp sợ, làm chúng phải bỏ chạy khỏi người mang chiếc sọ này.</string>
     <string name="RatSkullBuff_Name">Kẻ giết chuột</string>
     <string name="RatSkull_Info">Nó có thể là một chiến lợi phẩm săn bắn đẹp, nhưng nó có mùi quá hôi để treo lên tường.</string>
+    <string name="RatSkull_Info2">Mặt khác, nó chứng minh chủ nhân có khả năng giết chuột, kể cả những con lớn và hôi thối.</string>
     <string name="RatSkull_Name">hộp sọ chuột khổng lồ</string>
     <string name="Rat_Desc">Chuột túi hung hãn nhưng khá yếu, thường sống trong cống rãnh. Chúng chỉ nguy hiểm khi số lượng lớn.</string>
     <string name="Rat_Gender">feminine</string>
@@ -2088,6 +2090,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="StartScene_Depth">Độ sâu: %1$d\nCấp độ: %2$d</string>
     <string name="StartScene_DifficultyEasy">Dễ (có quảng cáo)</string>
     <string name="StartScene_DifficultyEasyNoAds">dễ</string>
+    <string name="StartScene_DifficultyExpert">Chuyên gia</string>
     <string name="StartScene_DifficultyNormal">Bình thường</string>
     <string name="StartScene_DifficultyNormalWithSaves">Bình thường với lưu (và quảng cáo)</string>
     <string name="StartScene_DifficultyNormalWithSavesNoAds">bình thường có lưu</string>
@@ -2938,6 +2941,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_wall_name">Bức tường</string>
     <string name="town_deco_wallpaper_desc">Một giải pháp trang trí tuyệt vời cho một nơi như thế này.</string>
     <string name="town_deco_wallpaper_name">giấy dán tường</string>
+    <string name="town_deco_wardrobe_desc">Cái tủ quần áo gỗ lớn.</string>
     <string name="town_deco_wardrobe_name">Tủ áo gỗ</string>
     <string name="town_deco_weaponboard_desc">Một loại vũ khí treo trên bảng.</string>
     <string name="town_deco_weaponboard_name">Vũ khí</string>
@@ -2961,6 +2965,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
