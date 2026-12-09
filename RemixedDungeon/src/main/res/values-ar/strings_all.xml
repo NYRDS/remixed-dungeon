@@ -76,6 +76,7 @@
     <string name="Badges_AllWands">تم التعرف على جميع العصي</string>
     <string name="Badges_BossSlain1">تم القضاء على الغو</string>
     <string name="Badges_BossSlain1All">تم القضاء على الغو بواسطة جميع الفئات</string>
+    <string name="Badges_BossSlain3All">تم القضاء على DM-300 بواسطة جميع الفئات الفرعية</string>
     <string name="Badges_DeathNecrotism">الموت من التنخر</string>
     <string name="Badges_FoodEaten1">تم أكل 10 قطع طعام</string>
     <string name="Badges_FoodEaten2">تم أكل 20 قطعة طعام</string>
@@ -762,6 +763,7 @@
     <string name="Necrotism_Death">مُتَّ مِن التنخر...</string>
     <string name="NeutralKing_Hostile">الملك ينقلب عليك!</string>
     <string name="Nightmare_Gender">masculine</string>
+    <string name="OozeBuff_Info">الطين الكاوي يأكل اللحم!</string>
     <string name="OozeBuff_Name">طين كاوي</string>
     <string name="Ooze_Death">%s يبتلعك...</string>
     <string name="Order_Info">بركّزك المناسب، أوامرك شبه لا تُرفض.</string>
@@ -1478,6 +1480,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

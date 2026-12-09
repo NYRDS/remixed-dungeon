@@ -241,6 +241,7 @@
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">主教</string>
     <string name="BishopNPC_Name_Objective">主教</string>
+    <string name="BishopQuest_1_1_Prologue">死者拒絕安息，吾兒。枯骨在監獄走廊行走，腐爛之物從死靈之城爬出。讓十具亡靈安息，我便會知曉你的信仰是真誠的。</string>
     <string name="BishopQuest_2_1_Prologue">在我將神職奧秘傳授給你之前，祭壇必須先準備妥當。給我帶來_三顆太陽草種子_——它們的金色精華能製成最好的香料。</string>
     <string name="BishopQuest_2_2_InProgress">給我帶來_三顆月恩草種子_，吾兒。祭壇等待著。</string>
     <string name="BishopQuest_2_2_Prologue">入教儀式需要蒙月光祝福的香料，我的孩子。給我帶來_三顆月恩草種子_，在深處月光停留的地方採集而來。</string>
@@ -3109,6 +3110,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

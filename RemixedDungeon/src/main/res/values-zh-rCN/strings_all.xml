@@ -1731,6 +1731,7 @@
     <string name="Potion_SureDrink">你真的确认你想要喝这瓶药水吗？在大多数情况下你应该将这种药水扔向你的敌人。</string>
     <string name="Potion_SureThrow">你真的想要投掷这瓶药水吗？在大多数情况下把它喝下去会更有用。</string>
     <string name="Potion_Yes">是的，我知道我在做什么</string>
+    <string name="PriestArmor_Desc">这些牧师战袍可用于圣化：穿戴者周围的所有亡灵将被圣光焚烧，同时牧师获得祝福。</string>
     <string name="PriestArmor_NotPriest">只有牧师才能使用这件护甲！</string>
     <string name="Prison_TileDescBookshelf">这个书架可能是监狱图书馆的残留物。烧掉怎么样？</string>
     <string name="Prison_TileDescDeco">地板上有干涸的血迹。</string>
@@ -3102,6 +3103,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

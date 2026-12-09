@@ -45,6 +45,7 @@
     <string name="AmuletScene_Stay">עדיין לא סיימתי</string>
     <string name="AmuletScene_Txt">סוף סוף אתה מחזיק בידיך את קמע ינדור. באמצעות כוחו אתה יכול להשתלט על העולם או להביא שלום ושגשוג לאנשים או כל דבר אחר. בכל מקרה, חייך ישתנו לנצח והמשחק יסתיים כאן. או שאתה יכול להישאר בן תמותה פשוט עוד קצת.</string>
     <string name="Amulet_Info">האמולט של ינדור הוא הארטיפקט החזק ביותר הידוע ממקור לא ידוע. נאמר שהוא יכול להגשים כל משאלה אם רצונו של הבעלים חזק מספיק כדי \&quot;לשכנע\&quot; אותו לעשות זאת.</string>
+    <string name="Ankh_Info">זהו סמל עתיק של חיי נצח, המאפשר חזרה לחיים לאחר המוות. בעת התחייה, כל הפריטים שלא צוידו נאבדים.</string>
     <string name="ArmorKit_Name">ערכת שריון</string>
     <string name="ArmorKit_Upgraded">החלת ערכת שריון לשדרוג %s שלך</string>
     <string name="Armor_Info2">\n\nבגלל כוחך הלא מספיק, מהירות התנועה וכישור ההגנה שלך פחתו.</string>
@@ -1155,6 +1156,7 @@
     <string name="WandOfIcebolt_Info1">הרגת את עצמך עם שרביט הקרח שלך...</string>
     <string name="WandOfIcebolt_Name">שרביט קרח</string>
     <string name="WandOfMagicMissile_Info">שרביט זה משגר טילים של אנרגיה קסומה טהורה, וגורם נזק בינוני למטרה.</string>
+    <string name="WandOfMagicMissile_Info1">הרגת את עצמך עם שרביט טילי הקסם שלך...</string>
     <string name="WandOfMagicMissile_SelectWand">בחר שרביט לשדרוג</string>
     <string name="WandOfPoison_Info1">שום דבר לא קרה</string>
     <string name="WandOfPoison_Name">שרביט רעל</string>
@@ -1201,6 +1203,7 @@
     <string name="WndCryptoDonate_openWallet">פתח ארנק</string>
     <string name="WndCryptoDonate_ton">TON</string>
     <string name="WndCryptoDonate_warningText">אזהרה: תמיד אמת את הכתובת לפני שליחת כספים. עסקאות מטבעות קריפטוגרפיים אינן הפיכות!</string>
+    <string name="WndCustomizations_Title">התאמות אישיות</string>
     <string name="WndDonate_commonDonateText">Remixed Dungeon - חינמי לכולם ויישאר כך תמיד.\n\nעם זאת, אתה יכול לעזור לנו לשפר את המשחק עוד יותר.\n\nבנוסף לתודתנו הכנה תקבל כמה שיפורים קוסמטיים.</string>
     <string name="WndDonate_gold">זהב</string>
     <string name="WndDonate_goldDonateText">תודה על עזרתך</string>
@@ -1237,6 +1240,7 @@
     <string name="WndItemAlchemy_Title">מתכוני אלכימיה עם %s</string>
     <string name="WndItemAlchemy_Transmute">התמרה</string>
     <string name="WndJournal_Levels">רמות</string>
+    <string name="WndJournal_Logbook">ספר רישום</string>
     <string name="WndLibrary_Catalogue_Instruction">אנא בחר אחת מהקטגוריות למטה.</string>
     <string name="WndLibrary_Catalogue_Title">ספרייה</string>
     <string name="WndLibrary_Codex_Btn">סיפורים</string>
@@ -1763,6 +1767,10 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
 
 
 

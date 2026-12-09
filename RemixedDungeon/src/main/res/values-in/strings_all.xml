@@ -304,6 +304,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Bleeding_Death">Kamu berdarah hingga mati...</string>
     <string name="BlessedBuff_Info">Semoga ketepatan dan penghindaran datang bagi mereka yang tersentuh berkat!</string>
     <string name="BlessedBuff_Name">diberkati</string>
+    <string name="BlessingSpell_Name">Berkah</string>
     <string name="BlindnessBuff_Info">Benar-benar buta, hanya suara di sekitar yang bisa didengar.</string>
     <string name="BlindnessBuff_Name">Buta</string>
     <string name="BloodTransfusion_Drained">Esensi kehidupan mengalir dari hewan peliharaan Anda ke Anda.</string>
@@ -3100,6 +3101,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

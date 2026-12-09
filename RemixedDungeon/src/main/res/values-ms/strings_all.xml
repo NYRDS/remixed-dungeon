@@ -241,6 +241,7 @@
     <string name="BishopNPC_Name_Objective">Uskup</string>
     <string name="BishopQuest_1_1_Epilogue">Tuhan memberkati engkau, anakku — orang mati yang gelisah tidur dengan tenang malam ini berkatmu. Tapi wabah keabadian lebih dalam dari tulang. Kembalilah padaku apabila engkau bersedia untuk ujian seterusnya, dan ambil ubat ini untuk lukamu.</string>
     <string name="BishopQuest_1_1_InProgress">Anda telah memberi kedamaian kepada %1$d daripada %2$d mayat hidup, anakku. Teruskan.</string>
+    <string name="BishopQuest_1_1_Prologue">Orang mati enggan beristirahat, anakku. Tulang berjalan di lorong penjara, dan benda-benda busuk merayap keluar dari nekropolis. Berikan kedamaian kepada sepuluh orang tidak mati, dan saya akan mengetahui keimanan engkau yang tulus.</string>
     <string name="BishopQuest_3_1_Epilogue">Ritus terakhir diucapkan, dan zombie penurut runtuh menjadi debu yang damai. Dia kini beristirahat dengan sebenarnya. Belas kasihmu menghormatimu, anakku — ambil gulungan ini, awak akan memerlukannya di mana awak akan pergi.</string>
     <string name="BishopQuest_3_1_InProgress">Bawakan kepada saya _zombie_ yang telah dijinakkan, anakku. Rawat dia dengan lembut — dia tidak tahu apa yang dia buat.</string>
     <string name="BishopQuest_4_2_InProgress">Anda telah membebaskan %1$d daripada %2$d jiwa terhambar. Biarkan mereka tidak berkhidmat lagi.</string>
@@ -3061,6 +3062,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

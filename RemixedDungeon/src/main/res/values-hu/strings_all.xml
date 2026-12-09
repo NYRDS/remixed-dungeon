@@ -239,6 +239,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Püspök</string>
     <string name="BishopNPC_Name_Objective">Püspök</string>
+    <string name="BishopQuest_2_1_Epilogue">Ó, a nap saját természete... A füstölt kendő újra megédesíti ezt az templom levegőjét. Az oddásod melegíti egy öregember szívét. Vedd el ezt az italat, gyermekem — én főztem meg.</string>
     <string name="BishopQuest_2_1_Prologue">Mielőtt áthagyom neked a papi titkokat, az oltárt elő kell készíteni. Hozz nekem _három napszem falt_ — az arany épségük a legjobb füstölt kendőt adja.</string>
     <string name="BishopQuest_2_2_Epilogue">Holdfény egy magban... éppolyan, mint a kegyelem. Ma este az egyház ezüst szagot ad majd. Vedd el ezt az italad a hittel, gyermekem.</string>
     <string name="BishopQuest_3_1_Epilogue">Az utolsó oltalmat elmondták, és a kedves zombi békés porrá hull. Most már igazán megnyugodott. A kegyelmed dicsér téged, gyermekem — vedd fel ezt a tekercset, szükséged lesz rá, ahova tartasz.</string>
@@ -3095,6 +3096,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

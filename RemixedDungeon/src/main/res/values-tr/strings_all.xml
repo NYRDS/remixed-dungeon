@@ -913,6 +913,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Gnoll_Name">izci gnoll</string>
     <string name="Gnoll_Name_Objective">gnoll izci</string>
     <string name="GodWrath_Info">İlahi hükmün kutsal ateşi. Tek bir düşmana ağır kutsal hasar verir — ne yeryüzü yaratığı ne de karanlık yaratıcı göklerin gazabından kaçamaz.</string>
+    <string name="GodWrath_Name">Tanrı Gazabı</string>
     <string name="Gold_Collect">Daha sonra dükkanda harcamak için altınları topla.</string>
     <string name="Gold_Info">%d adet altın.</string>
     <string name="Gold_Info1">Bir adet altın sikke.</string>
@@ -3162,6 +3163,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

@@ -527,6 +527,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Codex_Story_10">Glyph Entangle - Anh hùng có thể nhận được giáp thảo mộc, nhưng đồng thời cũng có thể bị rễ cây trói chân.</string>
     <string name="Codex_Story_11">Vũ khí tàn nhẫn - Khi trúng đòn thành công, có thể giết mục tiêu ngay lập tức (hoặc gây đến 2x sát thương cho boss).</string>
     <string name="Codex_Story_12">Vũ khí rực lửa - Khi đánh trúng, gây thêm sát thương cho mục tiêu và có thể đốt nó.</string>
+    <string name="Codex_Story_14">Vũ khí bất ổn - Khi đánh trúng, có thể áp dụng hiệu ứng của bất kỳ phép tẩm phong ngẫu nhiên nào.</string>
     <string name="Codex_Story_15">Vũ khí hút máu - Khi đánh trúng, có thể hồi máu cho Anh Hùng một phần sát thương gây ra cho kẻ địch.</string>
     <string name="Codex_Story_16">Vũ khí may mắn - gần như hoàn toàn bỏ qua giáp địch, và gây nhiều sát thương hơn đáng kể.</string>
     <string name="Codex_Story_17">Vũ khí gây choáng - Khi đánh trúng, có thể khiến mục tiêu bị tê liệt.</string>
@@ -2333,6 +2334,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WarHammer_Gender">masculine</string>
     <string name="WarHammer_Info">Rất ít sinh vật có thể chịu đựng đòn đánh đập tan tành của khối chì và thép khổng lồ này, nhưng chỉ những nhà phiêu lưu mạnh nhất mới có thể sử dụng nó hiệu quả.</string>
     <string name="WarHammer_Name">Búa chiến tranh</string>
+    <string name="Warlock_Desc">Khi sở thích của người lùn chuyển từ kỹ thuật sang nghệ thuật huyền bí, các pháp sư lùn nắm quyền trong thành phố. Họ bắt đầu với phép thuật nguyên tố, nhưng sớm chuyển sang ma đạo và tiết huyết thuật.</string>
     <string name="Warlock_Gender">masculine</string>
     <string name="Warlock_Killed">Tia bóng tối của %1$s đã giết bạn...</string>
     <string name="Warlock_Name">pháp sư lùn</string>
@@ -2950,6 +2952,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 
