@@ -704,6 +704,7 @@
     <string name="Mace_Name">هراوة</string>
     <string name="MageArmor_ACSpecial">أرض منصهرة</string>
     <string name="MageArmor_Name">رداء الساحر</string>
+    <string name="MagicArrow_Name">سهم سحري</string>
     <string name="MailArmor_Name">درع حلقي</string>
     <string name="Mana_Cost">تكلفة المانا: </string>
     <string name="MeleeWeapon_Info1c">مُحسَّن</string>
@@ -1447,6 +1448,7 @@
     <string name="town_deco_ladder_desc">سلم قديم، يبدو غير موثوق به.</string>
     <string name="town_deco_library_books_name">مادة للقراءة</string>
     <string name="town_deco_library_sign_name">لافتة المكتبة</string>
+    <string name="town_deco_locked_door_desc">ما الذي يمكن أن يكون خلف ذلك الباب؟</string>
     <string name="town_deco_magenta_carpet_desc">اللون الأرجواني لهذا السجادة يثير أفكار النبيذ المحلي.</string>
     <string name="town_deco_movies_door_name">باب</string>
     <string name="town_deco_mud_desc">تربة ذائبة في هذه المنطقة دائمة التجمد.</string>
@@ -1500,41 +1502,4 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </resources>
