@@ -218,6 +218,30 @@ def main():
     print("  alive (d0 reallyDie = another-try dialog):",
           lua(LUA % 'return tostring(RPD.Dungeon.hero ~= nil and RPD.Dungeon.hero:isAlive())'))
 
+
+    # ---- r2 s1: alchemy cluster (scripts/windows/{wndItemAlchemy,wndAlchemy,
+    # wndRecipeChecker}.lua + scripts/lib/alchemy.lua) - the java windows and
+    # the AlchemyRecipes model are gone; /debug/alchemy probes route through
+    # lua, the /debug/open_window cases give sample ingredients first
+    print("wndItemAlchemy:", get("/debug/open_window?wnd=wnditemalchemy_lua").decode()[:90])
+    print("  labels:", shown())
+    print("  click Transmute (selected RatArmor):", get("/debug/window_click?index=1").decode())
+    time.sleep(1)
+    print("  heap at hero:", lua(LUA % 'local h = RPD.Dungeon.level:getHeap(RPD.Dungeon.hero:getPos()) '
+                                      'return h and "size=" .. h:size() .. " top=" .. h:peek():getEntityKind() or "none"'))
+    print("  carcass/essence left:", lua(LUA % 'local b = RPD.Dungeon.hero:getBelongings() '
+                                         'return "C=" .. tostring(b:getItem("Carcass of Rat"):quantity()) '
+                                         '.. " V=" .. tostring(b:getItem("VileEssence"):quantity())'))
+    print("  still open (brewable left):", shown())
+
+    print("wndAlchemy:", get("/debug/open_window?wnd=wndalchemy_lua").decode()[:90])
+    print("  labels:", shown())
+    print("  close:", get("/debug/window_click?index=3").decode())
+
+    print("wndRecipeChecker:", get("/debug/open_window?wnd=wndrecipechecker_lua").decode()[:90])
+    print("  close:", get("/debug/window_click?index=1").decode())
+    print("  after:", shown())
+
     # ---- r4: portal (scripts/objects/portal_gate.lua + PortalHelper) ----
     # layout + close only: Yes would run the real RETURN travel
     for case in ("portal_lua", "portal_lua_return"):

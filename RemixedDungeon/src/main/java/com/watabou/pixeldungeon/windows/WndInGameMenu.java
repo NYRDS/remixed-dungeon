@@ -5,9 +5,8 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.GameControl;
-import com.nyrds.pixeldungeon.windows.WndAlchemy;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.WndGameplayCustomization;
-import com.nyrds.pixeldungeon.windows.WndRecipeChecker;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Dungeon;
@@ -36,7 +35,7 @@ public class WndInGameMenu extends WndMenuCommon {
 				@Override
 				protected void onClick() {
 					super.onClick();
-					GameScene.show(new WndAlchemy());
+					ScriptedWindow.show("wndAlchemy", hero);
 				}
 			});
 
@@ -45,7 +44,7 @@ public class WndInGameMenu extends WndMenuCommon {
 				@Override
 				protected void onClick() {
 					super.onClick();
-					GameScene.show(new WndRecipeChecker());
+					ScriptedWindow.show("wndRecipeChecker", hero);
 				}
 			});
 
@@ -54,7 +53,7 @@ public class WndInGameMenu extends WndMenuCommon {
 				@Override
 				protected void onClick() {
 					super.onClick();
-					WndInGameMenu.this.add(new WndAlchemy());
+					ScriptedWindow.show("wndAlchemy", hero);
 				}
 			});
 		}

@@ -2,14 +2,10 @@ package com.nyrds.platform.app;
 
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.ai.MobAi;
-import com.nyrds.pixeldungeon.alchemy.AlchemyRecipe;
-import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
-import com.nyrds.pixeldungeon.alchemy.InputItem;
-import com.nyrds.pixeldungeon.alchemy.OutputItem;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
-import com.nyrds.pixeldungeon.items.CustomItem;
 import com.nyrds.pixeldungeon.items.TradeHelper;
+import com.nyrds.pixeldungeon.items.common.AlchemyBridge;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.levels.objects.Trap;
@@ -2575,364 +2571,102 @@ public class DebugEndpoints {
         }
     }
 
-    // Alchemy System Debug Endpoints
+    // Alchemy System Debug Endpoints - the model lives in
+    // scripts/lib/alchemy.lua; these handlers only parse the query and
+    // marshal the lua answers (same response shapes as before the fold)
+
+    private static NanoHTTPD.Response alchemyJson(String json, NanoHTTPD.Response.Status errorStatus) {
+        if (json == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                    "{\"error\":\"lua error\"}");
+        }
+        NanoHTTPD.Response.Status status = NanoHTTPD.Response.Status.OK;
+        if (json.contains("\"error\"")) {
+            status = errorStatus;
+        }
+        return NanoHTTPD.newFixedLengthResponse(status, "application/json", json);
+    }
+
+    private static java.util.List<String> ingredientParams(NanoHTTPD.IHTTPSession session) {
+        java.util.List<String> names = new ArrayList<>();
+        String query = session.getQueryParameterString();
+        if (query != null && !query.isEmpty()) {
+            for (String param : query.split("&")) {
+                if (param.startsWith("ingredient=")) {
+                    try {
+                        names.add(URLDecoder.decode(param.substring(11), "UTF-8"));
+                    } catch (Exception e) {
+                        return null;
+                    }
+                }
+            }
+        }
+        return names;
+    }
+
+    private static String namesJson(java.util.List<String> names) {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < names.size(); i++) {
+            if (i > 0) sb.append(",");
+            sb.append("\"").append(names.get(i)).append("\"");
+        }
+        return sb.append("]").toString();
+    }
 
     public static NanoHTTPD.Response handleAlchemyListRecipes(NanoHTTPD.IHTTPSession session) {
-        try {
-            List<AlchemyRecipe> recipes = AlchemyRecipes.getAllRecipes();
-
-            StringBuilder json = new StringBuilder("{\"count\":").append(recipes.size()).append(",\"recipes\":[");
-
-            boolean first = true;
-            for (AlchemyRecipe recipe : recipes) {
-                if (!first) {
-                    json.append(",");
-                }
-
-                // Build recipe JSON
-                json.append("{");
-
-                // Input items
-                json.append("\"inputs\":[");
-                List<InputItem> inputs = recipe.getInput();
-                for (int i = 0; i < inputs.size(); i++) {
-                    if (i > 0) json.append(",");
-                    json.append(String.format("{\"name\":\"%s\",\"count\":%d}", inputs.get(i).getName(), inputs.get(i).getCount()));
-                }
-                json.append("],");
-
-                // Output items
-                json.append("\"outputs\":[");
-                List<OutputItem> outputs = recipe.getOutput();
-                for (int i = 0; i < outputs.size(); i++) {
-                    if (i > 0) json.append(",");
-                    json.append(String.format("{\"name\":\"%s\",\"count\":%d}", outputs.get(i).getName(), outputs.get(i).getCount()));
-                }
-                json.append("]");
-
-                json.append("}");
-                first = false;
-            }
-
-            json.append("]}");
-
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", json.toString());
-        } catch (Exception e) {
-            GLog.w("Error in handleAlchemyListRecipes: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                createErrorResponse("Internal error: " + e.getMessage()).toString());
-        }
+        String json = AlchemyBridge.callJson("apiListRecipes");
+        return alchemyJson(json, NanoHTTPD.Response.Status.BAD_REQUEST);
     }
 
     public static NanoHTTPD.Response handleAlchemyGetRecipe(NanoHTTPD.IHTTPSession session) {
-        try {
-            String query = session.getQueryParameterString();
-            List<String> ingredientNames = new ArrayList<>();
-
-            if (query != null && !query.isEmpty()) {
-                String[] params = query.split("&");
-                for (String param : params) {
-                    if (param.startsWith("ingredient=")) {
-                        String ingredientName = URLDecoder.decode(param.substring(11), "UTF-8");
-                        ingredientNames.add(ingredientName);
-                    }
-                }
-            }
-
-            if (ingredientNames.isEmpty()) {
-                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+        java.util.List<String> names = ingredientParams(session);
+        if (names == null || names.isEmpty()) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Missing ingredient parameters. Use ingredient=NAME for each ingredient.\"}");
-            }
-
-            // Try to find matching recipe by ingredient names (ignoring counts)
-            AlchemyRecipe matchedRecipe = null;
-            for (AlchemyRecipe recipe : AlchemyRecipes.getAllRecipes()) {
-                List<InputItem> recipeInputs = recipe.getInput();
-
-                // Check if the number of ingredients matches
-                if (recipeInputs.size() != ingredientNames.size()) {
-                    continue;
-                }
-
-                // Check if all ingredient names match (order-independent)
-                boolean namesMatch = true;
-                for (InputItem recipeInput : recipeInputs) {
-                    if (!ingredientNames.contains(recipeInput.getName())) {
-                        namesMatch = false;
-                        break;
-                    }
-                }
-
-                // Also check that all requested ingredient names are in the recipe
-                for (String requestedName : ingredientNames) {
-                    boolean found = false;
-                    for (InputItem recipeInput : recipeInputs) {
-                        if (recipeInput.getName().equals(requestedName)) {
-                            found = true;
-                            break;
-                        }
-                    }
-                    if (!found) {
-                        namesMatch = false;
-                        break;
-                    }
-                }
-
-                if (namesMatch) {
-                    matchedRecipe = recipe;
-                    break;
-                }
-            }
-
-            if (matchedRecipe == null) {
-                StringBuilder ingList = new StringBuilder("[");
-                for (int i = 0; i < ingredientNames.size(); i++) {
-                    if (i > 0) ingList.append(",");
-                    ingList.append("\"").append(ingredientNames.get(i)).append("\"");
-                }
-                ingList.append("]");
-
-                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.NOT_FOUND, "application/json",
-                    String.format("{\"error\":\"No recipe found for ingredients: %s\"}", ingList.toString()));
-            }
-
-            List<OutputItem> outputs = matchedRecipe.getOutput();
-            List<InputItem> inputs = matchedRecipe.getInput();
-
-            // Build response
-            StringBuilder json = new StringBuilder("{\"success\":true,\"inputs\":[");
-            for (int i = 0; i < inputs.size(); i++) {
-                if (i > 0) json.append(",");
-                json.append(String.format("{\"name\":\"%s\",\"count\":%d}", inputs.get(i).getName(), inputs.get(i).getCount()));
-            }
-            json.append("],\"outputs\":[");
-
-            for (int i = 0; i < outputs.size(); i++) {
-                if (i > 0) json.append(",");
-                json.append(String.format("{\"name\":\"%s\",\"count\":%d}", outputs.get(i).getName(), outputs.get(i).getCount()));
-            }
-            json.append("]}");
-
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", json.toString());
-        } catch (Exception e) {
-            GLog.w("Error in handleAlchemyGetRecipe: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                createErrorResponse("Internal error: " + e.getMessage()).toString());
         }
+        return alchemyJson(AlchemyBridge.callJson("apiGetRecipe", namesJson(names)),
+                NanoHTTPD.Response.Status.NOT_FOUND);
     }
 
     public static NanoHTTPD.Response handleAlchemyCraft(NanoHTTPD.IHTTPSession session) {
-        try {
-            String query = session.getQueryParameterString();
-            List<String> ingredientNames = new ArrayList<>();
-            int times = 1;
-
-            if (query != null && !query.isEmpty()) {
-                String[] params = query.split("&");
-                for (String param : params) {
-                    if (param.startsWith("ingredient=")) {
-                        String ingredientName = URLDecoder.decode(param.substring(11), "UTF-8");
-                        ingredientNames.add(ingredientName);
-                    } else if (param.startsWith("times=")) {
-                        try {
-                            times = Integer.parseInt(URLDecoder.decode(param.substring(6), "UTF-8"));
-                        } catch (NumberFormatException e) {
-                            // Use default value
-                        }
-                    }
-                }
-            }
-
-            if (ingredientNames.isEmpty()) {
-                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+        java.util.List<String> names = ingredientParams(session);
+        if (names == null || names.isEmpty()) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Missing ingredient parameters. Use ingredient=NAME for each ingredient.\"}");
-            }
-
-            if (Dungeon.hero() == null) {
-                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
-                    "{\"error\":\"Hero not initialized - start a game first\"}");
-            }
-
-            // Try to find matching recipe by ingredient names (ignoring counts)
-            AlchemyRecipe matchedRecipe = null;
-            for (AlchemyRecipe recipe : AlchemyRecipes.getAllRecipes()) {
-                List<InputItem> recipeInputs = recipe.getInput();
-
-                // Check if the number of ingredients matches
-                if (recipeInputs.size() != ingredientNames.size()) {
-                    continue;
-                }
-
-                // Check if all ingredient names match (order-independent)
-                boolean namesMatch = true;
-                for (InputItem recipeInput : recipeInputs) {
-                    if (!ingredientNames.contains(recipeInput.getName())) {
-                        namesMatch = false;
-                        break;
-                    }
-                }
-
-                // Also check that all requested ingredient names are in the recipe
-                for (String requestedName : ingredientNames) {
-                    boolean found = false;
-                    for (InputItem recipeInput : recipeInputs) {
-                        if (recipeInput.getName().equals(requestedName)) {
-                            found = true;
-                            break;
-                        }
-                    }
-                    if (!found) {
-                        namesMatch = false;
-                        break;
-                    }
-                }
-
-                if (namesMatch) {
-                    matchedRecipe = recipe;
-                    break;
-                }
-            }
-
-            if (matchedRecipe == null) {
-                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.NOT_FOUND, "application/json",
-                    "{\"error\":\"No recipe found for the given ingredients\"}");
-            }
-
-            List<OutputItem> outputs = matchedRecipe.getOutput();
-            List<InputItem> recipeInputs = matchedRecipe.getInput();
-
-            // caveman: inventory + heaps are game-thread state; pushUiTaskAndWait
-            // runs the task inline when the loop is down (headless/test use)
-            final int finalTimes = times;
-            final String[] error = new String[1];
-
-            GameLoop.pushUiTaskAndWait(() -> {
-                try {
-                    // Check if hero has required ingredients (on the game thread)
-                    Map<String, Integer> heroInventory = AlchemyRecipes.buildAlchemyInventory(Dungeon.hero());
-
-                    for (InputItem ingredient : recipeInputs) {
-                        String name = ingredient.getName();
-                        int required = ingredient.getCount() * finalTimes;
-                        int available = heroInventory.getOrDefault(name, 0);
-
-                        if (available < required) {
-                            error[0] = String.format("Insufficient ingredients: %s (have %d, need %d)", name, available, required);
-                            return;
-                        }
-                    }
-
-                    // Consume ingredients
-                    for (InputItem ingredient : recipeInputs) {
-                        String name = ingredient.getName();
-                        int toRemove = ingredient.getCount() * finalTimes;
-
-                        // Find and remove items from inventory
-                        for (Item item : Dungeon.hero().getBelongings()) {
-                            if (item.getEntityKind().equals(name) && toRemove > 0) {
-                                int multiplier = (item instanceof CustomItem && ItemFactory.isCarcass(item))
-                                        ? ((CustomItem) item).runScriptInt("upgradeMultiplier", 1)
-                                        : 1;
-                                int itemsNeeded = (int) Math.ceil((double) toRemove / multiplier);
-                                int toConsume = Math.min(item.quantity(), itemsNeeded);
-
-                                item.quantity(item.quantity() - toConsume);
-                                toRemove -= toConsume * multiplier;
-                                if (item.quantity() <= 0) {
-                                    Dungeon.hero().getBelongings().removeItem(item);
-                                }
-                            }
-                        }
-                    }
-
-                    // Create outputs
-                    for (OutputItem output : outputs) {
-                        AlchemyRecipes.EntityType entityType =
-                            AlchemyRecipes.determineEntityType(output.getName());
-
-                        if (entityType == AlchemyRecipes.EntityType.ITEM) {
-                            // Create item and give to hero
-                            for (int i = 0; i < output.getCount() * finalTimes; i++) {
-                                Item item = ItemFactory.itemByName(output.getName());
-                                if (item != null) {
-                                    Dungeon.hero().getBelongings().collect(item);
-                                }
-                            }
-                        } else if (entityType == AlchemyRecipes.EntityType.MOB) {
-                            // Create mob - same flow as WndItemAlchemy: real spawnMob, not a ghost
-                            for (int i = 0; i < output.getCount() * finalTimes; i++) {
-                                Mob mob = MobFactory.mobByName(output.getName());
-                                if (mob != null && Dungeon.level != null) {
-                                    int cell = Dungeon.level.getEmptyCellNextTo(Dungeon.hero().getPos());
-                                    if (Dungeon.level.cellValid(cell)) {
-                                        mob.setPos(cell);
-                                        mob.makePet(Dungeon.hero());
-                                        Dungeon.level.spawnMob(mob, -1, Dungeon.hero().getPos());
-                                    } else {
-                                        Dungeon.level.animatedDrop(mob.carcass(), Dungeon.hero().getPos());
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    GLog.i("Crafted %dx recipe", finalTimes);
-                } catch (Exception e) {
-                    error[0] = e.getMessage();
-                }
-            });
-
-            if (error[0] != null) {
-                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
-                    String.format("{\"error\":\"%s\"}", error[0]));
-            }
-
-            // Build response
-            StringBuilder json = new StringBuilder("{\"success\":true,\"message\":\"Crafting ");
-            json.append(times).append("x recipe\",\"times\":").append(times).append(",\"outputs\":[");
-
-            for (int i = 0; i < outputs.size(); i++) {
-                if (i > 0) json.append(",");
-                json.append(String.format("{\"name\":\"%s\",\"count\":%d}", outputs.get(i).getName(), outputs.get(i).getCount() * times));
-            }
-            json.append("]}");
-
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", json.toString());
-        } catch (Exception e) {
-            GLog.w("Error in handleAlchemyCraft: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                createErrorResponse("Internal error: " + e.getMessage()).toString());
         }
+        if (Dungeon.hero() == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                    "{\"error\":\"Hero not initialized - start a game first\"}");
+        }
+        int times = 1;
+        String query = session.getQueryParameterString();
+        if (query != null) {
+            for (String param : query.split("&")) {
+                if (param.startsWith("times=")) {
+                    try {
+                        times = Integer.parseInt(URLDecoder.decode(param.substring(6), "UTF-8"));
+                    } catch (Exception e) {
+                        // Use default value
+                    }
+                }
+            }
+        }
+        // inventory + heaps are game-thread state; pushUiTaskAndWait runs the
+        // task inline when the loop is down (headless/test use)
+        final int finalTimes = times;
+        final String[] json = new String[1];
+        GameLoop.pushUiTaskAndWait(() -> json[0] =
+                AlchemyBridge.callJson("apiCraft", Dungeon.hero(), namesJson(names), finalTimes));
+        return alchemyJson(json[0], NanoHTTPD.Response.Status.BAD_REQUEST);
     }
 
     public static NanoHTTPD.Response handleAlchemyGetInventory(NanoHTTPD.IHTTPSession session) {
-        try {
-            if (Dungeon.hero() == null) {
-                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+        if (Dungeon.hero() == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"Hero not initialized - start a game first\"}");
-            }
-
-            Map<String, Integer> inventory = AlchemyRecipes.buildAlchemyInventory(Dungeon.hero());
-
-            StringBuilder json = new StringBuilder("{\"count\":").append(inventory.size()).append(",\"inventory\":[");
-
-            boolean first = true;
-            for (Map.Entry<String, Integer> entry : inventory.entrySet()) {
-                if (!first) {
-                    json.append(",");
-                }
-                json.append(String.format("{\"name\":\"%s\",\"quantity\":%d}", entry.getKey(), entry.getValue()));
-                first = false;
-            }
-
-            json.append("]}");
-
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", json.toString());
-        } catch (Exception e) {
-            GLog.w("Error in handleAlchemyGetInventory: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                createErrorResponse("Internal error: " + e.getMessage()).toString());
         }
+        return alchemyJson(AlchemyBridge.callJson("apiGetInventory", Dungeon.hero()),
+                NanoHTTPD.Response.Status.BAD_REQUEST);
     }
 
     public static NanoHTTPD.Response handleAlchemyGiveItem(NanoHTTPD.IHTTPSession session) {
@@ -3692,6 +3426,36 @@ public class DebugEndpoints {
                             lastSampleWindow.hide();
                         }
                         Window w = ScriptedWindow.show(trap ? "stepOnTrap" : "chasmJump", hero);
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        return;
+                    }
+                    // alchemy cluster: lua windows (migration r2 s1; the java
+                    // WndItemAlchemy/WndAlchemy/WndRecipeChecker are gone).
+                    // Sample ingredients first so the per-item list is not empty
+                    case "wnditemalchemy_lua":
+                    case "wndalchemy_lua":
+                    case "wndrecipechecker_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Item carcass = ItemFactory.itemByName("Carcass of Rat");
+                        carcass.quantity(10);
+                        hero.getBelongings().collect(carcass);
+                        Item essence = ItemFactory.itemByName("VileEssence");
+                        essence.quantity(10);
+                        hero.getBelongings().collect(essence);
+                        Window w;
+                        if (wndParam.equals("wnditemalchemy_lua")) {
+                            w = ScriptedWindow.show("wndItemAlchemy", carcass, hero, 1);
+                        } else if (wndParam.equals("wndalchemy_lua")) {
+                            w = ScriptedWindow.show("wndAlchemy", hero, 0);
+                        } else {
+                            w = ScriptedWindow.show("wndRecipeChecker", hero);
+                        }
                         lastSampleWindow = w;
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();

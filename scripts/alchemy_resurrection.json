@@ -1,0 +1,360 @@
+{
+ "resurrection_recipes": [
+  {
+   "mob": "Rat",
+   "essence": 3
+  },
+  {
+   "mob": "Golem",
+   "essence": 6
+  },
+  {
+   "mob": "Eye",
+   "essence": 7
+  },
+  {
+   "mob": "EarthElemental",
+   "essence": 3
+  },
+  {
+   "mob": "Albino",
+   "essence": 3
+  },
+  {
+   "mob": "Worm",
+   "essence": 12
+  },
+  {
+   "mob": "YogsTeeth",
+   "essence": 20
+  },
+  {
+   "mob": "SpiderElite",
+   "essence": 3
+  },
+  {
+   "mob": "BurningFist",
+   "essence": 13
+  },
+  {
+   "mob": "RunicSkull",
+   "essence": 4
+  },
+  {
+   "mob": "Snail",
+   "essence": 3
+  },
+  {
+   "mob": "BlackCat",
+   "essence": 3
+  },
+  {
+   "mob": "SpiderNest",
+   "essence": 3
+  },
+  {
+   "mob": "Senior",
+   "essence": 6
+  },
+  {
+   "mob": "Acidic",
+   "essence": 7
+  },
+  {
+   "mob": "SpiderMind",
+   "essence": 3
+  },
+  {
+   "mob": "ZombieGnoll",
+   "essence": 9
+  },
+  {
+   "mob": "KoboldIcemancer",
+   "essence": 6
+  },
+  {
+   "mob": "RottingFist",
+   "essence": 17
+  },
+  {
+   "mob": "SpiderServant",
+   "essence": 3
+  },
+  {
+   "mob": "Spinner",
+   "essence": 4
+  },
+  {
+   "mob": "SpiderEgg",
+   "essence": 3
+  },
+  {
+   "mob": "Kobold",
+   "essence": 5
+  },
+  {
+   "mob": "Piranha",
+   "essence": 3
+  },
+  {
+   "mob": "CagedKobold",
+   "essence": 3
+  },
+  {
+   "mob": "SpiderExploding",
+   "essence": 3
+  },
+  {
+   "mob": "Deathling",
+   "essence": 3
+  },
+  {
+   "mob": "YogsBrain",
+   "essence": 20
+  },
+  {
+   "mob": "IceGuardian",
+   "essence": 4
+  },
+  {
+   "mob": "Nightmare",
+   "essence": 3
+  },
+  {
+   "mob": "Bee",
+   "essence": 3
+  },
+  {
+   "mob": "Tengu",
+   "essence": 10
+  },
+  {
+   "mob": "Goo",
+   "essence": 5
+  },
+  {
+   "mob": "Thief",
+   "essence": 3
+  },
+  {
+   "mob": "ImpShopkeeper",
+   "essence": 3
+  },
+  {
+   "mob": "Bandit",
+   "essence": 3
+  },
+  {
+   "mob": "SpiderGuard",
+   "essence": 3
+  },
+  {
+   "mob": "MazeShadow",
+   "essence": 3
+  },
+  {
+   "mob": "DeathKnight",
+   "essence": 3
+  },
+  {
+   "mob": "ExplodingSkull",
+   "essence": 3
+  },
+  {
+   "mob": "YogsEye",
+   "essence": 50
+  },
+  {
+   "mob": "SpiderQueen",
+   "essence": 7
+  },
+  {
+   "mob": "PlagueDoctor",
+   "essence": 3
+  },
+  {
+   "mob": "JarOfSouls",
+   "essence": 3
+  },
+  {
+   "mob": "TreacherousSpirit",
+   "essence": 21
+  },
+  {
+   "mob": "Scorpio",
+   "essence": 7
+  },
+  {
+   "mob": "WaterElemental",
+   "essence": 3
+  },
+  {
+   "mob": "Shielded",
+   "essence": 4
+  },
+  {
+   "mob": "Swarm",
+   "essence": 3
+  },
+  {
+   "mob": "BeeHive",
+   "essence": 3
+  },
+  {
+   "mob": "King",
+   "essence": 23
+  },
+  {
+   "mob": "WandMaker",
+   "essence": 3
+  },
+  {
+   "mob": "RemixedFetidRat",
+   "essence": 3
+  },
+  {
+   "mob": "Succubus",
+   "essence": 6
+  },
+  {
+   "mob": "BlackRat",
+   "essence": 3
+  },
+  {
+   "mob": "Zombie",
+   "essence": 3
+  },
+  {
+   "mob": "DM300",
+   "essence": 16
+  },
+  {
+   "mob": "SpiderMindAmber",
+   "essence": 4
+  },
+  {
+   "mob": "ShadowLord",
+   "essence": 28
+  },
+  {
+   "mob": "Imp",
+   "essence": 3
+  },
+  {
+   "mob": "BossProbe",
+   "essence": 3
+  },
+  {
+   "mob": "Hedgehog",
+   "essence": 3
+  },
+  {
+   "mob": "Larva",
+   "essence": 4
+  },
+  {
+   "mob": "YogsHeart",
+   "essence": 19
+  },
+  {
+   "mob": "AirElemental",
+   "essence": 3
+  },
+  {
+   "mob": "Crystal",
+   "essence": 3
+  },
+  {
+   "mob": "SpiritOfPain",
+   "essence": 3
+  },
+  {
+   "mob": "Blacksmith",
+   "essence": 3
+  },
+  {
+   "mob": "ColdSpirit",
+   "essence": 4
+  },
+  {
+   "mob": "Shaman",
+   "essence": 3
+  },
+  {
+   "mob": "NeutralKing",
+   "essence": 10
+  },
+  {
+   "mob": "Shadow",
+   "essence": 3
+  },
+  {
+   "mob": "Warlock",
+   "essence": 6
+  },
+  {
+   "mob": "Crab",
+   "essence": 3
+  },
+  {
+   "mob": "Gnoll",
+   "essence": 3
+  },
+  {
+   "mob": "Monk",
+   "essence": 6
+  },
+  {
+   "mob": "DeepSnail",
+   "essence": 3
+  },
+  {
+   "mob": "IceElemental",
+   "essence": 11
+  },
+  {
+   "mob": "Brute",
+   "essence": 4
+  },
+  {
+   "mob": "ShamanElder",
+   "essence": 4
+  },
+  {
+   "mob": "Lich",
+   "essence": 15
+  },
+  {
+   "mob": "DreadKnight",
+   "essence": 4
+  },
+  {
+   "mob": "IceGuardianCore",
+   "essence": 35
+  },
+  {
+   "mob": "Yog",
+   "essence": 3
+  },
+  {
+   "mob": "Bat",
+   "essence": 3
+  },
+  {
+   "mob": "DemoNpc1",
+   "essence": 3
+  },
+  {
+   "mob": "RatKing",
+   "essence": 3
+  },
+  {
+   "mob": "FireElemental",
+   "essence": 5
+  },
+  {
+   "mob": "EnslavedSoul",
+   "essence": 3
+  }
+ ]
+}

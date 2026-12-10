@@ -5,8 +5,8 @@ import com.nyrds.LuaInterface;
 import com.nyrds.Packable;
 import com.nyrds.generated.BundleHelper;
 import com.nyrds.lua.LuaUtils;
-import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
 import com.nyrds.pixeldungeon.items.ItemOwner;
+import com.nyrds.pixeldungeon.items.common.AlchemyBridge;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.items.common.Library;
 import com.nyrds.pixeldungeon.items.common.UnknownItem;
@@ -26,7 +26,7 @@ import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.DungeonGenerator;
 import com.nyrds.pixeldungeon.utils.EntityIdSource;
 import com.nyrds.pixeldungeon.utils.ItemsList;
-import com.nyrds.pixeldungeon.windows.WndItemAlchemy;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.gfx.BitmapData;
@@ -1206,20 +1206,9 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
     public ArrayList<String> actions(Char hero) {
         ArrayList<String> actions = new ArrayList<>();
 
-        // Calculate player's inventory
-        var playerInventory = AlchemyRecipes.buildAlchemyInventory(hero);
-
-        // Check if the player has enough ingredients for recipes that include this item
-        var recipesWithItem =
-            AlchemyRecipes.getRecipesContainingItem(getEntityKind());
-
-        boolean hasRecipesWithItem = false;
-        for (var  recipe : recipesWithItem) {
-            if (AlchemyRecipes.hasRequiredIngredients(recipe.getInput(), playerInventory)) {
-                hasRecipesWithItem = true;
-                break;
-            }
-        }
+        // the alchemy action shows while the hero could brew something with
+        // this item right now (the gate lives in scripts/lib/alchemy.lua)
+        boolean hasRecipesWithItem = AlchemyBridge.itemCanBrew(hero, getEntityKind());
 
         if (heap == null) {
             if (!isEquipped(hero)) {
@@ -1422,7 +1411,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
                 CharUtils.tryPickUp(chr, this);
                 break;
             case AC_ALCHEMY:
-                GameScene.show(new WndItemAlchemy(this, chr));
+                ScriptedWindow.show("wndItemAlchemy", this, chr);
                 break;
             case CommonActions.AC_GIVE_TO_PET:
                 if (chr instanceof Hero) {

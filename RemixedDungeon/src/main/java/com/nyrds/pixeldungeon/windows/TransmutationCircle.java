@@ -1,11 +1,11 @@
 package com.nyrds.pixeldungeon.windows;
 
-import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
+import com.nyrds.pixeldungeon.items.common.AlchemyBridge;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.platform.compatibility.RectF;
-import com.nyrds.platform.gfx.BitmapData;
+import com.nyrds.platform.gl.Texture;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Image;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
@@ -38,11 +38,18 @@ public class TransmutationCircle extends Image {
     private static final float RUNE_SIZE = 34.0f;
     private static final float RUNE_THICKNESS = 2.8f;
 
+    // was AlchemyRecipes.determineEntityType - the model folded into
+    // scripts/lib/alchemy.lua; "item" stays the backward-compatible default
+    // when the lua answer is unavailable
+    private static String entityType(String name) {
+        String kind = AlchemyBridge.callJson("entityType", name);
+        return kind != null ? kind : "item";
+    }
+
     public TransmutationCircle() {
         super();
         this.analysis = new RecipeAnalysis();
         setRecipe(new ArrayList<>(), new ArrayList<>());
-        updateTexture();
         alpha(1.0f);
     }
 
@@ -50,6 +57,11 @@ public class TransmutationCircle extends Image {
     public void update() {
         super.update();
         if (needsUpdate) {
+            // the pixel upload is deferred to the first bind (GL thread), so
+            // regenerating on the game update thread is safe; the replaced
+            // texture's GL id is released via finalize()'s orphan queue and
+            // drained on the GL thread at the next bind - a direct
+            // glDeleteTextures here would abort the JVM (no current context)
             updateTexture();
             needsUpdate = false;
         }
@@ -75,11 +87,11 @@ public class TransmutationCircle extends Image {
 
         // --- Analyze Inputs ---
         for(String input: inputs ) {
-            AlchemyRecipes.EntityType type = AlchemyRecipes.determineEntityType(input);
+            String type = entityType(input);
             float weight = 10f;
             boolean organic = false;
 
-            if (type == AlchemyRecipes.EntityType.ITEM) {
+            if (type.equals("item")) {
                 Item item = ItemFactory.itemByName(input);
                 if (item != null) {
                     weight += item.price();
@@ -87,7 +99,7 @@ public class TransmutationCircle extends Image {
                         organic = true;
                     }
                 }
-            } else if (type == AlchemyRecipes.EntityType.CARCASS) {
+            } else if (type.equals("carcass")) {
                 Item item = ItemFactory.itemByName(input);
                 if (ItemFactory.isCarcass(item)) {
                     String mobKind = input.startsWith(ItemFactory.CARCASS_OF)
@@ -103,18 +115,18 @@ public class TransmutationCircle extends Image {
 
         // --- Analyze Outputs ---
         for(String output: outputs ) {
-            AlchemyRecipes.EntityType type = AlchemyRecipes.determineEntityType(output);
+            String type = entityType(output);
             float weight = 0;
             float combatPower = 0;
             boolean organic = false;
 
-            if (type == AlchemyRecipes.EntityType.ITEM) {
+            if (type.equals("item")) {
                 Item item = ItemFactory.itemByName(output);
                 if (item != null) {
                     weight = item.price();
                     combatPower = item.level() * 15;
                 }
-            } else if (type == AlchemyRecipes.EntityType.MOB) {
+            } else if (type.equals("mob")) {
                 Mob mob = MobFactory.mobByName(output);
                 if (mob != null) {
                     weight = mob.ht() * 3;
@@ -226,29 +238,24 @@ public class TransmutationCircle extends Image {
     }
 
     private void updateTexture() {
-        SmartTexture tex = generateAlchemyArray();
-        SmartTexture old = texture;
-        texture(tex);
-        disposeTexture(old);
+        texture(generateAlchemyArray());
+        // the replaced texture is dropped unreferenced: finalize() queues its
+        // GL id onto the orphan drain (GL-thread release), disposeTexture's
+        // immediate glDeleteTextures would crash off the GL thread
         setWidth(SIZE);
         setHeight(SIZE);
         frame(new RectF(0, 0, 1, 1));
     }
 
-    // textures made here are NOT in TextureCache, nobody else deletes them
-    private static void disposeTexture(SmartTexture tex) {
-        if (tex != null) {
-            tex.delete();
-            if (tex.getBitmapData() != null) {
-                tex.getBitmapData().dispose();
-            }
-        }
-    }
-
+    // the generated texture is dropped unreferenced at regeneration; see
+    // updateTexture - the orphan drain releases its GL id on the GL thread
     @Override
     public void destroy() {
         super.destroy();
-        disposeTexture(texture);
+        if (texture != null) {
+            texture.delete();
+            texture = null;
+        }
     }
 
     private SmartTexture generateAlchemyArray() {
@@ -306,13 +313,23 @@ public class TransmutationCircle extends Image {
         // Center Core
         drawRing(pixels, CENTER, CENTER, 6f, 0xFFFFFFFF, 1.0f, 4.0f);
 
-        BitmapData bitmap = BitmapData.createBitmap(SIZE, SIZE);
-        for (int y = 0; y < SIZE; y++) {
-            for (int x = 0; x < SIZE; x++) {
-                bitmap.setPixel(x, y, pixels[y * SIZE + x]);
-            }
+        // the generated ints are ARGB; the direct int[] upload wants them in
+        // the GL byte order (RGBA). (BitmapData.setPixel does not round-trip
+        // on the desktop gdx2d backend - it produced a garbage-noise texture)
+        int[] rgba = new int[pixels.length];
+        for (int i = 0; i < pixels.length; i++) {
+            int argb = pixels[i];
+            int a = (argb >>> 24) & 0xFF;
+            int r = (argb >> 16) & 0xFF;
+            int g = (argb >> 8) & 0xFF;
+            int b = argb & 0xFF;
+            rgba[i] = (r << 24) | (g << 16) | (b << 8) | a;
         }
-        return new SmartTexture(bitmap);
+        SmartTexture tex = new SmartTexture();
+        tex.pixels(SIZE, SIZE, rgba);
+        tex.filter(Texture.NEAREST, Texture.NEAREST);
+        tex.wrap(Texture.CLAMP, Texture.CLAMP);
+        return tex;
     }
 
     /**

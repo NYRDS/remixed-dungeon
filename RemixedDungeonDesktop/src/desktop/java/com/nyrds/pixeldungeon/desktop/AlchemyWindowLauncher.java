@@ -4,7 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.nyrds.pixeldungeon.game.GameLoop;
-import com.nyrds.pixeldungeon.windows.WndAlchemy;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.watabou.pixeldungeon.Dungeon;
@@ -30,9 +30,9 @@ public class AlchemyWindowLauncher extends RemixedDungeon {
                 GLog.w("Error initializing Lua engine: %s", e.getMessage());
             }
 
-            // Add the alchemy window to this scene
+            // the codex moved to lua (scripts/windows/wndAlchemy.lua)
             try {
-                add(new WndAlchemy());
+                ScriptedWindow.show("wndAlchemy", Dungeon.hero());
             } catch (Exception e) {
                 GLog.w("Error creating alchemy window: " + e.getMessage());
                 EventCollector.logException(e);

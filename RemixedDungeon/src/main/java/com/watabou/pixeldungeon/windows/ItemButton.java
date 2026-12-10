@@ -1,7 +1,7 @@
 package com.watabou.pixeldungeon.windows;
 
-import com.nyrds.pixeldungeon.alchemy.AlchemyRecipes;
 import com.nyrds.pixeldungeon.items.ItemUtils;
+import com.nyrds.pixeldungeon.items.common.AlchemyBridge;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.platform.audio.Sample;
 import com.watabou.gltextures.TextureCache;
@@ -94,19 +94,7 @@ class ItemButton extends ItemSlot {
             // Check if this item can be used in alchemy recipes
             boolean isUsableInAlchemy = false;
             if (mode == WndBag.Mode.ALL || mode == WndBag.Mode.QUICKSLOT) {
-                // Calculate player's inventory
-                var playerInventory = AlchemyRecipes.buildAlchemyInventory(owner);
-
-                // Check if the player has enough ingredients for recipes that include this item
-                var recipesWithItem =
-                    AlchemyRecipes.getRecipesContainingItem(item.getEntityKind());
-
-                for (var recipe : recipesWithItem) {
-                    if (AlchemyRecipes.hasRequiredIngredients(recipe.getInput(), playerInventory)) {
-                        isUsableInAlchemy = true;
-                        break;
-                    }
-                }
+                isUsableInAlchemy = AlchemyBridge.itemCanBrew(owner, item.getEntityKind());
             }
 
             // Show or hide the alchemy indicator

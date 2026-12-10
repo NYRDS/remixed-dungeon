@@ -3,11 +3,13 @@ package com.nyrds.pixeldungeon.windows;
 import com.nyrds.LuaInterface;
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.util.GuiProperties;
+import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
@@ -343,6 +345,11 @@ public class ScriptedWindow extends Window {
             return row;
         }
 
+        LuaValue sprites = node.get("sprites");
+        if (sprites.istable()) {
+            return new SpriteRow(sprites);
+        }
+
         LuaValue button = node.get("button");
         if (button.istable()) {
             String label = button.get("label").tojstring();
@@ -428,6 +435,29 @@ public class ScriptedWindow extends Window {
     // lua nil -> "" (tojstring() would yield "nil")
     private static String str(LuaValue v) {
         return v.isnil() ? "" : v.tojstring();
+    }
+
+    private static List<String> stringList(LuaValue table) {
+        List<String> out = new ArrayList<>();
+        if (table.istable()) {
+            for (int i = 1; i <= table.length(); i++) {
+                out.add(str(table.get(i)));
+            }
+        }
+        return out;
+    }
+
+    // the alchemy FX (java WndAlchemy): a procedural TransmutationCircle
+    // seeded with the recipe, ghosted, floating behind the window content.
+    // spec = { inputs = {name...}, outputs = {name...} } (kind names)
+    @LuaInterface
+    public void setCircle(LuaTable spec) {
+        TransmutationCircle circle = new TransmutationCircle();
+        circle.setRecipe(stringList(spec.get("inputs")), stringList(spec.get("outputs")));
+        circle.alpha(0.3f);
+        circle.setScale(0.4f);
+        circle.setPos(width / 2f - circle.width / 2f, height / 2f - circle.height / 2f);
+        addAfter(circle, chrome);
     }
 
     // icon-row title color: item level tint, e.g. ItemSlot.UPGRADED / DEGRADED
@@ -729,6 +759,72 @@ public class ScriptedWindow extends Window {
      * tap fires the row's own lua callback (registered per row in window.lua)
      * WITHOUT hiding the window - the info window stacks on top.
      */
+    // a tappable horizontal row of item/mob sprites with optional "xN" count
+    // texts (the alchemy recipe rows, was RecipeListItem): entry =
+    // { item = <Item>, count = N, owned = true } or { mob = "Kind", count = N,
+    // owned = false }; owned = false renders the sprite dimmed (0.5 bright).
+    // spec.callback (an id from window.lua) fires on tap WITHOUT hiding the
+    // window - the icontext pattern
+    private class SpriteRow extends Component {
+        private final HBox box;
+
+        SpriteRow(LuaValue sprites) {
+            box = new HBox(innerWidth);
+            box.setGap(sprites.get("gap").optint(-2));
+            box.setAlign(HBox.Align.Center);
+            for (int i = 1; i <= sprites.length(); i++) {
+                LuaValue entry = sprites.get(i);
+                Image sprite = null;
+                LuaValue itemVal = entry.get("item");
+                if (itemVal.isuserdata() && itemVal.touserdata() instanceof Item) {
+                    sprite = new ItemSprite((Item) itemVal.touserdata());
+                } else {
+                    String mobName = str(entry.get("mob"));
+                    if (!mobName.isEmpty()) {
+                        sprite = MobFactory.mobByName(mobName).newSprite().avatar();
+                    }
+                }
+                if (sprite == null) {
+                    continue;
+                }
+                sprite.brightness(entry.get("owned").optboolean(true) ? 1f : 0.5f);
+                box.add(sprite);
+                int count = entry.get("count").optint(1);
+                if (count > 1) {
+                    BitmapText countText = new BitmapText("x" + count, PixelScene.getFont1x());
+                    countText.hardlight(0xFFFF00);
+                    box.add(countText);
+                }
+            }
+            add(box);
+
+            box.layout();
+            width = innerWidth;
+            height = box.height();
+
+            int callbackId = sprites.get("callback").optint(0);
+            if (callbackId > 0) {
+                add(new TouchArea(0, 0, width, height) {
+                    @Override
+                    protected void onClick(Touchscreen.Touch touch) {
+                        GameLoop.callWindowCallback(callbackId, 0);
+                    }
+                });
+            }
+        }
+
+        @Override
+        public void layout() {
+            super.layout();
+            box.setMaxWidth(width);
+            // noosa has no nested transforms: the row's children live in
+            // absolute world coords, based at THIS row's x/y (the java
+            // RecipeListItem precedent)
+            box.setPos(x, y);
+            box.layout();
+        }
+    }
+
     private class IconTextRow extends Component {
         private final float GAP = 2;
         private final Image icon;

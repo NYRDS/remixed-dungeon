@@ -81,6 +81,13 @@
 --                a tappable 16px icon+label row (buff rows, catalog list);
 --                the tap fires its own onClick WITHOUT hiding the window;
 --                nil onClick = not tappable
+--   { sprites = { { item = <Item>|nil, mob = "Kind", count = N,
+--                  owned = true|false }, ... }, gap = -2, onClick = fn }
+--                a tappable row of item/mob sprites with yellow "xN" count
+--                texts (the alchemy recipe rows); owned = false renders the
+--                sprite dimmed (0.5 brightness); item takes an Item
+--                (ItemFactory:itemByName), mob a mob avatar; the tap fires
+--                its own onClick WITHOUT hiding the window, nil = static
 --   { pad = 2 }  a fixed-height invisible spacer row
 --
 -- Buttons are numbered in document order (depth first, left to right); the
@@ -149,12 +156,26 @@ local function collect(node, callbacks)
     end
 end
 
--- tappable icon+text rows (icontext) get their OWN callbacks - tapping does
--- NOT hide the window (the tapped info window stacks on top)
+-- tappable icon+text rows (icontext) and sprite rows get their OWN
+-- callbacks - tapping does NOT hide the window (the tapped info window
+-- stacks on top, a selected recipe row just re-shows). Rows may nest in
+-- h/v boxes and scroll zones, so the walk recurses like java's collect
 local function wireIconText(rows)
     for _, row in ipairs(rows or {}) do
-        if type(row) == "table" and row.icontext then
-            row.icontext.callback = register(row.icontext.onClick)
+        if type(row) == "table" then
+            if row.icontext then
+                row.icontext.callback = register(row.icontext.onClick)
+            end
+            if row.sprites then
+                row.sprites.callback = register(row.sprites.onClick)
+            end
+            if row.h then
+                wireIconText(row.h)
+            elseif row.v then
+                wireIconText(row.v)
+            elseif row.scroll then
+                wireIconText(row.scroll.rows)
+            end
         end
     end
 end

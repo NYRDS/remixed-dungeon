@@ -334,7 +334,9 @@ local RPD = {
     LevelObjectsFactory = LevelObjectsFactory,
     EffectsFactory = EffectsFactory,
     SpellFactory = SpellFactory,
-    AlchemyRecipes = luajava.bindClass("com.nyrds.pixeldungeon.alchemy.AlchemyRecipes"),
+    -- the alchemy model moved to lua (scripts/lib/alchemy.lua); the mod
+    -- surface (registerRecipeFromLua etc.) keeps its name
+    AlchemyRecipes = require "scripts/lib/alchemy",
     Journal = luajava.bindClass("com.watabou.pixeldungeon.Journal"),
     Slot = luajava.bindClass("com.watabou.pixeldungeon.actors.hero.Belongings$Slot"),
     Chasm = luajava.bindClass("com.watabou.pixeldungeon.levels.features.Chasm"),
