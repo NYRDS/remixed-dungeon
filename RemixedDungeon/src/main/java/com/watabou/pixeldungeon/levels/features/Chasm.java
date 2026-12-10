@@ -27,8 +27,9 @@ import com.watabou.utils.Random;
 @LuaInterface
 public class Chasm implements Doom {
 
-	public static boolean jumpConfirmed = false;
-	
+	// the pit-jump answer lives on the hero now (bd w78k): Chasm.jumpConfirmed
+	// was a process-global the sim read - per-hero state keeps two clients in
+	// lockstep and lets the confirm order name its hero
 	public static void heroJump( final Hero hero ) {
 		ScriptedWindow.show("chasmJump", hero);
 	}
@@ -70,7 +71,7 @@ public class Chasm implements Doom {
 
 	private static void heroFall(int pos, Hero hero) {
 
-		jumpConfirmed = false;
+		hero.setJumpConfirmed(false);
 
 		Sample.INSTANCE.play( Assets.SND_FALLING );
 		//hero.releasePets();

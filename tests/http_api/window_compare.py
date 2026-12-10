@@ -147,26 +147,27 @@ def main():
 
     # step-on-trap: the real java trigger -> lua dialog; Yes confirms the step,
     # No leaves the flag down (the hero stays interrupted, like the java original)
+    # the confirm answer is per-hero game state now (bd w78k), not a java static
     print("trap Yes:", lua(LUA % 'RPD.TrapHelper:heroTriggerTrap(RPD.Dungeon.hero) return "triggered"'))
     time.sleep(1.0)
     print("  click:", get("/debug/window_click?index=1").decode(),
-          "flag:", lua(LUA % 'return tostring(RPD.TrapHelper.stepConfirmed)'))
-    print("  reset:", lua(LUA % 'RPD.TrapHelper:heroPressed() return tostring(RPD.TrapHelper.stepConfirmed)'))
+          "flag:", lua(LUA % 'return tostring(RPD.Dungeon.hero:isStepConfirmed())'))
+    print("  reset:", lua(LUA % 'RPD.TrapHelper:heroPressed(RPD.Dungeon.hero) return tostring(RPD.Dungeon.hero:isStepConfirmed())'))
     print("trap No:", lua(LUA % 'RPD.TrapHelper:heroTriggerTrap(RPD.Dungeon.hero) return "triggered"'))
     time.sleep(1.0)
     print("  click:", get("/debug/window_click?index=2").decode(),
-          "flag:", lua(LUA % 'return tostring(RPD.TrapHelper.stepConfirmed)'))
+          "flag:", lua(LUA % 'return tostring(RPD.Dungeon.hero:isStepConfirmed())'))
 
-    # chasm jump: same shape on Chasm.jumpConfirmed
+    # chasm jump: same shape on the hero's jumpConfirmed
     print("chasm Yes:", lua(LUA % 'RPD.Chasm:heroJump(RPD.Dungeon.hero) return "triggered"'))
     time.sleep(1.0)
     print("  click:", get("/debug/window_click?index=1").decode(),
-          "flag:", lua(LUA % 'return tostring(RPD.Chasm.jumpConfirmed)'))
-    print("  reset:", lua(LUA % 'RPD.Chasm.jumpConfirmed = false return "reset"'))
+          "flag:", lua(LUA % 'return tostring(RPD.Dungeon.hero:isJumpConfirmed())'))
+    print("  reset:", lua(LUA % 'RPD.Dungeon.hero:setJumpConfirmed(false) return "reset"'))
     print("chasm No:", lua(LUA % 'RPD.Chasm:heroJump(RPD.Dungeon.hero) return "triggered"'))
     time.sleep(1.0)
     print("  click:", get("/debug/window_click?index=2").decode(),
-          "flag:", lua(LUA % 'return tostring(RPD.Chasm.jumpConfirmed)'))
+          "flag:", lua(LUA % 'return tostring(RPD.Dungeon.hero:isJumpConfirmed())'))
 
     # ---- r4: trade (scripts/windows/tradeItem.lua + TradeHelper) ----
     # shown-window probe: ScriptedWindow.lastShown() - none once closed

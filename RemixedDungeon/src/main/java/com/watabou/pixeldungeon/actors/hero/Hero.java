@@ -96,6 +96,34 @@ public class Hero extends Char {
 
     public boolean restoreHealth = false;
 
+    // prompt answers for hazardous steps (pit / visible trap): per-hero game
+    // state instead of the old process-global Chasm.jumpConfirmed /
+    // TrapHelper.stepConfirmed statics - in lockstep (bd w78k) the answering
+    // confirm-jump / confirm-trap order writes these, so a confirmation made
+    // on one client is exactly the same state on every client
+    private boolean jumpConfirmed = false;
+    private boolean stepConfirmed = false;
+
+    @LuaInterface
+    public void setJumpConfirmed(boolean value) {
+        jumpConfirmed = value;
+    }
+
+    @LuaInterface
+    public boolean isJumpConfirmed() {
+        return jumpConfirmed;
+    }
+
+    @LuaInterface
+    public void setStepConfirmed(boolean value) {
+        stepConfirmed = value;
+    }
+
+    @LuaInterface
+    public boolean isStepConfirmed() {
+        return stepConfirmed;
+    }
+
     // death while set skips dew vial / lich / ankh revives (chess duel loss)
     private boolean permanentDeath;
 
@@ -1217,12 +1245,12 @@ public class Hero extends Char {
                     return false;
                 }
                 if (!hasBuff(BuffFactory.BLINDNESS)) {
-                    if (level.pit[target] && !isFlying() && !Chasm.jumpConfirmed) {
+                    if (level.pit[target] && !isFlying() && !jumpConfirmed) {
                         Chasm.heroJump(this);
                         interrupt();
                         return false;
                     }
-                    if (TrapHelper.isVisibleTrap(level, target) && !isFlying() && !TrapHelper.stepConfirmed) {
+                    if (TrapHelper.isVisibleTrap(level, target) && !isFlying() && !stepConfirmed) {
                         TrapHelper.heroTriggerTrap(this);
                         interrupt();
                         return false;

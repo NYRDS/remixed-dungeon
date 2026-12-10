@@ -24,7 +24,7 @@ function chasmJump.show(hero)
         },
         onSelect = function(index)
             if index == 1 then
-                RPD.Chasm.jumpConfirmed = true
+                hero:setJumpConfirmed(true)
                 hero:resume()
             end
         end,

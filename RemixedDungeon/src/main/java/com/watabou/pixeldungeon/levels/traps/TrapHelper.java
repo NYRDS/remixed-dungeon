@@ -10,9 +10,9 @@ import com.watabou.pixeldungeon.levels.TerrainFlags;
 @LuaInterface
 public class TrapHelper {
 
-	@LuaInterface
-	public static boolean stepConfirmed = false;
-
+	// the visible-trap answer lives on the hero now (bd w78k): the static
+	// stepConfirmed was a process-global the sim read - per-hero state keeps
+	// two clients in lockstep and lets the confirm order name its hero
 	public static boolean isVisibleTrap(Level level, int cell){
 
 		int cellType = level.map[cell];
@@ -32,8 +32,8 @@ public class TrapHelper {
 		ScriptedWindow.show("stepOnTrap", hero);
 	}
 
-	public static void heroPressed(){
-		stepConfirmed = false;
+	public static void heroPressed(Hero hero){
+		hero.setStepConfirmed(false);
 	}
 
 }

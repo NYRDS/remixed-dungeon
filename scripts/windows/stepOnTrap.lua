@@ -24,7 +24,7 @@ function stepOnTrap.show(hero)
         },
         onSelect = function(index)
             if index == 1 then
-                RPD.TrapHelper.stepConfirmed = true
+                hero:setStepConfirmed(true)
                 hero:resume()
             end
         end,

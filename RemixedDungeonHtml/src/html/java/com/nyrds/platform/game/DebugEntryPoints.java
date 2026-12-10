@@ -18,7 +18,6 @@ import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.levels.Level;
-import com.watabou.pixeldungeon.levels.traps.TrapHelper;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.TitleScene;
 import org.teavm.jso.JSBody;
@@ -276,7 +275,7 @@ final class DebugEntryPoints {
 				}
 				// after Yes: confirmed step, re-step and let the trap fire
 				if (settle == 0) {
-					PUtil.slog("EP2", "trap: stepConfirmed=" + TrapHelper.stepConfirmed);
+					PUtil.slog("EP2", "trap: stepConfirmed=" + Dungeon.hero().isStepConfirmed());
 					Dungeon.hero().getCloser(fTrapCell);
 				}
 				if (++settle <= 120) {

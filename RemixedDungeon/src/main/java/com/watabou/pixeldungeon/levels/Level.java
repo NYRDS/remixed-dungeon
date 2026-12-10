@@ -1433,7 +1433,7 @@ public abstract class Level implements Bundlable {
 		if (TerrainFlags.is(map[cell], TerrainFlags.TRAP)) {
             GLog.i(StringsManager.getVar(R.string.Level_HiddenPlate));
 			set(cell, Terrain.discover(map[cell]));
-			TrapHelper.heroPressed();
+			TrapHelper.heroPressed(hero);
 		}
 	}
 
