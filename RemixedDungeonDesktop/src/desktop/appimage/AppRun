@@ -9,6 +9,13 @@ export APPDIR
 # glibc arena/trim tuning: keeps native churn from ballooning RSS
 export MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=262144 MALLOC_MMAP_THRESHOLD_=65536
 
+# Audio: a system/user openal config pinning a single backend ('drivers = pulse'
+# on a box without libpulse, etc.) used to leave OpenAL with NO playback backend
+# and the game silently ran without sound. ALSOFT_DRIVERS overrides config pins;
+# list every plausible desktop backend so init falls through instead of dead-ending.
+# An explicit ALSOFT_DRIVERS from the user's environment still wins.
+export ALSOFT_DRIVERS="${ALSOFT_DRIVERS:-pulse,pipewire,alsa,oss,jack}"
+
 # User data directory (saves, prefs, mods, logs)
 DATA_DIR="$HOME/.local/share/remixed-dungeon"
 mkdir -p "$DATA_DIR"
