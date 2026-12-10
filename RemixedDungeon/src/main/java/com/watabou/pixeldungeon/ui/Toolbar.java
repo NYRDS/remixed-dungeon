@@ -4,9 +4,9 @@ import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.mechanics.PetInventoryManager;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellHelper;
 import com.nyrds.pixeldungeon.windows.HBox;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.VBox;
 import com.nyrds.pixeldungeon.windows.VHBox;
-import com.nyrds.pixeldungeon.windows.WndHeroSpells;
 import com.nyrds.platform.input.Keys;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Chrome;
@@ -127,7 +127,7 @@ public class Toolbar extends Component {
             @Override
             protected void onClick() {
                 if (hero.isReady()) {
-                    GameScene.show(new WndHeroSpells(null));
+                    ScriptedWindow.show("wndHeroSpells", hero, null);
                 }
             }
         };

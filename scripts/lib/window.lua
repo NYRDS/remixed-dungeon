@@ -78,11 +78,18 @@
 --                row (window gap 2 between them), "auto" = label width
 --                enabled = true, sticky = true (do NOT hide on click -
 --                the onClick opens a window on top) } }  red button
---   { icontext = { icon = <Image>|nil, text = "...", color = 0xCCCCCC,
---                  onClick = fn } }
+--   { icontext = { icon = <Image>|nil, text = "...", textRight = "...",
+--                  iconSide = "right", color = 0xCCCCCC, onClick = fn } }
 --                a tappable 16px icon+label row (buff rows, catalog list);
---                the tap fires its own onClick WITHOUT hiding the window;
---                nil onClick = not tappable
+--                iconSide = "right" puts the icon at the row's right edge and
+--                textRight renders an extra right-aligned label before it
+--                (the journal depth rows); the tap fires its own onClick
+--                WITHOUT hiding the window; nil onClick = not tappable
+--   { imageButton = { icon = <Image>, cooldown = 0..1, onClick = fn } }
+--                a tappable icon button with the SpellButton look (dark bg,
+--                optional cooldown shading - `cooldown` is the charged
+--                fraction); the tap fires its own onClick WITHOUT hiding
+--                the window
 --   { sprites = { { item = <Item>|nil, mob = "Kind", count = N,
 --                  owned = true|false }, ... }, gap = -2, onClick = fn }
 --                a tappable row of item/mob sprites with yellow "xN" count
@@ -192,6 +199,9 @@ local function wireIconText(rows)
             end
             if row.grid then
                 row.grid.callback = register(row.grid.onCell)
+            end
+            if row.imageButton then
+                row.imageButton.callback = register(row.imageButton.onClick)
             end
             if row.h then
                 wireIconText(row.h)

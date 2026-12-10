@@ -252,6 +252,102 @@ local function maybeSpawnTestItems(hero)
     end)
 end
 
+-- Open one migrated window per hit (round-robin) so the lua-window layer gets
+-- exercised on every level in every run, not only when a player path happens
+-- to open it. Each probe closes what it opened; the pet probe leaves a rat
+-- ally behind (the bot restarts runs constantly, saves are throwaway).
+local windowProbeIndex = 0
+
+local function closePetWindows()
+    local scene = RPD.RemixedDungeon:scene()
+    scene:enumerateWindows()
+    for i = 0, 7 do
+        local w = scene:getWindow(i)
+        if w ~= nil then
+            local id = "-"
+            pcall(function() id = w:getScriptedId() end)
+            if id == "wndPetBag" or id == "wndPetItem" or id == "wndPetQuantity" then
+                pcall(function() w:hide() end)
+            end
+        end
+    end
+end
+
+local function maybeExerciseWindows(hero)
+    if math.random() > 0.02 then return end
+
+    windowProbeIndex = windowProbeIndex + 1
+    local probe = windowProbeIndex % 6
+
+    if probe == 0 then
+        track("windows", "probe:wndJournal")
+        guarded("probeJournal", function() require "scripts.windows.wndJournal".show() end)
+        return
+    end
+
+    if probe == 1 then
+        track("windows", "probe:wndHeroSpells")
+        guarded("probeHeroSpells", function() require "scripts.windows.wndHeroSpells".show(hero, nil) end)
+        return
+    end
+
+    if probe == 2 then
+        -- a spell tap through the real imageButton path: opens wndSpellInfo
+        track("windows", "probe:wndSpellInfo")
+        guarded("probeSpellInfo", function()
+            local wnd = _G.ScriptedWindows.wndHeroSpells
+            if wnd ~= nil then
+                wnd:debugClickImageButton(1)
+            end
+        end)
+        return
+    end
+
+    if probe == 3 then
+        track("windows", "probe:wndBuffInfo")
+        guarded("probeBuffInfo", function()
+            local buff = RPD.Buffs.Buff:affect(hero, "MindVision")
+            if buff ~= nil then
+                RPD.CharUtils:showBuffInfo(buff)
+            end
+        end)
+        return
+    end
+
+    if probe == 4 then
+        track("windows", "probe:wndLibraryCatalogue")
+        guarded("probeLibrary", function()
+            require "scripts.windows.wndLibraryCatalogue".show("item", "Items")
+        end)
+        return
+    end
+
+    if probe == 5 then
+        track("windows", "probe:wndPetBag")
+        guarded("probePetBag", function()
+            local level = hero:level()
+            local pets = RPD.PetInventoryManager:getHeroPets(hero)
+            local pet = nil
+            if pets:size() > 0 then
+                pet = pets:get(0)
+            else
+                pet = RPD.MobFactory:mobByName("Rat")
+                local cell = level:getEmptyCellNextTo(hero:getPos())
+                if not level:cellValid(cell) then return end
+                pet:setPos(cell)
+                level:spawnMob(pet, 0)
+                pet:makePet(hero)
+            end
+            require "scripts.windows.wndPetBag".show(hero, pet)
+        end)
+        -- the bag stays open for a step: handleWindow's wndPetBag branch
+        -- (hide) runs next tick; any popup it opened gets the fallback path
+        closePetWindows()
+        return
+    end
+end
+
+
 -- Give items to nearby humanoid mobs so MobItemAi gets exercised.
 -- Uses getNearestEnemy to find a target; isHumanoid gates non-humanoid mobs (rats, etc.).
 local function maybeGiveItemsToMobs(hero)
@@ -573,6 +669,8 @@ ai.step = function()
     maybeSpawnTestItems(hero)
 
     maybeGiveItemsToMobs(hero)
+
+    maybeExerciseWindows(hero)
 
     local heroPos = hero:getPos()
 

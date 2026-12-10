@@ -35,6 +35,9 @@ local Util             = luajava.bindClass("com.nyrds.util.Util")
 local ModdingBase      = luajava.bindClass("com.nyrds.util.ModdingBase")
 local CommonActions    = luajava.bindClass("com.nyrds.pixeldungeon.mechanics.CommonActions")
 local PetInventoryManager = luajava.bindClass("com.nyrds.pixeldungeon.mechanics.PetInventoryManager")
+local SpellHelper        = luajava.bindClass("com.nyrds.pixeldungeon.mechanics.spells.SpellHelper")
+local Logbook            = luajava.bindClass("com.watabou.pixeldungeon.Logbook")
+local Library            = luajava.bindClass("com.nyrds.pixeldungeon.items.common.Library")
 local BackpackMode     = luajava.bindClass("com.watabou.pixeldungeon.windows.WndBag").Mode
 local Treasury         = luajava.bindClass("com.nyrds.pixeldungeon.items.Treasury")
 
@@ -293,6 +296,10 @@ local RPD = {
     ModdingBase = ModdingBase,
     CommonActions = CommonActions,
     PetInventoryManager = PetInventoryManager,
+    SpellFactory = SpellFactory,
+    SpellHelper = SpellHelper,
+    Logbook = Logbook,
+    Library = Library,
     CharsList = CharsList,
     CharUtils = CharUtils,
     MobSpawner = MobSpawner,
@@ -335,7 +342,6 @@ local RPD = {
     ItemFactory = ItemFactory,
     LevelObjectsFactory = LevelObjectsFactory,
     EffectsFactory = EffectsFactory,
-    SpellFactory = SpellFactory,
     -- the alchemy model moved to lua (scripts/lib/alchemy.lua); the mod
     -- surface (registerRecipeFromLua etc.) keeps its name
     AlchemyRecipes = require "scripts/lib/alchemy",
@@ -348,8 +354,6 @@ local RPD = {
     ItemSprite  = luajava.bindClass("com.watabou.pixeldungeon.sprites.ItemSprite"),
     WndHelper   = luajava.bindClass("com.nyrds.pixeldungeon.windows.WndHelper"),
 
-    WndJournal   = luajava.bindClass("com.watabou.pixeldungeon.windows.WndJournal"),
-    WndBuffInfo  = luajava.bindClass("com.nyrds.pixeldungeon.windows.WndBuffInfo"),
     ResurrectHelper = luajava.bindClass("com.watabou.pixeldungeon.windows.ResurrectHelper"),
     PortalHelper = luajava.bindClass("com.nyrds.pixeldungeon.windows.PortalHelper"),
     TradeHelper = luajava.bindClass("com.nyrds.pixeldungeon.items.TradeHelper"),

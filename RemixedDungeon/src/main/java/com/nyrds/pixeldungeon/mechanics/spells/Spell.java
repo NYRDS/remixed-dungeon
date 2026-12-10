@@ -266,10 +266,12 @@ public class Spell implements NamedEntityKind {
 		return image();
 	}
 
+    @LuaInterface
     public String name() {
         return name;
     }
 
+    @LuaInterface
     public String desc() {
         // descText(self, spell) returning a string replaces the static Info text
         // (dynamic descriptions, e.g. SummonDeathling's level-scaled summon limit)
@@ -286,6 +288,7 @@ public class Spell implements NamedEntityKind {
         return imageFile;
     }
 
+    @LuaInterface
     public Image image() {
         val texture = TextureCache.get(texture());
         var spellImage = new Image(texture);
@@ -303,6 +306,7 @@ public class Spell implements NamedEntityKind {
         return image;
     }
 
+    @LuaInterface
     public int spellCost() {
         if(spellCost==0) {
             ModError.doReport("Spell cost for "+ getEntityKind() + " must be > 1", new Exception("spell cost is 0"));
@@ -315,6 +319,7 @@ public class Spell implements NamedEntityKind {
         return Utils.getClassParam(getEntityKind(), paramName, defaultValue, false);
     }
 
+    @LuaInterface
     public int level() {
         return level;
     }
@@ -324,6 +329,7 @@ public class Spell implements NamedEntityKind {
     }
 
     @NotNull
+    @LuaInterface
     public SpellItem itemForSlot() {
         if (spellItem == null) {
             spellItem = new SpellItem() {
@@ -393,6 +399,7 @@ public class Spell implements NamedEntityKind {
         return spellItem;
     }
 
+    @LuaInterface
     public float getCooldownFactor(Char chr) {
         float chrCooldown = chr.spellCooldown(getEntityKind());
         if(chrCooldown > cooldown) {

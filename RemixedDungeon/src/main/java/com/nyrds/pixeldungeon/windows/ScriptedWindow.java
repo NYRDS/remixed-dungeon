@@ -85,6 +85,7 @@ public class ScriptedWindow extends Window {
     private final String scriptedId;
     private final List<SButton> buttons = new ArrayList<>();
     private final List<GridCell> gridCells = new ArrayList<>();
+    private final List<ImageButton> imageButtons = new ArrayList<>();
     private final List<Gizmo> built = new ArrayList<>();
     // direct parent box of each built widget (sibling-overlap checks skip these pairs)
     private final Map<Gizmo, Gizmo> parentOf = new HashMap<>();
@@ -346,7 +347,7 @@ public class ScriptedWindow extends Window {
                     rowIcon = (Image) o;
                 }
             }
-            IconTextRow row = new IconTextRow(rowIcon, str(iconText.get("text")), iconText.get("callback").optint(0));
+            IconTextRow row = new IconTextRow(iconText, rowIcon, str(iconText.get("text")), iconText.get("callback").optint(0));
             LuaValue rowColor = iconText.get("color");
             if (rowColor.isnumber()) {
                 row.setTextColor(rowColor.toint());
@@ -362,6 +363,11 @@ public class ScriptedWindow extends Window {
         LuaValue grid = node.get("grid");
         if (grid.istable()) {
             return new ItemGrid(grid);
+        }
+
+        LuaValue imageButton = node.get("imageButton");
+        if (imageButton.istable()) {
+            return new ImageButton(imageButton);
         }
 
         LuaValue button = node.get("button");
@@ -736,6 +742,14 @@ public class ScriptedWindow extends Window {
         return gridCells.size();
     }
 
+    // debug/tests: tap the 1-based image button (spell icons, cast buttons)
+    @LuaInterface
+    public void debugClickImageButton(int index) {
+        if (index >= 1 && index <= imageButtons.size()) {
+            imageButtons.get(index - 1).onClick();
+        }
+    }
+
     // a row with a horizontal offset: places its child and reports its size
     private static class Inset extends Component {
         private final int boxWidth;
@@ -1035,13 +1049,82 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // a tappable bare icon with the SpellButton look: dark bg block, the icon
+    // inset 3px, optional cooldown shading (a translucent block growing from
+    // the top as the spell recharges). { imageButton = { icon = <Image>,
+    // cooldown = 0..1 (the charged FRACTION), onClick = fn } } - the tap fires
+    // its own callback WITHOUT hiding the window.
+    private class ImageButton extends Button {
+        private final ColorBlock bg;
+        private final Image icon;
+        private final ColorBlock cooldownMeter;
+        private final int callbackId;
+
+        ImageButton(LuaValue spec) {
+            LuaValue iconSpec = spec.get("icon");
+            if (iconSpec.isuserdata()) {
+                icon = (Image) iconSpec.touserdata();
+            } else {
+                icon = new Image();
+            }
+            float w = icon.width() * icon.scale.x + 6;
+            float h = icon.height() * icon.scale.y + 6;
+
+            bg = new ColorBlock(w, h, 0xFF4A4D44);
+            add(bg);
+            add(icon);
+            cooldownMeter = new ColorBlock(w, h, 0x7f000000);
+            add(cooldownMeter);
+
+            width = w;
+            height = h;
+            callbackId = spec.get("callback").optint(0);
+            LuaValue cd = spec.get("cooldown");
+            if (cd.isnumber()) {
+                setCooldown((float) cd.todouble());
+            }
+            imageButtons.add(this);
+        }
+
+        @Override
+        public void layout() {
+            super.layout();
+            bg.setX(x);
+            bg.setY(y);
+            bg.size(width, height);
+            cooldownMeter.setX(x);
+            cooldownMeter.setY(y);
+            cooldownMeter.size(width, height);
+            icon.setX(x + 3);
+            icon.setY(y + 3);
+        }
+
+        // cooldown: the charged fraction (1 = ready); the shading height
+        // follows the recharging remainder like the java SpellButton meter
+        void setCooldown(float charged) {
+            cooldownMeter.size(width, height * (1 - Math.max(0f, Math.min(1f, charged))));
+        }
+
+        @Override
+        protected void onClick() {
+            if (callbackId > 0) {
+                GameLoop.callWindowCallback(callbackId, 0);
+            }
+        }
+    }
+
     private class IconTextRow extends Component {
         private final float GAP = 2;
         private final Image icon;
+        private final boolean iconRight;
         private final Text label;
+        private final Text rightLabel;
 
-        IconTextRow(Image icon, String text, int callbackId) {
+        IconTextRow(LuaValue spec, Image icon, String text, int callbackId) {
             this.icon = icon;
+            this.iconRight = spec.get("iconSide").tojstring().equals("right");
+            LuaValue rightSpec = spec.get("textRight");
+            this.rightLabel = rightSpec.isnil() ? null : PixelScene.createText(GuiProperties.regularFontSize());
             float iconW = 0;
             if (icon != null) {
                 iconW = icon.width();
@@ -1050,8 +1133,10 @@ public class ScriptedWindow extends Window {
             label = PixelScene.createText(GuiProperties.regularFontSize());
             label.text(text);
             setTextColor(0xFFFFFF);
-            label.setX(iconW + GAP * 2);
-            label.setY((int) (16 - label.baseLine()) / 2);
+            if (rightLabel != null) {
+                rightLabel.text(str(rightSpec));
+                add(rightLabel);
+            }
             add(label);
 
             width = innerWidth;
@@ -1071,6 +1156,14 @@ public class ScriptedWindow extends Window {
                     }
                 });
             }
+            if (rightLabel != null) {
+                add(new TouchArea(rightLabel) {
+                    @Override
+                    protected void onClick(Touchscreen.Touch touch) {
+                        GameLoop.callWindowCallback(callbackId, 0);
+                    }
+                });
+            }
         }
 
         void setTextColor(int color) {
@@ -1080,14 +1173,23 @@ public class ScriptedWindow extends Window {
         @Override
         public void layout() {
             super.layout();
-            float iconW = 0;
-            if (icon != null) {
+            float textX = GAP * 2;
+            if (icon != null && !iconRight) {
                 icon.setX(GAP - 1);
                 icon.setY(0);
-                iconW = icon.width();
+                textX = icon.width() + GAP * 2;
             }
-            label.setX(iconW + GAP * 2);
+            label.setX(textX);
             label.setY((int) (16 - label.baseLine()) / 2);
+            if (icon != null && iconRight) {
+                icon.setX(width - icon.width() - 1);
+                icon.setY((int) (16 - icon.height()) / 2);
+            }
+            if (rightLabel != null) {
+                float rx = icon != null ? icon.getX() - 1 - rightLabel.width() : width - rightLabel.width() - GAP;
+                rightLabel.setX(Math.max(label.getX() + label.width() + GAP, rx));
+                rightLabel.setY((int) (16 - rightLabel.baseLine()) / 2);
+            }
         }
     }
 

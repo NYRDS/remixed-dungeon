@@ -38,6 +38,7 @@ public class SpellFactory {
 
 	@NotNull
 	@SneakyThrows
+	@LuaInterface
 	public static Spell getSpellByName(String name) {
 		if(hasSpellForName(name)) {
 			return new Spell(name);
@@ -46,6 +47,7 @@ public class SpellFactory {
 	}
 
 	@NotNull
+	@LuaInterface
 	public static ArrayList<String> getSpellsByAffinity(String affinity) {
 		ensureSpellsLoaded();
 		LuaTable luaList = script.run("getSpellsList", affinity).checktable();

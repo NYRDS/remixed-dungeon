@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.items.common;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.EventCollector;
@@ -133,6 +134,7 @@ public class Library {
         return mKnowledgeLevel.get(category);
     }
 
+    @LuaInterface
     public static Map<String, Integer> getKnowledgeMap(String category) {
         return Collections.unmodifiableMap(getCategory(category));
     }
@@ -151,6 +153,7 @@ public class Library {
     }
 
     @NotNull
+    @LuaInterface
     public static EntryHeader infoHeader(String category, String clazz) {
         if (category.equals(ITEM)) {
             try {
@@ -177,6 +180,7 @@ public class Library {
         return new EntryHeader(Utils.EMPTY_STRING, null);
     }
 
+    @LuaInterface
     public static Window infoWindow(String category, String clazz) {
         if (category.equals(ITEM)) {
             return ScriptedWindow.show("infoItem", ItemFactory.itemByName(clazz));

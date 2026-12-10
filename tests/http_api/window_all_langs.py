@@ -50,7 +50,10 @@ WINDOWS = ["chooseway_lua", "chooseway_lua_lich", "tileskind_lua", "balance_lua"
            # r7d: the catalog (scripts/windows/catalogus.lua)
            "catalogus_lua",
            # s2: pet family (scripts/windows/wndPet*.lua; needs a spawned pet)
-           "petbag_lua", "petoptions_lua", "petselect_lua"]
+           "petbag_lua", "petoptions_lua", "petselect_lua",
+           # s3: leaf info windows (scripts/windows/wnd*.lua)
+           "wndjournal_lua", "wndbuffinfo_lua", "wndherospells_lua",
+           "wndspellinfo_lua", "wndlibrarycatalogue_lua"]
 
 LUA = 'local RPD = require "scripts/lib/commonClasses" %s'
 PROBE = LUA % 'return RPD.textById("Chasm_No")'
@@ -89,6 +92,21 @@ PET_SETUP = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.Scrip
 PET_BAG = '_G.lastWnd = require "scripts/windows/wndPetBag".show(RPD.Dungeon.hero, _G.petZombie) return "ok"'
 PET_OPTIONS = '_G.lastWnd = require "scripts/windows/wndPetInventoryOptions".show(RPD.Dungeon.hero, _G.petZombie) return "ok"'
 PET_SELECT = '_G.lastWnd = require "scripts/windows/wndPetSelect".show(RPD.Dungeon.hero) return "ok"'
+# s3 leaf windows: the buff one needs a buff applied first; the spell info
+# one needs the hero's first castable spell
+S3_JOURNAL = '_G.lastWnd = require "scripts/windows/wndJournal".show() return "ok"'
+S3_BUFF_SETUP = 'local RPD = require "scripts/lib/commonClasses" _G.buffInfoBuff = RPD.Buffs.Buff:affect(RPD.Dungeon.hero, "MindVision") if _G.buffInfoBuff == nil then return "no buff" end return "ok"'
+S3_BUFF = '_G.lastWnd = require "scripts/windows/wndBuffInfo".show(_G.buffInfoBuff) return "ok"'
+S3_HEROSPELLS = '_G.lastWnd = require "scripts/windows/wndHeroSpells".show(RPD.Dungeon.hero, nil) return "ok"'
+S3_SPELL_SETUP = ('local RPD = require "scripts/lib/commonClasses" '
+                  'local hero = RPD.Dungeon.hero '
+                  'local names = RPD.SpellFactory:getSpellsByAffinity(hero:getHeroClass():getMagicAffinity()) '
+                  '_G.spellInfoSpell = nil '
+                  'for i = 0, names:size() - 1 do local s = RPD.SpellFactory:getSpellByName(names:get(i)) '
+                  'if s:level() <= hero:skillLevel() then _G.spellInfoSpell = s break end end '
+                  'if _G.spellInfoSpell == nil then return "no spell" end return "ok"')
+S3_SPELL = '_G.lastWnd = require "scripts/windows/wndSpellInfo".show(_G.spellInfoSpell, RPD.Dungeon.hero) return "ok"'
+S3_LIBRARY = '_G.lastWnd = require "scripts/windows/wndLibraryCatalogue".show("item", "Items") return "ok"'
 HIDE_PREV = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
              'local w = SW:lastShown() if w ~= nil then w:hide() end return "ok"')
 OVERFLOW = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
@@ -135,7 +153,7 @@ def wait_ready(deadline_s=60):
 
 def open_window(wnd):
     """Returns (size, overflow, fits, ok)."""
-    if wnd == "trade_buy" or wnd == "trade_sell" or wnd.startswith("pet"):
+    if wnd == "trade_buy" or wnd == "trade_sell" or wnd.startswith("pet") or wnd.startswith("wnd"):
         if wnd == "trade_buy" or wnd == "trade_sell":
             if api("/debug/lua_eval?code=" + urllib.parse.quote(
                     LUA % TRADE_SETUP)).get("result") != "ok":
@@ -144,11 +162,22 @@ def open_window(wnd):
         else:
             if api("/debug/lua_eval?code=" + urllib.parse.quote(PET_SETUP)).get("result") != "ok":
                 return "?", "PET-SETUP-FAILED", None, False
-            code = LUA % {"petbag_lua": PET_BAG, "petoptions_lua": PET_OPTIONS,
-                          "petselect_lua": PET_SELECT}[wnd]
+            # the buff/spell-info windows need a fixture set up first
+            setups = {"wndbuffinfo_lua": S3_BUFF_SETUP, "wndspellinfo_lua": S3_SPELL_SETUP}
+            shows = {"petbag_lua": PET_BAG, "petoptions_lua": PET_OPTIONS,
+                     "petselect_lua": PET_SELECT,
+                     "wndjournal_lua": S3_JOURNAL,
+                     "wndherospells_lua": S3_HEROSPELLS,
+                     "wndlibrarycatalogue_lua": S3_LIBRARY,
+                     "wndbuffinfo_lua": S3_BUFF, "wndspellinfo_lua": S3_SPELL}
+            setup = setups.get(wnd)
+            if setup is not None:
+                if api("/debug/lua_eval?code=" + urllib.parse.quote(setup)).get("result") != "ok":
+                    return "?", "S3-SETUP-FAILED", None, False
+            code = LUA % shows[wnd]
         r = api("/debug/lua_eval?code=" + urllib.parse.quote(code))
         if r.get("result") != "ok":
-            return "?", "SHOW-FAILED", None, False
+            return "?", "SHOW-FAILED: %s" % str(r.get("error", "?"))[:90], None, False
         time.sleep(0.8)
         of = api("/debug/lua_eval?code=" + urllib.parse.quote(OVERFLOW)).get("result", "?")
         ft = api("/debug/lua_eval?code=" + urllib.parse.quote(FITS)).get("result", "?")

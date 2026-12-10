@@ -9,10 +9,10 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellFactory;
+import com.nyrds.pixeldungeon.mechanics.spells.SpellHelper;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.ItemsList;
-import com.nyrds.pixeldungeon.windows.WndHeroSpells;
 import com.nyrds.platform.input.Keys;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.noosa.BitmapText;
@@ -37,7 +37,7 @@ import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
 @LuaInterface
-public class QuickSlot extends Button implements WndBag.Listener, WndHeroSpells.Listener {
+public class QuickSlot extends Button implements WndBag.Listener, SpellHelper.SpellListener {
 
     private static final String QUICKSLOT       = "quickslot";
 

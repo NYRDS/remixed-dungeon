@@ -13,9 +13,10 @@ import com.nyrds.pixeldungeon.levels.LevelTools;
 import com.nyrds.pixeldungeon.levels.TestLevel;
 import com.nyrds.pixeldungeon.levels.objects.LevelObject;
 import com.nyrds.pixeldungeon.levels.objects.sprites.LevelObjectSprite;
+import com.nyrds.pixeldungeon.mechanics.spells.SpellHelper;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.DungeonGenerator;
-import com.nyrds.pixeldungeon.windows.WndHeroSpells;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.MusicManager;
 import com.nyrds.platform.audio.Sample;
@@ -1079,13 +1080,9 @@ public class GameScene extends PixelScene {
         return wnd;
     }
 
-    public static WndHeroSpells selectSpell(WndHeroSpells.Listener listener) {
+    public static void selectSpell(SpellHelper.SpellListener listener) {
         cancelCellSelector();
-
-        WndHeroSpells wnd = new WndHeroSpells(listener);
-        scene.add(wnd);
-
-        return wnd;
+        ScriptedWindow.show("wndHeroSpells", Dungeon.hero(), listener);
     }
 
     static public boolean cancel() {

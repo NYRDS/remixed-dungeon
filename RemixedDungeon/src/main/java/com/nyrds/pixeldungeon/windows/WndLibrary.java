@@ -6,7 +6,6 @@ import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Text;
-import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.TextButton;
@@ -65,7 +64,7 @@ public class WndLibrary extends Window {
 				protected void onClick() {
 					super.onClick();
 					hide();
-					GameScene.show(new WndLibraryCatalogue(entry.getKey(),entry.getValue()));
+					ScriptedWindow.show("wndLibraryCatalogue", entry.getKey(), entry.getValue());
 				}
 			};
 			int w;

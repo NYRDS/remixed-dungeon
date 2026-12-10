@@ -38,8 +38,8 @@ import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.pixeldungeon.windows.HBox;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.VHBox;
-import com.nyrds.pixeldungeon.windows.WndBuffInfo;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.util.StringsManager;
@@ -1049,11 +1049,11 @@ public class CharUtils {
         return new Image(TextureCache.get(buff.textureLarge()), 16, index);
     }
 
-    // the buff tap (scripts/windows/charWnd.lua): WndBuffInfo stacks on top of
-    // the char window - the interface-typed ctor does not coerce from lua
+    // the buff tap (scripts/windows/charWnd.lua): the buff info window
+    // (scripts/windows/wndBuffInfo.lua) stacks on top of the char window
     @LuaInterface
     public static void showBuffInfo(@NotNull CharModifier buff) {
-        GameScene.show(new WndBuffInfo(buff));
+        ScriptedWindow.show("wndBuffInfo", buff);
     }
 
     // the CharDescTab description: desc + blank line + capitalized state status

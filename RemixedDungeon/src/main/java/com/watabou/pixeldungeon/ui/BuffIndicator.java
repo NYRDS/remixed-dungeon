@@ -2,7 +2,7 @@
 package com.watabou.pixeldungeon.ui;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.windows.WndBuffInfo;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.input.Touchscreen;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.TouchArea;
@@ -12,7 +12,6 @@ import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.CharModifier;
-import com.watabou.pixeldungeon.scenes.GameScene;
 import java.util.HashMap;
 import java.util.Map;
 import lombok.val;
@@ -126,7 +125,7 @@ public class BuffIndicator extends Component {
 						val imgTouch = new TouchArea(img) {
 							@Override
 							protected void onClick(Touchscreen.Touch touch) {
-								GameScene.show(new WndBuffInfo(b));
+								ScriptedWindow.show("wndBuffInfo", b);
 							}
 						};
 						add(imgTouch);

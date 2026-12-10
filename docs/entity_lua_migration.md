@@ -301,6 +301,14 @@ class like the LuaWndBagListener precedent.
 | WndTradeItem | DELETED (r4) | scripts/windows/tradeItem.lua + TradeHelper (prices/transactions/bag refresh) |
 | WndPortal + WndPortalReturn | DELETED (r4) | scripts/objects/portal_gate.lua `showTravelWindow` + PortalHelper.travel (the only user was portal_gate.lua itself) |
 | WndPetBag + WndPetItem + WndPetQuantity + WndPetSelect + WndPetInventoryOptions | DELETED (r2 s2) | scripts/windows/wndPetBag.lua, wndPetItem.lua, wndPetQuantity.lua, wndPetSelect.lua, wndPetInventoryOptions.lua + scripts/lib/petInventory.lua; transfers stay in java PetInventoryManager (qty-aware give/take + useItemAction = the UseItem turn wrapper), the java give/take pickers stay WndBag until the keystone slice (showGiveWnd/showTakeWnd). ScriptedWindow gained the `grid` widget (ItemButton visuals minus the WndBag coupling; ItemButton dies with s4) and text `align = "center"`
+| WndJournal | DELETED (r2 s3) | scripts/windows/wndJournal.lua (tabs: levels + logbook; icontext iconSide="right" + textRight; the logbook tab no longer auto-scrolls to the latest entry) |
+| WndLibraryCatalogue + LibraryListItem | DELETED (r2 s3) | scripts/windows/wndLibraryCatalogue.lua (icontext rows; the tap still routes through Library:infoWindow -> lua infoItem/charWnd) |
+| WndHeroSpells + SpellButton | DELETED (r2 s3) | scripts/windows/wndHeroSpells.lua (imageButton widget = the SpellButton look incl. cooldown shading; the quickslot Listener moved to SpellHelper.SpellListener) |
+| WndSpellInfo | DELETED (r2 s3) | scripts/windows/wndSpellInfo.lua (cast via SpellHelper:castSpell = hero.nextAction(new UseSpell)) |
+| WndBuffInfo | DELETED (r2 s3) | scripts/windows/wndBuffInfo.lua (CharUtils:showBuffInfo repointed) |
+| WndHats + WndHatInfo | STAYS java | accessory PURCHASE UI - the IAP doPurchase callback flow + sku pricing are the store-review-sensitive payment family (2026-12-10 ruling); the window content is trivial but the purchase entanglement is not |
+| WndMovieTheatre | STAYS java | ads reward video (AdsRewardVideo) - the ads family stays java (ad-network crash history) |
+| WndStory | STAYS java | mod API (Remixed-Additions revampedCommonClasses + The-epic-dungeon RPD.Objects.Ui.WndStory) + the bespoke SCROLL chrome and per-text background tint are java-only widgets |
 | WndQuest | STAYS java | public modding API: `RPD.Objects.Ui.WndQuest` is instantiated by mods (RemixedRPG, The-epic-dungeon, Remixed-Additions, main scripts) |
 | WndTitledMessage | STAYS java | mod API (RemixedRPG `WndImageMessage` alias) + java callers (GameScene story, WndInstallingMod, WndVkPlayLink) |
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
@@ -586,3 +594,35 @@ exactly per line, positions shift by one wrapped line.
 s2 gates: tests/http_api/test_pet_windows.py (29 checks, fresh desktop boot),
 window_all_langs 12 combos x 27 windows clean (en/ru + CJK subset), mod
 sweep 7/7 PASS (fresh headless jar), qwen-flash panel inspection CLEAN.
+
+### Spec additions (r2 s3, leaf windows)
+
+- `{ imageButton = { icon, cooldown, onClick } }` row - the SpellButton look:
+  dark bg block, icon inset 3px, translucent cooldown shading from the top
+  (`cooldown` = the charged fraction 0..1), tap fires its own callback
+  WITHOUT hiding. `debugClickImageButton(i)` mirrors debugClickCell.
+- icontext gained `iconSide = "right"` (icon at the row's right edge) and
+  `textRight` (a right-aligned secondary label before the icon) - the journal
+  depth rows.
+- Bindings: SpellFactory:getSpellsByAffinity/getSpellByName, SpellHelper
+  (:iconIdByAffinity/:getMasteryTitleByAffinity/:masteryIcon/:onSpellTap/
+  :castSpell + the SpellListener interface), Library (:getKnowledgeMap/
+  :infoHeader/:infoWindow), Logbook bound, Spell name/desc/image/spellCost/
+  level/getCooldownFactor/itemForSlot. Library/SpellHelper/SpellFactory/
+  Logbook bound in commonClasses (WndJournal bind dropped).
+- java Map from lua: NOT lua-pairs-able - walk `map:entrySet():iterator()`.
+- java arrays (toArray()) are NOT lua-table-sortable - copy into a lua table
+  before table.sort.
+- one noosa Gizmo = one parent: Icons:get(...) must be called PER ROW for
+  repeated icons (sharing one Image across rows silently steals it).
+- The stale bindClass trap, sweep edition: a deleted class left bound in
+  commonClasses fails EVERY mod boot (1 "Failed to load class" per sweep
+  entry) - grep commonClasses for the deleted names before the sweep.
+
+s3 deferrals (documented, not lost): WndHats/WndHatInfo (IAP purchase UI),
+WndMovieTheatre (ads reward), WndStory + WndQuest (mod API).
+
+s3 gates: live probes all 5 windows (overflow empty, qwen CLEAN), spell-cast
+E2E (BodyShield applied via the real cast button), library tap -> lua
+infoItem, journal tab switch, audit 8 combos x 32 windows clean, mod sweep
+7/7 PASS after the stale-bind fix.

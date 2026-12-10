@@ -33,7 +33,7 @@ local function statsTab(chr, width)
                 require "scripts.windows.catalogus".show()
             end } },
             { button = { label = RPD.textById("WndHero_StaJournal"), width = "auto", sticky = true, onClick = function()
-                RPD.GameScene:show(RPD.WndJournal:new())
+                require "scripts.windows.wndJournal".show()
             end } },
         } }
     end
