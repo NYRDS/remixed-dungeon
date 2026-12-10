@@ -260,6 +260,7 @@
     <string name="BishopQuest_4_2_Epilogue">Os sinos da igreja tocaram sozinhos quando o último partiu — um bom sinal, meu filho. Tome esta poção de força; a prova final exigirá muito de você.</string>
     <string name="BishopQuest_4_2_InProgress">Você libertou %1$d de %2$d almas escravizadas. Que elas não sirvam mais.</string>
     <string name="BishopQuest_4_2_Prologue">Há mortos acorrentados assim como ossos andantes, meu filho. _Almas escravizadas_ — pobres almas acorrentadas em servidão eterna, odiando os vivos pela liberdade que perderam. A tristeza delas é uma arma. Liberte _quatro almas escravizadas_ disso.</string>
+    <string name="BishopQuest_5_1_Epilogue">A obra do Senhor está feita! A partir de hoje você pode trilhar o caminho de um sacerdote. Aceite esta bênção e estas esmolas, meu filho — você as mereceu.</string>
     <string name="BishopQuest_5_1_InProgress">Banir _duas súcubos_, meu filho — %1$d de %2$d banidas. Guarde sua alma; seus sussurros são veneno doce.</string>
     <string name="BishopQuest_5_1_Prologue">Resta uma prova, a mais difícil de todas. O infernotomou conhecimento do seu trabalho, meu filho, e enviou suas filhas. _Súcubos_ vagam pelos salões profundos, e seus sussurros são um veneno doce. Banha _duas súcubos_, e eu lhe passarei os mistérios do sacerdócio.</string>
     <string name="BishopQuest_AllDone">Você percorreu o longo caminho, meu filho, e a igreja não esquece. Minha porta está sempre aberta para você.</string>
@@ -3150,6 +3151,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

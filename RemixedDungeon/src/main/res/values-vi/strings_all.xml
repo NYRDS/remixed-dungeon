@@ -48,6 +48,7 @@
     <string name="AmokDart_Gender">masculine</string>
     <string name="AmokDart_Info">Dung dịch trên mũi tên này sẽ biến bất kỳ ai thành một kẻ điên cuồng tàn bạo không trí tuệ.</string>
     <string name="AmokDart_Name">Đũa Amok</string>
+    <string name="AmuletScene_Exit">Dừng lại ở đây</string>
     <string name="AmuletScene_Stay">Tôi chưa xong đâu</string>
     <string name="AmuletScene_Txt">Cuối cùng bạn đã cầm được nó trong tay, Bùa Yendor. Dùng sức mạnh của nó bạn có thể chiếm lấy thế giới hoặc mang lại hòa bình và thịnh vượng cho mọi người hoặc bất cứ điều gì khác. Dù sao, cuộc sống của bạn sẽ thay đổi mãi mãi và trò chơi này sẽ kết thúc tại đây. Hoặc bạn có thể tiếp tục là một người phàm một chút nữa.</string>
     <string name="Amulet_ACEnd">KẾT THÚC TRÒ CHƠI</string>
@@ -529,6 +530,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Codex_Story_10">Glyph Entangle - Anh hùng có thể nhận được giáp thảo mộc, nhưng đồng thời cũng có thể bị rễ cây trói chân.</string>
     <string name="Codex_Story_11">Vũ khí tàn nhẫn - Khi trúng đòn thành công, có thể giết mục tiêu ngay lập tức (hoặc gây đến 2x sát thương cho boss).</string>
     <string name="Codex_Story_12">Vũ khí rực lửa - Khi đánh trúng, gây thêm sát thương cho mục tiêu và có thể đốt nó.</string>
+    <string name="Codex_Story_13">Vũ khí quái dị - Khi tấn công thành công, kẻ địch có thể bỏ chạy vì Sợ hãi.</string>
     <string name="Codex_Story_14">Vũ khí bất ổn - Khi đánh trúng, có thể áp dụng hiệu ứng của bất kỳ phép tẩm phong ngẫu nhiên nào.</string>
     <string name="Codex_Story_15">Vũ khí hút máu - Khi đánh trúng, có thể hồi máu cho Anh Hùng một phần sát thương gây ra cho kẻ địch.</string>
     <string name="Codex_Story_16">Vũ khí may mắn - gần như hoàn toàn bỏ qua giáp địch, và gây nhiều sát thương hơn đáng kể.</string>
@@ -1620,6 +1622,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Potion_Colors_11">bạc</string>
     <string name="Potion_Colors_12">epidot</string>
     <string name="Potion_Colors_13">thạch anh</string>
+    <string name="Potion_Colors_14">onyx</string>
     <string name="Potion_Colors_15">ngọc trai</string>
     <string name="Potion_Colors_2">xanh ngọc bích</string>
     <string name="Potion_Colors_3">ngọc bích</string>
@@ -2970,6 +2973,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

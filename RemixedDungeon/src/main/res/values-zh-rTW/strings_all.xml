@@ -1017,6 +1017,7 @@
     <string name="HeroClass_Priest">神父</string>
     <string name="HeroClass_PriestPerks_2">牧師使用魔力施展神聖法術：祝福、聖水、驅魔、臨終聖禮、上帝之憤和詛咒。</string>
     <string name="HeroClass_PriestPerks_3">牧師的戰鬥法衣可施展聖化：神聖爆發燃燒附近的不死生物（惡魔受到一半傷害）並祝福穿著者。</string>
+    <string name="HeroClass_PriestPerks_4">解除詛咒卷軸從一開始就已鑑定。</string>
     <string name="HeroClass_PriestPerks_5">牧師初始擁有 12 點法力值。</string>
     <string name="HeroClass_Rog">盜賊</string>
     <string name="HeroClass_RogPerks_0">盜賊起始擁有一枚+1的暗影指環。</string>
@@ -3114,6 +3115,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

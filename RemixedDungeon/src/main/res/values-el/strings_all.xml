@@ -1241,6 +1241,7 @@
     <string name="LastLevel_TileHighGrass">καρβουνομύκητες</string>
     <string name="LastLevel_TileStatue">Στύλος</string>
     <string name="LastLevel_TileWater">Ψυχρή λάβα</string>
+    <string name="LastRites_Info">Μια τελετή κηδείας που γίνεται πάνω σε μια θέση. Όλοι οι νεκρόζωοι σε απόσταση δύο κελιών καίγονται και αδυνατίζουν.</string>
     <string name="LastShopLevel_TileDescDeco">Εδώ λείπουν αρκετά πλακάκια.</string>
     <string name="LastShopLevel_TileDescEmptySP">Παχύ χαλί καλύπτει το πάτωμα.</string>
     <string name="LastShopLevel_TileDescEntrance">Μια ράμπα οδηγεί στο από πάνω επίπεδο.</string>
@@ -3128,6 +3129,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

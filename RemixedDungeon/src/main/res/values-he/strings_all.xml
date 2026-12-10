@@ -88,6 +88,7 @@
     <string name="Badges_LevelReached5">הגעת לרמה 30</string>
     <string name="Badges_Lich_Slain">ליץ\' הובס</string>
     <string name="Badges_MonsterSlain1">10 אויבים הושמדו</string>
+    <string name="Badges_MonsterSlain2">50 אויבים הובסו</string>
     <string name="Badges_NoMonsterSlain">הושלמה רמה מבלי להרוג אף מפלצת</string>
     <string name="Badges_Piranhas">6 פיראניות נהרגו</string>
     <string name="Badges_PotionsCooked3">9 שיקויים מבושלים</string>
@@ -895,6 +896,7 @@
     <string name="Ring_Gems_1">אופל</string>
     <string name="Ring_Gems_9">ספיר</string>
     <string name="Ring_Identify">כעת אתה מכיר מספיק את %1$s כדי לזהות אותו. זהו %2$s.</string>
+    <string name="Ring_Info1">אתה יכול לענוד רק 2 טבעות בו-זמנית</string>
     <string name="Ring_Info2">ה-%1$s שלך מתהדק סביב האצבע שלך בכאב</string>
     <string name="Roar_Name">שאגה</string>
     <string name="RogueArmor_ACSpecial">פצצת עשן</string>
@@ -1785,6 +1787,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 

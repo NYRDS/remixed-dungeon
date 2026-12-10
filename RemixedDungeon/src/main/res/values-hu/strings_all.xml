@@ -1247,6 +1247,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="LastLevel_TileHighGrass">Parázsgomba</string>
     <string name="LastLevel_TileStatue">Oszlop</string>
     <string name="LastLevel_TileWater">Hideg láva</string>
+    <string name="LastRites_Info">Egy temetési szertartás egy helyen. A két mezőn belüli minden untól ég és gyengül.</string>
     <string name="LastShopLevel_TileDescDeco">Néhány csempe hiányzik.</string>
     <string name="LastShopLevel_TileDescEmptySP">Vastag szőnyeg borítja a padlót.</string>
     <string name="LastShopLevel_TileDescEntrance">A rámpa felfelé vezet.</string>
@@ -3103,6 +3104,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 
