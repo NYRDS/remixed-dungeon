@@ -467,6 +467,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_SmbMissed">%1 %2 đòn tấn công của %3</string>
     <string name="Char_StaAmok">phát cuồng</string>
     <string name="Char_StaBleeding">chảy máu</string>
+    <string name="Char_StaCrippled">tàn phế</string>
     <string name="Char_StaDizzy">choáng váng</string>
     <string name="Char_StaDodged_0">tránh</string>
     <string name="Char_StaDodged_1">tránh</string>
@@ -573,6 +574,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CorpseDust_Name">bụi xác</string>
     <string name="CorpseExplosion_Info">Biến một xác chết thành một đám mây khí độc chết người, lan truyền bệnh tật và độc tố đến tất cả kẻ thù gần đó.</string>
     <string name="CorpseExplosion_Name">Nổ Xác Chết</string>
+    <string name="Crab_Defense">đã chặn</string>
     <string name="Crab_Gender">masculine</string>
     <string name="Crab_Name">cua cống</string>
     <string name="Crab_Name_Objective">cua cống</string>
@@ -612,6 +614,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="DashSpell_Info">Lao tới một hướng chỉ định trong khi va chạm với kẻ địch, gây sát thương và làm què.</string>
     <string name="DashSpell_Name">Lao tới</string>
     <string name="DashSpell_OnSelf">Tôi không thể lướt tại chỗ.</string>
+    <string name="DashSpell_TooFar">Tôi không thể lao đến xa như vậy.</string>
     <string name="DeathKnight_Desc">Ban đầu, đây là một chiến binh mạnh mẽ trong bộ giáp nặng, và chỉ có một nụ cười chết chóc mới tiết lộ bản chất của hắn. Kỵ sĩ tử thần là sự hiện thân của linh hồn một kỵ sĩ đã thất bại trong việc giữ lời thề. Và trong trạng thái bị nguyền rủa, hắn sẽ mãi mãi lang thang tìm kiếm sự thanh tẩy qua chiến đấu, giết người vô tội, không thể nhớ ra hắn đã thề bảo vệ ai.</string>
     <string name="DeathKnight_Gender">masculine</string>
     <string name="DeathKnight_Name">kỵ sĩ tử thần</string>
@@ -1615,6 +1618,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="PotionOfToxicGas_Name">Chai thuốc Khí Độc</string>
     <string name="Potion_ACDrink">UỐNG</string>
     <string name="Potion_ACMoisten">LÀM ẨM</string>
+    <string name="Potion_ArrowMoisten">Các mũi tên đã được bôi thành công.</string>
     <string name="Potion_Beneficial">Chai thuốc có lợi</string>
     <string name="Potion_Colors_0">ngọc lam</string>
     <string name="Potion_Colors_1">đỏ tươi</string>
@@ -2973,6 +2977,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 

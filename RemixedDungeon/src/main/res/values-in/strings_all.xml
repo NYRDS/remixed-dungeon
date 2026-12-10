@@ -244,6 +244,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Uskup</string>
     <string name="BishopNPC_Name_Objective">Uskup</string>
+    <string name="BishopQuest_1_1_Prologue">Mayat menolak untuk beristirahat, anakku. Tulang berjalan di lorong penjara, dan benda-benda busuk merayap keluar dari nekropolis. Istirahatkan sepuluh makhluk tak hidup, dan aku akan tahu imanmu yang tulus.</string>
     <string name="BishopQuest_2_2_InProgress">Bawakan padaku _tiga benih moongrace_, anakku. Altar menunggu.</string>
     <string name="BishopQuest_3_1_Epilogue">Upacara terakhir diucapkan, dan zombie jinak runtuh menjadi debu yang damai. Dia kini benar-benar beristirahat. Belas kasihmu memuliakanmu, anakku — ambil gulungan ini, kau akan membutuhkannya di tempat yang kau tuju.</string>
     <string name="BishopQuest_3_2_Epilogue">Uskup menyiram air suci ke atas kelelawar yang marah, sambil bergumam berkah. Ia terbang pergi, entah bagaimana dengan martabat. Ambil gulungan ini untuk kesabaranmu, anakku.</string>
@@ -3108,6 +3109,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

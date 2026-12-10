@@ -250,6 +250,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BishopQuest_4_1_InProgress">Megsemmisítetted a %2$d halállovag közül %1$d embert. Törd meg az akaratukat, és a légiók botladoznak.</string>
     <string name="BishopQuest_4_2_Prologue">Nemcsak járó csontvázak vannak, gyermekem, hanem kötött halottak is. _Szolgálatba fogyt lelkek_ — szegény lelkek, láncolva a végtelen szolgálatba, gyülölnek az élőket az elveszett szabadságukért. A gyászuk egy fegyver. Szabadíts fel _négy szolgálatba fogyt lelkét_ tőle.</string>
     <string name="BishopQuest_5_1_Epilogue">Az Úr munkája elkészült! Mától fogva te is bejárhatod a pap útját. Fogadd el ezt az áldást és ezeket az ajándékokat, gyermekem — megérdemelted őket.</string>
+    <string name="BishopQuest_5_1_InProgress">Úrítsd el a _két szukkubuszt_, gyermekem — %1 / %2 úrítva. Őrizd a lelkedet; a súgásaik édes méreg.</string>
     <string name="BishopQuest_5_1_Prologue">Még egy próba hátravan, a legnehezebb mindegyik közül. A pokol megfigyelte a munkádat, gyermekem, és elküldte a leányaiait. _Szukkubuszok_ járnak a mély termékekben, és a súgásaik édes méreg. Üsd el _két szukkubuszt_, és átadom neked a papi hívóság titkait.</string>
     <string name="BishopQuest_AllDone">Bejártad a hosszú utat, gyermekem, és az egyház nem felejti el. Az ajtóm mindig nyitva áll előtted.</string>
     <string name="Bishop_QuestCompleted">Pap osztály feloldva</string>
@@ -3104,6 +3105,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 
