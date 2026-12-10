@@ -1237,6 +1237,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="LastLevel_TileHighGrass">Kulat bara</string>
     <string name="LastLevel_TileStatue">Tiang</string>
     <string name="LastLevel_TileWater">Lahar sejuk</string>
+    <string name="LastRites_Info">Suatu perkhidmatan jenazah diadakan di atas sesuatu tempat. Semua bangkai dalam dua sel daripadanya dibakar dan dilumpuhkan.</string>
     <string name="LastRites_Name">Ritus Terakhir</string>
     <string name="LastShopLevel_TileDescDeco">Beberapa jubin tidak kelihatan di sini.</string>
     <string name="LastShopLevel_TileDescEmptySP">Permaidani tebal ini menutupi keseluruhan lantai.</string>
@@ -2352,6 +2353,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Viscosity_Status">ditangguh %d</string>
     <string name="Viscosity_Txt">%s kelikatan</string>
     <string name="VkPlayLink_failed">Tidak dapat mengesahkan pembelian. Semak sambungan internet dan cuba lagi.</string>
+    <string name="VkPlayLink_linked">Iklan dinyahaktifkan hingga %s.</string>
     <string name="VkPlayLink_row">VK Play: pautkan aplikasi mudah alih</string>
     <string name="VkPlayLink_signIn">Log masuk melalui VK ID</string>
     <string name="VkPlayLink_waiting">Menunggu masuk log VK ID. Selesaikannya di pelayar; tetingkap ini dikemas kini secara automatik.</string>
@@ -3068,6 +3070,8 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 
 

@@ -248,6 +248,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BishopQuest_3_2_InProgress">Hozz nekem egy megkészített _denevért_, gyerekem. Ne ijeszd meg a szegény teremtményt.</string>
     <string name="BishopQuest_3_2_Prologue">Még a sötétség állatai is érdemelnek áldást, gyermekem. Hozz nekem egy _denevért_, amit megáldoztál, és én megszentelem a fénynek.</string>
     <string name="BishopQuest_4_1_InProgress">Megsemmisítetted a %2$d halállovag közül %1$d embert. Törd meg az akaratukat, és a légiók botladoznak.</string>
+    <string name="BishopQuest_4_2_InProgress">Megszabadítottad %1$d / %2$d rabszolga lelket. Hagyd, hogy többé ne szolgáljanak.</string>
     <string name="BishopQuest_4_2_Prologue">Nemcsak járó csontvázak vannak, gyermekem, hanem kötött halottak is. _Szolgálatba fogyt lelkek_ — szegény lelkek, láncolva a végtelen szolgálatba, gyülölnek az élőket az elveszett szabadságukért. A gyászuk egy fegyver. Szabadíts fel _négy szolgálatba fogyt lelkét_ tőle.</string>
     <string name="BishopQuest_5_1_Epilogue">Az Úr munkája elkészült! Mától fogva te is bejárhatod a pap útját. Fogadd el ezt az áldást és ezeket az ajándékokat, gyermekem — megérdemelted őket.</string>
     <string name="BishopQuest_5_1_InProgress">Úrítsd el a _két szukkubuszt_, gyermekem — %1 / %2 úrítva. Őrizd a lelkedet; a súgásaik édes méreg.</string>
@@ -1012,6 +1013,8 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="HeroClass_PlagueDoctorPerks_4">Plague Doctors szenvednek nagy pontatlansági büntetést a kedvenc Bor Saw nélkül a kezükben, és nem használhatnak távolsági fegyvereket.</string>
     <string name="HeroClass_Priest">Pap</string>
     <string name="HeroClass_PriestPerks_0">A papok 12 erőponttal és egy negyedbotral kezdenek.</string>
+    <string name="HeroClass_PriestPerks_2">A papok manát használnak az Isteni varázslatokhoz: Áldás, Szent Víz, Exorzizmus, Utolsó Áldozat, Isten Haragja és Anatema.</string>
+    <string name="HeroClass_PriestPerks_3">A pap harcruháit lehet szólítani a Megszenteléshez: egy szent robbanás, ami elégeti a közeledő szörnyeket (a démonok felét kapják a sebzést) és megáldja a viselőt.</string>
     <string name="HeroClass_PriestPerks_5">A papok 12 manaponttal indulnak.</string>
     <string name="HeroClass_Rog">tolvaj</string>
     <string name="HeroClass_RogPerks_0">A Zsiványok az Árnyék Gyűrűjével +1 kezdenek. </string>
@@ -2228,6 +2231,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="StartScene_UnlockElf">Az Elf karakterosztály feloldásához gyilkold meg a Király főellenséget bármely más osztállyal</string>
     <string name="StartScene_UnlockGnoll">Ahhoz, hogy feloldd ezt az osztályt, meg kell győznöd a helyi papot, hogy gyógyítsa meg a Gnoll Brute-ot.</string>
     <string name="StartScene_UnlockNecromancer">Ez a karakterosztály akkor választható, ha legyőzöl egy Linch-et.</string>
+    <string name="StartScene_UnlockPriest">A Pap feloldásához - fejezd be az Egyházmegye küldetését a Templomban</string>
     <string name="StartScene_Warning">Az aktuális játékmeneted el fog veszni.</string>
     <string name="StartScene_WinGame">A \&quot;Kihívások\&quot; eléréséhez nyerj meg egy játékot bármely karakterosztállyal!</string>
     <string name="StartScene_Yes">Igen, új játékot kezdek.</string>
@@ -3105,6 +3109,10 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
+
+
+
 
 
 

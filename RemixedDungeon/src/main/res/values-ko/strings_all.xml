@@ -239,12 +239,14 @@
     <string name="BishopQuest_2_1_Epilogue">아, 태양의 정수라니... 향이 다시 이 교회의 공기를 달콤하게 하겠군. 그대의 헌신이 늙은이의 마음을 따뜻하게 하오. 이 물약을 받게 — 내가 직접 만들었소.</string>
     <string name="BishopQuest_2_1_InProgress">저에게 _해바라기 씨앗 세 개_를 가져오세요, 제 아이여. 제단이 기다리고 있습니다.</string>
     <string name="BishopQuest_2_2_InProgress">_월광초 씨앗 세 알_을 가져오너라. 제단이 기다리고 있다.</string>
+    <string name="BishopQuest_2_2_Prologue">입문 의식에는 달빛이 깃든 향이 필요하단다, 아이야. _문그레이스 씨앗 세 개_를 가져오너라, 깊은 곳에서 달빛이 머무는 곳에서 채집한 것으로.</string>
     <string name="BishopQuest_3_1_Prologue">걷는 시체들도 자비를 받을 자격이 있단다, 내 아이야. 네가 길들인 _좀비_를 데려오너라 — 내가 제대로 된 의식으로 편히 쉬게 해주마, 그럼 그 고통도 끝날 것이다.</string>
     <string name="BishopQuest_3_2_InProgress">길들여진 _박쥐_를 데려오너라, 내 아이야. 불쌍한 생물을 놀라게 하지 마라.</string>
     <string name="BishopQuest_3_2_Prologue">어둠의 짐승들도 축복을 받을 자격이 있다, 내 아이여. 네가 길들인 _박쥐_를 가져오너라, 내가 그것을 빛으로 축성하리라.</string>
     <string name="BishopQuest_4_1_Epilogue">군단들이 끈이 끊어진 마리오네트처럼 비틀거립니다 — 이곳에서도 느낄 수 있소. 그들의 주인이 이를 용서하지 않을 것이오. 이 용력의 물약을 받으시오, 내 아이여; 그대에게 힘이 필요할 것이오.</string>
     <string name="BishopQuest_4_1_InProgress">%1 / %2 죽음의 기사를 처치했습니다. 그들의 의지를 꺾으면, 군단은 비틀거릴 것입니다.</string>
     <string name="BishopQuest_4_1_Prologue">너는 보병들을 안식시켰으니 — 이제 그들의 주인차례다. _데스 나이트_가 죽은 자들의 군단을 지휘하며, 그들의 의지가 뼈들을 행진하게 묶는다. _데스 나이트 둘_을 처치해라, 내 아이야.</string>
+    <string name="BishopQuest_4_2_InProgress">%1$d 마리 중 %2$d 마리의 노예 영혼을 해방시켰다. 그들이 더 이상 섬기지 않게 하라.</string>
     <string name="BishopQuest_4_2_Prologue">뼈만 걸어다니는 게 아니라, 묶인 죽은 자들도 있다, 내 아이여. _노예화된 영혼들_ — 잃어버린 자유를 원망하며 산 자들을 증오하는, 영원한 예속에 사슬로 묶인 가여운 영혼들. 그들의 슬픔이 무기가 된다. _네 노예화된 영혼들_을 거기서 풀어주거라.</string>
     <string name="BishopQuest_5_1_Prologue">마지막 시련이 남았습니다, 가장 힘든 것으로. 지옥이 그대의 일을 주시하고, 그 딸들을 보냈습니다, 내 아이여. _서큐버스_들이 깊은 전당을 거닐고, 그들의 속삭임은 달콤한 독입니다. _두 서큐버스_를 추방하시오, 그러면 사제의 신비를 그대에게 전수하겠소.</string>
     <string name="Bishop_QuestCompleted">사제 클래스 해금</string>
@@ -1000,6 +1002,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroClass_PlagueDoctorPerks_3">[yellow:마비 가스]와 [yellow:독 가스] 물약은 사전에 식별되어 있습니다.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">역병 의사는 사랑하는 뼈 톱을 손에 들고 있지 않으면 큰 정확도 페널티를 받으며 원거리 무기를 사용할 수 없습니다.</string>
     <string name="HeroClass_Priest">사제</string>
+    <string name="HeroClass_PriestPerks_0">사제는 힘 12와 전투용 지팡이로 시작한다.</string>
     <string name="HeroClass_PriestPerks_2">사제는 마나를 사용하여 신성 주문을 시전합니다: 축복, 성수, 구마, 최후의 의식.</string>
     <string name="HeroClass_PriestPerks_3">사제의 전투 법의는 성화(Sanctify)를 위해 소환될 수 있습니다: 근처의 언데드를 태우는 신성한 폭발 (악마는 절반 피해) 그리고 착용자를 축복합니다.</string>
     <string name="HeroClass_PriestPerks_4">저주 해제 두루마리는 처음부터 식별되어 있습니다.</string>
@@ -3106,6 +3109,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
+
+
 
 
 
