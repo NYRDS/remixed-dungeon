@@ -209,4 +209,12 @@ public class ItemSlot extends Button {
         }
     }
 
+    // colored top-right marker overriding the stats text (the WndPetBag
+    // equippability badge: ⚔/💡/💍 green when equippable, ⚠ red when not)
+    public void indicate(@NotNull String text, int color) {
+        topRight.text(text);
+        topRight.hardlight(color);
+        topRight.setVisible(true);
+    }
+
 }

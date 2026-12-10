@@ -2,10 +2,13 @@ package com.nyrds.pixeldungeon.mechanics;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.pixeldungeon.windows.WndPetBag;
-import com.nyrds.pixeldungeon.windows.WndPetInventoryOptions;
-import com.nyrds.pixeldungeon.windows.WndPetSelect;
+import com.nyrds.pixeldungeon.ml.actions.CharAction;
+import com.nyrds.pixeldungeon.ml.actions.UseItem;
+import com.nyrds.pixeldungeon.utils.GiveToPetSelector;
+import com.nyrds.pixeldungeon.utils.TakeFromPetSelector;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.util.StringsManager;
+import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
@@ -45,6 +48,16 @@ public class PetInventoryManager {
      */
     @LuaInterface
     public static boolean giveItemToPet(@NotNull Hero hero, @NotNull Mob pet, @NotNull Item item) {
+        return giveItemToPet(hero, pet, item, 1);
+    }
+
+    /**
+     * Gives up to qty units of an item from hero's backpack to pet's backpack
+     * (the quantity-picker path). The transfer engine is java so the turn/state
+     * rules live in one place; the lua windows only pick the quantity.
+     */
+    @LuaInterface
+    public static boolean giveItemToPet(@NotNull Hero hero, @NotNull Mob pet, @NotNull Item item, int qty) {
         if (!canAccessPetInventory(hero, pet)) {
             GLog.w(StringsManager.getVar(R.string.PetInventory_TooFar));
             return false;
@@ -66,7 +79,7 @@ public class PetInventoryManager {
         }
 
         // Detach from hero's backpack
-        Item detached = item.detach(hero.getBelongings().backpack);
+        Item detached = item.detach(hero.getBelongings().backpack, qty);
         if (detached == null) {
             return false;
         }
@@ -81,14 +94,12 @@ public class PetInventoryManager {
         // Update item owner to pet
         detached.setOwner(pet);
 
-        GLog.i(StringsManager.getVar(R.string.PetInventory_GaveItem), item.name(), pet.getName());
+        GLog.i(StringsManager.getVar(R.string.PetInventory_GaveItem), detached.name(), pet.getName());
         pet.updateSprite();
-        // Refresh hero's bag UI if open
+        // Refresh hero's bag UI if open (a lua pet bag re-shows itself)
         if (WndBag.getHeroBagInstance() != null) {
             WndBag.getHeroBagInstance().updateItems();
         }
-        // Refresh pet inventory UI if open
-        WndPetBag.refreshCurrent();
         return true;
     }
 
@@ -97,6 +108,15 @@ public class PetInventoryManager {
      */
     @LuaInterface
     public static boolean takeItemFromPet(@NotNull Hero hero, @NotNull Mob pet, @NotNull Item item) {
+        return takeItemFromPet(hero, pet, item, 1);
+    }
+
+    /**
+     * Takes up to qty units of an item from pet's backpack to hero's backpack
+     * (the quantity-picker path).
+     */
+    @LuaInterface
+    public static boolean takeItemFromPet(@NotNull Hero hero, @NotNull Mob pet, @NotNull Item item, int qty) {
         if (!canAccessPetInventory(hero, pet)) {
             GLog.w(StringsManager.getVar(R.string.PetInventory_TooFar));
             return false;
@@ -113,7 +133,7 @@ public class PetInventoryManager {
         }
 
         // Detach from pet's backpack
-        Item detached = item.detach(pet.getBelongings().backpack);
+        Item detached = item.detach(pet.getBelongings().backpack, qty);
         if (detached == null) {
             return false;
         }
@@ -128,15 +148,49 @@ public class PetInventoryManager {
         // Update item owner to hero
         detached.setOwner(hero);
 
-        GLog.i(StringsManager.getVar(R.string.PetInventory_TookItem), item.name(), pet.getName());
+        GLog.i(StringsManager.getVar(R.string.PetInventory_TookItem), detached.name(), pet.getName());
         pet.updateSprite();
-        // Refresh hero's bag UI if open
+        // Refresh hero's bag UI if open (a lua pet bag re-shows itself)
         if (WndBag.getHeroBagInstance() != null) {
             WndBag.getHeroBagInstance().updateItems();
         }
-        // Refresh pet inventory UI if open
-        WndPetBag.refreshCurrent();
         return true;
+    }
+
+    /**
+     * Runs an item action like the old WndPetItem button did, through the
+     * UseItem wrapper (turn bookkeeping included - the lua windows must not
+     * skip it or pet equip/unequip stops costing a turn).
+     */
+    @LuaInterface
+    public static void useItemAction(@NotNull Item item, @NotNull Char actor, @NotNull String action) {
+        CharAction acton = new UseItem(item, action);
+        acton.act(actor);
+    }
+
+    /**
+     * Opens the java give-to-pet picker (hero's backpack, WndBag in Mode.ALL;
+     * the java bag wiring stays java until the WndBag keystone slice).
+     */
+    @LuaInterface
+    public static void showGiveWnd(@NotNull Hero hero, @NotNull Mob pet) {
+        GameScene.show(new WndBag(hero.getBelongings(),
+            hero.getBelongings().backpack,
+            new GiveToPetSelector(hero, pet),
+            WndBag.Mode.ALL,
+            StringsManager.getVar(R.string.PetInventory_GiveToPet)));
+    }
+
+    /**
+     * Opens the java take-from-pet picker (pet's backpack).
+     */
+    @LuaInterface
+    public static void showTakeWnd(@NotNull Hero hero, @NotNull Mob pet) {
+        GameScene.show(new WndBag(pet.getBelongings(),
+            pet.getBelongings().backpack,
+            new TakeFromPetSelector(hero, pet),
+            WndBag.Mode.ALL,
+            StringsManager.getVar(R.string.PetInventory_TakeFromPet)));
     }
 
     /**
@@ -160,7 +214,7 @@ public class PetInventoryManager {
         if (heroBag != null) {
             heroBag.hide();
         }
-        GameScene.show(new WndPetSelect(hero, itemToGive));
+        ScriptedWindow.show("wndPetSelect", hero, itemToGive);
     }
 
     /**
@@ -172,7 +226,7 @@ public class PetInventoryManager {
             GLog.w(StringsManager.getVar(R.string.PetInventory_TooFar));
             return;
         }
-        GameScene.show(new WndPetInventoryOptions(hero, pet));
+        ScriptedWindow.show("wndPetInventoryOptions", hero, pet);
     }
 
     /**

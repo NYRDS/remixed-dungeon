@@ -411,6 +411,23 @@ local function handleWindow(hero)
                 return true
             end
 
+            if scriptedId == 'wndPetSelect' then
+                -- pick the first pet (button 1): a count-aware random pick
+                -- would click a non-existent button when the pet count is 1
+                -- and wedge the bot (debugClick out of range is a no-op)
+                activeWindow:debugClick(1)
+                return true
+            end
+
+            if scriptedId == 'wndPetBag' then
+                activeWindow:hide()
+                return true
+            end
+
+            -- wndPetItem / wndPetQuantity need no branch: the unknown-window
+            -- fallback presses the LAST button, which is Cancel on the
+            -- quantity picker and an exercised action on the item popup
+
             -- unknown scripted window: cancel semantics = the LAST button
             -- (resurrect No, trade Never mind, portal No, tileskind the
             -- second choice); buttonless windows (info popups) just hide
@@ -478,16 +495,6 @@ local function handleWindow(hero)
     end
 
     if wndClass:match('WndMessage') then
-        activeWindow:hide()
-        return true
-    end
-
-    if wndClass:match('WndPetSelect') then
-        activeWindow:onSelect(math.random(0, 1))
-        return true
-    end
-
-    if wndClass:match('WndPetBag') then
         activeWindow:hide()
         return true
     end

@@ -3042,6 +3042,35 @@ public class EquipableItem extends Item implements UnknownItem {
 		return displayedRequiredSTR() <= getOwner().effectiveSTR();
 	}
 
+	// the equippability badge of the pet bag grid (was WndPetBag's reflection
+	// walk over ItemSlot internals): the slot icon this item equips to on the
+	// given owner's belongings, or "" when it equips nowhere for them
+	@LuaInterface
+	@NotNull
+	public String equipBadge(@NotNull Belongings owner) {
+		Belongings.Slot slot = slot(owner);
+		switch (slot) {
+			case WEAPON:
+				return "\u2694";
+			case ARMOR:
+				return "\uD83D\uDCA1";
+			case LEFT_HAND:
+			case ARTIFACT:
+			case LEFT_ARTIFACT:
+				return "\uD83D\uDC8D";
+			default:
+				return "";
+		}
+	}
+
+	// false when the badge must render as the red ⚠ warning (the item maps to
+	// a slot the owner cannot use right now)
+	@LuaInterface
+	public boolean equipBadgeOk(@NotNull Belongings owner) {
+		Belongings.Slot slot = slot(owner);
+		return slot != Belongings.Slot.NONE && statsRequirementsSatisfied() && !owner.slotBlocked(slot);
+	}
+
 	// what the requirement looks like to the owner - unidentified items show their typical value
 	public int displayedRequiredSTR() {
 		return isLevelKnown() ? requiredSTR() : typicalSTR();

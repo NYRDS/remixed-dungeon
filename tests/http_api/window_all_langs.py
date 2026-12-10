@@ -48,7 +48,9 @@ WINDOWS = ["chooseway_lua", "chooseway_lua_lich", "tileskind_lua", "balance_lua"
            # r7c: char window (scripts/windows/charWnd.lua; hero + mob shapes)
            "charwnd_lua", "charwnd_mob_lua",
            # r7d: the catalog (scripts/windows/catalogus.lua)
-           "catalogus_lua"]
+           "catalogus_lua",
+           # s2: pet family (scripts/windows/wndPet*.lua; needs a spawned pet)
+           "petbag_lua", "petoptions_lua", "petselect_lua"]
 
 LUA = 'local RPD = require "scripts/lib/commonClasses" %s'
 PROBE = LUA % 'return RPD.textById("Chasm_No")'
@@ -61,6 +63,32 @@ TRADE_SETUP = ('local g = luajava.newInstance("com.watabou.pixeldungeon.items.Go
                'return "ok"')
 TRADE_BUY = '_G.lastWnd = require "scripts/windows/tradeItem".show(_G.stock, _G.rat, true) return "ok"'
 TRADE_SELL = '_G.lastWnd = require "scripts/windows/tradeItem".show(_G.goods, _G.rat, false) return "ok"'
+# the pet windows need a living humanoid pet (and items to show in the grid);
+# _G.petZombie survives between cases, respawned when the level changed
+PET_SETUP = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
+             'local w = SW:lastShown() if w ~= nil then w:hide() end '
+             'local RPD = require "scripts/lib/commonClasses" '
+             'local found = nil '
+             'local mobs = RPD.Dungeon.level.mobs local mt = mobs:toArray() '
+             'for i = 1, mobs:size() do local m = mt[i] '
+             '  if m:isPet() and m:isAlive() and m:getEntityKind() == "Zombie" then found = m end end '
+             'if found == nil then '
+             '  found = RPD.MobFactory:mobByName("Zombie") '
+             '  local L = RPD.Dungeon.level local cell = RPD.Dungeon.hero:getPos() '
+             '  for dy=-1,1 do for dx=-1,1 do local c = RPD.Dungeon.hero:getPos() + dx + dy*L:getWidth() '
+             '  if c > 0 and c < L:getLength() and L.passable[c] then cell = c end end end '
+             '  found:setPos(cell) '
+             '  RPD.Dungeon.level:spawnMob(found, 0) '
+             '  found:makePet(RPD.Dungeon.hero) '
+             '  local sword = RPD.ItemFactory:itemByName("Sword") '
+             '  sword:collect(found:getBelongings().backpack) '
+             '  local torches = RPD.ItemFactory:itemByName("Torch") torches:quantity(10) '
+             '  torches:collect(found:getBelongings().backpack) '
+             'end '
+             '_G.petZombie = found return "ok"')
+PET_BAG = '_G.lastWnd = require "scripts/windows/wndPetBag".show(RPD.Dungeon.hero, _G.petZombie) return "ok"'
+PET_OPTIONS = '_G.lastWnd = require "scripts/windows/wndPetInventoryOptions".show(RPD.Dungeon.hero, _G.petZombie) return "ok"'
+PET_SELECT = '_G.lastWnd = require "scripts/windows/wndPetSelect".show(RPD.Dungeon.hero) return "ok"'
 HIDE_PREV = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
              'local w = SW:lastShown() if w ~= nil then w:hide() end return "ok"')
 OVERFLOW = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
@@ -107,11 +135,17 @@ def wait_ready(deadline_s=60):
 
 def open_window(wnd):
     """Returns (size, overflow, fits, ok)."""
-    if wnd == "trade_buy" or wnd == "trade_sell":
-        if api("/debug/lua_eval?code=" + urllib.parse.quote(
-                LUA % TRADE_SETUP)).get("result") != "ok":
-            return "?", "TRADE-SETUP-FAILED", None, False
-        code = LUA % (TRADE_BUY if wnd == "trade_buy" else TRADE_SELL)
+    if wnd == "trade_buy" or wnd == "trade_sell" or wnd.startswith("pet"):
+        if wnd == "trade_buy" or wnd == "trade_sell":
+            if api("/debug/lua_eval?code=" + urllib.parse.quote(
+                    LUA % TRADE_SETUP)).get("result") != "ok":
+                return "?", "TRADE-SETUP-FAILED", None, False
+            code = LUA % (TRADE_BUY if wnd == "trade_buy" else TRADE_SELL)
+        else:
+            if api("/debug/lua_eval?code=" + urllib.parse.quote(PET_SETUP)).get("result") != "ok":
+                return "?", "PET-SETUP-FAILED", None, False
+            code = LUA % {"petbag_lua": PET_BAG, "petoptions_lua": PET_OPTIONS,
+                          "petselect_lua": PET_SELECT}[wnd]
         r = api("/debug/lua_eval?code=" + urllib.parse.quote(code))
         if r.get("result") != "ok":
             return "?", "SHOW-FAILED", None, False

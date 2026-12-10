@@ -24,9 +24,6 @@ import com.nyrds.pixeldungeon.utils.GameControl;
 import com.nyrds.pixeldungeon.utils.Position;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.WndHelper;
-import com.nyrds.pixeldungeon.windows.WndPetBag;
-import com.nyrds.pixeldungeon.windows.WndPetInventoryOptions;
-import com.nyrds.pixeldungeon.windows.WndPetSelect;
 import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.gfx.BitmapData;
 import com.nyrds.platform.gl.Texture;
@@ -3304,13 +3301,19 @@ public class DebugEndpoints {
                             return;
                         }
                         Mob pet = pets.get(0);
+                        // the pet family is lua (windows r2 s2): wndPetBag /
+                        // wndPetInventoryOptions / wndPetSelect
                         Window w;
                         if (wndParam.equals("petbag")) {
-                            w = new WndPetBag(hero, pet);
+                            w = ScriptedWindow.show("wndPetBag", hero, pet);
                         } else if (wndParam.equals("petoptions")) {
-                            w = new WndPetInventoryOptions(hero, pet);
+                            w = ScriptedWindow.show("wndPetInventoryOptions", hero, pet);
                         } else {
-                            w = new WndPetSelect(hero);
+                            w = ScriptedWindow.show("wndPetSelect", hero);
+                        }
+                        if (w == null) {
+                            result[0] = "ERROR: lua window failed to open";
+                            return;
                         }
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();

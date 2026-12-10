@@ -300,10 +300,11 @@ class like the LuaWndBagListener precedent.
 | WndResurrect | DELETED (r4) | scripts/windows/resurrect.lua + ResurrectHelper (pending-death state, confirm/decline/abort) |
 | WndTradeItem | DELETED (r4) | scripts/windows/tradeItem.lua + TradeHelper (prices/transactions/bag refresh) |
 | WndPortal + WndPortalReturn | DELETED (r4) | scripts/objects/portal_gate.lua `showTravelWindow` + PortalHelper.travel (the only user was portal_gate.lua itself) |
+| WndPetBag + WndPetItem + WndPetQuantity + WndPetSelect + WndPetInventoryOptions | DELETED (r2 s2) | scripts/windows/wndPetBag.lua, wndPetItem.lua, wndPetQuantity.lua, wndPetSelect.lua, wndPetInventoryOptions.lua + scripts/lib/petInventory.lua; transfers stay in java PetInventoryManager (qty-aware give/take + useItemAction = the UseItem turn wrapper), the java give/take pickers stay WndBag until the keystone slice (showGiveWnd/showTakeWnd). ScriptedWindow gained the `grid` widget (ItemButton visuals minus the WndBag coupling; ItemButton dies with s4) and text `align = "center"`
 | WndQuest | STAYS java | public modding API: `RPD.Objects.Ui.WndQuest` is instantiated by mods (RemixedRPG, The-epic-dungeon, Remixed-Additions, main scripts) |
 | WndTitledMessage | STAYS java | mod API (RemixedRPG `WndImageMessage` alias) + java callers (GameScene story, WndInstallingMod, WndVkPlayLink) |
 | WndError | STAYS java | failure-path dialog: shown on level-load failure (InterlevelScene), mod download failures (WndModSelect) — lua itself may be broken when it appears; InterlevelScene also subclasses it (onBackPressed → TitleScene) |
-| WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndPetInventoryOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
+| WndOptions | STAYS java | 12 java subclasses/call sites with java logic (StartScene, Potion, InventoryScroll, MissileWeapon, WndSaveSlotSelect, WndModSelect, WndShopOptions, WndModsDisclaimer, WndLocalModInstall, WndDifficultyOptions). The lua `window.options{}` helper reproduces its shape for lua-side dialogs |
 | WndOptionsLua | STAYS java | Remixed-Additions names it in revampedCommonClasses.lua |
 | WndMessage, WndStory, WndBuffInfo, WndJournal | STAYS java (for now) | mod API / stacked popups. Layer-3 candidates per the 2026-12-04 ruling: WndBag (475L, keystone) → WndItem (166L) → WndJournal (209L) → WndStory (101L). DELETED: WndInfoItem (r6b), WndInfoCell (r6c), WndBadge (r6d), WndClass (r7b), WndChar (r7c), WndCatalogus (r7d) |
 
@@ -549,3 +550,39 @@ be solved. The description-zone diffs are the documented r4 reflow class
 (java positions rows from pre-wrap metrics): zh_CN line ink sums match
 exactly per line, positions shift by one wrapped line.
 
+
+### Spec additions (r2 s2, pet family)
+
+- `{ grid = ... }` row - the item-slot grid (the WndBag bag shape): 28px
+  ScriptedItemSlot cells wrapped into `cols` columns (default 4 portrait /
+  6 landscape), optional `rows` reserves grid height (the java bag reserves
+  all backpack rows), optional `alchemy = true` shows the yellow brewable
+  badge (ItemButton's ALL/QUICKSLOT semantics). Cells: `{ item = <Item>,
+  enabled, indicator = "glyph", indicatorColor }`, `{ placeholder = ... }`,
+  `{ empty = true }`, `{ blank = true }` (invisible gap - the java grid
+  leaves never-placed positions blank). The tap fires `onCell` with the
+  1-based cell index WITHOUT hiding the window. The java-side `ItemGrid` +
+  `GridCell` live in ScriptedWindow; WndBag's ItemButton keeps its own copy
+  until the s4 keystone slice deletes both. `ItemSlot.indicate(text, color)`
+  is the colored top-right override (the equippability badge).
+- text `align = "center"` - the row centers itself in the padded box (the
+  java bag-title style; measured at build time like WndBag's ctor).
+- `debugClickCell(i)` / `debugCellCount()` on ScriptedWindow - the grid tap
+  and size probes for tests/autoTestAi.
+- EquipableItem.equipBadge(belongings)/equipBadgeOk - the equippability
+  badge API (was WndPetBag's reflection walk over ItemSlot internals).
+- PetInventoryManager: qty-aware giveItemToPet/takeItemFromPet (the
+  WndPetQuantity transfer engine, detaches qty, refreshes the hero java bag;
+  a lua pet bag re-shows itself via wndPetBag.refresh), useItemAction (the
+  UseItem wrapper with turn bookkeeping - the pet equip/unequip must cost a
+  turn like the java button did), showGiveWnd/showTakeWnd (the java WndBag
+  picker wiring until s4).
+- Bag.contains(item) is NOT lua-reachable (sandbox coercion error) - use
+  backpack.items:contains(item) (java List.contains).
+- The pet-select window is wider than the java 120 (getLimitedWidth(180)):
+  the java label-sized buttons overflowed the window for long pet names and
+  clipped the label both edges; qwen-flash caught it in the round screenshot.
+
+s2 gates: tests/http_api/test_pet_windows.py (29 checks, fresh desktop boot),
+window_all_langs 12 combos x 27 windows clean (en/ru + CJK subset), mod
+sweep 7/7 PASS (fresh headless jar), qwen-flash panel inspection CLEAN.

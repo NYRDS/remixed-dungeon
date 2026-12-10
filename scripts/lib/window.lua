@@ -62,7 +62,9 @@
 --
 -- WIDGETS (all strings are resolved text, not string ids - use RPD.textById)
 --   { text = "...", size = "regular"|"title"|"medium", highlight = false,
---     color = 0xCC33FF, maxWidth = <width> }          text block
+--     color = 0xCC33FF, maxWidth = <width>, align = "center" }
+--                text block; align = "center" centers the row (the java bag
+--                title style)
 --   { icon = <Item>, title = "...", color = <tint> }   title bar: item sprite + label
 --   { icon = <Image>, title = "...", color = <tint> }  title bar from any ready Image
 --                    - a char sprite (chr:newSprite()) or an icon
@@ -88,6 +90,25 @@
 --                sprite dimmed (0.5 brightness); item takes an Item
 --                (ItemFactory:itemByName), mob a mob avatar; the tap fires
 --                its own onClick WITHOUT hiding the window, nil = static
+--   { grid = { cells = {...}, cols = N, rows = N, alchemy = true,
+--              onCell = function(cellIndex) end } }
+--                an item-slot grid (the WndBag bag shape): 28px slots in
+--                cols columns (default 4 portrait / 6 landscape), optional
+--                rows reserves empty grid height (the java bag reserves all
+--                backpack rows). Cells:
+--                  { item = <Item>, enabled = true, indicator = "⚔",
+--                    indicatorColor = 0x44FF44 }
+--                      an item slot; enabled=false dims it and kills the
+--                      tap; indicator overrides the top-right stats text
+--                      with a colored marker (the equippability badge)
+--                  { placeholder = "RIGHT_HAND"|"BODY"|"LEFT_HAND"|"ARTIFACT"|
+--                                 "HELMET"|"LOCKED" }   a disabled slot icon
+--                  { empty = true }                      a blank disabled slot
+--                  { blank = true }      an invisible gap (never-placed grid
+--                                        position - the java bag leaves these
+--                                        blank when the bag overflows padding)
+--                the tap fires onCell with the 1-based cell index WITHOUT
+--                hiding the window (bag stays open, the popup stacks on top)
 --   { pad = 2 }  a fixed-height invisible spacer row
 --
 -- Buttons are numbered in document order (depth first, left to right); the
@@ -168,6 +189,9 @@ local function wireIconText(rows)
             end
             if row.sprites then
                 row.sprites.callback = register(row.sprites.onClick)
+            end
+            if row.grid then
+                row.grid.callback = register(row.grid.onCell)
             end
             if row.h then
                 wireIconText(row.h)

@@ -34,6 +34,7 @@ local ModQuirks        = luajava.bindClass("com.nyrds.pixeldungeon.game.ModQuirk
 local Util             = luajava.bindClass("com.nyrds.util.Util")
 local ModdingBase      = luajava.bindClass("com.nyrds.util.ModdingBase")
 local CommonActions    = luajava.bindClass("com.nyrds.pixeldungeon.mechanics.CommonActions")
+local PetInventoryManager = luajava.bindClass("com.nyrds.pixeldungeon.mechanics.PetInventoryManager")
 local BackpackMode     = luajava.bindClass("com.watabou.pixeldungeon.windows.WndBag").Mode
 local Treasury         = luajava.bindClass("com.nyrds.pixeldungeon.items.Treasury")
 
@@ -291,6 +292,7 @@ local RPD = {
     Util = Util,
     ModdingBase = ModdingBase,
     CommonActions = CommonActions,
+    PetInventoryManager = PetInventoryManager,
     CharsList = CharsList,
     CharUtils = CharUtils,
     MobSpawner = MobSpawner,

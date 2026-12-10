@@ -3,13 +3,18 @@ package com.nyrds.pixeldungeon.windows;
 import com.nyrds.LuaInterface;
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.items.ItemUtils;
+import com.nyrds.pixeldungeon.items.common.AlchemyBridge;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
+import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.util.GuiProperties;
+import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
+import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
@@ -19,15 +24,18 @@ import com.watabou.noosa.ui.Button;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Chrome;
+import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
+import com.watabou.pixeldungeon.ui.ItemSlot;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.ScrollPane;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.IconTitle;
+import com.watabou.pixeldungeon.windows.ItemPlaceholder;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,6 +84,7 @@ public class ScriptedWindow extends Window {
     private final boolean modal;
     private final String scriptedId;
     private final List<SButton> buttons = new ArrayList<>();
+    private final List<GridCell> gridCells = new ArrayList<>();
     private final List<Gizmo> built = new ArrayList<>();
     // direct parent box of each built widget (sibling-overlap checks skip these pairs)
     private final Map<Gizmo, Gizmo> parentOf = new HashMap<>();
@@ -350,6 +359,11 @@ public class ScriptedWindow extends Window {
             return new SpriteRow(sprites);
         }
 
+        LuaValue grid = node.get("grid");
+        if (grid.istable()) {
+            return new ItemGrid(grid);
+        }
+
         LuaValue button = node.get("button");
         if (button.istable()) {
             String label = button.get("label").tojstring();
@@ -429,6 +443,12 @@ public class ScriptedWindow extends Window {
             text.hardlight(color.toint());
         }
         text.maxWidth(node.get("maxWidth").optint(innerWidth));
+        // align = "center": the row centers itself in the padded box (the java
+        // WndBag title style). Measured at build time like the java ctor did.
+        if (node.get("align").tojstring().equals("center")) {
+            int dx = Math.max(0, (int) PixelScene.align((innerWidth - text.width()) / 2));
+            return new Inset(innerWidth, text, dx);
+        }
         return text;
     }
 
@@ -701,6 +721,21 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // debug/tests: tap the 1-based grid cell like a touch would (the cell's
+    // own activation rules apply - placeholders/empty cells are inert)
+    @LuaInterface
+    public void debugClickCell(int index) {
+        if (index >= 1 && index <= gridCells.size()) {
+            gridCells.get(index - 1).debugTap();
+        }
+    }
+
+    // debug/tests: the number of grid cells built (0 without a grid row)
+    @LuaInterface
+    public int debugCellCount() {
+        return gridCells.size();
+    }
+
     // a row with a horizontal offset: places its child and reports its size
     private static class Inset extends Component {
         private final int boxWidth;
@@ -822,6 +857,181 @@ public class ScriptedWindow extends Window {
             // RecipeListItem precedent)
             box.setPos(x, y);
             box.layout();
+        }
+    }
+
+    /**
+     * An item grid (the WndBag bag grid shape): fixed-size item slots wrapped
+     * into `cols` columns, one tap callback for the whole grid. Cells:
+     * { item = <Item>, enabled = true, indicator = "⚔", indicatorColor = N },
+     * { placeholder = "RIGHT_HAND"|"BODY"|"LEFT_HAND"|"ARTIFACT"|"HELMET"|"LOCKED" }
+     * (a disabled slot icon), { empty = true } (a blank disabled slot).
+     * The tap fires `onCell` (a callback id from window.lua) with the 1-based
+     * cell index and does NOT hide the window - the bag stays open, lua opens
+     * the item popup on top (the WndPetBag behavior).
+     * Shared by the pet bag today and the WndBag keystone slice next; the java
+     * ItemButton dies with that slice.
+     */
+    private class ItemGrid extends Component {
+        // WndBag constants
+        static final int SLOT_SIZE  = 28;
+        static final int SLOT_MARGIN = 1;
+        // ItemButton background tints
+        static final int NORMAL   = 0xFF4A4D44;
+        static final int EQUIPPED = 0xFF63665B;
+
+        ItemGrid(LuaValue grid) {
+            int cols = grid.get("cols").optint(RemixedDungeon.landscape() ? 6 : 4);
+            int callbackId = grid.get("callback").optint(0);
+            boolean alchemy = grid.get("alchemy").optboolean(false);
+            LuaValue cells = grid.get("cells");
+            int count = cells.istable() ? cells.length() : 0;
+
+            int col = 0, row = 0;
+            for (int i = 1; i <= count; i++) {
+                GridCell cell = new GridCell(cells.get(i), alchemy, callbackId, i);
+                cell.setPos(col * (SLOT_SIZE + SLOT_MARGIN), row * (SLOT_SIZE + SLOT_MARGIN));
+                add(cell);
+                if (++col >= cols) {
+                    col = 0;
+                    row++;
+                }
+            }
+
+            // optional row reservation (the java bag reserves all backpack rows
+            // even when empty); height follows the WndBag grid convention:
+            // no trailing margin after the last row
+            int rows = Math.max(row + (col > 0 ? 1 : 0), grid.get("rows").optint(0));
+            width = innerWidth;
+            height = rows > 0 ? rows * SLOT_SIZE + (rows - 1) * SLOT_MARGIN : 0;
+        }
+    }
+
+    // one grid cell: the ItemButton visuals (bg tint, status texts, alchemy
+    // badge) minus the WndBag coupling - tap routes to the grid's lua callback
+    private class GridCell extends ItemSlot {
+        private final Item item;
+        private final int callbackId;
+        private final int cellIndex;
+        private ColorBlock bg;
+        private BitmapText alchemyIndicator;
+
+        GridCell(LuaValue cell, boolean alchemy, int callbackId, int cellIndex) {
+            super();
+            this.callbackId = callbackId;
+            this.cellIndex = cellIndex;
+            this.item = cellItem(cell);
+
+            bg = new ColorBlock(ItemGrid.SLOT_SIZE, ItemGrid.SLOT_SIZE, ItemGrid.NORMAL);
+            add(bg);
+
+            alchemyIndicator = new BitmapText(PixelScene.getFont1x());
+            alchemyIndicator.text("*");
+            alchemyIndicator.hardlight(0xFFFF00);
+            add(alchemyIndicator);
+
+            if (this.item != null) {
+                item(this.item);
+            } else {
+                // no item: render an empty slot ({ empty = true }) or a fully
+                // invisible gap ({ blank = true } - the java grid leaves
+                // never-placed positions blank when the bag overflows padding)
+                item(ItemsList.DUMMY);
+                if (cell.get("blank").optboolean(false)) {
+                    bg.setVisible(false);
+                }
+            }
+
+            String indicator = str(cell.get("indicator"));
+            if (this.item != null && this.item.valid() && !indicator.isEmpty()) {
+                indicate(indicator, cell.get("indicatorColor").optint(0x44FF44));
+            }
+
+            if (this.item != null && this.item.valid()) {
+                placeContents(cell.get("enabled").optboolean(true), alchemy);
+            } else {
+                enable(false);
+            }
+
+            width = height = ItemGrid.SLOT_SIZE;
+            gridCells.add(this);
+        }
+
+        private Item cellItem(LuaValue val) {
+            String placeholder = str(val.get("placeholder"));
+            if (!placeholder.isEmpty()) {
+                return new ItemPlaceholder(placeholderImage(placeholder));
+            }
+            if (val.get("empty").optboolean(false)) {
+                return ItemsList.DUMMY;
+            }
+            LuaValue itemVal = val.get("item");
+            if (itemVal.isuserdata() && itemVal.touserdata() instanceof Item) {
+                return (Item) itemVal.touserdata();
+            }
+            return null;
+        }
+
+        private int placeholderImage(String name) {
+            switch (name) {
+                case "RIGHT_HAND": return ItemPlaceholder.RIGHT_HAND;
+                case "BODY":       return ItemPlaceholder.BODY;
+                case "LEFT_HAND":  return ItemPlaceholder.LEFT_HAND;
+                case "ARTIFACT":   return ItemPlaceholder.ARTIFACT;
+                case "HELMET":     return ItemPlaceholder.HELMET;
+                default:           return ItemPlaceholder.LOCKED;
+            }
+        }
+
+        // the ItemButton.placeItem visuals for a valid item: bg tint, alchemy
+        // badge, dimming (placeholders and action-marked items stay disabled)
+        private void placeContents(boolean enabled, boolean alchemy) {
+            Char ownerChar = item.getOwner();
+            bg.texture(TextureCache.createSolid(
+                    item.isEquipped(ownerChar) ? ItemGrid.EQUIPPED : ItemGrid.NORMAL));
+            ItemUtils.tintBackground(item, bg);
+
+            if (alchemyIndicator != null) {
+                alchemyIndicator.setVisible(alchemy && AlchemyBridge.itemCanBrew(ownerChar, item.getEntityKind()));
+            }
+
+            if (item.selectedForAction() || item instanceof ItemPlaceholder || !enabled) {
+                enable(false);
+            }
+        }
+
+        @Override
+        protected void onClick() {
+            if (callbackId > 0 && item != null && item.valid()) {
+                GameLoop.callWindowCallback(callbackId, cellIndex);
+            }
+        }
+
+        void debugTap() {
+            onClick();
+        }
+
+        // the ItemButton touch feedback
+        @Override
+        protected void onTouchDown() {
+            bg.brightness(1.5f);
+            Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
+        }
+
+        @Override
+        protected void onTouchUp() {
+            bg.brightness(1.0f);
+        }
+
+        @Override
+        public void layout() {
+            bg.setX(x);
+            bg.setY(y);
+            if (alchemyIndicator != null) {
+                alchemyIndicator.x = x + 1;
+                alchemyIndicator.y = y + height - alchemyIndicator.height() - 1;
+            }
+            super.layout();
         }
     }
 
