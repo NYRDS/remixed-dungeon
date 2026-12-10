@@ -7,7 +7,6 @@ import com.nyrds.pixeldungeon.utils.SellItemSelector;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.bags.Bag;
-import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndOptions;
@@ -43,20 +42,16 @@ public class WndShopOptions extends WndOptions {
     }
 
     public void showBuyWnd() {
-        GameScene.show(
-            new WndBag(shopkeeper.getBelongings(),
-                        backpack,
-                        new BuyItemSelector(shopkeeper),
-                        shopkeeper.buyMode(client),
-                        StringsManager.getVar(R.string.Shopkeeper_Buy)));
+        WndBag.select(shopkeeper, backpack,
+            new BuyItemSelector(shopkeeper),
+            shopkeeper.buyMode(client),
+            StringsManager.getVar(R.string.Shopkeeper_Buy), null);
     }
 
     public void showSellWnd() {
-        GameScene.show(
-                new WndBag(client.getBelongings(),
-                            client.getBelongings().backpack,
-                            new SellItemSelector(shopkeeper),
-                            shopkeeper.sellMode(client),
-                            StringsManager.getVar(R.string.Shopkeeper_Sell)));
+        WndBag.select(client, client.getBelongings().backpack,
+            new SellItemSelector(shopkeeper),
+            shopkeeper.sellMode(client),
+            StringsManager.getVar(R.string.Shopkeeper_Sell), null);
     }
 }

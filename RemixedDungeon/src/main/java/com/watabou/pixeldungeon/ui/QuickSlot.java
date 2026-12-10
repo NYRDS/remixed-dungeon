@@ -406,6 +406,7 @@ public class QuickSlot extends Button implements WndBag.Listener, SpellHelper.Sp
     private static Item objectForSlot;
     private static Toast  prompt;
 
+    @LuaInterface
     static public void selectSlotFor(Item item) {
         objectForSlot = item;
         prompt = new Toast(StringsManager.getVar(R.string.QuickSlot_SelectSlot)) {

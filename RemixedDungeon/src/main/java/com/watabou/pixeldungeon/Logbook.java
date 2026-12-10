@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.Packable;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
@@ -11,6 +12,7 @@ import java.util.List;
  * This file is part of Remixed Pixel Dungeon.
  */
 
+@LuaInterface
 public class Logbook {
 
     private static final int                LOGBOOK_SIZE   = 30;	// Number of log book messages to store

@@ -119,9 +119,7 @@ public class TradeHelper {
 
     // was WndTradeItem.hide()'s bag refresh
     public static void refreshBag() {
-        if (WndBag.getInstance() != null) {
-            WndBag.getInstance().updateItems();
-        }
+        WndBag.updateItems();
     }
 
     // the java trigger (was: GameScene.show(new WndTradeItem(item, shop, buy)))

@@ -98,7 +98,8 @@
 --                (ItemFactory:itemByName), mob a mob avatar; the tap fires
 --                its own onClick WITHOUT hiding the window, nil = static
 --   { grid = { cells = {...}, cols = N, rows = N, alchemy = true,
---              onCell = function(cellIndex) end } }
+--              onCell = function(cellIndex) end,
+--              onCellLong = function(cellIndex) end } }
 --                an item-slot grid (the WndBag bag shape): 28px slots in
 --                cols columns (default 4 portrait / 6 landscape), optional
 --                rows reserves empty grid height (the java bag reserves all
@@ -199,6 +200,9 @@ local function wireIconText(rows)
             end
             if row.grid then
                 row.grid.callback = register(row.grid.onCell)
+                -- the long-press callback travels by its own id (the java
+                -- cell treats 0 = none, so an absent onCellLong stays inert)
+                row.grid.longCallback = register(row.grid.onCellLong)
             end
             if row.imageButton then
                 row.imageButton.callback = register(row.imageButton.onClick)

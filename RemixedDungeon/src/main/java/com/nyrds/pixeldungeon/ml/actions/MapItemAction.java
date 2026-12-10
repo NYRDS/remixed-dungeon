@@ -1,11 +1,11 @@
 package com.nyrds.pixeldungeon.ml.actions;
 
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.levels.Level;
-import com.watabou.pixeldungeon.windows.WndItem;
 
 public class MapItemAction extends CharAction {
     public MapItemAction(int dst) {
@@ -21,7 +21,7 @@ public class MapItemAction extends CharAction {
             Heap heap = level.getHeap(dst);
             if (heap != null) {
                 Item item = heap.peek();
-                GameLoop.addToScene(new WndItem(item, hero));
+                GameLoop.addToScene(ScriptedWindow.show("wndItem", item, hero, true));
             }
 
             hero.readyAndIdle();

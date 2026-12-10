@@ -2169,6 +2169,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         return 0;
     }
 
+    @LuaInterface
     public Item quickSlotContent() {
         if (!stackable) {
             return this;

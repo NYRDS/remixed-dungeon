@@ -1059,25 +1059,18 @@ public class GameScene extends PixelScene {
         }
     }
 
-    public static WndBag selectItemFromBag(WndBag.Listener listener, Bag bag, WndBag.Mode mode, String title) {
+    public static void selectItemFromBag(WndBag.Listener listener, Bag bag, WndBag.Mode mode, String title) {
         cancelCellSelector();
-        WndBag wnd = new WndBag(Dungeon.hero().getBelongings(), bag, listener, mode, title);
-        scene.add(wnd);
-        return wnd;
+        WndBag.select(Dungeon.hero(), bag, listener, mode, title, null);
     }
 
-    public static WndBag selectItem(Char selector, WndBag.Listener listener, WndBag.Mode mode, String title) {
+    public static void selectItem(Char selector, WndBag.Listener listener, WndBag.Mode mode, String title) {
         selectItem(selector, listener, mode, title, null);
-        return WndBag.getInstance();
     }
 
-    public static WndBag selectItem(Char selector, WndBag.Listener listener, WndBag.Mode mode, String title, String[] entityNames) {
+    public static void selectItem(Char selector, WndBag.Listener listener, WndBag.Mode mode, String title, String[] entityNames) {
         cancelCellSelector();
-
-        WndBag wnd = WndBag.lastBag(selector, listener, mode, title, entityNames);
-        scene.add(wnd);
-
-        return wnd;
+        WndBag.selectLastBag(selector, listener, mode, title, entityNames);
     }
 
     public static void selectSpell(SpellHelper.SpellListener listener) {

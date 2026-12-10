@@ -1,42 +1,31 @@
 
 package com.watabou.pixeldungeon.windows;
 
-import android.view.KeyEvent;
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.pixeldungeon.utils.ItemsList;
-import com.nyrds.pixeldungeon.windows.WndHelper;
-import com.nyrds.platform.game.RemixedDungeon;
-import com.nyrds.platform.input.Keys;
-import com.nyrds.util.GuiProperties;
-import com.watabou.noosa.Gizmo;
-import com.watabou.noosa.Text;
-import com.watabou.noosa.ui.Component;
-import com.watabou.pixeldungeon.Dungeon;
+import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
-import com.watabou.pixeldungeon.actors.hero.Hero;
-import com.watabou.pixeldungeon.items.Gold;
+import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.bags.Bag;
-import com.watabou.pixeldungeon.scenes.PixelScene;
-import com.watabou.pixeldungeon.ui.ScrollPane;
+import com.watabou.pixeldungeon.plants.Seed;
 import com.watabou.pixeldungeon.ui.Window;
-import com.watabou.pixeldungeon.utils.Utils;
-import com.watabou.pixeldungeon.windows.elements.Tab;
-import java.util.ArrayList;
-import lombok.Getter;
+import java.lang.ref.WeakReference;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+/**
+ * The bag-window API shell (windows r2 s4): the window itself moved to
+ * scripts/windows/wndBag.lua (the ScriptedWindow `grid` widget); this class
+ * keeps the mod-facing surface - the Mode enum (Remixed RPG binds it),
+ * the Listener interface (Remixed RPG createProxies WndBag$Listener) - and
+ * the java-side selection state: the live bag spec (for refresh and the
+ * missile-equip dimming), the last-bag memory, and the mode filter that used
+ * to be ItemButton.placeItem's switch.
+ */
 @LuaInterface
-public class WndBag extends WndTabbed {
-
-	private final int panelWidth;
-	private final Text txtTitle;
-	private Text txtSubTitle;
-
-	// item grid lives in here; scrolls when the slot rows exceed the screen
-	private ScrollPane gridScroll;
+public class WndBag {
 
 	public enum Mode { //Can't move it out of class because it used by Remixed RPG directly
 		NONE,
@@ -59,417 +48,179 @@ public class WndBag extends WndTabbed {
 		ENTITY_NAMES
 	}
 
-	private static final int COLS_P	= 4;
-	private static final int COLS_L	= 6;
+	protected static final int SLOT_SIZE   = 28;
+	protected static final int SLOT_MARGIN = 1;
 
-	protected static final int SLOT_SIZE	= 28;
-	protected static final int SLOT_MARGIN	= 1;
-	
-	private static final int TAB_WIDTH_P	= 18;
-	private static final int TAB_WIDTH_L	= 26;
-		
-	@Getter
-    private Listener listener;
-	@Getter
-    private final Mode mode;
-	private final String title;
-	private final String[] entityNames;
-
-	public String[] getEntityNames() {
-	    return entityNames;
+	public interface Listener {
+		@LuaInterface
+		void onSelect(Item item, Char selector);
 	}
 
-	public void setListener(Listener listener) {
-	    this.listener = listener;
-	}
-
-	protected int count;
-	protected int col;
-	protected int row;
-	
-	protected final int nCols;
-	protected final int nRows;
-	
-	protected float titleBottom;
-
+	// the last-bag memory (opening a bag remembers the tab)
 	private static Mode lastMode;
 	private static Bag lastBag;
 
-	@Getter
-    private static WndBag instance;
+	// the live lua bag window + its spec (for updateItems / setItemsActive)
+	private static WeakReference<Window> liveBag = new WeakReference<>(null);
+	private static Char     liveOwner;
+	private static Bag      liveSpecBag;
+	private static Listener liveListener;
+	private static Mode     liveMode;
+	private static String   liveTitle;
+	private static String[] liveEntityNames;
 
-    // Track hero's bag window separately for UI refresh when pet inventory changes
-    private static WndBag heroBagInstance;
+	public static void select(@NotNull Char owner, @Nullable Bag bag, @Nullable Listener listener,
+	                          @NotNull Mode mode, @Nullable String title, String @Nullable [] entityNames) {
+		owner.interrupt();
 
-    public static WndBag getHeroBagInstance() {
-        return heroBagInstance;
-    }
-
-    // Subclasses can override to disable title hardlight coloring
-    protected boolean useTitleHardlight() {
-        return true;
-    }
-
-    protected final Belongings stuff;
-
-    public WndBag(Belongings stuff, @NotNull Bag bag, Listener listener, Mode mode, String title) {
-        this(stuff, bag, listener, mode, title, null);
-    }
-
-    public WndBag(Belongings stuff, @NotNull Bag bag, Listener listener, Mode mode, String title, String[] entityNames) {
-
-        super();
-
-        stuff.getOwner().interrupt();
-
-        nCols = RemixedDungeon.landscape() ? COLS_L : COLS_P;
-        nRows = (Belongings.BACKPACK_SIZE + 4 + 1) / nCols + ((Belongings.BACKPACK_SIZE + 4 + 1) % nCols > 0 ? 1 : 0);
-
-        this.listener = listener;
-        this.mode = mode;
-        this.title = title;
-        this.entityNames = entityNames;
-        this.stuff = stuff;
-
-        lastMode = mode;
-
-        if(bag==null) {
-            bag = stuff.backpack;
-        }
-
-        lastBag = bag;
-
-        panelWidth = WndHelper.getLimitedWidth(SLOT_SIZE * nCols + SLOT_MARGIN * (nCols - 1));
-
-        txtTitle = PixelScene.createMultiline( title != null ? title : Utils.capitalize( bag.name() ), GuiProperties.titleFontSize());
-        txtTitle.maxWidth(panelWidth);
-        if (useTitleHardlight()) {
-            txtTitle.hardlight( TITLE_COLOR );
-        }
-        txtTitle.setX(PixelScene.align((panelWidth - txtTitle.width()) / 2));
-        if(txtTitle.getX() <0) {
-            txtTitle.setX(0);
-        }
-        txtTitle.setY(0);
-        add( txtTitle );
-
-        gridScroll = new ScrollPane(new Component());
-        add( gridScroll );
-
-        placeItems( bag );
-
-        resize(
-                panelWidth,
-                (int) (titleBottom + SLOT_MARGIN + gridViewportHeight()) );
-        applyGridViewport();
-
-		if(stuff.getOwner() instanceof Hero) {
-			Bag[] bags = {
-					stuff.backpack,
-					(Bag) stuff.getItem( "PotionBelt" ),
-					(Bag) stuff.getItem( "SeedPouch" ),
-					(Bag) stuff.getItem( "ScrollHolder" ),
-					(Bag) stuff.getItem( "WandHolster" ),
-					(Bag) stuff.getItem( "Keyring" ),
-					(Bag) stuff.getItem( "Quiver" ) };
-
-			for (Bag b : bags) {
-				if (b != null) {
-					BagTab tab = new BagTab(this, b);
-					if (RemixedDungeon.landscape()) {
-						tab.setSize(TAB_WIDTH_L, tabHeight());
-					} else {
-						tab.setSize(TAB_WIDTH_P, tabHeight());
-					}
-
-					add(tab);
-					if(b==bag){
-						select(tab);
-					}
-				}
-			}
+		lastMode = mode;
+		if (bag == null) {
+			bag = owner.getBelongings().backpack;
 		}
+		lastBag = bag;
 
-		if(instance!=null) {
-			instance.hide();
-		}
-
-		instance = this;
-
-		// Track hero's bag window for UI refresh from pet inventory
-		if (stuff.getOwner() instanceof Hero) {
-			heroBagInstance = this;
-		}
+		ScriptedWindow.show("wndBag", owner, bag, listener, mode, title, entityNames);
 	}
 
-	public static WndBag lastBag(@NotNull Char owner, Listener listener, Mode mode, String title ) {
-		return lastBag(owner, listener, mode, title, null);
-	}
-
-	public static WndBag lastBag(@NotNull Char owner, Listener listener, Mode mode, String title, String[] entityNames) {
-
+	// the java entry the old WndBag.lastBag reproduced: reuse the last bag tab
+	// when the mode matches, else the mode's natural bag
+	public static void selectLastBag(@NotNull Char owner, @Nullable Listener listener,
+	                                 @NotNull Mode mode, @Nullable String title, String @Nullable [] entityNames) {
 		Belongings belongings = owner.getBelongings();
 
-		if (mode == lastMode && lastBag != null &&
-			belongings.backpack.contains( lastBag )) {
-
-			return new WndBag(belongings, lastBag, listener, mode, title, entityNames);
-
-		} else {
-			switch (mode) {
-				case WAND:
-					return new WndBag(belongings, (Bag) belongings.getItem("WandHolster"), listener, mode, title, entityNames);
-
-				case SEED:
-					return new WndBag(belongings, (Bag) belongings.getItem("SeedPouch"), listener, mode, title, entityNames);
-
-				case ARROWS:
-					return new WndBag(belongings, (Bag) belongings.getItem("Quiver"), listener, mode, title, entityNames);
-
-				default:
-					return new WndBag(belongings, belongings.backpack, listener, mode, title, entityNames);
-			}
-		}
-	}
-
-	public void updateItems() {
-		// caveman: window hidden/destroyed (pet chooser hides hero bag) - rebuilding
-		// items here would orphan new ItemButtons with live TouchAreas -> ghost clicks
-		if (getParent() == null) {
-			return;
-		}
-		clearItems();
-		placeItems(lastBag);
-		applyGridViewport();
-
-		Window activeDialog = getActiveDialog();
-		if(activeDialog != null) {
-			bringToFront(activeDialog);
-		}
-	}
-
-	// height the grid viewport may occupy, given the screen budget and the title
-	private int gridViewportHeight() {
-		int gridContentH = SLOT_SIZE * nRows + SLOT_MARGIN * (nRows - 1);
-		int availH = WndHelper.getAlmostFullscreenHeight() - (int) titleBottom - SLOT_MARGIN;
-		return Math.min(gridContentH, Math.max(availH, SLOT_SIZE));
-	}
-
-	// sizes the grid viewport to the screen and the scroll content to the full grid.
-	// must run after the window resize - the content camera is derived from the
-	// window camera, which resize() finally positions
-	private void applyGridViewport() {
-		int viewH = gridViewportHeight();
-		gridScroll.setRect(0, titleBottom + SLOT_MARGIN, panelWidth, viewH);
-		gridScroll.content().setSize(panelWidth, SLOT_SIZE * nRows + SLOT_MARGIN * (nRows - 1));
-		gridScroll.scrollTo(0, 0);
-	}
-
-	// grid slots live in the scroll content, not among the window children
-	protected Component gridContent() {
-		return gridScroll.content();
-	}
-
-	protected void placeEquipped(Item item, Belongings.Slot slot, int image) {
-		if(item != ItemsList.DUMMY) {
-			placeItem(item);
+		if (mode == lastMode && lastBag != null && belongings.backpack.contains(lastBag)) {
+			select(owner, lastBag, listener, mode, title, entityNames);
 			return;
 		}
 
-		if(stuff.slotBlocked(slot)) {
-			placeItem(new ItemPlaceholder(ItemPlaceholder.LOCKED));
+		switch (mode) {
+			case WAND:
+				select(owner, (Bag) belongings.getItem("WandHolster"), listener, mode, title, entityNames);
+				return;
+			case SEED:
+				select(owner, (Bag) belongings.getItem("SeedPouch"), listener, mode, title, entityNames);
+				return;
+			case ARROWS:
+				select(owner, (Bag) belongings.getItem("Quiver"), listener, mode, title, entityNames);
+				return;
+			default:
+				select(owner, belongings.backpack, listener, mode, title, entityNames);
+		}
+	}
+
+	// the old updateItems: re-show the live lua bag (any refresh of an open bag)
+	@LuaInterface
+	public static void updateItems() {
+		if (!hasLiveBag()) {
 			return;
 		}
-
-		placeItem(new ItemPlaceholder(image));
+		ScriptedWindow.show("wndBag", liveOwner, liveSpecBag, liveListener, liveMode, liveTitle, liveEntityNames);
 	}
 
-	/** Places equipped items for characters that have equipment slots */
-	public void placeEquippedForOwner() {
-		// Only show equipped items for characters that have those slots available
-		if (!stuff.hasSlot(Belongings.Slot.WEAPON)) {
-			return;
-		}
-		
-		placeEquipped(stuff.getItemFromSlot(Belongings.Slot.WEAPON),   Belongings.Slot.WEAPON,    ItemPlaceholder.RIGHT_HAND);
-		placeEquipped(stuff.getItemFromSlot(Belongings.Slot.ARMOR),    Belongings.Slot.ARMOR,     ItemPlaceholder.BODY);
-		placeEquipped(stuff.getItemFromSlot(Belongings.Slot.LEFT_HAND), Belongings.Slot.LEFT_HAND, ItemPlaceholder.LEFT_HAND);
-		placeEquipped(stuff.getItemFromSlot(Belongings.Slot.ARTIFACT),    Belongings.Slot.ARTIFACT,  ItemPlaceholder.ARTIFACT);
-		placeEquipped(stuff.getItemFromSlot(Belongings.Slot.LEFT_ARTIFACT),    Belongings.Slot.LEFT_ARTIFACT,  ItemPlaceholder.ARTIFACT);
+	public static boolean hasLiveBag() {
+		return liveBag.get() != null && liveBag.get().getParent() != null;
 	}
 
-	public void setItemsActive(boolean state) {
-		Component grid = gridContent();
-		for(int i = 0; i < grid.getLength(); i++) {
-			Gizmo child = grid.getMember(i);
-			if(child instanceof ItemButton) {
-				child.setActive(state);
-			}
+	// hide the live lua bag (the pet chooser opens on top and taps must not
+	// fall through to the bag cells)
+	@LuaInterface
+	public static void setLiveHidden() {
+		Window wnd = liveBag.get();
+		if (wnd != null) {
+			wnd.hide();
 		}
 	}
 
-	protected void clearItems() {
-		row = col = count = 0;
-		Component grid = gridContent();
-		var childsToRemove = new ArrayList<ItemButton>();
-		for(int i = 0; i < grid.getLength(); i++) {
-			Gizmo child = grid.getMember(i);
-			if(child instanceof ItemButton) {
-				childsToRemove.add((ItemButton) child);
-			}
-		}
-
-		for(var child:childsToRemove) {
-			child.destroy();
-			grid.remove(child);
+	// the EquipableItem missile-equip confirm dims the open bag's items
+	public static void setItemsActive(boolean state) {
+		Window wnd = liveBag.get();
+		if (wnd instanceof ScriptedWindow) {
+			((ScriptedWindow) wnd).setItemsActive(state);
 		}
 	}
 
-	private void placeItems(Bag container) {
-		titleBottom = txtTitle.bottom();
-
-		if(mode== Mode.FOR_BUY) {
-			if(txtSubTitle != null) {
-				txtSubTitle.killAndErase();
-			}
-			txtSubTitle = PixelScene.createMultiline( Utils.format(R.string.WndBag_BuySubtitle, Dungeon.hero().gold()) , GuiProperties.titleFontSize());
-			txtSubTitle.maxWidth(panelWidth);
-			txtSubTitle.setX(PixelScene.align((panelWidth - txtSubTitle.width()) / 2));
-			if(txtSubTitle.getX() <0) {
-				txtSubTitle.setX(0);
-			}
-			txtSubTitle.setY(titleBottom);
-			add( txtSubTitle );
-			titleBottom = txtSubTitle.bottom();
-		}
-
-		// Equipped items
-		if(stuff.getOwner() instanceof Hero) {
-			placeEquipped(stuff.getItemFromSlot(Belongings.Slot.WEAPON),   Belongings.Slot.WEAPON,    ItemPlaceholder.RIGHT_HAND);
-			placeEquipped(stuff.getItemFromSlot(Belongings.Slot.ARMOR),    Belongings.Slot.ARMOR,     ItemPlaceholder.BODY);
-			placeEquipped(stuff.getItemFromSlot(Belongings.Slot.LEFT_HAND), Belongings.Slot.LEFT_HAND, ItemPlaceholder.LEFT_HAND);
-			placeEquipped(stuff.getItemFromSlot(Belongings.Slot.ARTIFACT),    Belongings.Slot.ARTIFACT,  ItemPlaceholder.ARTIFACT);
-			placeEquipped(stuff.getItemFromSlot(Belongings.Slot.LEFT_ARTIFACT),    Belongings.Slot.LEFT_ARTIFACT,  ItemPlaceholder.ARTIFACT);
-		}
-
-		// Unequipped items
-		for (Item item : container.items) {
-			if(! (item instanceof Gold)) {
-				placeItem(item);
-			}
-		}
-		
-		// Empty slots
-		//int margin = stuff.getOwner() instanceof Hero ?  4 :  5;
-		int margin = 5;
-		while (count - margin < container.getSize()) {
-			placeItem( ItemsList.DUMMY );
-		}
-
-		// Gold
-		if (stuff.getOwner() instanceof Hero) {
-			row = nRows - 1;
-			col = nCols - 1;
-
-			Gold gold = stuff.getItem(Gold.class);
-			if(gold!=null) {
-				placeItem(gold);
-			}
-		}
-	}
-	
-	protected void placeItem(final Item item) {
-
-		if(row >=nRows) {
-			return;
-		}
-
-		// grid-relative: the scroll content origin sits right below the title
-		int x = col * (SLOT_SIZE + SLOT_MARGIN);
-		int y = row * (SLOT_SIZE + SLOT_MARGIN);
-
-		ItemButton btnItem = new ItemButton(this, item );
-		btnItem.setPos(x,y);
-		gridContent().add( btnItem );
-
-		if (++col >= nCols) {
-			col = 0;
-			row++;
-		}
-
-		count++;
+	// scripts/windows/wndBag.lua registers itself on show (clearLiveBag on hide)
+	@LuaInterface
+	public static void setLiveBag(@NotNull Window wnd, @NotNull Char owner, @Nullable Bag bag,
+	                              @Nullable Listener listener, @Nullable Mode mode,
+	                              @Nullable String title, String @Nullable [] entityNames) {
+		liveBag = new WeakReference<>(wnd);
+		liveOwner = owner;
+		liveSpecBag = bag;
+		liveListener = listener;
+		liveMode = mode;
+		liveTitle = title;
+		liveEntityNames = entityNames;
 	}
 
-	@Override
-	public void onSignal( Keys.Key key ) {
-		if (key.pressed) {
-			switch (key.code) {
-				case KeyEvent.KEYCODE_I:
-					hide();
-					break;
-			}
-		}
-		super.onSignal(key);
-	}
-
-	@Override
-	public void onMenuPressed() {
-		if (listener == null) {
-			hide();
+	@LuaInterface
+	public static void clearLiveBag(@NotNull Window wnd) {
+		if (liveBag.get() == wnd) {
+			liveBag = new WeakReference<>(null);
+			liveOwner = null;
+			liveSpecBag = null;
+			liveListener = null;
+			liveMode = null;
+			liveTitle = null;
+			liveEntityNames = null;
 		}
 	}
-	
-	@Override
-	public void onBackPressed() {
-		if (listener != null) {
-			listener.onSelect( null, Dungeon.hero());
+
+	// the ItemButton.placeItem enable switch: is the item selectable in this mode
+	public static boolean modeEnables(@NotNull Item item, @NotNull Mode mode, String @Nullable [] entityNames) {
+		switch (mode) {
+			case ALL:
+			case QUICKSLOT:
+			case FOR_BUY:
+				return true;
+			case UNIDENTIFED:
+				return !item.isIdentified();
+			case UPGRADEABLE:
+				return item.isUpgradable();
+			case FOR_SALE:
+				return (item.price() > 0) && (!item.isEquipped(item.getOwner()) || !item.isCursed());
+			case WEAPON:
+				return (!(EquipableItem.isBowKind(item)) && (EquipableItem.isMissileFamily(item) || EquipableItem.isMeleeFamily(item)));
+			case ARMOR:
+				return EquipableItem.isArmorFamily(item);
+			case WAND:
+				return EquipableItem.isWandFamily(item);
+			case SEED:
+				return (item instanceof Seed);
+			case INSCRIBABLE:
+				return (EquipableItem.isArmorFamily(item) || Item.SCROLL_BLANK.equals(item.getEntityKind()));
+			case MOISTABLE:
+				return (EquipableItem.isArrowKind(item) || item.isScrollFamily() || item.isRotten());
+			case FUSEABLE:
+				return (item.isScrollFamily() || EquipableItem.isMeleeFamily(item) || EquipableItem.isArmorFamily(item) || EquipableItem.isBowKind(item) || EquipableItem.isWandFamily(item) || EquipableItem.isShieldFamily(item));
+			case UPGRADABLE_WEAPON:
+				return ((EquipableItem.isMeleeFamily(item) || EquipableItem.isMissileFamily(item)) && (item.isUpgradable()));
+			case ARROWS:
+				return (EquipableItem.isArrowKind(item));
+			case CARCASS:
+				return ItemFactory.isCarcass(item);
+			case ENTITY_NAMES:
+				if (entityNames != null) {
+					String itemEntityKind = item.getEntityKind();
+					for (String entityName : entityNames) {
+						if (itemEntityKind.equals(entityName)) {
+							return true;
+						}
+					}
+				}
+				return false;
+			default:
+				return false;
 		}
-		super.onBackPressed();
-	}
-	
-	@Override
-	public void onClick( Tab tab ) {
-		super.onClick(tab);
-
-		BagTab bagTab = (BagTab) tab;
-
-		txtTitle.text( title != null ? title : Utils.capitalize(bagTab.bag.name() ));
-		txtTitle.setX(PixelScene.align((panelWidth - txtTitle.width()) / 2));
-
-		if(txtTitle.getX() <0) {
-			txtTitle.setX(0);
-		}
-
-		lastBag = bagTab.bag;
-
-		clearItems();
-		placeItems(bagTab.bag);
-		applyGridViewport();
-	}
-	
-	@Override
-	protected int tabHeight() {
-		return 24;
 	}
 
-	// caveman: static refs must not outlive the window - after hide() they pointed
-	// at a destroyed window and later updateItems() calls repopulated a dead UI
-	@Override
-	public void destroy() {
-		if (instance == this) {
-			instance = null;
-		}
-		if (heroBagInstance == this) {
-			heroBagInstance = null;
-		}
-		super.destroy();
+	// the old hideOnSelect: the shop modes keep the bag open on selection
+	public static boolean hideOnSelect(@NotNull Mode mode) {
+		return !(mode == Mode.FOR_SALE || mode == Mode.FOR_BUY);
 	}
 
-	public boolean hideOnSelect() {
-		return  !(mode == Mode.FOR_SALE || mode == Mode.FOR_BUY);
-	}
-
-	public interface Listener {
-		void onSelect(Item item, Char selector);
+	// the bag-mode alchemy badge gate (ItemButton's ALL/QUICKSLOT semantics)
+	public static boolean modeShowsAlchemy(@NotNull Mode mode) {
+		return mode == Mode.ALL || mode == Mode.QUICKSLOT;
 	}
 }

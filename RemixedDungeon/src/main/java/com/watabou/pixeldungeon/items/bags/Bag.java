@@ -8,7 +8,6 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.utils.Bundle;
@@ -40,7 +39,7 @@ public class Bag extends Item implements Iterable<Item> {
 	@Override
 	public void _execute(@NotNull Char chr, @NotNull String action ) {
 		if (action.equals( AC_OPEN )) {
-			GameScene.show( new WndBag(chr.getBelongings(), this, null, WndBag.Mode.ALL, null ) );
+			WndBag.select(chr, this, null, WndBag.Mode.ALL, null, null);
 		} else {
 			super._execute(chr, action );
 		}

@@ -3322,12 +3322,11 @@ public class DebugEndpoints {
                         return;
                     }
                     case "herobag": {
-                        Window w = new WndBag(hero.getBelongings(), hero.getBelongings().backpack,
-                            null, WndBag.Mode.ALL, null);
-                        GameScene.show(w);
-                        result[0] = w.getClass().getSimpleName();
-                        result[1] = String.valueOf(w.getWidth());
-                        result[2] = String.valueOf(w.getHeight());
+                        WndBag.select(hero, hero.getBelongings().backpack, null, WndBag.Mode.ALL, null, null);
+                        Window w = ScriptedWindow.lastShown();
+                        result[0] = w != null ? w.getClass().getSimpleName() : "wndBag(failed)";
+                        result[1] = w != null ? String.valueOf(w.getWidth()) : "?";
+                        result[2] = w != null ? String.valueOf(w.getHeight()) : "?";
                         return;
                     }
                     case "optionstest": {
@@ -3843,10 +3842,10 @@ public class DebugEndpoints {
                 try {
                     Gizmo root = GameLoop.instance().scene;
                     if (root == null) {
-                        root = WndBag.getInstance();
+                        root = ScriptedWindow.lastShown();
                     }
                     if (root == null) {
-                        resp.put("error", "no scene and no WndBag instance");
+                        resp.put("error", "no scene and no live scripted window");
                         return;
                     }
                     JSONArray slots = new JSONArray();

@@ -30,8 +30,7 @@ class InventoryTool extends Tool {
         Hero hero = Dungeon.hero();
         //if(hero.isReady()) {
             Belongings belongings = hero.getBelongings();
-            GameScene.show(new WndBag(belongings, belongings.backpack,
-                    null, WndBag.Mode.ALL, null));
+            WndBag.select(hero, belongings.backpack, null, WndBag.Mode.ALL, null, null);
         //}
     }
 

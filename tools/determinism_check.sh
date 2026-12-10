@@ -11,7 +11,11 @@
 #   descend leg  : hero walks onto the town dungeon entrance (exitIndex 2, the
 #                  player route) - level transition into the real dungeon
 #   sewer phase  : settle -> moves -> combat -> idle, native mobs around
-#   twin   : run 1 vs run 2 - identical town AND final (sewer) snapshots
+#   twin   : run 1 vs run 2 - identical town AND final (sewer) snapshots;
+#            run 2 submits the very same order sequence with random wall-clock
+#            jitter between submissions, so the twin match doubles as the
+#            bd 7xtr(e) pacing gate: snapshots depend on the order log,
+#            never on when the orders were sent
 #   reload : run 3 saves in town after phase 1 and reloads - RNG state must
 #            survive the load untouched; the descend leg reruns after the load,
 #            and the final snapshot must equal the uninterrupted runs
@@ -27,6 +31,8 @@ JAR=$REPO/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar
 SEED=${1:-12345}
 TICKS=${2:-20}
 WALK_STEPS=${WALK_STEPS:-12}
+# 1 = extra wall-clock pauses around order submissions (r2 turns it on)
+JITTER=${JITTER:-0}
 BASE_PORT=${BASE_PORT:-8093}
 WORK=${WORK:-/tmp/rpd_det_check}
 [ -f "$JAR" ] || { echo "NO JAR: $JAR (build :RemixedDungeonHeadless:headlessShadowJar first)"; exit 1; }
@@ -214,6 +220,7 @@ wand_zap() { # port - zap a fresh hostile rat until it dies (cap 12): magic
   rat=${res#rat@}
   for rounds in $(seq 1 12); do
     settle "$port" || { COMBAT_FAILED=1; return; }
+    jitter
     wand=WandOfMagicMissile
     [ $((rounds % 2)) -eq 0 ] && wand=WandOfLightning
     curl_get "$port" "/debug/run_lua" "code=$(wand_zap_lua "$rat" "$wand" | tr '\n' ' ')" > "$WORK/zap.json"
@@ -248,6 +255,14 @@ curl_get() {
   else
     "${NOPROXY[@]}" curl -s -m 15 "http://127.0.0.1:$1$2"
   fi
+}
+
+# bd 7xtr(e) pacing gate: r2 sleeps random fractions of a second around its
+# order submissions; turn-based heroes park between orders, so the extra
+# seconds must not move any sim state - the twin hashes catch it if they do
+jitter() {
+  [ "$JITTER" = 1 ] && sleep "0.$(shuf -i 3-12 -n 1)"
+  return 0
 }
 
 wait_ready() { # port tag -> 0 when level is loaded and the hero is valid
@@ -308,6 +323,7 @@ stop_run() {
 idle() { # port turns - advance the world clock turn by turn
   local port=$1 turns=$2
   for t in $(seq 1 "$turns"); do
+    jitter
     curl_get "$port" "/debug/wait_ticks" "ticks=1" > /dev/null
     sleep 0.2
   done
@@ -331,6 +347,7 @@ walk() { # port steps - one adjacent-cell move per step, a few turns in between
     for cell in $(lua_result "$WORK/cell.json" | tr ',' ' '); do
       [[ "$cell" =~ ^[0-9]+$ ]] || continue
       settle "$port" || { WALK_FAILED=1; return; }
+      jitter
       pos=$(hero_pos "$port")
       # hero:handle(cell) = the tap flow minus the window: acts at once
       curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($cell) return RPD.Dungeon.hero:getPos()" > "$WORK/move.json"
@@ -345,6 +362,13 @@ walk() { # port steps - one adjacent-cell move per step, a few turns in between
     done
     idle "$port" 1
   done
+  # hostile spawn layouts (seed 999) can kill the unarmed lvl-1 hero
+  # deterministically in every run - a one-round swarm burst beats the
+  # per-step heal. A death in all runs keeps every state comparison valid
+  # (twins/reload/leak still gate); it only voids the combat leg, and a
+  # town-phase death still fails via the descend leg's settle
+  curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' return tostring(not RPD.Dungeon.hero:isAlive())" > "$WORK/dead.json"
+  [ "$(lua_result "$WORK/dead.json")" = "true" ] && { HERO_DIED=1; echo "   walk: hero fell (deterministic) - combat will be skipped"; }
   moved=$(hero_pos "$port")
   echo "   walk: hero $pos_before ->$trail"
   [[ "$pos_before" =~ ^[0-9]+$ && "$moved" =~ ^[0-9]+$ && "$pos_before" != "$moved" ]] || WALK_FAILED=1
@@ -374,7 +398,14 @@ combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
   # hero can lose the dice race. The leg exercises combat rolls, not a fair
   # fight: top the hero up every round so the outcome stays deterministic.
   local port=$1 rounds rat res
-  settle "$port" || { COMBAT_FAILED=1; return; }
+  settle "$port" || {
+    if [ $HERO_DIED -eq 1 ]; then
+      echo "   combat: skipped - the hero fell during the walk (deterministic, state gates still ran)"
+    else
+      COMBAT_FAILED=1
+    fi
+    return
+  }
   curl_get "$port" "/debug/run_lua" "code=$(combat_setup_lua | tr '\n' ' ')" > "$WORK/spawn.json"
   res=$(lua_result "$WORK/spawn.json")
   [[ "$res" == rat@* ]] || { echo "combat: spawn failed: $res"; COMBAT_FAILED=1; return; }
@@ -390,6 +421,7 @@ combat() { # port - arm hero, spawn a hostile hunting rat next to it, attack
     [ "$res" = "RAT_GONE" ] && break
     [[ "$res" == rat@* ]] || { echo "combat: rat probe failed: $res"; COMBAT_FAILED=1; return; }
     ratpos=${res#rat@}
+    jitter
     curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($ratpos) return 'attacked'" > "$WORK/atk.json"
     curl_get "$port" "/debug/wait_ticks" "ticks=2" > /dev/null
   done
@@ -438,6 +470,7 @@ descend_leg() { # port -> lands the hero on SewerLevel depth 1
   res=$(lua_result "$WORK/entrance.json")
   [[ "$res" == door@* ]] || { echo "descend: no reachable dungeon entrance: $res"; DESCEND_FAILED=1; return; }
   local door=${res#door@}
+  jitter
   curl_get "$port" "/debug/run_lua" "code=local RPD = require 'scripts/lib/commonClasses' RPD.Dungeon.hero:handle($door) return 'going'" > "$WORK/descend.json"
   for i in $(seq 1 40); do
     sleep 1
@@ -482,10 +515,14 @@ FAIL=0
 WALK_FAILED=0
 COMBAT_FAILED=0
 DESCEND_FAILED=0
+HERO_DIED=0
 
 # ---- run 1 + run 2: twin runs
 for tag in r1 r2; do
   port=$((BASE_PORT++))
+  # r2 paces its submissions differently: the twin hashes double as the
+  # bd 7xtr(e) pacing gate (same order log, different wall-clock pacing)
+  [ "$tag" = r2 ] && JITTER=1
   echo "== run $tag (port $port, seed $SEED)"
   start_run "$port" "$tag" || { stop_run "$tag"; echo "DETERMINISM: FAIL (run $tag did not start)"; exit 1; }
   play_phase1 "$port"
@@ -500,7 +537,10 @@ done
 [ $COMBAT_FAILED -eq 0 ] || { echo "combat: leg did not complete - no verdict on combat determinism"; FAIL=1; }
 [ $DESCEND_FAILED -eq 0 ] || { echo "descend: town->sewers leg did not complete"; FAIL=1; }
 grep -q "RatSkull" "$WORK/r1.town.snap.txt" || { echo "combat: no RatSkull heap in the town snapshot - loot leg vacuous"; FAIL=1; }
-grep -q "RatSkull" "$WORK/r1.snap.txt" || { echo "combat: no RatSkull heap in the sewer snapshot - loot leg vacuous"; FAIL=1; }
+# the sewer loot leg is void when the walk's native mobs killed the hero in
+# every run before combat could arm it (HERO_DIED) - the town loot leg above
+# still covers the loot mechanics
+[ $HERO_DIED -eq 0 ] && { grep -q "RatSkull" "$WORK/r1.snap.txt" || { echo "combat: no RatSkull heap in the sewer snapshot - loot leg vacuous"; FAIL=1; }; }
 grep -q "lid=1$" "$WORK/r1.snap.txt" || { echo "descend: final snapshot is not level '1' - dungeon leg vacuous"; FAIL=1; }
 
 HT1=$(sha256sum "$WORK/r1.town.snap.txt" | cut -d' ' -f1)

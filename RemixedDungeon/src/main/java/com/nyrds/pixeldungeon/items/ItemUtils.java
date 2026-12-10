@@ -8,6 +8,8 @@ import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellFactory;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.ml.actions.CharAction;
+import com.nyrds.pixeldungeon.ml.actions.UseItem;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.platform.EventCollector;
@@ -57,6 +59,18 @@ import java.util.ArrayList;
 import org.jetbrains.annotations.NotNull;
 
 public class ItemUtils {
+
+    /**
+     * Runs an item action through the UseItem wrapper (was the java
+     * WndItem/WndPetItem button: turn bookkeeping included - the lua item
+     * windows must not skip it or equipping stops costing a turn).
+     */
+    @LuaInterface
+    public static void useItemAction(@NotNull Item item, @NotNull Char actor, @NotNull String action) {
+        CharAction acton = new UseItem(item, action);
+        acton.act(actor);
+    }
+
 
     // lua has no instanceof; object scripts filter Presser args with this
     @LuaInterface

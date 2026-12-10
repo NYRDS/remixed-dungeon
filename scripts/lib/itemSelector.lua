@@ -42,14 +42,9 @@ function itemSelector.selectItem(callback, mode, title, selector)
     -- Create a listener using a custom Java class that can call back to Lua
     local listener = luajava.newInstance("com.nyrds.pixeldungeon.windows.LuaWndBagListener", callbackId)
     
-    -- Show the backpack window
-    local wndBag = luajava.newInstance("com.watabou.pixeldungeon.windows.WndBag", 
-                          selector:getBelongings(), 
-                          nil,  -- bag (nil for default)
-                          listener, 
-                          mode, 
-                          title)
-    RPD.GameScene:show(wndBag)
+    -- Show the backpack window (the lua bag, windows r2 s4 - the java
+    -- WndBag is the API shell; WndBag.select handles the bag nil default)
+    RPD.WndBag:select(selector, nil, listener, mode, title, nil)
 end
 
 -- Convenience functions for common selection modes

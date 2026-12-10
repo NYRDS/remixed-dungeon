@@ -4,7 +4,7 @@
 -- One pet-inventory item (was the java WndPetItem, windows r2 s2): the item
 -- title bar + info over the pet-specific action buttons - Take/Give/Equip/
 -- Unequip depending on which inventory holds the item. Actions run through
--- the java UseItem wrapper (PetInventoryManager:useItemAction, turn
+-- the java UseItem wrapper (ItemUtils:useItemAction, turn
 -- bookkeeping included), then the open pet bag is rebuilt.
 --
 -- Deliberate deviation from the java window: the action buttons stack
@@ -56,7 +56,7 @@ function wndPetItem.show(hero, pet, item)
 			button = {
 				label   = RPD.textById(entry.action),
 				onClick = function()
-					RPD.PetInventoryManager:useItemAction(item, entry.actor, entry.action)
+					RPD.ItemUtils:useItemAction(item, entry.actor, entry.action)
 					refreshBagAfterAction(hero, pet, entry.action)
 				end,
 			},

@@ -230,7 +230,13 @@ public class ScriptedWindow extends Window {
             float tw = twSpec.isnumber() ? (float) twSpec.todouble() : (float) width / tabCount;
             float tx = -chrome.marginLeft() + 1; // WndTabbed.add
             for (int i = 1; i <= tabCount; i++) {
-                STab st = new STab(i - 1, str(tabsSpec.get(i).get("title")), tw, TAB_HEIGHT);
+                STab st;
+                LuaValue tabIconSpec = tabsSpec.get(i).get("icon");
+                if (tabIconSpec.isuserdata() && tabIconSpec.touserdata() instanceof Image) {
+                    st = new STab(i - 1, str(tabsSpec.get(i).get("title")), tw, TAB_HEIGHT, (Image) tabIconSpec.touserdata());
+                } else {
+                    st = new STab(i - 1, str(tabsSpec.get(i).get("title")), tw, TAB_HEIGHT, null);
+                }
                 st.setRect(tx, height, tw, TAB_HEIGHT);
                 tx += tw;
                 add(st);
@@ -736,6 +742,15 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // debug/tests: long-press the 1-based grid cell like a touch would
+    // (the bag's quickslot binding path - s4 wiring needs a driver)
+    @LuaInterface
+    public void debugLongClickCell(int index) {
+        if (index >= 1 && index <= gridCells.size()) {
+            gridCells.get(index - 1).onLongClick();
+        }
+    }
+
     // debug/tests: the number of grid cells built (0 without a grid row)
     @LuaInterface
     public int debugCellCount() {
@@ -747,6 +762,15 @@ public class ScriptedWindow extends Window {
     public void debugClickImageButton(int index) {
         if (index >= 1 && index <= imageButtons.size()) {
             imageButtons.get(index - 1).onClick();
+        }
+    }
+
+    // the EquipableItem missile-equip confirm dims/re-lights the bag grid
+    // (was WndBag.setItemsActive walking the ItemButton cells)
+    @LuaInterface
+    public void setItemsActive(boolean state) {
+        for (GridCell cell : gridCells) {
+            cell.enable(state && cell.cellEnabled());
         }
     }
 
@@ -897,13 +921,14 @@ public class ScriptedWindow extends Window {
         ItemGrid(LuaValue grid) {
             int cols = grid.get("cols").optint(RemixedDungeon.landscape() ? 6 : 4);
             int callbackId = grid.get("callback").optint(0);
+            int longCallbackId = grid.get("longCallback").optint(0);
             boolean alchemy = grid.get("alchemy").optboolean(false);
             LuaValue cells = grid.get("cells");
             int count = cells.istable() ? cells.length() : 0;
 
             int col = 0, row = 0;
             for (int i = 1; i <= count; i++) {
-                GridCell cell = new GridCell(cells.get(i), alchemy, callbackId, i);
+                GridCell cell = new GridCell(cells.get(i), alchemy, callbackId, longCallbackId, i);
                 cell.setPos(col * (SLOT_SIZE + SLOT_MARGIN), row * (SLOT_SIZE + SLOT_MARGIN));
                 add(cell);
                 if (++col >= cols) {
@@ -926,15 +951,19 @@ public class ScriptedWindow extends Window {
     private class GridCell extends ItemSlot {
         private final Item item;
         private final int callbackId;
+        private final int longCallbackId;
         private final int cellIndex;
+        private final boolean specEnabled;
         private ColorBlock bg;
         private BitmapText alchemyIndicator;
 
-        GridCell(LuaValue cell, boolean alchemy, int callbackId, int cellIndex) {
+        GridCell(LuaValue cell, boolean alchemy, int callbackId, int longCallbackId, int cellIndex) {
             super();
             this.callbackId = callbackId;
+            this.longCallbackId = longCallbackId;
             this.cellIndex = cellIndex;
             this.item = cellItem(cell);
+            this.specEnabled = cell.get("enabled").optboolean(true);
 
             bg = new ColorBlock(ItemGrid.SLOT_SIZE, ItemGrid.SLOT_SIZE, ItemGrid.NORMAL);
             add(bg);
@@ -962,7 +991,7 @@ public class ScriptedWindow extends Window {
             }
 
             if (this.item != null && this.item.valid()) {
-                placeContents(cell.get("enabled").optboolean(true), alchemy);
+                placeContents(this.specEnabled, alchemy);
             } else {
                 enable(false);
             }
@@ -1019,6 +1048,31 @@ public class ScriptedWindow extends Window {
             if (callbackId > 0 && item != null && item.valid()) {
                 GameLoop.callWindowCallback(callbackId, cellIndex);
             }
+        }
+
+        // the bag long-press: quickslot binding when no listener is attached
+        // (the java ItemButton.onLongClick); the lua callback decides
+        @Override
+        protected boolean onLongClick() {
+            if (longCallbackId > 0 && item != null && item.valid()) {
+                GameLoop.callWindowCallback(longCallbackId, cellIndex);
+                return true;
+            }
+            return false;
+        }
+
+        // ItemButton's beta.13 guard: empty-slot cells disabled by ItemSlot
+        // .item() must stay so - re-activating them re-fills the bag with "?"
+        @Override
+        public boolean setActive(boolean value) {
+            if (item == null) {
+                return super.setActive(value);
+            }
+            return super.setActive(value && item.valid());
+        }
+
+        boolean cellEnabled() {
+            return specEnabled;
         }
 
         void debugTap() {
@@ -1233,14 +1287,20 @@ public class ScriptedWindow extends Window {
         private boolean selected;
         private NinePatch bg;
         private Text label;
+        private final Image icon;
 
-        STab(int index, String title, float w, float h) {
+        STab(int index, String title, float w, float h, Image tabIcon) {
             this.index = index;
             bg = Chrome.get(Chrome.Type.TAB_UNSELECTED);
             add(bg);
-            label = PixelScene.createText(GuiProperties.titleFontSize());
-            label.text(title);
-            add(label);
+            icon = tabIcon;
+            if (icon == null) {
+                label = PixelScene.createText(GuiProperties.titleFontSize());
+                label.text(title);
+            } else {
+                label = null;
+                add(icon);
+            }
             setSize(w, h);
         }
 
@@ -1251,7 +1311,9 @@ public class ScriptedWindow extends Window {
             add(bg);
             sendToBack(bg);
             // LabeledTab.select
-            label.am = value ? 1.0f : 0.6f;
+            if (label != null) {
+                label.am = value ? 1.0f : 0.6f;
+            }
             layout();
         }
 
@@ -1261,6 +1323,12 @@ public class ScriptedWindow extends Window {
             bg.setX(x);
             bg.setY(y);
             bg.size(width, height);
+            if (label == null) {
+                // ImageTab.layout: the sprite centered in the tab
+                icon.setX(PixelScene.align(x + (width - icon.width()) / 2));
+                icon.setY(PixelScene.align(y + (height - icon.height()) / 2) - (selected ? 0 : 1));
+                return;
+            }
             // LabeledTab.layout
             label.setX(PixelScene.align(x + (width - label.width()) / 2));
             label.setY(PixelScene.align(y + (height - label.baseLine()) / 2) - 1);

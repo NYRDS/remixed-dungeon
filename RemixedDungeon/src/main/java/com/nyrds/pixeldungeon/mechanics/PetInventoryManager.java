@@ -2,18 +2,14 @@ package com.nyrds.pixeldungeon.mechanics;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.pixeldungeon.ml.actions.CharAction;
-import com.nyrds.pixeldungeon.ml.actions.UseItem;
 import com.nyrds.pixeldungeon.utils.GiveToPetSelector;
 import com.nyrds.pixeldungeon.utils.TakeFromPetSelector;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.util.StringsManager;
-import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.WndBag;
 import java.util.ArrayList;
@@ -96,10 +92,8 @@ public class PetInventoryManager {
 
         GLog.i(StringsManager.getVar(R.string.PetInventory_GaveItem), detached.name(), pet.getName());
         pet.updateSprite();
-        // Refresh hero's bag UI if open (a lua pet bag re-shows itself)
-        if (WndBag.getHeroBagInstance() != null) {
-            WndBag.getHeroBagInstance().updateItems();
-        }
+        // Refresh the hero's bag UI if open (a lua pet bag re-shows itself)
+        WndBag.updateItems();
         return true;
     }
 
@@ -150,22 +144,9 @@ public class PetInventoryManager {
 
         GLog.i(StringsManager.getVar(R.string.PetInventory_TookItem), detached.name(), pet.getName());
         pet.updateSprite();
-        // Refresh hero's bag UI if open (a lua pet bag re-shows itself)
-        if (WndBag.getHeroBagInstance() != null) {
-            WndBag.getHeroBagInstance().updateItems();
-        }
+        // Refresh the hero's bag UI if open (a lua pet bag re-shows itself)
+        WndBag.updateItems();
         return true;
-    }
-
-    /**
-     * Runs an item action like the old WndPetItem button did, through the
-     * UseItem wrapper (turn bookkeeping included - the lua windows must not
-     * skip it or pet equip/unequip stops costing a turn).
-     */
-    @LuaInterface
-    public static void useItemAction(@NotNull Item item, @NotNull Char actor, @NotNull String action) {
-        CharAction acton = new UseItem(item, action);
-        acton.act(actor);
     }
 
     /**
@@ -174,11 +155,10 @@ public class PetInventoryManager {
      */
     @LuaInterface
     public static void showGiveWnd(@NotNull Hero hero, @NotNull Mob pet) {
-        GameScene.show(new WndBag(hero.getBelongings(),
-            hero.getBelongings().backpack,
+        WndBag.select(hero, hero.getBelongings().backpack,
             new GiveToPetSelector(hero, pet),
             WndBag.Mode.ALL,
-            StringsManager.getVar(R.string.PetInventory_GiveToPet)));
+            StringsManager.getVar(R.string.PetInventory_GiveToPet), null);
     }
 
     /**
@@ -186,11 +166,10 @@ public class PetInventoryManager {
      */
     @LuaInterface
     public static void showTakeWnd(@NotNull Hero hero, @NotNull Mob pet) {
-        GameScene.show(new WndBag(pet.getBelongings(),
-            pet.getBelongings().backpack,
+        WndBag.select(pet, pet.getBelongings().backpack,
             new TakeFromPetSelector(hero, pet),
             WndBag.Mode.ALL,
-            StringsManager.getVar(R.string.PetInventory_TakeFromPet)));
+            StringsManager.getVar(R.string.PetInventory_TakeFromPet), null);
     }
 
     /**
@@ -207,12 +186,11 @@ public class PetInventoryManager {
      */
     @LuaInterface
     public static void openPetSelect(@NotNull Hero hero, @Nullable Item itemToGive) {
-        // caveman: hide hero bag window - modal pet chooser on top, taps must not
-        // fall through to item buttons underneath (player report: clicking pet
-        // button gave potion instead)
-        WndBag heroBag = WndBag.getHeroBagInstance();
-        if (heroBag != null) {
-            heroBag.hide();
+        // caveman: hide the live hero bag window - modal pet chooser on top,
+        // taps must not fall through to item buttons underneath (player report:
+        // clicking pet button gave potion instead)
+        if (WndBag.hasLiveBag()) {
+            WndBag.setLiveHidden();
         }
         ScriptedWindow.show("wndPetSelect", hero, itemToGive);
     }

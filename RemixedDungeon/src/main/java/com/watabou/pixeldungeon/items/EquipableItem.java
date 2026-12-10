@@ -2342,14 +2342,14 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 		if (isMissileFamilyInst() && notUsableInMelee()) {
 			// was MissileWeapon.doEquip: confirm throwing-only weapons
-			final WndBag wndBag = WndBag.getInstance();
-			if (wndBag == null) {
+			// (the bag is lua now - the dimming routes through the live-bag shell)
+			if (!WndBag.hasLiveBag()) {
 				return false;
 			}
 
-			wndBag.setItemsActive(false);
+			WndBag.setItemsActive(false);
 
-			wndBag.add(
+			GameScene.show(
 					new WndOptions(StringsManager.getVar(R.string.MissileWeapon_Missiles),
 							StringsManager.getVar(R.string.MissileWeapon_Sure),
 							StringsManager.getVar(R.string.MissileWeapon_Yes),
@@ -2360,14 +2360,14 @@ public class EquipableItem extends Item implements UnknownItem {
 							if (index == 0) {
 								baseDoEquip(hero);
 							}
-							wndBag.updateItems();
+							WndBag.updateItems();
 						}
 
 						// the bag list is disabled while this dialog is up: re-enable on
 						// every way out, not just the buttons (outside tap exits via hide())
 						@Override
 						public void hide() {
-							wndBag.setItemsActive(true);
+							WndBag.setItemsActive(true);
 							super.hide();
 						}
 					}

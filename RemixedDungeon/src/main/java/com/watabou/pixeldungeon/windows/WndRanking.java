@@ -7,6 +7,7 @@ import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.ItemsList;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.ScrollableList;
 import com.nyrds.pixeldungeon.windows.WndGameplayCustomization;
 import com.nyrds.platform.EventCollector;
@@ -347,7 +348,7 @@ public class WndRanking extends WndTabbed {
 
         @Override
         protected void onClick() {
-            GameLoop.addToScene(new WndItem(null, item));
+            GameLoop.addToScene(ScriptedWindow.show("wndItem", item, item.getOwner(), false));
         }
     }
 }

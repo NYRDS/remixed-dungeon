@@ -53,7 +53,9 @@ WINDOWS = ["chooseway_lua", "chooseway_lua_lich", "tileskind_lua", "balance_lua"
            "petbag_lua", "petoptions_lua", "petselect_lua",
            # s3: leaf info windows (scripts/windows/wnd*.lua)
            "wndjournal_lua", "wndbuffinfo_lua", "wndherospells_lua",
-           "wndspellinfo_lua", "wndlibrarycatalogue_lua"]
+           "wndspellinfo_lua", "wndlibrarycatalogue_lua",
+           # s4: the bag keystone + item popup
+           "wndbag_lua", "wnditem_lua"]
 
 LUA = 'local RPD = require "scripts/lib/commonClasses" %s'
 PROBE = LUA % 'return RPD.textById("Chasm_No")'
@@ -107,6 +109,23 @@ S3_SPELL_SETUP = ('local RPD = require "scripts/lib/commonClasses" '
                   'if _G.spellInfoSpell == nil then return "no spell" end return "ok"')
 S3_SPELL = '_G.lastWnd = require "scripts/windows/wndSpellInfo".show(_G.spellInfoSpell, RPD.Dungeon.hero) return "ok"'
 S3_LIBRARY = '_G.lastWnd = require "scripts/windows/wndLibraryCatalogue".show("item", "Items") return "ok"'
+# s4: the bag (needs a stocked backpack so the grid has content) + the item
+# popup over it
+S4_BAG_SETUP = ('local RPD = require "scripts/lib/commonClasses" '
+                'local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
+                'local w = SW:lastShown() if w ~= nil then w:hide() end '
+                'local hero = RPD.Dungeon.hero '
+                'local sword = RPD.ItemFactory:itemByName("Sword") sword:collect(hero:getBelongings().backpack) '
+                'local torches = RPD.ItemFactory:itemByName("Torch") torches:quantity(10) '
+                'torches:collect(hero:getBelongings().backpack) '
+                'RPD.WndBag:select(hero, nil, nil, RPD.BackpackMode.ALL, nil, nil) return "ok"')
+S4_BAG = 'local RPD = require "scripts/lib/commonClasses" _G.lastWnd = _G.ScriptedWindows.wndBag return "ok"'
+S4_ITEM = 'local RPD = require "scripts/lib/commonClasses" _G.lastWnd = require "scripts/windows/wndItem".show(_G.s4Item, RPD.Dungeon.hero, true) return "ok"'
+S4_ITEM_SETUP = ('local RPD = require "scripts/lib/commonClasses" '
+                 'local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
+                 'local w = SW:lastShown() if w ~= nil then w:hide() end '
+                 '_G.s4Item = RPD.ItemFactory:itemByName("Sword") '
+                 '_G.s4Item:collect(RPD.Dungeon.hero:getBelongings().backpack) return "ok"')
 HIDE_PREV = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
              'local w = SW:lastShown() if w ~= nil then w:hide() end return "ok"')
 OVERFLOW = ('local SW = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow") '
@@ -163,13 +182,15 @@ def open_window(wnd):
             if api("/debug/lua_eval?code=" + urllib.parse.quote(PET_SETUP)).get("result") != "ok":
                 return "?", "PET-SETUP-FAILED", None, False
             # the buff/spell-info windows need a fixture set up first
-            setups = {"wndbuffinfo_lua": S3_BUFF_SETUP, "wndspellinfo_lua": S3_SPELL_SETUP}
+            setups = {"wndbuffinfo_lua": S3_BUFF_SETUP, "wndspellinfo_lua": S3_SPELL_SETUP,
+                      "wndbag_lua": S4_BAG_SETUP, "wnditem_lua": S4_ITEM_SETUP}
             shows = {"petbag_lua": PET_BAG, "petoptions_lua": PET_OPTIONS,
                      "petselect_lua": PET_SELECT,
                      "wndjournal_lua": S3_JOURNAL,
                      "wndherospells_lua": S3_HEROSPELLS,
                      "wndlibrarycatalogue_lua": S3_LIBRARY,
-                     "wndbuffinfo_lua": S3_BUFF, "wndspellinfo_lua": S3_SPELL}
+                     "wndbuffinfo_lua": S3_BUFF, "wndspellinfo_lua": S3_SPELL,
+                     "wndbag_lua": S4_BAG, "wnditem_lua": S4_ITEM}
             setup = setups.get(wnd)
             if setup is not None:
                 if api("/debug/lua_eval?code=" + urllib.parse.quote(setup)).get("result") != "ok":
