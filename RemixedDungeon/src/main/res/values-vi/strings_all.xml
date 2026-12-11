@@ -62,6 +62,7 @@
     <string name="Anesthesia_Cast">%s rơi vào một giấc ngủ sâu, không mộng.</string>
     <string name="Anesthesia_Info">Gây ra giấc ngủ sâu, phi tự nhiên cho mục tiêu. Ngay cả những đòn tấn công tàn bạo nhất cũng không đánh thức được chúng khỏi giấc ngủ này.</string>
     <string name="Anesthesia_Name">Gây mê</string>
+    <string name="Ankh_Info">Biểu tượng cổ xưa này của sự bất tử ban cho khả năng hồi sinh sau cái chết. Khi hồi sinh, tất cả vật phẩm không được trang bị sẽ bị mất.</string>
     <string name="Ankh_Name">Ankh</string>
     <string name="AntiEntropy_Txt">%s kháng entropy</string>
     <string name="ArmorKit_ACAplly">ÁP DỤNG</string>
@@ -246,6 +247,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopQuest_3_2_Epilogue">Giám mục rắc nước thánh lên con dơi đang bực bội, lẩm bẩm lời chúc phước. Nó bay đi, vẫn giữ được vẻ trang trọng nào đó. Nhận cuộn giấy này vì sự kiên nhẫn của con, con ạ.</string>
     <string name="BishopQuest_3_2_InProgress">Mang cho ta một con _dơi_ đã được thuần dưỡng, con ạ. Đừng làm sợ con vật đáng thương ấy.</string>
     <string name="BishopQuest_3_2_Prologue">Ngay cả những sinh vật bóng tối cũng xứng đáng được ban phước, con ơi. Hãy mang cho ta một con _dơi_ đã thuần phục, và ta sẽ thánh hiến nó cho ánh sáng.</string>
+    <string name="BishopQuest_4_1_Epilogue">Các đạo quân lảo đảo như búp bê bị cắt dây — ta cảm thấy rõ ngay từ đây. Chúa tể của chúng sẽ không tha thứ cho việc này. Hãy nhận bình thuốc sức mạnh này, con yêu quý của ta; con sẽ cần sức lực.</string>
     <string name="BishopQuest_4_1_InProgress">Bạn đã tiêu diệt %1$d trong %2$d kỵ sĩ tử thần. Hãy làm gãy ý chí của chúng, và các đạo quân sẽ chao đảo.</string>
     <string name="BishopQuest_4_1_Prologue">Con đã an nghỉ cho bộ binh — giờ đến lượt sếp của chúng. _Kỵ sĩ tử thần_ chỉ huy các đạo quân chết chóc, và ý chí của chúng trói buộc bộ xương vào cuộc hành quân. Hãy tiêu diệt _hai kỵ sĩ tử thần_, con ơi.</string>
     <string name="BishopQuest_4_2_Epilogue">Khi kẻ cuối cùng được an táng, chuông nhà thờ tự động vang lên — dấu hiệu tốt lành, con ạ. Hãy nhận bình thuốc sức mạnh này; thử thách cuối cùng sẽ đòi hỏi rất nhiều từ con.</string>
@@ -646,6 +648,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="DewVial_Collected">Bạn đã nhặt một giọt sương vào lọ sương.</string>
     <string name="DewVial_Empty">Lọ sương của bạn đã trống!</string>
     <string name="DewVial_Full">Lọ hơi sương đã đầy!</string>
+    <string name="DewVial_Info">Bạn có thể chứa đựng sương thừa trong bình nhỏ này để uống sau. Nếu bình đầy, trong lúc nguy hiểm đến tính mạng, sương sẽ tự động được tiêu thụ.</string>
     <string name="DewVial_Name">lọ sương</string>
     <string name="Dewdrop_Info">Một giọt sương trong vắt.</string>
     <string name="Dewdrop_Name">hạt sương</string>
@@ -1004,6 +1007,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="HeroSubClass_NameGuardian">thủ vệ</string>
     <string name="HeroSubClass_NameLich">Lich</string>
     <string name="HeroSubClass_NameNone">không</string>
+    <string name="HeroSubClass_NameScout">kẻ trinh sát</string>
     <string name="HeroSubClass_NameShaman">pháp sư</string>
     <string name="HeroSubClass_NameSnip">xạ thủ</string>
     <string name="HeroSubClass_NameWarL">pháp sư</string>
@@ -1761,6 +1765,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RingOfHaggler_Name">Nhẫn của Thương gia</string>
     <string name="RingOfHaste_Name">Nhẫn Tốc Độ</string>
     <string name="RingOfHerbalism_Info">Nhẫn này tăng cơ hội thu thập sương mai và hạt giống từ cỏ bị giẫm đạp.</string>
+    <string name="RingOfHerbalism_Name">Nhẫn Thảo Dược</string>
     <string name="RingOfMending_Info">Nhẫn này tăng cường khả năng tái sinh của cơ thể, cho phép hồi phục sức khỏe đã mất ở tốc độ nhanh hơn. Nhẫn bị suy yếu sẽ giảm hoặc thậm chí dừng lại quá trình tái sinh tự nhiên.</string>
     <string name="RingOfMending_Name">Nhẫn Chữa Lành</string>
     <string name="RingOfPower_Info">Cây gậy phép của bạn sẽ trở nên mạnh mẽ hơn trong trường năng lượng phát ra từ chiếc nhẫn này. Các nhẫn sức mạnh bị suy yếu sẽ làm yếu đi cây gậy phép của bạn.</string>
@@ -2188,6 +2193,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Tamahawk_Info">Mặc dù rìu ném này không quá nặng, nhưng vẫn cần sức mạnh đáng kể để sử dụng hiệu quả.</string>
     <string name="Tamahawk_Name">rìu tomahawk</string>
     <string name="TenguLiver_Name">Gan Tengu</string>
+    <string name="Tengu_Desc">Tengu là thành viên của gia tộc sát thủ cổ xưa, cũng được gọi là Tengu. Những sát thủ này được biết đến với việc sử dụng rộng rãi shuriken và bẫy.</string>
     <string name="Tengu_Gender">masculine</string>
     <string name="Tengu_Info1">Cuối cùng cũng tự do...</string>
     <string name="Tengu_Info2">Bắt được rồi, %s!</string>
@@ -2284,6 +2290,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="View_Distance">Tầm nhìn</string>
     <string name="VileEssence_Info">Một tinh chất đậm đặc của sự hư hỏng thu hoạch từ kẻ thù đã bị đánh bại. Chất tối đen này đập nhịp với năng lượng độc ác và rất có giá trị trong các quá trình giả kim.</string>
     <string name="VileEssence_Name">Tinh Túy Xấu Xa</string>
+    <string name="Viscosity_Status">hoãn %d</string>
     <string name="Viscosity_Txt">%s của độ nhớt</string>
     <string name="VkPlayLink_desc">Đã mua Remixed Pixel Dungeon cho PC trên VK Play? Đăng nhập bằng cùng VK ID và quảng cáo trong phiên bản di động này sẽ bị tắt.</string>
     <string name="VkPlayLink_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
@@ -2747,6 +2754,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ZombieGnoll_Desc">Cơ thể biến dạng, gãy đổ của gnoll zombie không còn giống người hay linh chó nữa. Còn lại chỉ là một đống thịt thối và xương, đầy lòng thù ghét khao khát giết chóc và nhấn nhá.</string>
     <string name="ZombieGnoll_Gender">masculine</string>
     <string name="ZombieGnoll_Info">Gnoll-zombie đã trỗi dậy từ cõi chết!</string>
+    <string name="ZombieGnoll_Name">gnoll-zombie</string>
     <string name="ZombieGnoll_Name_Objective">gnoll-zombie</string>
     <string name="ZombieMask_Info">Bạn có từng ước ao trông giống như một anh hùng bất tử, người đã thất bại trong nhiệm vụ của mình lần تلو lân? Vâng, đây là cơ hội của bạn.</string>
     <string name="ZombieMask_Name">Mặt nạ Zombie</string>
@@ -2999,6 +3007,14 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
+
 
 
 

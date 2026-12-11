@@ -248,6 +248,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopQuest_1_1_Prologue">Mayat menolak untuk beristirahat, anakku. Tulang berjalan di lorong penjara, dan benda-benda busuk merayap keluar dari nekropolis. Istirahatkan sepuluh makhluk tak hidup, dan aku akan tahu imanmu yang tulus.</string>
     <string name="BishopQuest_2_1_Epilogue">Ah, esensi matahari itu sendiri... Kemenyan akan mempermanis udara gereja ini lagi. Ketabahanmu menghangatkan hati lelaki tua ini. Ambil ramuan ini — aku yang membuatnya sendiri.</string>
     <string name="BishopQuest_2_2_InProgress">Bawakan padaku _tiga benih moongrace_, anakku. Altar menunggu.</string>
+    <string name="BishopQuest_2_2_Prologue">Upacara inisiasi memerlukan kemenyan yang diberkahi bulan, anakku. Bawakan padaku _tiga benih moongrace_, yang dikumpulkan di tempat di mana sinar bulan bertahan di kedalaman.</string>
     <string name="BishopQuest_3_1_Epilogue">Upacara terakhir diucapkan, dan zombie jinak runtuh menjadi debu yang damai. Dia kini benar-benar beristirahat. Belas kasihmu memuliakanmu, anakku — ambil gulungan ini, kau akan membutuhkannya di tempat yang kau tuju.</string>
     <string name="BishopQuest_3_1_Prologue">Bahkan mati-mati yang berjalan pun layak mendapat belas kasih, anakku. Bawakan _zombie_ yang telah kamu jinakkan — aku akan memulangkannya dengan upacara yang benar, dan penderitaannya akan berakhir.</string>
     <string name="BishopQuest_3_2_Epilogue">Uskup menyiram air suci ke atas kelelawar yang marah, sambil bergumam berkah. Ia terbang pergi, entah bagaimana dengan martabat. Ambil gulungan ini untuk kesabaranmu, anakku.</string>
@@ -255,7 +256,9 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopQuest_3_2_Prologue">Bahkan binatang kegelapan pun layak mendapat berkah, anakku. Bawalah kelelawar yang telah kamu jinakkan, dan aku akan menguduskannya untuk cahaya.</string>
     <string name="BishopQuest_4_1_InProgress">Anda telah membunuh %1$d dari %2$d Ksatria Kematian. Hancurkan keinginan mereka, dan legion akan goyah.</string>
     <string name="BishopQuest_4_1_Prologue">Kamu telah memulangkan kaki tangan mereka — sekarang giliran pemimpinnya. _Ksatria Kematian_ memerintah legion mati, dan kehendak mereka mengikat tulang-tulang dalam perjalanan mereka. Hancurkan _dua Ksatria Kematian_, anakku.</string>
+    <string name="BishopQuest_5_1_InProgress">Usir _dua sukubi_, anakku — %1 dari %2 diusir. Jaga jiwamu; bisikan mereka adalah racun manis.</string>
     <string name="BishopQuest_5_1_Prologue">Satu ujian tersisa, yang paling sulit di antaranya. Neraka telah memperhatikan pekerjaanmu, anakku, dan telah mengirim putrinya. _Sukubi_ berjalan di lorong dalam, dan bisikan mereka adalah racun manis. Usir _dua sukubi_, dan aku akan menyerahkan misteri keimaman kepadamu.</string>
+    <string name="Bishop_QuestCompleted">Kelas Pastor terbuka</string>
     <string name="Bishop_bye">Akan kudoakan kau anakku</string>
     <string name="Bishop_great_bless">Berkat besar - %d g</string>
     <string name="Bishop_lesser_bless">Berkat kecil - %d g</string>
@@ -1001,6 +1004,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="HeroClass_PlagueDoctorPerks_4">Plague Doctors suffer great accuracy penalties without beloved Bone Saw in hand and cannot use ranged weapons.</string>
     <string name="HeroClass_Priest">Imam</string>
     <string name="HeroClass_PriestPerks_0">Pastor memulai dengan 12 poin Kekuatan dan sebuah tongkat panjang.</string>
+    <string name="HeroClass_PriestPerks_2">Pastor menggunakan mana untuk memantarkan mantra Ilahi: Berkah, Air Suci, Eksporcism, Upacara Terakhir, Murka Ilahi dan Anatema.</string>
     <string name="HeroClass_PriestPerks_3">Jubah pertempuran Pastor dapat dipanggil untuk Menguduskan: ledakan suci yang membakar kumat di sekitarnya (iblis menerima setengah kerusakan) dan memberkati pemakainya.</string>
     <string name="HeroClass_PriestPerks_4">Gulir Hapus Kutukan sudah diketahui sejak awal.</string>
     <string name="HeroClass_PriestPerks_5">Pendeta memulai dengan 12 poin mana.</string>
@@ -1433,6 +1437,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Mob_StaControlledStatus">%s ini ada dibawah kendali jahat</string>
     <string name="Mob_StaFleeingStatus"> %s ini sedang melarikan diri</string>
     <string name="Mob_StaFleeingStatus2">%1$s ini melarikan diri dari %2$s</string>
+    <string name="Mob_StaHeroPartyStatus">%1 ini mengikuti kelompok</string>
     <string name="Mob_StaHuntingStatus"> %s ini sedang berburu</string>
     <string name="Mob_StaHuntingStatus2">%1$s ini sedang berburu %2$s</string>
     <string name="Mob_StaPassiveStatus"> %s ini sedang pasif</string>
@@ -3117,6 +3122,11 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
+
+
+
 
 
 

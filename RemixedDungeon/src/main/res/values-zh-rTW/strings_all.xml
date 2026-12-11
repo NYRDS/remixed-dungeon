@@ -250,11 +250,13 @@
     <string name="BishopQuest_3_1_InProgress">孩子，給我帶一隻馴服的_殭屍_回來。溫柔對待牠——牠不懂自己在做什麼。</string>
     <string name="BishopQuest_3_1_Prologue">即使是行屍走肉也值得憐憫，吾兒。帶一隻你馴服的_殭屍_給我——我將為它舉行正規儀式安葬，它的折磨將會結束。</string>
     <string name="BishopQuest_3_2_Epilogue">主教向憤怒的蝙蝠灑聖水，低聲念著祝福。它揮動翅膀飛走，不知為何顯得頗有尊嚴。拿著這捲軸作為你耐心的回報，孩子。</string>
+    <string name="BishopQuest_3_2_InProgress">孩子，給我帶一隻馴服的_蝙蝠_回來。別嚇壞了這可憐的生物。</string>
     <string name="BishopQuest_3_2_Prologue">連黑暗的野獸也值得祝福，吾兒。帶一隻你馴服的_蝙蝠_給我——我將把它獻給光明。</string>
     <string name="BishopQuest_4_1_InProgress">你已擊敗 %1$d 名死亡騎士，共 %2$d 名。打破他們的意志，軍團便會動搖。</string>
     <string name="BishopQuest_4_1_Prologue">你已讓步兵安息——現在輪到他們的主人了。_死亡騎士_統率亡者軍團，他們的意志驅使枯骨行進。消滅_兩名死亡騎士_，吾兒。</string>
     <string name="BishopQuest_4_2_Epilogue">當最後一位逝去時，教堂鐘聲自行響起——吾兒，這是個好兆頭。拿著這瓶力量藥水吧；最後的試煉將對你要求良多。</string>
     <string name="BishopQuest_5_1_Epilogue">主的工作完成了！從今天起你可以走上牧師之路。接受這份祝福和這些施捨，吾兒——你已經賺得了它們。</string>
+    <string name="BishopQuest_AllDone">你已走完漫漫長途，吾兒，教堂不會忘記。我的大門永遠為你敞開。</string>
     <string name="Bishop_bye">我將會為您祈禱的，我的孩子。</string>
     <string name="Bishop_great_bless">大聲讚頌！！ - %d g</string>
     <string name="Bishop_lesser_bless">誠心默禱！ - %d g</string>
@@ -807,6 +809,7 @@
     <string name="Facilitations_Descriptions_2">對大自然作為能量來源進行深入而徹底的研究，將使你在旅程中補充魔法儲備。</string>
     <string name="Facilitations_Descriptions_3">緊緊繫上由食人魔皮革製成、代代相傳的腰帶，你朝著前方的未知邁出一步。</string>
     <string name="Facilitations_Names_0">無飢餓</string>
+    <string name="Facilitations_Names_1">巨魔之軀</string>
     <string name="Facilitations_Names_2">精靈</string>
     <string name="Facilitations_Names_3">巨人力量</string>
     <string name="Fadeleaf_Desc">觸碰到消逝草的任何生物都會被傳送至當前層的一個隨機地點。</string>
@@ -2392,6 +2395,7 @@
     <string name="VkPlayLink_desc">在 VK Play 購買了 Remixed Pixel Dungeon PC 版嗎？使用相同的 VK ID 登入，這個手機版的廣告將會被停用。</string>
     <string name="VkPlayLink_done">完成！廣告已停用，直至 %s。</string>
     <string name="VkPlayLink_idle">使用您的 VK ID 登入以連結購買並停用廣告。</string>
+    <string name="VkPlayLink_noConnection">無法連線至驗證服務。請檢查您的網路連線並再試一次。</string>
     <string name="VkPlayLink_notOwned">VK Play 帳號未購買 Remixed Pixel Dungeon。</string>
     <string name="VkPlayLink_row">VK Play: 關聯行動應用程式</string>
     <string name="VkPlayLink_title">VK Play 電腦版</string>
@@ -3123,6 +3127,10 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
+
+
+
 
 
 

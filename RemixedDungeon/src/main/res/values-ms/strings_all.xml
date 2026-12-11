@@ -62,6 +62,7 @@
     <string name="Amulet_ACEnd">PENGEMBARAAN BERAKHIR</string>
     <string name="Amulet_Info">Azimat Yendor merupakan artifak terkenal yang sangat berkuasa tetapi tidak diketahui asal usulnya. Dikatakan azimat ini berupaya memenuhi apa jua keinginan pemiliknya dengan syarat dia mampu \&quot;memujuk\&quot; azimat tersebut merealisasikan hasratnya.</string>
     <string name="Amulet_Name">Azimat Yendor</string>
+    <string name="Anathema_Info">Kata pengutamaan. Musuh yang ditanda menerima 1.5 kali lebih banyak kerosakan dari setiap sumber — tak hidup dan syaitan kekal ditanda lebih lama.</string>
     <string name="AnesthesiaBuff_Info">Tidak merasai kesakitan dan tidak akan bangun dari serangan, tetapi masih menerima kerosakan.</string>
     <string name="AnesthesiaBuff_Name">Anestesia</string>
     <string name="Anesthesia_Cast">%s terlelap ke dalam tidur yang mendalam dan tanpa mimpi.</string>
@@ -248,6 +249,7 @@
     <string name="BishopQuest_3_1_InProgress">Bawakan kepada saya _zombie_ yang telah dijinakkan, anakku. Rawat dia dengan lembut — dia tidak tahu apa yang dia buat.</string>
     <string name="BishopQuest_3_1_Prologue">Bahkan orang mati yang berjalan pun layak mendapat rahmat, anakku. Bawakan padaku _zombie_ yang telah kau jinakkan — aku akan menguburkannya dengan upacara yang sepatutnya, dan penderitaannya akan berakhir.</string>
     <string name="BishopQuest_4_2_InProgress">Anda telah membebaskan %1$d daripada %2$d jiwa terhambar. Biarkan mereka tidak berkhidmat lagi.</string>
+    <string name="BishopQuest_5_1_Epilogue">Kerja Tuhan telah selesai! Mulai hari ini engkau boleh meniti jalan seorang pastor. Terima berkat dan sedekah ini, anakku — engkau telah melayakkannya.</string>
     <string name="BishopQuest_5_1_InProgress">Usirkan _dua sukubi_, anakku — %1 daripada %2 diusir. Jaga jiwa anda; bisikan mereka adalah racun manis.</string>
     <string name="BishopQuest_5_1_Prologue">Satu ujian lagi tersisa, yang paling sukar di antara semua. Neraka telah memperhatikan kerja anda, anakku, dan ia telah menghantar anak-anak perempuannya. _Sukubi_ berjalan di dewan-dewan yang dalam, dan bisikan mereka adalah racun yang manis. Usirkan _dua sukubi_, dan saya akan menyerahkan misteri-misteri keimaman kepada anda.</string>
     <string name="Bishop_bye">Saya akan mendoakan kesejahteraan kamu.</string>
@@ -305,6 +307,7 @@
     <string name="Bleeding_Death">Anda mati kerana pendarahan...</string>
     <string name="BlessedBuff_Info">Semoga ketepatan dan pengelakan datang kepada mereka yang disentuh berkat!</string>
     <string name="BlessedBuff_Name">Diberkati</string>
+    <string name="BlessingSpell_Cast">%s diberkati.</string>
     <string name="BlessingSpell_Info">Doa yang tenang yang membungkus jiwa dalam keberkatan: serangan dan pertahanan diperbaiki untuk sementara. Najis tidak boleh menerimanya — makhluk tak bertubuh dan iblis dibebani oleh kata suci.</string>
     <string name="BlessingSpell_Name">Berkah</string>
     <string name="BlindnessBuff_Info">Sepenuhnya dibutakan, hanya bunyi di sekeliling yang boleh didengar.</string>
@@ -2358,6 +2361,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="VileEssence_Name">Esensi Keji</string>
     <string name="Viscosity_Status">ditangguh %d</string>
     <string name="Viscosity_Txt">%s kelikatan</string>
+    <string name="VkPlayLink_doneDesktop">Selesai! Akaun dipautkan. Log masuk dengan VK ID yang sama dalam versi mudah alih untuk menyahaktifkan iklan di sana.</string>
     <string name="VkPlayLink_failed">Tidak dapat mengesahkan pembelian. Semak sambungan internet dan cuba lagi.</string>
     <string name="VkPlayLink_linked">Iklan dinyahaktifkan hingga %s.</string>
     <string name="VkPlayLink_row">VK Play: pautkan aplikasi mudah alih</string>
@@ -3077,6 +3081,10 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
+
+
 
 
 
