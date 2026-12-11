@@ -258,7 +258,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopQuest_3_2_Prologue">Bahkan binatang kegelapan pun layak mendapat berkah, anakku. Bawalah kelelawar yang telah kamu jinakkan, dan aku akan menguduskannya untuk cahaya.</string>
     <string name="BishopQuest_4_1_InProgress">Anda telah membunuh %1$d dari %2$d Ksatria Kematian. Hancurkan keinginan mereka, dan legion akan goyah.</string>
     <string name="BishopQuest_4_1_Prologue">Kamu telah memulangkan kaki tangan mereka — sekarang giliran pemimpinnya. _Ksatria Kematian_ memerintah legion mati, dan kehendak mereka mengikat tulang-tulang dalam perjalanan mereka. Hancurkan _dua Ksatria Kematian_, anakku.</string>
-    <string name="BishopQuest_4_2_InProgress">Anda telah membebaskan %1 dari %2 jiwa terhambat. Biarkan mereka tidak melayani lagi.</string>
+    <string name="BishopQuest_4_2_InProgress">Anda telah membebaskan %1$d dari %2$d jiwa terhambat. Biarkan mereka tidak melayani lagi.</string>
     <string name="BishopQuest_5_1_InProgress">Usir _dua sukubi_, anakku — %1 dari %2 diusir. Jaga jiwamu; bisikan mereka adalah racun manis.</string>
     <string name="BishopQuest_5_1_Prologue">Satu ujian tersisa, yang paling sulit di antaranya. Neraka telah memperhatikan pekerjaanmu, anakku, dan telah mengirim putrinya. _Sukubi_ berjalan di lorong dalam, dan bisikan mereka adalah racun manis. Usir _dua sukubi_, dan aku akan menyerahkan misteri keimaman kepadamu.</string>
     <string name="Bishop_QuestCompleted">Kelas Pastor terbuka</string>

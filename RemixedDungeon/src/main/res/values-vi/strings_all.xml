@@ -234,7 +234,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopNPC_Name">Giám mục</string>
     <string name="BishopNPC_Name_Objective">giám mục</string>
     <string name="BishopQuest_1_1_Epilogue">Chúa ban phước cho con, con yêu quý — những kẻ chết không yên nghỉ ngơi yên giấc hôm nay nhờ con. Nhưng dịch bệnh của kẻ bất tử đi sâu hơn xương cốt. Hãy quay lại gặp ta khi con sẵn sàng cho thử thách tiếp theo, và hãy nhận bình thuốc này cho vết thương của con.</string>
-    <string name="BishopQuest_1_1_InProgress">Bạn đã an táng %1 trong %2 xác sống, con ạ. Hãy tiếp tục.</string>
+    <string name="BishopQuest_1_1_InProgress">Bạn đã an táng %1$d trong %2$d xác sống, con ạ. Hãy tiếp tục.</string>
     <string name="BishopQuest_1_1_Prologue">Các kẻ chết từ chối an nghỉ, con ạ. Xương cốt đi lại trong hành lang tù, và những thứ thối rữa bò ra từ thành chết. Cho mười具 xác sống an nghỉ, và ta sẽ biết niềm tin của con là chân chính.</string>
     <string name="BishopQuest_2_1_Epilogue">Ách, tinh túy của mặt trời... Nhàng hương sẽ lại làm cho không khí trong nhà thờ này ngọt ngào. Sự tận tụy của con làm ấm lòng ông già này. Hãy nhận bình thuốc này — chính ta đã tự điều chế.</string>
     <string name="BishopQuest_2_1_InProgress">Hãy mang cho ta _ba hạt sungrass_, con ơi. Bàn thờ đang chờ đợi.</string>
@@ -1398,7 +1398,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Mob_StaFleeingStatus">%s đang bỏ chạy</string>
     <string name="Mob_StaFleeingStatus2">Cái %1$s này đang chạy trốn khỏi %2$s</string>
     <string name="Mob_StaGuardStatus">%s đang canh gác</string>
-    <string name="Mob_StaHeroPartyStatus">Chiếc %1 này đang theo đoàn</string>
+    <string name="Mob_StaHeroPartyStatus">Chiếc %1$s này đang theo đoàn</string>
     <string name="Mob_StaHuntingStatus">Đây %s đang săn bắn</string>
     <string name="Mob_StaHuntingStatus2">%1$s đang săn %2$s</string>
     <string name="Mob_StaPassiveStatus">%s đang thụ động</string>
