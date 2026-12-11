@@ -179,15 +179,20 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 		return KeyEvent.KEYCODE_1 + digit - 1;
 	}
 
+	// hint-walk result scratch: UI lives on the GL thread only, so the three
+	// call sites share one list instead of allocating per frame
+	private static final ArrayList<RedButton> buttonsScratch = new ArrayList<>();
+
 	private RedButton numberedButton(int n) {
-		List<RedButton> buttons = new ArrayList<>();
-		collectButtons(this, buttons);
-		if (n <= buttons.size()) {
-			return buttons.get(n - 1);
+		collectButtons(this, buttonsScratch);
+		if (n <= buttonsScratch.size()) {
+			return buttonsScratch.get(n - 1);
 		}
 		return null;
 	}
 
+	// recursive pre-order: the number badges must match the visual top-to-bottom
+	// order, and a button may legitimately follow a nested group inside a row
 	private static void collectButtons(Group group, List<RedButton> out) {
 		for (Gizmo gizmo : group.getMembersSnapshot()) {
 			if (gizmo instanceof RedButton) {
@@ -218,23 +223,23 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 	}
 
 	private void assignKeyHints() {
-		List<RedButton> buttons = new ArrayList<>();
-		collectButtons(this, buttons);
+		buttonsScratch.clear();
+		collectButtons(this, buttonsScratch);
 
-		int numbered = Math.min(buttons.size(), 9);
+		int numbered = Math.min(buttonsScratch.size(), 9);
 		for (int i = 0; i < numbered; i++) {
-			buttons.get(i).setKeyHint(Keys.getKeyLabel(digitKeyCode(i + 1)));
+			buttonsScratch.get(i).setKeyHint(Keys.getKeyLabel(digitKeyCode(i + 1)));
 		}
-		for (int i = numbered; i < buttons.size(); i++) {
-			buttons.get(i).setKeyHint(null);
+		for (int i = numbered; i < buttonsScratch.size(); i++) {
+			buttonsScratch.get(i).setKeyHint(null);
 		}
 	}
 
 	private void clearKeyHints() {
-		List<RedButton> buttons = new ArrayList<>();
-		collectButtons(this, buttons);
-		for (RedButton button : buttons) {
-			button.setKeyHint(null);
+		buttonsScratch.clear();
+		collectButtons(this, buttonsScratch);
+		for (int i = 0; i < buttonsScratch.size(); i++) {
+			buttonsScratch.get(i).setKeyHint(null);
 		}
 	}
 	
