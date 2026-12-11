@@ -273,11 +273,36 @@ local function closePetWindows()
     end
 end
 
+-- hide every open window (the s6 settings probes stack sub-windows - the
+-- bot's unknown-window fallback would otherwise tap their buttons: the last
+-- button of the language picker is a language switch, the menu's is Exit)
+local function closeAllWindows()
+    local ok = pcall(function()
+        local scene = RPD.RemixedDungeon:scene()
+        scene:enumerateWindows()
+        for i = 0, 7 do
+            local w = scene:getWindow(i)
+            if w ~= nil then w:hide() end
+        end
+    end)
+    return ok
+end
+
+local function probeScriptedWindow(label, openFn)
+    track("windows", label)
+    guarded(label, openFn)
+    closeAllWindows()
+end
+
+local SW_CLASS = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
+-- the picker's options ride as a plain lua table (the script loops it)
+local LANG_NAMES = {"English","Русский","Français","Polski","Español"}
+
 local function maybeExerciseWindows(hero)
     if math.random() > 0.02 then return end
 
     windowProbeIndex = windowProbeIndex + 1
-    local probe = windowProbeIndex % 6
+    local probe = windowProbeIndex % 14
 
     if probe == 0 then
         track("windows", "probe:wndJournal")
@@ -343,6 +368,66 @@ local function maybeExerciseWindows(hero)
         -- the bag stays open for a step: handleWindow's wndPetBag branch
         -- (hide) runs next tick; any popup it opened gets the fallback path
         closePetWindows()
+        return
+    end
+
+    -- windows r2 s6: the migrated non-game set (built-in-only). Open +
+    -- hide immediately - these windows must BUILD without errors; the bot
+    -- must never tap into them (fallback-press semantics)
+    if probe == 6 then
+        probeScriptedWindow("probe:wndSettings", function()
+            SW_CLASS:show("wndSettings")
+        end)
+        return
+    end
+
+    if probe == 7 then
+        probeScriptedWindow("probe:wndSettingsInGame", function()
+            SW_CLASS:show("wndSettingsInGame")
+        end)
+        return
+    end
+
+    if probe == 8 then
+        probeScriptedWindow("probe:wndInGameMenu", function()
+            SW_CLASS:show("wndInGameMenu")
+        end)
+        return
+    end
+
+    if probe == 9 then
+        probeScriptedWindow("probe:wndUiSettings", function()
+            SW_CLASS:show("wndUiSettings")
+        end)
+        return
+    end
+
+    if probe == 10 then
+        probeScriptedWindow("probe:wndInGameUiSettings", function()
+            SW_CLASS:show("wndInGameUiSettings")
+        end)
+        return
+    end
+
+    if probe == 11 then
+        probeScriptedWindow("probe:wndGameplaySettings", function()
+            SW_CLASS:show("wndGameplaySettings")
+        end)
+        return
+    end
+
+    if probe == 12 then
+        probeScriptedWindow("probe:wndSelectLanguage", function()
+            SW_CLASS:showMethod("wndSelectLanguage", "show", "Language", LANG_NAMES)
+        end)
+        return
+    end
+
+    if probe == 13 then
+        probeScriptedWindow("probe:wndSaveSlotSelect", function()
+            local Shell = luajava.bindClass("com.watabou.pixeldungeon.windows.WndSaveSlotSelect")
+            Shell:show(false, RPD.textById("WndSaveSlotSelect_SelectSlot"))
+        end)
         return
     end
 end

@@ -12,8 +12,6 @@ local RPD        = require "scripts/lib/commonClasses"
 local window     = require "scripts/lib/window"
 
 local GamePreferences = luajava.bindClass("com.nyrds.pixeldungeon.game.GamePreferences")
-local StringsManager  = luajava.bindClass("com.nyrds.platform.util.StringsManager")
-local R               = luajava.bindClass("com.nyrds.pixeldungeon.ml.R")
 local Utils           = luajava.bindClass("com.watabou.pixeldungeon.utils.Utils")
 local MobFactory      = luajava.bindClass("com.nyrds.pixeldungeon.mobs.common.MobFactory")
 
@@ -29,12 +27,10 @@ function wndDifficultyOptions.show(startScene)
     local noAds = GamePreferences:donated() > 0 or not Utils:isAndroid()
 
     local labels = {
-        noAds and StringsManager:getVar(R.string.StartScene_DifficultyEasyNoAds)
-            or StringsManager:getVar(R.string.StartScene_DifficultyEasy),
-        noAds and StringsManager:getVar(R.string.StartScene_DifficultyNormalWithSavesNoAds)
-            or StringsManager:getVar(R.string.StartScene_DifficultyNormalWithSaves),
-        StringsManager:getVar(R.string.StartScene_DifficultyNormal),
-        StringsManager:getVar(R.string.StartScene_DifficultyExpert),
+        noAds and t("StartScene_DifficultyEasyNoAds") or t("StartScene_DifficultyEasy"),
+        noAds and t("StartScene_DifficultyNormalWithSavesNoAds") or t("StartScene_DifficultyNormalWithSaves"),
+        t("StartScene_DifficultyNormal"),
+        t("StartScene_DifficultyExpert"),
     }
 
     local rows = {}
@@ -57,13 +53,5 @@ function wndDifficultyOptions.show(startScene)
         },
     }
 end
-
--- the erase-warning desc ids (java StartScene reads these)
-wndDifficultyOptions.descs = {
-    R.string.StartScene_DifficultyEasyNoAds,
-    R.string.StartScene_DifficultyNormalWithSavesNoAds,
-    R.string.StartScene_DifficultyNormal,
-    R.string.StartScene_DifficultyExpert,
-}
 
 return wndDifficultyOptions

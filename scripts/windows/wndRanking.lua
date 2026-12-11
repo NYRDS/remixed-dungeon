@@ -16,10 +16,8 @@ local window = require "scripts/lib/window"
 local Dungeon      = luajava.bindClass("com.watabou.pixeldungeon.Dungeon")
 local Statistics   = luajava.bindClass("com.watabou.pixeldungeon.Statistics")
 local Utils        = luajava.bindClass("com.watabou.pixeldungeon.utils.Utils")
-local StringsManager = luajava.bindClass("com.nyrds.platform.util.StringsManager")
-local R            = luajava.bindClass("com.nyrds.pixeldungeon.ml.R")
 local QuickSlot    = luajava.bindClass("com.watabou.pixeldungeon.ui.QuickSlot")
-local BadgesList   = luajava.bindClass("com.watabou.pixeldungeon.ui.BadgesList")
+local BadgesList   = "com.watabou.pixeldungeon.ui.BadgesList"
 local Slot         = luajava.bindClass("com.watabou.pixeldungeon.actors.hero.Belongings$Slot")
 local ScriptedWindow = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
 
@@ -37,8 +35,10 @@ function wndRanking.statsTab()
     local hero = Dungeon.hero
     local t = function(id) return RPD.textById(id) end
 
-    local titleText = Utils:format(StringsManager:getVar(R.string.WndRanking_StaTitle),
-        { hero:lvl(), hero:className() }):toUpperCase()
+    -- java String methods are not callable from lua - upper() on the
+    -- coerced lua string (the java code did .toUpperCase(Locale.ENGLISH))
+    local titleText = tostring(Utils:format(RPD.textById("WndRanking_StaTitle"),
+        { hero:lvl(), hero:className() })):upper()
 
     local rows = {
         { icon = hero:newSprite(), title = titleText, color = 0xCC33FF },
