@@ -1,6 +1,8 @@
 
 package com.watabou.pixeldungeon.ui;
 
+import com.nyrds.LuaInterface;
+
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.util.GuiProperties;
@@ -13,6 +15,7 @@ import com.watabou.pixeldungeon.effects.BadgeBanner;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import java.util.ArrayList;
 
+@LuaInterface
 public class BadgesList extends ScrollPane {
 
 	private final ArrayList<ListItem> items = new ArrayList<>();

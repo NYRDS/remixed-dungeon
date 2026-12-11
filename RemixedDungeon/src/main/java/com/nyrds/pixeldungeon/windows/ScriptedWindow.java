@@ -48,6 +48,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.luaj.vm2.LuaError;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
@@ -800,10 +801,19 @@ public class ScriptedWindow extends Window {
                 && ModdingMode.isResourceExists(scriptFile)) {
             GLog.w("Mod script %s ignored: %s is built-in-only", scriptFile, name);
         }
-        LuaValue ret = (pinned ? LuaEngine.requireBuiltIn(scriptFile) : LuaEngine.require(scriptFile))
-                .get(method)
-                .invoke(luaArgs)
-                .arg1();
+        LuaValue ret;
+        try {
+            ret = (pinned ? LuaEngine.requireBuiltIn(scriptFile) : LuaEngine.require(scriptFile))
+                    .get(method)
+                    .invoke(luaArgs)
+                    .arg1();
+        } catch (LuaError e) {
+            // the window script died - the game must survive it (the desktop
+            // uncaught handler System.exits); the window just does not open
+            GLog.w("Window script %s.%s failed: %s", scriptFile, method, e.getMessage());
+            EventCollector.logException(e);
+            return null;
+        }
         return ret.isuserdata(Window.class) ? (Window) ret.touserdata(Window.class) : null;
     }
 
