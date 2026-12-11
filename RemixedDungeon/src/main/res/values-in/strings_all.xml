@@ -7,6 +7,7 @@
     <string name="Abilities_Default">Keahlian</string>
     <string name="Abilities_Elemental">Sihir Elemen</string>
     <string name="Abilities_Necromancy">Penujuman</string>
+    <string name="Abilities_Priest">Sihir Ilahi</string>
     <string name="AboutScene_Code">Kode:</string>
     <string name="AboutScene_Email_Us">E-Mail kami:</string>
     <string name="AboutScene_Graphics">Grafis:</string>
@@ -247,6 +248,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopQuest_1_1_InProgress">Anda telah memberi kedamaian kepada %1 dari %2 mayat hidup, anakku. Teruskan.</string>
     <string name="BishopQuest_1_1_Prologue">Mayat menolak untuk beristirahat, anakku. Tulang berjalan di lorong penjara, dan benda-benda busuk merayap keluar dari nekropolis. Istirahatkan sepuluh makhluk tak hidup, dan aku akan tahu imanmu yang tulus.</string>
     <string name="BishopQuest_2_1_Epilogue">Ah, esensi matahari itu sendiri... Kemenyan akan mempermanis udara gereja ini lagi. Ketabahanmu menghangatkan hati lelaki tua ini. Ambil ramuan ini — aku yang membuatnya sendiri.</string>
+    <string name="BishopQuest_2_1_Prologue">Sebelum aku bisa menyerahkan misteri keimaman kepadamu, anakku, altar harus disiapkan. Bawakan padaku _tiga biji Sungrass_ — esensi emasnya membuat kemenyan terbaik.</string>
     <string name="BishopQuest_2_2_InProgress">Bawakan padaku _tiga benih moongrace_, anakku. Altar menunggu.</string>
     <string name="BishopQuest_2_2_Prologue">Upacara inisiasi memerlukan kemenyan yang diberkahi bulan, anakku. Bawakan padaku _tiga benih moongrace_, yang dikumpulkan di tempat di mana sinar bulan bertahan di kedalaman.</string>
     <string name="BishopQuest_3_1_Epilogue">Upacara terakhir diucapkan, dan zombie jinak runtuh menjadi debu yang damai. Dia kini benar-benar beristirahat. Belas kasihmu memuliakanmu, anakku — ambil gulungan ini, kau akan membutuhkannya di tempat yang kau tuju.</string>
@@ -1437,6 +1439,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Mob_StaControlledStatus">%s ini ada dibawah kendali jahat</string>
     <string name="Mob_StaFleeingStatus"> %s ini sedang melarikan diri</string>
     <string name="Mob_StaFleeingStatus2">%1$s ini melarikan diri dari %2$s</string>
+    <string name="Mob_StaGuardStatus">%s ini sedang menjaga</string>
     <string name="Mob_StaHeroPartyStatus">%1 ini mengikuti kelompok</string>
     <string name="Mob_StaHuntingStatus"> %s ini sedang berburu</string>
     <string name="Mob_StaHuntingStatus2">%1$s ini sedang berburu %2$s</string>
@@ -3122,6 +3125,9 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
+
 
 
 

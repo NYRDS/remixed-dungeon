@@ -1734,6 +1734,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Potion_SureDrink">정말 마실건가요? 대부분의 상황에서 이런 물약들은 당신의 적들에게 던지는 용도로 사용해야 합니다.</string>
     <string name="Potion_SureThrow">정말 던질건가요? 대부분의 경우에서 이런 물약들은 마시는 것이 타당할 것입니다.</string>
     <string name="Potion_Yes">네, 내가 뭘 하려는지 잘 알고 있습니다.</string>
+    <string name="PriestArmor_ACSpecial">성화</string>
     <string name="Prison_TileDescBookshelf">이건 아마 감옥 도서관의 흔적일 것이다. 불에 탈 것 같은데?</string>
     <string name="Prison_TileDescDeco">복도에 오래된 핏자국이 남아 있다.</string>
     <string name="Prison_TileWater">검고 차가운 물</string>
@@ -2214,6 +2215,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="StartScene_UnlockElf">이 캐릭터 직업을 해금하기 위해서는 아무 직업으로 드워프 왕을 처치하세요.</string>
     <string name="StartScene_UnlockGnoll">이 클래스를 해금하기 위해서는 당신은 마을 사제를 설득해 놀 정예병을 치료해야 합니다.</string>
     <string name="StartScene_UnlockNecromancer">이 캐릭터를 잠금 해제하기 위해서는, 리치를 아무 직업으로 물리치세요.</string>
+    <string name="StartScene_UnlockPriest">사제 직업을 해금하려면 - 교회의 주교 퀘스트를 완료하세요</string>
     <string name="StartScene_Warning">현재 게임 진행 상황은 지워집니다.</string>
     <string name="StartScene_WinGame">\&quot;도전\&quot;을 해제하려면, 아무 직업으로 게임을 클리어 하세요.</string>
     <string name="StartScene_Yes">네, 새로운 게임 시작</string>
@@ -3117,6 +3119,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
+
 
 
 

@@ -786,6 +786,7 @@
     <string name="Exhumation_Name">エクスヒュメーション</string>
     <string name="Exhumation_NoGrave">ここに墓はない。</string>
     <string name="Exhumation_Ok">あなたに従います。</string>
+    <string name="Exorcism_Info">追放の言霊。単体の敵に重い神聖ダメージを与える — アンデッドには2倍のダメージとなり、さらに移動速度を低下させる。</string>
     <string name="Exorcism_Name">エクソシズム</string>
     <string name="ExplodingSkull_Desc">この浮遊し、燃えている頭蓋骨は非常にもろく、今にも粉々になりそうだ。</string>
     <string name="ExplodingSkull_Gender">masculine</string>
@@ -1015,6 +1016,7 @@
     <string name="HeroClass_PlagueDoctorPerks_4">ペストドクターは、愛用の解剖のこぎりを手にしていないと命中精度に大きなペナルティを受ける。また、射撃武器を使うことができない。</string>
     <string name="HeroClass_Priest">聖職者</string>
     <string name="HeroClass_PriestPerks_1">司祭はアンデッドに対して25%の追加ダメージを与え、彼らの攻撃から受けるダメージを25%軽減する。悪魔に対してはこれらのボーナスが半減する。</string>
+    <string name="HeroClass_PriestPerks_2">司祭はマナを消費して神聖魔法を唱える：祝福、聖水、エクソシズム、臨終の儀、神の怒り、アナテマ。</string>
     <string name="HeroClass_PriestPerks_3">司祭の戦闘法衣は「聖別」を発動できる: 周囲のアンデッドを燃やす聖なるバースト（悪魔は半減ダメージ）を放ち、着用者を祝福する。</string>
     <string name="HeroClass_PriestPerks_4">呪い解除の巻物は最初から判明している。</string>
     <string name="HeroClass_PriestPerks_5">僧侶はマナ12ポイントで開始します。</string>
@@ -3148,6 +3150,8 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
+
 
 
 

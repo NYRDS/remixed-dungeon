@@ -724,6 +724,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ElfArmor_ACSpecial">TIẾNG GỌI CỦA THIÊN NHIÊN</string>
     <string name="ElfArmor_Desc">Với sự giúp đỡ của chiếc áo choàng này, yêu tinh có thể triệu hồi lực lượng của chính thiên nhiên. Cỏ cao sẽ mọc trong chớp mắt ngay cả qua đá cứng, làm bất động tất cả kẻ thù trong tầm nhìn.</string>
     <string name="ElfArmor_Name">Áo choàng tinh linh</string>
+    <string name="ElfArmor_NotElf">Chỉ yêu tinh mới có thể dùng áo giáp này!</string>
     <string name="ElvenBow_Gender">masculine</string>
     <string name="ElvenBow_Info">Một ví dụ xuất sắc về nghệ thuật chế tạo của người elf. Rõ ràng nó hiệu quả và chính xác hơn một cây cung gỗ thông thường.</string>
     <string name="ElvenBow_Name">cung của yêu tinh</string>
@@ -2145,6 +2146,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="StartScene_Warning">Tiến trình trò chơi hiện tại sẽ bị xóa.</string>
     <string name="StartScene_WinGame">Để mở khóa \&quot;Thử thách\&quot;, hãy thắng trò chơi với bất kỳ lớp nhân vật nào.</string>
     <string name="StartScene_Yes">Có, bắt đầu trò chơi mới</string>
+    <string name="Statue_Desc">Bạn có thể nghĩ đó chỉ là một bức tượng xấu xí khác của ngục tối này, nhưng đôi mắt phát sáng đỏ của nó làm lộ bản chất. Dù bức tượng bản thân làm từ đá, nhưng _%s_ mà nó cầm trên tay trông như thật.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">tượng sống</string>
     <string name="Statue_Name_Objective">tượng động</string>
@@ -2340,6 +2342,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WandOfLightning_Info">Cây gậy này triệu hồi những cung điện chết người, gây sát thương cho nhiều sinh vật đứng gần nhau.</string>
     <string name="WandOfLightning_Info1">Bạn đã bị sét đánh bởi Cây Gậy Sét của chính mình...</string>
     <string name="WandOfLightning_Name">Gậy Sét</string>
+    <string name="WandOfMagicMissile_ACDisenchant">TÁCH MA LỰC</string>
     <string name="WandOfMagicMissile_Desinchanted">bạn đã phá vỡ phép thuật của Gậy Phép Thuật Ten Lửa và dùng bản chất của nó để nâng cấp %s của bạn</string>
     <string name="WandOfMagicMissile_Info">Cây gậy này phóng ra các tên lửa năng lượng ma thuật thuần khiết, gây sát thương trung bình cho mục tiêu.</string>
     <string name="WandOfMagicMissile_Name">Đũa phóng tên lửa ma thuật</string>
@@ -2841,6 +2844,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_dungeon_door_name">cửa hang</string>
     <string name="town_deco_emptyboard_desc">Giá tiêu chuẩn nhất để trưng bày đồ vật.</string>
     <string name="town_deco_emptyboard_name">Kệ đựng</string>
+    <string name="town_deco_entrance_desc">Cái lối vào này dẫn đến các tầng trên của ngục tối.</string>
     <string name="town_deco_entrance_name">cổng vào</string>
     <string name="town_deco_exit_desc">Không ai biết điều gì đang chờ đón bạn nếu bạn bước xuống những bậc thang này.</string>
     <string name="town_deco_exit_name">Lối ra</string>
@@ -3007,6 +3011,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
