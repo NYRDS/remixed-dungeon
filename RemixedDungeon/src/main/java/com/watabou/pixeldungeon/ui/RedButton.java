@@ -3,6 +3,7 @@ package com.watabou.pixeldungeon.ui;
 
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.GuiProperties;
+import com.watabou.noosa.BitmapText;
 import com.watabou.pixeldungeon.Chrome;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 
@@ -25,6 +26,15 @@ public class RedButton extends TextButton {
 
 		text = PixelScene.createText(GuiProperties.titleFontSize());
 		add( text );
+	}
+
+	/** numbered-key hint badge, styled like the quickslot hotkey labels */
+	@Override
+	protected BitmapText createKeyHint() {
+		BitmapText keyHint = new BitmapText(PixelScene.getFont1x());
+		keyHint.setScaleXY(0.6f, 0.6f);
+		keyHint.setVisible(false);
+		return keyHint;
 	}
 
 	public void regenText() {

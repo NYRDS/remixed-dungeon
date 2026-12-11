@@ -191,6 +191,20 @@ public class GamePreferences {
                 .getBoolean(CommonPrefs.KEY_IMMERSIVE, true);
     }
 
+    /**
+     * Numbered keyboard hints on dialog buttons (digit keys click the Nth
+     * button, like the quickslot hotkey labels). Desktop-first feature:
+     * default ON everywhere except Android touch devices.
+     */
+    public static boolean keyHints() {
+        return Preferences.INSTANCE
+                .getBoolean(CommonPrefs.KEY_KEY_HINTS, !Utils.isAndroid());
+    }
+
+    public static void keyHints(boolean value) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_KEY_HINTS, value);
+    }
+
     /*
      * <---Purchases
      */
