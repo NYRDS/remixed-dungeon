@@ -994,14 +994,6 @@ public class ScriptedWindow extends Window {
             this.item = cellItem(cell);
             this.specEnabled = cell.get("enabled").optboolean(true);
 
-            bg = new ColorBlock(ItemGrid.SLOT_SIZE, ItemGrid.SLOT_SIZE, ItemGrid.NORMAL);
-            add(bg);
-
-            alchemyIndicator = new BitmapText(PixelScene.getFont1x());
-            alchemyIndicator.text("*");
-            alchemyIndicator.hardlight(0xFFFF00);
-            add(alchemyIndicator);
-
             item(this.item);
 
             String indicator = str(cell.get("indicator"));
@@ -1017,6 +1009,22 @@ public class ScriptedWindow extends Window {
 
             width = height = ItemGrid.SLOT_SIZE;
             gridCells.add(this);
+        }
+
+        // the ItemButton z-order: bg + alchemy badge join BEFORE super's
+        // icon/emitter/texts - a bg added after super() would cover the art
+        // (bd 5lkm: grid cells rendered as flat tinted rectangles)
+        @Override
+        protected void createChildren() {
+            bg = new ColorBlock(ItemGrid.SLOT_SIZE, ItemGrid.SLOT_SIZE, ItemGrid.NORMAL);
+            add(bg);
+
+            alchemyIndicator = new BitmapText(PixelScene.getFont1x());
+            alchemyIndicator.text("*");
+            alchemyIndicator.hardlight(0xFFFF00);
+            add(alchemyIndicator);
+
+            super.createChildren();
         }
 
         private Item cellItem(LuaValue val) {
@@ -1104,7 +1112,9 @@ public class ScriptedWindow extends Window {
             }
             sb.append(" icon=").append(icon.getVisible()).append(" f=");
             RectF fr = icon.frame();
-            sb.append(String.format(java.util.Locale.US, "%.0f,%.0f", fr.left, fr.top));
+            // %.3f: items.png frame cells step by 0.0625 uv - a %.0f dump
+            // rounds frame 20 (0.25,0.0625) to "0,0" and reads as SMTH
+            sb.append(String.format(java.util.Locale.US, "%.3f,%.3f", fr.left, fr.top));
             sb.append(" ch:");
             for (Gizmo g : members) {
                 sb.append(g.getClass().getSimpleName());
