@@ -63,7 +63,22 @@ function wndItem.show(item, actor, withActions)
 	end
 
 	if #buttons > 0 then
-		rows[#rows + 1] = { v = buttons }
+		-- the java WndItem flows the action buttons side-by-side (VHBox rows
+		-- that evenly fill the width): up to three per row
+		for i = 1, #buttons, 3 do
+			local count = math.min(3, #buttons - i + 1)
+			local widthKey
+			if count == 1 then widthKey = nil -- full width (the default)
+			elseif count == 2 then widthKey = "half"
+			else widthKey = "thirds" end
+			local rowButtons = {}
+			for j = i, i + count - 1 do
+				local b = buttons[j].button
+				b.width = widthKey
+				rowButtons[#rowButtons + 1] = { button = b }
+			end
+			rows[#rows + 1] = { h = rowButtons }
+		end
 	end
 
 	return window.show{

@@ -171,6 +171,13 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 		maxHeight = RPD.WndHelper:getAlmostFullscreenHeight(),
 	}
 
+	-- the java window title (violet, top center): the passed title or the
+	-- selected bag's name; the FOR_BUY gold subtitle follows it
+	local titleRow = {
+		text = title ~= nil and title or RPD.JavaUtils:capitalize(bag:name()),
+		size = "title", align = "center", color = 0xCC33FF, -- Window.TITLE_COLOR
+	}
+
 	if hero then
 		-- one tab per bag (java: backpack + the six containers)
 		local belongings = owner:getBelongings()
@@ -183,27 +190,24 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 			end
 		end
 		spec.tabs = pages
+		spec.rows = { titleRow }
 		-- the shop gold subtitle (java placeItems FOR_BUY branch)
 		if mode == RPD.BackpackMode.FOR_BUY then
-			spec.rows = { {
-				text = RPD.format("WndBag_BuySubtitle", RPD.Dungeon.hero:gold()),
-				size = "title", align = "center",
-			} }
-		end
-	else
-		-- a mob's bag (the take-from-pet picker): no tabs
-		local pageCells, pageCols, pageRows = bagCells(owner, bag, mode, entityNames)
-		local pageRowsSpec = {}
-		if mode == RPD.BackpackMode.FOR_BUY then
-			pageRowsSpec[#pageRowsSpec + 1] = {
+			spec.rows[2] = {
 				text = RPD.format("WndBag_BuySubtitle", RPD.Dungeon.hero:gold()),
 				size = "title", align = "center",
 			}
 		end
-		pageRowsSpec[#pageRowsSpec + 1] = {
-			text = title ~= nil and title or RPD.JavaUtils:capitalize(bag:name()),
-			size = "title", align = "center",
-		}
+	else
+		-- a mob's bag (the take-from-pet picker): no tabs
+		local pageCells, pageCols, pageRows = bagCells(owner, bag, mode, entityNames)
+		local pageRowsSpec = { titleRow }
+		if mode == RPD.BackpackMode.FOR_BUY then
+			pageRowsSpec[2] = {
+				text = RPD.format("WndBag_BuySubtitle", RPD.Dungeon.hero:gold()),
+				size = "title", align = "center",
+			}
+		end
 		pageRowsSpec[#pageRowsSpec + 1] = gridFor(pageCells, pageCols, pageRows)
 		spec.rows = pageRowsSpec
 	end

@@ -6,9 +6,9 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.items.ItemUtils;
 import com.nyrds.pixeldungeon.items.common.AlchemyBridge;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
-import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
+import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.util.GuiProperties;
@@ -84,7 +84,7 @@ public class ScriptedWindow extends Window {
     private final boolean modal;
     private final String scriptedId;
     private final List<SButton> buttons = new ArrayList<>();
-    private final List<GridCell> gridCells = new ArrayList<>();
+    private final List<ItemSlot> gridCells = new ArrayList<>();
     private final List<ImageButton> imageButtons = new ArrayList<>();
     private final List<Gizmo> built = new ArrayList<>();
     // direct parent box of each built widget (sibling-overlap checks skip these pairs)
@@ -389,6 +389,10 @@ public class ScriptedWindow extends Window {
             } else if (w.equals("half")) {
                 // half of a two-button row
                 btn.setSize((width - GAP) / 2, BUTTON_HEIGHT);
+            } else if (w.equals("thirds")) {
+                // one of three equal buttons in a row (the java WndItem
+                // VHBox flows its actions side-by-side)
+                btn.setSize((width - 2 * GAP) / 3, BUTTON_HEIGHT);
             } else {
                 btn.setSize(bWidth.isnumber() ? (float) bWidth.todouble() : innerWidth, BUTTON_HEIGHT);
             }
@@ -737,8 +741,8 @@ public class ScriptedWindow extends Window {
     // own activation rules apply - placeholders/empty cells are inert)
     @LuaInterface
     public void debugClickCell(int index) {
-        if (index >= 1 && index <= gridCells.size()) {
-            gridCells.get(index - 1).debugTap();
+        if (index >= 1 && index <= gridCells.size() && gridCells.get(index - 1) instanceof GridCell) {
+            ((GridCell) gridCells.get(index - 1)).debugTap();
         }
     }
 
@@ -746,8 +750,8 @@ public class ScriptedWindow extends Window {
     // (the bag's quickslot binding path - s4 wiring needs a driver)
     @LuaInterface
     public void debugLongClickCell(int index) {
-        if (index >= 1 && index <= gridCells.size()) {
-            gridCells.get(index - 1).onLongClick();
+        if (index >= 1 && index <= gridCells.size() && gridCells.get(index - 1) instanceof GridCell) {
+            ((GridCell) gridCells.get(index - 1)).onLongClick();
         }
     }
 
@@ -755,6 +759,19 @@ public class ScriptedWindow extends Window {
     @LuaInterface
     public int debugCellCount() {
         return gridCells.size();
+    }
+
+    // debug/tests: per-grid-cell dump (kind, validity, icon frame, visible
+    // child gizmos) - artifact forensics without pixel reading
+    @LuaInterface
+    public String debugCellDump() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < gridCells.size(); i++) {
+            ItemSlot cell = gridCells.get(i);
+            sb.append(i + 1).append(":");
+            sb.append(cell instanceof GridCell ? ((GridCell) cell).dumpState() : "EMPTY ");
+        }
+        return sb.toString().trim();
     }
 
     // debug/tests: tap the 1-based image button (spell icons, cast buttons)
@@ -769,8 +786,10 @@ public class ScriptedWindow extends Window {
     // (was WndBag.setItemsActive walking the ItemButton cells)
     @LuaInterface
     public void setItemsActive(boolean state) {
-        for (GridCell cell : gridCells) {
-            cell.enable(state && cell.cellEnabled());
+        for (ItemSlot cell : gridCells) {
+            if (cell instanceof GridCell) {
+                ((GridCell) cell).enable(state && ((GridCell) cell).cellEnabled());
+            }
         }
     }
 
@@ -928,7 +947,17 @@ public class ScriptedWindow extends Window {
 
             int col = 0, row = 0;
             for (int i = 1; i <= count; i++) {
-                GridCell cell = new GridCell(cells.get(i), alchemy, callbackId, longCallbackId, i);
+                LuaValue spec = cells.get(i);
+                ItemSlot cell;
+                if (spec.get("item").isuserdata() || !str(spec.get("placeholder")).isEmpty()) {
+                    cell = new GridCell(spec, alchemy, callbackId, longCallbackId, i);
+                } else {
+                    // { empty = true } / { blank = true }: a plain dark cell
+                    // with nothing living in it (the java bag leaves empty
+                    // positions widgetless - any ItemSlot machinery here
+                    // finds a way to draw the "?" placeholder)
+                    cell = new EmptyCell(spec);
+                }
                 cell.setPos(col * (SLOT_SIZE + SLOT_MARGIN), row * (SLOT_SIZE + SLOT_MARGIN));
                 add(cell);
                 if (++col >= cols) {
@@ -973,24 +1002,14 @@ public class ScriptedWindow extends Window {
             alchemyIndicator.hardlight(0xFFFF00);
             add(alchemyIndicator);
 
-            if (this.item != null) {
-                item(this.item);
-            } else {
-                // no item: render an empty slot ({ empty = true }) or a fully
-                // invisible gap ({ blank = true } - the java grid leaves
-                // never-placed positions blank when the bag overflows padding)
-                item(ItemsList.DUMMY);
-                if (cell.get("blank").optboolean(false)) {
-                    bg.setVisible(false);
-                }
-            }
+            item(this.item);
 
             String indicator = str(cell.get("indicator"));
-            if (this.item != null && this.item.valid() && !indicator.isEmpty()) {
+            if (this.item.valid() && !indicator.isEmpty()) {
                 indicate(indicator, cell.get("indicatorColor").optint(0x44FF44));
             }
 
-            if (this.item != null && this.item.valid()) {
+            if (this.item.valid()) {
                 placeContents(this.specEnabled, alchemy);
             } else {
                 enable(false);
@@ -1005,9 +1024,8 @@ public class ScriptedWindow extends Window {
             if (!placeholder.isEmpty()) {
                 return new ItemPlaceholder(placeholderImage(placeholder));
             }
-            if (val.get("empty").optboolean(false)) {
-                return ItemsList.DUMMY;
-            }
+            // { empty = true } / { blank = true } stay null - those become
+            // EmptyCells (a plain dark cell, see below)
             LuaValue itemVal = val.get("item");
             if (itemVal.isuserdata() && itemVal.touserdata() instanceof Item) {
                 return (Item) itemVal.touserdata();
@@ -1075,6 +1093,28 @@ public class ScriptedWindow extends Window {
             return specEnabled;
         }
 
+        // debug/tests: kind, validity, icon frame + per-child gizmo state
+        String dumpState() {
+            StringBuilder sb = new StringBuilder("[");
+            if (item != null) {
+                sb.append(item.getEntityKind());
+                sb.append(item.valid() ? "" : " INVALID");
+            } else {
+                sb.append("nil");
+            }
+            sb.append(" icon=").append(icon.getVisible()).append(" f=");
+            RectF fr = icon.frame();
+            sb.append(String.format(java.util.Locale.US, "%.0f,%.0f", fr.left, fr.top));
+            sb.append(" ch:");
+            for (Gizmo g : members) {
+                sb.append(g.getClass().getSimpleName());
+                sb.append(g.getVisible() ? "" : "(h)");
+                sb.append(",");
+            }
+            sb.append("]");
+            return sb.toString();
+        }
+
         void debugTap() {
             onClick();
         }
@@ -1100,6 +1140,43 @@ public class ScriptedWindow extends Window {
                 alchemyIndicator.y = y + height - alchemyIndicator.height() - 1;
             }
             super.layout();
+        }
+    }
+
+    // an itemless grid position ({ empty = true } / { blank = true }): a plain
+    // dark cell like the java bag's empty slots - no icon, no texts, nothing
+    // alive that could draw a "?" placeholder (ItemSprite.update() force-shows
+    // heap-less sprites every frame, so the ItemSlot machinery is never given
+    // a chance). Entirely inert.
+    private class EmptyCell extends ItemSlot {
+        private final ColorBlock bg;
+        private final boolean blank;
+
+        EmptyCell(LuaValue cell) {
+            super();
+            blank = cell.get("blank").optboolean(false);
+
+            bg = new ColorBlock(ItemGrid.SLOT_SIZE, ItemGrid.SLOT_SIZE, ItemGrid.NORMAL);
+            add(bg);
+
+            // everything ItemSlot.createChildren built dies at birth (the
+            // quantity texts carry no string, so they draw nothing anyway)
+            icon.killAndErase();
+            emitter.killAndErase();
+
+            if (blank) {
+                bg.setVisible(false);
+            }
+            enable(false);
+
+            width = height = ItemGrid.SLOT_SIZE;
+            gridCells.add(this);
+        }
+
+        @Override
+        public void layout() {
+            bg.setX(x);
+            bg.setY(y);
         }
     }
 
