@@ -778,6 +778,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Exhumation_NoGrave">도굴할 무덤이 없습니다.</string>
     <string name="Exhumation_Ok">당신을 따르겠습니다.</string>
     <string name="Exorcism_Info">추방의 힘의 말씀. 단일 적에게 무거운 신성 피해를 입힙니다 — 언데드에게는 두 배 피해를 주며, 언데드는 또한 둔화됩니다.</string>
+    <string name="Exorcism_Name">퇴마</string>
     <string name="ExplodingSkull_Desc">이 떠다니는, 불타는 해골은 매우 불안정해 보이고 언제든지 폭발할 것 같습니다.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">폭발하는 해골</string>
@@ -3109,6 +3110,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

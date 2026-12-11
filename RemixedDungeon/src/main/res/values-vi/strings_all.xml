@@ -32,6 +32,7 @@
     <string name="AirElemental_Name">nguyên tố không khí</string>
     <string name="AirElemental_Name_Objective">nguyên tố khí</string>
     <string name="AlarmTrap_Desc">Bẫy phát ra âm thanh chói tai vang vọng khắp ngục địa!</string>
+    <string name="Albino_Desc">Chuột túi là những sinh vật hung dữ nhưng khá yếu sống trong hầm cống. Chúng chỉ nguy hiểm khi tập trung số lượng lớn. Con chuột này dường như là một con chuột bạch hóa. Nó cũng có răng bất thường sắc nhọn.</string>
     <string name="Albino_Gender">masculine</string>
     <string name="Albino_Name">chuột nhắt albino</string>
     <string name="Albino_Name_Objective">chuột bạch</string>
@@ -2645,6 +2646,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndSettings_ScaleUp">Phóng to giao diện</string>
     <string name="WndSettings_SecondQuickslot">Khoản truy cập nhanh thứ hai</string>
     <string name="WndSettings_SelectLanguage">Chọn ngôn ngữ</string>
+    <string name="WndSettings_Sound">Hiệu ứng âm thanh</string>
     <string name="WndSettings_SwitchLand">Chuyển sang ngang</string>
     <string name="WndSettings_SwitchPort">Chuyển sang dọc</string>
     <string name="WndSettings_TextScaleDefault">Phông chữ mặc định</string>
@@ -2985,4 +2987,6 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 </resources>
