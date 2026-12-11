@@ -2401,6 +2401,7 @@
     <string name="VkPlayLink_noConnection">無法連線至驗證服務。請檢查您的網路連線並再試一次。</string>
     <string name="VkPlayLink_notOwned">VK Play 帳號未購買 Remixed Pixel Dungeon。</string>
     <string name="VkPlayLink_row">VK Play: 關聯行動應用程式</string>
+    <string name="VkPlayLink_signIn">透過 VK ID 登入</string>
     <string name="VkPlayLink_title">VK Play 電腦版</string>
     <string name="WandHolster_Info">這個法杖套是由一些有異國情調的動物皮革製成的，它可以裝入%d 枝法杖。</string>
     <string name="WandHolster_Name">法杖套</string>
@@ -3130,6 +3131,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

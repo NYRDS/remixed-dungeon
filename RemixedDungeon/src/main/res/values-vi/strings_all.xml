@@ -234,6 +234,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopNPC_Name">Giám mục</string>
     <string name="BishopNPC_Name_Objective">giám mục</string>
     <string name="BishopQuest_1_1_Epilogue">Chúa ban phước cho con, con yêu quý — những kẻ chết không yên nghỉ ngơi yên giấc hôm nay nhờ con. Nhưng dịch bệnh của kẻ bất tử đi sâu hơn xương cốt. Hãy quay lại gặp ta khi con sẵn sàng cho thử thách tiếp theo, và hãy nhận bình thuốc này cho vết thương của con.</string>
+    <string name="BishopQuest_1_1_InProgress">Bạn đã an táng %1 trong %2 xác sống, con ạ. Hãy tiếp tục.</string>
     <string name="BishopQuest_1_1_Prologue">Các kẻ chết từ chối an nghỉ, con ạ. Xương cốt đi lại trong hành lang tù, và những thứ thối rữa bò ra từ thành chết. Cho mười具 xác sống an nghỉ, và ta sẽ biết niềm tin của con là chân chính.</string>
     <string name="BishopQuest_2_1_Epilogue">Ách, tinh túy của mặt trời... Nhàng hương sẽ lại làm cho không khí trong nhà thờ này ngọt ngào. Sự tận tụy của con làm ấm lòng ông già này. Hãy nhận bình thuốc này — chính ta đã tự điều chế.</string>
     <string name="BishopQuest_2_1_InProgress">Hãy mang cho ta _ba hạt sungrass_, con ơi. Bàn thờ đang chờ đợi.</string>
@@ -279,6 +280,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlackSkullOfMastery_RemainHumanDesc">Hoặc nếu bạn _phá vỡ chú ngữ_ thì bạn sẽ có thể sử dụng hiện vật này theo đúng mục đích.</string>
     <string name="BlackSkullOfMastery_Title">Bạn có thể phá vỡ phép thuật. Hoặc bạn có thể thao túng công thức ma thuật của nó theo một cách nào đó, cho phép bạn hấp thụ sức mạnh của cả phép thuật và chính hiện vật đó, biến bản thân thành một Lich.</string>
     <string name="BlackSkull_Activated">Đầu lâu đen đã thức tỉnh!</string>
+    <string name="BlackSkull_Deactivated">Chiếc Sương Đen đã ngủ yên một lần nữa...</string>
     <string name="BlackSkull_Gender">masculine</string>
     <string name="BlackSkull_Info">Một chiếc hộp sọ nhỏ bằng đá obsidian. Nó từng là nguồn sức mạnh của Thành Phố Người Chết, nhưng sau thất bại của Lich, dường như nó đã mất đi toàn bộ sức mạnh. Tuy nhiên, khi bạn cầm nó trong tay, một suy nghĩ kỳ lạ thoáng qua đầu bạn: \&quot;Nó đang đói\&quot;.</string>
     <string name="BlackSkull_Info_Awakened">Chiếc sọ rung lên vì sức mạnh, và bạn có thể thấy nó tràn ra từ những hốc mắt trống rỗng. Và khi cầm nó trong tay, bạn nghe một tiếng nói đáng sợ: \&quot; Hãy ngắm nhìn hành trình của tử thần \&quot;.</string>
@@ -1396,6 +1398,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Mob_StaFleeingStatus">%s đang bỏ chạy</string>
     <string name="Mob_StaFleeingStatus2">Cái %1$s này đang chạy trốn khỏi %2$s</string>
     <string name="Mob_StaGuardStatus">%s đang canh gác</string>
+    <string name="Mob_StaHeroPartyStatus">Chiếc %1 này đang theo đoàn</string>
     <string name="Mob_StaHuntingStatus">Đây %s đang săn bắn</string>
     <string name="Mob_StaHuntingStatus2">%1$s đang săn %2$s</string>
     <string name="Mob_StaPassiveStatus">%s đang thụ động</string>
@@ -2160,6 +2163,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="StunBuff_Name">Choáng</string>
     <string name="Stylus_ACInscribe">KHẮC</string>
     <string name="Stylus_Info">Chiếc bút bí ẩn này được làm từ một loại đá đen và rất cứng. Bạn có thể dùng nó để khắc các ký tự hoặc rune, nhưng bút mới quyết định khắc cái gì, không phải bạn.</string>
+    <string name="Stylus_Inscribed">bạn đã khắc %1 lên %2 của bạn</string>
     <string name="Stylus_Name">bút huyền bí</string>
     <string name="Stylus_SelectArmor">Chọn vật phẩm để khắc lên</string>
     <string name="Succubus_Desc">Succubus là những con quỷ trông giống những cô gái quyến rũ (theo phong cách gothic nhẹ). Bằng ma thuật của mình, succubus có thể mê hoặc anh hùng, khiến anh ta không thể tấn công cho đến khi hiệu ứng biến mất.</string>
@@ -3011,6 +3015,10 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
