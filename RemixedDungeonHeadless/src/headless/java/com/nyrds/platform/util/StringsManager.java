@@ -5,7 +5,6 @@ import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.util.ModdingMode;
 import com.watabou.pixeldungeon.utils.Utils;
-import com.watabou.pixeldungeon.windows.WndSettings;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -123,8 +122,14 @@ public class StringsManager {
 
     public static final Set<Character> allChars = new HashSet<>();
 
+    // the enabled UI-language names (beta.8 parity, 18 entries) - keep in
+    // sync with scripts/windows/wndSettings.lua (windows r2 s6 moved the
+    // settings window to lua; this headless font-coverage set stays java)
+    private static final String[] langNames = {"English",
+            "Русский", "Français", "Polski", "Español", "한국말", "Português brasileiro", "Italiano", "Deutsch", "简体中文","繁體中文", "Türkçe", "Украї́нська","Bahasa Melayu","Magyar Nyelv","Bahasa Indonesia","Ελληνικά","日本語"};
+
     public static String getAllCharsAsString() {
-        for (String lang : WndSettings.langNames) {
+        for (String lang : langNames) {
             for (char c : lang.toCharArray()) {
                 allChars.add(c);
             }
