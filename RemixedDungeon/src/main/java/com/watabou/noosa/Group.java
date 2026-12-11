@@ -15,6 +15,14 @@ public class Group extends Gizmo {
 	@NotNull
 	protected final ArrayList<Gizmo> members = new ArrayList<>();
 
+	/**
+	 * Snapshot of members for safe outer iteration (members is protected and
+	 * mutates during update).
+	 */
+	public ArrayList<Gizmo> getMembersSnapshot() {
+		return new ArrayList<>(members);
+	}
+
 	private boolean sorted = false;
 	public boolean sort = false;
 

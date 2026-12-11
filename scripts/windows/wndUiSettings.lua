@@ -32,6 +32,12 @@ function wndUiSettings.show()
         } }
     end
 
+    rows[#rows + 1] = { checkbox = {
+        label   = t("WndSettings_KeyHints"),
+        checked = GamePreferences:keyHints(),
+        onClick = function(checked) GamePreferences:keyHints(checked) end,
+    } }
+
     rows[#rows + 1] = { selector = {
         label = t("WndSettings_TextScaleDefault"),
         onPlus = function()

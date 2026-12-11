@@ -1,7 +1,9 @@
 
 package com.watabou.pixeldungeon.ui;
 
+import android.view.KeyEvent;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Keys;
@@ -32,6 +34,9 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 	protected static final int STD_WIDTH_L = 160;
 
 	protected static final int WINDOW_MARGIN = 10;
+
+	// newest alive window last - only the topmost one shows numbered hints
+	private static final List<Window> liveWindows = new ArrayList<>();
 
 	@Getter
 	protected int width;
@@ -89,6 +94,7 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 		Camera.add( camera );
 		
 		Keys.event.add( this );
+		liveWindows.add( this );
 	}
 
 	public int stdWidth() {
@@ -129,6 +135,7 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 		
 		Camera.remove( camera );
 		Keys.event.remove( this );
+		liveWindows.remove( this );
 	}
 
 	@Override
@@ -136,15 +143,99 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 		if (key.pressed) {
 			switch (key.code) {
 			case Keys.BACK:
-				onBackPressed();			
+				onBackPressed();
 				break;
 			case Keys.MENU:
-				onMenuPressed();			
+				onMenuPressed();
+				break;
+			default:
+				int digit = digitFromKeyCode(key.code);
+				if (digit > 0 && GamePreferences.keyHints()) {
+					RedButton numbered = numberedButton(digit);
+					if (numbered != null) {
+						numbered.simulateClick();
+					}
+				}
 				break;
 			}
 		}
 		
 		Keys.event.cancel();
+	}
+
+	// top-row and numpad digit keys (desktop sends libGDX codes which match
+	// the android KeyEvent constants by design)
+	private static int digitFromKeyCode(int keyCode) {
+		if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9) {
+			return keyCode - KeyEvent.KEYCODE_1 + 1;
+		}
+		if (keyCode >= KeyEvent.KEYCODE_NUMPAD_1 && keyCode <= KeyEvent.KEYCODE_NUMPAD_9) {
+			return keyCode - KeyEvent.KEYCODE_NUMPAD_1 + 1;
+		}
+		return 0;
+	}
+
+	private static int digitKeyCode(int digit) {
+		return KeyEvent.KEYCODE_1 + digit - 1;
+	}
+
+	private RedButton numberedButton(int n) {
+		List<RedButton> buttons = new ArrayList<>();
+		collectButtons(this, buttons);
+		if (n <= buttons.size()) {
+			return buttons.get(n - 1);
+		}
+		return null;
+	}
+
+	private static void collectButtons(Group group, List<RedButton> out) {
+		for (Gizmo gizmo : group.getMembersSnapshot()) {
+			if (gizmo instanceof RedButton) {
+				RedButton button = (RedButton) gizmo;
+				if (button.isVisible() && button.isActive()) {
+					out.add(button);
+				}
+			} else if (gizmo instanceof Group) {
+				collectButtons((Group) gizmo, out);
+			}
+		}
+	}
+
+	private boolean hintsShown = false;
+
+	@Override
+	public void draw() {
+		// numbered hints belong to the topmost window only - background windows
+		// must not advertise keys that the front window consumes
+		if (GamePreferences.keyHints() && liveWindows.size() > 0 && liveWindows.get(liveWindows.size() - 1) == this) {
+			assignKeyHints();
+			hintsShown = true;
+		} else if (hintsShown) {
+			clearKeyHints();
+			hintsShown = false;
+		}
+		super.draw();
+	}
+
+	private void assignKeyHints() {
+		List<RedButton> buttons = new ArrayList<>();
+		collectButtons(this, buttons);
+
+		int numbered = Math.min(buttons.size(), 9);
+		for (int i = 0; i < numbered; i++) {
+			buttons.get(i).setKeyHint(Keys.getKeyLabel(digitKeyCode(i + 1)));
+		}
+		for (int i = numbered; i < buttons.size(); i++) {
+			buttons.get(i).setKeyHint(null);
+		}
+	}
+
+	private void clearKeyHints() {
+		List<RedButton> buttons = new ArrayList<>();
+		collectButtons(this, buttons);
+		for (RedButton button : buttons) {
+			button.setKeyHint(null);
+		}
 	}
 	
 	public void onBackPressed() {

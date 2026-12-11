@@ -4,6 +4,7 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.input.Keys;
 import com.nyrds.platform.input.Touchscreen.Touch;
+import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.TouchArea;
 import com.watabou.utils.Signal;
 
@@ -20,6 +21,11 @@ public class Button extends Component {
 	
 	private int hotKey = -1; // No hotkey by default
 	private Signal.Listener<Keys.Key> keyListener;
+
+	// keyboard hint badge (e.g. the digit a dialog button answers to),
+	// label comes from the assigning policy - not limited to numeric keys
+	private BitmapText keyHint;
+	private String keyHintLabel;
 
 	@Override
 	protected void createChildren() {
@@ -127,6 +133,37 @@ public class Button extends Component {
 		return hotKey;
 	}
 
+	/**
+	 * Show a keyboard hint badge in the top-right corner (null or empty hides
+	 * it). The label is free-form - digits today, any Keys.getKeyLabel text
+	 * tomorrow. Styled per app by {@link #createKeyHint()}; no badge without it.
+	 */
+	public void setKeyHint(String label) {
+		if (label != null && label.equals(keyHintLabel)) {
+			return;
+		}
+		keyHintLabel = label;
+		if (keyHint == null) {
+			keyHint = createKeyHint();
+			if (keyHint == null) {
+				return;
+			}
+			add(keyHint);
+		}
+		if (label == null || label.isEmpty()) {
+			keyHint.setVisible(false);
+			return;
+		}
+		keyHint.text(label);
+		keyHint.setVisible(true);
+		layout();
+	}
+
+	/** app-styled badge text; null in the engine layer - the app picks its font */
+	protected BitmapText createKeyHint() {
+		return null;
+	}
+
 	@Override
     public void layout() {
 		//GLog.debug("hot area: %3.0f %3.0f %3.0f %3.0f", x, y, width, height);
@@ -134,6 +171,11 @@ public class Button extends Component {
 		hotArea.setY(y);
 		hotArea.setWidth(width);
 		hotArea.setHeight(height);
+
+		if (keyHint != null && keyHint.isVisible()) {
+			keyHint.setX(x + width - keyHint.width() - 1);
+			keyHint.setY(y + 1);
+		}
 	}
 	
 	@Override

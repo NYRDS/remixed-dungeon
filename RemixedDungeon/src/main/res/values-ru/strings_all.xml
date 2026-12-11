@@ -2828,6 +2828,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndSettings_GameplaySettings">Геймплей</string>
     <string name="WndSettings_Handedness">Преобладающая рука</string>
     <string name="WndSettings_Immersive">Режим \&quot;погружение\&quot;</string>
+    <string name="WndSettings_KeyHints">Цифровые подсказки на кнопках</string>
     <string name="WndSettings_InGameUiSettings">Настройки интерфейса</string>
     <string name="WndSettings_Music">Музыка</string>
     <string name="WndSettings_Quickslots">Слоты быстрого доступа</string>

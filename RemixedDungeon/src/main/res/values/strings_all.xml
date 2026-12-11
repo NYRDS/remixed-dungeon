@@ -2821,6 +2821,7 @@ Your opinion matters!</string>
     <string name="WndSettings_GameplaySettings">Gameplay</string>
     <string name="WndSettings_Handedness">Handedness</string>
     <string name="WndSettings_Immersive">Immersive mode</string>
+    <string name="WndSettings_KeyHints">Keyboard hints on buttons</string>
     <string name="WndSettings_InGameUiSettings">Ui settings</string>
     <string name="WndSettings_Music">Music</string>
     <string name="WndSettings_Quickslots">Quickslots</string>
