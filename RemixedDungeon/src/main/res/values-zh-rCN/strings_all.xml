@@ -787,6 +787,7 @@
     <string name="Exhumation_NoGrave">这里没有坟墓可以进行施法。</string>
     <string name="Exhumation_Ok">我会服从于你。</string>
     <string name="Exorcism_Info">一句驱逐邪灵的力量之语。对单个敌人造成沉重的神圣伤害——对不死生物伤害加倍，并使其减速。</string>
+    <string name="Exorcism_Name">驱魔</string>
     <string name="ExplodingSkull_Desc">这块漂浮的燃烧头骨看起来相当脆弱，仿佛每一秒都有爆炸的危险。</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">爆炸头骨</string>
@@ -3113,6 +3114,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

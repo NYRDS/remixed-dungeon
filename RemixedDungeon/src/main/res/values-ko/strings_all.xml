@@ -239,6 +239,7 @@
     <string name="BishopQuest_1_1_Prologue">죽은 자들이 안식을 거부한다, 내 아이야. 뼈들이 감옥 복도를 걸어다니고, 썩은 것들이 네크로폴리스에서 기어 나온다. 열 구의 언데드를 안식시켜라, 그러면 네 믿음이 진실함을 알 수 있으리라.</string>
     <string name="BishopQuest_2_1_Epilogue">아, 태양의 정수라니... 향이 다시 이 교회의 공기를 달콤하게 하겠군. 그대의 헌신이 늙은이의 마음을 따뜻하게 하오. 이 물약을 받게 — 내가 직접 만들었소.</string>
     <string name="BishopQuest_2_1_InProgress">저에게 _해바라기 씨앗 세 개_를 가져오세요, 제 아이여. 제단이 기다리고 있습니다.</string>
+    <string name="BishopQuest_2_2_Epilogue">씨앗 속의 달빛... 마치 은총 자체 같구나. 오늘 밤 교회는 은빛 향기로 가득할 것이다. 네 정성을 위해 이 물약을 받아라, 내 아이야.</string>
     <string name="BishopQuest_2_2_InProgress">_월광초 씨앗 세 알_을 가져오너라. 제단이 기다리고 있다.</string>
     <string name="BishopQuest_2_2_Prologue">입문 의식에는 달빛이 깃든 향이 필요하단다, 아이야. _문그레이스 씨앗 세 개_를 가져오너라, 깊은 곳에서 달빛이 머무는 곳에서 채집한 것으로.</string>
     <string name="BishopQuest_3_1_Prologue">걷는 시체들도 자비를 받을 자격이 있단다, 내 아이야. 네가 길들인 _좀비_를 데려오너라 — 내가 제대로 된 의식으로 편히 쉬게 해주마, 그럼 그 고통도 끝날 것이다.</string>
@@ -3111,6 +3112,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

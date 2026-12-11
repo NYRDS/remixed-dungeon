@@ -1000,6 +1000,7 @@
     <string name="ScrollOfUpgrade_Name">مخطوطة ترقية</string>
     <string name="ScrollOfWeaponUpgrade_Info">سيؤدي هذا المخطوطة إلى ترقية سلاح قتال قريب، مما يحسن جودته. على عكس مخطوطة الترقية العادية، لن يدمر هذا الإصدار المتخصص أي سحر على السلاح. بل على العكس، قادر على إضفاء سحر عشوائي على سلاح غير مسحور.</string>
     <string name="ScrollOfWeaponUpgrade_Name">مخطوطة ترقية السلاح</string>
+    <string name="Scroll_Blinded">لا يمكنك قراءة لفافة بينما أنت أعمى</string>
     <string name="Scroll_Name">لفافة \&quot;%s\&quot;</string>
     <string name="Scroll_Runes_12">أنسوز</string>
     <string name="Scroll_Runes_13">إيفاز</string>
@@ -1503,5 +1504,6 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 </resources>

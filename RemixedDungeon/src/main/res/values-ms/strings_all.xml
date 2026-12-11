@@ -242,6 +242,7 @@
     <string name="BishopQuest_1_1_Epilogue">Tuhan memberkati engkau, anakku — orang mati yang gelisah tidur dengan tenang malam ini berkatmu. Tapi wabah keabadian lebih dalam dari tulang. Kembalilah padaku apabila engkau bersedia untuk ujian seterusnya, dan ambil ubat ini untuk lukamu.</string>
     <string name="BishopQuest_1_1_InProgress">Anda telah memberi kedamaian kepada %1$d daripada %2$d mayat hidup, anakku. Teruskan.</string>
     <string name="BishopQuest_1_1_Prologue">Orang mati enggan beristirahat, anakku. Tulang berjalan di lorong penjara, dan benda-benda busuk merayap keluar dari nekropolis. Berikan kedamaian kepada sepuluh orang tidak mati, dan saya akan mengetahui keimanan engkau yang tulus.</string>
+    <string name="BishopQuest_2_1_InProgress">Bawakan saya _tiga biji benih sungrass_, anakku. Altar menunggu.</string>
     <string name="BishopQuest_2_2_Prologue">Upacara inisiasi memerlukan kemenyan yang diberkati bulan, anakku. Bawakan saya _tiga biji benih moongrace_, yang dikumpulkan di tempat di mana sinar bulan bertahan di kedalaman.</string>
     <string name="BishopQuest_3_1_Epilogue">Ritus terakhir diucapkan, dan zombie penurut runtuh menjadi debu yang damai. Dia kini beristirahat dengan sebenarnya. Belas kasihmu menghormatimu, anakku — ambil gulungan ini, awak akan memerlukannya di mana awak akan pergi.</string>
     <string name="BishopQuest_3_1_InProgress">Bawakan kepada saya _zombie_ yang telah dijinakkan, anakku. Rawat dia dengan lembut — dia tidak tahu apa yang dia buat.</string>
@@ -3071,6 +3072,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 
