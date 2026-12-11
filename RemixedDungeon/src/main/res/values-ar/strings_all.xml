@@ -139,6 +139,7 @@
     <string name="Belongings_Name">حقيبة ظهر</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name_Objective">الأسقف</string>
+    <string name="BishopQuest_1_1_Epilogue">أباركك يا بني — الأموات القلقون ينامون بسلام الليلة بفضلِك. لكن طاعون الموتى أعمق من العظام. عد إليّ عندما تكون مستعداً للمحنة التالية، وخذ هذا الشراب لجراحك.</string>
     <string name="BishopQuest_2_1_Epilogue">آه، جوهر الشمس نفسه... سيعطر البخور هواء هذه الكنيسة مجدداً. تفانيك يدفئ قلب شيخٍ عجوز. خذ هذا الشراب — أنا من صنعته بنفسي.</string>
     <string name="BishopQuest_2_2_InProgress">أحضر لي _ثلاث بذور من زهور القمر_، يا بني. المذبح في الانتظار.</string>
     <string name="BishopQuest_2_2_Prologue">طقس التنصيب يتطلب بخوراً مباركاً بالقمر، يا بني. أحضر لي ثلاث بذور من نبات النور القمري، يتم جمعها حيث يخلد ضوء القمر في الأعماق.</string>
@@ -470,6 +471,7 @@
     <string name="GnollTamahawk_Name">tomahawk الغنول</string>
     <string name="Gnoll_BecomeGuardianDesc">أن تصبح حارساً</string>
     <string name="Gnoll_Gender">masculine</string>
+    <string name="GodWrath_Name">غضب الإله</string>
     <string name="Gold_Info">كومة من %d عملات ذهبية.</string>
     <string name="Gold_Name">الذهب</string>
     <string name="GoldenKey_Info">الشقوق الموجودة على هذا المفتاح الذهبي دقيقة ومعقدة. ربما يستطيع فتح قفل صندوق ما؟</string>
@@ -1498,12 +1500,16 @@
     <string name="town_deco_wooden_bench_desc">مقعد، مصنوع من الخشب، يبدو غير مريح للجلوس.</string>
     <string name="town_deco_wooden_bench_name">مجلس خشبي</string>
     <string name="town_deco_wooden_chair_name">كرسي خشبي</string>
+    <string name="town_deco_wooden_drawer_name">درج</string>
     <string name="town_deco_wooden_stairs_name">سلالم</string>
     <string name="town_deco_wooden_table_desc">هذه طاولة خشبية جيدة الصنع.</string>
     <string name="town_deco_wooden_table_name">طاولة خشبية</string>
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
 
 
 </resources>

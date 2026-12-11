@@ -14,6 +14,7 @@
     <string name="AboutScene_OurSite">האתר שלנו:</string>
     <string name="AboutScene_Sound">צליל:</string>
     <string name="AboutScene_SourceCode">קבלת קוד המקור של Remixed Dungeon:</string>
+    <string name="AboutScene_Thanks">תודה מיוחדת ל:</string>
     <string name="AboutScene_Translation">תרגום:</string>
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
     <string name="AboutScene_Txt_Intro">רמיקסד דאנג\'ון מאת NYRDS מבוסס על קוד המקור של Pixel Dungeon מאת Watabou.</string>
@@ -327,6 +328,7 @@
     <string name="DM300_Info1">DM-300 מתקן את עצמו!</string>
     <string name="DM300_Info2">המשימה נכשלה. כיבוי.</string>
     <string name="Dagger_Gender">masculine</string>
+    <string name="Dagger_Info">פגיון ברזל פשוט עם ידית עץ שחוקה היטב.</string>
     <string name="DarkGold_Name">עפרת זהב אפלה</string>
     <string name="DarkSacrifice_Ok">חַיַּי שֶׁלְּךָ!</string>
     <string name="DarkVeilBuff_Info">מסך של חושך מקיף את הבעלים, ומזמן רוח בכל פעם שמתקבל נזק.</string>
@@ -942,6 +944,7 @@
     <string name="ScrollOfChallenge_Info">כאשר נקרא בקול, מגילה זו תשחרר שאגה מאתגרת שתעיר את כל המפלצות ותתריע אותן למיקום הקורא.</string>
     <string name="ScrollOfChallenge_Info1">הגליל משמיע שאגה מאתגרת המהדהדת בכל המבוך!</string>
     <string name="ScrollOfCurse_Name">מגילת קללה</string>
+    <string name="ScrollOfDomination_Info">גלילה זו תכופף את רצונו של יצור אחד בטווח ראייתך. היצור יילחם עבורך עד המוות.</string>
     <string name="ScrollOfDomination_Name">מגילת שליטה</string>
     <string name="ScrollOfIdentify_Info">חושף לצמיתות את כל הסודות של פריט בודד.</string>
     <string name="ScrollOfIdentify_Name">מגילת זיהוי</string>
@@ -1794,5 +1797,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 </resources>

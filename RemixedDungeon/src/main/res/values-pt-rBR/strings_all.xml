@@ -244,6 +244,7 @@
     <string name="BishopNPC_Name_Objective">Bispo</string>
     <string name="BishopQuest_1_1_Epilogue">Abençoo você, meu filho — os mortos inquietos dormem tranquilos esta noite por sua causa. Mas a praga da não-morte vai mais fundo que os ossos. Volte a mim quando estiver pronto para a próxima prova, e pegue esta poção para seus ferimentos.</string>
     <string name="BishopQuest_1_1_InProgress">Você pôs %1$d de %2$d mortos-vivos para descansar, minha criança. Continue.</string>
+    <string name="BishopQuest_1_1_Prologue">Os mortos se recusam a descansar, meu filho. Ossos caminham pelos corredores da prisão, e coisas podres rastejam para fora da necrópole. Faça dez mortos-vivos descansarem, e saberei que sua fé é verdadeira.</string>
     <string name="BishopQuest_2_1_Epilogue">Ah, a própria essência do sol... O incenso adoçará o ar desta igreja novamente. Sua devoção aquece o coração de um velho. Pegue esta poção — eu a preparei eu mesmo.</string>
     <string name="BishopQuest_2_1_InProgress">Traga-me _três sementes de grama-solar_, meu filho. O altar aguarda.</string>
     <string name="BishopQuest_2_1_Prologue">Antes que eu possa passar os mistérios do sacerdócio para você, o altar deve ser preparado. Traga-me _três sementes de capim-sol_ — sua essência dourada faz o melhor incenso.</string>
@@ -2403,6 +2404,7 @@ outro local do nível.</string>
     <string name="VkPlayLink_failed">Não foi possível confirmar a compra. Verifique sua conexão com a internet e tente novamente.</string>
     <string name="VkPlayLink_idle">Faça login com seu VK ID para vincular sua compra e desativar anúncios.</string>
     <string name="VkPlayLink_linked">Anúncios desativados até %s.</string>
+    <string name="VkPlayLink_needGameCenter">Inicie o jogo pelo aplicativo VK Play (Game Center) — ele fornece o bilhete de compra necessário para a vinculação.</string>
     <string name="VkPlayLink_noConnection">Não é possível alcançar o serviço de verificação. Verifique sua conexão com a internet e tente novamente.</string>
     <string name="VkPlayLink_notOwned">A conta do VK Play não possui compra de Remixed Pixel Dungeon.</string>
     <string name="VkPlayLink_row">VK Play: vincular o aplicativo móvel</string>
@@ -3153,6 +3155,8 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
 
 
 
