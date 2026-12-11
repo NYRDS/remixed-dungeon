@@ -288,22 +288,33 @@ public class ModdingMode extends ModdingBase {
         }
 
         if (isAssetExist(src)) {
-            BitmapData baseAsset = BitmapData.decodeStream(getInputStreamBuiltIn(src));
+            // "mod" and "base" streams usually resolve to the same file
+            // (vanilla, or a mod lacking this asset) - re-decoding it just
+            // to compare pixel areas doubles decode cost on every scene switch
+            String baseSrc = resourcesRemap.containsKey(src) ? resourcesRemap.get(src) : src;
+            File baseFile = FileSystem.getInternalStorageFile(baseSrc);
+            File modFile = isModdingAllowed(src)
+                    ? FileSystem.getInternalStorageFile(src)
+                    : FileSystem.getInternalStorageFileBase(src);
 
-            if (baseAsset.bmp == null) {
-                throw new ModError("Bad builtin bitmap: " + src);
+            if (!modFile.equals(baseFile)) {
+                BitmapData baseAsset = BitmapData.decodeStream(getInputStreamBuiltIn(baseSrc));
+
+                if (baseAsset.bmp == null) {
+                    throw new ModError("Bad builtin bitmap: " + src);
+                }
+
+                if (modAsset.getHeight() * modAsset.getWidth() < baseAsset.getWidth() * baseAsset.getHeight()) {
+                    RemixedDungeon.toast("%s image in %s smaller than in Remixed, using base version", src, activeMod());
+                    // the unused decode is a native Gdx2DPixmap with no finalizer -
+                    // dropping it here leaks w*h*4 bytes per texture per scene switch
+                    modAsset.dispose();
+                    return baseAsset;
+                }
+
+                // same for the mod copy when the base version wins or matches
+                baseAsset.dispose();
             }
-
-            if (modAsset.getHeight() * modAsset.getWidth() < baseAsset.getWidth() * baseAsset.getHeight()) {
-                RemixedDungeon.toast("%s image in %s smaller than in Remixed, using base version", src, activeMod());
-                // the unused decode is a native Gdx2DPixmap with no finalizer -
-                // dropping it here leaks w*h*4 bytes per texture per scene switch
-                modAsset.dispose();
-                return baseAsset;
-            }
-
-            // same for the mod copy when the base version wins or matches
-            baseAsset.dispose();
         }
 
         return modAsset;

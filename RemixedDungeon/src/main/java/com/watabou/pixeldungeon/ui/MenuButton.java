@@ -1,7 +1,7 @@
 package com.watabou.pixeldungeon.ui;
 
-import com.nyrds.platform.audio.Sample;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
+import com.nyrds.platform.audio.Sample;
 import com.watabou.noosa.Image;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.scenes.GameScene;

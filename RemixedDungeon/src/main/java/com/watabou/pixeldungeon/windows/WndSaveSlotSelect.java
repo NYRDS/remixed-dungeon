@@ -1,10 +1,10 @@
 package com.watabou.pixeldungeon.windows;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.storage.FileSystem;
@@ -19,7 +19,6 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.GamesInProgress;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
 import com.watabou.pixeldungeon.scenes.GameScene;
-import com.watabou.noosa.Group;
 import com.watabou.pixeldungeon.ui.DonateButton;
 import com.watabou.pixeldungeon.utils.Utils;
 

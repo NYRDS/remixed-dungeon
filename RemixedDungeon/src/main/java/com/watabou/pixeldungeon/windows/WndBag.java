@@ -3,11 +3,11 @@ package com.watabou.pixeldungeon.windows;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
-import com.nyrds.platform.util.StringsManager;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.BuyItemSelector;
 import com.nyrds.pixeldungeon.utils.SellItemSelector;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
+import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.items.EquipableItem;

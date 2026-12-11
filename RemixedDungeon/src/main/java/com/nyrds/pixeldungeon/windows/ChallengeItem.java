@@ -3,7 +3,6 @@ package com.nyrds.pixeldungeon.windows;
 import static com.watabou.pixeldungeon.ui.Window.GAP;
 
 import com.nyrds.LuaInterface;
-
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;

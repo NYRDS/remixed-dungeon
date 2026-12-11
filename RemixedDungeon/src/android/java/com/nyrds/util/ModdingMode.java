@@ -332,7 +332,13 @@ public class ModdingMode extends ModdingBase{
 				return modAsset;
 			}
 
-			if(isAssetExist(resName)) {
+			// true only when the decode above came from the mod dir;
+			// otherwise it already IS the builtin asset and re-decoding
+			// the same file just to compare pixel areas is pure waste
+			boolean decodedFromMod = !mActiveMod.equals(REMIXED) && isModdingAllowed(resName)
+					&& FileSystem.getExternalStorageFile(mActiveMod + "/" + resName).exists();
+
+			if(decodedFromMod && isAssetExist(resName)) {
 				BitmapData baseAsset = BitmapData.decodeStream(getInputStreamBuiltIn(resName));
 
 				if(baseAsset.bmp==null) {

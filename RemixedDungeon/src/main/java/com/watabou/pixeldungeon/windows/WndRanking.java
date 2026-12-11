@@ -1,16 +1,14 @@
 package com.watabou.pixeldungeon.windows;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.windows.ScriptedWindow;
-import com.nyrds.platform.util.StringsManager;
-
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.EventCollector;
-import java.lang.ref.WeakReference;
+import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.ui.Window;
-import com.watabou.pixeldungeon.utils.GLog;
+import java.lang.ref.WeakReference;
 
 /**
  * The ranking-window shell (windows r2 s6): the layout moved to

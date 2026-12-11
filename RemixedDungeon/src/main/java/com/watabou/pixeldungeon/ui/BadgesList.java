@@ -2,7 +2,6 @@
 package com.watabou.pixeldungeon.ui;
 
 import com.nyrds.LuaInterface;
-
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.util.GuiProperties;

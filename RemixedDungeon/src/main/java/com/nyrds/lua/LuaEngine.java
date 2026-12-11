@@ -7,13 +7,13 @@ package com.nyrds.lua;
 
 import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.platform.lua.PlatformLuajavaLib;
-import com.nyrds.util.ModdingMode;
 import com.nyrds.util.ModError;
+import com.nyrds.util.ModdingMode;
 import com.watabou.pixeldungeon.utils.GLog;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.Reader;
 import java.io.InputStreamReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
