@@ -1253,6 +1253,7 @@
     <string name="LastLevel_TileHighGrass">熾火茸</string>
     <string name="LastLevel_TileStatue">柱</string>
     <string name="LastLevel_TileWater">冷たい溶岩</string>
+    <string name="LastRites_Info">その場所で行われる葬儀。その周囲2マス以内のアンデッドは焼かれ、弱体化する。</string>
     <string name="LastRites_Name">臨終の儀</string>
     <string name="LastShopLevel_TileDescDeco">ここにはいくつかのタイルが欠けている。</string>
     <string name="LastShopLevel_TileDescEmptySP">厚手のカーペットが床を覆っている。</string>
@@ -3142,6 +3143,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

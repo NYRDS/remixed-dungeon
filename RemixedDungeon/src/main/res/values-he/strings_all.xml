@@ -281,6 +281,7 @@
     <string name="ClassArmor_NotEquipped">אתה צריך ללבוש את השריון הזה כדי להשתמש בכוח המיוחד שלו!</string>
     <string name="Claymore_Gender">masculine</string>
     <string name="Claymore_Name">Claymore</string>
+    <string name="CloakBuff_Info">גלימה אפלה מסתירה אותך בצללים, מה שהופך אותך לפחות גלוי לאויבים.</string>
     <string name="CloakBuff_Name">מוסתר</string>
     <string name="CloakSpell_EnemiesNearby">אי אפשר להיכנס לצל כשאויבים נמצאים בקרבת מקום.</string>
     <string name="CloakSpell_Name">גלימה</string>
@@ -1793,4 +1794,5 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 </resources>
