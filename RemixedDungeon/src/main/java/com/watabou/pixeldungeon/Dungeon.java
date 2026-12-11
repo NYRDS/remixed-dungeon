@@ -1160,10 +1160,12 @@ public class Dungeon {
     }
 
     private static void loadGame(String fileName, boolean fullLoad) throws IOException {
+        // pending async save writes must land before anything reads saves -
+        // outside the lock: holding stepLock across the drain freezes render
+        // for no reason (T2 prework)
+        SaveIO.flush(3000);
         synchronized (GameLoop.stepLock) {
             try {
-                // pending async save writes must land before anything reads saves
-                SaveIO.flush(3000);
                 GameLoop.loadingOrSaving.incrementAndGet();
 
                 val bundle = gameBundle(fileName);
@@ -1195,10 +1197,12 @@ public class Dungeon {
     @NotNull
     @SneakyThrows
     public static Level loadLevel(Position next) {
+        // pending async save writes must land before anything reads saves -
+        // outside the lock: holding stepLock across the drain freezes render
+        // for no reason (T2 prework)
+        SaveIO.flush(3000);
         synchronized (GameLoop.stepLock) {
             try {
-                // pending async save writes must land before anything reads saves
-                SaveIO.flush(3000);
                 GameLoop.loadingOrSaving.incrementAndGet();
 
                 String levelId = next.levelId;

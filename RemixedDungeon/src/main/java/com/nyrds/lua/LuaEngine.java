@@ -15,9 +15,9 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import lombok.Synchronized;
 import org.apache.commons.io.input.BOMInputStream;
 import org.jetbrains.annotations.NotNull;
@@ -166,7 +166,10 @@ public class LuaEngine implements ResourceFinder {
 		// Cache the compiled prototype per file: invoking it again still
 		// produces a fresh module table per instance, minus the recompile.
 		final LuaValue originalLoadfile = globals.get("loadfile");
-		final Map<String, LuaValue> prototypeCache = new HashMap<>();
+		// concurrent: hit from every per-instance module compile (each mob ctor);
+		// today all lua still runs game-thread-serialized, but T2 (bd gox0) will
+		// run generation lua on a generator thread - this map must not corrupt
+		final Map<String, LuaValue> prototypeCache = new ConcurrentHashMap<>();
 		globals.set("loadfile", new VarArgFunction() {
 			@Override
 			public Varargs invoke(Varargs args) {
