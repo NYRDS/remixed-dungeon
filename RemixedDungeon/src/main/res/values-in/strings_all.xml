@@ -244,7 +244,9 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Uskup</string>
     <string name="BishopNPC_Name_Objective">Uskup</string>
+    <string name="BishopQuest_1_1_InProgress">Anda telah memberi kedamaian kepada %1 dari %2 mayat hidup, anakku. Teruskan.</string>
     <string name="BishopQuest_1_1_Prologue">Mayat menolak untuk beristirahat, anakku. Tulang berjalan di lorong penjara, dan benda-benda busuk merayap keluar dari nekropolis. Istirahatkan sepuluh makhluk tak hidup, dan aku akan tahu imanmu yang tulus.</string>
+    <string name="BishopQuest_2_1_Epilogue">Ah, esensi matahari itu sendiri... Kemenyan akan mempermanis udara gereja ini lagi. Ketabahanmu menghangatkan hati lelaki tua ini. Ambil ramuan ini — aku yang membuatnya sendiri.</string>
     <string name="BishopQuest_2_2_InProgress">Bawakan padaku _tiga benih moongrace_, anakku. Altar menunggu.</string>
     <string name="BishopQuest_3_1_Epilogue">Upacara terakhir diucapkan, dan zombie jinak runtuh menjadi debu yang damai. Dia kini benar-benar beristirahat. Belas kasihmu memuliakanmu, anakku — ambil gulungan ini, kau akan membutuhkannya di tempat yang kau tuju.</string>
     <string name="BishopQuest_3_1_Prologue">Bahkan mati-mati yang berjalan pun layak mendapat belas kasih, anakku. Bawakan _zombie_ yang telah kamu jinakkan — aku akan memulangkannya dengan upacara yang benar, dan penderitaannya akan berakhir.</string>
@@ -2361,6 +2363,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="VileEssence_Name">Esensi Jahat</string>
     <string name="Viscosity_Status">penundaan %d</string>
     <string name="Viscosity_Txt">%s kelekatan</string>
+    <string name="VkPlayLink_desc">Membeli Remixed Pixel Dungeon untuk PC di VK Play? Masuk dengan ID VK yang sama dan iklan di versi mobile ini akan dinonaktifkan.</string>
     <string name="VkPlayLink_done">Selesai! Iklan dinonaktifkan hingga %s.</string>
     <string name="VkPlayLink_doneDesktop">Selesai! Akun tertaut. Masuk dengan VK ID yang sama di versi mobile untuk menonaktifkan iklan di sana.</string>
     <string name="VkPlayLink_idle">Masuk dengan ID VK Anda untuk menautkan pembelian dan menonaktifkan iklan.</string>
@@ -3112,6 +3115,9 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
+
 
 
 

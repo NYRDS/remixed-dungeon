@@ -896,6 +896,7 @@
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gnoll_Name">ノールスカウト</string>
     <string name="Gnoll_Name_Objective">ノールスカウト</string>
+    <string name="GodWrath_Info">神の審判による聖なる炎。単体の敵に重い神聖ダメージを与える — ありふれた生物であれ怪物であれ、天罰から逃れることはない。</string>
     <string name="Gold_Collect">金貨を集めて後で商店で使おう。</string>
     <string name="Gold_Info">%dゴールドコインの山</string>
     <string name="Gold_Info1">ゴールド1枚</string>
@@ -1442,6 +1443,7 @@
     <string name="Mob_GoingTo">もう行っている!</string>
     <string name="Mob_Guarding">この場所を守っている！</string>
     <string name="Mob_ItemUse">%1$sが%2$sを使用</string>
+    <string name="Mob_PetDied">ペットが死亡しました：%s</string>
     <string name="Mob_ReadyForOrder">%sは命令を待っている。</string>
     <string name="Mob_StaAmokStatus">%1$sが暴走している</string>
     <string name="Mob_StaControlledStatus">この%sは既に不浄なものに精神を支配されている</string>
@@ -3144,6 +3146,8 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
+
 
 
 

@@ -666,6 +666,7 @@
     <string name="Level_TileDescHighGrass">النباتات الكثيفة تحجب الرؤية.</string>
     <string name="Level_TileDescInactiveTrap">لقد تم تفعيل الفخ من قبل وهو لم يعد خطيراً.</string>
     <string name="Level_TileDescLockedDoor">هذا الباب مغلق، تحتاج إلى مفتاح مطابق لفتحه.</string>
+    <string name="Level_TileDescWell">بئر غامض. يمكنك الشعور بالقوة السحرية المنبعثة منه.</string>
     <string name="Level_TileEmbers">جمرة</string>
     <string name="Level_TileEmptyWell">بئر فارغ</string>
     <string name="Level_TileEntrance">مدخل العمق</string>
@@ -808,6 +809,7 @@
     <string name="Pickaxe_Gender">feminine</string>
     <string name="Pickaxe_InsufficientStr">قوة غير كافية للتعدين!</string>
     <string name="Pickaxe_Name">كريكة</string>
+    <string name="Piercing_Name_0">%s نافذ</string>
     <string name="Piranha_Gender">feminine</string>
     <string name="PirateSet_Info">آر! هل تملك الشجاعة للانضمام إلى رفاقنا!? أم أنك مجرد فأر يابسة آخر؟ آمل أن لا، لأن هذا الشيء للقراصنة فقط في النهاية، آه، أعني.. آر!</string>
     <string name="PlagueDoctorMaskHood_Name">قناع طبيب الطاعون مع غطاء رأس</string>
@@ -1135,6 +1137,7 @@
     <string name="SurfaceScene_GameOver">انتهت اللعبة</string>
     <string name="SuspiciousRat_Gender">feminine</string>
     <string name="SuspiciousRat_Info1">الفأر المشبوه يرتجف بعنف.</string>
+    <string name="SuspiciousRat_Name_Objective">فأر مشبوه</string>
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">سرب ذباب</string>
     <string name="Swing_Name_1">%s البري</string>
@@ -1507,6 +1510,9 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
 
 
 

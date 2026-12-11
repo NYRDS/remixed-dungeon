@@ -179,6 +179,7 @@
     <string name="CagedKobold_Name">קובולד כלוא</string>
     <string name="CagedKobold_Name_Objective">קובולד בכלוב</string>
     <string name="CagedKobold_Quest_End">אוי, תודה לך, תודה רבה! איך הצלחת למצוא את המפתח? אתה... אתה השמדת את הנשק?! זה מדהים! אתה יודע מה, אמרתי שאעזור לך, ואני חושב שאני יודע את הדרך הטובה ביותר. אני אשאר איתך לזמן מה. * הקובולד הכלוא הפך לנר</string>
+    <string name="Calm_Cast">%s נרגע.</string>
     <string name="CandleOfMindVision_Info">נראה כמו נר רגיל, לא משהו שהיית מצפה למצוא בצינוק מסוכן. מוזר שזה די חם למגע, למרות שזה עדיין לא הודלק.</string>
     <string name="CandleOfMindVision_Info_Exhausted">הנר דלק וכבה, הוא כבר לא נדלק כשאתה מחזיק בו. נראה שלא תוכל להשתמש בו יותר.</string>
     <string name="CandleOfMindVision_Info_Lighted">הנר נדלק ברגע שהוצאת אותו מתרמילך. הלהבה פולטת אור סגול חלש, וכשאתה מביט דרכו, כל המפלצות הקרובות נראות לעיניך.</string>
@@ -395,6 +396,7 @@
     <string name="ElvenBow_Info">דוגמה יוצאת דופן לאומנות אלפים. ברור שהוא יעיל ומדויק יותר מקשת עץ רגילה.</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Name">פגיון אלפים</string>
+    <string name="EncumbranceBuff_CharAct_4">חסר לי הכוח להשתמש ב-%s במלוא הפוטנציאל שלו.</string>
     <string name="EncumbranceBuff_Name">עול</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EquipableItem_ACUnequip">לְהַסִיר</string>
@@ -1290,6 +1292,7 @@
     <string name="WndPriest_Instruction2_m">ברוך הבא בני, ברוך הבא לכנסייה הקדושה של סנטה הגדול, אדון המעמקים!</string>
     <string name="WndPriest_Instruction_f">ברוכה הבאה בתי, ברוכה הבאה לכנסייה הקדושה של סנטה הגדול, אדון המעמקים! לצערי איני יכול לאפשר לך לעבור כרגע, כי המבנה נמצא בשיפוץ, אבל אם את זקוקה לעזרה, אני יכול לספק שירותי ריפוי ואוכל רק עבור %d מטבעות זהב!</string>
     <string name="WndPriest_Instruction_m">ברוך הבא בני, ברוך הבא לכנסייה הקדושה של סנטה הגדול, אדון המעמקים! לצערי איני יכול לאפשר לך לעבור כרגע, כי המבנה נמצא בשיפוץ, אבל אם אתה זקוק לעזרה, אני יכול לספק שירותי ריפוי ואוכל רק עבור %d מטבעות זהב!</string>
+    <string name="WndPriest_Title">כהן העיר</string>
     <string name="WndRanking_StaChallenges">אתגרים</string>
     <string name="WndRanking_StaEnemies">מפלצות שנהרגו</string>
     <string name="WndRanking_StaGold">זהב שנאסף</string>
@@ -1797,6 +1800,9 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 
 

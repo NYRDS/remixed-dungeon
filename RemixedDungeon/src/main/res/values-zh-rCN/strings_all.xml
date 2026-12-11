@@ -899,6 +899,7 @@
     <string name="Gnoll_Name">豺狼斥候</string>
     <string name="Gnoll_Name_Objective">豺狼斥候</string>
     <string name="GodWrath_Info">神圣审判的圣火。对单个敌人造成沉重的神圣伤害——无论凡人还是怪物，无法逃脱天谴。</string>
+    <string name="GodWrath_Name">神罚</string>
     <string name="Gold_Collect">收集金币以便在之后的商店里消费</string>
     <string name="Gold_Info">一堆金币，总共 %d 枚</string>
     <string name="Gold_Info1">一枚金币</string>
@@ -3114,6 +3115,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 
