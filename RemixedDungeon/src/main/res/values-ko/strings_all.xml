@@ -1735,6 +1735,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Potion_SureThrow">정말 던질건가요? 대부분의 경우에서 이런 물약들은 마시는 것이 타당할 것입니다.</string>
     <string name="Potion_Yes">네, 내가 뭘 하려는지 잘 알고 있습니다.</string>
     <string name="PriestArmor_ACSpecial">성화</string>
+    <string name="PriestArmor_NotPriest">이 갑옷은 사제만 사용할 수 있습니다!</string>
     <string name="Prison_TileDescBookshelf">이건 아마 감옥 도서관의 흔적일 것이다. 불에 탈 것 같은데?</string>
     <string name="Prison_TileDescDeco">복도에 오래된 핏자국이 남아 있다.</string>
     <string name="Prison_TileWater">검고 차가운 물</string>
@@ -3119,6 +3120,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

@@ -2377,6 +2377,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="VkPlayLink_desc">Membeli Remixed Pixel Dungeon untuk PC di VK Play? Masuk dengan ID VK yang sama dan iklan di versi mobile ini akan dinonaktifkan.</string>
     <string name="VkPlayLink_done">Selesai! Iklan dinonaktifkan hingga %s.</string>
     <string name="VkPlayLink_doneDesktop">Selesai! Akun tertaut. Masuk dengan VK ID yang sama di versi mobile untuk menonaktifkan iklan di sana.</string>
+    <string name="VkPlayLink_failed">Tidak dapat mengonfirmasi pembelian. Periksa koneksi internet Anda dan coba lagi.</string>
     <string name="VkPlayLink_idle">Masuk dengan ID VK Anda untuk menautkan pembelian dan menonaktifkan iklan.</string>
     <string name="VkPlayLink_notOwned">Akun VK Play tidak memiliki pembelian Remixed Pixel Dungeon.</string>
     <string name="VkPlayLink_signIn">Masuk melalui VK ID</string>
@@ -3126,6 +3127,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

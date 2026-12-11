@@ -2754,6 +2754,7 @@
     <string name="WndSettings_Handedness">Handpreferentie</string>
     <string name="WndSettings_Immersive">Immersieve modus</string>
     <string name="WndSettings_InGameUiSettings">Interface-instellingen</string>
+    <string name="WndSettings_KeyHints">Toetsenbordhints op knoppen</string>
     <string name="WndSettings_Music">Muziek</string>
     <string name="WndSettings_Quickslots">Sneltoetsen</string>
     <string name="WndSettings_RecordVideo">Video-opname</string>
@@ -3113,6 +3114,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 
 
 

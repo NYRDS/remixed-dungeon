@@ -564,6 +564,7 @@
     <string name="HungerBuff_Name2">يموت من الجوع</string>
     <string name="Hunger_Hungry_0">أنت جائع.</string>
     <string name="Hunger_Hungry_2">أنت جائع.</string>
+    <string name="Hunger_Starving_2">أنت تموت جوعاً!</string>
     <string name="HuntressArmor_Desc">يمكن للصياد في مثل هذا الرداء أن يخلق مروحة من الشفرات الشبحية. سيستهدف كل من هذه الشفرات عدواً واحداً في مجال رؤية الصياد، مسبباً ضرراً يعتمد على سلاحه القريب الحالي.</string>
     <string name="HuntressArmor_Name">رداء الصياد</string>
     <string name="HuntressArmor_NoEnemies">لا يوجد أعداء في الأفق</string>
@@ -1512,6 +1513,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

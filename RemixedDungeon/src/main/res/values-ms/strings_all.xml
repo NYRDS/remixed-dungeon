@@ -1729,6 +1729,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Potion_SureDrink">Anda pasti mahu minum posyen ini? Dalam kebanyakan situasi anda patut lempar posyen tersebut kepada pihak musuh.</string>
     <string name="Potion_SureThrow">Anda pasti mahu minum posyen ini? Dalam kebanyakan situasi anda patut minum posyen.</string>
     <string name="Potion_Yes">Ya, Saya tahu apa yang perlu dibuat</string>
+    <string name="PriestArmor_ACSpecial">MENYUCIKAN</string>
     <string name="Prison_TileDescBookshelf">Ia berkemungkinan sisa-sisa perpustakaan penjara. Ada kesan terbakar?</string>
     <string name="Prison_TileDescDeco">Ada titisan darah lama di atas lantai.</string>
     <string name="Prison_TileWater">Air sejuk yang gelap.</string>
@@ -3084,6 +3085,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

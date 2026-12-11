@@ -311,6 +311,7 @@
     <string name="BlessedBuff_Info">祝福に触れた人々に、正確さと身軽さが訪れますように！</string>
     <string name="BlessedBuff_Name">祝福</string>
     <string name="BlessingSpell_Cast">%s は祝福された。</string>
+    <string name="BlessingSpell_Name">祝福</string>
     <string name="BlindnessBuff_Info">完全に目が見えなくなり、周囲の音だけが聞こえる。</string>
     <string name="BlindnessBuff_Name">盲目</string>
     <string name="BloodTransfusion_Drained">ペットからあなたに生命力が流れ込む。</string>
@@ -3150,6 +3151,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

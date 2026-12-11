@@ -1093,6 +1093,7 @@
     <string name="Statue_Name">פסל מונפש</string>
     <string name="Stench_Txt">%s של סירחון</string>
     <string name="StrongShield_desc">המגן המלבני הזה מצופה בלוחות ברזל ומקושט בבד צבעוני. הוא כבד משמעותית, אך מסוגל לחסום נזק רב יותר.</string>
+    <string name="StunBuff_Name">הלום</string>
     <string name="Stylus_ACInscribe">חָרֹת</string>
     <string name="Stylus_Info">עט מיסטי זה עשוי מאבן כהה וקשה במיוחד. בעזרתו ניתן לחרוט גליף או רונה, אך העט הוא זה שקובע מה ייחרט, לא אתה.</string>
     <string name="Stylus_Inscribed">אתה חרת את %1 על %2 שלך</string>
@@ -1802,6 +1803,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

@@ -2478,6 +2478,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndCryptoDonate_warningText">CẢNH BÁO: Luôn xác minh địa chỉ trước khi gửi tiền. Các giao dịch tiền điện tử không thể đảo ngược!</string>
     <string name="WndCustomizations_Title">Tùy chỉnh</string>
     <string name="WndDonate_commonDonateText">Remixed Dungeon - miễn phí cho tất cả mọi người và mãi mãi như vậy.\n\nTuy nhiên, bạn có thể giúp chúng tôi làm cho trò chơi còn tốt hơn nữa.\n\nNgoài lời cảm ơn chân thành, bạn sẽ nhận được một số cải tiến thẩm mỹ.</string>
+    <string name="WndDonate_donate"> quyên góp: </string>
     <string name="WndDonate_gold">vàng</string>
     <string name="WndDonate_goldDonate">quyên góp vàng</string>
     <string name="WndDonate_goldDonateText">Cảm ơn sự giúp đỡ của bạn</string>
@@ -3015,6 +3016,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
