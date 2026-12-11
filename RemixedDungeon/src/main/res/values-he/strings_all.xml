@@ -818,6 +818,7 @@
     <string name="Potential_Txt">%s של פוטנציאל</string>
     <string name="PotionOfExperience_Name">שיקוי ניסיון</string>
     <string name="PotionOfFrost_Info">בחשיפה לאוויר הפתוח, הכימיקל הזה יתאדה לענן מקפיא, שיגרום לכל יצור שבא איתו במגע לקפוא במקום, בלי יכולת לפעול או לזוז.</string>
+    <string name="PotionOfFrost_Name">שיקוי כפור</string>
     <string name="PotionOfInvisibility_Info">שתיית שיקוי זה תהפוך אותך לבלתי נראה זמנית. בעודך בלתי נראה, אויבים לא יוכלו לראות אותך. תקיפת אויב, כמו גם שימוש במקל או מגילה מול עיניהם, יבטלו את האפקט.</string>
     <string name="PotionOfLiquidFlame_Name">שיקוי להבה נוזלית</string>
     <string name="PotionOfMana_Info">השיקוי הזה ישחזר את האנרגיה הרוחנית שלך.</string>
@@ -1800,6 +1801,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

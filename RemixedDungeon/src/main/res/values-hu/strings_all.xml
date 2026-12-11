@@ -1016,6 +1016,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="HeroClass_PlagueDoctorPerks_4">Plague Doctors szenvednek nagy pontatlansági büntetést a kedvenc Bor Saw nélkül a kezükben, és nem használhatnak távolsági fegyvereket.</string>
     <string name="HeroClass_Priest">Pap</string>
     <string name="HeroClass_PriestPerks_0">A papok 12 erőponttal és egy negyedbotral kezdenek.</string>
+    <string name="HeroClass_PriestPerks_1">A papok 25%-kal több sebzést okoznak a nemhullóknak, és 25%-kal kevesebb sebzést kapnak tőlük. A démonok ellen ezek a bónuszok felére csökkennek.</string>
     <string name="HeroClass_PriestPerks_2">A papok manát használnak az Isteni varázslatokhoz: Áldás, Szent Víz, Exorzizmus, Utolsó Áldozat, Isten Haragja és Anatema.</string>
     <string name="HeroClass_PriestPerks_3">A pap harcruháit lehet szólítani a Megszenteléshez: egy szent robbanás, ami elégeti a közeledő szörnyeket (a démonok felét kapják a sebzést) és megáldja a viselőt.</string>
     <string name="HeroClass_PriestPerks_5">A papok 12 manaponttal indulnak.</string>
@@ -3113,6 +3114,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

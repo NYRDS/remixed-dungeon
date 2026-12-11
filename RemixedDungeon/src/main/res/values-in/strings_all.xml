@@ -773,6 +773,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Exhumation_Name">penggalian</string>
     <string name="Exhumation_NoGrave">Tidak ada kuburan di sini untuk melakukan penggalian.</string>
     <string name="Exhumation_Ok">Aku akan menurutimu.</string>
+    <string name="Exorcism_Info">Kata kekuatan pengusiran. Menimbulkan kerusakan suci yang berat pada satu musuh — dilipatgandakan melawan para tidak mati, yang juga diperlambat olehnya.</string>
     <string name="ExplodingSkull_Desc">Tengkorak yang mengambang dan terbakar ini tampak sangat rapuh, dan sepertinya akan pecah berkeping-keping setiap saat.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">tengkorak meledak</string>
@@ -3115,6 +3116,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

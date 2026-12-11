@@ -2386,6 +2386,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="VkPlayLink_doneDesktop">完了！アカウントがリンクされました。モバイル版で同じVK IDでサインインすると、そちらの広告が無効になります。</string>
     <string name="VkPlayLink_idle">VK IDでサインインして購入をリンクし、広告を無効にします。</string>
     <string name="VkPlayLink_noConnection">検証サービスに接続できません。インターネット接続を確認して、もう一度お試しください。</string>
+    <string name="VkPlayLink_notOwned">このVK PlayアカウントにはRemixed Pixel Dungeonの購入履歴がありません。</string>
     <string name="VkPlayLink_title">VK Play PC版</string>
     <string name="VkPlayLink_waiting">VK IDサインインを待っています。ブラウザで完了してください。このウィンドウは自動的に更新されます。</string>
     <string name="WandHolster_Info">エキゾチックな動物の革を使用したスリムなホルダー。 %d 本までの杖をコンパクトに収納することが出来る。</string>
@@ -3146,6 +3147,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

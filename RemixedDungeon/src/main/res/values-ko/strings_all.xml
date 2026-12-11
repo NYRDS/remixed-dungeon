@@ -2373,6 +2373,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="VkPlayLink_needGameCenter">VK Play 앱(Game Center)으로 게임을 실행하세요 — 연동에 필요한 구매 티켓을 제공합니다.</string>
     <string name="VkPlayLink_noConnection">인증 서비스에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.</string>
     <string name="VkPlayLink_notOwned">VK Play 계정에 Remixed Pixel Dungeon 구매 내역이 없습니다.</string>
+    <string name="VkPlayLink_title">VK Play PC 버전</string>
     <string name="WandHolster_Info">이 얇은 마법 막대 보관함은 이국적인 동물의 가죽으로 만들었습니다. 이것은 당신에게 %d개의 마법 막대를 보관할 수 있게 해줍니다.</string>
     <string name="WandHolster_Name">마법 막대 보관함</string>
     <string name="WandMaker_Berry1">오, 이런 장소에서 이렇게 괜찮은 사람을 만나서 기쁘네! 난 여기 희귀한 재료를 찾으러 왔어 - _썩은딸기의 씨_라네. 마법을 사용하는 사람으로서, 마법 사용자로서 여기의 몬스터로부터 자기보호는 할 수 있지만 부끄럽게도 길을 잃어버렸다네. 날 도와주지 않겠나? 날 도와 준다면 내 최고의 마법봉으로 기꺼이 보상하겠네.</string>
@@ -3115,6 +3116,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 
