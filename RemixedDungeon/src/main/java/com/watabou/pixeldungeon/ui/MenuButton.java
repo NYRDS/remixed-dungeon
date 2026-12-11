@@ -1,6 +1,7 @@
 package com.watabou.pixeldungeon.ui;
 
 import com.nyrds.platform.audio.Sample;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.watabou.noosa.Image;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -12,12 +13,25 @@ import lombok.SneakyThrows;
 class MenuButton extends ImageButton {
 
 	private final Class<? extends Window> wndClass;
+	private final String scriptedId;
 	private boolean enabled = true;
 
 	public MenuButton(Image image, Class<? extends Window> _wndClass) {
 		super(image);
 
 		wndClass = _wndClass;
+		scriptedId = null;
+
+		width += 4;
+		height += 4;
+	}
+
+	// the scripted-window launcher (windows r2 s6: WndInGameMenu is lua)
+	public MenuButton(Image image, String _scriptedId) {
+		super(image);
+
+		wndClass = null;
+		scriptedId = _scriptedId;
 
 		width += 4;
 		height += 4;
@@ -57,7 +71,11 @@ class MenuButton extends ImageButton {
 	@SneakyThrows
 	protected void onClick() {
 		if (enabled) {
-			GameScene.show(wndClass.newInstance());
+			if (scriptedId != null) {
+				ScriptedWindow.show(scriptedId);
+			} else {
+				GameScene.show(wndClass.newInstance());
+			}
 		}
 	}
 }

@@ -473,4 +473,25 @@ public class GameLoop {
             }
         }
     }
+
+    // the settings widgets (checkbox/selector/slider in ScriptedWindow) fire
+    // REPEATEDLY and hand a new label back: the callback stays registered and
+    // the first result returns to the java caller (a string applies as the
+    // widget label)
+    public static LuaValue callWindowCallbackRet(int callbackId, Object... params) {
+        LuaValue callbacks = LuaEngine.getGlobals().get("WindowCallbacks");
+
+        if (callbacks != null && callbacks.istable()) {
+            LuaValue callback = callbacks.get(callbackId);
+            if (callback != null && callback.isfunction()) {
+                LuaValue[] luaParams = new LuaValue[params.length];
+                for (int i = 0; i < params.length; i++) {
+                    luaParams[i] = CoerceJavaToLua.coerce(params[i]);
+                }
+
+                return callback.invoke(luaParams).arg1();
+            }
+        }
+        return LuaValue.NIL;
+    }
 }

@@ -1,7 +1,6 @@
-
 package com.watabou.pixeldungeon.ui;
 
-import com.watabou.pixeldungeon.windows.WndSettings;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 
 public class PrefsButton extends ImageButton {
 	
@@ -12,6 +11,6 @@ public class PrefsButton extends ImageButton {
 	
 	@Override
 	protected void onClick() {
-		getParent().add( new WndSettings() );
+		ScriptedWindow.show("wndSettings");
 	}
 }

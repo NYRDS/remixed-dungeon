@@ -117,7 +117,24 @@
 --                                        blank when the bag overflows padding)
 --                the tap fires onCell with the 1-based cell index WITHOUT
 --                hiding the window (bag stays open, the popup stacks on top)
+--   { iconButton = { icon = <Image>, onClick = fn } }
+--                a bare tappable icon (the java SimpleButton - the slot
+--                picker's delete/sync buttons); the tap fires its own
+--                onClick WITHOUT hiding the window
 --   { pad = 2 }  a fixed-height invisible spacer row
+--
+-- SETTINGS widgets (the java WndMenuCommon family; handlers fire REPEATEDLY -
+-- they stay registered, and a handler RETURNING a string re-labels the
+-- selector's middle button, the java s.setText(...) pattern):
+--   { checkbox = { label = "...", checked = true, onClick = fn(checked) } }
+--                the java MenuCheckBox - CHECKED/UNCHECKED icon at the row's
+--                right edge, tap toggles WITHOUT hiding; fn gets the new state
+--   { selector = { label = "...", onPlus = fn, onMinus = fn, onDefault = fn } }
+--                the java Selector - minus icon button, label button, plus
+--                icon button in a row; onDefault fires on the label tap
+--   { slider = { label = "...", min = 0, max = 10, value = N,
+--                minLabel = "0", maxLabel = "1", onChange = fn(value) } }
+--                the java Slider (fps/sfx/music rows); fn gets the new value
 --
 -- Buttons are numbered in document order (depth first, left to right); the
 -- onClick receives that 1-based index. Pressing a button hides the window
@@ -206,6 +223,23 @@ local function wireIconText(rows)
             end
             if row.imageButton then
                 row.imageButton.callback = register(row.imageButton.onClick)
+            end
+            if row.iconButton then
+                row.iconButton.callback = register(row.iconButton.onClick)
+            end
+            -- settings widgets (windows r2 s6): these fire REPEATEDLY through
+            -- callWindowCallbackRet - the id stays registered, and a returned
+            -- string applies as the widget label (selector re-label pattern)
+            if row.checkbox then
+                row.checkbox.onClick = register(row.checkbox.onClick)
+            end
+            if row.selector then
+                row.selector.onPlus    = register(row.selector.onPlus)
+                row.selector.onMinus   = register(row.selector.onMinus)
+                row.selector.onDefault = register(row.selector.onDefault)
+            end
+            if row.slider then
+                row.slider.onChange = register(row.slider.onChange)
             end
             if row.h then
                 wireIconText(row.h)

@@ -752,7 +752,7 @@ public class Hero extends Char {
     public static void reallyDie(Hero hero, final NamedEntityKind cause) {
 
         if (hero.getDifficulty() < 2 && !Game.isPaused()) {
-            GameScene.show(new WndSaveSlotSelect(false, StringsManager.getVar(R.string.Hero_AnotherTry)));
+            WndSaveSlotSelect.show(false, StringsManager.getVar(R.string.Hero_AnotherTry));
             return;
         }
 

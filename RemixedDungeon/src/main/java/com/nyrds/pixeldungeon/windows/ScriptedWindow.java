@@ -12,6 +12,8 @@ import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.util.GuiProperties;
+import com.nyrds.util.ModdingBase;
+import com.nyrds.util.ModdingMode;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
@@ -29,18 +31,23 @@ import com.watabou.pixeldungeon.items.Heap;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
+import com.watabou.pixeldungeon.ui.CheckBox;
 import com.watabou.pixeldungeon.ui.ItemSlot;
 import com.watabou.pixeldungeon.ui.RedButton;
+import com.watabou.pixeldungeon.ui.Slider;
 import com.watabou.pixeldungeon.ui.ScrollPane;
+import com.watabou.pixeldungeon.ui.SimpleButton;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.IconTitle;
+import com.watabou.pixeldungeon.windows.Selector;
 import com.watabou.pixeldungeon.windows.ItemPlaceholder;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
@@ -242,7 +249,10 @@ public class ScriptedWindow extends Window {
                 add(st);
                 stabs.add(st);
             }
-            selectTab(0);
+            // spec key tab = N (1-based): the initially selected page (the
+            // save-slot picker opens on the hero's own difficulty)
+            int initialTab = spec.get("tab").optint(1);
+            selectTab(Math.max(0, Math.min(tabCount - 1, initialTab - 1)));
             // WndTabbed.resize: the strip hangs below the window box, the
             // camera must cover it (recentred like the window itself)
             camera.resize((int) chrome.width, chrome.marginTop() + height + TAB_HEIGHT);
@@ -349,7 +359,11 @@ public class ScriptedWindow extends Window {
             LuaValue iconVal = iconText.get("icon");
             if (iconVal.isuserdata()) {
                 Object o = iconVal.touserdata();
-                if (o instanceof Image) {
+                if (o instanceof Item) {
+                    // an item icon: the ItemSprite rides as an Image
+                    // (MovieClip extends Image) - the ranking items tab
+                    rowIcon = new ItemSprite((Item) o);
+                } else if (o instanceof Image) {
                     rowIcon = (Image) o;
                 }
             }
@@ -376,6 +390,31 @@ public class ScriptedWindow extends Window {
             return new ImageButton(imageButton);
         }
 
+        LuaValue checkbox = node.get("checkbox");
+        if (checkbox.istable()) {
+            return new SCheckBox(checkbox);
+        }
+
+        LuaValue selector = node.get("selector");
+        if (selector.istable()) {
+            return new SSelector(selector);
+        }
+
+        LuaValue slider = node.get("slider");
+        if (slider.istable()) {
+            return new SSlider(slider);
+        }
+
+        LuaValue iconButton = node.get("iconButton");
+        if (iconButton.istable()) {
+            // a bare tappable icon (the SimpleButton look - the slot picker's
+            // delete/sync buttons), fires its own callback WITHOUT hiding
+            Image img = (Image) iconButton.get("icon").touserdata(Image.class);
+            SSimpleButton btn = new SSimpleButton(img, iconButton.get("callback").optint(0));
+            built.add(btn);
+            return btn;
+        }
+
         LuaValue button = node.get("button");
         if (button.istable()) {
             String label = button.get("label").tojstring();
@@ -400,6 +439,12 @@ public class ScriptedWindow extends Window {
             // sticky = true: the click runs WITHOUT hiding (the java StatsTab
             // Catalogus/Journal buttons open their windows on top)
             btn.setSticky(button.get("sticky").optboolean(false));
+            LuaValue bIcon = button.get("icon");
+            if (bIcon.isuserdata() && bIcon.touserdata() instanceof Image) {
+                // the java MenuButton icon (the restart button's class glyph,
+                // the difficulty mob avatars)
+                btn.icon((Image) bIcon.touserdata());
+            }
             buttons.add(btn);
             return btn;
         }
@@ -690,14 +735,72 @@ public class ScriptedWindow extends Window {
         return showMethod(name, "show", args);
     }
 
+    // lua-facing fixed arities: the varargs statics do not coerce from
+    // scripts (luajava packs no varargs tail, the call dies with "wrong
+    // number of arguments") - the script call sites use these
+    public static Window show(String name) {
+        return showMethod(name, "show");
+    }
+
+    public static Window show(String name, Object a1) {
+        return showMethod(name, "show", a1);
+    }
+
+    public static Window show(String name, Object a1, Object a2) {
+        return showMethod(name, "show", a1, a2);
+    }
+
+    public static Window show(String name, Object a1, Object a2, Object a3) {
+        return showMethod(name, "show", a1, a2, a3);
+    }
+
+    public static Window showMethod(String name, String method) {
+        return showMethodImpl(name, method, new Object[0]);
+    }
+
+    public static Window showMethod(String name, String method, Object a1) {
+        return showMethodImpl(name, method, new Object[]{a1});
+    }
+
+    public static Window showMethod(String name, String method, Object a1, Object a2) {
+        return showMethodImpl(name, method, new Object[]{a1, a2});
+    }
+
+    public static Window showMethod(String name, String method, Object a1, Object a2, Object a3) {
+        return showMethodImpl(name, method, new Object[]{a1, a2, a3});
+    }
+
+    // windows that must NOT be moddable (Mike 2026-12-10 ruling, bd r163):
+    // menus/settings/save-slot/ranking resolve from the built-in scripts only,
+    // a mod shipping a same-named script is ignored (logged)
+    private static final Set<String> BUILTIN_ONLY = Set.of(
+            "wndSaveSlotSelect", "wndRanking", "wndInGameMenu", "wndMenuCommon",
+            "wndSettingsInGame", "wndSelectLanguage", "wndInGameUiSettings",
+            "wndUiSettings", "wndSettings", "wndGameplayCustomization",
+            "wndGameplaySettings", "wndShopOptions", "wndDifficultyOptions");
+
     public static Window showMethod(String name, String method, Object... args) {
+        return showMethodImpl(name, method, args);
+    }
+
+    private static Window showMethodImpl(String name, String method, Object[] args) {
+        if (args == null) {
+            // lua callers reaching the varargs tail with zero extra args
+            // coerce it to null (the luajava varargs trap)
+            args = new Object[0];
+        }
         String scriptFile = "scripts/windows/" + name;
         EventCollector.setSessionData("script", scriptFile);
         LuaValue[] luaArgs = new LuaValue[args.length];
         for (int i = 0; i < args.length; i++) {
             luaArgs[i] = args[i] == null ? LuaValue.NIL : CoerceJavaToLua.coerce(args[i]);
         }
-        LuaValue ret = LuaEngine.require(scriptFile)
+        boolean pinned = BUILTIN_ONLY.contains(name);
+        if (pinned && !ModdingMode.activeMod().equals(ModdingBase.REMIXED)
+                && ModdingMode.isResourceExists(scriptFile)) {
+            GLog.w("Mod script %s ignored: %s is built-in-only", scriptFile, name);
+        }
+        LuaValue ret = (pinned ? LuaEngine.requireBuiltIn(scriptFile) : LuaEngine.require(scriptFile))
                 .get(method)
                 .invoke(luaArgs)
                 .arg1();
@@ -1361,6 +1464,117 @@ public class ScriptedWindow extends Window {
 
         String labelText() {
             return text.text();
+        }
+    }
+
+    // a bare tappable icon (the java SimpleButton - the slot picker's
+    // delete/sync buttons); fires its own callback WITHOUT hiding
+    private class SSimpleButton extends SimpleButton {
+        private final int callbackId;
+
+        SSimpleButton(Image img, int callbackId) {
+            super(img);
+            this.callbackId = callbackId;
+        }
+
+        @Override
+        protected void onClick() {
+            if (callbackId > 0) {
+                GameLoop.callWindowCallback(callbackId, 0);
+            }
+        }
+    }
+
+    // ==== settings widgets (windows r2 s6, the WndMenuCommon family) ====
+    // The handlers fire REPEATEDLY through GameLoop.callWindowCallbackRet -
+    // the callback stays registered, and a returned string applies as the
+    // widget label (the java moveTimeout/orientation re-label pattern).
+
+    // { checkbox = { label = "...", checked = true, onClick = fn } }: the java
+    // MenuCheckBox - CHECKED/UNCHECKED icon at the row's right edge, tap
+    // toggles WITHOUT hiding; the handler receives the new state
+    private class SCheckBox extends CheckBox {
+        private final int callbackId;
+
+        SCheckBox(LuaValue spec) {
+            super(str(spec.get("label")), spec.get("checked").optboolean(false));
+            this.callbackId = spec.get("onClick").optint(0);
+            setSize(innerWidth, BUTTON_HEIGHT);
+            enable(spec.get("enabled").optboolean(true));
+        }
+
+        @Override
+        protected void onClick() {
+            super.onClick();
+            if (callbackId > 0) {
+                GameLoop.callWindowCallbackRet(callbackId, checked());
+            }
+        }
+    }
+
+    // { selector = { label = "...", onPlus = fn, onMinus = fn,
+    //                onDefault = fn } }: the java Selector - minus icon,
+    // label button, plus icon in a row; a handler returning a string
+    // re-labels the middle button (the s.setText(...) pattern)
+    private class SSelector extends Selector {
+        SSelector(LuaValue spec) {
+            super(innerWidth, BUTTON_HEIGHT, str(spec.get("label")), new Selector.PlusMinusDefault() {
+                @Override
+                public void onPlus(Selector s) {
+                    selectorApplyLabel(s, spec.get("onPlus").optint(0));
+                }
+
+                @Override
+                public void onMinus(Selector s) {
+                    selectorApplyLabel(s, spec.get("onMinus").optint(0));
+                }
+
+                @Override
+                public void onDefault(Selector s) {
+                    selectorApplyLabel(s, spec.get("onDefault").optint(0));
+                }
+            });
+        }
+
+        // static: the anonymous PlusMinusDefault is built during the super-ctor,
+        // before SSelector.this exists; the label goes back through the
+        // Selector argument the java callback interface already provides
+    }
+
+    // a selector handler may return a string - the new label for the middle
+    // button (the java s.setText(moveTimeoutText()) pattern)
+    private static void selectorApplyLabel(Selector selector, int callbackId) {
+        if (callbackId <= 0) {
+            return;
+        }
+        LuaValue ret = GameLoop.callWindowCallbackRet(callbackId, 0);
+        if (ret.isstring()) {
+            selector.setText(ret.tojstring());
+        }
+    }
+
+    // { slider = { label = "...", min = 0, max = 10, value = N,
+    //              minLabel = "0", maxLabel = "1", onChange = fn } }: the java
+    // Slider (fps/sfx/music rows); the handler receives the new value
+    private class SSlider extends Slider {
+        SSlider(LuaValue spec) {
+            super(str(spec.get("label")),
+                    str(spec.get("minLabel")),
+                    str(spec.get("maxLabel")),
+                    spec.get("min").optint(0),
+                    spec.get("max").optint(10));
+            setSelectedValue(spec.get("value").optint(0));
+            setSize(innerWidth, BUTTON_HEIGHT);
+            this.callbackId = spec.get("onChange").optint(0);
+        }
+
+        private final int callbackId;
+
+        @Override
+        protected void onChange() {
+            if (callbackId > 0) {
+                GameLoop.callWindowCallbackRet(callbackId, getSelectedValue());
+            }
         }
     }
 

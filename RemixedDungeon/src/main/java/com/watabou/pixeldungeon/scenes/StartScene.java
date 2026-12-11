@@ -9,7 +9,6 @@ import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.GameControl;
 import com.nyrds.pixeldungeon.windows.HBox;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
-import com.nyrds.pixeldungeon.windows.WndDifficultyOptions;
 import com.nyrds.pixeldungeon.windows.WndLocalModInstall;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.game.RemixedDungeon;
@@ -331,9 +330,14 @@ public class StartScene extends PixelScene {
                 BUTTON_HEIGHT);
     }
 
+    // the difficulty mob names + the erase-warning desc ids (windows r2 s6:
+    // the picker window is lua - scripts/windows/wndDifficultyOptions.lua
+    // keeps its own copy of difficulties)
+    static public final String[] difficulties = {"Snail", "Rat", "Gnoll", "Crab"};
+    static public final int[] descs  = {R.string.StartScene_DifficultyEasyNoAds,R.string.StartScene_DifficultyNormalWithSavesNoAds,R.string.StartScene_DifficultyNormal,R.string.StartScene_DifficultyExpert};
+
     private void selectDifficulty() {
-        WndOptions difficultyOptions = new WndDifficultyOptions(this);
-        add(difficultyOptions);
+        ScriptedWindow.show("wndDifficultyOptions", this);
     }
 
     public void startNewGame(int difficulty) {
@@ -354,7 +358,7 @@ public class StartScene extends PixelScene {
                 selectDifficulty();
                 hide();
             } else {
-                eraseWarning.text(eraseWarning.text() + "\n" + Utils.format(R.string.StartScene_Depth, info.depth, info.level)+"\n" + StringsManager.getVar(WndDifficultyOptions.descs[info.difficulty])+"\n");
+                eraseWarning.text(eraseWarning.text() + "\n" + Utils.format(R.string.StartScene_Depth, info.depth, info.level)+"\n" + StringsManager.getVar(descs[info.difficulty])+"\n");
                 layout();
             }
 
@@ -378,7 +382,7 @@ public class StartScene extends PixelScene {
                 hide();
             } else {
                 newGameButton.text(Utils.format(R.string.StartScene_Depth, info.depth, info.level));
-                newGameButton.icon(MobFactory.avatar(WndDifficultyOptions.difficulties[info.difficulty]));
+                newGameButton.icon(MobFactory.avatar(difficulties[info.difficulty]));
             }
 
         }
@@ -388,10 +392,7 @@ public class StartScene extends PixelScene {
             if (i == 0) {
                 InterlevelScene.Do(InterlevelScene.Mode.CONTINUE);
             } else {
-                var selectLoadSlot = new WndSaveSlotSelect(false, StringsManager.getVar(R.string.WndSaveSlotSelect_SelectSlot), true, difficulty);
-
-                StartScene.this.add(selectLoadSlot);
-                StartScene.this.bringToFront(selectLoadSlot);
+                WndSaveSlotSelect.show(false, StringsManager.getVar(R.string.WndSaveSlotSelect_SelectSlot), difficulty);
 
             }
         }

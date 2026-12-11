@@ -137,7 +137,6 @@ local Objects = {
         WndStory       = "com.watabou.pixeldungeon.windows.WndStory",
         WndQuest       = "com.watabou.pixeldungeon.windows.WndQuest",
         WndOptionsLua  = "com.nyrds.pixeldungeon.windows.WndOptionsLua",
-        WndShopOptions = "com.nyrds.pixeldungeon.windows.WndShopOptions",
         WndBag         = "com.watabou.pixeldungeon.windows.WndBag",
         WndLibrary     = "com.nyrds.pixeldungeon.windows.WndLibrary",
         LuaWndBagListener = "com.nyrds.pixeldungeon.windows.LuaWndBagListener",
@@ -170,6 +169,7 @@ local CharsList = luajava.newInstance("com.nyrds.pixeldungeon.utils.CharsList")
 
 
 local ItemFactory     = luajava.bindClass("com.nyrds.pixeldungeon.items.common.ItemFactory")
+local ScriptedWindow  = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
 
 -- data wands (java classes deleted): the infinite-use mob helpers come from
 -- the Wand framework via ItemFactory kinds. Construction is lazy - eager
@@ -501,19 +501,18 @@ local RPD = {
         GameScene:show(wnd)
     end,
 
+    -- the shop options dialog is a scripted window now (windows r2 s6) -
+    -- the java WndShopOptions class died, the buy/sell flows live there
     showTradeWindow = function(shopkeeper,client)
-        local wnd = luajava.newInstance(Objects.Ui.WndShopOptions, shopkeeper, client )
-        GameScene:show(wnd)
+        ScriptedWindow:show("wndShopOptions", shopkeeper, client)
     end,
 
     showBuyWindow = function(shopkeeper,client)
-        local wnd = luajava.newInstance(Objects.Ui.WndShopOptions, shopkeeper, client )
-        wnd:showBuyWnd()
+        ScriptedWindow:showMethod("wndShopOptions", "showBuyWnd", shopkeeper, client)
     end,
 
     showSellWindow = function(shopkeeper,client)
-        local wnd = luajava.newInstance(Objects.Ui.WndShopOptions, shopkeeper, client )
-        wnd:showSellWnd()
+        ScriptedWindow:showMethod("wndShopOptions", "showSellWnd", shopkeeper, client)
     end,
 
     showQuestWindow = function(chr, text_id)

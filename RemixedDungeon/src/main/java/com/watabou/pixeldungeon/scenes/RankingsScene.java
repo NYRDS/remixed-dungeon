@@ -330,7 +330,7 @@ public class RankingsScene extends PixelScene {
             }
             Dungeon.reset();
             if (!rec.gameFile.isEmpty()) {
-                parent.add(new WndRanking(rec.gameFile));
+                WndRanking.show(rec.gameFile);
             } else {
                 parent.add(new WndError(StringsManager.getVar(R.string.RankingsScene_NoInfo)));
             }

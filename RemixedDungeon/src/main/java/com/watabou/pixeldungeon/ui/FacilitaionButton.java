@@ -1,6 +1,6 @@
 package com.watabou.pixeldungeon.ui;
 
-import com.nyrds.pixeldungeon.windows.WndGameplayCustomization;
+import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.audio.Sample;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.Scene;
@@ -50,12 +50,8 @@ public class FacilitaionButton extends Button {
 
     @Override
     protected void onClick() {
-        parentScene.add(new WndGameplayCustomization(true, WndGameplayCustomization.Mode.FACILITATIONS) {
-            public void onBackPressed() {
-                super.onBackPressed();
-                update();
-            }
-        });
+        // the lua window refreshes this button on hide (windows r2 s6)
+        ScriptedWindow.show("wndGameplayCustomization", true, "FACILITATIONS", this);
     }
 
     @Override

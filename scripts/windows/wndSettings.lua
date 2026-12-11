@@ -1,0 +1,82 @@
+---
+-- This file is part of Remixed Pixel Dungeon.
+--
+-- The title-screen settings (was the java WndSettings, windows r2 s6): sound
+-- sliders, the UI/gameplay settings sub-windows, the ad-flavor VK Play row
+-- (the payment UI itself stays java), language picker. The enabled-language
+-- list keeps the 18 java entries - nl/vi/ar/he stay unreachable (beta.8
+-- parity).
+-- Java side: PrefsButton routes here via ScriptedWindow.show.
+-- Built-in-only (bd r163): mods cannot shadow it.
+--
+
+local RPD    = require "scripts/lib/commonClasses"
+local window = require "scripts/lib/window"
+local menu   = require "scripts/lib/menu"
+
+local GamePreferences = luajava.bindClass("com.nyrds.pixeldungeon.game.GamePreferences")
+local BuildConfig     = luajava.bindClass("com.nyrds.pixeldungeon.ml.BuildConfig")
+local Utils           = luajava.bindClass("com.watabou.pixeldungeon.utils.Utils")
+local ScriptedWindow  = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
+local WndVkPlayLink   = "com.nyrds.pixeldungeon.windows.WndVkPlayLink"
+
+local GameScene       = luajava.bindClass("com.watabou.pixeldungeon.scenes.GameScene")
+
+-- script-to-script call (no java crossing) - the picker applies via
+-- onLangSelect below
+local langWnd = require "scripts/windows/wndSelectLanguage"
+
+-- beta.8 parity: exactly these 18 languages are offered
+local langNames = {"English",
+        "Русский", "Français", "Polski", "Español", "한국말", "Português brasileiro", "Italiano", "Deutsch", "简体中文","繁體中文", "Türkçe", "Украї́нська","Bahasa Melayu","Magyar Nyelv","Bahasa Indonesia","Ελληνικά","日本語"}
+local lang = {"en", "ru", "fr", "pl", "es", "ko", "pt_BR", "it", "de", "zh_CN", "zh_TW", "tr", "uk","ms","hu","in","el","ja"}
+
+local wndSettings = {}
+
+local WIDTH = 112
+
+function wndSettings.show()
+    local t = function(id) return RPD.textById(id) end
+
+    local rows = {}
+    for _, row in ipairs(menu.soundRows()) do
+        rows[#rows + 1] = row
+    end
+
+    rows[#rows + 1] = { button = { label = t("WndSettings_UiSettings"), sticky = true, onClick = function()
+        ScriptedWindow:show("wndUiSettings")
+    end } }
+
+    rows[#rows + 1] = { button = { label = t("WndSettings_GameplaySettings"), sticky = true, onClick = function()
+        ScriptedWindow:show("wndGameplaySettings")
+    end } }
+
+    local adsFlavor = Utils:isAndroid()
+        and (BuildConfig.FLAVOR_market == "googlePlay" or BuildConfig.FLAVOR_market == "ruStore")
+    local vkPlayDesktop = BuildConfig.FLAVOR_platform == "desktop"
+        and BuildConfig.FLAVOR_market == "vkplay"
+    if (adsFlavor or vkPlayDesktop) and GamePreferences:donated() == 0 then
+        rows[#rows + 1] = { button = { label = t("VkPlayLink_row"), sticky = true, onClick = function()
+            GameScene:show(luajava.newInstance(WndVkPlayLink))
+        end } }
+    end
+
+    rows[#rows + 1] = { button = { label = t("WndSettings_SelectLanguage"), sticky = true, onClick = function()
+        langWnd.show(t("WndSettings_SelectLanguage"), langNames, wndSettings.onLangSelect)
+    end } }
+
+    return window.show{
+        width = WIDTH,
+        id    = "wndSettings",
+        rows  = rows,
+    }
+end
+
+-- the language picker's select hook (the java anonymous onSelect)
+function wndSettings.onLangSelect(index)
+    GamePreferences:uiLanguage(lang[index])
+end
+
+wndSettings.langNames = langNames
+
+return wndSettings

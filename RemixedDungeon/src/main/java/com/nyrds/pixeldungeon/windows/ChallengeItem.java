@@ -2,6 +2,8 @@ package com.nyrds.pixeldungeon.windows;
 
 import static com.watabou.pixeldungeon.ui.Window.GAP;
 
+import com.nyrds.LuaInterface;
+
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;
@@ -19,6 +21,7 @@ import com.watabou.pixeldungeon.ui.ImageButton;
 import com.watabou.pixeldungeon.windows.WndStory;
 import java.util.Objects;
 
+@LuaInterface
 public class ChallengeItem extends Component {
 
     public static final String UI_CHALLENGES_PNG = "ui/challenges.png";
@@ -34,7 +37,8 @@ public class ChallengeItem extends Component {
 
     private final int index;
 
-    ChallengeItem(int index, float maxWidth, boolean editable) {
+    @LuaInterface
+    public ChallengeItem(int index, float maxWidth, boolean editable) {
 
         String title;
         String desc;

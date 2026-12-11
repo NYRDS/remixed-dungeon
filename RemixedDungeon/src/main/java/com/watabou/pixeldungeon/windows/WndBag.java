@@ -3,6 +3,10 @@ package com.watabou.pixeldungeon.windows;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.platform.util.StringsManager;
+import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.utils.BuyItemSelector;
+import com.nyrds.pixeldungeon.utils.SellItemSelector;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
@@ -69,6 +73,7 @@ public class WndBag {
 	private static String   liveTitle;
 	private static String[] liveEntityNames;
 
+	@LuaInterface
 	public static void select(@NotNull Char owner, @Nullable Bag bag, @Nullable Listener listener,
 	                          @NotNull Mode mode, @Nullable String title, String @Nullable [] entityNames) {
 		owner.interrupt();
@@ -84,6 +89,7 @@ public class WndBag {
 
 	// the java entry the old WndBag.lastBag reproduced: reuse the last bag tab
 	// when the mode matches, else the mode's natural bag
+	@LuaInterface
 	public static void selectLastBag(@NotNull Char owner, @Nullable Listener listener,
 	                                 @NotNull Mode mode, @Nullable String title, String @Nullable [] entityNames) {
 		Belongings belongings = owner.getBelongings();
@@ -119,6 +125,23 @@ public class WndBag {
 
 	public static boolean hasLiveBag() {
 		return liveBag.get() != null && liveBag.get().getParent() != null;
+	}
+
+	// the shopkeeper flows (was WndShopOptions.showBuyWnd/showSellWnd,
+	// windows r2 s6) - the java side constructs the item selectors, lua only
+	// drives the dialogs
+	@LuaInterface
+	public static void selectShopBuy(@NotNull Char shopkeeper, @NotNull Char client) {
+		select(shopkeeper, shopkeeper.getBelongings().backpack,
+				new BuyItemSelector(shopkeeper),
+				shopkeeper.buyMode(client), StringsManager.getVar(R.string.Shopkeeper_Buy), null);
+	}
+
+	@LuaInterface
+	public static void selectShopSell(@NotNull Char shopkeeper, @NotNull Char client) {
+		select(client, client.getBelongings().backpack,
+				new SellItemSelector(shopkeeper),
+				shopkeeper.sellMode(client), StringsManager.getVar(R.string.Shopkeeper_Sell), null);
 	}
 
 	// hide the live lua bag (the pet chooser opens on top and taps must not

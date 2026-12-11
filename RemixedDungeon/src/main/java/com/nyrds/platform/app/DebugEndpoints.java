@@ -65,7 +65,6 @@ import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import com.watabou.pixeldungeon.windows.WndOptions;
-import com.watabou.pixeldungeon.windows.WndSettings;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
 import com.watabou.pixeldungeon.windows.elements.GenericInfo;
 import com.watabou.utils.Bundle;
@@ -3687,8 +3686,12 @@ public class DebugEndpoints {
                         return;
                     }
                     case "settings": {
-                        Window w = new WndSettings();
-                        GameScene.show(w);
+                        // the settings windows are lua now (windows r2 s6)
+                        Window w = ScriptedWindow.show("wndSettings");
+                        if (w == null) {
+                            result[0] = "ERROR: settings window did not open";
+                            return;
+                        }
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());

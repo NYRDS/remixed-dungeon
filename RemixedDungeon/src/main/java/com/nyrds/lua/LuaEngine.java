@@ -8,8 +8,13 @@ package com.nyrds.lua;
 import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.platform.lua.PlatformLuajavaLib;
 import com.nyrds.util.ModdingMode;
+import com.nyrds.util.ModError;
 import com.watabou.pixeldungeon.utils.GLog;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.Reader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -202,6 +207,32 @@ public class LuaEngine implements ResourceFinder {
 		}
 
 		throw new RuntimeException("failed to load lua module: "+ module);
+	}
+
+	// require() for the built-in-only set (the non-game scripted windows):
+	// loads the built-in stream directly, bypassing the moddable require, so
+	// a mod shipping a same-named module cannot shadow it
+	static public LuaTable requireBuiltIn(String module) {
+		var modules = getEngine().modules;
+
+		if(modules.containsKey(module)) {
+			return modules.get(module);
+		}
+
+		String fileName = module.endsWith(".lua") ? module : module + ".lua";
+		try (Reader reader = new InputStreamReader(
+				new BOMInputStream(ModdingMode.getInputStreamBuiltIn(fileName)), StandardCharsets.UTF_8)) {
+			LuaValue luaModule = getEngine().globals.load(reader, "@" + module).call();
+
+			if (luaModule.istable()) {
+				modules.put(module, luaModule.checktable());
+				return modules.get(module);
+			}
+		} catch (IOException e) {
+			throw new ModError("failed to load built-in lua module: " + module, e);
+		}
+
+		throw new RuntimeException("failed to load built-in lua module: " + module);
 	}
 
 	static public void runScriptFile(@NotNull String fileName) {
