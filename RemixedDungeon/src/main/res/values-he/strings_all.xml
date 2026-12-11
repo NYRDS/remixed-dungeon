@@ -1298,7 +1298,7 @@
     <string name="WndRanking_StaEnemies">מפלצות שנהרגו</string>
     <string name="WndRanking_StaGold">זהב שנאסף</string>
     <string name="WndRanking_StaStr">כוח</string>
-    <string name="WndRanking_StaTitle">רמה %1 %2</string>
+    <string name="WndRanking_StaTitle">רמה %1$d %2$s</string>
     <string name="WndResurrect_Yes">כן, אני אלחם!</string>
     <string name="WndSadGhostNecro_No">לא, תן לזה לדבר.</string>
     <string name="WndSadGhostNecro_Persuaded">רוח העצב נכנעה!</string>

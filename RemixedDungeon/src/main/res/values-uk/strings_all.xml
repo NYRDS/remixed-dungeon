@@ -337,7 +337,7 @@
     <string name="Bleeding_Death">Твоя кровотеча призвела до смерті...</string>
     <string name="BlessedBuff_Info">Нехай точність і ухилення приходять до тих, хто торкнувся благословення!</string>
     <string name="BlessedBuff_Name">Благословенний</string>
-    <string name="BlessingSpell_Cast">%1 благословено.</string>
+    <string name="BlessingSpell_Cast">%1$s благословено.</string>
     <string name="BlessingSpell_Info">Тиха молитва, що огортає священика благодаттю: атака та захист покращуються на деякий час.</string>
     <string name="BlessingSpell_Name">Благословення</string>
     <string name="BlindnessBuff_Info">Повністю осліплено, можна почути лише звуки навколо.</string>

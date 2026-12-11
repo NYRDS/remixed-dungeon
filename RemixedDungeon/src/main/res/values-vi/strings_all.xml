@@ -2625,7 +2625,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndRanking_StaGold">Vàng Đã Thu Thập</string>
     <string name="WndRanking_StaHealth">Máu</string>
     <string name="WndRanking_StaStr">Sức mạnh</string>
-    <string name="WndRanking_StaTitle">Cấp %1 %2</string>
+    <string name="WndRanking_StaTitle">Cấp %1$d %2$s</string>
     <string name="WndRanking_Stats">Thống kê</string>
     <string name="WndResurrect_Message">Bạn đã chết, nhưng bạn được trao thêm một cơ hội để đánh bại hầm ngục này. Bạn có chấp nhận không?</string>
     <string name="WndResurrect_No">Không, tôi bỏ cuộc</string>

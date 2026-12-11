@@ -1330,7 +1330,7 @@
     <string name="WndRanking_StaChallenges">التحديات</string>
     <string name="WndRanking_StaEnemies">وحوش مقتولة</string>
     <string name="WndRanking_StaStr">القوة</string>
-    <string name="WndRanking_StaTitle">مستوى %1 %2</string>
+    <string name="WndRanking_StaTitle">مستوى %1$d %2$s</string>
     <string name="WndRanking_Stats">الإحصائيات</string>
     <string name="WndResurrect_No">لا، أستسلم</string>
     <string name="WndSadGhost_Rat">نعم! لقد قُتل هذا المخلوق القبيح وأستطيع أخيراً أن أرتاح... من فضلك خذ أحد هذه العناصر، ربما ستكون مفيدة لك في رحلتك...</string>
