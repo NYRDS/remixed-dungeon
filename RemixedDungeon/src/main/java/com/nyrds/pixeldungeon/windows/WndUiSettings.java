@@ -25,6 +25,14 @@ public class WndUiSettings extends WndMenuCommon {
 			});
 		}
 
+		menuItems.add(new MenuCheckBox(R.string.WndSettings_KeyHints, GamePreferences.keyHints()) {
+			@Override
+			protected void onClick() {
+				super.onClick();
+				GamePreferences.keyHints(checked());
+			}
+		});
+
 		menuItems.add(createTextScaleButtons());
 
 		if(Utils.isAndroid()) {
