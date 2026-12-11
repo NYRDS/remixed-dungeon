@@ -248,6 +248,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BishopQuest_2_2_InProgress">Hozz nekem _három Holdszépség falt_, gyermekem. Az oltár vár.</string>
     <string name="BishopQuest_3_1_Epilogue">Az utolsó oltalmat elmondták, és a kedves zombi békés porrá hull. Most már igazán megnyugodott. A kegyelmed dicsér téged, gyermekem — vedd fel ezt a tekercset, szükséged lesz rá, ahova tartasz.</string>
     <string name="BishopQuest_3_1_InProgress">Hozz nekem egy megbánat _zombit_, gyermekem. Kezelj óvatosan — nem tudja, mit csinál.</string>
+    <string name="BishopQuest_3_1_Prologue">Még a járó halottak is érdemlik a kegyelmet, gyermekem. Hozz nekem egy áltad megkésztelt _zombit_ — elvégezem rajta a megfelelő ritust, és a szenvedése véget ér.</string>
     <string name="BishopQuest_3_2_InProgress">Hozz nekem egy megkészített _denevért_, gyerekem. Ne ijeszd meg a szegény teremtményt.</string>
     <string name="BishopQuest_3_2_Prologue">Még a sötétség állatai is érdemelnek áldást, gyermekem. Hozz nekem egy _denevért_, amit megáldoztál, és én megszentelem a fénynek.</string>
     <string name="BishopQuest_4_1_InProgress">Megsemmisítetted a %2$d halállovag közül %1$d embert. Törd meg az akaratukat, és a légiók botladoznak.</string>
@@ -3114,6 +3115,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

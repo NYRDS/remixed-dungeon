@@ -1308,6 +1308,7 @@
     <string name="WndSadGhost_Rose">כן! כן!!! זה מה שצריך! בבקשה, תן לי את זה! ואתה יכול לקחת אחד מהפריטים האלה, אולי יהיו שימושיים לך במסע...</string>
     <string name="WndSaveSlotSelect_Delete_No">לא</string>
     <string name="WndSaveSlotSelect_Delete_Title">האם אתה בטוח שברצונך למצוא מצב שמירה זה?</string>
+    <string name="WndSaveSlotSelect_Delete_Yes">כן, מחק את זה!</string>
     <string name="WndSettingsInGame_GameLog">יומן משחק</string>
     <string name="WndSettings_ActionButtonSize">גודל כפתורי פעולה</string>
     <string name="WndSettings_Brightness">בהירות</string>
@@ -1801,6 +1802,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

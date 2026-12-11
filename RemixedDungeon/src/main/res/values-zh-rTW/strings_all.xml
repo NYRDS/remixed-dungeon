@@ -1095,6 +1095,7 @@
     <string name="HideInGrassSpell_Name">草叢隱身術</string>
     <string name="HideInGrassSpell_NeedGrassToHide">就算我也無法在空曠處躲藏。</string>
     <string name="HolyWater_Info">一灑聖水。灼燒並減緩目標格及周圍的不死生物。</string>
+    <string name="HolyWater_Name">聖水</string>
     <string name="Horror_Name_0">恐懼%s</string>
     <string name="Horror_Name_1">恐懼%s</string>
     <string name="Horror_Name_2">恐懼%s</string>
@@ -3122,6 +3123,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

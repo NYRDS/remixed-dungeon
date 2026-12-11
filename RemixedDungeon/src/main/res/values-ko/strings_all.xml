@@ -251,6 +251,7 @@
     <string name="BishopQuest_4_1_Prologue">너는 보병들을 안식시켰으니 — 이제 그들의 주인차례다. _데스 나이트_가 죽은 자들의 군단을 지휘하며, 그들의 의지가 뼈들을 행진하게 묶는다. _데스 나이트 둘_을 처치해라, 내 아이야.</string>
     <string name="BishopQuest_4_2_InProgress">%1$d 마리 중 %2$d 마리의 노예 영혼을 해방시켰다. 그들이 더 이상 섬기지 않게 하라.</string>
     <string name="BishopQuest_4_2_Prologue">뼈만 걸어다니는 게 아니라, 묶인 죽은 자들도 있다, 내 아이여. _노예화된 영혼들_ — 잃어버린 자유를 원망하며 산 자들을 증오하는, 영원한 예속에 사슬로 묶인 가여운 영혼들. 그들의 슬픔이 무기가 된다. _네 노예화된 영혼들_을 거기서 풀어주거라.</string>
+    <string name="BishopQuest_5_1_Epilogue">주님의 일이 완료되었습니다! 오늘부터 당신은 사제의 길을 걸을 수 있습니다. 이 축복과 자비를 받으십시오, 내 자녀여 — 당신은 이를 얻었습니다.</string>
     <string name="BishopQuest_5_1_Prologue">마지막 시련이 남았습니다, 가장 힘든 것으로. 지옥이 그대의 일을 주시하고, 그 딸들을 보냈습니다, 내 아이여. _서큐버스_들이 깊은 전당을 거닐고, 그들의 속삭임은 달콤한 독입니다. _두 서큐버스_를 추방하시오, 그러면 사제의 신비를 그대에게 전수하겠소.</string>
     <string name="Bishop_QuestCompleted">사제 클래스 해금</string>
     <string name="Bishop_bye">산타께서 당신의 앞길을 비추시기를.</string>
@@ -3116,6 +3117,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

@@ -1256,6 +1256,7 @@
     <string name="Weightstone_WndChoice">كيف تود موازنة %s الخاص بك؟</string>
     <string name="Weightstone_WndSpeed">للسرعة</string>
     <string name="Welcome_Text_30_1">    remix.30.1\n    - طريقة اللعب:\n    -- فئات غنول الفرعية!\n    -- حلزونات!\n    -- تم تقليل سرعة ترقية عناصر الفوضى.\n    -- جرعة المانا أصبحت جرعة عادية من الآن.\n    -- الشارات أصبحت قابلة للحصول عند اللعب بـ DLC (وليس المودات).\n    - إصلاح الأخطاء</string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    - اللعب:\n\n    -- وضع إيزومتري اختياري!\n\n    - التعديل:\n\n    -- عناصر مستوى قابلة للتعديل\n\n    - إصلاح الأخطاء\n\n    </string>
     <string name="Welcome_Title">أهلاً بك!</string>
     <string name="WindGust_Name">هبة ريح</string>
     <string name="WndBlacksmith_Reforge">أعد تشكيلهم</string>
@@ -1511,6 +1512,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

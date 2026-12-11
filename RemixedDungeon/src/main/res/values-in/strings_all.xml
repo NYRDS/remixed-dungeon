@@ -1726,6 +1726,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Potion_Yes">Ya, saya tahu apa yang saya lakukan</string>
     <string name="PriestArmor_ACSpecial">MENYUCIKAN</string>
     <string name="PriestArmor_Desc">Pakaian perang keimamatan ini dapat dipanggil untuk Menyucikan: semua mayat hidup di dekat pemakainya terbakar oleh cahaya suci, sementara imam menerima berkat.</string>
+    <string name="PriestArmor_NotPriest">Hanya imam yang dapat menggunakan armor ini!</string>
     <string name="Prison_TileDescBookshelf">Ini mungkin sisa-sisa perpustakaan penjara. Mungkinkah itu terbakar?</string>
     <string name="Prison_TileDescDeco">Ada ceceran darah di atas lantai.</string>
     <string name="Prison_TileWater">Air gelap yang dingin.</string>
@@ -3116,6 +3117,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 
