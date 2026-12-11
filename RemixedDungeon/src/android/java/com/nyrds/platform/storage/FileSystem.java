@@ -57,6 +57,28 @@ public class FileSystem {
         return new FileOutputStream(FileSystem.getInternalStorageFile(filename));
     }
 
+    /**
+     * Save bytes to disk via temp file + rename inside the saves dir, so a crash
+     * mid-write never replaces a good save with a truncated one (SaveIO phase C).
+     */
+    static public void writeSaveFileAtomic(String fileName, byte[] data) throws IOException {
+        File dst = FileSystem.getInternalStorageFile(fileName);
+        File parent = dst.getParentFile();
+        if (parent != null && !parent.exists()) {
+            parent.mkdirs();
+        }
+        File tmp = new File(parent, fileName + ".tmp");
+        try (OutputStream out = new FileOutputStream(tmp)) {
+            out.write(data);
+            out.flush();
+        }
+        if (!tmp.renameTo(dst)) {
+            // cross-device rename can fail - fall back to copy+delete
+            copyFile(tmp.getAbsolutePath(), dst.getAbsolutePath());
+            tmp.delete();
+        }
+    }
+
     static public InputStream getInputStream(String filename) throws FileNotFoundException {
         return new FileInputStream(FileSystem.getInternalStorageFile(filename));
     }

@@ -43,14 +43,29 @@ public class Library {
 
     @SneakyThrows
     public static void saveLibrary() {
-        if (!saveNeeded) {
+        byte[] data = saveLibraryBytes();
+        if (data == null) {
             return;
+        }
+        OutputStream output = FileSystem.getOutputStream(getLibraryFile());
+        output.write(data);
+        output.close();
+    }
+
+    /**
+     * Take the pending library state as save bytes (null when nothing changed).
+     * The caller hands the bytes to SaveIO - the saveNeeded flag is cleared at
+     * take time, so a change made while the write is in flight triggers the
+     * next save. Runs under stepLock.
+     */
+    @SneakyThrows
+    public static byte[] saveLibraryBytes() {
+        if (!saveNeeded) {
+            return null;
         }
         saveNeeded = false;
         JSONObject json = knowledgeMapToJson(mKnowledgeLevel);
-        OutputStream output = FileSystem.getOutputStream(getLibraryFile());
-        output.write(json.toString(2).getBytes());
-        output.close();
+        return json.toString(2).getBytes();
     }
 
     @Deprecated

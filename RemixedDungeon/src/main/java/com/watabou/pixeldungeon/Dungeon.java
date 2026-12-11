@@ -28,6 +28,7 @@ import com.nyrds.platform.game.Game;
 import com.nyrds.platform.storage.CommonPrefs;
 import com.nyrds.platform.storage.FileSystem;
 import com.nyrds.platform.storage.Preferences;
+import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.platform.util.Os;
 import com.nyrds.platform.util.StringsManager;
@@ -63,7 +64,6 @@ import com.watabou.utils.SystemTime;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -907,23 +907,21 @@ public class Dungeon {
             CharsList.storeInBundle(bundle);
             bundle.put(MOD, ModdingBase.activeMod());
 
-            OutputStream output = FileSystem.getOutputStream(fileName);
-            Bundle.write(bundle, output);
-            output.close();
-
-            saveModData();
+            // T1: the graph walk above reads live state and the lua calls run only
+            // on the game thread, so the bytes are produced here under stepLock;
+            // the durable write itself leaves the critical path via SaveIO
+            SaveIO.writeSave(fileName, Bundle.writeBytes(bundle));
+            SaveIO.writeSave(SaveUtils.modDataFile(), modDataBytes());
         } finally {
             Random.exitDeterministicScope();
         }
     }
 
-    private static void saveModData() throws IOException {
-        OutputStream modData = FileSystem.getOutputStream(SaveUtils.modDataFile());
+    private static byte[] modDataBytes() {
         Bundle modBundle = new Bundle();
         modBundle.put(SCRIPTS_DATA,
                 LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeModData").call().checkjstring());
-        Bundle.write(modBundle, modData);
-        modData.close();
+        return Bundle.writeBytes(modBundle);
     }
 
     @SneakyThrows
@@ -934,10 +932,7 @@ public class Dungeon {
         bundle.put(SCRIPTS_DATA,
                 LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeLevelData").call().checkjstring());
 
-
-        OutputStream output = FileSystem.getOutputStream(saveTo);
-        Bundle.write(bundle, output);
-        output.close();
+        SaveIO.writeSave(saveTo, Bundle.writeBytes(bundle));
     }
 
     //@AddTrace(name = "Dungeon.saveAllImpl")
@@ -954,7 +949,15 @@ public class Dungeon {
 
             Actor.fixTime();
             try {
-                SaveUtils.copySaveToSlot(SaveUtils.getPrevSave(), heroClass);
+                // sweep order matters: snapshot the PRE-save state into the prev
+                // slot first, then the writes, then the autosave sweep. One FIFO
+                // on SaveIO preserves exactly the old synchronous sequence.
+                // slots + class captured at enqueue time - the tasks must save
+                // THIS run even if the hero class or difficulty changes later
+                final HeroClass savingClass = heroClass;
+                final String prevSlot = SaveUtils.getPrevSave();
+                final String autoSlot = SaveUtils.getAutoSave();
+                SaveIO.enqueueTask(() -> SaveUtils.copySaveToSlot(prevSlot, savingClass));
 
                 Position current = currentPosition();
 
@@ -964,9 +967,12 @@ public class Dungeon {
                 saveGame(saveToGame);
                 saveLevel(saveToLevel, thisLevel);
 
-                Library.saveLibrary();
+                byte[] libraryData = Library.saveLibraryBytes();
+                if (libraryData != null) {
+                    SaveIO.writeSave(Library.getLibraryFile(), libraryData);
+                }
 
-                SaveUtils.copySaveToSlot(SaveUtils.getAutoSave(), heroClass);
+                SaveIO.enqueueTask(() -> SaveUtils.copySaveToSlot(autoSlot, savingClass));
 
                 GamesInProgress.set(hero, depth);
             } catch (IOException e) {
@@ -1156,6 +1162,8 @@ public class Dungeon {
     private static void loadGame(String fileName, boolean fullLoad) throws IOException {
         synchronized (GameLoop.stepLock) {
             try {
+                // pending async save writes must land before anything reads saves
+                SaveIO.flush(3000);
                 GameLoop.loadingOrSaving.incrementAndGet();
 
                 val bundle = gameBundle(fileName);
@@ -1189,6 +1197,8 @@ public class Dungeon {
     public static Level loadLevel(Position next) {
         synchronized (GameLoop.stepLock) {
             try {
+                // pending async save writes must land before anything reads saves
+                SaveIO.flush(3000);
                 GameLoop.loadingOrSaving.incrementAndGet();
 
                 String levelId = next.levelId;
@@ -1271,6 +1281,9 @@ public class Dungeon {
 
     public static void deleteGame(boolean deleteLevels) {
         GLog.toFile("deleteGame");
+        // pending writes must land BEFORE deletion, else a queued write would
+        // resurrect the just-deleted save
+        SaveIO.flush(3000);
         SaveUtils.deleteGameFile(heroClass);
 
         if (deleteLevels) {

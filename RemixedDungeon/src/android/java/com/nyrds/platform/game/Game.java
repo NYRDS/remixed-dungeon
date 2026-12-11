@@ -36,6 +36,7 @@ import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.gfx.SystemText;
 import com.nyrds.platform.input.Keys;
 import com.nyrds.platform.input.PointerEvent;
+import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.platform.support.Ads;
 import com.nyrds.platform.support.Iap;
 import com.nyrds.util.ReportingExecutor;
@@ -224,6 +225,12 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
                 gameLoop.scene.pause();
             }
         }
+
+        // pending save writes must land before onPause returns: Android may
+        // freeze (cached-app cgroup freeze) or kill the process right after,
+        // which would lose an in-flight write. The save's bundle bytes are
+        // already built (scene.pause above); only the ms-scale disk tail waits here.
+        SaveIO.flush(3000);
 
         MusicManager.INSTANCE.pause();
         Sample.INSTANCE.pause();

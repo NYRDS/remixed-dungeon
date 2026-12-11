@@ -8,6 +8,7 @@ import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.storage.FileSystem;
+import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.platform.support.Ads;
 import com.nyrds.platform.util.StringsManager;
@@ -77,6 +78,9 @@ public class WndSaveSlotSelect implements InterstitialPoint {
 		difficulty = Util.clamp(forDifficulty, 0, 3);
 		if (saving) {
 			Dungeon.save(false);
+			// the slot copy below reads the files the save just wrote - drain
+			// the async save queue first or it would copy stale bytes
+			SaveIO.flush(3000);
 			String slot = SaveUtils.buildSlotFromTag(Integer.toString(index + 1), difficulty);
 			SaveUtils.copySaveToSlot(slot, Dungeon.heroClass);
 		}

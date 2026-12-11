@@ -9,6 +9,7 @@ import com.nyrds.platform.util.TrackedRuntimeException;
 import com.nyrds.util.Util;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -546,6 +547,18 @@ public class Bundle {
         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new GZIPOutputStream(stream, GZIP_BUFFER_SIZE)));
         writer.write(bundle.serialize());
         writer.close();
+    }
+
+    /**
+     * Serialize a fully-built bundle to save bytes (gzip, cleartext in debug
+     * mode - same as {@link #write}). The tree is immutable data at this point,
+     * so this is safe off the game thread (SaveIO phase B).
+     */
+    @SneakyThrows
+    public static byte[] writeBytes(Bundle bundle) {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream(GZIP_BUFFER_SIZE);
+        write(bundle, bytes);
+        return bytes.toByteArray();
     }
 
     public static void addAlias(Class<?> cl, String alias) {

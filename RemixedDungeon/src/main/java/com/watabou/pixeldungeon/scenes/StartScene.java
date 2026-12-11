@@ -13,6 +13,7 @@ import com.nyrds.pixeldungeon.windows.WndLocalModInstall;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.storage.AndroidSAF;
+import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.GuiProperties;
 import com.nyrds.util.ModdingBase;
@@ -77,6 +78,10 @@ public class StartScene extends PixelScene {
     @Override
     public void create() {
         super.create();
+
+        // slot info + rankings below read save files - pending async save writes
+        // must land first or the menu would show stale runs
+        SaveIO.flush(3000);
 
         Badges.loadGlobal();
 

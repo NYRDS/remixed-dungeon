@@ -189,6 +189,17 @@ public class FileSystem {
     public static OutputStream getOutputStream(String fileName) {
         return openFileOutput(fileName);
     }
+
+    /**
+     * Save bytes to disk. HTML stays fully synchronous (SaveIO runs inline here,
+     * TeaVM has no worker thread) - plain write, matching the pre-T1 behavior.
+     */
+    public static void writeSaveFileAtomic(String fileName, byte[] data) throws IOException {
+        OutputStream out = getOutputStream(fileName);
+        out.write(data);
+        out.flush();
+        out.close();
+    }
     
     // Method needed for mod exporting
     public static void zipFolderTo(OutputStream outputStream, File file, int compressionLevel, Predicate<File> filter) throws IOException {

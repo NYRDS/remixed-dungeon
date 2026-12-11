@@ -87,6 +87,7 @@ public class SaveUtils {
 	}
 	
 	public static void deleteGameAllClasses() {
+		SaveIO.flush(3000); // pending writes must land before the purge, else they resurrect deleted saves
 		for(HeroClass hc: HeroClass.values()) {
 			deleteLevels(hc);
 			deleteGameFile(hc);
