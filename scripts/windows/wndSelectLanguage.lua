@@ -48,7 +48,7 @@ function wndSelectLanguage.show(title, options, onSelect)
             cells[#cells + 1] = { button = {
                 label = options[index],
                 width = BUTTON_WIDTH,
-                onClick = function() onSelect(index) end,
+                onClick = function() if onSelect then onSelect(index) end end,
             } }
         end
         rows[#rows + 1] = { h = cells, gap = GAP }

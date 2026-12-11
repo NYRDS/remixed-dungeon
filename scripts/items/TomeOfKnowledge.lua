@@ -30,7 +30,7 @@ return item.init{
             end
             item:detach(hero:getBelongings().backpack)
             RPD.Sfx.SpellSprite:show(hero, RPD.Sfx.SpellSprite.MASTERY)
-            hero:getSprite():emitter():burst(RPD.Speck:factory(RPD.Speck.MAGIC), 8)
+            hero:getSprite():emitter():burst(RPD.Sfx.Speck:factory(RPD.Sfx.Speck.MAGIC), 8)
             hero:showStatus(RPD.CharSprite.BLUE, "+ 1")
             RPD.playSound("snd_read")
             hero:spend(2)
