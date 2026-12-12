@@ -51,13 +51,17 @@ public class DashboardItem extends Button {
     }
 
     @Override
-    protected void onTouchDown() {
+    protected void lookDown() {
         image.brightness(1.5f);
-        Sample.INSTANCE.play(Assets.SND_CLICK, 1, 1, 0.8f);
     }
 
     @Override
-    protected void onTouchUp() {
+    protected void lookUp() {
         image.resetColor();
+    }
+
+    @Override
+    protected void onTouchDown() {
+        Sample.INSTANCE.play(Assets.SND_CLICK, 1, 1, 0.8f);
     }
 }

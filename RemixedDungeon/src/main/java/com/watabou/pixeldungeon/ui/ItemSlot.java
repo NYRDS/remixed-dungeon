@@ -91,6 +91,11 @@ public class ItemSlot extends Button {
     }
 
     @Override
+    public boolean isKeyNavigable() {
+        return false;
+    }
+
+    @Override
     public void layout() {
         super.layout();
 

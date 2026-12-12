@@ -108,6 +108,12 @@ public class ClassShield extends Button {
         emitter.pos(avatar.getX(), avatar.getY(), avatar.width(), avatar.height());
     }
 
+    // the keyboard cursor selects a shield - that highlight is the focus look
+    @Override
+    protected boolean showFocusHalo() {
+        return false;
+    }
+
     @Override
     protected void onTouchDown() {
 

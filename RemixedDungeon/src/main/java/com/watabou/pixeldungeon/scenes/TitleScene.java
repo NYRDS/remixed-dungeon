@@ -29,13 +29,14 @@ import com.watabou.pixeldungeon.ui.ChangelogButton;
 import com.watabou.pixeldungeon.ui.DashboardItem;
 import com.watabou.pixeldungeon.ui.DonateButton;
 import com.watabou.pixeldungeon.ui.ExitButton;
+import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.ui.Icons;
 import com.watabou.pixeldungeon.ui.ImageButton;
 import com.watabou.pixeldungeon.ui.ModsButton;
 import com.watabou.pixeldungeon.ui.PlayGamesButton;
 import com.watabou.pixeldungeon.ui.PrefsButton;
 import com.watabou.pixeldungeon.ui.PremiumPrefsButton;
-import com.watabou.pixeldungeon.ui.SceneKeyNav;
+import com.watabou.pixeldungeon.ui.KeyNav;
 import com.watabou.pixeldungeon.ui.StatisticsButton;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndModInfo;
@@ -47,7 +48,7 @@ public class TitleScene extends PixelScene {
     private DonateButton btnDonate;
     private boolean changelogUpdated;
     private ChangelogButton btnChangelog;
-    private SceneKeyNav keyNav;
+    public KeyNav keyNav;
 
     @Override
     public void create() {
@@ -247,7 +248,7 @@ public class TitleScene extends PixelScene {
         Dungeon.reset();
 
         // keyboard-only menus: arrows walk the buttons, Enter clicks
-        keyNav = new SceneKeyNav(this);
+        keyNav = new KeyNav(this, KeyNav.SCENE_BUTTONS);
         keyNav.seed(btnPlay);
 
         fadeIn();
@@ -274,7 +275,11 @@ public class TitleScene extends PixelScene {
 
     @Override
     protected void onKeyPressed(int code) {
-        keyNav.handleKey(code);
+        // a window takes the keys first, but this scene's listener is
+        // registered earlier - keep the scene cursor still under it
+        if (Window.topLive() == null) {
+            keyNav.handleKey(code);
+        }
     }
 
     @Override

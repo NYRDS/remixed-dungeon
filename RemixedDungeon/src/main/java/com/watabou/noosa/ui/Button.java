@@ -4,7 +4,11 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.input.Keys;
 import com.nyrds.platform.input.Touchscreen.Touch;
+import com.nyrds.platform.gfx.BitmapData;
+import com.watabou.gltextures.SmartTexture;
+import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.TouchArea;
 import com.watabou.utils.Signal;
 
@@ -15,10 +19,40 @@ public class Button extends Component {
 	protected TouchArea hotArea;
 
 	private boolean pressed;
+	private boolean touchDown;
 	private float   pressTime;
 
 	private boolean processed;
 	
+	// keyboard/gamepad cursor sits on this button: it keeps its pressed look
+	private boolean focused;
+
+	// soft light behind a keyboard-focused button: dark icons barely change
+	// under the brightness step, and a filled rectangle over the art looks
+	// wrong on non-rectangular buttons. An ellipse hugging the button box.
+	private static class FocusGlow extends Image {
+		private static final Object CACHE_KEY = FocusGlow.class;
+		private static final int RADIUS = 64;
+
+		FocusGlow() {
+			if (!TextureCache.contains(CACHE_KEY)) {
+				BitmapData bmp = BitmapData.createBitmap(RADIUS * 2, RADIUS * 2);
+				bmp.makeHalo(RADIUS, 0x88FFFFFF, 0xFFFFFFFF);
+				TextureCache.add(CACHE_KEY, new SmartTexture(bmp));
+			}
+			texture(CACHE_KEY);
+			origin.set(RADIUS);
+		}
+
+		void place(float cx, float cy, float rx, float ry) {
+			scale.set(rx / RADIUS, ry / RADIUS);
+			setX(cx - RADIUS);
+			setY(cy - RADIUS);
+		}
+	}
+
+	private FocusGlow focusGlow;
+
 	private int hotKey = -1; // No hotkey by default
 	private Signal.Listener<Keys.Key> keyListener;
 
@@ -35,12 +69,18 @@ public class Button extends Component {
 				pressed = true;
 				pressTime = 0;
 				processed = false;
+				touchDown = true;
+				Button.this.lookDown();
 				Button.this.onTouchDown();
 			}
 			@Override
 			protected void onTouchUp(Touch touch) {
-				pressed = false;
-				Button.this.onTouchUp();
+				touchDown = false;
+				Button.this.lookUp();
+				// a focused button stays lit after the tap
+				if (focused) {
+					Button.this.lookDown();
+				}
 			}
 			@Override
 			protected void onClick( Touch touch ) {
@@ -73,14 +113,75 @@ public class Button extends Component {
 				hotArea.reset();
 				processed = true;
 				onTouchUp();
+				lookUp();
+				if (focused) {
+					lookDown();
+				}
 
 				Game.vibrate(50);
 			}
 		}
 	}
 	
+	/**
+	 * pressed look of the button (brightness step on its own art) - shown
+	 * while held and while keyboard-focused; no focus marker is drawn over it
+	 */
+	protected void lookDown() {}
+	protected void lookUp() {}
+
+	/** sound etc. on a real touch; the focus cursor does not run these */
 	protected void onTouchDown() {}
 	protected void onTouchUp() {}
+
+	public void setFocused(boolean value) {
+		if (focused == value) {
+			return;
+		}
+		focused = value;
+		// under a finger the release picks the right look
+		if (touchDown) {
+			return;
+		}
+		if (focused) {
+			lookDown();
+		} else {
+			lookUp();
+		}
+		if (focused && showFocusHalo()) {
+			if (focusGlow == null) {
+				focusGlow = new FocusGlow();
+				add(focusGlow);
+				sendToBack(focusGlow);
+			}
+			placeFocusGlow();
+			focusGlow.setVisible(true);
+		} else if (focusGlow != null) {
+			focusGlow.setVisible(false);
+		}
+	}
+
+	/** subclasses with a focus look of their own (ClassShield) turn the glow off */
+	protected boolean showFocusHalo() {
+		return true;
+	}
+
+	private void placeFocusGlow() {
+		focusGlow.hardlight(0xFFF4D0);
+		focusGlow.alpha(0.6f);
+		float pad = Math.min(width, height) * 0.4f;
+		focusGlow.place(x + width / 2, y + height / 2, width / 2 + pad, height / 2 + pad);
+	}
+
+	public boolean isFocused() {
+		return focused;
+	}
+
+	/** false keeps the button out of the keyboard cursor (KeyNav) */
+	public boolean isKeyNavigable() {
+		return true;
+	}
+
 	protected void onClick() {}
 	
 	protected boolean onLongClick() {
@@ -167,6 +268,10 @@ public class Button extends Component {
 	@Override
     public void layout() {
 		//GLog.debug("hot area: %3.0f %3.0f %3.0f %3.0f", x, y, width, height);
+		if (focusGlow != null && focusGlow.getVisible()) {
+			placeFocusGlow();
+		}
+
 		hotArea.setX(x);
 		hotArea.setY(y);
 		hotArea.setWidth(width);

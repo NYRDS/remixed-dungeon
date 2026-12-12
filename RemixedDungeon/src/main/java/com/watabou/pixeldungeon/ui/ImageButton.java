@@ -35,14 +35,18 @@ public class ImageButton extends Button {
 	}
 
 	@Override
-	protected void onTouchDown() {
+	protected void lookDown() {
 		image.brightness( 1.5f );
-		Sample.INSTANCE.play( Assets.SND_CLICK, 0.7f, 0.7f, 1.2f );
 	}
 
 	@Override
-	protected void onTouchUp() {
+	protected void lookUp() {
 		image.resetColor();
+	}
+
+	@Override
+	protected void onTouchDown() {
+		Sample.INSTANCE.play( Assets.SND_CLICK, 0.7f, 0.7f, 1.2f );
 	}
 
 	public void enable( boolean value ) {
