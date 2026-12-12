@@ -1365,6 +1365,7 @@
     <string name="WrnExperimental_title">אפשרויות ניסיוניות הופעלו!</string>
     <string name="Yog_Gender">masculine</string>
     <string name="Yog_Info2">תקווה היא אשליה...</string>
+    <string name="Yog_Name_Objective">יוג-דזווה</string>
     <string name="YogsBrain_Gender">masculine</string>
     <string name="YogsBrain_Name">המוח של יוג</string>
     <string name="YogsBrain_Name_Objective">המוח של יוג</string>
@@ -1807,6 +1808,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

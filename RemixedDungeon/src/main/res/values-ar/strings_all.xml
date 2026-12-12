@@ -499,6 +499,7 @@
     <string name="Halls_TileDescWater">يبدو مثل الحمم البركانية، لكنه بارد ومن المحتمل أن يكون آمناً للمس.</string>
     <string name="Halls_TileStatue">عمود</string>
     <string name="Halls_TileWater">لावा باردة</string>
+    <string name="Haste_Info">تتيح العجلة للمستخدم التحرك بسرعة قصوى لدرجة أن كل ما حوله يبدو متجمداً. تستهلك هذه السرعة الكثير من الطاقة لذا لا يمكن استخدامها إلا لفترة قصيرة.\n\nالأساتذة المهرة قادرون على الحفاظ على العجلة لفترة أطول.</string>
     <string name="Haste_Name">سرعة قصوى</string>
     <string name="Heal_Cast">تم شفاء %s.</string>
     <string name="Heal_Name">شفاء</string>
@@ -1517,6 +1518,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

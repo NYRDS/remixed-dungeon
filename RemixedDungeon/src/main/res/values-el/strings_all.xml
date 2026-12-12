@@ -2782,6 +2782,7 @@ remix.32\n
     <string name="WndSettings_Handedness">Κυρίαρχο χέρι</string>
     <string name="WndSettings_Immersive">Πλήρης οθόνη</string>
     <string name="WndSettings_InGameUiSettings">Ρυθμίσεις διεπαφής (UI)</string>
+    <string name="WndSettings_KeyHints">Υποδείξεις πληκτρολογίου στα κουμπιά</string>
     <string name="WndSettings_Music">Μουσική</string>
     <string name="WndSettings_Quickslots">Ταχείες θέσεις</string>
     <string name="WndSettings_RecordVideo">Καταγραφή βίντεο</string>
@@ -3140,6 +3141,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 
