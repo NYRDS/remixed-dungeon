@@ -2565,6 +2565,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndJournal_Logbook">Nhật ký</string>
     <string name="WndJournal_Title">Nhật Ký</string>
     <string name="WndKeys_Action_MoveLeft">Di chuyển sang trái</string>
+    <string name="WndKeys_Reset">Khôi phục mặc định</string>
     <string name="WndLibrary_Catalogue_Instruction">Vui lòng chọn một trong các danh mục dưới đây.</string>
     <string name="WndLibrary_Catalogue_Title">Thư viện</string>
     <string name="WndLibrary_Codex_Btn">Truyện kể</string>
@@ -3021,6 +3022,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

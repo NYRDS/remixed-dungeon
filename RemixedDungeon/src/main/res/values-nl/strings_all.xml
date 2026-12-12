@@ -2647,6 +2647,7 @@
     <string name="WndJournal_Logbook">Logboek</string>
     <string name="WndJournal_Title">Journaal</string>
     <string name="WndKeys_Action_MoveUp">Omhoog</string>
+    <string name="WndKeys_Action_PageUp">Pagina omhoog</string>
     <string name="WndKeys_Action_Target">Vijand aanwijzen</string>
     <string name="WndLibrary_Catalogue_Instruction">Kies hieronder een van de categorieën.</string>
     <string name="WndLibrary_Catalogue_Title">Bibliotheek</string>
@@ -3116,6 +3117,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 
 
 

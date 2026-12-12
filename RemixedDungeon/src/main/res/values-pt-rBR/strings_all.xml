@@ -2689,6 +2689,7 @@ remix.31.1\n
     <string name="WndJournal_Levels">Levels</string>
     <string name="WndJournal_Logbook">LogBook</string>
     <string name="WndJournal_Title">Diário</string>
+    <string name="WndKeys_Action_MoveLeft">Mover para a esquerda</string>
     <string name="WndLibrary_Catalogue_Instruction">Por favor ,escolha uma das categorias abaixo.</string>
     <string name="WndLibrary_Catalogue_Title">Biblioteca</string>
     <string name="WndLibrary_Codex_Btn">Histórias</string>
@@ -3156,6 +3157,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

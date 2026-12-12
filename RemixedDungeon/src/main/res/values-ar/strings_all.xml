@@ -1433,6 +1433,7 @@
     <string name="town_deco_carpet_desc">سجادة حمراء فاخرة مخصصة للضيوف المميزين.</string>
     <string name="town_deco_charcoal_carpet_desc">سعياً وراء راحة الضيوف، اختارت إدارة السينما أعلى جودة من السجاد ذي اللون الفحمي.</string>
     <string name="town_deco_chest_name">صندوق</string>
+    <string name="town_deco_chimney_desc">مدخنة حجرية - رفيق ضروري لكل مسكن، يُبنى حيث الطقس المتجمد ضيف دائم.</string>
     <string name="town_deco_church_sign_desc">يبدو أن هناك كنيسة داخل هذا المبنى.</string>
     <string name="town_deco_church_sign_name">لافتة الكنيسة</string>
     <string name="town_deco_cinema_sign_desc">يبدو أن هناك سينما داخل هذا المبنى.</string>
@@ -1518,6 +1519,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

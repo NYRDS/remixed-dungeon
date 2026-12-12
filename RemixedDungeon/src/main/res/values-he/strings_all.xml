@@ -650,6 +650,7 @@
     <string name="Level_TileWall">קיר</string>
     <string name="Level_TileWell">באר</string>
     <string name="LevitationBuff_Info">הגוף מרחף מעל הקרקע ונמנע ממלכודות ומסכנות אחרות על הקרקע.</string>
+    <string name="LibrarianNPC_Desc">אדם ביישן מאוד, לובש סוודר מוזר למראה וזוג משקפיים עבים.</string>
     <string name="LibrarianNPC_Gender">masculine</string>
     <string name="LibrarianNPC_Message_Instruction">ש-שלום. ברוכים הבאים לספרייה. כאן תוכלו למצוא מידע על כל מיני דברים שניתן למצוא בצינוק... בעצם אנחנו יכולים לספק רק ידע שנמצא על ידי הרפתקנים. זה... זה קצת מביך. אז בכל פעם שתבקרו אותנו, כנראה שיהיו דברים חדשים לקרוא.</string>
     <string name="LibrarianNPC_Name_Objective">ספרן</string>
@@ -1290,6 +1291,7 @@
     <string name="WndPlayGames_Use">השתמש ב-Google Play Games</string>
     <string name="WndPortal_Info_Return">הפורטל הזה יחזיר אותך לתוך הצינוק.\nהאם תרצה להשתמש בו?</string>
     <string name="WndPremiumSettings_chrome">בחר חומר ממשק</string>
+    <string name="WndPremiumSettings_marble">שיש</string>
     <string name="WndPremiumSettings_silver">כסף</string>
     <string name="WndPremiumSettings_status">בחר חומר לשורת מצב</string>
     <string name="WndPremiumSettings_std">רגיל</string>
@@ -1808,6 +1810,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 
