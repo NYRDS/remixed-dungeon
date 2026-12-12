@@ -141,6 +141,9 @@ public class RemixedDungeon extends Game {
 	public void onWindowFocusChanged(boolean hasFocus) {
 		super.onWindowFocusChanged(hasFocus);
 
+		if (!hasFocus) {
+			GameLoop.forgetHeldKeys();
+		}
 		if (hasFocus) {
 			updateImmersiveMode();
 		}

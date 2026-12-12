@@ -370,6 +370,12 @@ public class GameLoop {
     // key press, "next event waits for the key up"
     public static final Set<Integer> heldKeys = ConcurrentHashMap.newKeySet();
 
+    // a release can be lost when the window loses focus mid-press: without
+    // this that key stays "held" forever and its presses read as auto-repeat
+    public static void forgetHeldKeys() {
+        heldKeys.clear();
+    }
+
     private static void trackHeldKey(KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             heldKeys.add(event.getKeyCode());
@@ -393,7 +399,11 @@ public class GameLoop {
             while (!keysEvents.isEmpty()) {
                 val event = keysEvents.poll();
                 if (event != null) {
-                    if (event.getRepeatCount() > 0) {
+                    // desktop/libGDX delivers the OS auto-repeat as fresh
+                    // ACTION_DOWN events without a repeat count: a down for a
+                    // key that is already held is one, by definition
+                    if (event.getRepeatCount() > 0
+                            || (event.getAction() == KeyEvent.ACTION_DOWN && heldKeys.contains(event.getKeyCode()))) {
                         continue;
                     }
                     trackHeldKey(event);

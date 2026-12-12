@@ -137,6 +137,7 @@ public class Game implements ApplicationListener, InputProcessor {
     @Override
     public void pause() {
         paused = true;
+        GameLoop.forgetHeldKeys();
 
         if (gameLoop.scene != null) {
             gameLoop.scene.pause();
