@@ -50,6 +50,10 @@ public class KeyEvent {
 
     public static final int KEYCODE_B = Input.Keys.B;
     public static final int KEYCODE_C = Input.Keys.C;
+    public static final int KEYCODE_W = Input.Keys.W;
+    public static final int KEYCODE_A = Input.Keys.A;
+    public static final int KEYCODE_D = Input.Keys.D;
+    public static final int KEYCODE_Z = Input.Keys.Z;
     public static final int KEYCODE_F1 = Input.Keys.F1;
     public static final int KEYCODE_PAGE_UP = Input.Keys.PAGE_UP;
     public static final int KEYCODE_PAGE_DOWN = Input.Keys.PAGE_DOWN;

@@ -2721,17 +2721,29 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndJournal_Levels">Уровни</string>
     <string name="WndJournal_Logbook">Журнал</string>
     <string name="WndJournal_Title">Журнал</string>
+    <string name="WndKeys_Action_Bind">Закрепить в слоте</string>
+    <string name="WndKeys_Action_Examine">Осмотр</string>
+    <string name="WndKeys_Action_Help">Справка</string>
+    <string name="WndKeys_Action_Hero">Герой</string>
+    <string name="WndKeys_Action_Inventory">Инвентарь</string>
+    <string name="WndKeys_Action_MoveDown">Вниз</string>
+    <string name="WndKeys_Action_MoveLeft">Влево</string>
+    <string name="WndKeys_Action_MoveRight">Вправо</string>
+    <string name="WndKeys_Action_MoveUp">Вверх</string>
+    <string name="WndKeys_Action_PageDown">Страница вниз</string>
+    <string name="WndKeys_Action_PageUp">Страница вверх</string>
+    <string name="WndKeys_Action_Rest">Отдых</string>
+    <string name="WndKeys_Action_Search">Поиск</string>
+    <string name="WndKeys_Action_Target">Цель-враг</string>
+    <string name="WndKeys_PressKey">нажмите новую клавишу, Esc - отмена, для:</string>
+    <string name="WndKeys_Reset">Сбросить к стандартным</string>
+    <string name="WndKeys_Title">Клавиатура</string>
     <string name="WndLibrary_Catalogue_Instruction">Пожалуйста, выберите одну из представленных категорий.</string>
     <string name="WndLibrary_Catalogue_Title">Библиотека</string>
     <string name="WndLibrary_Codex_Btn">Истории</string>
     <string name="WndLibrary_Items_Btn">Предметы</string>
     <string name="WndLibrary_Levels_Btn">Подземелье</string>
     <string name="WndLibrary_Mobs_Btn">Монстры</string>
-    <string name="WndKeys_Help">Клавиатура (F1 - эта справка)
-Стрелки / Нумпад - движение, Space - отдых
-I - инвентарь, E - осмотр, S - поиск, C - герой
-Tab - смотреть врагов, Enter - подтвердить, Esc - отмена
-В диалогах: 1-9 нажимают кнопки; стрелки + Enter - сетка предметов; B - закрепить слот; Tab - следующая страница</string>
     <string name="WndLocalModInstall_pick">Выбери директорию с модом</string>
     <string name="WndLocalModInstall_text">Выбирете директорию откуда установить мод</string>
     <string name="WndLocalModInstall_title">Установить мод из директории</string>

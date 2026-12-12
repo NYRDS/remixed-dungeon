@@ -2714,17 +2714,29 @@ Your opinion matters!</string>
     <string name="WndJournal_Levels">Levels</string>
     <string name="WndJournal_Logbook">Logbook</string>
     <string name="WndJournal_Title">Journal</string>
+    <string name="WndKeys_Action_Bind">Bind quickslot</string>
+    <string name="WndKeys_Action_Examine">Examine</string>
+    <string name="WndKeys_Action_Help">Keyboard help</string>
+    <string name="WndKeys_Action_Hero">Hero</string>
+    <string name="WndKeys_Action_Inventory">Inventory</string>
+    <string name="WndKeys_Action_MoveDown">Move down</string>
+    <string name="WndKeys_Action_MoveLeft">Move left</string>
+    <string name="WndKeys_Action_MoveRight">Move right</string>
+    <string name="WndKeys_Action_MoveUp">Move up</string>
+    <string name="WndKeys_Action_PageDown">Page down</string>
+    <string name="WndKeys_Action_PageUp">Page up</string>
+    <string name="WndKeys_Action_Rest">Rest</string>
+    <string name="WndKeys_Action_Search">Search</string>
+    <string name="WndKeys_Action_Target">Target enemy</string>
+    <string name="WndKeys_PressKey">press a new key, Esc cancels - for:</string>
+    <string name="WndKeys_Reset">Reset to defaults</string>
+    <string name="WndKeys_Title">Keyboard</string>
     <string name="WndLibrary_Catalogue_Instruction">Please choose one of the categories below.</string>
     <string name="WndLibrary_Catalogue_Title">Library</string>
     <string name="WndLibrary_Codex_Btn">Stories</string>
     <string name="WndLibrary_Items_Btn">Items</string>
     <string name="WndLibrary_Levels_Btn">Dungeon</string>
     <string name="WndLibrary_Mobs_Btn">Monsters</string>
-    <string name="WndKeys_Help">Keyboard (F1 - this help)
-Arrows / Numpad - move, Space - rest
-I - inventory, E - examine, S - search, C - hero
-Tab - look at enemies, Enter - confirm, Esc - cancel
-In dialogs: 1-9 press buttons; arrows + Enter - item grid; B - bind quickslot; Tab - next page</string>
     <string name="WndLocalModInstall_pick">Pick mod directory</string>
     <string name="WndLocalModInstall_text">Select directory to install mod from.</string>
     <string name="WndLocalModInstall_title">Install mod from local directory</string>

@@ -1,6 +1,7 @@
 package com.watabou.pixeldungeon.ui;
 
 import com.nyrds.pixeldungeon.game.GamePreferences;
+import com.nyrds.pixeldungeon.game.KeyBindings;
 import com.nyrds.pixeldungeon.mechanics.PetInventoryManager;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellHelper;
 import com.nyrds.pixeldungeon.windows.HBox;
@@ -133,12 +134,10 @@ public class Toolbar extends Component {
         };
 
         btnInventory = new InventoryTool();
-        btnInventory.setKeyHint("I");
-
-        // discoverability for the scene-level key bindings
-        btnWait.setKeyHint("SP");
-        btnSearch.setKeyHint("S");
-        btnInfo.setKeyHint("E");
+        btnInventory.setKeyHint(KeyBindings.label(KeyBindings.Action.INVENTORY.code()));
+        btnWait.setKeyHint(KeyBindings.label(KeyBindings.Action.REST.code()));
+        btnSearch.setKeyHint(KeyBindings.label(KeyBindings.Action.SEARCH.code()));
+        btnInfo.setKeyHint(KeyBindings.label(KeyBindings.Action.EXAMINE.code()));
         
         // Initially hide pet button (hero starts with no pets)
         btnPetInventory.setVisible(false);

@@ -1456,7 +1456,7 @@
     <string name="Mob_StaFleeingStatus">%s は逃げている</string>
     <string name="Mob_StaFleeingStatus2">%1$sは %2$sから逃げている</string>
     <string name="Mob_StaGuardStatus">%s は警戒中</string>
-    <string name="Mob_StaHeroPartyStatus">この%1はパーティーについてきている</string>
+    <string name="Mob_StaHeroPartyStatus">この%1$sはパーティーについてきている</string>
     <string name="Mob_StaHuntingStatus">%s は狩りをしている</string>
     <string name="Mob_StaHuntingStatus2">%1$sは %2$sを狩っている</string>
     <string name="Mob_StaPassiveStatus">%s は消極的だ</string>

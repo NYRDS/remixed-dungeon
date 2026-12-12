@@ -38,6 +38,12 @@ function wndUiSettings.show()
         onClick = function(checked) GamePreferences:keyHints(checked) end,
     } }
 
+    rows[#rows + 1] = { button = { label = t("WndKeys_Title"), sticky = true, onClick = function()
+        local GS      = luajava.bindClass("com.watabou.pixeldungeon.scenes.GameScene")
+        local WndKeys = luajava.newInstance("com.watabou.pixeldungeon.windows.WndKeys")
+        GS:show(WndKeys)
+    end } }
+
     rows[#rows + 1] = { selector = {
         label = t("WndSettings_TextScaleDefault"),
         onPlus = function()
