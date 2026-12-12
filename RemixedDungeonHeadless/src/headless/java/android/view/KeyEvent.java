@@ -43,6 +43,10 @@ public class KeyEvent {
 	public static final int KEYCODE_E = 33;
 	public static final int KEYCODE_S = 40;
 
+	public static final int KEYCODE_ENTER = 66;
+	public static final int KEYCODE_DPAD_CENTER = 23;
+	public static final int KEYCODE_TAB = 61;
+
 	public static final int KEYCODE_VOLUME_UP = 3;
 	public static final int KEYCODE_VOLUME_DOWN = 4;
 	public static final int ACTION_DOWN = 5;

@@ -11,6 +11,7 @@ import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Touchscreen;
+import android.view.KeyEvent;
 import com.nyrds.util.GuiProperties;
 import com.nyrds.util.ModdingBase;
 import com.nyrds.util.ModdingMode;
@@ -101,6 +102,9 @@ public class ScriptedWindow extends Window {
     private final List<VBox> pages = new ArrayList<>();
     private final List<STab> stabs = new ArrayList<>();
     private int selectedTab = -1;
+    // keyboard grid cursor (desktop): the focused cell; null until an arrow
+    // key is pressed, dropped when its page hides or the cell disables
+    private GridCell focusedCell;
     // the flexible scroll zones (scroll rows without h) - each absorbs the
     // height shortfall of the box it lives in (the window body or a tab page)
     private static final class FlexZone {
@@ -868,6 +872,107 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // keyboard grid cursor (desktop): arrows walk the visible page's cells
+    // row/col aware, Enter activates, Tab cycles pages, I dismisses the window
+    @Override
+    protected void onKeyPressed(int code) {
+        switch (code) {
+        case KeyEvent.KEYCODE_DPAD_UP:
+            moveGridFocus(0, -1);
+            break;
+        case KeyEvent.KEYCODE_DPAD_DOWN:
+            moveGridFocus(0, 1);
+            break;
+        case KeyEvent.KEYCODE_DPAD_LEFT:
+            moveGridFocus(-1, 0);
+            break;
+        case KeyEvent.KEYCODE_DPAD_RIGHT:
+            moveGridFocus(1, 0);
+            break;
+        case KeyEvent.KEYCODE_ENTER:
+        case KeyEvent.KEYCODE_DPAD_CENTER:
+            if (focusedCell != null) {
+                focusedCell.activate();
+            }
+            break;
+        case KeyEvent.KEYCODE_TAB:
+            if (pages.size() > 1) {
+                int dropped = selectedTab;
+                selectTab((selectedTab + 1) % pages.size());
+                if (selectedTab != dropped && focusedCell != null && !focusedCell.isVisible()) {
+                    dropGridFocus();
+                }
+            }
+            break;
+        case KeyEvent.KEYCODE_I:
+            onBackPressed();
+            break;
+        default:
+        }
+    }
+
+    // the visible, enabled cells of the active page in build order
+    private List<GridCell> focusableCells() {
+        List<GridCell> out = new ArrayList<>();
+        for (ItemSlot slot : gridCells) {
+            if (slot instanceof GridCell && slot.isVisible() && slot.isActive()) {
+                out.add((GridCell) slot);
+            }
+        }
+        return out;
+    }
+
+    private void dropGridFocus() {
+        if (focusedCell != null) {
+            focusedCell.setFocused(false);
+            focusedCell = null;
+        }
+    }
+
+    // step the cursor one position; the first press focuses the first cell -
+    // movement is towards the nearest cell in the asked direction from the
+    // focused cell's grid coordinates, so skipped empty cells never trap it
+    private void moveGridFocus(int dcol, int drow) {
+        List<GridCell> cells = focusableCells();
+        if (cells.isEmpty()) {
+            dropGridFocus();
+            return;
+        }
+        if (focusedCell == null || !cells.contains(focusedCell)) {
+            dropGridFocus();
+            applyGridFocus(cells.get(0));
+            return;
+        }
+        GridCell best = null;
+        for (GridCell c : cells) {
+            if (c == focusedCell) {
+                continue;
+            }
+            boolean nearer;
+            if (drow == 0) {
+                nearer = c.gridRow == focusedCell.gridRow
+                        && (dcol < 0 ? c.gridCol < focusedCell.gridCol : c.gridCol > focusedCell.gridCol)
+                        && (best == null || (dcol < 0 ? c.gridCol > best.gridCol : c.gridCol < best.gridCol));
+            } else {
+                nearer = c.gridCol == focusedCell.gridCol
+                        && (drow < 0 ? c.gridRow < focusedCell.gridRow : c.gridRow > focusedCell.gridRow)
+                        && (best == null || (drow < 0 ? c.gridRow > best.gridRow : c.gridRow < best.gridRow));
+            }
+            if (nearer) {
+                best = c;
+            }
+        }
+        if (best != null) {
+            applyGridFocus(best);
+        }
+    }
+
+    private void applyGridFocus(GridCell cell) {
+        dropGridFocus();
+        focusedCell = cell;
+        cell.setFocused(true);
+    }
+
     // debug/tests: the number of grid cells built (0 without a grid row)
     @LuaInterface
     public int debugCellCount() {
@@ -1063,7 +1168,7 @@ public class ScriptedWindow extends Window {
                 LuaValue spec = cells.get(i);
                 ItemSlot cell;
                 if (spec.get("item").isuserdata() || !str(spec.get("placeholder")).isEmpty()) {
-                    cell = new GridCell(spec, alchemy, callbackId, longCallbackId, i);
+                    cell = new GridCell(spec, alchemy, callbackId, longCallbackId, i, col, row);
                 } else {
                     // { empty = true } / { blank = true }: a plain dark cell
                     // with nothing living in it (the java bag leaves empty
@@ -1091,19 +1196,30 @@ public class ScriptedWindow extends Window {
     // one grid cell: the ItemButton visuals (bg tint, status texts, alchemy
     // badge) minus the WndBag coupling - tap routes to the grid's lua callback
     private class GridCell extends ItemSlot {
+        // brighter than NORMAL/EQUIPPED - the keyboard cursor highlight
+        static final int FOCUSED = 0xFF8A9E7E;
+
         private final Item item;
         private final int callbackId;
         private final int longCallbackId;
         private final int cellIndex;
         private final boolean specEnabled;
+        // grid coordinates for the keyboard cursor (row/col aware movement)
+        private final int gridCol;
+        private final int gridRow;
+        private int bgTint = ItemGrid.NORMAL;
+        private boolean focused;
         private ColorBlock bg;
         private BitmapText alchemyIndicator;
 
-        GridCell(LuaValue cell, boolean alchemy, int callbackId, int longCallbackId, int cellIndex) {
+        GridCell(LuaValue cell, boolean alchemy, int callbackId, int longCallbackId, int cellIndex,
+                 int gridCol, int gridRow) {
             super();
             this.callbackId = callbackId;
             this.longCallbackId = longCallbackId;
             this.cellIndex = cellIndex;
+            this.gridCol = gridCol;
+            this.gridRow = gridRow;
             this.item = cellItem(cell);
             this.specEnabled = cell.get("enabled").optboolean(true);
 
@@ -1169,8 +1285,8 @@ public class ScriptedWindow extends Window {
         // badge, dimming (placeholders and action-marked items stay disabled)
         private void placeContents(boolean enabled, boolean alchemy) {
             Char ownerChar = item.getOwner();
-            bg.texture(TextureCache.createSolid(
-                    item.isEquipped(ownerChar) ? ItemGrid.EQUIPPED : ItemGrid.NORMAL));
+            bgTint = item.isEquipped(ownerChar) ? ItemGrid.EQUIPPED : ItemGrid.NORMAL;
+            bg.texture(TextureCache.createSolid(bgTint));
             ItemUtils.tintBackground(item, bg);
 
             if (alchemyIndicator != null) {
@@ -1240,6 +1356,26 @@ public class ScriptedWindow extends Window {
 
         void debugTap() {
             onClick();
+        }
+
+        // keyboard cursor activation - the same path a tap takes
+        public void activate() {
+            onClick();
+        }
+
+        // keyboard cursor highlight: swap the bg texture, restore the item's
+        // own tint (rarity glow etc.) on unfocus
+        void setFocused(boolean value) {
+            if (focused == value) {
+                return;
+            }
+            focused = value;
+            if (value) {
+                bg.texture(TextureCache.createSolid(FOCUSED));
+            } else {
+                bg.texture(TextureCache.createSolid(bgTint));
+                ItemUtils.tintBackground(item, bg);
+            }
         }
 
         // the ItemButton touch feedback

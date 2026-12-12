@@ -52,6 +52,10 @@ public class KeyEvent {
     public static final int KEYCODE_E = Input.Keys.E;
     public static final int KEYCODE_S = Input.Keys.S;
     public static final int KEYCODE_SPACE = Input.Keys.SPACE;
+
+    public static final int KEYCODE_ENTER = Input.Keys.ENTER;
+    public static final int KEYCODE_DPAD_CENTER = Input.Keys.CENTER;
+    public static final int KEYCODE_TAB = Input.Keys.TAB;
     
     // Action constants
     public static final int ACTION_DOWN = 0;
