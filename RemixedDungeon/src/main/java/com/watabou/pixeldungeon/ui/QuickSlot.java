@@ -6,6 +6,7 @@ import static com.watabou.pixeldungeon.scenes.PixelScene.uiCamera;
 import android.annotation.SuppressLint;
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellFactory;
@@ -53,6 +54,7 @@ public class QuickSlot extends Button implements WndBag.Listener, SpellHelper.Sp
     private ItemSlot slot;
     
     private BitmapText hotkeyDisplay;
+    private boolean hasHotkey;
 
     private Image crossB;
     private Image crossM;
@@ -427,7 +429,8 @@ public class QuickSlot extends Button implements WndBag.Listener, SpellHelper.Sp
         // First call the parent method to set up the hotkey functionality
         super.setHotKey(keyCode);
         
-        // Then update the display
+        // Then update the display (the digit badge is keyboard-only decoration)
+        hasHotkey = keyCode != -1;
         if (keyCode != -1) {
             // Convert key code to a displayable string
             String keyLabel = Keys.getKeyLabel(keyCode);
@@ -444,6 +447,10 @@ public class QuickSlot extends Button implements WndBag.Listener, SpellHelper.Sp
     @Override
     public void update() {
         super.update();
+
+        if (hotkeyDisplay != null && hotkeyDisplay.getVisible() != (hasHotkey && GamePreferences.keyHints())) {
+            hotkeyDisplay.setVisible(hasHotkey && GamePreferences.keyHints());
+        }
 
         if(refreshRequested) {
             for (QuickSlot slot : slots) {

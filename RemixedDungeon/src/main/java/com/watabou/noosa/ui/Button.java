@@ -1,15 +1,16 @@
 package com.watabou.noosa.ui;
 
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.input.Keys;
 import com.nyrds.platform.input.Touchscreen.Touch;
-import com.nyrds.platform.gfx.BitmapData;
-import com.watabou.gltextures.SmartTexture;
-import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
+import com.watabou.noosa.Gizmo;
+import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.TouchArea;
+import com.watabou.noosa.Visual;
 import com.watabou.utils.Signal;
 
 public class Button extends Component {
@@ -27,45 +28,12 @@ public class Button extends Component {
 	// keyboard/gamepad cursor sits on this button: it keeps its pressed look
 	private boolean focused;
 
-	// keyboard cursor: a small arrow in the corner of the focused button. The
-	// pressed look alone is too faint on dark icon buttons, and anything
-	// drawn over the art (rectangle, glow) fights the pixel style
-	private static class FocusArrow extends Image {
-		private static final Object CACHE_KEY = FocusArrow.class;
-		private static final int W = 5;
-		private static final int H = 9;
-
-		FocusArrow() {
-			if (!TextureCache.contains(CACHE_KEY)) {
-				BitmapData bmp = BitmapData.createBitmap(W, H);
-				for (int i = 0; i < H; i++) {
-					// dark outline triangle, white core inset by one pixel
-					int wo = W - Math.abs(i - H / 2);
-					int wi = W - 1 - Math.abs(i - 1 - (H - 2) / 2);
-					for (int j = 0; j < wo; j++) {
-						bmp.setPixel(j, i, 0xFF000000);
-					}
-					if (i > 0 && i < H - 1) {
-						for (int j = 1; j <= wi; j++) {
-							bmp.setPixel(j, i, 0xFFFFFFFF);
-						}
-					}
-				}
-				TextureCache.add(CACHE_KEY, new SmartTexture(bmp));
-			}
-			texture(CACHE_KEY);
-		}
-
-		// top-left corner inside the button box - outside it would sit on
-		// window frames and neighbouring buttons (toolbar). Icons and labels
-		// are centered, the corner is free
-		void place(float bx, float by) {
-			setX(Math.round(bx) + 1);
-			setY(Math.round(by) + 1);
-		}
-	}
-
-	private FocusArrow focusArrow;
+	// additive light over a keyboard-focused button: the pressed look alone
+	// is too faint on dark icons, and anything drawn over or behind the art
+	// (rectangle, glow, arrow) fights the pixel style. Keyboard-only, lives
+	// under the keyboard hints option
+	private static final float FOCUS_LIGHT = 0.35f;
+	private boolean lit;
 
 	private int hotKey = -1; // No hotkey by default
 	private Signal.Listener<Keys.Key> keyListener;
@@ -91,9 +59,9 @@ public class Button extends Component {
 			protected void onTouchUp(Touch touch) {
 				touchDown = false;
 				Button.this.lookUp();
-				// a focused button stays lit after the tap
+				// a focused button keeps its focus look after the tap
 				if (focused) {
-					Button.this.lookDown();
+					applyFocusLook();
 				}
 			}
 			@Override
@@ -120,6 +88,12 @@ public class Button extends Component {
 		
 		hotArea.setActive(getVisible());
 
+		// key badges are keyboard-only decoration: follow the option live
+		if (keyHint != null && keyHint.getVisible() != keyHintsOn()) {
+			keyHint.setVisible(keyHintsOn());
+			layout();
+		}
+
 		if (pressed && ((pressTime += GameLoop.elapsed) >= longClick)) {
 			pressed = false;
 			if (onLongClick()) {
@@ -129,7 +103,7 @@ public class Button extends Component {
 				onTouchUp();
 				lookUp();
 				if (focused) {
-					lookDown();
+					applyFocusLook();
 				}
 
 				Game.vibrate(50);
@@ -137,10 +111,7 @@ public class Button extends Component {
 		}
 	}
 	
-	/**
-	 * pressed look of the button (brightness step on its own art) - shown
-	 * while held and while keyboard-focused; no focus marker is drawn over it
-	 */
+	/** pressed look of the button (brightness step on its own art) */
 	protected void lookDown() {}
 	protected void lookUp() {}
 
@@ -158,27 +129,55 @@ public class Button extends Component {
 			return;
 		}
 		if (focused) {
-			lookDown();
+			applyFocusLook();
 		} else {
-			lookUp();
-		}
-		if (focusArrow == null) {
-			focusArrow = new FocusArrow();
-			add(focusArrow);
-		}
-		focusArrow.setVisible(focused && showFocusArrow());
-		if (focused) {
-			placeFocusArrow();
+			removeFocusLook();
 		}
 	}
 
-	/** subclasses with a focus look of their own (ClassShield) skip the arrow */
-	protected boolean showFocusArrow() {
+	// keyboard visuals - key badges and the focus look - all behind the hints option
+	private boolean keyHintsOn() {
+		return GamePreferences.keyHints() && keyHintLabel != null && !keyHintLabel.isEmpty();
+	}
+
+	private boolean focusLook() {
+		return GamePreferences.keyHints();
+	}
+
+	/** subclasses with a focus look of their own (ClassShield) skip the light */
+	protected boolean focusLight() {
 		return true;
 	}
 
-	private void placeFocusArrow() {
-		focusArrow.place(x, y);
+	private void applyFocusLook() {
+		if (!focusLook()) {
+			return;
+		}
+		lookDown();
+		if (focusLight()) {
+			lit = true;
+			light(this, FOCUS_LIGHT);
+		}
+	}
+
+	private void removeFocusLook() {
+		if (lit) {
+			light(this, 0);
+			lit = false;
+		}
+		lookUp();
+	}
+
+	private static void light(Gizmo gizmo, float value) {
+		if (gizmo instanceof Visual) {
+			Visual v = (Visual) gizmo;
+			v.ra = v.ga = v.ba = value;
+		}
+		if (gizmo instanceof Group) {
+			for (Gizmo child : ((Group) gizmo).getMembersSnapshot()) {
+				light(child, value);
+			}
+		}
 	}
 
 	public boolean isFocused() {
@@ -259,6 +258,7 @@ public class Button extends Component {
 			}
 			add(keyHint);
 		}
+		// the badges are keyboard-only decoration
 		if (label == null || label.isEmpty()) {
 			keyHint.setVisible(false);
 			return;
@@ -276,10 +276,6 @@ public class Button extends Component {
 	@Override
     public void layout() {
 		//GLog.debug("hot area: %3.0f %3.0f %3.0f %3.0f", x, y, width, height);
-		if (focusArrow != null && focusArrow.getVisible()) {
-			placeFocusArrow();
-		}
-
 		hotArea.setX(x);
 		hotArea.setY(y);
 		hotArea.setWidth(width);

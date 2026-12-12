@@ -14,8 +14,7 @@ import java.util.List;
 /**
  * Arrow/Enter keyboard cursor over the buttons of a scene or a window. Arrows
  * walk the buttons nearest-in-direction (the WndBag grid rule), the focused
- * button lights up with its own pressed look (Button.lookDown - no marker
- * drawn over it), Enter clicks it. Digit keys stay separate instant
+ * button lights up (Button focus look, behind the keyboard hints option), Enter clicks it. Digit keys stay separate instant
  * shortcuts (Window key hints). Esc/Back stays with the owner.
  */
 public class KeyNav {

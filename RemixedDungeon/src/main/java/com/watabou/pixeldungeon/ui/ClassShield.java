@@ -108,9 +108,9 @@ public class ClassShield extends Button {
         emitter.pos(avatar.getX(), avatar.getY(), avatar.width(), avatar.height());
     }
 
-    // the keyboard cursor selects a shield - the highlight is the focus look
+    // the keyboard cursor selects a shield - the avatar highlight is the focus look
     @Override
-    protected boolean showFocusArrow() {
+    protected boolean focusLight() {
         return false;
     }
 
