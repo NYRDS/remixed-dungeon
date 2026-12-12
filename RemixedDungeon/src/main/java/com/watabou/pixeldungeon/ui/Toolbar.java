@@ -9,7 +9,6 @@ import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.VBox;
 import com.nyrds.pixeldungeon.windows.VHBox;
 import android.view.KeyEvent;
-import com.nyrds.pixeldungeon.windows.WndHeroSpells;
 import com.nyrds.platform.input.Keys;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Chrome;

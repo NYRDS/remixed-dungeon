@@ -1,6 +1,7 @@
 package com.nyrds.pixeldungeon.windows;
 
 import android.view.KeyEvent;
+import com.nyrds.pixeldungeon.game.KeyBindings;
 import com.nyrds.LuaInterface;
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
@@ -873,40 +874,39 @@ public class ScriptedWindow extends Window {
         }
     }
 
-    // keyboard grid cursor (desktop): arrows walk the visible page's cells
-    // row/col aware, Enter activates, Tab cycles pages, I dismisses the window
+    // keyboard grid cursor (desktop): arrows walk the visible page's cells,
+    // Enter activates, Tab cycles pages, I dismisses the window. true = the
+    // key was the cursor's; anything else goes to the button cursor (Window)
     @Override
-    protected void onKeyPressed(int code) {
+    protected boolean onKeyPressed(int code) {
+        // arrows/WASD: the cell cursor when the page has cells, otherwise
+        // the window's button cursor (Window)
+        int[] move = KeyBindings.anyMovementDelta(code);
+        if (move != null) {
+            if (focusableCells().isEmpty()) {
+                return super.onKeyPressed(code);
+            }
+            moveGridFocus(move[0], move[1]);
+            return true;
+        }
         switch (code) {
-        case KeyEvent.KEYCODE_DPAD_UP:
-            moveGridFocus(0, -1);
-            break;
-        case KeyEvent.KEYCODE_DPAD_DOWN:
-            moveGridFocus(0, 1);
-            break;
-        case KeyEvent.KEYCODE_DPAD_LEFT:
-            moveGridFocus(-1, 0);
-            break;
-        case KeyEvent.KEYCODE_DPAD_RIGHT:
-            moveGridFocus(1, 0);
-            break;
         case KeyEvent.KEYCODE_ENTER:
         case KeyEvent.KEYCODE_DPAD_CENTER:
             if (focusedCell != null) {
                 focusedCell.activate();
             }
-            break;
+            return true;
         case KeyEvent.KEYCODE_B:
             if (focusedCell != null) {
                 focusedCell.bindQuickslot();
             }
-            break;
+            return true;
         case KeyEvent.KEYCODE_PAGE_UP:
             scrollZones(-1);
-            break;
+            return true;
         case KeyEvent.KEYCODE_PAGE_DOWN:
             scrollZones(1);
-            break;
+            return true;
         case KeyEvent.KEYCODE_TAB:
             if (pages.size() > 1) {
                 int dropped = selectedTab;
@@ -915,11 +915,12 @@ public class ScriptedWindow extends Window {
                     dropGridFocus();
                 }
             }
-            break;
+            return true;
         case KeyEvent.KEYCODE_I:
             onBackPressed();
-            break;
+            return true;
         default:
+            return super.onKeyPressed(code);
         }
     }
 
@@ -955,22 +956,27 @@ public class ScriptedWindow extends Window {
             applyGridFocus(cells.get(0));
             return;
         }
+        // the target must lie in the pressed direction; the closest on the
+        // cross axis wins (same column when there is one), the closest on
+        // the move axis breaks a tie - a column without a free cell is no
+        // dead end (same rule as KeyNav)
         GridCell best = null;
+        int bestMain = Integer.MAX_VALUE, bestSide = Integer.MAX_VALUE;
+        int fc = focusedCell.gridCol, fr = focusedCell.gridRow;
         for (GridCell c : cells) {
             if (c == focusedCell) {
                 continue;
             }
-            boolean nearer;
-            if (drow == 0) {
-                nearer = c.gridRow == focusedCell.gridRow
-                        && (dcol < 0 ? c.gridCol < focusedCell.gridCol : c.gridCol > focusedCell.gridCol)
-                        && (best == null || (dcol < 0 ? c.gridCol > best.gridCol : c.gridCol < best.gridCol));
-            } else {
-                nearer = c.gridCol == focusedCell.gridCol
-                        && (drow < 0 ? c.gridRow < focusedCell.gridRow : c.gridRow > focusedCell.gridRow)
-                        && (best == null || (drow < 0 ? c.gridRow > best.gridRow : c.gridRow < best.gridRow));
+            int along = drow != 0 ? c.gridRow - fr : c.gridCol - fc;
+            int across = drow != 0 ? c.gridCol - fc : c.gridRow - fr;
+            if (along * (drow != 0 ? drow : dcol) <= 0) {
+                continue;
             }
-            if (nearer) {
+            int main = Math.abs(across);
+            int side = Math.abs(along);
+            if (main < bestMain || (main == bestMain && side < bestSide)) {
+                bestMain = main;
+                bestSide = side;
                 best = c;
             }
         }
@@ -1231,7 +1237,6 @@ public class ScriptedWindow extends Window {
         private final int gridCol;
         private final int gridRow;
         private int bgTint = ItemGrid.NORMAL;
-        private boolean focused;
         private ColorBlock bg;
         private BitmapText alchemyIndicator;
 
@@ -1391,19 +1396,22 @@ public class ScriptedWindow extends Window {
             onLongClick();
         }
 
-        // keyboard cursor highlight: swap the bg texture, restore the item's
-        // own tint (rarity glow etc.) on unfocus
-        void setFocused(boolean value) {
-            if (focused == value) {
-                return;
-            }
-            focused = value;
-            if (value) {
-                bg.texture(TextureCache.createSolid(FOCUSED));
-            } else {
-                bg.texture(TextureCache.createSolid(bgTint));
-                ItemUtils.tintBackground(item, bg);
-            }
+        // keyboard cursor highlight (Button focus look): swap the bg
+        // texture, restore the item's own tint (rarity glow etc.) on unfocus
+        @Override
+        public boolean isKeyNavigable() {
+            return false;
+        }
+
+        @Override
+        protected void lookDown() {
+            bg.texture(TextureCache.createSolid(FOCUSED));
+        }
+
+        @Override
+        protected void lookUp() {
+            bg.texture(TextureCache.createSolid(bgTint));
+            ItemUtils.tintBackground(item, bg);
         }
 
         // the ItemButton touch feedback
