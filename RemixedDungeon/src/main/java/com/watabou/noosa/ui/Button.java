@@ -27,31 +27,45 @@ public class Button extends Component {
 	// keyboard/gamepad cursor sits on this button: it keeps its pressed look
 	private boolean focused;
 
-	// soft light behind a keyboard-focused button: dark icons barely change
-	// under the brightness step, and a filled rectangle over the art looks
-	// wrong on non-rectangular buttons. An ellipse hugging the button box.
-	private static class FocusGlow extends Image {
-		private static final Object CACHE_KEY = FocusGlow.class;
-		private static final int RADIUS = 64;
+	// keyboard cursor: a small arrow in the corner of the focused button. The
+	// pressed look alone is too faint on dark icon buttons, and anything
+	// drawn over the art (rectangle, glow) fights the pixel style
+	private static class FocusArrow extends Image {
+		private static final Object CACHE_KEY = FocusArrow.class;
+		private static final int W = 5;
+		private static final int H = 9;
 
-		FocusGlow() {
+		FocusArrow() {
 			if (!TextureCache.contains(CACHE_KEY)) {
-				BitmapData bmp = BitmapData.createBitmap(RADIUS * 2, RADIUS * 2);
-				bmp.makeHalo(RADIUS, 0x88FFFFFF, 0xFFFFFFFF);
+				BitmapData bmp = BitmapData.createBitmap(W, H);
+				for (int i = 0; i < H; i++) {
+					// dark outline triangle, white core inset by one pixel
+					int wo = W - Math.abs(i - H / 2);
+					int wi = W - 1 - Math.abs(i - 1 - (H - 2) / 2);
+					for (int j = 0; j < wo; j++) {
+						bmp.setPixel(j, i, 0xFF000000);
+					}
+					if (i > 0 && i < H - 1) {
+						for (int j = 1; j <= wi; j++) {
+							bmp.setPixel(j, i, 0xFFFFFFFF);
+						}
+					}
+				}
 				TextureCache.add(CACHE_KEY, new SmartTexture(bmp));
 			}
 			texture(CACHE_KEY);
-			origin.set(RADIUS);
 		}
 
-		void place(float cx, float cy, float rx, float ry) {
-			scale.set(rx / RADIUS, ry / RADIUS);
-			setX(cx - RADIUS);
-			setY(cy - RADIUS);
+		// top-left corner inside the button box - outside it would sit on
+		// window frames and neighbouring buttons (toolbar). Icons and labels
+		// are centered, the corner is free
+		void place(float bx, float by) {
+			setX(Math.round(bx) + 1);
+			setY(Math.round(by) + 1);
 		}
 	}
 
-	private FocusGlow focusGlow;
+	private FocusArrow focusArrow;
 
 	private int hotKey = -1; // No hotkey by default
 	private Signal.Listener<Keys.Key> keyListener;
@@ -148,29 +162,23 @@ public class Button extends Component {
 		} else {
 			lookUp();
 		}
-		if (focused && showFocusHalo()) {
-			if (focusGlow == null) {
-				focusGlow = new FocusGlow();
-				add(focusGlow);
-				sendToBack(focusGlow);
-			}
-			placeFocusGlow();
-			focusGlow.setVisible(true);
-		} else if (focusGlow != null) {
-			focusGlow.setVisible(false);
+		if (focusArrow == null) {
+			focusArrow = new FocusArrow();
+			add(focusArrow);
+		}
+		focusArrow.setVisible(focused && showFocusArrow());
+		if (focused) {
+			placeFocusArrow();
 		}
 	}
 
-	/** subclasses with a focus look of their own (ClassShield) turn the glow off */
-	protected boolean showFocusHalo() {
+	/** subclasses with a focus look of their own (ClassShield) skip the arrow */
+	protected boolean showFocusArrow() {
 		return true;
 	}
 
-	private void placeFocusGlow() {
-		focusGlow.hardlight(0xFFF4D0);
-		focusGlow.alpha(0.6f);
-		float pad = Math.min(width, height) * 0.4f;
-		focusGlow.place(x + width / 2, y + height / 2, width / 2 + pad, height / 2 + pad);
+	private void placeFocusArrow() {
+		focusArrow.place(x, y);
 	}
 
 	public boolean isFocused() {
@@ -268,8 +276,8 @@ public class Button extends Component {
 	@Override
     public void layout() {
 		//GLog.debug("hot area: %3.0f %3.0f %3.0f %3.0f", x, y, width, height);
-		if (focusGlow != null && focusGlow.getVisible()) {
-			placeFocusGlow();
+		if (focusArrow != null && focusArrow.getVisible()) {
+			placeFocusArrow();
 		}
 
 		hotArea.setX(x);
