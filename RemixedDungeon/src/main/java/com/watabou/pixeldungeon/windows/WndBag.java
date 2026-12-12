@@ -31,6 +31,7 @@ import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.elements.Tab;
 import java.util.ArrayList;
+import java.util.List;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
@@ -95,6 +96,10 @@ public class WndBag extends WndTabbed {
 	
 	protected final int nCols;
 	protected final int nRows;
+
+	// keyboard grid cursor (desktop): the focused button; null until an arrow
+	// key is pressed, dropped when refresh rebuilds the grid
+	private ItemButton focusedBtn;
 	
 	protected float titleBottom;
 
@@ -416,6 +421,98 @@ public class WndBag extends WndTabbed {
 			}
 		}
 		super.onSignal(key);
+	}
+
+	// keyboard grid cursor (desktop): arrows walk the placed buttons (the
+	// grid has no gaps, so col = index % nCols), Enter taps the focused one
+	@Override
+	protected void onKeyPressed(int code) {
+		switch (code) {
+			case KeyEvent.KEYCODE_DPAD_UP:
+				moveGridFocus(0, -1);
+				break;
+			case KeyEvent.KEYCODE_DPAD_DOWN:
+				moveGridFocus(0, 1);
+				break;
+			case KeyEvent.KEYCODE_DPAD_LEFT:
+				moveGridFocus(-1, 0);
+				break;
+			case KeyEvent.KEYCODE_DPAD_RIGHT:
+				moveGridFocus(1, 0);
+				break;
+			case KeyEvent.KEYCODE_ENTER:
+			case KeyEvent.KEYCODE_DPAD_CENTER:
+				if (focusedBtn != null) {
+					focusedBtn.activate();
+				}
+				break;
+			default:
+		}
+	}
+
+	private List<ItemButton> focusableButtons() {
+		List<ItemButton> out = new ArrayList<>();
+		Component grid = gridContent();
+		for (int i = 0; i < grid.getLength(); i++) {
+			Gizmo child = grid.getMember(i);
+			if (child instanceof ItemButton && child.isVisible() && child.isActive()) {
+				out.add((ItemButton) child);
+			}
+		}
+		return out;
+	}
+
+	private void dropGridFocus() {
+		if (focusedBtn != null) {
+			focusedBtn.setFocused(false);
+			focusedBtn = null;
+		}
+	}
+
+	private void moveGridFocus(int dcol, int drow) {
+		List<ItemButton> cells = focusableButtons();
+		if (cells.isEmpty()) {
+			dropGridFocus();
+			return;
+		}
+		if (focusedBtn == null || !cells.contains(focusedBtn)) {
+			dropGridFocus();
+			applyGridFocus(cells.get(0));
+			return;
+		}
+		int idx = cells.indexOf(focusedBtn);
+		int fcol = idx % nCols;
+		int frow = idx / nCols;
+		int best = -1;
+		for (int i = 0; i < cells.size(); i++) {
+			if (i == idx) {
+				continue;
+			}
+			int c = i % nCols;
+			int r = i / nCols;
+			boolean nearer;
+			if (drow == 0) {
+				nearer = r == frow
+						&& (dcol < 0 ? c < fcol : c > fcol)
+						&& (best == -1 || (dcol < 0 ? c > best % nCols : c < best % nCols));
+			} else {
+				nearer = c == fcol
+						&& (drow < 0 ? r < frow : r > frow)
+						&& (best == -1 || (drow < 0 ? r > best / nCols : r < best / nCols));
+			}
+			if (nearer) {
+				best = i;
+			}
+		}
+		if (best != -1) {
+			applyGridFocus(cells.get(best));
+		}
+	}
+
+	private void applyGridFocus(ItemButton btn) {
+		dropGridFocus();
+		focusedBtn = btn;
+		btn.setFocused(true);
 	}
 
 	@Override

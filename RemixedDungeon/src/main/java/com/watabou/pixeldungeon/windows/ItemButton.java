@@ -201,7 +201,24 @@ class ItemButton extends ItemSlot {
     }
 
     protected void onTouchUp() {
-        bg.brightness( 1.0f );
+        bg.brightness( focused ? 1.5f : 1.0f );
+    }
+
+    // keyboard cursor highlight - the same brightness step as the touch
+    // feedback; brightness multiplies, so unfocus divides it back out
+    private boolean focused;
+
+    void setFocused( boolean value ) {
+        if (focused == value) {
+            return;
+        }
+        focused = value;
+        bg.brightness( value ? 1.5f : 1.0f );
+    }
+
+    // keyboard cursor activation - the same path a tap takes
+    public void activate() {
+        onClick();
     }
 
     @Override
