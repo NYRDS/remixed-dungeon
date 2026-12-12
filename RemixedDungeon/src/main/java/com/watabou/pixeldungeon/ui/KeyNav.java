@@ -13,7 +13,8 @@ import java.util.List;
 
 /**
  * Arrow/Enter keyboard cursor over the buttons of a scene or a window. Arrows
- * walk the buttons nearest-in-direction (the WndBag grid rule), the focused
+ * take the cursor to the nearest button (straight-line distance) in the
+ * pressed half-plane, the focused
  * button lights up (Button focus look, behind the keyboard hints option), Enter clicks it. Digit keys stay separate instant
  * shortcuts (Window key hints). Esc/Back stays with the owner.
  */
@@ -106,9 +107,12 @@ public class KeyNav {
 		}
 	}
 
-	// horizontal moves keep to the current row, vertical to the current
-	// column; a direction with nothing lined up does nothing, so a list
-	// does not jump sideways to a far-off button
+	// nearest button by straight-line (L2) distance between centres, screen
+	// space, among the buttons lying in the pressed half-plane - so the
+	// cursor goes where the eye looks: left/right land on the same row when
+	// there is a row, up/down in the same column. A button whose centre is
+	// level (staggered layouts) counts as sideways either way. Nothing
+	// there: the cursor stays, never a jump to an unrelated button.
 	// buttons of one scene live in different cameras and zooms (the title
 	// dashboard vs the corner icons) - the cursor compares screen rects
 	private static float[] screenRect(Button b) {
@@ -125,22 +129,15 @@ public class KeyNav {
 				return byY != 0 ? byY : Float.compare(ra[0], rb[0]);
 			};
 
-	// nearest button in the move direction, screen space - the cursor
-	// follows what is on screen. The distance along the move axis counts
-	// full, the sideways offset double, so the button straight ahead beats a
-	// far one off to the side. Nothing in that direction: the cursor stays
-	// (never a jump to an unrelated button)
-	// buttons of one scene live in different cameras and zooms (the title
-	// dashboard vs the corner icons) - the cursor compares screen rects
 	private static Button nearest(Button from, List<Button> buttons, int dx, int dy) {
 		float[] f = screenRect(from);
 		float fx = f[0] + f[2] / 2f;
 		float fy = f[1] + f[3] / 2f;
-		boolean vertical = dx == 0;
-		int forward = vertical ? dy : dx;
+		// a centre closer than this to the cursor's level counts as level
+		float level = (dy != 0 ? f[2] : f[3]) / 4f;
 
 		Button best = null;
-		float bestScore = Float.MAX_VALUE;
+		float bestDist = Float.MAX_VALUE;
 
 		for (Button b : buttons) {
 			if (b == from) {
@@ -149,15 +146,18 @@ public class KeyNav {
 			float[] r = screenRect(b);
 			float ddx = r[0] + r[2] / 2f - fx;
 			float ddy = r[1] + r[3] / 2f - fy;
-			float along = vertical ? ddy : ddx;
-			float across = vertical ? ddx : ddy;
+			float along = dy != 0 ? ddy : ddx;
+			float across = dy != 0 ? ddx : ddy;
+			int forward = dy != 0 ? dy : dx;
 
-			if (along == 0 || along * forward < 0) {
+			boolean inDirection = along * forward > 0;
+			boolean sideways = Math.abs(along) <= level && Math.abs(across) > level;
+			if (!inDirection && !sideways) {
 				continue;
 			}
-			float score = Math.abs(along) + 2 * Math.abs(across);
-			if (score < bestScore) {
-				bestScore = score;
+			float dist = (float) Math.sqrt(ddx * ddx + ddy * ddy);
+			if (dist < bestDist) {
+				bestDist = dist;
 				best = b;
 			}
 		}
