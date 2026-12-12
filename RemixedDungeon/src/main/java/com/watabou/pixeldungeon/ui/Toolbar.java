@@ -7,6 +7,7 @@ import com.nyrds.pixeldungeon.mechanics.spells.SpellHelper;
 import com.nyrds.pixeldungeon.windows.HBox;
 import com.nyrds.pixeldungeon.windows.VBox;
 import com.nyrds.pixeldungeon.windows.VHBox;
+import android.view.KeyEvent;
 import com.nyrds.pixeldungeon.windows.WndHeroSpells;
 import com.nyrds.platform.input.Keys;
 import com.watabou.noosa.ui.Component;
@@ -188,8 +189,9 @@ public class Toolbar extends Component {
 
             // Assign hotkeys 1-9,0 for first 10 slots
             if (i < 10) {
-                // For slots 0-9, assign keys 1-9,0 respectively
-                int keyCode = (i == 9) ? Keys.NUM_0 : (Keys.NUM_1 + i);
+                // For slots 0-9, assign the top-row keys 1-9,0 respectively
+                // (the numpad is the movement block)
+                int keyCode = (i == 9) ? KeyEvent.KEYCODE_0 : (KeyEvent.KEYCODE_1 + i);
                 slots.get(i).setHotKey(keyCode);
             }
 

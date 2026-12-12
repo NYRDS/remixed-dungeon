@@ -16,6 +16,12 @@ public class Tab extends Button {
 	}
 
 	protected final int CUT = 5;
+
+	@Override
+	public boolean isKeyNavigable() {
+		return false;
+	}
+
 	
 	protected boolean selected;
 

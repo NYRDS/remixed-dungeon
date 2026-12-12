@@ -131,16 +131,16 @@ public class WndKeys extends Window {
 
 	// PageUp/PageDown page the list itself
 	@Override
-	protected void onKeyPressed(int code) {
+	protected boolean onKeyPressed(int code) {
 		if (zone != null && (code == KeyBindings.Action.PAGE_UP.code() || code == KeyBindings.Action.PAGE_DOWN.code())) {
 			float dir = code == KeyBindings.Action.PAGE_UP.code() ? -1 : 1;
 			float page = Math.max(1, zone.height());
 			float max = Math.max(0, rows.height() - zone.height());
 			float newY = GameMath.gate(0, rows.camera.scroll.y + dir * page, max);
 			zone.scrollTo(rows.camera.scroll.x, newY);
-			return;
+			return true;
 		}
-		super.onKeyPressed(code);
+		return super.onKeyPressed(code);
 	}
 
 	private RedButton rebindingRow(final KeyBindings.Action action) {

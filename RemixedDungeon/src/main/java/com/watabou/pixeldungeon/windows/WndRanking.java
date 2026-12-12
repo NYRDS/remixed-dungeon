@@ -336,13 +336,18 @@ public class WndRanking extends WndTabbed {
         }
 
         @Override
-        protected void onTouchDown() {
+        protected void lookDown() {
             bg.brightness(1.5f);
-            Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
         }
 
-        protected void onTouchUp() {
+        @Override
+        protected void lookUp() {
             bg.brightness(1.0f);
+        }
+
+        @Override
+        protected void onTouchDown() {
+            Sample.INSTANCE.play(Assets.SND_CLICK, 0.7f, 0.7f, 1.2f);
         }
 
         @Override

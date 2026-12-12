@@ -427,38 +427,27 @@ public class WndBag extends WndTabbed {
 	// keyboard grid cursor (desktop): arrows walk the placed buttons (the
 	// grid has no gaps, so col = index % nCols), Enter taps the focused one
 	@Override
-	protected void onKeyPressed(int code) {
-		int[] move = KeyBindings.movementDelta(code);
+	protected boolean onKeyPressed(int code) {
+		int[] move = KeyBindings.anyMovementDelta(code);
 		if (move != null) {
 			moveGridFocus(move[0], move[1]);
-			return;
+			return true;
 		}
 		if (code == KeyBindings.Action.BIND_QUICKSLOT.code()) {
 			if (focusedBtn != null) {
 				focusedBtn.bindQuickslot();
 			}
-			return;
+			return true;
 		}
 		switch (code) {
-			case KeyEvent.KEYCODE_DPAD_UP:
-				moveGridFocus(0, -1);
-				break;
-			case KeyEvent.KEYCODE_DPAD_DOWN:
-				moveGridFocus(0, 1);
-				break;
-			case KeyEvent.KEYCODE_DPAD_LEFT:
-				moveGridFocus(-1, 0);
-				break;
-			case KeyEvent.KEYCODE_DPAD_RIGHT:
-				moveGridFocus(1, 0);
-				break;
 			case KeyEvent.KEYCODE_ENTER:
 			case KeyEvent.KEYCODE_DPAD_CENTER:
 				if (focusedBtn != null) {
 					focusedBtn.activate();
 				}
-				break;
+				return true;
 			default:
+				return super.onKeyPressed(code);
 		}
 	}
 

@@ -195,25 +195,22 @@ class ItemButton extends ItemSlot {
     }
 
     @Override
-    protected void onTouchDown() {
+    public boolean isKeyNavigable() {
+        return false;
+    }
+
+    protected void lookDown() {
         bg.brightness( 1.5f );
+    }
+
+    @Override
+    protected void lookUp() {
+        bg.brightness( 1.0f );
+    }
+
+    @Override
+    protected void onTouchDown() {
         Sample.INSTANCE.play( Assets.SND_CLICK, 0.7f, 0.7f, 1.2f );
-    }
-
-    protected void onTouchUp() {
-        bg.brightness( focused ? 1.5f : 1.0f );
-    }
-
-    // keyboard cursor highlight - the same brightness step as the touch
-    // feedback; brightness multiplies, so unfocus divides it back out
-    private boolean focused;
-
-    void setFocused( boolean value ) {
-        if (focused == value) {
-            return;
-        }
-        focused = value;
-        bg.brightness( value ? 1.5f : 1.0f );
     }
 
     // keyboard cursor activation - the same path a tap takes

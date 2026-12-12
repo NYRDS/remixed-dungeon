@@ -14,6 +14,7 @@ import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.TouchArea;
+import com.watabou.noosa.ui.Button;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Chrome;
 import com.watabou.pixeldungeon.scenes.PixelScene;
@@ -173,20 +174,24 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 		}
 	}
 
-	// subclass hook for extra keys (grid cursors, tab switching) - codes here
-	// are android KeyEvent constants; digits are consumed by the numbered-hint
-	// click path above when the hints pref is on
-	protected void onKeyPressed(int code) {
+	/**
+	 * subclass hook for extra keys (grid cursors, tab switching) - codes here
+	 * are android KeyEvent constants; digits are consumed by the numbered-hint
+	 * click path above when the hints pref is on. Base: the arrow/Enter
+	 * cursor over the dialog buttons.
+	 */
+	protected boolean onKeyPressed(int code) {
+		if (keyNav == null) {
+			keyNav = new KeyNav(this, KeyNav.DIALOG_BUTTONS);
+		}
+		return keyNav.handleKey(code);
 	}
 
-	// top-row and numpad digit keys (desktop sends libGDX codes which match
-	// the android KeyEvent constants by design)
+	// top-row digit keys only: the numpad is the movement/nav block
+	// (desktop sends libGDX codes which match the android KeyEvent constants)
 	private static int digitFromKeyCode(int keyCode) {
 		if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9) {
 			return keyCode - KeyEvent.KEYCODE_1 + 1;
-		}
-		if (keyCode >= KeyEvent.KEYCODE_NUMPAD_1 && keyCode <= KeyEvent.KEYCODE_NUMPAD_9) {
-			return keyCode - KeyEvent.KEYCODE_NUMPAD_1 + 1;
 		}
 		return 0;
 	}
@@ -220,6 +225,19 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 				collectButtons((Group) gizmo, out);
 			}
 		}
+	}
+
+	// arrow/Enter cursor over the dialog buttons; created on the first key
+	private KeyNav keyNav;
+
+	/** the topmost live window; null without one */
+	public static Window topLive() {
+		return liveWindows.isEmpty() ? null : liveWindows.get(liveWindows.size() - 1);
+	}
+
+	/** the dialog button under the keyboard cursor; null without one */
+	public Button keyFocused() {
+		return keyNav != null ? keyNav.focused() : null;
 	}
 
 	private boolean hintsShown = false;

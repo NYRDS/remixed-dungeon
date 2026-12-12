@@ -32,10 +32,12 @@ import com.watabou.pixeldungeon.ui.Archs;
 import com.watabou.pixeldungeon.ui.ChallengeButton;
 import com.watabou.pixeldungeon.ui.ClassShield;
 import com.watabou.pixeldungeon.ui.ExitButton;
+import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.ui.FacilitaionButton;
+import com.watabou.noosa.ui.Button;
 import com.watabou.pixeldungeon.ui.GameButton;
 import com.watabou.pixeldungeon.ui.IconButton;
-import com.watabou.pixeldungeon.ui.SceneKeyNav;
+import com.watabou.pixeldungeon.ui.KeyNav;
 import com.watabou.pixeldungeon.ui.Toast;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndClass;
@@ -75,7 +77,7 @@ public class StartScene extends PixelScene {
     private Text unlock;
 
     private ClassShield curShield;
-    private SceneKeyNav keyNav;
+    public KeyNav keyNav;
     public int difficulty;
 
     @Override
@@ -256,14 +258,7 @@ public class StartScene extends PixelScene {
 
         // keyboard-only menus: arrows walk shields/buttons, Enter activates;
         // landing on a shield selects it, like a touch tap does
-        keyNav = new SceneKeyNav(this) {
-            @Override
-            protected void onFocus(Button button) {
-                if (button instanceof ClassShield) {
-                    updateShield((ClassShield) button);
-                }
-            }
-        };
+        keyNav = new StartKeyNav();
         keyNav.seed(curShield);
 
         Logbook.logbookEntries.clear();    // Clear the log book before starting a new game
@@ -357,7 +352,25 @@ public class StartScene extends PixelScene {
 
     @Override
     protected void onKeyPressed(int code) {
-        keyNav.handleKey(code);
+        // a window takes the keys first, but this scene's listener is
+        // registered earlier - keep the scene cursor still under it
+        if (Window.topLive() == null) {
+            keyNav.handleKey(code);
+        }
+    }
+
+    // landing on a shield selects it, like a touch tap does
+    private class StartKeyNav extends KeyNav {
+        StartKeyNav() {
+            super(StartScene.this, KeyNav.SCENE_BUTTONS);
+        }
+
+        @Override
+        protected void onFocus(Button button) {
+            if (button instanceof ClassShield) {
+                updateShield((ClassShield) button);
+            }
+        }
     }
 
     @Override

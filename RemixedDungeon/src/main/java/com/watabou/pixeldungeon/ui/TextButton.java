@@ -38,14 +38,18 @@ public class TextButton extends Button {
 	}
 
 	@Override
-	protected void onTouchDown() {
+	protected void lookDown() {
 		bg.brightness( 1.2f );
-		Sample.INSTANCE.play( Assets.SND_CLICK );
 	}
 
 	@Override
-	protected void onTouchUp() {
+	protected void lookUp() {
 		bg.resetColor();
+	}
+
+	@Override
+	protected void onTouchDown() {
+		Sample.INSTANCE.play( Assets.SND_CLICK );
 	}
 
 	public void enable( boolean value ) {

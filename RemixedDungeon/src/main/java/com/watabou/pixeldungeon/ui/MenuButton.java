@@ -32,9 +32,22 @@ class MenuButton extends ImageButton {
 	}
 
 	@Override
-	protected void onTouchDown() {
+	protected void lookDown() {
 		if (enabled) {
 			image.brightness(1.5f);
+		}
+	}
+
+	@Override
+	protected void lookUp() {
+		if (enabled) {
+			image.resetColor();
+		}
+	}
+
+	@Override
+	protected void onTouchDown() {
+		if (enabled) {
 			Sample.INSTANCE.play(Assets.SND_CLICK);
 		}
 	}
