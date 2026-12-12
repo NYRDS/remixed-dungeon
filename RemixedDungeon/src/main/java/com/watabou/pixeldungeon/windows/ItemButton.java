@@ -221,6 +221,11 @@ class ItemButton extends ItemSlot {
         onClick();
     }
 
+    // B on a focused cell: the long-press path (quickslot binding)
+    public void bindQuickslot() {
+        onLongClick();
+    }
+
     @Override
     protected void onClick() {
         if (wndBag.getListener() != null) {

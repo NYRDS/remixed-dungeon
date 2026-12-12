@@ -2703,6 +2703,11 @@ Your opinion matters!</string>
     <string name="WndLibrary_Items_Btn">Items</string>
     <string name="WndLibrary_Levels_Btn">Dungeon</string>
     <string name="WndLibrary_Mobs_Btn">Monsters</string>
+    <string name="WndKeys_Help">Keyboard (F1 - this help)
+Arrows / Numpad - move, Space - rest
+I - inventory, E - examine, S - search, C - hero
+Tab - look at enemies, Enter - confirm, Esc - cancel
+In dialogs: 1-9 press buttons; arrows + Enter - item grid; B - bind quickslot; Tab - next page</string>
     <string name="WndLocalModInstall_pick">Pick mod directory</string>
     <string name="WndLocalModInstall_text">Select directory to install mod from.</string>
     <string name="WndLocalModInstall_title">Install mod from local directory</string>

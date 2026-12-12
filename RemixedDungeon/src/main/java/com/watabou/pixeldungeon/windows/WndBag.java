@@ -446,6 +446,11 @@ public class WndBag extends WndTabbed {
 					focusedBtn.activate();
 				}
 				break;
+			case KeyEvent.KEYCODE_B:
+				if (focusedBtn != null) {
+					focusedBtn.bindQuickslot();
+				}
+				break;
 			default:
 		}
 	}
