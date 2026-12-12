@@ -2646,9 +2646,23 @@
     <string name="WndJournal_Levels">Niveaus</string>
     <string name="WndJournal_Logbook">Logboek</string>
     <string name="WndJournal_Title">Journaal</string>
+    <string name="WndKeys_Action_Bind">Quickslot koppelen</string>
+    <string name="WndKeys_Action_Examine">Onderzoeken</string>
+    <string name="WndKeys_Action_Help">Help</string>
+    <string name="WndKeys_Action_Hero">Held</string>
+    <string name="WndKeys_Action_Inventory">Inventaris</string>
+    <string name="WndKeys_Action_MoveDown">Omlaag</string>
+    <string name="WndKeys_Action_MoveLeft">Links</string>
+    <string name="WndKeys_Action_MoveRight">Rechts</string>
     <string name="WndKeys_Action_MoveUp">Omhoog</string>
+    <string name="WndKeys_Action_PageDown">Pagina omlaag</string>
     <string name="WndKeys_Action_PageUp">Pagina omhoog</string>
+    <string name="WndKeys_Action_Rest">Rusten</string>
+    <string name="WndKeys_Action_Search">Zoeken</string>
     <string name="WndKeys_Action_Target">Vijand aanwijzen</string>
+    <string name="WndKeys_PressKey">Druk een toets, Esc annuleert - voor:</string>
+    <string name="WndKeys_Reset">Standaardwaarden herstellen</string>
+    <string name="WndKeys_Title">Toetsenbord</string>
     <string name="WndLibrary_Catalogue_Instruction">Kies hieronder een van de categorieën.</string>
     <string name="WndLibrary_Catalogue_Title">Bibliotheek</string>
     <string name="WndLibrary_Codex_Btn">Verhalen</string>
@@ -3117,6 +3131,20 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

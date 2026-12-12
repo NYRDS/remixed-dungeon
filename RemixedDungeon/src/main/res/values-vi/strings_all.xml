@@ -530,6 +530,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CloakBuff_Name">Ẩn thân</string>
     <string name="CloakSpell_EnemiesNearby">Bạn không thể bước vào bóng tối khi có kẻ địch ở gần.</string>
     <string name="CloakSpell_Info">Bước vào bóng tối để trở nên vô hình. Giảm đáng kể cơ hội bị phát hiện. Không thể sử dụng khi kẻ địch ở gần.</string>
+    <string name="CloakSpell_Name">Áo Choàng</string>
     <string name="ClothArmor_Desc">Bộ giáp nhẹ này chỉ cung cấp khả năng bảo vệ cơ bản.</string>
     <string name="ClothArmor_Name">giáp vải</string>
     <string name="Codex_ACRead">ĐỌC</string>
@@ -1922,6 +1923,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ScrollOfWeaponUpgrade_LooksBetter">%s của bạn trông tốt hơn bây giờ</string>
     <string name="ScrollOfWeaponUpgrade_Name">Cuộn Nâng Cấp Vũ Khí</string>
     <string name="Scroll_ACRead">ĐỌC</string>
+    <string name="Scroll_Blinded">Bạn không thể đọc cuộn khi bị mù</string>
     <string name="Scroll_Info">Cuộn giấy này bị phủ kín bởi những chữ viết không thể giải mã, và mang tiêu đề của chữ runa %s. Ai biết được nó sẽ làm gì khi được đọc to?</string>
     <string name="Scroll_Name">cuộn giấy \&quot;%s\&quot;</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
@@ -2564,8 +2566,23 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndJournal_Levels">Cấp độ</string>
     <string name="WndJournal_Logbook">Nhật ký</string>
     <string name="WndJournal_Title">Nhật Ký</string>
+    <string name="WndKeys_Action_Bind">Gán phím tắt</string>
+    <string name="WndKeys_Action_Examine">Kiểm tra</string>
+    <string name="WndKeys_Action_Help">Trợ giúp</string>
+    <string name="WndKeys_Action_Hero">Anh hùng</string>
+    <string name="WndKeys_Action_Inventory">Kho đồ</string>
+    <string name="WndKeys_Action_MoveDown">Di chuyển xuống</string>
     <string name="WndKeys_Action_MoveLeft">Di chuyển sang trái</string>
+    <string name="WndKeys_Action_MoveRight">Di chuyển sang phải</string>
+    <string name="WndKeys_Action_MoveUp">Di chuyển lên</string>
+    <string name="WndKeys_Action_PageDown">Trang xuống</string>
+    <string name="WndKeys_Action_PageUp">Trang lên</string>
+    <string name="WndKeys_Action_Rest">Nghỉ ngơi</string>
+    <string name="WndKeys_Action_Search">Tìm kiếm</string>
+    <string name="WndKeys_Action_Target">Mục tiêu kẻ địch</string>
+    <string name="WndKeys_PressKey">Nhấn phím mới, Esc hủy - cho:</string>
     <string name="WndKeys_Reset">Khôi phục mặc định</string>
+    <string name="WndKeys_Title">Bàn phím</string>
     <string name="WndLibrary_Catalogue_Instruction">Vui lòng chọn một trong các danh mục dưới đây.</string>
     <string name="WndLibrary_Catalogue_Title">Thư viện</string>
     <string name="WndLibrary_Codex_Btn">Truyện kể</string>
@@ -3022,6 +3039,23 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
