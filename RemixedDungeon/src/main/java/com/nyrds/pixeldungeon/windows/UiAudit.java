@@ -2,6 +2,7 @@ package com.nyrds.pixeldungeon.windows;
 
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.watabou.noosa.Camera;
+import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.NinePatch;
@@ -10,18 +11,15 @@ import com.watabou.noosa.Text;
 import com.watabou.noosa.TouchArea;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.ui.Component;
-import com.watabou.noosa.ColorBlock;
-import com.watabou.pixeldungeon.ui.ScrollPane;
 import com.watabou.pixeldungeon.scenes.PixelScene;
+import com.watabou.pixeldungeon.ui.ScrollPane;
 import com.watabou.pixeldungeon.ui.Window;
-
-import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * Generic UI audit: walks ANY window's element tree and reports every
@@ -154,8 +152,12 @@ public class UiAudit {
 		for (Gizmo g : group.getMembersSnapshot()) {
 			elementCount[0]++;
 
-			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter) {
-				continue; // frame / interaction / particle layers, not content
+			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter
+					|| g instanceof ScrollPane) {
+				// frame / interaction / particle layers, not content; the
+				// scroll pane itself is an invisible viewport (its rect may
+				// extend past the window by design slack)
+				continue;
 			}
 			String cls = g.getClass().getSimpleName();
 			boolean decorative = cls.equals("Speck") || cls.contains("HeroSprite");
@@ -206,7 +208,8 @@ public class UiAudit {
 				}
 			}
 
-			if (g instanceof Text && g.getParent() instanceof Component) {
+			if (g instanceof Text && !((Text) g).text().isEmpty()
+					&& g.getParent() instanceof Component) {
 				Component host = (Component) g.getParent();
 				// text wider/taller than the widget that hosts it = a label
 				// cut off by its button/box edge
@@ -296,6 +299,7 @@ public class UiAudit {
 		for (Gizmo g : group.getMembersSnapshot()) {
 			if (!(g instanceof IPlaceable) || g instanceof NinePatch
 					|| g instanceof TouchArea || g instanceof Emitter
+					|| g instanceof ScrollPane
 					|| scrolled.contains(g) || g instanceof ColorBlock) {
 				// scroll-clipped content overlaps its own pane by design;
 				// ColorBlock is a background/shadow layer drawn under text

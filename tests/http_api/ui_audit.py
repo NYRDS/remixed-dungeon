@@ -283,7 +283,7 @@ def classify(resp):
     """Geometry verdict from the open_window response. Returns (status, notes)."""
     if not resp.get("success"):
         return "open_failed", resp.get("error", "?")
-    if not resp.get("window") or not resp.get("size") or "null" in str(resp.get("size")):
+    if resp.get("window") is None or not resp.get("size") or "null" in str(resp.get("size")):
         # the open ui task died mid-way (constructor exception) - the endpoint
         # still answers 200 with window:null
         return "open_failed", "endpoint returned no window (ui task crashed, check game log)"

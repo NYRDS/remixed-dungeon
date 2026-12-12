@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.windows;
 
+import android.view.KeyEvent;
 import com.nyrds.LuaInterface;
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.game.GameLoop;
@@ -11,13 +12,11 @@ import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Touchscreen;
-import android.view.KeyEvent;
 import com.nyrds.util.GuiProperties;
 import com.nyrds.util.ModdingBase;
 import com.nyrds.util.ModdingMode;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
-import com.watabou.utils.GameMath;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
@@ -44,6 +43,7 @@ import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.IconTitle;
 import com.watabou.pixeldungeon.windows.ItemPlaceholder;
 import com.watabou.pixeldungeon.windows.Selector;
+import com.watabou.utils.GameMath;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1548,7 +1548,11 @@ public class ScriptedWindow extends Window {
                 iconW = icon.width();
                 add(icon);
             }
-            label = PixelScene.createText(GuiProperties.regularFontSize());
+            // the java twins wrapped long icontext lines at the window width
+            // (WndSelectLanguage link row) - keep that, a single-line label
+            // overflows the row in el/ru and friends
+            label = PixelScene.createMultiline(GuiProperties.regularFontSize());
+            label.maxWidth((int) Math.max(innerWidth - (icon != null && !iconRight ? iconW + GAP * 2 : GAP * 2) - GAP, 1));
             label.text(text);
             setTextColor(0xFFFFFF);
             if (rightLabel != null) {
@@ -1558,7 +1562,7 @@ public class ScriptedWindow extends Window {
             add(label);
 
             width = innerWidth;
-            height = GAP + 16;
+            height = GAP + Math.max(16, label.height() + GAP * 2);
 
             add(new TouchArea(label) {
                 @Override
@@ -1591,22 +1595,32 @@ public class ScriptedWindow extends Window {
         @Override
         public void layout() {
             super.layout();
+            // noosa has no nested transforms: the row's children live in
+            // absolute coords, so every placement must start from the row's
+            // own origin (this was lost in the r6a migration - all icontext
+            // rows of a window rendered stacked at the first row's spot)
             float textX = GAP * 2;
             if (icon != null && !iconRight) {
-                icon.setX(GAP - 1);
-                icon.setY(0);
+                icon.setX(x + GAP - 1);
+                icon.setY(y);
                 textX = icon.width() + GAP * 2;
             }
-            label.setX(textX);
-            label.setY((int) (16 - label.baseLine()) / 2);
+            label.setX(x + textX);
+            if (height > 16) {
+                // the wrapped label grew the row - center it
+                label.setY(y + (int) (height - label.height()) / 2);
+            } else {
+                label.setY(y + (int) (16 - label.baseLine()) / 2);
+            }
             if (icon != null && iconRight) {
-                icon.setX(width - icon.width() - 1);
-                icon.setY((int) (16 - icon.height()) / 2);
+                icon.setX(x + width - icon.width() - 1);
+                icon.setY(y + (int) (16 - icon.height()) / 2);
             }
             if (rightLabel != null) {
-                float rx = icon != null ? icon.getX() - 1 - rightLabel.width() : width - rightLabel.width() - GAP;
+                float rx = icon != null ? icon.getX() - 1 - rightLabel.width()
+                        : x + width - rightLabel.width() - GAP;
                 rightLabel.setX(Math.max(label.getX() + label.width() + GAP, rx));
-                rightLabel.setY((int) (16 - rightLabel.baseLine()) / 2);
+                rightLabel.setY(y + (int) (16 - rightLabel.baseLine()) / 2);
             }
         }
     }

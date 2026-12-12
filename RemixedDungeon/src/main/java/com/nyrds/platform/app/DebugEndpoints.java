@@ -7,6 +7,7 @@ import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.items.TradeHelper;
 import com.nyrds.pixeldungeon.items.common.AlchemyBridge;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.pixeldungeon.items.common.Library;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.levels.objects.Trap;
 import com.nyrds.pixeldungeon.mechanics.PetInventoryManager;
@@ -21,7 +22,6 @@ import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.DungeonGenerator;
 import com.nyrds.pixeldungeon.utils.GameControl;
-import com.nyrds.pixeldungeon.items.common.Library;
 import com.nyrds.pixeldungeon.utils.ModDesc;
 import com.nyrds.pixeldungeon.utils.Position;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
@@ -29,12 +29,12 @@ import com.nyrds.pixeldungeon.windows.UiAudit;
 import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.pixeldungeon.windows.WndInstallingMod;
 import com.nyrds.pixeldungeon.windows.WndLibrary;
-import com.nyrds.util.Mods;
 import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.gfx.BitmapData;
 import com.nyrds.platform.gl.Texture;
 import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.util.ModdingMode;
+import com.nyrds.util.Mods;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Camera;
@@ -70,11 +70,11 @@ import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndCryptoDonate;
-import com.watabou.pixeldungeon.windows.WndDontLikeAds;
 import com.watabou.pixeldungeon.windows.WndDonate;
+import com.watabou.pixeldungeon.windows.WndDontLikeAds;
 import com.watabou.pixeldungeon.windows.WndError;
-import com.watabou.pixeldungeon.windows.WndHats;
 import com.watabou.pixeldungeon.windows.WndHatInfo;
+import com.watabou.pixeldungeon.windows.WndHats;
 import com.watabou.pixeldungeon.windows.WndKeys;
 import com.watabou.pixeldungeon.windows.WndMessage;
 import com.watabou.pixeldungeon.windows.WndModInfo;
@@ -3379,8 +3379,9 @@ public class DebugEndpoints {
                             public void onSelect(int index) {
                             }
                         };
+                        lastSampleWindow = w;
                         GameScene.show(w);
-                        result[0] = w.getClass().getSimpleName();
+                        result[0] = "WndOptions(sample)";
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
                         break;
@@ -3394,6 +3395,7 @@ public class DebugEndpoints {
                             "The rats have carried it off into the darkness, and I am far too old to go crawling after it myself. " +
                             "Bring it back to me and I shall reward you handsomely - or at least tell you where the next " +
                             "dozen pages of tedious lore are hidden. Beware the goo, it bites. And should you descend further, know that the prison levels above the caves are haunted by things worse than rats: gaunt guards in rusted armour who do not sleep, and a warden whose name is spoken only in whispers. Pack antidoes, for the air itself festers down there, and whatever you do, do not drink from the red fountains however thirsty you become.");
+                        lastSampleWindow = w;
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
@@ -3405,6 +3407,7 @@ public class DebugEndpoints {
                             "you have found a scroll that explains, at great length, the history of the dungeon, " +
                             "the lineage of its kings, the dietary habits of its gnolls, and several paragraphs of " +
                             "foreshadowing that will surely matter later. This line exists to make the window tall.");
+                        lastSampleWindow = w;
                         GameScene.show(w);
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
@@ -3420,6 +3423,7 @@ public class DebugEndpoints {
                             "This particular specimen has seen better decades, yet it still holds an edge - barely - " +
                             "and its balance is adequate for slashing through rats, skeletons and the occasional " +
                             "unlucky mud contractor. Long description on purpose to test the scroll zone.");
+                        lastSampleWindow = w;
                         GameScene.show(w);
                         result[0] = "GenericInfoWindow";
                         result[1] = String.valueOf(w.getWidth());

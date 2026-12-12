@@ -41,7 +41,11 @@ local function levelsTab()
 			},
 		}
 	end
-	return { title = RPD.textById("WndJournal_Levels"), rows = rows }
+		-- both tabs scroll (the java twin scrolled the logbook to the
+		-- latest entry): without the zone a long locale's page outgrows the
+		-- maxHeight-capped window and its bottom rows are cut
+		return { title = RPD.textById("WndJournal_Levels"),
+		         rows = { { scroll = { rows = rows } } } }
 end
 
 local function logbookTab()
@@ -53,7 +57,8 @@ local function logbookTab()
 		local rec = arr[i]
 		rows[#rows + 1] = { text = rec.text, color = rec.color, maxWidth = WIDTH }
 	end
-	return { title = RPD.textById("WndJournal_Logbook"), rows = rows }
+	return { title = RPD.textById("WndJournal_Logbook"),
+	         rows = { { scroll = { rows = rows } } } }
 end
 
 function wndJournal.show()

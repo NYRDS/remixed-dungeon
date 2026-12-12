@@ -20,13 +20,15 @@ public class CheckBox extends RedButton {
 	@Override
     public void layout() {
 		super.layout();
-		
-		float margin = (height - text.baseLine()) / 2;
-		
-		text.setX(PixelScene.align( PixelScene.uiCamera, x + margin ));
-		text.setY(PixelScene.align( PixelScene.uiCamera, y + margin ));
 
-        icon.setX(PixelScene.align( PixelScene.uiCamera, x + width - margin - icon.width));
+		// the label may wrap now (TextButton clamps maxWidth) - center by
+		// the measured height, not the single-line baseline
+		float inset = (height - Math.max(text.baseLine(), text.height() - text.baseLine())) / 2;
+
+		text.setX(PixelScene.align( PixelScene.uiCamera, x + inset ));
+		text.setY(PixelScene.align( PixelScene.uiCamera, y + (height - text.height()) / 2 ));
+
+        icon.setX(PixelScene.align( PixelScene.uiCamera, x + width - inset - icon.width));
 		icon.setY(PixelScene.align( PixelScene.uiCamera, y + (height - icon.height()) / 2 ));
 	}
 	

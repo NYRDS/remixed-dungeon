@@ -13,6 +13,8 @@ local RPD     = require "scripts/lib/commonClasses"
 local alchemy = require "scripts/lib/alchemy"
 local window  = require "scripts/lib/window"
 
+local RemixedDungeon = luajava.bindClass("com.nyrds.platform.game.RemixedDungeon")
+
 local wndAlchemy = {}
 
 -- a recipe as a tappable sprite row: sprites bright when the hero owns
@@ -63,21 +65,29 @@ function wndAlchemy.show(chr, selectedIdx)
 
 	local selected = all[selectedIdx]
 
-	rows[#rows + 1] = {
-		h = {
-			{ button = { label = "Execute Recipe", width = "auto", enabled = selected ~= nil,
-			             onClick = function()
-			                 if alchemy.execute(chr, selected, 1) then
-			                     wndAlchemy.show(chr, 0)
-			                 end
-			             end } },
-			{ button = { label = "Check Available", width = "auto",
-			             onClick = function() require "scripts.windows.wndRecipeChecker".show(chr) end } },
-			{ button = { label = "Close", width = "auto",
-			             onClick = function() end } },
-		},
-		align = "width",
+	-- the three action buttons side-by-side only fit landscape; in portrait
+	-- (and long locales) the auto widths overflow and the HBox draws them on
+	-- top of each other (the tilesKind wart) - stack them full-width there
+	local actionButtons = {
+		{ button = { label = "Execute Recipe", width = "auto", enabled = selected ~= nil,
+		             onClick = function()
+		                 if alchemy.execute(chr, selected, 1) then
+		                     wndAlchemy.show(chr, 0)
+		                 end
+		             end } },
+		{ button = { label = "Check Available", width = "auto",
+		             onClick = function() require "scripts.windows.wndRecipeChecker".show(chr) end } },
+		{ button = { label = "Close", width = "auto",
+		             onClick = function() end } },
 	}
+	if RemixedDungeon:landscape() then
+		rows[#rows + 1] = { h = actionButtons, align = "width" }
+	else
+		for _, ab in ipairs(actionButtons) do
+			ab.button.width = width - 4 -- padX*2: full window width
+			rows[#rows + 1] = ab
+		end
+	end
 
 	local wnd = window.show{
 		id        = "wndAlchemy",

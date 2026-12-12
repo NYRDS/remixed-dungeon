@@ -20,7 +20,21 @@ public class TextButton extends Button {
 	@Override
     public void layout() {
 		super.layout();
-		
+
+		// clamp the label to the button and squeeze it into the cell when a
+		// wrap is not enough (long locales used to spill across the window);
+		// fitting labels keep scale 1 and render as before
+		if (width > 8) {
+			text.maxWidth((int) (width - 8));
+		}
+		float th = text.height();
+		if (height > 4 && th > height - 2) {
+			float fit = (height - 2) / th;
+			text.setScaleXY(fit, fit);
+		} else if (text.scale.x != 1 || text.scale.y != 1) {
+			text.setScaleXY(1, 1);
+		}
+
 		bg.setX(x);
 		bg.setY(y);
 		bg.size( width, height );

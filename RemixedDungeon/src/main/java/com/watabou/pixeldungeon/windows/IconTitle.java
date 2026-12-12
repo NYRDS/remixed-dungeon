@@ -49,13 +49,17 @@ public class IconTitle extends Component {
 		imIcon.setX(x - imIcon.visualOffsetX());
 		float yShift = imIcon.height() - imIcon.visualHeight();
 		imIcon.setY(y - yShift);
-		
-		tfLabel.setX(PixelScene.align( PixelScene.uiCamera, imIcon.getX() + imIcon.visualOffsetX() + imIcon.visualWidth() + GAP ));
-		tfLabel.maxWidth((int)(width - tfLabel.getX()));
 
-		tfLabel.setY(PixelScene.align( PixelScene.uiCamera, imIcon.visualHeight() - tfLabel.baseLine()) );
-				
-		height = Math.max( imIcon.visualHeight() + GAP, tfLabel.getY() + tfLabel.height() );
+		// children live in absolute coords - every placement starts from the
+		// bar's own origin (the y offset and the width-relative maxWidth were
+		// lost: a title bar placed below the window's first row drew its
+		// label back at the top and clamped the wrap wrongly)
+		tfLabel.setX(PixelScene.align( PixelScene.uiCamera, x + imIcon.visualOffsetX() + imIcon.visualWidth() + GAP ));
+		tfLabel.maxWidth((int) Math.max(1, width - imIcon.visualOffsetX() - imIcon.visualWidth() - GAP));
+
+		tfLabel.setY(PixelScene.align( PixelScene.uiCamera, y + imIcon.visualHeight() - tfLabel.baseLine()) );
+
+		height = Math.max( imIcon.visualHeight() + GAP, tfLabel.getY() - y + tfLabel.height() );
 	}
 	
 	public void icon( Image icon ) {

@@ -3,6 +3,7 @@ package com.watabou.pixeldungeon.windows;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.items.accessories.Accessory;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.game.RemixedDungeon;
@@ -109,8 +110,15 @@ public class WndHatInfo extends Window {
 		rb.setRect(WIDTH / 4, info.bottom() + GAP, WIDTH / 2, BUTTON_HEIGHT);
 		add(rb);
 
-		//Resizing window
-		int h = Math.min(HEIGHT - GAP, (int) rb.bottom());
-		resize( WIDTH,  h);
+		//Resizing window - size to the content, capped by the screen. The old
+		//fixed 159 cap let the desc text AND the buy button hang below the
+		//window edge entirely (button unreachable) when a hat description
+		//wrapped long
+		int needed = (int) rb.bottom() + GAP;
+		int h = Math.min(needed, WndHelper.getAlmostFullscreenHeight());
+		if (h < needed) {
+			rb.setRect(WIDTH / 4, h - BUTTON_HEIGHT - GAP, WIDTH / 2, BUTTON_HEIGHT);
+		}
+		resize(WIDTH, h);
 	}
 }
