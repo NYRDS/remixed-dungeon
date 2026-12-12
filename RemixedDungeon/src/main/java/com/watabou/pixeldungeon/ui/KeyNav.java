@@ -67,7 +67,7 @@ public class KeyNav {
 			focused.simulateClick();
 			return true;
 		}
-		Button best = nearest(focused, buttons, move[0], move[1]);
+		Button best = pick(focused, buttons, move[0], move[1]);
 		if (best != null) {
 			focus(best, true);
 		}
@@ -124,6 +124,15 @@ public class KeyNav {
 				int byY = Float.compare(ra[1], rb[1]);
 				return byY != 0 ? byY : Float.compare(ra[0], rb[0]);
 			};
+
+	/**
+	 * the button the cursor moves to: nearest in the move direction by
+	 * default; an owner with a known layout (StartScene: shields over
+	 * buttons) replaces the rule
+	 */
+	protected Button pick(Button from, List<Button> buttons, int dx, int dy) {
+		return nearest(from, buttons, dx, dy);
+	}
 
 	// nearest button in the move direction, screen space. The distance along
 	// the move axis counts full, the sideways offset double - so a row
