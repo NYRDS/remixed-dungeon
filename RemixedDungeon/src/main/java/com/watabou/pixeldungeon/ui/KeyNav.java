@@ -13,8 +13,8 @@ import java.util.List;
 
 /**
  * Arrow/Enter keyboard cursor over the buttons of a scene or a window. Arrows
- * take the cursor to the nearest button (straight-line distance) in the
- * pressed half-plane, the focused
+ * Up/Down jump to the control with a different y and the closest x
+ * (Left/Right mirrored), the focused
  * button lights up (Button focus look, behind the keyboard hints option), Enter clicks it. Digit keys stay separate instant
  * shortcuts (Window key hints). Esc/Back stays with the owner.
  */
@@ -107,12 +107,10 @@ public class KeyNav {
 		}
 	}
 
-	// nearest button by straight-line (L2) distance between centres, screen
-	// space, among the buttons lying in the pressed half-plane - so the
-	// cursor goes where the eye looks: left/right land on the same row when
-	// there is a row, up/down in the same column. A button whose centre is
-	// level (staggered layouts) counts as sideways either way. Nothing
-	// there: the cursor stays, never a jump to an unrelated button.
+	// Up/Down always leave the current row: among the buttons whose centre
+	// has a DIFFERENT y, the one with the closest x (closest y breaks a tie);
+	// Left/Right mirror that (different x, closest y). No direction test - a
+	// row never dead-ends, the cursor lands where the eye looks
 	// buttons of one scene live in different cameras and zooms (the title
 	// dashboard vs the corner icons) - the cursor compares screen rects
 	private static float[] screenRect(Button b) {
@@ -133,11 +131,11 @@ public class KeyNav {
 		float[] f = screenRect(from);
 		float fx = f[0] + f[2] / 2f;
 		float fy = f[1] + f[3] / 2f;
-		// a centre closer than this to the cursor's level counts as level
-		float level = (dy != 0 ? f[2] : f[3]) / 4f;
+		boolean vertical = dy != 0;
 
 		Button best = null;
-		float bestDist = Float.MAX_VALUE;
+		float bestMain = Float.MAX_VALUE;
+		float bestSide = Float.MAX_VALUE;
 
 		for (Button b : buttons) {
 			if (b == from) {
@@ -146,18 +144,18 @@ public class KeyNav {
 			float[] r = screenRect(b);
 			float ddx = r[0] + r[2] / 2f - fx;
 			float ddy = r[1] + r[3] / 2f - fy;
-			float along = dy != 0 ? ddy : ddx;
-			float across = dy != 0 ? ddx : ddy;
-			int forward = dy != 0 ? dy : dx;
+			// the move axis (must differ) and the alignment axis (closest)
+			float along = vertical ? ddy : ddx;
+			float across = vertical ? ddx : ddy;
 
-			boolean inDirection = along * forward > 0;
-			boolean sideways = Math.abs(along) <= level && Math.abs(across) > level;
-			if (!inDirection && !sideways) {
+			if (Math.abs(along) < 1f) {
 				continue;
 			}
-			float dist = (float) Math.sqrt(ddx * ddx + ddy * ddy);
-			if (dist < bestDist) {
-				bestDist = dist;
+			float main = Math.abs(across);
+			float side = Math.abs(along);
+			if (main < bestMain - 0.5f || (Math.abs(main - bestMain) <= 0.5f && side < bestSide)) {
+				bestMain = main;
+				bestSide = side;
 				best = b;
 			}
 		}
