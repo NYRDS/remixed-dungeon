@@ -155,12 +155,20 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 					if (numbered != null) {
 						numbered.simulateClick();
 					}
+				} else {
+					onKeyPressed(key.code);
 				}
 				break;
 			}
 		}
-		
+
 		Keys.event.cancel();
+	}
+
+	// subclass hook for extra keys (grid cursors, tab switching) - codes here
+	// are android KeyEvent constants; digits are consumed by the numbered-hint
+	// click path above when the hints pref is on
+	protected void onKeyPressed(int code) {
 	}
 
 	// top-row and numpad digit keys (desktop sends libGDX codes which match
