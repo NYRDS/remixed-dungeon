@@ -659,6 +659,10 @@ public class GameScene extends PixelScene {
 
     private long lastCrosshairMove;
     private static final long CROSSHAIR_REPEAT_MS = 150;
+    // a normal keypress is held for 100-200ms: the held-repeat must not
+    // turn every deliberate tap into a double step
+    private static final long CROSSHAIR_REPEAT_DELAY_MS = 350;
+    private long crosshairRepeatDelayUntil;
 
     // commands fire only at the hero's turn: buffered taps flush when the hero
     // goes ready; held movement keys auto-fire the next step the same way
@@ -752,7 +756,7 @@ public class GameScene extends PixelScene {
 
     private boolean crosshairRepeatDue() {
         long now = System.currentTimeMillis();
-        if (now - lastCrosshairMove < CROSSHAIR_REPEAT_MS) {
+        if (now < crosshairRepeatDelayUntil || now - lastCrosshairMove < CROSSHAIR_REPEAT_MS) {
             return false;
         }
         lastCrosshairMove = now;
@@ -869,6 +873,10 @@ public class GameScene extends PixelScene {
         int[] move = movementDelta(keyCode);
         if (move != null) {
             moveCrosshair(move[0], move[1]);
+            // the press counts as a move: the held-key repeat waits its
+            // interval from here instead of stepping again on the next frame
+            lastCrosshairMove = System.currentTimeMillis();
+            crosshairRepeatDelayUntil = lastCrosshairMove + CROSSHAIR_REPEAT_DELAY_MS;
             return;
         }
         switch (keyCode) {
