@@ -18,6 +18,7 @@
     <string name="AboutScene_Thanks">Cảm ơn đặc biệt đến:</string>
     <string name="AboutScene_Translation">Bản địa hóa bởi:</string>
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
+    <string name="AboutScene_Txt_Intro">Remixed Dungeon bởi NYRDS dựa trên mã nguồn Pixel Dungeon của Watabou.</string>
     <string name="Accuracy_Decreased">Tại sao tôi nghĩ mình có thể dùng %s? Cụm sai, tay sai!</string>
     <string name="Accuracy_DecreasedDoctor">Mỗi lần gióg %s này lan truyền sự không hoàn hảo. Cây cưa xương của tôi chữa lành... cái này gây nhiễm.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Tay trần làm nhiễm bẩn kỹ thuật. Không có đường cắt sạch của Rọc, sự ngắm bắn của tôi trở nên hỗn loạn.</string>
@@ -405,6 +406,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Challenges_Names_0">Ăn kiêng</string>
     <string name="Challenges_Names_1">Niềm tin là giáp trụ của tôi</string>
     <string name="Challenges_Names_2">Không dùng thuốc!</string>
+    <string name="Challenges_Names_3">Đất khô cằn</string>
     <string name="Challenges_Names_4">Trí tuệ bầy đàn</string>
     <string name="Challenges_Names_5">Vào bóng tối</string>
     <string name="Challenges_Names_6">Cổ ngữ bị cấm</string>
@@ -2493,6 +2495,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndDonate_gold">vàng</string>
     <string name="WndDonate_goldDonate">quyên góp vàng</string>
     <string name="WndDonate_goldDonateText">Cảm ơn sự giúp đỡ của bạn</string>
+    <string name="WndDonate_goldDonateText2">Cũng mở khóa Yêu tinh ngay từ đầu.</string>
     <string name="WndDonate_notConnected">không có kết nối :(</string>
     <string name="WndDonate_royal">hoàng gia</string>
     <string name="WndDonate_royalDonate">quyên góp hoàng gia</string>
@@ -3045,6 +3048,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

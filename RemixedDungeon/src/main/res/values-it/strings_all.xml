@@ -2672,6 +2672,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="WndJournal_Logbook">Registro attività</string>
     <string name="WndJournal_Title">Diario</string>
     <string name="WndKeys_Action_Examine">Esaminare</string>
+    <string name="WndKeys_Action_PageDown">Pagina giù</string>
     <string name="WndKeys_Action_Search">Cerca</string>
     <string name="WndLibrary_Catalogue_Instruction">Scegli una delle seguenti categorie.</string>
     <string name="WndLibrary_Catalogue_Title">Libreria</string>
@@ -3140,6 +3141,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

@@ -2692,6 +2692,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndJournal_Title">Journal</string>
     <string name="WndKeys_Action_Inventory">Inventaire</string>
     <string name="WndKeys_Action_MoveDown">Descendre</string>
+    <string name="WndKeys_Title">Clavier</string>
     <string name="WndLibrary_Catalogue_Instruction">Veuillez choisir une des catégories ci-dessous.</string>
     <string name="WndLibrary_Catalogue_Title">Bibliothèque</string>
     <string name="WndLibrary_Codex_Btn">Histoires</string>
@@ -3161,6 +3162,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

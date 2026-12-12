@@ -2683,6 +2683,7 @@ otro lugar del nivel.</string>
     <string name="WndKeys_Action_MoveDown">Mover abajo</string>
     <string name="WndKeys_Action_MoveLeft">Mover a la izquierda</string>
     <string name="WndKeys_Action_PageUp">Subir página</string>
+    <string name="WndKeys_PressKey">presione una tecla nueva, Esc cancela - para:</string>
     <string name="WndLibrary_Catalogue_Instruction">Por favor escoge una de las categorías siguientes.</string>
     <string name="WndLibrary_Catalogue_Title">Biblioteca</string>
     <string name="WndLibrary_Codex_Btn">Historias</string>
@@ -3150,6 +3151,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 
