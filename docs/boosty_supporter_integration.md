@@ -1,19 +1,27 @@
 # Boosty supporter page + "no ads for supporters" investigation
 
 Date: 2026-11-22. Page: https://boosty.to/nyrds
+**2026-12-12: page switched to ENGLISH-ONLY** (Mike's call). Title "Remixed Dungeon: open source
+roguelike development" (Boosty caps the title at 50 chars — the longer form is rejected 400
+`invalid_param`), About/levels/post all EN, RU blocks stripped. Prices unchanged
+(99/199/499/999 ₽, auto-converted per viewer currency). Verified anonymously via api.boosty.to
++ cache-busted render. API gotchas from this round: writes go to **api.boosty.to** (boosty.to
+PUT 404s since some date); post update = `PUT /v1/blog/{blog}/post/{postId}` form fields
+title/data/price/teaser_data/tags/deny_comments/wait_video/advertiser_info — **no publish_time**
+(400 invalid_param if sent); everything else as in the 11-22 gotchas below.
 
 ## What is on the page now (all live-verified)
 
-- Banner/avatar already had game art; title «Разработка open-source рогалика Remixed Dungeon».
-- About description (RU, LanguageTool-checked): short pitch, no perk promises.
+- Banner/avatar already had game art.
+- About description (EN, LanguageTool-checked): short pitch, no perk promises.
 - 4 subscription levels mirroring the in-game donation ladder (`WndDonate` silver/gold/ruby/royal):
   | Boosty level | id | price |
   |---|---|---|
-  | Серебряный уровень | 4185194 | 99 ₽/mo |
-  | Золотой уровень | 4185195 | 199 ₽/mo |
-  | Рубиновый уровень | 4185196 | 499 ₽/mo |
-  | Королевский уровень | 4185197 | 999 ₽/mo |
-- First public post «Поддержка Remixed Dungeon на Boosty» with GitHub / Google Play / RuStore links.
+  | Silver level | 4185194 | 99 ₽/mo |
+  | Gold level | 4185195 | 199 ₽/mo |
+  | Ruby level | 4185196 | 499 ₽/mo |
+  | Royal level | 4185197 | 999 ₽/mo |
+- First public post «Supporting Remixed Dungeon on Boosty» with GitHub / Google Play / RuStore links.
 - Left for Mike: **Cash withdrawal tutorial step** (payout method + KYC) — without it
   `POST /v1/stat/sales/` answers 404 `Category disabled` (monetization section disabled).
   Also unresolved tutorial item in "First steps" (4/5).
@@ -39,9 +47,10 @@ verification step. No account system exists in the game.
 - Internal REST API works fine with the creator's Bearer token (from `localStorage.auth`
   on boosty.to; access token lives ~1 month, **refresh tokens rotate on every refresh —
   a server must persist the new pair or the session dies**).
-- Live-verified endpoints (trailing slash is significant):
+- Live-verified endpoints (trailing slash is significant; reads AND writes on api.boosty.to):
   - `GET /v1/blog/{blog}` — public blog profile;
-  - `GET /v1/blog/{blog}/subscription_level/` — levels with `currencyPrices` per currency;
+  - `GET /v1/blog/{blog}/subscription_level/` — levels with `currencyPrices` per currency
+    (result lives under the `data` key, not `levels`);
   - `GET /v1/blog/{blog}/subscribers?limit=..&offset=..` — **owner-only subscriber list**;
     each entry: user + email, `payments` (total paid), `price`, `status` ("active"...),
     `onTime`, `nextPayTime`, `levelId` + `level` object. This is enough for verification.
