@@ -3,6 +3,7 @@ package com.watabou.pixeldungeon.windows;
 
 import android.view.KeyEvent;
 import com.nyrds.LuaInterface;
+import com.nyrds.pixeldungeon.game.KeyBindings;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.nyrds.pixeldungeon.windows.WndHelper;
@@ -427,6 +428,17 @@ public class WndBag extends WndTabbed {
 	// grid has no gaps, so col = index % nCols), Enter taps the focused one
 	@Override
 	protected void onKeyPressed(int code) {
+		int[] move = KeyBindings.movementDelta(code);
+		if (move != null) {
+			moveGridFocus(move[0], move[1]);
+			return;
+		}
+		if (code == KeyBindings.Action.BIND_QUICKSLOT.code()) {
+			if (focusedBtn != null) {
+				focusedBtn.bindQuickslot();
+			}
+			return;
+		}
 		switch (code) {
 			case KeyEvent.KEYCODE_DPAD_UP:
 				moveGridFocus(0, -1);
@@ -444,11 +456,6 @@ public class WndBag extends WndTabbed {
 			case KeyEvent.KEYCODE_DPAD_CENTER:
 				if (focusedBtn != null) {
 					focusedBtn.activate();
-				}
-				break;
-			case KeyEvent.KEYCODE_B:
-				if (focusedBtn != null) {
-					focusedBtn.bindQuickslot();
 				}
 				break;
 			default:

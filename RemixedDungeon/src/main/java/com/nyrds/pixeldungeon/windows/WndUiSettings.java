@@ -6,6 +6,8 @@ import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.util.StringsManager;
+import com.watabou.pixeldungeon.scenes.GameScene;
+import com.watabou.pixeldungeon.windows.WndKeys;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.Selector;
 import com.watabou.pixeldungeon.windows.WndMenuCommon;
@@ -30,6 +32,13 @@ public class WndUiSettings extends WndMenuCommon {
 			protected void onClick() {
 				super.onClick();
 				GamePreferences.keyHints(checked());
+			}
+		});
+
+		menuItems.add(new MenuButton(StringsManager.getVar(R.string.WndKeys_Title)) {
+			@Override
+			protected void onClick() {
+				GameScene.show(new WndKeys());
 			}
 		});
 

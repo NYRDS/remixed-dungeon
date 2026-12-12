@@ -9,6 +9,7 @@ import com.nyrds.pixeldungeon.effects.ParticleEffect;
 import com.nyrds.pixeldungeon.effects.ZapEffect;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
+import com.nyrds.pixeldungeon.game.KeyBindings;
 import com.nyrds.pixeldungeon.levels.LevelTools;
 import com.nyrds.pixeldungeon.levels.TestLevel;
 import com.nyrds.pixeldungeon.levels.objects.LevelObject;
@@ -741,6 +742,11 @@ public class GameScene extends PixelScene {
     }
 
     private void handleTargetingKey(int keyCode) {
+        int[] move = KeyBindings.movementDelta(keyCode);
+        if (move != null) {
+            moveCrosshair(move[0], move[1]);
+            return;
+        }
         switch (keyCode) {
             case KeyEvent.KEYCODE_DPAD_UP:
             case KeyEvent.KEYCODE_NUMPAD_8:
@@ -808,6 +814,44 @@ public class GameScene extends PixelScene {
         Level level = Dungeon.level;
 
         //GLog.debug("Keycode: %d", keyCode);
+
+        // rebindable action keys (fixed DPAD/numpad movement and the digits
+        // stay in the switch below)
+        if (keyCode == KeyBindings.Action.INVENTORY.code()) {
+            selectItem(hero, null, WndBag.Mode.ALL, null);
+            return;
+        }
+        if (keyCode == KeyBindings.Action.EXAMINE.code()) {
+            hero.selectCell(informer);
+            return;
+        }
+        if (keyCode == KeyBindings.Action.SEARCH.code()) {
+            hero.search(true);
+            return;
+        }
+        if (keyCode == KeyBindings.Action.REST.code()) {
+            hero.rest(false);
+            return;
+        }
+        if (keyCode == KeyBindings.Action.HERO.code()) {
+            GameScene.show(new WndChar(hero, hero));
+            return;
+        }
+        if (keyCode == KeyBindings.Action.TAB_TARGET.code()) {
+            // look at the nearest hostile: examine targeting with the
+            // crosshair on it, Tab cycles inside the selector
+            Mob enemy = nearestVisibleEnemy();
+            if (enemy != null) {
+                hero.selectCell(informer);
+                enterCrosshair(enemy.getPos());
+            }
+            return;
+        }
+        if (keyCode == KeyBindings.Action.HELP.code()) {
+            GameScene.show(new WndKeys());
+            return;
+        }
+
         switch (keyCode) {
             case Keys.Key.BEGIN_OF_FRAME:
                 int pos = hero.getPos();
@@ -859,41 +903,23 @@ public class GameScene extends PixelScene {
                 tx++;ty--;
                 break;
 
-            case KeyEvent.KEYCODE_I:
-                    selectItem(hero, null, WndBag.Mode.ALL, null);
-                return;
 
-            case KeyEvent.KEYCODE_E:
-                hero.selectCell(informer);
-                return;
 
-            case KeyEvent.KEYCODE_S:
-                hero.search(true);
-                return;
 
-            case KeyEvent.KEYCODE_SPACE:
-                hero.rest(false);
-                return;
 
             case KeyEvent.KEYCODE_C:
                 GameScene.show(new WndChar(hero, hero));
                 return;
 
-            case KeyEvent.KEYCODE_TAB: {
-                // look at the nearest hostile: examine targeting with the
-                // crosshair on it, Tab cycles inside the selector
-                Mob enemy = nearestVisibleEnemy();
-                if (enemy != null) {
-                    hero.selectCell(informer);
-                    enterCrosshair(enemy.getPos());
-                }
-                return;
-            }
 
-            case KeyEvent.KEYCODE_F1:
-                GameScene.show(new WndKeys());
-                return;
             default:
+                // WASD and any rebound movement keys walk the same cursor as
+                // the arrows; diagonal pairs accumulate across frames
+                int[] move = KeyBindings.movementDelta(keyCode);
+                if (move != null) {
+                    tx += move[0];
+                    ty += move[1];
+                }
         }
     }
 
