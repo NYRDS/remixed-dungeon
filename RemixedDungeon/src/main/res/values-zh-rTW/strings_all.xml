@@ -61,6 +61,7 @@
     <string name="Amulet_ACEnd">結束遊戲</string>
     <string name="Amulet_Info">尼德羅護身符是來自未知領域中最強大的且最著名的神器。據說它能夠實現持有者的一切願望，只要持有者具備足夠的力量來“說服”它去做。</string>
     <string name="Amulet_Name">尼德羅護符</string>
+    <string name="Anathema_Info">一句逐出教門的言語。被標記的敵人將從所有來源受到額外 50% 的傷害——不死生物和惡魔會保持標記更久。</string>
     <string name="Anathema_Name">詛咒</string>
     <string name="AnesthesiaBuff_Info">不感覺疼痛也不會從攻擊中醒來，但仍受到傷害。</string>
     <string name="AnesthesiaBuff_Name">麻醉</string>
@@ -257,6 +258,7 @@
     <string name="BishopQuest_4_1_Prologue">你已讓步兵安息——現在輪到他們的主人了。_死亡騎士_統率亡者軍團，他們的意志驅使枯骨行進。消滅_兩名死亡騎士_，吾兒。</string>
     <string name="BishopQuest_4_2_Epilogue">當最後一位逝去時，教堂鐘聲自行響起——吾兒，這是個好兆頭。拿著這瓶力量藥水吧；最後的試煉將對你要求良多。</string>
     <string name="BishopQuest_5_1_Epilogue">主的工作完成了！從今天起你可以走上牧師之路。接受這份祝福和這些施捨，吾兒——你已經賺得了它們。</string>
+    <string name="BishopQuest_5_1_Prologue">尚餘最後一項試煉，也是最艱難的。地獄已留意到你的作為，吾兒，並派遣了祂的女兒們。_魅魔_在深殿遊蕩，她們的低語是甜美的毒藥。驅逐_兩隻魅魔_，我便將神職的奧秘傳授於汝。</string>
     <string name="BishopQuest_AllDone">你已走完漫漫長途，吾兒，教堂不會忘記。我的大門永遠為你敞開。</string>
     <string name="Bishop_bye">我將會為您祈禱的，我的孩子。</string>
     <string name="Bishop_great_bless">大聲讚頌！！ - %d g</string>
@@ -796,6 +798,7 @@
     <string name="Exhumation_NoGrave">這裏沒有墳墓可以進行施法。</string>
     <string name="Exhumation_Ok">我會服從於你。</string>
     <string name="Exorcism_Info">一個驅魔的力量之語。它對單一敵人造成沉重的神聖傷害——對不死生物傷害加倍，並使其減速。</string>
+    <string name="Exorcism_Name">驅魔</string>
     <string name="ExplodingSkull_Desc">這個漂浮的燃燒頭骨看起來相當脆弱，仿佛每一秒都有爆炸的危險。</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">爆炸頭骨</string>
@@ -1024,6 +1027,7 @@
     <string name="HeroClass_PlagueDoctorPerks_3">[yellow:麻痹氣體]和[yellow:毒氣]藥水已預先識別。</string>
     <string name="HeroClass_PlagueDoctorPerks_4">瘟疫醫生在沒有心愛的骨鋸在手的情況下會遭受嚴重的命中懲罰，並且無法使用遠程武器。</string>
     <string name="HeroClass_Priest">神父</string>
+    <string name="HeroClass_PriestPerks_1">神職人員對不死生物造成額外 25% 傷害，並減免 25% 來自其攻擊的傷害。對惡魔時這些加成減半。</string>
     <string name="HeroClass_PriestPerks_2">牧師使用魔力施展神聖法術：祝福、聖水、驅魔、臨終聖禮、上帝之憤和詛咒。</string>
     <string name="HeroClass_PriestPerks_3">牧師的戰鬥法衣可施展聖化：神聖爆發燃燒附近的不死生物（惡魔受到一半傷害）並祝福穿著者。</string>
     <string name="HeroClass_PriestPerks_4">解除詛咒卷軸從一開始就已鑑定。</string>
@@ -3131,6 +3135,10 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
+
+
+
 
 
 

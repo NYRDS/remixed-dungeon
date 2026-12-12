@@ -512,6 +512,7 @@
     <string name="HeartOfDarkness_Info">قلب أسود نابض لروح الخيانة.</string>
     <string name="HeartOfDarkness_Name">قلب الظلام</string>
     <string name="Hedgehog_Desc">يبدو أن هذا القنفذ متوتر.</string>
+    <string name="Hedgehog_Info2">كيف حال الحصان هناك، في الضباب؟</string>
     <string name="HeroClass_Elf">الجان</string>
     <string name="HeroClass_ElfPerks_2">يبدأ الجني بعبادة خشبية محسنة وحزمة من الأسهم.</string>
     <string name="HeroClass_ElfPerks_5">الجان أقل مهارة في استخدام أسلحة القتال القريب.</string>
@@ -751,6 +752,7 @@
     <string name="Mob_Died">تسمع صوت شيء مات في البعيد</string>
     <string name="Mob_GoingTo">سائرة بالفعل!</string>
     <string name="Mob_ItemUse">%1$s يستخدم %2$s</string>
+    <string name="Mob_PetDied">مات حيوانك الأليف: %s</string>
     <string name="Mob_StaAmokStatus">هذا %1$s في حالة هياج</string>
     <string name="Mob_StaFleeingStatus">هذا %s يهرب</string>
     <string name="Mob_StaFleeingStatus2">هذا %1$s يهرب من %2$s</string>
@@ -1279,6 +1281,7 @@
     <string name="WndDonate_silverDonateText2">أيضًا تعطيل الإعلانات في جميع أنماط اللعب وفتح صياد منذ البداية.</string>
     <string name="WndDontLikeAds_NotThisTime">ليس هذه المرة</string>
     <string name="WndFortuneTeller_IdentifyAll">الكل</string>
+    <string name="WndFortuneTeller_Instruction">يمكنني كشف أسرار العناصر التي تمتلكها.\nتكلفة تعريف واحد هي %d عملة.</string>
     <string name="WndFortuneTeller_No_Item">احذر، أنت لا تريد إنفاق أموالك بلا فائدة، أليس كذلك؟ لا توجد عناصر غير محددة في مخزونك.</string>
     <string name="WndFortuneTeller_Title">العَرّافَة</string>
     <string name="WndGame_Exit">الخروج من Remixed Dungeon</string>
@@ -1513,6 +1516,9 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
 
 
 

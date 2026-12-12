@@ -2788,6 +2788,7 @@ otro lugar del nivel.</string>
     <string name="WndSettings_Handedness">Lado preferido</string>
     <string name="WndSettings_Immersive">Modo inmersivo</string>
     <string name="WndSettings_InGameUiSettings">Opciones Ui</string>
+    <string name="WndSettings_KeyHints">Pistas de teclado en botones</string>
     <string name="WndSettings_Music">Musica</string>
     <string name="WndSettings_Quickslots">Ranuras rápidas</string>
     <string name="WndSettings_RecordVideo">Grabación de vídeo</string>
@@ -3146,6 +3147,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

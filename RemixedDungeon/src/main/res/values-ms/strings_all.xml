@@ -63,6 +63,7 @@
     <string name="Amulet_Info">Azimat Yendor merupakan artifak terkenal yang sangat berkuasa tetapi tidak diketahui asal usulnya. Dikatakan azimat ini berupaya memenuhi apa jua keinginan pemiliknya dengan syarat dia mampu \&quot;memujuk\&quot; azimat tersebut merealisasikan hasratnya.</string>
     <string name="Amulet_Name">Azimat Yendor</string>
     <string name="Anathema_Info">Kata pengutamaan. Musuh yang ditanda menerima 1.5 kali lebih banyak kerosakan dari setiap sumber — tak hidup dan syaitan kekal ditanda lebih lama.</string>
+    <string name="Anathema_Name">Anatema</string>
     <string name="AnesthesiaBuff_Info">Tidak merasai kesakitan dan tidak akan bangun dari serangan, tetapi masih menerima kerosakan.</string>
     <string name="AnesthesiaBuff_Name">Anestesia</string>
     <string name="Anesthesia_Cast">%s terlelap ke dalam tidur yang mendalam dan tanpa mimpi.</string>
@@ -1432,6 +1433,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Mob_Died">Anda dengar ada benda yang mati dari jauh</string>
     <string name="Mob_FollowMe">Saya ikut awak!</string>
     <string name="Mob_GoingTo">Sudah pergi!</string>
+    <string name="Mob_Guarding">Menjaga tempat ini!</string>
     <string name="Mob_ItemUse">%1$s menggunakan %2$s</string>
     <string name="Mob_PetDied">Haiwan peliharaan anda mati: %s</string>
     <string name="Mob_ReadyForOrder">%s sedia menerima arahan anda.</string>
@@ -2727,6 +2729,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="WndSettings_Handedness">Cakat Tangan</string>
     <string name="WndSettings_Immersive">Mod Immersive</string>
     <string name="WndSettings_InGameUiSettings">Tetapan Ui</string>
+    <string name="WndSettings_KeyHints">Petunjuk papan kekunci pada butang</string>
     <string name="WndSettings_Music">Muzik</string>
     <string name="WndSettings_Quickslots">Slot Pantas</string>
     <string name="WndSettings_RecordVideo">Rakaman video</string>
@@ -3085,6 +3088,9 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
+
 
 
 

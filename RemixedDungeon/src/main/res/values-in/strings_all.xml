@@ -1435,6 +1435,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Mob_Died">Anda mendengar ada sesuatu mati di kejauhan</string>
     <string name="Mob_GoingTo">Sudah dalam perjalanan!</string>
     <string name="Mob_ItemUse">%1$s menggunakan %2$s</string>
+    <string name="Mob_PetDied">Hewan peliharaanmu mati: %s</string>
     <string name="Mob_ReadyForOrder">%s siap untuk pesanan Anda.</string>
     <string name="Mob_StaAmokStatus">%1$s ini mengamuk</string>
     <string name="Mob_StaControlledStatus">%s ini ada dibawah kendali jahat</string>
@@ -2218,6 +2219,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="StartScene_UnlockElf">Untuk membuka kelas karakter ini, bunuh bos Raja dengan kelas lainnya</string>
     <string name="StartScene_UnlockGnoll">Untuk membuka kelas ini, Anda harus membujuk pendeta kota untuk menyembuhkan Gnoll Kasar</string>
     <string name="StartScene_UnlockNecromancer">Untuk membuka kelas karakter ini, bunuh Lich dengan kelas lain.</string>
+    <string name="StartScene_UnlockPriest">Untuk membuka kelas Pastor - selesaikan misi Uskup di Gereja</string>
     <string name="StartScene_Warning">Permainan kamu saat ini akan di hapus.</string>
     <string name="StartScene_WinGame">Untuk membuka \&quot;Tantangan\&quot;, menangkan permainan dengan karakter kelas apapun</string>
     <string name="StartScene_Yes">Iya, mulai permainan baru</string>
@@ -2379,6 +2381,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="VkPlayLink_doneDesktop">Selesai! Akun tertaut. Masuk dengan VK ID yang sama di versi mobile untuk menonaktifkan iklan di sana.</string>
     <string name="VkPlayLink_failed">Tidak dapat mengonfirmasi pembelian. Periksa koneksi internet Anda dan coba lagi.</string>
     <string name="VkPlayLink_idle">Masuk dengan ID VK Anda untuk menautkan pembelian dan menonaktifkan iklan.</string>
+    <string name="VkPlayLink_linked">Iklan dinonaktifkan hingga %s.</string>
     <string name="VkPlayLink_notOwned">Akun VK Play tidak memiliki pembelian Remixed Pixel Dungeon.</string>
     <string name="VkPlayLink_signIn">Masuk melalui VK ID</string>
     <string name="VkPlayLink_waiting">Menunggu masuk dengan VK ID. Selesaikan di browser; jendela ini memperbarui otomatis.</string>
@@ -3127,6 +3130,9 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
+
 
 
 

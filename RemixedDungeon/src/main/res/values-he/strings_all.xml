@@ -885,6 +885,7 @@
     <string name="ResultDescriptions_Boss">הובס על ידי ה-%1 ברמה %2</string>
     <string name="ResultDescriptions_Gas">מת מגז רעיל בשלב %d</string>
     <string name="ResultDescriptions_Hunger">מת מרעב בקומה %d</string>
+    <string name="ResultDescriptions_Necrotism">מת מנקרוטיזם בקומה %d</string>
     <string name="ResultDescriptions_Ooze">נרצח על ידי ריר מאכל ברמה %d</string>
     <string name="ResultDescriptions_Poison">מת מרעל בקומה %d</string>
     <string name="ResultDescriptions_Trap">נהרג על ידי פריקת %1$s ברמה %2$d</string>
@@ -957,6 +958,7 @@
     <string name="ScrollOfMagicMapping_Name">מגילת מיפוי קסם</string>
     <string name="ScrollOfMirrorImage_Info">הלחש על מגילה זו ייצור תאומים אשלייתיים של הקורא, שירדפו אחר אויביו.</string>
     <string name="ScrollOfPsionicBlast_Info">מגילה זו מכילה אנרגיה הרסנית, שניתן לרתום אותה בכוח הנפש כדי להסב נזק עצום לכל היצורים בשדה הראייה. הבזק אור נלווה יעוור זמנית את כולם באזור ההשפעה, כולל קורא המגילה.</string>
+    <string name="ScrollOfRecharging_Info1a">גל של אנרגיה עובר דרך התיק שלך, מטעין את השרביט שלך</string>
     <string name="ScrollOfRecharging_Info2">גל אנרגיה עובר דרך התיק שלך, אבל שום דבר לא קורה</string>
     <string name="ScrollOfRecharging_Name">מגילת טעינה</string>
     <string name="ScrollOfRemoveCurse_Info">הכתובת על המגילה הזו תסיר מיד מהנשק, השריון, הטבעות והפריטים הנישאים של הקורא כל קסם רע שעלול למנוע מהלובש להסיר אותם.</string>
@@ -979,6 +981,7 @@
     <string name="SeedPouch_Name">כיס זרעים</string>
     <string name="Senior_Desc">הנזירים הללו הם קנאים, שהקדישו את עצמם להגנה על סודות עירם מפני כל זר. הם אינם משתמשים בשום שריון או כלי נשק, ומסתמכים אך ורק על אומנות הלחימה בידיים חשופות. נזיר זה השתלט על אומנות נטרול יריביו.</string>
     <string name="Senior_Gender">masculine</string>
+    <string name="Senior_Name_Objective">נזיר בכיר</string>
     <string name="ServantNPC_Desc">משרת פונדק עסוק מאוד.</string>
     <string name="ServantNPC_Gender">feminine</string>
     <string name="ServantNPC_Name">מלצרית פונדק</string>
@@ -1803,6 +1806,9 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 
 

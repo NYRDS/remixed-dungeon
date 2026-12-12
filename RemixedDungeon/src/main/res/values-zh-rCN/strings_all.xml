@@ -244,6 +244,7 @@
     <string name="BishopQuest_1_1_Epilogue">神佑汝，吾兒——今夜游魂因汝而安眠。然不死之禍根深蒂固。待汝備妥再赴試煉，且取此藥療汝傷。</string>
     <string name="BishopQuest_1_1_InProgress">你已让 %1$d 具亡灵安息，共 %2$d 具，吾儿。继续努力。</string>
     <string name="BishopQuest_1_1_Prologue">亡者拒绝安息,吾子。枯骨徘徊于监牢走廊,腐烂之物从死灵之地爬出。让十具不死生物安息,我便知尔之信仰真挚。</string>
+    <string name="BishopQuest_2_1_Epilogue">啊，太阳的精华……熏香将再次用甜美的气息充满这座教堂。你的虔诚温暖了这老人的心。拿着这瓶药水吧——是我亲自酿制的。</string>
     <string name="BishopQuest_2_1_InProgress">给我带来_三颗阳草种子_，孩子。祭坛在等待。</string>
     <string name="BishopQuest_2_1_Prologue">在我将圣职奥秘传授于你之前，祭坛必须先行准备。请带来_三颗向日葵种子_——它们的金色精华能制成最上等的香料。</string>
     <string name="BishopQuest_2_2_Epilogue">种子中的月光……多像恩典本身。今夜教堂将弥漫银色的香气。孩子，因你的虔诚，请收下这瓶药水。</string>
@@ -260,6 +261,7 @@
     <string name="BishopQuest_4_2_Prologue">除了行走的骷髅，还有被束缚的死者，吾儿。_被奴役的灵魂_——被锁在永恒奴役中的可怜灵魂，因失去自由而憎恨生者。他们的悲伤是一种武器。从中解放_四个被奴役的灵魂_。</string>
     <string name="BishopQuest_5_1_Epilogue">主的工已完成！从今日起，你可踏上祭司之路。接受这祝福与赏赐吧，吾儿 —— 你已赢得它们。</string>
     <string name="BishopQuest_5_1_InProgress">驱逐_两只魅魔_, 我的孩子 — 已驱逐 %1$d 之 %2$d。守护你的灵魂；她们的低语是甜蜜的毒药。</string>
+    <string name="BishopQuest_5_1_Prologue">还剩最后一个试炼，也是最艰难的。地狱已注意到你的作为，我儿，并派来了它的女儿们。_魅魔_在深殿游荡，她们的低语是甜美的毒药。驱逐_两只魅魔_，我便将神职的奥秘传授于你。</string>
     <string name="BishopQuest_AllDone">吾儿，你走过了漫漫长途，教会不会忘记。我的门永远为你敞开。</string>
     <string name="Bishop_QuestCompleted">牧师职业已解锁</string>
     <string name="Bishop_bye">我的孩子，我会为你祈祷。</string>
@@ -2381,7 +2383,9 @@
     <string name="VileEssence_Name">邪恶精华</string>
     <string name="Viscosity_Status">延缓 %d 点伤害</string>
     <string name="Viscosity_Txt">粘稠之%s</string>
+    <string name="VkPlayLink_done">完成！广告已禁用，直到 %s。</string>
     <string name="VkPlayLink_doneDesktop">完成！账号已关联。在移动版中使用相同的 VK ID 登录即可禁用广告。</string>
+    <string name="VkPlayLink_failed">无法确认购买。请检查您的网络连接并重试。</string>
     <string name="VkPlayLink_linked">广告已禁用至 %s。</string>
     <string name="VkPlayLink_needGameCenter">通过 VK Play 应用（Game Center）启动游戏 — 它提供链接所需的购买凭证。</string>
     <string name="VkPlayLink_noConnection">无法连接验证服务。请检查您的网络连接并重试。</string>
@@ -3117,6 +3121,10 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
+
+
+
 
 
 

@@ -585,6 +585,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CorpseExplosion_Info">Biến một xác chết thành một đám mây khí độc chết người, lan truyền bệnh tật và độc tố đến tất cả kẻ thù gần đó.</string>
     <string name="CorpseExplosion_Name">Nổ Xác Chết</string>
     <string name="Crab_Defense">đã chặn</string>
+    <string name="Crab_Desc">Những con cua khổng lồ này đứng ở đỉnh chuỗi thức ăn trong hệ thống cống rã. Chúng cực kỳ nhanh nhẹn và vỏ chitin dày có thể chịu đựng được những cú đập mạnh.</string>
     <string name="Crab_Gender">masculine</string>
     <string name="Crab_Name">cua cống</string>
     <string name="Crab_Name_Objective">cua cống</string>
@@ -1767,6 +1768,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="RingOfFrost_Name">Nhẫn Sương Giá</string>
     <string name="RingOfHaggler_Info">Thực ra chiếc nhẫn này không cung cấp bất kỳ hiệu ứng ma thuật nào, nhưng nó cho thấy người đeo là thành viên của Hội Đạo Chích. Thông thường họ sẵn sàng giảm giá để đổi lấy sự miễn trừ tạm thời. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ lợi ích nào.</string>
     <string name="RingOfHaggler_Name">Nhẫn của Thương gia</string>
+    <string name="RingOfHaste_Info">Nhẫn này đẩy nhanh dòng thời gian của người đeo, cho phép thực hiện mọi hành động nhanh hơn một chút.</string>
     <string name="RingOfHaste_Name">Nhẫn Tốc Độ</string>
     <string name="RingOfHerbalism_Info">Nhẫn này tăng cơ hội thu thập sương mai và hạt giống từ cỏ bị giẫm đạp.</string>
     <string name="RingOfHerbalism_Name">Nhẫn Thảo Dược</string>
@@ -2459,6 +2461,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WndBag_BuySubtitle">(Bạn có %dg)</string>
     <string name="WndBlacksmith_Prompt">Được, lời đã nói không thể lấy lại, đây là điều tôi có thể làm cho bạn: Tôi có thể luyện lại 2 vật phẩm và biến chúng thành 1 vật phẩm chất lượng tốt hơn.</string>
     <string name="WndBlacksmith_Reforge">Đúc lại chúng</string>
+    <string name="WndBlacksmith_Select">Chọn một vật phẩm để rèn lại</string>
     <string name="WndCatalogus_Potions">Thuốc</string>
     <string name="WndCatalogus_Scrolls">Cuộn</string>
     <string name="WndCatalogus_Title">Danh mục</string>
@@ -3016,6 +3019,9 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

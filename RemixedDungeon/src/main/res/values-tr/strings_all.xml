@@ -2807,6 +2807,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="WndSettings_Handedness">El kullanımı</string>
     <string name="WndSettings_Immersive">Sürükleyici mod</string>
     <string name="WndSettings_InGameUiSettings">Arayüz seçenekleri</string>
+    <string name="WndSettings_KeyHints">Düğmelerde klavye ipuçları</string>
     <string name="WndSettings_Music">Müzik</string>
     <string name="WndSettings_Quickslots">Hızlıyuvalar</string>
     <string name="WndSettings_RecordVideo">Video kaydı</string>
@@ -3165,6 +3166,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 
