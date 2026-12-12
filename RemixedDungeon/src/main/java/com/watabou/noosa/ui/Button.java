@@ -32,12 +32,12 @@ public class Button extends Component {
 	// alone is too faint on dark icons, and anything drawn over or behind the
 	// art (rectangle, glow, arrow) fights the pixel style. A steady light
 	// reads as blown-out, so it breathes between FOCUS_MIN and FOCUS_MAX
-	// (a lit grey stone icon swings 73..108 of 255)
+	// (a lit grey stone icon swings 73..101 of 255)
 	// (full cycle every FOCUS_PERIOD seconds). Keyboard-only, lives under the
 	// keyboard hints option
 	private static final float FOCUS_MIN = 0.06f;
-	private static final float FOCUS_MAX = 0.20f;
-	private static final float FOCUS_PERIOD = 2.4f;
+	private static final float FOCUS_MAX = 0.17f;
+	private static final float FOCUS_PERIOD = 1.6f;
 	private boolean lit;
 	private float focusTime;
 
