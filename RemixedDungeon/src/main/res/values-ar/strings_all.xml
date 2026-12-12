@@ -402,6 +402,7 @@
     <string name="EarthElemental_Name">عنصر الأرض</string>
     <string name="EarthElemental_Name_Objective">عنصر الأرض</string>
     <string name="Earthroot_Desc">عندما يلمس مخلوق جذر الأرض، تخلق جذوره نوعًا من الدروع الطبيعية حوله.</string>
+    <string name="ElfArmor_NotElf">الجان فقط هم من يمكنهم استخدام هذه الدروع!</string>
     <string name="ElvenBow_Gender">masculine</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Name">خنجر الجان</string>
@@ -1516,6 +1517,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

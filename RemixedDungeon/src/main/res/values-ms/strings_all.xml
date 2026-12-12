@@ -2621,6 +2621,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="WndJournal_Levels">Aras</string>
     <string name="WndJournal_Logbook">Buku Log</string>
     <string name="WndJournal_Title">Jurnal</string>
+    <string name="WndKeys_Action_PageUp">Muka surat ke atas</string>
     <string name="WndLibrary_Catalogue_Instruction">Sila pilih salah satu kategori di bawah.</string>
     <string name="WndLibrary_Catalogue_Title">Pustaka</string>
     <string name="WndLibrary_Codex_Btn">Cerita</string>
@@ -3088,6 +3089,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

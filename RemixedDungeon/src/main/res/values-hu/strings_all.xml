@@ -2402,6 +2402,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="VkPlayLink_linked">A reklámok le vannak tiltva %s-ig.</string>
     <string name="VkPlayLink_needGameCenter">Indítsd el a játékot a VK Play alkalmazáson keresztül (Game Center) — ez biztosítja a összekapcsoláshoz szükséges vásárlási jegyet.</string>
     <string name="VkPlayLink_noConnection">Nem érhető el az ellenőrzési szolgáltatás. Ellenőrizd az internetkapcsolatot, és próbáld újra.</string>
+    <string name="VkPlayLink_notOwned">A VK Play fióknak nincs Remixed Pixel Dungeon vásárlása.</string>
     <string name="VkPlayLink_row">VK Play: csatolja a mobilalkalmazást</string>
     <string name="VkPlayLink_signIn">Bejelentkezés VK ID-vel</string>
     <string name="VkPlayLink_title">VK Play PC verzió</string>
@@ -3119,6 +3120,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

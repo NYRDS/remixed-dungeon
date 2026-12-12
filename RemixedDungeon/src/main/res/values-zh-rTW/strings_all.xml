@@ -2666,6 +2666,7 @@
     <string name="WndJournal_Levels">特殊地點</string>
     <string name="WndJournal_Logbook">地牢樓層日誌</string>
     <string name="WndJournal_Title">探險日誌</string>
+    <string name="WndKeys_Action_Inventory">背包</string>
     <string name="WndLibrary_Catalogue_Instruction">選擇下列一項查看。</string>
     <string name="WndLibrary_Catalogue_Title">圖書館</string>
     <string name="WndLibrary_Codex_Btn">故事</string>
@@ -3135,6 +3136,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

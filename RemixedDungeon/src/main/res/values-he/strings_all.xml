@@ -705,6 +705,7 @@
     <string name="MissileWeapon_Missiles">נשק לטווח רחוק</string>
     <string name="MissileWeapon_No">לא, החלפתי את דעתי</string>
     <string name="MissileWeapon_Sure">האם אתה באמת רוצה לצייד את זה כנשק קרוב?</string>
+    <string name="MobAi_status">זה %1$s הוא %2$s</string>
     <string name="Mob_GoingTo">כבר בדרך!</string>
     <string name="Mob_ItemUse">%1$s משתמש ב-%2$s</string>
     <string name="Mob_StaFleeingStatus">זה %s בורח</string>
@@ -1806,6 +1807,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

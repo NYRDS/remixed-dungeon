@@ -2351,6 +2351,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="WandOfMagicMissile_ACDisenchant">TÁCH MA LỰC</string>
     <string name="WandOfMagicMissile_Desinchanted">bạn đã phá vỡ phép thuật của Gậy Phép Thuật Ten Lửa và dùng bản chất của nó để nâng cấp %s của bạn</string>
     <string name="WandOfMagicMissile_Info">Cây gậy này phóng ra các tên lửa năng lượng ma thuật thuần khiết, gây sát thương trung bình cho mục tiêu.</string>
+    <string name="WandOfMagicMissile_Info1">Bạn đã tự tử bằng chính Đũa phóng tên lửa ma thuật của mình...</string>
     <string name="WandOfMagicMissile_Name">Đũa phóng tên lửa ma thuật</string>
     <string name="WandOfMagicMissile_SelectWand">Chọn một cây đũa phép để nâng cấp</string>
     <string name="WandOfPoison_Info">Vụ nổ độc từ khúc gỗ méo mó này sẽ bao phủ mục tiêu bằng một chất độc chết người. Sinh vật bị nhiễm độc sẽ chịu sát thương định kỳ cho đến khi hiệu ứng kết thúc. Thời gian hiệu ứng tăng theo cấp độ của cây trượng.</string>
@@ -3019,6 +3020,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
