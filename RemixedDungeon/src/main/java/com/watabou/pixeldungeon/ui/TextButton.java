@@ -95,11 +95,13 @@ public class TextButton extends Button {
 	}
 
 	public void autoSize() {
-		setSize(reqWidth() + 2, reqHeight() + 2 );
+		setSize(reqWidth(), reqHeight() );
 	}
 
+	// the layout clamps the label to width - labelMaxWidthPadding(): budget
+	// that room here so an auto-sized button never wraps its own label
 	public float reqWidth() {
-		return text.width() + 4;
+		return text.width() + labelMaxWidthPadding() + 1;
 	}
 	
 	public float reqHeight() {

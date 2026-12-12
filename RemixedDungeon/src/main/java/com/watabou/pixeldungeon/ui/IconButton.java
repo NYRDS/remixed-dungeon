@@ -30,8 +30,12 @@ public class IconButton extends RedButton {
         if (icon != null) {
             float margin = (height - text.baseLine()) / 2;
 
+            // the label may wrap/shrink (TextButton clamp) - center the
+            // measured text, not the single-line baseline (ms locale pushed
+            // a 3-line label out of the button)
             text.setX(PixelScene.align(PixelScene.uiCamera, x + margin));
-            text.setY(PixelScene.align(PixelScene.uiCamera, y + margin));
+            text.setY(PixelScene.align(PixelScene.uiCamera,
+                    y + (height - text.height()) / 2));
 
 
             icon.setX(PixelScene.align(PixelScene.uiCamera, x + width - margin - icon.width));

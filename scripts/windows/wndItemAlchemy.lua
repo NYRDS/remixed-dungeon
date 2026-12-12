@@ -150,20 +150,27 @@ function wndItemAlchemy.show(baseItem, chr, selectedIdx)
 
 	local enabled = selected ~= nil
 	local noop    = { input = {} }
-	rows[#rows + 1] = {
-		h = {
-			{ button = { label = RPD.textById("WndItemAlchemy_Transmute"),
-			             onClick = function() transmute(1) end,
-			             enabled = enabled, width = "auto" } },
-			{ button = { label = "x5", onClick = function() transmute(5) end,
-			             enabled = enabled and canExecute(selected or noop, inv, 5), width = "auto" } },
-			{ button = { label = "x10", onClick = function() transmute(10) end,
-			             enabled = enabled and canExecute(selected or noop, inv, 10), width = "auto" } },
-			{ button = { label = "x50", onClick = function() transmute(50) end,
-			             enabled = enabled and canExecute(selected or noop, inv, 50), width = "auto" } },
-		},
-		align = "width", gap = 1,
+	local actionButtons = {
+		{ button = { label = RPD.textById("WndItemAlchemy_Transmute"),
+		             onClick = function() transmute(1) end,
+		             enabled = enabled, width = "auto" } },
+		{ button = { label = "x5", onClick = function() transmute(5) end,
+		             enabled = enabled and canExecute(selected or noop, inv, 5), width = "auto" } },
+		{ button = { label = "x10", onClick = function() transmute(10) end,
+		             enabled = enabled and canExecute(selected or noop, inv, 10), width = "auto" } },
+		{ button = { label = "x50", onClick = function() transmute(50) end,
+		             enabled = enabled and canExecute(selected or noop, inv, 50), width = "auto" } },
 	}
+	-- long-locale Transmute labels overflow the row and the HBox spreads the
+	-- buttons into each other (the tilesKind wart) - stack them in portrait
+	if RPD.RemixedDungeon:landscape() then
+		rows[#rows + 1] = { h = actionButtons, align = "width", gap = 1 }
+	else
+		for _, ab in ipairs(actionButtons) do
+			ab.button.width = width - 4 -- padX*2: full window width
+			rows[#rows + 1] = ab
+		end
+	end
 
 	return window.show{
 		id        = "wndItemAlchemy",
