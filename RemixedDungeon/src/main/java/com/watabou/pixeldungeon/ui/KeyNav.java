@@ -13,7 +13,7 @@ import java.util.List;
 
 /**
  * Arrow/Enter keyboard cursor over the buttons of a scene or a window. Arrows
- * Up/Down jump to the control with a different y and the closest x
+ * Up/Down go to the control with the closest x among those above/below
  * (Left/Right mirrored), the focused
  * button lights up (Button focus look, behind the keyboard hints option), Enter clicks it. Digit keys stay separate instant
  * shortcuts (Window key hints). Esc/Back stays with the owner.
@@ -107,10 +107,11 @@ public class KeyNav {
 		}
 	}
 
-	// Up/Down always leave the current row: among the buttons whose centre
-	// has a DIFFERENT y, the one with the closest x (closest y breaks a tie);
-	// Left/Right mirror that (different x, closest y). No direction test - a
-	// row never dead-ends, the cursor lands where the eye looks
+	// Up/Down leave the current row: among the buttons whose centre is
+	// strictly above (below), the one with the closest x - closest y breaks
+	// a tie. Left/Right mirror that (strictly left/right, closest y). The
+	// direction is never traded away: Up never moves down. Nothing ahead:
+	// the cursor stays
 	// buttons of one scene live in different cameras and zooms (the title
 	// dashboard vs the corner icons) - the cursor compares screen rects
 	private static float[] screenRect(Button b) {
@@ -148,7 +149,8 @@ public class KeyNav {
 			float along = vertical ? ddy : ddx;
 			float across = vertical ? ddx : ddy;
 
-			if (Math.abs(along) < 1f) {
+			// strictly in the pressed direction
+			if (along * (vertical ? dy : dx) <= 0) {
 				continue;
 			}
 			float main = Math.abs(across);
