@@ -17,6 +17,12 @@ public class TextButton extends Button {
 		text.text( label );
 	}
 
+	// horizontal room the label must leave free inside the button (the
+	// width-8 default); widgets with a right-side icon override this
+	protected float labelMaxWidthPadding() {
+		return 8;
+	}
+
 	@Override
     public void layout() {
 		super.layout();
@@ -24,8 +30,8 @@ public class TextButton extends Button {
 		// clamp the label to the button and squeeze it into the cell when a
 		// wrap is not enough (long locales used to spill across the window);
 		// fitting labels keep scale 1 and render as before
-		if (width > 8) {
-			text.maxWidth((int) (width - 8));
+		if (width > labelMaxWidthPadding()) {
+			text.maxWidth((int) (width - labelMaxWidthPadding()));
 		}
 		float th = text.height();
 		if (height > 4 && th > height - 2) {
@@ -40,14 +46,19 @@ public class TextButton extends Button {
 		bg.size( width, height );
 
 
-		text.setX(x + (int)(width - text.width()) / 2);
-		text.setY(y + (int)(height - text.height()) / 2);
-
-		//PUtil.slog("TextButton", "text: " + text.text() + " x: " + text.getX() + " y: " + text.getY() + " width: " + text.width() + " height: " + text.height());
-
 		if (icon != null) {
-			icon.setX(x + text.getX() - icon.width() - 2);
+			// center the icon+label GROUP: the old text-centering-then-icon-at-
+			// textX-iconW pushed the avatar out of the window with long labels
+			// (ru difficulty picker emblem landed at x=-3)
+			float group = icon.width() + 2 + text.width();
+			float gx = x + Math.max(0, (width - group) / 2);
+			icon.setX(gx);
 			icon.setY(y + (height - icon.height()) / 2);
+			text.setX(gx + icon.width() + 2);
+			text.setY(y + (int) (height - text.height()) / 2);
+		} else {
+			text.setX(x + (int) (width - text.width()) / 2);
+			text.setY(y + (int) (height - text.height()) / 2);
 		}
 	}
 

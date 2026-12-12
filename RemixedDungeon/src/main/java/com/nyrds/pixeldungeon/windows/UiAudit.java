@@ -330,8 +330,10 @@ public class UiAudit {
 						&& b.getX() < a.getX() + a.width() - NEG_EPS
 						&& a.getY() < b.getY() + b.height() - NEG_EPS
 						&& b.getY() < a.getY() + a.height() - NEG_EPS) {
-					violations.add(gi.getClass().getSimpleName() + "+"
-							+ gj.getClass().getSimpleName() + " overlap");
+					violations.add(nameOf(gi) + "+" + nameOf(gj) + " overlap @("
+							+ fmt(a.getX()) + "," + fmt(a.getY()) + " " + fmt(a.width()) + "x" + fmt(a.height())
+							+ ") vs (" + fmt(b.getX()) + "," + fmt(b.getY()) + " " + fmt(b.width()) + "x"
+							+ fmt(b.height()) + ")");
 				}
 			}
 		}

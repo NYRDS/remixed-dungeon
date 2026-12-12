@@ -14,6 +14,16 @@ public class IconButton extends RedButton {
         super(label);
     }
 
+    // the label must not run under the right-side icon
+    @Override
+    protected float labelMaxWidthPadding() {
+        if (icon != null) {
+            float margin = (height - text.baseLine()) / 2;
+            return Math.max(8, margin * 2 + icon.width + 2);
+        }
+        return super.labelMaxWidthPadding();
+    }
+
     @Override
     public void layout() {
         super.layout();

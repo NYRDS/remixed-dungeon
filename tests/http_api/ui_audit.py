@@ -244,15 +244,19 @@ def qwen_vision(png_bytes, wnd, lang, orient, timeout_s=90):
     url = os.environ.get("RPD_VISION_URL", "http://10.10.10.43:8080") + "/v1/chat/completions"
     b64 = base64.b64encode(png_bytes).decode()
     prompt = (
-        "This is a screenshot of a roguelike game UI window "
-        f"(window id: {wnd}, language: {lang}, screen orientation: {orient}). "
-        "Inspect it strictly for layout defects: "
-        "1) text overflowing or clipped by the window frame border, "
-        "2) any element cut off by the screen edge, "
-        "3) overlapping text or buttons, "
-        "4) truncated labels or numbers, "
-        "5) missing glyphs (empty boxes / tofu) or garbled characters. "
-        "Ignore game-world pixels behind the window. "
+        "This is a screenshot of a roguelike game. A MODAL DIALOG WINDOW is "
+        f"open over the game world (window id: {wnd}, language: {lang}, "
+        f"orientation: {orient}). "
+        "Inspect ONLY the dialog window (its title bar, text lines, buttons, "
+        "item grids, icons). Completely IGNORE everything outside it: the "
+        "game world, the health/mana bars, the toolbar and quickslot bar, "
+        "buff icons, the bottom-left log line, the minimap - these sit at "
+        "screen edges BY DESIGN. "
+        "Report only defects visible inside the dialog window: "
+        "1) text overflowing or clipped by the window frame, "
+        "2) text or buttons overlapping each other, "
+        "3) truncated labels or numbers, "
+        "4) missing glyphs (empty boxes / tofu) or garbled characters. "
         "Answer exactly 'PASS' if there are no defects, otherwise answer with "
         "a short numbered list of the defects you see.")
     body = {

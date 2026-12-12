@@ -13,11 +13,13 @@ import com.nyrds.util.GuiProperties;
 import com.nyrds.util.ModdingMode;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.Text;
+import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.HeroSpriteDef;
 import com.watabou.pixeldungeon.ui.RedButton;
+import com.watabou.pixeldungeon.ui.ScrollPane;
 import com.watabou.pixeldungeon.ui.TextButton;
 import com.watabou.pixeldungeon.ui.Window;
 
@@ -55,18 +57,24 @@ public class WndHatInfo extends Window {
 		preview.setScaleXY(2, 2);
 		add(preview);
 
-		//Text
+		//Text - in a scroll zone (the GenericInfo pattern): long-locale hat
+		//descriptions run 15+ lines and overflowed even the content-sized
+		//window, clipping both the text tail and the button
 		String hatText = Accessory.getByName(accessory).desc();
 
 		Text info = PixelScene.createMultiline(hatText, GuiProperties.regularFontSize());
 
 		info.hardlight(0xFFFFFF);
+		info.maxWidth(WIDTH - GAP * 2);
+		info.setX((WIDTH - GAP * 2 - info.width()) / 2);
+		info.setY(0);
 
-		info.setY(preview.bottom() + GAP);
-		info.maxWidth(WIDTH - GAP);
-		info.setX((WIDTH - info.width()) / 2);
+		Component infoContent = new Component();
+		infoContent.add(info);
+		infoContent.setSize(WIDTH - GAP * 2, info.height() + GAP);
 
-		add(info);
+		ScrollPane infoZone = new ScrollPane(infoContent);
+		add(infoZone);
 
 		//Button
         String buttonText = StringsManager.getVar(R.string.WndHats_BuyButton);
@@ -107,18 +115,18 @@ public class WndHatInfo extends Window {
 			rb.enable(false);
 		}
 
-		rb.setRect(WIDTH / 4, info.bottom() + GAP, WIDTH / 2, BUTTON_HEIGHT);
 		add(rb);
 
-		//Resizing window - size to the content, capped by the screen. The old
-		//fixed 159 cap let the desc text AND the buy button hang below the
-		//window edge entirely (button unreachable) when a hat description
-		//wrapped long
-		int needed = (int) rb.bottom() + GAP;
+		//Resizing window - size to the content, capped by the screen; the
+		//description scroll zone absorbs whatever does not fit (the old fixed
+		//159 cap let the desc text AND the buy button hang below the window
+		//edge entirely, the button unreachable)
+		int needed = (int) (preview.bottom() + GAP + BUTTON_HEIGHT + GAP);
 		int h = Math.min(needed, WndHelper.getAlmostFullscreenHeight());
-		if (h < needed) {
-			rb.setRect(WIDTH / 4, h - BUTTON_HEIGHT - GAP, WIDTH / 2, BUTTON_HEIGHT);
-		}
+		float zoneTop = preview.bottom() + GAP;
+		float zoneH = h - zoneTop - BUTTON_HEIGHT - GAP * 2;
+		infoZone.setRect(GAP, zoneTop, WIDTH - GAP * 2, Math.max(zoneH, 10));
+		rb.setRect(WIDTH / 4, h - BUTTON_HEIGHT - GAP, WIDTH / 2, BUTTON_HEIGHT);
 		resize(WIDTH, h);
 	}
 }
