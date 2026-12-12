@@ -65,6 +65,13 @@ public abstract class Text extends Visual implements IPlaceable {
         dirty = true;
     }
 
+    // the wrap limit the text was given (Integer.MAX_VALUE = none) - UiAudit
+    // flags a multiline text that never got one: it measures to zero and
+    // renders nothing
+    public int maxWidth() {
+        return maxWidth;
+    }
+
     @Override
     public float height() {
         clean();

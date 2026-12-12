@@ -115,6 +115,7 @@ public abstract class BaseWebServer extends NanoHTTPD {
         debugEndpoints.put("/debug/screenshot", DebugEndpoints::handleDebugScreenshot);
         debugEndpoints.put("/debug/toggle_ui", DebugEndpoints::handleDebugToggleUI);
         debugEndpoints.put("/debug/open_window", DebugEndpoints::handleDebugOpenWindow);
+        debugEndpoints.put("/debug/ui_tree", DebugEndpoints::handleDebugUiTree);
         debugEndpoints.put("/debug/window_click", DebugEndpoints::handleDebugWindowClick);
         debugEndpoints.put("/debug/set_lang", DebugEndpoints::handleDebugSetLanguage);
         debugEndpoints.put("/debug/ui_slots", DebugEndpoints::handleDebugUiSlots);

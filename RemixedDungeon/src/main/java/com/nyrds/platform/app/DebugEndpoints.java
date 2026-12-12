@@ -21,9 +21,15 @@ import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.pixeldungeon.utils.CharsList;
 import com.nyrds.pixeldungeon.utils.DungeonGenerator;
 import com.nyrds.pixeldungeon.utils.GameControl;
+import com.nyrds.pixeldungeon.items.common.Library;
+import com.nyrds.pixeldungeon.utils.ModDesc;
 import com.nyrds.pixeldungeon.utils.Position;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
+import com.nyrds.pixeldungeon.windows.UiAudit;
 import com.nyrds.pixeldungeon.windows.WndHelper;
+import com.nyrds.pixeldungeon.windows.WndInstallingMod;
+import com.nyrds.pixeldungeon.windows.WndLibrary;
+import com.nyrds.util.Mods;
 import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.gfx.BitmapData;
 import com.nyrds.platform.gl.Texture;
@@ -63,8 +69,21 @@ import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.WndBag;
+import com.watabou.pixeldungeon.windows.WndCryptoDonate;
+import com.watabou.pixeldungeon.windows.WndDontLikeAds;
+import com.watabou.pixeldungeon.windows.WndDonate;
+import com.watabou.pixeldungeon.windows.WndError;
+import com.watabou.pixeldungeon.windows.WndHats;
+import com.watabou.pixeldungeon.windows.WndHatInfo;
+import com.watabou.pixeldungeon.windows.WndKeys;
 import com.watabou.pixeldungeon.windows.WndMessage;
+import com.watabou.pixeldungeon.windows.WndModInfo;
+import com.watabou.pixeldungeon.windows.WndModSelect;
 import com.watabou.pixeldungeon.windows.WndOptions;
+import com.watabou.pixeldungeon.windows.WndPremiumSettings;
+import com.watabou.pixeldungeon.windows.WndQuest;
+import com.watabou.pixeldungeon.windows.WndSaveSlotSelect;
+import com.watabou.pixeldungeon.windows.WndStory;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
 import com.watabou.pixeldungeon.windows.elements.GenericInfo;
 import com.watabou.utils.Bundle;
@@ -3262,6 +3281,20 @@ public class DebugEndpoints {
     // dismisses a java window otherwise
     private static Window lastSampleWindow;
 
+    // /debug/ui_tree: generic audit of every window currently in the scene -
+    // per-element rects, text contents and over/underflow violations against
+    // the window frame and the screen (UiAudit). Works for java windows and
+    // ScriptedWindows alike, independent of sceneMode.
+    public static NanoHTTPD.Response handleDebugUiTree(NanoHTTPD.IHTTPSession session) {
+        final JSONObject[] holder = new JSONObject[1];
+        GameLoop.pushUiTaskAndWait(() -> holder[0] = UiAudit.dumpSceneWindows());
+        if (holder[0] == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                "{\"error\":\"ui task not executed within timeout\"}");
+        }
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", holder[0].toString());
+    }
+
     public static NanoHTTPD.Response handleDebugOpenWindow(NanoHTTPD.IHTTPSession session) {
         try {
             String query = session.getQueryParameterString();
@@ -3287,8 +3320,16 @@ public class DebugEndpoints {
 
             final String wndParam = wnd;
             final String[] result = new String[3];
+            final JSONObject[] auditHolder = new JSONObject[1];
+            final ScriptedWindow[] scriptedSample = new ScriptedWindow[1];
 
             GameLoop.pushUiTaskAndWait(() -> {
+                // one sample at a time: hide whatever the previous open_window
+                // call (or the game) left on the scene
+                Window prev = UiAudit.topWindow();
+                if (prev != null) {
+                    prev.hide();
+                }
                 Hero hero = Dungeon.hero();
                 switch (wndParam) {
                     case "petbag":
@@ -3318,7 +3359,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     case "herobag": {
                         WndBag.select(hero, hero.getBelongings().backpack, null, WndBag.Mode.ALL, null, null);
@@ -3326,7 +3367,7 @@ public class DebugEndpoints {
                         result[0] = w != null ? w.getClass().getSimpleName() : "wndBag(failed)";
                         result[1] = w != null ? String.valueOf(w.getWidth()) : "?";
                         result[2] = w != null ? String.valueOf(w.getHeight()) : "?";
-                        return;
+                        break;
                     }
                     case "optionstest": {
                         // exercises the WndOptions overflow/scroll path
@@ -3342,7 +3383,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     case "msgtest": {
                         // quest-popup shape: WndTitledMessage with long text
@@ -3357,7 +3398,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     case "msgplain": {
                         Window w = new WndMessage("Something important happened here and the message drags on: " +
@@ -3368,7 +3409,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     case "infotest": {
                         // WndInfoItem/WndInfoCell shape: GenericInfo with long desc
@@ -3383,7 +3424,7 @@ public class DebugEndpoints {
                         result[0] = "GenericInfoWindow";
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // choose-way lua dialog, both shapes (two ways / single LICH way)
                     case "chooseway_lua":
@@ -3400,7 +3441,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // tiles-kind and weightstone-balance lua dialogs (sample items)
                     case "tileskind_lua":
@@ -3415,7 +3456,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // step-on-trap and chasm-jump questions: lua dialogs
                     // (scripts/windows/{stepOnTrap,chasmJump}.lua, migration r3;
@@ -3432,7 +3473,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // alchemy cluster: lua windows (migration r2 s1; the java
                     // WndItemAlchemy/WndAlchemy/WndRecipeChecker are gone).
@@ -3462,7 +3503,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // resurrect question: lua dialog (scripts/windows/resurrect.lua,
                     // migration r4; the java WndResurrect is gone). ResurrectHelper.show
@@ -3483,7 +3524,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // buy/sell dialog: lua (scripts/windows/tradeItem.lua, r4; the java
                     // WndTradeItem is gone) via the real TradeHelper.show trigger. The
@@ -3515,7 +3556,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // portal travel question: lua (scripts/objects/portal_gate.lua, r4;
                     // the java WndPortal/WndPortalReturn are gone). Layout check only -
@@ -3536,7 +3577,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // r6a spec demos: tabs + scroll synthetic windows
                     // (scripts/windows/specDemo.lua - fixtures, not game flows)
@@ -3551,7 +3592,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // r6b: the item/heap info popup (scripts/windows/infoItem.lua;
                     // the java WndInfoItem is gone). Plain item, upgraded item
@@ -3584,7 +3625,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // r6c: the cell-examine popup (scripts/windows/infoCell.lua;
                     // the java WndInfoCell is gone): the hero's own cell - title +
@@ -3604,7 +3645,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // r6d: the badge popup (scripts/windows/badge.lua; the java
                     // WndBadge is gone): THIS_IS_SPARTA - deterministic desc + icon.
@@ -3622,7 +3663,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // r7b: the class popup (scripts/windows/classWnd.lua; the java
                     // WndClass is gone): perks tab; _mastery forces the mastery tab.
@@ -3642,7 +3683,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // r7c: the char window (scripts/windows/charWnd.lua; the java
                     // WndChar is gone): the hero (Stats/Buffs/Info order) and a rat
@@ -3664,7 +3705,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     // r7d: the catalog (scripts/windows/catalogus.lua; the java
                     // WndCatalogus is gone): potions page, scroll zone sized by
@@ -3683,7 +3724,7 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
                     }
                     case "settings": {
                         // the settings windows are lua now (windows r2 s6)
@@ -3695,10 +3736,444 @@ public class DebugEndpoints {
                         result[0] = w.getClass().getSimpleName();
                         result[1] = String.valueOf(w.getWidth());
                         result[2] = String.valueOf(w.getHeight());
-                        return;
+                        break;
+                    }
+                    // ---- ui_audit registry (Mike 2026-12-12, bd muc9): every
+                    // remaining openable window gets a one-call opener with its
+                    // minimal fixture, so the ui_audit harness sweeps ALL Wnd*
+                    // over langs x orientations through /debug/open_window
+                    // alone. Layout audit only - no fixture here clicks a
+                    // payment/ads/network button; the IAB/reward-video windows
+                    // that need live services (WndMovieTheatre, WndPlayGames)
+                    // and the permission/file-picker flow (WndModsDisclaimer,
+                    // WndLocalModInstall) stay unreachable on purpose ----
+
+                    // layer-3 lua windows (r2 s2..s4) without a case yet
+                    case "wnditem_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Item goods = ItemFactory.itemByName("Sword");
+                        Window w = ScriptedWindow.show("wndItem", goods, hero, true);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndItem did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "wndjournal_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = ScriptedWindow.show("wndJournal");
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndJournal did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // buff info: any CharModifier renders - the hero's class is
+                    // a deterministic fixture (Hunger et al are lua data now)
+                    case "wndbuffinfo_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        CharUtils.showBuffInfo(HeroClass.MAGE);
+                        Window w = ScriptedWindow.lastShown();
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndBuffInfo did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "wndherospells_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = ScriptedWindow.show("wndHeroSpells", hero, null);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndHeroSpells did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "wndspellinfo_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Spell spell = SpellFactory.getSpellByName("Heal");
+                        Window w = ScriptedWindow.show("wndSpellInfo", spell, hero);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndSpellInfo did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "wndlibrarycatalogue_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = ScriptedWindow.show("wndLibraryCatalogue", Library.ITEM, "Items");
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndLibraryCatalogue did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // pet item/quantity: same pet fixture as petbag
+                    case "wndpetitem_lua":
+                    case "wndpetquantity_lua": {
+                        List<Mob> pets = PetInventoryManager.getHeroPets(hero);
+                        if (pets.isEmpty()) {
+                            result[0] = "ERROR: hero has no pets";
+                            return;
+                        }
+                        Mob pet = pets.get(0);
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Item carry = ItemFactory.itemByName("Torch");
+                        Window w = wndParam.equals("wndpetitem_lua")
+                                ? ScriptedWindow.show("wndPetItem", hero, pet, carry)
+                                : ScriptedWindow.show("wndPetQuantity", carry, hero, pet);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: pet item window did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // language picker with the exact fixture the real settings
+                    // window passes (wndSettings.lua langNames/lang pairs)
+                    case "wndselectlanguage_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = ScriptedWindow.showMethod("wndSelectLanguage", "show", "Language", new String[]{
+                                "English", "Русский", "Français", "Polski", "Español", "한국말",
+                                "Português brasileiro", "Italiano", "Deutsch", "简体中文", "繁體中文",
+                                "Türkçe", "Украї́нська", "Bahasa Melayu", "Magyar Nyelv",
+                                "Bahasa Indonesia", "Ελληνικά", "日本語"});
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndSelectLanguage did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // non-game set (r2 s5/s6, built-in-only): menus + settings family
+                    case "wndingamemenu_lua":
+                    case "wndsettingsingame_lua":
+                    case "wndinuigsettings_lua":
+                    case "wnduigsettings_lua":
+                    case "wndgameplaysettings_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        String name;
+                        switch (wndParam) {
+                            case "wndingamemenu_lua":
+                                name = "wndInGameMenu";
+                                break;
+                            case "wndsettingsingame_lua":
+                                name = "wndSettingsInGame";
+                                break;
+                            case "wndinuigsettings_lua":
+                                name = "wndInGameUiSettings";
+                                break;
+                            case "wnduigsettings_lua":
+                                name = "wndUiSettings";
+                                break;
+                            default:
+                                name = "wndGameplaySettings";
+                        }
+                        Window w = ScriptedWindow.show(name);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: " + name + " did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // challenge/facilitation customisation: the real caller shape
+                    // is (true, "CHALLENGES", button); hideTarget=null is fine to
+                    // open - it is only hidden together with the window
+                    case "wndgameplaycustomization_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = ScriptedWindow.show("wndGameplayCustomization", true, "CHALLENGES", null);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndGameplayCustomization did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // difficulty options: startScene is only used by the select
+                    // callback (startNewGame) - null is fine for a layout audit
+                    case "wnddifficultyoptions_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = ScriptedWindow.show("wndDifficultyOptions", (Object) null);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndDifficultyOptions did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "wndshopoptions_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Mob shopkeeper = MobFactory.mobByName("Rat");
+                        Window w = ScriptedWindow.show("wndShopOptions", shopkeeper, hero);
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndShopOptions did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "wndsaveslotselect_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        // the java shell opens the lua window; no slot is
+                        // selected here so no save/load happens
+                        WndSaveSlotSelect.show(false, "UI audit");
+                        Window w = ScriptedWindow.lastShown();
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndSaveSlotSelect did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "wndrankingloading_lua": {
+                        if (lastSampleWindow != null) {
+                            lastSampleWindow.hide();
+                        }
+                        Window w = ScriptedWindow.show("wndRankingLoading");
+                        lastSampleWindow = w;
+                        if (w == null) {
+                            result[0] = "ERROR: wndRankingLoading did not open";
+                            return;
+                        }
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+
+                    // remaining java windows (stays-java set)
+                    case "error_wnd": {
+                        Window w = new WndError("UI audit sample: a deliberately long error message "
+                                + "so the multiline wrap path is exercised against the window frame.");
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "story_wnd": {
+                        Window w = new WndStory("UI audit sample story text. The story window scrolls "
+                                + "a long narrative against the screen height, so a long paragraph is "
+                                + "exactly what the layout audit should see. It keeps going to make sure "
+                                + "several wrapped lines and the scroll path are on screen at once.");
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "keys_wnd": {
+                        Window w = new WndKeys();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "hats_wnd": {
+                        Window w = new WndHats();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // hat info shows the buy flow but the fixture never clicks it
+                    case "hatinfo_wnd": {
+                        Window w = new WndHatInfo("PlagueDoctorMask", "");
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "premiumsettings_wnd": {
+                        Window w = new WndPremiumSettings();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // donate windows: opening is local (crypto QR text), the IAP
+                    // call only fires from a real button click
+                    case "donate_wnd": {
+                        Window w = new WndDonate();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "cryptodonate_wnd": {
+                        Window w = new WndCryptoDonate();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "dontlikeads_wnd": {
+                        Window w = new WndDontLikeAds();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "quest_wnd": {
+                        Mob questgiver = MobFactory.mobByName("Rat");
+                        Window w = new WndQuest(questgiver,
+                                "UI audit sample quest text with a deliberately long line to wrap.");
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "installingmod_wnd": {
+                        Window w = new WndInstallingMod();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "modselect_wnd": {
+                        Window w = new WndModSelect();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    // the active mod from the local prefs is a real installed ModDesc
+                    case "modinfo_wnd": {
+                        ModDesc desc = Mods.getModDesc(ModdingMode.activeMod(), GamePreferences.uiLanguage());
+                        if (desc == null) {
+                            result[0] = "ERROR: no installed mod to describe";
+                            return;
+                        }
+                        Window w = new WndModInfo(desc);
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
+                    }
+                    case "library_wnd": {
+                        Window w = new WndLibrary();
+                        lastSampleWindow = w;
+                        GameScene.show(w);
+                        result[0] = w.getClass().getSimpleName();
+                        result[1] = String.valueOf(w.getWidth());
+                        result[2] = String.valueOf(w.getHeight());
+                        break;
                     }
                     default:
                         result[0] = "ERROR: unknown wnd " + wndParam;
+                }
+
+                // generic audit of the sample (element rects, texts and
+                // over/underflow violations vs the window frame / the screen),
+                // computed in the SAME ui task as the open: the top window is
+                // the sample when its scene.add already drained, otherwise the
+                // case's own window reference (java windows add via
+                // GameScene.show, which defers a tick)
+                Window sample = UiAudit.topWindow();
+                if (sample == null) {
+                    sample = lastSampleWindow;
+                }
+                if (sample != null) {
+                    auditHolder[0] = UiAudit.dumpWindow(sample);
+                    if (sample instanceof ScriptedWindow) {
+                        scriptedSample[0] = (ScriptedWindow) sample;
+                    }
                 }
             });
 
@@ -3712,22 +4187,27 @@ public class DebugEndpoints {
             resp.put("window", result[0]);
             resp.put("size", result[1] + "x" + result[2]);
             resp.put("budget", WndHelper.getFullscreenWidth() + "x" + WndHelper.getAlmostFullscreenHeight());
-            if (ScriptedWindow.lastShown() != null) {
-                resp.put("layout", ScriptedWindow.lastShown().layoutDump());
-                resp.put("scriptedId", ScriptedWindow.lastShown().getScriptedId());
-                // empty = clean layout; non-empty = the all-langs autotest fails
-                resp.put("overflow", ScriptedWindow.lastShown().overflowDump());
+            if (auditHolder[0] != null && auditHolder[0].length() > 0) {
+                resp.put("audit", auditHolder[0]);
+                Camera ui = PixelScene.uiCamera;
+                if (ui != null) {
+                    resp.put("screen", Math.round(ui.width) + "x" + Math.round(ui.height));
+                }
                 // window vs screen (UI canvas): the all-langs autotest fails on
                 // false - a clean window can still be cut by the display, in
                 // either orientation. Inner window rect only: the translucent
                 // chrome shadow spilling a couple of px past the canvas is
                 // cosmetic, cut CONTENT is the bug this exists for
-                Camera ui = PixelScene.uiCamera;
-                if (ui != null) {
-                    ScriptedWindow sw = ScriptedWindow.lastShown();
-                    resp.put("screen", Math.round(ui.width) + "x" + Math.round(ui.height));
-                    resp.put("fits", sw.getWidth() <= ui.width + 0.5f && sw.getHeight() <= ui.height + 0.5f);
-                }
+                resp.put("fits", auditHolder[0].optBoolean("fits", false));
+            }
+            // legacy ScriptedWindow fields: only when THIS sample is a
+            // ScriptedWindow (a java sample must not leak a stale scripted
+            // window's dump)
+            if (scriptedSample[0] != null) {
+                resp.put("layout", scriptedSample[0].layoutDump());
+                resp.put("scriptedId", scriptedSample[0].getScriptedId());
+                // empty = clean layout; non-empty = the all-langs autotest fails
+                resp.put("overflow", scriptedSample[0].overflowDump());
             }
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
         } catch (Exception e) {

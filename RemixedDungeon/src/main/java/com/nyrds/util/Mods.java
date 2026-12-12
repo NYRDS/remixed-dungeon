@@ -102,9 +102,19 @@ public class Mods {
         return installedMods;
     }
 
+    // mods_common.json only exists once the mod catalog has been fetched -
+    // a fresh install has none and the mod-select window must not crash on it
+    private static JSONObject readModsCommon() {
+        File f = FileSystem.getExternalStorageFile(MODS_COMMON_JSON);
+        if (!f.exists()) {
+            return new JSONObject();
+        }
+        return JsonHelper.readJsonFromFile(f);
+    }
+
     @SneakyThrows
     public static ModDesc getModDesc(String name, String lang) {
-        JSONObject mods_common = JsonHelper.readJsonFromFile(FileSystem.getExternalStorageFile(MODS_COMMON_JSON));
+        JSONObject mods_common = readModsCommon();
 
         ModDesc ret = new ModDesc();
 
@@ -149,7 +159,7 @@ public class Mods {
     }
 
     private static void updateAvailableModsList(String prefix, Map<String, ModDesc> availableMods) throws JSONException {
-        JSONObject mods_common = JsonHelper.readJsonFromFile(FileSystem.getExternalStorageFile(MODS_COMMON_JSON));
+        JSONObject mods_common = readModsCommon();
 
         if (!mods_common.has("known_mods")) {
             return;

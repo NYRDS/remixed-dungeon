@@ -9,7 +9,9 @@ import com.nyrds.util.Util;
 import com.watabou.pixeldungeon.ui.IconButton;
 import com.watabou.pixeldungeon.ui.Icons;
 
-class WndDontLikeAds extends WndQuest {
+// public: the ui_audit harness opens it as a layout sample (the donate
+// buttons themselves stay unclicked)
+public class WndDontLikeAds extends WndQuest {
 
     public WndDontLikeAds() {
         // data-defined Shopkeeper (batch 16c) - just a face for this dialog

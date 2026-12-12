@@ -1,0 +1,388 @@
+package com.nyrds.pixeldungeon.windows;
+
+import com.nyrds.pixeldungeon.game.GameLoop;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Gizmo;
+import com.watabou.noosa.Group;
+import com.watabou.noosa.NinePatch;
+import com.watabou.noosa.Scene;
+import com.watabou.noosa.Text;
+import com.watabou.noosa.TouchArea;
+import com.watabou.noosa.particles.Emitter;
+import com.watabou.noosa.ui.Component;
+import com.watabou.noosa.ColorBlock;
+import com.watabou.pixeldungeon.ui.ScrollPane;
+import com.watabou.pixeldungeon.scenes.PixelScene;
+import com.watabou.pixeldungeon.ui.Window;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Generic UI audit: walks ANY window's element tree and reports every
+ * element's rect + text content, flagging over/underflow against the window
+ * frame, text outgrowing its parent widget, sibling overlaps and elements
+ * rendered outside the physical screen. The all-window counterpart of
+ * ScriptedWindow.overflowDump (which only sees a ScriptedWindow's own built
+ * widgets): java windows have no other overflow checking at all.
+ *
+ * Consumed by /debug/ui_tree and /debug/open_window ("audit" field) and the
+ * ui_audit python harness.
+ */
+public class UiAudit {
+
+	// same allowances as ScriptedWindow.overflowDump: boxes count a trailing
+	// gap after every row (padBottom convention) and window height truncates
+	// to int, so a sub-2.5px overhang on the right/bottom is bookkeeping, and
+	// a sub-0.5px negative offset is float noise
+	private static final float NEG_EPS = 0.5f;
+	private static final float POS_EPS = 2.5f;
+
+	public static JSONObject dumpSceneWindows() {
+		JSONObject resp = new JSONObject();
+		Camera ui = PixelScene.uiCamera;
+		if (ui != null) {
+			resp.put("ui", Math.round(ui.width) + "x" + Math.round(ui.height));
+			resp.put("game", GameLoop.width + "x" + GameLoop.height);
+		}
+
+		List<Window> found = new ArrayList<>();
+		Scene scene = GameLoop.scene();
+		if (scene != null) {
+			collect(scene, found, 0);
+		}
+		JSONArray windows = new JSONArray();
+		for (Window w : found) {
+			windows.put(dumpWindow(w));
+		}
+		resp.put("windows", windows);
+		return resp;
+	}
+
+	// the topmost (last-added, still live) window in the scene - the sample
+	// the debug endpoints just opened
+	public static Window topWindow() {
+		Scene scene = GameLoop.scene();
+		if (scene == null) {
+			return null;
+		}
+		List<Window> found = new ArrayList<>();
+		collect(scene, found, 0);
+		return found.isEmpty() ? null : found.get(found.size() - 1);
+	}
+
+	// collect windows from the scene tree regardless of sceneMode (the
+	// levelsTest-gated Scene.enumerateWindows would leave the list stale)
+	private static void collect(Group group, List<Window> found, int depth) {
+		if (depth > 12) {
+			return;
+		}
+		for (Gizmo g : group.getMembersSnapshot()) {
+			if (g instanceof Window) {
+				found.add((Window) g);
+			} else if (g instanceof Group) {
+				collect((Group) g, found, depth + 1);
+			}
+		}
+	}
+
+	public static JSONObject dumpWindow(Window wnd) {
+		JSONObject resp = new JSONObject();
+		resp.put("class", wnd.getClass().getSimpleName());
+		if (wnd instanceof ScriptedWindow) {
+			resp.put("id", ((ScriptedWindow) wnd).getScriptedId());
+		}
+		resp.put("width", wnd.getWidth());
+		resp.put("height", wnd.getHeight());
+
+		Camera cam = wnd.camera();
+		if (cam != null) {
+			JSONObject screenRect = new JSONObject();
+			screenRect.put("x", cam.x);
+			screenRect.put("y", cam.y);
+			screenRect.put("w", Math.round(cam.screenWidth()));
+			screenRect.put("h", Math.round(cam.screenHeight()));
+			resp.put("screenRect", screenRect);
+		}
+
+		Camera ui = PixelScene.uiCamera;
+		if (ui != null) {
+			resp.put("ui", Math.round(ui.width) + "x" + Math.round(ui.height));
+			resp.put("fits", wnd.getWidth() <= ui.width + NEG_EPS && wnd.getHeight() <= ui.height + NEG_EPS);
+		}
+
+		List<String> violations = new ArrayList<>();
+		List<JSONObject> texts = new ArrayList<>();
+		Set<Gizmo> scrolled = new HashSet<>();
+		int[] elementCount = {0};
+
+		// scroll pane content is clipped by the pane's own content camera by
+		// design - exempt those subtrees from the frame/text-fit checks. The
+		// content is NOT necessarily the pane's tree child (a common pattern
+		// adds the content component to the window and only points the pane
+		// at it), so find every pane in the tree first
+		collectScrollContents(wnd, scrolled, 0);
+
+		// tabbed windows draw their tab strip BELOW the window height by
+		// design (WndTabbed extends the window camera downward by tabHeight)
+		// - exempt the strip subtree from the frame checks
+		Set<Gizmo> tabStrip = new HashSet<>();
+		collectTabStrip(wnd, tabStrip, 0);
+		scrolled.addAll(tabStrip);
+
+		walk(wnd, wnd, scrolled, violations, texts, elementCount, 0);
+		checkSiblingOverlaps(wnd, scrolled, violations);
+
+		resp.put("elements", elementCount[0]);
+		resp.put("violations", String.join(" | ", violations));
+		resp.put("texts", texts);
+		resp.put("overflow", violations.isEmpty() ? "" : String.join("; ", violations));
+		return resp;
+	}
+
+	private static void walk(Window wnd, Group group, Set<Gizmo> scrolled,
+	                         List<String> violations, List<JSONObject> texts,
+	                         int[] elementCount, int depth) {
+		if (depth > 16) {
+			return;
+		}
+		for (Gizmo g : group.getMembersSnapshot()) {
+			elementCount[0]++;
+
+			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter) {
+				continue; // frame / interaction / particle layers, not content
+			}
+			String cls = g.getClass().getSimpleName();
+			boolean decorative = cls.equals("Speck") || cls.contains("HeroSprite");
+			if (decorative) {
+				continue; // shimmer particles / the avatar that overlaps the chrome corner
+			}
+
+			if (!(g instanceof IPlaceable)) {
+				if (g instanceof Group) {
+					walk(wnd, (Group) g, scrolled, violations, texts, elementCount, depth + 1);
+				}
+				continue;
+			}
+
+			IPlaceable p = (IPlaceable) g;
+			float w = p.width();
+			float h = p.height();
+			float x = p.getX();
+			float y = p.getY();
+
+			if (g instanceof Text) {
+				Text t = (Text) g;
+				w = t.width(); // forces measure
+				h = t.height();
+				texts.add(textRecord(t, x, y, w, h, scrolled.contains(g)));
+				if (!t.text().isEmpty() && t.lines() == 0 && !scrolled.contains(g) && chainVisible(g)) {
+					// a multiline SystemText without maxWidth measures to zero
+					// and renders NOTHING - the text silently disappears
+					violations.add("Text '" + snippet(t.text()) + "' unmeasured (no maxWidth, renders empty)");
+				}
+			}
+
+			if (scrolled.contains(g)) {
+				continue;
+			}
+
+			if (w > 0 || h > 0) {
+				if (x < -NEG_EPS || y < -NEG_EPS
+						|| x + w > wnd.getWidth() + POS_EPS || y + h > wnd.getHeight() + POS_EPS) {
+					if (g instanceof BasicBox && ((BasicBox) g).contentRight() <= wnd.getWidth() + POS_EPS) {
+						// alignWidth HBox counts its computed spread gap as
+						// width - judge those by the children
+					} else {
+						violations.add(nameOf(g) + " sticks out of "
+								+ wnd.getWidth() + "x" + wnd.getHeight()
+								+ " @(" + fmt(x) + "," + fmt(y) + " " + fmt(w) + "x" + fmt(h) + ")");
+					}
+				}
+			}
+
+			if (g instanceof Text && g.getParent() instanceof Component) {
+				Component host = (Component) g.getParent();
+				// text wider/taller than the widget that hosts it = a label
+				// cut off by its button/box edge
+				if (host.width() > 0 && host.height() > 0 && !(host instanceof BasicBox)
+						&& (w > host.width() + POS_EPS || h > host.height() + POS_EPS
+						|| x < host.getX() - NEG_EPS || y < host.getY() - NEG_EPS
+						|| x + w > host.getX() + host.width() + POS_EPS
+						|| y + h > host.getY() + host.height() + POS_EPS)) {
+					violations.add("Text '" + snippet(((Text) g).text()) + "' out of "
+							+ nameOf(host));
+				}
+			}
+
+			if (g instanceof Group) {
+				walk(wnd, (Group) g, scrolled, violations, texts, elementCount, depth + 1);
+			}
+		}
+	}
+
+	// any widget whose class is a tab (STab / RankingTab / WndTabbed.Tab)
+	// anchors the tab strip; its children (icons, labels) hang with it
+	private static void collectTabStrip(Group group, Set<Gizmo> strip, int depth) {
+		if (depth > 16) {
+			return;
+		}
+		for (Gizmo g : group.getMembersSnapshot()) {
+			// real strip buttons only: the Tab hierarchy + ScriptedWindow's
+			// private STab. NOT *Tab extends Group (DonateTab et al are tab
+			// PAGE contents and must keep their frame checks)
+			if (g instanceof com.watabou.pixeldungeon.windows.elements.Tab
+					|| g.getClass().getSimpleName().equals("STab")) {
+				strip.add(g);
+				if (g instanceof Group) {
+					markScrolled((Group) g, strip, 0);
+				}
+				continue;
+			}
+			if (g instanceof Group) {
+				collectTabStrip((Group) g, strip, depth + 1);
+			}
+		}
+	}
+
+	private static void collectScrollContents(Group group, Set<Gizmo> scrolled, int depth) {
+		if (depth > 16) {
+			return;
+		}
+		for (Gizmo g : group.getMembersSnapshot()) {
+			if (g instanceof ScrollPane) {
+				Component content = ((ScrollPane) g).content();
+				scrolled.add(content);
+				if (content instanceof Group) {
+					markScrolled((Group) content, scrolled, 0);
+				}
+			}
+			if (g instanceof Group) {
+				collectScrollContents((Group) g, scrolled, depth + 1);
+			}
+		}
+	}
+
+	private static void markScrolled(Group group, Set<Gizmo> scrolled, int depth) {
+		scrolled.add(group);
+		if (depth > 16) {
+			return;
+		}
+		for (Gizmo g : group.getMembersSnapshot()) {
+			scrolled.add(g);
+			if (g instanceof Group) {
+				markScrolled((Group) g, scrolled, depth + 1);
+			}
+		}
+	}
+
+	// pairwise overlap among each group's direct children (containment and
+	// parent/child pairs are normal layering, only true content collisions
+	// are reported) - same semantics as ScriptedWindow.overflowDump
+	private static void checkSiblingOverlaps(Window wnd, Set<Gizmo> scrolled, List<String> violations) {
+		checkGroupOverlaps(wnd, scrolled, violations, 0);
+	}
+
+	private static void checkGroupOverlaps(Group group, Set<Gizmo> scrolled, List<String> violations, int depth) {
+		if (depth > 16) {
+			return;
+		}
+		List<Gizmo> members = new ArrayList<>();
+		for (Gizmo g : group.getMembersSnapshot()) {
+			if (!(g instanceof IPlaceable) || g instanceof NinePatch
+					|| g instanceof TouchArea || g instanceof Emitter
+					|| scrolled.contains(g) || g instanceof ColorBlock) {
+				// scroll-clipped content overlaps its own pane by design;
+				// ColorBlock is a background/shadow layer drawn under text
+				continue;
+			}
+			String ocls = g.getClass().getSimpleName();
+			if (ocls.equals("Speck") || ocls.contains("HeroSprite")) {
+				continue; // shimmer particles / the chrome-corner avatar
+			}
+			members.add(g);
+		}
+		for (int i = 0; i < members.size(); i++) {
+			for (int j = i + 1; j < members.size(); j++) {
+				Gizmo gi = members.get(i);
+				Gizmo gj = members.get(j);
+				if (!chainVisible(gi) || !chainVisible(gj)) {
+					continue; // hidden tab pages overlap by construction
+				}
+				if (gi.getParent() == gj || gj.getParent() == gi) {
+					continue;
+				}
+				IPlaceable a = (IPlaceable) gi;
+				IPlaceable b = (IPlaceable) gj;
+				if (contains(a, b) || contains(b, a)) {
+					continue;
+				}
+				if (a.getX() < b.getX() + b.width() - NEG_EPS
+						&& b.getX() < a.getX() + a.width() - NEG_EPS
+						&& a.getY() < b.getY() + b.height() - NEG_EPS
+						&& b.getY() < a.getY() + a.height() - NEG_EPS) {
+					violations.add(gi.getClass().getSimpleName() + "+"
+							+ gj.getClass().getSimpleName() + " overlap");
+				}
+			}
+		}
+		for (Gizmo g : group.getMembersSnapshot()) {
+			if (g instanceof Group && !(g instanceof ScrollPane)) {
+				checkGroupOverlaps((Group) g, scrolled, violations, depth + 1);
+			}
+		}
+	}
+
+	// anonymous classes report an empty SimpleName - fall back to the binary
+	// name (Enclosing$N), still identifiable in the report
+	private static String nameOf(Gizmo g) {
+		String n = g.getClass().getSimpleName();
+		return n.isEmpty() ? g.getClass().getName() : n;
+	}
+
+	private static JSONObject textRecord(Text t, float x, float y, float w, float h, boolean scrolled) {
+		JSONObject rec = new JSONObject();
+		rec.put("text", snippet(t.text()));
+		rec.put("lines", t.lines());
+		rec.put("w", Math.round(w));
+		rec.put("h", Math.round(h));
+		rec.put("maxWidth", t.maxWidth());
+		rec.put("x", Math.round(x));
+		rec.put("y", Math.round(y));
+		if (scrolled) {
+			rec.put("scrolled", true);
+		}
+		return rec;
+	}
+
+	// the visibility CHAIN: Visual.isVisible is a camera-bounds check that
+	// ignores the chain (hidden tab pages' texts pass it)
+	private static boolean chainVisible(Gizmo g) {
+		for (Gizmo p = g; p != null; p = p.getParent()) {
+			if (!p.getVisible()) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static boolean contains(IPlaceable outer, IPlaceable inner) {
+		return outer.getX() <= inner.getX() + NEG_EPS && outer.getY() <= inner.getY() + NEG_EPS
+				&& outer.getX() + outer.width() >= inner.getX() + inner.width() - NEG_EPS
+				&& outer.getY() + outer.height() >= inner.getY() + inner.height() - NEG_EPS;
+	}
+
+	private static String snippet(String text) {
+		String flat = text.replace('\n', ' ');
+		return flat.length() > 80 ? flat.substring(0, 77) + "..." : flat;
+	}
+
+	private static String fmt(float v) {
+		return String.format(java.util.Locale.ENGLISH, "%.1f", v);
+	}
+}

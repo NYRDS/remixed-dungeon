@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
+import com.nyrds.pixeldungeon.windows.UiAudit;
+import com.watabou.pixeldungeon.ui.Window;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.storage.FileSystem;
 import com.nyrds.util.ModdingMode;
@@ -144,9 +146,11 @@ public class WebServer extends BaseWebServer {
 
             GameLoop.pushUiTask(() -> {
                 try {
-                    ScriptedWindow wnd = ScriptedWindow.lastShown();
+                    // the topmost live window - java or ScriptedWindow, opened
+                    // by the endpoints or by the game itself
+                    Window wnd = UiAudit.topWindow();
                     if (wnd == null) {
-                        error[0] = "no live ScriptedWindow";
+                        error[0] = "no live window";
                         return;
                     }
                     Camera cam = wnd.camera;
