@@ -28,12 +28,17 @@ public class Button extends Component {
 	// keyboard/gamepad cursor sits on this button: it keeps its pressed look
 	private boolean focused;
 
-	// additive light over a keyboard-focused button: the pressed look alone
-	// is too faint on dark icons, and anything drawn over or behind the art
-	// (rectangle, glow, arrow) fights the pixel style. Keyboard-only, lives
-	// under the keyboard hints option
-	private static final float FOCUS_LIGHT = 0.35f;
+	// soft breathing light over a keyboard-focused button: the pressed look
+	// alone is too faint on dark icons, and anything drawn over or behind the
+	// art (rectangle, glow, arrow) fights the pixel style. A steady light
+	// reads as blown-out, so it slowly pulses between FOCUS_MIN and FOCUS_MAX
+	// (full cycle every FOCUS_PERIOD seconds). Keyboard-only, lives under the
+	// keyboard hints option
+	private static final float FOCUS_MIN = 0.06f;
+	private static final float FOCUS_MAX = 0.24f;
+	private static final float FOCUS_PERIOD = 2.4f;
 	private boolean lit;
+	private float focusTime;
 
 	private int hotKey = -1; // No hotkey by default
 	private Signal.Listener<Keys.Key> keyListener;
@@ -87,6 +92,12 @@ public class Button extends Component {
 		super.update();
 		
 		hotArea.setActive(getVisible());
+
+		if (lit) {
+			focusTime += GameLoop.elapsed;
+			float wave = 0.5f + 0.5f * (float) Math.sin(focusTime * (float) Math.PI * 2f / FOCUS_PERIOD);
+			light(this, FOCUS_MIN + (FOCUS_MAX - FOCUS_MIN) * wave);
+		}
 
 		// key badges are keyboard-only decoration: follow the option live
 		if (keyHint != null && keyHint.getVisible() != keyHintsOn()) {
@@ -156,7 +167,8 @@ public class Button extends Component {
 		lookDown();
 		if (focusLight()) {
 			lit = true;
-			light(this, FOCUS_LIGHT);
+			focusTime = 0;
+			light(this, FOCUS_MAX);
 		}
 	}
 

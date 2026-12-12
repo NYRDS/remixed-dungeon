@@ -44,6 +44,7 @@ import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndOptions;
 import com.watabou.pixeldungeon.windows.WndSaveSlotSelect;
 import java.util.ArrayList;
+import java.util.List;
 
 public class StartScene extends PixelScene {
 
@@ -376,9 +377,49 @@ public class StartScene extends PixelScene {
 
         @Override
         protected void onFocus(Button button) {
-            if (button instanceof ClassShield) {
+            // only a change of shield selects - landing back on the already
+            // selected one is not the second tap that opens the class info
+            if (button instanceof ClassShield && button != curShield) {
                 updateShield((ClassShield) button);
             }
+        }
+
+        // two rows, unlike the generic nearest-in-direction rule: Left/Right
+        // step along the current row and wrap around (no dead end at the
+        // first shield), Down leaves the shields for the buttons, Up returns
+        // to the shield the cursor came from - not to whichever shield sits
+        // over the button
+        @Override
+        protected Button pick(Button from, List<Button> buttons, int dx, int dy) {
+            boolean fromShield = from instanceof ClassShield;
+
+            List<Button> row = new ArrayList<>();
+            for (Button b : buttons) {
+                if ((b instanceof ClassShield) == fromShield) {
+                    row.add(b);
+                }
+            }
+            if (row.isEmpty()) {
+                return null;
+            }
+            if (dy != 0) {
+                if (fromShield) {
+                    // the other row: visible buttons in reading order
+                    for (Button b : buttons) {
+                        if (!(b instanceof ClassShield)) {
+                            return b;
+                        }
+                    }
+                    return null;
+                }
+                return curShield != null && buttons.contains(curShield) ? curShield : null;
+            }
+            int i = row.indexOf(from);
+            if (i < 0) {
+                return row.get(0);
+            }
+            int step = dx > 0 ? 1 : -1;
+            return row.get(Math.floorMod(i + step, row.size()));
         }
     }
 
