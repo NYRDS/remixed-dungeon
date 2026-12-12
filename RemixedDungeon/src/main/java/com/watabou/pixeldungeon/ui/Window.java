@@ -38,6 +38,11 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 	// newest alive window last - only the topmost one shows numbered hints
 	private static final List<Window> liveWindows = new ArrayList<>();
 
+	/** any modal window is up (the scene-level keyboard must stand down) */
+	public static boolean anyWindowOpen() {
+		return !liveWindows.isEmpty();
+	}
+
 	@Getter
 	protected int width;
 	@Getter
@@ -160,9 +165,12 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 				}
 				break;
 			}
-		}
 
-		Keys.event.cancel();
+			// swallow only the press: key-up events must reach the hotkey
+			// buttons below, else their down-state sticks and the next
+			// press misfires ("fires for the active menu and the next one")
+			Keys.event.cancel();
+		}
 	}
 
 	// subclass hook for extra keys (grid cursors, tab switching) - codes here

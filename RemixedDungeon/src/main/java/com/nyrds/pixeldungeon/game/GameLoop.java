@@ -29,6 +29,8 @@ import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.SystemTime;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
@@ -362,6 +364,20 @@ public class GameLoop {
         }
     }
 
+    // codes currently held down - the scene reads this to auto-repeat
+    // movement at hero turns. OS auto-repeat events (android key repeats)
+    // never reach the dispatch: a press fires exactly once per physical
+    // key press, "next event waits for the key up"
+    public static final Set<Integer> heldKeys = ConcurrentHashMap.newKeySet();
+
+    private static void trackHeldKey(KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            heldKeys.add(event.getKeyCode());
+        } else if (event.getAction() == KeyEvent.ACTION_UP) {
+            heldKeys.remove(event.getKeyCode());
+        }
+    }
+
     private void runUpdateStep() {
         synchronized (stepLock) {
 
@@ -377,6 +393,10 @@ public class GameLoop {
             while (!keysEvents.isEmpty()) {
                 val event = keysEvents.poll();
                 if (event != null) {
+                    if (event.getRepeatCount() > 0) {
+                        continue;
+                    }
+                    trackHeldKey(event);
                     Keys.processEvent(event);
                 }
             }

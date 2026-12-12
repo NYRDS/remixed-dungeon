@@ -86,4 +86,10 @@ public class KeyEvent {
     public int getKeyCode() {
         return code;
     }
+
+    // browser/teavm keydown repeats are not forwarded as repeat events;
+    // GameLoop's repeat filter only sees the initial press here
+    public int getRepeatCount() {
+        return 0;
+    }
 }

@@ -20,6 +20,7 @@ import com.nyrds.util.Util;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.Text;
+import com.watabou.noosa.ui.Button;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.GamesInProgress;
@@ -34,6 +35,7 @@ import com.watabou.pixeldungeon.ui.ExitButton;
 import com.watabou.pixeldungeon.ui.FacilitaionButton;
 import com.watabou.pixeldungeon.ui.GameButton;
 import com.watabou.pixeldungeon.ui.IconButton;
+import com.watabou.pixeldungeon.ui.SceneKeyNav;
 import com.watabou.pixeldungeon.ui.Toast;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndClass;
@@ -73,6 +75,7 @@ public class StartScene extends PixelScene {
     private Text unlock;
 
     private ClassShield curShield;
+    private SceneKeyNav keyNav;
     public int difficulty;
 
     @Override
@@ -251,6 +254,18 @@ public class StartScene extends PixelScene {
             updateShield(shields.get(0));
         }
 
+        // keyboard-only menus: arrows walk shields/buttons, Enter activates;
+        // landing on a shield selects it, like a touch tap does
+        keyNav = new SceneKeyNav(this) {
+            @Override
+            protected void onFocus(Button button) {
+                if (button instanceof ClassShield) {
+                    updateShield((ClassShield) button);
+                }
+            }
+        };
+        keyNav.seed(curShield);
+
         Logbook.logbookEntries.clear();    // Clear the log book before starting a new game
         ServiceManNPC.resetLimit();
 
@@ -338,6 +353,11 @@ public class StartScene extends PixelScene {
 
     public void startNewGame(int difficulty) {
         GameControl.startNewGame(curShield.cl.name(), difficulty, false);
+    }
+
+    @Override
+    protected void onKeyPressed(int code) {
+        keyNav.handleKey(code);
     }
 
     @Override

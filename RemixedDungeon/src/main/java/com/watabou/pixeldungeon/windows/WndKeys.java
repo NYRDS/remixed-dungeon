@@ -3,11 +3,11 @@ package com.watabou.pixeldungeon.windows;
 
 import android.view.KeyEvent;
 import com.nyrds.LuaInterface;
-import com.nyrds.platform.input.Keys;
-import com.nyrds.platform.util.StringsManager;
 import com.nyrds.pixeldungeon.game.KeyBindings;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.windows.WndHelper;
+import com.nyrds.platform.input.Keys;
+import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Text;

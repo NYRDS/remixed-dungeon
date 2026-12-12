@@ -27,13 +27,11 @@ import com.nyrds.platform.util.TrackedRuntimeException;
 import com.nyrds.util.ModError;
 import com.nyrds.util.ModdingBase;
 import com.nyrds.util.Util;
-import com.watabou.utils.PointF;
 import com.nyrds.util.WeakOptional;
 import com.watabou.noosa.Camera;
+import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
-import com.watabou.gltextures.TextureCache;
-import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.SkinnedBlock;
 import com.watabou.noosa.Text;
@@ -91,10 +89,11 @@ import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
-import com.watabou.pixeldungeon.windows.WndInGameMenu;
 import com.watabou.pixeldungeon.windows.WndChar;
+import com.watabou.pixeldungeon.windows.WndInGameMenu;
 import com.watabou.pixeldungeon.windows.WndKeys;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
+import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 import java.util.HashSet;
 import lombok.Setter;
@@ -614,6 +613,8 @@ public class GameScene extends PixelScene {
             Dungeon.level.onStep();
         }
 
+        processMovementCmds();
+
         if (hero.isReady() && !hero.paralysed) {
             log.newLine();
         }
@@ -644,6 +645,113 @@ public class GameScene extends PixelScene {
 
 
     private static int tx, ty, ox, oy;
+
+    // buffered walk command: the frame cursor stores a delta vs the hero pos,
+    // processMovementCmds fires it only at the hero's own turn - a tap while
+    // busy is not dropped, a held key walks one step per hero turn
+    private int[] pendingMove;
+
+    private long lastCrosshairMove;
+    private static final long CROSSHAIR_REPEAT_MS = 150;
+
+    // commands fire only at the hero's turn: buffered taps flush when the hero
+    // goes ready; held movement keys auto-fire the next step the same way
+    // (walk-with-keys-held adapts to hero state); the targeting crosshair
+    // repeats on a fixed interval while a movement key is held
+    // last issued walk command - the held-repeat stops when a command made
+    // no progress (no step, no turn spent), e.g. pushing into a wall
+    private int lastFlushPos = -1;
+    private float lastFlushTime = -1;
+    private long lastNoProgressAt = 0;
+    private static final long NO_PROGRESS_RETRY_MS = 400;
+
+    private void processMovementCmds() {
+        Hero hero = Dungeon.hero;
+        if (!isSceneReady() || Dungeon.level == null || !hero.isAlive()) {
+            pendingMove = null;
+            return;
+        }
+
+        if (Window.anyWindowOpen()) {
+            return; // modal UI owns the keyboard; the buffer keeps waiting
+        }
+
+        if (targetingActive()) {
+            pendingMove = null; // the selector belongs to the targeter now
+            int[] held = heldMovementDelta();
+            if (held != null && crosshairRepeatDue()) {
+                moveCrosshair(held[0], held[1]);
+            }
+            return;
+        }
+
+        // hero mid-turn or mid-walk-animation: the next cmd waits. curAction
+        // is the load-bearing check - isReady() alone is true while a walk
+        // animation is still playing, and re-issuing then (nextAction drops
+        // the turn mid-flight) wedges the hero out of the actor loop
+        if (hero.paralysed || !hero.isReady() || hero.getCurAction() != null) {
+            return;
+        }
+
+        boolean tap = pendingMove != null;
+        int[] delta = tap ? pendingMove : heldMovementDelta();
+        pendingMove = null;
+        if (delta == null) {
+            return;
+        }
+
+        Level level = Dungeon.level;
+        int x = Util.clamp(level.cellX(hero.getPos()) + delta[0], 0, level.getWidth() - 1);
+        int y = Util.clamp(level.cellY(hero.getPos()) + delta[1], 0, level.getHeight() - 1);
+        int cell = level.cell(x, y);
+        if (cell == hero.getPos()) {
+            return;
+        }
+
+        int nowPos = hero.getPos();
+        float nowTime = hero.actorTime();
+
+        if (!tap && nowPos == lastFlushPos && nowTime == lastFlushTime) {
+            // held-repeat: the previous command produced no step and no turn
+            // (blocked by a wall or an occupied cell) - stop the walk instead
+            // of re-issuing the same no-op every frame. Deliberate taps go.
+            // Retry at a bump cadence so the walk resumes when the obstacle
+            // (a wandering NPC, a closing door) clears.
+            long wallClock = System.currentTimeMillis();
+            if (wallClock - lastNoProgressAt < NO_PROGRESS_RETRY_MS) {
+                return;
+            }
+            lastNoProgressAt = wallClock;
+        } else {
+            lastNoProgressAt = 0;
+        }
+        lastFlushPos = nowPos;
+        lastFlushTime = nowTime;
+
+        handleCell(cell);
+    }
+
+    // sum of the currently held movement keys (W+D = diagonal), null if none
+    private int[] heldMovementDelta() {
+        int dx = 0, dy = 0;
+        for (int code : GameLoop.heldKeys) {
+            int[] move = movementDelta(code);
+            if (move != null) {
+                dx = Util.clamp(dx + move[0], -1, 1);
+                dy = Util.clamp(dy + move[1], -1, 1);
+            }
+        }
+        return (dx != 0 || dy != 0) ? new int[]{dx, dy} : null;
+    }
+
+    private boolean crosshairRepeatDue() {
+        long now = System.currentTimeMillis();
+        if (now - lastCrosshairMove < CROSSHAIR_REPEAT_MS) {
+            return false;
+        }
+        lastCrosshairMove = now;
+        return true;
+    }
 
     // keyboard targeting crosshair (desktop): translucent marker over the
     // aimed cell while a non-default selector listener is active
@@ -677,8 +785,11 @@ public class GameScene extends PixelScene {
     private void updateCrosshairPos() {
         if (crosshair != null && crosshairCell != -1) {
             PointF pos = DungeonTilemap.tileToWorld(crosshairCell);
-            crosshair.x = pos.x;
-            crosshair.y = pos.y;
+            // setX/setY, not the raw fields - Visual caches its matrix and only
+            // rebuilds it when dirtyMatrix flips, so raw writes freeze the
+            // marker at its creation tile
+            crosshair.setX(pos.x);
+            crosshair.setY(pos.y);
         }
     }
 
@@ -741,45 +852,20 @@ public class GameScene extends PixelScene {
         return best;
     }
 
+    // any key that moves a cursor (rebindable WASD + fixed arrows/numpad) -
+    // shared by the targeting crosshair, the walk cursor and the held-key
+    // auto-repeat
+    static int[] movementDelta(int keyCode) {
+        return KeyBindings.anyMovementDelta(keyCode);
+    }
+
     private void handleTargetingKey(int keyCode) {
-        int[] move = KeyBindings.movementDelta(keyCode);
+        int[] move = movementDelta(keyCode);
         if (move != null) {
             moveCrosshair(move[0], move[1]);
             return;
         }
         switch (keyCode) {
-            case KeyEvent.KEYCODE_DPAD_UP:
-            case KeyEvent.KEYCODE_NUMPAD_8:
-                moveCrosshair(0, -1);
-                break;
-            case KeyEvent.KEYCODE_DPAD_DOWN:
-            case KeyEvent.KEYCODE_NUMPAD_2:
-                moveCrosshair(0, 1);
-                break;
-            case KeyEvent.KEYCODE_DPAD_LEFT:
-            case KeyEvent.KEYCODE_NUMPAD_4:
-                moveCrosshair(-1, 0);
-                break;
-            case KeyEvent.KEYCODE_DPAD_RIGHT:
-            case KeyEvent.KEYCODE_NUMPAD_6:
-                moveCrosshair(1, 0);
-                break;
-            case KeyEvent.KEYCODE_DPAD_DOWN_LEFT:
-            case KeyEvent.KEYCODE_NUMPAD_1:
-                moveCrosshair(-1, 1);
-                break;
-            case KeyEvent.KEYCODE_DPAD_DOWN_RIGHT:
-            case KeyEvent.KEYCODE_NUMPAD_3:
-                moveCrosshair(1, 1);
-                break;
-            case KeyEvent.KEYCODE_DPAD_UP_LEFT:
-            case KeyEvent.KEYCODE_NUMPAD_7:
-                moveCrosshair(-1, -1);
-                break;
-            case KeyEvent.KEYCODE_DPAD_UP_RIGHT:
-            case KeyEvent.KEYCODE_NUMPAD_9:
-                moveCrosshair(1, -1);
-                break;
             case KeyEvent.KEYCODE_TAB:
                 cycleCrosshairTarget();
                 break;
@@ -805,18 +891,44 @@ public class GameScene extends PixelScene {
         }
 
         Hero hero = Dungeon.hero;
+        Level level = Dungeon.level;
 
+        // the walk cursor accumulates regardless of the hero state - a tap
+        // while busy is buffered (pendingMove) and fires at the hero's own
+        // turn in processMovementCmds instead of being dropped
+        switch (keyCode) {
+            case Keys.Key.BEGIN_OF_FRAME:
+                int pos = hero.getPos();
+                tx = ox = level.cellX(pos);
+                ty = oy = level.cellY(pos);
+                return;
 
+            case Keys.Key.END_OF_FRAME:
+                tx = Util.clamp(tx, ox-1,ox+1);
+                ty = Util.clamp(ty,oy-1, oy+1);
+                if(tx != ox || ty != oy) {
+                    pendingMove = new int[]{tx - ox, ty - oy};
+                    tx = ox; //BEGIN_OF_FRAME could be consumed by active window.
+                    ty = oy;
+                }
+                return;
+
+            default:
+                int[] move = movementDelta(keyCode);
+                if (move != null) {
+                    tx += move[0];
+                    ty += move[1];
+                    return;
+                }
+        }
+
+        // the turn-consuming and UI commands run only at the hero's turn
         if (!hero.isReady()) {
             return;
         }
 
-        Level level = Dungeon.level;
-
-        //GLog.debug("Keycode: %d", keyCode);
-
         // rebindable action keys (fixed DPAD/numpad movement and the digits
-        // stay in the switch below)
+        // stay in the switch above)
         if (keyCode == KeyBindings.Action.INVENTORY.code()) {
             selectItem(hero, null, WndBag.Mode.ALL, null);
             return;
@@ -850,76 +962,6 @@ public class GameScene extends PixelScene {
         if (keyCode == KeyBindings.Action.HELP.code()) {
             GameScene.show(new WndKeys());
             return;
-        }
-
-        switch (keyCode) {
-            case Keys.Key.BEGIN_OF_FRAME:
-                int pos = hero.getPos();
-                tx = ox = level.cellX(pos);
-                ty = oy = level.cellY(pos);
-                return;
-
-            case Keys.Key.END_OF_FRAME:
-                tx = Util.clamp(tx, ox-1,ox+1);
-                ty = Util.clamp(ty,oy-1, oy+1);
-                if(tx != ox || ty != oy) {
-                    handleCell(level.cell(tx, ty));
-                    tx = ox; //Because BEGIN_OF_FRAME cloud be consumed by active window.
-                    ty = oy;
-                }
-                return;
-
-
-            case KeyEvent.KEYCODE_DPAD_UP:
-            case KeyEvent.KEYCODE_NUMPAD_8:
-                ty--;
-                break;
-            case KeyEvent.KEYCODE_DPAD_DOWN:
-            case KeyEvent.KEYCODE_NUMPAD_2:
-                ty++;
-                break;
-            case KeyEvent.KEYCODE_DPAD_LEFT:
-            case KeyEvent.KEYCODE_NUMPAD_4:
-                tx--;
-                break;
-            case KeyEvent.KEYCODE_DPAD_RIGHT:
-            case KeyEvent.KEYCODE_NUMPAD_6:
-                tx++;
-                break;
-            case KeyEvent.KEYCODE_DPAD_DOWN_LEFT:
-            case KeyEvent.KEYCODE_NUMPAD_1:
-                tx--;ty++;
-                break;
-            case KeyEvent.KEYCODE_DPAD_DOWN_RIGHT:
-            case KeyEvent.KEYCODE_NUMPAD_3:
-                tx++;ty++;
-                break;
-            case KeyEvent.KEYCODE_DPAD_UP_LEFT:
-            case KeyEvent.KEYCODE_NUMPAD_7:
-                tx--;ty--;
-                break;
-            case KeyEvent.KEYCODE_DPAD_UP_RIGHT:
-            case KeyEvent.KEYCODE_NUMPAD_9:
-                tx++;ty--;
-                break;
-
-
-
-
-
-            case KeyEvent.KEYCODE_C:
-                GameScene.show(new WndChar(hero, hero));
-                return;
-
-
-            default:
-                // WASD and any rebound movement keys walk the same cursor as
-                // the arrows; diagonal pairs accumulate across frames
-                int[] move = KeyBindings.movementDelta(keyCode);
-                if (move != null) {
-                    tx += move[0];
-                    ty += move[1];
-                }
         }
     }
 

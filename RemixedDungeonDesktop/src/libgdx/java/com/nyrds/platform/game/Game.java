@@ -28,8 +28,6 @@ import com.watabou.noosa.InterstitialPoint;
 import com.watabou.noosa.Scene;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.zip.Deflater;
 import lombok.Getter;
 
@@ -44,9 +42,6 @@ public class Game implements ApplicationListener, InputProcessor {
     public Iap iap = new Iap();
     public PlayGames playGames = new PlayGames();
     public PlayGames playGamesAdapter = playGames; // For compatibility with main source code that expects PlayGamesAdapter
-
-    private final Map<Integer, Long> keyDownTimes = new HashMap<>();
-    private static final long AUTO_FIRE_INTERVAL = 250;
 
     public Game(Class<? extends Scene> c) {
         super();
@@ -134,17 +129,6 @@ public class Game implements ApplicationListener, InputProcessor {
 
         gameLoop.onFrame();
 
-        // Check for auto-fire events
-        long currentTime = System.currentTimeMillis();
-        for (Map.Entry<Integer, Long> entry : keyDownTimes.entrySet()) {
-            int keycode = entry.getKey();
-            long lastFireTime = entry.getValue();
-            if (currentTime - lastFireTime >= AUTO_FIRE_INTERVAL) {
-                GameLoop.instance().keysEvents.add(new KeyEvent(keycode, KeyEvent.ACTION_DOWN));
-                keyDownTimes.put(keycode, currentTime); // Update the last fire time
-            }
-        }
-
         if (BuildConfig.DEBUG && Gdx.input.isButtonPressed(Input.Buttons.RIGHT)) {
             takeScreenshot();
         }
@@ -208,7 +192,6 @@ public class Game implements ApplicationListener, InputProcessor {
     public boolean keyDown(int keycode) {
         //PUtil.slog("key", "keyDown: " +  keycode + " " + Input.Keys.toString(keycode));
         GameLoop.instance().keysEvents.add(new KeyEvent(keycode, KeyEvent.ACTION_DOWN));
-        keyDownTimes.put(keycode, System.currentTimeMillis()); // Record the time when the key was pressed
 
         if (keycode == Input.Keys.F11) {
             toggleFullscreen();
@@ -220,7 +203,6 @@ public class Game implements ApplicationListener, InputProcessor {
     @Override
     public boolean keyUp(int keycode) {
         GameLoop.instance().keysEvents.add(new KeyEvent(keycode, KeyEvent.ACTION_UP));
-        keyDownTimes.remove(keycode); // Remove the key from the map when it's released
         return true;
     }
 
