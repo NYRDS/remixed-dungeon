@@ -1,12 +1,14 @@
 package com.watabou.pixeldungeon.windows.elements;
 
 import com.nyrds.pixeldungeon.game.GamePreferences;
+import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.ui.Button;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Chrome;
+import com.watabou.pixeldungeon.scenes.PixelScene;
 
 public class Tool extends Button {
 
@@ -18,6 +20,15 @@ public class Tool extends Button {
 
     protected final Image     base;
     private final NinePatch bg;
+
+    // keyboard hint badge (toolbar letters), styled like the quickslot labels
+    @Override
+    protected BitmapText createKeyHint() {
+        BitmapText keyHint = new BitmapText(PixelScene.getFont1x());
+        keyHint.setScaleXY(0.6f, 0.6f);
+        keyHint.setVisible(false);
+        return keyHint;
+    }
 
     public Tool(int index, Chrome.Type chrome) {
         this(Size.valueOf(GamePreferences.toolStyle()),index, chrome);

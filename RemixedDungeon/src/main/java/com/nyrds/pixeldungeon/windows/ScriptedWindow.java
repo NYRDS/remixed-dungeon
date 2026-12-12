@@ -17,6 +17,7 @@ import com.nyrds.util.ModdingBase;
 import com.nyrds.util.ModdingMode;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
+import com.watabou.utils.GameMath;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
@@ -895,6 +896,17 @@ public class ScriptedWindow extends Window {
                 focusedCell.activate();
             }
             break;
+        case KeyEvent.KEYCODE_B:
+            if (focusedCell != null) {
+                focusedCell.bindQuickslot();
+            }
+            break;
+        case KeyEvent.KEYCODE_PAGE_UP:
+            scrollZones(-1);
+            break;
+        case KeyEvent.KEYCODE_PAGE_DOWN:
+            scrollZones(1);
+            break;
         case KeyEvent.KEYCODE_TAB:
             if (pages.size() > 1) {
                 int dropped = selectedTab;
@@ -971,6 +983,17 @@ public class ScriptedWindow extends Window {
         dropGridFocus();
         focusedCell = cell;
         cell.setFocused(true);
+    }
+
+    // PageUp/PageDown: page the flexible scroll zones (script texts, catalogs)
+    private void scrollZones(int direction) {
+        for (FlexZone fz : flexZones) {
+            float page = Math.max(1, fz.zone.height());
+            float curY = fz.zone.content().camera.scroll.y;
+            float max = Math.max(0, fz.zone.content().height() - fz.zone.height());
+            float newY = GameMath.gate(0, curY + direction * page, max);
+            fz.zone.scrollTo(fz.zone.content().camera.scroll.x, newY);
+        }
     }
 
     // debug/tests: the number of grid cells built (0 without a grid row)
@@ -1361,6 +1384,11 @@ public class ScriptedWindow extends Window {
         // keyboard cursor activation - the same path a tap takes
         public void activate() {
             onClick();
+        }
+
+        // B on a focused cell: the long-press path (quickslot binding)
+        public void bindQuickslot() {
+            onLongClick();
         }
 
         // keyboard cursor highlight: swap the bg texture, restore the item's

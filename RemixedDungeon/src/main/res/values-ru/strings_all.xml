@@ -2727,6 +2727,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndLibrary_Items_Btn">Предметы</string>
     <string name="WndLibrary_Levels_Btn">Подземелье</string>
     <string name="WndLibrary_Mobs_Btn">Монстры</string>
+    <string name="WndKeys_Help">Клавиатура (F1 - эта справка)
+Стрелки / Нумпад - движение, Space - отдых
+I - инвентарь, E - осмотр, S - поиск, C - герой
+Tab - смотреть врагов, Enter - подтвердить, Esc - отмена
+В диалогах: 1-9 нажимают кнопки; стрелки + Enter - сетка предметов; B - закрепить слот; Tab - следующая страница</string>
     <string name="WndLocalModInstall_pick">Выбери директорию с модом</string>
     <string name="WndLocalModInstall_text">Выбирете директорию откуда установить мод</string>
     <string name="WndLocalModInstall_title">Установить мод из директории</string>

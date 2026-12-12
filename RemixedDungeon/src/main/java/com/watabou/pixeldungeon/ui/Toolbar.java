@@ -133,6 +133,12 @@ public class Toolbar extends Component {
         };
 
         btnInventory = new InventoryTool();
+        btnInventory.setKeyHint("I");
+
+        // discoverability for the scene-level key bindings
+        btnWait.setKeyHint("SP");
+        btnSearch.setKeyHint("S");
+        btnInfo.setKeyHint("E");
         
         // Initially hide pet button (hero starts with no pets)
         btnPetInventory.setVisible(false);

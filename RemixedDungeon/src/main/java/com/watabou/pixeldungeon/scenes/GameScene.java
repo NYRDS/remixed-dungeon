@@ -28,10 +28,13 @@ import com.nyrds.platform.util.TrackedRuntimeException;
 import com.nyrds.util.ModError;
 import com.nyrds.util.ModdingBase;
 import com.nyrds.util.Util;
+import com.watabou.utils.PointF;
 import com.nyrds.util.WeakOptional;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
+import com.watabou.gltextures.TextureCache;
+import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.SkinnedBlock;
 import com.watabou.noosa.Text;
@@ -88,6 +91,7 @@ import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
+import com.watabou.pixeldungeon.windows.WndKeys;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
 import java.util.HashSet;
 import lombok.Setter;
@@ -623,6 +627,13 @@ public class GameScene extends PixelScene {
 
     @Override
     protected void onBackPressed() {
+        // ESC while aiming cancels the targeting first (touch uses the same
+        // intent - mayBeCanceled gates the forced selectors like confusions)
+        if (cellSelector != null && cellSelector.listener != null
+                && !cellSelector.defaultListener() && cellSelector.listener.mayBeCanceled()) {
+            cellSelector.cancel();
+            return;
+        }
         ScriptedWindow.show("wndInGameMenu");
     }
 
@@ -635,9 +646,158 @@ public class GameScene extends PixelScene {
 
 
     private static int tx, ty, ox, oy;
+
+    // keyboard targeting crosshair (desktop): translucent marker over the
+    // aimed cell while a non-default selector listener is active
+    private static final int CROSSHAIR_COLOR = 0x60FF4030;
+    private ColorBlock crosshair;
+    private int crosshairCell = -1;
+    private Mob cycleAnchor;
+
+    private boolean targetingActive() {
+        return cellSelector != null && cellSelector.listener != null && !cellSelector.defaultListener();
+    }
+
+    private void enterCrosshair(int cell) {
+        if (crosshair == null) {
+            crosshair = new ColorBlock(DungeonTilemap.SIZE, DungeonTilemap.SIZE, CROSSHAIR_COLOR);
+            crosshair.camera = cellSelector.camera;
+            add(crosshair);
+        }
+        crosshairCell = cell;
+        updateCrosshairPos();
+    }
+
+    private void exitCrosshair() {
+        if (crosshair != null) {
+            crosshair.killAndErase();
+            crosshair = null;
+        }
+        crosshairCell = -1;
+    }
+
+    private void updateCrosshairPos() {
+        if (crosshair != null && crosshairCell != -1) {
+            PointF pos = DungeonTilemap.tileToWorld(crosshairCell);
+            crosshair.x = pos.x;
+            crosshair.y = pos.y;
+        }
+    }
+
+    private void moveCrosshair(int dx, int dy) {
+        if (crosshairCell == -1) {
+            return;
+        }
+        Level level = Dungeon.level;
+        int x = Util.clamp(level.cellX(crosshairCell) + dx, 0, level.getWidth() - 1);
+        int y = Util.clamp(level.cellY(crosshairCell) + dy, 0, level.getHeight() - 1);
+        crosshairCell = level.cell(x, y);
+        updateCrosshairPos();
+    }
+
+    // Tab inside targeting: jump the crosshair to the next visible hostile
+    private void cycleCrosshairTarget() {
+        Mob current = (Mob) Actor.findChar(crosshairCell);
+        Mob best = null;
+        Mob first = null;
+        boolean afterCurrent = false;
+        for (Mob mob : Dungeon.level.mobs) {
+            if (!Dungeon.visible[mob.getPos()] || mob.friendly(Dungeon.hero())) {
+                continue;
+            }
+            if (first == null) {
+                first = mob;
+            }
+            if (afterCurrent && best == null) {
+                best = mob;
+            }
+            if (mob == current) {
+                afterCurrent = true;
+            }
+        }
+        Mob target = best != null ? best : first;
+        if (target != null) {
+            cycleAnchor = target;
+            crosshairCell = target.getPos();
+            updateCrosshairPos();
+        }
+    }
+
+    private Mob nearestVisibleEnemy() {
+        Mob best = null;
+        int bestDist = Integer.MAX_VALUE;
+        Hero hero = Dungeon.hero();
+        Level level = Dungeon.level;
+        for (Mob mob : Dungeon.level.mobs) {
+            if (!Dungeon.visible[mob.getPos()] || mob.friendly(hero)) {
+                continue;
+            }
+            int dx = level.cellX(hero.getPos()) - level.cellX(mob.getPos());
+            int dy = level.cellY(hero.getPos()) - level.cellY(mob.getPos());
+            int dist = Math.max(Math.abs(dx), Math.abs(dy));
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = mob;
+            }
+        }
+        return best;
+    }
+
+    private void handleTargetingKey(int keyCode) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_DPAD_UP:
+            case KeyEvent.KEYCODE_NUMPAD_8:
+                moveCrosshair(0, -1);
+                break;
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+            case KeyEvent.KEYCODE_NUMPAD_2:
+                moveCrosshair(0, 1);
+                break;
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+            case KeyEvent.KEYCODE_NUMPAD_4:
+                moveCrosshair(-1, 0);
+                break;
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+            case KeyEvent.KEYCODE_NUMPAD_6:
+                moveCrosshair(1, 0);
+                break;
+            case KeyEvent.KEYCODE_DPAD_DOWN_LEFT:
+            case KeyEvent.KEYCODE_NUMPAD_1:
+                moveCrosshair(-1, 1);
+                break;
+            case KeyEvent.KEYCODE_DPAD_DOWN_RIGHT:
+            case KeyEvent.KEYCODE_NUMPAD_3:
+                moveCrosshair(1, 1);
+                break;
+            case KeyEvent.KEYCODE_DPAD_UP_LEFT:
+            case KeyEvent.KEYCODE_NUMPAD_7:
+                moveCrosshair(-1, -1);
+                break;
+            case KeyEvent.KEYCODE_DPAD_UP_RIGHT:
+            case KeyEvent.KEYCODE_NUMPAD_9:
+                moveCrosshair(1, -1);
+                break;
+            case KeyEvent.KEYCODE_TAB:
+                cycleCrosshairTarget();
+                break;
+            case KeyEvent.KEYCODE_ENTER:
+            case KeyEvent.KEYCODE_DPAD_CENTER:
+                if (crosshairCell != -1) {
+                    cellSelector.select(crosshairCell);
+                }
+                break;
+            default:
+        }
+    }
+
     @Override
     protected void onKeyPressed(int keyCode) {
         if (!isSceneReady()) {
+            return;
+        }
+
+        if (targetingActive()) {
+            handleTargetingKey(keyCode);
             return;
         }
 
@@ -716,6 +876,25 @@ public class GameScene extends PixelScene {
 
             case KeyEvent.KEYCODE_SPACE:
                 hero.rest(false);
+                return;
+
+            case KeyEvent.KEYCODE_C:
+                GameScene.show(ScriptedWindow.show("charWnd", hero, hero));
+                return;
+
+            case KeyEvent.KEYCODE_TAB: {
+                // look at the nearest hostile: examine targeting with the
+                // crosshair on it, Tab cycles inside the selector
+                Mob enemy = nearestVisibleEnemy();
+                if (enemy != null) {
+                    hero.selectCell(informer);
+                    enterCrosshair(enemy.getPos());
+                }
+                return;
+            }
+
+            case KeyEvent.KEYCODE_F1:
+                GameScene.show(new WndKeys());
                 return;
             default:
         }
@@ -1036,6 +1215,12 @@ public class GameScene extends PixelScene {
 
             cellSelector.listener = listener;
             cellSelector.selector = selector;
+
+            if (listener == defaultCellListener || listener == null) {
+                scene.exitCrosshair();
+            } else {
+                scene.enterCrosshair(Dungeon.hero().getPos());
+            }
 
             scene.prompt(listener.prompt(), listener.icon());
             script.runOptional("selectCell");
