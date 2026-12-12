@@ -105,7 +105,9 @@ public class WndKeys extends Window {
 
 		if (zone == null) {
 			zone = new ScrollPane(rows);
-			zone.camera = PixelScene.uiCamera;
+			// the pane rect is window-local: layout() converts through the
+			// window camera, the uiCamera would shift the rows out of the chrome
+			zone.camera = camera;
 			add(zone);
 		}
 		zone.setRect(MARGIN, zoneTop, WIDTH - MARGIN * 2, zoneH);
