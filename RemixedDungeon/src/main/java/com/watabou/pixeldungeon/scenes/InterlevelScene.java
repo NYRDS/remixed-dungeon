@@ -1,6 +1,7 @@
 
 package com.watabou.pixeldungeon.scenes;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.CharsList;
@@ -28,6 +29,7 @@ import java.util.concurrent.Future;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.Nullable;
 
+@LuaInterface
 public class InterlevelScene extends PixelScene {
 
     private static final float TIME_TO_FADE = 0.3f;

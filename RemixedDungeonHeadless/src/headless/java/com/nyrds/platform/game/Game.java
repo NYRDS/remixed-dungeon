@@ -1,5 +1,6 @@
 package com.nyrds.platform.game;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
 import com.nyrds.pixeldungeon.support.PlayGames;
@@ -14,6 +15,7 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 
 // headless: no GL context - a plain thread pumps gameLoop.onFrame()
+@LuaInterface
 public class Game {
     private static Game instance;
 

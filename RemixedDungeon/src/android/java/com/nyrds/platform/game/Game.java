@@ -26,6 +26,7 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.PermissionChecker;
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.support.PlayGamesAdapter;
@@ -55,6 +56,7 @@ import org.jetbrains.annotations.NotNull;
 
 
 @SuppressLint("Registered")
+@LuaInterface
 public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTouchListener, ActivityCompat.OnRequestPermissionsResultCallback {
 
     public static final int REQUEST_CODE_OPEN_DOCUMENT_TREE_MOD_DIR_INSTALL = 37372;

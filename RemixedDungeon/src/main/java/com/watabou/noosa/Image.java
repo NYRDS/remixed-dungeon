@@ -1,6 +1,7 @@
 
 package com.watabou.noosa;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.windows.IPlaceable;
 import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.gl.NoosaScript;
@@ -14,6 +15,7 @@ import java.util.Set;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
+@LuaInterface
 public class Image extends Visual implements IPlaceable {
 
     public SmartTexture texture;

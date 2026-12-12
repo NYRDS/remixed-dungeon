@@ -14,7 +14,8 @@ local explorationCache = lru.new(EXPLORATION_CACHE_SIZE);
 -- Per-level coverage tracking (#5). Keys are kind strings; presence == "exercised".
 -- Cleared on level change by onLeaveLevel, which also dumps the contents.
 local function freshCoverage()
-    return { items = {}, spells = {}, mobs = {}, windows = {}, buffs = {}, blobs = {}, objects = {} }
+    return { items = {}, spells = {}, mobs = {}, windows = {}, buffs = {}, blobs = {}, objects = {},
+             enchants = {}, glyphs = {}, traps = {} }
 end
 local coverage = freshCoverage()
 
@@ -178,13 +179,16 @@ local function dumpCoverage(levelLabel)
         return table.concat(out, ", ")
     end
     RPD.debug("[autoTestAi] === coverage (%s) ===", levelLabel)
-    RPD.debug("[autoTestAi]   items:   %s", keys(coverage.items))
-    RPD.debug("[autoTestAi]   spells:  %s", keys(coverage.spells))
-    RPD.debug("[autoTestAi]   mobs:    %s", keys(coverage.mobs))
-    RPD.debug("[autoTestAi]   windows: %s", keys(coverage.windows))
-    RPD.debug("[autoTestAi]   buffs:   %s", keys(coverage.buffs))
-    RPD.debug("[autoTestAi]   blobs:   %s", keys(coverage.blobs))
-    RPD.debug("[autoTestAi]   objects: %s", keys(coverage.objects))
+    RPD.debug("[autoTestAi]   items:    %s", keys(coverage.items))
+    RPD.debug("[autoTestAi]   spells:   %s", keys(coverage.spells))
+    RPD.debug("[autoTestAi]   mobs:     %s", keys(coverage.mobs))
+    RPD.debug("[autoTestAi]   windows:  %s", keys(coverage.windows))
+    RPD.debug("[autoTestAi]   buffs:    %s", keys(coverage.buffs))
+    RPD.debug("[autoTestAi]   blobs:    %s", keys(coverage.blobs))
+    RPD.debug("[autoTestAi]   objects:  %s", keys(coverage.objects))
+    RPD.debug("[autoTestAi]   enchants: %s", keys(coverage.enchants))
+    RPD.debug("[autoTestAi]   glyphs:   %s", keys(coverage.glyphs))
+    RPD.debug("[autoTestAi]   traps:    %s", keys(coverage.traps))
 end
 
 -- Diagnostic (#5): dump the hero's backpack contents. Uses Belongings:iterator() which
@@ -521,6 +525,58 @@ local function maybePlaceRandomObject(level, heroPos)
     end)
 end
 
+-- Enchant/inscribe the equipped gear with a random data-driven kind so the
+-- scripts/enchants + scripts/glyphs lua (proc-on-hit / proc-on-blocked) runs for
+-- kinds natural play never produces. Enchantment.random()/Glyph.random() are the
+-- engine's weighted pools; gear here is throwaway (bot saves are disposable).
+local function maybeEnchantGear(hero)
+    if math.random() > 0.02 then return end
+    local ok = pcall(function()
+        local belongings = hero:getBelongings()
+        local weapon = belongings.weapon
+        if weapon ~= nil and weapon:getEntityKind() ~= "DummyItem" then
+            local ench = RPD.Enchantment:random()
+            local k = kindOf(ench)
+            track("enchants", k)
+            guarded("enchant:" .. tostring(k), function() weapon:enchant(ench) end)
+        end
+        local armor = belongings.armor
+        if armor ~= nil and armor:getEntityKind() ~= "DummyItem" then
+            local glyph = RPD.Glyph:random()
+            local k = kindOf(glyph)
+            track("glyphs", k)
+            guarded("inscribe:" .. tostring(k), function() armor:inscribe(glyph) end)
+        end
+    end)
+    if not ok then
+        RPD.debug("[autoTestAi] enchant probe error (disabled shape?)")
+    end
+end
+
+-- Trap lua scripts (scripts/traps/*.lua) only run when a trap kind actually
+-- triggers: place one under the hero; the stepOnTrap confirm (the bot always
+-- confirms) fires it next tick. Chasm/Fall hop a level - the bot restarts
+-- levels constantly anyway. Sandbox/CutScene excluded (dev/dialog wedges).
+local TrapClass = luajava.bindClass("com.nyrds.pixeldungeon.levels.objects.Trap")
+local testTrapPool = {
+    "AlarmTrap", "Chasm", "Counter", "DemoTransmute", "Disarm", "Drain",
+    "Fall", "FireTrap", "GrippingTrap", "LightningTrap", "Message",
+    "ParalyticTrap", "PoisonTrap", "Spawner", "SpecialBeacon",
+    "SummoningTrap", "ToxicTrap",
+}
+
+local function maybePlaceRandomTrap(level, heroPos)
+    if math.random() > 0.01 then return end
+    if not level:cellValid(heroPos) then return end
+
+    local trapKind = testTrapPool[math.random(#testTrapPool)]
+    track("traps", trapKind)
+    guarded("placeTrap:" .. trapKind, function()
+        local trap = TrapClass:makeSimpleTrap(heroPos, trapKind, false)
+        if trap then RPD.Dungeon.level:addLevelObject(trap) end
+    end)
+end
+
 -- Called by scene.lua before changing level (#1 + #5): report what the AI exercised on the
 -- level it is leaving, then drop the cell cache (which is keyed by cell number and would
 -- otherwise leak into the next level) and reset coverage.
@@ -630,6 +686,17 @@ local function handleWindow(hero)
 
     if wndClass:match('WndItem') then
         activeWindow:onSelect(0)
+        activeWindow:hide()
+        return true
+    end
+
+
+    -- java WndOptions (incl. anonymous Item selectors like Item$3): answer the
+    -- first option, then hide - exercises the onSelect handler the plain hide
+    -- path never reached. Option 1 is the affirmative on discard/confirm prompts.
+    if wndClass:match('WndOptions') then
+        track("windows", "WndOptions")
+        guarded("wndOptionsSelect", function() activeWindow:onSelect(1) end)
         activeWindow:hide()
         return true
     end
@@ -792,6 +859,10 @@ ai.step = function()
     maybeSeedRandomBlob(level, heroPos)
 
     maybePlaceRandomObject(level, heroPos)
+
+    maybeEnchantGear(hero)
+
+    maybePlaceRandomTrap(level, heroPos)
 
     if hero:buffLevel('Blindness') > 0 then
         local cell = level:getEmptyCellNextTo(heroPos)

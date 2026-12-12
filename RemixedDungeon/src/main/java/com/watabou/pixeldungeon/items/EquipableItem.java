@@ -997,6 +997,7 @@ public class EquipableItem extends Item implements UnknownItem {
 
 	// ---- weapon enchants (was Weapon.enchant family) ----
 
+	@LuaInterface
 	public EquipableItem enchant(@Nullable Enchantment ench) {
 		if (isWeaponFamilyInst()) {
 			if (enchatable) {
@@ -1695,6 +1696,7 @@ public class EquipableItem extends Item implements UnknownItem {
 	}
 
 	// was Armor.inscribe
+	@LuaInterface
 	public void inscribe(@Nullable Glyph glyph) {
 		this.glyph = glyph;
 	}

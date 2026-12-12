@@ -258,7 +258,7 @@
     <string name="BishopQuest_4_1_Prologue">你已讓步兵安息——現在輪到他們的主人了。_死亡騎士_統率亡者軍團，他們的意志驅使枯骨行進。消滅_兩名死亡騎士_，吾兒。</string>
     <string name="BishopQuest_4_2_Epilogue">當最後一位逝去時，教堂鐘聲自行響起——吾兒，這是個好兆頭。拿著這瓶力量藥水吧；最後的試煉將對你要求良多。</string>
     <string name="BishopQuest_5_1_Epilogue">主的工作完成了！從今天起你可以走上牧師之路。接受這份祝福和這些施捨，吾兒——你已經賺得了它們。</string>
-    <string name="BishopQuest_5_1_InProgress">驅逐_兩隻魅魔_，我的孩子 — 已驅逐 %1 / %2。守護你的靈魂；她們的低語是甜美的毒藥。</string>
+    <string name="BishopQuest_5_1_InProgress">驅逐_兩隻魅魔_，我的孩子 — 已驅逐 %1$d / %2$d。守護你的靈魂；她們的低語是甜美的毒藥。</string>
     <string name="BishopQuest_5_1_Prologue">尚餘最後一項試煉，也是最艱難的。地獄已留意到你的作為，吾兒，並派遣了祂的女兒們。_魅魔_在深殿遊蕩，她們的低語是甜美的毒藥。驅逐_兩隻魅魔_，我便將神職的奧秘傳授於汝。</string>
     <string name="BishopQuest_AllDone">你已走完漫漫長途，吾兒，教堂不會忘記。我的大門永遠為你敞開。</string>
     <string name="Bishop_bye">我將會為您祈禱的，我的孩子。</string>

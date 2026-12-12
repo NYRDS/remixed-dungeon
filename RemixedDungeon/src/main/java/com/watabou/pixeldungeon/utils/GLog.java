@@ -10,6 +10,7 @@ import com.watabou.utils.Signal;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -105,7 +106,9 @@ public class GLog {
 		try {
 			logWriter.write(text);
 			logWriter.flush();
-			bytesWrittenThisSession += text.length();
+			// count bytes, not chars: UTF-8 Cyrillic doubles the on-disk size,
+			// char-counting let the file overshoot the 1MB cap by ~50%
+			bytesWrittenThisSession += text.getBytes(StandardCharsets.UTF_8).length;
 		} catch (IOException e) {
 			readonlySd = true;
 		}

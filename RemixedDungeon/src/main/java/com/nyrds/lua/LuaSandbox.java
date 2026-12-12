@@ -312,28 +312,39 @@ public class LuaSandbox {
         return i;
     }
     
+    // The annotation processor keys inner classes by their dotted canonical name
+    // ("ResultDescriptions.Reason") while luajava.bindClass and reflection use the
+    // JVM binary name ("ResultDescriptions$Reason"). Accept either form.
+    private static String normalizeClassName(String className) {
+        if (className == null) {
+            return null;
+        }
+        return className.replace('$', '.');
+    }
+
     public static boolean canAccessClass(String className) {
-        return CLASS_ANNOTATED.contains(className) 
+        className = normalizeClassName(className);
+        return CLASS_ANNOTATED.contains(className)
             || CLASS_METHODS.containsKey(className)
             || CLASS_FIELDS.containsKey(className)
             || CLASS_CONSTRUCTORS.containsKey(className);
     }
-    
+
     public static boolean canAccessMethod(String className, String methodName) {
         if (!canAccessClass(className)) return false;
-        Set<String> methods = CLASS_METHODS.get(className);
+        Set<String> methods = CLASS_METHODS.get(normalizeClassName(className));
         return methods != null && methods.contains(methodName);
     }
-    
+
     public static boolean canAccessField(String className, String fieldName) {
         if (!canAccessClass(className)) return false;
-        Set<String> fields = CLASS_FIELDS.get(className);
+        Set<String> fields = CLASS_FIELDS.get(normalizeClassName(className));
         return fields != null && fields.contains(fieldName);
     }
-    
+
     public static boolean canAccessConstructor(String className) {
         if (!canAccessClass(className)) return false;
-        Set<String> ctors = CLASS_CONSTRUCTORS.get(className);
+        Set<String> ctors = CLASS_CONSTRUCTORS.get(normalizeClassName(className));
         return ctors != null && ctors.contains("<init>");
     }
     

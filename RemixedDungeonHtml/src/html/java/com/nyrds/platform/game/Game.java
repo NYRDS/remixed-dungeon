@@ -8,6 +8,7 @@ import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL20;
 import com.github.xpenatan.gdx.backends.teavm.TeaFiles;
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
 import com.nyrds.pixeldungeon.support.PlayGames;
@@ -31,6 +32,7 @@ import java.util.HashMap;
 import java.util.Map;
 import lombok.Getter;
 
+@LuaInterface
 public class Game implements ApplicationListener, InputProcessor {
     private static Game instance;
 

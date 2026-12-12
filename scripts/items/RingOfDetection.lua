@@ -2,6 +2,7 @@
 --- RingOfDetection: widens the search radius and sweeps the ground once on
 --- equip (was rings/RingOfDetection.java).
 ---
+local RPD  = require "scripts/lib/commonClasses"
 local ring = require "scripts/lib/ring"
 
 return ring.init{

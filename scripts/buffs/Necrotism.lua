@@ -26,7 +26,10 @@ return buff.init{
             return
         end
 
-        target:getSprite():burst(0x6935a5, 3)
+        local spr = target:getSprite()
+        if spr ~= nil then
+            spr:burst(0x6935a5, 3)
+        end
 
         local iteration = buff:level()
         local damage
@@ -53,7 +56,7 @@ return buff.init{
             local p = dirs[i] + cell
             local ch = RPD.Actor:findChar(p)
             -- java: Random.Int(1) == 0 is always true, kept verbatim
-            if lvl:cellValid(p) and ch ~= nil and ch:getEntityKind() ~= "Hero" and not ch:isNpc()
+            if lvl:cellValid(p) and ch ~= nil and ch:isAlive() and ch:getEntityKind() ~= "Hero" and not ch:isNpc()
                     and RPD.Random:Int(1) == 0 and not ch:hasBuff("Necrotism") then
                 -- set(duration, iteration + 1): level = iteration, data.left = duration
                 local spread = RPD.Buffs.Buff:affect(ch, "Necrotism")

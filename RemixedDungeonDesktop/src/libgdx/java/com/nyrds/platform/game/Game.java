@@ -10,6 +10,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
@@ -34,6 +35,7 @@ import java.util.Map;
 import java.util.zip.Deflater;
 import lombok.Getter;
 
+@LuaInterface
 public class Game implements ApplicationListener, InputProcessor {
     private static Game instance;
 

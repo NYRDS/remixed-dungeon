@@ -124,7 +124,10 @@ function wndItemAlchemy.show(baseItem, chr, selectedIdx)
 			end
 			scrollRows[#scrollRows + 1] = row
 		end
-		rows[#rows + 1] = { scroll = { rows = scrollRows, gap = 1, h = 50 } }
+		-- flexible scroll zone (no h): absorbs the maxHeight deficit in
+		-- portrait, where the stacked action rows push content past the cap -
+		-- a fixed-height zone just got the bottom buttons clipped instead
+		rows[#rows + 1] = { scroll = { rows = scrollRows, gap = 1 } }
 	end
 
 	local selected = withItem[selectedIdx]
@@ -172,10 +175,12 @@ function wndItemAlchemy.show(baseItem, chr, selectedIdx)
 		end
 	end
 
+	-- content-sized: portrait stacks the 4 action buttons (~76px of rows),
+	-- a fixed height left them sticking out of the window in every locale
 	return window.show{
 		id        = "wndItemAlchemy",
 		width     = width,
-		height    = 118,
+		maxHeight = RPD.WndHelper:getFullscreenHeight() - 24,
 		padX      = 2,
 		gap       = 1,
 		rows      = rows,

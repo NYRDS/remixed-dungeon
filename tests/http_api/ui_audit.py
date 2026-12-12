@@ -41,7 +41,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # the 18 picker-enabled languages (wndSettings.lua lang/langNames) plus the
 # four shipped-but-unreachable locales (ar/he/nl/vi) - ar/he exercise RTL
@@ -125,7 +125,7 @@ BACKPACK_SETUP = ('local RPD = require "scripts/lib/commonClasses" '
                   'local hero = RPD.Dungeon.hero '
                   'local torches = RPD.ItemFactory:itemByName("Torch") torches:quantity(10) '
                   'torches:collect(hero:getBelongings().backpack) '
-                  'local potions = RPD.ItemFactory:itemByName("HealthPotion") potions:quantity(3) '
+                  'local potions = RPD.ItemFactory:itemByName("PotionOfHealing") potions:quantity(3) '
                   'potions:collect(hero:getBelongings().backpack) '
                   'return "ok"')
 

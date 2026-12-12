@@ -1,11 +1,13 @@
 package com.nyrds.pixeldungeon.utils;
 
 import androidx.annotation.Keep;
+import com.nyrds.LuaInterface;
 import com.nyrds.Packable;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
 
+@LuaInterface
 public class Position implements Bundlable {
 
 	@Packable

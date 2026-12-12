@@ -27,12 +27,15 @@ local function statsTab(chr, width)
     }
 
     if chr:getEntityKind() == "Hero" then
-        -- the java buttons open on TOP of the char window (sticky: no hide)
+        -- the java buttons open on TOP of the char window (sticky: no hide);
+        -- explicit half widths keep the side-by-side row inside the narrow
+        -- portrait window - auto widths overflow with long labels (ar)
+        local half = math.floor((width - 5) / 2)
         rows[2] = { h = {
-            { button = { label = RPD.textById("WndHero_StaCatalogus"), width = "auto", sticky = true, onClick = function()
+            { button = { label = RPD.textById("WndHero_StaCatalogus"), width = half, sticky = true, onClick = function()
                 require "scripts.windows.catalogus".show()
             end } },
-            { button = { label = RPD.textById("WndHero_StaJournal"), width = "auto", sticky = true, onClick = function()
+            { button = { label = RPD.textById("WndHero_StaJournal"), width = half, sticky = true, onClick = function()
                 require "scripts.windows.wndJournal".show()
             end } },
         } }

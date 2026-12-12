@@ -48,8 +48,13 @@ public class RemixedDungeonApp {
         // Initialize BuildConfig with command line arguments
         BuildConfig.init(args);
 
-        // Initialize LuaSandbox file logging for Desktop
+        // Initialize LuaSandbox file logging for Desktop. getUserDataPath() is ""
+        // for the plain desktop flavor (logs stay relative, like stdout.log below);
+        // File(File(""), child) resolves to "/child" - redirect to the process cwd.
         File logDir = new File(getUserDataPath());
+        if (logDir.getPath().isEmpty()) {
+            logDir = new File(System.getProperty("user.dir"));
+        }
         LuaSandbox.initDesktopFileLogging(logDir);
 
         // Check for web server parameter and start if requested

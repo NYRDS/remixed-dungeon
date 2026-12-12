@@ -663,7 +663,9 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 
 	@LuaInterface
 	public void splash(int cell) {
-		if (!GameScene.isSceneReady()) {
+		// frost-shatter of a carried potion on a dying char reports pos -1:
+		// no cell, no splash (the shatter itself still ran)
+		if (!GameScene.isSceneReady() || !Dungeon.level.cellValid(cell)) {
 			return;
 		}
 		Splash.at(cell, splashColors[ItemStatusHandler.indexByImage(image, potionImages)], 5);
