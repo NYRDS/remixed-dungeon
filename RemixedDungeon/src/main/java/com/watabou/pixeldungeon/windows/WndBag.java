@@ -424,8 +424,8 @@ public class WndBag extends WndTabbed {
 		super.onSignal(key);
 	}
 
-	// keyboard grid cursor (desktop): arrows walk the placed buttons (the
-	// grid has no gaps, so col = index % nCols), Enter taps the focused one
+	// keyboard grid cursor (desktop): arrows walk the placed item buttons,
+	// Enter taps the focused one
 	@Override
 	protected boolean onKeyPressed(int code) {
 		int[] move = KeyBindings.anyMovementDelta(code);
@@ -481,27 +481,30 @@ public class WndBag extends WndTabbed {
 			applyGridFocus(cells.get(0));
 			return;
 		}
-		int idx = cells.indexOf(focusedBtn);
-		int fcol = idx % nCols;
-		int frow = idx / nCols;
+		// by the cells' placed positions, not their list index: the layout
+		// does not have to fill the grid in index order (gold goes to the
+		// corner slot). Same rule as the rest of the keyboard cursor: the
+		// target must lie in the pressed direction, the closest on the cross
+		// axis wins, the closest on the move axis breaks a tie
 		int best = -1;
+		float fx = focusedBtn.getX(), fy = focusedBtn.getY();
+		float bestMain = Float.MAX_VALUE, bestSide = Float.MAX_VALUE;
 		for (int i = 0; i < cells.size(); i++) {
-			if (i == idx) {
+			if (cells.get(i) == focusedBtn) {
 				continue;
 			}
-			int c = i % nCols;
-			int r = i / nCols;
-			boolean nearer;
-			if (drow == 0) {
-				nearer = r == frow
-						&& (dcol < 0 ? c < fcol : c > fcol)
-						&& (best == -1 || (dcol < 0 ? c > best % nCols : c < best % nCols));
-			} else {
-				nearer = c == fcol
-						&& (drow < 0 ? r < frow : r > frow)
-						&& (best == -1 || (drow < 0 ? r > best / nCols : r < best / nCols));
+			float ddx = cells.get(i).getX() - fx;
+			float ddy = cells.get(i).getY() - fy;
+			float along = drow != 0 ? ddy : ddx;
+			float across = drow != 0 ? ddx : ddy;
+			if (along * (drow != 0 ? drow : dcol) <= 0) {
+				continue;
 			}
-			if (nearer) {
+			float main = Math.abs(across);
+			float side = Math.abs(along);
+			if (main < bestMain || (main == bestMain && side < bestSide)) {
+				bestMain = main;
+				bestSide = side;
 				best = i;
 			}
 		}
