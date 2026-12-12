@@ -553,6 +553,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Codex_Story_21">Vũ khí hoang dã - Khi đánh trúng, có thể gây sát thương cho tất cả kẻ địch liền kề mục tiêu.</string>
     <string name="Codex_Story_22">Cuốn sách này được viết bằng ngôn ngữ quỷ</string>
     <string name="Codex_Story_23">Cuốn sách này được viết bằng tiếng lùn</string>
+    <string name="Codex_Story_24">Cuốn sách này được viết bằng tiếng Elf</string>
     <string name="Codex_Story_3">Ký tự Chống-entropi - Anh hùng sẽ được chiếu sáng và bốc cháy, và kẻ thù sẽ bị đóng băng.</string>
     <string name="Codex_Story_4">Glyph Nhân Bản - Hiệu ứng này khiến Anh Hùng tạo ra một bản sao nhưng bị tổn thương. Điều này có thể giết chết Anh Hùng.</string>
     <string name="Codex_Story_5">Chữ tượng Poten - Điều này giải phóng một vụ nổ kiểu sét sẽ gây sát thương cho kẻ thù tấn công người chơi và gây sát thương cho Anh hùng trung bình một nửa sát thương gây ra cho kẻ thù.</string>
@@ -725,6 +726,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="EarthrootBuff_Info">Rễ đã mọc từ mặt đất, cung cấp giáp tự nhiên.</string>
     <string name="EarthrootBuff_Name">Giáp thảo mộc</string>
     <string name="Earthroot_Desc">Khi một sinh vật chạm vào Earthroot, rễ của nó tạo ra một loại giáp tự nhiên xung quanh nó.</string>
+    <string name="Earthroot_Name">Rễ Đất</string>
     <string name="ElfArmor_ACSpecial">TIẾNG GỌI CỦA THIÊN NHIÊN</string>
     <string name="ElfArmor_Desc">Với sự giúp đỡ của chiếc áo choàng này, yêu tinh có thể triệu hồi lực lượng của chính thiên nhiên. Cỏ cao sẽ mọc trong chớp mắt ngay cả qua đá cứng, làm bất động tất cả kẻ thù trong tầm nhìn.</string>
     <string name="ElfArmor_Name">Áo choàng tinh linh</string>
@@ -733,6 +735,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ElvenBow_Info">Một ví dụ xuất sắc về nghệ thuật chế tạo của người elf. Rõ ràng nó hiệu quả và chính xác hơn một cây cung gỗ thông thường.</string>
     <string name="ElvenBow_Name">cung của yêu tinh</string>
     <string name="ElvenDagger_Gender">masculine</string>
+    <string name="ElvenDagger_Info">Vũ khí này được làm từ một hợp kim kim loại đặc biệt, khiến nó nhẹ hơn rất nhiều so với một chiếc dao găm thông thường.</string>
     <string name="ElvenDagger_Name">dao gỗ yêu tinh</string>
     <string name="EncumbranceBuff_CharAct_1">Tôi không đủ sức để sử dụng %s đúng cách.</string>
     <string name="EncumbranceBuff_CharAct_2">Cái %s này quá nặng để tôi có thể sử dụng hiệu quả.</string>
@@ -798,6 +801,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Foliage_Info">Các tia sáng chọc xuyên màn sương của khu vườn ngầm.</string>
     <string name="Food_ACEat">ĂN</string>
     <string name="Food_Message">Món ăn này thật ngon miệng!</string>
+    <string name="FortuneTellerNPC_Desc">Người phụ nữ này mặc một chiếc áo choàng dài, màu sắc sặc sỡ. Cô trông đáng ngạc nhiên trẻ trung cho một người đã thành thấu nghệ thuật huyền bí của việc bói toán. Khi tiến gần hơn, bạn có thể nghe thấy cô ấy lẩm bẩm, khi ngắm nhìn vào quả cầu thủy tinh.</string>
     <string name="FortuneTellerNPC_Gender">feminine</string>
     <string name="FortuneTellerNPC_Name">người xem bói</string>
     <string name="FortuneTellerNPC_Name_Objective">bà giải điềm</string>
@@ -901,6 +905,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Halls_TileDescBookshelf">Những cuốn sách bằng ngôn ngữ cổ xưa đang than khói trong kệ sách.</string>
     <string name="Halls_TileDescStatue">Trụ được làm từ những hộp sọ người thật. Tuyệt vời.</string>
     <string name="Halls_TileDescWater">Nó trông như dung nham, nhưng nó lạnh và có thể an toàn để chạm.</string>
+    <string name="Halls_TileGrass">Rêu Than</string>
     <string name="Halls_TileHighGrass">Nấm than hồng</string>
     <string name="Halls_TileStatue">Cột</string>
     <string name="Halls_TileWater">Dung nham lạnh</string>
@@ -2858,6 +2863,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_deco_covered_table_desc">Cái bàn gỗ với khăn trải bàn trắng đơn giản.</string>
     <string name="town_deco_crate_bottles_desc">Chai bia đã trở thành một sở thích rất phổ biến giữa các chủ quán rượu.</string>
     <string name="town_deco_crate_bottles_name">Thùng bia</string>
+    <string name="town_deco_crate_desc">Một chiếc thùng gỗ chắc chắn giữ bí mật bên trong.</string>
     <string name="town_deco_crate_name">Thùng</string>
     <string name="town_deco_crate_scrolls_name">Thùng đựng cuộn giấy</string>
     <string name="town_deco_cross_desc">Một chiếc thập giá bạc nguyên khối, biểu tượng của tôn giáo địa phương - \&quot;Các Nhân chứng của Santa Chúa Tể Vực Sâu\&quot;.</string>
@@ -3039,6 +3045,12 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
 
 
 

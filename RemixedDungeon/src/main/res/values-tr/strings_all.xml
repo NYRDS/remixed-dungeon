@@ -2698,6 +2698,7 @@ remix.30.1\n
     <string name="WndJournal_Levels">Seviyeler</string>
     <string name="WndJournal_Logbook">Kayıt defteri</string>
     <string name="WndJournal_Title">Dergi</string>
+    <string name="WndKeys_PressKey">yeni bir tuşa basın, Esc iptal eder - için:</string>
     <string name="WndLibrary_Catalogue_Instruction">Lütfen aşağıdaki kategorilerden birini seçin.</string>
     <string name="WndLibrary_Catalogue_Title">Kütüphane</string>
     <string name="WndLibrary_Codex_Btn">Hikayeler</string>
@@ -3166,6 +3167,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

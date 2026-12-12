@@ -63,6 +63,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Amulet_Info">Jimat Yendor adalah harta terkenal terkuat dengan asal muasal yang tidak diketahui. Dikatakan bahwa jimat ini dapat memenuhi semua permintaan jika kekuatan keinginan pemiliknya cukup kuat untuk \&quot;menarik\&quot;nya melakukan hal itu.</string>
     <string name="Amulet_Name">Jimat Yendor</string>
     <string name="Anathema_Info">Kata pengutamaan. Musuh yang ditandai menerima 1,5 kali lipat kerusakan dari setiap sumber — tak bertubuh dan iblis tetap tertanda lebih lama.</string>
+    <string name="Anathema_Name">Anatema</string>
     <string name="AnesthesiaBuff_Info">Tidak merasakan sakit dan tidak akan bangun dari serangan, tetapi tetap menerima kerusakan.</string>
     <string name="AnesthesiaBuff_Name">Anestesi</string>
     <string name="Anesthesia_Cast">%s jatuh ke dalam tidur yang dalam dan tanpa mimpi.</string>
@@ -3132,6 +3133,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

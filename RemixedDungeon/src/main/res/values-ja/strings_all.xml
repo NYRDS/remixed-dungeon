@@ -2797,6 +2797,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WndSettings_Handedness">手の大きさ</string>
     <string name="WndSettings_Immersive">没入モード</string>
     <string name="WndSettings_InGameUiSettings">UI設定</string>
+    <string name="WndSettings_KeyHints">ボタンにキーヒントを表示</string>
     <string name="WndSettings_Music">音楽</string>
     <string name="WndSettings_Quickslots">クイックスロット</string>
     <string name="WndSettings_RecordVideo">ビデオ録画</string>
@@ -3155,6 +3156,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

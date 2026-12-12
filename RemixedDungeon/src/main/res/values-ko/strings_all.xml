@@ -236,6 +236,7 @@
     <string name="BishopNPC_Name">성직자</string>
     <string name="BishopNPC_Name_Objective">성직자</string>
     <string name="BishopQuest_1_1_Epilogue">축복하노라, 내 아이여 — 이 밤, 불안한 죽은 자들이 너 덕분에 편히 잠들었도다. 허나 언데드의 역병은 뼈보다 깊게 자리잡고 있느니라. 다음 시련에 준비가 되면 내게 돌아오너라, 그대 상처를 위해 이 물약을 받아가거라.</string>
+    <string name="BishopQuest_1_1_InProgress">내 아이야, %2 마리의 언데드 중 %1 마리를 안식에 들게 했구나. 계속해라.</string>
     <string name="BishopQuest_1_1_Prologue">죽은 자들이 안식을 거부한다, 내 아이야. 뼈들이 감옥 복도를 걸어다니고, 썩은 것들이 네크로폴리스에서 기어 나온다. 열 구의 언데드를 안식시켜라, 그러면 네 믿음이 진실함을 알 수 있으리라.</string>
     <string name="BishopQuest_2_1_Epilogue">아, 태양의 정수라니... 향이 다시 이 교회의 공기를 달콤하게 하겠군. 그대의 헌신이 늙은이의 마음을 따뜻하게 하오. 이 물약을 받게 — 내가 직접 만들었소.</string>
     <string name="BishopQuest_2_1_InProgress">저에게 _해바라기 씨앗 세 개_를 가져오세요, 제 아이여. 제단이 기다리고 있습니다.</string>
@@ -3125,6 +3126,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 
