@@ -67,7 +67,7 @@ public class KeyNav {
 			focused.simulateClick();
 			return true;
 		}
-		Button best = pick(focused, buttons, move[0], move[1]);
+		Button best = nearest(focused, buttons, move[0], move[1]);
 		if (best != null) {
 			focus(best, true);
 		}
@@ -125,20 +125,13 @@ public class KeyNav {
 				return byY != 0 ? byY : Float.compare(ra[0], rb[0]);
 			};
 
-	/**
-	 * the button the cursor moves to: nearest in the move direction by
-	 * default; an owner with a known layout (StartScene: shields over
-	 * buttons) replaces the rule
-	 */
-	protected Button pick(Button from, List<Button> buttons, int dx, int dy) {
-		return nearest(from, buttons, dx, dy);
-	}
-
-	// nearest button in the move direction, screen space. The distance along
-	// the move axis counts full, the sideways offset double - so a row
-	// neighbour beats a far one straight ahead. Nothing strictly ahead: the
-	// button exactly level in reading order (down/right go forward, up/left
-	// go back) - staggered layouts like the title dashboard keep moving
+	// nearest button in the move direction, screen space - the cursor
+	// follows what is on screen. The distance along the move axis counts
+	// full, the sideways offset double, so the button straight ahead beats a
+	// far one off to the side. Nothing in that direction: the cursor stays
+	// (never a jump to an unrelated button)
+	// buttons of one scene live in different cameras and zooms (the title
+	// dashboard vs the corner icons) - the cursor compares screen rects
 	private static Button nearest(Button from, List<Button> buttons, int dx, int dy) {
 		float[] f = screenRect(from);
 		float fx = f[0] + f[2] / 2f;
@@ -148,8 +141,6 @@ public class KeyNav {
 
 		Button best = null;
 		float bestScore = Float.MAX_VALUE;
-		Button level = null;
-		float levelDist = Float.MAX_VALUE;
 
 		for (Button b : buttons) {
 			if (b == from) {
@@ -161,14 +152,7 @@ public class KeyNav {
 			float along = vertical ? ddy : ddx;
 			float across = vertical ? ddx : ddy;
 
-			if (along == 0) {
-				if (across * forward > 0 && Math.abs(across) < levelDist) {
-					levelDist = Math.abs(across);
-					level = b;
-				}
-				continue;
-			}
-			if (along * forward < 0) {
+			if (along == 0 || along * forward < 0) {
 				continue;
 			}
 			float score = Math.abs(along) + 2 * Math.abs(across);
@@ -177,7 +161,7 @@ public class KeyNav {
 				best = b;
 			}
 		}
-		return best != null ? best : level;
+		return best;
 	}
 
 	private List<Button> collectButtons() {

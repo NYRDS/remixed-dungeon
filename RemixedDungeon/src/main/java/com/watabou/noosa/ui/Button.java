@@ -31,11 +31,12 @@ public class Button extends Component {
 	// soft breathing light over a keyboard-focused button: the pressed look
 	// alone is too faint on dark icons, and anything drawn over or behind the
 	// art (rectangle, glow, arrow) fights the pixel style. A steady light
-	// reads as blown-out, so it slowly pulses between FOCUS_MIN and FOCUS_MAX
+	// reads as blown-out, so it breathes between FOCUS_MIN and FOCUS_MAX
+	// (a lit grey stone icon swings 73..108 of 255)
 	// (full cycle every FOCUS_PERIOD seconds). Keyboard-only, lives under the
 	// keyboard hints option
 	private static final float FOCUS_MIN = 0.06f;
-	private static final float FOCUS_MAX = 0.24f;
+	private static final float FOCUS_MAX = 0.20f;
 	private static final float FOCUS_PERIOD = 2.4f;
 	private boolean lit;
 	private float focusTime;
