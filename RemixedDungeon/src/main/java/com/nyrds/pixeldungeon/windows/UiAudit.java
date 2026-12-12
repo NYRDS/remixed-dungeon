@@ -18,7 +18,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import com.nyrds.platform.util.TrackedRuntimeException;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -42,6 +44,16 @@ public class UiAudit {
 	private static final float POS_EPS = 2.5f;
 
 	public static JSONObject dumpSceneWindows() {
+		try {
+			return dumpSceneWindowsImpl();
+		} catch (JSONException e) {
+			throw new TrackedRuntimeException(e);
+		}
+	}
+
+	// android's org.json throws a checked JSONException from put, the desktop
+	// library's does not - the throwing internals sit behind the wrappers
+	private static JSONObject dumpSceneWindowsImpl() throws JSONException {
 		JSONObject resp = new JSONObject();
 		Camera ui = PixelScene.uiCamera;
 		if (ui != null) {
@@ -90,6 +102,14 @@ public class UiAudit {
 	}
 
 	public static JSONObject dumpWindow(Window wnd) {
+		try {
+			return dumpWindowImpl(wnd);
+		} catch (JSONException e) {
+			throw new TrackedRuntimeException(e);
+		}
+	}
+
+	private static JSONObject dumpWindowImpl(Window wnd) throws JSONException {
 		JSONObject resp = new JSONObject();
 		resp.put("class", wnd.getClass().getSimpleName());
 		if (wnd instanceof ScriptedWindow) {
@@ -145,7 +165,7 @@ public class UiAudit {
 
 	private static void walk(Window wnd, Group group, Set<Gizmo> scrolled,
 	                         List<String> violations, List<JSONObject> texts,
-	                         int[] elementCount, int depth) {
+	                         int[] elementCount, int depth) throws JSONException {
 		if (depth > 16) {
 			return;
 		}
@@ -351,7 +371,7 @@ public class UiAudit {
 		return n.isEmpty() ? g.getClass().getName() : n;
 	}
 
-	private static JSONObject textRecord(Text t, float x, float y, float w, float h, boolean scrolled) {
+	private static JSONObject textRecord(Text t, float x, float y, float w, float h, boolean scrolled) throws JSONException {
 		JSONObject rec = new JSONObject();
 		rec.put("text", snippet(t.text()));
 		rec.put("lines", t.lines());
