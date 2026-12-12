@@ -68,6 +68,42 @@ public class KeyBindings {
 		return null;
 	}
 
+	/** any key that drives a cursor: rebindable WASD plus the fixed arrows/DPAD/numpad block */
+	public static int[] anyMovementDelta(int code) {
+		int[] bound = movementDelta(code);
+		if (bound != null) {
+			return bound;
+		}
+		switch (code) {
+			case KeyEvent.KEYCODE_DPAD_UP:
+			case KeyEvent.KEYCODE_NUMPAD_8:
+				return new int[]{0, -1};
+			case KeyEvent.KEYCODE_DPAD_DOWN:
+			case KeyEvent.KEYCODE_NUMPAD_2:
+				return new int[]{0, 1};
+			case KeyEvent.KEYCODE_DPAD_LEFT:
+			case KeyEvent.KEYCODE_NUMPAD_4:
+				return new int[]{-1, 0};
+			case KeyEvent.KEYCODE_DPAD_RIGHT:
+			case KeyEvent.KEYCODE_NUMPAD_6:
+				return new int[]{1, 0};
+			case KeyEvent.KEYCODE_DPAD_DOWN_LEFT:
+			case KeyEvent.KEYCODE_NUMPAD_1:
+				return new int[]{-1, 1};
+			case KeyEvent.KEYCODE_DPAD_DOWN_RIGHT:
+			case KeyEvent.KEYCODE_NUMPAD_3:
+				return new int[]{1, 1};
+			case KeyEvent.KEYCODE_DPAD_UP_LEFT:
+			case KeyEvent.KEYCODE_NUMPAD_7:
+				return new int[]{-1, -1};
+			case KeyEvent.KEYCODE_DPAD_UP_RIGHT:
+			case KeyEvent.KEYCODE_NUMPAD_9:
+				return new int[]{1, -1};
+			default:
+				return null;
+		}
+	}
+
 	/** short badge label for a keycode (toolbar hints, rebind rows) */
 	public static String label(int code) {
 		if (code >= KeyEvent.KEYCODE_A && code <= KeyEvent.KEYCODE_Z) {

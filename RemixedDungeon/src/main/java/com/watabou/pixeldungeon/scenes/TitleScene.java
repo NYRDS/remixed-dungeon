@@ -35,6 +35,7 @@ import com.watabou.pixeldungeon.ui.ModsButton;
 import com.watabou.pixeldungeon.ui.PlayGamesButton;
 import com.watabou.pixeldungeon.ui.PrefsButton;
 import com.watabou.pixeldungeon.ui.PremiumPrefsButton;
+import com.watabou.pixeldungeon.ui.SceneKeyNav;
 import com.watabou.pixeldungeon.ui.StatisticsButton;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndModInfo;
@@ -46,6 +47,7 @@ public class TitleScene extends PixelScene {
     private DonateButton btnDonate;
     private boolean changelogUpdated;
     private ChangelogButton btnChangelog;
+    private SceneKeyNav keyNav;
 
     @Override
     public void create() {
@@ -244,6 +246,10 @@ public class TitleScene extends PixelScene {
 
         Dungeon.reset();
 
+        // keyboard-only menus: arrows walk the buttons, Enter clicks
+        keyNav = new SceneKeyNav(this);
+        keyNav.seed(btnPlay);
+
         fadeIn();
 
         if(Utils.isAndroid()) {
@@ -265,6 +271,11 @@ public class TitleScene extends PixelScene {
 
     private double time = 0;
     private boolean donationAdded = false;
+
+    @Override
+    protected void onKeyPressed(int code) {
+        keyNav.handleKey(code);
+    }
 
     @Override
     public void update() {

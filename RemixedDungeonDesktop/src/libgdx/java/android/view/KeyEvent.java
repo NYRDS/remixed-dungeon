@@ -74,6 +74,12 @@ public class KeyEvent {
         return action;
     }
 
+    // desktop libgdx delivers no OS auto-repeat - GameLoop's repeat filter
+    // only ever sees the initial press on this backend
+    public int getRepeatCount() {
+        return 0;
+    }
+
     public int getKeyCode() {
         return code;
     }
