@@ -470,6 +470,236 @@ def test_shaman_drops_book(t: LibrarianQuestTester) -> bool:
 
 
 
+# -- quest 4 (bd ltfr): DM-300 gate, king spare, ritual book, endings ------
+
+
+def quest4_state(t: LibrarianQuestTester) -> str:
+    return t.run_lua(
+        'local quest = require "scripts/lib/quest" '
+        'local st = quest.state("LibrarianQuest_4_Ritual") '
+        'if st == nil then return "none" end '
+        'if st.retired then return "retired" end '
+        'if st.failed then return "failed" end '
+        'if st.completed then return "completed" end '
+        'if st.spared then return "spared" end '
+        'return "given"')
+
+
+def test_quest4_gate_waiting(t: LibrarianQuestTester) -> bool:
+    """Right after quest 3: the request is not ripe (badge + 100 turns)."""
+    t.interact_librarian()
+    time.sleep(0.5)
+    if quest4_state(t) != "none":
+        print(f"\u2717 quest 4 given too early: {quest4_state(t)}")
+        return False
+    print("\u2713 quest 4 still sealed right after quest 3")
+    return True
+
+
+def test_quest4_ripe_gives_quest(t: LibrarianQuestTester) -> bool:
+    """DM-300 slain (real kill chain) + the fuse burned: the prologue lands."""
+    t.go_to("1")
+    r = t.client.create_mob("DM300")
+    if "id" not in r:
+        print(f"\u2717 DM300 spawn failed: {r}")
+        return False
+    time.sleep(0.5)
+    t.client.kill_mob(mob_id=r["id"])
+    time.sleep(1)
+
+    badge = t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        'return tostring(RPD.checkBadge("BOSS_SLAIN_3"))')
+    if badge != "true":
+        print("\u2717 BOSS_SLAIN_3 badge missing after the DM300 kill")
+        return False
+
+    t.run_lua(
+        'local storage = require "scripts/lib/storage" '
+        'storage.gamePut("librarian_q4_timer", 100) return "ok"')
+
+    t.go_to("library_2")
+    t.place_hero_next_to_librarian()
+    t.interact_librarian()
+    time.sleep(0.5)
+    if quest4_state(t) != "given":
+        print(f"\u2717 quest 4 not given: {quest4_state(t)}")
+        return False
+    if not (t.journal_has("Journal_Librarian4") or t.journal_has("The Book of the Ritual")):
+        print("\u2717 quest 4 journal entry missing")
+        return False
+    print("\u2713 quest 4 ripe and given (badge + fuse)")
+    return True
+
+
+def test_quest4_king_spare(t: LibrarianQuestTester) -> bool:
+    """The beaten King yields below 20% hp and offers the choice; the spare
+    turns him into a passive NPC and opens his archive beside him."""
+    t.go_to("20")
+    r = t.client.create_mob("King")
+    if "id" not in r:
+        print(f"\u2717 King spawn failed: {r}")
+        return False
+    king_id = r["id"]
+    time.sleep(0.5)
+
+    t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        f"local mob = RPD.CharsList:getById({king_id}) "
+        'if mob == nil or not mob:valid() then return "no king" end '
+        "mob:damage(math.floor(mob:ht() * 0.8), RPD.Dungeon.hero) "
+        'return tostring(mob:hp())')
+
+    st = t.run_lua(
+        'local quest = require "scripts/lib/quest" '
+        'local st = quest.state("LibrarianQuest_4_Ritual") '
+        'return tostring(st ~= nil and st.offered)')
+    if st != "true":
+        print(f"\u2717 the yield offer never triggered: offered={st}")
+        return False
+
+    r = t.client._get(f"/debug/mob_script?id={king_id}&method=spare&hero=1")
+    if "error" in r:
+        print(f"\u2717 spare script method failed: {r}")
+        return False
+    time.sleep(0.5)
+
+    checks = t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        f"local mob = RPD.CharsList:getById({king_id}) "
+        'if mob == nil or not mob:valid() then return "no king" end '
+        'local lvl = RPD.Dungeon.level '
+        'local archive = 0 '
+        'local objs = lvl:getLevelObjects() '
+        'for _, o in pairs(objs) do '
+        '  if o:getEntityKind() == "KingArchive" then archive = archive + 1 end '
+        'end '
+        'return mob:hp() .. "/" .. mob:ht() .. " neutral=" .. tostring(mob:isNeutral()) .. " archive=" .. archive')
+    print("king after spare:", checks)
+    if "neutral=true" not in checks or "archive=1" not in checks:
+        print("\u2717 spared king wrong state")
+        return False
+    if not t.run_lua('local quest = require "scripts/lib/quest" '
+                     'local st = quest.state("LibrarianQuest_4_Ritual") '
+                     'return tostring(st.spared)') == "true":
+        print("\u2717 spared flag missing")
+        return False
+    print("\u2713 king spared: passive, healed, archive opened")
+    return True
+
+
+def test_quest4_archive_and_turn_in(t: LibrarianQuestTester) -> bool:
+    """The archive yields the book once; the Librarian pays the ending."""
+    t.go_to("20")
+    r = t.client._get("/debug/object_script?kind=KingArchive&method=interact&hero=1")
+    if "error" in r:
+        print(f"\u2717 archive interact failed: {r}")
+        return False
+    if t.hero_count_item("BookOfTheRitual") != 1:
+        print(f"\u2717 no book from the archive: {t.hero_count_item('BookOfTheRitual')}")
+        return False
+    t.client._get("/debug/object_script?kind=KingArchive&method=interact&hero=1")
+    if t.hero_count_item("BookOfTheRitual") != 1:
+        print("\u2717 the archive yielded twice")
+        return False
+    print("\u2713 archive yields the Book of the Ritual, once")
+
+    t.go_to("library_2")
+    t.place_hero_next_to_librarian()
+    t.interact_librarian()
+    time.sleep(0.5)
+    if quest4_state(t) != "completed":
+        print(f"\u2717 quest 4 not completed: {quest4_state(t)}")
+        return False
+    if t.hero_count_item("BookOfTheRitual") != 0:
+        print("\u2717 the book was not consumed by the turn-in")
+        return False
+    if t.hero_check_item("ScrollOfWeaponUpgrade") == "none" or t.hero_check_item("TomeOfKnowledge") == "none":
+        print("\u2717 ending rewards missing")
+        return False
+    if t.journal_has("Journal_Librarian4") or t.journal_has("The Book of the Ritual"):
+        print("\u2717 quest 4 journal entry not removed")
+        return False
+    print("\u2713 quest 4 complete: ScrollOfWeaponUpgrade + Tome awarded")
+    return True
+
+
+def test_quest4_bishop_alt(t: LibrarianQuestTester) -> bool:
+    """A second ritual book can go to the Bishop instead: destroyed, the
+    Librarian retires, PotionOfStrength + Tome."""
+    r = t.client.give_item("BookOfTheRitual")
+    if not r.get("success"):
+        print(f"\u2717 give_item failed: {r}")
+        return False
+    t.go_to("church_2")
+    mobs = t.client.get_mobs().get("mobs", [])
+    bishop = next((m for m in mobs if m.get("type") == "BishopNPC"), None)
+    if bishop is None:
+        print("\u2717 BishopNPC not found")
+        return False
+    r = t.client._get(f"/debug/mob_script?id={bishop['id']}&method=acceptRitual&hero=1")
+    if "error" in r:
+        print(f"\u2717 acceptRitual failed: {r}")
+        return False
+    time.sleep(0.5)
+    if t.hero_count_item("BookOfTheRitual") != 0:
+        print("\u2717 the book survived the Bishop")
+        return False
+    if t.hero_check_item("PotionOfStrength") == "none" or t.hero_check_item("TomeOfKnowledge") == "none":
+        print("\u2717 alt-ending rewards missing")
+        return False
+    if quest4_state(t) != "retired":
+        print(f"\u2717 quest 4 state: {quest4_state(t)}")
+        return False
+
+    t.go_to("library_2")
+    t.place_hero_next_to_librarian()
+    t.interact_librarian()
+    time.sleep(0.5)
+    print("\u2713 Bishop alt ending: book destroyed, Librarian retired, rewards paid")
+    return True
+
+
+def test_quest4_king_kill_fails(t: LibrarianQuestTester) -> bool:
+    """Killing the King without sparing him (fetch stage active) fails the
+    quest and clears the journal - no eternal InProgress soft-lock."""
+    t.run_lua(
+        'local quest = require "scripts/lib/quest" '
+        'local st = quest.state("LibrarianQuest_4_Ritual") '
+        'if st == nil then return "no state" end '
+        'st.completed = nil st.spared = nil st.offered = nil '
+        'st.retired = nil st.failed = nil '
+        'quest.state("LibrarianQuest_4_Ritual", st) '
+        'return "reset"')
+    if quest4_state(t) != "given":
+        print(f"\u2717 quest 4 state reset failed: {quest4_state(t)}")
+        return False
+
+    t.go_to("20")
+    r = t.client.create_mob("King")
+    if "id" not in r:
+        print(f"\u2717 King spawn failed: {r}")
+        return False
+    king_id = r["id"]
+    time.sleep(0.5)
+    t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        f"local mob = RPD.CharsList:getById({king_id}) "
+        'if mob == nil or not mob:valid() then return "no king" end '
+        "mob:damage(mob:hp(), RPD.Dungeon.hero) "
+        'return "killed"')
+    time.sleep(0.5)
+
+    if quest4_state(t) != "failed":
+        print(f"\u2717 killing the king did not fail the quest: {quest4_state(t)}")
+        return False
+    if t.journal_has("Journal_Librarian4"):
+        print("\u2717 quest 4 journal entry survived the king's death")
+        return False
+    print("\u2713 king killed without sparing: quest failed, journal cleared")
+    return True
+
+
 def run_all_tests(t: LibrarianQuestTester) -> Dict[str, bool]:
     results = {}
 
@@ -511,8 +741,21 @@ def run_all_tests(t: LibrarianQuestTester) -> Dict[str, bool]:
             results["quest3_turn_in_and_tome"] = test_quest3_turn_in_and_tome(t)
 
     if results.get("quest3_turn_in_and_tome"):
-        t.place_hero_next_to_librarian()
         results["shaman_drops_book"] = test_shaman_drops_book(t)
+
+    # quest 4 continues the same run right after quest 3
+    if results.get("shaman_drops_book"):
+        t.go_to("library_2")
+        t.place_hero_next_to_librarian()
+        results["quest4_gate_waiting"] = test_quest4_gate_waiting(t)
+        if results.get("quest4_gate_waiting"):
+            results["quest4_ripe_gives_quest"] = test_quest4_ripe_gives_quest(t)
+        if results.get("quest4_ripe_gives_quest"):
+            results["quest4_king_spare"] = test_quest4_king_spare(t)
+            if results.get("quest4_king_spare"):
+                results["quest4_archive_and_turn_in"] = test_quest4_archive_and_turn_in(t)
+                results["quest4_bishop_alt"] = test_quest4_bishop_alt(t)
+                results["quest4_king_kill_fails"] = test_quest4_king_kill_fails(t)
 
     return results
 

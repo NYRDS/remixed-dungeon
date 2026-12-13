@@ -1,0 +1,16 @@
+{
+  "kind":"CustomObject",
+
+  "script": "king_archive",
+  "layer" : 0,
+  "appearance": {
+    "desc": {
+      "desc": "KingArchive_Description",
+      "name": "KingArchive_Name"
+    },
+    "sprite":{
+      "textureFile": "levelObjects/objects.png",
+      "imageIndex" : 18
+    }
+  }
+}

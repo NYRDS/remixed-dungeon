@@ -216,6 +216,7 @@ public abstract class Level implements Bundlable {
 	}
 
 
+	@LuaInterface
 	public void putLevelObject(String kind, int cell) {
 		putLevelObject(LevelObjectsFactory.createCustomObject(this, kind, cell));
 	}

@@ -165,10 +165,45 @@ local dialog = function(index)
 end
 
 
+-- bd ltfr: the book handover body - the dialog callback and the spare
+-- script method both land here
+local acceptRitualBody = function(npc, chr)
+    local book = chr:checkItem("BookOfTheRitual")
+    book:removeItemFrom(chr)
+    local quest4 = require "scripts/lib/quest"
+    local st4 = quest4.state("LibrarianQuest_4_Ritual")
+    st4.retired = true
+    quest4.state("LibrarianQuest_4_Ritual", st4)
+    RPD.Journal:remove(RPD.textById("Journal_Librarian4"))
+
+    chr:collectAnimated(RPD.item("PotionOfStrength", 1))
+    chr:collectAnimated(RPD.item("TomeOfKnowledge", 1))
+    RPD.showQuestWindow(npc, "Bishop_Ritual_Accepted")
+end
+
 return mob.init({
     interact = function(self, chr)
         client = chr
         npc = self
+
+        -- bd ltfr alternate ending: the ritual book handed to the Bishop -
+        -- destroyed, the Librarian retires, the hero takes the rewards
+        local quest4 = require "scripts/lib/quest"
+        local st4 = quest4.state("LibrarianQuest_4_Ritual")
+        if st4 ~= nil and not st4.completed and not st4.failed and not st4.retired
+                and chr:checkItem("BookOfTheRitual"):quantity() > 0 then
+            RPD.chooseOption(function(index)
+                if index ~= 0 then
+                    return
+                end
+                acceptRitualBody(npc, chr)
+            end,
+            self:getName(),
+            RPD.textById("Bishop_Ritual_Ask"),
+            RPD.textById("Bishop_Ritual_Yes"),
+            RPD.textById("Bishop_Ritual_No"))
+            return
+        end
 
         local data = mob.restoreData(self)
 
@@ -320,6 +355,13 @@ return mob.init({
                 "Bishop_not_interested"
         )
     end,
+    -- bd ltfr alt ending, as a script method: the dialog callback and
+    -- /debug/mob_script ride the same path. Script dispatch lands
+    -- (module, npc, hero) - the hero is arg 2.
+    acceptRitual = function(_, npc, hero)
+        acceptRitualBody(npc, hero)
+    end,
+
     die = function(self, cause)
         local hero = RPD.Dungeon.hero
         hero:ht(math.max(hero:ht()/2,1))

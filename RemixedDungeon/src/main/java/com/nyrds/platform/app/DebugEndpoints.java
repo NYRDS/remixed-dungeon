@@ -5960,6 +5960,59 @@ public class DebugEndpoints {
     }
 
     /** Java-side script dispatch probe; lua_eval can't call java varargs. */
+    // runs a script method on a mob by id (bd ltfr: drive the King spare
+    // flow headless); hero=1 binds Dungeon.hero() for hero-taking methods,
+    // string-returning methods (info-style probes) ride back as result
+    public static NanoHTTPD.Response handleMobScript(NanoHTTPD.IHTTPSession session) {
+        String query = session.getQueryParameterString();
+        String id = null, method = null;
+        boolean withHero = false;
+        if (query != null) {
+            for (String param : query.split("&")) {
+                if (param.startsWith("id=")) {
+                    id = param.substring(3);
+                } else if (param.startsWith("method=")) {
+                    method = param.substring(7);
+                } else if (param.equals("hero=1")) {
+                    withHero = true;
+                }
+            }
+        }
+        if (id == null || method == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                "{\"error\":\"Missing id or method parameter\"}");
+        }
+
+        final String fId = id, fMethod = method;
+        final boolean fWithHero = withHero;
+        final String[] json = new String[1];
+
+        GameLoop.pushUiTaskAndWait(() -> {
+            try {
+                Char mob = CharsList.getById(Integer.parseInt(fId));
+                if (mob == null || !mob.valid()) {
+                    json[0] = String.format("{\"error\":\"no char with id %s\"}", fId);
+                    return;
+                }
+                // single dispatch: runOptional executes and captures
+                String result = fWithHero
+                        ? mob.getScript().runOptional(fMethod, "", Dungeon.hero())
+                        : mob.getScript().runOptional(fMethod, "");
+                if (result != null && !result.isEmpty()) {
+                    json[0] = String.format(
+                        "{\"success\":true,\"id\":\"%s\",\"method\":\"%s\",\"result\":%s}",
+                        fId, fMethod, JSONObject.quote(result));
+                } else {
+                    json[0] = String.format("{\"success\":true,\"id\":\"%s\",\"method\":\"%s\"}", fId, fMethod);
+                }
+            } catch (Exception e) {
+                json[0] = String.format("{\"error\":\"%s\"}", e.getMessage());
+            }
+        });
+
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", json[0]);
+    }
+
     public static NanoHTTPD.Response handleObjectScript(NanoHTTPD.IHTTPSession session) {
         String query = session.getQueryParameterString();
         String kind = null, method = null;

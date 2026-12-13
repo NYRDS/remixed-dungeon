@@ -27,4 +27,13 @@ public class PortalHelper {
         InterlevelScene.returnTo = new Position(returnTo);
         InterlevelScene.Do(InterlevelScene.Mode.RETURN);
     }
+
+    // script-side teleport without a portal (Book of the Ritual survival
+    // branch: survive at 1 HP, teleported to the surface - bd ltfr); the
+    // hero is not remembered as a portal visitor
+    @LuaInterface
+    public static void travelHero(Hero hero, Position target) {
+        InterlevelScene.returnTo = new Position(target);
+        InterlevelScene.Do(InterlevelScene.Mode.RETURN);
+    }
 }

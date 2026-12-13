@@ -11,6 +11,41 @@ local RPD = require "scripts/lib/commonClasses"
 local mob = require "scripts/lib/mob"
 local kstate = require "scripts/ai/KingPedestal"
 
+local QUEST_4 = "LibrarianQuest_4_Ritual"
+
+-- bd ltfr: on the quest 4 fetch the beaten king may be spared - he yields
+-- below 20% hp, offers the choice once, and a spared king turns into a
+-- passive NPC who opens his personal archive right where he stands.
+local function quest4FetchStage()
+    local quest = require "scripts/lib/quest"
+    local st = quest.state(QUEST_4)
+    if st == nil or st.completed or st.failed then
+        return false
+    end
+    return not st.spared
+end
+
+local function spareKing(self)
+    local quest = require "scripts/lib/quest"
+    local st = quest.state(QUEST_4)
+    st.spared = true
+    quest.state(QUEST_4, st)
+
+    self:heal(self:ht(), self)
+    self:setFraction(RPD.Fraction.NEUTRAL)
+    RPD.setAi(self, "NpcDefault")
+
+    -- the archive: one bookshelf beside the king
+    local level = RPD.Dungeon.level
+    local cell = level:getEmptyCellNextTo(self:getPos())
+    if cell ~= -1 and level:getTopLevelObject(cell) == nil then
+        level:putLevelObject("KingArchive", cell)
+    end
+
+    RPD.glogp(RPD.textById("King_Spared"))
+    self:yell(RPD.textById("King_Info4"))
+end
+
 return mob.init{
     spawn = function(self, level)
         local bag = self:getBelongings()
@@ -40,7 +75,56 @@ return mob.init{
         end
     end,
 
+    -- the spare, as a script method: the spare dialog callback rides the
+    -- same path (and /debug/mob_script can drive it headless). Script
+    -- dispatch lands (module, mob, hero) - the mob is arg 1.
+    spare = function(_, king)
+        spareKing(king)
+    end,
+
+    damage = function(self, dmg, src)
+        -- onDamage fires BEFORE the damage applies: the yield reads the
+        -- post-hit hp
+        if not quest4FetchStage() then
+            return
+        end
+        local postHp = self:hp() - dmg
+        if postHp <= 0 or postHp * 5 > self:ht() then
+            return
+        end
+
+        local quest = require "scripts/lib/quest"
+        local st = quest.state(QUEST_4)
+        if st.offered then
+            return
+        end
+        st.offered = true
+        quest.state(QUEST_4, st)
+
+        local npc = self
+        RPD.chooseOption(function(index)
+            if index == 0 then
+                spareKing(npc)
+            end
+            -- index 1 (or closed dialog): the fight goes on
+        end,
+        npc:getName(),
+        RPD.textById("King_SpareAsk"),
+        RPD.textById("King_Spare_Yes"),
+        RPD.textById("King_Spare_No"))
+    end,
+
     die = function(self, cause)
+        -- a king killed without the spare takes the book's whereabouts with
+        -- him: the fetch can never complete, so the quest fails instead of
+        -- hanging InProgress forever
+        if quest4FetchStage() then
+            local quest = require "scripts/lib/quest"
+            local st = quest.state(QUEST_4)
+            st.failed = true
+            quest.state(QUEST_4, st)
+            RPD.Journal:remove(RPD.textById("Journal_Librarian4"))
+        end
         RPD.CharUtils:validateBossSlain("BOSS_SLAIN_4")
         self:yell(RPD.format("King_Info1", RPD.Dungeon.hero:getHeroClass():title()))
     end,

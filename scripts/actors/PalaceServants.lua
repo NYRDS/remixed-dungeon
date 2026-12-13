@@ -24,9 +24,7 @@ local function flipAllServants()
     if truceBroken then return end
     truceBroken = true
     local level = RPD.Dungeon.level
-    local iter = level.mobs:iterator()
-    while iter:hasNext() do
-        local m = iter:next()
+    for _, m in pairs(level:getMobs()) do
         if servantKinds[m:getEntityKind()] and m:friendly(RPD.Dungeon.hero) then
             m:setFraction(RPD.Fraction.DUNGEON)
             RPD.setAi(m, "Hunting")
@@ -48,9 +46,10 @@ return actor.init({
         -- caveman: servants turn hostile ONLY if one took damage (hero, pet, env).
         -- Being armed does NOT automatically trigger hostility — only violence does.
         -- (The armed/unarmed distinction controls chess vs boss fight, not servant mood.)
-        local iter = level.mobs:iterator()
-        while iter:hasNext() do
-            local m = iter:next()
+        -- getMobs(): a lua table - level.mobs' keySet view is a private
+        -- class whose iterator luaj cannot reflect on JVMs that do not
+        -- open java.util (the catalogue-window trap, bd klsx)
+        for _, m in pairs(level:getMobs()) do
             local kind = m:getEntityKind()
             if servantKinds[kind] and m:friendly(RPD.Dungeon.hero) then
                 if m:hp() < m:ht() then

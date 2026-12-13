@@ -13,10 +13,12 @@ local quest = require "scripts/lib/quest"
 local QUEST_1 = "LibrarianQuest_1_Purification"
 local QUEST_2 = "LibrarianQuest_2_Codices"
 local QUEST_3 = "LibrarianQuest_3_Spellbook"
+local QUEST_4 = "LibrarianQuest_4_Ritual"
 
-local PURITY_NEEDED   = 3
-local CODEX_NEEDED    = 3
+local PURITY_NEEDED    = 3
+local CODEX_NEEDED     = 3
 local SPELLBOOK_NEEDED = 1
+local FUSE_TURNS       = 100
 
 -- turn the requested quantity in from a stack (split it when the hero has
 -- more than needed)
@@ -86,6 +88,52 @@ local function hasMonocle(chr)
     return false
 end
 
+-- quest 4 (bd ltfr): the Book of the Ritual from the Dwarf King archive;
+-- gated on DM-300 and ~100 turns after the quest 3 delivery
+local function quest4(self, chr)
+    local st = quest.state(QUEST_4)
+
+    if st == nil then
+        local storage = require "scripts/lib/storage"
+        local timer = storage.gameGet("librarian_q4_timer") or 0
+        if not RPD.checkBadge("BOSS_SLAIN_3") or timer < FUSE_TURNS then
+            RPD.showQuestWindow(self, "LibrarianQuest_4_Waiting")
+            return
+        end
+        RPD.showQuestWindow(self, "LibrarianQuest_4_Prologue")
+        quest.give(QUEST_4, chr)
+        RPD.Journal:add(RPD.textById("Journal_Librarian4"))
+        return
+    end
+
+    if st.retired then
+        RPD.showQuestWindow(self, "LibrarianQuest_4_Retired")
+        return
+    end
+
+    if st.failed then
+        RPD.showQuestWindow(self, "LibrarianQuest_4_Failed")
+        return
+    end
+
+    if not quest.isCompleted(QUEST_4) then
+        if countItems(chr, "BookOfTheRitual") >= 1 then
+            takeItemsByKind(chr, "BookOfTheRitual", 1)
+            chr:collectAnimated(RPD.item("ScrollOfWeaponUpgrade", 1))
+            chr:collectAnimated(RPD.item("TomeOfKnowledge", 1))
+            RPD.showQuestWindow(self, "LibrarianQuest_4_Epilogue")
+            quest.complete(QUEST_4)
+            RPD.Journal:remove(RPD.textById("Journal_Librarian4"))
+        else
+            RPD.showQuestWindow(self, "LibrarianQuest_4_InProgress")
+        end
+        return
+    end
+
+    -- the whole chain is done
+    RPD.showQuestWindow(self, "LibrarianNPC_Message_Instruction")
+end
+
 -- quest 3: the gnoll shamans' spell book, for the Tome + the upper floor
 local function quest3(self, chr)
     local st = quest.state(QUEST_3)
@@ -104,6 +152,8 @@ local function quest3(self, chr)
             RPD.showQuestWindow(self, "LibrarianQuest_3_Epilogue")
             quest.complete(QUEST_3)
             RPD.Journal:remove(RPD.textById("Journal_Librarian3"))
+            -- quest 4 ripens ~100 turns after this delivery (bd ltfr)
+            RPD.permanentBuff(chr, "LibrarianTimer")
         else
             RPD.showQuestWindow(self, "LibrarianQuest_3_InProgress")
         end
@@ -111,7 +161,7 @@ local function quest3(self, chr)
     end
 
     -- quest 3 done; quest 4 (bd ltfr) takes over here
-    RPD.showQuestWindow(self, "LibrarianNPC_Message_Instruction")
+    quest4(self, chr)
 end
 
 -- quest 2: the Monocle handout, then 3 codices for the Polished Monocle
