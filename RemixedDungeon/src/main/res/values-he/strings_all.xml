@@ -507,6 +507,7 @@
     <string name="HeroClass_GnollPerks_4">גנולים לא תוקפים גנולים אחרים אלא אם כן הותקפו</string>
     <string name="HeroClass_Hun">ציידת</string>
     <string name="HeroClass_HunPerks_1">ציידות מתחילות עם בומרנג ייחודי שניתן לשדרג.</string>
+    <string name="HeroClass_HunPerks_2">ציידות מיומנות בכלי נשק טווח ומקבלות בונוס נזק מעוצמה עודפת בעת השימוש בהם.</string>
     <string name="HeroClass_HunPerks_3">ציידות מרוויחות יותר בריאות מטללים.</string>
     <string name="HeroClass_HunPerks_4">ציידות חשות מפלצות סמוכות אפילו אם הן מוסתרות מאחורי מכשולים.</string>
     <string name="HeroClass_MagPerks_2">כשנאכל, כל פריט מזון משחזר 1 טעינה לכל השרביטים במלאי.</string>
@@ -515,6 +516,7 @@
     <string name="HeroClass_NecromancerPerks_0">נקרומנטרים מתחילים עם 15 נקודות בריאות.</string>
     <string name="HeroClass_NecromancerPerks_3">נקרומנטרים מתחילים עם מפתח שלד ברמה 7.</string>
     <string name="HeroClass_None">אזרח פשוט</string>
+    <string name="HeroClass_PlagueDoctorPerks_3">שיקויי [yellow:ריפוי], [yellow:גז שיתוק] ו-[yellow:גז רעיל] מזוהים מראש.</string>
     <string name="HeroClass_PlagueDoctorPerks_4">רופאי הדבר סובלים מקנסות דיוק חמורים ללא המסור העצמות האהוב ביד, ואינם יכולים להשתמש בנשק מטווח.</string>
     <string name="HeroClass_Priest">כומר</string>
     <string name="HeroClass_PriestPerks_5">כהנים מתחילים עם 12 נקודות מאנה.</string>
@@ -571,6 +573,7 @@
     <string name="IceElemental_Gender">masculine</string>
     <string name="IceElemental_Name_Objective">אלמנטל קרח</string>
     <string name="IceGuardianCoreModule_Info">זוהי מבנה מורכב עשוי מקרח קסום. אבן זוהרת ממוקמת בתוך ההמצאה הנפלאה הזו.</string>
+    <string name="IceGuardianCoreModule_Name">ליבת שומר הקרח</string>
     <string name="IceGuardianCore_Gender">masculine</string>
     <string name="IceGuardian_Gender">masculine</string>
     <string name="IceGuardian_Name_Objective">שומר קרח</string>
@@ -586,6 +589,7 @@
     <string name="InnKeeperNPC_Name_Objective">בעל הפונדק</string>
     <string name="InnServant_Phrase_1">אוף, עדיין יש כל כך הרבה מה לעשות!</string>
     <string name="InnServant_Phrase_2">השיכור הזה משגע אותי!</string>
+    <string name="InterLevelScene_Descending">יורד...</string>
     <string name="InterLevelScene_ErrorGeneric">משהו השתבש...</string>
     <string name="InterLevelScene_Falling">נופלים...</string>
     <string name="InterLevelScene_FileNotFound">הקובץ לא נמצא. מסיבה כלשהי...</string>
@@ -594,6 +598,7 @@
     <string name="InventoryScroll_No">לא, שיניתי את דעתי</string>
     <string name="InvisibilityBuff_Info">בלתי נראה לחלוטין, מה שיכול לעזור להימנע מסכנות או להפוך לאחת.</string>
     <string name="InvisibilityBuff_Name">בלתי נראה</string>
+    <string name="IronKey_FromDepth">מפתח ברזל מהקומה %d</string>
     <string name="Item_ACDrop">להפיל</string>
     <string name="Item_ACPickup">לקחת</string>
     <string name="Item_DirThrow">בחר כיוון זריקה</string>
@@ -680,6 +685,7 @@
     <string name="MageArmor_Name">גלימת קוסם</string>
     <string name="MageArmor_NotMage">רק קוסמים יכולים להשתמש בשריון זה!</string>
     <string name="MagicTorch_Name">לפיד קסם</string>
+    <string name="MailArmor_Name">שריון שרשרת</string>
     <string name="ManaRegenerationBuff_Info">פונקציית התחדשות המאנה קיימת בצורת באפ כדי להקל על הדברים.</string>
     <string name="MedicineMask_Name">מסכה כירורגית</string>
     <string name="MedicineMask_Obtained">התקבלה מסכה כירורגית</string>
@@ -724,10 +730,12 @@
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">נזיר גמד</string>
     <string name="Monk_Name_Objective">נזיר גמד</string>
+    <string name="MoongraceBuff_Info">האוויר מסביב נעשה רווי יותר, מה שמאפשר ריכוז טוב יותר ושיקום עתודות קסם.</string>
     <string name="MoongraceBuff_Name">מָן שָׁמַיִם</string>
     <string name="Moongrace_Name">ברכת הירח</string>
     <string name="Multiplicity_Txt">%s של ריבוי</string>
     <string name="Mushroom_Eat_Message">הפטרייה הזו בטעם מוזר!</string>
+    <string name="MysteryMeat_Info">אכול על אחריותך בלבד!</string>
     <string name="MysteryMeat_Info2">אתה לא מרגיש את הרגליים שלך!</string>
     <string name="NatureArmorSpell_Info">גם האלפים יכולים להיות קשוחים, במיוחד כשהם מוגנים על ידי האם טבע עצמה.</string>
     <string name="NecromancerArmor_Info">שריון זה יאפשר לנקרומנסר לזמן עד שני משרתי מוות בעלות של 5 נשמות כל אחד. משרתים מתים אלה ילכו בעקבות אדונם ויתקפו את אויביו. משרתי המוות הופכים חזקים יותר עם כל רמה של הגיבור.</string>
@@ -773,6 +781,7 @@
     <string name="Pasty_Name_Objective">מאפה בשר</string>
     <string name="PetInventory_ACTakeFromPet">קח מהחיה</string>
     <string name="PetInventory_GaveItem">נתת %1 ל-%2</string>
+    <string name="PetInventory_HeroBackpackFull">התרמיל שלך מלא</string>
     <string name="PetInventory_PetBackpackFull">התיק של חיית המחמד מלא</string>
     <string name="PetInventory_Title">מלאי חיית מחמד</string>
     <string name="PetInventory_TooFar">רחוק מדי מחיית המחמד</string>
@@ -835,6 +844,7 @@
     <string name="PotionOfMindVision_Apply2">משהו אומר לך שאתה היצור החי היחיד ברמה זו כרגע.</string>
     <string name="PotionOfMindVision_Info">לאחר שתיית השיקוי, תודעתך תתכוונן לחתימה העל-חושית של יצורים מרוחקים, ותאפשר לך לחוש נוכחויות ביולוגיות דרך קירות. בנוסף, שיקוי זה יאפשר לך לראות דרך קירות ודלתות סמוכים.</string>
     <string name="PotionOfPurity_NoSmell">הפסקת להרגיש ריחות\!</string>
+    <string name="Potion_ACMoisten">להרטיב</string>
     <string name="Potion_Beneficial">שיקוי מועיל</string>
     <string name="Potion_Colors_1">אָדוֹם כֵּהֶה</string>
     <string name="Potion_Colors_11">כסוף</string>
@@ -879,6 +889,7 @@
     <string name="RatKing_Info1">אני לא ישן!</string>
     <string name="RatKing_Info2">מה זה? אין לי זמן לשטויות האלה. הממלכה שלי לא תשלוט בעצמה!</string>
     <string name="RatSkull_Info">זה יכול להיות גביע ציד נחמד, אבל זה מריח רע מכדי לתלות את זה על הקיר.</string>
+    <string name="RatSkull_Name">גולגולת עכברוש ענקית</string>
     <string name="Rat_Desc">חולדות כיס הן תוקפניות, אך די חלשות — הן תושבות הביוב. הן עלולות להיות מסוכנות רק בכמויות גדולות.</string>
     <string name="Rat_Gender">feminine</string>
     <string name="Rat_Name">חולדת כיס</string>
@@ -913,6 +924,7 @@
     <string name="Ring_Gems_1">אופל</string>
     <string name="Ring_Gems_9">ספיר</string>
     <string name="Ring_Identify">כעת אתה מכיר מספיק את %1$s כדי לזהות אותו. זהו %2$s.</string>
+    <string name="Ring_Info">טבעת מתכת זו מעוטרת באבן %s גדולה הנוצצת בחשיכה. מי יודע איזו השפעה יש לה כשעונדים אותה?</string>
     <string name="Ring_Info1">אתה יכול לענוד רק 2 טבעות בו-זמנית</string>
     <string name="Ring_Info2">ה-%1$s שלך מתהדק סביב האצבע שלך בכאב</string>
     <string name="Roar_Name">שאגה</string>
@@ -1113,6 +1125,7 @@
     <string name="Stylus_Info">עט מיסטי זה עשוי מאבן כהה וקשה במיוחד. בעזרתו ניתן לחרוט גליף או רונה, אך העט הוא זה שקובע מה ייחרט, לא אתה.</string>
     <string name="Stylus_Inscribed">אתה חרת את %1 על %2 שלך</string>
     <string name="Succubus_Gender">masculine</string>
+    <string name="Succubus_Name">סוקובוס</string>
     <string name="SummonBeast_AtYourCommand">לפקודתך!</string>
     <string name="SummonBeast_Name">קריאת החיה</string>
     <string name="Sungrass_Desc">סונגראס ידוע בסגולות הריפוי של מיציו.</string>
@@ -1136,6 +1149,7 @@
     <string name="TitleScene_Play">שחק</string>
     <string name="TomeOfKnowledge_Name">ספר הידע</string>
     <string name="TomeOfMastery_ACRead">קרא</string>
+    <string name="TomeOfMastery_Blinded">אי אפשר לקרוא כשאתה עיוור</string>
     <string name="TomeOfMastery_Choose">בחרת את דרך %s!</string>
     <string name="TomeOfMastery_Info">ספר עור בלוי זה אינו עבה במיוחד, אך אתה חש בדרך כלשהי שניתן ללמוד ממנו רבות. זכור עם זאת שקריאת כרך זה עשויה לדרוש זמן מה.</string>
     <string name="Toolbar_Info1">אתה לא יודע מה יש שם.</string>
@@ -1286,6 +1300,7 @@
     <string name="WndItemAlchemy_Transmute">התמרה</string>
     <string name="WndJournal_Levels">רמות</string>
     <string name="WndJournal_Logbook">ספר רישום</string>
+    <string name="WndKeys_Action_Rest">מנוחה</string>
     <string name="WndLibrary_Catalogue_Instruction">אנא בחר אחת מהקטגוריות למטה.</string>
     <string name="WndLibrary_Catalogue_Title">ספרייה</string>
     <string name="WndLibrary_Codex_Btn">סיפורים</string>
@@ -1826,6 +1841,21 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

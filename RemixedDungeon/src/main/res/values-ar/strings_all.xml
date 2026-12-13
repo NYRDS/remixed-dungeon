@@ -183,6 +183,7 @@
     <string name="BoneSaw_Name">منشار العظام</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">عند رميها على العدو، سيعود هذا القذيفة الخشبية المسطحة والمقوسة إلى يد راميها.</string>
+    <string name="Bounce_Txt">%s من الارتداد</string>
     <string name="Bow_Info1">هذا سلاح بعيد المدى. لا يفيد أحدًا إلا الجنّيات في المدى القريب جدًا. امتلاك قوس مسلّح يتيح لك إطلاق السهام.\n\n</string>
     <string name="Bowknot_Info">شريط وردي لامع جميل مربوط بعقدة ومثبت بدبوس شعر.</string>
     <string name="Bowknot_Name">عقدة قوس</string>
@@ -353,6 +354,7 @@
     <string name="DeathKnight_Gender">masculine</string>
     <string name="Death_Name_0">مروع %s</string>
     <string name="Death_Name_1">مريع %s</string>
+    <string name="Death_Name_2">%s المريع</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">ميت صغير</string>
     <string name="Deathling_Name_Objective">ميت صغير</string>
@@ -375,6 +377,7 @@
     <string name="DreadKnight_Gender">masculine</string>
     <string name="DreadKnight_Name">فارس الرعب</string>
     <string name="DreadKnight_Name_Objective">فارس الرعب</string>
+    <string name="Dreamweed_Desc">عند لمس عشبة الحلم، تفرز سحابة براقة من الغاز المحير.</string>
     <string name="Dreamweed_Name">عشب الدوار</string>
     <string name="DriedRoseBuff_Info">الوردة تبدو ساحرة جداً.</string>
     <string name="DriedRose_Info2"> ولم تفقد سحرها. تبدو جميلة جدًا، لدرجة أنك تريد الاحتفاظ بها إلى الأبد.</string>
@@ -615,6 +618,7 @@
     <string name="IntroScene_Txt">سعى العديد من الأبطال من جميع الأنواع إلى المغامرة في الزنزانة قبلك. عاد بعضهم بالكنوز والتحف السحرية، لكن معظمهم لم يُسمع عنهم منذ ذلك الحين. لكن لم ينجح أحد في استعادة تميمة يندور، التي يُقال إنها مخبأة في أعماق الزنزانة.\n\nأنت تعتبر نفسك جاهزًا للتحدي، والأهم من ذلك، تشعر أن الحظ يبتسم لك. حان الوقت لبدء مغامرتك الخاصة!</string>
     <string name="InventoryScroll_No">لا، غيّرت رأيي</string>
     <string name="InvisibilityBuff_Info">مخفي تماماً، مما قد يساعد في تجنب الأخطار أو أن تصبح خطراً بحد ذاته.</string>
+    <string name="IronKey_FromDepth">مفتاح حديدي من العمق %d</string>
     <string name="IronKey_Info">النقرات على هذه المفتاح الحديدي العتيق مهترئة جيدًا؛ وحبلها الجلدي بالي من القدم. أي باب قد تفتح؟</string>
     <string name="Item_ACDrop">إسقاط</string>
     <string name="Item_DirThrow">اختر اتجاه الرمي</string>
@@ -874,6 +878,7 @@
     <string name="PotionOfMight_Name">جرعة القوة</string>
     <string name="PotionOfMight_StaApply">+1 قوة، +5 صحة</string>
     <string name="PotionOfMindVision_Apply2">تشعر لسبب ما بأنك الكائن الحي الوحيد في هذا المستوى حاليًا.</string>
+    <string name="PotionOfMindVision_Info">بعد شرب هذا، سيتناغم عقلك مع التوقيع النفسي للكائنات البعيدة، مما يمكنك من استشعار الحضور البيولوجي عبر الجدران. كما سيسمح لك هذا الشراب برؤية ما وراء الجدران والأبواب القريبة.</string>
     <string name="PotionOfMindVision_Name">جرعة رؤية العقل</string>
     <string name="PotionOfPurity_Info">سيعمل هذا الترياق بسرعة على تحييد جميع الغازات الضارة في نطاق التأثير. شربه سيمنحك مناعة مؤقتة ضد هذه الغازات.</string>
     <string name="PotionOfStrength_Name">جرعة القوة</string>
@@ -1098,6 +1103,7 @@
     <string name="Spell_SelectAChar">اختر هدفًا.</string>
     <string name="Spells_NotEnoughSP">ليس لديك ما يكفي من المانا لإلقاء تعويذة \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">لا يمكنك تنفيذ %s عندما تنفصل روحك عن جسدك.</string>
+    <string name="Spells_NotTooFast">%s ليس جاهزًا للاستخدام بعد</string>
     <string name="Spells_SummonLimitReached">%1$s: تم الوصول لحد الاستدعاء (الحد الأقصى الحالي: %2$d)!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderCharm_Name">تعويذة العنكبوت</string>
@@ -1132,6 +1138,7 @@
     <string name="StartScene_Load">تحميل اللعبة</string>
     <string name="StartScene_New">لعبة جديدة</string>
     <string name="StartScene_No">لا، العودة إلى القائمة الرئيسية</string>
+    <string name="StartScene_UnlockElf">لإلغاء قفل هذا الصنف، اهزم ملك الدايفز زعيمًا باستخدام أي صنف آخر</string>
     <string name="StartScene_WinGame">لفتح \&quot;التحديات\&quot;، أكمل اللعبة مع أي فئة شخصية.</string>
     <string name="Statue_Desc">قد تظن أنها مجرد تمثال قبيح آخر في هذا الزنزانة، لكن عينيها الحمراء المتوهجة تكشف حقيقتهما. بينما التمثال نفسه مصنوع من الحجر، الـ _%s_ الذي يحمله يبدو حقيقياً.</string>
     <string name="Statue_Gender">feminine</string>
@@ -1162,6 +1169,7 @@
     <string name="Tamahawk_Name">فأس توماهوك</string>
     <string name="Tengu_Gender">masculine</string>
     <string name="Tengu_Info2">أمسكت بك، %s!</string>
+    <string name="Tengu_Info3">أمسكتك، %s!</string>
     <string name="Thief_Carries">\n\n%1 يحمل _%2. مسروق بالطبع.</string>
     <string name="Thief_Desc">المستويات الأعمق من الزنزانة كانت دائماً ملاذاً لجميع أنواع المجرمين. ليس كل منهم استطاع الحفاظ على عقله أثناء فترات طويلة بعيدة عن ضوء النهار. منذ زمن بعيد، نسي هؤلاء اللصوص وقطاع الطرق المجانين من هم ولماذا يسرقون.</string>
     <string name="Thief_Gender">masculine</string>
@@ -1321,6 +1329,7 @@
     <string name="WndLibrary_Catalogue_Instruction">يرجى اختيار واحدة من الفئات أدناه.</string>
     <string name="WndLibrary_Codex_Btn">قصص</string>
     <string name="WndLibrary_Items_Btn">العناصر</string>
+    <string name="WndLibrary_Levels_Btn">المهجع</string>
     <string name="WndLibrary_Mobs_Btn">وحوش</string>
     <string name="WndLocalModInstall_text">اختر الدليل لتثبيت المود منه</string>
     <string name="WndLocalModInstall_title">تثبيت التعديل من دليل محلي</string>
@@ -1458,6 +1467,7 @@
     <string name="town_deco_counter_desc">يحافظ على مسافة جيدة بينك وبين الشخص الواقف خلفه.</string>
     <string name="town_deco_counter_name">كونتر</string>
     <string name="town_deco_crate_bottles_name">صندوق بيرة</string>
+    <string name="town_deco_crate_scrolls_desc">هذا الصندوق ممتلئ حتى الحافة بالمعرفة السرية.</string>
     <string name="town_deco_crossroad_desc">عمود خشبي بسيط عليه لوائح على شكل سهم، وقد باهت النص عليها منذ زمن طويل، ربما بسبب قسوة الطقس.</string>
     <string name="town_deco_door_name">باب</string>
     <string name="town_deco_dungeon_door_desc">مدخل إلى الزنزانة.</string>
@@ -1472,6 +1482,7 @@
     <string name="town_deco_flowerinthepot_desc">زهرة زينة ذات نكهة حلوة</string>
     <string name="town_deco_flowerinthepot_name">زهرة في وعاء</string>
     <string name="town_deco_glass_stained_name">زجاج ملون</string>
+    <string name="town_deco_grave_desc">شاهد قبر قياسي، عليه نقش متآكل.</string>
     <string name="town_deco_grave_name">قبر</string>
     <string name="town_deco_hay_name">قش</string>
     <string name="town_deco_ladder_desc">سلم قديم، يبدو غير موثوق به.</string>
@@ -1532,6 +1543,17 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
+
+
+
+
+
+
 
 
 

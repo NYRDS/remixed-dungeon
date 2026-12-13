@@ -2660,6 +2660,7 @@ remix.31.1\n
     <string name="WndKeys_Action_Inventory">背包</string>
     <string name="WndKeys_Action_MoveLeft">向左移动</string>
     <string name="WndKeys_Action_MoveUp">向上移动</string>
+    <string name="WndKeys_PressKey">按下新按键，Esc 取消 - 用于：</string>
     <string name="WndLibrary_Catalogue_Instruction">选择下列一项查看。</string>
     <string name="WndLibrary_Catalogue_Title">图书馆</string>
     <string name="WndLibrary_Codex_Btn">故事</string>
@@ -3127,6 +3128,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

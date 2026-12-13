@@ -1220,6 +1220,7 @@
     <string name="Journal_Garden">暗影花房</string>
     <string name="Journal_Ghost">悲傷幽靈</string>
     <string name="Journal_Imp">野心勃勃的小惡魔</string>
+    <string name="Journal_Librarian">古老的羊皮卷</string>
     <string name="Journal_PlagueDoctorNPC">瘟疫巫醫</string>
     <string name="Journal_ScarecrowNPC">稻草人</string>
     <string name="Journal_Statue">活石像</string>
@@ -3141,6 +3142,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 
