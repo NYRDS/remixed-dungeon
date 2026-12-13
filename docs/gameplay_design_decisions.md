@@ -9,6 +9,9 @@ Rules:
 
 ---
 
+## Library & knowledge
+- 2026-12-13 — **Librarian questline rulings (player suggestion, bd library-questline chain).** Tome of Knowledge grants **+1 skill point AND +1 max skill points** — armor specials cost `maxSp/2`, so a bare point above maxSp is dead weight and a questline reward must not be one. Book of the Ritual reading (kills a living hero): the 10% survival roll for sp>4 magic classes = **survive at 1 HP, teleported to the surface** (no Wipeout-equivalent scroll exists in RPD; the fatal risk stays, the survival branch is an escape). Quest chain is per-run; the knowledge catalogue (library.json) keeps its own persistence model. Full plan: bd remixed-dungeon-v09l (catalog grid) → xwej (monocle) → ygnu (quest 1) → rws9 (quest 2) → klsx (quest 3 + 2nd floor) → ltfr (quest 4) → 1nbb (temple + boss, P3 draft).
+
 ## Monetization & supporters
 - 2026-11-22 — **Boosty subscription perks mirror the subscription: while subscribed.** Mike's ruling: an active Boosty tier (Серебряный/Золотой/Рубиновый/Королевский → in-game donation levels 1–4) grants the matching donation level only while the subscription is active — entitlement expires at the Boosty `nextPayTime` charge date, and on lapse everything reverts (class unlocks relock — badge paths still unlock them free — and ads return). Not "once paid = forever" (that would undercut the one-time supporter IAPs after month one). Composes with IAP via `max(donated(), boostyLevel())`; composes with the VK Play ad-free entitlement in the ads OR-chain. Design: docs/boosty_supporter_integration.md, bd remixed-dungeon-c90q.
 

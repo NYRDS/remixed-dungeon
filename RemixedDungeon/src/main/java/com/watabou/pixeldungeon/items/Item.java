@@ -154,6 +154,14 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 		return family;
 	}
 
+	// the root family this instance's kind declares in its desc ("family"
+	// key), "" when none - the library catalogue groups kinds by it
+	@LuaInterface
+	@NotNull
+	public String getFamily() {
+		return family == null ? Utils.EMPTY_STRING : family;
+	}
+
 	@Nullable
 	private static String probeFamilyUncached(@NotNull String kind) {
 		try {

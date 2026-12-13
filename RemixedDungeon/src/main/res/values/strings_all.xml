@@ -2731,9 +2731,14 @@ Your opinion matters!</string>
     <string name="WndKeys_PressKey">press a new key, Esc cancels - for:</string>
     <string name="WndKeys_Reset">Reset to defaults</string>
     <string name="WndKeys_Title">Keyboard</string>
+    <string name="WndLibrary_Catalogue_Empty">Nothing discovered yet...</string>
     <string name="WndLibrary_Catalogue_Instruction">Please choose one of the categories below.</string>
     <string name="WndLibrary_Catalogue_Title">Library</string>
     <string name="WndLibrary_Codex_Btn">Stories</string>
+    <string name="WndLibrary_Group_Food">Food</string>
+    <string name="WndLibrary_Group_Other">Other</string>
+    <string name="WndLibrary_Group_Potions">Potions</string>
+    <string name="WndLibrary_Group_Scrolls">Scrolls</string>
     <string name="WndLibrary_Items_Btn">Items</string>
     <string name="WndLibrary_Levels_Btn">Dungeon</string>
     <string name="WndLibrary_Mobs_Btn">Monsters</string>

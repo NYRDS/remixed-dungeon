@@ -882,6 +882,18 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // debug/tests (/debug/run_lua): drive the window's key handling - the
+    // cell and button cursors walk without a real OS key event
+    @LuaInterface
+    public String debugKeyPress(int code) {
+        String before = focusedCell == null ? "none"
+                : focusedCell.cellIndex + "@" + Math.round(placedPos(focusedCell)[0]) + "," + Math.round(placedPos(focusedCell)[1]);
+        boolean handled = onKeyPressed(code);
+        String after = focusedCell == null ? "none"
+                : focusedCell.cellIndex + "@" + Math.round(placedPos(focusedCell)[0]) + "," + Math.round(placedPos(focusedCell)[1]);
+        return before + " -> " + after + " handled=" + handled + " cells=" + focusableCells().size();
+    }
+
     // keyboard grid cursor (desktop): arrows walk the visible page's cells,
     // Enter activates, Tab cycles pages, I dismisses the window. true = the
     // key was the cursor's; anything else goes to the button cursor (Window)
@@ -951,8 +963,11 @@ public class ScriptedWindow extends Window {
     }
 
     // step the cursor one position; the first press focuses the first cell -
-    // movement is towards the nearest cell in the asked direction from the
-    // focused cell's grid coordinates, so skipped empty cells never trap it
+    // movement is towards the nearest cell in the pressed direction, so
+    // skipped empty cells never trap it. Cells of different grids carry
+    // identical per-grid coordinates (every grid restarts at row 0/col 0),
+    // so the rule compares PLACED positions inside the window (the same
+    // chain-sum math as KeyNav's, but cells are not Buttons)
     private void moveGridFocus(int dcol, int drow) {
         List<GridCell> cells = focusableCells();
         if (cells.isEmpty()) {
@@ -964,24 +979,25 @@ public class ScriptedWindow extends Window {
             applyGridFocus(cells.get(0));
             return;
         }
-        // the target must lie in the pressed direction; the closest on the
-        // cross axis wins (same column when there is one), the closest on
-        // the move axis breaks a tie - a column without a free cell is no
-        // dead end (same rule as KeyNav)
+        // the target must lie strictly in the pressed direction; the closest
+        // on the cross axis wins, the closest on the move axis breaks a tie -
+        // a column without a free cell is no dead end (same rule as KeyNav)
         GridCell best = null;
-        int bestMain = Integer.MAX_VALUE, bestSide = Integer.MAX_VALUE;
-        int fc = focusedCell.gridCol, fr = focusedCell.gridRow;
+        float bestMain = Float.MAX_VALUE, bestSide = Float.MAX_VALUE;
+        float[] fp = placedPos(focusedCell);
         for (GridCell c : cells) {
             if (c == focusedCell) {
                 continue;
             }
-            int along = drow != 0 ? c.gridRow - fr : c.gridCol - fc;
-            int across = drow != 0 ? c.gridCol - fc : c.gridRow - fr;
-            if (along * (drow != 0 ? drow : dcol) <= 0) {
+            float[] p = placedPos(c);
+            float along = drow != 0 ? p[1] - fp[1] : p[0] - fp[0];
+            float across = drow != 0 ? p[0] - fp[0] : p[1] - fp[1];
+            float dir = drow != 0 ? drow : dcol;
+            if (along * dir <= 0) {
                 continue;
             }
-            int main = Math.abs(across);
-            int side = Math.abs(along);
+            float main = Math.abs(across);
+            float side = Math.abs(along);
             if (main < bestMain || (main == bestMain && side < bestSide)) {
                 bestMain = main;
                 bestSide = side;
@@ -991,6 +1007,23 @@ public class ScriptedWindow extends Window {
         if (best != null) {
             applyGridFocus(best);
         }
+    }
+
+    // a widget's placed position inside the window: the Component x/y are
+    // layout fields whose sum IS the render position (a Component shadows
+    // Visual's x/y - the noosa absolute-coords trap)
+    private static float[] placedPos(Gizmo gizmo) {
+        float px = 0, py = 0;
+        for (Gizmo g = gizmo; g != null; g = g.getParent()) {
+            if (g instanceof Component) {
+                px += ((Component) g).getX();
+                py += ((Component) g).getY();
+            } else if (g instanceof Visual) {
+                px += ((Visual) g).x;
+                py += ((Visual) g).y;
+            }
+        }
+        return new float[]{px, py};
     }
 
     private void applyGridFocus(GridCell cell) {
@@ -1070,12 +1103,40 @@ public class ScriptedWindow extends Window {
         return focusedCell != null ? focusedCell.cellIndex : 0;
     }
 
+    // debug/tests: the focused cell's PLACED position "x,y" ("" without one) -
+    // cellIndex alone cannot tell grids apart, every grid restarts at 1
+    @LuaInterface
+    public String debugFocusedCellPos() {
+        if (focusedCell == null) {
+            return "";
+        }
+        float[] p = placedPos(focusedCell);
+        return String.format(java.util.Locale.US, "%.0f,%.0f", p[0], p[1]);
+    }
+
     // debug/tests: every Button in the tree as "x,y visible/active/navigable"
     // (parent-relative coordinates, tree order)
     @LuaInterface
     public String debugNavButtons() {
         StringBuilder sb = new StringBuilder();
         debugNavButtons(this, sb);
+        return sb.toString();
+    }
+
+    // debug/tests: the grid cells as "index:x,y visible/active" - x/y are the
+    // PLACED positions inside the window (the chain sums the cursor moves on)
+    @LuaInterface
+    public String debugGridCells() {
+        StringBuilder sb = new StringBuilder();
+        for (GridCell c : focusableCells()) {
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            float[] p = placedPos(c);
+            sb.append(c.cellIndex).append(':')
+              .append(String.format(java.util.Locale.US, "%.0f,%.0f", p[0], p[1]))
+              .append(' ').append(c.isVisible()).append('/').append(c.isActive());
+        }
         return sb.toString();
     }
 
@@ -1315,7 +1376,8 @@ public class ScriptedWindow extends Window {
             for (int i = 1; i <= count; i++) {
                 LuaValue spec = cells.get(i);
                 ItemSlot cell;
-                if (spec.get("item").isuserdata() || !str(spec.get("placeholder")).isEmpty()) {
+                if (spec.get("item").isuserdata() || spec.get("icon").isuserdata()
+                        || !str(spec.get("placeholder")).isEmpty()) {
                     cell = new GridCell(spec, alchemy, callbackId, longCallbackId, i, col, row);
                 } else {
                     // { empty = true } / { blank = true }: a plain dark cell
@@ -1324,8 +1386,12 @@ public class ScriptedWindow extends Window {
                     // finds a way to draw the "?" placeholder)
                     cell = new EmptyCell(spec);
                 }
-                cell.setPos(col * (SLOT_SIZE + SLOT_MARGIN), row * (SLOT_SIZE + SLOT_MARGIN));
+                float dx = col * (SLOT_SIZE + SLOT_MARGIN);
+                float dy = row * (SLOT_SIZE + SLOT_MARGIN);
+                cell.setPos(dx, dy);
                 add(cell);
+                gridChilds.add(cell);
+                cellOffsets.add(new float[]{dx, dy});
                 if (++col >= cols) {
                     col = 0;
                     row++;
@@ -1339,6 +1405,21 @@ public class ScriptedWindow extends Window {
             width = innerWidth;
             height = rows > 0 ? rows * SLOT_SIZE + (rows - 1) * SLOT_MARGIN : 0;
         }
+
+        // the cells at their grid-relative offsets. layout() re-translates
+        // them by the box position: Component.x/y are layout fields, not
+        // render coords (the noosa absolute-coords trap) - without this every
+        // grid of a multi-grid window paints at the content origin
+        private final List<ItemSlot> gridChilds = new ArrayList<>();
+        private final List<float[]> cellOffsets = new ArrayList<>();
+
+        @Override
+        public void layout() {
+            for (int i = 0; i < gridChilds.size(); i++) {
+                float[] off = cellOffsets.get(i);
+                gridChilds.get(i).setPos(x + off[0], y + off[1]);
+            }
+        }
     }
 
     // one grid cell: the ItemButton visuals (bg tint, status texts, alchemy
@@ -1348,6 +1429,10 @@ public class ScriptedWindow extends Window {
         static final int FOCUSED = 0xFF8A9E7E;
 
         private final Item item;
+        // a raw catalog icon (library catalogue: ItemSprite / mob avatar from
+        // Library.infoHeader) - cells that carry it tap and focus like item
+        // cells, the ItemSlot ItemSprite stays hidden
+        private final Image catalogIcon;
         private final int callbackId;
         private final int longCallbackId;
         private final int cellIndex;
@@ -1368,19 +1453,33 @@ public class ScriptedWindow extends Window {
             this.gridCol = gridCol;
             this.gridRow = gridRow;
             this.item = cellItem(cell);
+            this.catalogIcon = cellIcon(cell);
             this.specEnabled = cell.get("enabled").optboolean(true);
 
-            item(this.item);
+            // ItemSlot.item is @NotNull - icon-only cells (library catalogue)
+            // skip it and get their art from catalogIcon in layout
+            if (this.item != null) {
+                item(this.item);
+            }
 
             String indicator = str(cell.get("indicator"));
-            if (this.item.valid() && !indicator.isEmpty()) {
+            if (this.item != null && this.item.valid() && !indicator.isEmpty()) {
                 indicate(indicator, cell.get("indicatorColor").optint(0x44FF44));
             }
 
-            if (this.item.valid()) {
+            if (this.item != null && this.item.valid()) {
                 placeContents(this.specEnabled, alchemy);
             } else {
                 enable(false);
+            }
+
+            if (this.catalogIcon != null) {
+                enable(true);
+                icon.setVisible(false);
+                // no item -> placeContents never ran, the alchemy badge would
+                // paint its default "*" on every catalog cell
+                alchemyIndicator.setVisible(false);
+                add(this.catalogIcon);
             }
 
             width = height = ItemGrid.SLOT_SIZE;
@@ -1417,6 +1516,18 @@ public class ScriptedWindow extends Window {
             return null;
         }
 
+        private Image cellIcon(LuaValue val) {
+            LuaValue iconVal = val.get("icon");
+            if (iconVal.isuserdata() && iconVal.touserdata() instanceof Image) {
+                return (Image) iconVal.touserdata();
+            }
+            return null;
+        }
+
+        private boolean contentPresent() {
+            return (item != null && item.valid()) || catalogIcon != null;
+        }
+
         private int placeholderImage(String name) {
             switch (name) {
                 case "RIGHT_HAND": return ItemPlaceholder.RIGHT_HAND;
@@ -1447,7 +1558,7 @@ public class ScriptedWindow extends Window {
 
         @Override
         protected void onClick() {
-            if (callbackId > 0 && item != null && item.valid()) {
+            if (callbackId > 0 && contentPresent()) {
                 GameLoop.callWindowCallback(callbackId, cellIndex);
             }
         }
@@ -1456,7 +1567,7 @@ public class ScriptedWindow extends Window {
         // (the java ItemButton.onLongClick); the lua callback decides
         @Override
         protected boolean onLongClick() {
-            if (longCallbackId > 0 && item != null && item.valid()) {
+            if (longCallbackId > 0 && contentPresent()) {
                 GameLoop.callWindowCallback(longCallbackId, cellIndex);
                 return true;
             }
@@ -1530,7 +1641,10 @@ public class ScriptedWindow extends Window {
         @Override
         protected void lookUp() {
             bg.texture(TextureCache.createSolid(bgTint));
-            ItemUtils.tintBackground(item, bg);
+            // icon-only catalog cells have no item to restore the tint from
+            if (item != null) {
+                ItemUtils.tintBackground(item, bg);
+            }
         }
 
         // the ItemButton touch feedback
@@ -1552,6 +1666,12 @@ public class ScriptedWindow extends Window {
             if (alchemyIndicator != null) {
                 alchemyIndicator.x = x + 1;
                 alchemyIndicator.y = y + height - alchemyIndicator.height() - 1;
+            }
+            // the catalog icon takes the same centre slot ItemSlot.layout
+            // gives its ItemSprite (scale-aware, mob avatars are 16px too)
+            if (catalogIcon != null) {
+                catalogIcon.setX(x + (width - catalogIcon.width * catalogIcon.scale.x) / 2);
+                catalogIcon.setY(y + (height - catalogIcon.height * catalogIcon.scale.y) / 2);
             }
             super.layout();
         }
@@ -1589,6 +1709,7 @@ public class ScriptedWindow extends Window {
 
         @Override
         public void layout() {
+            super.layout();
             bg.setX(x);
             bg.setY(y);
         }

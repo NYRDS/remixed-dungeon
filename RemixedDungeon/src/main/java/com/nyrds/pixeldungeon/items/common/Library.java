@@ -125,6 +125,7 @@ public class Library {
         return map;
     }
 
+    @LuaInterface
     static public void identify(String category, String clazz) {
         int knowledgeLevel = getKnowledgeLevel(category, clazz);
 
