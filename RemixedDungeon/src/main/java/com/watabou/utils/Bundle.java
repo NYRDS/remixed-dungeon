@@ -8,15 +8,11 @@ import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.util.TrackedRuntimeException;
 import com.nyrds.util.Util;
 import com.watabou.pixeldungeon.utils.GLog;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PushbackInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -33,7 +29,26 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
+import org.luaj.vm2.io.BinNode;
+import org.luaj.vm2.io.RpdBin;
 
+/**
+ * Save-data bundle (bd 12rw, v2): the facade API is unchanged, but the
+ * backend is a light typed tree (BinNode from the luaj fork) with an RPDB
+ * binary wire instead of org.json + stringified JSON.
+ *
+ * Compat contract, same as always from the caller's view:
+ * - reads accept RPDB containers AND legacy gzip/JSON saves AND cleartext
+ *   JSON (magic detection in {@link #read(InputStream)});
+ * - {@link #Bundle(String)} still parses JSON text (premium settings, legacy
+ *   strings) through {@link #nodeFromJson(JSONObject)};
+ * - getters replicate the org.json coercion rules the old backend had
+ *   (getInt truncates doubles, optString stringifies scalars, put(key, null
+ *   String) removes the key, floats store as doubles, getMap boxes to JSON
+ *   natives);
+ * - debug builds still write cleartext JSON (nodeToJson) so save files stay
+ *   human-readable in dev.
+ */
 public class Bundle {
 
     private static final String CLASS_NAME     = "__className";
@@ -49,83 +64,183 @@ public class Bundle {
         entityResolvers.put(system, resolver);
     }
 
-    private final JSONObject data;
+    private BinNode data;
 
     public Bundle() {
-        this(new JSONObject());
+        data = BinNode.object(8);
     }
 
     public Bundle(String data) throws JSONException {
-        this.data = Util.sanitizeJson(data);
+        this.data = nodeFromJson(Util.sanitizeJson(data));
     }
 
     public Bundle(JSONObject data) {
-        this.data = data;
+        this.data = nodeFromJson(data);
+    }
+
+    public Bundle(BinNode node) {
+        this.data = node;
     }
 
     @SneakyThrows
     public void mergeWith(JSONObject data) {
-        for (Iterator<String> it = data.keys(); it.hasNext(); ) {
-            String key = it.next();
-            this.data.put(key, data.get(key));
+        if (this.data == null) {
+            this.data = BinNode.object(data.length());
+        }
+        BinNode merged = nodeFromJson(data);
+        for (int i = 0; i < merged.count; i++) {
+            this.data.put(merged.keys[i], merged.values[i]);
         }
     }
 
     public String serialize() {
-        return data.toString();
+        return nodeToJson(data, 0);
     }
-    
+
     public String toJson() {
-        return data.toString();
+        return serialize();
     }
 
     public boolean isNull() {
         return data == null;
     }
 
+    private BinNode child(String key) {
+        if (data == null) {
+            return null;
+        }
+        BinNode n = data.get(key);
+        return n == null || n.isNull() ? null : n;
+    }
+
     public boolean contains(String key) {
-        return !data.isNull(key);
+        return child(key) != null;
+    }
+
+    private static boolean asBoolean(BinNode n, boolean def) {
+        if (n == null) {
+            return def;
+        }
+        switch (n.tag) {
+            case BinNode.T_TRUE:
+                return true;
+            case BinNode.T_FALSE:
+                return false;
+            case BinNode.T_STRING:
+                return "true".equalsIgnoreCase(n.str);
+            default:
+                return def;
+        }
+    }
+
+    private static double asDouble(BinNode n, double def) {
+        if (n == null) {
+            return def;
+        }
+        switch (n.tag) {
+            case BinNode.T_INT:
+            case BinNode.T_LONG:
+                return n.i;
+            case BinNode.T_DOUBLE:
+                return n.d;
+            case BinNode.T_STRING:
+                try {
+                    return Double.parseDouble(n.str);
+                } catch (NumberFormatException e) {
+                    return def;
+                }
+            default:
+                return def;
+        }
+    }
+
+    private static int asInt(BinNode n, int def) {
+        if (n == null) {
+            return def;
+        }
+        switch (n.tag) {
+            case BinNode.T_INT:
+                return (int) n.i;
+            case BinNode.T_LONG:
+                return (int) n.i;
+            case BinNode.T_DOUBLE:
+                return (int) n.d;
+            case BinNode.T_STRING:
+                try {
+                    return Integer.parseInt(n.str.trim());
+                } catch (NumberFormatException e) {
+                    return def;
+                }
+            default:
+                return def;
+        }
+    }
+
+    private static String asString(BinNode n, String def) {
+        if (n == null) {
+            return def;
+        }
+        switch (n.tag) {
+            case BinNode.T_STRING:
+                return n.str;
+            case BinNode.T_INT:
+                return Integer.toString((int) n.i);
+            case BinNode.T_LONG:
+                return Long.toString(n.i);
+            case BinNode.T_DOUBLE:
+                return Double.toString(n.d);
+            case BinNode.T_TRUE:
+                return "true";
+            case BinNode.T_FALSE:
+                return "false";
+            default:
+                return def;
+        }
     }
 
     public boolean getBoolean(String key) {
-        return data.optBoolean(key);
+        return optBoolean(key, false);
     }
 
     public boolean optBoolean(String key, boolean val) {
-        return data.optBoolean(key, val);
+        return asBoolean(child(key), val);
     }
 
     public int getInt(String key) {
-        return data.optInt(key);
+        return optInt(key, 0);
     }
 
     public int optInt(String key, int val) {
-        return data.optInt(key, val);
+        return asInt(child(key), val);
     }
 
     public float optFloat(String key, float val) {
-        return (float) data.optDouble(key, val);
+        return (float) asDouble(child(key), val);
     }
 
     public float getFloat(String key) {
-        return (float) data.optDouble(key);
+        return (float) asDouble(child(key), Double.NaN);
     }
 
     public String optString(String key, String defVal) {
-        return data.optString(key, defVal);
+        return asString(child(key), defVal);
     }
 
     /** entityKind tag this entry was saved with, null when absent. */
     public String entityKind() {
-        return data.optString(ENTITY_KIND, null);
+        return asString(child(ENTITY_KIND), null);
     }
 
     public String getString(String key) {
-        return data.optString(key);
+        return optString(key, "");
     }
 
     public Bundle getBundle(String key) {
-        return new Bundle(data.optJSONObject(key));
+        if (data == null) {
+            return new Bundle((BinNode) null);
+        }
+        BinNode n = data.get(key);
+        return new Bundle(n != null && n.tag == BinNode.T_OBJECT ? n : null);
     }
 
     @Nullable
@@ -178,11 +293,11 @@ public class Bundle {
 
     @Nullable
     private Bundlable resolveByEntityKind() {
-        String system = data.optString(ENTITY_SYSTEM, null);
+        String system = optString(ENTITY_SYSTEM, null);
         if (system == null) {
             return null;
         }
-        String kind = data.optString(ENTITY_KIND, null);
+        String kind = optString(ENTITY_KIND, null);
         if (kind == null) {
             return null;
         }
@@ -257,9 +372,9 @@ public class Bundle {
 
     @Nullable
     public Bundlable get(String key) {
-        JSONObject obj = data.optJSONObject(key);
-        if (obj != null) {
-            return new Bundle(obj).get();
+        BinNode n = child(key);
+        if (n != null && n.tag == BinNode.T_OBJECT) {
+            return new Bundle(n).get();
         }
         return null;
     }
@@ -267,7 +382,7 @@ public class Bundle {
 
     public <E extends Enum<E>> E getEnum(String key, Class<E> enumClass, E defaultValue) {
         try {
-            return Enum.valueOf(enumClass, data.getString(key));
+            return Enum.valueOf(enumClass, optString(key, ""));
         } catch (Exception e) {
             EventCollector.logException(e);
             return defaultValue;
@@ -280,80 +395,99 @@ public class Bundle {
 
     @NotNull
     public int[] getIntArray(String key) {
-        try {
-            JSONArray array = data.getJSONArray(key);
-
-            int length = array.length();
-            int[] result = new int[length];
-            for (int i = 0; i < length; i++) {
-                result[i] = array.optInt(i);
-            }
-            return result;
-        } catch (Exception e) {
+        BinNode n = child(key);
+        if (n == null) {
             return new int[0];
         }
+        if (n.tag == BinNode.T_INT_ARRAY) {
+            return n.ia.clone();
+        }
+        if (n.tag == BinNode.T_ARRAY) {
+            // org.json path coerced every element (optInt per index)
+            int[] result = new int[n.itemCount];
+            for (int i = 0; i < n.itemCount; i++) {
+                result[i] = asInt(n.items[i], 0);
+            }
+            return result;
+        }
+        return new int[0];
     }
 
     @NotNull
     public boolean[] getBooleanArray(String key) {
-        try {
-            JSONArray array = data.getJSONArray(key);
-            int length = array.length();
-            boolean[] result = new boolean[length];
-            for (int i = 0; i < length; i++) {
-                result[i] = array.getBoolean(i);
-            }
-            return result;
-        } catch (Exception e) {
+        BinNode n = child(key);
+        if (n == null) {
             return new boolean[0];
         }
+        if (n.tag == BinNode.T_BOOL_ARRAY) {
+            return n.ba.clone();
+        }
+        if (n.tag == BinNode.T_ARRAY) {
+            boolean[] result = new boolean[n.itemCount];
+            for (int i = 0; i < n.itemCount; i++) {
+                result[i] = asBoolean(n.items[i], false);
+            }
+            return result;
+        }
+        return new boolean[0];
     }
 
     @NotNull
     public String[] getStringArray(String key) {
-        try {
-            JSONArray array = data.getJSONArray(key);
-            int length = array.length();
-            String[] result = new String[length];
-            for (int i = 0; i < length; i++) {
-                result[i] = array.getString(i);
-            }
-            return result;
-        } catch (Exception e) {
+        BinNode n = child(key);
+        if (n == null) {
             return new String[0];
         }
+        if (n.tag == BinNode.T_STRING_ARRAY) {
+            return n.sa.clone();
+        }
+        if (n.tag == BinNode.T_ARRAY) {
+            // legacy JSON threw on a non-string element, discarding the whole
+            // read - keep that shape
+            String[] result = new String[n.itemCount];
+            for (int i = 0; i < n.itemCount; i++) {
+                BinNode e = n.items[i];
+                if (e == null || e.tag != BinNode.T_STRING) {
+                    return new String[0];
+                }
+                result[i] = e.str;
+            }
+            return result;
+        }
+        return new String[0];
     }
 
     @NotNull
     public <T extends Bundlable> Collection<T> getCollection(String key, Class<T> type) {
         List<T> list = new ArrayList<>();
 
-        try {
-            JSONArray array = data.getJSONArray(key);
-            for (int i = 0; i < array.length(); i++) {
-                Object storedObject = new Bundle(array.getJSONObject(i)).get();
-                if (storedObject != null) {
-                    list.add(type.cast(storedObject));
-                }
+        BinNode n = child(key);
+        if (n == null || n.tag != BinNode.T_ARRAY) {
+            return list;
+        }
+        // legacy JSON threw on a non-object element, discarding the whole read
+        for (int i = 0; i < n.itemCount; i++) {
+            BinNode e = n.items[i];
+            if (e == null || e.tag != BinNode.T_OBJECT) {
+                return new ArrayList<>();
             }
-        } catch (Exception e) {
-            return new ArrayList<>();
+            Object storedObject = new Bundle(e).get();
+            if (storedObject != null) {
+                list.add(type.cast(storedObject));
+            }
         }
 
         return list;
     }
 
-    @SneakyThrows
     public void put(String key, boolean value) {
-        data.put(key, value);
+        data.put(key, BinNode.of(value));
     }
 
-    @SneakyThrows
     public void put(String key, int value) {
-        data.put(key, value);
+        data.put(key, BinNode.of(value));
     }
 
-    @SneakyThrows
     public void put(String key, float value) {
         if(Float.isInfinite(value)) {
             value = Util.BIG_FLOAT;
@@ -365,20 +499,26 @@ public class Bundle {
             //EventCollector.logException(key+" is NaN");
         }
 
-        data.put(key, value);
+        data.put(key, BinNode.of((double) value));
     }
 
-    @SneakyThrows
     public void put(String key, String value) {
-        data.put(key, value);
+        if (value == null) {
+            // org.json put(key, null) removed the key - keep that shape
+            data.remove(key);
+            return;
+        }
+        data.put(key, BinNode.of(value));
     }
 
-    @SneakyThrows
     public void put(String key, Bundle bundle) {
+        if (bundle == null || bundle.data == null) {
+            data.remove(key);
+            return;
+        }
         data.put(key, bundle.data);
     }
 
-    @SneakyThrows
     public void put(String key, Bundlable object) {
         if (object != null && !object.dontPack()) {
             data.put(key, bundleFor(object).data);
@@ -390,59 +530,72 @@ public class Bundle {
         put(key,object);
     }
 
-    @SneakyThrows
     public void put(String key, Enum<?> value) {
         if (value != null) {
-            data.put(key, value.name());
+            data.put(key, BinNode.of(value.name()));
         }
     }
 
-    @SneakyThrows
     public void put(String key, Integer[] array) {
-        JSONArray jsonArray = new JSONArray();
+        BinNode n = new BinNode();
+        n.tag = BinNode.T_INT_ARRAY;
+        n.ia = new int[array.length];
         for (int i = 0; i < array.length; i++) {
-            jsonArray.put(i, array[i]);
+            // org.json stored null entries as nulls, and optInt(i) read them
+            // back as 0 - fold that here
+            n.ia[i] = array[i] != null ? array[i] : 0;
         }
-        data.put(key, jsonArray);
+        data.put(key, n);
     }
 
-    @SneakyThrows
     public void put(String key, int[] array) {
-        JSONArray jsonArray = new JSONArray();
-        for (int i = 0; i < array.length; i++) {
-            jsonArray.put(i, array[i]);
-        }
-        data.put(key, jsonArray);
+        BinNode n = new BinNode();
+        n.tag = BinNode.T_INT_ARRAY;
+        n.ia = array;
+        data.put(key, n);
     }
 
-    @SneakyThrows
     public void put(String key, boolean[] array) {
-        JSONArray jsonArray = new JSONArray();
-        for (int i = 0; i < array.length; i++) {
-            jsonArray.put(i, array[i]);
-        }
-        data.put(key, jsonArray);
+        BinNode n = new BinNode();
+        n.tag = BinNode.T_BOOL_ARRAY;
+        n.ba = array;
+        data.put(key, n);
     }
 
-    @SneakyThrows
     public void put(String key, String[] array) {
-        JSONArray jsonArray = new JSONArray();
-        for (int i = 0; i < array.length; i++) {
-            jsonArray.put(i, array[i]);
+        boolean hasNull = false;
+        for (String s : array) {
+            if (s == null) {
+                hasNull = true;
+                break;
+            }
         }
-        data.put(key, jsonArray);
+        if (hasNull) {
+            // legacy: a null element made getStringArray() throw and return
+            // empty - encode as a node array so the strict reader keeps that
+            BinNode n = BinNode.array(array.length);
+            for (String s : array) {
+                n.add(s != null ? BinNode.of(s) : BinNode.nullNode());
+            }
+            data.put(key, n);
+            return;
+        }
+        BinNode n = new BinNode();
+        n.tag = BinNode.T_STRING_ARRAY;
+        n.sa = array;
+        data.put(key, n);
     }
 
 
     public void put(String key, Collection<? extends Bundlable> collection) {
         try {
-            JSONArray array = new JSONArray();
+            BinNode n = BinNode.array(collection.size());
             for (Bundlable object : collection) {
                 if (!object.dontPack()) {
-                    array.put(bundleFor(object).data);
+                    n.add(bundleFor(object).data);
                 }
             }
-            data.put(key, array);
+            data.put(key, n);
         } catch (Exception e) {
             EventCollector.logException(e);
         }
@@ -469,28 +622,47 @@ public class Bundle {
 
     @SneakyThrows
     public <T> void put(String key, Map<String, T> map) {
-        JSONObject object = new JSONObject();
+        BinNode n = BinNode.object(map.size());
         for (Map.Entry<String,T> entry: map.entrySet()) {
-            object.put(entry.getKey(),entry.getValue());
+            n.put(entry.getKey(), nodeFromObject(entry.getValue()));
         }
-        data.put(key,object);
+        data.put(key, n);
     }
 
     @SneakyThrows
     public <T> Map<String,T> getMap(String key) {
         Map<String,T> ret = new HashMap<>();
 
-        if(data.isNull(key)) {
+        BinNode n = child(key);
+        if (n == null || n.tag != BinNode.T_OBJECT) {
             return ret;
         }
 
-        JSONObject object = data.getJSONObject(key);
-
-        Iterator<String> oi = object.keys();
-        while(oi.hasNext()) {
-            String name = oi.next();
+        for (int i = 0; i < n.count; i++) {
+            BinNode v = n.values[i];
+            Object boxed;
+            switch (v.tag) {
+                case BinNode.T_STRING:
+                    boxed = v.str;
+                    break;
+                case BinNode.T_TRUE:
+                case BinNode.T_FALSE:
+                    boxed = v.tag == BinNode.T_TRUE;
+                    break;
+                case BinNode.T_INT:
+                    boxed = (int) v.i;
+                    break;
+                case BinNode.T_LONG:
+                    boxed = v.i;
+                    break;
+                case BinNode.T_DOUBLE:
+                    boxed = v.d;
+                    break;
+                default:
+                    boxed = v;
+            }
             //noinspection unchecked
-            ret.put(name, (T)object.get(name));
+            ret.put(n.keys[i], (T) boxed);
         }
 
         return ret;
@@ -498,34 +670,33 @@ public class Bundle {
 
     private static final int GZIP_BUFFER_SIZE = 4096;
 
+    private static final byte[] GZIP_MAGIC = {(byte) 0x1f, (byte) 0x8b};
+
     public static Bundle read(InputStream stream) {
-
         try {
-            BufferedReader reader;
-
-            PushbackInputStream pb = new PushbackInputStream(stream, 2);
-
+            java.io.PushbackInputStream pb = new java.io.PushbackInputStream(stream, 2);
             byte[] header = new byte[2];
-            pb.unread(header, 0, pb.read(header));
+            int read = pb.read(header);
+            pb.unread(header, 0, read);
 
-            if (header[0] == (byte) 0x1f && header[1] == (byte) 0x8b) {
-                reader = new BufferedReader(new InputStreamReader(new GZIPInputStream(pb, GZIP_BUFFER_SIZE)));
-            } else {
-                reader = new BufferedReader(new InputStreamReader(pb));
+            boolean gzipped = read == 2 && header[0] == GZIP_MAGIC[0] && header[1] == GZIP_MAGIC[1];
+            InputStream in = gzipped ? new GZIPInputStream(pb, GZIP_BUFFER_SIZE) : pb;
+
+            ByteArrayOutputStream all = new ByteArrayOutputStream(GZIP_BUFFER_SIZE);
+            byte[] buf = new byte[GZIP_BUFFER_SIZE];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                all.write(buf, 0, n);
+            }
+            byte[] payload = all.toByteArray();
+
+            BinNode node = RpdBin.decode(payload);
+            if (node != null) {
+                return new Bundle(node);
             }
 
-            StringBuilder jsonDef = new StringBuilder();
-
-            String line = reader.readLine();
-
-            while (line != null) {
-                jsonDef.append(line);
-                line = reader.readLine();
-            }
-            reader.close();
-
-            JSONObject json = (JSONObject) new JSONTokener(jsonDef.toString()).nextValue();
-
+            // legacy: JSON text (gzipped release saves, cleartext dev saves)
+            JSONObject json = (JSONObject) new JSONTokener(new String(payload, StandardCharsets.UTF_8)).nextValue();
             return new Bundle(json);
         } catch (Exception e) {
             if (e instanceof IOException) {
@@ -539,42 +710,260 @@ public class Bundle {
     @SneakyThrows
     public static void write(Bundle bundle, OutputStream stream) {
         if(Util.isDebug()) { //cleartext for debugging
-            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(stream));
-            writer.write(bundle.data.toString(2));
+            java.io.BufferedWriter writer = new java.io.BufferedWriter(new java.io.OutputStreamWriter(stream));
+            writer.write(nodeToJson(bundle.data, 2));
             writer.close();
             return;
         }
 
-        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new GZIPOutputStream(stream, GZIP_BUFFER_SIZE)));
-        writer.write(bundle.serialize());
+        byte[] raw = RpdBin.encode(bundle.data);
+        java.io.BufferedWriter writer = new java.io.BufferedWriter(
+                new java.io.OutputStreamWriter(new GZIPOutputStream(stream, GZIP_BUFFER_SIZE), StandardCharsets.ISO_8859_1));
+        for (byte b : raw) {
+            writer.write(b & 0xFF);
+        }
         writer.close();
     }
 
     /**
-     * Serialize a fully-built bundle to save bytes (gzip, cleartext in debug
-     * mode - same as {@link #write}). The tree is immutable data at this point,
-     * so this is safe off the game thread (SaveIO phase B).
+     * Serialize a fully-built bundle to save bytes: RPDB binary container,
+     * gzipped, cleartext JSON in debug mode - same as {@link #write}. The
+     * tree is immutable data at this point, so this is safe off the game
+     * thread (SaveIO phase B).
      */
     @SneakyThrows
     public static byte[] writeBytes(Bundle bundle) {
-        long jsonStart = System.nanoTime();
-        String json = Util.isDebug() ? bundle.data.toString(2) : bundle.serialize();
+        long encodeStart = System.nanoTime();
+        if (Util.isDebug()) { //cleartext for debugging
+            String json = nodeToJson(bundle.data, 2);
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream(GZIP_BUFFER_SIZE);
+            java.io.BufferedWriter writer = new java.io.BufferedWriter(new java.io.OutputStreamWriter(bytes));
+            writer.write(json);
+            writer.close();
+            GLog.toFile("save-perf: encode json=%dms gzip=0ms raw=%d out=%d",
+                    (System.nanoTime() - encodeStart) / 1000000, json.length(), bytes.size());
+            return bytes.toByteArray();
+        }
+
+        byte[] raw = RpdBin.encode(bundle.data);
         long gzipStart = System.nanoTime();
         ByteArrayOutputStream bytes = new ByteArrayOutputStream(GZIP_BUFFER_SIZE);
-        if (Util.isDebug()) { //cleartext for debugging
-            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(bytes));
-            writer.write(json);
-            writer.close();
-        } else {
-            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new GZIPOutputStream(bytes, GZIP_BUFFER_SIZE)));
-            writer.write(json);
-            writer.close();
-        }
-        GLog.toFile("save-perf: encode json=%dms gzip=%dms raw=%d out=%d",
-                (gzipStart - jsonStart) / 1000000,
+        GZIPOutputStream gz = new GZIPOutputStream(bytes, GZIP_BUFFER_SIZE);
+        gz.write(raw);
+        gz.close();
+        GLog.toFile("save-perf: encode bin=%dms gzip=%dms raw=%d out=%d",
+                (gzipStart - encodeStart) / 1000000,
                 (System.nanoTime() - gzipStart) / 1000000,
-                json.length(), bytes.size());
+                raw.length, bytes.size());
         return bytes.toByteArray();
+    }
+
+    // ------------------------------------------------------------- converters
+
+    /** org.json tree -> BinNode (legacy saves, Bundle(String), mergeWith). */
+    static BinNode nodeFromJson(JSONObject json) {
+        BinNode n = BinNode.object(json.length());
+        for (Iterator<String> it = json.keys(); it.hasNext(); ) {
+            String key = it.next();
+            n.put(key, nodeFromJsonAny(json.opt(key)));
+        }
+        return n;
+    }
+
+    private static BinNode nodeFromJsonAny(Object o) {
+        if (o == null || o == JSONObject.NULL) {
+            return BinNode.nullNode();
+        }
+        if (o instanceof JSONObject) {
+            return nodeFromJson((JSONObject) o);
+        }
+        if (o instanceof JSONArray) {
+            JSONArray a = (JSONArray) o;
+            BinNode n = BinNode.array(a.length());
+            for (int i = 0; i < a.length(); i++) {
+                n.add(nodeFromJsonAny(a.opt(i)));
+            }
+            return n;
+        }
+        if (o instanceof Boolean) {
+            return BinNode.of((Boolean) o);
+        }
+        if (o instanceof Integer) {
+            return BinNode.of((int) (Integer) o);
+        }
+        if (o instanceof Long) {
+            return BinNode.of((Long) o);
+        }
+        if (o instanceof Number) {
+            return BinNode.of(((Number) o).doubleValue());
+        }
+        return BinNode.of(String.valueOf(o));
+    }
+
+    /** BinNode -> JSON text (debug cleartext saves, serialize()). */
+    static String nodeToJson(BinNode n, int indent) {
+        StringBuilder sb = new StringBuilder(256);
+        writeJson(n, indent, 0, sb);
+        return sb.toString();
+    }
+
+    private static void jsonIndent(StringBuilder sb, int indent, int depth) {
+        if (indent <= 0) {
+            return;
+        }
+        sb.append('\n');
+        for (int i = 0; i < indent * depth; i++) {
+            sb.append(' ');
+        }
+    }
+
+    private static void writeJson(BinNode n, int indent, int depth, StringBuilder sb) {
+        if (n == null || n.isNull()) {
+            sb.append("null");
+            return;
+        }
+        switch (n.tag) {
+            case BinNode.T_OBJECT:
+                sb.append('{');
+                for (int i = 0; i < n.count; i++) {
+                    if (i > 0) {
+                        sb.append(',');
+                    }
+                    jsonIndent(sb, indent, depth + 1);
+                    jsonString(n.keys[i], sb);
+                    sb.append(indent > 0 ? ": " : ':');
+                    writeJson(n.values[i], indent, depth + 1, sb);
+                }
+                if (n.count > 0) {
+                    jsonIndent(sb, indent, depth);
+                }
+                sb.append('}');
+                break;
+            case BinNode.T_ARRAY:
+                sb.append('[');
+                for (int i = 0; i < n.itemCount; i++) {
+                    if (i > 0) {
+                        sb.append(',');
+                    }
+                    jsonIndent(sb, indent, depth + 1);
+                    writeJson(n.items[i], indent, depth + 1, sb);
+                }
+                if (n.itemCount > 0) {
+                    jsonIndent(sb, indent, depth);
+                }
+                sb.append(']');
+                break;
+            case BinNode.T_STRING:
+                jsonString(n.str, sb);
+                break;
+            case BinNode.T_INT:
+                sb.append((int) n.i);
+                break;
+            case BinNode.T_LONG:
+                sb.append(n.i);
+                break;
+            case BinNode.T_DOUBLE:
+                // org.json wrote integral doubles as longs
+                double d = n.d;
+                if (!Double.isNaN(d) && !Double.isInfinite(d) && d == Math.rint(d)
+                        && d <= Long.MAX_VALUE && d >= Long.MIN_VALUE) {
+                    sb.append((long) d);
+                } else if (Double.isNaN(d) || Double.isInfinite(d)) {
+                    sb.append("null");
+                } else {
+                    sb.append(Double.toString(d));
+                }
+                break;
+            case BinNode.T_TRUE:
+                sb.append("true");
+                break;
+            case BinNode.T_FALSE:
+                sb.append("false");
+                break;
+            case BinNode.T_INT_ARRAY:
+                sb.append('[');
+                for (int i = 0; i < n.ia.length; i++) {
+                    if (i > 0) {
+                        sb.append(',');
+                    }
+                    sb.append(n.ia[i]);
+                }
+                sb.append(']');
+                break;
+            case BinNode.T_BOOL_ARRAY:
+                sb.append('[');
+                for (int i = 0; i < n.ba.length; i++) {
+                    if (i > 0) {
+                        sb.append(',');
+                    }
+                    sb.append(n.ba[i]);
+                }
+                sb.append(']');
+                break;
+            case BinNode.T_STRING_ARRAY:
+                sb.append('[');
+                for (int i = 0; i < n.sa.length; i++) {
+                    if (i > 0) {
+                        sb.append(',');
+                    }
+                    jsonString(n.sa[i], sb);
+                }
+                sb.append(']');
+                break;
+        }
+    }
+
+    private static void jsonString(String s, StringBuilder sb) {
+        sb.append('"');
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case '"':
+                    sb.append("\\\"");
+                    break;
+                case '\\':
+                    sb.append("\\\\");
+                    break;
+                case '\n':
+                    sb.append("\\n");
+                    break;
+                case '\r':
+                    sb.append("\\r");
+                    break;
+                case '\t':
+                    sb.append("\\t");
+                    break;
+                default:
+                    if (c < 0x20) {
+                        sb.append(String.format("\\u%04x", (int) c));
+                    } else {
+                        sb.append(c);
+                    }
+            }
+        }
+        sb.append('"');
+    }
+
+    private static BinNode nodeFromObject(Object o) {
+        if (o == null) {
+            return BinNode.nullNode();
+        }
+        if (o instanceof Boolean) {
+            return BinNode.of((Boolean) o);
+        }
+        if (o instanceof Integer) {
+            return BinNode.of((int) (Integer) o);
+        }
+        if (o instanceof Long) {
+            return BinNode.of((Long) o);
+        }
+        if (o instanceof Number) {
+            return BinNode.of(((Number) o).doubleValue());
+        }
+        if (o instanceof String) {
+            return BinNode.of((String) o);
+        }
+        return BinNode.of(String.valueOf(o));
     }
 
     public static void addAlias(Class<?> cl, String alias) {
