@@ -278,6 +278,7 @@
     <string name="Bishop_remove_curse">Remove curse - %d g</string>
     <string name="Bishop_text">Days and nights I pray for you my child.</string>
     <string name="Bishop_title">Bishop</string>
+    <string name="Bookshelf_Found">Behind the books you discover %1$s!</string>
     <string name="BlackCat_AiStatus">This cat is doing ordinary cat things</string>
     <string name="BlackCat_Desc">This is a black cat</string>
     <string name="BlackCat_Gender">feminine</string>
@@ -1492,6 +1493,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">dwarf monk</string>
     <string name="Monk_Name_Objective">dwarf monk</string>
+    <string name="Monocle_Info">A brass-rimmed lens on a short chain. Held up to a bookshelf, it sometimes points at a codex hidden behind the books.</string>
+    <string name="Monocle_Name">monocle</string>
     <string name="MoongraceBuff_Info">The air around becomes more saturated, which allows for better concentration and restoration of magical reserves.</string>
     <string name="MoongraceBuff_Name">Heavenly manna</string>
     <string name="Moongrace_Desc">These plants grow in small numbers and are known as a source of natural magic.</string>
@@ -1687,6 +1690,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Possess_Possessed">%s is awaiting for your commands</string>
     <string name="Possess_PossessionFailed">Will of %s is too strong</string>
     <string name="Potential_Txt">%s of potential</string>
+    <string name="PolishedMonocle_Info">A meticulously polished lens, the pride of a librarian. Held up to a bookshelf it reveals not only codices, but also scrolls slipped between the pages, though never the mightiest ones.</string>
+    <string name="PolishedMonocle_Name">polished monocle</string>
     <string name="PotionBelt_Info">This strong leather belt is capable of storing all your potions while protecting them from shattering due to frost.</string>
     <string name="PotionBelt_Name">potion belt</string>
     <string name="PotionOfExperience_Info">The storied experiences of multitudes of battles reduced to liquid form, this draught will instantly raise your experience level.</string>

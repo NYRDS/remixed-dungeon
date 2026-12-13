@@ -9,12 +9,17 @@
 -- in CellInfoHelper - level data, not dialog logic.
 --
 
-local RPD    = require "scripts/lib/commonClasses"
-local window = require "scripts/lib/window"
+local RPD       = require "scripts/lib/commonClasses"
+local window    = require "scripts/lib/window"
+local bookshelf = require "scripts/lib/bookshelf"
 
 local infoCell = {}
 
 function infoCell.show(cell)
+    -- a worn monocle rolls on bookshelf examinations (find = log line +
+    -- pickup animation); the window itself always shows
+    bookshelf.examine(RPD.Dungeon.hero, cell)
+
     local level = RPD.Dungeon.level
     return window.show{
         width     = 120,

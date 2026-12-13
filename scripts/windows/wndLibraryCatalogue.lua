@@ -33,15 +33,13 @@ end
 
 -- knowledge entries -> { id, icon, header } in header (display name) order
 local function knownEntries(category)
-    local knownMap = RPD.Library:getKnowledgeMap(category)
+    -- String[] walk: entrySet()/keySet() views are private inner classes
+    -- whose methods luaj cannot reflect on JVMs that do not open java.util
+    local ids = RPD.Library:getKnowledgeIds(category)
 
-    -- java Map -> lua list (the iterator walk; luajava maps are not
-    -- lua-pairs-able)
     local entries = {}
-    local it = knownMap:entrySet():iterator()
-    while it:hasNext() do
-        local e = it:next()
-        entries[#entries + 1] = { id = e:getKey(), level = e:getValue() }
+    for i = 1, #ids do
+        entries[#entries + 1] = { id = ids[i] }
     end
     table.sort(entries, function(a, b)
         local ha = RPD.Library:infoHeader(category, a.id).header:lower()

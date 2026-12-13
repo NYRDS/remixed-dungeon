@@ -15,7 +15,6 @@ import com.watabou.pixeldungeon.sprites.ItemSprite;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.Utils;
 import java.io.OutputStream;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -152,7 +151,23 @@ public class Library {
 
     @LuaInterface
     public static Map<String, Integer> getKnowledgeMap(String category) {
-        return Collections.unmodifiableMap(getCategory(category));
+        // defensive copy, not Collections.unmodifiableMap: the unmodifiable
+        // wrapper is a private class, and luaj cannot reflect its methods on
+        // JVMs that do not open java.util. Only the map's own methods are
+        // lua-callable - iterating it (entrySet/keySet views) still lands on
+        // private inner classes, use getKnowledgeIds for that.
+        return new HashMap<>(getCategory(category));
+    }
+
+    /**
+     * The identified kinds of a category, in no particular order - the
+     * lua-safe way to walk the knowledge: String[] avoids the
+     * private-inner-class reflection trap that entrySet()/keySet() views
+     * hit on JVMs that do not open java.util.
+     */
+    @LuaInterface
+    public static String[] getKnowledgeIds(String category) {
+        return getCategory(category).keySet().toArray(new String[0]);
     }
 
 

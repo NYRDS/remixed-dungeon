@@ -328,6 +328,7 @@ public abstract class Level implements Bundlable {
 		return tileName(tile);
 	}
 
+	@LuaInterface
 	public int getTileType(int cell) {
 		int tile = map[cell];
 		if (water[cell]) {
