@@ -74,15 +74,34 @@ public class Unzip {
 				if (ze.isDirectory()) {
 					FileSystem.ensureDir(exPath);
 				} else {
-					FileOutputStream fout = new FileOutputStream(exPath);
-
-					int bytesRead;
-					while ((bytesRead = zin.read(data)) != -1) {
-						fout.write(data, 0, bytesRead);
+					// entry-at-a-time atomic replace (bd ibmi): a crash
+					// mid-extract never leaves a half-written file, and a
+					// hardlinked target (Play Games slot restore) is renamed
+					// over instead of truncated through the shared inode
+					File exFile = new File(exPath);
+					File exParent = exFile.getParentFile();
+					// not all zips carry directory entries before their files
+					if (exParent != null && !exParent.isDirectory()) {
+						FileSystem.ensureDir(exParent.getAbsolutePath());
 					}
-
-					zin.closeEntry();
-					fout.close();
+					File tmp = new File(exPath + ".uzp");
+					boolean written = false;
+					try (FileOutputStream fout = new FileOutputStream(tmp)) {
+						int bytesRead;
+						while ((bytesRead = zin.read(data)) != -1) {
+							fout.write(data, 0, bytesRead);
+						}
+						written = true;
+					} finally {
+						if (!written) {
+							tmp.delete();
+						}
+					}
+					if (!FileSystem.atomicMove(tmp.getAbsolutePath(), exPath)) {
+						// no atomic replace on this platform - old in-place copy
+						FileSystem.copyFile(tmp.getAbsolutePath(), exPath);
+						tmp.delete();
+					}
 				}
 				Thread.yield();
 			}
