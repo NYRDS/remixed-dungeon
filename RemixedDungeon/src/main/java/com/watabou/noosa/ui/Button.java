@@ -63,6 +63,10 @@ public class Button extends Component {
 			}
 			@Override
 			protected void onTouchUp(Touch touch) {
+				// a lifted finger ends the press: the pending long click must
+				// not fire a second later (r2 dropped this reset - every tap
+				// ghost-fired the button's onLongClick after 1s)
+				pressed = false;
 				touchDown = false;
 				Button.this.lookUp();
 				// a focused button keeps its focus look after the tap
