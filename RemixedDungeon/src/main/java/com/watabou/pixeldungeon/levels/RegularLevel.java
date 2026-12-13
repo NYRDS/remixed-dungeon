@@ -18,6 +18,7 @@ import com.watabou.utils.Graph;
 import com.watabou.utils.Random;
 import com.watabou.utils.Rect;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -54,11 +55,11 @@ public abstract class RegularLevel extends CustomLevel {
 
 		do {
 			do {
-				roomEntrance = Random.element(rooms);
+				roomEntrance = randomRoom();
 			} while (roomEntrance.width() < 4 || roomEntrance.height() < 4);
 
 			do {
-				roomExit = Random.element(rooms);
+				roomExit = randomRoom();
 			} while (roomExit == roomEntrance || roomExit.width() < 4 || roomExit.height() < 4);
 
 			Graph.buildDistanceMap(rooms, roomExit);
@@ -124,6 +125,11 @@ public abstract class RegularLevel extends CustomLevel {
 		return true;
 	}
 
+	// Rooms tile the level without overlapping interiors, so every cell can be
+	// painted from its room instead of asking every room about every cell (the
+	// cells x rooms scan was a third of the generation time at 128x128).
+	// Painted back to front: on an overlap the earliest room still wins, as
+	// the first `inside` match used to. Cells on a room edge belong to no room.
 	private void checkRoomMap() {
 		if (roomMap == null && !rooms.isEmpty()) {
 			roomMap = new Room.Type[getLength()];
@@ -133,13 +139,13 @@ public abstract class RegularLevel extends CustomLevel {
 			return;
 		}
 
-		for (int i = 0; i < getLength(); i++) {
-			roomMap[i] = Type.NULL;
-			for (Room r: rooms) {
-				if(r.inside(this,i)) {
-					roomMap[i] = r.type;
-					break;
-				}
+		Arrays.fill(roomMap, Type.NULL);
+
+		Room[] roomList = rooms.toArray(new Room[0]);
+		for (int i = roomList.length - 1; i >= 0; i--) {
+			Room r = roomList[i];
+			for (int y = r.top + 1; y < r.bottom; y++) {
+				Arrays.fill(roomMap, cell(r.left + 1, y), cell(r.right, y), r.type);
 			}
 		}
 	}
@@ -198,7 +204,7 @@ public abstract class RegularLevel extends CustomLevel {
 		for (int i = 1; i < exitCount; ++i) {
 			Room secondaryExit;
 			do {
-				secondaryExit = Random.element(rooms);
+				secondaryExit = randomRoom();
 			} while (secondaryExit.type != Type.NULL ||
 					secondaryExit.width() < 4 ||
 					secondaryExit.height() < 4
@@ -226,7 +232,9 @@ public abstract class RegularLevel extends CustomLevel {
 			}
 		}
 
-		while (count < 4) {
+		// one random room per round: without this bound a level that has no
+		// tunnels left (or whose every roll misses one) never finishes building
+		for (int tries = 0; count < 4 && tries < 1000; tries++) {
 			Room r = randomRoom(Type.TUNNEL, 1);
 			if (r != null) {
 				r.type = Type.STANDARD;
@@ -682,7 +690,7 @@ public abstract class RegularLevel extends CustomLevel {
 
 		while (true) {
 
-			Room room = Random.element(rooms);
+			Room room = randomRoom();
 			if (room == null) {
 				continue;
 			}
@@ -727,13 +735,24 @@ public abstract class RegularLevel extends CustomLevel {
 		dropBones();
 	}
 
+	// The same draw as Random.element(rooms), without copying the whole room
+	// set on every call (hundreds of rooms, and the callers loop on it)
+	private Room[] roomsArray;
+
+	protected Room randomRoom() {
+		if (roomsArray == null || roomsArray.length != rooms.size()) {
+			roomsArray = rooms.toArray(new Room[0]);
+		}
+		return Random.element(roomsArray);
+	}
+
 	protected Room randomRoom(Room.Type type, int tries) {
 	    if(rooms.isEmpty()) {
 	        return null;
         }
 
 		for (int i = 0; i < tries; i++) {
-			Room room = Random.element(rooms);
+			Room room = randomRoom();
 			if (room.type == type) {
 				return room;
 			}

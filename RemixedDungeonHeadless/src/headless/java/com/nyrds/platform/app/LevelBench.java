@@ -68,14 +68,21 @@ public class LevelBench {
 				// stand in for it, the way a real level load does
 				Level previousLevel = Dungeon.level;
 				Dungeon.level = level;
-				long started = System.nanoTime();
+				long ns;
 				try {
+					long started = System.nanoTime();
 					level.create(side, side);
+					ns = System.nanoTime() - started;
+				} catch (RuntimeException e) {
+					// this size is beyond what the level kind supports - say so and go on
+					levels = null;
+					System.out.println("LEVELBENCH " + side + " " + side * side + " FAILED after "
+							+ level.buildAttempts + " build passes: " + e);
+					break;
 				} finally {
 					Random.exitDeterministicScope();
 					Dungeon.level = previousLevel;
 				}
-				long ns = System.nanoTime() - started;
 
 				totalNs += ns;
 				minNs = Math.min(minNs, ns);
@@ -83,6 +90,10 @@ public class LevelBench {
 				buildPasses += level.buildAttempts;
 				maxBuildPasses = Math.max(maxBuildPasses, level.buildAttempts);
 				levels.add(level);
+			}
+
+			if (levels == null) {
+				continue;
 			}
 
 			System.out.println(String.format(

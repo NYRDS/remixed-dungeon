@@ -11,7 +11,10 @@ import com.nyrds.util.Util;
 import com.watabou.noosa.InterstitialPoint;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.lang.reflect.Field;
 import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import lombok.SneakyThrows;
@@ -105,15 +108,15 @@ public class Utils {
             return defaultValues;
         }
 
-        try {
-            return StringsManager.getVars(stringArrays.getField(className + "_" + paramName).getInt(null));
-        } catch (NoSuchFieldException e) {
+        Field field = paramField(stringArrays, className, paramName);
+        if (field == null) {
             if (warnIfAbsent) {
                 GLog.w("no definition for  %s_%s :(", className, paramName);
             }
+            return defaultValues;
         }
 
-        return defaultValues;
+        return StringsManager.getVars(field.getInt(null));
     }
 
     public static String getClassParam(String className, String paramName, String defaultValue, boolean warnIfAbsent) {
@@ -121,17 +124,43 @@ public class Utils {
             return defaultValue;
         }
 
-        try {
-            return StringsManager.getVar(strings.getField(className + "_" + paramName).getInt(null));
-        } catch (NoSuchFieldException e) {
+        Field field = paramField(strings, className, paramName);
+        if (field == null) {
             if (Util.isDebug() && warnIfAbsent) {
                 GLog.w("no definition for  %s_%s :(", className, paramName);
             }
+            return defaultValue;
+        }
+
+        try {
+            return StringsManager.getVar(field.getInt(null));
         } catch (Exception e) {
             EventCollector.logException(e);
         }
 
         return defaultValue;
+    }
+
+    // Class.getField scans the whole R table and a miss throws, on every item
+    // constructed (three lookups each). Cache the resolution only - the value
+    // is still read through StringsManager, so a language or mod change is
+    // picked up. Concurrent: levels generate on the loader thread.
+    private static final ConcurrentHashMap<String, Field> paramFields = new ConcurrentHashMap<>();
+    private static final Set<String> absentParams = ConcurrentHashMap.newKeySet();
+
+    private static Field paramField(Class<?> owner, String className, String paramName) {
+        String key = className + "_" + paramName;
+
+        Field field = paramFields.get(key);
+        if (field == null && !absentParams.contains(key)) {
+            try {
+                field = owner.getField(key);
+                paramFields.put(key, field);
+            } catch (NoSuchFieldException e) {
+                absentParams.add(key);
+            }
+        }
+        return field;
     }
 
     public static int genderFromString(String sGender) {

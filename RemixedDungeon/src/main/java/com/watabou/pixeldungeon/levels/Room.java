@@ -162,50 +162,79 @@ public class Room extends Rect implements Graph.Node, Bundlable {
 			(i.height() == 0 && i.width() >= 3)) {
 			neighbours.add( other );
 			other.neighbours.add( this );
+			neighboursArray = null;
+			other.neighboursArray = null;
 		}
 		
+	}
+
+	// iteration snapshot for Graph - the distance map walks the same rooms
+	// hundreds of times per build, and a fresh HashSet iterator per visit was
+	// its main cost. Rebuilt when a neighbour was added behind our back.
+	private Graph.Node[] neighboursArray;
+
+	@Override
+	public Graph.Node[] edgesArray() {
+		if (neighboursArray == null || neighboursArray.length != neighbours.size()) {
+			Room[] array = new Room[neighbours.size()];
+			neighbours.toArray(array);
+			neighboursArray = array;
+		}
+		return neighboursArray;
 	}
 	
 	public void connect( Room room ) {
 		if (!connected.containsKey( room )) {	
 			connected.put( room, null );
-			room.connected.put( this, null );			
+			room.connected.put( this, null );
+			// one more edge: every room's reachability answer is stale
+			connectedVersion++;
 		}
 	}
 
+	// Reachability cache for isRoomIsolatedFrom. It is a pure query over the
+	// `connected` graph, whose edges only ever get added (in connect), so a
+	// room only needs to remember which search marked it and at which graph
+	// version - no per-call visited set on a map with hundreds of rooms.
+	private static int connectedVersion;
+	private static int nextReachMark;
+	private int reachMarkVersion = -1;
+	private int reachMark;
+
 	protected boolean isRoomIsolatedFrom(Room tgt) {
 
-		HashSet<Room> checkedRooms = new HashSet<>();
-		ArrayList<Room> uncheckedRooms = new ArrayList<>();
+		if (tgt.reachMarkVersion != connectedVersion) {
+			int mark = ++nextReachMark;
+			tgt.reachMark = mark;
+			tgt.reachMarkVersion = connectedVersion;
 
-		checkedRooms.add(this);
+			ArrayList<Room> frontier = new ArrayList<>();
+			tgt.addConnected(frontier);
 
-		for (Room roomToCheck : edges()) {
-			if (connected.containsKey(roomToCheck)) {
-				uncheckedRooms.add(roomToCheck);
-			}
-		}
+			while (!frontier.isEmpty()) {
+				Room currentRoom = frontier.remove(frontier.size() - 1);
 
-		while (!uncheckedRooms.isEmpty()) {
-			Room currentRoom = uncheckedRooms.remove(uncheckedRooms.size()-1);
-
-			if (currentRoom == tgt) {
-				return false;
-			}
-
-			checkedRooms.add(currentRoom);
-
-			for (Room roomToCheck : currentRoom.edges()) {
-				if(checkedRooms.contains(roomToCheck)) {
+				if (currentRoom.reachMarkVersion == connectedVersion
+						&& currentRoom.reachMark == mark) {
 					continue;
 				}
 
-				if (currentRoom.connected.containsKey(roomToCheck)) {
-					uncheckedRooms.add(roomToCheck);
-				}
+				currentRoom.reachMark = mark;
+				currentRoom.reachMarkVersion = connectedVersion;
+				currentRoom.addConnected(frontier);
 			}
 		}
-		return true;
+
+		return reachMarkVersion != connectedVersion || reachMark != tgt.reachMark;
+	}
+
+	private void addConnected(ArrayList<Room> out) {
+		for (Room roomToCheck : connected.keySet()) {
+			if (roomToCheck.reachMarkVersion != connectedVersion
+					|| roomToCheck.reachMark != reachMark) {
+				out.add(roomToCheck);
+			}
+		}
 	}
 
 	public Door entrance() {
@@ -251,6 +280,7 @@ public class Room extends Rect implements Graph.Node, Bundlable {
 		price = value;
 	}
 
+	@SuppressWarnings("unchecked")
 	@Override
 	public Collection<Room> edges() {
 		return neighbours;
