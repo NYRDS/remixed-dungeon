@@ -90,6 +90,9 @@ public class LuaEngine implements ResourceFinder {
 	public static void reset() {
 		engine = new LuaEngine();
 		generation++;
+		// the worker long-task engine caches module state too - a new game
+		// must not inherit it (bd 7i0q)
+		LuaTaskEngine.reset();
 	}
 
 	public static int getGeneration() {

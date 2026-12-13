@@ -365,8 +365,8 @@ end
 
 local AI_DELAY_MS = 800
 
-local aiCoroutine = nil     -- caveman: background AI search fiber.
-local aiResult = nil        -- caveman: result from the coroutine when it finishes.
+local aiSearching = false   -- caveman: AI search running on the worker engine thread (bd 7i0q).
+local aiResult = nil        -- caveman: plain-data result parked by the runTask callback.
 local kingInCheckCell = nil -- caveman: king cell if in check, nil otherwise.
 local checkFlashTimer = 0  -- caveman: flash timer for king-in-check visual.
 local aiMoveAt = 0
@@ -490,7 +490,7 @@ end
 -- caveman: autoTestAi hook (global). returns the next board cell for the test
 -- AI to click (piece selection or legal destination), nil when nothing to do.
 chessTestClick = function()
-    if not chess or not gameInProgress or aiCoroutine then
+    if not chess or not gameInProgress or aiSearching then
         return nil
     end
 
@@ -534,70 +534,70 @@ return actor.init({
         retintPieces()
         repairPieces()
 
-        -- caveman: resume AI search fiber. yields every 256 nodes (YIELD_QUANTUM). keeps animations alive.
-        -- fiber = zero-thread luaj lib: no JVM thread per search, heap frames only.
-        if aiCoroutine then
-            local ok, err = fiber.resume(aiCoroutine)
-            if not ok then
-                RPD.glog("AI search error: %s", tostring(err))
-                aiCoroutine = nil
-            elseif fiber.status(aiCoroutine) == "dead" then
-                aiCoroutine = nil
-                -- caveman: process AI result. moved here from cellClicked so search runs async.
-                local result = aiResult
-                aiResult = nil
-                local ai_move = result.ai_move
-                -- caveman: 50-move rule on the AI's move (pre-move board is chess, standard frame).
-                local fiftyDraw = ai_move and tickFifty(chess:ensure_board(), ai_move) or false
-                chess = result.chess
-                local score = result.score
-                local insufficient = isInsufficientMaterial(chess:ensure_board()) -- caveman: KvK/KBK/KNK/KBKB
-
-                -- caveman: outcome from search score. -MATE = AI got mated = player win.
-                local match_end = nil
-                if score <= -sunfish.MATE_VALUE then match_end = "win" end
-                if score >= sunfish.MATE_VALUE then match_end = "lose" end
-                if not match_end and (fiftyDraw or insufficient) then match_end = "tie" end -- caveman: draw
-
-                if not ai_move then
-                    -- caveman: AI had no move. mated -> win; stalemated -> tie; else lose.
-                    if match_end == "win" then
-                        processWin()
-                    elseif sunfish.is_stalemate(chess) then
-                        processTie()
-                    else
-                        processLose()
-                    end
-                    return
-                end
-
-                -- caveman: AI moved. chess is now player-to-move frame. materialize lazy board.
-                chess:ensure_board()
-
-                -- caveman: player mated by AI? score flags mate, not stalemate.
-                -- stalemate = tie (King yields). checkmate = lose.
-                if not match_end then
-                    if sunfish.is_checkmate(chess) then match_end = "lose"
-                    elseif sunfish.is_stalemate(chess) then match_end = "tie" end
-                end
-
-                -- caveman: player in check after AI move? flash player king cell.
-                kingInCheckCell = nil
-                if chess:in_check() then
-                    local ki = chess:king_index() -- 1-based square of player king (K)
-                    if ki then
-                        kingInCheckCell = cellFromChessCell(sunfish.move_2_cell(ki - 1))
-                    end
-                end
-
-                -- caveman: queue AI move for animation. win/lose fires after it visually lands.
-                local atc = { string.sub(ai_move, 1, 2), string.sub(ai_move, 3, 4) }
-                local ac = { cellFromChessCell(atc[1]), cellFromChessCell(atc[2]) }
-                table.insert(scheduledMoves, { ai_move, ac, atc, match_end })
-                aiMoveAt = RPD.SystemTime:now()
-                RPD.glog("queued AI move %s cells=%s,%s queued=%d match_end=%s", tostring(ai_move), tostring(ac[1]), tostring(ac[2]), #scheduledMoves, tostring(match_end))
-            end
+        -- caveman: AI search runs on the worker engine's own thread (bd 7i0q,
+        -- RPD.runTask -> LuaTaskEngine): the game thread pays nothing for the
+        -- search, the callback only parks the plain-data result below.
+        if aiSearching then
             return -- don't process scheduled moves while AI is thinking
+        end
+
+        if aiResult then
+            -- caveman: process AI result (the drain the fiber path used).
+            local result = aiResult
+            aiResult = nil
+            local ai_move = result.move
+            -- caveman: 50-move rule on the AI's move (pre-move board is chess, standard frame).
+            local fiftyDraw = ai_move and tickFifty(chess:ensure_board(), ai_move) or false
+            -- caveman: position crossed the engine boundary as a store_data
+            -- payload - rebuild the game-engine chess object from it.
+            chess = sunfish.restore_data(result.pos)
+            local score = result.score
+            local insufficient = isInsufficientMaterial(chess:ensure_board()) -- caveman: KvK/KBK/KNK/KBKB
+
+            -- caveman: outcome from search score. -MATE = AI got mated = player win.
+            local match_end = nil
+            if score <= -sunfish.MATE_VALUE then match_end = "win" end
+            if score >= sunfish.MATE_VALUE then match_end = "lose" end
+            if not match_end and (fiftyDraw or insufficient) then match_end = "tie" end -- caveman: draw
+
+            if not ai_move then
+                -- caveman: AI had no move. mated -> win; stalemated -> tie; else lose.
+                if match_end == "win" then
+                    processWin()
+                elseif sunfish.is_stalemate(chess) then
+                    processTie()
+                else
+                    processLose()
+                end
+                return
+            end
+
+            -- caveman: AI moved. chess is now player-to-move frame. materialize lazy board.
+            chess:ensure_board()
+
+            -- caveman: player mated by AI? score flags mate, not stalemate.
+            -- stalemate = tie (King yields). checkmate = lose.
+            if not match_end then
+                if sunfish.is_checkmate(chess) then match_end = "lose"
+                elseif sunfish.is_stalemate(chess) then match_end = "tie" end
+            end
+
+            -- caveman: player in check after AI move? flash player king cell.
+            kingInCheckCell = nil
+            if chess:in_check() then
+                local ki = chess:king_index() -- 1-based square of player king (K)
+                if ki then
+                    kingInCheckCell = cellFromChessCell(sunfish.move_2_cell(ki - 1))
+                end
+            end
+
+            -- caveman: queue AI move for animation. win/lose fires after it visually lands.
+            local atc = { string.sub(ai_move, 1, 2), string.sub(ai_move, 3, 4) }
+            local ac = { cellFromChessCell(atc[1]), cellFromChessCell(atc[2]) }
+            table.insert(scheduledMoves, { ai_move, ac, atc, match_end })
+            aiMoveAt = RPD.SystemTime:now()
+            RPD.glog("queued AI move %s cells=%s,%s queued=%d match_end=%s", tostring(ai_move), tostring(ac[1]), tostring(ac[2]), #scheduledMoves, tostring(match_end))
+            return -- don't process scheduled moves in the frame the AI reply lands
         end
 
         -- caveman: king-in-check visual. flash red particles on the king every ~30 frames.
@@ -772,7 +772,7 @@ return actor.init({
         end
 
         -- caveman: AI thinking. block player input so they can't move during AI search.
-        if aiCoroutine then
+        if aiSearching then
             return true
         end
 
@@ -863,13 +863,22 @@ return actor.init({
                 if fiftyDraw or insufficient then
                     processTie() -- caveman: draw (50-move or insufficient material) -> tie
                 else
-                    -- caveman: launch AI search as fiber. yields every 256 nodes (YIELD_QUANTUM).
-                    -- onStep resumes it each frame so game animations keep running during deep search.
-                    aiCoroutine = fiber.create(function()
-                        RPD.glog("chess: AI search START (fiber)")
-                        local c, m, s = sunfish.ai_move(chess:rotate(), true) -- caveman: AI is black
-                        RPD.glog("chess: AI search DONE move=%s", tostring(m))
-                        aiResult = { chess = c, ai_move = m, score = s }
+                    -- caveman: AI search on the worker engine's own thread (bd 7i0q,
+                    -- RPD.runTask -> LuaTaskEngine). The position crosses the engine
+                    -- boundary as a sunfish.store_data payload of chess:rotate() - the
+                    -- exact object the fiber path passed to ai_move; the callback only
+                    -- parks the plain-data result for the onStep drain.
+                    aiSearching = true
+                    local payload = sunfish.store_data(chess:rotate())
+                    RPD.glog("chess: AI search START (worker task)")
+                    RPD.runTask("scripts.stuff.chess.ai_worker", "ai_move", { pos = payload }, function(res)
+                        aiSearching = false
+                        if not res.ok then
+                            RPD.glog("chess: AI task failed: %s", tostring(res.error))
+                            return
+                        end
+                        RPD.glog("chess: AI search DONE move=%s", tostring(res.result.move))
+                        aiResult = res.result
                     end)
                 end
             else

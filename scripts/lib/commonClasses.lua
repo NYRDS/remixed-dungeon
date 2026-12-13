@@ -248,6 +248,7 @@ local Statistics = luajava.bindClass("com.watabou.pixeldungeon.Statistics")
 local Random = luajava.bindClass("com.watabou.utils.Random")
 local TerrainFlags = luajava.bindClass("com.watabou.pixeldungeon.levels.TerrainFlags")
 local LevelTools = luajava.bindClass("com.nyrds.pixeldungeon.levels.LevelTools")
+local TaskEngine = luajava.bindClass("com.nyrds.lua.LuaTaskEngine") -- bd 7i0q: long-task worker engine
 local Wand = luajava.bindClass("com.watabou.pixeldungeon.items.EquipableItem") -- Wand folded into EquipableItem
 local ChaosCommon = luajava.bindClass("com.nyrds.pixeldungeon.items.chaos.ChaosCommon")
 local Char = luajava.bindClass("com.watabou.pixeldungeon.actors.Char")
@@ -339,6 +340,7 @@ local RPD = {
     },
 
     SystemTime = luajava.bindClass("com.watabou.utils.SystemTime"),
+    TaskEngine = TaskEngine,
     Terrain = luajava.bindClass("com.watabou.pixeldungeon.levels.Terrain"),
     Actor = luajava.bindClass("com.watabou.pixeldungeon.actors.Actor"),
     MobFactory = MobFactory,
@@ -459,6 +461,27 @@ local RPD = {
 
     glogn = function (text,...)
         GLog:n(tostring(text),{...})
+    end,
+
+    -- run a long pure-compute lua job on the worker engine (own bare lua
+    -- engine + daemon thread; bd 7i0q). The GAME path never leaves this
+    -- engine - use it only for state-isolated work that shares nothing with
+    -- game lua (sunfish search, heavy generation math), never for anything
+    -- touching RPD/Dungeon.
+    --   runTask(module, entryFn, args, callback)
+    -- module: dotted module path, loaded BY the worker engine via require;
+    --   the module must return a table holding entryFn.
+    -- args: plain data only (nil/boolean/number/string/table; no functions,
+    --   no cycles) - rebuilt engine-side, nothing game-linked crosses over.
+    -- callback: called on the game thread with one table:
+    --   { ok = true, result = <plain data returned by entryFn> } or
+    --   { ok = false, error = "<lua error + traceback>" }.
+    -- returns a task id (logging only). On html (no threads) the task runs
+    -- inline and the callback fires before runTask returns.
+    runTask = function(module, entryFn, args, callback)
+        -- caveman: colon-call - bound-class statics dispatch through the
+        -- receiver slot in this luaj fork (dot-call shifts every arg by one)
+        return TaskEngine:run(module, entryFn, args, callback)
     end,
 
     debug = function (text,...)
