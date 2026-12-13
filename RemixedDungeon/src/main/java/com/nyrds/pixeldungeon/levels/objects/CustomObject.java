@@ -74,6 +74,13 @@ public class CustomObject extends Deco {
         script.runOptionalNoRet(method, args);
     }
 
+    /** Script dispatch capturing a string return (debug: /debug/object_script).
+     *  "" default: a null default makes runOptional discard the return. */
+    public String runScriptString(String method, Object... args) {
+        String res = script.runOptional(method, "", args);
+        return res.isEmpty() ? null : res;
+    }
+
     /** Plays a def animation; java owns the Callback (lua closures coerce to NULL). */
     @LuaInterface
     public void playObjectAnim(String kind, String doneHook) {

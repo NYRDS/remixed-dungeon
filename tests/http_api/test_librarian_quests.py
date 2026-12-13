@@ -336,6 +336,140 @@ def test_quest2_turn_in(t: LibrarianQuestTester) -> bool:
     return True
 
 
+# -- quest 3 (bd klsx): spell book fetch, Tome, upper floor ----------------
+
+
+def quest3_given(t: LibrarianQuestTester) -> bool:
+    return t.run_lua(
+        'local quest = require "scripts/lib/quest" '
+        'return tostring(quest.state("LibrarianQuest_3_Spellbook") ~= nil)'
+    ) == "true"
+
+
+def quest3_completed(t: LibrarianQuestTester) -> bool:
+    return t.run_lua(
+        'local quest = require "scripts/lib/quest" '
+        'return tostring(quest.isCompleted("LibrarianQuest_3_Spellbook"))'
+    ) == "true"
+
+
+def portal_sealed(t: LibrarianQuestTester) -> bool:
+    """The portal's own info probe: the gate refusal leaves it
+    unactivated; a passed gate activates it on the hero-bound interact
+    (the travel window itself needs the render loop, the state does not)."""
+    t.client._get("/debug/object_script?kind=PortalGateSender&method=interact&hero=1")
+    # the activation animation completes over several frames headless
+    for _ in range(10):
+        time.sleep(0.5)
+        r = t.client._get("/debug/object_script?kind=PortalGateSender&method=info")
+        if "Carvings on the surface" not in r.get("result", ""):
+            return False  # flipped to the activated text
+    return True
+
+
+def test_quest3_prologue(t: LibrarianQuestTester) -> bool:
+    """After quest 2: the prologue, the journal - and the portal still sealed."""
+    if not portal_sealed(t):
+        print("✗ the upper-floor portal is NOT sealed before quest 3")
+        return False
+    r = t.interact_librarian()
+    if not r.get("success"):
+        print(f"✗ interact failed: {r}")
+        return False
+    time.sleep(0.5)
+    if not quest3_given(t):
+        print("✗ quest 3 not given after quest 2")
+        return False
+    if not (t.journal_has("Journal_Librarian3") or t.journal_has("The stolen spell book")):
+        print("✗ quest 3 journal entry missing")
+        return False
+    print("✓ quest 3 given, portal sealed while the quest is open")
+    return True
+
+
+def test_quest3_turn_in_and_tome(t: LibrarianQuestTester) -> bool:
+    """The spell book pays the Tome (+1 sp AND +1 maxSp) and opens the gate."""
+    r = t.client.give_item("AncientSpellBook")
+    if not r.get("success"):
+        print(f"✗ give_item failed: {r}")
+        return False
+
+    sp_before = t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        "local h = RPD.Dungeon.hero "
+        'return h:getSkillPoints() .. "/" .. h:getSkillPointsMax()')
+
+    t.interact_librarian()
+    time.sleep(0.5)
+    if not quest3_completed(t):
+        print("✗ quest 3 not completed after the offering")
+        return False
+    if t.hero_count_item("AncientSpellBook") != 0:
+        print(f"✗ spell book not consumed: {t.hero_count_item('AncientSpellBook')}")
+        return False
+    if t.hero_check_item("TomeOfKnowledge") != "1":
+        print(f"✗ Tome reward missing: {t.hero_check_item('TomeOfKnowledge')}")
+        return False
+    if t.journal_has("Journal_Librarian3") or t.journal_has("The stolen spell book"):
+        print("✗ quest 3 journal entry not removed")
+        return False
+    print("✓ turn-in complete: spell book taken, Tome awarded")
+
+    # the Tome: +1 sp AND +1 maxSp (Mike ruling 2026-12-13)
+    t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        'local it = RPD.Dungeon.hero:checkItem("TomeOfKnowledge") '
+        'it:execute(RPD.Dungeon.hero, "Scroll_ACRead") return "ok"')
+    sp_after = t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        "local h = RPD.Dungeon.hero "
+        'return h:getSkillPoints() .. "/" .. h:getSkillPointsMax()')
+    b = [int(x) for x in sp_before.split("/")]
+    a = [int(x) for x in sp_after.split("/")]
+    if a[1] != b[1] + 1 or a[0] != min(b[0] + 1, a[1]):
+        print(f"✗ Tome grant wrong: {b} -> {a} (want max+1 and sp+1 capped)")
+        return False
+    print(f"✓ Tome read: sp/max {b} -> {a}")
+
+    if portal_sealed(t):
+        print("✗ the upper-floor portal still refuses after quest 3")
+        return False
+    print("✓ upper-floor portal gate opened by the completion")
+    return True
+
+
+
+
+def test_shaman_drops_book(t: LibrarianQuestTester) -> bool:
+    """The gnoll shamans carry the stolen spell book (lootChance 0.2) -
+    real spawn + real death chain, then scan the floor heaps."""
+    t.go_to("1")
+    for _ in range(30):
+        r = t.client.create_mob("Shaman")
+        if "id" not in r:
+            continue
+        time.sleep(0.3)
+        t.client.kill_mob(mob_id=r["id"])
+    time.sleep(1)
+    found = t.run_lua(
+        'local RPD = require "scripts/lib/commonClasses" '
+        "local lvl = RPD.Dungeon.level "
+        "local heaps = lvl:allHeaps() "
+        "local found = false "
+        "for i = 0, heaps:size() - 1 do "
+        "  local heap = heaps:get(i) "
+        "  local item = heap:peek() "
+        "  if item ~= nil and item:getEntityKind() == \"AncientSpellBook\" then found = true end "
+        "end "
+        "return tostring(found)")
+    if found != "true":
+        print("✗ no AncientSpellBook dropped from 30 shaman kills (p_fail~0.001)")
+        return False
+    print("✓ gnoll shamans drop the ancient spell book")
+    return True
+
+
+
 def run_all_tests(t: LibrarianQuestTester) -> Dict[str, bool]:
     results = {}
 
@@ -369,6 +503,16 @@ def run_all_tests(t: LibrarianQuestTester) -> Dict[str, bool]:
         if results.get("quest2_prologue_monocle"):
             results["quest2_replacement_lens"] = test_quest2_replacement_lens(t)
             results["quest2_turn_in"] = test_quest2_turn_in(t)
+
+    # quest 3 continues the same run right after quest 2
+    if results.get("quest2_turn_in"):
+        results["quest3_prologue"] = test_quest3_prologue(t)
+        if results.get("quest3_prologue"):
+            results["quest3_turn_in_and_tome"] = test_quest3_turn_in_and_tome(t)
+
+    if results.get("quest3_turn_in_and_tome"):
+        t.place_hero_next_to_librarian()
+        results["shaman_drops_book"] = test_shaman_drops_book(t)
 
     return results
 

@@ -12,9 +12,11 @@ local quest = require "scripts/lib/quest"
 
 local QUEST_1 = "LibrarianQuest_1_Purification"
 local QUEST_2 = "LibrarianQuest_2_Codices"
+local QUEST_3 = "LibrarianQuest_3_Spellbook"
 
-local PURITY_NEEDED = 3
-local CODEX_NEEDED  = 3
+local PURITY_NEEDED   = 3
+local CODEX_NEEDED    = 3
+local SPELLBOOK_NEEDED = 1
 
 -- turn the requested quantity in from a stack (split it when the hero has
 -- more than needed)
@@ -84,6 +86,34 @@ local function hasMonocle(chr)
     return false
 end
 
+-- quest 3: the gnoll shamans' spell book, for the Tome + the upper floor
+local function quest3(self, chr)
+    local st = quest.state(QUEST_3)
+
+    if st == nil then
+        RPD.showQuestWindow(self, "LibrarianQuest_3_Prologue")
+        quest.give(QUEST_3, chr)
+        RPD.Journal:add(RPD.textById("Journal_Librarian3"))
+        return
+    end
+
+    if not quest.isCompleted(QUEST_3) then
+        if countItems(chr, "AncientSpellBook") >= SPELLBOOK_NEEDED then
+            takeItemsByKind(chr, "AncientSpellBook", SPELLBOOK_NEEDED)
+            chr:collectAnimated(RPD.item("TomeOfKnowledge", 1))
+            RPD.showQuestWindow(self, "LibrarianQuest_3_Epilogue")
+            quest.complete(QUEST_3)
+            RPD.Journal:remove(RPD.textById("Journal_Librarian3"))
+        else
+            RPD.showQuestWindow(self, "LibrarianQuest_3_InProgress")
+        end
+        return
+    end
+
+    -- quest 3 done; quest 4 (bd ltfr) takes over here
+    RPD.showQuestWindow(self, "LibrarianNPC_Message_Instruction")
+end
+
 -- quest 2: the Monocle handout, then 3 codices for the Polished Monocle
 local function quest2(self, chr)
     local st = quest.state(QUEST_2)
@@ -117,7 +147,7 @@ local function quest2(self, chr)
     end
 
     -- quest 2 done; quest 3 (bd klsx) takes over here
-    RPD.showQuestWindow(self, "LibrarianNPC_Message_Instruction")
+    quest3(self, chr)
 end
 
 -- quest 1: 3 x PotionOfPurity for 2 x BlankScroll + Stylus

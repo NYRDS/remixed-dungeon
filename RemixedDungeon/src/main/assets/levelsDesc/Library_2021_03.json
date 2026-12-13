@@ -15,6 +15,9 @@
         }],
  "multiexit":[],
  "objects":[
+   {"kind": "PortalGateSender", "x": 17, "y": 3,
+    "target": {"levelId": "library_2f", "x": 16, "y": 16},
+    "questGate": {"quest": "LibrarianQuest_3_Spellbook", "message": "Librarian_Upstairs_Sealed"}},
         {
          "kind":"LibraryBook",
          "x":8,

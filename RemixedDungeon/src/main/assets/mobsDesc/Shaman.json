@@ -16,6 +16,8 @@
    "attackDelay"   : 1,
    "attackRange"   : 8,
    "viewDistance"  : 8,
+   "loot"          : { "kind": "AncientSpellBook" },
+   "lootChance"    : 0.2,
    "walkingType"   : "NORMAL",
    "resistances"   : ["Electricity"],
    "isHumanoid"    : true,

@@ -1,5 +1,8 @@
 ---
---- TomeOfKnowledge: +1 skill level on read (was books/TomeOfKnowledge.java).
+--- TomeOfKnowledge: +1 skill point AND +1 max skill points on read (Mike
+--- ruling 2026-12-13, bd klsx: armor specials cost maxSp/2 - a bare point
+--- above maxSp is dead weight, the questline reward must not be one).
+--- Order matters: raise the cap first, then accumulate into it.
 ---
 local RPD  = require "scripts/lib/commonClasses"
 local item = require "scripts/lib/item"
@@ -34,7 +37,8 @@ return item.init{
             hero:showStatus(RPD.CharSprite.BLUE, "+ 1")
             RPD.playSound("snd_read")
             hero:spend(2)
-            hero:skillLevelUp()
+            hero:setMaxSkillPoints(hero:getSkillPointsMax() + 1)
+            hero:accumulateSkillPoints(1)
         end
     end,
 

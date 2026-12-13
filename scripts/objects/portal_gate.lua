@@ -52,6 +52,13 @@ M = object.init{
             st.isSender = true
         end
 
+        -- optional quest gate: the portal refuses until the quest is done
+        -- (Library upper floor, bd klsx) - {quest = "...", message = "Id"}
+        if json ~= nil and json:has("questGate") then
+            local g = json:getJSONObject("questGate")
+            st.questGate = { quest = g:optString("quest"), message = g:optString("message") }
+        end
+
         self:storeData(st)
     end,
 
@@ -76,6 +83,15 @@ M = object.init{
 
     interact = function(self, object, hero)
         local st = self:restoreData()
+
+        local gate = st.questGate
+        if gate ~= nil and gate.quest ~= "" then
+            local quest = require "scripts/lib/quest"
+            if not quest.isCompleted(gate.quest) then
+                RPD.glogw(RPD.textById(gate.message ~= "" and gate.message or "PortalGate_Sealed"))
+                return false
+            end
+        end
 
         if st.isSender then
             if st.used or hero:getBelongings():getItem("Amulet") ~= nil then

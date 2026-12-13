@@ -63,6 +63,9 @@
     <string name="AmuletScene_Stay">I\'m not done yet</string>
     <string name="AmuletScene_Txt">You finally hold it in your hands, the Amulet of Yendor. Using its power you can take over the world or bring peace and prosperity to people or whatever. Anyway, your life will change forever and this game will end here. Or you can stay a mere mortal a little longer.</string>
     <string name="Amulet_ACEnd">END THE GAME</string>
+    <string name="AncientSpellBook_Info">A heavy, travel-worn book. The binding is gnoll made, the pages are not - whoever wrote this knew letters the tribes never learned.</string>
+    <string name="AncientSpellBook_Name">ancient spell book</string>
+    <string name="AncientSpellBook_Story">You carefully open the stolen book. The pages are cramped with angular runes you do not recognize - columns of them, and diagrams of fire spreading under stone.\nWhatever tongue this is, it is old, disciplined and warlike. One word repeats on every page, sharp as a chisel: a name, perhaps, of the place all this fire came from.\nSomeone bound this book in gnoll leather to hide what it is. A librarian would know at a glance.</string>
     <string name="Amulet_Info">The Amulet of Yendor is the most powerful known artifact of unknown origin. It is said that the amulet is able to fulfill any wish if its owner\'s will-power is strong enough to \&quot;persuade\&quot; it to do it.</string>
     <string name="Amulet_Name">Amulet of Yendor</string>
     <string name="Anathema_Info">A word of excommunication. The marked foe takes half again as much damage from every source — the undead and demons stay marked longer.</string>
@@ -1223,6 +1226,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Journal_Imp">Ambitious imp</string>
     <string name="Journal_Librarian">Old codices</string>
     <string name="Journal_Librarian2">Codex hunt</string>
+    <string name="Journal_Librarian3">The stolen spell book</string>
     <string name="Journal_PlagueDoctorNPC">Plague doctor</string>
     <string name="Journal_ScarecrowNPC">Scarecrow</string>
     <string name="Journal_Statue">Animated statue</string>
@@ -1341,9 +1345,13 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Level_TileWell">Well</string>
     <string name="LevitationBuff_Info">The body hovers above the ground, avoiding traps and other earthly dangers.</string>
     <string name="LevitationBuff_Name">Levitating</string>
+    <string name="LibrarianQuest_3_Epilogue">*The librarian opens the spell book, and for a long while says nothing at all.*\nDwarven runes... so THAT is where it went. This is dwarven battle magic, the kind that burned beneath the mountains - dangerous company, but exactly what my research was missing.\nTake the Tome of Knowledge - the upper shelves are open to you now. The portal in the reading hall leads up; go, see what a library can be.</string>
+    <string name="LibrarianQuest_3_InProgress">Still no book? The gnoll _shamans_ of the caves carry it - the one that stammers sparks when it casts, that is the one. Take it from them, bring the book to me... and try not to read it on the way. Some of those pages still bite.</string>
+    <string name="LibrarianQuest_3_Prologue">My studies have stalled. Every trail ends at the same gap: the magic of the old battles, and not a single surviving page about it.\nExcept one. The gnoll shamans of the caves stole a _spell book_ from a dead adventurer - I have seen the sparks they stammer, that book is REAL. Get it back for me. In exchange: my _Tome of Knowledge_... and the way upstairs, which I will unseal for you personally.</string>
     <string name="LibrarianQuest_2_Epilogue">*The librarian thumbs through the codices, nodding at every page.*\nYes... yes! These survived. And you have earned this: my own monocle, polished to a shine. With it a shelf gives up more than codices - scrolls too, slipped behind the books. Keep it close, keep it clean. And keep reading.</string>
     <string name="LibrarianQuest_2_InProgress">The codices, remember - _three of them_. Wear the monocle, find a bookshelf down in the depths, and examine it; what the lens finds, the shelf gives up. Lost the monocle? Take another, I have a drawer full of them. Just... bring my codices home.</string>
     <string name="LibrarianQuest_2_Prologue">You want more? Ha! Good - I knew I liked you. The books that survived the vapor poisoning were carried off: scholars dropped them in the depths below the sewers, and the shelves there swallowed them whole.\nHere - take my old monocle. Wear it, hold it up to any bookshelf down there... the lens sees what hides behind the books, and a shelf examined sometimes gives a codex up. Bring me _three codices_ and I will show you what a real lens looks like.</string>
+    <string name="Librarian_Upstairs_Sealed">The way up is sealed - the old librarian keeps the key, and his price is a favor.</string>
     <string name="LibrarianQuest_1_Epilogue">*The pages crack apart, one by one, and the shelf breathes out a century of stale fumes.*\nSplendid. Here - two blank scrolls from my own stock, and the stylus: inscribe the blank with it, and the arcane decides the spell for you. Paper is cheap, knowledge is not. Come back when the dust settles... I will have more work for you.</string>
     <string name="LibrarianQuest_1_InProgress">The first shelf still resists. _Three Potions of Purity_, remember - the dungeon shops sometimes stock them. And do be careful down there: the purity also clears the air around you, so do not waste it all on one gas cloud.</string>
     <string name="LibrarianQuest_1_Prologue">Oh! A visitor... Forgive the mess. I am the keeper of this library, and the library is... unwell.\nHalf of the old codices are fused shut: some alchemist long ago treated these shelves like a potion rack, and the vapors glued the pages together. _Potions of Purity_ dissolve that crust - three should be enough for the first shelf.\nAnd a word of caution: do not splash _Levitation_ potions around, whatever the color tells you - the dust will hover, not clean. Bring me the purity, and I will pay in blank scrolls, fit for the arcane stylus.</string>

@@ -5963,12 +5963,15 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleObjectScript(NanoHTTPD.IHTTPSession session) {
         String query = session.getQueryParameterString();
         String kind = null, method = null;
+        boolean withHeroFlag = false;
         if (query != null) {
             for (String param : query.split("&")) {
                 if (param.startsWith("kind=")) {
                     kind = param.substring(5);
                 } else if (param.startsWith("method=")) {
                     method = param.substring(7);
+                } else if (param.equals("hero=1")) {
+                    withHeroFlag = true;
                 }
             }
         }
@@ -5978,6 +5981,7 @@ public class DebugEndpoints {
         }
 
         final String fKind = kind, fMethod = method;
+        final boolean fWithHero = withHeroFlag;
         final String[] json = new String[1];
 
         GameLoop.pushUiTaskAndWait(() -> {
@@ -5998,8 +6002,23 @@ public class DebugEndpoints {
                     json[0] = String.format("{\"error\":\"no CustomObject of kind %s on level\"}", fKind);
                     return;
                 }
-                ((com.nyrds.pixeldungeon.levels.objects.CustomObject) target).runScript(fMethod);
-                json[0] = String.format("{\"success\":true,\"kind\":\"%s\",\"method\":\"%s\"}", fKind, fMethod);
+                com.nyrds.pixeldungeon.levels.objects.CustomObject customTarget =
+                        (com.nyrds.pixeldungeon.levels.objects.CustomObject) target;
+                if (fWithHero) {
+                    // hero-taking script methods (interact, stepOn, ...)
+                    customTarget.runScript(fMethod, Dungeon.hero());
+                } else {
+                    customTarget.runScript(fMethod);
+                }
+                // string-returning probes (info, name, ...) ride along
+                String result = customTarget.runScriptString(fMethod);
+                if (result != null) {
+                    json[0] = String.format(
+                        "{\"success\":true,\"kind\":\"%s\",\"method\":\"%s\",\"result\":%s}",
+                        fKind, fMethod, JSONObject.quote(result));
+                } else {
+                    json[0] = String.format("{\"success\":true,\"kind\":\"%s\",\"method\":\"%s\"}", fKind, fMethod);
+                }
             } catch (Exception e) {
                 json[0] = String.format("{\"error\":\"%s\"}", e.getMessage());
             }
