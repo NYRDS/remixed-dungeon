@@ -26,6 +26,7 @@ import com.watabou.pixeldungeon.utils.GLog;
  *   --bench-runs=N       generations per size for --bench-levels (default 10)
  *   --bench-level-class= fully qualified Level subclass for --bench-levels (default SewerLevel)
  *   --bench-seed=N       seed for --bench-levels
+ *   --bench-turns=N      per-turn cost benchmark: N simulation rounds per size, same size flags
  *   --bench-level-id=ID  Dungeon.json entry the benchmark level stands in for (default 2)
  */
 public class HeadlessLauncher {
@@ -58,8 +59,8 @@ public class HeadlessLauncher {
 
 		waitForLoopReady();
 
-		// the benchmark builds levels against a fully initialized dungeon state
-		if (flags.benchLevels != null && flags.heroClass == null) {
+		// the benchmarks build levels against a fully initialized dungeon state
+		if ((flags.benchLevels != null || flags.benchTurns > 0) && flags.heroClass == null) {
 			flags.heroClass = "WARRIOR";
 		}
 
@@ -68,6 +69,16 @@ public class HeadlessLauncher {
 			int difficulty = flags.difficulty;
 			GameLoop.pushUiTaskAndWait(() -> GameControl.startNewGame(heroClass, difficulty, true));
 			waitForHeroReady();
+		}
+
+		if (flags.benchLevels == null && flags.benchTurns > 0) {
+			flags.benchLevels = "32";
+			flags.benchSizes = new int[]{32};
+		}
+
+		if (flags.benchTurns > 0) {
+			TurnBench.run(flags.benchLevelClass, flags.benchLevelId, flags.benchSizes, flags.benchTurns, flags.benchSeed);
+			return;
 		}
 
 		if (flags.benchLevels != null) {
@@ -204,6 +215,7 @@ public class HeadlessLauncher {
 		String benchLevelClass = "com.watabou.pixeldungeon.levels.SewerLevel";
 		int benchRuns = 10;
 		long benchSeed = 1;
+		int benchTurns = 0;
 		String benchLevelId = "2";
 	}
 
@@ -239,6 +251,8 @@ public class HeadlessLauncher {
 				flags.benchRuns = Integer.parseInt(arg.substring("--bench-runs=".length()));
 			} else if (arg.startsWith("--bench-seed=")) {
 				flags.benchSeed = Long.parseLong(arg.substring("--bench-seed=".length()));
+			} else if (arg.startsWith("--bench-turns=")) {
+				flags.benchTurns = Integer.parseInt(arg.substring("--bench-turns=".length()));
 			} else if (arg.startsWith("--bench-level-id=")) {
 				flags.benchLevelId = arg.substring("--bench-level-id=".length());
 			} else if (arg.equals("--help") || arg.equals("-h")) {
@@ -255,6 +269,7 @@ public class HeadlessLauncher {
 				System.out.println("  --bench-runs=N      generations per size for --bench-levels (default 10)");
 				System.out.println("  --bench-level-class=Level subclass for --bench-levels (default SewerLevel)");
 				System.out.println("  --bench-seed=N      seed for --bench-levels");
+				System.out.println("  --bench-turns=N     per-turn cost benchmark, N rounds per size, same size flags");
 				System.out.println("  --bench-level-id=ID Dungeon.json entry the benchmark level stands in for (default 2)");
 				System.exit(0);
 			}

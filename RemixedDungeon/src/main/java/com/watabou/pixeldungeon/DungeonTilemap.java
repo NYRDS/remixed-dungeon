@@ -140,4 +140,10 @@ public abstract class DungeonTilemap extends Tilemap {
 
 	public abstract void updateAll();
 
+	// bring the map up to date with the level; a full rebuild unless the map
+	// knows how to find the cells that moved
+	public void updateChanged() {
+		updateAll();
+	}
+
 }

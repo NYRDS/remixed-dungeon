@@ -1186,6 +1186,14 @@ public class GameScene extends PixelScene {
         }
     }
 
+    // cells of the base tile map that no longer match the level (benchmark check)
+    public static int staleBaseTileCount() {
+        if (isSceneReady() && scene.baseTiles instanceof XyzDungeonTilemap) {
+            return ((XyzDungeonTilemap) scene.baseTiles).staleCells();
+        }
+        return 0;
+    }
+
     public static void updateMap(int cell) {
         if (isSceneReady() && scene.mapBuildingComplete) {
             final Level level = Dungeon.level;
@@ -1233,7 +1241,9 @@ public class GameScene extends PixelScene {
         if (isSceneReady() && scene.sceneCreated) {
             final Level level = Dungeon.level;
 
-            GameScene.updateMap();
+            // an observe only moves the mapped flags: let the map refresh the
+            // cells affected instead of rebuilding every cell on every step
+            scene.baseTiles.updateChanged();
             scene.fog.updateVisibility(Dungeon.visible, level.visited, level.mapped);
 
             for (Mob mob : level.mobs) {

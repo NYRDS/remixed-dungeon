@@ -12,6 +12,8 @@ import com.watabou.pixeldungeon.utils.Utils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
+
 /**
  * Created by mike on 15.02.2018.
  * This file is part of Remixed Pixel Dungeon.
@@ -582,6 +584,97 @@ public class XyzDungeonTilemap extends DungeonTilemap {
         mRoofLayer.updateRegion().set(0, 0, mWidth, height);
         mCornersLayer.updateRegion().set(0, 0, mWidth, height);
         mDoorsLayer.updateRegion().set(0, 0, mWidth, height);
+
+        rememberInputs();
+    }
+
+    // What the current*Cell functions read is level.map of a cell and of its
+    // surroundings, and level.mapped of the cell and the one below it. So after
+    // an observe - when only `mapped` moves - exactly the cells whose inputs
+    // moved since the last update need recomputing, not the whole map: the full
+    // rebuild was 83% of an observe on a 128x128 level, before the vertex rewrite.
+    private int[] mapSeen;
+    private boolean[] mappedSeen;
+    private int[] touched;
+    private int touchStamp;
+
+    @Override
+    public void updateChanged() {
+        final int[] map = level.map;
+        final boolean[] mapped = level.mapped;
+
+        if (mapSeen == null || mapSeen.length != map.length) {
+            updateAll();
+            return;
+        }
+
+        touchStamp++;
+        if (touchStamp == Integer.MAX_VALUE) {
+            Arrays.fill(touched, 0);
+            touchStamp = 1;
+        }
+
+        for (int cell = 0; cell < map.length; cell++) {
+            if (mapSeen[cell] != map[cell]) {
+                mapSeen[cell] = map[cell];
+
+                // a cell's tile reads the map two rows around it
+                touchAround(cell, 2);
+            }
+
+            if (mappedSeen[cell] != mapped[cell]) {
+                mappedSeen[cell] = mapped[cell];
+
+                // read by this cell, by the one above as its "cell below", and
+                // by the next ring: an unmapped neighbour counts as a wall
+                touchAround(cell, 1);
+            }
+        }
+    }
+
+    // cells whose tile differs from what its inputs say now - 0 when the map
+    // is up to date; used by the headless benchmark to check updateChanged
+    // against a full rebuild
+    public int staleCells() {
+        int stale = 0;
+        for (int cell = 0; cell < data.length; cell++) {
+            if (data[cell] != currentBaseCell(cell)
+                    || mWallsMap[cell] != currentWallsCell(cell)
+                    || mDecoMap[cell] != currentDecoCell(cell)
+                    || mRoofMap[cell] != currentRoofCell(cell)
+                    || mCornersMap[cell] != currentCornersCell(cell)
+                    || mDoorsMap[cell] != currentDoorsCell(cell)) {
+                stale++;
+            }
+        }
+        return stale;
+    }
+
+    private void rememberInputs() {
+        if (mapSeen == null || mapSeen.length != level.map.length) {
+            mapSeen = new int[level.map.length];
+            mappedSeen = new boolean[level.map.length];
+            touched = new int[level.map.length];
+        }
+        System.arraycopy(level.map, 0, mapSeen, 0, mapSeen.length);
+        System.arraycopy(level.mapped, 0, mappedSeen, 0, mappedSeen.length);
+    }
+
+    private void touchAround(int cell, int rows) {
+        for (int dy = -rows; dy <= rows; dy++) {
+            for (int dx = -rows; dx <= rows; dx++) {
+                touch(cell + dy * mWidth + dx);
+            }
+        }
+    }
+
+    // any cell of the array, the border rows included - the full rebuild
+    // computes those too (cellValid is false for them)
+    private void touch(int cell) {
+        if (cell >= 0 && cell < touched.length && touched[cell] != touchStamp) {
+            touched[cell] = touchStamp;
+            updateCell(cell, level);
+        }
     }
 
     public void updateCell(int cell, Level level) {
