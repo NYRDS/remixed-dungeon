@@ -3,6 +3,15 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application>
+        <!-- RuStore Pay SDK init (values via getApiField placeholders, build.gradle).
+             Payments fail without the scheme meta-data + matching intent-filter. -->
+        <meta-data
+            android:name="console_app_id_value"
+            android:value="${rustoreAppId}" />
+        <meta-data
+            android:name="sdk_pay_scheme_value"
+            android:value="${rustoreScheme}" />
+
         <activity
             android:name="com.nyrds.platform.game.RemixedDungeon"
             android:launchMode="singleTask">
@@ -10,7 +19,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="@string/rustore_deeplink_scheme" />
+                <data android:scheme="${rustoreScheme}" />
             </intent-filter>
         </activity>
     </application>
