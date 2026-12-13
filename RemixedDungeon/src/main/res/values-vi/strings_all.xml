@@ -1526,6 +1526,7 @@ by drazool from reddit</string>
     <string name="Pasty_Info">Đây là một chiếc bánh pasty Cornish truyền thống với nhân thịt bò và khoai tây.</string>
     <string name="Pasty_Name">bánh nướng</string>
     <string name="PetInventory_ACGiveToPet">CHO THÚ CƯNG</string>
+    <string name="PetInventory_ACTakeFromPet">LẤY TỪ THÚ CƯNG</string>
     <string name="PetInventory_CantGiveEquipped">Không thể đưa vật phẩm đang trang bị</string>
     <string name="PetInventory_GaveItem">Đã cho %1$s cho %2$s</string>
     <string name="PetInventory_GiveAll">Cho tất cả</string>
@@ -2644,6 +2645,7 @@ by drazool from reddit</string>
     <string name="WndPlayGames_WorkInCloud">Đang làm việc trên đám mây... Vui lòng đợi.</string>
     <string name="WndPortal_Info">Cổng này sẽ cho phép bạn quay lại thị trấn. Nó có vẻ khá không ổn định, và có lẽ sẽ không hoạt động quá lâu.\nBạn có muốn sử dụng nó không?</string>
     <string name="WndPortal_Info_Return">Cổng truyền tàng này sẽ đưa bạn trở lại hang động.\nBạn có muốn sử dụng nó không?</string>
+    <string name="WndPortal_Title">Cổng Dịch Chuyển</string>
     <string name="WndPortal_Warning_Info">Bạn chưa sử dụng cổng trên tầng này. Sau khi rời đi, bạn sẽ không thể sử dụng cổng này nữa!\nBạn có chắc muốn rời đi không?</string>
     <string name="WndPortal_Warning_Title">Cảnh báo Cổng!</string>
     <string name="WndPremiumSettings_banners">Chọn chất liệu cờ</string>
@@ -3062,6 +3064,8 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

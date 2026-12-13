@@ -359,6 +359,7 @@
     <string name="DeepSnail_Gender">masculine</string>
     <string name="DeepSnail_Name">حلزون عميق</string>
     <string name="DeferedDamageBuff_Info">تم تحويل الألم إلى ألم بطيء، مما يقلل الضرر المتلقى دفعة واحدة.\nالضرر المتبقي لتلقيه %d</string>
+    <string name="DewVial_Collected">جمعتَ قطرة ندى في قارورة الندى.</string>
     <string name="DewVial_Empty">قارورة الندى خاصتك فارغة!</string>
     <string name="DewVial_Full">قارورة الندى ممتلئة!</string>
     <string name="DewVial_Info">يمكنك تخزين الندى الزائد في هذا الإناء الصغير لشربه لاحقًا. إذا كان القارورة ممتلئة، في لحظة خطر مميت، سيتم استهلاك الندى تلقائيًا.</string>
@@ -536,6 +537,7 @@
     <string name="HeroClass_None">رجل عامي</string>
     <string name="HeroClass_PlagueDoctorPerks_3">يتم التعرف على جرعات [yellow:غاز الشلل] و[yellow:الغاز السام] منذ البداية.</string>
     <string name="HeroClass_Priest">كاهن</string>
+    <string name="HeroClass_PriestPerks_2">يستخدم الكهنة المانا لإلقاء التعاويذ الإلهية: البركة، الماء المقدس، طرد الأرواح، الطقوس الأخيرة، غضب الله، والأناثيما.</string>
     <string name="HeroClass_Rog">لص</string>
     <string name="HeroClass_RogPerks_5">تتم معرفة لفائف رسم الخرائط السحرية من البداية.</string>
     <string name="HeroClass_WarPerks_3">أي قطعة طعام تستعيد بعض الصحة عند أكلها.</string>
@@ -1084,6 +1086,7 @@
     <string name="SociologistNPC_Desc">هذا العالِم الاجتماعي في رحلة مقدسة لجمع الآراء العامة</string>
     <string name="SociologistNPC_Gender">masculine</string>
     <string name="SociologistNPC_InternetRequired">عذراً، لكن دون الوصول إلى الإنترنت لا يمكنك المشاركة في استطلاعنا</string>
+    <string name="SociologistNPC_Name_Objective">عالم اجتماع</string>
     <string name="Sorrowmoss_Desc">الزنبق الحزين هو زهرة (وليس طحلب) ذات بتلات حادة كالموس، مغطاة بسم قاتل.</string>
     <string name="Sorrowmoss_Name">طحلب الحزن</string>
     <string name="SoulShard_Gender">masculine</string>
@@ -1125,6 +1128,7 @@
     <string name="StartScene_DifficultyEasyNoAds">سهل</string>
     <string name="StartScene_DifficultyNormalWithSavesNoAds">عادي مع الحفظ</string>
     <string name="StartScene_DifficultySelect">اختر قدرك</string>
+    <string name="StartScene_Load">تحميل اللعبة</string>
     <string name="StartScene_New">لعبة جديدة</string>
     <string name="StartScene_No">لا، العودة إلى القائمة الرئيسية</string>
     <string name="StartScene_WinGame">لفتح \&quot;التحديات\&quot;، أكمل اللعبة مع أي فئة شخصية.</string>
@@ -1215,6 +1219,7 @@
     <string name="WandMaker_Dust1">يا لها من مفاجأة سارة أن ألتقي بشخص لائق في مثل هذا المكان! جئت إلى هنا بحثاً عن مكون نادر - _غبار الجثث_. يمكن جمعه من الهياكل العظمية المتوفرة بكثرة في الزنزانة. بصفتي مستخدماً للسحر، أستطيع الدفاع عن نفسي ضد الوحوش المحلية، لكنني أضيع بسهولة بالغة، وهذا محرج جداً. هل يمكن أن تساعدني؟ سأكون سعيداً بدفع أجر خدمتك بإحدى أفضل عصاي السحرية.</string>
     <string name="WandMaker_RotberryDesc">توت هذا الشجيرة طعمه كالموت الحلو، الحلو.</string>
     <string name="WandMaker_RotberryInfo">تُصدر البذرة زئيراً يتردد صداه في جميع أنحاء الزنزانة!</string>
+    <string name="WandOfAvalanche_Info">عند اصطدام شعاع هذه العصا بجدار (أو أي عائق صلب آخر)، يتسبب في انهيار صخري، يلحق الضرر ويصعق جميع الكائنات في المنطقة المتأثرة.</string>
     <string name="WandOfAvalanche_Info1">سحقت نفسك بعصاك الخاصة من نوع عصا الانهيار الجليدي...</string>
     <string name="WandOfBlink_Name">عصا الومض</string>
     <string name="WandOfDisintegration_Info">تُصدر هذه العصا شعاعاً من الطاقة المدمرة، يخترق جميع الكائنات في طريقه. كلما أصاب أهدافاً أكثر، زاد الضرر الذي يلحقه بكل منها.</string>
@@ -1307,9 +1312,11 @@
     <string name="WndInfoItem_Owner">قد يحتوي هذا القبر القديم على شيء مفيد، لكن مالكه سيعترض بالتأكيد على التفتيش.</string>
     <string name="WndInfoItem_Remains">هذا كل ما تبقى من أحد أسلافك. ربما يستحق التحقق من وجود أي مقتنيات قيمة.</string>
     <string name="WndInstallingMod_copying_file">جاري نسخ %s إلى تخزين Remixed Dungeon</string>
+    <string name="WndInstallingMod_please_wait">جاري تثبيت التعديل، يرجى الانتظار...</string>
     <string name="WndItemAlchemy_SelectRecipe">اختر الوصفة</string>
     <string name="WndJournal_Levels">المستويات</string>
     <string name="WndJournal_Title">اليوميات</string>
+    <string name="WndKeys_Action_Help">مساعدة لوحة المفاتيح</string>
     <string name="WndLibrary_Catalogue_Instruction">يرجى اختيار واحدة من الفئات أدناه.</string>
     <string name="WndLibrary_Codex_Btn">قصص</string>
     <string name="WndLibrary_Items_Btn">العناصر</string>
@@ -1524,6 +1531,13 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
+
+
 
 
 

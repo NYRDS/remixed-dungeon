@@ -2385,6 +2385,7 @@
     <string name="VileEssence_Name">邪恶精华</string>
     <string name="Viscosity_Status">延缓 %d 点伤害</string>
     <string name="Viscosity_Txt">粘稠之%s</string>
+    <string name="VkPlayLink_desc">在 VK Play 上购买了 Remixed Pixel Dungeon PC 版？使用相同的 VK ID 登录，即可在手机版中禁用广告。</string>
     <string name="VkPlayLink_done">完成！广告已禁用，直到 %s。</string>
     <string name="VkPlayLink_doneDesktop">完成！账号已关联。在移动版中使用相同的 VK ID 登录即可禁用广告。</string>
     <string name="VkPlayLink_failed">无法确认购买。请检查您的网络连接并重试。</string>
@@ -3126,6 +3127,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

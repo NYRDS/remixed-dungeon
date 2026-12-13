@@ -354,6 +354,7 @@
     <string name="DeferedDamageBuff_Info">הכאב הפך לכאב מושהה, המפחית את הנזק המתקבל בבת אחת.\nנזק שנותר לקבל %d</string>
     <string name="DeferedDamage_Killed_Txt">%s הרג אותך...</string>
     <string name="DevourBuff_Name">טריפה</string>
+    <string name="DewVial_Empty">קנקן הטל שלך ריק!</string>
     <string name="DewVial_Full">בקבוק הטל שלך מלא!</string>
     <string name="DewVial_Info">ניתן לאחסן טל מיותר בבקבוקון קטנטן זה כדי לשתות אותו מאוחר יותר. אם הבקבוק מלא, ברגע של סכנת מוות הטל ייצרך אוטומטית.</string>
     <string name="DieHardSpell_Name">למות קשה</string>
@@ -898,6 +899,7 @@
     <string name="ResultDescriptions_Unknown">מת בנסיבות מסתוריות בשלב %d</string>
     <string name="RingOfEvasion_Info">טבעת זו מגדילה את הסיכוי שלך להתחמק מהתקפת אויב.</string>
     <string name="RingOfFrost_Name">טבעת הכפור</string>
+    <string name="RingOfHaggler_Info">למעשה, הטבעת הזו לא מספקת שום אפקט קסם, אבל היא מראה לסוחרים ולבעלי חנויות שהבעלים של הטבעת הוא חבר בגילדת הגנבים. בדרך כלל הם שמחים לתת הנחה בתמורה לערובה לחסינות זמנית. שדרוג הטבעת הזו לא ייתן בונוסים נוספים.</string>
     <string name="RingOfHaste_Name">טבעת המהירות</string>
     <string name="RingOfHerbalism_Info">טבעת זו מגדילה את הסיכוי שלך לאסוף טל וזרעים מעשב רמוס.</string>
     <string name="RingOfMending_Info">טבעת זו מגבירה את תכונות ההתחדשות של הגוף, ומאפשרת החלמה מהירה יותר של חיים אבודים. טבעות מוחלשות יפחיתו ואף יעצרו התחדשות טבעית.</string>
@@ -975,6 +977,7 @@
     <string name="ScrollOfTerror_Info">הבזק של אור אדום ישתלט על כל היצורים בשדה הראייה שלך בפחד, והם יסתובבו ויברחו. תקיפת אויב בורח תסיר את ההשפעה.</string>
     <string name="ScrollOfTerror_Info1">המגילה פולטת הבזק אדום בוהק</string>
     <string name="ScrollOfTerror_Info3">המגילה פולטת הבזק בהיר של אור אדום והמפלצות נמלטות!</string>
+    <string name="ScrollOfTerror_Name">מגילת האימה</string>
     <string name="ScrollOfUpgrade_InvTitle">בחר פריט לשדרוג</string>
     <string name="ScrollOfUpgrade_Name">מגילת שדרוג</string>
     <string name="ScrollOfWeaponUpgrade_Info">גלילה זו תשדרג נשק קרבי, ותשפר את איכותו. בניגוד לגלילת שדרוג רגילה, גרסה מיוחדת זו לעולם לא תהרוס קסם על נשק. נהפוך הוא, היא מסוגלת להעניק קסם אקראי לנשק לא מקסום.</string>
@@ -1044,6 +1047,7 @@
     <string name="SociologistNPC_Gender">masculine</string>
     <string name="SociologistNPC_InternetRequired">מצטער, אבל ללא גישה לאינטרנט לא תוכל להשתתף בסקר שלנו</string>
     <string name="SociologistNPC_Name">סוציולוג</string>
+    <string name="SociologistNPC_Name_Objective">סוציולוג</string>
     <string name="Sorrowmoss_Desc">סורומוס הוא פרח (לא טחב) עם עלי כותרת חדים כתער, מצופים ברעל קטלני.</string>
     <string name="SoulShard_Gender">masculine</string>
     <string name="Spear_Gender">neuter</string>
@@ -1267,6 +1271,7 @@
     <string name="WndHero_DefenceSkill">מיומנות הגנה</string>
     <string name="WndHero_StaCatalogus">קטלוגים</string>
     <string name="WndHero_StaJournal">יומן</string>
+    <string name="WndHero_Stealth">התגנבות</string>
     <string name="WndHero_Str">כוח</string>
     <string name="WndImp_Message">הו כן! אתה הגיבור שלי!\nבנוגע לגמול שלך, אין לי מזומן איתי כרגע, אבל יש לי משהו טוב יותר בשבילך. זו טבעת ירושה משפחתית: סבא שלי לקח אותה מאצבעו של פלדין מת.</string>
     <string name="WndImp_Reward">קח את הטבעת</string>
@@ -1274,6 +1279,7 @@
     <string name="WndInfoItem_NeedKey">אבל כדי לפתוח אותו תצטרך מפתח זהב.</string>
     <string name="WndInfoItem_Owner">קבר עתיק זה עשוי להכיל משהו שימושי, אבל הבעלים שלו בוודאי יתנגד לבדיקה.</string>
     <string name="WndInfoItem_Remains">זה כל מה שנותר מאחד מקודמיך. אולי כדאי לבדוק אם יש שם חפצים יקרי ערך.</string>
+    <string name="WndInstallingMod_please_wait">מתקין מוד, נא להמתין...</string>
     <string name="WndInstallingMod_skipping_file">מדלג על %s</string>
     <string name="WndItemAlchemy_Title">מתכוני אלכימיה עם %s</string>
     <string name="WndItemAlchemy_Transmute">התמרה</string>
@@ -1351,6 +1357,7 @@
     <string name="WndTilesKind_text">אתה עומד להיכנס לצינוק שנכבש על ידי קסם מעוות, אך כעת תוכל לבחור כיצד תראה אותו:\n האם אתה מעדיף מראה פסאודו-3D מודרני או תצוגה שטוחה קלאסית?\nתוכל לשנות זאת מאוחר יותר בתפריט אפשרויות המשחק.</string>
     <string name="WndTradeItem_Bought">רכשת את %1 תמורת %2</string>
     <string name="WndTradeItem_Buy">קנה ב-%d זהב</string>
+    <string name="WndTradeItem_BuyN">קנה %1 תמורת %2 זהב</string>
     <string name="WndTradeItem_Sale">למכירה: %1$s - %2$dג</string>
     <string name="WndTradeItem_Sell1">למכור 1 עבור %dg</string>
     <string name="WndTradeItem_SellAll">מכור הכל עבור %dg</string>
@@ -1477,6 +1484,7 @@
     <string name="town_deco_wall_desc">קיר פשוט עשוי בולי עץ.</string>
     <string name="town_deco_wall_name">קיר</string>
     <string name="town_deco_wallpaper_name">טפט</string>
+    <string name="town_deco_weaponrack_name">מתלה נשק</string>
     <string name="town_deco_window_name">חלון</string>
     <string name="town_deco_wood_wall_desc">קיר בולי עץ בעל מראה חזק.</string>
     <string name="town_deco_wooden_bench_name">ספסל עץ</string>
@@ -1816,6 +1824,14 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
+
+
+
+
 
 
 

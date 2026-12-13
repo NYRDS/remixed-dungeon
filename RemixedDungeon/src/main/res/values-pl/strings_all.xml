@@ -2707,6 +2707,7 @@ remix.32.1\n
     <string name="WndJournal_Title">Dziennik</string>
     <string name="WndKeys_Action_Bind">Przypisz szybki slot</string>
     <string name="WndKeys_Action_Help">Pomoc klawiatury</string>
+    <string name="WndKeys_Action_PageUp">Strona w górę</string>
     <string name="WndKeys_Action_Rest">Odpoczynek</string>
     <string name="WndLibrary_Catalogue_Instruction">Proszę wybrać jedną z poniższych kategorii.</string>
     <string name="WndLibrary_Catalogue_Title">Biblioteka </string>
@@ -3175,6 +3176,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 
