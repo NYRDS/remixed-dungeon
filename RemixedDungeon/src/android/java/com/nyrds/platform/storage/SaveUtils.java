@@ -91,13 +91,13 @@ public class SaveUtils {
 		if(files == null) {
 			return;
 		}
-		
+
 		for (String file : files) {
 			if (isRelatedTo(file, heroClass)) {
 
-				String from = FileSystem.getInternalStorageFile(slot + "/" + file).getAbsolutePath();
-				String to = FileSystem.getInternalStorageFile(file).getAbsolutePath();
-				FileSystem.copyFile(from, to);
+				File from = FileSystem.getInternalStorageFile(slot + "/" + file);
+				File to = FileSystem.getInternalStorageFile(file);
+				SaveSlots.pullFile(from, to);
 			}
 		}
 	}
@@ -121,19 +121,15 @@ public class SaveUtils {
 	}
 
 	public static void copySaveToSlot(String slot, HeroClass cl) {
-		deleteSaveFromSlot(slot, cl);
-
-		String[] files = Game.instance().fileList();
-
-		for (String file : files) {
+		java.util.List<String> files = new java.util.ArrayList<>();
+		for (String file : Game.instance().fileList()) {
 			if (isRelatedTo(file, cl)) {
-				
-				String from = FileSystem.getInternalStorageFile(file).getAbsolutePath();
-				String to = FileSystem.getInternalStorageFile(slot + "/" + file).getAbsolutePath();
-
-				FileSystem.copyFile(from,to);
+				files.add(file);
 			}
 		}
+		// hardlink snapshot sweep (bd xrmz/7i13): metadata ops instead of the
+		// delete+copy sweep; beta.8 on-disk structure unchanged
+		SaveSlots.pushSnapshot(slot, files);
 	}
 
 	public static void deleteLevels(HeroClass cl) {

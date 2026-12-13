@@ -169,6 +169,33 @@ public class FileSystem {
         }
     }
     
+    /**
+     * No hardlinks in the TeaVM/JS filesystem - callers fall back to copy.
+     */
+    public static boolean createHardlink(String from, String to) {
+        return false;
+    }
+
+    /**
+     * Rename with replace semantics best-effort; false lets callers use
+     * their copy fallback.
+     */
+    public static boolean atomicMove(String from, String to) {
+        try {
+            FileHandle src = Gdx.files.local(from);
+            if (!src.exists()) {
+                return false;
+            }
+            FileHandle dst = Gdx.files.local(to);
+            if (dst.exists()) {
+                dst.delete();
+            }
+            return src.moveTo(dst);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public static void deleteRecursive(File file) {
         // In HTML version, we can't delete files recursively
         try {

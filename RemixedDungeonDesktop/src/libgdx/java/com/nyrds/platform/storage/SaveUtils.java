@@ -103,9 +103,9 @@ public class SaveUtils {
 		for (FileHandle file : files) {
 			if (isRelatedTo(file.name(), heroClass)) {
 
-				String from = local(slot + File.separator + file.name()).file().getAbsolutePath();
-				String to = local(file.name()).file().getAbsolutePath();
-				FileSystem.copyFile(from, to);
+				File from = local(slot + File.separator + file.name()).file();
+				File to = local(file.name()).file();
+				SaveSlots.pullFile(from, to);
 			}
 		}
 	}
@@ -128,27 +128,25 @@ public class SaveUtils {
 		}
 	}
 
-	public static void copySaveToSlot(String slot, HeroClass cl) {
-		deleteSaveFromSlot(slot, cl);
-
+		public static void copySaveToSlot(String slot, HeroClass cl) {
 		File savesDir = local("").file();
 		if (!savesDir.exists()) {
 			savesDir.mkdirs();
 		}
-		String[] files = savesDir.list();
-		if (files == null) {
+		java.util.List<String> files = new java.util.ArrayList<>();
+		String[] listed = savesDir.list();
+		if (listed == null) {
 			return;
 		}
-
-		for (String file : files) {
+		for (String file : listed) {
 			if (isRelatedTo(file, cl)) {
-				
-				String from = local(file).file().getAbsolutePath();
-				String to = local(slot + File.separator + file).file().getAbsolutePath();
-
-				FileSystem.copyFile(from,to);
+				files.add(file);
 			}
 		}
+		// hardlink snapshot sweep (bd xrmz/7i13); explicit saves root:
+		// desktop FileSystem resolves slot dirs deterministically but the
+		// overload keeps headless/desktop identical
+		SaveSlots.pushSnapshot(savesDir, slot, files);
 	}
 
 	public static void deleteLevels(HeroClass cl) {

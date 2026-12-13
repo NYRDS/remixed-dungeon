@@ -12,6 +12,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.zip.ZipEntry;
@@ -170,6 +174,38 @@ public class FileSystem {
 
 	static public String getExternalStorageFileName(String fname) {
 		return getExternalStorageFile(fname).getAbsolutePath();
+	}
+
+	/**
+	 * Hardlink from -> to, same filesystem only. Pure metadata op: no data IO.
+	 * False when unsupported or failed - callers fall back to copy.
+	 */
+	static public boolean createHardlink(String from, String to) {
+		try {
+			Files.createLink(Paths.get(to), Paths.get(from));
+			return true;
+		} catch (Exception ignored) {
+			return false;
+		}
+	}
+
+	/**
+	 * Rename with replace semantics. File.renameTo never replaces an existing
+	 * destination on Windows - Files.move(REPLACE_EXISTING) does; ATOMIC_MOVE
+	 * keeps POSIX rename atomic where available.
+	 */
+	static public boolean atomicMove(String from, String to) {
+		try {
+			try {
+				Files.move(Paths.get(from), Paths.get(to),
+						StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			} catch (AtomicMoveNotSupportedException e) {
+				Files.move(Paths.get(from), Paths.get(to), StandardCopyOption.REPLACE_EXISTING);
+			}
+			return true;
+		} catch (Exception ignored) {
+			return false;
+		}
 	}
 
 	static public void deleteRecursive(File fileOrDirectory) {

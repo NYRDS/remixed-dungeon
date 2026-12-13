@@ -1,6 +1,7 @@
 package com.nyrds.platform.storage;
 
 import android.content.Context;
+import android.system.Os;
 import com.nyrds.platform.app.RemixedDungeonApp;
 import com.nyrds.platform.game.Game;
 import com.nyrds.util.ModError;
@@ -76,6 +77,33 @@ public class FileSystem {
 
     static public File getFile(String fname) {
         return getInternalStorageFile(fname);
+    }
+
+    /**
+     * Hardlink from -> to, same filesystem only. Pure metadata op: no data IO.
+     * False when unsupported or failed (EEXIST/EXDEV/EPERM/...) - callers fall
+     * back to copy.
+     */
+    static public boolean createHardlink(String from, String to) {
+        try {
+            Os.link(from, to);
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Rename with replace semantics - POSIX rename replaces the destination
+     * atomically, unlike File.renameTo on some platforms.
+     */
+    static public boolean atomicMove(String from, String to) {
+        try {
+            Os.rename(from, to);
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
     }
 
     static public void deleteRecursive(File fileOrDirectory) {

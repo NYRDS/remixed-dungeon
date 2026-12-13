@@ -12,6 +12,7 @@ import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.storage.FileSystem;
+import com.nyrds.platform.storage.SaveSlots;
 import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.platform.support.Ads;
 import com.nyrds.platform.util.StringsManager;
@@ -424,6 +425,10 @@ public class WndSaveSlotSelect extends WndTabbed implements InterstitialPoint {
                                 heroClass));
                 showActionResult(res);
             } else {
+                // the snapshot unzip writes entries in place - break the
+                // hardlinks first or it would write through them into the
+                // live root saves (bd j8zm)
+                SaveSlots.dereferenceDir(FileSystem.getInternalStorageFile(modernSlotDir));
                 Game.instance().playGamesAdapter.unpackSnapshotTo(snapshotId,
                         FileSystem.getInternalStorageFile(modernSlotDir),
                         res -> GameLoop.pushUiTask(() -> showActionResult(res)));

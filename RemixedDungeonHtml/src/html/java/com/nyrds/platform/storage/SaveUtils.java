@@ -124,9 +124,9 @@ public class SaveUtils {
         for (FileHandle file : files) {
             if (isRelatedTo(file.name(), heroClass)) {
 
-                String from = local(slot + File.separator + file.name()).path();
-                String to = local(file.name()).path();
-                FileSystem.copyFile(from, to);
+                File from = local(slot + File.separator + file.name()).file();
+                File to = local(file.name()).file();
+                SaveSlots.pullFile(from, to);
             }
         }
     }
@@ -150,22 +150,20 @@ public class SaveUtils {
     }
     
     public static void copySaveToSlot(String slot, HeroClass cl) {
-        deleteSaveFromSlot(slot, cl);
+        java.util.List<String> files = new java.util.ArrayList<>();
+        FileHandle[] handles = local("").list();
 
-        FileHandle[] files = local("").list();
-
-        if (files != null) {
-            for (FileHandle file : files) {
+        if (handles != null) {
+            for (FileHandle file : handles) {
                 String fileName = file.name();
                 if (isRelatedTo(fileName, cl)) {
-                    
-                    String from = file.path();
-                    String to = local(slot + File.separator + fileName).path();
-
-                    FileSystem.copyFile(from,to);
+                    files.add(fileName);
                 }
             }
         }
+        // hardlink snapshot sweep (bd xrmz/7i13)
+        SaveSlots.pushSnapshot(slot, files);
+    }
     }
     
     public static boolean deleteGameFile(String fileName) {
