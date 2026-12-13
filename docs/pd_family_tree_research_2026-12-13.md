@@ -11,8 +11,8 @@ long-term goal of making RPD the most popular fork and overtaking Shattered.
 
 ```
 watabou/pixel-dungeon (2012, GPLv3, 4013★, OSS last push 2019)
+├─ Remixed Dungeon (NYRDS, 2014 → ALIVE) ................... direct watabou-lineage fork — Shattered's SIBLING, NOT a Shattered child (§8 round 3)
 ├─ Shattered PD (00-Evan, 2014 → ALIVE v4.0.3) ............ the dominant branch
-│  ├─ Remixed Dungeon (NYRDS, 2013 → ALIVE) ................ US
 │  ├─ Rat King PD2 (Zrp200, ALIVE 2025)
 │  ├─ Darkest PD (egoal, ALIVE 2026, Kotlin rewrite)
 │  ├─ Magic Ling PD (LingASDJ, ALIVE, 363k LOC — largest measured)
@@ -31,7 +31,10 @@ watabou/pixel-dungeon (2012, GPLv3, 4013★, OSS last push 2019)
 ```
 
 Hybrid edges: Magicling merges code from 5+ forks (incl. Cursed's author as advisor); Darkest
-merges PD+Shattered; SPS merges sprouted+shattered+skillful+**Remixed**+unleashed.
+merges PD+Shattered; SPS merges sprouted+shattered+skillful+**Remixed**+unleashed. NOTE: Remixed
+sits outside all of these — it shares no code with Shattered (disjoint codebases since 2014), so
+every "borrow" in §6 is a clean-room re-implementation into RPD's lua/json architecture, never a
+Shattered code port.
 
 ## 2. The scoreline (popularity, fetched 2026-12-13)
 
@@ -348,3 +351,17 @@ date 2017-03-28 from the snowflake; member count ~6.8K from a public server list
 r/PixelDungeon policy verified by web search 2026-12-13: disclosure-flair regime (mod update
 1v9xkiy + wiki modpost directory), NOT a blanket ban; direct reddit fetches are blocked from
 this network, so exact rule text is sourced from search excerpts only.
+
+Round 3 (same day, Mikhael caught the error via Dominowood371's mod catalogue): §1 wrongly
+placed Remixed UNDER Shattered. Ground truth, all verified: the NYRDS/remixed-dungeon history
+opens with watabou's OWN commits ("Initial commit" 2014-07-26 / "actual source files added"
+2014-07-27 — the exact dates watabou's GitHub repo was created and its source migrated there,
+api.github.com created_at 2014-07-26T17:34:32Z); first fork work = rodriformiga's translation
+commits 2014-08-26 (the multi-language "ML" line — Play app id com.nyrds.pixeldungeon.ml;
+Dominowood371's list carries the "ML 1.7.2" codebase as its own branch, parent of Pixel
+Ponies!, Remake PD, Pixel Dungeon 2); NYRDS/remixed-dungeon created 2014-12-21 (standalone,
+fork network detached). Engine packages remain com.watabou.* to this day; the README
+self-describes as "fork of Famous Pixel Dungeon". So Remixed is a direct watabou-lineage fork
+and Shattered's SIBLING. The old tree's "2013" founding was unverified and is dropped
+(earlier Play/VK presence neither confirmed nor refuted). Engineering consequence stands above:
+no shared code with Shattered since 2014 — §6 borrows are re-implementations, not ports.
