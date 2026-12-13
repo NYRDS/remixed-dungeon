@@ -1221,6 +1221,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Journal_Garden">Garden</string>
     <string name="Journal_Ghost">Sad ghost</string>
     <string name="Journal_Imp">Ambitious imp</string>
+    <string name="Journal_Librarian">Old codices</string>
     <string name="Journal_PlagueDoctorNPC">Plague doctor</string>
     <string name="Journal_ScarecrowNPC">Scarecrow</string>
     <string name="Journal_Statue">Animated statue</string>
@@ -1339,6 +1340,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Level_TileWell">Well</string>
     <string name="LevitationBuff_Info">The body hovers above the ground, avoiding traps and other earthly dangers.</string>
     <string name="LevitationBuff_Name">Levitating</string>
+    <string name="LibrarianQuest_1_Epilogue">*The pages crack apart, one by one, and the shelf breathes out a century of stale fumes.*\nSplendid. Here - two blank scrolls from my own stock, and the stylus: inscribe the blank with it, and the arcane decides the spell for you. Paper is cheap, knowledge is not. Come back when the dust settles... I will have more work for you.</string>
+    <string name="LibrarianQuest_1_InProgress">The first shelf still resists. _Three Potions of Purity_, remember - the dungeon shops sometimes stock them. And do be careful down there: the purity also clears the air around you, so do not waste it all on one gas cloud.</string>
+    <string name="LibrarianQuest_1_Prologue">Oh! A visitor... Forgive the mess. I am the keeper of this library, and the library is... unwell.\nHalf of the old codices are fused shut: some alchemist long ago treated these shelves like a potion rack, and the vapors glued the pages together. _Potions of Purity_ dissolve that crust - three should be enough for the first shelf.\nAnd a word of caution: do not splash _Levitation_ potions around, whatever the color tells you - the dust will hover, not clean. Bring me the purity, and I will pay in blank scrolls, fit for the arcane stylus.</string>
     <string name="LibrarianNPC_Desc">A very shy person, wearing an awkward looking sweater and a thick pair of glasses.</string>
     <string name="LibrarianNPC_Gender">masculine</string>
     <string name="LibrarianNPC_Message_Instruction">H-hello. Welcome to the Library. Here you can find the information about all sort of things, that can be found in the dungeon... actually we can only provide knowledge that was discovered by adventurers. It... it\'s kind of embarrassing. So each time you visit us, probably, there will be new things to read.</string>
