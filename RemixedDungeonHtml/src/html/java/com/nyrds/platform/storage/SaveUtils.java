@@ -24,6 +24,9 @@ import java.util.List;
 public class SaveUtils {
 
     private static final String AUTO_SAVE = "autoSave";
+    // one generation back: the state as of the PREVIOUS save - rescue falls
+    // here when the newest save is corrupt (bd 0hkh)
+    private static final String PREV_SAVE = "prevSave";
 
     // The html FileSystem (used by Dungeon/Badges/Library for the actual
     // save writes) does NOT prefix SAVES_PATH - game files live at the
@@ -254,7 +257,7 @@ public class SaveUtils {
     }
 
     public static String getPrevSave() {
-        return getAutoSave(GameLoop.getDifficulty());
+        return buildSlotFromTag(PREV_SAVE, GameLoop.getDifficulty());
     }
 
     public static String getAutoSave(int dif) {

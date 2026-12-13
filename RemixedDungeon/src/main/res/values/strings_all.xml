@@ -2878,6 +2878,7 @@ Your opinion matters!</string>
     <string name="WndSaveSlotSelect_Delete_Title">Are you sure, you want to delete this save state?</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Yes, delete it!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Load auto-save</string>
+    <string name="WndSaveSlotSelect_Broken">Broken save</string>
     <string name="WndSaveSlotSelect_SelectSlot">Select slot</string>
     <string name="WndSaveSlotSelect_dontLike">Don\'t like ads? Make any donation, and they disappear. Forever.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Please help improve Remixed Dungeon translations</string>

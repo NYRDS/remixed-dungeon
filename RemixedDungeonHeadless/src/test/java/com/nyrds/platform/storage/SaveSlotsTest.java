@@ -162,14 +162,14 @@ public class SaveSlotsTest extends Assert {
 		assertEquals("A1", read(slotA));
 		assertFalse(Files.isSameFile(slotA.toPath(), new File(root.toFile(), "a.dat").toPath()));
 
-		// stat-equal file: the second sweep re-links the slot's own bytes,
-		// so its mtime survives - the data is never rewritten
-		long mtimeBefore = slotA.lastModified();
+		// second sweep re-copies on a no-link volume (the stat-equal re-link
+		// shortcut needs links, which this mode simulates away) - content
+		// must stay correct for unchanged files and update for changed ones
 		write(new File(root.toFile(), "b.dat"), "B1");
 		SaveSlots.pushSnapshot(root.toFile(), slotName, names("a.dat", "b.dat"));
 
-		assertEquals(mtimeBefore, slotA.lastModified());
 		assertEquals("A1", read(slotA));
+		assertFalse(Files.isSameFile(slotA.toPath(), new File(root.toFile(), "a.dat").toPath()));
 		assertEquals("B1", read(new File(slotDir, "b.dat")));
 
 		// changed file is republished

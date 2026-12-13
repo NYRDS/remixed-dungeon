@@ -24,6 +24,8 @@ import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.ui.DonateButton;
 import com.watabou.pixeldungeon.utils.Utils;
 
+import java.util.Calendar;
+
 /**
  * The save/load slot-picker API shell (windows r2 s6): the layout moved to
  * scripts/windows/wndSaveSlotSelect.lua (the ScriptedWindow tab pages); this
@@ -52,14 +54,29 @@ public class WndSaveSlotSelect implements InterstitialPoint {
 		ScriptedWindow.show("wndSaveSlotSelect", _saving, _title, difficulty);
 	}
 
-	// "d:%2d l:%2d" or "" - the slot button label
+	// "d:%2d l:%2d 12/13 14:03" or "" - the slot button label
 	@LuaInterface
 	public static String slotInfoText(int index, int forDifficulty) {
 		GamesInProgress.Info info = SaveUtils.slotInfo(getSlotToLoad(index, forDifficulty), Dungeon.heroClass);
 		if (info != null) {
+			if (info.timestamp > 0) {
+				Calendar cal = Calendar.getInstance();
+				cal.setTimeInMillis(info.timestamp);
+				return Utils.format("d:%2d l:%2d %02d/%02d %02d:%02d",
+						info.depth, info.level,
+						cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH),
+						cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+			}
 			return Utils.format("d:%2d l:%2d", info.depth, info.level);
 		}
 		return Utils.EMPTY_STRING;
+	}
+
+	// the slot files exist but do not parse - render as broken, offer delete
+	@LuaInterface
+	public static boolean slotBroken(int index, int forDifficulty) {
+		String localName = getSlotToLoad(index, forDifficulty) + "/" + SaveUtils.gameFile(Dungeon.heroClass);
+		return GamesInProgress.fileBroken(localName);
 	}
 
 	@LuaInterface

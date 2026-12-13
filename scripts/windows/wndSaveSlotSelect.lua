@@ -67,7 +67,11 @@ function wndSaveSlotSelect.show(saving, title, difficulty)
                     break
                 end
                 local used = Shell:slotUsed(index, forDifficulty)
+                local broken = Shell:slotBroken(index, forDifficulty)
                 local label = Shell:slotInfoText(index, forDifficulty)
+                if broken then
+                    label = t2("WndSaveSlotSelect_Broken")
+                end
                 local cell = { h = {}, gap = 2 }
 
 
@@ -80,12 +84,12 @@ function wndSaveSlotSelect.show(saving, title, difficulty)
 
                 cell.h[#cell.h + 1] = { button = {
                     label   = label,
-                    width   = used and BUTTON_WIDTH - 22 or BUTTON_WIDTH,
+                    width   = (used or broken) and BUTTON_WIDTH - 22 or BUTTON_WIDTH,
                     enabled = saving or used,
                     onClick = function() Shell:openSlot(index, forDifficulty) end,
                 } }
 
-                if used then
+                if used or broken then
                     cell.h[#cell.h + 1] = { iconButton = {
                         icon = Icons:get(Icons.CLOSE),
                         onClick = function() Shell:deleteSlot(index, forDifficulty) end,
