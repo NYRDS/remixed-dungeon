@@ -2,6 +2,7 @@ package com.nyrds.platform.storage;
 
 import com.nyrds.pixeldungeon.ml.BuildConfig;
 import com.nyrds.platform.EventCollector;
+import com.watabou.pixeldungeon.utils.GLog;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -101,10 +102,15 @@ public class SaveIO {
 	 * they never take game locks - no lock cycle.
 	 */
 	private static boolean flushNow(long timeoutMs) {
+		long flushStart = System.nanoTime();
 		Future<?> sentinel = worker.submit(() -> {
 		});
 		try {
 			sentinel.get(timeoutMs, TimeUnit.MILLISECONDS);
+			long waitedMs = (System.nanoTime() - flushStart) / 1000000;
+			if (waitedMs > 1) { // a real queue drain, not an empty-queue pass-through
+				GLog.toFile("save-perf: flush wait=%dms", waitedMs);
+			}
 			return true;
 		} catch (Exception e) {
 			EventCollector.logException(e, "save flush timeout");
@@ -114,7 +120,10 @@ public class SaveIO {
 
 	private static void writeInline(String fileName, byte[] data) {
 		try {
+			long writeStart = System.nanoTime();
 			FileSystem.writeSaveFileAtomic(fileName, data);
+			GLog.toFile("save-perf: io write=%dms bytes=%d file=%s",
+					(System.nanoTime() - writeStart) / 1000000, data.length, fileName);
 		} catch (Exception e) {
 			// worker-thread failures cannot toast - log only; byte production
 			// failures (the ones users can act on) still throw under the lock

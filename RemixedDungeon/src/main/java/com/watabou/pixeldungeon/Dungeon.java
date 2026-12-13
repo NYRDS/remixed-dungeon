@@ -817,6 +817,7 @@ public class Dungeon {
     public static void saveGame(String fileName) throws IOException {
         Random.enterDeterministicScope();
         try {
+            long walkStart = System.nanoTime();
             Bundle bundle = new Bundle();
 
             bundle.put(GAME_ID, gameId);
@@ -910,8 +911,14 @@ public class Dungeon {
             // T1: the graph walk above reads live state and the lua calls run only
             // on the game thread, so the bytes are produced here under stepLock;
             // the durable write itself leaves the critical path via SaveIO
-            SaveIO.writeSave(fileName, Bundle.writeBytes(bundle));
+            long encodeStart = System.nanoTime();
+            byte[] gameBytes = Bundle.writeBytes(bundle);
+            SaveIO.writeSave(fileName, gameBytes);
             SaveIO.writeSave(SaveUtils.modDataFile(), modDataBytes());
+            GLog.toFile("save-perf: game walk=%dms encode=%dms bytes=%d file=%s",
+                    (encodeStart - walkStart) / 1000000,
+                    (System.nanoTime() - encodeStart) / 1000000,
+                    gameBytes.length, fileName);
         } finally {
             Random.exitDeterministicScope();
         }
@@ -926,17 +933,25 @@ public class Dungeon {
 
     @SneakyThrows
     private static void saveLevel(String saveTo, Level level) {
+        long walkStart = System.nanoTime();
         Bundle bundle = new Bundle();
         bundle.put(LEVEL, level);
 
         bundle.put(SCRIPTS_DATA,
                 LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeLevelData").call().checkjstring());
 
-        SaveIO.writeSave(saveTo, Bundle.writeBytes(bundle));
+        long encodeStart = System.nanoTime();
+        byte[] levelBytes = Bundle.writeBytes(bundle);
+        SaveIO.writeSave(saveTo, levelBytes);
+        GLog.toFile("save-perf: level walk=%dms encode=%dms bytes=%d file=%s",
+                (encodeStart - walkStart) / 1000000,
+                (System.nanoTime() - encodeStart) / 1000000,
+                levelBytes.length, saveTo);
     }
 
     //@AddTrace(name = "Dungeon.saveAllImpl")
     private static void saveAllImpl() {
+        long saveAllStart = System.nanoTime();
         float MBytesAvailable = Os.getAvailableInternalMemorySize() / 1024f / 1024f;
 
         if (MBytesAvailable < 2) {
@@ -975,6 +990,7 @@ public class Dungeon {
                 SaveIO.enqueueTask(() -> SaveUtils.copySaveToSlot(autoSlot, savingClass));
 
                 GamesInProgress.set(hero, depth);
+                GLog.toFile("save-perf: saveAll total=%dms", (System.nanoTime() - saveAllStart) / 1000000);
             } catch (IOException e) {
                 Game.toast(StringsManager.getVar(R.string.Dungeon_saveIoError) + "\n" + e.getLocalizedMessage());
                 EventCollector.logException(new Exception("cannot write save", e));

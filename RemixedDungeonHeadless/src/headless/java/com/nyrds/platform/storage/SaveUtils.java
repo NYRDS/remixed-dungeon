@@ -129,6 +129,7 @@ public class SaveUtils {
 	}
 
 	public static void copySaveToSlot(String slot, HeroClass cl) {
+		long sweepStart = System.nanoTime();
 		deleteSaveFromSlot(slot, cl);
 
 		File savesDir = local("");
@@ -140,6 +141,8 @@ public class SaveUtils {
 			return;
 		}
 
+		int copied = 0;
+
 		for (String file : files) {
 			if (isRelatedTo(file, cl)) {
 
@@ -147,8 +150,11 @@ public class SaveUtils {
 				String to = local(slot + File.separator + file).getAbsolutePath();
 
 				FileSystem.copyFile(from, to);
+				copied++;
 			}
 		}
+		GLog.toFile("save-perf: slotcopy slot=%s files=%d ms=%d", slot, copied,
+				(System.nanoTime() - sweepStart) / 1000000);
 	}
 
 	public static void deleteLevels(HeroClass cl) {

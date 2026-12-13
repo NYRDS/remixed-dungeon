@@ -7,6 +7,7 @@ import com.nyrds.generated.BundleHelper;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.util.TrackedRuntimeException;
 import com.nyrds.util.Util;
+import com.watabou.pixeldungeon.utils.GLog;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.ByteArrayOutputStream;
@@ -556,8 +557,23 @@ public class Bundle {
      */
     @SneakyThrows
     public static byte[] writeBytes(Bundle bundle) {
+        long jsonStart = System.nanoTime();
+        String json = Util.isDebug() ? bundle.data.toString(2) : bundle.serialize();
+        long gzipStart = System.nanoTime();
         ByteArrayOutputStream bytes = new ByteArrayOutputStream(GZIP_BUFFER_SIZE);
-        write(bundle, bytes);
+        if (Util.isDebug()) { //cleartext for debugging
+            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(bytes));
+            writer.write(json);
+            writer.close();
+        } else {
+            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new GZIPOutputStream(bytes, GZIP_BUFFER_SIZE)));
+            writer.write(json);
+            writer.close();
+        }
+        GLog.toFile("save-perf: encode json=%dms gzip=%dms raw=%d out=%d",
+                (gzipStart - jsonStart) / 1000000,
+                (System.nanoTime() - gzipStart) / 1000000,
+                json.length(), bytes.size());
         return bytes.toByteArray();
     }
 
