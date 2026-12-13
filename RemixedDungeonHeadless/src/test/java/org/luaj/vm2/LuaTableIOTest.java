@@ -5,6 +5,7 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.fail;
 
 /**
@@ -27,11 +28,21 @@ public class LuaTableIOTest {
 	}
 
 	@Test
-	public void envelopeHeadMarksTheFormat() {
+	public void binaryPrefixMarksTheFormat() {
 		LuaTable t = new LuaTable();
 		t.rawset("x", LuaInteger.valueOf(1));
 		String wire = LuaTableIO.encode(t);
-		assertTrue(wire.startsWith(LuaTableIO.ENVELOPE_HEAD));
+		assertEquals('\u0001', wire.charAt(0));
+	}
+
+	@Test
+	public void legacyJsonV1EnvelopeStillDecodes() {
+		LuaTable t = new LuaTable();
+		t.rawset("a", LuaInteger.valueOf(5));
+		String v1 = LuaTableIO.encodeJson(t); // the pre-binary writer
+		assertTrue(v1.startsWith(LuaTableIO.ENVELOPE_HEAD));
+		LuaTable out = LuaTableIO.decode(v1);
+		assertEquals(5, out.rawget("a").toint());
 	}
 
 	@Test
@@ -52,8 +63,7 @@ public class LuaTableIOTest {
 		// the old json.encode({}) -> [] gotcha must not come back
 		LuaTable out = roundTrip(new LuaTable());
 		assertEquals(0, out.length());
-		String wire = LuaTableIO.encode(new LuaTable());
-		assertTrue(wire.contains("\"d\":{}"));
+		assertFalse(out.get(1) != null && !out.get(1).isnil());
 	}
 
 	@Test
@@ -144,15 +154,17 @@ public class LuaTableIOTest {
 	}
 
 	@Test
-	public void reservedMarkerValuesAreRejected() {
+	public void markerStringsRoundTripInBinary() {
+		// binary has no reserved value strings - JSON v1 markers round-trip
+		// as plain strings now
 		LuaTable t = new LuaTable();
 		t.rawset("sneaky", LuaString.valueOf("#~inf"));
-		try {
-			LuaTableIO.encode(t);
-			fail("reserved string must be rejected");
-		} catch (LuaError expected) {
-		}
+		LuaTable out = roundTrip(t);
+		assertEquals("#~inf", out.rawget("sneaky").tojstring());
+	}
 
+	@Test
+	public void hashKeyPrefixStillRejected() {
 		LuaTable k = new LuaTable();
 		k.rawset("#7", LuaInteger.valueOf(1));
 		try {
@@ -191,6 +203,13 @@ public class LuaTableIOTest {
 		assertNull(LuaTableIO.decode("return {charges = 50}"));
 		assertNull(LuaTableIO.decode("garbage"));
 		assertNull(LuaTableIO.decode(null));
+	}
+
+	@Test
+	public void corruptBinaryReturnsNullForFallback() {
+		// binary marker but broken container -> caller falls to serpent path
+		assertFalse(LuaTableIO.decode("\u0001" + "garbage-not-rpdb") != null);
+		assertNull(LuaTableIO.decode("\u0001garbage"));
 	}
 
 	@Test
