@@ -5,8 +5,10 @@ import com.nyrds.pixeldungeon.game.KeyBindings;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.Visual;
 import com.watabou.utils.Point;
 import com.watabou.noosa.ui.Button;
+import com.watabou.noosa.ui.Component;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -105,6 +107,11 @@ public class KeyNav {
 		if (hook) {
 			onFocus(button);
 		}
+		onFocused(button);
+	}
+
+	/** every focus change (seeding too) - owners scroll the button into view */
+	protected void onFocused(Button button) {
 	}
 
 	// Up/Down leave the current row: among the buttons whose centre is
@@ -116,8 +123,42 @@ public class KeyNav {
 	// dashboard vs the corner icons) - the cursor compares screen rects
 	private static float[] screenRect(Button b) {
 		Camera c = b.camera();
-		Point p = c.cameraToScreen(b.getX(), b.getY());
+		Point p = c.cameraToScreen(rootX(b), rootY(b));
 		return new float[]{p.x, p.y, b.width() * c.zoom, b.height() * c.zoom};
+	}
+
+	// a button's x/y are relative to ITS parent (a row box inside the
+	// window body inside the window...), and a Component keeps its own x/y
+	// apart from Visual's - so read the Component way and sum up the chain
+	// to the owner of the button's camera (the scene, the window): its
+	// origin is the camera's
+	private static Gizmo cameraOwner(Button b) {
+		Camera c = b.camera();
+		Gizmo owner = b;
+		while (owner.getParent() != null && owner.getParent().camera() == c) {
+			owner = owner.getParent();
+		}
+		return owner;
+	}
+
+	private static float sumAxis(Button b, boolean xAxis) {
+		float sum = 0;
+		for (Gizmo g = b; g != null && g != cameraOwner(b); g = g.getParent()) {
+			if (g instanceof Component) {
+				sum += xAxis ? ((Component) g).getX() : ((Component) g).getY();
+			} else if (g instanceof Visual) {
+				sum += xAxis ? ((Visual) g).x : ((Visual) g).y;
+			}
+		}
+		return sum;
+	}
+
+	private static float rootX(Button b) {
+		return sumAxis(b, true);
+	}
+
+	private static float rootY(Button b) {
+		return sumAxis(b, false);
 	}
 
 	private static final Comparator<Button> SCREEN_ORDER =

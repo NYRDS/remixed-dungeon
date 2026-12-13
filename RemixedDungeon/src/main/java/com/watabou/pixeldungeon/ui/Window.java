@@ -182,7 +182,7 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 	 */
 	protected boolean onKeyPressed(int code) {
 		if (keyNav == null) {
-			keyNav = new KeyNav(this, KeyNav.DIALOG_BUTTONS);
+			keyNav = createKeyNav();
 		}
 		return keyNav.handleKey(code);
 	}
@@ -229,6 +229,11 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 
 	// arrow/Enter cursor over the dialog buttons; created on the first key
 	private KeyNav keyNav;
+
+	// the button cursor of this window (subclasses add focus side effects)
+	protected KeyNav createKeyNav() {
+		return new KeyNav(this, KeyNav.DIALOG_BUTTONS);
+	}
 
 	/** the topmost live window; null without one */
 	public static Window topLive() {

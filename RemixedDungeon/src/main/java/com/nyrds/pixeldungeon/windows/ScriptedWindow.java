@@ -20,11 +20,14 @@ import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Gizmo;
+import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.Text;
 import com.watabou.noosa.TouchArea;
+import com.watabou.noosa.Visual;
 import com.watabou.noosa.ui.Button;
+import com.watabou.utils.PointF;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Chrome;
@@ -35,6 +38,7 @@ import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.sprites.ItemSprite;
 import com.watabou.pixeldungeon.ui.CheckBox;
 import com.watabou.pixeldungeon.ui.ItemSlot;
+import com.watabou.pixeldungeon.ui.KeyNav;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.ScrollPane;
 import com.watabou.pixeldungeon.ui.SimpleButton;
@@ -122,6 +126,9 @@ public class ScriptedWindow extends Window {
     }
 
     private final List<FlexZone> flexZones = new ArrayList<>();
+    // every scroll zone of the window, fixed-height ones too - the keyboard
+    // cursor scrolls its focus into view through them
+    private final List<ScrollPane> scrollPanes = new ArrayList<>();
 
     public ScriptedWindow(LuaTable spec) {
         super();
@@ -336,6 +343,7 @@ public class ScriptedWindow extends Window {
             float natH = inner.childsHeight() + (float) sc.get("padBottom").optdouble(0);
             inner.setRect(0, 0, innerWidth, natH);
             ScrollPane sp = new ScrollPane(inner);
+            scrollPanes.add(sp);
             LuaValue zoneH = sc.get("h");
             sp.setRect(0, 0, innerWidth, zoneH.isnumber() ? (float) zoneH.todouble() : natH);
             if (!zoneH.isnumber()) {
@@ -989,6 +997,117 @@ public class ScriptedWindow extends Window {
         dropGridFocus();
         focusedCell = cell;
         cell.setFocused(true);
+        scrollIntoView(cell);
+    }
+
+    // the window body scrolls: a focused widget outside its scroll zone's
+    // viewport would move invisibly - bring it back (same as a touch would
+    // require the player to scroll first)
+    private void scrollIntoView(Gizmo gizmo) {
+        if (gizmo == null) {
+            return;
+        }
+        for (ScrollPane pane : scrollPanes) {
+            if (!pane.isVisible()) {
+                continue;
+            }
+            Component content = pane.content();
+            // the widget's top-left inside the pane's content
+            float x = 0, y = 0;
+            float w = 0, h = 0;
+            Gizmo cur = gizmo;
+            boolean inside = false;
+            // a Component keeps its own x/y apart from Visual's fields
+            while (cur != null) {
+                if (cur instanceof Component) {
+                    x += ((Component) cur).getX();
+                    y += ((Component) cur).getY();
+                    w = ((Component) cur).width();
+                    h = ((Component) cur).height();
+                } else if (cur instanceof Visual) {
+                    x += ((Visual) cur).x;
+                    y += ((Visual) cur).y;
+                }
+                Group parent = cur.getParent();
+                if (parent == content) {
+                    inside = true;
+                    break;
+                }
+                cur = parent;
+            }
+            if (!inside) {
+                continue;
+            }
+            PointF scroll = content.camera.scroll;
+            float newY = scroll.y;
+            if (y < scroll.y) {
+                newY = y;
+            } else if (y + h > scroll.y + pane.height()) {
+                newY = y + h - pane.height();
+            }
+            newY = Math.max(0, newY);
+            if (newY != scroll.y) {
+                pane.scrollTo(scroll.x, newY);
+            }
+        }
+    }
+
+    // the button cursor's focus changes scroll too
+    @Override
+    protected KeyNav createKeyNav() {
+        return new KeyNav(this, KeyNav.DIALOG_BUTTONS) {
+            @Override
+            protected void onFocused(Button button) {
+                scrollIntoView(button);
+            }
+        };
+    }
+
+    // debug/tests (/debug/run_lua, headless): the 1-based grid index of the
+    // cell under the keyboard cursor, 0 without one
+    @LuaInterface
+    public int debugFocusedCell() {
+        return focusedCell != null ? focusedCell.cellIndex : 0;
+    }
+
+    // debug/tests: every Button in the tree as "x,y visible/active/navigable"
+    // (parent-relative coordinates, tree order)
+    @LuaInterface
+    public String debugNavButtons() {
+        StringBuilder sb = new StringBuilder();
+        debugNavButtons(this, sb);
+        return sb.toString();
+    }
+
+    private static void debugNavButtons(Group group, StringBuilder sb) {
+        for (Gizmo gizmo : group.getMembersSnapshot()) {
+            if (gizmo instanceof Button) {
+                Button b = (Button) gizmo;
+                if (sb.length() > 0) {
+                    sb.append(' ');
+                }
+                sb.append(b.getX()).append(',').append(b.getY()).append(' ')
+                        .append(b.isVisible()).append('/').append(b.isActive()).append('/').append(b.isKeyNavigable());
+            }
+            if (gizmo instanceof Group) {
+                debugNavButtons((Group) gizmo, sb);
+            }
+        }
+    }
+
+    // debug/tests: per scroll zone "scrollY/zoneHeight/contentHeight"
+    @LuaInterface
+    public String debugScrollY() {
+        StringBuilder sb = new StringBuilder();
+        for (ScrollPane pane : scrollPanes) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(Math.round(pane.content().camera.scroll.y))
+                    .append('/').append(Math.round(pane.height()))
+                    .append('/').append(Math.round(pane.content().height()));
+        }
+        return sb.toString();
     }
 
     // PageUp/PageDown: page the flexible scroll zones (script texts, catalogs)
