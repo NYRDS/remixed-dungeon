@@ -774,6 +774,7 @@
     <string name="MysteryMeat_Name">لحم غامض</string>
     <string name="NatureArmorSpell_Name">درع الطبيعة</string>
     <string name="NecromancerArmor_Info">هذا الدرع سيسمح للنكرومانسر باستدعاء ما يصل إلى اثنين من الموتى الأحياء بتكلفة 5 أرواح لكل منهما. سيتبع هذان الخادمان الميتان سيدهما ويهاجمان أعداءه. يصبح الموتى الأحياء أقوى مع كل مستوى للبطل.</string>
+    <string name="NecromancerNPC_Desc">يبدو هذا الرجل في منتصف العمر وكأنه منزعج ومتحمس في نفس الوقت. يرتدي درعاً مركباً مصنوعاً من شظايا عظام متماسكة.</string>
     <string name="NecromancerNPC_Gender">masculine</string>
     <string name="NecromancerNPC_Intro">آه! يا له من منظر نادر! زميل مغامر ليس مجرد جثة بلا حياة! لا يكاد يصدق! أوه... أعتذر، أحياناً أشعر بالحماس الشديد. ترى، أنا نِكْرومانسي (ساحر الموتى). وعلى الرغم من أن دراسة الموتى والموت نفسه هو مهنتي، إلا أن رؤية نفس الأشياء مراراً وتكراراً تصبح مرهقة للغاية في النهاية. من ناحية أخرى، هذا هو السبب بالضبط في وجودي هنا. وفقاً لحساباتي، في غضون أسابيع قليلة، في مكان ما في هذا الزنزانة بالذات، سيحدث شيء مذهل. الـ _نِكْرُوبُولِس_ (المقبرة القديمة)، مدينة الموتى القديمة، ستفتح أبوابها. و... لا يمكنني حقاً قول الكثير، لقد أضعت وقتاً كافياً كما هو الحال. أنا بحاجة للاستعداد، _عد لاحقاً_.</string>
     <string name="NecromancerNPC_Message1">وقت قليل جداً، وقت قليل جداً...</string>
@@ -862,6 +863,7 @@
     <string name="PotionOfExperience_Name">جرعة الخبرة</string>
     <string name="PotionOfFrost_Info">عند تعرضها للهواء المفتوح، ستتبخر هذه المادة الكيميائية إلى سحابة متجمدة، مما يتسبب في تجمد أي كائن يلامسها في مكانه، غير قادر على التحرك أو التصرف.</string>
     <string name="PotionOfHealing_Apply">تشفى جراحك تماماً.</string>
+    <string name="PotionOfHealing_Info">إكسير سيعيدك فوراً إلى الصحة الكاملة ويشفي السم.</string>
     <string name="PotionOfInvisibility_Name">جرعة الاختفاء</string>
     <string name="PotionOfLiquidFlame_Name">جرعة اللهب السائل</string>
     <string name="PotionOfMana_Name">إكسير المانا</string>
@@ -1330,6 +1332,7 @@
     <string name="WndPortal_Warning_Info">لم تستخدم البوابة في هذا المستوى. بعد المغادرة، لن تتمكن من استخدام هذه البوابة مرة أخرى!\nهل أنت متأكد من أنك تريد المغادرة؟</string>
     <string name="WndPremiumSettings_banners">اختر مادة اللافتات</string>
     <string name="WndPremiumSettings_chrome">اختيار مادة الواجهة</string>
+    <string name="WndPremiumSettings_marble">رخام</string>
     <string name="WndPriest_Heal">علاج - %d ذهب</string>
     <string name="WndPriest_Instruction2_f">أهلاً بك يا ابنتي، أهلاً بك في الكنيسة المقدسة للقديس سانتا سيد الأعماق!</string>
     <string name="WndPriest_Instruction_m">أهلاً بك يا بني، أهلاً بك في الكنيسة المقدسة لسانتا العظيم سيد الأعماق! لسوء الحظ لا يمكنني السماح لك بالمرور الآن، لأن المبنى قيد إعادة الإعمار، لكن إذا كنت تبحث عن المساعدة، يمكنني تقديم خدمة الشفاء والطعام فقط مقابل %d قطعة ذهبية!</string>
@@ -1521,6 +1524,9 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
 
 
 

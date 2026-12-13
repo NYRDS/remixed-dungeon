@@ -253,6 +253,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BishopQuest_2_2_InProgress">Bawakan padaku _tiga benih moongrace_, anakku. Altar menunggu.</string>
     <string name="BishopQuest_2_2_Prologue">Upacara inisiasi memerlukan kemenyan yang diberkahi bulan, anakku. Bawakan padaku _tiga benih moongrace_, yang dikumpulkan di tempat di mana sinar bulan bertahan di kedalaman.</string>
     <string name="BishopQuest_3_1_Epilogue">Upacara terakhir diucapkan, dan zombie jinak runtuh menjadi debu yang damai. Dia kini benar-benar beristirahat. Belas kasihmu memuliakanmu, anakku — ambil gulungan ini, kau akan membutuhkannya di tempat yang kau tuju.</string>
+    <string name="BishopQuest_3_1_InProgress">Bawakan _zombie_ yang jinak, anakku. Rawat dengan lembut — dia tak tahu apa yang dilakukannya.</string>
     <string name="BishopQuest_3_1_Prologue">Bahkan mati-mati yang berjalan pun layak mendapat belas kasih, anakku. Bawakan _zombie_ yang telah kamu jinakkan — aku akan memulangkannya dengan upacara yang benar, dan penderitaannya akan berakhir.</string>
     <string name="BishopQuest_3_2_Epilogue">Uskup menyiram air suci ke atas kelelawar yang marah, sambil bergumam berkah. Ia terbang pergi, entah bagaimana dengan martabat. Ambil gulungan ini untuk kesabaranmu, anakku.</string>
     <string name="BishopQuest_3_2_InProgress">Bawakan seekor kelelawar yang jinak, anakku. Jangan menakut-nakuti makhluk malang itu.</string>
@@ -3133,6 +3134,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

@@ -319,6 +319,7 @@
     <string name="Bleeding_Death">你失血过多身亡…</string>
     <string name="BlessedBuff_Info">祝愿那些被祝福的人们精准度和闪避增加！</string>
     <string name="BlessedBuff_Name">祝福</string>
+    <string name="BlessingSpell_Info">一句静谧的祈祷，将灵魂包裹在恩典中：攻击和防御暂时提升。不洁之物无法接受——不死生物和恶魔反而会被圣言压制。</string>
     <string name="BlessingSpell_Name">祝福</string>
     <string name="BlindnessBuff_Info">你什么都看不见了，只能听见附近的声音</string>
     <string name="BlindnessBuff_Name">目盲</string>
@@ -3125,6 +3126,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

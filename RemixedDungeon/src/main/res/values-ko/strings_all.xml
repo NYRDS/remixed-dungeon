@@ -1084,6 +1084,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HideInGrassSpell_Info">숨바꼭질의 달인이 되셨습니다.</string>
     <string name="HideInGrassSpell_Name">풀숲에 숨기</string>
     <string name="HideInGrassSpell_NeedGrassToHide">나조차도 맨눈으로 숨을 수 없어.</string>
+    <string name="HolyWater_Info">축성된 물의 한 방울. 대상 셀 위와 주변의 언데드를 태우고 느리게 만듭니다.</string>
     <string name="Horror_Name_0">섬뜩한 %s</string>
     <string name="Horror_Name_1">섬뜩한 %s</string>
     <string name="Horror_Name_2">섬뜩한 %s</string>
@@ -2382,6 +2383,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="VkPlayLink_needGameCenter">VK Play 앱(Game Center)으로 게임을 실행하세요 — 연동에 필요한 구매 티켓을 제공합니다.</string>
     <string name="VkPlayLink_noConnection">인증 서비스에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.</string>
     <string name="VkPlayLink_notOwned">VK Play 계정에 Remixed Pixel Dungeon 구매 내역이 없습니다.</string>
+    <string name="VkPlayLink_signIn">VK ID로 로그인</string>
     <string name="VkPlayLink_title">VK Play PC 버전</string>
     <string name="WandHolster_Info">이 얇은 마법 막대 보관함은 이국적인 동물의 가죽으로 만들었습니다. 이것은 당신에게 %d개의 마법 막대를 보관할 수 있게 해줍니다.</string>
     <string name="WandHolster_Name">마법 막대 보관함</string>
@@ -3126,6 +3128,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
+
 
 
 
