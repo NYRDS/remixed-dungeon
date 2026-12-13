@@ -26,6 +26,7 @@ import com.watabou.pixeldungeon.utils.GLog;
  *   --bench-runs=N       generations per size for --bench-levels (default 10)
  *   --bench-level-class= fully qualified Level subclass for --bench-levels (default SewerLevel)
  *   --bench-seed=N       seed for --bench-levels
+ *   --bench-dump=DIR     write the first generated level per size as text into DIR
  *   --bench-turns=N      per-turn cost benchmark: N simulation rounds per size, same size flags
  *   --bench-level-id=ID  Dungeon.json entry the benchmark level stands in for (default 2)
  */
@@ -82,7 +83,7 @@ public class HeadlessLauncher {
 		}
 
 		if (flags.benchLevels != null) {
-			LevelBench.run(flags.benchLevelClass, flags.benchLevelId, flags.benchSizes, flags.benchRuns, flags.benchSeed);
+			LevelBench.run(flags.benchLevelClass, flags.benchLevelId, flags.benchSizes, flags.benchRuns, flags.benchSeed, flags.benchDump);
 			return;
 		}
 
@@ -216,6 +217,7 @@ public class HeadlessLauncher {
 		int benchRuns = 10;
 		long benchSeed = 1;
 		int benchTurns = 0;
+		String benchDump;
 		String benchLevelId = "2";
 	}
 
@@ -251,6 +253,8 @@ public class HeadlessLauncher {
 				flags.benchRuns = Integer.parseInt(arg.substring("--bench-runs=".length()));
 			} else if (arg.startsWith("--bench-seed=")) {
 				flags.benchSeed = Long.parseLong(arg.substring("--bench-seed=".length()));
+			} else if (arg.startsWith("--bench-dump=")) {
+				flags.benchDump = arg.substring("--bench-dump=".length());
 			} else if (arg.startsWith("--bench-turns=")) {
 				flags.benchTurns = Integer.parseInt(arg.substring("--bench-turns=".length()));
 			} else if (arg.startsWith("--bench-level-id=")) {
@@ -269,6 +273,7 @@ public class HeadlessLauncher {
 				System.out.println("  --bench-runs=N      generations per size for --bench-levels (default 10)");
 				System.out.println("  --bench-level-class=Level subclass for --bench-levels (default SewerLevel)");
 				System.out.println("  --bench-seed=N      seed for --bench-levels");
+				System.out.println("  --bench-dump=DIR    write the first level per size as text into DIR");
 				System.out.println("  --bench-turns=N     per-turn cost benchmark, N rounds per size, same size flags");
 				System.out.println("  --bench-level-id=ID Dungeon.json entry the benchmark level stands in for (default 2)");
 				System.exit(0);

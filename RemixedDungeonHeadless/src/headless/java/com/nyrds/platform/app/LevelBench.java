@@ -5,12 +5,19 @@ import com.nyrds.platform.game.Game;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.RegularLevel;
+import com.watabou.pixeldungeon.levels.TerrainFlags;
+import com.nyrds.pixeldungeon.utils.DungeonGenerator;
 import com.watabou.utils.Random;
+
+import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.TreeSet;
 
 /**
  * Level generation benchmark: builds the same level kind several times per
@@ -29,11 +36,14 @@ public class LevelBench {
 	 * @param sizes          cells per side to sweep
 	 * @param runs           generations per size
 	 * @param seed           stream position every generation starts from
+	 * @param dumpDir        when set, the first level of each size is written
+	 *                       there as text (header line, then terrain ints per
+	 *                       row) for rendering outside the game
 	 */
-	public static void run(String levelClassName, String levelId, int[] sizes, int runs, long seed) {
+	public static void run(String levelClassName, String levelId, int[] sizes, int runs, long seed, String dumpDir) {
 		GameLoop.pushUiTaskAndWait(() -> {
 			try {
-				bench(levelClassName, levelId, sizes, runs, seed);
+				bench(levelClassName, levelId, sizes, runs, seed, dumpDir);
 			} catch (Exception e) {
 				System.out.println("LevelBench failed: " + e);
 				e.printStackTrace();
@@ -42,12 +52,16 @@ public class LevelBench {
 		});
 	}
 
-	private static void bench(String levelClassName, String levelId, int[] sizes, int runs, long seed) throws Exception {
+	private static void bench(String levelClassName, String levelId, int[] sizes, int runs, long seed, String dumpDir) throws Exception {
 		Constructor<? extends Level> ctor = ctor(levelClassName);
 
 		System.out.println("LEVELBENCH level=" + levelClassName + " id=" + levelId
 				+ " runs=" + runs + " seed=" + seed
 				+ " columns: side cells rooms avgMs minMs maxMs buildPasses maxBuildPasses mapHash");
+
+		// the descriptor's depth drives feelings, chamber counts, feelings of the level kind
+		int depthBefore = Dungeon.depth;
+		Dungeon.depth = DungeonGenerator.getLevelDepth(levelId);
 
 		for (int side : sizes) {
 			List<Level> levels = new ArrayList<>(runs);
@@ -90,6 +104,34 @@ public class LevelBench {
 				buildPasses += level.buildAttempts;
 				maxBuildPasses = Math.max(maxBuildPasses, level.buildAttempts);
 				levels.add(level);
+			}
+
+			if (dumpDir != null && levels != null) {
+				// always the first generation, the one the hash below is for
+				Level first = levels.get(0);
+				Files.createDirectories(Paths.get(dumpDir));
+				String name = levelClassName.substring(levelClassName.lastIndexOf('.') + 1) + "_" + levelId
+						+ "_s" + seed + "_" + side + ".txt";
+				try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(Paths.get(dumpDir, name)))) {
+					out.println(first.getWidth() + " " + first.getHeight() + " " + first.entrance + " " + first.getExit(0));
+					for (int y = 0; y < first.getHeight(); y++) {
+						StringBuilder row = new StringBuilder();
+						for (int x = 0; x < first.getWidth(); x++) {
+							row.append(first.map[y * first.getWidth() + x]).append(' ');
+						}
+						out.println(row.toString().trim());
+					}
+					// terrain flags of every value used: mod terrains are numbered
+					// past the built-in range and only their flags describe them
+					TreeSet<Integer> used = new TreeSet<>();
+					for (int cell : first.map) {
+						used.add(cell);
+					}
+					out.println("FLAGS");
+					for (int terr : used) {
+						out.println(terr + ":" + TerrainFlags.flags[terr]);
+					}
+				}
 			}
 
 			if (levels == null) {
