@@ -2693,9 +2693,14 @@ remix.31.1\n
     <string name="WndKeys_Action_MoveDown">Mover para baixo</string>
     <string name="WndKeys_Action_MoveLeft">Mover para a esquerda</string>
     <string name="WndKeys_Reset">Restaurar padrões</string>
+    <string name="WndLibrary_Catalogue_Empty">Catálogo vazio</string>
     <string name="WndLibrary_Catalogue_Instruction">Por favor ,escolha uma das categorias abaixo.</string>
     <string name="WndLibrary_Catalogue_Title">Biblioteca</string>
     <string name="WndLibrary_Codex_Btn">Histórias</string>
+    <string name="WndLibrary_Group_Food">Comida</string>
+    <string name="WndLibrary_Group_Other">Outros</string>
+    <string name="WndLibrary_Group_Potions">Poções</string>
+    <string name="WndLibrary_Group_Scrolls">Pergaminhos</string>
     <string name="WndLibrary_Items_Btn">Itens</string>
     <string name="WndLibrary_Levels_Btn">Calabouço</string>
     <string name="WndLibrary_Mobs_Btn">Monstros</string>
@@ -3160,6 +3165,11 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
+
+
+
 
 
 

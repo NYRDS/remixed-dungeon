@@ -2738,9 +2738,14 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndKeys_PressKey">нажмите новую клавишу, Esc - отмена, для:</string>
     <string name="WndKeys_Reset">Сбросить к стандартным</string>
     <string name="WndKeys_Title">Клавиатура</string>
+    <string name="WndLibrary_Catalogue_Empty">Каталог пуст</string>
     <string name="WndLibrary_Catalogue_Instruction">Пожалуйста, выберите одну из представленных категорий.</string>
     <string name="WndLibrary_Catalogue_Title">Библиотека</string>
     <string name="WndLibrary_Codex_Btn">Истории</string>
+    <string name="WndLibrary_Group_Food">Еда</string>
+    <string name="WndLibrary_Group_Other">Прочее</string>
+    <string name="WndLibrary_Group_Potions">Зелья</string>
+    <string name="WndLibrary_Group_Scrolls">Свитки</string>
     <string name="WndLibrary_Items_Btn">Предметы</string>
     <string name="WndLibrary_Levels_Btn">Подземелье</string>
     <string name="WndLibrary_Mobs_Btn">Монстры</string>
@@ -2845,8 +2850,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndSettings_GameplaySettings">Геймплей</string>
     <string name="WndSettings_Handedness">Преобладающая рука</string>
     <string name="WndSettings_Immersive">Режим \&quot;погружение\&quot;</string>
-    <string name="WndSettings_KeyHints">Цифровые подсказки на кнопках</string>
     <string name="WndSettings_InGameUiSettings">Настройки интерфейса</string>
+    <string name="WndSettings_KeyHints">Цифровые подсказки на кнопках</string>
     <string name="WndSettings_Music">Музыка</string>
     <string name="WndSettings_Quickslots">Слоты быстрого доступа</string>
     <string name="WndSettings_RecordVideo">Запись видео</string>
@@ -3208,6 +3213,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
+
+
+
+
 
 
 

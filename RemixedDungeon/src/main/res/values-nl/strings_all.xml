@@ -2663,9 +2663,14 @@
     <string name="WndKeys_PressKey">Druk een toets, Esc annuleert - voor:</string>
     <string name="WndKeys_Reset">Standaardwaarden herstellen</string>
     <string name="WndKeys_Title">Toetsenbord</string>
+    <string name="WndLibrary_Catalogue_Empty">Catalogus is leeg</string>
     <string name="WndLibrary_Catalogue_Instruction">Kies hieronder een van de categorieën.</string>
     <string name="WndLibrary_Catalogue_Title">Bibliotheek</string>
     <string name="WndLibrary_Codex_Btn">Verhalen</string>
+    <string name="WndLibrary_Group_Food">Voedsel</string>
+    <string name="WndLibrary_Group_Other">Overig</string>
+    <string name="WndLibrary_Group_Potions">Dranken</string>
+    <string name="WndLibrary_Group_Scrolls">Schriftrollen</string>
     <string name="WndLibrary_Items_Btn">Voorwerpen</string>
     <string name="WndLibrary_Levels_Btn">Kerker</string>
     <string name="WndLibrary_Mobs_Btn">Monsters</string>
@@ -3131,6 +3136,11 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
 
 
 

@@ -2675,9 +2675,14 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndKeys_Action_Search">Suchen</string>
     <string name="WndKeys_PressKey">neue Taste drücken, Esc abbricht - für:</string>
     <string name="WndKeys_Reset">Auf Standardwerte zurücksetzen</string>
+    <string name="WndLibrary_Catalogue_Empty">Katalog ist leer</string>
     <string name="WndLibrary_Catalogue_Instruction">Bitte Wähle eine der Kategorien unten.</string>
     <string name="WndLibrary_Catalogue_Title">Bücherei</string>
     <string name="WndLibrary_Codex_Btn">Geschichten</string>
+    <string name="WndLibrary_Group_Food">Nahrung</string>
+    <string name="WndLibrary_Group_Other">Andere</string>
+    <string name="WndLibrary_Group_Potions">Tränke</string>
+    <string name="WndLibrary_Group_Scrolls">Schriftrollen</string>
     <string name="WndLibrary_Items_Btn">Gegenstände</string>
     <string name="WndLibrary_Levels_Btn">Dungeon</string>
     <string name="WndLibrary_Mobs_Btn">Monster</string>
@@ -3144,6 +3149,11 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
+
+
+
 
 
 

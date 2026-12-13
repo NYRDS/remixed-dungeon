@@ -2702,9 +2702,14 @@ remix.30.1\n
     <string name="WndKeys_Action_Help">Klavye yardımı</string>
     <string name="WndKeys_Action_PageDown">Sayfa aşağı</string>
     <string name="WndKeys_PressKey">yeni bir tuşa basın, Esc iptal eder - için:</string>
+    <string name="WndLibrary_Catalogue_Empty">Katalog boş</string>
     <string name="WndLibrary_Catalogue_Instruction">Lütfen aşağıdaki kategorilerden birini seçin.</string>
     <string name="WndLibrary_Catalogue_Title">Kütüphane</string>
     <string name="WndLibrary_Codex_Btn">Hikayeler</string>
+    <string name="WndLibrary_Group_Food">Yiyecek</string>
+    <string name="WndLibrary_Group_Other">Diğer</string>
+    <string name="WndLibrary_Group_Potions">İksirler</string>
+    <string name="WndLibrary_Group_Scrolls">Pergameler</string>
     <string name="WndLibrary_Items_Btn">Eşyalar</string>
     <string name="WndLibrary_Levels_Btn">Zindan</string>
     <string name="WndLibrary_Mobs_Btn">Canavarlar</string>
@@ -3170,6 +3175,11 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
+
+
+
+
 
 
 

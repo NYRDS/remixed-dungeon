@@ -1806,6 +1806,7 @@ by drazool from reddit</string>
     <string name="RingOfStoneWalking_Info">Chiếc nhẫn kỳ lạ này được làm từ đá chắc chắn. Thứ bạn nghĩ là ruby thực ra là máu lỏng đang được giữ tại chỗ! Bên trong là một mũi tên chỉ về thứ gì đó giống bức tường, cùng với một trái tim tan vỡ... Nó có thể làm gì?</string>
     <string name="RingOfStoneWalking_Name">Nhẫn Máu Đá</string>
     <string name="RingOfThorns_Info">Dù chiếc nhẫn này không cung cấp gai thật, kẻ thù tấn công bạn sẽ tự bị thương bởi một phần nhỏ của sát thương nó gây ra. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ ưu đãi nào.</string>
+    <string name="RingOfThorns_Name">Nhẫn Gai</string>
     <string name="Ring_BuffKnown">Đây là %s</string>
     <string name="Ring_Gems_0">kim cương</string>
     <string name="Ring_Gems_1">opal</string>
@@ -3064,6 +3065,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

@@ -988,6 +988,7 @@
     <string name="Scroll_Runes_13">איוואז</string>
     <string name="Scroll_Runes_3">אינגווי</string>
     <string name="Scroll_Runes_4">GYFU</string>
+    <string name="Scroll_Runes_9">בֶּרְקָנָן</string>
     <string name="SeedPouch_Name">כיס זרעים</string>
     <string name="Senior_Desc">הנזירים הללו הם קנאים, שהקדישו את עצמם להגנה על סודות עירם מפני כל זר. הם אינם משתמשים בשום שריון או כלי נשק, ומסתמכים אך ורק על אומנות הלחימה בידיים חשופות. נזיר זה השתלט על אומנות נטרול יריביו.</string>
     <string name="Senior_Gender">masculine</string>
@@ -1478,6 +1479,7 @@
     <string name="town_deco_trapdoor_desc">לאן זה עשוי להוביל.</string>
     <string name="town_deco_tree_desc">מתעוררת תחושה מוזרה כשמביטים בעץ החי והשליו הזה. הרי לא רחוק מכאן שוכן מבוך מלא באימה ומוות.</string>
     <string name="town_deco_vat_name">מיכל</string>
+    <string name="town_deco_wall_beam_desc">משמש כתמיכה נאמנה למבנה זה</string>
     <string name="town_deco_wall_brazier_name">מחבת בעירה</string>
     <string name="town_deco_wall_candles_desc">נרות כבויים, שמהם עדיין נודף ניחוח נעים.</string>
     <string name="town_deco_wall_candles_name">נרות</string>
@@ -1824,6 +1826,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 

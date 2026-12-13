@@ -2709,9 +2709,16 @@ remix.32.1\n
     <string name="WndKeys_Action_Help">Pomoc klawiatury</string>
     <string name="WndKeys_Action_PageUp">Strona w górę</string>
     <string name="WndKeys_Action_Rest">Odpoczynek</string>
+    <string name="WndKeys_Reset">Przywróć domyślne</string>
+    <string name="WndKeys_Title">Klawiatura</string>
+    <string name="WndLibrary_Catalogue_Empty">Katalog jest pusty</string>
     <string name="WndLibrary_Catalogue_Instruction">Proszę wybrać jedną z poniższych kategorii.</string>
     <string name="WndLibrary_Catalogue_Title">Biblioteka </string>
     <string name="WndLibrary_Codex_Btn">Opowieści </string>
+    <string name="WndLibrary_Group_Food">Jedzenie</string>
+    <string name="WndLibrary_Group_Other">Inne</string>
+    <string name="WndLibrary_Group_Potions">Eliksiry</string>
+    <string name="WndLibrary_Group_Scrolls">Zwójki</string>
     <string name="WndLibrary_Items_Btn">Przedmioty</string>
     <string name="WndLibrary_Levels_Btn">Lochy</string>
     <string name="WndLibrary_Mobs_Btn">Potwory</string>
@@ -3176,6 +3183,13 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
+
+
+
+
+
+
 
 
 

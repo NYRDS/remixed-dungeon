@@ -2705,9 +2705,14 @@
     <string name="WndKeys_Action_Hero">Герой</string>
     <string name="WndKeys_Action_Search">Пошук</string>
     <string name="WndKeys_Title">Клавіатура</string>
+    <string name="WndLibrary_Catalogue_Empty">Каталог порожній</string>
     <string name="WndLibrary_Catalogue_Instruction">Будь ласка, оберіть щось одне із вказаної нижче категорії.</string>
     <string name="WndLibrary_Catalogue_Title">Бібліотека</string>
     <string name="WndLibrary_Codex_Btn">Історії</string>
+    <string name="WndLibrary_Group_Food">Їжа</string>
+    <string name="WndLibrary_Group_Other">Інше</string>
+    <string name="WndLibrary_Group_Potions">Зілля</string>
+    <string name="WndLibrary_Group_Scrolls">Свитки</string>
     <string name="WndLibrary_Items_Btn">Предмети</string>
     <string name="WndLibrary_Levels_Btn">Підземелля</string>
     <string name="WndLibrary_Mobs_Btn">Монстри</string>
@@ -3176,6 +3181,11 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
+
+
+
+
 
 
 

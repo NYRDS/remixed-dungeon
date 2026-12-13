@@ -80,6 +80,7 @@
     <string name="Badges_DeathNecrotism">الموت من التنخر</string>
     <string name="Badges_FoodEaten1">تم أكل 10 قطع طعام</string>
     <string name="Badges_FoodEaten2">تم أكل 20 قطعة طعام</string>
+    <string name="Badges_FoodEaten4">تم أكل 40 قطعة طعام</string>
     <string name="Badges_GamesPlayed1">10 مباريات لُعبت</string>
     <string name="Badges_GamesPlayed2">تم لعب 100 لعبة</string>
     <string name="Badges_GoldColleted1">100 ذهب جُمع</string>
@@ -1531,6 +1532,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
