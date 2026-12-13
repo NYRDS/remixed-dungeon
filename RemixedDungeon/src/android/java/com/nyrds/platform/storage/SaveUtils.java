@@ -16,6 +16,8 @@ import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SaveUtils {
 
@@ -92,13 +94,13 @@ public class SaveUtils {
 		if(files == null) {
 			return;
 		}
-		
+
 		for (String file : files) {
 			if (isRelatedTo(file, heroClass)) {
 
-				String from = FileSystem.getInternalStorageFile(slot + "/" + file).getAbsolutePath();
-				String to = FileSystem.getInternalStorageFile(file).getAbsolutePath();
-				FileSystem.copyFile(from, to);
+				File from = FileSystem.getInternalStorageFile(slot + "/" + file);
+				File to = FileSystem.getInternalStorageFile(file);
+				SaveSlots.pullFile(from, to);
 			}
 		}
 	}
@@ -123,24 +125,22 @@ public class SaveUtils {
 
 	public static void copySaveToSlot(String slot, HeroClass cl) {
 		long sweepStart = System.nanoTime();
-		deleteSaveFromSlot(slot, cl);
 
-		String[] files = Game.instance().fileList();
+		List<String> files = relatedFiles(cl);
+		SaveSlots.pushSnapshot(slot, files);
 
-		int copied = 0;
+		GLog.toFile("save-perf: slotcopy slot=%s files=%d ms=%d", slot, files.size(),
+				(System.nanoTime() - sweepStart) / 1000000);
+	}
 
-		for (String file : files) {
+	private static List<String> relatedFiles(HeroClass cl) {
+		List<String> ret = new ArrayList<>();
+		for (String file : Game.instance().fileList()) {
 			if (isRelatedTo(file, cl)) {
-
-				String from = FileSystem.getInternalStorageFile(file).getAbsolutePath();
-				String to = FileSystem.getInternalStorageFile(slot + "/" + file).getAbsolutePath();
-
-				FileSystem.copyFile(from,to);
-				copied++;
+				ret.add(file);
 			}
 		}
-		GLog.toFile("save-perf: slotcopy slot=%s files=%d ms=%d", slot, copied,
-				(System.nanoTime() - sweepStart) / 1000000);
+		return ret;
 	}
 
 	public static void deleteLevels(HeroClass cl) {

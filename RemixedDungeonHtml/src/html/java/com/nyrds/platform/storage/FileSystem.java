@@ -43,7 +43,7 @@ public class FileSystem {
         try {
             FileHandle srcFile = Gdx.files.local(src);
             FileHandle dstFile = Gdx.files.local(dst);
-            
+
             if (srcFile.exists()) {
                 srcFile.moveTo(dstFile);
                 return true;
@@ -52,6 +52,24 @@ public class FileSystem {
             // File operations are limited in HTML
         }
         return false;
+    }
+
+    /**
+     * No hardlinks in the TeaVM/JS filesystem - callers fall back to copy.
+     */
+    public static boolean createHardlink(String from, String to) {
+        return false;
+    }
+
+    /**
+     * Rename with replace semantics best-effort via Gdx moveTo; false lets
+     * callers use their copy+delete fallback.
+     */
+    public static boolean atomicMove(String from, String to) {
+        if (fileExists(to)) {
+            deleteFile(to);
+        }
+        return moveFile(from, to);
     }
 
     public static boolean fileExists(String fileName) {

@@ -104,9 +104,9 @@ public class SaveUtils {
 		for (FileHandle file : files) {
 			if (isRelatedTo(file.name(), heroClass)) {
 
-				String from = local(slot + File.separator + file.name()).file().getAbsolutePath();
-				String to = local(file.name()).file().getAbsolutePath();
-				FileSystem.copyFile(from, to);
+				File from = local(slot + File.separator + file.name()).file();
+				File to = local(file.name()).file();
+				SaveSlots.pullFile(from, to);
 			}
 		}
 	}
@@ -130,26 +130,26 @@ public class SaveUtils {
 	}
 
 	public static void copySaveToSlot(String slot, HeroClass cl) {
-		deleteSaveFromSlot(slot, cl);
-
 		File savesDir = local("").file();
 		if (!savesDir.exists()) {
 			savesDir.mkdirs();
 		}
+		List<String> files = relatedFiles(savesDir, cl);
+		SaveSlots.pushSnapshot(savesDir, slot, files);
+	}
+
+	private static List<String> relatedFiles(File savesDir, HeroClass cl) {
+		List<String> ret = new ArrayList<>();
 		String[] files = savesDir.list();
 		if (files == null) {
-			return;
+			return ret;
 		}
-
 		for (String file : files) {
 			if (isRelatedTo(file, cl)) {
-				
-				String from = local(file).file().getAbsolutePath();
-				String to = local(slot + File.separator + file).file().getAbsolutePath();
-
-				FileSystem.copyFile(from,to);
+				ret.add(file);
 			}
 		}
+		return ret;
 	}
 
 	public static void deleteLevels(HeroClass cl) {

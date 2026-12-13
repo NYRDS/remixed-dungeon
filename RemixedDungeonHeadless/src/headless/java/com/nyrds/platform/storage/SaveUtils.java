@@ -103,9 +103,9 @@ public class SaveUtils {
 		for (File file : files) {
 			if (isRelatedTo(file.getName(), heroClass)) {
 
-				String from = local(slot + File.separator + file.getName()).getAbsolutePath();
-				String to = local(file.getName()).getAbsolutePath();
-				FileSystem.copyFile(from, to);
+				File from = local(slot + File.separator + file.getName());
+				File to = local(file.getName());
+				SaveSlots.pullFile(from, to);
 			}
 		}
 	}
@@ -130,31 +130,32 @@ public class SaveUtils {
 
 	public static void copySaveToSlot(String slot, HeroClass cl) {
 		long sweepStart = System.nanoTime();
-		deleteSaveFromSlot(slot, cl);
 
 		File savesDir = local("");
 		if (!savesDir.exists()) {
 			savesDir.mkdirs();
 		}
+		List<String> files = relatedFiles(savesDir, cl);
+		// headless FileSystem.getInternalStorageFile cannot resolve slot dirs
+		// (no saves entry in its search paths) - hand the root over explicitly
+		SaveSlots.pushSnapshot(savesDir, slot, files);
+
+		GLog.toFile("save-perf: slotcopy slot=%s files=%d ms=%d", slot, files.size(),
+				(System.nanoTime() - sweepStart) / 1000000);
+	}
+
+	private static List<String> relatedFiles(File savesDir, HeroClass cl) {
+		List<String> ret = new ArrayList<>();
 		String[] files = savesDir.list();
 		if (files == null) {
-			return;
+			return ret;
 		}
-
-		int copied = 0;
-
 		for (String file : files) {
 			if (isRelatedTo(file, cl)) {
-
-				String from = local(file).getAbsolutePath();
-				String to = local(slot + File.separator + file).getAbsolutePath();
-
-				FileSystem.copyFile(from, to);
-				copied++;
+				ret.add(file);
 			}
 		}
-		GLog.toFile("save-perf: slotcopy slot=%s files=%d ms=%d", slot, copied,
-				(System.nanoTime() - sweepStart) / 1000000);
+		return ret;
 	}
 
 	public static void deleteLevels(HeroClass cl) {

@@ -1,6 +1,7 @@
 package com.nyrds.platform.storage;
 
 import android.content.Context;
+import android.system.Os;
 import com.nyrds.platform.app.RemixedDungeonApp;
 import com.nyrds.platform.game.Game;
 import com.nyrds.util.ModError;
@@ -61,23 +62,50 @@ public class FileSystem {
      * Save bytes to disk via temp file + rename inside the saves dir, so a crash
      * mid-write never replaces a good save with a truncated one (SaveIO phase C).
      */
-    static public void writeSaveFileAtomic(String fileName, byte[] data) throws IOException {
-        File dst = FileSystem.getInternalStorageFile(fileName);
-        File parent = dst.getParentFile();
-        if (parent != null && !parent.exists()) {
-            parent.mkdirs();
-        }
-        File tmp = new File(parent, fileName + ".tmp");
-        try (OutputStream out = new FileOutputStream(tmp)) {
-            out.write(data);
-            out.flush();
-        }
-        if (!tmp.renameTo(dst)) {
-            // cross-device rename can fail - fall back to copy+delete
-            copyFile(tmp.getAbsolutePath(), dst.getAbsolutePath());
-            tmp.delete();
-        }
-    }
+	static public void writeSaveFileAtomic(String fileName, byte[] data) throws IOException {
+		File dst = FileSystem.getInternalStorageFile(fileName);
+		File parent = dst.getParentFile();
+		if (parent != null && !parent.exists()) {
+			parent.mkdirs();
+		}
+		File tmp = new File(parent, fileName + ".tmp");
+		try (OutputStream out = new FileOutputStream(tmp)) {
+			out.write(data);
+			out.flush();
+		}
+		if (!atomicMove(tmp.getAbsolutePath(), dst.getAbsolutePath())) {
+			// cross-device rename can fail - fall back to copy+delete
+			copyFile(tmp.getAbsolutePath(), dst.getAbsolutePath());
+			tmp.delete();
+		}
+	}
+
+	/**
+	 * Hardlink from -> to, same filesystem only. Pure metadata op: no data IO.
+	 * False when unsupported or failed (EEXIST/EXDEV/EPERM/...) - callers fall
+	 * back to copy.
+	 */
+	static public boolean createHardlink(String from, String to) {
+		try {
+			Os.link(from, to);
+			return true;
+		} catch (Exception ignored) {
+			return false;
+		}
+	}
+
+	/**
+	 * Rename with replace semantics - POSIX rename replaces the destination
+	 * atomically, unlike File.renameTo on some platforms.
+	 */
+	static public boolean atomicMove(String from, String to) {
+		try {
+			Os.rename(from, to);
+			return true;
+		} catch (Exception ignored) {
+			return false;
+		}
+	}
 
     static public InputStream getInputStream(String filename) throws FileNotFoundException {
         return new FileInputStream(FileSystem.getInternalStorageFile(filename));

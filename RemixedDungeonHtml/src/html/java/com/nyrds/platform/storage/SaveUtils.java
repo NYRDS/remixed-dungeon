@@ -16,7 +16,10 @@ import com.watabou.pixeldungeon.scenes.InterlevelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
+import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SaveUtils {
 
@@ -148,9 +151,9 @@ public class SaveUtils {
             String name = fileName(file);
             if (isRelatedTo(name, heroClass)) {
 
-                String from = local(slot + '/' + name).path();
-                String to = local(name).path();
-                FileSystem.copyFile(from, to);
+                File from = local(slot + '/' + name).file();
+                File to = local(name).file();
+                SaveSlots.pullFile(from, to);
             }
         }
     }
@@ -174,22 +177,18 @@ public class SaveUtils {
     }
 
     public static void copySaveToSlot(String slot, HeroClass cl) {
-        deleteSaveFromSlot(slot, cl);
+        List<String> files = new ArrayList<>();
+        FileHandle[] handles = local("").list();
 
-        FileHandle[] files = local("").list();
-
-        if (files != null) {
-            for (FileHandle file : files) {
+        if (handles != null) {
+            for (FileHandle file : handles) {
                 String name = fileName(file);
                 if (isRelatedTo(name, cl)) {
-
-                    String from = file.path();
-                    String to = local(slot + '/' + name).path();
-
-                    FileSystem.copyFile(from,to);
+                    files.add(name);
                 }
             }
         }
+        SaveSlots.pushSnapshot(slot, files);
     }
     
     public static boolean deleteGameFile(String fileName) {
