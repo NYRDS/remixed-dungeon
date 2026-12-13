@@ -424,6 +424,7 @@
     <string name="Facilitations_Descriptions_2">دراسة عميقة وشاملة للطبيعة كمصدر للطاقة ستسمح لك بإعادة ملء احتياطياتك السحرية أثناء الرحلة.</string>
     <string name="Facilitations_Names_0">لا جوع</string>
     <string name="Facilitations_Names_2">روح الجني</string>
+    <string name="Fadeleaf_Desc">لمس ورقة الباهتة سينقل أي مخلوق إلى مكان عشوائي في المستوى الحالي.</string>
     <string name="Fadeleaf_Name">ورقة البهتان</string>
     <string name="FetidRat_Desc">هذا الجرذ الجرابي أكبر بكثير من الجرذ العادي. تحيط به سحابة كريهة الرائحة.</string>
     <string name="FetidRat_Gender">feminine</string>
@@ -715,6 +716,7 @@
     <string name="MageArmor_Name">رداء الساحر</string>
     <string name="MagicArrow_Name">سهم سحري</string>
     <string name="MailArmor_Name">درع حلقي</string>
+    <string name="ManaPotion_Name">جرعة المانا</string>
     <string name="Mana_Cost">تكلفة المانا: </string>
     <string name="MeleeWeapon_Info1c">مُحسَّن</string>
     <string name="MeleeWeapon_Info1d">مُوهَن</string>
@@ -1519,6 +1521,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 
