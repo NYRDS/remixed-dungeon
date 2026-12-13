@@ -22,6 +22,11 @@ import com.watabou.pixeldungeon.utils.GLog;
  *   --quit-on-death      exit(2) when the hero dies
  *   --mod=NAME           active mod
  *   --fps=N              frame pacing (default 30)
+ *   --bench-levels=S     generate a level per size and exit, S like 32,64,96,128
+ *   --bench-runs=N       generations per size for --bench-levels (default 10)
+ *   --bench-level-class= fully qualified Level subclass for --bench-levels (default SewerLevel)
+ *   --bench-seed=N       seed for --bench-levels
+ *   --bench-level-id=ID  Dungeon.json entry the benchmark level stands in for (default 2)
  */
 public class HeadlessLauncher {
 
@@ -53,11 +58,21 @@ public class HeadlessLauncher {
 
 		waitForLoopReady();
 
+		// the benchmark builds levels against a fully initialized dungeon state
+		if (flags.benchLevels != null && flags.heroClass == null) {
+			flags.heroClass = "WARRIOR";
+		}
+
 		if (flags.heroClass != null) {
 			String heroClass = flags.heroClass;
 			int difficulty = flags.difficulty;
 			GameLoop.pushUiTaskAndWait(() -> GameControl.startNewGame(heroClass, difficulty, true));
 			waitForHeroReady();
+		}
+
+		if (flags.benchLevels != null) {
+			LevelBench.run(flags.benchLevelClass, flags.benchLevelId, flags.benchSizes, flags.benchRuns, flags.benchSeed);
+			return;
 		}
 
 		if (flags.turns >= 0 || flags.quitOnDeath) {
@@ -164,6 +179,16 @@ public class HeadlessLauncher {
 		monitor.start();
 	}
 
+	// "32,64,96,128" -> sizes {32, 64, 96, 128}
+	private static void parseBenchSizes(Flags flags, String spec) {
+		flags.benchLevels = spec;
+		String[] parts = spec.split(",");
+		flags.benchSizes = new int[parts.length];
+		for (int i = 0; i < parts.length; i++) {
+			flags.benchSizes[i] = Integer.parseInt(parts[i].trim());
+		}
+	}
+
 	private static class Flags {
 		int webServerPort = -1;
 		boolean tui = false;
@@ -173,6 +198,13 @@ public class HeadlessLauncher {
 		boolean quitOnDeath = false;
 		String mod = null;
 		int fps = -1;
+
+		String benchLevels = null;
+		int[] benchSizes = new int[0];
+		String benchLevelClass = "com.watabou.pixeldungeon.levels.SewerLevel";
+		int benchRuns = 10;
+		long benchSeed = 1;
+		String benchLevelId = "2";
 	}
 
 	private static Flags parse(String[] args) {
@@ -199,6 +231,16 @@ public class HeadlessLauncher {
 				flags.mod = arg.substring("--mod=".length());
 			} else if (arg.startsWith("--fps=")) {
 				flags.fps = Integer.parseInt(arg.substring("--fps=".length()));
+			} else if (arg.startsWith("--bench-levels=")) {
+				parseBenchSizes(flags, arg.substring("--bench-levels=".length()));
+			} else if (arg.startsWith("--bench-level-class=")) {
+				flags.benchLevelClass = arg.substring("--bench-level-class=".length());
+			} else if (arg.startsWith("--bench-runs=")) {
+				flags.benchRuns = Integer.parseInt(arg.substring("--bench-runs=".length()));
+			} else if (arg.startsWith("--bench-seed=")) {
+				flags.benchSeed = Long.parseLong(arg.substring("--bench-seed=".length()));
+			} else if (arg.startsWith("--bench-level-id=")) {
+				flags.benchLevelId = arg.substring("--bench-level-id=".length());
 			} else if (arg.equals("--help") || arg.equals("-h")) {
 				System.out.println("Remixed Dungeon headless");
 				System.out.println("  --webserver[=port]  HTTP debug API");
@@ -209,6 +251,11 @@ public class HeadlessLauncher {
 				System.out.println("  --quit-on-death     exit(2) when hero dies");
 				System.out.println("  --mod=NAME          active mod");
 				System.out.println("  --fps=N             frame pacing (default 30)");
+				System.out.println("  --bench-levels=S    level generation benchmark, S like 32,64,96,128");
+				System.out.println("  --bench-runs=N      generations per size for --bench-levels (default 10)");
+				System.out.println("  --bench-level-class=Level subclass for --bench-levels (default SewerLevel)");
+				System.out.println("  --bench-seed=N      seed for --bench-levels");
+				System.out.println("  --bench-level-id=ID Dungeon.json entry the benchmark level stands in for (default 2)");
 				System.exit(0);
 			}
 		}

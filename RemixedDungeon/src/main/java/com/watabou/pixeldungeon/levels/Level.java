@@ -612,10 +612,15 @@ public abstract class Level implements Bundlable {
 		LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("resetLevelData").call();
 	}
 
+	// how many build() passes the last create() needed before one succeeded
+	// (1 = first try); read by the headless level benchmark
+	public int buildAttempts;
+
 	public void create(int w, int h) {
 
 		width = w;
 		height = h;
+		buildAttempts = 0;
 
 		if(width < 9 || height < 9) {
 			throw new ModError(String.format("%s: %dx%d - too small for regular level",levelId, width, height));
@@ -680,6 +685,7 @@ public abstract class Level implements Bundlable {
 
 			pitRoomNeeded = pitNeeded;
 			weakFloorCreated = false;
+			buildAttempts++;
 
 		} while (!build());
 		decorate();
