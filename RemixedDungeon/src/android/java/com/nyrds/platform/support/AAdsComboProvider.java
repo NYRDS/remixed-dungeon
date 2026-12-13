@@ -11,6 +11,7 @@ import com.nyrds.pixeldungeon.support.AdsUtilsCommon;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.Game;
 import com.watabou.noosa.InterstitialPoint;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AAdsComboProvider implements AdsUtilsCommon.IBannerProvider, AdsUtilsCommon.IInterstitialProvider {
 
@@ -64,9 +65,14 @@ public class AAdsComboProvider implements AdsUtilsCommon.IBannerProvider, AdsUti
         ViewGroup.LayoutParams params = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, adViewHeight);
         adView.setLayoutParams(params);
 
+        final AtomicBoolean finished = new AtomicBoolean(false);
+
         adView.setWebViewClient(new WebViewClient() {
 
             public void onPageFinished(WebView view, String url) {
+                if(!finished.compareAndSet(false, true)) {
+                    return;
+                }
                 final AlertDialog dialog = alert.create();
                 dialog.setCanceledOnTouchOutside(true);
                 dialog.setOnCancelListener(dialog1 -> {
@@ -79,8 +85,11 @@ public class AAdsComboProvider implements AdsUtilsCommon.IBannerProvider, AdsUti
             @Override
             public void onReceivedError(WebView view, int errorCode,
                                         String description, String failingUrl) {
-                AdsUtilsCommon.bannerFailed(AAdsComboProvider.this);
+                if(!finished.compareAndSet(false, true)) {
+                    return;
+                }
                 EventCollector.logException("aads_no_interstitial" + description);
+                AdsUtilsCommon.interstitialFailed(AAdsComboProvider.this, ret);
             }
 
             @Override

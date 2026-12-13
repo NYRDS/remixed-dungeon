@@ -20,7 +20,6 @@ import org.jetbrains.annotations.NotNull;
 public class YandexBannerProvider implements AdsUtilsCommon.IBannerProvider {
     private BannerAdView adView;
 
-    private boolean loaded = true;
     private final String adId;
 
     YandexBannerProvider(String id){
@@ -55,7 +54,7 @@ public class YandexBannerProvider implements AdsUtilsCommon.IBannerProvider {
 
     @Override
     public boolean isReady() {
-        return loaded;
+        return true;
     }
 
     private class YandexBannerListener implements BannerAdEventListener {
@@ -63,13 +62,11 @@ public class YandexBannerProvider implements AdsUtilsCommon.IBannerProvider {
         @Override
         public void onAdLoaded() {
             Ads.updateBanner(adView);
-            loaded = true;
         }
 
         @Override
         public void onAdFailedToLoad(@NotNull AdRequestError adRequestError) {
             EventCollector.logEvent("Banner failed", adRequestError.toString());
-            loaded = false;
             AdsUtilsCommon.bannerFailed(YandexBannerProvider.this);
         }
 

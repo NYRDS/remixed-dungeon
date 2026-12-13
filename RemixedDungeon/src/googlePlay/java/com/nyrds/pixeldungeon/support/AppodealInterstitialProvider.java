@@ -5,27 +5,35 @@ import com.appodeal.ads.InterstitialCallbacks;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.RemixedDungeon;
 import com.watabou.noosa.InterstitialPoint;
+import com.watabou.pixeldungeon.utils.Utils;
 
 class AppodealInterstitialProvider implements AdsUtilsCommon.IInterstitialProvider {
 
-    private InterstitialPoint returnTo;
+    private InterstitialPoint returnTo = new Utils.SpuriousReturn();
+    private boolean showing = false;
 
     @Override
     public void showInterstitial(InterstitialPoint ret) {
         AppodealAdapter.init();
 
+        showing = true;
         returnTo = ret;
 
         Appodeal.setInterstitialCallbacks(new AppodealInterstitialCallbacks());
 
         if(!Appodeal.isLoaded(Appodeal.INTERSTITIAL)) {
-            AdsUtilsCommon.interstitialFailed(AppodealInterstitialProvider.this, returnTo);
+            showFailed();
             return;
         }
 
         if(!Appodeal.show(RemixedDungeon.instance(), Appodeal.INTERSTITIAL)) {
-            AdsUtilsCommon.interstitialFailed(AppodealInterstitialProvider.this, returnTo);
+            showFailed();
         }
+    }
+
+    private void showFailed() {
+        showing = false;
+        AdsUtilsCommon.interstitialFailed(AppodealInterstitialProvider.this, returnTo);
     }
 
     @Override
@@ -42,7 +50,12 @@ class AppodealInterstitialProvider implements AdsUtilsCommon.IInterstitialProvid
         @Override
         public void onInterstitialFailedToLoad() {
             EventCollector.logEvent("appodeal_interstitial_load_error");
-            AdsUtilsCommon.interstitialFailed(AppodealInterstitialProvider.this, returnTo);
+            // auto-cache keeps loading in the background: this also fires with no
+            // show request pending, and a stale returnTo would pop an unsolicited ad
+            if (!showing) {
+                return;
+            }
+            showFailed();
         }
 
         @Override
@@ -53,7 +66,10 @@ class AppodealInterstitialProvider implements AdsUtilsCommon.IInterstitialProvid
         @Override
         public void onInterstitialShowFailed() {
             EventCollector.logEvent("appodeal_interstitial_show_error");
-            AdsUtilsCommon.interstitialFailed(AppodealInterstitialProvider.this, returnTo);
+            if (!showing) {
+                return;
+            }
+            showFailed();
         }
 
         @Override
@@ -63,7 +79,10 @@ class AppodealInterstitialProvider implements AdsUtilsCommon.IInterstitialProvid
 
         @Override
         public void onInterstitialClosed() {
-            returnTo.returnToWork(true);
+            showing = false;
+            InterstitialPoint ret = returnTo;
+            returnTo = new Utils.SpuriousReturn();
+            ret.returnToWork(true);
         }
 
         @Override

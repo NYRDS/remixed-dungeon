@@ -1,6 +1,9 @@
 package com.nyrds.pixeldungeon.support;
 
+import android.os.Handler;
+import android.os.Looper;
 import androidx.annotation.MainThread;
+import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.rewarded.RewardedAd;
@@ -19,16 +22,28 @@ import org.jetbrains.annotations.NotNull;
 
 public class GoogleRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider {
 
+	private static final long RELOAD_DELAY_MS = 60_000;
+
 	private RewardedAd mCinemaRewardAd;
 	private InterstitialPoint returnTo = new Utils.SpuriousReturn();
 
 	private boolean rewardEarned = false;
 	private final String adId;
 
+	private final Handler reloadHandler = new Handler(Looper.getMainLooper());
+
+	private final Runnable reloadRunnable = this::loadNextVideo;
+
 
 	public GoogleRewardVideoAds(String id) {
 		adId = id;
 		GameLoop.runOnMainThread(this::loadNextVideo);
+	}
+
+	@MainThread
+	private void scheduleReload() {
+		reloadHandler.removeCallbacks(reloadRunnable);
+		reloadHandler.postDelayed(reloadRunnable, RELOAD_DELAY_MS);
 	}
 
 	@MainThread
@@ -43,10 +58,20 @@ public class GoogleRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider
 						}
 
 						@Override
+						public void onAdFailedToShowFullScreenContent(@NotNull AdError adError) {
+							EventCollector.logEvent("admob_reward_show_failed", adError.toString());
+							// Without this the game stays soft-paused forever.
+							mCinemaRewardAd = null;
+							scheduleReload();
+							returnTo.returnToWork(false);
+						}
+
+						@Override
 						public void onAdDismissedFullScreenContent() {
 							mCinemaRewardAd = null;
 							EventCollector.logEvent("admob_reward_shown");
 							GameLoop.runOnMainThread(GoogleRewardVideoAds.this::loadNextVideo);
+							// single return per show: reward delivery rides the dismiss
 							returnTo.returnToWork(rewardEarned);
 							rewardEarned = false;
 						}
@@ -68,11 +93,14 @@ public class GoogleRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider
 						public void onAdFailedToLoad(@NotNull LoadAdError loadAdError) {
 							AdsUtilsCommon.rewardVideoFailed(GoogleRewardVideoAds.this);
 							EventCollector.logEvent("admob_reward_failed", loadAdError.toString());
+							// otherwise an offline start kills the provider until the app restarts
+							scheduleReload();
 						}
 					});
 		} catch (Exception e) {
 			AdsUtilsCommon.rewardVideoFailed(GoogleRewardVideoAds.this);
 			EventCollector.logException(e, "GoogleRewardVideoAds");
+			scheduleReload();
 		}
 	}
 
@@ -89,10 +117,11 @@ public class GoogleRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider
 					rewardItem -> {
 						rewardEarned = true;
 						EventCollector.logEvent("admob_reward_earned", rewardItem.toString());
-						returnTo.returnToWork(true);
 					}
 
 			);
+		} else {
+			ret.returnToWork(false);
 		}
 	}
 }

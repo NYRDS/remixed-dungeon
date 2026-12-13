@@ -4,24 +4,20 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.platform.EventCollector;
 import com.watabou.noosa.InterstitialPoint;
+import com.watabou.noosa.ReturnOnlyOnce;
 import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 public class AdsUtilsCommon {
 
-    static int bannerAttempts;
     static int interstitialAttempts;
-    static int rvAttempts;
 
     public static void bannerFailed(IBannerProvider provider) {
         EventCollector.logEvent("banner load failed", provider.getClass().getSimpleName());
         incFailCount(AdsUtils.bannerFails,provider);
-        //if(bannerAttempts-- > 0) {
-        //    tryNextBanner();
-        //}
     }
 
-    static void interstitialFailed(IInterstitialProvider provider, InterstitialPoint retTo) {
+    public static void interstitialFailed(IInterstitialProvider provider, InterstitialPoint retTo) {
         EventCollector.logEvent("interstitial load failed", provider.getClass().getSimpleName());
         incFailCount(AdsUtils.interstitialFails,provider);
         if(interstitialAttempts-- > 0) {
@@ -31,11 +27,9 @@ public class AdsUtilsCommon {
         }
     }
 
-    static void rewardVideoFailed(IRewardVideoProvider provider) {
-        if(rvAttempts-- > 0) {
-            incFailCount(AdsUtils.rewardVideoFails, provider);
-        }
+    public static void rewardVideoFailed(IRewardVideoProvider provider) {
         EventCollector.logEvent("reward video load failed", provider.getClass().getSimpleName());
+        incFailCount(AdsUtils.rewardVideoFails, provider);
     }
 
     private static <T> void incFailCount(Map<T,Integer> map, T provider) {
@@ -115,12 +109,13 @@ public class AdsUtilsCommon {
             return;
         }
         interstitialAttempts = 3;
-        tryNextInterstitial(retTo);
+        // providers double-fire callbacks (e.g. reward earned + dismissed) — one return per show
+        tryNextInterstitial(new ReturnOnlyOnce(retTo));
     }
 
 
     public static void showRewardVideo(InterstitialPoint retTo) {
-        tryNextRewardVideo(retTo);
+        tryNextRewardVideo(new ReturnOnlyOnce(retTo));
     }
 
 

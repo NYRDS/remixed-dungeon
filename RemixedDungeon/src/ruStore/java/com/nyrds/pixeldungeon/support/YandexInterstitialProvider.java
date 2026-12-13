@@ -80,6 +80,13 @@ public class YandexInterstitialProvider implements AdsUtilsCommon.IInterstitialP
                 @Override
                 public void onAdFailedToShow(@NotNull final AdError adError) {
                     // Called when an InterstitialAd failed to show.
+                    // Without this the load continues on a dead ad and the game stays soft-paused forever.
+                    if (mInterstitialAd != null) {
+                        mInterstitialAd.setAdEventListener(null);
+                        mInterstitialAd = null;
+                    }
+                    requestNewInterstitial();
+                    AdsUtilsCommon.interstitialFailed(YandexInterstitialProvider.this, ret);
                 }
 
                 @Override

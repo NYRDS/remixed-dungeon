@@ -12,7 +12,6 @@ import com.nyrds.platform.support.Ads;
 public class AdMobBannerProvider implements  AdsUtilsCommon.IBannerProvider {
     private AdView adView;
 
-    private boolean loaded = true;
     private final String adId;
 
     AdMobBannerProvider(String id){
@@ -22,6 +21,7 @@ public class AdMobBannerProvider implements  AdsUtilsCommon.IBannerProvider {
 
     @Override
     public void displayBanner() {
+        // fresh view per attempt; selection self-balances via the fail-count waterfall
         adView = new AdView(Game.instance());
         adView.setAdUnitId(adId);
         adView.setBackgroundColor(Color.TRANSPARENT);
@@ -33,7 +33,7 @@ public class AdMobBannerProvider implements  AdsUtilsCommon.IBannerProvider {
 
     @Override
     public boolean isReady() {
-        return loaded;
+        return true;
     }
 
     private class AdMobBannerListener extends AdListener {
@@ -41,7 +41,6 @@ public class AdMobBannerProvider implements  AdsUtilsCommon.IBannerProvider {
         @Override
         public void onAdLoaded() {
             Ads.updateBanner(adView);
-            loaded = true;
             EventCollector.logEvent("admob_banner_loaded");
         }
 
@@ -54,7 +53,6 @@ public class AdMobBannerProvider implements  AdsUtilsCommon.IBannerProvider {
         @Override
         public void onAdFailedToLoad(LoadAdError reason) {
             EventCollector.logEvent("admob_banner_failed", reason.toString());
-            loaded = false;
             AdsUtilsCommon.bannerFailed(AdMobBannerProvider.this);
         }
     }

@@ -53,6 +53,7 @@ class AppodealRewardVideoProvider implements AdsUtilsCommon.IRewardVideoProvider
                 @Override
                 public void onRewardedVideoClosed(final boolean finished) {
                     returnTo.returnToWork(finished);
+                    returnTo = new Utils.SpuriousReturn();
                 }
 
                 @Override
@@ -61,7 +62,8 @@ class AppodealRewardVideoProvider implements AdsUtilsCommon.IRewardVideoProvider
 
                 @Override
                 public void onRewardedVideoClicked() {
-                    returnTo.returnToWork(true);
+                    // a click is not a reward: returning here granted gold for a tap
+                    EventCollector.logEvent("appodeal_reward_clicked");
                 }
             });
         });
@@ -76,6 +78,10 @@ class AppodealRewardVideoProvider implements AdsUtilsCommon.IRewardVideoProvider
     @Override
     public void showRewardVideo(InterstitialPoint ret) {
         returnTo = ret;
-        Appodeal.show(RemixedDungeon.instance(), Appodeal.REWARDED_VIDEO);
+        if(!Appodeal.show(RemixedDungeon.instance(), Appodeal.REWARDED_VIDEO)) {
+            returnTo = new Utils.SpuriousReturn();
+            AdsUtilsCommon.rewardVideoFailed(this);
+            ret.returnToWork(false);
+        }
     }
 }

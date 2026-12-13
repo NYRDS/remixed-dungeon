@@ -1,5 +1,7 @@
 package com.nyrds.pixeldungeon.support;
 
+import android.os.Handler;
+import android.os.Looper;
 import androidx.annotation.MainThread;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.EventCollector;
@@ -26,6 +28,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class YandexRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider {
 
+	private static final long RELOAD_DELAY_MS = 60_000;
+
 	@Nullable
 	private RewardedAdLoader mRewardedAdLoader = null;
 	private RewardedAd mCinemaRewardAd;
@@ -33,6 +37,9 @@ public class YandexRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider
 
 	private boolean rewardEarned = false;
 	private final String adId;
+
+	private final Handler reloadHandler = new Handler(Looper.getMainLooper());
+	private final Runnable reloadRunnable = this::loadNextVideo;
 
 
 	public YandexRewardVideoAds(String id) {
@@ -62,6 +69,9 @@ public class YandexRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider
 				@Override
 				public void onAdFailedToLoad(@NotNull AdRequestError adRequestError) {
 					AdsUtilsCommon.rewardVideoFailed(YandexRewardVideoAds.this);
+					// otherwise an offline start kills the provider until the app restarts
+					reloadHandler.removeCallbacks(reloadRunnable);
+					reloadHandler.postDelayed(reloadRunnable, RELOAD_DELAY_MS);
 				}
 
 				@Override
@@ -94,6 +104,12 @@ public class YandexRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider
 				@Override
 				public void onAdFailedToShow(@NotNull final AdError adError) {
 					GLog.debug("onAdFailedToShow: %s", adError.toString());
+					// Without this the game stays soft-paused forever.
+					if (mCinemaRewardAd != null) {
+						mCinemaRewardAd.setAdEventListener(null);
+						mCinemaRewardAd = null;
+					}
+					loadNextVideo();
 					returnTo.returnToWork(rewardEarned);
 					// Called when an InterstitialAd failed to show.
 				}
@@ -126,13 +142,15 @@ public class YandexRewardVideoAds implements AdsUtilsCommon.IRewardVideoProvider
 					GLog.debug("onAdImpression: %s", impressionData);
 				}
 
-				@Override
-				public void onRewarded(@NotNull final Reward reward) {
-					rewardEarned = true;
-					GLog.debug("reward: %s %d", reward.getType(), reward.getAmount());
-				}
-			});
-			mCinemaRewardAd.show(Game.instance());
+					@Override
+					public void onRewarded(@NotNull final Reward reward) {
+						rewardEarned = true;
+						GLog.debug("reward: %s %d", reward.getType(), reward.getAmount());
+					}
+				});
+				mCinemaRewardAd.show(Game.instance());
+			} else {
+				ret.returnToWork(false);
+			}
 		}
-	}
 }

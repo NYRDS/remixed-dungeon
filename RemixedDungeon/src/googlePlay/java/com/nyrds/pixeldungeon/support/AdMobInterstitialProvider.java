@@ -2,6 +2,7 @@ package com.nyrds.pixeldungeon.support;
 
 
 
+import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
@@ -63,6 +64,15 @@ public class AdMobInterstitialProvider implements AdsUtilsCommon.IInterstitialPr
                     mInterstitialAd = null;
                     requestNewInterstitial();
                     ret.returnToWork(true);
+                }
+
+                @Override
+                public void onAdFailedToShowFullScreenContent(@NotNull AdError adError) {
+                    EventCollector.logEvent("admob_interstitial_failed", adError.toString());
+                    // Without this the game stays soft-paused forever.
+                    mInterstitialAd = null;
+                    requestNewInterstitial();
+                    AdsUtilsCommon.interstitialFailed(AdMobInterstitialProvider.this, ret);
                 }
             };
 
