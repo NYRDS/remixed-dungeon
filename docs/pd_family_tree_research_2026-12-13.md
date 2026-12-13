@@ -44,7 +44,7 @@ merges PD+Shattered; SPS merges sprouted+shattered+skillful+**Remixed**+unleashe
 | Steam | $9.99, 92% Very Positive (892 reviews) | absent |
 | F-Droid | **live (v4.0.3, Nov 2026)** | **absent — despite shipping an fdroid flavor** |
 | Releases last 12mo / median gap | 3 / 122 days | 40 / 2 days |
-| Official Discord | Evan runs none ("moderating a big public discord is a nightmare" — Steam discussion); de-facto family hub = **Pixel Dungeon Discord** (server 296399356196552705, created Mar 2017, ~6.8K members, all PD variants) — **formally bans generative-AI-made PD versions since 2026-07-22** (§7.8) | 1,464 members (largest fork-run Discord) |
+| Official Discord | none *branded* official (Evan: "moderating a big public discord is a nightmare" — Steam discussion), but Evan **founded and solely owns** the Pixel Dungeon Discord (server 296399356196552705, Mar 2017, ~6.8K members) — Shattered's **de-facto Discord** (ownership per Mikhael, server member), and it **formally bans generative-AI-made PD versions since 2026-07-22** (§7.8) | 1,464 members (largest fork-run Discord) |
 | Maintainers | 1 (00-Evan) | NYRDS team |
 
 Delisted from Play: Darkest PD, YAPD (verified 404 against their repo applicationIds) — their
@@ -273,46 +273,52 @@ Shattered's moat is **not** content volume (RPD, magicling, SPS all out-content 
 5. **Coherent polish cadence** (122d median release = every release is an event; onboarding as
    content). RPD's 2d-median beta stream is invisible to store browsers — needs release notes
    surfaces (C4) and versioned "event" releases alongside the beta stream.
-6. **Community gravity**: r/PixelDungeon ~26K + r/shatteredPD + Mastodon; Evan runs no official
-   Discord — the neutral family hub is the Pixel Dungeon Discord (~6.8K, now AI-hostile, §7.8).
-   RPD runs the largest *fork-run* Discord (1,464) and can compound: mods → daily modded seeds →
-   ghosts/epitaphs (C6) are all *social* retention mechanics Shattered structurally cannot copy
-   quickly (no modding, no server infra).
+6. **Community gravity**: r/PixelDungeon ~26K + r/shatteredPD + Mastodon; Evan runs no
+   *officially-branded* Discord but owns the de-facto one (Pixel Dungeon server, ~6.8K, now
+   AI-hostile, §7.8). RPD runs the largest *fork-run* Discord (1,464) and can compound: mods →
+   daily modded seeds → ghosts/epitaphs (C6) are all *social* retention mechanics Shattered
+   structurally cannot copy quickly (no modding, no server infra).
 7. **Market timing**: darkest + YAPD delisted from Play; sprouted/SPS/unleashed/cursed/overgrown
    dead. The floating grind-fork audience (sprouted lineage = the historically most-grinded
    branch) responds to NG+ cycles, portals/pocket worlds, pet loops — Tier S5/B2/B5 targets it
    directly.
-8. **Community climate — the AI wall (2026-07-22)**: the family hub formally banned
-   generative-AI PD versions. Hub-staff announcement (2026-07-22,
+8. **Community climate — Shattered's de-facto Discord walls off AI (2026-07-22)**: the Pixel
+   Dungeon server (296399356196552705, ~6.8K members) is Evan-founded and Evan-sole-owned
+   (ownership per Mikhael, server member) — with no official-branded Discord it functions as
+   Shattered's social space, and Shattered being the de-facto default PD makes it the family's
+   center of gravity. That space formally banned generative-AI PD versions. Owner-side
+   announcement (2026-07-22,
    discord.com/channels/296399356196552705/543932179571277834/1529483421649211474): *"AI content
    has always been banned on this server… we are experiencing a wave of new PD versions being
    created using generative AI… **Pixel Dungeon versions made using generative AI are not
    welcome here.**"* Same post: invite rules removed, invites + 4+-attachment messages blocked
    (anti-spam-bot). Stated driver: big Shattered update gaps always spawn modding waves; heavy
-   AI use is the new part — confirmation of the cadence point above (5). Implications:
-   - **Two-tier family climate.** Discord hub = blanket ban ("not welcome"); r/PixelDungeon
-     (~26K, the biggest venue) = **disclosure regime, not a ban**: AI-assisted mod posts must
-     carry the dedicated flairs ("AI-assisted Mod Screenshot" / "AI-assisted Mod Announcement",
-     including an AI variant of "Dev Announcement") and disclose AI use, while "low effort or
-     buggy AI mods" stay banned regardless (mod update thread 1v9xkiy, posted before 2026-12-06
-     by post-id ordering; ongoing community thread 1ydqs5f is mixed-to-positive — AI-assisted
-     mods are seen as drawing players to modded PD). Promotion through the Discord hub is
-     structurally dead for RPD — agent-assisted end to end (lua content, translations, this
-     research) — and invites are blocked there anyway. Announce surface = RPD's own
-     Discord/TG/VK + Reddit, where u/NYRDS announces must use the AI-disclosure Dev Announcement
-     flair and state AI use up front.
+   AI use is the new part — confirmation of the cadence point above (5). Strategic read: the
+   moat owner is personally hardening his ecosystem's borders against AI-made competitors —
+   from the inside, the fork wave is seen as a real threat. Implications:
+   - **Two-tier family climate.** Shattered-space (Evan's server) = blanket ban ("not welcome");
+     r/PixelDungeon (~26K, the biggest venue) = **disclosure regime, not a ban**: AI-assisted
+     mod posts must carry the dedicated flairs ("AI-assisted Mod Screenshot" / "AI-assisted Mod
+     Announcement", including an AI variant of "Dev Announcement") and disclose AI use, while
+     "low effort or buggy AI mods" stay banned regardless (mod update thread 1v9xkiy, posted
+     before 2026-12-06 by post-id ordering; ongoing community thread 1ydqs5f is
+     mixed-to-positive — AI-assisted mods are seen as drawing players to modded PD). Promotion
+     through Shattered-space channels is structurally dead for RPD — agent-assisted end to end
+     (lua content, translations, this research) — and invites are blocked there anyway. Announce
+     surface = RPD's own Discord/TG/VK + Reddit, where u/NYRDS announces must use the
+     AI-disclosure Dev Announcement flair and state AI use up front.
    - **The AI-fork wave is capture fuel, not just noise.** Shattered's gaps keep spawning
      one-shot AI forks; the ban concentrates ambitious *human* modding into fewer venues. RPD's
      lua/json modding + web editor + in-game mod browser is the natural landing spot for modders
-     who outgrow those forks — the hub ban does RPD's positioning for it.
+     who outgrow those forks — the ban does RPD's positioning for it.
    - **Counter-positioning: human-curated, machine-accelerated.** The wave floods the niche with
      low-trust forks; RPD's 13 years of hand-authored content, human editorial review (Mike),
      quality gates and crash telemetry are the visible counter-signal. Policy that follows:
      shipped in-game assets stay human-made (sprite-forge datasets are family pixel art — fine),
      generative art stays confined to RPD's own promo channels and out of PD-family venues.
-   - **Hub fragility**: the same server has reported ownership drama (doxxing-threat
-     allegations, unverified third-party reports) — one more reason RPD's own channels are the
-     durable asset, not borrowed ones.
+   - **Borrowed-ground fragility**: Evan's server has reported ownership-adjacent drama
+     (doxxing-threat allegations, unverified third-party reports) — one more reason RPD's own
+     channels are the durable asset, not borrowed ones.
 
 Realistic framing: 5M→ catching up is a multi-year play. The cheapest large-multiplier moves are
 platform distribution (F-Droid now, desktop stores, html), the Tier S retention systems, and
@@ -329,11 +335,12 @@ Line numbers verified at each repo's HEAD on 2026-12-13. Reddit subscriber count
 Licenses verified per-repo via GitHub API; sprouted lineage is GPL-2.0-only — ideas-only from
 that branch unless relicensed upstream.
 
-Round 2 (same day, Mikhael relay): the original stream's "Official Discord: none found" was
-right about Evan-owned servers (he runs none, per a Steam discussion) but missed the neutral
-Pixel Dungeon Discord hub — scoreline row 2 fixed and §7.8 added. The 2026-07-22 AI-ban quote is
-from a members-only hub Discord message relayed by Mikhael (not anonymously fetchable); hub
-creation date 2017-03-28 from the server snowflake; member count ~6.8K from a public server
-listing. r/PixelDungeon policy verified by web search 2026-12-13: disclosure-flair regime
-(mod update 1v9xkiy + wiki modpost directory), NOT a blanket ban; direct reddit fetches are
-blocked from this network, so exact rule text is sourced from search excerpts only.
+Round 2 (same day, Mikhael relay): the original stream's "Official Discord: none found" missed
+the Pixel Dungeon Discord entirely — Evan founded and solely owns it (per Mikhael, server
+member; he brands no Discord official, per a Steam discussion), so it is Shattered's de-facto
+Discord. Scoreline row 2 fixed and §7.8 added. The 2026-07-22 AI-ban quote is from a
+members-only Discord message relayed by Mikhael (not anonymously fetchable); server creation
+date 2017-03-28 from the snowflake; member count ~6.8K from a public server listing.
+r/PixelDungeon policy verified by web search 2026-12-13: disclosure-flair regime (mod update
+1v9xkiy + wiki modpost directory), NOT a blanket ban; direct reddit fetches are blocked from
+this network, so exact rule text is sourced from search excerpts only.
