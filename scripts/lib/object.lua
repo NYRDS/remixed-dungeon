@@ -5,7 +5,6 @@
 ---
 
 
-local serpent = require "scripts/lib/serpent"
 local RPD = require "scripts/lib/commonClasses"
 local util = require "scripts/lib/util"
 
@@ -30,11 +29,11 @@ function object.interact(self, object, char)
 end
 
 function object.saveData(self)
-    return serpent.dump(self.data or {})
+    return RPD.saveEncode(self.data or {})
 end
 
 function object.loadData(self, _, str)
-    local _,data = serpent.load(str)
+    local data = RPD.saveDecode(str)
     self.data = data or {}
 end
 

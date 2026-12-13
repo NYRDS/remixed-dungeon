@@ -6,7 +6,6 @@
 
 local RPD = require "scripts/lib/commonClasses"
 
-local serpent = require "scripts/lib/serpent"
 
 local buff = {}
 
@@ -26,11 +25,11 @@ function buff.act(self, buff)
 end
 
 function buff.saveData(self)
-    return serpent.dump(self.data or {})
+    return RPD.saveEncode(self.data or {})
 end
 
 function buff.loadData(self, _, str)
-    local _,data = serpent.load(str)
+    local data = RPD.saveDecode(str)
     self.data = data or {}
 end
 

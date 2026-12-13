@@ -4,7 +4,6 @@
 ---
 local RPD     = require "scripts/lib/commonClasses"
 local wand    = require "scripts/lib/wand"
-local serpent = require "scripts/lib/serpent"
 
 return wand.init{
     desc  = function (self, item)
@@ -23,11 +22,11 @@ return wand.init{
     end,
 
     saveData = function(self)
-        return serpent.dump(self.data or {})
+        return RPD.saveEncode(self.data or {})
     end,
 
     loadData = function(self, item, str)
-        local _, data = serpent.load(str)
+        local data = RPD.saveDecode(str)
         self.data = data or {}
     end,
 

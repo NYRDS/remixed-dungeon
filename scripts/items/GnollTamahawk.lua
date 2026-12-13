@@ -2,7 +2,6 @@
 --- GnollTamahawk: data missile kind (was weapon/missiles/GnollTamahawk.java).
 ---
 local RPD     = require "scripts/lib/commonClasses"
-local serpent = require "scripts/lib/serpent"
 local weapon  = require "scripts/lib/weapon"
 
 return weapon.init{
@@ -36,11 +35,11 @@ return weapon.init{
     end,
 
     saveData = function(self)
-        return serpent.dump(self.data or {})
+        return RPD.saveEncode(self.data or {})
     end,
 
     loadData = function(self, item, str)
-        local _, data = serpent.load(str)
+        local data = RPD.saveDecode(str)
         self.data = data or {}
         if self.data.imageIndex ~= nil then
             item:setImage(self.data.imageIndex)

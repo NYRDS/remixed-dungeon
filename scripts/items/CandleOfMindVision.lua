@@ -5,7 +5,6 @@
 ---
 local RPD  = require "scripts/lib/commonClasses"
 local item = require "scripts/lib/item"
-local serpent = require "scripts/lib/serpent"
 
 return item.init{
     desc = function()
@@ -23,12 +22,12 @@ return item.init{
     end,
 
     loadData = function(self, item, str)
-        local _, data = serpent.load(str)
+        local data = RPD.saveDecode(str)
         self.data = data or { charges = 50, activated = false }
     end,
 
     saveData = function(self)
-        return serpent.dump(self.data or { charges = 50, activated = false })
+        return RPD.saveEncode(self.data or { charges = 50, activated = false })
     end,
 
     loadLegacy = function(self, item, bundle)

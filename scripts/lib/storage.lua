@@ -5,7 +5,6 @@
 -- This file is part of Remixed Pixel Dungeon.
 --
 local RPD = require "scripts/lib/commonClasses"
-local serpent = require "scripts/lib/serpent"
 
 local gameData  = {}
 local levelData = {}
@@ -16,34 +15,34 @@ local gameStorage = {}
 
 gameStorage.serializeGameData = function()
     --RPD.debug("serialize game")
-    return serpent.dump(gameData)
+    return RPD.saveEncode(gameData)
 end
 
 gameStorage.deserializeGameData = function(str)
     --RPD.debug("deserialize game")
-    local res, _gameData = serpent.load(str)
+    local _gameData = RPD.saveDecode(str)
     gameData = _gameData or {}
 end
 
 gameStorage.serializeLevelData = function()
     --RPD.debug("serialize")
-    return serpent.dump(levelData)
+    return RPD.saveEncode(levelData)
 end
 
 gameStorage.deserializeLevelData = function(str)
     --RPD.debug("deserialize")
-    local res, _levelData = serpent.load(str)
+    local _levelData = RPD.saveDecode(str)
     levelData = _levelData or {}
 end
 
 gameStorage.serializeModData = function()
     --RPD.debug("serialize mod")
-    return serpent.dump(modData)
+    return RPD.saveEncode(modData)
 end
 
 gameStorage.deserializeModData = function(str)
     --RPD.debug("deserialize mod")
-    local res, _modData = serpent.load(str)
+    local _modData = RPD.saveDecode(str)
     modData = _modData or {}
 end
 

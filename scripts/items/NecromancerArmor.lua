@@ -5,7 +5,6 @@
 ---
 local RPD     = require "scripts/lib/commonClasses"
 local NecrotismDuration = 3 -- Necrotism.duration constant
-local serpent = require "scripts/lib/serpent"
 local armor  = require "scripts/lib/armor"
 
 return armor.classInit{
@@ -27,7 +26,7 @@ return armor.classInit{
         local necro = RPD.affectBuff(user, "Necrotism")
         if necro ~= nil then
             necro:level(1)
-            necro:loadScriptData(serpent.dump({ left = NecrotismDuration + 1 }))
+            necro:loadScriptData(RPD.saveEncode({ left = NecrotismDuration + 1 }))
         end
         user:getSprite():burst(0x6935a5, 3)
         RPD.playSound("snd_read")

@@ -19,6 +19,26 @@ end
 
 local GLog  = luajava.bindClass("com.watabou.pixeldungeon.utils.GLog")
 
+-- save-data codec (bd v6cc): fast java serializer in the luaj fork
+-- (LuaUtils delegates to org.luaj.vm2.LuaTableIO). saveDecode falls back to
+-- serpent for strings written before the swap - old saves must load forever.
+local LuaUtils = luajava.bindClass("com.nyrds.lua.LuaUtils")
+local serpent = require("scripts/lib/serpent")
+
+local function saveEncode(data)
+    return LuaUtils:tableEncode(data)
+end
+
+local function saveDecode(str)
+    local data = LuaUtils:tableDecode(str)
+    if data then
+        return data
+    end
+    local _, loaded = serpent.load(str)
+    return loaded
+end
+
+
 local RemixedDungeon = luajava.bindClass("com.nyrds.platform.game.RemixedDungeon")
 
 local GameLoop = luajava.bindClass("com.nyrds.pixeldungeon.game.GameLoop")
@@ -322,6 +342,8 @@ local RPD = {
     Glyph = ArmorGlyph,
     Enchantment = Enchantment,
     Utils = luajava.bindClass("com.nyrds.lua.LuaUtils"),
+    saveEncode = saveEncode,
+    saveDecode = saveDecode,
     QuickSlot = luajava.bindClass("com.watabou.pixeldungeon.ui.QuickSlot"),
     BackpackMode = BackpackMode,
     Treasury = Treasury,

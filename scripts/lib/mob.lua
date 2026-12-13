@@ -9,7 +9,6 @@ local RPD = require "scripts/lib/commonClasses"
 
 local quest = require"scripts/lib/quest"
 
-local serpent = require "scripts/lib/serpent"
 
 local mob = {}
 
@@ -59,11 +58,11 @@ mob.installOnDieCallback = function(callback, key)
 end
 
 mob.saveData = function (self, _)
-    return serpent.dump(self.data or {})
+    return RPD.saveEncode(self.data or {})
 end
 
 mob.loadData = function (self, _, str)
-    local _,data = serpent.load(str)
+    local data = RPD.saveDecode(str)
     self.data = data or {}
 end
 

@@ -6,7 +6,6 @@
 ---
 local RPD     = require "scripts/lib/commonClasses"
 local buff    = require "scripts/lib/buff"
-local serpent = require "scripts/lib/serpent"
 
 local DURATION = 3
 
@@ -61,7 +60,7 @@ return buff.init{
                 -- set(duration, iteration + 1): level = iteration, data.left = duration
                 local spread = RPD.Buffs.Buff:affect(ch, "Necrotism")
                 spread:level(iteration + 1)
-                spread:loadScriptData(serpent.dump({ left = DURATION + iteration + 1 }))
+                spread:loadScriptData(RPD.saveEncode({ left = DURATION + iteration + 1 }))
             end
         end
 

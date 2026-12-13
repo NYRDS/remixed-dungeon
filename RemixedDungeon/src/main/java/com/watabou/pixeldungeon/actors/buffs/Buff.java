@@ -241,10 +241,11 @@ public class Buff extends Actor implements NamedEntityKind, CharModifier, Doom {
     }
 
     // non-varargs sibling: lua must not call varargs java methods (luaj drops
-    // the trailing args) - feeds loadData with a serpent string
-    public void loadScriptData(String serpentStr) {
+    // the trailing args) - feeds loadData with a save-data string
+    // (LuaTableIO envelope, or legacy serpent text from old saves)
+    public void loadScriptData(String saveStr) {
         if (script != null) {
-            script.runOptionalNoRet("loadData", serpentStr);
+            script.runOptionalNoRet("loadData", saveStr);
         }
     }
 

@@ -21,7 +21,6 @@
 
 local RPD  = require "scripts/lib/commonClasses"
 local item = require "scripts/lib/item"
-local serpent = require "scripts/lib/serpent"
 
 local weapon = {}
 
@@ -105,11 +104,11 @@ function weapon.chaosSelectImage(self, item)
 end
 
 function weapon.chaosSaveData(self)
-    return serpent.dump(self.data or {})
+    return RPD.saveEncode(self.data or {})
 end
 
 function weapon.chaosLoadData(self, item, str)
-    local _, data = serpent.load(str)
+    local data = RPD.saveDecode(str)
     self.data = data or {}
 end
 
