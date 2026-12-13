@@ -311,11 +311,15 @@ Shattered's moat is **not** content volume (RPD, magicling, SPS all out-content 
      one-shot AI forks; the ban concentrates ambitious *human* modding into fewer venues. RPD's
      lua/json modding + web editor + in-game mod browser is the natural landing spot for modders
      who outgrow those forks — the ban does RPD's positioning for it.
-   - **Counter-positioning: human-curated, machine-accelerated.** The wave floods the niche with
-     low-trust forks; RPD's 13 years of hand-authored content, human editorial review (Mike),
-     quality gates and crash telemetry are the visible counter-signal. Policy that follows:
-     shipped in-game assets stay human-made (sprite-forge datasets are family pixel art — fine),
-     generative art stays confined to RPD's own promo channels and out of PD-family venues.
+   - **Stance (Mike, 2026-12-13): "We are proud to use openweight AI models. Despite anyone's
+     opinions on it."** The counter-positioning is not "hand-made despite AI" — it is openness
+     all the way down: GPL code, family-derived pixel assets, and a self-hosted **open-weight**
+     model pipeline (local llama.cpp/ComfyUI fleet) that anyone can audit and replicate. The
+     one-shot slop forks run closed APIs and cannot say that; neither can Evan's ecosystem.
+     RPD's 13 years of hand-authored content, human editorial review and quality gates remain
+     the visible quality counter-signal to the low-trust wave — but the AI use itself is stated
+     proudly, never hedged. Disclosure where platforms require it (Reddit flair) is compliance,
+     not apology.
    - **Borrowed-ground fragility**: Evan's server has reported ownership-adjacent drama
      (doxxing-threat allegations, unverified third-party reports) — one more reason RPD's own
      channels are the durable asset, not borrowed ones.
