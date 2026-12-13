@@ -905,6 +905,11 @@ public class Dungeon {
                     LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeGameData").call().checkjstring());
 
             bundle.put(LAST_USED_ID, EntityIdSource.getNextId());
+
+            long luaStart = System.nanoTime();
+            String gameScripts = LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeGameData").call().checkjstring();
+            long luaMs = (System.nanoTime() - luaStart) / 1000000;
+            bundle.put(SCRIPTS_DATA, gameScripts);
             CharsList.storeInBundle(bundle);
             bundle.put(MOD, ModdingBase.activeMod());
 
@@ -915,8 +920,9 @@ public class Dungeon {
             byte[] gameBytes = Bundle.writeBytes(bundle);
             SaveIO.writeSave(fileName, gameBytes);
             SaveIO.writeSave(SaveUtils.modDataFile(), modDataBytes());
-            GLog.toFile("save-perf: game walk=%dms encode=%dms bytes=%d file=%s",
-                    (encodeStart - walkStart) / 1000000,
+            GLog.toFile("save-perf: game walk=%dms (lua=%dms java=%dms luaBytes=%d) encode=%dms bytes=%d file=%s",
+                    (encodeStart - walkStart) / 1000000, luaMs,
+                    (encodeStart - walkStart) / 1000000 - luaMs, gameScripts.length(),
                     (System.nanoTime() - encodeStart) / 1000000,
                     gameBytes.length, fileName);
         } finally {
@@ -937,14 +943,17 @@ public class Dungeon {
         Bundle bundle = new Bundle();
         bundle.put(LEVEL, level);
 
-        bundle.put(SCRIPTS_DATA,
-                LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeLevelData").call().checkjstring());
+        long luaStart = System.nanoTime();
+        String levelScripts = LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeLevelData").call().checkjstring();
+        long luaMs = (System.nanoTime() - luaStart) / 1000000;
+        bundle.put(SCRIPTS_DATA, levelScripts);
 
         long encodeStart = System.nanoTime();
         byte[] levelBytes = Bundle.writeBytes(bundle);
         SaveIO.writeSave(saveTo, levelBytes);
-        GLog.toFile("save-perf: level walk=%dms encode=%dms bytes=%d file=%s",
-                (encodeStart - walkStart) / 1000000,
+        GLog.toFile("save-perf: level walk=%dms (lua=%dms java=%dms luaBytes=%d) encode=%dms bytes=%d file=%s",
+                (encodeStart - walkStart) / 1000000, luaMs,
+                (encodeStart - walkStart) / 1000000 - luaMs, levelScripts.length(),
                 (System.nanoTime() - encodeStart) / 1000000,
                 levelBytes.length, saveTo);
     }
