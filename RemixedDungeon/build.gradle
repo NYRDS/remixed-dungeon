@@ -67,6 +67,19 @@ android {
             manifestPlaceholders["crashlyticsCollectionEnabled"] = "false"
             manifestPlaceholders["performanceCollectionDeactivated"] = "true"
         }
+        // measurement build (bd ba9f follow-up): debuggable so the /debug
+        // webserver autostarts and adb can drive it, but BuildConfig.DEBUG
+        // forced false so saves take the real gzip path (debug builds save
+        // cleartext, which skews exactly the encode/io numbers being measured)
+        meas {
+            debuggable true
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+            minifyEnabled false
+            buildConfigField "boolean", "DEBUG", "false"
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = "false"
+            manifestPlaceholders["performanceCollectionDeactivated"] = "true"
+        }
     }
 
     compileOptions {
