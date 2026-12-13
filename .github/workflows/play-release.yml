@@ -23,8 +23,9 @@
 #                               1:1). Unset -> the notification step skips with a notice.
 # The build step overwrites the committed test keystore and templates in the workspace.
 #
-# Job layout: `build` builds the androidGooglePlay release ONCE (artifact
-# googlePlay-apk), then `play` and `rustore` publish it independently - a failure
+# Job layout: `build` builds the androidGooglePlay release (artifact
+# googlePlay-apk) AND the androidRuStore release (artifact ruStore-apk), then
+# `play` and `rustore` publish their flavors independently - a failure
 # in either store upload doesn't affect the other.
 #
 # `release-apk` attaches the googlePlay APK to the GitHub release the `build`
@@ -33,15 +34,15 @@
 # the APK link (replaces the Bitrise fix workflow's discord step); it always
 # runs and reports store outcomes, never fails the release itself.
 #
-# The `rustore` job uploads the googlePlay APK (NOT the ruStore flavor: its
-# IapAdapter is a stub and its billing strings are placeholders) to RuStore as a
-# DRAFT via the RuStore Public API (https://www.rustore.ru/help/work-with-rustore-api/
+# The `rustore` job uploads the RUSTORE FLAVOR APK (real Pay SDK billing since
+# bd oeu7; the googlePlay APK could never complete a RuStore purchase) to RuStore
+# as a DRAFT via the RuStore Public API (https://www.rustore.ru/help/work-with-rustore-api/
 # api-upload-publication-app). CI never submits for moderation; the draft has
 # publishType=MANUAL, so nothing publishes until Mike submits/publishes manually
 # in console.rustore.ru. RuStore keeps one draft per app: a new upload replaces
 # the previous draft. The API refuses versionCode <= the currently PUBLISHED one;
-# the googlePlay APK carries base+10000 (11290+), so it outranks any base-scheme
-# version still active on RuStore.
+# the ruStore flavor carries base+20000 (21xxx), above the googlePlay band
+# (base+10000, 11xxx) that was published to RuStore through 12-11.
 #
 # public-api-m.rustore.ru is signed by the Russian national PKI (Russian
 # Trusted Root CA) which is NOT in ubuntu-latest CA bundles - the bundle
@@ -123,11 +124,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleAndroidGooglePlayRelease -c settings.android.gradle
 
+      - name: Build androidRuStore release
+        run: |
+          ./gradlew assembleAndroidRuStoreRelease -c settings.android.gradle
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: googlePlay-apk
           path: RemixedDungeon/build/outputs/apk/androidGooglePlay/release/*.apk
+          if-no-files-found: error
+
+      - name: Upload RuStore build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ruStore-apk
+          path: RemixedDungeon/build/outputs/apk/androidRuStore/release/*.apk
           if-no-files-found: error
 
   play:
@@ -178,8 +190,8 @@ jobs:
       - name: Download built APK
         uses: actions/download-artifact@v4
         with:
-          name: googlePlay-apk
-          path: RemixedDungeon/build/outputs/apk/androidGooglePlay/release
+          name: ruStore-apk
+          path: RemixedDungeon/build/outputs/apk/androidRuStore/release
 
       - name: Upload APK to RuStore as draft
         env:
@@ -313,8 +325,21 @@ jobs:
             echo "::error::no versionId in draft response: $DRAFT"; exit 1
           fi
 
-          APK=$(ls RemixedDungeon/build/outputs/apk/androidGooglePlay/release/*.apk | head -n1)
+          APK=$(ls RemixedDungeon/build/outputs/apk/androidRuStore/release/*.apk | head -n1)
           echo "Uploading $(basename "$APK") ($(du -h "$APK" | cut -f1)) to draft $VERSION_ID"
+
+          # hard local check: refuse to ship the wrong flavor/artifact (the 12-11
+          # incident shipped beta.24 because the draft silently kept an old APK)
+          AAPT2=$(find "${ANDROID_HOME:-/nonexistent}/build-tools" -name aapt2 2>/dev/null | sort | tail -1)
+          if [ -n "$AAPT2" ]; then
+            VC=$("$AAPT2" dump badging "$APK" | grep -o "versionCode='[0-9]*'" | cut -d"'" -f2)
+            VN=$("$AAPT2" dump badging "$APK" | grep -o "versionName='[^']*'" | cut -d"'" -f2)
+            echo "APK identity: versionCode=$VC versionName=$VN"
+            case "$VC" in 21*) : ;; *) echo "::error::ruStore APK must carry a +20000-band versionCode, got $VC"; exit 1;; esac
+          else
+            echo "::warning::aapt2 not found - skipping local APK identity check (path provenance + server verify still apply)"
+          fi
+
           UPLOAD=$(curl -sS --cacert "$TMP/ca.pem" -X POST \
             "https://public-api-m.rustore.ru/public/v1/application/${PKG}/version/${VERSION_ID}/apk?isMainApk=true&servicesType=Unknown" \
             -H "Public-Token: ${TOKEN}" \
@@ -322,6 +347,26 @@ jobs:
           echo "$UPLOAD"
           if [ "$(echo "$UPLOAD" | jq -r '.code // "error"')" != OK ]; then
             echo "::error::RuStore APK upload failed: $UPLOAD"; exit 1
+          fi
+
+          # server-side verify: the 12-05/12-10 API uploads returned code=OK yet the
+          # draft kept the OLD apk. If the GET-version endpoint answers, assert the
+          # draft actually holds this build; an API shape change only warns.
+          VERIFY=$(curl -sS --cacert "$TMP/ca.pem" \
+            "https://public-api-m.rustore.ru/public/v1/application/${PKG}/version/${VERSION_ID}" \
+            -H "Public-Token: ${TOKEN}" || echo "")
+          echo "$VERIFY" | head -c 2000 || true
+          if [ -n "$VERIFY" ] && [ "$(echo "$VERIFY" | jq -r '.code // "error"')" = OK ]; then
+            SERVER_VC=$(echo "$VERIFY" | jq -r '[.body..versionCode? // empty] | map(tostring) | join(",")' 2>/dev/null || echo "")
+            SERVER_VN=$(echo "$VERIFY" | jq -r '[.body..versionName? // empty] | map(tostring) | join(",")' 2>/dev/null || echo "")
+            if echo "$SERVER_VC" | grep -q "$VC" && echo "$SERVER_VN" | grep -q "$VN"; then
+              echo "Server-side draft verified: versionCode=$SERVER_VC versionName=$SERVER_VN"
+            else
+              echo "::error::Draft does not reflect the uploaded APK (server vc='$SERVER_VC' vn='$SERVER_VN', local vc=$VC vn=$VN). Check https://console.rustore.ru/apps/1813367487/versions"
+              exit 1
+            fi
+          else
+            echo "::warning::GET-version endpoint did not answer OK - verify the draft manually in the console (see bd vrwq)"
           fi
 
           echo "RuStore draft $VERSION_ID created (publishType=MANUAL, no moderation submitted)."

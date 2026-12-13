@@ -1,8 +1,9 @@
 apply plugin: 'com.android.application'
 
-ext.getApiField = { name ->
+ext.getApiField = { name, defVal = '' ->
     def stringsFile = "RemixedDungeon/src/main/res/values/strings_api_signature.xml"
-    return new XmlParser().parse(stringsFile).string.find { it.@name.equals name }.text()
+    def node = new XmlParser().parse(stringsFile).string.find { it.@name.equals name }
+    return (node != null && node.text()) ? node.text() : defVal
 }
 
 def jks_keyAlias    = System.getenv('jks_keyAlias') ? System.getenv('jks_keyAlias') : 'testKey'
@@ -35,7 +36,15 @@ android {
     defaultConfig {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
-        manifestPlaceholders = ["admob_app_id":getApiField("admob_app_id")]
+        manifestPlaceholders = [
+                "admob_app_id" : getApiField("admob_app_id"),
+                // RuStore Pay SDK init (meta-data in the ruStore manifest overlay).
+                // Real values ride the CI-injected strings_api_signature.xml; the
+                // defaults keep local/debug builds working without them.
+                // console app id is public (console.rustore.ru/apps/1813367487)
+                "rustoreAppId" : getApiField("rustore_app_id", "1813367487"),
+                "rustoreScheme": getApiField("rustore_deeplink_scheme", "rpd-nyrds")
+        ]
 
         applicationId "com.nyrds.pixeldungeon.ml"
         versionCode versionProps['VERSION_CODE'].toInteger()
@@ -92,6 +101,9 @@ android {
         }
 
         ruStore {
+            // own band above googlePlay's +10000: the RuStore listing currently
+            // publishes the googlePlay APK (11290+), a lower VC upload is refused
+            versionCode defaultConfig.versionCode + 20000
             minSdkVersion 23
             dimension "market"
         }
@@ -197,7 +209,12 @@ dependencies {
 
     ruStoreImplementation 'com.yandex.android:mobileads:8.5.0'
     ruStoreImplementation 'com.yandex.ads.mediation:mobileads-mytarget:5.51.2.1'
-    ruStoreImplementation 'ru.rustore.sdk:billingclient:9.1.0'
+    // caveman: billingclient is deprecated (support ended 2026-08-01, payments stop with
+    // it per rustore.ru/help/en/sdk/payments/kotlin-java) - payments go through the Pay SDK
+    ruStoreImplementation platform('ru.rustore.sdk:bom:2026.10.01')
+    ruStoreImplementation 'ru.rustore.sdk:pay'
+    // Pay SDK is Kotlin; pin the stdlib instead of riding mobileads' transitive export
+    ruStoreImplementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
 
 
 
