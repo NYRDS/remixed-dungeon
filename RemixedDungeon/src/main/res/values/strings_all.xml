@@ -1222,6 +1222,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Journal_Ghost">Sad ghost</string>
     <string name="Journal_Imp">Ambitious imp</string>
     <string name="Journal_Librarian">Old codices</string>
+    <string name="Journal_Librarian2">Codex hunt</string>
     <string name="Journal_PlagueDoctorNPC">Plague doctor</string>
     <string name="Journal_ScarecrowNPC">Scarecrow</string>
     <string name="Journal_Statue">Animated statue</string>
@@ -1340,6 +1341,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Level_TileWell">Well</string>
     <string name="LevitationBuff_Info">The body hovers above the ground, avoiding traps and other earthly dangers.</string>
     <string name="LevitationBuff_Name">Levitating</string>
+    <string name="LibrarianQuest_2_Epilogue">*The librarian thumbs through the codices, nodding at every page.*\nYes... yes! These survived. And you have earned this: my own monocle, polished to a shine. With it a shelf gives up more than codices - scrolls too, slipped behind the books. Keep it close, keep it clean. And keep reading.</string>
+    <string name="LibrarianQuest_2_InProgress">The codices, remember - _three of them_. Wear the monocle, find a bookshelf down in the depths, and examine it; what the lens finds, the shelf gives up. Lost the monocle? Take another, I have a drawer full of them. Just... bring my codices home.</string>
+    <string name="LibrarianQuest_2_Prologue">You want more? Ha! Good - I knew I liked you. The books that survived the vapor poisoning were carried off: scholars dropped them in the depths below the sewers, and the shelves there swallowed them whole.\nHere - take my old monocle. Wear it, hold it up to any bookshelf down there... the lens sees what hides behind the books, and a shelf examined sometimes gives a codex up. Bring me _three codices_ and I will show you what a real lens looks like.</string>
     <string name="LibrarianQuest_1_Epilogue">*The pages crack apart, one by one, and the shelf breathes out a century of stale fumes.*\nSplendid. Here - two blank scrolls from my own stock, and the stylus: inscribe the blank with it, and the arcane decides the spell for you. Paper is cheap, knowledge is not. Come back when the dust settles... I will have more work for you.</string>
     <string name="LibrarianQuest_1_InProgress">The first shelf still resists. _Three Potions of Purity_, remember - the dungeon shops sometimes stock them. And do be careful down there: the purity also clears the air around you, so do not waste it all on one gas cloud.</string>
     <string name="LibrarianQuest_1_Prologue">Oh! A visitor... Forgive the mess. I am the keeper of this library, and the library is... unwell.\nHalf of the old codices are fused shut: some alchemist long ago treated these shelves like a potion rack, and the vapors glued the pages together. _Potions of Purity_ dissolve that crust - three should be enough for the first shelf.\nAnd a word of caution: do not splash _Levitation_ potions around, whatever the color tells you - the dust will hover, not clean. Bring me the purity, and I will pay in blank scrolls, fit for the arcane stylus.</string>

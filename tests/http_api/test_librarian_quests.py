@@ -95,7 +95,20 @@ class LibrarianQuestTester:
         # checkItem answers DUMMY (quantity 0) for a missing kind
         return "none" if raw in ("none", "0") else raw
 
-    def journal_has(self) -> bool:
+    def hero_count_item(self, kind: str) -> int:
+        """Total quantity across entries (non-stackables sit separately)."""
+        return int(self.run_lua(
+            'local RPD = require "scripts/lib/commonClasses" '
+            "local bp = RPD.Dungeon.hero:getBelongings().backpack "
+            "local total = 0 "
+            "local it = bp:iterator() "
+            "while it:hasNext() do "
+            f'  local i = it:next() if i:getEntityKind() == "{kind}" then total = total + i:quantity() end '
+            "end "
+            "return total"
+        ))
+
+    def journal_has(self, journal_id: str) -> bool:
         raw = self.run_lua(
             'local RPD = require "scripts/lib/commonClasses" '
             "local out = {} "
@@ -105,7 +118,16 @@ class LibrarianQuestTester:
         )
         # the record stores whatever the script passed - the raw id (strings
         # resolve lazily headless) or the resolved text
-        return "Journal_Librarian" in raw or "Old codices" in raw
+        return journal_id in raw
+
+    def drop_backpack_item(self, kind: str):
+        """Remove a kind from the backpack entirely (test-only loss)."""
+        self.run_lua(
+            'local RPD = require "scripts/lib/commonClasses" '
+            f'local it = RPD.Dungeon.hero:checkItem("{kind}") '
+            "if it ~= nil and it:quantity() > 0 then it:removeItem() end "
+            'return "ok"'
+        )
 
 
 # -- tests ---------------------------------------------------------------
@@ -132,7 +154,7 @@ def test_prologue_gives_quest(t: LibrarianQuestTester) -> bool:
     if not t.quest_given():
         print("✗ quest 1 not given after the prologue")
         return False
-    if not t.journal_has():
+    if not t.journal_has("Journal_Librarian") and not t.journal_has("Old codices"):
         print("✗ journal entry missing after the prologue")
         return False
     print("✓ prologue shown, quest 1 given, journal noted")
@@ -190,7 +212,7 @@ def test_partial_then_full_turn_in(t: LibrarianQuestTester) -> bool:
         if t.hero_check_item(kind) != qty:
             print(f"✗ reward {kind}: expected {qty}, got {t.hero_check_item(kind)}")
             return False
-    if t.journal_has():
+    if t.journal_has("Journal_Librarian") or t.journal_has("Old codices"):
         print("✗ journal entry not removed on completion")
         return False
     print("✓ turn-in complete: purity taken, 2 blank scrolls + stylus awarded")
@@ -226,6 +248,94 @@ def test_persistence(t: LibrarianQuestTester) -> bool:
     return True
 
 
+# -- quest 2 (bd rws9): monocle handout, codex fetch -----------------------
+
+
+def quest2_given(t: LibrarianQuestTester) -> bool:
+    return t.run_lua(
+        'local quest = require "scripts/lib/quest" '
+        'return tostring(quest.state("LibrarianQuest_2_Codices") ~= nil)'
+    ) == "true"
+
+
+def quest2_completed(t: LibrarianQuestTester) -> bool:
+    return t.run_lua(
+        'local quest = require "scripts/lib/quest" '
+        'return tostring(quest.isCompleted("LibrarianQuest_2_Codices"))'
+    ) == "true"
+
+
+def test_quest2_prologue_monocle(t: LibrarianQuestTester) -> bool:
+    """After quest 1: the prologue hands out a Monocle and notes the journal."""
+    r = t.interact_librarian()
+    if not r.get("success"):
+        print(f"✗ interact failed: {r}")
+        return False
+    time.sleep(0.5)
+    if not quest2_given(t):
+        print("✗ quest 2 not given after quest 1")
+        return False
+    if t.hero_check_item("Monocle") != "1":
+        print(f"✗ Monocle handout missing: {t.hero_check_item('Monocle')}")
+        return False
+    if not (t.journal_has("Journal_Librarian2") or t.journal_has("Codex hunt")):
+        print("✗ quest 2 journal entry missing")
+        return False
+    print("✓ quest 2 given, Monocle handed out, journal noted")
+    return True
+
+
+def test_quest2_replacement_lens(t: LibrarianQuestTester) -> bool:
+    """Losing the monocle is recoverable: the talk hands out a new one."""
+    t.drop_backpack_item("Monocle")
+    t.interact_librarian()
+    time.sleep(0.5)
+    if t.hero_check_item("Monocle") != "1":
+        print(f"✗ no replacement monocle: {t.hero_check_item('Monocle')}")
+        return False
+    if quest2_completed(t):
+        print("✗ quest completed without codices")
+        return False
+    print("✓ replacement monocle granted on loss")
+    return True
+
+
+def test_quest2_turn_in(t: LibrarianQuestTester) -> bool:
+    """Two codices are not enough; three pay the Polished Monocle."""
+    for _ in range(2):
+        t.client.give_item("Codex")
+    t.interact_librarian()
+    time.sleep(0.5)
+    if quest2_completed(t):
+        print("✗ two codices completed the quest")
+        return False
+    if t.hero_count_item("Codex") != 2:
+        print(f"✗ codices taken early: {t.hero_count_item('Codex')}")
+        return False
+
+    t.client.give_item("Codex")
+    if t.hero_count_item("Codex") != 3:
+        print(f"✗ expected 3 codices, got {t.hero_count_item('Codex')}")
+        return False
+
+    t.interact_librarian()
+    time.sleep(0.5)
+    if not quest2_completed(t):
+        print("✗ quest 2 not completed after the offering")
+        return False
+    if t.hero_count_item("Codex") != 0:
+        print(f"✗ codices not consumed: {t.hero_count_item('Codex')}")
+        return False
+    if t.hero_check_item("PolishedMonocle") != "1":
+        print(f"✗ PolishedMonocle reward missing: {t.hero_check_item('PolishedMonocle')}")
+        return False
+    if t.journal_has("Journal_Librarian2") or t.journal_has("Codex hunt"):
+        print("✗ quest 2 journal entry not removed")
+        return False
+    print("✓ quest 2 complete: codices taken, PolishedMonocle awarded")
+    return True
+
+
 def run_all_tests(t: LibrarianQuestTester) -> Dict[str, bool]:
     results = {}
 
@@ -251,6 +361,14 @@ def run_all_tests(t: LibrarianQuestTester) -> Dict[str, bool]:
     if results.get("partial_then_full_turn_in"):
         results["aftermath"] = test_aftermath(t)
         results["persistence"] = test_persistence(t)
+
+    # quest 2 continues the same run right after quest 1
+    if results.get("persistence"):
+        t.place_hero_next_to_librarian()
+        results["quest2_prologue_monocle"] = test_quest2_prologue_monocle(t)
+        if results.get("quest2_prologue_monocle"):
+            results["quest2_replacement_lens"] = test_quest2_replacement_lens(t)
+            results["quest2_turn_in"] = test_quest2_turn_in(t)
 
     return results
 
