@@ -365,3 +365,137 @@ self-describes as "fork of Famous Pixel Dungeon". So Remixed is a direct watabou
 and Shattered's SIBLING. The old tree's "2013" founding was unverified and is dropped
 (earlier Play/VK presence neither confirmed nor refuted). Engineering consequence stands above:
 no shared code with Shattered since 2014 — §6 borrows are re-implementations, not ports.
+
+## 9. Round 4 — mod-catalogue sweep (same day, 18 repos from Dominowood371/Pixel-Dungeon)
+
+Trigger: Dominowood371's mod catalogue (100+ mods, each labelled with its base fork). 18
+additional repos cloned to `/tmp/pd_forks2/` (shallow), 6 parallel analysis streams, same method
+as the main round (file:line anchors, cost classes). Catch of this round: retention/competitive
+meta, platform tooling, and a much cheaper social-MP pattern. Tickets: 7fod (trials), lhc1
+(presence relay, blocks k37o ghosts), 97va (speedrun meta), fifn (combat pipeline), wuwi (dev
+sandbox), anvb (mod integrity), 3vhx (QoL bundle), 4crs (community registry), cl11 (wave-arena),
+hf7n (web remote-renderer design).
+
+### 9.1 Family-unique finds (ranked)
+
+**R1. Trials — composable, shareable challenge packs** (toocruel-trials, juh9870, Shattered 4.x
+base, pushed 2026-12-12 = most-alive fork measured). Flat ~95-modifier superset table (vanilla
+challenges + custom; tags HARD/EXTREME/SILLY/POSITIVE; dependency chains — `tcpd/Modifiers.kt:35-220`);
+trials = JSON bundles of modifier bitstrings with base58 share codes, URL import
+(`tcpd/Trial.kt:125-216`), run-start selection (`WndTrials.kt`), optional hero-class lock;
+**per-modifier lifetime W/L ledger** drives unlocks + a weighted-random modifierizer
+(`TCPDScores.kt:263-367`, `Modifiers.kt:460-505`); all modifiers live in hook classes that never
+fork game classes (`tcpd/hooks/*.kt`) — exactly RPD's lua-hook shape. Stacks on S2: modded
+dailies + trial packs + share codes = the competitive-meta loop, integrity underpinned by mod
+locking (9.2). *COST: MEDIUM* (table+packs+ledger cheap; 95 modifiers themselves costly).
+
+**R2. SPDNet async presence relay — the cheap social layer** (saqfish/spdnet). NOT server-sim
+MP: each player plays their own solo run on a shared seed; a dumb socket.io relay
+(saqfish.com:5800, auth key) broadcasts presence only — MOVE/JOIN/LEAVE/ITEM events with
+`Player{nick,class,depth,pos}` (`net/events/Receive.java:59-66`); other players render as ghost
+Mobs in your world at matching depth (`net/actor/Player.java:35`); cross-player item gifting
+(`Send.Transfer:32`, `handleTransfer:149-163`); death/boss-kill broadcasts + server records
+leaderboard; versioned asset hot-download (`net/Loader.java:26-48`). *COST: CHEAP-MEDIUM* —
+and it **de-risks C6**: ghosts-in-others'-worlds needs only this relay + a serialization
+allowlist, not full MP. Family context: Nikita22007's vanilla-PD server/client split (archived,
+continues at TextualMold9830/MPPDServerJar) is a third independent server-authoritative MP,
+confirming the C1 pattern; pd3d (9.3) is the rendering-split variant.
+
+**R3. Speedrun meta: live timer + self-calibrating splits** (QuasiStellar/Speedrun-Pixel-Dungeon).
+Wall-clock timer (`Dungeon.java:155-159`, `Timer.java:69-83`), per-floor autosplits incl. final
+Amulet split (`InterlevelScene.java:389-414`, `Amulet.java:69-70`), category auto-detect
+Bones%/Any%/All-Challenges (`Dungeon.java:228`), splits tab in rankings (`WndRanking.java:320-397`).
+The gem: **projected pacing learned from the player's own history** — goal split =
+PB/avgRunTime × avgSplitTime(category, depth) (`InterlevelScene.java:391`), averages updated
+incrementally per completed run (`Amulet.java:72-83`); timer turns green/red vs projected pace.
+Family-unique and uncovered; slots directly into S2/S3. *COST: CHEAP-MEDIUM.* Anti-borrows:
+unpauseable `Game.realTime` clock (pause abuse), zero anti-cheat.
+
+**R4. Phased combat pipeline + CombatModifier interface** (reforged, nathanlink169, alive
+2026-07). 8-phase resolver hit→pre-armor→armor→post-armor→on-hit→damage→on-damage over explicit
+`AttackContext`/`AttackResult` (`combat/CombatResolver.java:29-66`); damage types = 3 physical +
+9 energy (`combat/DamageType.java:8-24`); modifiers (accuracy/evasion/pre-armor/post-armor/
+on-hit/on-miss/on-damage) are interfaces IMPLEMENTED BY buffs/talents/equipment and gathered
+centrally (`CombatResolver.gatherModifiers:236-270`) — replaces Shattered's scattered if-chains.
+Maps 1:1 onto RPD's lua hook points; natural companion to the ptai/ECS-lite work. *COST: MEDIUM,
+design-first* (touches every combat path).
+
+**R5. In-game dev/test sandbox for mod authors** (radish). Mob/Trap/Terrain placers, time-reverser,
+enemy attribute editor, wand-of-scanning-beam — gated as a challenge (`custom/testmode/`,
+`Challenges.java:42`); live playtest instead of log-and-restart. For RPD a platform lever (lua mod
+authors debug in-game). Plus a geometry/AOE kit: cone arcs, sub-cell BallisticaReal/Float, ring
+neighbour sets (`custom/utils/GME.java`, `Cone.java`) — lua combat helpers. *COST: MEDIUM /
+CHEAP-MEDIUM.* Also radish: mining branch biome at depths 11–14 (`Dungeon.java:383`,
+`MiningLevel.java:70`) and a seed-analysis scene beyond plain seed-finding
+(`SeedAnalysisScene.java:40`).
+
+**R6. Wave-arena event mode (tower-defense rework)** (FixAkaTheFix/Tower-Pixel-Dungeon, alive
+2026-06, no license file). Hero defends an Amulet at arena center; timed waves spawn from
+portals (`levels/Arena.java:91`, `startWave:489`, `WaveBuff` timers, wave-composition preview
+from sampling :509-535); ~70 tower classes are ALLY MOBS with `viewDistance` reused as shooting
+range (`towers/Tower.java:25`), bought as spawner items, branching upgrades + sell (`WndTower.java:43-63`);
+kill-gold economy (`Mob.java:999`); 25 hand-built arenas + endless variants (`maxWaves=10000`).
+Full TD hybrid *COSTLY*; the **event-mode pattern** (arena level + wave scripts + tower-as-mob +
+kill-gold) is *MEDIUM* and turns RPD's party/summon infra into a game mode. Anti-borrows:
+hardcoded scaling formulas, per-wave mob-count scans (lag noted in their own comments).
+
+### 9.2 Platform hygiene + cheap wins
+
+- **Per-run mod locking + dependency gating** (custom-pd, QuasiStellar, 33★, alive 2025-08):
+  active gameplay-mod set snapshotted into the save, resume blocked on mismatch
+  (`Dungeon.java:189,208,488`, `WndGameInProgress.java:126-128`); enabling blocked unless
+  dependencies are enabled (`WndModInfo.java:140-147`); in-game marketplace with remote catalog,
+  min-version gating and preview carousel (`ModManager.kt:44-139`, `WndModInfo.java:163-181`).
+  *CHEAP* — the integrity layer required under R1/R3 (trials, dailies). Anti-borrow: their
+  marketplace downloads run with **zero hash/signature validation** and silently-swallowed
+  network errors (`ModManager.kt:87-127`) — RPD must add hashes, not copy this.
+- **Community feature registry with credits** (TrashboxBobylev Community-PD, Shattered 2.4.2):
+  every community idea = opt-in feature toggle + "Author/@handle" credit + changelog card
+  (`Feature.java:56+`, ~48 features, persisted enable-state); governance = GitHub issues/discord
+  ideas → maintainer implements → ships credited, **no PRs accepted** (README +
+  PULL_REQUEST_TEMPLATE). *CHEAP model-borrow* for RPD's Discord/modding program.
+- **QoL bundle** (polished + pushpull + radish + custom-pd): 100ms **action buffering**
+  (polished, real engine input QoL); clickable **mob-buff HUD** (`MobBuffDisplay.java`);
+  **FoundItems** per-floor tracker feeding seeded-ID hints incl. exotic↔regular equivalence
+  (`FoundItems.java:39-71`, complements S4 catalog); missing-string **sentinel wrapper**
+  returning `m:key` placeholders (`custom/messages/M.java:9` — QA for RPD's 21 locales);
+  floor-entry **level-reveal talent** pattern (`GameScene.java:66-703` pushpull); **frame-list
+  sprite schema** — per-state frames (idle/run/attack/zap/die + fps + blood color) cut from one
+  PNG strip (`modding/MobAnimationScheme.kt:8-23`), complements RPD mob desc json. *CHEAP each.*
+
+### 9.3 Archaeology + engineering lessons
+
+- **Pixel Ponies (RPD descendant, 2017)**: 46 json / 0 lua — the rest is java-hardcoded: 5 pony
+  races with body-plan flags hasHorn/hasWings hardcoded in `HeroClass.java:56-100` (gating items
+  at `Artifact.java:139`, `AncientBarding.java:38`), a "mane" equipment slot
+  (`Belongings.java:48-49`), a 6-stat personality axis w/ anti-cheat Scrambler (`Hero.java:190-195`,
+  253-281), Codex readable-collection item (`Codex.java:33`). Confirms RPD's current json/lua
+  surface fixes exactly the gaps its descendants worked around; **body-plans-as-data** is a cheap
+  future platform feature (total conversions).
+- **Hexagonal PD** (Shattered 3.1.0, squashed commit, explicitly unfinished): hex via
+  offset-storage / cube-calculation / pixel-render 3-layer split + a parity-indexed NEIGHBORS6/7
+  neighbour seam (`HexMath.java:50-110`, `PathFinder.java:36-51`, `Level.java:1653-1672`);
+  renderer re-cuts 16px tiles to 18px corner-cut (`HexTileMap.java`), picking solved in one
+  transform (`DungeonTileMap.java:39`). Cost lesson: **143 core files** touched and it STILL
+  ships square FOV/blobs (`ShadowCaster.java:48 "TODO: Hexagonal"`, `Blob.java:160`) plus 2
+  shipped crashes (`docs/hexagonal/dt.md`). For RPD: centralize the neighbour seam first, do FOV
+  and blobs at design time; hex would be engine work with near-zero content edits (lua/json).
+- **pd3d** (afomins, dead 2018 but instructive): a 3D renderer as a SEPARATE CLIENT process —
+  vanilla PD runs unmodified as the "server", session streamed over java-websocket
+  (`ProxyClient.java` — WsClient/LocalQueue/ClientAPI, `SceneConnect`; wire packages stripped
+  from the public snapshot). Third rendering-split pattern in the family; for RPD it is the
+  **cheap web-renderer blueprint** (game stays in JVM, presentation/actions streamed to a thin
+  html client) and confirms C1's "port the shape, not the tree" — ticket hf7n.
+
+### 9.4 Round-4 verdicts (examined, not borrows)
+
+slay-the-dungeon = cosmetic rebalance of classic PD; only novel bit: the quest ghost NPC
+transforms into its curse mob (`Ghost.java:448` → `CursePersonification`). pedometer = real
+steps→FP currency→shop + rewarded ads (`PedometerGame.java:28`, `WndFootprint.java:150-161`) —
+family-unique engagement loop but 3 items deep and its movement-gating design is anti-roguelike;
+**PARKED** (revisit if RPD ever wants a fitness hook). xuns (alive 2026-07) = 27-subclass content
+debt; worth MEDIUM: terrain-editing shovel + UNDERPASS tunnels (`Shovel.java:63-281`,
+`Underpass.java:114-138`), mod-transplant MultiTool (`MultiTool.java:63-70`), NO_RETURN-style
+ruleset challenges (pure data in RPD). pushpull = noise (Chinese personal content fork). polished
+= curation, not architecture (QoL items harvested in 9.2). Touhou/Gensokyo/GirlsFrontline/Jojo
+family = theme reskins, not pulled.
