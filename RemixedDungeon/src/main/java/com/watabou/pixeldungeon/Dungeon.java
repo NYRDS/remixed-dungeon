@@ -810,6 +810,9 @@ public class Dungeon {
     public static void gameOver() {
         SaveUtils.deleteSaveFromSlot(SaveUtils.getPrevSave(), heroClass);
         SaveUtils.deleteSaveFromSlot(SaveUtils.getAutoSave(), heroClass);
+        // the preLoad stash goes too - otherwise dying then loading it would
+        // resurrect the dead run (permadeath stays absolute, bd 4g9v)
+        SaveUtils.deleteSaveFromSlot(SaveUtils.getPreLoad(), heroClass);
         Dungeon.deleteGame(true);
         heroClass = HeroClass.NONE;
     }

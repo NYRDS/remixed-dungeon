@@ -7,6 +7,7 @@ import com.nyrds.pixeldungeon.mobs.npc.ServiceManNPC;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.util.ModdingBase;
 import com.nyrds.util.Util;
+import com.nyrds.platform.storage.SaveUtils;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Logbook;
 import com.watabou.pixeldungeon.actors.hero.Hero;
@@ -32,6 +33,9 @@ public class GameControl {
         Dungeon.setHero(CharsList.DUMMY_HERO);
         Dungeon.level = null;
         Dungeon.heroClass = HeroClass.valueOf(className);
+
+        // destructive switch: keep the abandoned run one undo away (bd 4g9v)
+        SaveUtils.stashPreLoad(Dungeon.heroClass);
 
         Dungeon.deleteGame(true);
         Logbook.logbookEntries.clear();    // Clear the log book before starting a new game

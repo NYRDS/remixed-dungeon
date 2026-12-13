@@ -24,6 +24,9 @@ import java.util.List;
 public class SaveUtils {
 
 	private static final String AUTO_SAVE = "autoSave";
+	// state as of the last destructive switch (slot load / new game) - the
+	// Undo row restores it; gameOver purges it with the rest (bd 4g9v)
+	private static final String PRE_LOAD = "preLoad";
 	// one generation back: the state as of the PREVIOUS save - rescue falls
 	// here when the newest save is corrupt (bd 0hkh)
 	private static final String PREV_SAVE = "prevSave";
@@ -39,6 +42,10 @@ public class SaveUtils {
 	public static void loadGame(String slot, HeroClass heroClass) {
 		
 		GLog.toFile("Loading: class :%s slot: %s", heroClass.toString(), slot);
+		// destructive switch: keep the abandoned run one undo away
+		if (!slot.equals(getPreLoad())) {
+			stashPreLoad(heroClass);
+		}
 		Dungeon.deleteGame(true);
 		copyFromSaveSlot(slot, heroClass);
 
@@ -209,6 +216,22 @@ public class SaveUtils {
 
 	public static String getAutoSave() {
 		return getAutoSave(GameLoop.getDifficulty());
+	}
+
+	public static String getPreLoad() {
+		return getPreLoad(GameLoop.getDifficulty());
+	}
+
+	public static String getPreLoad(int dif) {
+		return buildSlotFromTag(PRE_LOAD, dif);
+	}
+
+	/**
+	 * Snapshot the live root saves into the preLoad slot (the Undo row).
+	 */
+	public static void stashPreLoad(HeroClass cl) {
+		File savesDir = local("").file();
+		SaveSlots.pushSnapshot(savesDir, getPreLoad(), relatedFiles(savesDir, cl));
 	}
 
 	public static String getPrevSave() {

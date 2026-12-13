@@ -102,7 +102,7 @@ function wndSaveSlotSelect.show(saving, title, difficulty)
             i = i + columns
         end
 
-        -- the bottom row: auto-save load + donate (java DonateButton)
+        -- the bottom row: auto-save load + undo + donate (java DonateButton)
         local bottom = {}
         if not saving then
             bottom[#bottom + 1] = { button = {
@@ -110,6 +110,12 @@ function wndSaveSlotSelect.show(saving, title, difficulty)
                 width   = BUTTON_WIDTH,
                 enabled = Shell:autoSaveUsed(forDifficulty),
                 onClick = function() Shell:openAutoSave(forDifficulty) end,
+            } }
+            bottom[#bottom + 1] = { button = {
+                label   = t2("WndSaveSlotSelect_UndoLast"),
+                width   = BUTTON_WIDTH,
+                enabled = Shell:preLoadUsed(forDifficulty),
+                onClick = function() Shell:openPreLoad(forDifficulty) end,
             } }
         end
         if Shell:canDonate() then

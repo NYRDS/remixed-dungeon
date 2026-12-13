@@ -2837,6 +2837,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndSaveSlotSelect_Delete_Yes">Да, удалить!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Автосохранение</string>
     <string name="WndSaveSlotSelect_Broken">Сломанное сохранение</string>
+    <string name="WndSaveSlotSelect_UndoLast">Отменить загрузку</string>
     <string name="WndSaveSlotSelect_SelectSlot">Выбери ячейку</string>
     <string name="WndSaveSlotSelect_dontLike">Не нравится реклама? Сделайте любое пожертвование и она исчезнет. Навсегда.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Помогите улучшить перевод Remixed Dungeon</string>

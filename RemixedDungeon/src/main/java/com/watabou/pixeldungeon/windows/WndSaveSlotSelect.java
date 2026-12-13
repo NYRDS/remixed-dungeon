@@ -114,6 +114,20 @@ public class WndSaveSlotSelect implements InterstitialPoint {
 		difficulty = savedDifficulty;
 	}
 
+	// the Undo row: restore the state from before the last slot load / new game
+	@LuaInterface
+	public static boolean preLoadUsed(int forDifficulty) {
+		return SaveUtils.slotUsed(SaveUtils.getPreLoad(), Dungeon.heroClass);
+	}
+
+	@LuaInterface
+	public static void openPreLoad(int forDifficulty) {
+		int savedDifficulty = difficulty;
+		difficulty = Util.clamp(forDifficulty, 0, 3);
+		showAd(SaveUtils.getPreLoad(difficulty));
+		difficulty = savedDifficulty;
+	}
+
 	// the delete button: the confirm dialog stays java (WndOptions base),
 	// then the slots are purged and the lua window re-shows
 	@LuaInterface
