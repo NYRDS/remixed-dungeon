@@ -335,6 +335,7 @@
     <string name="BoneSaw_Name">botenzaag</string>
     <string name="BoneShard_Info">Een scherpe botfragment geoogst uit een verslagen vijand. Deze fragmenten zijn verrassend duurzaam en nuttig voor ambacht.</string>
     <string name="BoneShard_Name">Botscherf</string>
+    <string name="BookOfTheRitual_Story">Het ritueel is eenvoudig. De namen in de marge zijn de prijs. Je begrijpt nu waarom de kleibinding niet verbrandt: hij heeft al eens gebrand en onthoudt het.\nDe rest van de tekst weiger je hardop te lezen.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Wanneer gegooid naar de vijand, zal deze platte, gebogen, houten projectile terugkeren naar de handen van de werper.</string>
     <string name="Boomerang_Name">boemerang</string>
@@ -3137,6 +3138,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 
 
 

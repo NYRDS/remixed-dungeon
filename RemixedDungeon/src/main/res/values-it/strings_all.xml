@@ -65,6 +65,7 @@
     <string name="Amulet_Name">Amuleto di Yendor </string>
     <string name="Anathema_Info">Una parola di scomunica. Il nemico marchiato subisce il 50% in più di danni da qualsiasi fonte — i non-morti e i demoni rimangono marchiati più a lungo.</string>
     <string name="Anathema_Name">Anatema</string>
+    <string name="AncientSpellBook_Name">antico libro degli incantesimi</string>
     <string name="AnesthesiaBuff_Info">Non sente dolore e non si sveglia dagli attacchi, ma subisce comunque danni.</string>
     <string name="AnesthesiaBuff_Name">Anestesia</string>
     <string name="Anesthesia_Cast">%s cade in un sonno profondo e senza sogni.</string>
@@ -3143,6 +3144,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 
