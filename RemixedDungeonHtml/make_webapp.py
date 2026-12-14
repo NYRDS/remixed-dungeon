@@ -676,6 +676,27 @@ def extract_classpath_resources(assets_dir: str, lines: list) -> None:
             lines.append("c:b:%s:%d:0" % (res, os.path.getsize(target)))
 
 
+def transcode_ogg_fallbacks(assets_dir: str) -> None:
+    """iOS Safari has no vorbis decoder: ship an mp3 twin of every ogg as a
+    serve-only file. Deliberately NOT in assets.txt/index.lst - the boot
+    preload would otherwise hold both audio copies in the JS heap for every
+    player; WebAudio fetches the twin over http only when canPlayType says
+    the browser can't decode ogg. Needs ffmpeg on the build host (no CI
+    builds the webapp today, so this is a local-recipe requirement)."""
+    import subprocess
+    for root, _dirs, files in os.walk(assets_dir):
+        for name in sorted(files):
+            if not name.lower().endswith((".ogg", ".oga")):
+                continue
+            src = os.path.join(root, name)
+            dst = os.path.splitext(src)[0] + ".mp3"
+            if os.path.exists(dst):
+                continue
+            subprocess.check_call(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", src,
+                 "-codec:a", "libmp3lame", "-q:a", "4", dst])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--app-dir", default=os.path.join(HERE, "build", "webapp"))
@@ -759,6 +780,10 @@ def main() -> None:
         shutil.copy2(src, os.path.join(assets_dir, name))
         lines.append("i:b:%s:%d:0" % (name, os.path.getsize(src)))
         count += 1
+
+    # mp3 twins for vorbis-less browsers (iOS Safari) - serve-only, never
+    # preloaded, so placed after every manifest line was collected
+    transcode_ogg_fallbacks(assets_dir)
 
     # TeaVM cannot list directories over http - ship the manifest paths as a
     # preloaded plain-text index so ModdingMode.listResources can discover

@@ -30,6 +30,30 @@ public class WebAudio implements Audio {
 	@JSBody(params = {}, script = "return document.createElement('audio');")
 	static native HTMLAudioElement createElement();
 
+	/**
+	 * iOS Safari (and old iOS generally) ships no vorbis decoder: ogg files
+	 * decode to silence there. Probed once per session via canPlayType.
+	 */
+	@JSBody(params = {}, script =
+			"var a = document.createElement('audio');"
+			+ "if (!a.canPlayType) { return false; }"
+			+ "return a.canPlayType('audio/ogg; codecs=\"vorbis\"') !== '';")
+	static native boolean canPlayOgg();
+
+	private static Boolean oggSupported;
+
+	private static boolean oggSupported() {
+		if (oggSupported == null) {
+			oggSupported = canPlayOgg();
+		}
+		return oggSupported;
+	}
+
+	private static boolean isOgg(String path) {
+		String p = path.toLowerCase();
+		return p.endsWith(".ogg") || p.endsWith(".oga");
+	}
+
 	@JSBody(params = "e", script = "e.load();")
 	static native void load(HTMLAudioElement e);
 
@@ -85,9 +109,24 @@ public class WebAudio implements Audio {
 	 * manifest preloads every manifest entry), so hand the element a data URL
 	 * and never touch the network. Only a file that was never preloaded falls
 	 * back to the served path.
+	 * <p>
+	 * Vorbis-less browsers (iOS Safari) get the mp3 sibling instead:
+	 * make_webapp.py ships an mp3 twin of every ogg as a serve-only file,
+	 * deliberately NOT in the preload manifest (both copies would sit in the
+	 * JS heap for every player). So the twin is always taken from the network
+	 * fallback path, fetched once and browser-cached.
 	 */
 	private static String mediaUrl(FileHandle file) {
 		String path = file.path();
+		if (isOgg(path) && !oggSupported()) {
+			String mp3 = path.substring(0, path.lastIndexOf('.')) + ".mp3";
+			FileHandle twin = file.sibling(mp3.substring(mp3.lastIndexOf('/') + 1));
+			if (twin.exists()) {
+				file = twin;
+			} else {
+				return "assets/" + mp3;
+			}
+		}
 		try {
 			if (file.exists()) {
 				InputStream in = file.read();
