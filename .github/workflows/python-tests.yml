@@ -37,6 +37,12 @@ jobs:
       - name: Lint lua format call sites
         run: python3 tools/lint_lua_format.py
 
+      - name: L10n printf smoke test (all locales)
+        run: |
+          mkdir /tmp/l10n_smoke_cls
+          javac -d /tmp/l10n_smoke_cls tools/l10n_smoke/L10nSmoke.java
+          java -cp /tmp/l10n_smoke_cls L10nSmoke RemixedDungeon/src/main/res
+
       - name: Install Python dependencies
         run: |
           python3 -m pip install --upgrade pip
