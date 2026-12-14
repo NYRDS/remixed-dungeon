@@ -339,6 +339,8 @@
     <string name="BoneShard_Info">Een scherpe botfragment geoogst uit een verslagen vijand. Deze fragmenten zijn verrassend duurzaam en nuttig voor ambacht.</string>
     <string name="BoneShard_Name">Botscherf</string>
     <string name="BookOfTheRitual_Lich">De woorden glijden door je heen als water door een lijk. Ergens in de diepten glimlacht je oude meester en wordt sterker.</string>
+    <string name="BookOfTheRitual_Name">Boek van het Ritueel</string>
+    <string name="BookOfTheRitual_RatKing">De kroon drinkt het ritueel - en jij bent niet langer degene die het draagt. De vloer leert wat een Rat King is.</string>
     <string name="BookOfTheRitual_Story">Het ritueel is eenvoudig. De namen in de marge zijn de prijs. Je begrijpt nu waarom de kleibinding niet verbrandt: hij heeft al eens gebrand en onthoudt het.\nDe rest van de tekst weiger je hardop te lezen.</string>
     <string name="Bookshelf_Found">Achter de boeken ontdek je %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -1204,6 +1206,7 @@
     <string name="Journal_Ghost">Verdrietige geest</string>
     <string name="Journal_Imp">Ambitieuze ketter</string>
     <string name="Journal_Librarian2">Codex jacht</string>
+    <string name="Journal_Librarian3">Het gestolen spreukenboek</string>
     <string name="Journal_PlagueDoctorNPC">pestdokter</string>
     <string name="Journal_ScarecrowNPC">Vogelverschrikker</string>
     <string name="Journal_Statue">Geanimeerd standbeeld</string>
@@ -1228,6 +1231,7 @@
     <string name="King_Name">Koning der Dwergen</string>
     <string name="King_Name_Objective">Koning der Dwergen</string>
     <string name="King_Spare_Yes">Verschoon de koning</string>
+    <string name="King_Spared">De Dwergenkoning laat zijn bijl zakken.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Een stuk ijzer gevormd om om de knokkels te passen.</string>
     <string name="Knuckles_Name">boksbeugel</string>
@@ -1655,6 +1659,7 @@
     <string name="Plant_Seed">zaadje van %s</string>
     <string name="PlateArmor_Desc">Grote metalen platen zijn samengevoegd tot een pak dat ongekende bescherming biedt aan elke avonturier die sterk genoeg is om het zware gewicht te dragen.</string>
     <string name="PlateArmor_Name">platenharnas</string>
+    <string name="PlayerId_done">Gereed! Reclame is uitgeschakeld tot %s.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Een druppel dodelijke gif schittert op de punt van deze pijl.</string>
     <string name="PoisonArrow_Name">giftige pijl</string>
@@ -3160,6 +3165,11 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
+
 
 
 

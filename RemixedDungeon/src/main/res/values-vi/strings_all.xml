@@ -554,6 +554,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Codex_Story_15">Vũ khí hút máu - Khi đánh trúng, có thể hồi máu cho Anh Hùng một phần sát thương gây ra cho kẻ địch.</string>
     <string name="Codex_Story_16">Vũ khí may mắn - gần như hoàn toàn bỏ qua giáp địch, và gây nhiều sát thương hơn đáng kể.</string>
     <string name="Codex_Story_17">Vũ khí gây choáng - Khi đánh trúng, có thể khiến mục tiêu bị tê liệt.</string>
+    <string name="Codex_Story_18">Vũ khí xuyên - Khi đánh trúng, có thể gây sát thương cho tất cả kẻ địch trong một đường thẳng phía sau mục tiêu.</string>
     <string name="Codex_Story_19">Vũ khí đính độc - Khi tấn công trúng mục tiêu, có thể gây độc.</string>
     <string name="Codex_Story_2">Bùa Tình Cảm - Kẻ địch sẽ bị mê hoặc vài lượt, còn Anh Hùng cũng bị mê hoặc vài lượt nhưng không bao giờ lâu hơn kẻ địch.</string>
     <string name="Codex_Story_20">Vũ khí băng giá - Khi đánh trúng, có thể làm chậm mục tiêu và ngăn chặn nó bị thiêu đốt.</string>
@@ -1208,6 +1209,7 @@ by drazool from reddit</string>
     <string name="King_Info3">Ngươi dám!</string>
     <string name="King_Name">Vua của người lùn</string>
     <string name="King_Name_Objective">Vua của người lùn</string>
+    <string name="King_Spare_Yes">Tha cho vị vua</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Một mảnh sắt được uốn cong để vừa khít quanh các ngón tay.</string>
     <string name="Knuckles_Name">cặp đấm</string>
@@ -1619,6 +1621,7 @@ by drazool from reddit</string>
     <string name="Plant_Info">Ném hạt giống này vào nơi bạn muốn trồng %1$s.\n\n%2$s</string>
     <string name="Plant_Seed">hạt giống %s</string>
     <string name="PlateArmor_Name">áo giáp tấm</string>
+    <string name="PlayerId_idle">Gửi mã trong tin nhắn cho tác giả trên trang web bạn đã đăng ký, sau đó nhấn Kiểm tra.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Một giọt chất độc chết người lấp lánh trên đầu mũi tên này.</string>
     <string name="PoisonArrow_Name">mũi tên độc</string>
@@ -2809,6 +2812,7 @@ by drazool from reddit</string>
     <string name="WrnExperimental_title">Các tùy chọn thực nghiệm đã được bật!</string>
     <string name="Yog_Desc">Yog-Dzewa là một Vị Thần Cổ, một thực thể mạnh mẽ từ vương quốc hỗn loạn. Một thế kỷ trước, những người lùn cổ xưa gần như thắng chiến tranh chống lại đội quân quỷ của nó, nhưng không thể tiêu diệt chính vị thần đó. Thay vào đó, họ giam nó ở những đại sảnh dưới thành phố của họ, tin rằng nó quá yếu để từng trỗi dậy lại.</string>
     <string name="Yog_Gender">masculine</string>
+    <string name="Yog_Info1">...</string>
     <string name="Yog_Info2">Hy vọng chỉ là ảo tưởng...</string>
     <string name="Yog_Name">Yog-Dzewa</string>
     <string name="Yog_Name_Objective">Yog-Dzewa</string>
@@ -3069,6 +3073,7 @@ by drazool from reddit</string>
     <string name="town_deco_weaponboard_desc">Một loại vũ khí treo trên bảng.</string>
     <string name="town_deco_weaponboard_name">Vũ khí</string>
     <string name="town_deco_weaponrack_desc">Trên giá này có những vũ khí mà rõ ràng quá đắt tiền đối với bạn.</string>
+    <string name="town_deco_weaponrack_name">Kệ vũ khí</string>
     <string name="town_deco_window_desc">Cửa sổ kính thông thường, không có gì đặc biệt.</string>
     <string name="town_deco_window_name">Cửa sổ</string>
     <string name="town_deco_wood_wall_desc">Một bức tường gỗ trông chắc chắn.</string>
@@ -3088,6 +3093,11 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 
