@@ -22,9 +22,9 @@ public class CommonPrefs {
     public static final String KEY_USE_PLAY_GAMES = "use_play_games";
     public static final String KEY_VKPLAY_NO_ADS = "vkplay_no_ads";
     public static final String KEY_VKPLAY_TOKEN = "vkplay_token";
-    public static final String KEY_BOOSTY_TOKEN = "boosty_token";
-    public static final String KEY_BOOSTY_LEVEL = "boosty_level";
-    public static final String KEY_BOOSTY_DEVICE = "boosty_device";
+    public static final String KEY_PLAYERID_TOKEN = "playerid_token";
+    public static final String KEY_PLAYERID_LEVEL = "playerid_level";
+    public static final String KEY_PLAYERID_DEVICE = "playerid_device";
     public static final String KEY_UI_ZOOM = "ui_zoom";
     public static final String KEY_VERSION_STRING = "version_string";
     public static final String KEY_TOOL_STYLE = "tool_style";

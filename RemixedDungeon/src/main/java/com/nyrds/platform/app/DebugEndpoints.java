@@ -1404,9 +1404,9 @@ public class DebugEndpoints {
                 // NPEs carry a null message - always embed the stack
                 java.io.StringWriter sw = new java.io.StringWriter();
                 e.printStackTrace(new java.io.PrintWriter(sw));
-                JSONObject err = new JSONObject();
-                err.put("error", sw.toString());
-                payload[0] = err.toString();
+                // quote() is static and throws nothing - JSONObject.put would
+                // be a checked JSONException on the android flavor
+                payload[0] = "{\"error\":" + JSONObject.quote(sw.toString()) + "}";
             } finally {
                 latch.countDown();
             }

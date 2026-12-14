@@ -1,5 +1,26 @@
 # Boosty supporter page + "no ads for supporters" investigation
 
+> **2026-12-14: DESIGN FLIPPED to DM-inbound "Player ID" binding (Mike ruling).**
+> The server→player derived-code flow shipped earlier in c90q (36f3d9bae) was replaced
+> in the same ticket: the APK must not look like an external-purchase loop to Google
+> review, so every brand/URL trace left the client (classes `PlayerIdEntitlements` /
+> `WndPlayerId`, prefs `playerid_*`, strings `PlayerId_*`, wire `/rpd/playerid/` —
+> zero "Boosty" strings remain in any APK surface). New flow: the game shows a
+> per-install device code (`RPD-XXXXX-XXXXX`, base32 of the device UUID, no secret),
+> the PLAYER sends it in a DM to the blog, the service reads the inbox
+> (`GET /v1/dialog/`, read side still needs a live probe — shape-tolerant logging in
+> `scan_dialogs()`), binds code→active-subscriber (max 3 per subscriber, cap-rejected
+> codes remembered so the client can say "cap"), and `/check` mints the same
+> `v1.b{sub}.{exp}.{hmac}` token. Startup `revalidate()` now auto-rechecks the code
+> when the token is empty/expired → renewals need no player action (kills the old
+> monthly re-entry wrinkle). Binding propagation to the peer rides the signed
+> snapshot (`binds` map). Server: `tools/server/rpd_playerid_service.py` +
+> `rpd-playerid.service` (env `RPD_PLAYERID_*`; the Boosty creator-token env stays
+> `BOOSTY_ACCESS_TOKEN`/`BOOSTY_REFRESH_TOKEN`). The old `/redeem` + derived
+> `code_for()` are gone (nothing with them was ever released). DM-read endpoint
+> probe + deploy = the remaining c90q close-out.
+> Everything below is the 11-22/12-13 history kept for the record.
+
 Date: 2026-11-22. Page: https://boosty.to/nyrds
 **2026-12-12: page switched to ENGLISH-ONLY** (Mike's call). Title "Remixed Dungeon: open source
 roguelike development" (Boosty caps the title at 50 chars — the longer form is rejected 400

@@ -59,7 +59,9 @@ _db = None
 def db():
     global _db
     if _db is None:
-        _db = sqlite3.connect(DB_PATH)
+        # check_same_thread=False: ThreadingHTTPServer serves requests on
+        # different threads; traffic is negligible, real locking deferred
+        _db = sqlite3.connect(DB_PATH, check_same_thread=False)
         _db.execute(
             "CREATE TABLE IF NOT EXISTS bindings ("
             "page_id TEXT PRIMARY KEY, gc_uid TEXT NOT NULL, bound_at INTEGER NOT NULL)"

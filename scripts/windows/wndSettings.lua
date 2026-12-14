@@ -19,7 +19,7 @@ local BuildConfig     = luajava.bindClass("com.nyrds.pixeldungeon.ml.BuildConfig
 local Utils           = luajava.bindClass("com.watabou.pixeldungeon.utils.Utils")
 local ScriptedWindow  = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
 local WndVkPlayLink   = "com.nyrds.pixeldungeon.windows.WndVkPlayLink"
-local WndBoostyLink   = "com.nyrds.pixeldungeon.windows.WndBoostyLink"
+local WndPlayerId     = "com.nyrds.pixeldungeon.windows.WndPlayerId"
 
 local GameScene       = luajava.bindClass("com.watabou.pixeldungeon.scenes.GameScene")
 
@@ -62,11 +62,12 @@ function wndSettings.show()
         end } }
     end
 
-    -- Boosty supporter code: every android flavor (fdroid has no IAP, this is
-    -- its only supporter path); hidden once any entitlement already hides ads
-    if Utils:isAndroid() and GamePreferences:donated() == 0 and not GamePreferences:boostyNoAds() then
-        rows[#rows + 1] = { button = { label = t("BoostyLink_row"), sticky = true, onClick = function()
-            GameScene:show(luajava.newInstance(WndBoostyLink))
+    -- Player ID: every android flavor (fdroid has no IAP, this is its only
+    -- supporter path); hidden once any entitlement already hides ads.
+    -- Neutral name/strings on purpose - no platform brand may appear in the APK.
+    if Utils:isAndroid() and GamePreferences:donated() == 0 and not GamePreferences:playerIdNoAds() then
+        rows[#rows + 1] = { button = { label = t("PlayerId_row"), sticky = true, onClick = function()
+            GameScene:show(luajava.newInstance(WndPlayerId))
         end } }
     end
 

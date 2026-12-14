@@ -26,7 +26,7 @@ function wndDifficultyOptions.show(startScene)
 
     local noAds = GamePreferences:donated() > 0
         or GamePreferences:vkPlayNoAds()
-        or GamePreferences:boostyNoAds()
+        or GamePreferences:playerIdNoAds()
         or not Utils:isAndroid()
 
     local labels = {

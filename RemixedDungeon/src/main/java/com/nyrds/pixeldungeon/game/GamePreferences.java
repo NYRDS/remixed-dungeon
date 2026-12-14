@@ -105,42 +105,42 @@ public class GamePreferences {
         Preferences.INSTANCE.put(CommonPrefs.KEY_VKPLAY_TOKEN, value);
     }
 
-    // Boosty subscription perks live only while the subscription is active -
-    // boostyLevel() is re-derived from a server token at startup
-    // (BoostyEntitlements.revalidate).
-    public static int boostyLevel() {
-        return Preferences.INSTANCE.getInt(CommonPrefs.KEY_BOOSTY_LEVEL, 0);
+    // supporter perks bound to a Player ID live only while the external
+    // subscription is active - playerIdLevel() is re-derived from a server
+    // token at startup (PlayerIdEntitlements.revalidate).
+    public static int playerIdLevel() {
+        return Preferences.INSTANCE.getInt(CommonPrefs.KEY_PLAYERID_LEVEL, 0);
     }
 
-    public static void boostyLevel(int value) {
-        Preferences.INSTANCE.put(CommonPrefs.KEY_BOOSTY_LEVEL, value);
+    public static void playerIdLevel(int value) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_LEVEL, value);
     }
 
-    public static boolean boostyNoAds() {
-        return boostyLevel() > 0;
+    public static boolean playerIdNoAds() {
+        return playerIdLevel() > 0;
     }
 
-    public static String boostyToken() {
-        return Preferences.INSTANCE.getString(CommonPrefs.KEY_BOOSTY_TOKEN, "");
+    public static String playerIdToken() {
+        return Preferences.INSTANCE.getString(CommonPrefs.KEY_PLAYERID_TOKEN, "");
     }
 
-    public static void boostyToken(String value) {
-        Preferences.INSTANCE.put(CommonPrefs.KEY_BOOSTY_TOKEN, value);
+    public static void playerIdToken(String value) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_TOKEN, value);
     }
 
-    public static String boostyDevice() {
-        String device = Preferences.INSTANCE.getString(CommonPrefs.KEY_BOOSTY_DEVICE, "");
+    public static String playerIdDevice() {
+        String device = Preferences.INSTANCE.getString(CommonPrefs.KEY_PLAYERID_DEVICE, "");
         if (device.isEmpty()) {
             device = UUID.randomUUID().toString();
-            Preferences.INSTANCE.put(CommonPrefs.KEY_BOOSTY_DEVICE, device);
+            Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_DEVICE, device);
         }
         return device;
     }
 
-    // the effective supporter ladder: one-time IAP and time-boxed Boosty
+    // the effective supporter ladder: one-time IAP and time-boxed external
     // subscription compose (docs/gameplay_design_decisions.md 2026-11-22)
     public static int supporterLevel() {
-        return Math.max(donated(), boostyLevel());
+        return Math.max(donated(), playerIdLevel());
     }
 
     public static void lastClass(int value) {

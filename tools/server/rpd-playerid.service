@@ -1,20 +1,20 @@
 [Unit]
-Description=Remixed Dungeon Boosty subscriber entitlement service
+Description=Remixed Dungeon Player ID entitlement service (boosty backend)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
 User=nyrds
-EnvironmentFile=/etc/default/rpd-boosty
-ExecStart=/usr/bin/python3 /opt/rpd-boosty/rpd_boosty_service.py
+EnvironmentFile=/etc/default/rpd-playerid
+ExecStart=/usr/bin/python3 /opt/rpd-playerid/rpd_playerid_service.py
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-ReadWritePaths=/opt/rpd-boosty
+ReadWritePaths=/opt/rpd-playerid
 
 [Install]
 WantedBy=multi-user.target

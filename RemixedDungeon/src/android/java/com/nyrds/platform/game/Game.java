@@ -29,7 +29,7 @@ import androidx.core.content.PermissionChecker;
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
-import com.nyrds.pixeldungeon.support.BoostyEntitlements;
+import com.nyrds.pixeldungeon.support.PlayerIdEntitlements;
 import com.nyrds.pixeldungeon.support.PlayGamesAdapter;
 import com.nyrds.pixeldungeon.support.VKPlayEntitlements;
 import com.nyrds.platform.EventCollector;
@@ -166,10 +166,10 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
             iap.onNewIntent(getIntent());
         }
 
-        // entitlement lapse/revoke re-check: Boosty subscription lapse and
+        // entitlement lapse/revoke re-check: Player ID binding lapse and
         // VK Play refund both return the ads (no-op when nothing is active)
         VKPlayEntitlements.revalidate();
-        BoostyEntitlements.revalidate();
+        PlayerIdEntitlements.revalidate();
 
         try {
             GameLoop.version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -190,7 +190,7 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 
     public static void syncAdsState() {
 
-        if(GamePreferences.donated() > 0 || GamePreferences.vkPlayNoAds() || GamePreferences.boostyNoAds()) {
+        if(GamePreferences.donated() > 0 || GamePreferences.vkPlayNoAds() || GamePreferences.playerIdNoAds()) {
             Ads.removeEasyModeBanner();
             return;
         }
