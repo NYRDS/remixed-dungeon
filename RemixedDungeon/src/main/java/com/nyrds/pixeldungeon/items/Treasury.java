@@ -2,6 +2,7 @@ package com.nyrds.pixeldungeon.items;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.platform.EventCollector;
 import com.nyrds.pixeldungeon.utils.DungeonGenerator;
 import com.nyrds.util.JsonHelper;
 import com.nyrds.util.ModError;
@@ -257,6 +258,16 @@ public class Treasury {
 
         if(forbidden.contains(categoryOrItem)) {
             GLog.debug("Forbidden category or item: %s",categoryOrItem);
+            return ItemFactory.itemByName(ItemFactory.GOLD);
+        }
+
+        if(!names.contains(categoryOrItem) && !ItemFactory.isValidItemClass(categoryOrItem)) {
+            // neither a category of this treasury nor a known item kind -
+            // itemByName would ModError through its CustomItem tail (observed:
+            // SpiderEgg random("SEED") on a level whose treasury has no SEED
+            // category). Gold is the universal fallback.
+            EventCollector.logException(new Exception(
+                    "Treasury.random: unknown category or item \"" + categoryOrItem + "\", yielding gold"));
             return ItemFactory.itemByName(ItemFactory.GOLD);
         }
 

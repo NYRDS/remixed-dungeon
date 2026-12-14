@@ -53,7 +53,9 @@ return item.init{
     spend = function(self, item, hero, time)
         local data = self.data or { charges = 50 }
         if data.activated then
-            data.charges = data.charges - time
+            -- data persists across saves: an older entry can lack the charges
+            -- field entirely (self.data non-nil but charges nil)
+            data.charges = (data.charges or 50) - time
             if data.charges < 0 then data.charges = 0 end
         end
     end,
