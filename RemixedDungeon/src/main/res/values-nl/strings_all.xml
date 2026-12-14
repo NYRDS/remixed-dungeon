@@ -344,6 +344,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Wanneer gegooid naar de vijand, zal deze platte, gebogen, houten projectile terugkeren naar de handen van de werper.</string>
     <string name="Boomerang_Name">boemerang</string>
+    <string name="BoostyLink_desc">Geabonneerd op boosty.to/nyrds? Voer je persoonlijke code in — zolang het abonnement actief is, zijn advertenties uitgeschakeld en de supporter-voordelen ontgrendeld.</string>
     <string name="Bounce_Txt">%s van stuiteren</string>
     <string name="Bow_Info1">Dit is een afstandswapen. Het is nutteloos voor iedereen behalve elfen op zeer korte afstand. Met een boog uitgerust kun je pijlen afschieten.\n\n</string>
     <string name="Bowknot_Info">Een mooie, roze, glinsterende strik vastgemaakt in een knoop aan een haarspeld.</string>
@@ -1335,6 +1336,7 @@
     <string name="LibrarianQuest_2_Epilogue">*De bibliotheekbewaarder bladert door de codexen, knikkend bij elke pagina.*\nJa... ja! Deze hebben overleefd. En je hebt dit verdiend: mijn eigen monocle, gepolijst tot het schittert. Er mee geeft een plank meer dan alleen codexen prijs - rollen ook, weggeglipt achter de boeken. Houd het dichtbij, houd het schoon. En blijf lezen.</string>
     <string name="LibrarianQuest_2_InProgress">De codices, onthoud - _drie van ze_. Draag de monocel, vind een boekenkast in de diepten, en bestudeer hem; wat de lens vindt, geeft de plank prijs. De monocel kwijt? Neem er een andere, ik heb een laadje vol. Breng gewoon... mijn codices naar huis.</string>
     <string name="LibrarianQuest_4_Failed">*De bibliotheekbewaarder kijkt naar je, dan naar je lege handen, en schudt langzaam met zijn hoofd.*\nDus het boek heeft je toch gepakt. Het pakt iedereen anders - een geest, een ziel, een naam. Ga naar huis, held. Mijn onderzoek gaat verder zonder zijn laatste bladzijde.</string>
+    <string name="LibrarianQuest_4_InProgress">Het boek zit in het privés archief van de koning - de paleiskamers, voorbij zijn troon. Ik zal je niet zeggen om het gewoon te NEMEN: het ritueel houdt niet van geleend worden. Je draagt een kroon van je eigen soort... je zult begrijpen als je het opent.\nEn luister - als de koning nog leeft, wees... beleefd. Hij schuldigt me nog een gunst.</string>
     <string name="LibrarianQuest_4_Waiting">Nog niet, nog niet... mijn onderzoek moet rijpen, en jouw reputatie ook. Kom terug wanneer de bergen stoppen met schudden - de roem van de golem-verslager reikt zelfs hier.</string>
     <string name="LibrarianTimer_Info">De oud-bibliothecaris\' nieuwste verzoek neemt ergens in de bibliotheek vorm aan - en je roem verspreidt zich nog steeds. Geef het tijd.</string>
     <string name="Librarian_Upstairs_Sealed">De weg naar boven is verzegeld - de oude bibliotheekbewaarder bewaart de sleutel, en zijn prijs is een gunst.</string>
@@ -3157,6 +3159,8 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
 
 
 

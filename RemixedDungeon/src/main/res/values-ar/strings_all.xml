@@ -674,6 +674,7 @@
     <string name="Leech_Name_2">مصاص دماء %s</string>
     <string name="Level_TileAlarmTrap">فخ إنذار</string>
     <string name="Level_TileBarricade">متاريس</string>
+    <string name="Level_TileBookshelf">رف كتب</string>
     <string name="Level_TileChasm">هاوية</string>
     <string name="Level_TileDescBarricade">الحاجز الخشبي مثبت بإحكام لكنه جف عبر السنين. هل قد يحترق؟</string>
     <string name="Level_TileDescChasm">لا تستطيع رؤية القاع.</string>
@@ -890,6 +891,7 @@
     <string name="Potion_Colors_5">ماجينتا</string>
     <string name="Potion_Colors_7">عاجي</string>
     <string name="Potion_Colors_8">كهرماني</string>
+    <string name="Potion_Harmfull">جرعة ضارة!</string>
     <string name="Potion_Info">هذه القارورة تحتوي على سائل %s يدور بداخلها. من يعرف ما الذي سيفعله عند شربه أو رميه؟</string>
     <string name="Potion_ItemFliesAway">%s طار بعيداً من يديك.</string>
     <string name="Potion_MoistenUseless">يبدو أنك أهدرت هذا الزيت.</string>
@@ -1545,6 +1547,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 
