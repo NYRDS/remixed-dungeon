@@ -22,8 +22,16 @@ Rules (string resources — the plain run also scans values*/strings_all.xml):
       "%1 sur %2" reached LuaJ as width-1 + junk -> "invalid option '% '")
       in a string id that scripts/ references — that id is formatted with
       args on some path, so the spec WILL be parsed.
-  W2  same invalid spec in an id scripts/ never references — display-only
-      today (java text views render raw), fix on touch.
+  E4  same invalid spec in an id whose values/ (en) variant carries proper
+      %n$ positional specs — the en variant proves the string is formatted
+      with args on java paths (GLog.i / Utils.format), and uiLanguage()
+      defaults to the SYSTEM locale, so vi/ar/he/nl players hit these
+      strings from first boot: GLog's format guard drops the args and
+      fallbackFormat appends "[a, b]" — garbled combat log for every
+      missed hit / defeat / death screen (2026-12-14 QA round, 51 pairs).
+  W2  invalid spec in an id with no positional en variant AND no script
+      reference — display-only today (java text views render raw), fix on
+      touch (e.g. tr "%25" Turkish percent style).
 
 Literals like ("%02d"):format(x) are fine (the code owns the format).
 
@@ -176,13 +184,18 @@ def _bad_printf_specs(text):
 
 
 def check_strings(res_dir, scripts_dir):
-    """E3/W2: invalid printf specs in values*/strings_all.xml, crossed with
-    which ids scripts/ actually reference (those get formatted somewhere)."""
+    """E3/E4/W2: invalid printf specs in values*/strings_all.xml, crossed with
+    which ids scripts/ actually reference (E3) and which ids the en variant
+    formats with positional specs (E4 — the system-locale family)."""
     entry = re.compile(r'<string name="([^"]+)"[^>]*>(.*?)</string>', re.S)
+    pos = re.compile(r'%\d+\$')
     hits = []                              # (locale, id, specs, body)
+    en_positional = set()                  # ids whose en variant carries %n$
     for f in sorted(glob.glob(os.path.join(res_dir, 'values*', 'strings_all.xml'))):
         locale = os.path.basename(os.path.dirname(f))
         for m in entry.finditer(open(f, encoding='utf8', errors='replace').read()):
+            if locale == 'values' and pos.search(m.group(2)):
+                en_positional.add(m.group(1))
             bad = _bad_printf_specs(m.group(2))
             if bad:
                 hits.append((locale, m.group(1), bad, m.group(2)[:60]))
@@ -201,6 +214,8 @@ def check_strings(res_dir, scripts_dir):
         if refs[sid]:
             errors.append((0, f'{res_dir}/{locale}', 'E3 invalid %n spec in script-formatted string ('
                            + ', '.join(refs[sid]) + '): ' + where))
+        elif sid in en_positional:
+            errors.append((0, f'{res_dir}/{locale}', 'E4 invalid %n spec in translated variant of an en-formatted id: ' + where))
         else:
             warnings.append((0, f'{res_dir}/{locale}', 'W2 invalid %n spec, unreferenced: ' + where))
     return errors, warnings

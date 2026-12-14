@@ -238,7 +238,7 @@
     <string name="CharAction_Steal">לגנוב</string>
     <string name="CharAction_Take">לקחת</string>
     <string name="CharInfo_Level">זהו %2$s ברמה %1$d.</string>
-    <string name="Char_Hit_0">%1 היכה את %2</string>
+    <string name="Char_Hit_0">%1$s היכה את %2$s</string>
     <string name="Char_Hit_1">%1$s היכה את %2$s</string>
     <string name="Char_Hit_2">%1$s היכה את %2$s</string>
     <string name="Char_Kill_1">%s הרג אותך...</string>
@@ -695,7 +695,7 @@
     <string name="NecromancerNPC_Name">נקרומנסר</string>
     <string name="NecromancerNPC_Name_Objective">נקרומנסר</string>
     <string name="Necromancer_ACSpecial">נֶקְרוֹמַנְטִיָּה</string>
-    <string name="Necromancy_NotEnoughSouls">אין לך מספיק נשמות כדי להטיל כישוף \"%1\".</string>
+    <string name="Necromancy_NotEnoughSouls">אין לך מספיק נשמות כדי להטיל כישוף \"%1$s\".</string>
     <string name="NecrotismBuff_Info">סימן המוות עצמו, הצחנה שממנו משפיעה על הקרובים וגורמת להם לחלוק את אותו גורל.</string>
     <string name="Necrotism_ACSpecial">נֶקְרוֹטִיזְם</string>
     <string name="Necrotism_Death">מתת מנקרוטיזם...</string>
@@ -728,7 +728,7 @@
     <string name="Pasty_Name">מאפה בשר</string>
     <string name="Pasty_Name_Objective">מאפה בשר</string>
     <string name="PetInventory_ACTakeFromPet">קח מהחיה</string>
-    <string name="PetInventory_GaveItem">נתת %1 ל-%2</string>
+    <string name="PetInventory_GaveItem">נתת %1$s ל-%2$s</string>
     <string name="PetInventory_PetBackpackFull">התיק של חיית המחמד מלא</string>
     <string name="PetInventory_Title">מלאי חיית מחמד</string>
     <string name="PetInventory_TooFar">רחוק מדי מחיית המחמד</string>
@@ -837,7 +837,7 @@
     <string name="RawFish_Taste">דגיגי!</string>
     <string name="RegenerationBuff_Info">הפונקציה לריפוי טבעי ממומשת בצורת באף כדי להקל על הדברים.</string>
     <string name="RemixedPixelDungeonApp_sendCrash">המשחק שלנו קרס...\n סליחה.\nאנא שלחו לנו דוח קריסה כדי לעזור לנו לתקן זאת.</string>
-    <string name="ResultDescriptions_Boss">הובס על ידי ה-%1 ברמה %2</string>
+    <string name="ResultDescriptions_Boss">הובס על ידי ה-%1$s ברמה %2$d</string>
     <string name="ResultDescriptions_Gas">מת מגז רעיל בשלב %d</string>
     <string name="ResultDescriptions_Hunger">מת מרעב בקומה %d</string>
     <string name="ResultDescriptions_Poison">מת מרעל בקומה %d</string>
@@ -1054,7 +1054,7 @@
     <string name="TenguLiver_Name">כבד טנגו</string>
     <string name="Tengu_Desc">טנגו הם חברים בחוליית המתנקשים העתיקה, שגם היא נקראת טנגו. מתנקשים אלה ידועים בשימוש נרחב בשוריקנים ובמלכודות.</string>
     <string name="Tengu_Gender">masculine</string>
-    <string name="Thief_Carries">\n\n%1 נושא _%2. גנוב, כמובן.</string>
+    <string name="Thief_Carries">\n\n%1$s נושא _%2$s. גנוב, כמובן.</string>
     <string name="Thief_Desc">המפלסים העמוקים של המבוך תמיד שימשו כמקום מסתור לכל סוגי הפושעים. לא כולם הצליחו לשמור על שפיות במהלך תקופות ארוכות הרחק מאור היום. לפני זמן רב, הגנבים והשודדים המטורפים האלה שכחו מי הם ולמה הם גונבים.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name">גנב מטורף</string>
@@ -1225,7 +1225,7 @@
     <string name="WndRanking_StaChallenges">אתגרים</string>
     <string name="WndRanking_StaGold">זהב שנאסף</string>
     <string name="WndRanking_StaStr">כוח</string>
-    <string name="WndRanking_StaTitle">רמה %1 %2</string>
+    <string name="WndRanking_StaTitle">רמה %1$d %2$s</string>
     <string name="WndResurrect_Yes">כן, אני אלחם!</string>
     <string name="WndSadGhostNecro_No">לא, תן לזה לדבר.</string>
     <string name="WndSadGhostNecro_Persuaded">רוח העצב נכנעה!</string>
@@ -1262,12 +1262,12 @@
     <string name="WndStory_Prision">לפני שנים רבות נבנה כאן כלא תת-קרקעי עבור הפושעים המסוכנים ביותר. בזמנו זה נראה רעיון חכם מאוד, כי המקום הזה אכן היה קשה מאוד לבריחה. אבל עד מהרה מיאזמה אפלה החלה לחלחל מלמטה, מטריפה את דעתם של אסירים ושומרים כאחד. בסופו של דבר הכלא ננטש, אף שכמה אסירים נותרו נעולים כאן.</string>
     <string name="WndTilesKind_ClassicLook">מראה קלאסי</string>
     <string name="WndTilesKind_text">אתה עומד להיכנס לצינוק שנכבש על ידי קסם מעוות, אך כעת תוכל לבחור כיצד תראה אותו:\n האם אתה מעדיף מראה פסאודו-3D מודרני או תצוגה שטוחה קלאסית?\nתוכל לשנות זאת מאוחר יותר בתפריט אפשרויות המשחק.</string>
-    <string name="WndTradeItem_Bought">רכשת את %1 תמורת %2</string>
+    <string name="WndTradeItem_Bought">רכשת את %1$s תמורת %2$d</string>
     <string name="WndTradeItem_Buy">קנה ב-%d זהב</string>
     <string name="WndTradeItem_Sale">למכירה: %1$s - %2$dג</string>
     <string name="WndTradeItem_Sell1">למכור 1 עבור %dg</string>
     <string name="WndTradeItem_SellAll">מכור הכל עבור %dg</string>
-    <string name="WndTradeItem_Sold">מכרת את ה-%1 תמורת %2</string>
+    <string name="WndTradeItem_Sold">מכרת את ה-%1$s תמורת %2$d</string>
     <string name="WndWandmaker_Battle">שרביט קרב</string>
     <string name="Wnd_Button_Back">חזרה</string>
     <string name="Wnd_Button_Cancel">ביטול</string>

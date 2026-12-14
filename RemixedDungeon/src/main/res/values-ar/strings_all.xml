@@ -132,7 +132,7 @@
     <string name="BellaNPC_Message">أنا لا أهتم بعامة الناس مثلك!</string>
     <string name="BellaNPC_Name_Objective">بيلا</string>
     <string name="BellaNPC_No">لا، ليس معك</string>
-    <string name="Belongings_CantWearBoth">لا يمكنك تجهيز %1 و %2 في نفس الوقت!</string>
+    <string name="Belongings_CantWearBoth">لا يمكنك تجهيز %1$s و %2$s في نفس الوقت!</string>
     <string name="Belongings_Name">حقيبة ظهر</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name_Objective">الأسقف</string>
@@ -680,7 +680,7 @@
     <string name="MeleeWeapon_Info3g">غير دقيق</string>
     <string name="MeleeWeapon_Info4a">تم تعديل توازنه لجعله أسرع.</string>
     <string name="MeleeWeapon_Info6b">بسبب قوتك الزائدة، تم زيادة ضرر هجومك بهذا %s.</string>
-    <string name="MeleeWeapon_Info7a">تمسك %1 جاهزاً %2.</string>
+    <string name="MeleeWeapon_Info7a">تمسك %1$s جاهزاً %2$s.</string>
     <string name="MeleeWeapon_Info7b">، ولأنه ملعون، فأنت عاجز عن التخلي عنه</string>
     <string name="MeleeWeapon_Info7c">يمكنك الشعور بسحر شرير يكمن داخل %s.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
@@ -701,7 +701,7 @@
     <string name="MissileWeapon_No">لا، غيّرت رأيي</string>
     <string name="MissileWeapon_Sure">هل تريد حقًا تجهيزه كسلاح قتال قريب؟</string>
     <string name="MissileWeapon_Yes">نعم، أنا أعلم ما أفعله</string>
-    <string name="MobAi_status">هذا %1 هو %2</string>
+    <string name="MobAi_status">هذا %1$s هو %2$s</string>
     <string name="Mob_Died">تسمع صوت شيء مات في البعيد</string>
     <string name="Mob_GoingTo">سائرة بالفعل!</string>
     <string name="Mob_ItemUse">%1$s يستخدم %2$s</string>
@@ -748,7 +748,7 @@
     <string name="Paralysis_Name_0">مشلل %s</string>
     <string name="PetInventory_ACGiveToPet">أَعْطِ لِلْحَيَوَانِ الأَلِيفِ</string>
     <string name="PetInventory_ACTakeFromPet">خذ من الحيوان الأليف</string>
-    <string name="PetInventory_GaveItem">أعطيت %1 لـ %2</string>
+    <string name="PetInventory_GaveItem">أعطيت %1$s لـ %2$s</string>
     <string name="PetInventory_GiveN">أعط %d</string>
     <string name="PetInventory_PetBackpackFull">حقيبة الحيوان الأليف ممتلئة</string>
     <string name="PetInventory_TakeFromPet">خذ من الحيوان الأليف</string>
@@ -783,7 +783,7 @@
     <string name="PlagueDoctor_Name">طبيب الطاعون</string>
     <string name="PlagueDoctor_Name_Objective">طبيب الطاعون</string>
     <string name="Plant_ACPlant">ازرع</string>
-    <string name="Plant_Info">ارمِ هذه البذرة في المكان الذي تريد أن تنمو فيه %1.\n\n%2</string>
+    <string name="Plant_Info">ارمِ هذه البذرة في المكان الذي تريد أن تنمو فيه %1$s.\n\n%2$s</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="Poison_Death">مِتَّ مِن السم...</string>
     <string name="PortalExit_Desc_IceCaves">كهوف الجليد</string>
@@ -1079,7 +1079,7 @@
     <string name="Tamahawk_Info">على الرغم من أن هذا الفأس الرمي ليس ثقيلاً جداً، إلا أنه لا يزال يتطلب قوة كبيرة لاستخدامه بفعالية.</string>
     <string name="Tamahawk_Name">فأس توماهوك</string>
     <string name="Tengu_Gender">masculine</string>
-    <string name="Thief_Carries">\n\n%1 يحمل _%2. مسروق بالطبع.</string>
+    <string name="Thief_Carries">\n\n%1$s يحمل _%2$s. مسروق بالطبع.</string>
     <string name="Thief_Desc">المستويات الأعمق من الزنزانة كانت دائماً ملاذاً لجميع أنواع المجرمين. ليس كل منهم استطاع الحفاظ على عقله أثناء فترات طويلة بعيدة عن ضوء النهار. منذ زمن بعيد، نسي هؤلاء اللصوص وقطاع الطرق المجانين من هم ولماذا يسرقون.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name_Objective">اللص المجنون</string>
@@ -1250,7 +1250,7 @@
     <string name="WndRanking_StaChallenges">التحديات</string>
     <string name="WndRanking_StaEnemies">وحوش مقتولة</string>
     <string name="WndRanking_StaStr">القوة</string>
-    <string name="WndRanking_StaTitle">مستوى %1 %2</string>
+    <string name="WndRanking_StaTitle">مستوى %1$d %2$s</string>
     <string name="WndRanking_Stats">الإحصائيات</string>
     <string name="WndResurrect_No">لا، أستسلم</string>
     <string name="WndSadGhost_Rat">نعم! لقد قُتل هذا المخلوق القبيح وأستطيع أخيراً أن أرتاح... من فضلك خذ أحد هذه العناصر، ربما ستكون مفيدة لك في رحلتك...</string>
@@ -1282,7 +1282,7 @@
     <string name="WndStory_Sewers">يقع الزنزانة مباشرة تحت المدينة، حيث تشكل مستوياته العليا نظام الصرف الصحي للمدينة. وباعتبارها اسمياً جزءاً من المدينة، فإن هذه المستويات ليست خطرة جداً. لن يسميها أحد مكاناً آمناً، لكنك على الأقل لن تضطر للتعامل مع الكثير من السحر الشرير هنا.</string>
     <string name="WndStory_Spiders">منذ سنوات عديدة مضت كان هناك منجم غني مليء بالحجارة السحرية. لكن عندما جفت عروق المعادن غادر عمال المناجم تاركين خلفهم شبكة واسعة من الأنفاق. في نهاية المطاف سكن هذا المكان العناكب. لكن حتى هذه المخلوقات الخطيرة الكامنة في الظلام لم تكن كافية لإخافة الشجعان والمجانين الذين يتوقون للكنوز التي قد توجد في المناجم. فمدى الخطر يتناسب دائماً مع كمية الشائعات التي تتحدث عن القطع الأثرية السحرية. ذات مرة تجولت ساحرة شريرة في الأنفاق محاولاً الهروب من الملاحقين. لكن الناس المتشائمون لم يجرؤوا على دخول الظلام. لذا قرروا الانتظار. لكنها لم تظهر أبداً. ربما وجدت الساحرة مخرجاً آخر، أو ربما تمكنت من التسلل بجانب الحراس... أو أنها هلكت محاطة بحفيف مخلوقات الظلام.</string>
     <string name="WndTilesKind_ClassicLook">مظهر كلاسيكي</string>
-    <string name="WndTradeItem_Bought">لقد اشتريت %1 مقابل %2 ذهبية</string>
+    <string name="WndTradeItem_Bought">لقد اشتريت %1$s مقابل %2$d ذهبية</string>
     <string name="WndTradeItem_Buy">شراء بـ %dغ</string>
     <string name="WndTradeItem_SellAll">بيع الكل مقابل %dg</string>
     <string name="WndTradeItem_SellN">بيع %1$d مقابل %2$dغ</string>
