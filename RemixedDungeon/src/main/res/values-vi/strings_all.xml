@@ -486,6 +486,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_StaDodged_1">tránh</string>
     <string name="Char_StaDodged_2">tránh</string>
     <string name="Char_StaFrightened">hoảng sợ</string>
+    <string name="Char_StaInvisible">vô hình</string>
     <string name="Char_StaMind">tâm trí</string>
     <string name="Char_StaParalysed">liệt</string>
     <string name="Char_StaPoisoned">bị độc</string>
@@ -1196,6 +1197,7 @@ by drazool from reddit</string>
     <string name="KindOfBow_ChooseArrows">CHỌN MŨI TÊN</string>
     <string name="KindOfBow_SelectArrowKind">Tôi nên dùng loại tên nào?</string>
     <string name="KindOfWeapon_EquipCursed">bạn nhăn mặt khi nắm chặt vô thức %s của mình</string>
+    <string name="KingArchive_Looted">Phía sau những quyển sách do lùn viết, bạn tìm thấy Sách Lễ Nghi.</string>
     <string name="King_Defense">chặn</string>
     <string name="King_Desc">Vua cuối cùng của người lùn nổi tiếng với sự thấu hiểu sâu sắc về quá trình sống và chết. Ngài đã thuyết phục các thành viên triều đình tham gia nghi lễ, hứa hẹn ban tặng thanh xuân vĩnh cửu. Kết cục chỉ có Ngài nhận được nó - và một quân đoàn bất tử làm phần thưởng thêm.</string>
     <string name="King_Gender">masculine</string>
@@ -3046,6 +3048,7 @@ by drazool from reddit</string>
     <string name="town_deco_tree_name">Cây</string>
     <string name="town_deco_urn_desc">Hũ gốm, có lẽ chứa tro cốt của ai đó.</string>
     <string name="town_deco_urn_name">Hũ</string>
+    <string name="town_deco_vat_desc">Chiếc chậu đá này đầy ắp nước thánh.</string>
     <string name="town_deco_vat_name">chậu</string>
     <string name="town_deco_wall_beam_desc">Dùng làm một điểm tựa vững chắc cho công trình này.</string>
     <string name="town_deco_wall_brazier_desc">Hơi nước từ than tàn bốc lên lấp đầy căn phòng bằng mùi hương thơm tho.</string>
@@ -3080,6 +3083,9 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 

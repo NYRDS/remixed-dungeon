@@ -340,6 +340,7 @@
     <string name="BoneShard_Name">Botscherf</string>
     <string name="BookOfTheRitual_Lich">De woorden glijden door je heen als water door een lijk. Ergens in de diepten glimlacht je oude meester en wordt sterker.</string>
     <string name="BookOfTheRitual_Story">Het ritueel is eenvoudig. De namen in de marge zijn de prijs. Je begrijpt nu waarom de kleibinding niet verbrandt: hij heeft al eens gebrand en onthoudt het.\nDe rest van de tekst weiger je hardop te lezen.</string>
+    <string name="Bookshelf_Found">Achter de boeken ontdek je %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Wanneer gegooid naar de vijand, zal deze platte, gebogen, houten projectile terugkeren naar de handen van de werper.</string>
     <string name="Boomerang_Name">boemerang</string>
@@ -1215,6 +1216,7 @@
     <string name="KindOfBow_ChooseArrows">PIJLEN KIEZEN</string>
     <string name="KindOfBow_SelectArrowKind">Welke pijlen moet ik gebruiken?</string>
     <string name="KindOfWeapon_EquipCursed">je huivert als je grip onwillekeurig strakker wordt rond je %s</string>
+    <string name="KingArchive_Looted">Achter de door dwergen geschreven volumes vind je het Boek van het Ritueel.</string>
     <string name="KingArchive_Name">het archief van de koning</string>
     <string name="King_Defense">geparreerd</string>
     <string name="King_Desc">De laatste koning van de dwergen stond bekend om zijn diepe kennis van de processen van leven en dood. Hij had leden van zijn hof overtuigd om deel te nemen aan een ritueel, dat hen eeuwige jeugdigheid zou moeten schenken. Uiteindelijk was hij de enige die het kreeg - en een leger ondoden als bonus.</string>
@@ -2775,6 +2777,7 @@
     <string name="WndSadGhost_Rat">Ja! Het lelijke wezen is gedood en ik kan eindelijk rusten... Neem alsjeblieft een van deze voorwerpen, misschien zijn ze nuttig voor je op je reis...</string>
     <string name="WndSadGhost_Rose">Ja! Ja!!! Dit is het! Alsjeblieft, geef het aan mij! En je mag een van deze voorwerpen nemen, misschien zijn ze nuttig voor je op je reis...</string>
     <string name="WndSadGhost_Wepon">Geest zijn wapen</string>
+    <string name="WndSaveSlotSelect_Broken">Beschadigde opslag</string>
     <string name="WndSaveSlotSelect_Delete_No">Nee</string>
     <string name="WndSaveSlotSelect_Delete_Title">Weet je zeker dat je deze opslagstatus wilt verwijderen?</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Ja, verwijder het!</string>
@@ -3154,6 +3157,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 
