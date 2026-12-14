@@ -1343,6 +1343,7 @@
     <string name="LibrarianNPC_Message_Not_Ready">抱...抱歉,圖-圖書館現在還沒開放。</string>
     <string name="LibrarianNPC_Name">圖書管理員</string>
     <string name="LibrarianNPC_Name_Objective">圖書管理員</string>
+    <string name="LibrarianQuest_4_Waiting">還沒到時候，還沒到時候……我的研究需要時間成熟，你的名聲也是。等山脈不再震動時再回來吧——擊碎魔像者的名聲甚至傳到了這裡。</string>
     <string name="LibraryBook_Description">這本巨著真厚。裏頭盛滿所有有關冒險者在地牢中下發掘的事物的知識。</string>
     <string name="LibraryBook_Name">圖書</string>
     <string name="Lich_Desc">死靈法師在亡靈之城的深處死了，然後這個地方的邪惡能量進入了他的身體，將他轉化為巫妖。他是不死的巫師，一個由邪惡力量操控的提線木偶。</string>
@@ -3142,6 +3143,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

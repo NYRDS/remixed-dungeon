@@ -1360,6 +1360,7 @@
     <string name="WndSettings_RecordVideo">הקלטת וידאו</string>
     <string name="WndSettings_SecondQuickslot">חריץ שני</string>
     <string name="WndSettings_SelectLanguage">בחר שפה</string>
+    <string name="WndSettings_SwitchLand">עבור למצב אופקי</string>
     <string name="WndSettings_TextScaleDefault">גופן ברירת מחדל</string>
     <string name="WndSettings_ThirdQuickslot">חריץ שלישי</string>
     <string name="WndSettings_UiScale">קנה מידה של ממשק המשתמש</string>
@@ -1842,6 +1843,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

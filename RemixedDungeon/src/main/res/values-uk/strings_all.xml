@@ -1366,6 +1366,7 @@
     <string name="LibrarianNPC_Message_Not_Ready">Я... я перепрошую, б-бібліотека не відкрита... поки що.</string>
     <string name="LibrarianNPC_Name">бібліотекар</string>
     <string name="LibrarianNPC_Name_Objective">бібліотекаря</string>
+    <string name="LibrarianQuest_3_InProgress">Ще немає книги? Ноло-шамани печер несуть її - той, що заїкається іскрами, коли кастує, саме той. Забирай у них, приноси книгу мені... і спробуй не читати її по дорозі. Деякі з тих сторінок досі кусаються.</string>
     <string name="LibraryBook_Description">Цей том виглядає величезним. Він містить всі знання, що шукачі пригод винесли з підземелля.</string>
     <string name="LibraryBook_Name">Бібліотечна книга</string>
     <string name="Lich_Desc">Некромант знайшов свою смерть в глибинах Некрополісу, і злі сили, що влилися в його тіло, перетворили його ліча. В мага-мерця, зневолену маріонетку, якою керують темні сили...</string>
@@ -3182,6 +3183,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

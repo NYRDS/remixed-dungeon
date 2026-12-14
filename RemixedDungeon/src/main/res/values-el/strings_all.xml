@@ -1201,6 +1201,7 @@
     <string name="Journal_Garden">Κήπος</string>
     <string name="Journal_Ghost">Θλιμμένο φάντασμα</string>
     <string name="Journal_Imp">Φιλόδοξο δαιμόνιο</string>
+    <string name="Journal_Librarian4">Το Βιβλίο της Τελετουργίας</string>
     <string name="Journal_PlagueDoctorNPC">Γιατρός της επιδημίας</string>
     <string name="Journal_ScarecrowNPC">Σκιάχτρο</string>
     <string name="Journal_Statue">Ζωντανό άγαλμα</string>
@@ -3145,6 +3146,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

@@ -508,6 +508,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Chasm_Info">Bạn đã rơi xuống vực chết chóc...</string>
     <string name="Chasm_Jump">Bạn có thực sự muốn nhảy vào hầm sâu? Bạn có thể sẽ chết.</string>
     <string name="Chasm_No">Không, tôi đã thay đổi ý định</string>
+    <string name="Chasm_Yes">Có, tôi biết mình đang làm gì</string>
     <string name="Chess_Stalemate">Bế tắc! Nhà Vua rời bàn cờ và để bạn đi qua.</string>
     <string name="Chess_YouLose">Bạn thua!</string>
     <string name="Chess_YouWin">Bạn thắng!</string>
@@ -3071,6 +3072,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

@@ -1334,6 +1334,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="LibrarianNPC_Message_Not_Ready">S...Sajnálom, A k-könyvtár még... nincs nyitva.</string>
     <string name="LibrarianNPC_Name">könyvtáros</string>
     <string name="LibrarianNPC_Name_Objective">könyvtáros</string>
+    <string name="LibrarianQuest_1_Prologue">Oh! Egy látogató... Kérem, bocsássa meg a rendetlenséget. Én vagyok az őrzője e könyvtárnak, és a könyvtár... nem igazán jól van.\nA régi kódexek fele összeforrt: valami régmúlti alkemista polcnak tekintette a polcokat, és a párák összeöntökték az oldalakat. _Tisztaság italai_ oldják fel azt a kórat - hármat elég kell lennie az első polchoz.\nÉs egy figyelmeztetés: ne öntsön _Lévitációs_ italt körülbelül, bármit is mondjon a színe - a por lebegni fog, nem pedig tisztítani. Hozza nekem a tisztaságot, és üres pergamensekkel fizetek, amelyek alkalmasak az óriási tollra.</string>
     <string name="LibraryBook_Description">Ez a kötet igazán vaskos. Minden tudás benne van, amit a kaladorok összegyűjtöttek a a kazamatákból.</string>
     <string name="LibraryBook_Name">Könyvtári könyv</string>
     <string name="Lich_Desc">A nekromata, aki Necropolis mélységeiben lelte halálát, és fokozatosan, a gonosz erők a testét átjárva alakították Lich-é. Egy elpusztult varázsló, agyatlan bábu, ártalmas erők által irányítva...</string>
@@ -3123,6 +3124,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

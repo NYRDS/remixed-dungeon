@@ -1349,6 +1349,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="LibrarianNPC_Name">Bilbliothekar</string>
     <string name="LibrarianNPC_Name_Objective">Bilbliothekar</string>
     <string name="LibrarianQuest_1_InProgress">Das erste Regal widersteht noch. _Drei Tränke der Reinheit_, denk daran - die Dungeon-Läden führen sie manchmal. Und sei vorsichtig dort unten: die Reinheit klärt auch die Luft um dich herum, also verschwende sie nicht alles auf eine einzige Gaswolke.</string>
+    <string name="LibrarianQuest_4_InProgress">Das Buch liegt im Privatarchiv des Königs - in den Palastgemächern, hinter seinem Thron. Ich werde dir nicht sagen, es einfach zu NEHMEN: das Ritual mag es nicht, ausgeliehen zu werden. Du trägst eine Krone deiner eigenen Art... du wirst verstehen, wenn du es öffnest.\nUnd hör zu - wenn der König noch atmet, sei... höflich. Er schuldet mir auch einen Gefallen.</string>
     <string name="LibraryBook_Description">Dieser Wälzer ist sehr groß. Er enthält alles Wissen, das Abenteurer im Dungeon entdeckt haben.</string>
     <string name="LibraryBook_Name">Buch aus der Bücherei</string>
     <string name="Lich_Desc">Der Nekromant hat sein Ende in den Tiefen der Nekropole gefunden und als die böse Energie dieses Ortes in seinen Körper gekrochen ist, hat er sich wahrscheinlich in den Lich verwandelt. Der Untote Hexer, eine willenlose Marionette, kontrolliert von boshaften Mächten.</string>
@@ -3150,6 +3151,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

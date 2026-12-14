@@ -1234,6 +1234,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="KindOfBow_ChooseArrows">OK SEÇ</string>
     <string name="KindOfBow_SelectArrowKind">Hangi okları kullanmalıyım? </string>
     <string name="KindOfWeapon_EquipCursed">Kavrayışınız istemsizce %s\'inizin etrafında sıkılaşırken irkilirsiniz</string>
+    <string name="KingArchive_Emptied">Sadece cüce soyları ve vergi defterleri kaldı.</string>
     <string name="King_Defense">savuşturdu</string>
     <string name="King_Desc">Cücelerin son kralı , hayat ve ölüm üzerindeki büyük bilgisi ile tanınırdı.Sarayındaki tebasını sonsuz gençlik vaadi ile bu çalışmalarına katılmak için ikna etmişti. Bunun sonunda sadece kendisi bu ödülü kazandı, ek olarakta bir ölümsüzler ordusuna kavuştu.</string>
     <string name="King_Gender">masculine</string>
@@ -3176,6 +3177,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 
