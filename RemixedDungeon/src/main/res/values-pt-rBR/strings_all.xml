@@ -1229,6 +1229,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="KindOfBow_ChooseArrows">ESCOLHER FLECHAS</string>
     <string name="KindOfBow_SelectArrowKind">Quais flechas devo usar?</string>
     <string name="KindOfWeapon_EquipCursed">você estremece com a aderencia involuntária reforçando seu %s</string>
+    <string name="KingArchive_Name">o arquivo do rei</string>
     <string name="King_Defense">defendeu</string>
     <string name="King_Desc">O último rei dos anões era conhecido por sua profunda compreensão dos processos de vida e morte. Ele convenceu os membros de sua corte para participar de um ritual, que deveria ter lhes concedido juventude eterna. No final, ele foi o único que conseguiu... E um exército de zumbis como um bônus.</string>
     <string name="King_Gender">masculine</string>
@@ -3167,6 +3168,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

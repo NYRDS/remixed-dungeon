@@ -1344,6 +1344,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="LibrarianNPC_Name_Objective">bibliothécaire</string>
     <string name="LibrarianQuest_1_Epilogue">*Les pages se fissurent, une par une, et l\'étagère exhale un siècle de fumées rances.*\nSplendide. Voici - deux parchemins vierges de mon stock personnel, et le stylet : inscrivez le vide avec, et l\'arcane décidera du sort pour vous. Le papier est bon marché, le savoir ne l\'est pas. Revenez quand la poussière retombera... j\'aurai plus de travail pour vous.</string>
     <string name="LibrarianQuest_2_InProgress">Les codex, souviens-toi - _trois d\'entre eux_. Porte le monocle, trouve une bibliothèque dans les profondeurs, et examine-la ; ce que la lentille trouve, l\'étagère le livre. Perdu le monocle ? Prends-en un autre, j\'en ai un tiroir plein. Juste... ramène mes codex à la maison.</string>
+    <string name="LibrarianQuest_2_Prologue">Tu en veux plus ? Ha ! Bien - je savais que tu me plaisais. Les livres qui ont survécu à l\'empoisonnement par les vapeurs ont été emportés : des érudits les ont fait tomber dans les profondeurs sous les égouts, et les étagères là-bas les ont engloutis entièrement.\nVoici - prends mon vieux monocle. Porte-le, tiens-le face à n\'importe quelle étagère là-bas... la lentille voit ce qui se cache derrière les livres, et une étagère examinée donne parfois un codex. Apporte-moi _trois codex_ et je te montrerai à quoi ressemble une vraie lentille.</string>
     <string name="LibraryBook_Description">Ce livre est vraiment épais. Il relate toutes les conaissances découvertes par les aventuriers dans le donjon</string>
     <string name="LibraryBook_Name">Livre de la Bibliothèque</string>
     <string name="Lich_Desc">Le nécromancier a connu le trépas dans les tréfonds de la Nécropole, et alors que l\'énergie maléfique de cet endroit emplissait son corps, il a finit par se transformer en une Liche. Ce sorcier mort-vivant, marionnette sans volonté, est contrôlé par des forces malveillantes.</string>
@@ -3169,6 +3170,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

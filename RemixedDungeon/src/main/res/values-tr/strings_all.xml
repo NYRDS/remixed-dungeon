@@ -1243,6 +1243,10 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="King_Info3">Ne cüretle!</string>
     <string name="King_Name">Cücelerin Kralı</string>
     <string name="King_Name_Objective">Cücelerin Kralı</string>
+    <string name="King_Spare_Ask">Eski kral diz çöker, ağır nefes alır. Hayatı senin elinde - ne yapacaksın?</string>
+    <string name="King_Spare_No">Onu bitir</string>
+    <string name="King_Spare_Yes">Kralı affet</string>
+    <string name="King_Spared">Cüce Kralı baltasını indirir.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Parmak eklemlerin uyacak şekilde şekillendirilmiş demirden bir parça.</string>
     <string name="Knuckles_Name">muşta</string>
@@ -3177,6 +3181,10 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
+
+
+
 
 
 

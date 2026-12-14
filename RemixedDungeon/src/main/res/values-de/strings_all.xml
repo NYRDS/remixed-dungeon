@@ -64,6 +64,9 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
     <string name="Amulet_Name">Amulett von Yendor</string>
     <string name="Anathema_Info">Ein Wort der Exkommunikation. Der markierte Feind erleidet eineinhalbmal so viel Schaden aus jeder Quelle — Untote und Dämonen bleiben länger markiert.</string>
     <string name="Anathema_Name">Anathema</string>
+    <string name="AncientSpellBook_Info">Ein schweres, von Reisen gezeichnetes Buch. Der Einband ist von Gnollen gemacht, die Seiten nicht - wer dies schrieb, kannte Buchstaben, die die Stämme nie lernten.</string>
+    <string name="AncientSpellBook_Name">altes Zauberbuch</string>
+    <string name="AncientSpellBook_Story">Du öffnest das gestohlene Buch vorsichtig. Die Seiten sind voll mit eckigen Runen, die du nicht erkennst - Spalten davon, und Diagrammen von Feuer, das sich unter Stein ausbreitet.\nWas dies für eine Sprache ist, sie ist alt, diszipliniert und kriegerisch. Ein Wort wiederholt sich auf jeder Seite, scharf wie ein Meißel: ein Name, vielleicht, des Ortes, von dem all dieses Feuer kam.\nJemand band dieses Buch in Gnoll-Leder, um zu verbergen, was es ist. Ein Bibliothekar würde es auf einen Blick erkennen.</string>
     <string name="AnesthesiaBuff_Info">Fühlt keinen Schmerz und wacht durch Angriffe nicht auf, erleidet aber trotzdem Schaden.</string>
     <string name="AnesthesiaBuff_Name">Anästhesie</string>
     <string name="Anesthesia_Cast">%s versinkt in einen tiefen Traum ohne Träume.</string>
@@ -3151,6 +3154,9 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
+
 
 
 
