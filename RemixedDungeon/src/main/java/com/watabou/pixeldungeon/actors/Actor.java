@@ -60,6 +60,11 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     // from uninterrupted play.
     private int seqKey;
 
+    // state-hash + queue audits read the deterministic tie-break order
+    public int getSeqKey() {
+        return seqKey;
+    }
+
     public static void setRealTimeMultiplier(float realTimeMultiplier) {
         Actor.realTimeMultiplier = realTimeMultiplier;
     }

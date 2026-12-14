@@ -13,6 +13,11 @@ local GameControl = luajava.bindClass("com.nyrds.pixeldungeon.utils.GameControl"
 
 local autoTestAi = require "scripts.userServices.autoTestAi"
 
+-- detTest: deterministic multi-level play soak (bd vlzi step 3 / S3) - the
+-- bot self-drives town -> dungeon depths on the myMove barrier and emits
+-- java-side StateHash rows; tools/det_soak.sh compares twin traces.
+local detTestAi = require "scripts.userServices.detTestAi"
+
 -- Hop list: levels the bot can enter cold. PredesignedLevels (the town hub
 -- family) resolve a direct changeLevel through the graph to the 0x0 root
 -- placeholder -> Level.create "too small for regular level" -> rescue mode
@@ -134,22 +139,54 @@ local function levelsTestModeOnStep(self, scene)
     end
 end
 
+-- detTest mode: no hop list, no frame counters. The bot fires on a turn
+-- boundary, not per frame: myMove can hold true across many frames (the
+-- world parks on the hero, and a full mob cycle can pass inside one frame,
+-- so a rising-edge watch would never re-arm). The gate is "hero actor time
+-- advanced since the last decision, or nothing is queued anymore" - both are
+-- game state, so the step count tracks real hero turns identically on every
+-- machine pacing. The curAction==nil re-fire also rescues the
+-- damage-interrupt park (mob hit clears the action, no time spent). Death is
+-- caught every frame (a dead hero never reaches myMove again).
+local detTestLastHeroTime = -1
+local function detTestModeOnStep(self, scene)
+    if scene == "GameScene" then
+        detTestAi.checkDead()
+        local hero = RPD.Dungeon.hero
+        if hero and hero:valid() and hero:myMove() then
+            local t = hero:actorTime()
+            if t ~= detTestLastHeroTime or hero:getCurAction() == nil then
+                detTestLastHeroTime = t
+                local ok, err = pcall(detTestAi.step)
+                if not ok then
+                    RPD.debug("[scene] detTestAi.step error: %s", tostring(err))
+                end
+            end
+        end
+    elseif scene == "TitleScene" then
+        detTestLastHeroTime = -1
+        detTestAi.reset()
+    end
+end
+
 local onStepModes = {}
 onStepModes["std"] = stdModeOnStep
 onStepModes["levelsTest"] = levelsTestModeOnStep
+onStepModes["detTest"] = detTestModeOnStep
 
 local selectCellModes = {}
 selectCellModes["std"] = gameScene.selectCell
 selectCellModes["levelsTest"] = autoTestAi.selectCell
+selectCellModes["detTest"] = detTestAi.selectCell
 
 service.onStep = stdModeOnStep
 
 service.setMode = function(self, mode)
     service.onStep = onStepModes[mode] or noneMode
     service.selectCell = selectCellModes[mode] or noneMode
-    -- caveman: global read by interlevelScene - the auto test bot has no one
-    -- to tap the death-report modals it would otherwise wedge on
-    levelsTestActive = (mode == "levelsTest")
+    -- caveman: global read by interlevelScene - the auto test bots have no one
+    -- to tap the death-report modals they would otherwise wedge on
+    levelsTestActive = (mode == "levelsTest" or mode == "detTest")
 end
 
 service.selectCell = function(self)

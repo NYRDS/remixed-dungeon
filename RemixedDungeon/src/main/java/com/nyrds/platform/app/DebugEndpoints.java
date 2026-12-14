@@ -87,6 +87,7 @@ import com.watabou.pixeldungeon.windows.WndStory;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
 import com.watabou.pixeldungeon.windows.elements.GenericInfo;
 import com.watabou.utils.Bundle;
+import com.watabou.pixeldungeon.utils.StateHash;
 import com.watabou.utils.Random;
 import fi.iki.elonen.NanoHTTPD;
 import java.lang.reflect.Field;
@@ -1368,6 +1369,65 @@ public class DebugEndpoints {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
                 String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
         }
+    }
+
+    // test endpoint: /debug/state_hash[&verbose=1] - canonical SHA-256 of the whole
+    // simulation state (see StateHash). Two lockstep clients at the same order-log
+    // position must agree on it; verbose=1 also returns the hashed text so twin
+    // mismatches can be diffed line by line. Game thread like the other
+    // state-reading endpoints.
+    public static NanoHTTPD.Response handleDebugStateHash(NanoHTTPD.IHTTPSession session) {
+        Map<String, List<String>> params = session.getParameters();
+        boolean verbose = params.containsKey("verbose") && "1".equals(params.get("verbose").get(0));
+
+        final String[] payload = new String[1];
+        CountDownLatch latch = new CountDownLatch(1);
+
+        GameLoop.pushUiTask(() -> {
+            try {
+                if (!Dungeon.hero().valid()) {
+                    payload[0] = null;
+                    return;
+                }
+                StringBuilder json = new StringBuilder();
+                json.append("{\"hash\":\"").append(StateHash.hash()).append('"');
+                json.append(",\"depth\":").append(Dungeon.depth);
+                json.append(",\"levelId\":\"").append(Dungeon.level != null ? Dungeon.level.levelId : "").append('"');
+                json.append(",\"rng\":").append(Dungeon.getRngState());
+                json.append(",\"outOfScopeDraws\":").append(Random.getOutOfScopeDraws());
+                if (verbose) {
+                    json.append(",\"text\":").append(JSONObject.quote(StateHash.text()));
+                }
+                json.append('}');
+                payload[0] = json.toString();
+            } catch (Exception e) {
+                // NPEs carry a null message - always embed the stack
+                java.io.StringWriter sw = new java.io.StringWriter();
+                e.printStackTrace(new java.io.PrintWriter(sw));
+                JSONObject err = new JSONObject();
+                err.put("error", sw.toString());
+                payload[0] = err.toString();
+            } finally {
+                latch.countDown();
+            }
+        });
+
+        try {
+            if (!latch.await(10, TimeUnit.SECONDS)) {
+                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                    "{\"error\":\"Timeout waiting for game thread\"}");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                "{\"error\":\"Interrupted\"}");
+        }
+
+        if (payload[0] == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                "{\"error\":\"Dungeon not initialized - start a game first\"}");
+        }
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", payload[0]);
     }
 
     public static NanoHTTPD.Response handleDebugSetDungeonSeed(NanoHTTPD.IHTTPSession session) {
