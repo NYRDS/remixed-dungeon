@@ -29,6 +29,13 @@ Rules (string resources — the plain run also scans values*/strings_all.xml):
       strings from first boot: GLog's format guard drops the args and
       fallbackFormat appends "[a, b]" — garbled combat log for every
       missed hit / defeat / death screen (2026-12-14 QA round, 51 pairs).
+  E5  "space-flag masquerader": %<digits><space><conv> with no $ ("%1 dari"
+      family — "%1 dari" parses as VALID printf (index 1, space flag, d
+      conversion) and silently eats the " d", garbling the word; "%1 sta"
+      with a String arg even throws FormatFlagsConversionMismatchException
+      on java). Found 12-14 in values-in/ms BishopQuest_5_1 ("%1 dari %2
+      diusir" -> " 1 ari  2 iusir") and values-it Mob_StaHeroPartyStatus.
+      Flagged when the en variant formats at all (positional or plain %s).
   W2  invalid spec in an id with no positional en variant AND no script
       reference — display-only today (java text views render raw), fix on
       touch (e.g. tr "%25" Turkish percent style).
@@ -184,18 +191,25 @@ def _bad_printf_specs(text):
 
 
 def check_strings(res_dir, scripts_dir):
-    """E3/E4/W2: invalid printf specs in values*/strings_all.xml, crossed with
-    which ids scripts/ actually reference (E3) and which ids the en variant
-    formats with positional specs (E4 — the system-locale family)."""
+    """E3/E4/E5/W2: invalid printf specs in values*/strings_all.xml, crossed
+    with which ids scripts/ actually reference (E3), which ids the en
+    variant formats with positional specs (E4 — the system-locale family)
+    and space-flag masqueraders (E5)."""
     entry = re.compile(r'<string name="([^"]+)"[^>]*>(.*?)</string>', re.S)
     pos = re.compile(r'%\d+\$')
+    anyspec = re.compile(r'%(?:\d+\$)?[sdfegxX]')
+    masq = re.compile(r'%(\d+)\s+[sdfegxX]')
     hits = []                              # (locale, id, specs, body)
     en_positional = set()                  # ids whose en variant carries %n$
+    en_formatted = set()                   # ids whose en variant carries any printf spec
     for f in sorted(glob.glob(os.path.join(res_dir, 'values*', 'strings_all.xml'))):
         locale = os.path.basename(os.path.dirname(f))
         for m in entry.finditer(open(f, encoding='utf8', errors='replace').read()):
-            if locale == 'values' and pos.search(m.group(2)):
-                en_positional.add(m.group(1))
+            if locale == 'values':
+                if pos.search(m.group(2)):
+                    en_positional.add(m.group(1))
+                if anyspec.search(m.group(2)):
+                    en_formatted.add(m.group(1))
             bad = _bad_printf_specs(m.group(2))
             if bad:
                 hits.append((locale, m.group(1), bad, m.group(2)[:60]))
@@ -218,6 +232,19 @@ def check_strings(res_dir, scripts_dir):
             errors.append((0, f'{res_dir}/{locale}', 'E4 invalid %n spec in translated variant of an en-formatted id: ' + where))
         else:
             warnings.append((0, f'{res_dir}/{locale}', 'W2 invalid %n spec, unreferenced: ' + where))
+    # E5: space-flag masqueraders — "%1 dari" parses as valid printf and
+    # silently eats the word-start after the marker (module docstring has the
+    # 12-14 field cases); only worth flagging where the en variant formats
+    for f in sorted(glob.glob(os.path.join(res_dir, 'values-*/strings_all.xml'))):
+        locale = os.path.basename(os.path.dirname(f)).replace('values-', '')
+        for m in entry.finditer(open(f, encoding='utf8', errors='replace').read()):
+            sid = m.group(1)
+            if sid not in en_formatted:
+                continue
+            for mm in masq.finditer(m.group(2)):
+                errors.append((0, f'{res_dir}/{locale}',
+                               f'E5 space-flag masquerader "{mm.group(0)}" in translated variant of an en-formatted id ({sid}): '
+                               + m.group(2)[:60]))
     return errors, warnings
 
 

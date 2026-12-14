@@ -254,7 +254,7 @@
     <string name="BishopQuest_4_1_Epilogue">Legiun itu goyah seperti boneka dengan tali yang diputus — aku boleh rasakannya walau dari sini. Tuannya tidak akan memaafkan ini. Ambil ramuan kekuatan ini, anakku; awak akan memerlukan kekuatanmu.</string>
     <string name="BishopQuest_4_2_InProgress">Anda telah membebaskan %1$d daripada %2$d jiwa terhambar. Biarkan mereka tidak berkhidmat lagi.</string>
     <string name="BishopQuest_5_1_Epilogue">Kerja Tuhan telah selesai! Mulai hari ini engkau boleh meniti jalan seorang pastor. Terima berkat dan sedekah ini, anakku — engkau telah melayakkannya.</string>
-    <string name="BishopQuest_5_1_InProgress">Usirkan _dua sukubi_, anakku — %1 daripada %2 diusir. Jaga jiwa anda; bisikan mereka adalah racun manis.</string>
+    <string name="BishopQuest_5_1_InProgress">Usirkan _dua sukubi_, anakku — %1$d daripada %2$d diusir. Jaga jiwa anda; bisikan mereka adalah racun manis.</string>
     <string name="BishopQuest_5_1_Prologue">Satu ujian lagi tersisa, yang paling sukar di antara semua. Neraka telah memperhatikan kerja anda, anakku, dan ia telah menghantar anak-anak perempuannya. _Sukubi_ berjalan di dewan-dewan yang dalam, dan bisikan mereka adalah racun yang manis. Usirkan _dua sukubi_, dan saya akan menyerahkan misteri-misteri keimaman kepada anda.</string>
     <string name="Bishop_bye">Saya akan mendoakan kesejahteraan kamu.</string>
     <string name="Bishop_great_bless">Rahmat besar - %d g</string>

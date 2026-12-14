@@ -1470,7 +1470,7 @@ Potrebbe bruciare?</string>
     <string name="Mob_StaFleeingStatus">Questo %s sta fuggendo.</string>
     <string name="Mob_StaFleeingStatus2">Questo %1$s fugge da %2$s</string>
     <string name="Mob_StaGuardStatus">Questo %s sta facendo la guardia</string>
-    <string name="Mob_StaHeroPartyStatus">Questo %1 sta seguendo il gruppo</string>
+    <string name="Mob_StaHeroPartyStatus">Questo %1$s sta seguendo il gruppo</string>
     <string name="Mob_StaHuntingStatus">Questo %s sta cacciando.</string>
     <string name="Mob_StaHuntingStatus2">Questo %1$s sta cacciando %2$s</string>
     <string name="Mob_StaPassiveStatus">Questo %s è passivo.</string>
