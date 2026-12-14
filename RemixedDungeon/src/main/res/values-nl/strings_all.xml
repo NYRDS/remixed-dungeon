@@ -338,6 +338,7 @@
     <string name="BoneSaw_Name">botenzaag</string>
     <string name="BoneShard_Info">Een scherpe botfragment geoogst uit een verslagen vijand. Deze fragmenten zijn verrassend duurzaam en nuttig voor ambacht.</string>
     <string name="BoneShard_Name">Botscherf</string>
+    <string name="BookOfTheRitual_Lich">De woorden glijden door je heen als water door een lijk. Ergens in de diepten glimlacht je oude meester en wordt sterker.</string>
     <string name="BookOfTheRitual_Story">Het ritueel is eenvoudig. De namen in de marge zijn de prijs. Je begrijpt nu waarom de kleibinding niet verbrandt: hij heeft al eens gebrand en onthoudt het.\nDe rest van de tekst weiger je hardop te lezen.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Wanneer gegooid naar de vijand, zal deze platte, gebogen, houten projectile terugkeren naar de handen van de werper.</string>
@@ -1214,6 +1215,7 @@
     <string name="KindOfBow_ChooseArrows">PIJLEN KIEZEN</string>
     <string name="KindOfBow_SelectArrowKind">Welke pijlen moet ik gebruiken?</string>
     <string name="KindOfWeapon_EquipCursed">je huivert als je grip onwillekeurig strakker wordt rond je %s</string>
+    <string name="KingArchive_Name">het archief van de koning</string>
     <string name="King_Defense">geparreerd</string>
     <string name="King_Desc">De laatste koning van de dwergen stond bekend om zijn diepe kennis van de processen van leven en dood. Hij had leden van zijn hof overtuigd om deel te nemen aan een ritueel, dat hen eeuwige jeugdigheid zou moeten schenken. Uiteindelijk was hij de enige die het kreeg - en een leger ondoden als bonus.</string>
     <string name="King_Gender">masculine</string>
@@ -1327,9 +1329,13 @@
     <string name="LibrarianNPC_Name">bibliothecaris</string>
     <string name="LibrarianNPC_Name_Objective">bibliothecaris</string>
     <string name="LibrarianQuest_1_InProgress">Het eerste rek weerstand nog steeds. _Drie Potions van Zuiverheid_, onthoud - de dungeon-winkels hebben ze soms op voorraad. En wees voorzichtig daar beneden: de zuiverheid maakt ook de lucht om je heen schoon, dus verspild het niet allemaal op één gaswolk.</string>
+    <string name="LibrarianQuest_1_Prologue">Oh! Een bezoeker... Vergeef de rommel. Ik bewaar deze bibliotheek, en de bibliotheek is... onwel.\nDe helft van de oude codexen is dichtgesmolten: een alchemist behandelde deze planken lang geleden als een kruidenrek, en de dampen hebben de pagina\'s aan elkaar geklebt. _Zuiveringselixer_ lost dat korstje op - er zouden er drie voor de eerste plank volstaan.\nEn een woord van waarschuwing: spat niet met _Levitatie_-dranken rond, wat de kleur je ook vertelt - het stof zal zweven, niet schoonmaken. Breng me de zuiverheid, en ik betaal in lege rollen, geschikt voor de arcaanse stijlus.</string>
+    <string name="LibrarianQuest_2_Epilogue">*De bibliotheekbewaarder bladert door de codexen, knikkend bij elke pagina.*\nJa... ja! Deze hebben overleefd. En je hebt dit verdiend: mijn eigen monocle, gepolijst tot het schittert. Er mee geeft een plank meer dan alleen codexen prijs - rollen ook, weggeglipt achter de boeken. Houd het dichtbij, houd het schoon. En blijf lezen.</string>
     <string name="LibrarianQuest_2_InProgress">De codices, onthoud - _drie van ze_. Draag de monocel, vind een boekenkast in de diepten, en bestudeer hem; wat de lens vindt, geeft de plank prijs. De monocel kwijt? Neem er een andere, ik heb een laadje vol. Breng gewoon... mijn codices naar huis.</string>
+    <string name="LibrarianQuest_4_Failed">*De bibliotheekbewaarder kijkt naar je, dan naar je lege handen, en schudt langzaam met zijn hoofd.*\nDus het boek heeft je toch gepakt. Het pakt iedereen anders - een geest, een ziel, een naam. Ga naar huis, held. Mijn onderzoek gaat verder zonder zijn laatste bladzijde.</string>
     <string name="LibrarianQuest_4_Waiting">Nog niet, nog niet... mijn onderzoek moet rijpen, en jouw reputatie ook. Kom terug wanneer de bergen stoppen met schudden - de roem van de golem-verslager reikt zelfs hier.</string>
     <string name="LibrarianTimer_Info">De oud-bibliothecaris\' nieuwste verzoek neemt ergens in de bibliotheek vorm aan - en je roem verspreidt zich nog steeds. Geef het tijd.</string>
+    <string name="Librarian_Upstairs_Sealed">De weg naar boven is verzegeld - de oude bibliotheekbewaarder bewaart de sleutel, en zijn prijs is een gunst.</string>
     <string name="LibraryBook_Description">Dit tome is werkelijk enorm. Het bevat alle kennis die avonturiers ontdekt en uit de kelder meegenomen hebben.</string>
     <string name="LibraryBook_Name">Bibliotheekboek</string>
     <string name="Lich_Desc">De necromancer heeft zijn dood gevonden in de diepten van de necropolis, en geleidelijk veranderden de kwade krachten die in zijn lichaam stroomden hem in een Lich. Een doodsmagiër, een willoze marionet, bestuurd door kwaadaardige krachten...</string>
@@ -1472,6 +1478,7 @@
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">dwerg monnik</string>
     <string name="Monk_Name_Objective">dwerg monnik</string>
+    <string name="Monocle_Info">Een lens met een messingomlijsting op een korte ketting. Als men het tegen een boekenplank houdt, wijst het soms naar een codex verborgen achter de boeken.</string>
     <string name="Monocle_Name">monocle</string>
     <string name="MoongraceBuff_Info">De lucht eromheen wordt meer verzadigd, wat een betere concentratie en het herstel van magische reserves mogelijk maakt.</string>
     <string name="MoongraceBuff_Name">Hemelse manna</string>
@@ -3147,6 +3154,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

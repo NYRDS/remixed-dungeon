@@ -1193,6 +1193,7 @@ by drazool from reddit</string>
     <string name="Journal_WellHealt">Giếng Sức Khỏe</string>
     <string name="Journal_WellTransmut">Giếng Chuyển Hóa</string>
     <string name="Keyring_Info">Đây là một vòng khóa đồng, cho phép bạn giữ tất cả chìa khóa riêng biệt khỏi những vật phẩm khác.</string>
+    <string name="Keyring_Name">vòng khóa</string>
     <string name="KindOfBow_ChooseArrows">CHỌN MŨI TÊN</string>
     <string name="KindOfBow_SelectArrowKind">Tôi nên dùng loại tên nào?</string>
     <string name="KindOfWeapon_EquipCursed">bạn nhăn mặt khi nắm chặt vô thức %s của mình</string>
@@ -1445,6 +1446,8 @@ by drazool from reddit</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">tu sĩ lùn</string>
     <string name="Monk_Name_Objective">tu sĩ lùn</string>
+    <string name="Monocle_Info">Một kính vi mô khung đồng trên một dây xích ngắn. Khi cắm lên kệ sách, nó đôi khi chỉ ra một codex bị giấu đằng sau các cuốn sách.</string>
+    <string name="Monocle_Name">kính một mắt</string>
     <string name="MoongraceBuff_Info">Không khí xung quanh trở nên bão hòa hơn, cho phép tập trung tốt hơn và hồi phục năng lượng ma thuật.</string>
     <string name="MoongraceBuff_Name">Manna thiên đường</string>
     <string name="Moongrace_Desc">Những loài cây này mọc ít ỏi và được biết đến như một nguồn phép thuật tự nhiên.</string>
@@ -1657,6 +1660,7 @@ by drazool from reddit</string>
     <string name="PotionOfMight_Info">Chiếc bình thần dược mạnh mẽ này sẽ chảy qua cơ bắp của bạn, vĩnh viễn tăng sức mạnh 1 điểm và máu 5 điểm.</string>
     <string name="PotionOfMight_Name">Bình Thuốc Mạnh Mẽ</string>
     <string name="PotionOfMight_StaApply">+1 lực, +5 máu</string>
+    <string name="PotionOfMindVision_Apply1">Bạn có thể cảm nhận được sự hiện diện của tâm trí các sinh vật khác!</string>
     <string name="PotionOfMindVision_Apply2">Bạn có thể cảm nhận được rằng bạn là sinh vật sống duy nhất trên tầng này lúc này.</string>
     <string name="PotionOfMindVision_Info">Sau khi uống loại này, trí tuệ của bạn sẽ được điều chỉnh theo dấu hiệu tâm linh của các sinh vật xa xôi, cho phép bạn cảm nhận sự hiện diện của sinh vật qua tường. Ngoài ra, bình thuốc này cũng cho phép bạn nhìn xuyên qua các bức tường và cánh cửa gần đó.</string>
     <string name="PotionOfMindVision_Name">Bình Thần dược Tầm nhìn tâm trí</string>
@@ -2207,6 +2211,7 @@ by drazool from reddit</string>
     <string name="SummonBeast_Info">Cố gắng triệu hồi một bầy thú dữ dội phục vụ cho mệnh lệnh của bạn.\nKết quả thực tế có thể khác biệt.</string>
     <string name="SummonBeast_Name">Gọi Thú</string>
     <string name="SummonDeathling_Info">Triệu hồi một tùy tùng bất tử. HP và sát thương của Nhóc Tử Thần tăng theo cấp độ anh hùng. \n\nGiới hạn triệu hồi: %1$d (+ 1 mỗi Cấp Độ Ma Thuật)</string>
+    <string name="SummonDeathling_Name">Triệu hồi Con tử vong</string>
     <string name="SungrassBuff_Info">Rễ đã mọc từ mặt đất, cung cấp các loại thảo dược chữa bệnh.</string>
     <string name="SungrassBuff_Name">Chữa lành thảo dược</string>
     <string name="Sungrass_Desc">Cỏ mặt trời nổi tiếng nhờ nhựa cây có tác dụng chữa lành.</string>
@@ -2324,6 +2329,7 @@ by drazool from reddit</string>
     <string name="Using_Failed_Because_Blind">Bạn không thể sử dụng \\&quot;%s\\&quot; khi đang bị mù.</string>
     <string name="Using_Failed_Because_Magic">Một phép thuật mạnh mẽ ngăn cản bạn sử dụng \&quot;%s\&quot;.</string>
     <string name="VampireSkull_Info">Mặt nạ này được làm từ hộp sọ vampire hoàn toàn tự nhiên. Thực tế nó là hộp sọ vampire... hộp sọ của vampire to đầu. Ghê rợn.</string>
+    <string name="VampireSkull_Name">Hộp sọ vampire</string>
     <string name="VertigoBuff_Info">Cảm giác choáng váng khiến đi thẳng trở nên khó khăn!</string>
     <string name="VertigoBuff_Name">Chóng mặt</string>
     <string name="View_Distance">Tầm nhìn</string>
@@ -2618,6 +2624,7 @@ by drazool from reddit</string>
     <string name="WndLibrary_Catalogue_Instruction">Vui lòng chọn một trong các danh mục dưới đây.</string>
     <string name="WndLibrary_Catalogue_Title">Thư viện</string>
     <string name="WndLibrary_Codex_Btn">Truyện kể</string>
+    <string name="WndLibrary_Group_Food">Thức ăn</string>
     <string name="WndLibrary_Items_Btn">Vật phẩm</string>
     <string name="WndLibrary_Levels_Btn">Hầm ngục</string>
     <string name="WndLibrary_Mobs_Btn">Quái vật</string>
@@ -3074,6 +3081,10 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
