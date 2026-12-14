@@ -2066,7 +2066,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ShieldBuffNotReady_Name">Shield isn\'t ready</string>
     <string name="ShieldBuffReady_Info">Perisai siap.</string>
     <string name="ShieldBuffReady_Name">방패 준비 완료</string>
-    <string name="ShieldInfoTemplate">Perisai: %1$c/%2$d</string>
+    <string name="ShieldInfoTemplate">이 방패는 들어오는 피해를 최대 %1$d만큼 막아냅니다. %2$d%%의 확률로요. 성공적인 방어 후 다시 준비되기까지 %3$3.1f초가 걸립니다.</string>
     <string name="ShieldStrTemplate">이 방패를 제대로 사용하기 위해서는 착용자에게 최소한 %1$d의 힘 수치가 필요합니다.</string>
     <string name="ShieldWeaponInfo">무기로 사용될 때 이 방패는 평균적으로 %1$d의 피해를 입힙니다.</string>
     <string name="Shielded_Defense">막음</string>
