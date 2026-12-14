@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="AC_Devour">التهام</string>
     <string name="AC_Dissect">تشريح</string>
@@ -43,7 +42,7 @@
     <string name="AmuletScene_Exit">مهمتي هنا انتهت</string>
     <string name="AmuletScene_Stay">لم أنتهِ بعد</string>
     <string name="AmuletScene_Txt">أخيراً تمسكه بين يديك، تميمة يندور. باستخدام قوتها يمكنك السيطرة على العالم أو جلب السلام والازدهار للناس أو أي شيء آخر. في أي حال، ستتغير حياتك للأبد وستنتهي اللعبة هنا. أو يمكنك البقاء مجرد بشري عادي لفترة أطول قليلاً.</string>
-    <string name="Amulet_Info">تعويذة ييندور هي أقوى قطعة أثرية معروفة من أصل مجهول. يُقال إنها قادرة على تحقيق أي رغبة إذا كانت إرادة صاحبها قوية بما يكفي لـ \"إقناعها\" بالقيام بذلك.</string>
+    <string name="Amulet_Info">تعويذة ييندور هي أقوى قطعة أثرية معروفة من أصل مجهول. يُقال إنها قادرة على تحقيق أي رغبة إذا كانت إرادة صاحبها قوية بما يكفي لـ \&quot;إقناعها\&quot; بالقيام بذلك.</string>
     <string name="Amulet_Name">تميمة يندور</string>
     <string name="AnesthesiaBuff_Info">لا يشعر بالألم ولا يستيقظ من الهجمات، لكنه لا يزال يتلقى الضرر.</string>
     <string name="Anesthesia_Cast">%s يسقط في نوم عميق بلا أحلام.</string>
@@ -132,7 +131,7 @@
     <string name="Bee_Name">نحلة</string>
     <string name="Bee_Name_Objective">نحلة</string>
     <string name="BellaNPC_Angry">كيف تجرؤ... أنت دهماء!</string>
-    <string name="BellaNPC_Desc">فتاة تبدو راقية جداً. مظهرها بالكامل يخبرك \"أنا جيدة جداً للجميع.\"</string>
+    <string name="BellaNPC_Desc">فتاة تبدو راقية جداً. مظهرها بالكامل يخبرك \&quot;أنا جيدة جداً للجميع.\&quot;</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">أنا لا أهتم بعامة الناس مثلك!</string>
     <string name="BellaNPC_Name_Objective">بيلا</string>
@@ -156,7 +155,7 @@
     <string name="BlackSkullOfMastery_Necromancer">اكسر التعويذة</string>
     <string name="BlackSkull_Deactivated">الجمجمة السوداء خامدة مرة أخرى...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">جمجمة صغيرة من السبج. كانت مصدر قوى مدينة الأموات، لكن بعد هزيمة الليش يبدو أنها فقدت كل قواها. ومع ذلك، حين تمسكها بين يديك، تمر فكرة غريبة في ذهنك: \"إنها جائعة\".</string>
+    <string name="BlackSkull_Info">جمجمة صغيرة من السبج. كانت مصدر قوى مدينة الأموات، لكن بعد هزيمة الليش يبدو أنها فقدت كل قواها. ومع ذلك، حين تمسكها بين يديك، تمر فكرة غريبة في ذهنك: \&quot;إنها جائعة\&quot;.</string>
     <string name="BlackSkull_Name">جمجمة سوداء</string>
     <string name="BlackSkull_Ressurrect">الجمجمة السوداء أقامت الوحش الميت ليخدمك!</string>
     <string name="Blacksmith_Blood1">يا إنسان! تريد أن تكون مفيدًا، أليس كذلك؟ خذ هذا المعول و_اقتل خفاشاً_ به، أحتاج دمه على رأسه. ماذا تقصد، كيف سأدفع لك؟ أنت جشع...\nحسناً، حسناً، ليس لدي مال لأدفع لك، لكن يمكنني القيام ببعض الحدادة لك. اعتبر نفسك محظوظاً، أنا الحدّاد الوحيد في الجوار.</string>
@@ -237,7 +236,7 @@
     <string name="ChampionOfAirBuff_Info">تمنح هذه السمة الكائن جوهر الرياح، مما يعزز رشاقته وبراعته في القتال. يصبح بطل الهواء خصماً هائلاً، قادراً على إطلاق هجمات سريعة ومدمرة يمكن أن تغير بسرعة مسار المعركة.</string>
     <string name="ChampionOfAirBuff_Name">بطل الهواء</string>
     <string name="ChampionOfEarthBuff_Info">يجسد بطل الأرض قوة لا تلين، حيث تعزز هذه السمة مقاومة المخلوق للضرر وتزيد من حيويته القصوى. يجعل هذا التحول منه خصمًا مرعبًا في الأعماق الغادرة، قادرًا على صد الهجمات بسهولة وتحمل معارك مطولة بعزيمة لا تلين.</string>
-    <string name="ChampionOfFireBuff_Info">\"منقوعًا بغضب اللهب، تضخّم هذه السمة شراسة المخلوق وبراعته القتالية. يبرز بطل النار كخصم مخيف، مطلقًا هجمات مدمرة يمكن أن تبتلع أعداءه في لهيب حارق، وتزرع الرعب في كل من يجرؤ على معارضته.</string>
+    <string name="ChampionOfFireBuff_Info">\&quot;منقوعًا بغضب اللهب، تضخّم هذه السمة شراسة المخلوق وبراعته القتالية. يبرز بطل النار كخصم مخيف، مطلقًا هجمات مدمرة يمكن أن تبتلع أعداءه في لهيب حارق، وتزرع الرعب في كل من يجرؤ على معارضته.</string>
     <string name="ChampionOfFireBuff_Name">بطل النار</string>
     <string name="ChampionOfWaterBuff_Info">يجسد بطل الماء قوة المحيطات التي لا تُقهر، مما يعزز مرونة وصلابة المخلوق. ونتيجة لذلك، يصبح خصمًا ثابتًا، قادرًا على تحمل وابل لا هوادة فيه من الهجمات والوقوف كحارس لا يتزعزع في وجه الشدائد.</string>
     <string name="ChaosArmor_Name">درع الفوضى</string>
@@ -343,7 +342,7 @@
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Name">خنجر</string>
     <string name="Damage_Reduction">تقليل الضرر</string>
-    <string name="DarkGold_Info">يُسمى هذا المعدن \"المظلم\" ليس بسبب لونه (فهو لا يختلف عن الذهب العادي)، بل لأنه يذوب في ضوء النهار، مما يجعله عديم الفائدة على السطح.</string>
+    <string name="DarkGold_Info">يُسمى هذا المعدن \&quot;المظلم\&quot; ليس بسبب لونه (فهو لا يختلف عن الذهب العادي)، بل لأنه يذوب في ضوء النهار، مما يجعله عديم الفائدة على السطح.</string>
     <string name="DarkGold_Name">خام الذهب الداكن</string>
     <string name="DarkSacrifice_Resist">ليس لك سلطة عليّ!</string>
     <string name="DarkVeilBuff_Info">حجاب من الظلام يحيط بالمالك، يستدعي روحًا في كل مرة يُصاب فيها الضرر.</string>
@@ -373,7 +372,7 @@
     <string name="DieHardSpell_Info">سيزيد مؤقتاً من تجديدك مما يجعلك قوياً حقاً.</string>
     <string name="DieHardSpell_Name">موت صعب</string>
     <string name="Displacement_Txt">%s الإزاحة</string>
-    <string name="DoctorArmor_Info">تسمح هذه الدروع الخاصة بطبيب الطاعون باستخدام قدرة \"سحابة الميزما\"، التي تطلق غازاً ساماً يسمم ويضعف ويشوش الأعداء. الطبيب، المحمي بقناعه، منيع ضد هذه التأثيرات.</string>
+    <string name="DoctorArmor_Info">تسمح هذه الدروع الخاصة بطبيب الطاعون باستخدام قدرة \&quot;سحابة الميزما\&quot;، التي تطلق غازاً ساماً يسمم ويضعف ويشوش الأعداء. الطبيب، المحمي بقناعه، منيع ضد هذه التأثيرات.</string>
     <string name="DoctorArmor_Name">ثوب الطبيب</string>
     <string name="DogeMask_Name">قناع دوغ</string>
     <string name="DreadKnight_Gender">masculine</string>
@@ -491,7 +490,7 @@
     <string name="GoldenStatue_Name_Objective">تمثال ذهبي</string>
     <string name="GoldenSword_Gender">masculine</string>
     <string name="GoldenSword_Name">سيف ذهبي</string>
-    <string name="Golem_Desc">حاول القزم دمج معرفتهم بالآليات مع قوتهم المكتشفة حديثاً في ربط العناصر. استخدموا أرواح الأرض كـ \"روح\" لأجساد الغوليم الميكانيكية، والتي كان يُعتقد أنها الأكثر قابلية للسيطرة. على الرغم من ذلك، فإن أصغر خطأ في الطقوس قد يتسبب في اندلاع.</string>
+    <string name="Golem_Desc">حاول القزم دمج معرفتهم بالآليات مع قوتهم المكتشفة حديثاً في ربط العناصر. استخدموا أرواح الأرض كـ \&quot;روح\&quot; لأجساد الغوليم الميكانيكية، والتي كان يُعتقد أنها الأكثر قابلية للسيطرة. على الرغم من ذلك، فإن أصغر خطأ في الطقوس قد يتسبب في اندلاع.</string>
     <string name="Golem_Gender">masculine</string>
     <string name="Golem_Name">غول</string>
     <string name="Golem_Name_Objective">غوليم</string>
@@ -753,6 +752,7 @@
     <string name="MimicPie_Name_Objective">ميميكي</string>
     <string name="Mimic_Gender">masculine</string>
     <string name="Mimic_Name_Objective">المموه</string>
+    <string name="MindVisionBuff_Info">الرؤية الداخلية تسمح برؤية حركة جميع الكائنات الحية في الطابق بوضوح.</string>
     <string name="MirrorImage_Desc">هذا الوهم يشبهك كثيرًا، لكنه شاحب بعض الشيء ويومض قليلاً.</string>
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">ثنائي</string>
@@ -850,7 +850,7 @@
     <string name="PlagueDoctorQuest_4_2_InProgress">أحضر خمسة _كوبولدز-مجمدين_ ميتين! أجسادهم المتجمدة تحمل المفتاح لفتح أسرار سحرهم المبرد!</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*تتشتت أفكاره وهو يتحدث، ويصبح صوته أكثر هدوءاً، بالكاد همس.* أحضر لي اثنتين من *السُّكُّبات*... أحياء. قوتهن... آسر.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*يتمتم، صوته يتكسر مثل غصن هش*. أ-أه، _سوكوبوس_! اثنتان... نعم، اثنتان، حيتان! إنه... همهمة... لأجل بحثي! أنت ترى... فرموناتهما... إنه أمر حاسم لفهم التوازن الدقيق لـ... آه... *يتوقف، يده العظمية تمتد لتعديل قناعه بتوتر، عيناه تحدقان בך בעוצמה קדחנית.* جوهرهما... إنه لغز... لغز جميل، غامض! *يسعل بعنف، محاولًا استعادة رباطة جأشه.* أعدك، لإحضارك اثنين من هؤلاء... الكائنات... ستحظى بامتنانِي الأبدي. اعتبره... نعمة للمعرفة! نعم! من أجل المعرفة!</string>
-    <string name="PlagueDoctorQuest_AllDone">*أطلق ضحكة جافة وصاخبة.* \"أفعالك، لقد كشفت أسرارًا لا تُقاس! المعرفة المكتسبة... تنبض بداخلي، سمفونية من الاكتشاف. لكن المعرفة،\" يضيفها بصوت منخفض، همس متآمر، \"المعرفة هي قوة. والقوة... آه... إنها إكسير مسكر للغاية.\" يحدق فيك بتركيز للحظة، وعيناه الجمشتية تحترقان بشدة حماسية. \"ربما،\" يهمس، \"ستتقاطع طرقنا مرة أخرى. فما زالت هناك... ألغاز... تنتظر كشفها.\"</string>
+    <string name="PlagueDoctorQuest_AllDone">*أطلق ضحكة جافة وصاخبة.* \&quot;أفعالك، لقد كشفت أسرارًا لا تُقاس! المعرفة المكتسبة... تنبض بداخلي، سمفونية من الاكتشاف. لكن المعرفة،\&quot; يضيفها بصوت منخفض، همس متآمر، \&quot;المعرفة هي قوة. والقوة... آه... إنها إكسير مسكر للغاية.\&quot; يحدق فيك بتركيز للحظة، وعيناه الجمشتية تحترقان بشدة حماسية. \&quot;ربما،\&quot; يهمس، \&quot;ستتقاطع طرقنا مرة أخرى. فما زالت هناك... ألغاز... تنتظر كشفها.\&quot;</string>
     <string name="PlagueDoctor_Desc">جسد هذا الشخص الحدباء بأكمله مخفي تحت بذلة جلدية. كما تفوح منه رائحة مرّة من الأدوية و... الثوم؟</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">طبيب الطاعون</string>
@@ -990,7 +990,7 @@
     <string name="SacrificialSword_Gender">masculine</string>
     <string name="SacrificialSword_Info">وهذا السيف البرونزي القديم المغطى ببقع الصدأ يبدو للوهلة الأولى عديم الفائدة تماماً. لكن قوى قديمة وأصلية نائمة في داخله. هذه القوى يمكنها أن تحول أي مخلوق تقريباً إلى عبد بلا إرادة. ما عليك إلا إيجاد الطريقة المناسبة لإيقاظها...</string>
     <string name="SacrificialSword_Name">سيف التضحية</string>
-    <string name="SantaHat_Info">لا شيء يضعك في مزاج \"استكشاف الزنزانات\" مثل القبعة الحريرية الحمراء لسانتا، سيد الأعماق.</string>
+    <string name="SantaHat_Info">لا شيء يضعك في مزاج \&quot;استكشاف الزنزانات\&quot; مثل القبعة الحريرية الحمراء لسانتا، سيد الأعماق.</string>
     <string name="ScaleArmor_Desc">تخلق القشور المعدنية المخيطة على سترة جلدية درعاً مرناً، ولكنه يوفر الحماية.</string>
     <string name="ScaleArmor_Name">درع حرشفي</string>
     <string name="ScarecrowNPC_Gender">neuter</string>
@@ -1025,7 +1025,7 @@
     <string name="ScrollOfWeaponUpgrade_Info">سيؤدي هذا المخطوطة إلى ترقية سلاح قتال قريب، مما يحسن جودته. على عكس مخطوطة الترقية العادية، لن يدمر هذا الإصدار المتخصص أي سحر على السلاح. بل على العكس، قادر على إضفاء سحر عشوائي على سلاح غير مسحور.</string>
     <string name="ScrollOfWeaponUpgrade_Name">مخطوطة ترقية السلاح</string>
     <string name="Scroll_Blinded">لا يمكنك قراءة لفافة بينما أنت أعمى</string>
-    <string name="Scroll_Name">لفافة \"%s\"</string>
+    <string name="Scroll_Name">لفافة \&quot;%s\&quot;</string>
     <string name="Scroll_Runes_12">أنسوز</string>
     <string name="Scroll_Runes_13">إيفاز</string>
     <string name="Scroll_Runes_2">لاغوز</string>
@@ -1100,10 +1100,10 @@
     <string name="SoulShard_Gender">masculine</string>
     <string name="Spear_Gender">neuter</string>
     <string name="SpeedBuff_Name">سرعة</string>
-    <string name="SpellBook_Info_Identified">في هذه الصفحات اكتشفت النص الكامل للتعويذة \"%1$s\".\n\" %2$s \"</string>
+    <string name="SpellBook_Info_Identified">في هذه الصفحات اكتشفت النص الكامل للتعويذة \&quot;%1$s\&quot;.\n\&quot; %2$s \&quot;</string>
     <string name="Spell_SelectACell">اختر خلية مستهدفة.</string>
     <string name="Spell_SelectAChar">اختر هدفًا.</string>
-    <string name="Spells_NotEnoughSP">ليس لديك ما يكفي من المانا لإلقاء تعويذة \"%1$s\".</string>
+    <string name="Spells_NotEnoughSP">ليس لديك ما يكفي من المانا لإلقاء تعويذة \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">لا يمكنك تنفيذ %s عندما تنفصل روحك عن جسدك.</string>
     <string name="Spells_NotTooFast">%s ليس جاهزًا للاستخدام بعد</string>
     <string name="Spells_SummonLimitReached">%1$s: تم الوصول لحد الاستدعاء (الحد الأقصى الحالي: %2$d)!</string>
@@ -1141,7 +1141,7 @@
     <string name="StartScene_New">لعبة جديدة</string>
     <string name="StartScene_No">لا، العودة إلى القائمة الرئيسية</string>
     <string name="StartScene_UnlockElf">لإلغاء قفل هذا الصنف، اهزم ملك الدايفز زعيمًا باستخدام أي صنف آخر</string>
-    <string name="StartScene_WinGame">لفتح \"التحديات\"، أكمل اللعبة مع أي فئة شخصية.</string>
+    <string name="StartScene_WinGame">لفتح \&quot;التحديات\&quot;، أكمل اللعبة مع أي فئة شخصية.</string>
     <string name="Statue_Desc">قد تظن أنها مجرد تمثال قبيح آخر في هذا الزنزانة، لكن عينيها الحمراء المتوهجة تكشف حقيقتهما. بينما التمثال نفسه مصنوع من الحجر، الـ _%s_ الذي يحمله يبدو حقيقياً.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">تمثال متحرك</string>
@@ -1196,7 +1196,7 @@
     <string name="TownGuardNPC_Name_Objective">حارس مدينة</string>
     <string name="TownPortal_Info">هذه التعويذة تسمح لك بالعودة الفورية إلى مكان آمن. ومع ذلك، قد تمنعك مصادر سحرية قوية قريبة من العمل كما هو مقصود.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
-    <string name="TownsfolkMovieNPC_Message">هل تعرف تلك الخدمة الخاصة التي تقدمها \"المسارح السينمائية\"؟ للأسف يطلبون شيئاً غريباً يسمى \"الإنترنت\"، لم أسمع به قط من قبل.</string>
+    <string name="TownsfolkMovieNPC_Message">هل تعرف تلك الخدمة الخاصة التي تقدمها \&quot;المسارح السينمائية\&quot;؟ للأسف يطلبون شيئاً غريباً يسمى \&quot;الإنترنت\&quot;، لم أسمع به قط من قبل.</string>
     <string name="TownsfolkNPC_Desc">أحد السكان المحليين. رغم أنه يبدو من عامة الناس بوضوح، تبدو ملابسه باهظة الثمن.</string>
     <string name="TownsfolkNPC_Gender">masculine</string>
     <string name="TownsfolkNPC_Message1">آه! مغامر آخر، يا لها من مفاجأة سارة! تأكد من نهب أكبر قدر ممكن من الأشياء الثمينة!</string>
@@ -1217,7 +1217,7 @@
     <string name="Typical_Damage">الضرر المعتاد</string>
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name_Objective">قزم ميت حي</string>
-    <string name="Using_Failed_Because_Magic">سحر قوي يمنعك من استخدام \"%s\".</string>
+    <string name="Using_Failed_Because_Magic">سحر قوي يمنعك من استخدام \&quot;%s\&quot;.</string>
     <string name="VertigoBuff_Info">الشعور بالدوار يجعل المشي في خط مستقيم أكثر صعوبة!</string>
     <string name="VertigoBuff_Name">دوار</string>
     <string name="VileEssence_Info">جوهر مركز من الفساد تم حصاده من عدو مهزوم. ينبض هذا الجوهر المظلم بطاقة خبيثة ويُقدّر كثيرًا في العمليات الكيميائية.</string>
@@ -1337,7 +1337,7 @@
     <string name="WndLocalModInstall_title">تثبيت التعديل من دليل محلي</string>
     <string name="WndModSelect_AreYouSure">جاري حذف المود: %s، هل أنت متأكد؟</string>
     <string name="WndModSelect_ReallyDelete">حذف حقاً؟</string>
-    <string name="WndMovieTheatre_Instruction">مرحباً بك في مسرح الأفلام الخاص بنا! نقدم خدمة مميزة حيث يمكنك مشاهدة فيلم خاص يسمى \"إعلان\" مجاناً. وإذا شاهدته بالكامل، ستحصل على مكافأة قدرها %d عملة ذهبية!</string>
+    <string name="WndMovieTheatre_Instruction">مرحباً بك في مسرح الأفلام الخاص بنا! نقدم خدمة مميزة حيث يمكنك مشاهدة فيلم خاص يسمى \&quot;إعلان\&quot; مجاناً. وإذا شاهدته بالكامل، ستحصل على مكافأة قدرها %d عملة ذهبية!</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">اختر الحيوان الأليف</string>
     <string name="WndPlayGames_BackupProgress">نسخ احتياطي لتقدم اللعبة</string>
@@ -1545,6 +1545,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

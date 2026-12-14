@@ -473,6 +473,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_Hit_0">%1$s đánh trúng %2$s</string>
     <string name="Char_Hit_1">%1$s đánh %2$s</string>
     <string name="Char_Hit_2">%1$s đánh trúng %2$s</string>
+    <string name="Char_Kill_0">%s đã giết bạn...</string>
     <string name="Char_Kill_1">%s đã giết ngươi...</string>
     <string name="Char_Name">quái vật</string>
     <string name="Char_Name_Objective">quái vật</string>
@@ -3072,6 +3073,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
