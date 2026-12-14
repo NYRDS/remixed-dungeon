@@ -29,7 +29,15 @@ def server_command(port: str = "8080"):
         # suites' mod-data fixtures (alchemy recipes, doctor quest items)
         # 404; use the assets-bundled jar (headlessShadowJar) so the mod
         # resolves on CI too
-        return (["java", "-jar", os.path.abspath(jar), "--webserver=" + port,
+        # --add-opens: lua scripts iterate java collections from the engine
+        # (alchemy.lua ensureLoaded -> MobFactory.getAllMobNames():iterator()),
+        # and luaj's reflection needs java.base/java.util opened - without it
+        # the first alchemy call dies with InaccessibleObjectException and
+        # python-tests fails its Alchemy step (red since the jar launch path
+        # landed; the sweep script and build.gradle jvmArgs both carry the
+        # same flag, this launcher was the odd one out)
+        return (["java", "--add-opens", "java.base/java.util=ALL-UNNAMED",
+                 "-jar", os.path.abspath(jar), "--webserver=" + port,
                  "--fps=5", "--mod=Remixed"], os.path.abspath(game_dir))
     return (["./gradlew", "-p", "RemixedDungeonDesktop", "runDesktopGameWithWebServer",
              "--args=--webserver=" + port + " --minimized"], project_root)
