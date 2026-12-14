@@ -1322,7 +1322,9 @@
     <string name="LibrarianNPC_Message_Not_Ready">Ik... ik... het spijt me, de bibliotheek is nog niet open...</string>
     <string name="LibrarianNPC_Name">bibliothecaris</string>
     <string name="LibrarianNPC_Name_Objective">bibliothecaris</string>
+    <string name="LibrarianQuest_1_InProgress">Het eerste rek weerstand nog steeds. _Drie Potions van Zuiverheid_, onthoud - de dungeon-winkels hebben ze soms op voorraad. En wees voorzichtig daar beneden: de zuiverheid maakt ook de lucht om je heen schoon, dus verspild het niet allemaal op één gaswolk.</string>
     <string name="LibrarianQuest_2_InProgress">De codices, onthoud - _drie van ze_. Draag de monocel, vind een boekenkast in de diepten, en bestudeer hem; wat de lens vindt, geeft de plank prijs. De monocel kwijt? Neem er een andere, ik heb een laadje vol. Breng gewoon... mijn codices naar huis.</string>
+    <string name="LibrarianQuest_4_Waiting">Nog niet, nog niet... mijn onderzoek moet rijpen, en jouw reputatie ook. Kom terug wanneer de bergen stoppen met schudden - de roem van de golem-verslager reikt zelfs hier.</string>
     <string name="LibraryBook_Description">Dit tome is werkelijk enorm. Het bevat alle kennis die avonturiers ontdekt en uit de kelder meegenomen hebben.</string>
     <string name="LibraryBook_Name">Bibliotheekboek</string>
     <string name="Lich_Desc">De necromancer heeft zijn dood gevonden in de diepten van de necropolis, en geleidelijk veranderden de kwade krachten die in zijn lichaam stroomden hem in een Lich. Een doodsmagiër, een willoze marionet, bestuurd door kwaadaardige krachten...</string>
@@ -1465,6 +1467,7 @@
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">dwerg monnik</string>
     <string name="Monk_Name_Objective">dwerg monnik</string>
+    <string name="Monocle_Name">monocle</string>
     <string name="MoongraceBuff_Info">De lucht eromheen wordt meer verzadigd, wat een betere concentratie en het herstel van magische reserves mogelijk maakt.</string>
     <string name="MoongraceBuff_Name">Hemelse manna</string>
     <string name="Moongrace_Desc">Deze planten groeien in kleine aantallen en worden gekend als een bron van natuurlijke magie.</string>
@@ -1644,6 +1647,7 @@
     <string name="Poison_Name_0">Giftig %s</string>
     <string name="Poison_Name_1">Giftig %s</string>
     <string name="Poison_Name_2">Vergiftigde %s</string>
+    <string name="PolishedMonocle_Name">gepolijst monocle</string>
     <string name="PortalExit_Desc">Deze portal brengt je naar het eerste niveau van de %s.</string>
     <string name="PortalExit_Desc_IceCaves">IJsgrotten</string>
     <string name="PortalExit_Desc_Necropolis">Necropolis</string>
@@ -3138,6 +3142,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 
