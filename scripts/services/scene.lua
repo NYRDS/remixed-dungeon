@@ -13,8 +13,27 @@ local GameControl = luajava.bindClass("com.nyrds.pixeldungeon.utils.GameControl"
 
 local autoTestAi = require "scripts.userServices.autoTestAi"
 
-local levels = RPD.DungeonGenerator:getLevelsList()
-local levelsSize = levels:size()
+-- Hop list: levels the bot can enter cold. PredesignedLevels (the town hub
+-- family) resolve a direct changeLevel through the graph to the 0x0 root
+-- placeholder -> Level.create "too small for regular level" -> rescue mode
+-- noise (12-14 QA round: this was the whole soak stderr error budget). They
+-- stay covered by the ui_audit window pass and the mob sweep instead.
+local HOP_SKIP_KIND = "PredesignedLevel"
+
+local function buildHopList()
+    local hop = {}
+    local raw = RPD.DungeonGenerator:getLevelsList()
+    for i = 0, raw:size() - 1 do
+        local id = raw:get(i)
+        if RPD.DungeonGenerator:getLevelKind(id) ~= HOP_SKIP_KIND then
+            hop[#hop + 1] = id
+        end
+    end
+    return hop
+end
+
+local levels = buildHopList()
+local levelsSize = #levels
 local currentLevel = 0
 local framesOnLevel = 0
 local framesOnScene = 0
@@ -86,7 +105,7 @@ local function levelsTestModeOnStep(self, scene)
                 -- (hero never ready again, isReady-gated code unreachable)
                 hero:readyAndIdle()
 
-                local nextLevelId = levels:get(currentLevel)
+                local nextLevelId = levels[currentLevel + 1] -- lua 1-based
                 --nextLevelId = 'Rat5'
                 RPD.glog("trying level: %s", nextLevelId)
                 GameControl:changeLevel(nextLevelId)
@@ -101,11 +120,11 @@ local function levelsTestModeOnStep(self, scene)
 
     if scene == "TitleScene" and framesOnScene > 2 then
         currentLevel = 0
-        levels = RPD.DungeonGenerator:getLevelsList()
-        -- re-capture the size with the list: the registry can change between
+        -- re-capture the list: the registry can change between
         -- module load and here (mod levels registering late/failing), and a
-        -- stale size makes levels:get() throw IOOBE every frame, wedging the bot
-        levelsSize = levels:size()
+        -- stale size makes levels:get() throw IOOBE, wedging the bot
+        levels = buildHopList()
+        levelsSize = #levels
         local classes = {"WARRIOR","MAGE","ROGUE","HUNTRESS","ELF","NECROMANCER","GNOLL","PRIEST","DOCTOR"}
         local difficulties = { 0, 1, 2, 3 } -- Snail, Rat, Gnoll, Crab
         local heroClass = classes[math.random(1, #classes)]
