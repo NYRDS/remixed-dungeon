@@ -222,11 +222,11 @@ public class StartScene extends PixelScene {
         unlock = PixelScene.createMultiline(GuiProperties.titleFontSize());
         add(unlock);
 
-        huntressUnlocked = Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_3) || (GamePreferences.donated() >= 1);
-        elfUnlocked = Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_4) || (GamePreferences.donated() >= 2);
-        gnollUnlocked = Badges.isUnlocked(Badges.Badge.GNOLL_UNLOCKED) || (GamePreferences.donated() >= 3);
-        doctorUnlocked = Badges.isUnlocked(Badges.Badge.DOCTOR_QUEST_COMPLETED) || (GamePreferences.donated() >= 3);
-        priestUnlocked = Badges.isUnlocked(Badges.Badge.PRIEST_QUEST_COMPLETED) || (GamePreferences.donated() >= 3);
+        huntressUnlocked = Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_3) || (GamePreferences.supporterLevel() >= 1);
+        elfUnlocked = Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_4) || (GamePreferences.supporterLevel() >= 2);
+        gnollUnlocked = Badges.isUnlocked(Badges.Badge.GNOLL_UNLOCKED) || (GamePreferences.supporterLevel() >= 3);
+        doctorUnlocked = Badges.isUnlocked(Badges.Badge.DOCTOR_QUEST_COMPLETED) || (GamePreferences.supporterLevel() >= 3);
+        priestUnlocked = Badges.isUnlocked(Badges.Badge.PRIEST_QUEST_COMPLETED) || (GamePreferences.supporterLevel() >= 3);
 
         ExitButton btnExit = new ExitButton();
         btnExit.setPos(Camera.main.width - btnExit.width(), 0);

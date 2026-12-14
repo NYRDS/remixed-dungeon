@@ -1,0 +1,20 @@
+[Unit]
+Description=Remixed Dungeon Boosty subscriber entitlement service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nyrds
+EnvironmentFile=/etc/default/rpd-boosty
+ExecStart=/usr/bin/python3 /opt/rpd-boosty/rpd_boosty_service.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/rpd-boosty
+
+[Install]
+WantedBy=multi-user.target

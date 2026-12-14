@@ -181,7 +181,7 @@ public class Accessory {
                 return false;
             }
         }
-        return GamePreferences.donated() == 4
+        return GamePreferences.supporterLevel() == 4
             || Preferences.INSTANCE.getString(prefProperty(), Utils.EMPTY_STRING).equals(kind);
     }
 

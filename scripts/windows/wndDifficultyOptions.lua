@@ -24,7 +24,10 @@ wndDifficultyOptions.difficulties = difficulties
 function wndDifficultyOptions.show(startScene)
     local t = function(id) return RPD.textById(id) end
 
-    local noAds = GamePreferences:donated() > 0 or not Utils:isAndroid()
+    local noAds = GamePreferences:donated() > 0
+        or GamePreferences:vkPlayNoAds()
+        or GamePreferences:boostyNoAds()
+        or not Utils:isAndroid()
 
     local labels = {
         noAds and t("StartScene_DifficultyEasyNoAds") or t("StartScene_DifficultyEasy"),
