@@ -251,6 +251,10 @@ def db():
             "code TEXT NOT NULL, sub_id TEXT NOT NULL, added_at INTEGER NOT NULL,"
             "PRIMARY KEY (code))"
         )
+        _db.execute(
+            "CREATE TABLE IF NOT EXISTS handled_messages ("
+            "dkey TEXT PRIMARY KEY, handled_at INTEGER NOT NULL)"
+        )
         _db.commit()
     return _db
 
@@ -291,10 +295,167 @@ def bind_code(sub_id: str, code: str):
     return "bound"
 
 
+def drop_binding(sub_id: str, code: str = None):
+    """Remove a binding owned by sub_id: the specific code, or the oldest
+    one when code is None (the DM 'unbind' command). Returns the dropped
+    code or None when there was nothing to drop."""
+    with _db_lock:
+        if code is not None:
+            code = normalize_code(code)
+            row = db().execute(
+                "SELECT code FROM bindings WHERE code = ? AND sub_id = ?",
+                (code, sub_id),
+            ).fetchone()
+            if row is None:
+                return None
+            db().execute("DELETE FROM bindings WHERE code = ?", (row[0],))
+            db().execute("DELETE FROM cap_rejected WHERE code = ?", (row[0],))
+            db().commit()
+            sys.stderr.write("inbox: unbound %s (sub %s)\n" % (row[0], sub_id))
+            return row[0]
+        row = db().execute(
+            "SELECT code FROM bindings WHERE sub_id = ? ORDER BY added_at ASC LIMIT 1",
+            (sub_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        db().execute("DELETE FROM bindings WHERE code = ?", (row[0],))
+        db().execute("DELETE FROM cap_rejected WHERE code = ?", (row[0],))
+        db().commit()
+    sys.stderr.write("inbox: unbound oldest %s (sub %s)\n" % (row[0], sub_id))
+    return row[0]
+
+
+def reply_dialog(reply_target: str, text: str):
+    """Best-effort DM confirmation back to the sender. The write-side shape
+    (POST /v1/dialog/{id}/message) was live-verified on 2026-11-22; the exact
+    body field is unconfirmed - try the likely ones, log on total failure.
+    Refreshes the session once on 401 like the GET path."""
+    for attempt in (0, 1):
+        saw_401 = False
+        for field in ("text", "message", "content"):
+            body = urllib.parse.urlencode({field: text}).encode()
+            req = urllib.request.Request(
+                f"https://api.boosty.to/v1/dialog/{reply_target}/message",
+                data=body,
+                headers={"Authorization": "Bearer " + _tokens["access"],
+                         "Content-Type": "application/x-www-form-urlencoded",
+                         "User-Agent": "rpd-playerid/1.0"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    if resp.status < 300:
+                        return True
+            except urllib.error.HTTPError as exc:
+                if exc.code == 401:
+                    saw_401 = True
+                    break
+                sys.stderr.write("inbox: reply via %s failed: %r\n" % (field, exc))
+            except Exception as exc:
+                sys.stderr.write("inbox: reply via %s failed: %r\n" % (field, exc))
+        if attempt == 0 and saw_401:
+            try:
+                refresh_session()
+            except Exception as exc:
+                sys.stderr.write("inbox: reply refresh failed: %r\n" % (exc,))
+                return False
+        else:
+            break
+    return False
+
+
+UNBIND_RE = re.compile(r"\bunbind\b", re.IGNORECASE)
+
+
+def handle_dialog_text(sub_id: str, text: str, reply, mark_handled):
+    """Act on one DM from an active subscriber. Codes bind silently; the
+    explicit 'unbind' command drops the named code (or the oldest binding);
+    a bare code NEVER unbinds (a confused re-send must not unlink a working
+    device). Anything that replied is deduped via mark_handled so the 30-min
+    re-scan never double-acts."""
+    codes = [m.group(0) for m in CODE_RE.finditer(text.upper())]
+
+    if UNBIND_RE.search(text):
+        if codes:
+            code = normalize_code(codes[0])
+            dropped = drop_binding(sub_id, code)
+            if dropped is not None:
+                with _db_lock:
+                    left = db().execute(
+                        "SELECT COUNT(*) FROM bindings WHERE sub_id = ?", (sub_id,)
+                    ).fetchone()[0]
+                reply("Unlinked %s. Linked devices now: %d of %d. "
+                      "To link it again, send its code in a new message."
+                      % (fmt_code(dropped), left, BIND_CAP))
+                mark_handled()
+                return
+            # a code that was just cap-rejected: "unbind THIS" means make room
+            # for it - drop the oldest and bind it on the spot
+            with _db_lock:
+                rej = db().execute(
+                    "SELECT 1 FROM cap_rejected WHERE code = ? AND sub_id = ?",
+                    (code, sub_id),
+                ).fetchone()
+            if rej:
+                dropped = drop_binding(sub_id)
+                result = bind_code(sub_id, code)
+                if dropped is not None and result == "bound":
+                    reply("Unlinked the oldest device and linked %s instead. "
+                          "In the game, tap Check." % fmt_code(code))
+                elif result == "bound":
+                    reply("Linked %s. In the game, tap Check." % fmt_code(code))
+                else:
+                    reply("Could not link %s - send just the code in a new "
+                          "message and try Check in the game." % fmt_code(code))
+                mark_handled()
+                return
+            reply("That code is not among your linked devices. "
+                  "Send just 'unbind' to unlink the oldest one.")
+            mark_handled()
+            return
+
+        dropped = drop_binding(sub_id)
+        if dropped is None:
+            reply("No linked devices found for your subscription.")
+        else:
+            with _db_lock:
+                left = db().execute(
+                    "SELECT COUNT(*) FROM bindings WHERE sub_id = ?", (sub_id,)
+                ).fetchone()[0]
+            reply("Unlinked the oldest device (%s). Linked devices now: %d of %d."
+                  % (fmt_code(dropped), left, BIND_CAP))
+        mark_handled()
+        return
+
+    for code in codes:
+        result = bind_code(sub_id, code)
+        if result == "cap":
+            reply("Three devices are already linked to your subscription. "
+                  "Send the word 'unbind' to unlink the oldest one, then "
+                  "resend this code in a new message.")
+            mark_handled()
+            return
+
+
+def fmt_code(normalized: str) -> str:
+    """RPDABCDEFGHJK -> RPD-ABCDE-FGHJK for the reply text."""
+    return "%s-%s-%s" % (normalized[0:3], normalized[3:8], normalized[8:13])
+
+
+def msg_key(sub_id: str, last: dict, text: str) -> str:
+    """Dedup key for a handled message: falls back to the text hash when the
+    record carries no id/timestamp (same text from one sub then stays handled;
+    the deploy-time probe can upgrade this to real message ids)."""
+    uid = last.get("id") or last.get("createdAt") or last.get("created_at") or ""
+    raw = f"{sub_id}|{uid}|{text}"
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 def scan_dialogs():
-    """Read the inbox; bind codes found in last messages of active subscribers.
-    Shape-tolerant: the dialog API read side was never live-verified - log one
-    raw sample if nothing matches the expected fields, fix at deploy time."""
+    """Read the inbox; act on last messages of active subscribers (bind codes,
+    'unbind' command). Shape-tolerant: the dialog API read side was never
+    live-verified - log one raw sample if nothing matches the expected
+    fields, fix at deploy time."""
     dialogs = []
     offset = 0
     while True:
@@ -309,6 +470,7 @@ def scan_dialogs():
     for d in dialogs:
         sender = d.get("user") or {}
         sub_id = str(sender.get("id") or d.get("id") or "")
+        reply_target = str(d.get("id") or sender.get("id") or "")
         last = d.get("lastMessage") or d.get("last_message") or {}
         text = ""
         for key in ("content", "text", "message", "body"):
@@ -320,9 +482,31 @@ def scan_dialogs():
         if not sub_id or not text:
             continue
         if active_sub(sub_id) is None:
-            continue  # only active subscribers may create bindings
-        for m in CODE_RE.finditer(text.upper()):
-            bind_code(sub_id, m.group(0))
+            continue  # only active subscribers may bind or unbind
+        key = msg_key(sub_id, last, text)
+        with _db_lock:
+            seen = db().execute(
+                "SELECT 1 FROM handled_messages WHERE dkey = ?", (key,)
+            ).fetchone()
+        if seen:
+            continue
+        handled = [False]
+
+        def mark_handled():
+            handled[0] = True
+
+        def reply(message):
+            if reply_dialog(reply_target, message):
+                handled[0] = True
+
+        handle_dialog_text(sub_id, text, reply, mark_handled)
+        if handled[0]:
+            with _db_lock:
+                db().execute(
+                    "INSERT OR REPLACE INTO handled_messages (dkey, handled_at) VALUES (?, ?)",
+                    (key, int(time.time())),
+                )
+                db().commit()
 
     if not saw_message_field and dialogs and not _shape_logged[0]:
         _shape_logged[0] = True
