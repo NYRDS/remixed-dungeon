@@ -13,6 +13,88 @@ the running state doc.
 Serving setup: `python3 RemixedDungeonHtml/make_webapp.py --skip-build` then
 `python3 RemixedDungeonHtml/serve.py --port 8081` → http://127.0.0.1:8081
 
+## Session 16 (2026-12-15): QA pass revived the html target; lazy loading; mobile shell
+
+The html target had been silently dead since ~Dec 13 - nobody rebuilt it after
+the 12-13 save-epic / worker rounds (last green generateJavaScript was Dec 1;
+the 12-14 mp3 commit only repackaged the STALE JS). Three stacked problems, all
+fixed on master / the teavm fork branch:
+
+1. **Stale-JS trap** (tooling): make_webapp.py silently reused a month-old
+   build/generated/teavm/js/teavm-app.js. Now prints a warning when the
+   reused JS is >24h old. Lesson: QA boots need MAKE_WEBAPP_BUILD=1.
+
+2. **Classlib-incompatible APIs** (b883bcffd, master): the 12-13/14 rounds
+   used java.util.concurrent / java.security APIs the TeaVM classlib lacks.
+   SaveIO rewritten on a raw daemon Thread + ArrayBlockingQueue + wait/notify
+   flush (explicit SaveIO.flush(3000) at platform exit paths replaces the
+   shutdown hook; html stays inline); LuaTaskEngine LinkedBlockingQueue →
+   ArrayBlockingQueue; newKeySet → Collections.newSetFromMap idiom; StateHash
+   got a pure-java SHA-256 (verified against FIPS vectors AND live
+   MessageDigest - byte-identical, det twins unaffected). Gates after the
+   fix: TeaVM green, desktop green, android-fdroid green, mod sweep 7/7.
+
+3. **TeaVM fork bug, reflective instance methods with args** (teavm branch
+   remixed-0.15.0-reflect-fix ee272aef0, published mavenLocal 0.15.0): the
+   Sept fix 8c554e54c made $rt_callMethod prepend the receiver to the arg
+   list - right for private/ctor raw callables (arrow fns, $this explicit),
+   wrong for public instance methods whose virtual-table slots are
+   $rt_wrapFunctionN wrappers binding $this from apply's target. Net effect:
+   every reflective instance call with >=1 arg shifted its arguments one slot
+   right - get(int) received the receiver as the index (bare IOOBE; this was
+   the scene.lua buildHopList boot crash), contains(Object) silently tested
+   the wrong argument, only 0-arg methods worked by luck. Bisected with pcall
+   probes (size() ok=62, get(0) IOOBE, contains ok-but-wrong, statics ok).
+   Fix = caller.apply(instance, argsToPass) without the concat. CAUTION for
+   future fork rebases: this regression class is invisible to 0-arg call
+   patterns; any reflection-touching fork change needs a pcall probe battery
+   on instance+static x primitive+Object args.
+
+**Lazy loading (bd nc4c, branch html-lazy-load)**: boot payload 14.16 MB →
+**5.17 MB** (-63%). make_webapp.py splits the manifest: assets.txt keeps
+boot-critical entries; strings_<lang>.json except en (6.17 MB - 19 locales,
+one session needs one) and sound/ (2.89 MB ogg; WebAudio already falls back
+to the served file per element - the mp3 twins' mechanism) move to
+assets_deferred.txt (9.00 MB, 82 entries), fetched by a second
+`AssetInstance.getLoaderInstance().preload("assets_deferred.txt")` kicked in
+html Game.create - downloads run while the player sits on the title screen,
+nothing gates on them (both deferred groups already had async access paths:
+HeavyLoad locale fetch, WebAudio network fallback). Boot-time locale: the
+saved pref (localStorage `pref:app:RemixedDungeon*`, key `locale`) is queued
+dynamically by RpdPreloadApplicationListener.setupPreloadAssets (TeaApplication
+subclass RpdTeaApplication installs it via createDefaultPreloadAppListener).
+Assets.exists() now falls back to the shipped index.lst (existence oracle for
+deferred paths - isSoundExists music selection depends on it). In-game
+language switches to not-yet-loaded files lazy-fetch via HeavyLoad +
+install-into-memory-FS + scene restart (the CJK-font pattern). Measurement
+and numbers above are from make_webapp's split summary.
+
+**Mobile shell (bd 7j0, same branch)**: index.html viewport gained
+maximum-scale=1/user-scalable=no (pinch no longer fights TeaInput),
+viewport-fit=cover + safe-area inset padding (notch/home-indicator),
+apple-mobile-web-app-* + manifest.webmanifest + icon-192/512/180 (PWA
+Add-to-Home-Screen; pairs with bd 827's durable-storage goal), touch-action:
+none on the canvas, and a coarse-pointer/narrow media query that makes the
+canvas fill the viewport on phones (desktop keeps the centered 800×480
+layout). TeaVMLauncher now sets config 0×0 on coarse-pointer devices -
+TeaApplication's auto-size mode tracks the window, so portrait phones get a
+portrait virtual resolution and the phone UI branch engages. QA harness:
+scripts/stuff/htmlport/device_matrix.js (iPhone SE/15, Pixel 7, iPad Mini,
+portrait+landscape: boot, canvas-fill, coarse branch, touch-tap flow,
+screenshots to /tmp/rd-device-matrix).
+
+Storage durability (bd 827, IndexedDB backend + navigator.storage.persist())
+is designed but NOT yet implemented - it is the next session's first item.
+The des: keep the sync localStorage restore (immediate functionality), add
+async IDB restore-merge with a session-writes race guard, mirror new writes
+to IDB, import legacy rdg_file_* localStorage entries once, call
+navigator.storage.persist() on first gesture. TeaVM has no IDB JSO - drive
+it through a small page-JS helper + JSBody bridge (JSON transport).
+
+Serving/QA recipe unchanged (serve.py --port 8081 + teavm015_check.js with
+PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome - the snap chromium breaks
+under this shell with a cap_dac_override error).
+
 ## Session 15 (2026-09-12): desktop vs html parity pass (both on merged master)
 
 Method: same build lineage, same scenes (fresh newgame → town_2 spawn; SewerLevel
