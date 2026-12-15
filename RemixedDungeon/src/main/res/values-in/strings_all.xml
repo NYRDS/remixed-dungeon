@@ -2766,6 +2766,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WndSaveSlotSelect_Delete_Yes">Ya, hapus ini!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Muat simpan otomatis</string>
     <string name="WndSaveSlotSelect_SelectSlot">Pilih slot</string>
+    <string name="WndSaveSlotSelect_UndoLast">Batalkan memuat terakhir</string>
     <string name="WndSaveSlotSelect_dontLike">Tidak suka iklan? Kirimkan seberapa pun donasi, dan iklan akan menghilang selamanya.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Tolong bantu meningkatkan penerjemahan Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Klik di sini untuk bergabung dengan tim terjemahan Remixed Dungeon</string>
@@ -3138,6 +3139,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

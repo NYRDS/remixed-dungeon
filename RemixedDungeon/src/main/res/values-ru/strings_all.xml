@@ -1343,6 +1343,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LibrarianNPC_Message_Not_Ready">Я... я прошу п-прощения. Библиотека пока не открыта...</string>
     <string name="LibrarianNPC_Name">библиотекарь</string>
     <string name="LibrarianNPC_Name_Objective">библиотекаря</string>
+    <string name="LibrarianQuest_1_InProgress">Первая полка всё ещё сопротивляется. Три зелья чистоты, помни — в лавках подземелья иногда их встречают. И будь осторожен там внизу: чистота также очищает воздух вокруг тебя, так что не трать всё на одно газовое облако.</string>
     <string name="LibrarianQuest_4_Epilogue">«Он завертывает книгу в три полотенца, замыкает в железном ящике и только тогда выдыхает.»\nГотово. Ты не представляешь, что нес — и я намерен, чтобы так и осталось. Вот: свиток для твоего оружия и моя Тома. Остальное моего исследования... сделаю один.\nИ герой — если найдешь еще одну глиняную книгу: не отдавай никому. Сожги её.</string>
     <string name="LibraryBook_Description">Этот том невероятно огромен. Он содержит знания, которые искатели приключений вынесли из подземелья.</string>
     <string name="LibraryBook_Name">Библиотечная книга</string>
@@ -3230,6 +3231,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

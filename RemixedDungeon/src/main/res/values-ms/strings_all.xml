@@ -1323,6 +1323,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="LibrarianNPC_Message_Not_Ready">Maafkan saya, ppperpustakaan belum dibuka... lagi.</string>
     <string name="LibrarianNPC_Name">pustakawan</string>
     <string name="LibrarianNPC_Name_Objective">pustakawan</string>
+    <string name="LibrarianQuest_3_Prologue">Kajian saya terhenti. Setiap jejak berakhir di celah yang sama: sihir pertempuran lama, dan tidak ada sehalaman pun yang selamat tentangnya.\nKecuali satu. Syaman gnoll di gua mencuri _buku mantra_ dari seorang petualang mati - saya telah melihat percikan api mereka mengucapkan, buku itu ASLI. Kembalikan buku itu padaku. Sebagai balasan: _Tome of Knowledge_ saya... dan jalan ke atas, yang akan saya buka untuk anda secara peribadi.</string>
     <string name="LibraryBook_Description">Buku ini sangat besar. Ia mengandungi semua jenis pengetahuan, yang pengembara temui di dalam kurungan bawah tanah.</string>
     <string name="LibraryBook_Name">Buku pustaka</string>
     <string name="Lich_Desc">Pembangkit mayat telah menemui ajalnya di dalam Necropolis, dan tenaga kejahatan tempat ini telah masuk ke dalam jasadnya, dia menjelma sebagai Lich. Iaitu ahli sihir hidup semula, patung hidup tanpa kemahuan, yang dikawal oleh kuasa jahat.</string>
@@ -3094,6 +3095,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 
