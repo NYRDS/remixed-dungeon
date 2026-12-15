@@ -2911,6 +2911,7 @@ by drazool from reddit</string>
     <string name="town_deco_crate_bottles_name">Thùng bia</string>
     <string name="town_deco_crate_desc">Một chiếc thùng gỗ chắc chắn giữ bí mật bên trong.</string>
     <string name="town_deco_crate_name">Thùng</string>
+    <string name="town_deco_crate_scrolls_desc">Cái thùng này đầy ắp kiến thức bí mật.</string>
     <string name="town_deco_crate_scrolls_name">Thùng đựng cuộn giấy</string>
     <string name="town_deco_cross_desc">Một chiếc thập giá bạc nguyên khối, biểu tượng của tôn giáo địa phương - \&quot;Các Nhân chứng của Santa Chúa Tể Vực Sâu\&quot;.</string>
     <string name="town_deco_cross_name">Thập tự</string>
@@ -3093,6 +3094,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

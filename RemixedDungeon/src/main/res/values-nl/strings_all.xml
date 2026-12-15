@@ -1659,6 +1659,7 @@
     <string name="Plant_Seed">zaadje van %s</string>
     <string name="PlateArmor_Desc">Grote metalen platen zijn samengevoegd tot een pak dat ongekende bescherming biedt aan elke avonturier die sterk genoeg is om het zware gewicht te dragen.</string>
     <string name="PlateArmor_Name">platenharnas</string>
+    <string name="PlayerId_check">Controleren</string>
     <string name="PlayerId_done">Gereed! Reclame is uitgeschakeld tot %s.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Een druppel dodelijke gif schittert op de punt van deze pijl.</string>
@@ -3165,6 +3166,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 
 
 
