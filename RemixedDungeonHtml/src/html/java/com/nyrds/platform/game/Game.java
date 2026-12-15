@@ -8,6 +8,8 @@ import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL20;
 import com.github.xpenatan.gdx.backends.teavm.TeaFiles;
+import com.github.xpenatan.gdx.backends.teavm.assetloader.AssetInstance;
+import com.github.xpenatan.gdx.backends.teavm.assetloader.AssetLoaderListener;
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
@@ -15,6 +17,8 @@ import com.nyrds.pixeldungeon.support.PlayGames;
 import com.nyrds.platform.audio.MusicManager;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.audio.WebAudio;
+import com.nyrds.platform.EventCollector;
+import com.nyrds.platform.storage.Assets;
 import com.nyrds.platform.gfx.SystemText;
 import com.nyrds.platform.gl.Gl;
 import com.nyrds.platform.input.PointerEvent;
@@ -109,6 +113,8 @@ public class Game implements ApplicationListener, InputProcessor {
     @Override
     public void create() {
         installPlatformBackingStores();
+        Assets.initIndex();
+        kickDeferredPreload();
 
         SystemText.invalidate();
         TextureCache.clear();
@@ -127,6 +133,27 @@ public class Game implements ApplicationListener, InputProcessor {
         }
         if (Gdx.audio == null) {
             Gdx.audio = new WebAudio();
+        }
+    }
+
+    // bd nc4c: the boot manifest only preloads what first paint and newgame
+    // read synchronously (make_webapp.py writes the split). Everything else -
+    // the 18 non-en locale files and sound/ - streams through this second
+    // preload while the player sits on the title screen. Both deferred groups
+    // already have async access paths (HeavyLoad locale fetch, WebAudio
+    // network fallback), so nothing gates on this finishing.
+    private static boolean deferredPreloadKicked;
+
+    private void kickDeferredPreload() {
+        if (deferredPreloadKicked) {
+            return;
+        }
+        deferredPreloadKicked = true;
+        try {
+            AssetInstance.getLoaderInstance().preload("assets_deferred.txt",
+                    new AssetLoaderListener<Void>() {});
+        } catch (Exception t) {
+            EventCollector.logException(t, "deferred preload");
         }
     }
 

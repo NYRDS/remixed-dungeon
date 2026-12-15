@@ -1,12 +1,16 @@
 package com.nyrds.platform.util;
 
+import com.badlogic.gdx.Gdx;
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.platform.EventCollector;
 import com.nyrds.util.ModdingMode;
 import com.watabou.pixeldungeon.utils.Utils;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -16,6 +20,7 @@ import org.apache.commons.io.input.BOMInputStream;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.teavm.jso.typedarrays.Int8Array;
 
 /**
  * Port of the desktop StringsManager: parses the line-based JSON i18n bundles
@@ -145,15 +150,59 @@ public class StringsManager {
     }
 
     public static void useLocale(Object ignoredLocale, String lang) {
+        String resource = Utils.format("strings_%s.json", lang);
+
+        // bd nc4c: only strings_en.json is boot-preloaded (plus the saved
+        // locale, queued dynamically at boot). A switch to any OTHER language
+        // before the deferred preload delivers it hits this lazy fetch - the
+        // same install-then-restart flow the CJK fallback font uses. While
+        // the fetch is in flight the game keeps the previous strings.
+        // Gdx.files.internal().exists() deliberately (NOT Assets.exists - the
+        // index there also lists deferred paths whose bytes are not in yet).
+        if (!lang.equals("en") && !Gdx.files.internal(resource).exists()) {
+            fetchLocale(resource, lang);
+            return;
+        }
+
+        applyLocale(lang, resource);
+    }
+
+    private static void applyLocale(String lang, String resource) {
         clearModStrings();
 
         if (!lang.equals("en")) {
             parseStrings("strings_en.json");
         }
 
-        String modStrings = Utils.format("strings_%s.json", lang);
+        parseStrings(resource);
+    }
 
-        parseStrings(modStrings);
+    private static boolean localeFetchInFlight;
+
+    private static void fetchLocale(String resource, String lang) {
+        if (localeFetchInFlight) {
+            return;
+        }
+        localeFetchInFlight = true;
+        HeavyLoad.fetchBytes("assets/" + resource, "locale-" + lang,
+                "Loading language…", (Int8Array data) -> Gdx.app.postRunnable(() -> {
+                    localeFetchInFlight = false;
+                    if (data == null) {
+                        EventCollector.logEvent("locale_fetch_failed", lang);
+                        // keep whatever strings are loaded; en base at minimum
+                        return;
+                    }
+                    try {
+                        OutputStream out = Gdx.files.internal(resource).write(false, 1 << 16);
+                        out.write(data.copyToJavaArray());
+                        out.close();
+                    } catch (Exception e) {
+                        EventCollector.logException(e, "locale install " + resource);
+                        return;
+                    }
+                    applyLocale(lang, resource);
+                    GameLoop.setNeedSceneRestart();
+                }));
     }
 
     public static String getVar(int id) {

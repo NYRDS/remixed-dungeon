@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS_SRC = os.path.normpath(os.path.join(HERE, "..", "RemixedDungeon", "src", "main", "assets"))
@@ -184,13 +185,39 @@ INDEX_HTML = """<!DOCTYPE html>
 <head>
     <title>Remixed Dungeon</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <!-- user-scalable=no + touch-action:none keep pinch/double-tap zoom from
+         fighting TeaInput on phones; viewport-fit=cover + the safe-area
+         padding below keep the canvas out of notches/home indicators -->
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <!-- PWA / Add-to-Home-Screen: standalone fullscreen, own (more durable
+         on iOS) storage container. See bd 7j0 / 827. -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Remixed Dungeon">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
     <style>
+        html, body { height: 100%; overscroll-behavior: none; }
         body { margin: 0; padding: 0; background: #000; color: #fff;
                font-family: Arial, sans-serif; }
         #game-container { position: relative; width: 800px; height: 480px;
                           margin: 20px auto; }
-        #canvas { width: 100%; height: 100%; }
+        #canvas { width: 100%; height: 100%; touch-action: none; }
+        /* Touch devices (and narrow windows): the game fills the viewport,
+           kept out of notches/home indicators by the safe-area insets.
+           Desktop keeps the centered 800x480 layout. */
+        @media (pointer: coarse), (max-width: 900px) {
+            #game-container {
+                position: fixed;
+                left: env(safe-area-inset-left);
+                right: env(safe-area-inset-right);
+                top: env(safe-area-inset-top);
+                bottom: env(safe-area-inset-bottom);
+                width: auto; height: auto; margin: 0;
+            }
+        }
         #loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
                    font-size: 24px; }
         #heavyload { position: absolute; left: 0; right: 0; top: 0; bottom: 0;
@@ -697,6 +724,44 @@ def transcode_ogg_fallbacks(assets_dir: str) -> None:
                  "-codec:a", "libmp3lame", "-q:a", "4", dst])
 
 
+def gen_pwa_shell(app_dir: str, icon_src: str) -> None:
+    """PWA shell (bd 7j0): manifest + icons for Add-to-Home-Screen.
+    Installed web apps get standalone fullscreen chrome and, on iOS, a more
+    durable storage container than a plain Safari tab (pairs with bd 827).
+    Icons are nearest-neighbor scaled from the xxxhdpi launcher icon with
+    ffmpeg (already required for the mp3 twins)."""
+    if not os.path.exists(icon_src):
+        print("warning: launcher icon missing, PWA icons skipped")
+        icon_src = None
+    else:
+        import subprocess
+        for size in (192, 512, 180):
+            dst = os.path.join(app_dir, "assets", "icon-%d.png" % size)
+            subprocess.check_call(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", icon_src,
+                 "-vf", "scale=%d:%d:flags=neighbor" % (size, size), dst])
+    manifest = {
+        "name": "Remixed Dungeon",
+        "short_name": "RemixedDungeon",
+        "description": "Classic roguelike with mods and lua scripting",
+        "start_url": "./",
+        "scope": "./",
+        "display": "fullscreen",
+        "orientation": "any",
+        "background_color": "#000000",
+        "theme_color": "#000000",
+        "icons": [
+            {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png",
+             "purpose": "any"},
+            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png",
+             "purpose": "any maskable"},
+        ],
+    }
+    import json
+    with open(os.path.join(app_dir, "manifest.webmanifest"), "w") as f:
+        json.dump(manifest, f, indent=2)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--app-dir", default=os.path.join(HERE, "build", "webapp"))
@@ -717,6 +782,12 @@ def main() -> None:
             js_src = build_teavm_js()
     if not args.skip_build and os.environ.get("MAKE_WEBAPP_BUILD") == "1":
         js_src = build_teavm_js()
+    if os.path.exists(js_src):
+        age_h = (time.time() - os.path.getmtime(js_src)) / 3600
+        if age_h > 24 and not args.skip_build:
+            print("warning: teavm-app.js is %.0f hours old - lua-interface-map.json "
+                  "(and every other build input) has moved on since; force a fresh "
+                  "build with MAKE_WEBAPP_BUILD=1 before QA." % age_h)
 
     with open(js_src, "r", encoding="utf-8") as f:
         js_text = f.read()
@@ -739,6 +810,8 @@ def main() -> None:
                             "res", "drawable-xxxhdpi", "ic_launcher.png")
     if os.path.exists(icon_src):
         shutil.copy2(icon_src, os.path.join(app_dir, "assets", "rd-icon.png"))
+
+    gen_pwa_shell(app_dir, icon_src)
 
     # CJK fallback font: shipped as a plain static file (fonts/), NOT in the
     # assets manifest - the game lazy-fetches it on first need and an 18MB
@@ -792,15 +865,56 @@ def main() -> None:
     index_path = os.path.join(assets_dir, "index.lst")
     with open(index_path, "w") as f:
         f.write("\n".join(index_lines) + "\n")
-    lines.append("i:b:index.lst:%d:0" % os.path.getsize(index_path))
+    index_size = os.path.getsize(index_path)
+    index_entry = "i:b:index.lst:%d:0" % index_size
     count += 1
 
-    with open(os.path.join(assets_dir, "assets.txt"), "w") as f:
-        f.write("\n".join(lines) + "\n")
+    # Lazy loading (bd nc4c): split the boot preload. The boot manifest keeps
+    # only what first paint + newgame read synchronously; everything else
+    # streams in a second phase kicked after the app starts (preload() with
+    # the deferred manifest), while the player sits on the title screen.
+    # Excluded from boot:
+    #   - strings_<lang>.json except en: 6MB of 19 locales, only ONE is ever
+    #     parsed per session (the saved locale file is added to the boot set
+    #     at runtime by RpdPreloadApplicationListener; an in-game language
+    #     switch to a not-yet-loaded file lazy-fetches via HeavyLoad);
+    #   - sound/*: WebAudio falls back to the served file per element when a
+    #     sound was never preloaded (that is how the mp3 twins already play),
+    #     so oggs do not need to sit in the boot fetch at all.
+    # index.lst and assets_deferred.txt stay boot-preloaded: the index is the
+    # existence oracle for deferred paths (Assets.exists), and the deferred
+    # manifest must be fetchable to start phase 2.
+    boot_lines = []
+    deferred_lines = []
+    for ln in lines:
+        parts = ln.split(":")
+        path = parts[2] if len(parts) >= 5 else ""
+        if path.startswith("strings_") and path != "strings_en.json":
+            deferred_lines.append(ln)
+        elif path.startswith("sound/"):
+            deferred_lines.append(ln)
+        else:
+            boot_lines.append(ln)
 
-    print("webapp ready: %s (%d assets, %.1f MB)" % (
+    deferred_manifest = os.path.join(assets_dir, "assets_deferred.txt")
+    with open(deferred_manifest, "w") as f:
+        f.write("\n".join(deferred_lines) + "\n")
+    deferred_entry = "i:b:assets_deferred.txt:%d:0" % os.path.getsize(deferred_manifest)
+    count += 1
+
+    boot_lines.append(index_entry)
+    boot_lines.append(deferred_entry)
+
+    with open(os.path.join(assets_dir, "assets.txt"), "w") as f:
+        f.write("\n".join(boot_lines) + "\n")
+
+    boot_bytes = sum(int(ln.split(":")[3]) for ln in boot_lines if ln.count(":") >= 4)
+    deferred_bytes = sum(int(ln.split(":")[3]) for ln in deferred_lines if ln.count(":") >= 4)
+    print("webapp ready: %s (%d assets, %.1f MB on disk)" % (
         app_dir, count, sum(os.path.getsize(os.path.join(dp, fn))
                             for dp, _dn, fns in os.walk(assets_dir) for fn in fns) / 1e6))
+    print("lazy split: boot manifest %d entries %.2f MB, deferred %d entries %.2f MB" % (
+        len(boot_lines), boot_bytes / 1e6, len(deferred_lines), deferred_bytes / 1e6))
 
 
 if __name__ == "__main__":
