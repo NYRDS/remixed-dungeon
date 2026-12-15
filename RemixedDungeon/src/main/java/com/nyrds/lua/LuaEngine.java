@@ -256,7 +256,16 @@ public class LuaEngine implements ResourceFinder {
 
 	@Override
 	public InputStream findResource(String filename) {
-		InputStream result =  ModdingMode.getInputStream(filename);
+		InputStream result = ModdingMode.getInputStream(filename);
+		if (result == null) {
+			// missing module: luaj's luaSearcher treats a null stream as "not
+			// here, try the next searcher" and raises a clean "no module"
+			// LuaError. Wrapping null in BOMInputStream instead blew up mid-
+			// load (TypeError on the null stream), which dragged the error-
+			// func/traceback machinery into unbounded recursion on web -
+			// every probeFamily() of a java-only item kind (Gold) hit it.
+			return null;
+		}
 		return new BOMInputStream(result);
 	}
 

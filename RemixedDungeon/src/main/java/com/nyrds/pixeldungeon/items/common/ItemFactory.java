@@ -89,6 +89,13 @@ public class ItemFactory {
     private static void initItemsMap() {
 
         registerItemClass(Gold.class);
+        // direct-ctor factory for the gold fallback: Gold carries no lua
+        // reflection metadata, so on TeaVM the mItemsList.newInstance() path
+        // (Class.newInstance / getDeclaredConstructor) cannot serve it - and
+        // itemByName's unknown-kind fallback IS Gold, which made the miss
+        // recurse into itself (Maximum call stack size exceeded -> rescue
+        // mode on every hero spawn, bd 2j9a).
+        registerItemKind(GOLD, kind -> new Gold());
 
         // data keys and bags: Bag kind ctors, images from scripts
         registerItemClass(Bag.class);
@@ -266,6 +273,11 @@ public class ItemFactory {
             } catch (Exception e){
                 EventCollector.logException(e,selectedItemClass);
                 Game.toast("Unknown item: [%s], spawning Gold instead", selectedItemClass);
+                if (GOLD.equals(selectedItemClass)) {
+                    // the fallback IS the lookup: never recurse (belt and
+                    // suspenders on top of the Gold kind factory)
+                    return new Gold();
+                }
                 return itemByName(GOLD);
             }
 

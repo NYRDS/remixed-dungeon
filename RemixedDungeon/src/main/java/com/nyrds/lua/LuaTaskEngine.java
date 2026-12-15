@@ -91,7 +91,12 @@ public class LuaTaskEngine {
 	private static final ResourceFinder finder = new ResourceFinder() {
 		@Override
 		public InputStream findResource(String filename) {
-			return new BOMInputStream(ModdingMode.getInputStream(filename));
+			InputStream stream = ModdingMode.getInputStream(filename);
+			if (stream == null) {
+				// null = "module not here" for luaj's searcher (see LuaEngine.findResource)
+				return null;
+			}
+			return new BOMInputStream(stream);
 		}
 	};
 

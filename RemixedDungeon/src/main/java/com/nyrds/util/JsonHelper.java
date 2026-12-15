@@ -99,6 +99,12 @@ public class JsonHelper {
 
     public static void readStringSet(JSONObject desc, String field, Set<String> placeTo) throws JSONException {
         if (desc.has(field)) {
+            if (desc.get(field) instanceof String) {
+                // single-value shorthand (e.g. levelDesc "script": "scripts/..."),
+                // equivalent to a one-element array
+                placeTo.add(desc.getString(field));
+                return;
+            }
             JSONArray array = desc.getJSONArray(field);
             for (int i = 0; i < array.length(); ++i) {
                 placeTo.add(array.getString(i));
