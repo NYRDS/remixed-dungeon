@@ -330,6 +330,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BoneSaw_Name">Cưa Xương</string>
     <string name="BoneShard_Info">Mảnh xương sắc nhọn thu hoạch từ kẻ thù bị đánh bại. Những mảnh này bền một cách bất ngờ và hữu ích trong chế tạo.</string>
     <string name="BoneShard_Name">Mảnh Xương</string>
+    <string name="BookOfTheRitual_Info">Một cuốn sách mỏng đóng bằng đất nung. Các ký hiệu rune của người lùn nóng rát khi bạn cố sao chép chúng, và các lề trang đầy tên - mỗi tên đều bị gạch chéo. Trang cuối để trống. Tên của bạn sẽ khớp hoàn hảo.</string>
     <string name="BookOfTheRitual_RatKing">Chiếc vương miện hút trọn nghi lễ - và ngươi không còn là người đội nó. Sàn nhà trải nghiệm ra Vua Chuột là gì.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Khi ném vào kẻ địch, vũ khí gỗ cong, phẳng này sẽ quay trở lại tay người ném.</string>
@@ -1213,6 +1214,7 @@ by drazool from reddit</string>
     <string name="King_Info3">Ngươi dám!</string>
     <string name="King_Name">Vua của người lùn</string>
     <string name="King_Name_Objective">Vua của người lùn</string>
+    <string name="King_SpareAsk">Vua già quỳ xuống, thở dốc dới. Mạng sống của ông là của ngươi - ngươi sẽ làm gì với nó?</string>
     <string name="King_Spare_No">Kết liễu hắn</string>
     <string name="King_Spare_Yes">Tha cho vị vua</string>
     <string name="Knuckles_Gender">masculine</string>
@@ -1316,6 +1318,7 @@ by drazool from reddit</string>
     <string name="LibrarianNPC_Name_Objective">thủ thư</string>
     <string name="LibrarianQuest_2_InProgress">Những quyển pháp bản, nhớ kỹ - _ba quyển_. Đeo kính đơn, tìm một cái kệ sách sâu trong lòng hang, và xem xét nó; những gì lăng kính tìm thấy, kệ sách sẽ cho. Mất kính đơn? Lấy cái khác, tôi có một ngăn kéo đầy. Chỉ cần... mang pháp bản của tôi về nhà.</string>
     <string name="LibrarianQuest_3_Epilogue">*Người thủ thư mở sách phép thuật, và lâu lắm mới nói được lời nào.\nChữ runa của người lùn... vậy đó mới là nơi nó đi đến. Đây là phép thuật chiến đấu của người lùn, loại đã từng thiêu rụi dưới các ngọn núi - bạn đường nguy hiểm, nhưng chính xác là thứ nghiên cứu của ta đang thiếu.\nHãy lấy Sách Kiến Thức - các kệ sách phía trên giờ đã mở cho ngươi. Cổng dịch trong sảnh đọc sách dẫn lên trên; hãy đi, xem thư viện có thể là gì.</string>
+    <string name="LibrarianQuest_4_Failed">*Người thủ thư nhìn ngươi, rồi nhìn hai bàn tay rỗng của ngươi, và lắc đầu chậm rãi.*\nVậy cuốn sách đã lấy đi ngươi rồi. Nó lấy mỗi người theo một cách - một tâm trí, một linh hồn, một cái tên. Về nhà đi, người hùng. Nghiên cứu của ta tiếp tục mà không có trang cuối cùng.</string>
     <string name="LibrarianQuest_4_InProgress">Cuốn sách nằm trong kho lưu trữ riêng của nhà vua - các buồng cung điện, sau ngai vàng. Ta sẽ không bảo ngươi chỉ việc LẤY nó: nghi thức không thích bị mượn. Ngươi đội một vương miện của chính loại mình... ngươi sẽ hiểu khi mở nó ra.\nVà nghe đây - nếu nhà vua vẫn còn hít thở, hãy... lịch sự. Ông ta nợ ta một lời nhờ.</string>
     <string name="LibrarianQuest_4_Prologue">Đã đến lúc. Nghiên cứu của ta chạm đến bức tường cuối cùng: mọi thứ về phép thuật nghi lễ của người lùn nằm trong DUY NHẤT một cuốn sách, và vị già vua đã khóa nó trong kho lưu trữ cá nhân của mình sau ngai vàng. Vua nợ ta một ân huệ từ năm thành phố bị lũ lụt.\nVệ sĩ của ông sẽ không mở nó cho ngươi - nhưng ta nghe ngươi có cách đối phó với những chiếc vương miện. Đánh bại vị vua - và sau đó hãy làm một lựa chọn mà ta đã già quá không thể làm: mạng sống của ông đổi lấy thư viện của ông. Mang cho ta Sách Nghi Lễ, và kệ sách thành quả của ta sẽ thuộc về ngươi.</string>
     <string name="LibraryBook_Description">Cuốn sách này thực sự khổng lồ. Nó chứa đựng tất cả kiến thức mà các phiêu lưu gia đã khám phá và mang về từ ngục tối.</string>
@@ -1450,6 +1453,7 @@ by drazool from reddit</string>
     <string name="Mob_StaTerrorStatus2">%1$s này kinh hoàng trước %2$s</string>
     <string name="Mob_StaWanderingStatus">%s đang lang thang</string>
     <string name="ModsButton_SelectMod">Chọn mod</string>
+    <string name="Mods_AuthorEmail">Email tác giả:</string>
     <string name="Mods_AuthorSite">Trang tác giả:</string>
     <string name="Mods_CreatedBy">Tạo bởi:</string>
     <string name="Mods_Disclaimer">Mod được tạo ra bởi người chơi cho người chơi.\n\nMod đôi khi thay đổi lối chơi theo cách không thể đoán trước hoặc kỳ lạ, bạn đã được cảnh báo!\n\nĐội ngũ NYRDS không chịu trách nhiệm về nội dung, chất lượng hoặc ổn định của mod.\n\nTải về trên rủi ro của bạn và vui vẻ!</string>
@@ -1631,6 +1635,7 @@ by drazool from reddit</string>
     <string name="PlayerId_desc">ID người chơi liên kết trạng thái người ủng hộ của bạn với thiết bị này. Gửi mã này trong tin nhắn cho tác giả, sau đó nhấn Kiểm tra.</string>
     <string name="PlayerId_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
     <string name="PlayerId_idle">Gửi mã trong tin nhắn cho tác giả trên trang web bạn đã đăng ký, sau đó nhấn Kiểm tra.</string>
+    <string name="PlayerId_linked">Quảng cáo bị tắt và đặc quyền được kích hoạt cho đến %s.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Một giọt chất độc chết người lấp lánh trên đầu mũi tên này.</string>
     <string name="PoisonArrow_Name">mũi tên độc</string>
@@ -1685,6 +1690,7 @@ by drazool from reddit</string>
     <string name="PotionOfParalyticGas_Name">Thuốc Độc Khí Tê Liệt</string>
     <string name="PotionOfPurity_Freshness">Bạn cảm thấy một sự tươi mát bất thường trong không khí.</string>
     <string name="PotionOfPurity_Info">Chất này sẽ nhanh chóng trung hòa tất cả các loại khí độc hại trong khu vực ảnh hưởng. Uống nó sẽ cho bạn một sự miễn dịch tạm thời đối với các loại khí đó.</string>
+    <string name="PotionOfPurity_Name">Bình thuốc Thanh lọc</string>
     <string name="PotionOfPurity_NoSmell">Bạn đã ngừng cảm nhận được mùi hương nào cả!</string>
     <string name="PotionOfStrength_Apply">Sức mạnh mới mẻ tràn ngập cơ thể bạn.</string>
     <string name="PotionOfStrength_Info">Dung dịch mạnh này sẽ chảy qua cơ bắp của bạn, tăng vĩnh viễn sức mạnh của bạn thêm một điểm.</string>
@@ -1741,6 +1747,7 @@ by drazool from reddit</string>
     <string name="Pumpkin_Name">Bí ngô</string>
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Một gậy làm từ gỗ cứng, hai đầu được móc sắt.</string>
+    <string name="Quarterstaff_Name">cây gậy dài</string>
     <string name="QuickSlot_SelectSlot">Chọn ô nhanh cho vật này</string>
     <string name="QuickSlot_SelectedItem">Chọn một vật phẩm cho khe truy cập nhanh</string>
     <string name="Quiver_Gender">masculine</string>
@@ -3105,6 +3112,13 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
 
 
 
