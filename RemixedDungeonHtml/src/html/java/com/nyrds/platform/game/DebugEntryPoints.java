@@ -11,6 +11,7 @@ import com.nyrds.pixeldungeon.utils.Position;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.platform.audio.MusicManager;
 import com.nyrds.platform.audio.Sample;
+import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.platform.util.PUtil;
 import com.watabou.pixeldungeon.Dungeon;
@@ -177,6 +178,10 @@ final class DebugEntryPoints {
 						PUtil.slog("EP2", "saving game");
 						Dungeon.save(false);
 						PUtil.slog("EP2", "game saved");
+						// the prevSave/autoSave slot pushes are queued on the
+						// SaveIO worker - drain the queue before probing, or
+						// the battery races the worker and reads slotUsed=false
+						SaveIO.flush(3000);
 						FileHandle[] rootList = Gdx.files.local("/").list();
 						StringBuilder names = new StringBuilder();
 						for (FileHandle f : rootList) {

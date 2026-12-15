@@ -13,6 +13,105 @@ the running state doc.
 Serving setup: `python3 RemixedDungeonHtml/make_webapp.py --skip-build` then
 `python3 RemixedDungeonHtml/serve.py --port 8081` → http://127.0.0.1:8081
 
+## Session 18 (2026-12-15): PWA quality round - slots FIXED, IDB storage, SW, orientation
+
+Mike's ask: quality mobile PWA (ios/android/desktop), auto portrait/landscape,
+bugs + optimizations, debug machinery. Battery + matrix + new PWA matrix ALL
+GREEN at the end of the round.
+
+**Save slots FIXED (bd i1l0, was THE 12-15 red).** Three stacked defects:
+1. `SaveSlots` is java.io.File-based; the TeaVM File facade is fake. New
+   `SaveSlotsHtml` (html source set) runs the same swap protocol
+   (slot.swp → slot.old → slot) through FileHandles on the persisted memory
+   FS, copy-based (no links on web). The html SaveUtils twin routes
+   pushSnapshot/pullFile through it.
+2. `TeaFileHandle.delete()` returns false for DIRECTORIES silently - only
+   `deleteDirectory()` removes them (marker + direct children). deleteDir
+   now falls back. Before the fix every push leaked the .swp dir + orphan
+   children into LS/IDB.
+3. `TeaFileHandle.copyTo(dst)` copies a dir INTO dst.child(name()) when dst
+   exists as a directory (NOT libGDX's documented copy-contents semantics -
+   observed slot/swap.swp/file.dat nesting). SaveSlotsHtml.copyContents does
+   the recursive content copy itself. `moveTo` also avoided (explicit
+   copy+delete chain in pullFile).
+
+**slotUsed battery race fixed (DebugEntryPoints):** the prevSave/autoSave
+slot pushes are queued on the SaveIO worker; the save probe now runs
+`SaveIO.flush(3000)` before reading slotUsed, else it races the worker and
+reads slotUsed=false forever.
+
+**Durable storage SHIPPED (bd 827).** PersistedFileStorage now mirrors every
+put/remove to TWO stores: localStorage (sync boot restore, unchanged) AND
+IndexedDB via a page-JS helper (`window.__rdIdb` in index.html, JSBody
+fire-and-forget writes). Boot: sync LS restore → one async getAll from IDB →
+merge (skips session-writes + already-restored paths) → heals missing LS
+entries from IDB. Empty IDB → legacy rdg_file_* LS vault imported once.
+`navigator.storage.persist()` armed on first pointer/key gesture (page side,
+result in `__rdPersist`). Listing (`paths()`) now walks a `knownPaths` set
+tracked at every hook point (LS keys alone break after an IDB-only restore -
+LS eviction is the exact scenario the merge exists for). Verified: pwa_matrix
+phase B wipes LS → merged=4 healed=4 on next boot. NOTE: putFileInternal/
+removeInternal route THROUGH the putFile/removeFile hooks - that is why the
+merge wraps itself in `loading=true` (else every merged entry re-mirrors).
+
+**Orientation auto-layout FIXED (bd 4pex).** Web `RemixedDungeon.landscape()`
+was hardcoded `true` (portrait phones rendered the landscape UI; the desktop
+twin already derived it from GameLoop.width>height). Now web == desktop.
+Game.resize → setNeedSceneRestart rebuilds the scene on rotate. Verified:
+portrait boot = portrait virtual resolution + `orientation: portrait`
+telemetry; viewport rotate → landscape + scene restart. Manifest stays
+`orientation: any`.
+
+**Service worker (bd 4pex).** make_webapp.py generates sw.js: cache name
+`rd-<sha1(js + assets.txt + assets_deferred.txt)[:12]>` - a rebuild OR
+asset-only change swaps caches wholesale on activate. Shell (index.html,
+teavm-app.js, manifest, icons, freetype.js) precached; navigations + JS
+network-first (fresh builds never stale, cache fallback offline); assets
+cache-first (the deferred preload populates the cache for full offline
+play). Registered only on secure contexts (https/localhost). Verified:
+offline reload boots to TitleScene.
+
+**Debug machinery (bd 4pex).** `?debug=1` (or #debug) page overlay:
+orientation + inner/dpr, persist state, IDB ok/fail counters, lsFiles/lsKB,
+java telemetry (orientation, virtual w×h, scene name, idb merge state), fps,
+raf shim split, error/suspend counts. Java publishes via jsPublishTelemetry
+every 2s from Game.render (html Game). Extendable for future QA.
+
+**Vision QA via qwen-flash (vtrm5, per standing rule; local vision
+disabled).** Screenshots from the device matrix + gameplay in both
+orientations probed for overlaps/cut-offs/glitches. Findings resolved:
+the "large black void" in game screenshots = FOG OF WAR (boundary sits at a
+fixed world position and moves with exploration - verified with before/after
+tap shots); the "canvas-edge cut icons" on the desktop shot = my own wrong
+premise to the model (coarse-pointer desktop runs the full-viewport autosize
+branch, not the centered 800x480 layout). No real rendering/layout defects
+found. Conclusion: vision QA works but prompts must encode the actual
+layout/canvas geometry or it invents crop bugs.
+
+**Optimization:** canvas buffer stays CSS-pixel sized (the backend's
+usePhysicalPixels would cost 4-9x fragments on 3x-dpr phones for pixel art);
+`image-rendering: pixelated` added so the browser upscale is nearest-neighbor
+(crisp on real handsets, no-op at dpr=1).
+
+**QA tooling:** new `scripts/stuff/htmlport/pwa_matrix.js` (fresh-profile IDB
+mirror, LS-wipe heal, orientation flip, SW offline boot). device_matrix.js
+gained the battery's benign-exception whitelist (session-17's reflection
+failure logging surfaces every caught probe to console.error; the matrix
+predates it and had no filter). Node: /usr/bin/node is v12 (puppeteer needs
+??) - use /home/mike/.local/bin/node + NODE_PATH=/tmp/rd-html-test/
+node_modules + PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome.
+
+**QA traps added:** Python string templating ate `'\n'` in the index.html
+template - a literal newline inside a JS string literal is a syntax error
+that killed the ENTIRE first script block (and window.__rdIdb with it) while
+the game still booted (later blocks fine). Page errors "Invalid or unexpected
+token" at boot = look for raw `\n` in the template. `Cannot read properties
+of null (reading '$pause')` fires only at page close/reload (TeaVM
+teardown-vs-visibilitychange race in the dying context) - benign, not chased.
+
+Status: teavm015_check.js PASS (boot/save/fight/continue/slotUsed), pwa_matrix
+ALL PASS, device_matrix ALL PASS 8/8. bd 827 + i1l0 + 4pex closed this round.
+
 ## Session 17 (2026-12-15): "New Game does nothing" - two stacked root causes fixed
 
 User report: unable to load or start a new game on web. Reproduced in the IAB

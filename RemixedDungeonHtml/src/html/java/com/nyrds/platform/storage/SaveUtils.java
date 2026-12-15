@@ -16,7 +16,6 @@ import com.watabou.pixeldungeon.scenes.InterlevelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -162,9 +161,9 @@ public class SaveUtils {
             String name = fileName(file);
             if (isRelatedTo(name, heroClass)) {
 
-                File from = local(slot + '/' + name).file();
-                File to = local(name).file();
-                SaveSlots.pullFile(from, to);
+                // java.io.File-based SaveSlots is fake on web (bd i1l0) -
+                // route through the FileHandle twin
+                SaveSlotsHtml.pullFile(slot + '/' + name, name);
             }
         }
     }
@@ -199,7 +198,7 @@ public class SaveUtils {
                 }
             }
         }
-        SaveSlots.pushSnapshot(slot, files);
+        SaveSlotsHtml.pushSnapshot(slot, files);
     }
     
     public static boolean deleteGameFile(String fileName) {
@@ -286,7 +285,7 @@ public class SaveUtils {
                 }
             }
         }
-        SaveSlots.pushSnapshot(getPreLoad(), files);
+        SaveSlotsHtml.pushSnapshot(getPreLoad(), files);
     }
 
     public static String getPrevSave() {

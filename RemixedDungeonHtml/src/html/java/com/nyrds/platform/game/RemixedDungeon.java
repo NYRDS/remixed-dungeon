@@ -26,8 +26,16 @@ public class RemixedDungeon extends Game {
 	public static void landscape(boolean value) {
 	}
 
+	// Web twin of the desktop impl: follow the actual window aspect so a
+	// portrait phone builds the portrait UI (dashboard etc.) and a rotate
+	// rebuilds it on resize (Game.resize sets needSceneRestart). The old
+	// hardcoded true rendered landscape UI at portrait resolutions.
+	@LuaInterface
 	public static boolean landscape() {
-		return true;
+		if (GameLoop.width <= 0 || GameLoop.height <= 0) {
+			return true; // no resize yet - assume the desktop default
+		}
+		return GameLoop.width > GameLoop.height;
 	}
 
 

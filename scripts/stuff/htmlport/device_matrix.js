@@ -26,6 +26,27 @@ async function jsErrors(page) {
     return page.evaluate(() => (window.__jsErrLog || []).slice(-5));
 }
 
+// Benign caught-exception noise: since the 12-15 session-17 reflection
+// failure logging patch, TeaVM surfaces every CAUGHT probe to console.error
+// -> __jsErrLog. Same whitelist as teavm015_check.js's benign() plus the
+// level tile-property probe (PredesignedLevel.tilePropertyByCell reads a
+// JSONArray index that can be out of range and catches it).
+function benignErr(e) {
+    const m = e.msg || '';
+    return m === 'Error: null'                                    // getClassParam reflective probe
+        || m.includes("A JSONObject text must begin with '{'")    // empty optional-file parse
+        || m.includes('is not a valid number')                    // NUL-containing bundle values
+        || m.startsWith('ModDataFor_')                            // absent until first write
+        || m === 'badges.dat' || m === 'badges_backup.dat'
+        || /^PredesignedLevel_.*\.dat$/.test(m)                   // fresh-generation path
+        || m.includes('JSONArray[-1] not found.');                // tilePropertyByCell probe
+}
+
+async function fatalErrors(page) {
+    const errs = await jsErrors(page);
+    return errs.filter(e => !benignErr(e));
+}
+
 async function saveShot(page, name) {
     const d = await page.evaluate(() => window.__frameData);
     if (!d) { console.log(`  [${name}] no frameData`); return false; }
@@ -60,7 +81,7 @@ async function bootProfile(browser, deviceName, landscape) {
         coarse: !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches),
         rafTicks: window.__rafTicks || 0,
     }));
-    info.jsErr = await jsErrors(page);
+    info.jsErr = await fatalErrors(page);
     await saveShot(page, `${deviceName.replace(/\s+/g, '_')}${landscape ? '_landscape' : '_portrait'}_title`);
     await page.close();
     return info;
@@ -117,7 +138,7 @@ async function bootProfile(browser, deviceName, landscape) {
             await saveShot(page, 'Pixel_7_game_after_tap_soon');
             await new Promise(r => setTimeout(r, 2500));
             await saveShot(page, 'Pixel_7_game_after_tap_late');
-            const err = await jsErrors(page);
+            const err = await fatalErrors(page);
             if (err.length > 0) failures.push(`Pixel 7 touch flow: jsErr after tap: ${JSON.stringify(err).slice(0, 200)}`);
             console.log('Pixel 7 touch flow: tapped at canvas-relative',
                 Math.round(tapX - box.x), 'x', Math.round(tapY - box.y));

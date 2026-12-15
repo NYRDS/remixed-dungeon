@@ -167,6 +167,7 @@ public class Game implements ApplicationListener, InputProcessor {
     @Override
     public void render() {
         touchJsHeartbeat();
+        publishTelemetry();
 
         if (instance() == null || GameLoop.width == 0 || GameLoop.height == 0) {
             gameLoop.framesSinceInit = 0;
@@ -387,4 +388,38 @@ public class Game implements ApplicationListener, InputProcessor {
 
     @org.teavm.jso.JSBody(script = "return document.visibilityState === 'visible';")
     private static native boolean isDocumentVisible();
+
+    // ?debug=1 telemetry (bd 4pex): orientation + virtual resolution + scene
+    // + durable-storage state, into window.__gameState for the page overlay
+    // and the puppeteer QA matrix (portrait/landscape flip assertions).
+    private static long lastTelemetryMs;
+
+    private static void publishTelemetry() {
+        long now = System.currentTimeMillis();
+        if (now - lastTelemetryMs < 2000) {
+            return;
+        }
+        lastTelemetryMs = now;
+        Scene scene = GameLoop.scene();
+        String sceneName = "";
+        if (scene != null) {
+            // getSimpleName() is unreliable under TeaVM - cut the binary name
+            String name = scene.getClass().getName();
+            int dot = name.lastIndexOf('.');
+            sceneName = dot >= 0 ? name.substring(dot + 1) : name;
+        }
+        jsPublishTelemetry(
+                RemixedDungeon.landscape() ? "landscape" : "portrait",
+                GameLoop.width, GameLoop.height,
+                sceneName,
+                PersistedFileStorage.idbMergeDone(),
+                PersistedFileStorage.idbStats());
+    }
+
+    @org.teavm.jso.JSBody(params = {"orient", "w", "h", "scene", "mergeDone", "idb"}, script =
+            "var s = window.__gameState || (window.__gameState = {});"
+            + "s.orientation = orient; s.vw = w; s.vh = h; s.sceneName = scene;"
+            + "s.idbMergeDone = mergeDone; s.idbStats = idb;")
+    private static native void jsPublishTelemetry(String orient, int w, int h,
+                                                  String scene, boolean mergeDone, String idb);
 }

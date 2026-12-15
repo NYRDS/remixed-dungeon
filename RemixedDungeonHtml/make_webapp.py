@@ -11,6 +11,7 @@ Usage: python3 make_webapp.py [--app-dir build/webapp]
 After it, run serve.py --dir build/webapp and open http://localhost:8081
 """
 import argparse
+import hashlib
 import os
 import re
 import shutil
@@ -204,7 +205,13 @@ INDEX_HTML = """<!DOCTYPE html>
                font-family: Arial, sans-serif; }
         #game-container { position: relative; width: 800px; height: 480px;
                           margin: 20px auto; }
-        #canvas { width: 100%; height: 100%; touch-action: none; }
+        /* The buffer is CSS-pixel sized (dpr deliberately not applied - the
+           TeaVM backend's usePhysicalPixels would cost 4-9x fragments on
+           3x-dpr phones for a pixel-art game). pixelated keeps the browser's
+           upscale nearest-neighbor instead of blurry bilinear on real
+           handsets; on dpr=1 screens it is a no-op. */
+        #canvas { width: 100%; height: 100%; touch-action: none;
+                  image-rendering: pixelated; }
         /* Touch devices (and narrow windows): the game fills the viewport,
            kept out of notches/home indicators by the safe-area insets.
            Desktop keeps the centered 800x480 layout. */
@@ -310,6 +317,90 @@ INDEX_HTML = """<!DOCTYPE html>
                 },
                 active: function() { return Object.keys(loads); }
             };
+        })();
+        // bd 827: IndexedDB mirror of the rdg_file_* localStorage save vault.
+        // localStorage is the fast sync store (boot restore) but is small and
+        // iOS ITP purges it after 7 idle days; IndexedDB is the durable
+        // shadow copy. The game mirrors every file put/remove here via JSBody
+        // (fire-and-forget: the promise chain serializes transactions).
+        // getAll() is the one-shot boot merge the java side pulls to heal
+        // entries localStorage lost, and to import the legacy vault on first
+        // run. Stats surface in the ?debug=1 overlay.
+        window.__rdIdb = (function() {
+            var dbp = null, stats = { ok: 0, fail: 0, err: '' };
+            function open() {
+                if (!dbp) {
+                    dbp = new Promise(function(res, rej) {
+                        try {
+                            var req = indexedDB.open('remixed-dungeon-files', 1);
+                            req.onupgradeneeded = function() {
+                                req.result.createObjectStore('files');
+                            };
+                            req.onsuccess = function() { res(req.result); };
+                            req.onerror = function() { rej(req.error); };
+                            req.onblocked = function() { rej(new Error('idb blocked')); };
+                        } catch (e) { rej(e); }
+                    });
+                }
+                return dbp;
+            }
+            function tx(mode, fn) {
+                return open().then(function(db) {
+                    return new Promise(function(res, rej) {
+                        var t = db.transaction('files', mode);
+                        var r = fn(t.objectStore('files'));
+                        t.oncomplete = function() { res(r); };
+                        t.onerror = function() { rej(t.error); };
+                        t.onabort = function() { rej(t.error || new Error('idb abort')); };
+                    });
+                });
+            }
+            return {
+                set: function(k, v) {
+                    tx('readwrite', function(s) { s.put(v, k); })
+                        .then(function() { stats.ok++; },
+                              function(e) { stats.fail++; stats.err = String(e);
+                                            console.error('rdIdb put failed: ' + e); });
+                },
+                del: function(k) {
+                    tx('readwrite', function(s) { s.delete(k); })
+                        .then(function() { stats.ok++; },
+                              function(e) { stats.fail++; stats.err = String(e); });
+                },
+                getAll: function() {
+                    return tx('readonly', function(s) {
+                        return { keys: s.getAllKeys(), vals: s.getAll() };
+                    }).then(function(r) {
+                        return { keys: r.keys.result, vals: r.vals.result };
+                    });
+                },
+                stats: function() { return stats; }
+            };
+        })();
+        // navigator.storage.persist() exempts the origin from automatic
+        // storage eviction (the iOS ITP purge included). Grant needs user
+        // interaction - arm on the first pointer/key event. Result lands in
+        // __rdPersist for the debug overlay; standalone-installed PWAs are
+        // exempt from ITP anyway, this covers plain browser-tab play.
+        (function() {
+            var done = false;
+            function tryPersist() {
+                if (done) { return; }
+                done = true;
+                if (!navigator.storage || !navigator.storage.persist) {
+                    window.__rdPersist = 'unsupported';
+                    return;
+                }
+                window.__rdPersist = 'pending';
+                navigator.storage.persisted().then(function(p) {
+                    if (p) { window.__rdPersist = 'persisted'; return; }
+                    navigator.storage.persist().then(function(g) {
+                        window.__rdPersist = g ? 'granted' : 'denied';
+                    }, function(e) { window.__rdPersist = 'error: ' + e; });
+                }, function(e) { window.__rdPersist = 'error: ' + e; });
+            }
+            document.addEventListener('pointerdown', tryPersist, { once: true });
+            document.addEventListener('keydown', tryPersist, { once: true });
         })();
         // rAF never fires in an occluded pane/tab, which stalls the whole game.
         // Occlusion comes in two flavors: visibilityState 'hidden' (real background
@@ -491,6 +582,51 @@ INDEX_HTML = """<!DOCTYPE html>
                 return p;
             };
         }
+        // ?debug=1 (or #debug) overlay: orientation + virtual resolution,
+        // durable-storage state (bd 827), java telemetry (scene, idb merge),
+        // raf shim split, error counts. Read-only, pointer-events:none.
+        (function() {
+            if (location.search.indexOf('debug=1') < 0
+                && location.hash.indexOf('debug') < 0) { return; }
+            var el = document.createElement('div');
+            el.id = 'rd-debug';
+            el.style.cssText = 'position:fixed;right:4px;top:4px;z-index:9999;'
+                + 'font:10px monospace;line-height:1.35;padding:6px 8px;'
+                + 'background:rgba(0,0,0,0.65);color:#0f0;white-space:pre;'
+                + 'pointer-events:none;text-align:left;';
+            document.body.appendChild(el);
+            setInterval(function() {
+                var s = window.__gameState || {};
+                var st = window.__rafShimStats || {};
+                var idb = window.__rdIdb ? window.__rdIdb.stats() : { ok: '?', fail: '?' };
+                var lsn = 0, ls = 0;
+                try {
+                    for (var i = 0; i < localStorage.length; i++) {
+                        var k = localStorage.key(i);
+                        if (k && k.indexOf('rdg_file_') === 0) {
+                            lsn++;
+                            ls += (localStorage.getItem(k) || '').length;
+                        }
+                    }
+                } catch (e) { lsn = -1; }
+                var w = innerWidth, h = innerHeight;
+                el.textContent =
+                    (w > h ? 'LANDSCAPE' : 'PORTRAIT') + ' ' + w + 'x' + h
+                        + ' dpr=' + (window.devicePixelRatio || 1) + '\\n'
+                    + 'persist=' + (window.__rdPersist || '?')
+                    + ' idb ok=' + idb.ok + ' fail=' + idb.fail + '\\n'
+                    + 'lsFiles=' + lsn + ' lsKB=' + Math.round(ls / 1024) + '\\n'
+                    + 'java: orient=' + (s.orientation || '?')
+                    + ' vw=' + (s.vw || '?') + 'x' + (s.vh || '?') + '\\n'
+                    + 'scene=' + (s.sceneName || '?')
+                    + ' idbMerge=' + (s.idbMergeDone ? 'done' : 'pending')
+                    + ' ' + (s.idbStats || '') + '\\n'
+                    + 'frames=' + (s.frames || 0) + ' fps=' + (window.__fps || '?') + '\\n'
+                    + 'raf=' + JSON.stringify(st) + '\\n'
+                    + 'errors=' + (window.__errors || []).length
+                    + ' suspends=' + (window.__suspends || []).length;
+            }, 1000);
+        })();
         // boot error capture - must run before teavm-app.js
         window.__errors = [];
         window.__logs = [];
@@ -622,6 +758,23 @@ INDEX_HTML = """<!DOCTYPE html>
                 }
             }, 1000);
         })();
+        // service worker (bd 4pex): installability + offline play. Secure
+        // contexts only (https, or localhost for QA) - on plain http LAN
+        // serving the browser would reject the registration with a console
+        // error, so gate it here.
+        if ('serviceWorker' in navigator
+            && (location.protocol === 'https:'
+                || location.hostname === 'localhost'
+                || location.hostname === '127.0.0.1')) {
+            navigator.serviceWorker.register('sw.js').then(function(reg) {
+                window.__swState = 'registered';
+            }).catch(function(e) {
+                window.__swState = 'failed: ' + e;
+                console.warn('SW registration failed: ' + e);
+            });
+        } else {
+            window.__swState = 'insecure-context';
+        }
     </script>
 </body>
 </html>
@@ -762,6 +915,76 @@ def gen_pwa_shell(app_dir: str, icon_src: str) -> None:
         json.dump(manifest, f, indent=2)
 
 
+SERVICE_WORKER_JS = """// Remixed Dungeon service worker (bd 4pex): makes the PWA installable
+// (Chrome's install criteria need a fetch handler) and playable offline.
+// Generated by make_webapp.py - the cache name embeds the teavm-app.js
+// content hash, so a rebuilt app swaps caches wholesale on activate.
+var CACHE = 'rd-@BUILD_STAMP@';
+var SHELL = [
+    'index.html',
+    'teavm-app.js',
+    'manifest.webmanifest',
+    'scripts/freetype.js',
+    'assets/rd-icon.png',
+    'assets/icon-192.png',
+    'assets/icon-512.png',
+    'assets/icon-180.png'
+];
+
+self.addEventListener('install', function(e) {
+    e.waitUntil(caches.open(CACHE).then(function(c) {
+        return Promise.all(SHELL.map(function(u) {
+            return c.add(u).catch(function() {}); // tolerate missing optionals
+        }));
+    }).then(function() { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function(e) {
+    e.waitUntil(caches.keys().then(function(keys) {
+        return Promise.all(keys.filter(function(k) { return k !== CACHE; })
+            .map(function(k) { return caches.delete(k); }));
+    }).then(function() { return self.clients.claim(); }));
+});
+
+self.addEventListener('fetch', function(e) {
+    var req = e.request;
+    if (req.method !== 'GET' || req.headers.has('range')) { return; }
+    var url = new URL(req.url);
+    if (url.origin !== location.origin) { return; }
+    // shell: network-first so a new build is never served stale (the cache
+    // fallback keeps offline boots alive). Everything else: cache-first -
+    // assets are stable within a build and the cache name changes per build.
+    var netFirst = req.mode === 'navigate'
+        || url.pathname.endsWith('/teavm-app.js')
+        || url.pathname.endsWith('/index.html');
+    e.respondWith((netFirst
+        ? fetch(req).then(function(res) {
+              var copy = res.clone();
+              caches.open(CACHE).then(function(c) { c.put(req, copy); });
+              return res;
+          }).catch(function() {
+              return caches.match(req).then(function(hit) {
+                  return hit || Response.error();
+              });
+          })
+        : caches.match(req).then(function(hit) {
+              if (hit) { return hit; }
+              return fetch(req).then(function(res) {
+                  var copy = res.clone();
+                  caches.open(CACHE).then(function(c) { c.put(req, copy); });
+                  return res;
+              });
+          })));
+});
+"""
+
+
+def gen_service_worker(app_dir: str, build_stamp: str) -> None:
+    """Write sw.js with the build stamp baked into the cache name."""
+    with open(os.path.join(app_dir, "sw.js"), "w") as f:
+        f.write(SERVICE_WORKER_JS.replace("@BUILD_STAMP@", build_stamp))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--app-dir", default=os.path.join(HERE, "build", "webapp"))
@@ -812,6 +1035,9 @@ def main() -> None:
         shutil.copy2(icon_src, os.path.join(app_dir, "assets", "rd-icon.png"))
 
     gen_pwa_shell(app_dir, icon_src)
+
+    # (the service worker is generated at the end of main(), after the asset
+    # manifests exist - its cache name pins both the JS and the manifests)
 
     # CJK fallback font: shipped as a plain static file (fonts/), NOT in the
     # assets manifest - the game lazy-fetches it on first need and an 18MB
@@ -907,6 +1133,18 @@ def main() -> None:
 
     with open(os.path.join(assets_dir, "assets.txt"), "w") as f:
         f.write("\n".join(boot_lines) + "\n")
+
+    # service worker (bd 4pex): the cache name pins BOTH the JS build and the
+    # asset manifests, so a rebuilt app (or asset-only change - lua scripts,
+    # locale split) installs a fresh cache and evicts the previous one;
+    # cache-first asset serving can otherwise go stale inside QA runs
+    hasher = hashlib.sha1()
+    hasher.update(js_text.encode("utf-8"))
+    with open(os.path.join(assets_dir, "assets.txt"), "rb") as f:
+        hasher.update(f.read())
+    with open(deferred_manifest, "rb") as f:
+        hasher.update(f.read())
+    gen_service_worker(app_dir, hasher.hexdigest()[:12])
 
     boot_bytes = sum(int(ln.split(":")[3]) for ln in boot_lines if ln.count(":") >= 4)
     deferred_bytes = sum(int(ln.split(":")[3]) for ln in deferred_lines if ln.count(":") >= 4)
