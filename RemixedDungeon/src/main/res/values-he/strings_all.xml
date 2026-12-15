@@ -590,6 +590,9 @@
     <string name="InnKeeperNPC_Name_Objective">בעל הפונדק</string>
     <string name="InnServant_Phrase_1">אוף, עדיין יש כל כך הרבה מה לעשות!</string>
     <string name="InnServant_Phrase_2">השיכור הזה משגע אותי!</string>
+    <string name="Instability_Name_0">לא יציב %s</string>
+    <string name="Instability_Name_1">לא יציב %s</string>
+    <string name="Instability_Name_2">לא יציב %s</string>
     <string name="InterLevelScene_Descending">יורד...</string>
     <string name="InterLevelScene_ErrorGeneric">משהו השתבש...</string>
     <string name="InterLevelScene_Falling">נופלים...</string>
@@ -1845,6 +1848,9 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 
 

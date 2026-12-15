@@ -213,6 +213,7 @@
     <string name="Candy_Warning_2">لقد أفرطت حقًا هذه المرة. بطنك يؤلمك لأنك أكلت الكثير من الحلوى.</string>
     <string name="Capotain_Name">قبعة بيوريتانية</string>
     <string name="Carcass_Devoured">لقد التهمت جثة %1$s!</string>
+    <string name="Carcass_DissectFailed">قمت بتشريح %s لكنك لم تجد شيئاً ذا قيمة.</string>
     <string name="Carcass_DissectResult_Many">حصلت على %2$d عناصر من %1$s.</string>
     <string name="Carcass_DissectResult_One">حصلت على عنصر واحد من %1$s.</string>
     <string name="Carcass_Name">بقايا %s</string>
@@ -1547,6 +1548,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

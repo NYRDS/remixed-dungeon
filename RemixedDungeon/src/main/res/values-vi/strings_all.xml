@@ -2444,6 +2444,7 @@ by drazool from reddit</string>
     <string name="Wand_SelfTarget">Bạn không thể nhắm vào chính mình</string>
     <string name="Wand_Weapon">Bạn có thể sử dụng cây gậy phép này như một vũ khí cận chiến.</string>
     <string name="Wand_Wood">Cây gậy %s mỏng này ấm khi chạm. Ai biết nó sẽ làm gì khi được dùng?</string>
+    <string name="Wand_Wood_Types_0">hồng xiêm</string>
     <string name="Wand_Wood_Types_1">tần bì</string>
     <string name="Wand_Wood_Types_10">sồi</string>
     <string name="Wand_Wood_Types_11">bạch dương</string>
@@ -3112,6 +3113,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
