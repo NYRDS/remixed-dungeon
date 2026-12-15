@@ -1315,6 +1315,7 @@ by drazool from reddit</string>
     <string name="LibrarianNPC_Name">thủ thư</string>
     <string name="LibrarianNPC_Name_Objective">thủ thư</string>
     <string name="LibrarianQuest_3_Epilogue">*Người thủ thư mở sách phép thuật, và lâu lắm mới nói được lời nào.\nChữ runa của người lùn... vậy đó mới là nơi nó đi đến. Đây là phép thuật chiến đấu của người lùn, loại đã từng thiêu rụi dưới các ngọn núi - bạn đường nguy hiểm, nhưng chính xác là thứ nghiên cứu của ta đang thiếu.\nHãy lấy Sách Kiến Thức - các kệ sách phía trên giờ đã mở cho ngươi. Cổng dịch trong sảnh đọc sách dẫn lên trên; hãy đi, xem thư viện có thể là gì.</string>
+    <string name="LibrarianQuest_4_InProgress">Cuốn sách nằm trong kho lưu trữ riêng của nhà vua - các buồng cung điện, sau ngai vàng. Ta sẽ không bảo ngươi chỉ việc LẤY nó: nghi thức không thích bị mượn. Ngươi đội một vương miện của chính loại mình... ngươi sẽ hiểu khi mở nó ra.\nVà nghe đây - nếu nhà vua vẫn còn hít thở, hãy... lịch sự. Ông ta nợ ta một lời nhờ.</string>
     <string name="LibrarianQuest_4_Prologue">Đã đến lúc. Nghiên cứu của ta chạm đến bức tường cuối cùng: mọi thứ về phép thuật nghi lễ của người lùn nằm trong DUY NHẤT một cuốn sách, và vị già vua đã khóa nó trong kho lưu trữ cá nhân của mình sau ngai vàng. Vua nợ ta một ân huệ từ năm thành phố bị lũ lụt.\nVệ sĩ của ông sẽ không mở nó cho ngươi - nhưng ta nghe ngươi có cách đối phó với những chiếc vương miện. Đánh bại vị vua - và sau đó hãy làm một lựa chọn mà ta đã già quá không thể làm: mạng sống của ông đổi lấy thư viện của ông. Mang cho ta Sách Nghi Lễ, và kệ sách thành quả của ta sẽ thuộc về ngươi.</string>
     <string name="LibraryBook_Description">Cuốn sách này thực sự khổng lồ. Nó chứa đựng tất cả kiến thức mà các phiêu lưu gia đã khám phá và mang về từ ngục tối.</string>
     <string name="LibraryBook_Name">Sách thư viện</string>
@@ -2375,6 +2376,7 @@ by drazool from reddit</string>
     <string name="WandMaker_RotberryInfo">Hạt giống phát ra tiếng gầm vang khắp hầm ngục!</string>
     <string name="WandMaker_RotberryName">Quả thối</string>
     <string name="WandOfAmok_Info">Ánh sáng tím từ cây gậy này sẽ khiến mục tiêu phát điên, tấn công các sinh vật ngẫu nhiên xung quanh.</string>
+    <string name="WandOfAmok_Info1">không có gì xảy ra</string>
     <string name="WandOfAmok_Name">Trượng Amok</string>
     <string name="WandOfAvalanche_Info">Khi một xung điện của que này trúng vào tường (hoặc bất kỳ chướng ngại vật rắn nào khác), nó gây ra một trận băng tuyết đá, gây sát thương và choáng tất cả sinh vật trong khu vực bị ảnh hưởng.</string>
     <string name="WandOfAvalanche_Info1">Bạn đã nghiền nát chính mình bằng Gậy Bão Tuyết của chính mình...</string>
@@ -3099,6 +3101,8 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

@@ -1663,6 +1663,7 @@ Potrebbe bruciare?</string>
     <string name="Plant_Seed">Seme di %s</string>
     <string name="PlateArmor_Desc">Enormi piastre di metallo sono unite insieme in un\'armatura che fornisce una protezione impareggiabile a qualsiasi avventuriero forte abbastanza da sostenere il suo peso schiacciante.</string>
     <string name="PlateArmor_Name">armatura a piastre</string>
+    <string name="PlayerId_copied">Codice copiato.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Una goccia di veleno mortale brilla sulla testa di questa freccia.</string>
     <string name="PoisonArrow_Name">freccia velenosa</string>
@@ -3150,6 +3151,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 
