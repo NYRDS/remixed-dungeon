@@ -341,6 +341,7 @@
     <string name="BoneSaw_Name">botenzaag</string>
     <string name="BoneShard_Info">Een scherpe botfragment geoogst uit een verslagen vijand. Deze fragmenten zijn verrassend duurzaam en nuttig voor ambacht.</string>
     <string name="BoneShard_Name">Botscherf</string>
+    <string name="BookOfTheRitual_Info">Een dun boekje gebonden in gebakken klei. De dwergeroonen branden als je ze probeert te kopiëren, en de marges zijn vol namen - elk doorgehaald. De laatste pagina is leeg. Jouw naam zou er prima passen.</string>
     <string name="BookOfTheRitual_Lich">De woorden glijden door je heen als water door een lijk. Ergens in de diepten glimlacht je oude meester en wordt sterker.</string>
     <string name="BookOfTheRitual_Name">Boek van het Ritueel</string>
     <string name="BookOfTheRitual_RatKing">De kroon drinkt het ritueel - en jij bent niet langer degene die het draagt. De vloer leert wat een Rat King is.</string>
@@ -1235,6 +1236,7 @@
     <string name="King_Info3">Hoe durf je!</string>
     <string name="King_Name">Koning der Dwergen</string>
     <string name="King_Name_Objective">Koning der Dwergen</string>
+    <string name="King_Spare_No">Maak hem af</string>
     <string name="King_Spare_Yes">Verschoon de koning</string>
     <string name="King_Spared">De Dwergenkoning laat zijn bijl zakken.</string>
     <string name="Knuckles_Gender">masculine</string>
@@ -1346,6 +1348,7 @@
     <string name="LibrarianQuest_2_Epilogue">*De bibliotheekbewaarder bladert door de codexen, knikkend bij elke pagina.*\nJa... ja! Deze hebben overleefd. En je hebt dit verdiend: mijn eigen monocle, gepolijst tot het schittert. Er mee geeft een plank meer dan alleen codexen prijs - rollen ook, weggeglipt achter de boeken. Houd het dichtbij, houd het schoon. En blijf lezen.</string>
     <string name="LibrarianQuest_2_InProgress">De codices, onthoud - _drie van ze_. Draag de monocel, vind een boekenkast in de diepten, en bestudeer hem; wat de lens vindt, geeft de plank prijs. De monocel kwijt? Neem er een andere, ik heb een laadje vol. Breng gewoon... mijn codices naar huis.</string>
     <string name="LibrarianQuest_2_Prologue">Wil je meer? Haha! Goed - ik wist dat ik je leuk vond. De boeken die de dampvergiftiging hebben overleefd zijn meegenomen: geleerden lieten ze vallen in de diepten onder de riolen, en de planken daar slokten ze helemaal op.\nHier - neem mijn oude monocle. Draag het, houd het op tegen een willekeurige boekenplank daar beneden... de lens ziet wat er achter de boeken verstopt zit, en een onderzochte plank levert soms een codex op. Breng me _drie codexen_ en ik laat je zien hoe een echte lens eruitziet.</string>
+    <string name="LibrarianQuest_3_InProgress">Nog steeds geen boek? De gnol-_sjamanen_ van de grotten dragen het - degene die vonkjes stottert toen hij tovert, dat is de een. Neem het van hen, breng het boek naar mij... en probeer het niet onderweg te lezen. Sommige van die pagina\'s bijten nog steeds.</string>
     <string name="LibrarianQuest_4_Failed">*De bibliotheekbewaarder kijkt naar je, dan naar je lege handen, en schudt langzaam met zijn hoofd.*\nDus het boek heeft je toch gepakt. Het pakt iedereen anders - een geest, een ziel, een naam. Ga naar huis, held. Mijn onderzoek gaat verder zonder zijn laatste bladzijde.</string>
     <string name="LibrarianQuest_4_InProgress">Het boek zit in het privés archief van de koning - de paleiskamers, voorbij zijn troon. Ik zal je niet zeggen om het gewoon te NEMEN: het ritueel houdt niet van geleend worden. Je draagt een kroon van je eigen soort... je zult begrijpen als je het opent.\nEn luister - als de koning nog leeft, wees... beleefd. Hij schuldigt me nog een gunst.</string>
     <string name="LibrarianQuest_4_Prologue">Het is tijd. Mijn onderzoek heeft de laatste muur bereikt: alles over de rituele magie van de dwergen stond in EEN boek, en de oude koning sloot het in zijn persoonlijke archief achter de troon. Hij schuldigt me een plechtigheid van het jaar dat de stad overstroomde.\nZijn bewakers zullen het niet voor je openen - maar je hebt een handje van kronen, zo hoor ik. Versla de koning - en maak dan een keuze die ik te oud was om te maken: zijn leven voor zijn bibliotheek. Breng me het Boek van het Ritueel, en mijn plank vol afgerond werk is van jou.</string>
@@ -3176,6 +3179,9 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
 
 
 
