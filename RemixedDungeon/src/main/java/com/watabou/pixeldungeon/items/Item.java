@@ -2094,6 +2094,8 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         return overlayFile;
     }
 
+    // wndBag.lua's gold-slot check reads it on every bag render
+    @LuaInterface
     public String imageFile() {
         String customImageFile = ItemSpritesDescription.getImageFile(this);
 

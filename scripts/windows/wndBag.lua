@@ -78,7 +78,9 @@ local function bagCells(owner, bag, mode, entityNames)
 	local arr = items:toArray()
 	for i = 1, items:size() do
 		local item = arr[i]
-		if item:getEntityKind() == "Gold" then
+		-- Gold's entityKind falls back to "Item" (no kind/family), so the
+		-- string check alone never matches; the gold texture path identifies it
+		if item:getEntityKind() == "Gold" or item:imageFile() == "items/gold.png" then
 			gold = item
 		else
 			cells[#cells + 1] = { item = item, enabled = RPD.WndBag:modeEnables(item, mode, entityNames) }

@@ -215,6 +215,11 @@ public class Bag extends Item implements Iterable<Item> {
 	public Bag() {
 	}
 
+	// legacy bags/<Kind>.java priced every container at 50; the kind script's
+	// top-level "price" function (LuaScript.runOptional accepts functions
+	// only, same gate as "image") overrides when present
+	private int bagPrice = 50;
+
 	public Bag(@NotNull String kind) {
 		bagKind = kind;
 		com.nyrds.pixeldungeon.mechanics.LuaScript kindScript =
@@ -223,6 +228,7 @@ public class Bag extends Item implements Iterable<Item> {
 		if (imageOverride >= 0) {
 			setImage(imageOverride);
 		}
+		bagPrice = kindScript.runOptional("price", 50);
 	}
 
 	public String getEntityKind() {
@@ -230,6 +236,11 @@ public class Bag extends Item implements Iterable<Item> {
 			return bagKind;
 		}
 		return getClass().getSimpleName();
+	}
+
+	@Override
+	public int price() {
+		return bagPrice;
 	}
 
 	@Override

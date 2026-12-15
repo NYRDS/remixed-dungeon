@@ -156,6 +156,20 @@ Verification: html tap-through interact -> buy selector -> armor dialog ->
 "Buy for 100g" -> purchased ("You've bought...") with the loop alive; bag
 sprites correct in the selector; teavm015 + linter green.
 
+**Follow-up (same day, user retest):** the trader still showed a sprite-less
+cell and 0-gold prices. Three more defects: (1) the data bags lost their
+legacy 50g price in the migration (Bag never reads desc) - Bag now reads the
+kind script's top-level "price" function (same isfunction gate as image,
+default 50); (2) wndBag.lua's gold slot check compared getEntityKind()=="Gold"
+but Gold's entityKind falls back to "Item" - the shopkeeper's gold pile
+rendered as a near-invisible buyable speck mid-grid; the check now also
+matches imageFile "items/gold.png" (Gold is not reflection-exposed on TeaVM,
+so no instanceof path), and Item.imageFile gained @LuaInterface for it;
+(3) ChristmasTurkey/PumpkinPie declared food.png indices without
+imageFile="items/food.png" - the food family default atlas is items.png, so a
+restocked turkey rendered the chest (items.png[11]) and the pie an iron key.
+Headless verified: bags 50g/250g sell, gold to the dedicated last cell.
+
 QA traps added: html-side lua nil-call errors surface ONLY as
 "shim cb error" lines in __errors (GLog is not wired to console; TeaVM JS
 stacks are shallow and never show the java entry). A freeze with
