@@ -12,6 +12,7 @@ import com.watabou.noosa.InterstitialPoint;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.lang.reflect.Field;
+import java.util.Collections;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -146,7 +147,8 @@ public class Utils {
     // is still read through StringsManager, so a language or mod change is
     // picked up. Concurrent: levels generate on the loader thread.
     private static final ConcurrentHashMap<String, Field> paramFields = new ConcurrentHashMap<>();
-    private static final Set<String> absentParams = ConcurrentHashMap.newKeySet();
+    private static final Set<String> absentParams =
+            Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
 
     private static Field paramField(Class<?> owner, String className, String paramName) {
         String key = className + "_" + paramName;

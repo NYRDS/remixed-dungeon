@@ -18,6 +18,7 @@ import com.nyrds.pixeldungeon.support.PlayGames;
 import com.nyrds.platform.app.RemixedDungeonApp;
 import com.nyrds.platform.audio.MusicManager;
 import com.nyrds.platform.audio.Sample;
+import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.platform.gfx.SystemText;
 import com.nyrds.platform.gl.Gl;
 import com.nyrds.platform.input.PointerEvent;
@@ -173,6 +174,12 @@ public class Game implements ApplicationListener, InputProcessor {
         }
 
         MusicManager.INSTANCE.mute();
+
+        // SaveIO has no shutdown hook (Runtime.addShutdownHook has no TeaVM
+        // classlib equivalent and hooks never ran on crashes anyway) - drain
+        // pending save writes here, the shared exit path for quit, window
+        // close and the headless harnesses.
+        SaveIO.flush(3000);
     }
 
     private int w_width = 800, w_height = 450;

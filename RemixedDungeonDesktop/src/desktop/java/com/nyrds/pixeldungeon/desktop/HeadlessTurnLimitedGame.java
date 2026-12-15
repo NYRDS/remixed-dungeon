@@ -4,6 +4,7 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.game.QuickModTest;
+import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.util.ModdingMode;
 import com.watabou.noosa.Scene;
 import com.watabou.pixeldungeon.actors.Actor;
@@ -89,6 +90,7 @@ public class HeadlessTurnLimitedGame extends QuickModTest {
                             Thread exitThread = new Thread(() -> {
                                 try {
                                     Thread.sleep(2000); // Wait to ensure initialization complete
+                                    SaveIO.flush(3000); // no shutdown hook since the SaveIO TeaVM rewrite
                                     System.exit(0);
                                 } catch (InterruptedException e) {
                                     Thread.currentThread().interrupt();
@@ -191,6 +193,7 @@ public class HeadlessTurnLimitedGame extends QuickModTest {
                 Thread terminationThread = new Thread(() -> {
                     try {
                         Thread.sleep(1000);
+                        SaveIO.flush(3000); // no shutdown hook since the SaveIO TeaVM rewrite
                         System.exit(0);
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
@@ -199,6 +202,7 @@ public class HeadlessTurnLimitedGame extends QuickModTest {
                 terminationThread.start();
             } catch (Exception e) {
                 GLog.w("Error terminating game: %s", e.getMessage());
+                SaveIO.flush(3000);
                 System.exit(1);
             }
         });

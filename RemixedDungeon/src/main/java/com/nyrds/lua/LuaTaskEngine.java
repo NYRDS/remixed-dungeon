@@ -8,7 +8,7 @@ import com.nyrds.util.ModError;
 import com.watabou.pixeldungeon.utils.GLog;
 import java.io.InputStream;
 import java.util.IdentityHashMap;
-import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import lombok.Synchronized;
 import org.apache.commons.io.input.BOMInputStream;
@@ -61,8 +61,10 @@ public class LuaTaskEngine {
 
 	private static final boolean HTML = BuildConfig.FLAVOR_platform.equals("html");
 
-	// one FIFO of tasks; the single worker thread drains it in order
-	private static final LinkedBlockingQueue<Task> queue = new LinkedBlockingQueue<>();
+	// one FIFO of tasks; the single worker thread drains it in order.
+	// ArrayBlockingQueue (not LinkedBlockingQueue): the TeaVM classlib has the
+	// former as a real blocking queue and lacks the latter entirely.
+	private static final ArrayBlockingQueue<Task> queue = new ArrayBlockingQueue<>(64);
 	private static final AtomicInteger taskIds = new AtomicInteger();
 
 	private static volatile Globals engine;

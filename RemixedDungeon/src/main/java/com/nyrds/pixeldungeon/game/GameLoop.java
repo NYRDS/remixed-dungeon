@@ -28,6 +28,7 @@ import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Random;
 import com.watabou.utils.SystemTime;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
@@ -377,7 +378,8 @@ public class GameLoop {
     // movement at hero turns. OS auto-repeat events (android key repeats)
     // never reach the dispatch: a press fires exactly once per physical
     // key press, "next event waits for the key up"
-    public static final Set<Integer> heldKeys = ConcurrentHashMap.newKeySet();
+    public static final Set<Integer> heldKeys =
+            Collections.newSetFromMap(new ConcurrentHashMap<Integer, Boolean>());
 
     // a release can be lost when the window loses focus mid-press: without
     // this that key stays "held" forever and its presses read as auto-repeat
