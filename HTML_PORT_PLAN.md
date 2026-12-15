@@ -24,7 +24,7 @@ fixed on master / the teavm fork branch:
    build/generated/teavm/js/teavm-app.js. Now prints a warning when the
    reused JS is >24h old. Lesson: QA boots need MAKE_WEBAPP_BUILD=1.
 
-2. **Classlib-incompatible APIs** (b883bcffd, master): the 12-13/14 rounds
+2. **Classlib-incompatible APIs** (a26138c10, master): the 12-13/14 rounds
    used java.util.concurrent / java.security APIs the TeaVM classlib lacks.
    SaveIO rewritten on a raw daemon Thread + ArrayBlockingQueue + wait/notify
    flush (explicit SaveIO.flush(3000) at platform exit paths replaces the
