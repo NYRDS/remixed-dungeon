@@ -84,16 +84,28 @@ portrait+landscape: boot, canvas-fill, coarse branch, touch-tap flow,
 screenshots to /tmp/rd-device-matrix).
 
 Storage durability (bd 827, IndexedDB backend + navigator.storage.persist())
-is designed but NOT yet implemented - it is the next session's first item.
-The des: keep the sync localStorage restore (immediate functionality), add
-async IDB restore-merge with a session-writes race guard, mirror new writes
-to IDB, import legacy rdg_file_* localStorage entries once, call
-navigator.storage.persist() on first gesture. TeaVM has no IDB JSO - drive
-it through a small page-JS helper + JSBody bridge (JSON transport).
+is designed but NOT yet implemented - it is the next session's first item,
+together with the NEW slot breakage found by this round's battery (bd ticket,
+P1): SaveUtils.copySaveToSlot/SaveSlots are java.io.File-based and the web
+File facade is fake (exists()=false, list()=null) -> slot snapshots are
+always empty -> slotUsed=false, autosave never materializes, continue-from-
+save dead. Save writes themselves work (root files land, "game saved"
+marker). Do NOT naively re-implement the swap-dir/prevSave semantics with
+FileHandle.copy - route through a FileHandle abstraction or an html twin of
+SaveSlots, gated by the 12-13 mixed-version matrix. Battery final status on
+the 12-15 merged state: boot -> newgame -> GameScene -> 12-strike fight
+finished=true, zero jsErr noise; remaining reds = slotUsed + continue
+(that ticket). The design sketch: keep the sync localStorage restore
+(immediate functionality), add async IDB restore-merge with a session-writes
+race guard, mirror new writes to IDB, import legacy rdg_file_* localStorage
+entries once, call navigator.storage.persist() on first gesture. TeaVM has
+no IDB JSO - drive it through a small page-JS helper + JSBody bridge (JSON
+transport).
 
 Serving/QA recipe unchanged (serve.py --port 8081 + teavm015_check.js with
 PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome - the snap chromium breaks
-under this shell with a cap_dac_override error).
+under this shell with a cap_dac_override error; device matrix =
+scripts/stuff/htmlport/device_matrix.js, uses puppeteer KnownDevices).
 
 ## Session 15 (2026-09-12): desktop vs html parity pass (both on merged master)
 
