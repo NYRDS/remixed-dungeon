@@ -112,6 +112,55 @@ teardown-vs-visibilitychange race in the dying context) - benign, not chased.
 Status: teavm015_check.js PASS (boot/save/fight/continue/slotUsed), pwa_matrix
 ALL PASS, device_matrix ALL PASS 8/8. bd 827 + i1l0 + 4pex closed this round.
 
+## Session 18 (2026-12-15): town trader - chest-sprited bags + buy-tap freeze fixed
+
+User report: buying from the town trader hangs the game; the shop list shows
+chests instead of most items plus one empty sprite. Reproduced and fixed as
+two independent bugs, both web-diagnosed via the debug endpoints (headless
+:11520/:11521 - desktop java + :8081 html + puppeteer).
+
+**Bug 1 - bags rendered as chests (all platforms).** The six data bags
+(Keyring/ScrollHolder/PotionBelt/SeedPouch/Quiver/WandHolster) are
+`new Bag(kind)`; the ctor loads `scripts/items/<Kind>.lua` and overrides the
+image via `kindScript.runOptional("image", -1)`. The scripts carried junk
+sequential indices (2..7 - placeholders/sword cells) and buried them inside
+desc(); the loader reads the TOP-LEVEL field and additionally
+`LuaScript.runOptional` gates on `isfunction()` - a numeric field fails
+hasMethod and returns the default. Net: Bag base `image = 11` =
+ItemSpriteSheet.CHEST, so every bag rendered the chest. One empty-looking
+cell was TomeOfKnowledge (books.png cell 1 - actually its correct art).
+Fixed: top-level `image = function() return <idx> end` in all six scripts
+(Keyring=126, ScrollHolder=104, PotionBelt=124, SeedPouch=83, Quiver=137,
+WandHolster=111), desc() images corrected too. QA trap: the kind script is
+loaded per-instance from LIVE files on desktop (`../assets/` symlink chain),
+so script edits need no jar rebuild - but a lua syntax slip (missing comma)
+breaks PredesignedLevel.createMobs ("bad mob description") and silently
+falls back to town.
+
+**Bug 2 - buy tap froze the whole html game.** wndBag.lua:127 calls
+`listener:onSelect(item, ...)` on the java listener object passed in as a
+window arg (BuyItemSelector). On TeaVM that method lookup goes through the
+reflection map: the class had no @LuaInterface, so getMethod returned nil and
+the colon-call raised LuaError "attempt to call a nil value". Desktop works
+(real reflection), so the battery never saw it. The error escaped the frame
+callback (ScriptedWindow has no catch around grid callbacks) and the raf shim
+- on exception - returned WITHOUT rescheduling: one swallowed lua error =
+permanent freeze (fps=0, sched==fired, err=1 in __rafShimStats). Diagnosed by
+patching a probe into the built teavm-app.js JavaClass method-miss path
+(RDPROBE) + CPU profile showing 99% idle (loop dead, not looping). Fixed:
+@LuaInterface on BuyItemSelector/SellItemSelector/TakeFromPetSelector/
+GiveToPetSelector (everything handed to lua as a WndBag.Listener), plus the
+shim now rate-limited-kicks `__kickLoop()` after a frame error so a single
+bad handler degrades to a 2s error drip instead of a hard freeze.
+Verification: html tap-through interact -> buy selector -> armor dialog ->
+"Buy for 100g" -> purchased ("You've bought...") with the loop alive; bag
+sprites correct in the selector; teavm015 + linter green.
+
+QA traps added: html-side lua nil-call errors surface ONLY as
+"shim cb error" lines in __errors (GLog is not wired to console; TeaVM JS
+stacks are shallow and never show the java entry). A freeze with
+sched==fired means the loop died, not lag - check __rafShimStats.err.
+
 ## Session 17 (2026-12-15): "New Game does nothing" - two stacked root causes fixed
 
 User report: unable to load or start a new game on web. Reproduced in the IAB

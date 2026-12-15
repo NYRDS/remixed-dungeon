@@ -1,10 +1,12 @@
 package com.nyrds.pixeldungeon.utils;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.TradeHelper;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.windows.WndBag;
 
+@LuaInterface
 public class BuyItemSelector implements WndBag.Listener {
     private final Char shopkeeper;
 

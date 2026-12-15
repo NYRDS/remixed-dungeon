@@ -5,9 +5,12 @@
 local weapon = require "scripts/lib/weapon"
 
 return weapon.init{
+	-- the Bag() kind-script loader reads the top-level image via
+	-- LuaScript.runOptional, which only accepts functions
+	image     = function() return 111 end, -- ItemSpriteSheet.WANDHOLSTER
     desc = function()
         return {
-            image     = 3,
+            image     = 111,
         }
     end,
 }

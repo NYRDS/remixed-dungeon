@@ -457,7 +457,17 @@ INDEX_HTML = """<!DOCTYPE html>
                     r = cb(synthT);
                 } catch (e) {
                     window.__rafShimStats.err++;
-                    window.__errors.push('shim cb error: ' + e + ' :: ' + (e && e.stack ? String(e.stack).split('\\n').slice(0, 8).join(' | ') : 'no stack'));
+                    window.__errors.push('shim cb error: ' + e + ' :: ' + (e && e.stack ? String(e.stack).split('\\n').slice(0, 60).join(' | ') : 'no stack'));
+                    // a thrown frame never reached its self-reschedule, which
+                    // killed the whole loop (bd trader-hang: one swallowed
+                    // lua error = permanent freeze). Poke the loop's last
+                    // callback; rate-limited so a persistently throwing
+                    // frame degrades to a 2s error drip instead of spam.
+                    var now = Date.now();
+                    if (!window.__lastKickAt || now - window.__lastKickAt > 2000) {
+                        window.__lastKickAt = now;
+                        setTimeout(function() { try { window.__kickLoop(); } catch (e2) {} }, 50);
+                    }
                     return;
                 }
                 if (viaRaf) { window.__rafShimStats.viaRaf++; synthT = t; }

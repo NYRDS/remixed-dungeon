@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.utils;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.mechanics.PetInventoryManager;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.watabou.pixeldungeon.actors.Char;
@@ -8,6 +9,7 @@ import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.windows.WndBag;
 
+@LuaInterface
 public class GiveToPetSelector implements WndBag.Listener {
     private final Hero hero;
     private final Mob pet;

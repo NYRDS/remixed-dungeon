@@ -1,5 +1,6 @@
 package com.nyrds.pixeldungeon.utils;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.TradeHelper;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.util.StringsManager;
@@ -9,6 +10,7 @@ import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.windows.WndBag;
 
+@LuaInterface
 public class SellItemSelector implements WndBag.Listener {
     private final Char shopkeeper;
 

@@ -5,9 +5,12 @@
 local weapon = require "scripts/lib/weapon"
 
 return weapon.init{
+	-- the Bag() kind-script loader reads the top-level image via
+	-- LuaScript.runOptional, which only accepts functions
+	image     = function() return 137 end, -- ItemSpriteSheet.QUIVER
     desc = function()
         return {
-            image     = 7,
+            image     = 137,
         }
     end,
 }
