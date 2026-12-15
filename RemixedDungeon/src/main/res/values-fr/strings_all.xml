@@ -1231,6 +1231,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="KindOfBow_ChooseArrows">CHOISIR FLECHES</string>
     <string name="KindOfBow_SelectArrowKind">Quelles flèches vais-je utiliser?</string>
     <string name="KindOfWeapon_EquipCursed">Vous grimacez alors que votre poing se resserre involontairement sur votre %s</string>
+    <string name="KingArchive_Looted">Derrière les volumes écrits par les nains, vous trouvez le Livre du Rituel.</string>
     <string name="King_Defense">paré</string>
     <string name="King_Desc">Le dernier souverain nain était connu pour sa profonde connaissance des choses sur le processus de la vie et de la mort. Il a persuadé des membres de la cour de participer à un rituel qui aurait dû leur donner la jeunesse éternelle. Au final, il fut le seul à l\'obtenir - avec une armée de morts-vivants en bonus.</string>
     <string name="King_Gender">masculine</string>
@@ -1670,6 +1671,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PlateArmor_Desc">D\'énormes plaques de métal forment une tenue qui offre une protection sans égal pour tout aventurier assez fort pour supporter son poids colossal.</string>
     <string name="PlateArmor_Name">armure de plates</string>
     <string name="PlayerId_idle">Envoyez le code par message à l\'auteur sur le site où vous vous êtes abonné, puis appuyez sur Vérifier.</string>
+    <string name="PlayerId_linked">Les publicités sont désactivées et les avantages sont actifs jusqu\'au %s.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Des gouttes d\'un poison mortel brillent sur la tête de cette flèche.</string>
     <string name="PoisonArrow_Name">flèche empoisonnée</string>
@@ -3172,6 +3174,8 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
+
 
 
 

@@ -1255,6 +1255,7 @@
     <string name="KindOfBow_ChooseArrows">ОБРАТИ СТРІЛИ</string>
     <string name="KindOfBow_SelectArrowKind">Які стріли використовувати?</string>
     <string name="KindOfWeapon_EquipCursed">Ти ладен розтиснути пальці, які охопили %s</string>
+    <string name="KingArchive_Looted">Позаду томів, написаних гномами, ви знаходите Книгу Ритуалу.</string>
     <string name="King_Defense">відбився</string>
     <string name="King_Desc">Останній король дворфів мав глибокі пізнання в областях життя та смерті. Він переконав придворну свиту взяти участь в ритуалі, який обіцяв вічну молодість. В результаті її отримав лише сам король, отримавши армію нежиті в якості бонусу.</string>
     <string name="King_Gender">masculine</string>
@@ -3184,6 +3185,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

@@ -1234,6 +1234,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="KindOfBow_ChooseArrows">ELIJE FLECHAS</string>
     <string name="KindOfBow_SelectArrowKind">¿Qué flechas debería usar?</string>
     <string name="KindOfWeapon_EquipCursed">haces una mueca de dolor cuando involuntariamente agarras con fuerza tu %s</string>
+    <string name="KingArchive_Emptied">No queda nada salvo genealogías enanas y libros de contabilidad.</string>
     <string name="King_Defense">repelido</string>
     <string name="King_Desc">El último rey de los enanos fue conocido por su amplio conocimiento de los procesos de la vida y la muerte. Persuadió a miembros de su corte para que participasen en un ritual que debía garantizarles la juventud eterna. Al final él fue el único que la consiguió... Con un ejército de no-muertos como premio.</string>
     <string name="King_Gender">masculine</string>
@@ -1348,6 +1349,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="LibrarianNPC_Name_Objective">bibliotecario</string>
     <string name="LibrarianQuest_3_Epilogue">*El bibliotecario abre el libro de hechizos, y por un buen rato no dice nada en absoluto.*\nRunas enanas... así que ESE es el lugar al que fue. Esto es magia de batalla enana, la clase que ardía bajo las montañas - compañía peligrosa, pero exactamente lo que mi investigación necesitaba.\nToma el Tomo del Conocimiento - los estantes superiores están abiertos para ti ahora. El portal en la sala de lectura conduce hacia arriba; ve, ve lo que una biblioteca puede ser.</string>
     <string name="LibrarianQuest_3_Prologue">Mis estudios se han estancado. Cada pista termina en la misma brecha: la magia de las antiguas batallas, y no queda ni una sola página sobreviviente al respecto.\nExcepto una. Los chamanes gnoll de las cuevas robaron un _libro de hechizos_ de un aventurero muerto - he visto las chispas que balbucean, ese libro es REAL. Recupéralo para mí. A cambio: mi _Tomo del Conocimiento_... y el camino arriba, que desbloquearé para ti personalmente.</string>
+    <string name="LibrarianQuest_4_Prologue">Es el momento. Mi investigación chocó contra el último muro: todo sobre la magia ritual de los enanos estaba en UN solo libro, y el viejo rey lo encerró en su archivo personal detrás del trono. Me debe un favor desde el año en que la ciudad se inundó.\nSu guardia no lo abrirá por ti – pero se dice que te las arreglas con las coronas. Derrota al rey – y luego toma una decisión que yo fui demasiado viejo para tomar: su vida por su biblioteca. Tráeme el Libro del Ritual, y mi estantería de trabajos terminados será tuya.</string>
     <string name="LibraryBook_Description">Este tomo es enorme. Tiene todo el conocimiento que los aventureros han descubierto de la mazmorra.</string>
     <string name="LibraryBook_Name">Libro de la biblioteca</string>
     <string name="Lich_Desc">El nigromante ha encontrado la muerta en las profundidades de la Necrópolis, toda la energía malvada de este lugar se unió con su cuerpo, por lo que se termino convirtiendo en el Lich. Un mago no-muerto, sin voluntad y controlado por poderes malvados.</string>
@@ -3160,6 +3162,8 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
 
 
 
