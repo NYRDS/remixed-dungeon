@@ -1,6 +1,7 @@
 
 package com.watabou.pixeldungeon.scenes;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
@@ -42,6 +43,7 @@ import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndModInfo;
 import org.luaj.vm2.LuaError;
 
+@LuaInterface
 public class TitleScene extends PixelScene {
 
     private Text pleaseSupport;

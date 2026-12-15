@@ -47,7 +47,10 @@ public class LuaReflectionSupplier implements ReflectionSupplier {
      */
     private static final Set<String> REFLECT_EXTRAS = Set.of(
             "com.nyrds.pixeldungeon.ml.R$string",
-            "com.nyrds.pixeldungeon.ml.R$array"
+            "com.nyrds.pixeldungeon.ml.R$array",
+            // generated per-platform by generateBuildConfig - no source to annotate;
+            // wndSettings/wndInGameMenu bind it for VERSION_NAME (bd 623h)
+            "com.nyrds.pixeldungeon.ml.BuildConfig"
     );
 
     private static Set<String> allFindableNames(ReflectionContext context) {

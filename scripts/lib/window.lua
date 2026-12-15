@@ -324,7 +324,15 @@ end
 
 function window.show(spec)
     local wnd = window.build(spec)
-    RPD.GameScene:show(wnd)
+    -- Attach to the live dungeon scene when there is one; outside the dungeon
+    -- (title/start/badges scenes) GameScene.scene is null and GameScene.show
+    -- silently drops the window - the difficulty picker, the title settings
+    -- gear and the badges windows never appeared anywhere (bd 623h)
+    if RPD.GameScene:isSceneReady() then
+        RPD.GameScene:show(wnd)
+    else
+        RPD.GameLoop:addToScene(wnd)
+    end
     return wnd
 end
 

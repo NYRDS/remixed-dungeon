@@ -1,8 +1,11 @@
 package com.nyrds.platform.storage;
 
+import com.nyrds.LuaInterface;
+
 /**
  * HTML version of Preferences
  */
+@LuaInterface
 public enum Preferences {
 
     INSTANCE;

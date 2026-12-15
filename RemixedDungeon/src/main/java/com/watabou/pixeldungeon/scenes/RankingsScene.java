@@ -2,6 +2,7 @@ package com.watabou.pixeldungeon.scenes;
 
 
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.audio.MusicManager;
@@ -30,6 +31,7 @@ import com.watabou.pixeldungeon.windows.WndRanking;
 import java.util.ArrayList;
 import org.jetbrains.annotations.NotNull;
 
+@LuaInterface
 public class RankingsScene extends PixelScene {
 
     private static final int DEFAULT_COLOR = 0xCCCCCC;

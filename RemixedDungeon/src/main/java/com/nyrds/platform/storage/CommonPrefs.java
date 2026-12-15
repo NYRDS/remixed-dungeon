@@ -1,5 +1,8 @@
 package com.nyrds.platform.storage;
 
+import com.nyrds.LuaInterface;
+
+@LuaInterface
 public class CommonPrefs {
     public static final String KEY_IMMERSIVE = "immersive";
     public static final String KEY_MUSIC = "music";

@@ -1,6 +1,7 @@
 package com.nyrds.pixeldungeon.game;
 
 import android.annotation.SuppressLint;
+import com.nyrds.LuaInterface;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.MusicManager;
 import com.nyrds.platform.audio.Sample;
@@ -22,6 +23,7 @@ import com.watabou.pixeldungeon.windows.elements.Tool;
 import java.util.Locale;
 import java.util.UUID;
 
+@LuaInterface
 public class GamePreferences {
 
     // --nosound cli flag: audio stays off regardless of saved prefs

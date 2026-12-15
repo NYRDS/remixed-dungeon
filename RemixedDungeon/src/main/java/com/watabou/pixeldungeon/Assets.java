@@ -1,6 +1,7 @@
 
 package com.watabou.pixeldungeon;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.storage.CommonPrefs;
@@ -10,6 +11,7 @@ import com.nyrds.util.ModdingMode;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
 
+@LuaInterface
 public class Assets {
 
     private static final String KEY_BANNERS = "banners";

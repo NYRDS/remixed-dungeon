@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon.windows.elements;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
@@ -10,6 +11,7 @@ import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Chrome;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 
+@LuaInterface
 public class Tool extends Button {
 
     public enum Size{
