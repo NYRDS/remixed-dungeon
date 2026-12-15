@@ -10,7 +10,7 @@ return item.init{
     desc = function()
         return {
             image      = 0,
-            imageFile  = "items/artifacts.png",
+            imageFile  = "items/candle.png",
             name       = "Candle_Name",
             info       = "Candle_Info",
             stackable  = false,

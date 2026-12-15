@@ -8,7 +8,7 @@ local item = require "scripts/lib/item"
 return item.init{
     desc = function()
         return {
-            image      = 5,
+            image      = 15,
             imageFile  = "items/artifacts.png",
             name       = "CorpseDust_Name",
             info       = "CorpseDust_Info",

@@ -8,7 +8,7 @@ local wand = require "scripts/lib/wand"
 return wand.init{
     desc = function()
         return {
-            image          = 7,  -- ItemSpriteSheet.WAND_MAGIC_MISSILE
+            image          = 3,  -- ItemSpriteSheet.WAND_MAGIC_MISSILE
             identified     = true,
             initialCharges = 3,
             disenchants    = true,

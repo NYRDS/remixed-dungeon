@@ -6,6 +6,8 @@ local RPD    = require "scripts/lib/commonClasses"
 local scroll = require "scripts/lib/scroll"
 
 return scroll.init{
+    image     = function() return 125 end, -- ItemSpriteSheet.SCROLL_BLANK; initScroll reads the top-level image
+
     desc = function()
         return {
             price = 10,

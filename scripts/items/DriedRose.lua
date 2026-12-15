@@ -9,7 +9,7 @@ local item = require "scripts/lib/item"
 return item.init{
     desc = function()
         return {
-            image      = 4,
+            image      = 11,
             imageFile  = "items/artifacts.png",
             name       = "DriedRose_Name",
             info       = "DriedRose_Info",

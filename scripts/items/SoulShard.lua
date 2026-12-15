@@ -8,8 +8,8 @@ local itemLib = require "scripts/lib/item"
 return item.init{
     desc = function()
         return {
-            image      = 21,
-            imageFile  = "items/artifacts.png",
+            image      = 0,
+            imageFile  = "items/materials.png",
             name       = "SoulShard_Name",
             info       = "SoulShard_Info",
             stackable  = true,

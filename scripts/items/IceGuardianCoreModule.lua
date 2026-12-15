@@ -8,8 +8,8 @@ local itemLib = require "scripts/lib/item"
 return item.init{
     desc = function()
         return {
-            image      = 20,
-            imageFile  = "items/artifacts.png",
+            image      = 2,
+            imageFile  = "items/materials.png",
             name       = "IceGuardianCoreModule_Name",
             info       = "IceGuardianCoreModule_Info",
             stackable  = true,

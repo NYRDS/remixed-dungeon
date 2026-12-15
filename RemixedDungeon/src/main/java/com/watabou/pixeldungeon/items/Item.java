@@ -506,6 +506,16 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 	}
 
 	private void initScroll() {
+		// scroll kinds may carry a top-level image function (BlankScroll's
+		// blank-parchment cell); without it the base Item image 0 renders the
+		// skull placeholder
+		{
+			LuaScript scrollScript = new LuaScript("scripts/items/" + kind, "scripts/lib/emptykind", this);
+			int imageOverride = scrollScript.runOptional("image", -1);
+			if (imageOverride >= 0) {
+				setImage(imageOverride);
+			}
+		}
 		kindScript = ModdingMode.isResourceExists("scripts/items/" + kind + ".lua")
 				? new LuaScript("scripts/items/" + kind, this)
 				: null;

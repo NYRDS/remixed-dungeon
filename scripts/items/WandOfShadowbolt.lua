@@ -9,6 +9,7 @@ return wand.init{
     desc = function()
         return {
             image      = 13,
+            imageFile = "items/wands.png",
             identified = true,
         }
     end,

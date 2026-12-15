@@ -7,8 +7,8 @@ local item    = require "scripts/lib/item"
 return item.init{
     desc = function()
         return {
-            image      = 22,
-            imageFile  = "items/artifacts.png",
+            image      = 1,
+            imageFile  = "items/materials.png",
             name       = "SpiderQueenCarapace_Name",
             info       = "SpiderQueenCarapace_Info",
             stackable  = true,
