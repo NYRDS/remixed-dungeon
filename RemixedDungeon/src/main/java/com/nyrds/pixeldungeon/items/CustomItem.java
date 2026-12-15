@@ -21,6 +21,7 @@ import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
 import java.util.ArrayList;
 import org.jetbrains.annotations.NotNull;
+import org.luaj.vm2.lib.jse.CoerceLuaToJava;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 
@@ -582,7 +583,25 @@ public class CustomItem extends EquipableItem implements IActingItem, Doom {
 
     @Override
     public Image getCustomImage() {
-        return script.runOptional("getCustomImage", super.getCustomImage());
+        // not runOptional(super.getCustomImage()): the base field is null, and
+        // runOptional's null-default branch discards the lua result entirely -
+        // script-provided images (carcass corpses, ...) never reached
+        // ItemSprite and every such item rendered its desc fallback sprite
+        // (Carcass: the ammo.png dart)
+        if (script != null && script.hasMethod("getCustomImage")) {
+            try {
+                LuaValue ret = script.run("getCustomImage");
+                if (!ret.isnil()) {
+                    Object img = CoerceLuaToJava.coerce(ret, Image.class);
+                    if (img instanceof Image) {
+                        return (Image) img;
+                    }
+                }
+            } catch (Exception e) {
+                ModError.doReport(Utils.format("Error while running script %s:getCustomImage", scriptFile), e);
+            }
+        }
+        return super.getCustomImage();
     }
 
     private class CustomItemCellListener implements CellSelector.Listener {
