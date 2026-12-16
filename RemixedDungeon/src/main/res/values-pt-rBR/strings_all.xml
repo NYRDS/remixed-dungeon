@@ -65,6 +65,7 @@
     <string name="Amulet_Name">Amuleto de Yendor</string>
     <string name="Anathema_Info">Uma palavra de excomunhão. O inimigo marcado recebe metade a mais de dano de qualquer fonte — mortos-vivos e demônios permanecem marcados por mais tempo.</string>
     <string name="Anathema_Name">Anatema</string>
+    <string name="AncientSpellBook_Story">Você abre cuidadosamente o livro roubado. As páginas estão apertadas com runas angulares que você não reconhece - colunas delas, e diagramas de fogo se espalhando sob a pedra.\nSeja qual for essa língua, ela é antiga, disciplinada e guerreira. Uma palavra se repete em cada página, afiada como um cinzel: um nome, talvez, do lugar de onde todo esse fogo veio.\nAlguém encadernou este livro em couro de gnoll para esconder o que ele é. Um bibliotecário saberia num relance.</string>
     <string name="AnesthesiaBuff_Info">Não sente dor e não acorda com ataques, mas ainda recebe dano.</string>
     <string name="AnesthesiaBuff_Name">Anesthesia</string>
     <string name="Anesthesia_Cast">%s cai em um sono profundo e sem sonhos.</string>
@@ -3173,6 +3174,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

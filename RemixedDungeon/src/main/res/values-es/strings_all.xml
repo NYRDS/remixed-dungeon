@@ -1504,6 +1504,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Monk_Name">monje enano</string>
     <string name="Monk_Name_Objective">monje enano</string>
     <string name="Monocle_Info">Una lente con marco de latón en una cadena corta. Al apuntar a una estantería, a veces señala un códice escondido detrás de los libros.</string>
+    <string name="Monocle_Name">monóculo</string>
     <string name="MoongraceBuff_Info">El aire que lo rodea se vuelve más saturado, lo que permite una mejor concentración y restauración de las reservas mágicas.</string>
     <string name="MoongraceBuff_Name">Maná celestial</string>
     <string name="Moongrace_Desc">Estas plantas crecen en pequeñas cantidades y son conocidas como una fuente de magia natural.</string>
@@ -3170,6 +3171,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

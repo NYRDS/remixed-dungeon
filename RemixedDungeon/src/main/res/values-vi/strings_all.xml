@@ -1008,6 +1008,7 @@ by drazool from reddit</string>
     <string name="HeroClass_Priest">Linh mục</string>
     <string name="HeroClass_PriestPerks_0">Linh mục bắt đầu với 12 điểm Sức mạnh và một cây gậy chiến.</string>
     <string name="HeroClass_PriestPerks_1">Linh mục gây 25% sát thương thêm cho bất tử và nhận 25% sát thương ít hơn từ tấn công của chúng. Đối với quỷ, các bonus này bị giảm một nửa.</string>
+    <string name="HeroClass_PriestPerks_2">Thầy tu dùng mana để thi triển các phép thuật Thần thánh: Ban phước, Nước thánh, Trừ quỷ, Lễ an táng, Cơn giận của Chúa và Lời nguyền rủa.</string>
     <string name="HeroClass_PriestPerks_3">Áo choàng chiến đấu của Linh Mục có thể được triệu hồi để Thánh Hóa: một vỡ nổ thiêng liêng đốt cháy xác chết gần đó (quỷ nhận một nửa sát thương) và ban phước cho người mặc.</string>
     <string name="HeroClass_PriestPerks_4">Các cuộn Gỡ nguyền được nhận diện từ đầu.</string>
     <string name="HeroClass_PriestPerks_5">Linh mục bắt đầu với 12 điểm mana.</string>
@@ -3130,6 +3131,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
