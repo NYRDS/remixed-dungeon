@@ -68,21 +68,14 @@ KEYMAP.update({
     "Comma": 55, "Period": 56, "Backquote": 68, "CapsLock": 115,
 })
 
-SYSTEM_PROMPT = """You are playing Remixed Dungeon, a turn-based pixel-art roguelike, shown at 1280x720.
-The game is TURN-BASED: every one of your actions advances the world by one step. Nothing moves in real time; take whatever action is best.
-Your mouse cursor is drawn on the screenshot as a small red crosshair. Your mouse movements move it; pressing LB clicks at its position.
+SYSTEM_PROMPT = """You are the player-agent of the turn-based pixel roguelike Remixed Dungeon shown in the screenshot (1280x720). The game is TURN-BASED: each of your actions advances the world by one step. Your cursor is the red crosshair on the screenshot.
+Reply with optional one-sentence thought, then EXACTLY ONE action in your trained format: <|action_start|>dx dy wheel<|action_sep|> chunk1<|action_sep|>...six chunks<|action_end|>.
+dx dy move the cursor in pixels; LB in a chunk = left click at the cursor; RB = right click (long-press, inspect). Keys: W A S D I E Z C Space Esc Enter Up Down Left Right F1.
+WASD moves the hero one step per press. LB clicks ground to walk, clicks adjacent enemies to attack, clicks doors and items, clicks UI buttons. I opens the inventory (then click an item to use/equip). Space waits one turn. Esc closes windows. Z searches for secrets. The red bar top-left is health - when low, retreat or heal from the inventory. In the TOWN (first screen), walk to the dark stairway gate among the buildings and click it to enter the dungeon. Deeper floors: descend stairways (dark step tiles), fight weak monsters by walking into them, pick up gold and better equipment. NEVER omit the action."""
 
-Controls:
-- W A S D or arrow keys: move the hero one step in that direction. Diagonal = press two directions in one action (e.g. " W A" chunks then LB-free).
-- LB (left mouse button): click at the cursor. Clicking a walkable tile walks toward it, clicking an adjacent enemy attacks it, clicking doors opens them, clicking items picks them up, clicking UI buttons presses them.
-- RB (right mouse button): long-press - inspect/identify whatever is under the cursor.
-- I: open or close the inventory. Inside, move the cursor and LB-click an item to use or equip it.
-- E: examine mode. Z: search the tile for secret doors. SPACE: wait one turn. C: hero stats. ESC: close the current window or go back.
-
-The red bar at the top-left is your health - when it gets low, eat food (inventory), quaff a healing potion, or retreat. Descend the dungeon through stairways (dark doorway tiles with steps) to go deeper. Stronger equipment drops from monsters and lies around the level. Gold is treasure.
-
-Respond in your usual format: optional thought first, then exactly one action."""
-
+# non-greedy DOTALL: the model (esp. with image input) can emit several
+# partial action attempts interleaved with thought fragments before a final
+# well-formed one - take the LAST complete block whose head parses
 ACTIONS_RE = re.compile(r"<\|action_start\|>(.*?)<\|action_end\|>", re.S)
 THOUGHT_RE = re.compile(r"<\|thought_start\|>(.*?)<\|thought_end\|>", re.S)
 SEP = "<|action_sep|>"
@@ -161,9 +154,12 @@ def boot_game(args, session_dir):
     # assets/scripts is a dangling symlink to the repo-root scripts/ tree
     # (snap packaging dereferences it the same way) - a merged dir needs the
     # real files or boot dies on scripts/lib/StackTracePlus.lua
+    scripts_in_mod = os.path.join(mod_dir, "scripts")
+    if os.path.islink(scripts_in_mod):
+        os.remove(scripts_in_mod)  # dangling copy from the assets layer
     subprocess.run(["rsync", "-a", "--delete", "-L",
                     os.path.join(REPO, "scripts") + "/",
-                    os.path.join(mod_dir, "scripts") + "/"], check=True)
+                    scripts_in_mod + "/"], check=True)
 
     cmd = ["java", "--add-opens", "java.base/java.util=ALL-UNNAMED",
            "-jar", JAR, f"--webserver={args.port}", "--minimized",
@@ -192,26 +188,56 @@ class Lumine:
         self.model = model
         self.proxies = {"http": None, "https": None}
 
-    def ask(self, messages, max_tokens=420, temperature=0.4):
+    def ask_once(self, messages, max_tokens=600, temperature=0.9):
         payload = {
             "model": self.model,
             "messages": messages,
             "max_tokens": max_tokens,
             "temperature": temperature,
-            # native Adaptive Thinking - the template handles thought tokens
         }
         r = requests.post(self.base + "/v1/chat/completions", json=payload,
-                          timeout=180, proxies=self.proxies)
+                          timeout=240, proxies=self.proxies)
         r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"] or ""
+        msg = r.json()["choices"][0]["message"]
+        # llama.cpp may route the stream into reasoning_content depending on
+        # template handling - the action is in one of the two channels
+        return (msg.get("content") or "") + "\n" + (msg.get("reasoning_content") or "")
+
+    def ask(self, messages, max_tokens=600, temperature=0.9, samples=4):
+        """Retry-sampling: on image input the AD quant collapses to the null
+        action (dx=dy=0, empty chunks) most of the time; the null is a legal
+        WAIT action but should not end every step - resample until a real
+        action or the sample budget is spent."""
+        for i in range(samples):
+            # escalate temperature on retries - the null mode is sharp at low
+            # temp; diversity is what escapes it
+            text = self.ask_once(messages, max_tokens,
+                                 min(temperature + 0.15 * i, 1.2))
+            thought, action = parse_action(text)
+            if action is not None and not is_null_action(action):
+                return text, thought, action, i + 1
+            last = (text, thought, action, i + 1)
+        return last
 
 
 def parse_action(text):
     """-> (thought, {kind, dx, dy, wheel, chunks, raw}) | (thought, None)"""
     thought_m = THOUGHT_RE.search(text)
     thought = thought_m.group(1).strip() if thought_m else ""
-    act_m = ACTIONS_RE.search(text)
-    body = act_m.group(1) if act_m else None
+
+    # the model (esp. with image input) can emit several partial action
+    # attempts interleaved with thought fragments before a final well-formed
+    # one - take the LAST complete block whose head parses as 3 ints
+    body = None
+    for cand in reversed(ACTIONS_RE.findall(text)):
+        head = cand.split(SEP)[0].split()
+        if len(head) >= 3:
+            try:
+                int(head[0]), int(head[1]), int(head[2])
+                body = cand
+                break
+            except ValueError:
+                continue
 
     if body is None:
         # no special-token markers: look for a bare "dx dy wheel" head line
@@ -224,15 +250,25 @@ def parse_action(text):
 
     parts = body.split(SEP)
     head = parts[0].split()
-    if len(head) < 3:
-        return thought, None
-    try:
-        dx, dy, wheel = int(head[0]), int(head[1]), int(head[2])
-    except ValueError:
-        return thought, None
+    dx, dy, wheel = int(head[0]), int(head[1]), int(head[2])
     chunks = [c.strip() for c in parts[1:7]]
     return thought, {"dx": dx, "dy": dy, "wheel": wheel,
                      "chunks": chunks, "raw": body.strip()}
+
+
+def is_null_action(action):
+    """The AD-quant image-mode collapse: an all-empty action or a small
+    cursor wiggle with no keys/buttons. A legal wait should be explicit
+    (Space) or zero; anything else with no effect is a retry trigger.
+    Deliberate aiming (|dx|+|dy| > 40) is NOT a wiggle."""
+    if " ".join(action["chunks"]).strip():
+        return False
+    if abs(action["dx"]) + abs(action["dy"]) > 40:
+        return False
+    return True
+
+
+MOUSE_KEYS = {"LB", "RB", "MB"}
 
 
 def chunk_key_presses(chunks):
@@ -241,7 +277,7 @@ def chunk_key_presses(chunks):
     presses = []
     prev = set()
     for chunk in chunks:
-        keys = set(chunk.split())
+        keys = set(chunk.split()) - MOUSE_KEYS  # LB/RB/MB are click actions
         for k in sorted(keys - prev):
             presses.append(k)
         prev = keys
@@ -349,7 +385,14 @@ def main():
              "parse_fail": 0, "errors": 0, "max_depth": 0, "min_hp": 10**9,
              "deaths": 0}
     action_log = []
+    action_notes = []
     no_action_run = 0
+    idle_run = 0
+    in_game = False
+    left_game = 0
+    last_world_time = -1
+    frozen_steps = 0
+    restarts = 0
 
     for step in range(args.ticks):
         if not game.alive():
@@ -376,8 +419,46 @@ def main():
 
         md5 = hashlib.md5(png).hexdigest()
         st = game.state()
+        if st.get("error"):
+            # was in a game, now stateless: death/quit moved the scene away
+            if in_game:
+                left_game += 1
+                if left_game >= 3:
+                    print(f"game scene left (death/quit?) at step {step}")
+                    jlog({"step": step, "event": "left_game"})
+                    bundle(session_dir, game, "left_game", frames_dir,
+                           jsonl_path, "get_game_state errors after in-game")
+                    break
+        else:
+            in_game = True
+            left_game = 0
         hp = st.get("hero", {}).get("hp", -1)
         depth = st.get("depth", st.get("level", {}).get("depth", -1))
+        world_time = st.get("hero", {}).get("world_time", -1)
+
+        # menus leave Dungeon statics readable (get_game_state keeps working
+        # on the title screen!) - a world_time frozen at one value for many
+        # steps means no live simulation is running: recover with a fresh run
+        if world_time != last_world_time:
+            last_world_time = world_time
+            frozen_steps = 0
+        elif world_time >= 0:
+            frozen_steps += 1
+            if frozen_steps >= 20:
+                restarts += 1
+                jlog({"step": step, "event": "world_frozen_restart",
+                      "world_time": world_time, "restarts": restarts})
+                print(f"world_time frozen at {world_time} for 20 steps -> restart #{restarts}")
+                if restarts > 4:
+                    bundle(session_dir, game, "world_frozen", frames_dir,
+                           jsonl_path, "5 restarts spent")
+                    break
+                game._get(f"/debug/start_game?class={args.hero}"
+                          + (f"&seed={args.seed}" if args.seed else ""),
+                          timeout=60)
+                time.sleep(6)
+                frozen_steps = 0
+                continue
         stats["max_depth"] = max(stats["max_depth"], depth if isinstance(depth, int) else 0)
         if isinstance(hp, int) and hp >= 0:
             stats["min_hp"] = min(stats["min_hp"], hp)
@@ -389,6 +470,14 @@ def main():
         if glogs:
             jlog({"step": step, "event": "glog", "lines": glogs})
 
+        # rolling frame for bundles + a periodic keeper
+        rolling = os.path.join(frames_dir, "frame_last.png")
+        with open(rolling, "wb") as f:
+            f.write(png)
+        if step % 25 == 0:
+            with open(os.path.join(frames_dir, f"frame_{step:04d}.png"), "wb") as f:
+                f.write(png)
+
         stalled = (md5 == last_frame_md5)
         identical = identical + 1 if stalled else 0
         last_frame_md5 = md5
@@ -399,20 +488,25 @@ def main():
         buf = io.BytesIO()
         view.save(buf, format="PNG")
         b64 = base64.b64encode(buf.getvalue()).decode()
-        messages.append({"role": "user", "content": [
+        # single-turn: fresh image each step + compact semantic notes of the
+        # last actions as USER-side text. Feeding raw assistant action text
+        # back makes the model imitate its own degenerate no-op actions
+        # (probe-verified); semantic notes keep continuity without that.
+        user_content = [
             {"type": "image_url", "image_url":
-                {"url": f"data:image/png;base64,{b64}"}}]})
-        # keep ctx bounded: system + last N (frame, action) pairs + current
-        if len(messages) > 2 + 2 * args.history:
-            del messages[1:3]
+                {"url": f"data:image/png;base64,{b64}"}},
+            {"type": "text", "text": "Act now. Emit exactly one action."}]
+        if action_notes:
+            user_content.insert(1, {"type": "text", "text":
+                "Your last moves: " + " | ".join(list(action_notes)[-args.history:])})
+        messages = [{"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": user_content}]
 
-        thought, action, err = "", None, None
+        thought, action, err, samples_used = "", None, None, 0
         try:
-            text = lumine.ask(messages)
+            text, thought, action, samples_used = lumine.ask(messages)
         except Exception as e:
             err = f"llm: {e}"
-        else:
-            thought, action = parse_action(text)
 
         applied = None
         if err:
@@ -449,17 +543,31 @@ def main():
                     game.key(code)
                     stats["keys"] += 1
                     applied.append(f"key:{k}")
+                elif k and k[0].isdigit():
+                    pass  # chunk junk ("0 0 0" fragments), silently ignored
                 else:
                     applied.append(f"unmapped:{k}")
             applied = ",".join(applied) if applied else "cursor-only"
             action_log.append(action["raw"])
-            messages.append({"role": "assistant",
-                             "content": action["raw"]})
+            # semantic note for the next step's user-side context
+            if applied == "cursor-only":
+                action_notes.append(f"moved cursor by ({action['dx']},{action['dy']})")
+                idle_run += 1
+            else:
+                action_notes.append(applied)
+                idle_run = 0
+            if idle_run >= 8:
+                # 8 steps of pure cursor-wiggling: poke it out of the loop
+                game.key(KEYMAP["Esc"])
+                idle_run = 0
+                jlog({"step": step, "event": "idle_nudge"})
+                stats["idle_nudges"] = stats.get("idle_nudges", 0) + 1
 
         # --- trace row ---
         row = {"step": step, "depth": depth, "hp": hp, "frame_md5": md5,
                "identical_run": identical, "cursor": list(cursor),
-               "applied": applied, "stats_lens": len(action_log)}
+               "applied": applied, "samples": samples_used,
+               "stats_lens": len(action_log)}
         if thought:
             row["thought"] = thought[:300]
         if action:
