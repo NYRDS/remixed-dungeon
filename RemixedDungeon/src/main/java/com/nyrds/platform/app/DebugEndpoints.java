@@ -813,9 +813,15 @@ public class DebugEndpoints {
             int heroCellX = (heroPos >= 0 && levelW > 0) ? heroPos % levelW : -1;
             int heroCellY = (heroPos >= 0 && levelW > 0) ? heroPos / levelW : -1;
 
+            // caveman: primary exit cell (town gate / stairs down) for the
+            // playtest harness's guided-descend hint
+            int exitPos = Dungeon.level.hasExit(0) ? Dungeon.level.getExit(0) : -1;
+            int exitX = (exitPos >= 0 && levelW > 0) ? exitPos % levelW : -1;
+            int exitY = (exitPos >= 0 && levelW > 0) ? exitPos / levelW : -1;
+
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
             String jsonString = String.format(
-                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d}},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d},\"depth\":%d}",
+                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d}},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
                 Dungeon.hero().className(),
                 heroLvl,
                 heroHp,
@@ -827,6 +833,8 @@ public class DebugEndpoints {
                 Dungeon.depth,
                 Dungeon.level.getWidth(),
                 Dungeon.level.getHeight(),
+                exitX,
+                exitY,
                 Dungeon.depth
             );
 

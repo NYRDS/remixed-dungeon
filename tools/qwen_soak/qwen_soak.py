@@ -51,9 +51,10 @@ You get TWO images per turn: image 1 is the full game view (1280x720) and image 
 Controls:
 - WASD keys move the hero one step (W up, A left, S down, D right).
 - CLICK x y left-clicks pixel (x,y) in FULL-VIEW coordinates: click ground to walk there, an adjacent enemy to attack, doors/items/stairs to use them, UI buttons to press them.
-- LONGCLICK x y long-presses a tile (inspect).
+- ZCLICK x y left-clicks pixel (x,y) measured in the ZOOM IMAGE's own pixels (the zoom is 1280x768; use its raw pixel grid, ignore ruler labels). Use ZCLICK for anything you identified in the zoom image - it is the more precise option.
+- LONGCLICK / ZLONGCLICK x y - the same in zoom/full-view coordinates but a long-press (inspect).
 - KEY <k> presses one key: I inventory, Z search, C cast/read, Space wait one turn, Esc close window/back, Enter confirm.
-Use the zoom image to IDENTIFY features (stairways, doors, items, enemies, gold); use the full-view ruler to pick the click coordinates of what you found.
+Identify features (stairways, doors, items, enemies, gold) in the ZOOM image and ZCLICK them; use full-view CLICK only for UI and far-offscreen targets.
 Think briefly (at most 3 short sentences) about the screen, then END your reply with EXACTLY ONE action line, one of:
 ACTION: KEY W
 ACTION: CLICK 640 300
@@ -65,7 +66,7 @@ Known-NORMAL, never report these: the black area beyond the level boundary (edge
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
 Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). In the TOWN (first screen) CLICK the dark stairway gate among the buildings to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment. Do not navigate away from the game to menus. Your reply must always end with an action line - never omit it."""
 
-ACTION_RE = re.compile(r"ACTION:\s*(KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
+ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
 NOTE_RE = re.compile(r"^\s*NOTE:\s*(.+?)\s*$", re.I | re.M)
 KEY_ALIAS = {"SPACE": "Space", "ESC": "Esc", "ESCAPE": "Esc", "ENTER": "Enter",
              "UP": "Up", "DOWN": "Down", "LEFT": "Left", "RIGHT": "Right"}
@@ -119,7 +120,7 @@ def parse_reply(text):
     thought = pre.strip().replace("\n", " ")[-300:]
     notes = [n.strip() for n in NOTE_RE.findall(pre)]
     kind, arg = m.group(1).upper(), m.group(2).strip()
-    if kind in ("CLICK", "LONGCLICK"):
+    if kind in ("CLICK", "LONGCLICK", "ZCLICK", "ZLONGCLICK"):
         cm = re.match(r"(-?\d+)[\s,;]+(-?\d+)", arg)
         if not cm:
             return thought, notes, None
@@ -204,6 +205,9 @@ def main():
     ap.add_argument("--model", default="qwen-flash")
     ap.add_argument("--thinking", action="store_true",
                     help="leave the model's thinking mode on (slower)")
+    ap.add_argument("--hint-exit", action="store_true",
+                    help="guided descend: tell the model the primary exit cell "
+                         "direction from game state (QA mode - drops pixels-only)")
     ap.add_argument("--settle", type=float, default=0.5)
     ap.add_argument("--history", type=int, default=3,
                     help="kept (frame,action) turns")
@@ -252,9 +256,9 @@ def main():
     identical = 0
     stalls_nudged = 0
     stats = {"steps": 0, "taps": 0, "longtaps": 0, "keys": 0, "waits": 0,
-             "no_action": 0, "parse_fail": 0, "errors": 0, "max_depth": 0,
-             "min_hp": 10**9, "deaths": 0, "process_deaths": 0, "notes": 0,
-             "repeat_notes": 0}
+             "zclicks": 0, "no_action": 0, "parse_fail": 0, "errors": 0,
+             "max_depth": 0, "min_hp": 10**9, "deaths": 0, "process_deaths": 0,
+             "notes": 0, "repeat_notes": 0, "frozen_nudges": 0}
     past_notes = []  # (step, token set) of distinct notes, for repeat-marking
     action_notes = []
     qa_notes_recent = []
@@ -329,6 +333,17 @@ def main():
             frozen_steps = 0
         elif world_time >= 0:
             frozen_steps += 1
+            if frozen_steps >= 6 and (frozen_steps - 6) % 4 == 0:
+                # qw5 lesson: a town window/dialog can eat ALL key input while
+                # ambient 2-frame animations keep flipping the framebuffer, so
+                # the identical-frame stall detector never fires. world_time
+                # frozen = no turns passing = poke Esc periodically, BEFORE
+                # the restart-grade 20 threshold.
+                game.key(KEYMAP["Esc"])
+                jlog({"step": step, "event": "frozen_nudge", "world_time": world_time})
+                stats["frozen_nudges"] = stats.get("frozen_nudges", 0) + 1
+                print(f"[{step:4d}] world_time frozen at {world_time} -> Esc poke #{stats['frozen_nudges']}")
+                time.sleep(1.0)
             if frozen_steps >= 20:
                 restarts += 1
                 jlog({"step": step, "event": "world_frozen_restart",
@@ -386,14 +401,36 @@ def main():
             lw = st.get("level", {})
             pos_txt = (f" Your hero is at tile ({hpos.get('x')},{hpos.get('y')})"
                        f" of a {lw.get('width')}x{lw.get('height')} level.")
+        exit_txt = ""
+        if args.hint_exit:
+            ex = st.get("level", {}).get("exit") or {}
+            if ex.get("x", -1) >= 0 and hpos.get("x", -1) >= 0:
+                dx, dy = ex["x"] - hpos["x"], ex["y"] - hpos["y"]
+                if abs(dx) + abs(dy) <= 1:
+                    exit_txt = (" The dungeon entrance (stairs down) is at/next to your "
+                                "hero's tile - identify it in the zoom and ZCLICK it to enter.")
+                else:
+                    comp = []
+                    if dx:
+                        comp.append(f"{abs(dx)} tile(s) {'east' if dx > 0 else 'west'}")
+                    if dy:
+                        comp.append(f"{abs(dy)} tile(s) {'south' if dy > 0 else 'north'}")
+                    exit_txt = (f" The dungeon entrance (stairs down) is about {', '.join(comp)} "
+                                f"of your hero. Walk toward it with WASD until you see it in "
+                                f"the zoom, then ZCLICK it.")
         user_content = [
             img_part(0),
             {"type": "text", "text": "Image 1: full game view."},
             img_part(1),
             {"type": "text", "text":
                 f"Image 2: 2x zoom of the center region around your hero, "
-                f"covering full-view x {zx0}-{zx1}, y {zy0}-{zy1}.{pos_txt}"},
-            {"type": "text", "text": "Decide the next action."}]
+                f"covering full-view x {zx0}-{zx1}, y {zy0}-{zy1}.{pos_txt}{exit_txt}"},
+            {"type": "text", "text":
+                ("URGENT: your last "
+                 f"{frozen_steps} actions changed NOTHING on screen (and any open "
+                 "window/dialog is eating movement keys) - stop repeating the same "
+                 "key. First press ACTION: KEY Esc to close whatever is open, then "
+                 "look again." if frozen_steps >= 4 else "Decide the next action.")}]
         if action_notes:
             user_content.insert(1, {"type": "text", "text":
                 "Your last moves: " + " | ".join(list(action_notes)[-args.history:])})
@@ -456,6 +493,14 @@ def main():
                 applied = "nudge:esc"
         else:
             no_action_run = 0
+            if action["kind"].startswith("Z"):  # zoom-image px -> full-view px
+                fx = zx0 + action["x"] / 2.0
+                fy = zy0 + action["y"] / 2.0
+                action = dict(action, kind=action["kind"][1:],  # ZCLICK->CLICK
+                              x=int(max(0, min(VIEW_W - 1, fx))),
+                              y=int(max(0, min(VIEW_H - 1, fy))),
+                              zraw=f"{action['x']},{action['y']}")
+                stats["zclicks"] = stats.get("zclicks", 0) + 1
             if action["kind"] in ("CLICK", "LONGCLICK"):
                 gx, gy = int(action["x"] / SCALE), int(action["y"] / SCALE)
                 last_click = [action["x"], action["y"]]
@@ -467,6 +512,8 @@ def main():
                     game.tap(gx, gy)
                     stats["taps"] += 1
                     applied = f"tap({gx},{gy})"
+                    if "zraw" in action:
+                        applied += f"<z{action['zraw']}"
             elif action["kind"] == "KEY":
                 game.key(KEYMAP[action["key"]])
                 stats["keys"] += 1
@@ -522,6 +569,7 @@ def main():
     summary["session"] = args.session
     summary["seed"] = args.seed
     summary["hero"] = args.hero
+    summary["hint_exit"] = args.hint_exit
     summary["model_llm_s"] = round(t_model, 1)
     summary["finished"] = datetime.now().isoformat(timespec="seconds")
     with open(os.path.join(session_dir, "summary.json"), "w") as f:
