@@ -819,9 +819,23 @@ public class DebugEndpoints {
             int exitX = (exitPos >= 0 && levelW > 0) ? exitPos % levelW : -1;
             int exitY = (exitPos >= 0 && levelW > 0) ? exitPos / levelW : -1;
 
+            // caveman: gold + active buff names for the playtest harness's
+            // ground-truth state line (entityKind strings are simple ids)
+            StringBuilder buffList = new StringBuilder();
+            int bi = 0;
+            for (com.watabou.pixeldungeon.actors.buffs.Buff b : Dungeon.hero().buffs()) {
+                if (bi++ >= 6) {
+                    break;
+                }
+                if (buffList.length() > 0) {
+                    buffList.append(",");
+                }
+                buffList.append("\"").append(b.getEntityKind()).append("\"");
+            }
+
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
             String jsonString = String.format(
-                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d}},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
+                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s]},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
                 Dungeon.hero().className(),
                 heroLvl,
                 heroHp,
@@ -830,6 +844,8 @@ public class DebugEndpoints {
                 Actor.localTime(),
                 heroCellX,
                 heroCellY,
+                Dungeon.hero().gold(),
+                buffList,
                 Dungeon.depth,
                 Dungeon.level.getWidth(),
                 Dungeon.level.getHeight(),

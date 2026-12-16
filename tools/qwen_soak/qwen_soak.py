@@ -48,6 +48,7 @@ DEFAULT_LLM = "http://10.10.10.43:8080"
 
 SYSTEM_PROMPT = """You are the player-agent of the turn-based pixel roguelike Remixed Dungeon. The game is TURN-BASED: each of your actions advances the world by one step.
 You get TWO images per turn: image 1 is the full game view (1280x720) and image 2 is a 2x ZOOM of the center region around your hero (your hero is near the zoom's center). Both images have yellow ruler ticks labeled with the SAME full-view pixel coordinates - read positions off either ruler, they agree.
+Each turn's user message also contains a GROUND-TRUTH STATE line - the authoritative hero readout (class, level, hp, gold, turn, depth, tile, direction to the dungeon entrance, active buffs). Trust it over any numbers you think you see in pixels; use the tile coordinates and the entrance direction to plan your walking.
 Controls:
 - WASD keys move the hero one step (W up, A left, S down, D right).
 - CLICK x y left-clicks pixel (x,y) in FULL-VIEW coordinates: click ground to walk there, an adjacent enemy to attack, doors/items/stairs to use them, UI buttons to press them.
@@ -183,6 +184,39 @@ def note_is_repeat(note, past):
         if inter * 2 > min(len(toks), len(p_toks)):
             return p_step
     return None
+
+
+def state_line(st):
+    """Ground-truth hero/level line for the user message (Mike: hint the
+    model with its hero's coords and state each turn)."""
+    h = st.get("hero", {})
+    lv = st.get("level", {})
+    if not h or st.get("error"):
+        return ""
+    parts = [f"hero={h.get('class', '?')}", f"lvl={h.get('level')}",
+             f"hp={h.get('hp')}/{h.get('max_hp')}", f"gold={h.get('gold', '?')}",
+             f"turn={h.get('world_time')}", f"depth={st.get('depth')}"]
+    pos = h.get("pos") or {}
+    if pos.get("x", -1) >= 0:
+        parts.append(f"tile=({pos['x']},{pos['y']})")
+    ex = lv.get("exit") or {}
+    if ex.get("x", -1) >= 0 and pos.get("x", -1) >= 0:
+        dx, dy = ex["x"] - pos["x"], ex["y"] - pos["y"]
+        if dx or dy:
+            comp = []
+            if dx:
+                comp.append(f"{abs(dx)} {'east' if dx > 0 else 'west'}")
+            if dy:
+                comp.append(f"{abs(dy)} {'south' if dy > 0 else 'north'}")
+            parts.append(f"dungeon_entrance ~{', '.join(comp)} of you "
+                         f"({abs(dx) + abs(dy)} tiles)")
+        else:
+            parts.append("dungeon_entrance at/next to your tile")
+    buffs = h.get("buffs") or []
+    if buffs:
+        parts.append("buffs=" + ",".join(str(b) for b in buffs))
+    return ("GROUND-TRUTH STATE (authoritative - trust these numbers over "
+            "tiny pixels): " + " ".join(str(p) for p in parts))
 
 
 def draw_last_click(img, x, y):
@@ -415,11 +449,10 @@ def main():
                     {"url": f"data:image/png;base64,{enc[i]}"}}
 
         hpos = st.get("hero", {}).get("pos") or {}
-        pos_txt = ""
-        if hpos.get("x", -1) >= 0:
+        state_txt = state_line(st)
+        if state_txt:
             lw = st.get("level", {})
-            pos_txt = (f" Your hero is at tile ({hpos.get('x')},{hpos.get('y')})"
-                       f" of a {lw.get('width')}x{lw.get('height')} level.")
+            state_txt += (f" Level size {lw.get('width')}x{lw.get('height')}.")
         exit_txt = ""
         if args.hint_exit:
             ex = st.get("level", {}).get("exit") or {}
@@ -443,7 +476,8 @@ def main():
             img_part(1),
             {"type": "text", "text":
                 f"Image 2: 2x zoom of the center region around your hero, "
-                f"covering full-view x {zx0}-{zx1}, y {zy0}-{zy1}.{pos_txt}{exit_txt}"},
+                f"covering full-view x {zx0}-{zx1}, y {zy0}-{zy1}. "
+                + (state_txt + " " if state_txt else "") + exit_txt},
             {"type": "text", "text":
                 ("URGENT: your last "
                  f"{frozen_steps} actions changed NOTHING on screen (and any open "
@@ -544,7 +578,10 @@ def main():
             action_notes.append(applied)
 
         # --- trace row ---
-        row = {"step": step, "depth": depth, "hp": hp, "frame_md5": md5,
+        row = {"step": step, "depth": depth, "hp": hp, "world_time": world_time,
+               "hero_tile": hpos or None, "gold": st.get("hero", {}).get("gold"),
+               "buffs": st.get("hero", {}).get("buffs") or [],
+               "frame_md5": md5,
                "identical_run": identical, "applied": applied,
                "samples": samples_used, "notes": len(notes),
                "llm_s": round(llm_step_s, 1)}
