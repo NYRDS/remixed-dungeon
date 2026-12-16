@@ -1334,6 +1334,7 @@ by drazool from reddit</string>
     <string name="LibrarianQuest_4_Failed">*Người thủ thư nhìn ngươi, rồi nhìn hai bàn tay rỗng của ngươi, và lắc đầu chậm rãi.*\nVậy cuốn sách đã lấy đi ngươi rồi. Nó lấy mỗi người theo một cách - một tâm trí, một linh hồn, một cái tên. Về nhà đi, người hùng. Nghiên cứu của ta tiếp tục mà không có trang cuối cùng.</string>
     <string name="LibrarianQuest_4_InProgress">Cuốn sách nằm trong kho lưu trữ riêng của nhà vua - các buồng cung điện, sau ngai vàng. Ta sẽ không bảo ngươi chỉ việc LẤY nó: nghi thức không thích bị mượn. Ngươi đội một vương miện của chính loại mình... ngươi sẽ hiểu khi mở nó ra.\nVà nghe đây - nếu nhà vua vẫn còn hít thở, hãy... lịch sự. Ông ta nợ ta một lời nhờ.</string>
     <string name="LibrarianQuest_4_Prologue">Đã đến lúc. Nghiên cứu của ta chạm đến bức tường cuối cùng: mọi thứ về phép thuật nghi lễ của người lùn nằm trong DUY NHẤT một cuốn sách, và vị già vua đã khóa nó trong kho lưu trữ cá nhân của mình sau ngai vàng. Vua nợ ta một ân huệ từ năm thành phố bị lũ lụt.\nVệ sĩ của ông sẽ không mở nó cho ngươi - nhưng ta nghe ngươi có cách đối phó với những chiếc vương miện. Đánh bại vị vua - và sau đó hãy làm một lựa chọn mà ta đã già quá không thể làm: mạng sống của ông đổi lấy thư viện của ông. Mang cho ta Sách Nghi Lễ, và kệ sách thành quả của ta sẽ thuộc về ngươi.</string>
+    <string name="LibrarianQuest_4_Retired">*Thư viện yên tĩnh hơn bây giờ. Cái bàn quen thuộc đã được dọn sạch; những ngọn đèn ở tầng trên đã tắt.*\nGiám mục giờ giữ những gì từng thuộc về ta. Hãy đọc trong sự bình yên, anh hùng - một số câu chuyện kết thúc tốt đẹp hơn so với cách chúng bắt đầu.</string>
     <string name="LibrarianQuest_4_Waiting">Chưa, chưa... nghiên cứu của ta cần thời gian để chín muồi, và danh tiếng của ngươi cũng vậy. Hãy quay lại khi núi ngừng rung chuyển - danh tiếng của kẻ đập vỡ thỏi đất đã lan đến tận đây.</string>
     <string name="Librarian_Upstairs_Sealed">Đường lên bị phong ấn - thư ký già giữ chìa khóa, và giá của ông ấy là một ơn huệ.</string>
     <string name="LibraryBook_Description">Cuốn sách này thực sự khổng lồ. Nó chứa đựng tất cả kiến thức mà các phiêu lưu gia đã khám phá và mang về từ ngục tối.</string>
@@ -3135,6 +3136,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

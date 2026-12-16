@@ -109,6 +109,7 @@
     <string name="BardNPC_Gender">masculine</string>
     <string name="BardNPC_Name">בארד</string>
     <string name="BardNPC_Name_Objective">בארד</string>
+    <string name="Bat_Desc">תושבים זריזים ועקשניים אלו של כיפות המערות יכולים להביס יריבים גדולים בהרבה על ידי חידוש בריאותם עם כל התקפה מוצלחת.</string>
     <string name="Bat_Gender">masculine</string>
     <string name="Bat_Name">עטלף ערפד</string>
     <string name="Bat_Name_Objective">עטלף ערפד</string>
@@ -1850,6 +1851,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
