@@ -272,6 +272,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BishopQuest_5_1_Prologue">Bir sınav kaldı, hepsinin en zoru. Cehennem işlerinizi fark etti, çocuklarım, ve kızlarını gönderdi. _Sükübler_ derin salonlarda dolaşıyor, ve fısıltıları tatlı zehir. _İki sükübü_ kovun, ve sizlere keşişliğin gizemlerini aktaracağım.</string>
     <string name="BishopQuest_AllDone">Uzun yolu yürüdün, yavrum, ve kilise bunu unutmaz. Kapım daima sana açık.</string>
     <string name="Bishop_QuestCompleted">Rahip açıldı</string>
+    <string name="Bishop_Ritual_Ask">Evin altındaki şey, tanıdığım bir açlıkla titriyor. Bana ver, kahraman - daha iyi insanlar için daha kötü kitaplar yakmışımdır.</string>
     <string name="Bishop_Ritual_No">Sakla</string>
     <string name="Bishop_bye">Senin için dua edeceğim evladım.</string>
     <string name="Bishop_great_bless">Büyük kutsama - %d altın</string>
@@ -1244,6 +1245,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="King_Info3">Ne cüretle!</string>
     <string name="King_Name">Cücelerin Kralı</string>
     <string name="King_Name_Objective">Cücelerin Kralı</string>
+    <string name="King_SpareAsk">Eski kral diz çöker, ağır ağır nefes alıyor. Hayatı senin - ne yapacaksın onunla?</string>
     <string name="King_Spare_Ask">Eski kral diz çöker, ağır nefes alır. Hayatı senin elinde - ne yapacaksın?</string>
     <string name="King_Spare_No">Onu bitir</string>
     <string name="King_Spare_Yes">Kralı affet</string>
@@ -1351,6 +1353,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="LibrarianNPC_Message_Not_Ready">ben... ben üzgünüm k-k- kütüphane daha açılmadı.</string>
     <string name="LibrarianNPC_Name">kütüphaneci</string>
     <string name="LibrarianNPC_Name_Objective">kütüphaneci</string>
+    <string name="LibrarianQuest_1_Epilogue">*Sayfalar birer birer çatlak verip parçalanıyor, raf yüzyıllık çürük bunu soluyor.*\nHarika. İşte - kendi stoğumdan iki boş pergamen ve bir kalem: boş olanı bununla yaz, büyü hangi büyü olacağını karar versin. Kağıt ucuz, bilgi değil. Toz oturunca gel... daha fazla işim olacak sana.</string>
     <string name="LibraryBook_Description">Bu cilt gerçekten devasa. Maceracıların zindanda keşfettikleri hakkında tüm bilgileri içeriyor.</string>
     <string name="LibraryBook_Name">Kütüphane kitabı</string>
     <string name="Lich_Desc">Ölüm büyücüsü nekropolün derinliklerinde ölümle buluştu ve bedenine akan şeytani güçler onu yavaş yavaş bir Lich\'e dönüştürdü. Kötü niyetli güçler tarafından kontrol edilen bir ölüm büyücüsü, iradesiz bir kukla...</string>
@@ -3182,6 +3185,9 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
+
+
 
 
 

@@ -1652,6 +1652,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Plant_Seed">%s の種</string>
     <string name="PlateArmor_Desc">巨大な金属板をつなぎ合わせた鎧は、その驚異的な重量に耐えられるだけの強さを持つ冒険者に、比類なき防御力を提供する。</string>
     <string name="PlateArmor_Name">プレートアーマー</string>
+    <string name="PlayerId_bindCap">このステータスにはすでに3台のデバイスがリンクされています。「unbind」という言葉を作者にメッセージで送信し、再度確認してください。</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">この矢じりには猛毒の雫が光っている。</string>
     <string name="PoisonArrow_Name">毒の矢</string>
@@ -3161,6 +3162,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

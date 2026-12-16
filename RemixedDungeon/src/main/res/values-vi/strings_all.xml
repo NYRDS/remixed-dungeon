@@ -1207,6 +1207,7 @@ by drazool from reddit</string>
     <string name="KindOfWeapon_EquipCursed">bạn nhăn mặt khi nắm chặt vô thức %s của mình</string>
     <string name="KingArchive_Description">Một cái giá sách nặng nề sau một tấm màn mỏng. Các cuốn sách đều là của người lùn - và một trong chúng rung lên khẽ khi bạn quay đi.</string>
     <string name="KingArchive_Looted">Phía sau những quyển sách do lùn viết, bạn tìm thấy Sách Lễ Nghi.</string>
+    <string name="KingArchive_Name">kho lưu trữ của nhà vua</string>
     <string name="King_Defense">chặn</string>
     <string name="King_Desc">Vua cuối cùng của người lùn nổi tiếng với sự thấu hiểu sâu sắc về quá trình sống và chết. Ngài đã thuyết phục các thành viên triều đình tham gia nghi lễ, hứa hẹn ban tặng thanh xuân vĩnh cửu. Kết cục chỉ có Ngài nhận được nó - và một quân đoàn bất tử làm phần thưởng thêm.</string>
     <string name="King_Gender">masculine</string>
@@ -1255,6 +1256,7 @@ by drazool from reddit</string>
     <string name="LastShopLevel_TileHighGrass">Hoa nở rộ cao</string>
     <string name="LastShopLevel_TileWater">Nước có màu đáng ngờ</string>
     <string name="LeatherArmor_Desc">Áo giáp làm từ da thú đã thuộc. Không nhẹ như áo giáp vải, nhưng cho khả năng bảo vệ tốt hơn.</string>
+    <string name="LeatherArmor_Name">giáp da</string>
     <string name="Leech_Name_0">Hút máu %s</string>
     <string name="Leech_Name_1">Hút máu %s</string>
     <string name="Leech_Name_2">Hút máu %s</string>
@@ -1317,6 +1319,7 @@ by drazool from reddit</string>
     <string name="LibrarianNPC_Message_Not_Ready">T... Tôi xin lỗi, th-thư viện chưa mở... đợi chút.</string>
     <string name="LibrarianNPC_Name">thủ thư</string>
     <string name="LibrarianNPC_Name_Objective">thủ thư</string>
+    <string name="LibrarianQuest_2_Epilogue">*Thủ thư lướt qua các bản mã, gật gù ở mỗi trang.*\nVâng... vâng! Chúng đã tồn tại. Và bạn đã xứng đáng nhận phần thưởng này: chiếc đơn kính của chính tôi, được mài giũa đến mức lấp lánh. Với nó, một kệ sách cho ra không chỉ các bản mã - còn cả các cuốn thư cuốn, trôi lững lờ sau những cuốn sách. Giữ nó bên cạnh, giữ nó sạch sẽ. Và hãy tiếp tục đọc.</string>
     <string name="LibrarianQuest_2_InProgress">Những quyển pháp bản, nhớ kỹ - _ba quyển_. Đeo kính đơn, tìm một cái kệ sách sâu trong lòng hang, và xem xét nó; những gì lăng kính tìm thấy, kệ sách sẽ cho. Mất kính đơn? Lấy cái khác, tôi có một ngăn kéo đầy. Chỉ cần... mang pháp bản của tôi về nhà.</string>
     <string name="LibrarianQuest_3_Epilogue">*Người thủ thư mở sách phép thuật, và lâu lắm mới nói được lời nào.\nChữ runa của người lùn... vậy đó mới là nơi nó đi đến. Đây là phép thuật chiến đấu của người lùn, loại đã từng thiêu rụi dưới các ngọn núi - bạn đường nguy hiểm, nhưng chính xác là thứ nghiên cứu của ta đang thiếu.\nHãy lấy Sách Kiến Thức - các kệ sách phía trên giờ đã mở cho ngươi. Cổng dịch trong sảnh đọc sách dẫn lên trên; hãy đi, xem thư viện có thể là gì.</string>
     <string name="LibrarianQuest_4_Failed">*Người thủ thư nhìn ngươi, rồi nhìn hai bàn tay rỗng của ngươi, và lắc đầu chậm rãi.*\nVậy cuốn sách đã lấy đi ngươi rồi. Nó lấy mỗi người theo một cách - một tâm trí, một linh hồn, một cái tên. Về nhà đi, người hùng. Nghiên cứu của ta tiếp tục mà không có trang cuối cùng.</string>
@@ -1698,6 +1701,7 @@ by drazool from reddit</string>
     <string name="PotionOfStrength_Info">Dung dịch mạnh này sẽ chảy qua cơ bắp của bạn, tăng vĩnh viễn sức mạnh của bạn thêm một điểm.</string>
     <string name="PotionOfStrength_Name">Thuốc sức mạnh</string>
     <string name="PotionOfStrength_StaApply">+1 sức mạnh</string>
+    <string name="PotionOfToxicGas_Info">Mở nắp hoặc làm vỡ bình thủy tinh nén này sẽ khiến nội dung bùng nổ thành một đám mây khí độc xanh chết người. Bạn có thể chọn ném bình máu này vào kẻ địch ở xa thay vì tự tay mở nắp.</string>
     <string name="PotionOfToxicGas_Name">Chai thuốc Khí Độc</string>
     <string name="Potion_ACDrink">UỐNG</string>
     <string name="Potion_ACMoisten">LÀM ẨM</string>
@@ -2745,6 +2749,7 @@ by drazool from reddit</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Có, xóa nó!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Tải tự động lưu</string>
     <string name="WndSaveSlotSelect_SelectSlot">Chọn ô lưu</string>
+    <string name="WndSaveSlotSelect_UndoLast">Hoàn tác lần tải trước</string>
     <string name="WndSaveSlotSelect_dontLike">Không thích quảng cáo? Hãy quyên góp bất kỳ số tiền nào, và chúng sẽ biến mất. Mãi mãi.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Vui lòng giúp cải thiện bản dịch Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Nhấn vào đây để tham gia đội dịch Remixed Dungeon</string>
@@ -3115,6 +3120,11 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
 
 
 
