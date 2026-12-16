@@ -1687,6 +1687,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Poison_Name_0">%s venenosa</string>
     <string name="Poison_Name_1">%s venenosa</string>
     <string name="Poison_Name_2">%s venenosa</string>
+    <string name="PolishedMonocle_Info">Una lente meticulosamente pulida, el orgullo de un bibliotecario. Al sostenerla frente a un estante revela no solo códices, sino también pergaminos deslizados entre las páginas, aunque nunca los más poderosos.</string>
     <string name="PolishedMonocle_Name">monóculo pulido</string>
     <string name="PortalExit_Desc">Este portal te llevará al primer nivel de la(s)%s .</string>
     <string name="PortalExit_Desc_IceCaves">Cuevas de Hielo</string>
@@ -3169,6 +3170,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

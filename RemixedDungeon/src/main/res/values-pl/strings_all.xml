@@ -1690,6 +1690,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Poison_Name_0">Trujący %s</string>
     <string name="Poison_Name_1">Trujący %s</string>
     <string name="Poison_Name_2">Trujący %s</string>
+    <string name="PolishedMonocle_Info">Starannie wypolerowana soczewka, dumna bibliotekarza. Przyłożona do półki z książkami odsłania nie tylko kodeksy, ale też zwijane pergaminy zasunięte między stronami, choć nigdy tych najpotężniejszych.</string>
     <string name="PortalExit_Desc">Te wrota zabiorą cię na pierwszy poziom %s.</string>
     <string name="PortalExit_Desc_IceCaves">Lodowe Groty</string>
     <string name="PortalExit_Desc_Necropolis">Miasto Umarłych</string>
@@ -3199,6 +3200,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 

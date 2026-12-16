@@ -2711,6 +2711,7 @@
     <string name="WndJournal_Logbook">Формуляр</string>
     <string name="WndJournal_Title">Журнал</string>
     <string name="WndKeys_Action_Hero">Герой</string>
+    <string name="WndKeys_Action_MoveDown">Униз</string>
     <string name="WndKeys_Action_Search">Пошук</string>
     <string name="WndKeys_Title">Клавіатура</string>
     <string name="WndLibrary_Catalogue_Empty">Каталог порожній</string>
@@ -3189,6 +3190,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

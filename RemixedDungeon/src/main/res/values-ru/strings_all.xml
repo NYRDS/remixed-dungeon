@@ -270,6 +270,7 @@
     <string name="BishopQuest_5_1_Prologue">Осталось одно испытание — самое трудное. Ад заметил твои труды, дитя моё, и послал своих дочерей. _Суккубы_ ходят по глубоким залам, и шёпот их — сладкий яд. Изгони _двух суккубов_, и я посвящу тебя в тайны священства.</string>
     <string name="BishopQuest_AllDone">Ты прошёл долгий путь, дитя моё, и церковь этого не забудет. Моя дверь всегда открыта для тебя.</string>
     <string name="Bishop_QuestCompleted">Класс «Священник» разблокирован</string>
+    <string name="Bishop_Ritual_Ask">Вещь у тебя под мышкой гудит от голода, который я знаю слишком хорошо. Отдай её мне, герой — я сжигал худшие книги за лучших людей.</string>
     <string name="Bishop_bye">Я буду молиться за тебя, дитя моё.</string>
     <string name="Bishop_great_bless">Великое Благословение - %d g</string>
     <string name="Bishop_lesser_bless">Малое благословение - %d g</string>
@@ -3238,6 +3239,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

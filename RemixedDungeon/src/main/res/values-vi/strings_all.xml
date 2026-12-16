@@ -723,6 +723,7 @@ by drazool from reddit</string>
     <string name="Dungeon_Tips_10">Pixel-Mart. Tiêu tiền. Sống lâu hơn.</string>
     <string name="Dungeon_Tips_11">Khi bạn bị nhiều quái vật tấn công cùng lúc, hãy cố rút lui sau một cánh cửa.</string>
     <string name="Dungeon_Tips_12">Nếu bạn đang cháy và đang bay, bạn không thể dập lửa trong nước.</string>
+    <string name="Dungeon_Tips_13">Không có lý do gì để mang theo nhiều hơn một Ankh cùng một lúc, vì bạn sẽ mất tất cả chúng khi hồi sinh.</string>
     <string name="Dungeon_Tips_14">NGUY HIỂM! Máy móc nặng có thể gây thương tích, mất chi hoặc tử vong!</string>
     <string name="Dungeon_Tips_15">Pixel-Mart. Cuộc sống an toàn hơn trong ngục tối.</string>
     <string name="Dungeon_Tips_16">Khi bạn nâng cấp vũ khí được tặng phép, có khả năng phá hủy phép tặng đó.</string>
@@ -1329,6 +1330,7 @@ by drazool from reddit</string>
     <string name="LibrarianQuest_4_InProgress">Cuốn sách nằm trong kho lưu trữ riêng của nhà vua - các buồng cung điện, sau ngai vàng. Ta sẽ không bảo ngươi chỉ việc LẤY nó: nghi thức không thích bị mượn. Ngươi đội một vương miện của chính loại mình... ngươi sẽ hiểu khi mở nó ra.\nVà nghe đây - nếu nhà vua vẫn còn hít thở, hãy... lịch sự. Ông ta nợ ta một lời nhờ.</string>
     <string name="LibrarianQuest_4_Prologue">Đã đến lúc. Nghiên cứu của ta chạm đến bức tường cuối cùng: mọi thứ về phép thuật nghi lễ của người lùn nằm trong DUY NHẤT một cuốn sách, và vị già vua đã khóa nó trong kho lưu trữ cá nhân của mình sau ngai vàng. Vua nợ ta một ân huệ từ năm thành phố bị lũ lụt.\nVệ sĩ của ông sẽ không mở nó cho ngươi - nhưng ta nghe ngươi có cách đối phó với những chiếc vương miện. Đánh bại vị vua - và sau đó hãy làm một lựa chọn mà ta đã già quá không thể làm: mạng sống của ông đổi lấy thư viện của ông. Mang cho ta Sách Nghi Lễ, và kệ sách thành quả của ta sẽ thuộc về ngươi.</string>
     <string name="LibrarianQuest_4_Waiting">Chưa, chưa... nghiên cứu của ta cần thời gian để chín muồi, và danh tiếng của ngươi cũng vậy. Hãy quay lại khi núi ngừng rung chuyển - danh tiếng của kẻ đập vỡ thỏi đất đã lan đến tận đây.</string>
+    <string name="Librarian_Upstairs_Sealed">Đường lên bị phong ấn - thư ký già giữ chìa khóa, và giá của ông ấy là một ơn huệ.</string>
     <string name="LibraryBook_Description">Cuốn sách này thực sự khổng lồ. Nó chứa đựng tất cả kiến thức mà các phiêu lưu gia đã khám phá và mang về từ ngục tối.</string>
     <string name="LibraryBook_Name">Sách thư viện</string>
     <string name="Lich_Desc">Pháp sư tử thần đã gặp cái chết của mình trong sâu thẳm của nghĩa địa, và dần dần, những thế lực tà ác chảy vào cơ thể đã biến hắn thành một Lich. Một pháp sư tử vong, một con rối vô ý chí, bị điều khiển bởi những thế lực độc ác...</string>
@@ -2485,6 +2487,7 @@ by drazool from reddit</string>
     <string name="WaterElemental_Gender">masculine</string>
     <string name="WaterElemental_Name">nguyên tố nước</string>
     <string name="WaterElemental_Name_Objective">nguyên tố nước</string>
+    <string name="WaterOfAwareness_Info">Sức mạnh của tri thức tỏa ra từ nước của giếng này. Hãy uống một ngụm để khám phá mọi bí mật của trang bị bạn đang mặc.</string>
     <string name="WaterOfAwareness_Procced">Khi bạn nhấp một ngụm, bạn cảm thấy kiến thức tràn vào tâm trí. Bạn giờ biết mọi thứ về các vật phẩm đang trang bị. Ngoài ra, bạn cảm nhận được tất cả vật phẩm trên tầng và biết tất cả bí mật của nó.</string>
     <string name="WaterOfHealth_Info">Sức mạnh của sức khỏe tỏa ra từ nước của giếng này. Hãy nhấp một ngụm để chữa lành vết thương và thỏa mãn cơn đói.</string>
     <string name="WaterOfHealth_Procced">Khi bạn uống một ngụm, bạn cảm thấy vết thương của mình lành hoàn toàn.</string>
@@ -2546,6 +2549,7 @@ by drazool from reddit</string>
     <string name="WndCatalogus_Title">Danh mục</string>
     <string name="WndChallenges_Title">Thử thách</string>
     <string name="WndChooseWay_Cancel">Tôi sẽ quyết định sau</string>
+    <string name="WndChooseWay_Message">Bạn sẽ theo con đường nào?</string>
     <string name="WndClass_Mastery">Thành Thạo</string>
     <string name="WndCryptoDonate_bitcoin">Bitcoin</string>
     <string name="WndCryptoDonate_copyAddress">Sao chép địa chỉ</string>
@@ -3126,6 +3130,10 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 
