@@ -837,9 +837,17 @@ public class DebugEndpoints {
                 buffList.append("\"").append(b.getEntityKind()).append("\"");
             }
 
+            // caveman: equipped weapon kind - the town gate requires a weapon
+            // (Compass.lua checks WEAPON or LEFT_HAND slots), and only warriors
+            // spawn with one in the slot
+            com.watabou.pixeldungeon.items.EquipableItem weapon =
+                Dungeon.hero().getItemFromSlot("WEAPON");
+            String weaponKind = (weapon != null && weapon.valid())
+                ? weapon.getEntityKind() : "none";
+
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
             String jsonString = String.format(
-                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s]},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d},\"compass\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
+                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s],\"weapon\":\"%s\"},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d},\"compass\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
                 Dungeon.hero().className(),
                 heroLvl,
                 heroHp,
@@ -850,6 +858,7 @@ public class DebugEndpoints {
                 heroCellY,
                 Dungeon.hero().gold(),
                 buffList,
+                weaponKind,
                 Dungeon.depth,
                 Dungeon.level.getWidth(),
                 Dungeon.level.getHeight(),

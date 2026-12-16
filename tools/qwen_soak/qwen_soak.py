@@ -68,7 +68,7 @@ MEMO: <durable fact worth remembering: locations, NPC/shop positions, paths that
 Use MEMO for important discoveries (e.g. "shop door at tile (12,14)", "entrance not at (20,8), it is decoy"). The pad also gets auto-summarized from your older turns; keep memos short.
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
-Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). When the GROUND-TRUTH STATE says the compass target (the dungeon gate) is many tiles away, repeatedly walking the suggested KEY direction is CORRECT - keep going for several turns without stopping to re-examine. You MUST have a weapon equipped to enter the dungeon gate - if the compass points at a shop instead, equip a weapon first (KEY I). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
+Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). TRAVEL: do NOT key-walk long distances - keys stop at every tree or wall. Instead CLICK the farthest walkable tile you can see in the direction of the compass_target; the hero auto-walks around obstacles; when it arrives, CLICK farther again, and repeat until close. You MUST have a weapon equipped to enter the dungeon gate (the STATE line shows weapon=...). If weapon=none: open the inventory (KEY I), CLICK your weapon item to equip it (huntress: the boomerang counts). If you have no weapon at all, the compass will lead you to the shop - enter it and buy one (you start with gold). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
 
@@ -217,7 +217,8 @@ def state_line(st):
         return ""
     parts = [f"hero={h.get('class', '?')}", f"lvl={h.get('level')}",
              f"hp={h.get('hp')}/{h.get('max_hp')}", f"gold={h.get('gold', '?')}",
-             f"turn={h.get('world_time')}", f"depth={st.get('depth')}"]
+             f"turn={h.get('world_time')}", f"depth={st.get('depth')}",
+             f"weapon={h.get('weapon', '?')}"]
     pos = h.get("pos") or {}
     if pos.get("x", -1) >= 0:
         parts.append(f"tile=({pos['x']},{pos['y']})")
@@ -249,8 +250,12 @@ def state_line(st):
             if dy:
                 comp.append(f"{abs(dy)} {'south' if dy > 0 else 'north'}")
                 keys += "S" if dy > 0 else "W"
-            if keys:
-                comp.append(f"walk with KEY {keys}")
+            # night1h lesson: keys stop at every obstacle (no pathfinding);
+            # click-to-walk auto-pathfinds around trees/buildings
+            comp.append(f"long travel: CLICK the farthest walkable tile you can "
+                        f"see in this direction (hero auto-walks around "
+                        f"obstacles), then repeat after each arrival; keys "
+                        f"{keys or 'W'} are for single-step fixes only")
         parts.append(f"compass_target ~{', '.join(comp)} of you ({dist} tiles)")
     buffs = h.get("buffs") or []
     if buffs:
