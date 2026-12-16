@@ -68,7 +68,7 @@ MEMO: <durable fact worth remembering: locations, NPC/shop positions, paths that
 Use MEMO for important discoveries (e.g. "shop door at tile (12,14)", "entrance not at (20,8), it is decoy"). The pad also gets auto-summarized from your older turns; keep memos short.
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
-Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). When the GROUND-TRUTH STATE says the dungeon entrance is many tiles away, repeatedly walking the suggested KEY direction is CORRECT - keep going for several turns without stopping to re-examine. When the STATE line says the entrance is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
+Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). When the GROUND-TRUTH STATE says the compass target (the dungeon gate) is many tiles away, repeatedly walking the suggested KEY direction is CORRECT - keep going for several turns without stopping to re-examine. You MUST have a weapon equipped to enter the dungeon gate - if the compass points at a shop instead, equip a weapon first (KEY I). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
 
@@ -221,31 +221,37 @@ def state_line(st):
     pos = h.get("pos") or {}
     if pos.get("x", -1) >= 0:
         parts.append(f"tile=({pos['x']},{pos['y']})")
-    ex = lv.get("exit") or {}
-    if ex.get("x", -1) >= 0 and pos.get("x", -1) >= 0:
-        dx, dy = ex["x"] - pos["x"], ex["y"] - pos["y"]
-        if dx or dy:
-            dist = abs(dx) + abs(dy)
-            comp = []
-            if dist <= 8:
-                # night3f lesson: keys cannot path around fences; the game's
-                # click-to-walk auto-pathfinds - so CLOSE range = click, don't walk
-                comp.append(f"only {dist} tiles away ({abs(dx)} east, {abs(dy)} south "
-                            f"of you) - CLICK or ZCLICK its tile directly and the "
-                            f"hero auto-walks there")
-            else:
-                keys = ""
-                if dx:
-                    comp.append(f"{abs(dx)} {'east' if dx > 0 else 'west'}")
-                    keys += "D" if dx > 0 else "A"
-                if dy:
-                    comp.append(f"{abs(dy)} {'south' if dy > 0 else 'north'}")
-                    keys += "S" if dy > 0 else "W"
-                if keys:
-                    comp.append(f"walk with KEY {keys}")
-            parts.append(f"dungeon_entrance ~{', '.join(comp)} of you ({dist} tiles)")
+    # compass = the game's OWN guidance (town Compass script: dungeon gate
+    # when armed, shop when not); getExit(0) is just an arbitrary door, NOT
+    # the gate - pointing agents at it wasted whole sessions (night1g camped
+    # 21 steps on the locked door (8,9))
+    tgt = lv.get("compass") or {}
+    if tgt.get("x", -1) < 0:
+        tgt = lv.get("exit") or {}
+    if tgt.get("x", -1) >= 0 and pos.get("x", -1) >= 0:
+        dx, dy = tgt["x"] - pos["x"], tgt["y"] - pos["y"]
+        dist = abs(dx) + abs(dy)
+        comp = []
+        if dist == 0:
+            comp.append("AT your tile - identify the stairway/door in the "
+                        "zoom and ZCLICK it")
+        elif dist <= 8:
+            # night3f lesson: keys cannot path around fences; the game's
+            # click-to-walk auto-pathfinds - so CLOSE range = click, don't walk
+            comp.append(f"only {dist} tiles away ({abs(dx)} east, {abs(dy)} south "
+                        f"of you) - CLICK or ZCLICK its tile directly and the "
+                        f"hero auto-walks there")
         else:
-            parts.append("dungeon_entrance at/next to your tile")
+            keys = ""
+            if dx:
+                comp.append(f"{abs(dx)} {'east' if dx > 0 else 'west'}")
+                keys += "D" if dx > 0 else "A"
+            if dy:
+                comp.append(f"{abs(dy)} {'south' if dy > 0 else 'north'}")
+                keys += "S" if dy > 0 else "W"
+            if keys:
+                comp.append(f"walk with KEY {keys}")
+        parts.append(f"compass_target ~{', '.join(comp)} of you ({dist} tiles)")
     buffs = h.get("buffs") or []
     if buffs:
         parts.append("buffs=" + ",".join(str(b) for b in buffs))
@@ -259,7 +265,9 @@ def draw_entrance_arrow(img, st):
     approximates level direction). Only when hero and exit cells are known."""
     import math
     pos = (st.get("hero", {}) or {}).get("pos") or {}
-    ex = (st.get("level", {}) or {}).get("exit") or {}
+    ex = (st.get("level", {}) or {}).get("compass") or {}
+    if ex.get("x", -1) < 0:
+        ex = (st.get("level", {}) or {}).get("exit") or {}
     if pos.get("x", -1) < 0 or ex.get("x", -1) < 0:
         return
     dx, dy = ex["x"] - pos["x"], ex["y"] - pos["y"]
@@ -541,7 +549,9 @@ def main():
             state_txt += (f" Level size {lw.get('width')}x{lw.get('height')}.")
         exit_txt = ""
         if args.hint_exit:
-            ex = st.get("level", {}).get("exit") or {}
+            ex = st.get("level", {}).get("compass") or {}
+            if ex.get("x", -1) < 0:
+                ex = st.get("level", {}).get("exit") or {}
             if ex.get("x", -1) >= 0 and hpos.get("x", -1) >= 0:
                 dx, dy = ex["x"] - hpos["x"], ex["y"] - hpos["y"]
                 if abs(dx) + abs(dy) <= 1:

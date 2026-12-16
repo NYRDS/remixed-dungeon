@@ -813,11 +813,15 @@ public class DebugEndpoints {
             int heroCellX = (heroPos >= 0 && levelW > 0) ? heroPos % levelW : -1;
             int heroCellY = (heroPos >= 0 && levelW > 0) ? heroPos / levelW : -1;
 
-            // caveman: primary exit cell (town gate / stairs down) for the
-            // playtest harness's guided-descend hint
+            // caveman: primary exit cell (getExit(0) is an ARBITRARY building
+            // door in the town - the town Compass script sets the real target
+            // via setCompassTarget) + raw exit for the playtest harness
             int exitPos = Dungeon.level.hasExit(0) ? Dungeon.level.getExit(0) : -1;
             int exitX = (exitPos >= 0 && levelW > 0) ? exitPos % levelW : -1;
             int exitY = (exitPos >= 0 && levelW > 0) ? exitPos / levelW : -1;
+            int compassPos = Dungeon.level.getCompassTarget();
+            int compassX = (compassPos >= 0 && levelW > 0) ? compassPos % levelW : -1;
+            int compassY = (compassPos >= 0 && levelW > 0) ? compassPos / levelW : -1;
 
             // caveman: gold + active buff names for the playtest harness's
             // ground-truth state line (entityKind strings are simple ids)
@@ -835,7 +839,7 @@ public class DebugEndpoints {
 
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
             String jsonString = String.format(
-                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s]},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
+                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s]},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d},\"compass\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
                 Dungeon.hero().className(),
                 heroLvl,
                 heroHp,
@@ -851,6 +855,8 @@ public class DebugEndpoints {
                 Dungeon.level.getHeight(),
                 exitX,
                 exitY,
+                compassX,
+                compassY,
                 Dungeon.depth
             );
 
