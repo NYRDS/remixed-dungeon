@@ -344,6 +344,7 @@
     <string name="BoneSaw_Name">Костяная пила</string>
     <string name="BoneShard_Info">Острый осколок кости, добытый из побеждённого врага. Эти осколки удивительно прочны и полезны в изготовлении.</string>
     <string name="BoneShard_Name">Осколок кости</string>
+    <string name="BookOfTheRitual_Info">Тонкий том, переплётённый в обожжённой глине. Дварфские руны жгут, когда пытаешься их переписать, а поля заполнены именами — каждое зачёркнуто. Последняя страница пуста. Твоё имя идеально вписалось бы туда.</string>
     <string name="BookOfTheRitual_Story">Ритуал прост. Имена на полях — это его цена. Ты теперь понимаешь, почему глиняный переплёт не горит: он уже сгорал однажды и помнит.\nОстальной текст ты отказываешься читать вслух.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Брошенное во врага, это изогнутое деревянное оружие вернётся в руку владельца.</string>
@@ -3241,6 +3242,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 
