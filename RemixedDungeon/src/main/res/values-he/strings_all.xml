@@ -328,6 +328,7 @@
     <string name="Crystal_Gender">masculine</string>
     <string name="Crystal_Name_Objective">גביש מרחף</string>
     <string name="CurareDart_Gender">masculine</string>
+    <string name="CurareDart_Name">חץ קורארה</string>
     <string name="DM300_Desc">מכונה זו נוצרה על ידי הגמדים לפני כמה מאות שנים. מאוחר יותר, הגמדים החלו להחליף מכונות בגולמים, אלמנטלים ואפילו שדים. בסופו של דבר זה הוביל להידרדרות הציוויליזציה שלהם. ה-DM-300 ומכונות דומות שימשו בדרך כלל לבנייה וכרייה, ובמקרים מסוימים, להגנה על העיר.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">DM-300 מתקן את עצמו!</string>
@@ -615,6 +616,7 @@
     <string name="Javelin_Name">כידון</string>
     <string name="Journal_Caged_Kobold">קובולד בכלוב</string>
     <string name="Journal_Imp">שד שאפתני</string>
+    <string name="Journal_Librarian3">ספר הכישופים הגנוב</string>
     <string name="Journal_PlagueDoctorNPC">רופא מגפה</string>
     <string name="Journal_Troll">טרול נפח</string>
     <string name="Journal_WellAwareness">באר המודעות</string>
@@ -1324,6 +1326,7 @@
     <string name="WndPetSelect_Title">בחר חיית מחמד</string>
     <string name="WndPlayGames_Show_Badges">הצג הישגים</string>
     <string name="WndPlayGames_Show_Error">הפעולה נכשלה. משהו השתבש...</string>
+    <string name="WndPlayGames_Show_Ok">הצלחה!</string>
     <string name="WndPlayGames_Title">Google Play משחקים</string>
     <string name="WndPlayGames_Use">השתמש ב-Google Play Games</string>
     <string name="WndPortal_Info_Return">הפורטל הזה יחזיר אותך לתוך הצינוק.\nהאם תרצה להשתמש בו?</string>
@@ -1393,6 +1396,7 @@
     <string name="Wnd_Button_Cancel">ביטול</string>
     <string name="Wnd_Button_Ok">אישור</string>
     <string name="WoodenBow_Gender">masculine</string>
+    <string name="WoodenBow_Name">קשת עץ</string>
     <string name="WoodenCrossbow_Gender">masculine</string>
     <string name="WoodenShield_name">מגן עץ</string>
     <string name="Worm_Gender">masculine</string>
@@ -1439,6 +1443,7 @@
     <string name="town_deco_cabinet_name">ארון</string>
     <string name="town_deco_canvas_name">קנבס</string>
     <string name="town_deco_carpet_desc">שטיח אדום מפואר השמור לאורחים מיוחדים.</string>
+    <string name="town_deco_carpet_name">שטיח</string>
     <string name="town_deco_chest_name">תיבה</string>
     <string name="town_deco_church_sign_desc">נראה שיש כנסייה בתוך הבניין הזה.</string>
     <string name="town_deco_church_sign_name">שלט כנסייה</string>
@@ -1851,6 +1856,11 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
+
 
 
 

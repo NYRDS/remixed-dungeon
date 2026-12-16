@@ -781,6 +781,7 @@
     <string name="Monk_Name">راهب قزم</string>
     <string name="Monk_Name_Objective">راهب قزم</string>
     <string name="Mushroom_Eat_Message">هذا الفطر طعمه غريب!</string>
+    <string name="MysteryMeat_Info1">أوه، إنه حار!</string>
     <string name="MysteryMeat_Info2">لا تستطيع أن تشعر بساقيك!</string>
     <string name="MysteryMeat_Message">كان طعم ذلك الطعام... غريباً.</string>
     <string name="MysteryMeat_Name">لحم غامض</string>
@@ -1549,6 +1550,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
