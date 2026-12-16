@@ -176,11 +176,14 @@ def boot_game(args, session_dir):
         menu = scripts_in_mod + "/windows/wndInGameMenu.lua"
         if os.path.exists(menu):
             src = open(menu, encoding="utf-8").read()
+            # "do end" = valid empty statement; replacing with bare `return`
+            # leaves illegal double-returns (LuaJ reports that as a nonsense
+            # "unexpected symbol 274" - offline-repro'd 12-16)
             open(menu, "w", encoding="utf-8").write(
                 src.replace("Game:shutdown()",
-                            "return -- soak guard: process exit disabled")
+                            "do end -- soak guard: process exit disabled")
                    .replace("GameLoop:switchScene(TitleScene)",
-                            "return -- soak guard: title switch disabled"))
+                            "do end -- soak guard: title switch disabled"))
 
     cmd = ["java", "--add-opens", "java.base/java.util=ALL-UNNAMED",
            "-jar", JAR, f"--webserver={args.port}", "--minimized",

@@ -225,18 +225,25 @@ def state_line(st):
     if ex.get("x", -1) >= 0 and pos.get("x", -1) >= 0:
         dx, dy = ex["x"] - pos["x"], ex["y"] - pos["y"]
         if dx or dy:
+            dist = abs(dx) + abs(dy)
             comp = []
-            keys = ""
-            if dx:
-                comp.append(f"{abs(dx)} {'east' if dx > 0 else 'west'}")
-                keys += "D" if dx > 0 else "A"
-            if dy:
-                comp.append(f"{abs(dy)} {'south' if dy > 0 else 'north'}")
-                keys += "S" if dy > 0 else "W"
-            if keys:
-                comp.append(f"walk with KEY {keys}")
-            parts.append(f"dungeon_entrance ~{', '.join(comp)} of you "
-                         f"({abs(dx) + abs(dy)} tiles)")
+            if dist <= 8:
+                # night3f lesson: keys cannot path around fences; the game's
+                # click-to-walk auto-pathfinds - so CLOSE range = click, don't walk
+                comp.append(f"only {dist} tiles away ({abs(dx)} east, {abs(dy)} south "
+                            f"of you) - CLICK or ZCLICK its tile directly and the "
+                            f"hero auto-walks there")
+            else:
+                keys = ""
+                if dx:
+                    comp.append(f"{abs(dx)} {'east' if dx > 0 else 'west'}")
+                    keys += "D" if dx > 0 else "A"
+                if dy:
+                    comp.append(f"{abs(dy)} {'south' if dy > 0 else 'north'}")
+                    keys += "S" if dy > 0 else "W"
+                if keys:
+                    comp.append(f"walk with KEY {keys}")
+            parts.append(f"dungeon_entrance ~{', '.join(comp)} of you ({dist} tiles)")
         else:
             parts.append("dungeon_entrance at/next to your tile")
     buffs = h.get("buffs") or []
