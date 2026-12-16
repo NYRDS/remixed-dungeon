@@ -1644,6 +1644,7 @@ by drazool from reddit</string>
     <string name="PlayerId_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
     <string name="PlayerId_idle">Gửi mã trong tin nhắn cho tác giả trên trang web bạn đã đăng ký, sau đó nhấn Kiểm tra.</string>
     <string name="PlayerId_linked">Quảng cáo bị tắt và đặc quyền được kích hoạt cho đến %s.</string>
+    <string name="PlayerId_noBinding">Chưa có trạng thái hoạt động nào được liên kết với mã này. Nếu bạn vừa gửi mã, hãy đợi một chút và kiểm tra lại.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Một giọt chất độc chết người lấp lánh trên đầu mũi tên này.</string>
     <string name="PoisonArrow_Name">mũi tên độc</string>
@@ -3125,6 +3126,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

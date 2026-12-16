@@ -2692,6 +2692,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="WndLibrary_Catalogue_Instruction">Scegli una delle seguenti categorie.</string>
     <string name="WndLibrary_Catalogue_Title">Libreria</string>
     <string name="WndLibrary_Codex_Btn">Storie</string>
+    <string name="WndLibrary_Group_Potions">Pozioni</string>
     <string name="WndLibrary_Items_Btn">Items</string>
     <string name="WndLibrary_Levels_Btn">Dungeon</string>
     <string name="WndLibrary_Mobs_Btn">Mostri</string>
@@ -3156,6 +3157,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 
