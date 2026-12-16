@@ -144,7 +144,9 @@ def boot_game(args, session_dir):
     desktop storage recipe (memory: desktop launch needs cwd=rundir)."""
     rundir = os.path.join(session_dir, "rundir")
     mod_dir = os.path.join(rundir, "mods", "Remixed")
-    os.makedirs(mod_dir)
+    # exist_ok: reboot-on-death reuses the session's rundir (qw5b: first live
+    # reboot died on [Errno 17] File exists)
+    os.makedirs(mod_dir, exist_ok=True)
     # canonical desktop layout = the dist-zip merge: main assets + the three
     # desktop overlays all inside mods/Remixed (a bare src/main/assets symlink
     # misses fonts/ and strings_en.json -> fatal boot crash)
