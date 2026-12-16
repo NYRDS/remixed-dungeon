@@ -63,12 +63,19 @@ ACTION: LONGCLICK 400 200
 ACTION: WAIT
 QA reporting: if you notice anything off - a visual glitch, odd or buggy behavior, broken text, something that should not be possible, a crash symptom - add one or more lines BEFORE the action line, each starting with:
 NOTE: <what you noticed, concretely>
+Memory: you have a persistent MEMORY PAD (shown in each turn's message). Write to it with lines starting with:
+MEMO: <durable fact worth remembering: locations, NPC/shop positions, paths that did not work, threats>
+Use MEMO for important discoveries (e.g. "shop door at tile (12,14)", "entrance not at (20,8), it is decoy"). The pad also gets auto-summarized from your older turns; keep memos short.
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
 Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). When the GROUND-TRUTH STATE says the dungeon entrance is many tiles away, repeatedly walking the suggested KEY direction is CORRECT - keep going for several turns without stopping to re-examine. When the STATE line says the entrance is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
+
+SUMMARIZER_PROMPT = """You maintain the memory pad of a game-playing agent in Remixed Dungeon (turn-based roguelike). Every so often you receive the current pad plus the agent's recent turns (thoughts, actions, hero tile/hp at the time) and must produce an UPDATED pad.
+Keep only durable, decision-relevant facts: level layout knowledge, where the dungeon entrance / NPCs / shops are, paths that did NOT work, threats spotted, the current goal and progress. Merge duplicates; drop anything stale or trivial (single-key movement noise). Max 12 lines, one fact per line, each starting with "- ". Output ONLY the pad lines."""
 NOTE_RE = re.compile(r"^\s*NOTE:\s*(.+?)\s*$", re.I | re.M)
+MEMO_RE = re.compile(r"MEMO:\s*(.+?)\s*$", re.I | re.M)  # mid-line allowed
 KEY_ALIAS = {"SPACE": "Space", "ESC": "Esc", "ESCAPE": "Esc", "ENTER": "Enter",
              "UP": "Up", "DOWN": "Down", "LEFT": "Left", "RIGHT": "Right"}
 
@@ -80,42 +87,44 @@ class QwenPlayer:
         self.thinking = thinking
         self.proxies = {"http": None, "https": None}
 
+    def raw(self, messages, max_tokens=500, temperature=0.5):
+        """Plain completion, no action parsing - used by the summarizer."""
+        payload = {"model": self.model, "messages": messages,
+                   "max_tokens": max_tokens, "temperature": temperature}
+        if not self.thinking:
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
+        r = requests.post(self.base + "/v1/chat/completions", json=payload,
+                          timeout=300, proxies=self.proxies)
+        r.raise_for_status()
+        m = r.json()["choices"][0]["message"]
+        return (m.get("content") or "") + "\n" + (m.get("reasoning_content") or "")
+
     def ask(self, messages, max_tokens=500, temperature=0.5, samples=3):
         """One action per step; retry only on transport/parse failure (the
         Lumine null-collapse retry-sampling has no counterpart here)."""
         last_exc = None
         for i in range(samples):
             try:
-                payload = {"model": self.model, "messages": messages,
-                           "max_tokens": max_tokens, "temperature": temperature}
-                if not self.thinking:
-                    payload["chat_template_kwargs"] = {"enable_thinking": False}
-                r = requests.post(self.base + "/v1/chat/completions",
-                                  json=payload, timeout=300,
-                                  proxies=self.proxies)
-                r.raise_for_status()
-                m = r.json()["choices"][0]["message"]
-                # final answer is in content; reasoning channel (if the engine
-                # routes there) is scanned too - parse takes the LAST ACTION:
-                text = (m.get("content") or "") + "\n" + \
-                       (m.get("reasoning_content") or "")
-                thought, notes, action = parse_reply(text)
+                text = self.raw(messages, max_tokens, temperature)
+                thought, notes, memos, action = parse_reply(text)
                 if action is not None:
-                    return text, thought, notes, action, i + 1
+                    return text, thought, notes, memos, action, i + 1
                 last_exc = None
             except Exception as e:
                 last_exc = e
         if last_exc is not None:
             raise last_exc
-        return "", "", [], None, samples
+        return "", "", [], [], None, samples
 
 
 def parse_reply(text):
-    """-> (thought, [notes], {kind, ...} | None). The LAST ACTION: line wins;
-    every NOTE: line is a QA observation."""
+    """-> (thought, [notes], [memos], {kind, ...} | None). The LAST ACTION:
+    line wins; NOTE: lines are QA observations; MEMO: lines are entries the
+    agent writes to its own persistent memory pad."""
     matches = list(ACTION_RE.finditer(text))
+    memos = [m.strip() for m in MEMO_RE.findall(text)]
     if not matches:
-        return "", [n.strip() for n in NOTE_RE.findall(text)], None
+        return "", [n.strip() for n in NOTE_RE.findall(text)], memos, None
     m = matches[-1]
     pre = text[:m.start()]
     thought = pre.strip().replace("\n", " ")[-300:]
@@ -124,17 +133,17 @@ def parse_reply(text):
     if kind in ("CLICK", "LONGCLICK", "ZCLICK", "ZLONGCLICK"):
         cm = re.match(r"(-?\d+)[\s,;]+(-?\d+)", arg)
         if not cm:
-            return thought, notes, None
+            return thought, notes, memos, None
         x = max(0, min(VIEW_W - 1, int(cm.group(1))))
         y = max(0, min(VIEW_H - 1, int(cm.group(2))))
-        return thought, notes, {"kind": kind, "x": x, "y": y}
+        return thought, notes, memos, {"kind": kind, "x": x, "y": y}
     if kind == "KEY":
         tok = arg.split()[0].strip(",.;:").upper() if arg else ""
         tok = KEY_ALIAS.get(tok, tok)
         if tok in KEYMAP:
-            return thought, notes, {"kind": "KEY", "key": tok}
-        return thought, notes, None
-    return thought, notes, {"kind": "WAIT"}
+            return thought, notes, memos, {"kind": "KEY", "key": tok}
+        return thought, notes, memos, None
+    return thought, notes, memos, {"kind": "WAIT"}
 
 
 def draw_ruler(img, origin=(0, 0), scale=1.0):
@@ -288,7 +297,9 @@ def main():
                          "direction from game state (QA mode - drops pixels-only)")
     ap.add_argument("--settle", type=float, default=0.5)
     ap.add_argument("--history", type=int, default=6,
-                    help="kept (frame,action) turns")
+                    help="episode-log tail turns visible to the agent")
+    ap.add_argument("--summary-every", type=int, default=20,
+                    help="summarization phase interval (0 = off)")
     ap.add_argument("--stall-frames", type=int, default=15)
     ap.add_argument("--work", default="/tmp/qwen_soak")
     ap.add_argument("--no-boot", action="store_true")
@@ -301,6 +312,13 @@ def main():
     jsonl_path = os.path.join(session_dir, "trace.jsonl")
     trace = open(jsonl_path, "a")
     replies_log = open(os.path.join(session_dir, "replies.jsonl"), "a")
+    memory_log = open(os.path.join(session_dir, "memory_pad.jsonl"), "a")
+
+    def log_memory(source, lines):
+        memory_log.write(json.dumps(
+            {"t": datetime.now().isoformat(timespec="seconds"), "source": source,
+             "pad": list(memory_pad)}, ensure_ascii=False) + "\n")
+        memory_log.flush()
     notes_log = open(os.path.join(session_dir, "qa_notes.jsonl"), "a")
 
     def jlog(row):
@@ -340,10 +358,14 @@ def main():
              "zclicks": 0, "no_action": 0, "parse_fail": 0, "errors": 0,
              "max_depth": 0, "min_hp": 10**9, "deaths": 0, "process_deaths": 0,
              "notes": 0, "repeat_notes": 0, "frozen_nudges": 0,
-             "menu_restarts": 0}
+             "menu_restarts": 0, "memos": 0}
+    summary_calls = 0
     past_notes = []  # (step, token set) of distinct notes, for repeat-marking
     action_notes = []
     qa_notes_recent = []
+    memory_pad = []   # agent-managed: MEMO: lines + summarizer output
+    turn_log = []     # recent turns, raw (episode log tail)
+    turns_since_summary = 0
     glog_digest = []  # rolling game-event narration, echoed to the model
     no_action_run = 0
     repeat_action_count = 0
@@ -547,9 +569,14 @@ def main():
                        "then vary your actions using the GROUND-TRUTH STATE "
                        "entrance direction." if repeat_action_count >= 6
                        else "Decide the next action."))}]
-        if action_notes:
+        if turn_log:
+            episode = " | ".join(t for t in turn_log[-args.history:])
             user_content.insert(1, {"type": "text", "text":
-                "Your last moves: " + " | ".join(list(action_notes)[-args.history:])})
+                "EPISODE LOG (your recent turns, oldest first): " + episode})
+        if memory_pad:
+            user_content.insert(1, {"type": "text", "text":
+                "YOUR MEMORY PAD (durable knowledge you wrote/summarized "
+                "earlier this run):\n- " + "\n- ".join(memory_pad)})
         if glog_digest:
             user_content.insert(1, {"type": "text", "text":
                 "Recent game events (the game's own narration, ground truth): "
@@ -563,10 +590,35 @@ def main():
         messages = [{"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": user_content}]
 
-        thought, notes, action, err, samples_used = "", [], None, None, 0
+        # --- summarization phase: compress turns older than the episode-log
+        # tail into the memory pad, agent-driven (Mike directive) ---
+        turns_since_summary += 1
+        if (args.summary_every and turns_since_summary >= args.summary_every
+                and len(turn_log) > args.history):
+            turns_since_summary = 0
+            old_tail = turn_log[:-args.history]
+            try:
+                sum_msgs = [
+                    {"role": "system", "content": SUMMARIZER_PROMPT},
+                    {"role": "user", "content":
+                        "CURRENT MEMORY PAD:\n"
+                        + ("- " + "\n- ".join(memory_pad) if memory_pad else "(empty)")
+                        + "\n\nTURNS TO DIGEST:\n" + "\n".join(old_tail)}]
+                sum_text = player.raw(sum_msgs, max_tokens=400, temperature=0.3)
+                lines = [ln.lstrip("- ").strip() for ln in sum_text.splitlines()
+                         if ln.strip() and not ln.strip().startswith("```")]
+                if lines:
+                    memory_pad[:] = lines[:14]
+                    summary_calls += 1
+                    log_memory("summary", None)
+                    print(f"  [MEM] summarizer updated pad ({len(memory_pad)} lines)")
+            except Exception as e:
+                print(f"  [MEM] summarizer failed, pad kept: {e}")
+
+        thought, notes, memos, action, err, samples_used = "", [], [], None, None, 0
         t0 = time.time()
         try:
-            text, thought, notes, action, samples_used = player.ask(messages)
+            text, thought, notes, memos, action, samples_used = player.ask(messages)
         except Exception as e:
             err = f"llm: {e}"
         llm_step_s = time.time() - t0
@@ -644,6 +696,19 @@ def main():
                 stats["waits"] += 1
                 applied = "WAIT"
             action_notes.append(applied)
+            # episode-log tail: what the model sees of its own past turns
+            th = f' "{thought[:80]}"' if thought else ""
+            turn_log.append(f"step{step}[{str(hpos.get('x'))},{hpos.get('y')}"
+                            f" hp{hp}]{th} {applied}")
+            turn_log[:] = turn_log[-(args.history + args.summary_every):]
+            # agent-written memory (MEMO verb) -> pad
+            for m in memos:
+                if m and m not in memory_pad:
+                    memory_pad.append(m[:160])
+                    memory_pad[:] = memory_pad[-14:]
+                    log_memory("memo", None)
+                    stats["memos"] = stats.get("memos", 0) + 1
+                    print(f"  [MEMO] {m[:120]}")
             # parrot-crawl counter (val1: 97 key presses -> 17 turns because
             # the model spammed one key into walls); feeds the REPEAT WARNING
             if applied == prev_applied:
@@ -701,6 +766,9 @@ def main():
     summary["seed"] = args.seed
     summary["hero"] = args.hero
     summary["hint_exit"] = args.hint_exit
+    summary["memos"] = stats.get("memos", 0)
+    summary["summary_calls"] = summary_calls
+    summary["memory_pad_final"] = memory_pad
     summary["model_llm_s"] = round(t_model, 1)
     summary["finished"] = datetime.now().isoformat(timespec="seconds")
     with open(os.path.join(session_dir, "summary.json"), "w") as f:
