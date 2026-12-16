@@ -154,7 +154,10 @@ def boot_game(args, session_dir):
                   "RemixedDungeonDesktop/src/desktop/assets",
                   "RemixedDungeonDesktop/src/desktop/d_assets",
                   "RemixedDungeonDesktop/src/desktop/l10ns"):
-        subprocess.run(["rsync", "-a", os.path.join(REPO, layer) + "/",
+        # exclude scripts: assets carries a dangling scripts symlink that
+        # cannot replace the materialized scripts dir on reboot (rsync 23)
+        subprocess.run(["rsync", "-a", "--exclude", "scripts",
+                        os.path.join(REPO, layer) + "/",
                         mod_dir + "/"], check=True)
     # assets/scripts is a dangling symlink to the repo-root scripts/ tree
     # (snap packaging dereferences it the same way) - a merged dir needs the
@@ -165,6 +168,19 @@ def boot_game(args, session_dir):
     subprocess.run(["rsync", "-a", "--delete", "-L",
                     os.path.join(REPO, "scripts") + "/",
                     scripts_in_mod + "/"], check=True)
+    soak_guard = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "..", "qwen_soak", "soak_guard.lua.patch")
+    if os.path.exists(soak_guard):
+        # qwen soak safety net: neuter the pause-menu rows that end the
+        # process (agents keep Exit-clicking; see REPORT section 7)
+        menu = scripts_in_mod + "/windows/wndInGameMenu.lua"
+        if os.path.exists(menu):
+            src = open(menu, encoding="utf-8").read()
+            open(menu, "w", encoding="utf-8").write(
+                src.replace("Game:shutdown()",
+                            "return -- soak guard: process exit disabled")
+                   .replace("GameLoop:switchScene(TitleScene)",
+                            "return -- soak guard: title switch disabled"))
 
     cmd = ["java", "--add-opens", "java.base/java.util=ALL-UNNAMED",
            "-jar", JAR, f"--webserver={args.port}", "--minimized",

@@ -217,10 +217,15 @@ def state_line(st):
         dx, dy = ex["x"] - pos["x"], ex["y"] - pos["y"]
         if dx or dy:
             comp = []
+            keys = ""
             if dx:
                 comp.append(f"{abs(dx)} {'east' if dx > 0 else 'west'}")
+                keys += "D" if dx > 0 else "A"
             if dy:
                 comp.append(f"{abs(dy)} {'south' if dy > 0 else 'north'}")
+                keys += "S" if dy > 0 else "W"
+            if keys:
+                comp.append(f"walk with KEY {keys}")
             parts.append(f"dungeon_entrance ~{', '.join(comp)} of you "
                          f"({abs(dx) + abs(dy)} tiles)")
         else:
@@ -301,6 +306,8 @@ def main():
 
     last_click = [VIEW_W // 2, VIEW_H // 2]
     last_frame_md5 = None
+    unique_md5s = set()
+    unique_count_at_freeze = 0
     identical = 0
     stalls_nudged = 0
     stats = {"steps": 0, "taps": 0, "longtaps": 0, "keys": 0, "waits": 0,
@@ -312,6 +319,8 @@ def main():
     action_notes = []
     qa_notes_recent = []
     no_action_run = 0
+    repeat_action_count = 0
+    prev_applied = None
     in_game = False
     left_game = 0
     last_world_time = -1
@@ -361,6 +370,7 @@ def main():
         stats["errors"] = max(0, stats["errors"] - 1)
 
         md5 = hashlib.md5(png).hexdigest()
+        unique_md5s.add(md5)
         st = game.state()
         if st.get("error"):
             if in_game:
@@ -396,24 +406,25 @@ def main():
         if world_time != last_world_time:
             last_world_time = world_time
             frozen_steps = 0
+            unique_count_at_freeze = len(unique_md5s)
         elif world_time >= 0:
             frozen_steps += 1
-            # guard: a fresh-spawned run legitimately sits at world_time 0
-            # (night2: Esc-pokes opened the pause menu and the agent then
-            # clicked Exit = clean Game:shutdown, misread as a "crash")
-            poke_ok = world_time > 0
-            if frozen_steps >= 6 and (frozen_steps - 6) % 4 == 0 and poke_ok:
-                # qw5 lesson: a town window/dialog can eat ALL key input while
-                # ambient 2-frame animations keep flipping the framebuffer, so
-                # the identical-frame stall detector never fires. world_time
-                # frozen = no turns passing = poke Esc periodically, BEFORE
-                # the restart-grade 20 threshold.
+            #overnight-v3 lesson: short world_time stalls are NORMAL (injected
+            # keys dropped while the hero is mid-step); the old Esc-poke every
+            # 4 steps fired into that healthy state, opened the pause menu and
+            # the agents Exit-clicked. Pokes are now ONE-shot and only on a
+            # TRUE stall: world_time frozen AND no new unique frame for 12
+            # steps (flicker-immune). The URGENT text (frozen>=8) asks the
+            # MODEL to press Esc itself - that works (qw5b step 13).
+            no_new_frame = len(unique_md5s) == unique_count_at_freeze
+            if (frozen_steps >= 12 and frozen_steps % 12 == 0
+                    and no_new_frame and world_time > 0):
                 game.key(KEYMAP["Esc"])
                 jlog({"step": step, "event": "frozen_nudge", "world_time": world_time})
                 stats["frozen_nudges"] = stats.get("frozen_nudges", 0) + 1
-                print(f"[{step:4d}] world_time frozen at {world_time} -> Esc poke #{stats['frozen_nudges']}")
+                print(f"[{step:4d}] TRUE stall (wt={world_time}, frames static) -> Esc poke #{stats['frozen_nudges']}")
                 time.sleep(1.0)
-            if frozen_steps >= 20:
+            if frozen_steps >= 25:
                 restarts += 1
                 jlog({"step": step, "event": "world_frozen_restart",
                       "world_time": world_time, "restarts": restarts})
@@ -500,8 +511,13 @@ def main():
                  f"{frozen_steps} actions changed NOTHING on screen (and any open "
                  "window/dialog is eating movement keys) - stop repeating the same "
                  "key. First press ACTION: KEY Esc to close whatever is open, then "
-                 "look again." if (frozen_steps >= 4 and world_time > 0)
-                 else "Decide the next action.")}]
+                 "look again." if (frozen_steps >= 8 and world_time > 0)
+                 else ("REPEAT WARNING: you have emitted the same action "
+                       f"{repeat_action_count} times in a row and it barely moves "
+                       "you. Think about WHY (wall in the way? wrong direction?), "
+                       "then vary your actions using the GROUND-TRUTH STATE "
+                       "entrance direction." if repeat_action_count >= 6
+                       else "Decide the next action."))}]
         if action_notes:
             user_content.insert(1, {"type": "text", "text":
                 "Your last moves: " + " | ".join(list(action_notes)[-args.history:])})
@@ -594,6 +610,13 @@ def main():
                 stats["waits"] += 1
                 applied = "WAIT"
             action_notes.append(applied)
+            # parrot-crawl counter (val1: 97 key presses -> 17 turns because
+            # the model spammed one key into walls); feeds the REPEAT WARNING
+            if applied == prev_applied:
+                repeat_action_count += 1
+            else:
+                repeat_action_count = 0
+            prev_applied = applied
 
         # --- trace row ---
         row = {"step": step, "depth": depth, "hp": hp, "world_time": world_time,

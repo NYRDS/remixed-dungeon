@@ -1,0 +1,4 @@
+Soak guard marker: when this file exists, boot_game neuters the pause-menu
+"Main menu" (title switch) and "Exit" (Game:shutdown) rows in the session
+rundir's copy of windows/wndInGameMenu.lua. Session rundirs only - the repo
+scripts tree is never touched. Delete this file to remove the guard.
