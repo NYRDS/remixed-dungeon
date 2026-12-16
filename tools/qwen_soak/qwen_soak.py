@@ -65,7 +65,7 @@ QA reporting: if you notice anything off - a visual glitch, odd or buggy behavio
 NOTE: <what you noticed, concretely>
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
-Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). In the TOWN (first screen) CLICK the dark stairway gate among the buildings to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment. If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
+Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). When the GROUND-TRUTH STATE says the dungeon entrance is many tiles away, repeatedly walking the suggested KEY direction is CORRECT - keep going for several turns without stopping to re-examine. When the STATE line says the entrance is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
 NOTE_RE = re.compile(r"^\s*NOTE:\s*(.+?)\s*$", re.I | re.M)
@@ -237,6 +237,32 @@ def state_line(st):
             "tiny pixels): " + " ".join(str(p) for p in parts))
 
 
+def draw_entrance_arrow(img, st):
+    """Edge arrow pointing toward the dungeon entrance (level-space direction
+    from the STATE cells; hero is near screen center so screen direction
+    approximates level direction). Only when hero and exit cells are known."""
+    import math
+    pos = (st.get("hero", {}) or {}).get("pos") or {}
+    ex = (st.get("level", {}) or {}).get("exit") or {}
+    if pos.get("x", -1) < 0 or ex.get("x", -1) < 0:
+        return
+    dx, dy = ex["x"] - pos["x"], ex["y"] - pos["y"]
+    if dx == 0 and dy == 0:
+        return
+    ang = math.atan2(dy, dx)  # screen: +x right, +y down = level orientation
+    cx, cy = VIEW_W // 2, VIEW_H // 2
+    r = min(cx, cy) - 60
+    tx, ty = int(cx + r * math.cos(ang)), int(cy + r * math.sin(ang))
+    d = ImageDraw.Draw(img)
+    # draw only the outer 35% of the pointing line so it guides without
+    # crossing the hero/play area
+    sx, sy = int(cx + (tx - cx) * 0.65), int(cy + (ty - cy) * 0.65)
+    d.line([(sx, sy), (tx, ty)], fill=(60, 180, 255), width=3)
+    d.ellipse([tx - 6, ty - 6, tx + 6, ty + 6], fill=(60, 180, 255))
+    d.text((min(max(tx + 8, 4), VIEW_W - 90), min(max(ty - 6, 4), VIEW_H - 16)),
+           "ENTRANCE", fill=(60, 180, 255))
+
+
 def draw_last_click(img, x, y):
     d = ImageDraw.Draw(img)
     d.line([(x - 8, y), (x - 3, y)], fill=(70, 140, 255), width=2)
@@ -261,7 +287,7 @@ def main():
                     help="guided descend: tell the model the primary exit cell "
                          "direction from game state (QA mode - drops pixels-only)")
     ap.add_argument("--settle", type=float, default=0.5)
-    ap.add_argument("--history", type=int, default=3,
+    ap.add_argument("--history", type=int, default=6,
                     help="kept (frame,action) turns")
     ap.add_argument("--stall-frames", type=int, default=15)
     ap.add_argument("--work", default="/tmp/qwen_soak")
@@ -318,6 +344,7 @@ def main():
     past_notes = []  # (step, token set) of distinct notes, for repeat-marking
     action_notes = []
     qa_notes_recent = []
+    glog_digest = []  # rolling game-event narration, echoed to the model
     no_action_run = 0
     repeat_action_count = 0
     prev_applied = None
@@ -449,6 +476,7 @@ def main():
         glogs = game.logs().get("logs") or []
         if glogs:
             jlog({"step": step, "event": "glog", "lines": glogs})
+            glog_digest.extend(glogs)
 
         rolling = os.path.join(frames_dir, "frame_last.png")
         with open(rolling, "wb") as f:
@@ -464,6 +492,7 @@ def main():
         # --- model turn ---
         view = img_to_data_url(png)
         draw_ruler(view)
+        draw_entrance_arrow(view, st)
         draw_last_click(view, last_click[0], last_click[1])
         zoom, (zx0, zy0, zx1, zy1) = zoom_crop(view)
         enc = []
@@ -521,6 +550,11 @@ def main():
         if action_notes:
             user_content.insert(1, {"type": "text", "text":
                 "Your last moves: " + " | ".join(list(action_notes)[-args.history:])})
+        if glog_digest:
+            user_content.insert(1, {"type": "text", "text":
+                "Recent game events (the game's own narration, ground truth): "
+                + " | ".join(g.replace("**", "").replace("\n", " ")[:90]
+                             for g in list(glog_digest)[-6:])})
         if qa_notes_recent:
             user_content.insert(1, {"type": "text", "text":
                 "Everything you already reported (NEVER report these again, "
