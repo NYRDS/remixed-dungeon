@@ -66,6 +66,7 @@
     <string name="Amulet_Name">Amulette de Yendor</string>
     <string name="Anathema_Info">Un mot d\'excommunication. L\'ennemi marqué subit une fois et demie plus de dégâts de toute source — les morts-vivants et les démons restent marqués plus longtemps.</string>
     <string name="Anathema_Name">Anathème</string>
+    <string name="AncientSpellBook_Story">Vous ouvrez prudemment le livre volé. Les pages sont remplies de runes angulaires que vous ne reconnaissez pas - des colonnes entières, et des diagrammes de feu se propageant sous la pierre.\nQuelle que soit cette langue, elle est ancienne, disciplinée et guerrière. Un mot se répète sur chaque page, tranchant comme un ciseau : un nom, peut-être, du lieu d\'où vient tout ce feu.\nQuelqu\'un a relié ce livre en cuir de gnoll pour cacher sa nature. Un bibliothécaire le reconnaîtrait d\'un coup d\'œil.</string>
     <string name="AnesthesiaBuff_Info">Ne sent pas la douleur et ne se réveille pas des attaques, mais subit quand même des dégâts.</string>
     <string name="AnesthesiaBuff_Name">Anesthésie</string>
     <string name="Anesthesia_Cast">%s plonge dans un profond sommeil sans rêves.</string>
@@ -2706,6 +2707,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndKeys_Action_MoveDown">Descendre</string>
     <string name="WndKeys_Action_MoveRight">Se déplacer vers la droite</string>
     <string name="WndKeys_Action_MoveUp">Se déplacer vers le haut</string>
+    <string name="WndKeys_Action_PageUp">Page précédente</string>
     <string name="WndKeys_Reset">Réinitialiser par défaut</string>
     <string name="WndKeys_Title">Clavier</string>
     <string name="WndLibrary_Catalogue_Instruction">Veuillez choisir une des catégories ci-dessous.</string>
@@ -3178,6 +3180,8 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
+
 
 
 

@@ -1239,9 +1239,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="King_Info1">Ты не в силах меня одолеть, %s... Я... бессмертен...</string>
     <string name="King_Info2">Восстаньте, слуги!</string>
     <string name="King_Info3">Да как ты смеешь!</string>
+    <string name="King_Info4">Ты... прощаешь меня? Тогда получишь то, что скрывает дворец: мой архив, герой. Читай, и будь осторожен с тем, что читаешь.</string>
     <string name="King_Name">Царь Дворфов</string>
     <string name="King_Name_Objective">Царя Дворфов</string>
     <string name="King_SpareAsk">Старый король стоит на коленях, тяжело дыша. Жизнь его в твоих руках — что ты сделаешь с ней?</string>
+    <string name="King_Spared">Король Дварфов опускает свой топор.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Железная скоба, плотно охватывающая пальцы.</string>
     <string name="Knuckles_Name">кастет</string>
@@ -1691,6 +1693,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Poison_Name_0">Отравленное %s</string>
     <string name="Poison_Name_1">Отравленный %s</string>
     <string name="Poison_Name_2">Отравленная %s</string>
+    <string name="PolishedMonocle_Name">шлифованный монокль</string>
     <string name="PortalExit_Desc">Этот портал перенесёт тебя ко входу в %s.</string>
     <string name="PortalExit_Desc_IceCaves">Ледяные Пещеры</string>
     <string name="PortalExit_Desc_Necropolis">Некрополь</string>
@@ -3235,6 +3238,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
+
+
 
 
 

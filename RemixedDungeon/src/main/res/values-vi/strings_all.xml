@@ -58,6 +58,7 @@
     <string name="Amulet_Name">Bùa Yendor</string>
     <string name="Anathema_Info">Lời tuyên phạt. Kẻ địch bị đánh dấu nhận gấp một nửa sát thương từ mọi nguồn — xác sống và quỷ bị đánh dấu lâu hơn.</string>
     <string name="Anathema_Name">Anathema</string>
+    <string name="AncientSpellBook_Name">cuốn sách phép thuật cổ xưa</string>
     <string name="AnesthesiaBuff_Info">Không cảm thấy đau và không tỉnh dậy từ các cuộc tấn công, nhưng vẫn nhận sát thương.</string>
     <string name="AnesthesiaBuff_Name">Gây mê</string>
     <string name="Anesthesia_Cast">%s rơi vào một giấc ngủ sâu, không mộng.</string>
@@ -316,6 +317,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlessingSpell_Cast">%s được chúc phước.</string>
     <string name="BlessingSpell_Info">Một lời cầu nguyện lặng lẽ bao trùm vinh quang lên bất kỳ linh hồn nào: tấn công và phòng thủ được cải thiện trong một thời gian. Những kẻ bất khiết không thể nhận được nó — xác sống và quỷ dữ thay vào đó bị đè bẹp bởi lời thánh.</string>
     <string name="BlessingSpell_Name">Chúc phúc</string>
+    <string name="BlindnessBuff_Info">Hoàn toàn bị mù, chỉ nghe được những âm thanh xung quanh.</string>
     <string name="BlindnessBuff_Name">Mù</string>
     <string name="BloodTransfusion_Drained">Bản chất sự sống chảy từ thú cưng của bạn vào bạn.</string>
     <string name="BloodTransfusion_FullHP">Máu của bạn đã đầy.</string>
@@ -918,6 +920,7 @@ by drazool from reddit</string>
     <string name="GothicArmor_Name">Áo giáp Gothic</string>
     <string name="Guts_TileDescBookshelf">Chiếc kệ sách này hoàn toàn bị bao phủ bởi mạng nhện dày đặc từ thịt, và không có cách nào để tiếp cận những cuốn sách trên nó.</string>
     <string name="Guts_TileDescDeco">Trông như thể bức tường này đã... bị thương</string>
+    <string name="Guts_TileDescEntrance">Khoảng hổng hệt hèo trên trần nhà dẫn lên các tầng trên.</string>
     <string name="Guts_TileDescExit">Hố hở trong sàn nhà dẫn xuống các tầng thấp hơn</string>
     <string name="Guts_TileGrass">Bụi cây khô</string>
     <string name="Guts_TileHighGrass">Bụi cây khô cao</string>
@@ -1910,6 +1913,7 @@ by drazool from reddit</string>
     <string name="RunicSkull_Desc">Đối với thứ gì đó được tạo ra nhân tạo, chiếc sọ này quá giống một chiếc sọ thật. Bạn cũng có thể thấy một chút ánh sáng yếu ớt bao quanh nó.</string>
     <string name="RunicSkull_Gender">masculine</string>
     <string name="RunicSkull_Name">đầu lâu rune</string>
+    <string name="RunicSkull_Name_Objective">đầu lâu rune</string>
     <string name="SacrificialSword_Gender">masculine</string>
     <string name="SacrificialSword_Info">Thoạt nhìn thanh kiếm đồng cũ kỹ này, phủ đầy vết ố đồng, trông hoàn toàn vô dụng. Nhưng có một loại sức mạnh cổ xưa, kỳ bí đang ngủ yên bên trong. Những sức mạnh đó có thể biến gần như bất kỳ sinh vật nào thành nô lệ vô ý chí. Chỉ cần tìm đúng cách để đánh thức chúng...</string>
     <string name="SacrificialSword_Name">kiếm hiến tế</string>
@@ -3121,6 +3125,10 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 

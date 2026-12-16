@@ -1356,6 +1356,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="LibrarianQuest_1_Epilogue">*Die Seiten lösen sich, eine nach der anderen, und das Regal atmet einen Jahrhundert alten, muffigen Hauch aus.*\nPrächtig. Hier - zwei leere Pergamente aus meinem Vorrat und der Griffel: beschreibe das Leere damit, und das Arkanum entscheidet über den Zauber. Papier ist billig, Wissen nicht. Komm zurück, wenn sich der Staub gelegt hat... ich werde mehr Arbeit für dich haben.</string>
     <string name="LibrarianQuest_1_InProgress">Das erste Regal widersteht noch. _Drei Tränke der Reinheit_, denk daran - die Dungeon-Läden führen sie manchmal. Und sei vorsichtig dort unten: die Reinheit klärt auch die Luft um dich herum, also verschwende sie nicht alles auf eine einzige Gaswolke.</string>
     <string name="LibrarianQuest_2_Prologue">Du willst mehr? Ha! Gut – ich wusste, dass du mir gefällst. Die Bücher, die der Dampfvergiftung entgingen, wurden fortgeschafft: Gelehrte ließen sie in den Tiefen unter den Abwasserkanälen fallen, und die Regale dort verschlangen sie ganz.\nHier – nimm mein altes Monokel. Trage es, halt es an jedes Regal dort unten... die Linse sieht, was hinter den Büchern verborgen ist, und ein untersuchtes Regal gibt manchmal einen Kodex preis. Bring mir _drei Kodizes_ und ich zeige dir, wie eine echte Linse aussieht.</string>
+    <string name="LibrarianQuest_3_Prologue">Meine Forschungen sind ins Stocken geraten. Jede Spur endet an der gleichen Lücke: die Magie der alten Schlachten, und keine einzige erhaltene Seite darüber.\nAußer einer. Die Gnoll-Schamanen der Höhlen haben ein _Zauberbuch_ von einem toten Abenteurer gestohlen - ich habe die Funken gesehen, die sie stammeln, dieses Buch ist ECHT. Hol es für mich zurück. Als Gegenleistung: mein _Buch des Wissens_... und der Weg nach oben, den ich persönlich für dich öffnen werde.</string>
     <string name="LibrarianQuest_4_InProgress">Das Buch liegt im Privatarchiv des Königs - in den Palastgemächern, hinter seinem Thron. Ich werde dir nicht sagen, es einfach zu NEHMEN: das Ritual mag es nicht, ausgeliehen zu werden. Du trägst eine Krone deiner eigenen Art... du wirst verstehen, wenn du es öffnest.\nUnd hör zu - wenn der König noch atmet, sei... höflich. Er schuldet mir auch einen Gefallen.</string>
     <string name="LibrarianQuest_4_Retired">*Die Bibliothek ist leiser geworden. Der Schreibtisch, den du kanntest, ist leer gefegt; die Lichter oben sind aus.*\nDer Bischof behält nun, was mein war. Lies in Frieden, Held - manche Geschichten enden besser, als sie es sollten.</string>
     <string name="Librarian_Upstairs_Sealed">Der Weg nach oben ist versiegelt - der alte Bibliothekar bewahrt den Schlüssel auf, und sein Preis ist ein Gefallen.</string>
@@ -1682,6 +1683,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlateArmor_Desc">Wuchtige Metallplatten wurden zu einem Anzug verbunden der unvergleichlichen Schutz für jeden Abenteurer bietet, der stark genug ist sein erdrückendes Gewicht zu ertragen.</string>
     <string name="PlateArmor_Name">Plattenrüstung</string>
     <string name="PlayerId_noBinding">Diesem Code ist noch kein aktiver Status zugeordnet. Falls Sie ihn gerade erst gesendet haben, warten Sie einen Moment und prüfen Sie erneut.</string>
+    <string name="PlayerId_noConnection">Der Verifikationsdienst ist nicht erreichbar. Überprüfe deine Internetverbindung und versuche es erneut.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Tödliche Gifttropfen glänzen auf der Pfeilspitze. </string>
     <string name="PoisonArrow_Name">Giftpfeil</string>
@@ -2687,6 +2689,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndKeys_Action_MoveRight">Nach rechts bewegen</string>
     <string name="WndKeys_Action_MoveUp">Nach oben bewegen</string>
     <string name="WndKeys_Action_PageDown">Seite nach unten</string>
+    <string name="WndKeys_Action_PageUp">Seite hoch</string>
     <string name="WndKeys_Action_Search">Suchen</string>
     <string name="WndKeys_PressKey">neue Taste drücken, Esc abbricht - für:</string>
     <string name="WndKeys_Reset">Auf Standardwerte zurücksetzen</string>
@@ -3166,6 +3169,9 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
+
 
 
 
