@@ -1345,6 +1345,7 @@ Parede
     <string name="LibrarianNPC_Message_Not_Ready">Me... me desculpe. a biblioteca não está aberta... ainda.</string>
     <string name="LibrarianNPC_Name">bibliotecário</string>
     <string name="LibrarianNPC_Name_Objective">bibliotecário</string>
+    <string name="LibrarianQuest_3_InProgress">Ainda sem o livro? Os xamãs gnolls das cavernas o carregam - aquele que gagueja faíscas ao conjurar, esse é o único. Pegue deles, traga o livro para mim... e tente não lê-lo no caminho. Algumas daquelas páginas ainda mordem.</string>
     <string name="Librarian_Upstairs_Sealed">O caminho para cima está selado – o velho bibliotecário guarda a chave, e seu preço é um favor.</string>
     <string name="LibraryBook_Description">Este volume é realmente enorme. Ele contém todo o conhecimento que os aventureiros descobriram no calabouço.</string>
     <string name="LibraryBook_Name">Livro da biblioteca</string>
@@ -3174,6 +3175,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

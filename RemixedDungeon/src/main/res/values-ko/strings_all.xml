@@ -328,6 +328,7 @@
     <string name="BoneShard_Info">패배한 적으로부터 얻은 날카로운 뼈 조각이다. 이 조각들은 놀랍도록 견고하며 제작에 유용하게 쓰인다.</string>
     <string name="BoneShard_Name">뼈 조각</string>
     <string name="BookOfTheRitual_Lich">말씀들이 시체를 통과하는 물처럼 당신을 통과합니다. 깊은 곳 어딘가에서, 당신의 옛 스승님이 미소 지으며 더 강해집니다.</string>
+    <string name="BookOfTheRitual_RatKing">왕관이 의식을 삼킨다 - 그리고 너는 그것을 쓰는 자가 아니게 된다. 바닥이 쥐 왕이 무엇인지 깨닫는다.</string>
     <string name="Bookshelf_Found">책 뒤에서 %1을(를) 발견했습니다!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">곡선의 나무 미사일 - 부메랑 - 을 적에게 던지면, 던진사람에게 다시 돌아옵니다.</string>
@@ -3132,6 +3133,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

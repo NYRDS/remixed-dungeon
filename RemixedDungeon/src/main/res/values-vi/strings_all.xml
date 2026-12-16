@@ -1735,6 +1735,7 @@ by drazool from reddit</string>
     <string name="Potion_Colors_7">ngà</string>
     <string name="Potion_Colors_8">hổ phách</string>
     <string name="Potion_Colors_9">nâu đen</string>
+    <string name="Potion_FoodRefreshed">%s bây giờ trông có vẻ ăn được</string>
     <string name="Potion_Harmfull">Chai thuốc độc hại!</string>
     <string name="Potion_Info">Bình này chứa chất lỏng xoáy màu %s. Ai biết nó sẽ làm gì khi uống hoặc ném?</string>
     <string name="Potion_ItemFliesAway">%s vừa bay vụt khỏi tay bạn.</string>
@@ -2280,6 +2281,7 @@ by drazool from reddit</string>
     <string name="Tamahawk_Gender">masculine</string>
     <string name="Tamahawk_Info">Mặc dù rìu ném này không quá nặng, nhưng vẫn cần sức mạnh đáng kể để sử dụng hiệu quả.</string>
     <string name="Tamahawk_Name">rìu tomahawk</string>
+    <string name="TenguLiver_Info">Cái gan này thuộc về một kẻ thù mạnh mẽ. Chỉ bằng việc nhìn vào nó, bản năng hoang dã của bạn chiếm lấy, và bạn cảm thấy đam mê muốn nuốt chửng nó.</string>
     <string name="TenguLiver_Name">Gan Tengu</string>
     <string name="Tengu_Desc">Tengu là thành viên của gia tộc sát thủ cổ xưa, cũng được gọi là Tengu. Những sát thủ này được biết đến với việc sử dụng rộng rãi shuriken và bẫy.</string>
     <string name="Tengu_Gender">masculine</string>
@@ -3136,6 +3138,8 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

@@ -1356,6 +1356,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="LibrarianNPC_Message_Not_Ready">Prze... przepraszam, bi-biblioteka nie jest jescze... otwarta.</string>
     <string name="LibrarianNPC_Name">bibliotekarz</string>
     <string name="LibrarianNPC_Name_Objective">bibliotekarz</string>
+    <string name="LibrarianQuest_2_Epilogue">*Bibliotekarz przełatuje kodesami, przyklikając do każdej strony.*\nTak... tak! Przeżyły. I zasłużyłeś na to: mój własny monokul, wypolerzony do połysku. Dzięki niemu półka odda więcej niż kodesy — zwijki też, zasunięte za książkami. Trzymaj go blisko, trzymaj czysto. I czytaj dalej.</string>
     <string name="LibrarianQuest_3_InProgress">Wciąż nie masz książki? _Szemrane_ gnolli w jaskiniach ją noszą — ten, co zaszepcze iskry przy rzucaniu zaklęć, to on. Zabierz ją im, przynieś mi... i staraj się nie czytać w drodze. Niektóre z tych stron wciąż gryzą.</string>
     <string name="LibrarianTimer_Info">Najnowsza prośba starego bibliotekarza przybiera kształt w bibliotece - a Twoja sława wciąż się rozprzestrzenia. Daj to czas.</string>
     <string name="LibraryBook_Description">Ta księga jest naprawdę ogromna. Przechowuje ona całą wiedzę na temat odkryć poszukiwaczy przygód, poczynionych przez lata wypraw do lochów.</string>
@@ -3203,6 +3204,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 

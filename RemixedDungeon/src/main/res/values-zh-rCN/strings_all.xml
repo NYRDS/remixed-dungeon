@@ -1484,6 +1484,7 @@
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">矮人武僧</string>
     <string name="Monk_Name_Objective">矮人武僧</string>
+    <string name="Monocle_Name">单片眼镜</string>
     <string name="MoongraceBuff_Info">周围的空气变得更加饱和，因而可以更好地集中精力，恢复魔法储备。</string>
     <string name="MoongraceBuff_Name">天赐的灵粮</string>
     <string name="Moongrace_Desc">这些植物数量很少，被认为是自然魔力的来源。</string>
@@ -3134,6 +3135,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 
