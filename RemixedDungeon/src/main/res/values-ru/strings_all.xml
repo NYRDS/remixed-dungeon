@@ -1232,6 +1232,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="KindOfBow_ChooseArrows">ВЫБРАТЬ СТРЕЛЫ</string>
     <string name="KindOfBow_SelectArrowKind">Какие стрелы мне использовать?</string>
     <string name="KindOfWeapon_EquipCursed">ты не в силах разжать пальцы, охватившие %s</string>
+    <string name="KingArchive_Looted">За томами, написанными дворфами, вы находите Книгу Ритуала.</string>
     <string name="King_Defense">отбился</string>
     <string name="King_Desc">Последний из дворфийских царей известен своими выдающимися познаниями о природе жизни и смерти. Он убедил придворную свиту принять участие в ритуале, обещавшим вечную молодость. В итоге её обрёл лишь он сам, заполучив армию нежити в качестве бонуса.</string>
     <string name="King_Gender">masculine</string>
@@ -3234,6 +3235,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

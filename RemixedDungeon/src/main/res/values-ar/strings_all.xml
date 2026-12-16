@@ -298,6 +298,7 @@
     <string name="City_TileDescEntrance">منحدر يؤدي إلى العمق العلوي.</string>
     <string name="City_TileDescStatue">التمثال يصور قزمًا يقف في وضع بطولي.</string>
     <string name="Claymore_Gender">masculine</string>
+    <string name="Claymore_Name">كلايمور</string>
     <string name="CloakSpell_Name">العباءة</string>
     <string name="Codex_ACRead">قراءة</string>
     <string name="Codex_Story_10">غليف التشابك - قد يحصل البطل على درع عشبي، لكنه في الوقت نفسه قد تُقيّده الجذور.</string>
@@ -1548,6 +1549,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

@@ -1146,6 +1146,7 @@
     <string name="TenguLiver_Name">כבד טנגו</string>
     <string name="Tengu_Desc">טנגו הם חברים בחוליית המתנקשים העתיקה, שגם היא נקראת טנגו. מתנקשים אלה ידועים בשימוש נרחב בשוריקנים ובמלכודות.</string>
     <string name="Tengu_Gender">masculine</string>
+    <string name="Tengu_Info1">סוף סוף חופשי...</string>
     <string name="Thief_Carries">\n\n%1$s נושא _%2$s. גנוב, כמובן.</string>
     <string name="Thief_Desc">המפלסים העמוקים של המבוך תמיד שימשו כמקום מסתור לכל סוגי הפושעים. לא כולם הצליחו לשמור על שפיות במהלך תקופות ארוכות הרחק מאור היום. לפני זמן רב, הגנבים והשודדים המטורפים האלה שכחו מי הם ולמה הם גונבים.</string>
     <string name="Thief_Gender">masculine</string>
@@ -1848,6 +1849,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

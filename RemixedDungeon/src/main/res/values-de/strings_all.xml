@@ -1353,6 +1353,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="LibrarianNPC_Message_Not_Ready">Es... Es tut mir leid, d-die Bücherei h-hat momentan n-nicht... geöffnet.</string>
     <string name="LibrarianNPC_Name">Bilbliothekar</string>
     <string name="LibrarianNPC_Name_Objective">Bilbliothekar</string>
+    <string name="LibrarianQuest_1_Epilogue">*Die Seiten lösen sich, eine nach der anderen, und das Regal atmet einen Jahrhundert alten, muffigen Hauch aus.*\nPrächtig. Hier - zwei leere Pergamente aus meinem Vorrat und der Griffel: beschreibe das Leere damit, und das Arkanum entscheidet über den Zauber. Papier ist billig, Wissen nicht. Komm zurück, wenn sich der Staub gelegt hat... ich werde mehr Arbeit für dich haben.</string>
     <string name="LibrarianQuest_1_InProgress">Das erste Regal widersteht noch. _Drei Tränke der Reinheit_, denk daran - die Dungeon-Läden führen sie manchmal. Und sei vorsichtig dort unten: die Reinheit klärt auch die Luft um dich herum, also verschwende sie nicht alles auf eine einzige Gaswolke.</string>
     <string name="LibrarianQuest_2_Prologue">Du willst mehr? Ha! Gut – ich wusste, dass du mir gefällst. Die Bücher, die der Dampfvergiftung entgingen, wurden fortgeschafft: Gelehrte ließen sie in den Tiefen unter den Abwasserkanälen fallen, und die Regale dort verschlangen sie ganz.\nHier – nimm mein altes Monokel. Trage es, halt es an jedes Regal dort unten... die Linse sieht, was hinter den Büchern verborgen ist, und ein untersuchtes Regal gibt manchmal einen Kodex preis. Bring mir _drei Kodizes_ und ich zeige dir, wie eine echte Linse aussieht.</string>
     <string name="LibrarianQuest_4_InProgress">Das Buch liegt im Privatarchiv des Königs - in den Palastgemächern, hinter seinem Thron. Ich werde dir nicht sagen, es einfach zu NEHMEN: das Ritual mag es nicht, ausgeliehen zu werden. Du trägst eine Krone deiner eigenen Art... du wirst verstehen, wenn du es öffnest.\nUnd hör zu - wenn der König noch atmet, sei... höflich. Er schuldet mir auch einen Gefallen.</string>
@@ -2689,6 +2690,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndKeys_Action_Search">Suchen</string>
     <string name="WndKeys_PressKey">neue Taste drücken, Esc abbricht - für:</string>
     <string name="WndKeys_Reset">Auf Standardwerte zurücksetzen</string>
+    <string name="WndKeys_Title">Tastatur</string>
     <string name="WndLibrary_Catalogue_Empty">Katalog ist leer</string>
     <string name="WndLibrary_Catalogue_Instruction">Bitte Wähle eine der Kategorien unten.</string>
     <string name="WndLibrary_Catalogue_Title">Bücherei</string>
@@ -3164,6 +3166,8 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
 
 
 

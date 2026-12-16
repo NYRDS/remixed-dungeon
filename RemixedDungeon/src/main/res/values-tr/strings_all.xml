@@ -65,6 +65,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Amulet_Name">Yendor Muskası</string>
     <string name="Anathema_Info">Haricen atma sözü. İşaretli düşman her kaynaktan yarım kat daha fazla hasar alır — ölüler ve şeytanlar daha uzun süre işaretli kalır.</string>
     <string name="Anathema_Name">Anatema</string>
+    <string name="AncientSpellBook_Info">Ağır, yolculukla yıpranmış bir kitap. Cildi gnoll işçiliği, sayfalar değil - bunu yazan, kabillerin asla öğrenmediği harfleri biliyordu.</string>
     <string name="AnesthesiaBuff_Info">Acı hissetmez ve saldırılardan uyanmaz, ancak yine de hasar alır.</string>
     <string name="AnesthesiaBuff_Name">Anestezi</string>
     <string name="Anesthesia_Cast">%s falls into a deep, dreamless sleep.</string>
@@ -3185,6 +3186,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

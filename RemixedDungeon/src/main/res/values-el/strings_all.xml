@@ -1224,6 +1224,7 @@
     <string name="King_Info3">Πώς τολμάς!</string>
     <string name="King_Name">βασιλιάς των νάνων</string>
     <string name="King_Name_Objective">βασιλιάς των νάνων</string>
+    <string name="King_Spare_Yes">Ελεήστε τον βασιλιά</string>
     <string name="Knuckles_Gender">feminine</string>
     <string name="Knuckles_Info">Ένα κομμάτι σιδήρου σχηματισμένο να εφαρμόζει στις αρθρώσεις.</string>
     <string name="Knuckles_Name">σιδερογροθιά</string>
@@ -3147,6 +3148,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

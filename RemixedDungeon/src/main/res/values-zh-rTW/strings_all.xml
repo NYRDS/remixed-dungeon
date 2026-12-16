@@ -1666,6 +1666,7 @@
     <string name="Plant_Seed">%s種子</string>
     <string name="PlateArmor_Desc">這件裝備是由巨大厚重的金屬板焊接而成，讓能夠承受板甲驚人重量的冒險者提供無與倫比的防護。</string>
     <string name="PlateArmor_Name">板甲</string>
+    <string name="PlayerId_title">玩家 ID</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">箭頭上的致命毒藥反射出光芒。</string>
     <string name="PoisonArrow_Name">毒箭</string>
@@ -3144,6 +3145,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

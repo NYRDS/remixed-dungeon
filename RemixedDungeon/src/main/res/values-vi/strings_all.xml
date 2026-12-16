@@ -2285,6 +2285,7 @@ by drazool from reddit</string>
     <string name="Thief_Name">tên trộm điên</string>
     <string name="Thief_Name_Objective">kẻ trộm điên khùng</string>
     <string name="Thief_Stole">%1$s đã lấy trộm %2$s của bạn!</string>
+    <string name="TitleScene_About">Giới thiệu</string>
     <string name="TitleScene_Badges">Huy hiệu</string>
     <string name="TitleScene_Highscores">Bảng xếp hạng</string>
     <string name="TitleScene_Mods">Mod</string>
@@ -3120,6 +3121,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
