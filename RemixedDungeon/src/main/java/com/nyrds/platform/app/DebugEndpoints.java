@@ -806,15 +806,24 @@ public class DebugEndpoints {
             int heroHp = Dungeon.hero().hp();
             int heroHt = Dungeon.hero().ht();
 
+            // caveman: hero cell pos for playtest harnesses (Char.pos is a plain
+            // field - scripts read it directly - unlike the Scrambler'd HP/HT)
+            int levelW = Dungeon.level.getWidth();
+            int heroPos = Dungeon.hero().pos;
+            int heroCellX = (heroPos >= 0 && levelW > 0) ? heroPos % levelW : -1;
+            int heroCellY = (heroPos >= 0 && levelW > 0) ? heroPos / levelW : -1;
+
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
             String jsonString = String.format(
-                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d},\"depth\":%d}",
+                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d}},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d},\"depth\":%d}",
                 Dungeon.hero().className(),
                 heroLvl,
                 heroHp,
                 heroHt,
                 Dungeon.hero().actorTime(),
                 Actor.localTime(),
+                heroCellX,
+                heroCellY,
                 Dungeon.depth,
                 Dungeon.level.getWidth(),
                 Dungeon.level.getHeight(),

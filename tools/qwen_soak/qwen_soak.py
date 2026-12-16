@@ -46,12 +46,14 @@ from lumine_soak import (Game, boot_game, wait_ready, bundle, KEYMAP,
 
 DEFAULT_LLM = "http://10.10.10.43:8080"
 
-SYSTEM_PROMPT = """You are the player-agent of the turn-based pixel roguelike Remixed Dungeon, shown in the screenshot (1280x720; yellow ruler ticks every 80 px along the top and left edges are labeled with their pixel coordinate). The game is TURN-BASED: each of your actions advances the world by one step.
+SYSTEM_PROMPT = """You are the player-agent of the turn-based pixel roguelike Remixed Dungeon. The game is TURN-BASED: each of your actions advances the world by one step.
+You get TWO images per turn: image 1 is the full game view (1280x720) and image 2 is a 2x ZOOM of the center region around your hero (your hero is near the zoom's center). Both images have yellow ruler ticks labeled with the SAME full-view pixel coordinates - read positions off either ruler, they agree.
 Controls:
 - WASD keys move the hero one step (W up, A left, S down, D right).
-- CLICK x y left-clicks pixel (x,y): click ground to walk there, an adjacent enemy to attack, doors/items/stairs to use them, UI buttons to press them.
+- CLICK x y left-clicks pixel (x,y) in FULL-VIEW coordinates: click ground to walk there, an adjacent enemy to attack, doors/items/stairs to use them, UI buttons to press them.
 - LONGCLICK x y long-presses a tile (inspect).
 - KEY <k> presses one key: I inventory, Z search, C cast/read, Space wait one turn, Esc close window/back, Enter confirm.
+Use the zoom image to IDENTIFY features (stairways, doors, items, enemies, gold); use the full-view ruler to pick the click coordinates of what you found.
 Think briefly (at most 3 short sentences) about the screen, then END your reply with EXACTLY ONE action line, one of:
 ACTION: KEY W
 ACTION: CLICK 640 300
@@ -59,7 +61,8 @@ ACTION: LONGCLICK 400 200
 ACTION: WAIT
 QA reporting: if you notice anything off - a visual glitch, odd or buggy behavior, broken text, something that should not be possible, a crash symptom - add one or more lines BEFORE the action line, each starting with:
 NOTE: <what you noticed, concretely>
-Only new observations; do not repeat notes you already made. If nothing is off, no NOTE lines.
+Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
+Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
 Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). In the TOWN (first screen) CLICK the dark stairway gate among the buildings to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment. Do not navigate away from the game to menus. Your reply must always end with an action line - never omit it."""
 
 ACTION_RE = re.compile(r"ACTION:\s*(KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
@@ -132,16 +135,53 @@ def parse_reply(text):
     return thought, notes, {"kind": "WAIT"}
 
 
-def draw_ruler(img):
+def draw_ruler(img, origin=(0, 0), scale=1.0):
+    """Yellow ticks labeled in FULL-VIEW coordinates. On the zoom image the
+    same 80-px full-view grid is drawn (scale/origin transform it), so rulers
+    on both images agree by construction."""
     d = ImageDraw.Draw(img)
+    ox, oy = origin
     for x in range(80, VIEW_W, 80):
-        d.line([(x, 0), (x, 7)], fill=(255, 220, 0), width=1)
-        if x % 160 == 0:
-            d.text((x + 2, 2), str(x), fill=(255, 220, 0))
+        zx = int((x - ox) * scale)
+        if 0 <= zx < img.width:
+            d.line([(zx, 0), (zx, 7)], fill=(255, 220, 0), width=1)
+            if x % 160 == 0:
+                d.text((zx + 2, 2), str(x), fill=(255, 220, 0))
     for y in range(80, VIEW_H, 80):
-        d.line([(0, y), (7, y)], fill=(255, 220, 0), width=1)
-        if y % 160 == 0:
-            d.text((9, y + 1), str(y), fill=(255, 220, 0))
+        zy = int((y - oy) * scale)
+        if 0 <= zy < img.height:
+            d.line([(0, zy), (7, zy)], fill=(255, 220, 0), width=1)
+            if y % 160 == 0:
+                d.text((9, zy + 1), str(y), fill=(255, 220, 0))
+
+
+ZOOM_W, ZOOM_H = 640, 384  # center crop in full-view px, upscaled 2x
+
+
+def zoom_crop(view):
+    """2x center crop with full-view-coordinate rulers. Camera keeps the hero
+    near screen center, so the crop covers the hero's surroundings."""
+    cx, cy = VIEW_W // 2, VIEW_H // 2
+    left = max(0, min(VIEW_W - ZOOM_W, cx - ZOOM_W // 2))
+    top = max(0, min(VIEW_H - ZOOM_H, cy - ZOOM_H // 2))
+    crop = view.crop((left, top, left + ZOOM_W, top + ZOOM_H))
+    crop = crop.resize((ZOOM_W * 2, ZOOM_H * 2), Image.LANCZOS)
+    draw_ruler(crop, origin=(left, top), scale=2.0)
+    return crop, (left, top, left + ZOOM_W, top + ZOOM_H)
+
+
+def note_is_repeat(note, past):
+    """Near-duplicate detection: >50% token overlap with any earlier note or
+    vice versa = a reworded repeat (the model fixates: qw3 reported the same
+    level-edge blackness 14 times in reworded forms)."""
+    toks = set(re.findall(r"[a-z0-9]+", note.lower()))
+    if not toks:
+        return None
+    for p_step, p_toks in past:
+        inter = len(toks & p_toks)
+        if inter * 2 > min(len(toks), len(p_toks)):
+            return p_step
+    return None
 
 
 def draw_last_click(img, x, y):
@@ -213,7 +253,9 @@ def main():
     stalls_nudged = 0
     stats = {"steps": 0, "taps": 0, "longtaps": 0, "keys": 0, "waits": 0,
              "no_action": 0, "parse_fail": 0, "errors": 0, "max_depth": 0,
-             "min_hp": 10**9, "deaths": 0, "process_deaths": 0, "notes": 0}
+             "min_hp": 10**9, "deaths": 0, "process_deaths": 0, "notes": 0,
+             "repeat_notes": 0}
+    past_notes = []  # (step, token set) of distinct notes, for repeat-marking
     action_notes = []
     qa_notes_recent = []
     no_action_run = 0
@@ -327,20 +369,39 @@ def main():
         view = img_to_data_url(png)
         draw_ruler(view)
         draw_last_click(view, last_click[0], last_click[1])
-        buf = io.BytesIO()
-        view.save(buf, format="PNG")
-        b64 = base64.b64encode(buf.getvalue()).decode()
+        zoom, (zx0, zy0, zx1, zy1) = zoom_crop(view)
+        enc = []
+        for im in (view, zoom):
+            b = io.BytesIO()
+            im.save(b, format="PNG")
+            enc.append(base64.b64encode(b.getvalue()).decode())
+
+        def img_part(i):
+            return {"type": "image_url", "image_url":
+                    {"url": f"data:image/png;base64,{enc[i]}"}}
+
+        hpos = st.get("hero", {}).get("pos") or {}
+        pos_txt = ""
+        if hpos.get("x", -1) >= 0:
+            lw = st.get("level", {})
+            pos_txt = (f" Your hero is at tile ({hpos.get('x')},{hpos.get('y')})"
+                       f" of a {lw.get('width')}x{lw.get('height')} level.")
         user_content = [
-            {"type": "image_url", "image_url":
-                {"url": f"data:image/png;base64,{b64}"}},
+            img_part(0),
+            {"type": "text", "text": "Image 1: full game view."},
+            img_part(1),
+            {"type": "text", "text":
+                f"Image 2: 2x zoom of the center region around your hero, "
+                f"covering full-view x {zx0}-{zx1}, y {zy0}-{zy1}.{pos_txt}"},
             {"type": "text", "text": "Decide the next action."}]
         if action_notes:
             user_content.insert(1, {"type": "text", "text":
                 "Your last moves: " + " | ".join(list(action_notes)[-args.history:])})
         if qa_notes_recent:
             user_content.insert(1, {"type": "text", "text":
-                "Your earlier QA notes (do not repeat them): "
-                + " | ".join(list(qa_notes_recent)[-3:])})
+                "Everything you already reported (NEVER report these again, "
+                "rewording still counts as a repeat): "
+                + " | ".join(list(qa_notes_recent)[-12:])})
         messages = [{"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": user_content}]
 
@@ -350,7 +411,8 @@ def main():
             text, thought, notes, action, samples_used = player.ask(messages)
         except Exception as e:
             err = f"llm: {e}"
-        t_model += time.time() - t0
+        llm_step_s = time.time() - t0
+        t_model += llm_step_s
         if text:
             replies_log.write(json.dumps(
                 {"step": step, "t": datetime.now().isoformat(timespec="seconds"),
@@ -359,8 +421,14 @@ def main():
 
         # QA observations -> qa_notes.jsonl + a frame evidence copy per noted step
         for n in notes:
-            stats["notes"] += 1
-            qa_notes_recent.append(n)
+            rep = note_is_repeat(n, past_notes)
+            toks = set(re.findall(r"[a-z0-9]+", n.lower()))
+            if rep is None and toks:
+                past_notes.append((step, toks))
+                qa_notes_recent.append(n)
+                stats["notes"] += 1
+            else:
+                stats["repeat_notes"] = stats.get("repeat_notes", 0) + 1
             ev = ""
             if not st.get("error"):
                 try:
@@ -371,10 +439,11 @@ def main():
                 except OSError:
                     pass
             row_n = {"step": step, "t": datetime.now().isoformat(timespec="seconds"),
-                     "depth": depth, "hp": hp, "note": n, "frame": ev}
+                     "depth": depth, "hp": hp, "note": n, "frame": ev,
+                     "repeat_of": rep}
             notes_log.write(json.dumps(row_n, ensure_ascii=False) + "\n")
             notes_log.flush()
-            print(f"  [NOTE] {n[:150]}")
+            print(f"  [NOTE{'=rep' + str(rep) if rep is not None else ''}] {n[:150]}")
 
         applied = None
         if err:
@@ -412,7 +481,7 @@ def main():
         row = {"step": step, "depth": depth, "hp": hp, "frame_md5": md5,
                "identical_run": identical, "applied": applied,
                "samples": samples_used, "notes": len(notes),
-               "llm_s": round(t_model, 1)}
+               "llm_s": round(llm_step_s, 1)}
         if thought:
             row["thought"] = thought[:300]
         if action:
