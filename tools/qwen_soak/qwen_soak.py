@@ -64,7 +64,7 @@ QA reporting: if you notice anything off - a visual glitch, odd or buggy behavio
 NOTE: <what you noticed, concretely>
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
-Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). In the TOWN (first screen) CLICK the dark stairway gate among the buildings to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment. Do not navigate away from the game to menus. Your reply must always end with an action line - never omit it."""
+Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). In the TOWN (first screen) CLICK the dark stairway gate among the buildings to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment. If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
 NOTE_RE = re.compile(r"^\s*NOTE:\s*(.+?)\s*$", re.I | re.M)
@@ -258,7 +258,8 @@ def main():
     stats = {"steps": 0, "taps": 0, "longtaps": 0, "keys": 0, "waits": 0,
              "zclicks": 0, "no_action": 0, "parse_fail": 0, "errors": 0,
              "max_depth": 0, "min_hp": 10**9, "deaths": 0, "process_deaths": 0,
-             "notes": 0, "repeat_notes": 0, "frozen_nudges": 0}
+             "notes": 0, "repeat_notes": 0, "frozen_nudges": 0,
+             "menu_restarts": 0}
     past_notes = []  # (step, token set) of distinct notes, for repeat-marking
     action_notes = []
     qa_notes_recent = []
@@ -316,11 +317,25 @@ def main():
             if in_game:
                 left_game += 1
                 if left_game >= 3:
-                    print(f"game scene left (death/quit?) at step {step}")
-                    jlog({"step": step, "event": "left_game"})
-                    bundle(session_dir, game, "left_game", frames_dir,
-                           jsonl_path, "get_game_state errors after in-game")
-                    break
+                    # menu-escape, not a crash: the agents open the pause menu
+                    # and click Main menu/Exit (wndInGameMenu.lua rows) ->
+                    # save + TitleScene / Game:shutdown. Recover with a fresh
+                    # run instead of ending the session.
+                    stats["menu_restarts"] = stats.get("menu_restarts", 0) + 1
+                    jlog({"step": step, "event": "menu_restart",
+                          "n": stats["menu_restarts"]})
+                    print(f"[{step:4d}] game scene left (menu-escape) -> fresh run #{stats['menu_restarts']}")
+                    if stats["menu_restarts"] > 4:
+                        bundle(session_dir, game, "left_game", frames_dir,
+                               jsonl_path, "5 menu-restarts spent")
+                        break
+                    game._get(f"/debug/start_game?class={args.hero}"
+                              + (f"&seed={args.seed}" if args.seed else ""),
+                              timeout=60)
+                    time.sleep(6)
+                    last_world_time, frozen_steps = -1, 0
+                    left_game = 0
+                    continue
         else:
             in_game = True
             left_game = 0
@@ -333,7 +348,11 @@ def main():
             frozen_steps = 0
         elif world_time >= 0:
             frozen_steps += 1
-            if frozen_steps >= 6 and (frozen_steps - 6) % 4 == 0:
+            # guard: a fresh-spawned run legitimately sits at world_time 0
+            # (night2: Esc-pokes opened the pause menu and the agent then
+            # clicked Exit = clean Game:shutdown, misread as a "crash")
+            poke_ok = world_time > 0
+            if frozen_steps >= 6 and (frozen_steps - 6) % 4 == 0 and poke_ok:
                 # qw5 lesson: a town window/dialog can eat ALL key input while
                 # ambient 2-frame animations keep flipping the framebuffer, so
                 # the identical-frame stall detector never fires. world_time
