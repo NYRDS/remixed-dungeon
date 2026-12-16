@@ -71,7 +71,10 @@ KEYMAP.update({
 SYSTEM_PROMPT = """You are the player-agent of the turn-based pixel roguelike Remixed Dungeon shown in the screenshot (1280x720). The game is TURN-BASED: each of your actions advances the world by one step. Your cursor is the red crosshair on the screenshot.
 Reply with optional one-sentence thought, then EXACTLY ONE action in your trained format: <|action_start|>dx dy wheel<|action_sep|> chunk1<|action_sep|>...six chunks<|action_end|>.
 dx dy move the cursor in pixels; LB in a chunk = left click at the cursor; RB = right click (long-press, inspect). Keys: W A S D I E Z C Space Esc Enter Up Down Left Right F1.
-WASD moves the hero one step per press. LB clicks ground to walk, clicks adjacent enemies to attack, clicks doors and items, clicks UI buttons. I opens the inventory (then click an item to use/equip). Space waits one turn. Esc closes windows. Z searches for secrets. The red bar top-left is health - when low, retreat or heal from the inventory. In the TOWN (first screen), walk to the dark stairway gate among the buildings and click it to enter the dungeon. Deeper floors: descend stairways (dark step tiles), fight weak monsters by walking into them, pick up gold and better equipment. NEVER omit the action."""
+WASD moves the hero one step per press. LB clicks ground to walk, clicks adjacent enemies to attack, clicks doors and items, clicks UI buttons. I opens the inventory (then click an item to use/equip). Space waits one turn. Esc closes windows. Z searches for secrets. The red bar top-left is health - when low, retreat or heal from the inventory. In the TOWN (first screen), walk to the dark stairway gate among the buildings and click it to enter the dungeon. Deeper floors: descend stairways (dark step tiles), fight weak monsters by walking into them, pick up gold and better equipment. NEVER omit the action.
+To MOVE the hero one step, hold a direction key in all six chunks: <|action_start|>0 0 0<|action_sep|> W<|action_sep|> W<|action_sep|> W<|action_sep|> W<|action_sep|> W<|action_sep|> W<|action_end|>
+To CLICK somewhere, first move the cursor with dx dy then hold LB: <|action_start|>150 100 0<|action_sep|> LB<|action_sep|> LB<|action_sep|><|action_sep|><|action_sep|><|action_end|>
+Acting (clicking/moving) is always better than waiting."""
 
 # non-greedy DOTALL: the model (esp. with image input) can emit several
 # partial action attempts interleaved with thought fragments before a final
@@ -399,7 +402,27 @@ def main():
             stats["errors"] += 1
             b = bundle(session_dir, game, "process_dead", frames_dir,
                        jsonl_path, f"step {step}")
+            stats["process_deaths"] = stats.get("process_deaths", 0) + 1
             print(f"GAME PROCESS DEAD at step {step} -> {b}")
+            # soak resilience: reboot the game and continue the budget
+            # (s2 died silently mid-run 12-16, no hs_err, no exception)
+            if stats["process_deaths"] <= 2:
+                try:
+                    game, out, err = boot_game(args, session_dir)
+                    ok, why = wait_ready(game)
+                    if not ok:
+                        print(f"reboot failed: {why}")
+                        break
+                    game._get(f"/debug/start_game?class={args.hero}"
+                              + (f"&seed={args.seed}" if args.seed else ""),
+                              timeout=60)
+                    time.sleep(4)
+                    last_world_time, frozen_steps = -1, 0
+                    jlog({"step": step, "event": "game_rebooted"})
+                    continue
+                except Exception as e:
+                    print(f"reboot failed: {e}")
+                    break
             break
 
         # --- capture + watchdog ground truth ---
