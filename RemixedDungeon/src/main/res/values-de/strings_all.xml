@@ -276,6 +276,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BishopQuest_5_1_Prologue">Eine Prüfung bleibt, die härteste von allen. Die Hölle hat deine Arbeit bemerkt, mein Kind, und ihre Töchter gesandt. _Succubi_ wandeln in den tiefen Hallen, und ihre Flüstern sind süßes Gift. Verbane _zwei Succubi_, und ich werde dir die Mysterien des Priestertums übergeben.</string>
     <string name="BishopQuest_AllDone">Du hast den langen Weg gegangen, mein Kind, und die Kirche vergisst nicht. Meine Tür steht dir immer offen.</string>
     <string name="Bishop_QuestCompleted">Priester-Klasse freigeschaltet</string>
+    <string name="Bishop_Ritual_Accepted">*Der Bischof öffnet das Buch nicht. Er hält es über die Kerze, bis der Ton sich spaltet, und was herauskommt, ist kein Rauch.*\nEs ist getan. Das Ding war nie ein Buch, Held - es war ein Mund. Mein Segen für dein Haus: Stärke für den Körper, Wissen für den Rest. Der alte Bibliothekar wird verstehen. Er tut es immer.</string>
     <string name="Bishop_Ritual_Ask">Das Ding unter deinem Arm summt vor einer Gier, die ich nur zu gut kenne. Gib es mir, Held - ich habe schlimmere Bücher für bessere Menschen verbrannt.</string>
     <string name="Bishop_bye">Ich werde für dich beten, mein Kind.</string>
     <string name="Bishop_great_bless">Großer Segen - %d g</string>
@@ -350,6 +351,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BoneSaw_Name">Knochensäge</string>
     <string name="BoneShard_Info">Ein scharfer Knochensplitter, der von einem besiegten Gegner geerntet wurde. Diese Splitter sind überraschend langlebig und nützlich beim Handwerk.</string>
     <string name="BoneShard_Name">Knochensplitter</string>
+    <string name="BookOfTheRitual_Name">Buch des Rituals</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Auf den Gegner geworfen findet dieses hölzerne Wurfgeschoss wieder zurück in die Hand des Angreifes.</string>
     <string name="Boomerang_Name">Boomerang</string>
@@ -3172,6 +3174,8 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
 
 
 

@@ -444,6 +444,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ChaosCrystal_Name">Huyền Tinh Kỳ Lạ</string>
     <string name="ChaosCrystal_Name_1">Tinh Thể Hỗn Loạn</string>
     <string name="ChaosCrystal_Name_2">Viên Ngọc Hỗn Mang</string>
+    <string name="ChaosCrystal_Prompt">Chọn vị trí để đặt Dấu ấn Hỗn Loạn</string>
     <string name="ChaosCrystal_ScrollFused">Runa khắc trên cuốn sách đã hấp thụ tinh thể, và bây giờ nó là một %s</string>
     <string name="ChaosCrystal_SelectForFuse">Chọn vật phẩm để hợp nhất Tinh thể Hỗn loạn</string>
     <string name="ChaosCrystal_ShieldFused">Hòn đá đã hòa hợp với khiên của bạn, và nó đã lấy hình thức hỗn loạn.</string>
@@ -1327,6 +1328,7 @@ by drazool from reddit</string>
     <string name="LibrarianQuest_2_Epilogue">*Thủ thư lướt qua các bản mã, gật gù ở mỗi trang.*\nVâng... vâng! Chúng đã tồn tại. Và bạn đã xứng đáng nhận phần thưởng này: chiếc đơn kính của chính tôi, được mài giũa đến mức lấp lánh. Với nó, một kệ sách cho ra không chỉ các bản mã - còn cả các cuốn thư cuốn, trôi lững lờ sau những cuốn sách. Giữ nó bên cạnh, giữ nó sạch sẽ. Và hãy tiếp tục đọc.</string>
     <string name="LibrarianQuest_2_InProgress">Những quyển pháp bản, nhớ kỹ - _ba quyển_. Đeo kính đơn, tìm một cái kệ sách sâu trong lòng hang, và xem xét nó; những gì lăng kính tìm thấy, kệ sách sẽ cho. Mất kính đơn? Lấy cái khác, tôi có một ngăn kéo đầy. Chỉ cần... mang pháp bản của tôi về nhà.</string>
     <string name="LibrarianQuest_3_Epilogue">*Người thủ thư mở sách phép thuật, và lâu lắm mới nói được lời nào.\nChữ runa của người lùn... vậy đó mới là nơi nó đi đến. Đây là phép thuật chiến đấu của người lùn, loại đã từng thiêu rụi dưới các ngọn núi - bạn đường nguy hiểm, nhưng chính xác là thứ nghiên cứu của ta đang thiếu.\nHãy lấy Sách Kiến Thức - các kệ sách phía trên giờ đã mở cho ngươi. Cổng dịch trong sảnh đọc sách dẫn lên trên; hãy đi, xem thư viện có thể là gì.</string>
+    <string name="LibrarianQuest_3_Prologue">Nghiên cứu của ta đã bế tắc. Mọi đường đi đều dẫn đến cùng một kẽ hở: phép thuật của những trận chiến xưa, và không một trang giấy nào còn sót lại về nó.\nTrừ một. Các chamán gnoll ở hang động đã lấy trộm một _cuốn sách phép thuật_ từ một nhà phiêu lưu đã chết - ta đã thấy những tia lửa lấp lánh từ nó, cuốn sách đó THỰC SỰ tồn tại. Hãy lấy nó lại cho ta. Đổi lại: _Sách Kiến Thức_ của ta... và con đường lên trên, mà ta sẽ mở phong ấn cho ngươi.</string>
     <string name="LibrarianQuest_4_Failed">*Người thủ thư nhìn ngươi, rồi nhìn hai bàn tay rỗng của ngươi, và lắc đầu chậm rãi.*\nVậy cuốn sách đã lấy đi ngươi rồi. Nó lấy mỗi người theo một cách - một tâm trí, một linh hồn, một cái tên. Về nhà đi, người hùng. Nghiên cứu của ta tiếp tục mà không có trang cuối cùng.</string>
     <string name="LibrarianQuest_4_InProgress">Cuốn sách nằm trong kho lưu trữ riêng của nhà vua - các buồng cung điện, sau ngai vàng. Ta sẽ không bảo ngươi chỉ việc LẤY nó: nghi thức không thích bị mượn. Ngươi đội một vương miện của chính loại mình... ngươi sẽ hiểu khi mở nó ra.\nVà nghe đây - nếu nhà vua vẫn còn hít thở, hãy... lịch sự. Ông ta nợ ta một lời nhờ.</string>
     <string name="LibrarianQuest_4_Prologue">Đã đến lúc. Nghiên cứu của ta chạm đến bức tường cuối cùng: mọi thứ về phép thuật nghi lễ của người lùn nằm trong DUY NHẤT một cuốn sách, và vị già vua đã khóa nó trong kho lưu trữ cá nhân của mình sau ngai vàng. Vua nợ ta một ân huệ từ năm thành phố bị lũ lụt.\nVệ sĩ của ông sẽ không mở nó cho ngươi - nhưng ta nghe ngươi có cách đối phó với những chiếc vương miện. Đánh bại vị vua - và sau đó hãy làm một lựa chọn mà ta đã già quá không thể làm: mạng sống của ông đổi lấy thư viện của ông. Mang cho ta Sách Nghi Lễ, và kệ sách thành quả của ta sẽ thuộc về ngươi.</string>
@@ -3131,6 +3133,8 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 
