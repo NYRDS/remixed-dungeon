@@ -186,6 +186,19 @@ def note_is_repeat(note, past):
     return None
 
 
+def wait_world_live(game, timeout_s=25):
+    """After /debug/start_game there is a dead-input window: world_time stays
+    0 and injected keys are dropped for the first ~4-5 steps (night1c: five
+    wasted W presses). Block until the world ticks or timeout."""
+    t0 = time.time()
+    while time.time() - t0 < timeout_s:
+        st = game.state()
+        if not st.get("error") and st.get("hero", {}).get("world_time", 0) > 0:
+            return True
+        time.sleep(1.5)
+    return False
+
+
 def state_line(st):
     """Ground-truth hero/level line for the user message (Mike: hint the
     model with its hero's coords and state each turn)."""
@@ -281,6 +294,7 @@ def main():
     print("start_game:", r.text[:200])
     jlog({"step": -1, "event": "start_game", "response": r.text[:400]})
     time.sleep(3)
+    wait_world_live(game)
 
     player = QwenPlayer(args.llama, args.model, args.thinking)
     t_model = 0.0
@@ -322,6 +336,7 @@ def main():
                               + (f"&seed={args.seed}" if args.seed else ""),
                               timeout=60)
                     time.sleep(4)
+                    wait_world_live(game)
                     last_world_time, frozen_steps = -1, 0
                     jlog({"step": step, "event": "game_rebooted"})
                     continue
@@ -367,6 +382,7 @@ def main():
                               + (f"&seed={args.seed}" if args.seed else ""),
                               timeout=60)
                     time.sleep(6)
+                    wait_world_live(game)
                     last_world_time, frozen_steps = -1, 0
                     left_game = 0
                     continue
@@ -410,6 +426,7 @@ def main():
                           + (f"&seed={args.seed}" if args.seed else ""),
                           timeout=60)
                 time.sleep(6)
+                wait_world_live(game)
                 frozen_steps = 0
                 continue
         stats["max_depth"] = max(stats["max_depth"], depth if isinstance(depth, int) else 0)
@@ -483,7 +500,8 @@ def main():
                  f"{frozen_steps} actions changed NOTHING on screen (and any open "
                  "window/dialog is eating movement keys) - stop repeating the same "
                  "key. First press ACTION: KEY Esc to close whatever is open, then "
-                 "look again." if frozen_steps >= 4 else "Decide the next action.")}]
+                 "look again." if (frozen_steps >= 4 and world_time > 0)
+                 else "Decide the next action.")}]
         if action_notes:
             user_content.insert(1, {"type": "text", "text":
                 "Your last moves: " + " | ".join(list(action_notes)[-args.history:])})
