@@ -64,6 +64,7 @@
     <string name="Amulet_Name">Амулет Эндора</string>
     <string name="Anathema_Info">Слово отлучения. Помеченный враг принимает в полтора раза больше урона от любого источника — нежить и демоны остаются помеченными дольше.</string>
     <string name="Anathema_Name">Анафема</string>
+    <string name="AncientSpellBook_Info">Тяжёлая, изношенная в путях книга. Переплёт гнолльский, страницы — нет, кто бы это ни писал, знал письма, которых племена не знали.</string>
     <string name="AnesthesiaBuff_Info">Не чувствует боли и не просыпается от атак, но всё ещё получает урон.</string>
     <string name="AnesthesiaBuff_Name">Анестезия</string>
     <string name="Anesthesia_Cast">%s погружается в глубокий сон без сновидений.</string>
@@ -3242,6 +3243,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

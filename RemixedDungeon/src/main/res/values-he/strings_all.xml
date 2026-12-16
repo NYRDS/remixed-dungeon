@@ -1004,6 +1004,7 @@
     <string name="Scroll_Name">מגילת \&quot;%s\&quot;</string>
     <string name="Scroll_Runes_10">אודל</string>
     <string name="Scroll_Runes_13">איוואז</string>
+    <string name="Scroll_Runes_14">אלגיז</string>
     <string name="Scroll_Runes_3">אינגווי</string>
     <string name="Scroll_Runes_4">GYFU</string>
     <string name="Scroll_Runes_9">בֶּרְקָנָן</string>
@@ -1849,6 +1850,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

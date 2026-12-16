@@ -1352,6 +1352,7 @@ Potrebbe bruciare?</string>
     <string name="LibrarianNPC_Name">bibliotecaria</string>
     <string name="LibrarianNPC_Name_Objective">bibliotecaria</string>
     <string name="LibrarianQuest_2_Epilogue">*Il bibliotecario sfoglia i codici, annuendo a ogni pagina.*\nSì... sì! Questi sono sopravvissuti. E te lo sei guadagnato: il mio stesso monocollo, lucidato a specchio. Con esso uno scaffale rivela più che codici - anche pergamine, nascoste dietro i libri. Tienilo vicino, tienilo pulito. E continua a leggere.</string>
+    <string name="LibrarianQuest_4_Retired">*La biblioteca è più quieta ora. La scrivania che conoscevi è stata pulita a fondo; le luci di sopra sono spente.*\nOra il Vescovo custodisce ciò che era mio. Leggi in pace, eroe - alcune storie finiscono meglio di come sarebbero dovute finire.</string>
     <string name="LibrarianQuest_4_Waiting">Non ancora, non ancora... la mia ricerca deve maturare, e così la tua reputazione. Torna quando le montagne smetteranno di tremare - la fama del distruttore di golem arriva fin qui.</string>
     <string name="LibrarianTimer_Info">La nuova richiesta del vecchio bibliotecario sta prendendo forma da qualche parte in biblioteca - e la tua fama si sta ancora diffondendo. Dagli tempo.</string>
     <string name="LibraryBook_Description">Questo tomo è davvero enorme. Racchiude tutta la conoscenza che gli avventurieri hanno scoperto e portato dal dungeon.</string>
@@ -3159,6 +3160,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

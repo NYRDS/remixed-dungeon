@@ -1347,6 +1347,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="LibrarianNPC_Name">bibliothécaire</string>
     <string name="LibrarianNPC_Name_Objective">bibliothécaire</string>
     <string name="LibrarianQuest_1_Epilogue">*Les pages se fissurent, une par une, et l\'étagère exhale un siècle de fumées rances.*\nSplendide. Voici - deux parchemins vierges de mon stock personnel, et le stylet : inscrivez le vide avec, et l\'arcane décidera du sort pour vous. Le papier est bon marché, le savoir ne l\'est pas. Revenez quand la poussière retombera... j\'aurai plus de travail pour vous.</string>
+    <string name="LibrarianQuest_1_Prologue">Oh ! Un visiteur... Pardonnez le désordre. Je suis le gardien de cette bibliothèque, et la bibliothèque est... malade.\nLa moitié des vieux codex sont scellés : un alchimiste, il y a longtemps, a traité ces étagères comme un support à potions, et les vapeurs ont collé les pages ensemble. Les _Potions de Pureté_ dissolvent cette croûte - trois devraient suffire pour la première étagère.\nEt un mot de prudence : ne renversez pas des _Potions de Lévitation_ partout, quelle que soit leur couleur - la poussière flottera, ne nettoiera pas. Apportez-moi la pureté, et je paierai en parchemins vierges, adaptés au stylet arcanique.</string>
     <string name="LibrarianQuest_2_InProgress">Les codex, souviens-toi - _trois d\'entre eux_. Porte le monocle, trouve une bibliothèque dans les profondeurs, et examine-la ; ce que la lentille trouve, l\'étagère le livre. Perdu le monocle ? Prends-en un autre, j\'en ai un tiroir plein. Juste... ramène mes codex à la maison.</string>
     <string name="LibrarianQuest_2_Prologue">Tu en veux plus ? Ha ! Bien - je savais que tu me plaisais. Les livres qui ont survécu à l\'empoisonnement par les vapeurs ont été emportés : des érudits les ont fait tomber dans les profondeurs sous les égouts, et les étagères là-bas les ont engloutis entièrement.\nVoici - prends mon vieux monocle. Porte-le, tiens-le face à n\'importe quelle étagère là-bas... la lentille voit ce qui se cache derrière les livres, et une étagère examinée donne parfois un codex. Apporte-moi _trois codex_ et je te montrerai à quoi ressemble une vraie lentille.</string>
     <string name="LibrarianQuest_4_Epilogue">*Il enveloppe le livre dans trois étoffes, le referme dans une boîte de fer, et seulement alors expire.*\nC\'est fait. Vous n\'avez aucune idée de ce que vous portiez — et je compte bien que ça reste ainsi. Voici : un parchemin pour votre arme et mon Tome. Le reste de mes recherches... je le ferai seul.\nEt héros — si vous trouvez un autre livre lié d\'argile : ne le donnez à personne. Brûlez-le.</string>
@@ -3185,6 +3186,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

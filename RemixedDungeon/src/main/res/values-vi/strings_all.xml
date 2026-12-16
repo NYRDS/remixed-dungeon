@@ -1325,6 +1325,7 @@ by drazool from reddit</string>
     <string name="LibrarianNPC_Message_Not_Ready">T... Tôi xin lỗi, th-thư viện chưa mở... đợi chút.</string>
     <string name="LibrarianNPC_Name">thủ thư</string>
     <string name="LibrarianNPC_Name_Objective">thủ thư</string>
+    <string name="LibrarianQuest_1_Epilogue">*Các trang sách nứt vỡ, từng trang một, và kệ sách thở ra một trăm năm khói bụi cũ kỹ.*\nTuyệt vời. Đây - hai cuộn thư trắng từ kho của ta, và chiếc bút mồi: hãy khắc lên trang trắng, và huyền bí sẽ quyết định phép thuật cho ngươi. Giấy rẻ, tri thức thì không. Hãy quay lại khi bụi bặm lắng xuống... ta sẽ có thêm việc cho ngươi.</string>
     <string name="LibrarianQuest_2_Epilogue">*Thủ thư lướt qua các bản mã, gật gù ở mỗi trang.*\nVâng... vâng! Chúng đã tồn tại. Và bạn đã xứng đáng nhận phần thưởng này: chiếc đơn kính của chính tôi, được mài giũa đến mức lấp lánh. Với nó, một kệ sách cho ra không chỉ các bản mã - còn cả các cuốn thư cuốn, trôi lững lờ sau những cuốn sách. Giữ nó bên cạnh, giữ nó sạch sẽ. Và hãy tiếp tục đọc.</string>
     <string name="LibrarianQuest_2_InProgress">Những quyển pháp bản, nhớ kỹ - _ba quyển_. Đeo kính đơn, tìm một cái kệ sách sâu trong lòng hang, và xem xét nó; những gì lăng kính tìm thấy, kệ sách sẽ cho. Mất kính đơn? Lấy cái khác, tôi có một ngăn kéo đầy. Chỉ cần... mang pháp bản của tôi về nhà.</string>
     <string name="LibrarianQuest_2_Prologue">Bạn muốn thêm? Haha! Tốt - tôi biết là sẽ thích bạn. Những cuốn sách sống sót sau đợt độc hơi đã bị mang đi: các học giả làm rơi chúng xuống sâu dưới cống, và những kệ sách đó đã nuốt chửng hết chúng.\nĐây - lấy chiếc kính đơn cũ của tôi đi. Đeo nó, cầm nó trước bất kỳ kệ sách nào ở đó... ống kính nhìn thấy những gì ẩn sau sách, và một kệ sách được kiểm tra đôi khi cho ra một tài liệu. Mang cho tôi _ba tài liệu_ và tôi sẽ chỉ cho bạn một ống kính thật trông như thế nào.</string>
@@ -3134,6 +3135,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

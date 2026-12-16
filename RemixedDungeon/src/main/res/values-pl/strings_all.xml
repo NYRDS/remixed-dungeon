@@ -1250,6 +1250,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="King_Info1">Nie.. Nie możesz mnie zabić, %s... Ja jestem... Nieśmiertelny...</string>
     <string name="King_Info2">Powstańcie, Niewolnicy!</string>
     <string name="King_Info3">Jak śmiesz!</string>
+    <string name="King_Info4">Ty... wybaczasz mi? Wtedy otrzymasz to, co ukrywa pałac: moje archiwum, bohaterze. Czytaj, i bądź ostrożny z tym, co czytasz.</string>
     <string name="King_Name">Król Krasnoludów</string>
     <string name="King_Name_Objective">Król Krasnoludów</string>
     <string name="Knuckles_Gender">masculine</string>
@@ -3202,6 +3203,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 
