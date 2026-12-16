@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.PixmapIO;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.windows.UiAudit;
 import com.nyrds.platform.EventCollector;
+import com.nyrds.platform.input.PointerEvent;
 import com.nyrds.platform.storage.FileSystem;
 import com.nyrds.util.ModdingMode;
 import com.watabou.noosa.Camera;
@@ -16,9 +17,13 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+
+import android.view.KeyEvent;
 
 /**
  * WebServer implementation for desktop platforms.
@@ -80,6 +85,9 @@ public class WebServer extends BaseWebServer {
         String uri = session.getUri();
         if ("/debug/screenshot".equals(uri)) {
             return handleDebugScreenshot(session);
+        }
+        if ("/debug/inject".equals(uri)) {
+            return handleDebugInject(session);
         }
         if ("/debug/screenshot_window".equals(uri)) {
             return handleDebugScreenshotWindow(session);
@@ -266,6 +274,121 @@ public class WebServer extends BaseWebServer {
             return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
                 "{\"error\":\"" + e.getMessage() + "\"}");
         }
+    }
+
+    // /debug/inject - synthetic input routed through the SAME queues real OS
+    // input arrives at (Game.touchDown/keyDown -> GameLoop.motionEvents /
+    // keysEvents -> Touchscreen/Keys.processEvent on the game thread), so
+    // CellSelector taps AND window buttons/menus are exercised exactly like
+    // player input - everything from the input handler down is real (bd l2ap).
+    // Coordinates = raw Gdx game-screen pixels, NOT cells (windows aren't
+    // cells). The down->up gap is wall-clock time spanning multiple frames so
+    // TapHandler sees a proper tap, not a same-frame click bypass. Params:
+    // action=tap|longTap|drag|key, x/y pixels (tap/longTap/drag start),
+    // x2/y2 = drag end (drag), key=<Input.Keys keycode> (key), hold_ms
+    // overrides the default hold (80 tap / 600 longTap / 300 drag / 60 key).
+    // Accepts query string or urlencoded POST body.
+    private Response handleDebugInject(IHTTPSession session) {
+        try {
+            Map<String, String> bodyFiles = new HashMap<>();
+            try {
+                // urlencoded POST bodies land in getParameters() here; GET
+                // requests arrive with query params already parsed
+                session.parseBody(bodyFiles);
+            } catch (Exception ignored) {
+                // no body / raw body: query params are what we have
+            }
+
+            String action = queryParam(session, "action");
+            int x = injectIntParam(session, "x", -1);
+            int y = injectIntParam(session, "y", -1);
+            int x2 = injectIntParam(session, "x2", -1);
+            int y2 = injectIntParam(session, "y2", -1);
+            int key = injectIntParam(session, "key", -1);
+            int holdMs = injectIntParam(session, "hold_ms", -1);
+
+            if (action.isEmpty()) {
+                return injectError("missing action=tap|longTap|drag|key");
+            }
+
+            switch (action) {
+                case "tap":
+                case "longTap":
+                    if (x < 0 || y < 0) {
+                        return injectError(action + " needs x,y (game-screen pixels)");
+                    }
+                    injectTap(x, y, holdMs >= 0 ? holdMs : (action.equals("tap") ? 80 : 600));
+                    return injectOk();
+                case "drag":
+                    if (x < 0 || y < 0 || x2 < 0 || y2 < 0) {
+                        return injectError("drag needs x,y (start) and x2,y2 (end), game-screen pixels");
+                    }
+                    injectDrag(x, y, x2, y2, holdMs >= 0 ? holdMs : 300);
+                    return injectOk();
+                case "key":
+                    if (key < 0) {
+                        return injectError("key needs key=<Input.Keys keycode>");
+                    }
+                    injectKey(key, holdMs >= 0 ? holdMs : 60);
+                    return injectOk();
+                default:
+                    return injectError("unknown action: " + action);
+            }
+        } catch (Exception e) {
+            return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
+                "{\"error\":\"" + e.getMessage() + "\"}");
+        }
+    }
+
+    // synthetic events join the same concurrent queues the OS input handlers
+    // feed; the game thread drains them every frame (GameLoop.runUpdateStep).
+    // The sleep runs on the NanoHTTPD worker thread - never on the game thread.
+    private static void injectTap(int x, int y, int holdMs) throws InterruptedException {
+        GameLoop.instance().motionEvents.add(new PointerEvent(x, y, 0, 0, PointerEvent.Type.TOUCH_DOWN));
+        Thread.sleep(Math.max(1, holdMs));
+        GameLoop.instance().motionEvents.add(new PointerEvent(x, y, 0, 0, PointerEvent.Type.TOUCH_UP));
+    }
+
+    private static void injectKey(int keycode, int holdMs) throws InterruptedException {
+        GameLoop.instance().keysEvents.add(new KeyEvent(keycode, KeyEvent.ACTION_DOWN));
+        Thread.sleep(Math.max(1, holdMs));
+        GameLoop.instance().keysEvents.add(new KeyEvent(keycode, KeyEvent.ACTION_UP));
+    }
+
+    // down -> a few dragged frames -> up, so scroll/drag gestures in windows
+    // and the walk-drag path see a real gesture; interpolates in 5 steps
+    private static void injectDrag(int x, int y, int x2, int y2, int holdMs) throws InterruptedException {
+        GameLoop.instance().motionEvents.add(new PointerEvent(x, y, 0, 0, PointerEvent.Type.TOUCH_DOWN));
+        Thread.sleep(Math.max(1, holdMs / 3));
+        for (int i = 1; i <= 5; i++) {
+            int dx = x + (x2 - x) * i / 5;
+            int dy = y + (y2 - y) * i / 5;
+            GameLoop.instance().motionEvents.add(new PointerEvent(dx, dy, 0, 0, PointerEvent.Type.TOUCH_DRAGGED));
+            Thread.sleep(Math.max(1, holdMs / 6));
+        }
+        Thread.sleep(Math.max(1, holdMs / 3));
+        GameLoop.instance().motionEvents.add(new PointerEvent(x2, y2, 0, 0, PointerEvent.Type.TOUCH_UP));
+    }
+
+    private static int injectIntParam(IHTTPSession session, String name, int def) {
+        String v = queryParam(session, name);
+        if (v.isEmpty()) {
+            return def;
+        }
+        try {
+            return Integer.parseInt(v.trim());
+        } catch (NumberFormatException e) {
+            return def;
+        }
+    }
+
+    private static Response injectOk() {
+        return newFixedLengthResponse(Response.Status.OK, "application/json", "{\"success\":true}");
+    }
+
+    private static Response injectError(String message) {
+        return newFixedLengthResponse(Response.Status.BAD_REQUEST, "application/json",
+            "{\"error\":\"" + message + "\"}");
     }
 
     @Override
