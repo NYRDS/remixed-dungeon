@@ -1703,6 +1703,7 @@
     <string name="PlateArmor_Desc">Величезні металеві плити з\'єднуються разом в костюмі, який забезпечує неперевершений захист будь-якого шукача пригод, що зможе підняти гігантську вагу цих лат.</string>
     <string name="PlateArmor_Name">лати</string>
     <string name="PlayerId_bindCap">До цього статусу вже прив\'язано три пристрої. Надішліть автору повідомлення зі словом «unbind», а потім перевірте знову.</string>
+    <string name="PlayerId_desc">Ігровий ID пов\'язує ваш статус сторонника з цим пристроєм. Надішліть цей код у повідомленні автору, потім натисніть «Перевірити».</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Наконечник цієї стріли виблискує каплею смертельної отрути.</string>
     <string name="PoisonArrow_Name">отруйна стріла</string>
@@ -3192,6 +3193,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

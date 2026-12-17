@@ -273,6 +273,8 @@
     <string name="BishopQuest_5_1_Prologue">Queda una prueba, la más dura de todas. El Infierno ha notado tu labor, hijo mío, y ha enviado a sus hijas. _Súcubos_ caminan por los salones profundos, y sus susurros son dulce veneno. Destierra a _dos súcubos_, y te transmitiré los misterios del sacerdocio.</string>
     <string name="BishopQuest_AllDone">Has recorrido el largo camino, hijo mío, y la iglesia no lo olvida. Mi puerta siempre está abierta para ti.</string>
     <string name="Bishop_QuestCompleted">Clase Sacerdote desbloqueada</string>
+    <string name="Bishop_Ritual_No">Quédatelo</string>
+    <string name="Bishop_Ritual_Yes">Entrega el libro</string>
     <string name="Bishop_bye">Rezaré por ti mi hijo.</string>
     <string name="Bishop_great_bless">Gran bendición %d g</string>
     <string name="Bishop_lesser_bless">Bendición menor- %d g</string>
@@ -3178,6 +3180,8 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
 
 
 

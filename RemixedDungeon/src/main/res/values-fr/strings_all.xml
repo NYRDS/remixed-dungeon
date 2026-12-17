@@ -1676,6 +1676,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Plant_Seed">graine de %s</string>
     <string name="PlateArmor_Desc">D\'énormes plaques de métal forment une tenue qui offre une protection sans égal pour tout aventurier assez fort pour supporter son poids colossal.</string>
     <string name="PlateArmor_Name">armure de plates</string>
+    <string name="PlayerId_check">Vérifier</string>
     <string name="PlayerId_copy">Copier le code</string>
     <string name="PlayerId_idle">Envoyez le code par message à l\'auteur sur le site où vous vous êtes abonné, puis appuyez sur Vérifier.</string>
     <string name="PlayerId_linked">Les publicités sont désactivées et les avantages sont actifs jusqu\'au %s.</string>
@@ -3189,6 +3190,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

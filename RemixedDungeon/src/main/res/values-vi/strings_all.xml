@@ -216,6 +216,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BattleAxe_Gender">masculine</string>
     <string name="BattleAxe_Info">Đầu rìu thép khổng lồ của chiếc rìu chiến này mang lại trọng lượng đáng kể cho mỗi cú gảy.</string>
     <string name="BattleAxe_Name">rìu chiến đấu</string>
+    <string name="Bee_Desc">Dù kích thước nhỏ bé, ong thường bảo vệ tổ của chúng quyết liệt. Tuy nhiên, chúng không sống lâu.</string>
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">ong</string>
     <string name="Bee_Name_Objective">ong</string>
@@ -259,6 +260,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopQuest_5_1_Prologue">Một thử thách còn lại, khó khăn nhất trong tất cả. Địa ngục đã để ý đến công việc của con, con yêu, và nó đã phái những con gái của nó. _Succubi_ lang thang ở các sảnh sâu, và tiếng thì thầm của chúng là nốt độc ngọt ngào. Trừ _hai succubi_, và ta sẽ truyền cho con những huyền bí của chức linh mục.</string>
     <string name="BishopQuest_AllDone">Con đã đi hết con đường dài, con ơi, và nhà thờ không bao giờ quên. Cánh cửa của ta luôn mở cho con.</string>
     <string name="Bishop_QuestCompleted">Lớp Linh mục đã được mở khóa</string>
+    <string name="Bishop_Ritual_No">Giữ lại</string>
+    <string name="Bishop_Ritual_Yes">Tra quyển sách ấy</string>
     <string name="Bishop_bye">Tôi sẽ cầu nguyện cho con ơi.</string>
     <string name="Bishop_great_bless">Chúc phúc vĩ đại - %d g</string>
     <string name="Bishop_lesser_bless">Chúc phúc nhỏ - %d g</string>
@@ -892,6 +895,7 @@ by drazool from reddit</string>
     <string name="Gnoll_Name">gnoll trinh sát</string>
     <string name="Gnoll_Name_Objective">trinh thám gnoll</string>
     <string name="GodWrath_Info">Lửa thiêng của phán quyết thần thánh. Nó gây sát thương thiêng nặng nề cho một kẻ thù đơn lẻ — không sinh vật nào, bình thường hay quái vật, thoát khỏi cơn giận của trời cao.</string>
+    <string name="GodWrath_Name">Cơn giận của Chúa</string>
     <string name="Gold_Collect">Thu thập đồng xu vàng để chi tiêu sau đó tại cửa hàng.</string>
     <string name="Gold_Info">Một đống %d đồng xu vàng.</string>
     <string name="Gold_Info1">Một đồng xu vàng.</string>
@@ -1220,6 +1224,7 @@ by drazool from reddit</string>
     <string name="King_Info1">Bạn không thể giết được tôi, %s... Tôi là... bất tử...</string>
     <string name="King_Info2">Dậy đi, lũ nô lệ!</string>
     <string name="King_Info3">Ngươi dám!</string>
+    <string name="King_Info4">Ngươi... tha thứ cho ta? Thì ngươi sẽ nhận được điều mà cung điện giấu kín: kho lưu trữ của ta, hỡi anh hùng. Hãy đọc, và cẩn thận với những gì ngươi đọc.</string>
     <string name="King_Name">Vua của người lùn</string>
     <string name="King_Name_Objective">Vua của người lùn</string>
     <string name="King_SpareAsk">Vua già quỳ xuống, thở dốc dới. Mạng sống của ông là của ngươi - ngươi sẽ làm gì với nó?</string>
@@ -1628,6 +1633,7 @@ by drazool from reddit</string>
     <string name="PlagueDoctorQuest_3_1_Epilogue">*Anh ấy ôm nhẹ con _dơi_ trong đôi tay có găng, xem xét cơ thể nhỏ bé của nó với một sự mê hoặc đáng sợ* Tuyệt vời! Khả năng định vị bằng tiếng vang của con dơi... nó khác biệt với bất cứ thứ gì tôi từng gặp. Một sự chính xác... một sự... khống chế. *Anh ấy quay về phía bạn, khuôn mặt bị che khuất bởi chiếc mặt nạ* Với nỗ lực của bạn, một _Cuộn Sách Nâng Cấp_. Hãy sử dụng nó khôn ngoan, vì nó nắm giữ tiềm năng để... tinh chế bản chất thực sự của bạn. *Anh ấy đưa cho bạn cuộn sách, giọng nói rơi xuống thành thì thầm khàn khàn* Con _dơi_ này, nó là... một cửa sổ vào một thế giới ẩn giấu. Một thế giới... nơi bóng ma khiêu vũ và bí mật thì thầm.</string>
     <string name="PlagueDoctorQuest_3_1_InProgress">Hãy mang cho tôi một con _dơi ma cà rồng_, còn sống và nguyên vẹn! Máu của nó, đôi cánh của nó… chúng chứa những bí mật mà tôi phải khám phá!</string>
     <string name="PlagueDoctorQuest_3_1_Prologue">*Hai mắt ông lấp lánh với một cường độ kỳ lạ, sốt sắng* Ah, _con dơi hút máu_! Một sinh vật của đêm, nuôi sống bằng sức sống của con mồi. Thú vị… thật sự thú vị. Ta cần một con sống để nghiên cứu sinh lý học đặc biệt của nó. Tất cả là về việc… hiểu… hiểu… *Ông ngập ngừng, lẩm bẩm với mình những thuật ngữ huyền bí*. Vâng! Khả năng định vị bằng sóng âm của _con dơi_, khả năng dẫn đường trong bóng tối hoàn toàn… đó là chìa khóa để mở ra một bí mật.</string>
+    <string name="PlagueDoctorQuest_3_2_Epilogue">*Hắn ném đầu ra sau và cười lớn, tiếng cười vang vọng qua phòng thí nghiệm ẩm ướt* Tuyệt vời! Một _KỸ SĨ CHẾT CHỐC_, đứng trước mặt chúng ta! Sức mạnh từ hắn toát ra… say sưa! *Hắn quay về phía ngươi, mắt lóe lên với ánh mắt say sưa* Và cho ngươi, phần thưởng xứng đáng với lòng dũng cảm: một _CHAI THUỐC SỨC MẠNH_! Nguyện nó ban cho ngươi sức mạnh để chinh phục mọi kẻ thù! Bây giờ… hãy khám phá đối tượng của chúng ta. Bản chất của hắn chứa đựng bí mật có thể viết lại chính quy luật sự sống! *Hắn tiến tới _KỸ SĨ CHẾT CHỐC_ với nụ cười man rợ, cầm trong tay một bình nước xanh nổi bọt*</string>
     <string name="PlagueDoctorQuest_3_2_InProgress">Đây không phải là một sinh vật bình thường! Nó là một minh chứng sống động cho quyền lực tử huyền! Bắt một con, sống và không bị thương! _KỲ SĨ TỬ THẦN_ này... nó là chìa khóa!</string>
     <string name="PlagueDoctorQuest_3_2_Prologue">Một _Kỵ Sĩ Cửu U_! *Giọng nói nứt nẻ vì hứng thú, ngón tay xương khô run rẩy khi nắm chặt bình thuốc bủa bọt đầy hỗn hợp mờ tối, chói lòa*. Một sinh vật như vậy… một ngọn đèn hiệu của cái chết! Bắt được một con, còn sống… đó sẽ là… một kỳ quan. Hãy tưởng tượng những bí mật chúng ta có thể khai phá! Sức mạnh chảy trong những mạch xương khô đó! Đúng, một _Kỵ Sĩ Cửu U_! Nó quan trọng cho nghiên cứu của ta! Vì nó sẽ cho phép chúng ta đi sâu hơn… vào những bí ẩn của sự sống… và cái chết bản thân!</string>
     <string name="PlagueDoctorQuest_4_1_Epilogue">Tuyệt vời! Các _Dwarf Warlocks_, bản chất của chúng giờ là của tôi để khám phá! Phép thuật méo mó, đen tối đó... thật hấp dẫn. *Anh ta giơ một lọ thủy tinh lấp lánh chứa chất lỏng đỏ sẫm, sền sệt.* Đây là dành cho bạn: một _Potion of Might_! Hãy uống sức mạnh đó, và bạn sẽ cảm nhận sức mạnh của núi non chảy qua huyết quản! Hãy nhớ rằng kiến thức từ những hy sinh này cuối cùng sẽ phục vụ một mục đích cao cả hơn... có lẽ sẽ cứu tất cả chúng ta khỏi một số phận tồi tệ hơn cái chết.</string>
@@ -2207,6 +2213,7 @@ by drazool from reddit</string>
     <string name="SpiritOfPain_Name_Objective">thần linh nỗi đau</string>
     <string name="Sprout_Info">Đánh thức các hạt giống ngủ.\nTuy nhiên, cần có cây cỏ trên mặt đất để phép thuật này thành công.</string>
     <string name="Sprout_Name">Mầm Non</string>
+    <string name="StartScene_ChooseFromSlot">Chọn từ một ô lưu</string>
     <string name="StartScene_ComingSoon">Sắp ra mắt</string>
     <string name="StartScene_ContinueLatest">Tiếp tục trò chơi gần nhất hoặc chọn từ một ô lưu</string>
     <string name="StartScene_Depth">Độ sâu: %1$d\nCấp độ: %2$d</string>
@@ -3139,6 +3146,13 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
 
 
 

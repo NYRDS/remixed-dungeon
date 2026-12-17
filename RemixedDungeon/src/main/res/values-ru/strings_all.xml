@@ -1701,6 +1701,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Poison_Name_0">Отравленное %s</string>
     <string name="Poison_Name_1">Отравленный %s</string>
     <string name="Poison_Name_2">Отравленная %s</string>
+    <string name="PolishedMonocle_Info">Тщательно отполированная линза, гордость библиотекаря. Если приложить к полке с книгами, она раскроет не только кодексы, но и свитки, спрятанные между страницах, хотя никогда — самые могущественные.</string>
     <string name="PolishedMonocle_Name">шлифованный монокль</string>
     <string name="PortalExit_Desc">Этот портал перенесёт тебя ко входу в %s.</string>
     <string name="PortalExit_Desc_IceCaves">Ледяные Пещеры</string>
@@ -3246,6 +3247,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

@@ -263,6 +263,8 @@
     <string name="BishopQuest_5_1_Prologue">尚餘最後一項試煉，也是最艱難的。地獄已留意到你的作為，吾兒，並派遣了祂的女兒們。_魅魔_在深殿遊蕩，她們的低語是甜美的毒藥。驅逐_兩隻魅魔_，我便將神職的奧秘傳授於汝。</string>
     <string name="BishopQuest_AllDone">你已走完漫漫長途，吾兒，教堂不會忘記。我的大門永遠為你敞開。</string>
     <string name="Bishop_Ritual_Ask">你腋下的東物嗡嗡作響，飢渴難耐，這種飢餓我太熟悉了。把它給我，英雄——我為更好的人燒過更糟的書。</string>
+    <string name="Bishop_Ritual_No">留著吧</string>
+    <string name="Bishop_Ritual_Yes">把書交出來</string>
     <string name="Bishop_bye">我將會為您祈禱的，我的孩子。</string>
     <string name="Bishop_great_bless">大聲讚頌！！ - %d g</string>
     <string name="Bishop_lesser_bless">誠心默禱！ - %d g</string>
@@ -3146,6 +3148,8 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
+
 
 
 
