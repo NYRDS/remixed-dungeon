@@ -1657,6 +1657,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Poison_Name_0">독성 %s</string>
     <string name="Poison_Name_1">독성 %s</string>
     <string name="Poison_Name_2">독성 %s</string>
+    <string name="PolishedMonocle_Name">연마된 모노클</string>
     <string name="PortalExit_Desc">이 차원문은 %s의 첫번째 층으로 당신을 보내 줄 것입니다.</string>
     <string name="PortalExit_Desc_IceCaves">얼음 동굴</string>
     <string name="PortalExit_Desc_Necropolis">네크로폴리스</string>
@@ -3134,6 +3135,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

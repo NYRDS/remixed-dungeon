@@ -1356,6 +1356,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="LibrarianNPC_Name">kütüphaneci</string>
     <string name="LibrarianNPC_Name_Objective">kütüphaneci</string>
     <string name="LibrarianQuest_1_Epilogue">*Sayfalar birer birer çatlak verip parçalanıyor, raf yüzyıllık çürük bunu soluyor.*\nHarika. İşte - kendi stoğumdan iki boş pergamen ve bir kalem: boş olanı bununla yaz, büyü hangi büyü olacağını karar versin. Kağıt ucuz, bilgi değil. Toz oturunca gel... daha fazla işim olacak sana.</string>
+    <string name="LibrarianQuest_3_InProgress">Hâlâ kitap yok? Mağaraların gnoll _şamanları_ onu taşıyor - büyülendiğinde kıvılcım atan o şaman. Onlardan alın, kitabı bana getir... ve yolda okumaya çalışma. Bu sayfalar hâlâ ısırıyor.</string>
     <string name="LibrarianQuest_4_Waiting">Henüz değil, henüz değil... araştırmam olgunlaşmalı, onun gibi senin şehretin de. Dağlar sarsıntısını durdurduğunda geri gel - golem ezicinin üne buraya kadar ulaşmış.</string>
     <string name="LibraryBook_Description">Bu cilt gerçekten devasa. Maceracıların zindanda keşfettikleri hakkında tüm bilgileri içeriyor.</string>
     <string name="LibraryBook_Name">Kütüphane kitabı</string>
@@ -3190,6 +3191,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

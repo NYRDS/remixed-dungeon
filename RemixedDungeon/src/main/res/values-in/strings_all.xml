@@ -2673,6 +2673,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WndKeys_Action_Bind">Ikat slot cepat</string>
     <string name="WndKeys_Action_MoveDown">Gerak ke bawah</string>
     <string name="WndKeys_Action_MoveLeft">Ke kiri</string>
+    <string name="WndKeys_Action_PageDown">Halaman ke bawah</string>
     <string name="WndKeys_Reset">Atur ulang ke default</string>
     <string name="WndLibrary_Catalogue_Instruction">Silakan pilih salah satu kategori di bawah ini.</string>
     <string name="WndLibrary_Catalogue_Title">Perpustakaan</string>
@@ -3141,6 +3142,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 
