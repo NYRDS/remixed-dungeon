@@ -671,7 +671,7 @@ public class Hero extends Char {
     }
 
     @Override
-    public void die(@NotNull NamedEntityKind cause) {
+    protected void dieInternal(@NotNull NamedEntityKind cause) {
         Map<String, String> deathDesc = new HashMap<>();
 
         deathDesc.put("class", heroClass.name());
@@ -695,19 +695,21 @@ public class Hero extends Char {
         clearActions();
 
         if (!permanentDeath && CharUtils.autoDrinkDewVial(this)) {
+            dying = false; // hero stays alive - allow a later death
             resurrectAnim();
             return;
         }
 
         if (!permanentDeath && getSubClass() == HeroSubClass.LICH && getSkillPoints() == getSkillPointsMax()) {
             setSkillPoints(0);
+            dying = false; // before the dialog: decline/abort/debug-reset must leave the hero killable
             ResurrectHelper.show(null, cause); // scripts/windows/resurrect.lua (r4)
             return;
         }
 
         Actor.fixTime();
 
-        super.die(cause);
+        super.dieInternal(cause);
 
         if (permanentDeath || !CharUtils.ankhResurrect(this, cause)) {
             // party: the run ends with the LAST hero, a fallen one just drops
@@ -734,7 +736,7 @@ public class Hero extends Char {
         }
         Dungeon.heroes().remove(this);
 
-        super.die(cause);
+        super.dieInternal(cause);
 
         // last one standing fell - ordinary game over
         if (!Dungeon.hero().isAlive()) {
@@ -906,6 +908,7 @@ public class Hero extends Char {
     }
 
     public void resurrect() {
+        dying = false; // ankh path: die() set the flag, the dialog's "Yes" brings the hero back
         hp(ht());
         setExp(0);
 

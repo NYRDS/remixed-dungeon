@@ -21,16 +21,7 @@ return mob.init{
     end,
 
     die = function(self, cause)
-        -- re-entrancy guard (d0tl): mirrors IceGuardian's guard - duplicate
-        -- core/guardian pairs (the bot spawns random kinds) recurse through
-        -- each other's die hooks otherwise. hook self is userdata: the flag
-        -- rides the per-instance data store
-        local data = mob.restoreData(self)
-        if data.dying then
-            return
-        end
-        data.dying = true
-        mob.storeData(self, data)
+        -- (re-entrance is guarded by the java Char.die wrapper - hooks run once)
 
         for _, m in pairs(RPD.Dungeon.level:getMobs()) do
             if m:getEntityKind() == "IceGuardian" then

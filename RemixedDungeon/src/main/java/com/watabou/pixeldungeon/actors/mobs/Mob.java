@@ -725,8 +725,9 @@ public class Mob extends Char implements IZapper {
     }
 
     // java Boss die-flow parity: level music back, banner, open the sealed stair
+    // (re-entrance is guarded by the Char.die wrapper - this body runs once per mob)
     @Override
-    public void die(@NotNull NamedEntityKind cause) {
+    protected void dieInternal(@NotNull NamedEntityKind cause) {
         if (isBoss) {
             GameScene.playLevelMusic();
             GameScene.bossSlain();
@@ -769,7 +770,7 @@ public class Mob extends Char implements IZapper {
             }
         }
 
-        super.die(cause);
+        super.dieInternal(cause);
 
         Library.identify(Library.MOB, getEntityKind());
 

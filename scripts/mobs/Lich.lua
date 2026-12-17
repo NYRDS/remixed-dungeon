@@ -197,16 +197,8 @@ return mob.init{
     end,
 
     die = function(self, cause)
-        -- re-entrancy guard (d0tl): the wipe removes every non-pet mob, so a
-        -- second lich (autoTestAi spawns random kinds) dies mid-wipe and its
-        -- own die hook wipes right back - A->B->A recursed to Java heap OOM.
-        -- hook self is userdata: the flag rides the per-instance data store
-        local data = mob.restoreData(self)
-        if data.wiping then
-            return
-        end
-        data.wiping = true
-        mob.storeData(self, data)
+        -- (re-entrance is guarded by the java Char.die wrapper - the wipe
+        -- removes every non-pet mob, and a second lich dying mid-wipe no-ops)
 
         RPD.CharUtils:validateBossSlain("LICH_SLAIN")
 
