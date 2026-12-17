@@ -602,7 +602,6 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         chars.clear();
 
         for (Actor actor : all) {
-            actor.useCell();
             toActBeforeHero.add(actor);
         }
 
@@ -634,6 +633,15 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             // remaining ties fall back to insertion order, not set order
             return Integer.compare(a1.seqKey, a2.seqKey);
         });
+
+        // caveman: fill the occupancy map AFTER the sort, in the deterministic
+        // order - per-cell insertion order here is what chars.values() feeds to
+        // chooseEnemy/chooseNearestChar/getRandomChar. Filling from the raw
+        // HashSet iteration made equal-distance candidate order (and every
+        // Random.Int gating along it) run-dependent (bd vfs4).
+        for (Actor actor : toActBeforeHero) {
+            actor.useCell();
+        }
 
         return toActBeforeHero.get(0);
     }
@@ -734,9 +742,24 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         return false;
     }
 
+    // chars.values() concatenates per-cell collections; the cell-key map is a
+    // HashMap over Integer keys (stable for identical content), but WITHIN a
+    // cell the linked set order is the fill order. Consumers that pick or gate
+    // on candidates must use this snapshot so the candidate order (and every
+    // Random draw along it) is identical across twin runs (bd vfs4).
+    @NotNull
+    public static List<Char> charsDeterministic() {
+        List<Char> snapshot = new ArrayList<>(chars.values());
+        snapshot.sort((c1, c2) -> {
+            int result = Integer.compare(c1.getPos(), c2.getPos());
+            return result != 0 ? result : Integer.compare(c1.getSeqKey(), c2.getSeqKey());
+        });
+        return snapshot;
+    }
+
     @LuaInterface
     public static Char getRandomChar() {
-        var ret = Random.element(chars.values());
+        var ret = Random.element(charsDeterministic());
         GLog.debug("selected %s at %d", ret.getEntityKind(), ret.getPos());
         return ret;
     }

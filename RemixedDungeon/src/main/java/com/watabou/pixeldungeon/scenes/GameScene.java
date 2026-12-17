@@ -95,6 +95,7 @@ import com.watabou.pixeldungeon.windows.WndTitledMessage;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -246,8 +247,14 @@ public class GameScene extends PixelScene {
         add(mobs);
 
         // hack to save bugged saves...
+        // MUST stay insertion-ordered (LinkedHashSet like Level.restoreFromBundle
+        // builds): a plain HashSet iterates in identity-hash order, so every
+        // consumer of level.mobs from here on - the onSpawn buff-attach pass
+        // right below, save bundling, AI scans - saw a run-dependent mob order,
+        // which scrambled buff seqKey allocation and split det_soak twins
+        // (bd vfs4)
+        LinkedHashSet<Mob> filteredMobs = new LinkedHashSet<>();
         boolean buggedSave = false;
-        HashSet<Mob> filteredMobs = new HashSet<>();
         for (Mob mob : level.mobs) {
             if (level.cellValid(mob.getPos())) {
                 filteredMobs.add(mob);

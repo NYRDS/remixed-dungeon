@@ -359,7 +359,7 @@
     <string name="BoneShard_Name">Уламок кістки</string>
     <string name="BookOfTheRitual_Info">Тонкий том, пов\'язаний у спеклій гліні. Гномі руни pálють, коли ви намагаєтесь їх скопіювати, а поля повні імен — кожне викреслене. Остання сторінка порожня. Ваше ім\'я там ідеально вписалося б.</string>
     <string name="BookOfTheRitual_Lich">Слова проходять крізь тебе, як вода крізь труп. Десь у глибинах твій старий учитель посміхається і стає сильнішим.</string>
-    <string name="Bookshelf_Found">За книгами ви знаходите %1!</string>
+    <string name="Bookshelf_Found">За книгами ви знаходите %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Ця дерев\'яна вигнута зброя, кинута у ворога, повертається до руки власника.</string>
     <string name="Boomerang_Name">бумеранг</string>

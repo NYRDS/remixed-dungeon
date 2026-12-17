@@ -179,7 +179,9 @@ public class MobAi implements AiState {
         Char bestEnemy = CharsList.DUMMY;
         int dist = me.level().getLength();
 
-        for (Char chr : Actor.chars.values()) {
+        // deterministic candidate order (bd vfs4): nearest-ties resolved by set
+        // order were run-dependent
+        for (Char chr : Actor.charsDeterministic()) {
 
             if(chr==me) {
                 continue;
@@ -211,7 +213,10 @@ public class MobAi implements AiState {
         Char bestEnemy = CharsList.DUMMY;
         int dist = me.level().getLength();
 
-        for (Char chr : Actor.chars.values()) {
+        // deterministic candidate order (bd vfs4): the Random.Int gating below
+        // draws once per candidate, so iteration order IS part of the seeded
+        // draw stream - identity-hash order made twins diverge
+        for (Char chr : Actor.charsDeterministic()) {
 
             if(chr.invisible>0) {
                 continue;

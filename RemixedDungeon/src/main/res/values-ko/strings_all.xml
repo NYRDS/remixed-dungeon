@@ -329,7 +329,7 @@
     <string name="BoneShard_Name">뼈 조각</string>
     <string name="BookOfTheRitual_Lich">말씀들이 시체를 통과하는 물처럼 당신을 통과합니다. 깊은 곳 어딘가에서, 당신의 옛 스승님이 미소 지으며 더 강해집니다.</string>
     <string name="BookOfTheRitual_RatKing">왕관이 의식을 삼킨다 - 그리고 너는 그것을 쓰는 자가 아니게 된다. 바닥이 쥐 왕이 무엇인지 깨닫는다.</string>
-    <string name="Bookshelf_Found">책 뒤에서 %1을(를) 발견했습니다!</string>
+    <string name="Bookshelf_Found">책 뒤에서 %1$s을(를) 발견했습니다!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">곡선의 나무 미사일 - 부메랑 - 을 적에게 던지면, 던진사람에게 다시 돌아옵니다.</string>
     <string name="Boomerang_Name">부메랑</string>

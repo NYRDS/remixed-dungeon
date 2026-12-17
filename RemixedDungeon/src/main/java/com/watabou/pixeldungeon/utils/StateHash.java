@@ -358,16 +358,14 @@ public class StateHash {
 
 	private static void appendActors(StringBuilder b) {
 		val actors = new ArrayList<Actor>(Actor.all());
-		// sorted by (time, class): equal-time equal-class rows are interchangeable
-		// so the text stays stable. seqKey is deliberately NOT hashed (v1): the
-		// allocation order of re-attached actors within one tick differs across
-		// runs without touching any observable state (measured: det_soak pair on
-		// seed 777 - re-prolonged buff actors got seq 118 vs 114, every
-		// game-state row identical all run). The scheduling tie-break risk that
-		// leaves is tracked in bd (mp-actor-seq-key) and seqKeys return to the
-		// hash once allocation order is pinned.
+		// sorted by (time, seqKey). seqKey IS hashed (v2): allocation order is
+		// pinned by the vfs4 fix (deterministic fill in nextActor + deterministic
+		// candidate snapshots), so a future regression in tie-break bookkeeping
+		// must fail the twin compare loudly instead of hiding behind equal-time
+		// equal-class row interchangeability (v1 measured 118-vs-114 splits on
+		// seed 777 with every game-state row identical).
 		actors.sort(Comparator.comparingDouble((Actor a) -> a.time)
-			.thenComparing(a -> a.getClass().getSimpleName()));
+			.thenComparingInt(Actor::getSeqKey));
 		b.append("actors=");
 		for (int i = 0; i < actors.size(); i++) {
 			if (i > 0) {
@@ -375,7 +373,8 @@ public class StateHash {
 			}
 			Actor actor = actors.get(i);
 			b.append(actor.getClass().getSimpleName())
-			 .append('@').append(actor.time);
+			 .append('@').append(actor.time)
+			 .append('#').append(actor.getSeqKey());
 		}
 		b.append('\n');
 	}

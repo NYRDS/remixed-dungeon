@@ -267,11 +267,14 @@ local function closePetWindows()
     scene:enumerateWindows()
     for i = 0, 7 do
         local w = scene:getWindow(i)
-        if w ~= nil then
+        if w ~= nil and w.getScriptedId ~= nil then
+            -- not every IWindow is in the lua interface map (CellSelector is
+            -- window 0 in GameScene) - accessing a missing method returns nil,
+            -- and calling it would log an error per window per probe
             local id = "-"
             pcall(function() id = w:getScriptedId() end)
             if id == "wndPetBag" or id == "wndPetItem" or id == "wndPetQuantity" then
-                pcall(function() w:hide() end)
+                w:hide()
             end
         end
     end
@@ -286,7 +289,12 @@ local function closeAllWindows()
         scene:enumerateWindows()
         for i = 0, 7 do
             local w = scene:getWindow(i)
-            if w ~= nil then w:hide() end
+            -- bd vecg: CellSelector (window 0 in GameScene) is not in the lua
+            -- interface map, so w.hide is nil - one un-annotated window must
+            -- not abort the sweep, or the probe windows are never hidden
+            if w ~= nil and w.hide ~= nil then
+                w:hide()
+            end
         end
     end)
     return ok
