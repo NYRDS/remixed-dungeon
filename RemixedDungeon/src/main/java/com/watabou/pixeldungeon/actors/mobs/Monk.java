@@ -61,10 +61,10 @@ public class Monk extends Mob {
 		}
 	}
 
-	public void die(@NotNull NamedEntityKind cause) {
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
 		Imp.Quest.process( this );
 
-		super.die( cause );
+		super.dieInternal(cause);
 	}
 
 	@Override

@@ -99,9 +99,9 @@ public class RatKing extends NPC {
 	}
 	
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
         say(StringsManager.getVar(R.string.RatKing_Died));
-		super.die(cause);
+		super.dieInternal(cause);
 	}
 
 }

@@ -156,9 +156,9 @@ public class YogsEye extends Boss {
     }
 
     @Override
-    public void die(@NotNull NamedEntityKind cause) {
+    protected void dieInternal(@NotNull NamedEntityKind cause) {
         Badges.validateBossSlain(Badges.Badge.YOG_SLAIN);
-        super.die(cause);
+        super.dieInternal(cause);
 
         yell(StringsManager.getVar(R.string.Yog_Info1));
     }

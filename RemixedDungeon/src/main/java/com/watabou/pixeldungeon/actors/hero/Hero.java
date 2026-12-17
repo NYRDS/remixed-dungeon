@@ -563,7 +563,7 @@ public class Hero extends Char {
     }
 
     @Override
-    public void die(@NotNull NamedEntityKind cause) {
+    protected void dieInternal(@NotNull NamedEntityKind cause) {
         Map<String, String> deathDesc = new HashMap<>();
 
         deathDesc.put("class", heroClass.name());
@@ -587,19 +587,21 @@ public class Hero extends Char {
         clearActions();
 
         if (!permanentDeath && DewVial.autoDrink(this)) {
+            dying = false; // hero stays alive - allow a later death
             resurrectAnim();
             return;
         }
 
         if (!permanentDeath && getSubClass() == HeroSubClass.LICH && getSkillPoints() == getSkillPointsMax()) {
             setSkillPoints(0);
+            dying = false; // before the dialog: decline/abort/debug-reset must leave the hero killable
             GameScene.show(new WndResurrect(null, cause));
             return;
         }
 
         Actor.fixTime();
 
-        super.die(cause);
+        super.dieInternal(cause);
 
         if (permanentDeath || !Ankh.resurrect(this, cause)) {
             Dungeon.deleteGame(false);
@@ -751,6 +753,7 @@ public class Hero extends Char {
     }
 
     public void resurrect() {
+        dying = false; // ankh path: die() set the flag, the dialog's "Yes" brings the hero back
         hp(ht());
         setExp(0);
 

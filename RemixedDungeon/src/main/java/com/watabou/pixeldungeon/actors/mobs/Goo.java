@@ -121,8 +121,8 @@ public class Goo extends Boss {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
-		super.die( cause );
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
+		super.dieInternal(cause);
 
 		Badges.validateBossSlain(Badges.Badge.BOSS_SLAIN_1);
 

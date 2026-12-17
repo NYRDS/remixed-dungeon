@@ -42,8 +42,8 @@ public class ZombieGnoll extends Mob {
     }
 
     @Override
-    public void die(@NotNull NamedEntityKind cause) {
-        super.die(cause);
+    protected void dieInternal(@NotNull NamedEntityKind cause) {
+        super.dieInternal(cause);
 
         if (Random.Int(100) > 65 && !cause.getEntityKind().equals(Burning.class.getSimpleName())){
             resurrect();

@@ -80,9 +80,9 @@ public class SpiderQueen extends Boss {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
 		Badges.validateBossSlain(Badges.Badge.SPIDER_QUEEN_SLAIN);
-		super.die(cause);
+		super.dieInternal(cause);
 	}
 
 	@Override

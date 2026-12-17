@@ -223,8 +223,8 @@ public class ShadowLord extends Boss implements IZapper {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
-		super.die(cause);
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
+		super.dieInternal(cause);
         yell(StringsManager.getVar(R.string.ShadowLord_Death));
 		LevelTools.makeEmptyLevel(level(), false);
 		level().unseal();

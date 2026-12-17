@@ -45,9 +45,9 @@ public class Skeleton extends Mob {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
 		
-		super.die( cause );
+		super.dieInternal(cause);
 		
 		boolean heroKilled = false;
 		for (int i=0; i < Level.NEIGHBOURS4.length; i++) {

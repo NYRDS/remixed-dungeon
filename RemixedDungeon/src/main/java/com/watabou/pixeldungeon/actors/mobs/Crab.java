@@ -25,9 +25,9 @@ public class Crab extends Mob {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
 		Ghost.Quest.process( getPos() );
-		super.die( cause );
+		super.dieInternal(cause);
 	}
 
 }

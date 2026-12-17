@@ -133,7 +133,7 @@ public class Crystal extends MultiKindMob implements IDepthAdjustable, IZapper{
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
 		int pos = getPos();
 
 		Level level = level();
@@ -153,7 +153,7 @@ public class Crystal extends MultiKindMob implements IDepthAdjustable, IZapper{
 
 			GameScene.updateMap();
 		}
-		super.die(cause);
+		super.dieInternal(cause);
 	}
 
 	@Override

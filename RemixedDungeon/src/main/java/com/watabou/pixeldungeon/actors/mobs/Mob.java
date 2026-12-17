@@ -444,7 +444,7 @@ public abstract class Mob extends Char {
         super.die(this);
     }
 
-    public void die(@NotNull NamedEntityKind cause) {
+    protected void dieInternal(@NotNull NamedEntityKind cause) {
         Badges.validateRare(this);
 
         Hero hero = Dungeon.hero;
@@ -478,7 +478,7 @@ public abstract class Mob extends Char {
             }
         }
 
-        super.die(cause);
+        super.dieInternal(cause);
 
         Library.identify(Library.MOB, getEntityKind());
 

@@ -46,8 +46,8 @@ public class IceGuardian extends MultiKindMob {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
-		super.die(cause);
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
+		super.dieInternal(cause);
 		for (Mob mob : level().getCopyOfMobsArray()) {
 			if (mob instanceof IceGuardianCore) {
 				mob.damage(150,cause);

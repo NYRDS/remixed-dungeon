@@ -171,6 +171,13 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     // half-initialized owner chain. Transient: never persisted.
     public transient boolean restoringFromBundle = false;
 
+    // One death per Char: set by the guarded die() wrapper, cleared by Hero's
+    // resurrection exits (dew vial, LICH sub-class, ankh via resurrect()). A re-entrant
+    // die() while the death flow is still running - another mob's wipe hook or a mod
+    // script killing a char that is mid-die and still in level().mobs - is a no-op.
+    // Transient: never persisted; a saved game never carries a half-finished death.
+    protected transient boolean dying = false;
+
     @Packable(defaultValue = "-1")//Level.INVALID_CELL
     @Getter
     public int pos = Level.INVALID_CELL;
@@ -936,8 +943,19 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         die(CharsList.DUMMY);
     }
 
+    // Guarded entry: every death routes through here (damage(), Chasm, debug endpoints,
+    // lua scripts, Mob.remove). Subclasses implement dieInternal; the no-arg Epic shim
+    // and the re-entrancy invariant live only in this wrapper.
     @LuaInterface
     public void die(@NotNull NamedEntityKind cause) {
+        if (dying) {
+            return; // already mid-die (or dead): a wipe hook killing a corpse must not re-run the flow
+        }
+        dying = true;
+        dieInternal(cause);
+    }
+
+    protected void dieInternal(@NotNull NamedEntityKind cause) {
 
         getState().onDie(this);
 

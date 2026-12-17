@@ -66,8 +66,8 @@ public class Tengu extends Boss implements IZapper {
 	private int timeToJump = JUMP_DELAY;
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
-		super.die(cause);
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
+		super.dieInternal(cause);
 		
 		Badges.validateBossSlain(Badge.BOSS_SLAIN_2);
 

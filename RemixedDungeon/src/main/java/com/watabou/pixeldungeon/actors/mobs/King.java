@@ -118,8 +118,8 @@ public class King extends Boss {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
-		super.die( cause );
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
+		super.dieInternal(cause);
 		
 		Badges.validateBossSlain(Badges.Badge.BOSS_SLAIN_4);
 
@@ -221,8 +221,8 @@ public class King extends Boss {
 		}
 		
 		@Override
-		public void die(@NotNull NamedEntityKind cause) {
-			super.die( cause );
+		protected void dieInternal(@NotNull NamedEntityKind cause) {
+			super.dieInternal(cause);
 
 			if (CharUtils.isVisible(this)) {
 				Sample.INSTANCE.play( Assets.SND_BONES );

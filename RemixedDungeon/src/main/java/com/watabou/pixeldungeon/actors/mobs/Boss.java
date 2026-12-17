@@ -54,12 +54,12 @@ abstract public class Boss extends Mob {
 	}
 
 	@Override
-	public void die(@NotNull NamedEntityKind cause) {
+	protected void dieInternal(@NotNull NamedEntityKind cause) {
 		GameScene.playLevelMusic();
 		GameScene.bossSlain();
 
 		level().unseal();
-		super.die(cause);
+		super.dieInternal(cause);
 	}
 
 	@Override
