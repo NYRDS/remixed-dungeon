@@ -15,6 +15,7 @@ end
 local baseDesc = shields.makeShield(shieldLevel,shieldDesc, "ChaosShieldLeft")
 
 baseDesc.ownerTakesDamage = function(self, item, damage)
+    self.data = self.data or {} -- hook self may arrive with no data table (cf. ChaosStaff)
     self.data.charges = self.data.charges or 0
     self.data.charges = self.data.charges - 1
 
@@ -33,6 +34,7 @@ baseDesc.ownerDoesDamage = function(self, item, damage)
         return
     end
 
+    self.data = self.data or {} -- hook self may arrive with no data table (cf. ChaosStaff)
     self.data.charges = self.data.charges or 0
     self.data.charges = self.data.charges + 1
 
