@@ -195,6 +195,7 @@ public class HeroClass implements CharModifier, NamedEntityKind {
     }
 
     @NotNull
+    @LuaInterface
     public static HeroClass[] values() {
         return valuesCache;
     }
@@ -211,6 +212,7 @@ public class HeroClass implements CharModifier, NamedEntityKind {
         return valuesCache[Random.Int(valuesCache.length)];
     }
 
+    @LuaInterface
     public boolean allowed() {
         return initHeroes.has(name());
     }

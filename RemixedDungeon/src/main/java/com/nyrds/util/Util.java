@@ -85,6 +85,7 @@ public class Util {
 		return new JSONArray(jsonValue.toString());
 	}
 
+	@LuaInterface
 	public static boolean isDebug() {
       return BuildConfig.DEBUG || RemixedDungeon.isDev();
     }

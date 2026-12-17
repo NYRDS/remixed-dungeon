@@ -45,11 +45,11 @@ function wndSettings.show()
     end
 
     rows[#rows + 1] = { button = { label = t("WndSettings_UiSettings"), sticky = true, onClick = function()
-        ScriptedWindow:show("wndUiSettings")
+        ScriptedWindow:show("wndUiSettings", nil)
     end } }
 
     rows[#rows + 1] = { button = { label = t("WndSettings_GameplaySettings"), sticky = true, onClick = function()
-        ScriptedWindow:show("wndGameplaySettings")
+        ScriptedWindow:show("wndGameplaySettings", nil)
     end } }
 
     local adsFlavor = Utils:isAndroid()

@@ -52,7 +52,12 @@ return object.init {
 
     addedToScene = function(self, object)
         local effect = RPD.objectEffect(object:getPos(), "cauldron_effect")
-        effect:setIsometricShift(false)
+        -- bd aehq: setIsometricShift lives on the Gizmo base class and is
+        -- missing from the TeaVM reflection map (web) - guard the call,
+        -- a missing method must not kill the scene callback
+        if effect.setIsometricShift ~= nil then
+            effect:setIsometricShift(false)
+        end
         effect:playWithOffset(object:level():objectsKind() * 16)
     end,
 

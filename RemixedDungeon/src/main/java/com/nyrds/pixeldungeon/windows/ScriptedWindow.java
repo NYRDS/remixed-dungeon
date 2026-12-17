@@ -746,6 +746,13 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // d0tl: every static below needs its own @LuaInterface - on mod engines
+    // the luajava fork enforces the interface map and strips un-annotated
+    // methods from the bound class, so the built-in window scripts' SW:show
+    // calls died with "wrong number of arguments" (base engines run
+    // advisory-only and never noticed)
+
+    @LuaInterface
     public static Window show(String name, Object... args) {
         return showMethod(name, "show", args);
     }
@@ -753,34 +760,42 @@ public class ScriptedWindow extends Window {
     // lua-facing fixed arities: the varargs statics do not coerce from
     // scripts (luajava packs no varargs tail, the call dies with "wrong
     // number of arguments") - the script call sites use these
+    @LuaInterface
     public static Window show(String name) {
         return showMethod(name, "show");
     }
 
+    @LuaInterface
     public static Window show(String name, Object a1) {
         return showMethod(name, "show", a1);
     }
 
+    @LuaInterface
     public static Window show(String name, Object a1, Object a2) {
         return showMethod(name, "show", a1, a2);
     }
 
+    @LuaInterface
     public static Window show(String name, Object a1, Object a2, Object a3) {
         return showMethod(name, "show", a1, a2, a3);
     }
 
+    @LuaInterface
     public static Window showMethod(String name, String method) {
         return showMethodImpl(name, method, new Object[0]);
     }
 
+    @LuaInterface
     public static Window showMethod(String name, String method, Object a1) {
         return showMethodImpl(name, method, new Object[]{a1});
     }
 
+    @LuaInterface
     public static Window showMethod(String name, String method, Object a1, Object a2) {
         return showMethodImpl(name, method, new Object[]{a1, a2});
     }
 
+    @LuaInterface
     public static Window showMethod(String name, String method, Object a1, Object a2, Object a3) {
         return showMethodImpl(name, method, new Object[]{a1, a2, a3});
     }

@@ -17,6 +17,6 @@ return scroll.init{
     doRead = function(self, item, reader)
         item:collect(reader:getBelongings().backpack)
         reader:doOperate(RPD.Actor.TICK)
-        RPD.glogi(RPD.textById("BlankScroll_ReallyBlank"))
+        RPD.glog(RPD.textById("BlankScroll_ReallyBlank"))
     end,
 }

@@ -61,7 +61,7 @@ function wndSettingsInGame.show()
     } }
 
     rows[#rows + 1] = { button = { label = t("WndSettings_InGameUiSettings"), sticky = true, onClick = function()
-        ScriptedWindow:show("wndInGameUiSettings")
+        ScriptedWindow:show("wndInGameUiSettings", nil)
     end } }
 
     rows[#rows + 1] = { checkbox = {

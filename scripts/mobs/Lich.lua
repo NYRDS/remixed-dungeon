@@ -74,7 +74,10 @@ local function useSkull(self, data)
     self:getSprite():zap(self:getPos())
 
     local alive = #skullsOnLevel()
-    local variant = data.variantByPos[data.activatedSkullPos]
+    -- variantByPos is only filled by the spawn-time skull placement; a lich
+    -- spawned without the hook (autoTestAi spawns random kinds) has no table
+    -- - nil-safe lookup, every branch below just falls through
+    local variant = data.variantByPos and data.variantByPos[data.activatedSkullPos]
 
     if variant == RED then
         -- java: PotionOfHealing.heal(this, 0.07f * skulls.size())
@@ -194,6 +197,17 @@ return mob.init{
     end,
 
     die = function(self, cause)
+        -- re-entrancy guard (d0tl): the wipe removes every non-pet mob, so a
+        -- second lich (autoTestAi spawns random kinds) dies mid-wipe and its
+        -- own die hook wipes right back - A->B->A recursed to Java heap OOM.
+        -- hook self is userdata: the flag rides the per-instance data store
+        local data = mob.restoreData(self)
+        if data.wiping then
+            return
+        end
+        data.wiping = true
+        mob.storeData(self, data)
+
         RPD.CharUtils:validateBossSlain("LICH_SLAIN")
 
         -- this hook runs before Char.die's destroy(): the lich is still in

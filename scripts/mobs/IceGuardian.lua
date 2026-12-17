@@ -6,6 +6,17 @@ local mob = require "scripts/lib/mob"
 -- (fresh spawns at the dying body's cell).
 return mob.init{
     die = function(self, cause)
+        -- re-entrancy guard (d0tl): a duplicate core/guardian pair (the
+        -- autoTestAi bot spawns random kinds) makes die->damage->die
+        -- recurse through the other side's die hook - run once per mob.
+        -- hook self is userdata: the flag rides the per-instance data store
+        local data = mob.restoreData(self)
+        if data.dying then
+            return
+        end
+        data.dying = true
+        mob.storeData(self, data)
+
         local mobs = RPD.Dungeon.level:getMobs()
         for i = 1, #mobs do
             local core = mobs[i]

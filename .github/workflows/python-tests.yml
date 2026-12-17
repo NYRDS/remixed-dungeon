@@ -37,6 +37,9 @@ jobs:
       - name: Lint lua format call sites
         run: python3 tools/lint_lua_format.py
 
+      - name: Check autoTest probe pools cover all script kinds
+        run: python3 tools/check_test_pools.py
+
       - name: L10n printf smoke test (all locales)
         run: |
           mkdir /tmp/l10n_smoke_cls

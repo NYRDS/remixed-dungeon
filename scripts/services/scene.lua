@@ -44,6 +44,35 @@ local framesOnLevel = 0
 local framesOnScene = 0
 local prevScene
 
+-- d0tl: rotate hero classes from the live registry - mods append playable
+-- kinds after the vanilla nine, and the baked list only ever covered those.
+-- allowed() filters kinds without an initHeroes loadout section; the baked
+-- vanilla set stays as the sandbox fallback.
+local VANILLA_CLASSES = {"WARRIOR","MAGE","ROGUE","HUNTRESS","ELF","NECROMANCER","GNOLL","PRIEST","DOCTOR"}
+
+local function pickHeroClass()
+    local ok, cls = pcall(function()
+        local HeroClass = luajava.bindClass("com.watabou.pixeldungeon.actors.hero.HeroClass")
+        local values = HeroClass:values()
+        local pool = {}
+        for i = 0, values.length - 1 do
+            local kind = values[i]
+            local k = tostring(kind:getEntityKind())
+            if k ~= "NONE" and kind:allowed() then
+                pool[#pool + 1] = k
+            end
+        end
+        if #pool > 0 then
+            return pool[math.random(1, #pool)]
+        end
+        return nil
+    end)
+    if ok and cls ~= nil then
+        return cls
+    end
+    return VANILLA_CLASSES[math.random(1, #VANILLA_CLASSES)]
+end
+
 
 local service = {}
 
@@ -130,9 +159,8 @@ local function levelsTestModeOnStep(self, scene)
         -- stale size makes levels:get() throw IOOBE, wedging the bot
         levels = buildHopList()
         levelsSize = #levels
-        local classes = {"WARRIOR","MAGE","ROGUE","HUNTRESS","ELF","NECROMANCER","GNOLL","PRIEST","DOCTOR"}
         local difficulties = { 0, 1, 2, 3 } -- Snail, Rat, Gnoll, Crab
-        local heroClass = classes[math.random(1, #classes)]
+        local heroClass = pickHeroClass()
         local difficulty = difficulties[math.random(1, #difficulties)]
         RPD.glog("autoTest: starting %s difficulty %d", heroClass, difficulty)
         GameControl:startNewGame(heroClass, difficulty, true)

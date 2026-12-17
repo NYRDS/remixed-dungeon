@@ -51,7 +51,7 @@ function wndInGameMenu.show()
     end
 
     rows[#rows + 1] = { button = { label = t("WndGame_Settings"), onClick = function()
-        ScriptedWindow:show("wndSettingsInGame")
+        ScriptedWindow:show("wndSettingsInGame", nil)
     end } }
 
     local difficulty = hero:getDifficulty()

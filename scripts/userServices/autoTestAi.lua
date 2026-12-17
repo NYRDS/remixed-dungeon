@@ -15,9 +15,18 @@ local explorationCache = lru.new(EXPLORATION_CACHE_SIZE);
 -- Cleared on level change by onLeaveLevel, which also dumps the contents.
 local function freshCoverage()
     return { items = {}, spells = {}, mobs = {}, windows = {}, buffs = {}, blobs = {}, objects = {},
-             enchants = {}, glyphs = {}, traps = {} }
+             enchants = {}, glyphs = {}, traps = {}, plants = {}, alchemy = {}, npcs = {} }
 end
 local coverage = freshCoverage()
+
+-- Run counters (d0tl): guarded() failures, steps taken, levels completed.
+-- Surfaced in the machine-readable coverage line and pollable through
+-- lua_eval: require "scripts.userServices.autoTestAi"; return ai.stats()
+local stats = { errors = 0, steps = 0, levels = 0 }
+
+-- Unknown-window fallback state: the scripted id currently being pressed
+-- and how many times (self-re-show breaker in handleWindow)
+local fallbackPresses = { id = nil, count = 0 }
 
 -- Best-effort buff scan: Char:buffs() returns a java.util.Set (not indexable), so we
 -- iterate via its iterator. If the API ever misbehaves, the first failure sticks and
@@ -58,6 +67,8 @@ local testBuffPool = {
     "RageBuff", "RatKingAuraBuff", "RatterAura", "Regeneration", "Roots",
     "Shadows", "ShieldLeft", "Sleep", "Slow", "SnipersMark", "Speed", "Stun",
     "Terror", "TestBuff", "Vertigo", "Weakness",
+    -- 12-17 drift audit: two scripts/buffs kinds the baked list had missed
+    "LibrarianTimer", "UnsuitableItem",
 }
 
 -- Full-universe pools, built once from the java registries. Each build is guarded:
@@ -122,6 +133,7 @@ end
 local function guarded(label, fn)
     local ok, err = pcall(fn)
     if not ok then
+        stats.errors = stats.errors + 1
         RPD.debug("[autoTestAi] %s error: %s", label, tostring(err))
     end
     return ok
@@ -170,6 +182,16 @@ local function scanObjects(hero, level, heroPos)
     return ok
 end
 
+-- machine-readable twin (d0tl): one parseable line per dump - the mod
+-- sweep gate (tools/mod_levels_test.sh) asserts these exist and harvests
+-- coverage from them instead of scraping the human format
+local function dumpCoverageJson(levelLabel)
+    pcall(function()
+        RPD.debug("[autoTestCoverage] %s",
+            json.encode({ level = levelLabel, stats = stats, coverage = coverage }))
+    end)
+end
+
 local function dumpCoverage(levelLabel)
     local function keys(set)
         local out = {}
@@ -189,6 +211,11 @@ local function dumpCoverage(levelLabel)
     RPD.debug("[autoTestAi]   enchants: %s", keys(coverage.enchants))
     RPD.debug("[autoTestAi]   glyphs:   %s", keys(coverage.glyphs))
     RPD.debug("[autoTestAi]   traps:    %s", keys(coverage.traps))
+    RPD.debug("[autoTestAi]   plants:   %s", keys(coverage.plants))
+    RPD.debug("[autoTestAi]   alchemy:  %s", keys(coverage.alchemy))
+    RPD.debug("[autoTestAi]   npcs:     %s", keys(coverage.npcs))
+
+    dumpCoverageJson(levelLabel)
 end
 
 -- Diagnostic (#5): dump the hero's backpack contents. Uses Belongings:iterator() which
@@ -300,147 +327,180 @@ local function closeAllWindows()
     return ok
 end
 
-local function probeScriptedWindow(label, openFn)
-    track("windows", label)
-    guarded(label, openFn)
-    closeAllWindows()
-end
-
-local SW_CLASS = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
 -- the picker's options ride as a plain lua table (the script loops it)
 local LANG_NAMES = {"English","Русский","Français","Polski","Español"}
+
+-- windows d0tl: the full probe set, round-robin. Game-adjacent probes
+-- (journal, spells, pet bag) run their own handlers; the migrated non-game
+-- set is build-only: open + hide immediately - these windows must BUILD
+-- without errors, the bot must never tap into them (fallback-press
+-- semantics). The 12-17 audit's never-opened set (wndAlchemy family,
+-- ranking, recipe checker, catalogus, badge, classWnd, weightBalance,
+-- specDemo, difficulty options, gameplay customization) is covered here.
+local WINDOW_PROBES = {
+    { label = "probe:wndJournal", fn = function()
+        require "scripts.windows.wndJournal".show()
+    end },
+
+    { label = "probe:wndHeroSpells", fn = function()
+        require "scripts.windows.wndHeroSpells".show(RPD.Dungeon.hero, nil)
+    end },
+
+    -- a spell tap through the real imageButton path: opens wndSpellInfo
+    -- (depends on probe:wndHeroSpells having run earlier in the cycle)
+    { label = "probe:wndSpellInfo", fn = function()
+        local wnd = _G.ScriptedWindows.wndHeroSpells
+        if wnd ~= nil then
+            wnd:debugClickImageButton(1)
+        end
+    end },
+
+    { label = "probe:wndBuffInfo", fn = function()
+        local buff = RPD.Buffs.Buff:affect(RPD.Dungeon.hero, "MindVision")
+        if buff ~= nil then
+            RPD.CharUtils:showBuffInfo(buff)
+        end
+    end },
+
+    { label = "probe:wndLibraryCatalogue", fn = function()
+        require "scripts.windows.wndLibraryCatalogue".show("item", "Items")
+    end },
+
+    { label = "probe:wndPetBag", fn = function()
+        local hero = RPD.Dungeon.hero
+        local level = hero:level()
+        local pets = RPD.PetInventoryManager:getHeroPets(hero)
+        local pet = nil
+        if pets:size() > 0 then
+            pet = pets:get(0)
+        else
+            pet = RPD.MobFactory:mobByName("Rat")
+            local cell = level:getEmptyCellNextTo(hero:getPos())
+            if not level:cellValid(cell) then return end
+            pet:setPos(cell)
+            level:spawnMob(pet, 0)
+            pet:makePet(hero)
+        end
+        require "scripts.windows.wndPetBag".show(hero, pet)
+    end, post = function()
+        -- the bag stays open for a step: handleWindow's wndPetBag branch
+        -- (hide) runs next tick; any popup it opened gets the fallback path
+        closePetWindows()
+    end },
+
+    -- built-in-only windows (bd r163: mods cannot shadow these ids) probed
+    -- through DIRECT module calls: the java ScriptedWindow statics are
+    -- stripped from the lua class table on mod engines (luajava fork
+    -- enforces the interface map there) and every static show/showMethod
+    -- dies with "wrong number of arguments" - verified base OK / mod fail
+    -- on the same jar (d0tl)
+    { label = "probe:wndSettings", fn = function()
+        require "scripts.windows.wndSettings".show()
+    end },
+
+    { label = "probe:wndSettingsInGame", fn = function()
+        require "scripts.windows.wndSettingsInGame".show()
+    end },
+
+    { label = "probe:wndInGameMenu", fn = function()
+        require "scripts.windows.wndInGameMenu".show()
+    end },
+
+    { label = "probe:wndUiSettings", fn = function()
+        require "scripts.windows.wndUiSettings".show()
+    end },
+
+    { label = "probe:wndInGameUiSettings", fn = function()
+        require "scripts.windows.wndInGameUiSettings".show()
+    end },
+
+    { label = "probe:wndGameplaySettings", fn = function()
+        require "scripts.windows.wndGameplaySettings".show()
+    end },
+
+    { label = "probe:wndSelectLanguage", fn = function()
+        require "scripts.windows.wndSelectLanguage".show("Language", LANG_NAMES)
+    end },
+
+    { label = "probe:wndSaveSlotSelect", fn = function()
+        require "scripts.windows.wndSaveSlotSelect".show(false, RPD.textById("WndSaveSlotSelect_SelectSlot"))
+    end },
+
+    -- the alchemy pair: codex over the live recipe set (show takes the
+    -- hero - the in-game menu passes it too), and the item transmutation
+    -- window driven with a real base item (direct module call - java
+    -- ScriptedWindow statics are unavailable on mod engines, see above)
+    { label = "probe:wndAlchemy", fn = function()
+        require "scripts.windows.wndAlchemy".show(RPD.Dungeon.hero, 0)
+    end },
+
+    { label = "probe:wndItemAlchemy", fn = function()
+        require "scripts.windows.wndItemAlchemy".show(RPD.item("Dagger"), RPD.Dungeon.hero, 0)
+    end },
+
+    -- recipe availability checker (same data set the brew probe uses)
+    { label = "probe:wndRecipeChecker", fn = function()
+        require "scripts.windows.wndRecipeChecker".show(RPD.Dungeon.hero)
+    end },
+
+    -- rankings family (local saves only; no network on show)
+    { label = "probe:wndRanking", fn = function()
+        require "scripts.windows.wndRanking".show()
+    end },
+
+    { label = "probe:wndRankingLoading", fn = function()
+        require "scripts.windows.wndRankingLoading".show()
+    end },
+
+    { label = "probe:catalogus", fn = function()
+        require "scripts.windows.catalogus".show()
+    end },
+
+    { label = "probe:badge", fn = function()
+        -- enum constant via static field read: values() is a synthetic
+        -- static and is stripped from bound classes on mod engines
+        local Badge = luajava.bindClass("com.watabou.pixeldungeon.Badges$Badge")
+        require "scripts.windows.badge".show(Badge.MONSTERS_SLAIN_1)
+    end },
+
+    { label = "probe:classWnd", fn = function()
+        local HeroClass = luajava.bindClass("com.watabou.pixeldungeon.actors.hero.HeroClass")
+        require "scripts.windows.classWnd".show(HeroClass.WARRIOR)
+    end },
+
+    { label = "probe:weightBalance", fn = function()
+        require "scripts.windows.weightBalance".show(RPD.item("Dagger"), RPD.item("Weightstone"))
+    end },
+
+    { label = "probe:specDemo", fn = function()
+        require "scripts.windows.specDemo".showTabs()
+    end },
+
+    -- build-only: the startScene argument is only reachable from the button
+    -- callbacks, a stub keeps the probe from ever really starting a game
+    { label = "probe:wndDifficultyOptions", fn = function()
+        require "scripts.windows.wndDifficultyOptions".show({ startNewGame = function() end })
+    end },
+
+    { label = "probe:wndGameplayCustomization", fn = function()
+        -- hideTarget must be nil (a window-like :update() receiver): any
+        -- other value fires onHide -> hideTarget:update() on close
+        require "scripts.windows.wndGameplayCustomization".show(false, "BOTH", nil)
+    end },
+}
 
 local function maybeExerciseWindows(hero)
     if math.random() > 0.02 then return end
 
-    windowProbeIndex = windowProbeIndex + 1
-    local probe = windowProbeIndex % 14
+    windowProbeIndex = windowProbeIndex % #WINDOW_PROBES + 1
+    local probe = WINDOW_PROBES[windowProbeIndex]
 
-    if probe == 0 then
-        track("windows", "probe:wndJournal")
-        guarded("probeJournal", function() require "scripts.windows.wndJournal".show() end)
-        return
-    end
-
-    if probe == 1 then
-        track("windows", "probe:wndHeroSpells")
-        guarded("probeHeroSpells", function() require "scripts.windows.wndHeroSpells".show(hero, nil) end)
-        return
-    end
-
-    if probe == 2 then
-        -- a spell tap through the real imageButton path: opens wndSpellInfo
-        track("windows", "probe:wndSpellInfo")
-        guarded("probeSpellInfo", function()
-            local wnd = _G.ScriptedWindows.wndHeroSpells
-            if wnd ~= nil then
-                wnd:debugClickImageButton(1)
-            end
-        end)
-        return
-    end
-
-    if probe == 3 then
-        track("windows", "probe:wndBuffInfo")
-        guarded("probeBuffInfo", function()
-            local buff = RPD.Buffs.Buff:affect(hero, "MindVision")
-            if buff ~= nil then
-                RPD.CharUtils:showBuffInfo(buff)
-            end
-        end)
-        return
-    end
-
-    if probe == 4 then
-        track("windows", "probe:wndLibraryCatalogue")
-        guarded("probeLibrary", function()
-            require "scripts.windows.wndLibraryCatalogue".show("item", "Items")
-        end)
-        return
-    end
-
-    if probe == 5 then
-        track("windows", "probe:wndPetBag")
-        guarded("probePetBag", function()
-            local level = hero:level()
-            local pets = RPD.PetInventoryManager:getHeroPets(hero)
-            local pet = nil
-            if pets:size() > 0 then
-                pet = pets:get(0)
-            else
-                pet = RPD.MobFactory:mobByName("Rat")
-                local cell = level:getEmptyCellNextTo(hero:getPos())
-                if not level:cellValid(cell) then return end
-                pet:setPos(cell)
-                level:spawnMob(pet, 0)
-                pet:makePet(hero)
-            end
-            require "scripts.windows.wndPetBag".show(hero, pet)
-        end)
-        -- the bag stays open for a step: handleWindow's wndPetBag branch
-        -- (hide) runs next tick; any popup it opened gets the fallback path
-        closePetWindows()
-        return
-    end
-
-    -- windows r2 s6: the migrated non-game set (built-in-only). Open +
-    -- hide immediately - these windows must BUILD without errors; the bot
-    -- must never tap into them (fallback-press semantics)
-    if probe == 6 then
-        probeScriptedWindow("probe:wndSettings", function()
-            SW_CLASS:show("wndSettings")
-        end)
-        return
-    end
-
-    if probe == 7 then
-        probeScriptedWindow("probe:wndSettingsInGame", function()
-            SW_CLASS:show("wndSettingsInGame")
-        end)
-        return
-    end
-
-    if probe == 8 then
-        probeScriptedWindow("probe:wndInGameMenu", function()
-            SW_CLASS:show("wndInGameMenu")
-        end)
-        return
-    end
-
-    if probe == 9 then
-        probeScriptedWindow("probe:wndUiSettings", function()
-            SW_CLASS:show("wndUiSettings")
-        end)
-        return
-    end
-
-    if probe == 10 then
-        probeScriptedWindow("probe:wndInGameUiSettings", function()
-            SW_CLASS:show("wndInGameUiSettings")
-        end)
-        return
-    end
-
-    if probe == 11 then
-        probeScriptedWindow("probe:wndGameplaySettings", function()
-            SW_CLASS:show("wndGameplaySettings")
-        end)
-        return
-    end
-
-    if probe == 12 then
-        probeScriptedWindow("probe:wndSelectLanguage", function()
-            SW_CLASS:showMethod("wndSelectLanguage", "show", "Language", LANG_NAMES)
-        end)
-        return
-    end
-
-    if probe == 13 then
-        probeScriptedWindow("probe:wndSaveSlotSelect", function()
-            local Shell = luajava.bindClass("com.watabou.pixeldungeon.windows.WndSaveSlotSelect")
-            Shell:show(false, RPD.textById("WndSaveSlotSelect_SelectSlot"))
-        end)
-        return
+    track("windows", probe.label)
+    guarded(probe.label, probe.fn)
+    if probe.post ~= nil then
+        probe.post()
+    else
+        closeAllWindows()
     end
 end
 
@@ -507,10 +567,13 @@ end
 --    CustomObject "script" requirement these defs don't carry.
 local testObjectPool = {
     "Barrel", "barricade", "candle", "chest_1", "chest_2", "chest_3",
-    "ConcreteBlock", "LibraryBook", "pedestal", "pile_of_stones", "pot",
-    "Sign", "statue", "statue_sp",
+    "ConcreteBlock", "KingArchive", "LibraryBook", "pedestal", "pile_of_stones", "portalGate", "pot",
+    "Sign", "statue", "statue_sp", "well",
 }
 local decoObjects = { candle = true, chest_1 = true, chest_2 = true, chest_3 = true }
+-- well.lua keeps its water kind in per-instance data (a well with empty data
+-- is the dry variant - both paths matter; the water ones run the blob refill)
+local wellWater = { "WaterOfAwareness", "WaterOfHealth", "WaterOfTransmutation" }
 
 local function maybePlaceRandomObject(level, heroPos)
     if math.random() > 0.01 then return end
@@ -526,10 +589,88 @@ local function maybePlaceRandomObject(level, heroPos)
             obj = RPD.LevelObjectsFactory:createObject(RPD.Dungeon.level,
                 json.encode({ kind = "Deco", object_desc = objectKind,
                               x = cell % w, y = math.floor(cell / w) }))
+        elseif objectKind == "well" then
+            obj = RPD.LevelObjectsFactory:createCustomObject(RPD.Dungeon.level, objectKind, cell,
+                wellWater[math.random(#wellWater)])
         else
             obj = RPD.LevelObjectsFactory:createCustomObject(RPD.Dungeon.level, objectKind, cell)
         end
         if obj then RPD.Dungeon.level:addLevelObject(obj) end
+    end)
+end
+
+-- Plant scripts (scripts/plants/*.lua) run only when a plant of that kind is
+-- stepped on or bumped - zero natural coverage on most levels. Place one on
+-- an empty cell next to the hero; the wandering bot walks into it and fires
+-- interact/wither/effect (godmode makes Firebloom-style damage irrelevant).
+local plantPool = {
+    "Dreamweed", "Earthroot", "Fadeleaf", "Firebloom", "Icecap",
+    "Moongrace", "Rotberry", "Sorrowmoss", "Sungrass",
+}
+
+local function maybePlaceRandomPlant(level, heroPos)
+    if math.random() > 0.01 then return end
+    local cell = level:getEmptyCellNextTo(heroPos)
+    if not level:cellValid(cell) then return end
+
+    local plantKind = plantPool[math.random(#plantPool)]
+    track("plants", plantKind)
+    guarded("placePlant:" .. plantKind, function()
+        local w = level:getWidth()
+        local obj = RPD.LevelObjectsFactory:createObject(RPD.Dungeon.level,
+            json.encode({ kind = plantKind, x = cell % w, y = math.floor(cell / w) }))
+        if obj then RPD.Dungeon.level:addLevelObject(obj) end
+    end)
+end
+
+-- Alchemy: seed ALL ingredients of a random recipe into the backpack, then
+-- brew that recipe. Exercises the data-driven recipe set
+-- (scripts/alchemy_recipes.json + mod registrations) through lib/alchemy
+-- execute + the output drop/spawn paths; the brewed pet (resurrection
+-- recipes) joins the mob pool. First attempt kept coming up empty (the bot
+-- eats/drinks the seeded ingredients before the check) - seeding the whole
+-- recipe makes the brew deterministic.
+local alchemy = require "scripts.lib.alchemy"
+
+local function maybeBrewAlchemy(hero)
+    if math.random() > 0.02 then return end
+    guarded("alchemyBrew", function()
+        local recipes = alchemy.recipes()
+        if #recipes == 0 then return end
+
+        local recipe = recipes[math.random(#recipes)]
+        for _, ing in ipairs(recipe.input) do
+            for _ = 1, ing.count do
+                hero:collect(RPD.item(ing.name))
+            end
+        end
+
+        if not alchemy.hasIngredients(recipe, alchemy.inventory(hero)) then
+            return
+        end
+
+        track("alchemy", string.format("%s->%s",
+            tostring(recipe.input[1] and recipe.input[1].name or "?"),
+            tostring(recipe.outputs[1] and recipe.outputs[1].name or "?")))
+        alchemy.execute(hero, recipe, 1)
+    end)
+end
+
+-- NPC scripts (npc:true town-folk, quest givers) only run through the real
+-- tap flow: hero:handle on an NPC cell resolves to Interact
+-- (CharUtils.actionForCell). Scan the level mob list and walk to one; the
+-- interact fires on arrival. Rate kept at the window-probe level.
+local function maybeInteractNpc(hero, level)
+    if math.random() > 0.02 then return end
+    guarded("interactNpc", function()
+        local heroPos = hero:getPos()
+        for _, mob in ipairs(level:getMobs()) do
+            if mob ~= nil and mob:valid() and mob:isNpc() and mob:getPos() ~= heroPos then
+                track("npcs", kindOf(mob))
+                hero:handle(mob:getPos())
+                return
+            end
+        end
     end)
 end
 
@@ -591,11 +732,29 @@ end
 ai.onLeaveLevel = function()
     local levelLabel = "unknown"
     pcall(function() levelLabel = tostring(RPD.Dungeon.hero:level().levelId) end)
+    stats.levels = stats.levels + 1
     dumpCoverage(levelLabel)
     pcall(function() dumpBackpack(RPD.Dungeon.hero) end)
     explorationCache = lru.new(EXPLORATION_CACHE_SIZE)
     coverage = freshCoverage()
     buffScanDisabled = false
+end
+
+-- Debug facilities (d0tl): callable through /debug/lua_eval, e.g.
+--   local ai = require "scripts.userServices.autoTestAi"
+--   return ai.stats()
+-- ai.dumpCoverage() forces a human+json dump without leaving the level, so
+-- nothing is lost if the run dies before the next hop.
+ai.dumpCoverage = function()
+    local levelLabel = "unknown"
+    pcall(function() levelLabel = tostring(RPD.Dungeon.hero:level().levelId) end)
+    dumpCoverage(levelLabel)
+end
+ai.stats = function()
+    return stats
+end
+ai.coverage = function()
+    return coverage
 end
 
 local function handleWindow(hero)
@@ -675,9 +834,25 @@ local function handleWindow(hero)
 
             -- unknown scripted window: cancel semantics = the LAST button
             -- (resurrect No, trade Never mind, portal No, tileskind the
-            -- second choice); buttonless windows (info popups) just hide
+            -- second choice); buttonless windows (info popups) just hide.
+            -- Selector windows re-show themselves on a press (the
+            -- tradeItem/selection pattern) - a press that lands on one
+            -- would re-open it every step forever, so after 3 presses of
+            -- the same scripted id the fallback switches to plain hide
+            -- (d0tl live run: wndInGameUiSettings pressed 912 times).
             local labels = activeWindow:debugLabels()
             if labels ~= nil and labels ~= "" then
+                if fallbackPresses.id == scriptedId and fallbackPresses.count >= 3 then
+                    activeWindow:hide()
+                    fallbackPresses.id = nil
+                    fallbackPresses.count = 0
+                    return true
+                end
+                if fallbackPresses.id ~= scriptedId then
+                    fallbackPresses.id = scriptedId
+                    fallbackPresses.count = 0
+                end
+                fallbackPresses.count = fallbackPresses.count + 1
                 local count = 1
                 for _ in labels:gmatch("|") do
                     count = count + 1
@@ -807,6 +982,16 @@ end
 ai.step = function()
     local hero = RPD.Dungeon.hero
 
+    stats.steps = stats.steps + 1
+
+    -- periodic json-only dump: bounds the coverage loss when a run wedges
+    -- (or the hero somehow dies) before the next onLeaveLevel hop
+    if stats.steps % 250 == 0 then
+        local levelLabel = "periodic"
+        pcall(function() levelLabel = tostring(RPD.Dungeon.hero:level().levelId) end)
+        dumpCoverageJson(levelLabel)
+    end
+
     ensurePools()
 
     -- Windows must be closed before the readiness gate: a modal (e.g. a mob
@@ -868,9 +1053,15 @@ ai.step = function()
 
     maybePlaceRandomObject(level, heroPos)
 
+    maybePlaceRandomPlant(level, heroPos)
+
     maybeEnchantGear(hero)
 
+    maybeBrewAlchemy(hero)
+
     maybePlaceRandomTrap(level, heroPos)
+
+    maybeInteractNpc(hero, level)
 
     if hero:buffLevel('Blindness') > 0 then
         local cell = level:getEmptyCellNextTo(heroPos)
