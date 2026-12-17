@@ -1336,6 +1336,7 @@
     <string name="LibrarianNPC_Message_Not_Ready">す...すみません、図書館はまだ...開いてないんです…</string>
     <string name="LibrarianNPC_Name">図書館司書</string>
     <string name="LibrarianNPC_Name_Objective">図書館司書</string>
+    <string name="LibrarianQuest_2_InProgress">コデックスのことを忘れないで — _3冊_ です。モノクルをかけて、深層の本棚を見つけ、調べてください。レンズが発見したものは、本棚が差し出します。モノクルをなくしましたか？ また取ってきてください、引き出しにたくさんありますから。とにかく、私のコデックスを持ち帰ってください。</string>
     <string name="LibrarianQuest_2_Prologue">もっと欲しいって？ハハ！いい度胸だね、気に入ったよ。蒸気の毒を生き延びた本たちは運び去られた：学者たちが下水道のさらに深淵に落とし、そこでは本棚がそれらを丸ごと飲み込んでしまった。\nほら、私の古い単眼鏡をやるよ。これをかけて、あそこらの本棚にかざしてみろ…レンズが本の裏に隠されたものを見抜き、本棚を調べれば時々コデックスが出てくる。_3冊のコデックス_を持ってきてくれれば、本物のレンズを見せてやろう。</string>
     <string name="LibraryBook_Description">この書物は実に巨大だ。冒険者たちが発見し、ダンジョンから持ち帰ったすべての知識が収められている。</string>
     <string name="LibraryBook_Name">図書館の本</string>
@@ -3164,6 +3165,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

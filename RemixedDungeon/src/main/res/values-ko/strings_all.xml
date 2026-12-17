@@ -1324,6 +1324,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LibrarianNPC_Message_Not_Ready">미...미안해요.. 도서관은 아직 개방되지 않았어요..</string>
     <string name="LibrarianNPC_Name">사서</string>
     <string name="LibrarianNPC_Name_Objective">사서</string>
+    <string name="LibrarianQuest_4_Prologue">때가 되었네. 내 연구가 마지막 벽에 부딪혔어: 드워프들의 의식 마법에 대한 모든 것이 단 한 권의 책에 있었고, 늙은 왕이 그걸 옥좌 뒤의 개인 기록실에 가둬뒀지. 도시가 홍수에 잠겼던 해부터 그는 내게 빚을 졌어.\n그의 경비병은 너에게 열어주지 않을 거야 — 하지만 왕관을 다루는 재주가 있다더군. 왕을 물리쳐 — 그리고 내가 너무 늙어서 못 내린 선택을 하게: 그의 목숨과 그의 도서관을 맞바꾸는 거야. 의식의 책을 내게 가져오면, 내 완성된 작품들이 놓인 선반은 네 차지가 될 거야.</string>
     <string name="LibrarianQuest_4_Waiting">아직 아니야, 아직... 내 연구가 무르익어야 하고, 너의 명성도 그래. 산이 흔들림을 멈출 때 다시 와라 — 골렘 격파자의 명성이 이곳까지 닿았으니까.</string>
     <string name="LibraryBook_Description">이 책은 정말로 거대하다. 이 책은 모험가들이 던전에서 발견한 모든 정보를 담고 있다.</string>
     <string name="LibraryBook_Name">도서관 책</string>
@@ -3133,6 +3134,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

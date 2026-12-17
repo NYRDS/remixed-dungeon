@@ -7,6 +7,7 @@
     <string name="Abilities_Default">Năng lực chính</string>
     <string name="Abilities_Elemental">Phép thuật nguyên tố</string>
     <string name="Abilities_Necromancy">Hồi sinh thuật</string>
+    <string name="Abilities_Priest">Chiến thuật thiêng liêng</string>
     <string name="AboutScene_Code">Mã:</string>
     <string name="AboutScene_Email_Us">Gửi email cho chúng tôi:</string>
     <string name="AboutScene_Graphics">Đồ họa:</string>
@@ -336,6 +337,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BoneShard_Info">Mảnh xương sắc nhọn thu hoạch từ kẻ thù bị đánh bại. Những mảnh này bền một cách bất ngờ và hữu ích trong chế tạo.</string>
     <string name="BoneShard_Name">Mảnh Xương</string>
     <string name="BookOfTheRitual_Info">Một cuốn sách mỏng đóng bằng đất nung. Các ký hiệu rune của người lùn nóng rát khi bạn cố sao chép chúng, và các lề trang đầy tên - mỗi tên đều bị gạch chéo. Trang cuối để trống. Tên của bạn sẽ khớp hoàn hảo.</string>
+    <string name="BookOfTheRitual_Name">Sách nghi thức</string>
     <string name="BookOfTheRitual_RatKing">Chiếc vương miện hút trọn nghi lễ - và ngươi không còn là người đội nó. Sàn nhà trải nghiệm ra Vua Chuột là gì.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Khi ném vào kẻ địch, vũ khí gỗ cong, phẳng này sẽ quay trở lại tay người ném.</string>
@@ -1891,6 +1893,7 @@ by drazool from reddit</string>
     <string name="Roar_Name">Gầm thét</string>
     <string name="RogueArmor_ACSpecial">BOM KHÓI</string>
     <string name="RogueArmor_Desc">Khi mặc bộ trang phục tối này, một kẻ gian có thể thực hiện một chiêu bài gọi là \&quot;bom khói\&quot; (dù không dùng chất nổ thật): hắn làm mù những kẻ thù nhìn thấy hắn và nhảy sang một bên.</string>
+    <string name="RogueArmor_Fov">Bạn chỉ có thể nhảy đến một vị trí trống trong tầm nhìn của mình</string>
     <string name="RogueArmor_Name">trang phục trộm</string>
     <string name="RogueArmor_NotRogue">Chỉ trộm mới có thể dùng giáp này!</string>
     <string name="RogueArmor_Prompt">Chọn một vị trí để nhảy đến</string>
@@ -2684,6 +2687,7 @@ by drazool from reddit</string>
     <string name="WndLibrary_Codex_Btn">Truyện kể</string>
     <string name="WndLibrary_Group_Food">Thức ăn</string>
     <string name="WndLibrary_Group_Other">Khác</string>
+    <string name="WndLibrary_Group_Potions">Thuốc</string>
     <string name="WndLibrary_Items_Btn">Vật phẩm</string>
     <string name="WndLibrary_Levels_Btn">Hầm ngục</string>
     <string name="WndLibrary_Mobs_Btn">Quái vật</string>
@@ -3146,6 +3150,10 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
 
 
 

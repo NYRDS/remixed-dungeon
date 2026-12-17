@@ -699,6 +699,7 @@
     <string name="Level_TileSummoningTrap">فخ الاستدعاء</string>
     <string name="Level_TileWell">بئر</string>
     <string name="LevitationBuff_Info">يطفو الجسم فوق الأرض متجنبًا الفخاخ وغيرها من المخاطر الأرضية.</string>
+    <string name="LibrarianNPC_Desc">شخص خجول جداً، يرتدي سترة غريبة المظهر وزوجاً سميكاً من النظارات.</string>
     <string name="LibrarianNPC_Gender">masculine</string>
     <string name="LibrarianNPC_Message_Not_Ready">أ... أعتذر، ال... المكتبة ليست مفتوحة... بعد\.</string>
     <string name="LibrarianNPC_Name">أمين المكتبة</string>
@@ -1550,6 +1551,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

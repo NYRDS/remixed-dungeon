@@ -1510,6 +1510,7 @@
     <string name="town_deco_tree_desc">מתעוררת תחושה מוזרה כשמביטים בעץ החי והשליו הזה. הרי לא רחוק מכאן שוכן מבוך מלא באימה ומוות.</string>
     <string name="town_deco_vat_name">מיכל</string>
     <string name="town_deco_wall_beam_desc">משמש כתמיכה נאמנה למבנה זה</string>
+    <string name="town_deco_wall_beam_name">קורה</string>
     <string name="town_deco_wall_brazier_name">מחבת בעירה</string>
     <string name="town_deco_wall_candles_desc">נרות כבויים, שמהם עדיין נודף ניחוח נעים.</string>
     <string name="town_deco_wall_candles_name">נרות</string>
@@ -1856,6 +1857,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
