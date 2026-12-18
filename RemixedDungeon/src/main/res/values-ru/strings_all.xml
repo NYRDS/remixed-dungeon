@@ -2804,6 +2804,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndTranslationLoad_Title">Перевод</string>
     <string name="WndTranslationLoad_Body">Перевод (%s) ещё не установлен. Пока пакет перевода не загружен, игра использует английский текст.</string>
     <string name="WndTranslationLoad_Hint">Пакеты перевода берите из каталога модов (кнопка «Моды» на титульном экране) или скопируйте в папку mods.</string>
+    <string name="WndTranslationLoad_Use">Использовать: %s</string>
+    <string name="WndTranslationLoad_Download">Скачать %s</string>
     <string name="WndModSelect_ReallyDelete">Точно удалить?</string>
     <string name="WndModsDisclaimer_install">Установить локальный мод.</string>
     <string name="WndModsDisclaimer_manage">Управление списком модов.</string>

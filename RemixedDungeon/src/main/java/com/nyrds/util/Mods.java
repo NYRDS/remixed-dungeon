@@ -193,4 +193,21 @@ public class Mods {
         return availableMods;
     }
 
+    /**
+     * Catalog entries listed under a specific language prefix
+     * (known_mods.&lt;lang&gt;) - the translation-pack shelf: packs are
+     * ordinary downloadable mods whose payload is strings_&lt;lang&gt;.json.
+     * Empty when the catalog has no shelf for the language (or no catalog).
+     */
+    @NotNull
+    public static Map<String, ModDesc> getCatalogPacksFor(@NotNull String lang) {
+        Map<String, ModDesc> ret = new HashMap<>();
+        try {
+            updateAvailableModsList(lang, ret);
+        } catch (JSONException e) {
+            EventCollector.logException(e);
+        }
+        return ret;
+    }
+
 }

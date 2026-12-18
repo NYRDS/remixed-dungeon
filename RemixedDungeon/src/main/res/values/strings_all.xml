@@ -2822,6 +2822,8 @@ Your opinion matters!</string>
     <string name="WndTranslationLoad_Title">Translation</string>
     <string name="WndTranslationLoad_Body">The %s translation is not installed yet. The game falls back to English until a translation pack is loaded.</string>
     <string name="WndTranslationLoad_Hint">Translation packs come from the mod catalog (Mods button on the title screen) or can be copied into the mods folder.</string>
+    <string name="WndTranslationLoad_Use">Use %s</string>
+    <string name="WndTranslationLoad_Download">Download %s</string>
     <string name="WndModSelect_ReallyDelete">Really delete?</string>
     <string name="WndModsDisclaimer_install">Install local mod</string>
     <string name="WndModsDisclaimer_manage">Manage mods list</string>
