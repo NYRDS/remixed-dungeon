@@ -2814,6 +2814,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndSadGhost_Rat">Oui ! Cette créature infâme est vaincue et je peux enfin reposer en paix... Je vous prie d\'accepter l\'un de ces objets, ils vous seront peut-être utiles pendant votre voyage...</string>
     <string name="WndSadGhost_Rose">Oui ! OUI !!! C\'est ça ! Donnez la moi ! Vous pouvez prendre l\'un de ces objets, ils vous seront peut-être utiles pendant votre voyage...</string>
     <string name="WndSadGhost_Wepon">Arme du fantôme</string>
+    <string name="WndSaveSlotSelect_Broken">Sauvegarde corrompue</string>
     <string name="WndSaveSlotSelect_Delete_No">Non</string>
     <string name="WndSaveSlotSelect_Delete_Title">Etes vous sur de vouloir supprimer cette sauvegarde ?</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Oui, supprimez moi ça!</string>
@@ -3193,6 +3194,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

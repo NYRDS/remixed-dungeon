@@ -352,6 +352,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="BoneSaw_Name">Piła chirurgiczna</string>
     <string name="BoneShard_Info">Ostry fragment kości pozyskany z pokonanego wroga. Te odłamki są zaskakująco trwałe i przydatne w rzemiośle.</string>
     <string name="BoneShard_Name">Odłamek kości</string>
+    <string name="BookOfTheRitual_Name">Księga Rytuału</string>
     <string name="BookOfTheRitual_RatKing">Korona wypija rytuał – i przestajesz być tym, kto ją nosi. Poszczególna podłoga dowiaduje się, czym jest Król Szczurów.</string>
     <string name="BookOfTheRitual_Story">Rytuał jest prosty. Imena w marginesie to jego cena. Teraz rozumiesz, dlaczego gliniowa oprawa nie pali: spłonęła raz i pamięta.\nResztę tekstu odmowisz przeczytać na głos.</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -3206,6 +3207,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 

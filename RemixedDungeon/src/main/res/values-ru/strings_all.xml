@@ -1222,6 +1222,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Journal_Garden">Сад</string>
     <string name="Journal_Ghost">Печальный призрак</string>
     <string name="Journal_Imp">Амбициозный бес</string>
+    <string name="Journal_Librarian2">Охота за кодексом</string>
     <string name="Journal_Librarian4">Книга Ритуала</string>
     <string name="Journal_PlagueDoctorNPC">Чумной доктор</string>
     <string name="Journal_ScarecrowNPC">Пугало</string>
@@ -3248,6 +3249,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

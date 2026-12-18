@@ -1351,6 +1351,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="LibrarianNPC_Message_Not_Ready">Lo... Lo siento, la biblioteca no esta abierta... aún.</string>
     <string name="LibrarianNPC_Name">bibliotecario</string>
     <string name="LibrarianNPC_Name_Objective">bibliotecario</string>
+    <string name="LibrarianQuest_1_Epilogue">*Las páginas se resquebrajan, una a una, y la estantería exhala un siglo de humos rancias.\nEspléndido. Aquí - dos pergaminos en blanco de mi propia reserva, y el estilo: inscribe el vacío con él, y lo arcano decidirá el hechizo por ti. El papel es barato, el conocimiento no. Vuelve cuando se asiente el polvo... Tendré más trabajo para ti.</string>
     <string name="LibrarianQuest_2_Prologue">¿Quieres más? ¡Ja! Bien, sabía que me caías bien. Los libros que sobrevivieron al envenenamiento por vapores fueron llevados: los eruditos los dejaron caer en las profundidades bajo las alcantarillas, y las estanterías de allí se los tragaron enteros.\nAquí, toma mi viejo monóculo. Póntelo, alza la vista hacia cualquier estantería de allí abajo... la lente ve lo que se esconde detrás de los libros, y una estantería examinada a veces entrega un códice. Tráeme _tres códices_ y te mostraré cómo es una lente de verdad.</string>
     <string name="LibrarianQuest_3_Epilogue">*El bibliotecario abre el libro de hechizos, y por un buen rato no dice nada en absoluto.*\nRunas enanas... así que ESE es el lugar al que fue. Esto es magia de batalla enana, la clase que ardía bajo las montañas - compañía peligrosa, pero exactamente lo que mi investigación necesitaba.\nToma el Tomo del Conocimiento - los estantes superiores están abiertos para ti ahora. El portal en la sala de lectura conduce hacia arriba; ve, ve lo que una biblioteca puede ser.</string>
     <string name="LibrarianQuest_3_Prologue">Mis estudios se han estancado. Cada pista termina en la misma brecha: la magia de las antiguas batallas, y no queda ni una sola página sobreviviente al respecto.\nExcepto una. Los chamanes gnoll de las cuevas robaron un _libro de hechizos_ de un aventurero muerto - he visto las chispas que balbucean, ese libro es REAL. Recupéralo para mí. A cambio: mi _Tomo del Conocimiento_... y el camino arriba, que desbloquearé para ti personalmente.</string>
@@ -3183,6 +3184,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

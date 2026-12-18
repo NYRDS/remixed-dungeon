@@ -2702,6 +2702,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WndLibrary_Catalogue_Instruction">以下のカテゴリーからお選びください。</string>
     <string name="WndLibrary_Catalogue_Title">図書館</string>
     <string name="WndLibrary_Codex_Btn">ストーリー</string>
+    <string name="WndLibrary_Group_Scrolls">巻物</string>
     <string name="WndLibrary_Items_Btn">アイテム</string>
     <string name="WndLibrary_Levels_Btn">ダンジョン</string>
     <string name="WndLibrary_Mobs_Btn">モンスター</string>
@@ -3166,6 +3167,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

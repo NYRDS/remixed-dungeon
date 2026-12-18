@@ -59,6 +59,7 @@
     <string name="Amulet_Name">Bùa Yendor</string>
     <string name="Anathema_Info">Lời tuyên phạt. Kẻ địch bị đánh dấu nhận gấp một nửa sát thương từ mọi nguồn — xác sống và quỷ bị đánh dấu lâu hơn.</string>
     <string name="Anathema_Name">Anathema</string>
+    <string name="AncientSpellBook_Info">Một cuốn sách nặng nề, rách nát sau bao đường xa. Bìa sách do gnoll làm, nhưng trang sách thì không - người viết cuốn này biết những chữ cái mà các bộ lạc chưa bao giờ biết.</string>
     <string name="AncientSpellBook_Name">cuốn sách phép thuật cổ xưa</string>
     <string name="AnesthesiaBuff_Info">Không cảm thấy đau và không tỉnh dậy từ các cuộc tấn công, nhưng vẫn nhận sát thương.</string>
     <string name="AnesthesiaBuff_Name">Gây mê</string>
@@ -1670,6 +1671,7 @@ by drazool from reddit</string>
     <string name="PoisonBuff_Name">Bị Độc</string>
     <string name="Poison_Death">Bạn đã chết vì độc...</string>
     <string name="Poison_Name_0">Độc %s</string>
+    <string name="Poison_Name_1">%s Độc</string>
     <string name="Poison_Name_2">Độc %s</string>
     <string name="PortalExit_Desc">Cổng dịch chuyển này sẽ đưa bạn đến tầng đầu tiên của %s.</string>
     <string name="PortalExit_Desc_IceCaves">Hang băng</string>
@@ -3152,6 +3154,8 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 
