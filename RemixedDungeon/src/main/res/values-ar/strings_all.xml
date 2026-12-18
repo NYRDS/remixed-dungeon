@@ -379,6 +379,7 @@
     <string name="Displacement_Txt">%s الإزاحة</string>
     <string name="DoctorArmor_Info">تسمح هذه الدروع الخاصة بطبيب الطاعون باستخدام قدرة \&quot;سحابة الميزما\&quot;، التي تطلق غازاً ساماً يسمم ويضعف ويشوش الأعداء. الطبيب، المحمي بقناعه، منيع ضد هذه التأثيرات.</string>
     <string name="DoctorArmor_Name">ثوب الطبيب</string>
+    <string name="DoctorSpecial">سحابة الميسما</string>
     <string name="DogeMask_Name">قناع دوغ</string>
     <string name="DreadKnight_Gender">masculine</string>
     <string name="DreadKnight_Name">فارس الرعب</string>
@@ -1560,6 +1561,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

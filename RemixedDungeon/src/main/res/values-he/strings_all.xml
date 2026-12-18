@@ -1374,6 +1374,7 @@
     <string name="WndSettings_Music">מוזיקה</string>
     <string name="WndSettings_Quickslots">חריצי גישה מהירה</string>
     <string name="WndSettings_RecordVideo">הקלטת וידאו</string>
+    <string name="WndSettings_ScaleUp">הגדל ממשק משתמש</string>
     <string name="WndSettings_SecondQuickslot">חריץ שני</string>
     <string name="WndSettings_SelectLanguage">בחר שפה</string>
     <string name="WndSettings_SwitchLand">עבור למצב אופקי</string>
@@ -1863,6 +1864,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

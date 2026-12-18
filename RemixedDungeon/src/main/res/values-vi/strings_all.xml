@@ -342,6 +342,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BookOfTheRitual_Info">Một cuốn sách mỏng đóng bằng đất nung. Các ký hiệu rune của người lùn nóng rát khi bạn cố sao chép chúng, và các lề trang đầy tên - mỗi tên đều bị gạch chéo. Trang cuối để trống. Tên của bạn sẽ khớp hoàn hảo.</string>
     <string name="BookOfTheRitual_Name">Sách nghi thức</string>
     <string name="BookOfTheRitual_RatKing">Chiếc vương miện hút trọn nghi lễ - và ngươi không còn là người đội nó. Sàn nhà trải nghiệm ra Vua Chuột là gì.</string>
+    <string name="BookOfTheRitual_Survived">Những lời ngữ cố gắng tiêu diệt bạn - nhưng thất bại. Bạn quỳ gối nơi đâu đó rạng ngời, cơ thể suýt rơi vỡ... nhưng vẫn còn kiên cường.</string>
+    <string name="Bookshelf_Found">Sau những cuốn sách bạn phát hiện %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Khi ném vào kẻ địch, vũ khí gỗ cong, phẳng này sẽ quay trở lại tay người ném.</string>
     <string name="Boomerang_Name">boomerang</string>
@@ -1236,6 +1238,7 @@ by drazool from reddit</string>
     <string name="King_SpareAsk">Vua già quỳ xuống, thở dốc dới. Mạng sống của ông là của ngươi - ngươi sẽ làm gì với nó?</string>
     <string name="King_Spare_No">Kết liễu hắn</string>
     <string name="King_Spare_Yes">Tha cho vị vua</string>
+    <string name="King_Spared">Vua Lùn hạ rìu của mình.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Một mảnh sắt được uốn cong để vừa khít quanh các ngón tay.</string>
     <string name="Knuckles_Name">cặp đấm</string>
@@ -1263,6 +1266,7 @@ by drazool from reddit</string>
     <string name="LastLevel_TileDescStatue">Cột này được làm từ sọ người thật sự. Tuyệt vời.</string>
     <string name="LastLevel_TileDescWater">Nó trông giống như nham thạch, nhưng lạnh và có lẽ an toàn để chạm.</string>
     <string name="LastLevel_TileGrass">Rêu than</string>
+    <string name="LastLevel_TileHighGrass">Nấm Than</string>
     <string name="LastLevel_TileStatue">Cột trụ</string>
     <string name="LastLevel_TileWater">Dung nham lạnh</string>
     <string name="LastRites_Info">Một lễ an táng được tổ chức tại một nơi. Tất cả quỷ trong vòng hai ô từ nó bị thiêu đốt và suy yếu.</string>
@@ -1337,6 +1341,7 @@ by drazool from reddit</string>
     <string name="LibrarianNPC_Name">thủ thư</string>
     <string name="LibrarianNPC_Name_Objective">thủ thư</string>
     <string name="LibrarianQuest_1_Epilogue">*Các trang sách nứt vỡ, từng trang một, và kệ sách thở ra một trăm năm khói bụi cũ kỹ.*\nTuyệt vời. Đây - hai cuộn thư trắng từ kho của ta, và chiếc bút mồi: hãy khắc lên trang trắng, và huyền bí sẽ quyết định phép thuật cho ngươi. Giấy rẻ, tri thức thì không. Hãy quay lại khi bụi bặm lắng xuống... ta sẽ có thêm việc cho ngươi.</string>
+    <string name="LibrarianQuest_1_Prologue">Ôi! Một khách... Xin thứ cho sự lộn xộn. Ta là người gìn giữ thư viện này, và thư viện... không khỏe.\nNửa số quyển sách cổ bị dính chặt: một nhà thuật thuật nào đó đã dùng các kệ sách như giá đỡ bình thuốc, và hơi độc làm dính các trang lại. _Thuốc Tinh Khiết_ tan chảy lớp vỏ đó - ba bình đủ cho kệ đầu tiên.\nVà một lời cảnh báo: đừng rắc _Thuốc Bay_ lung tung, bất kể màu sắc nó nói gì - bụi sẽ lơ lửng, chứ không làm sạch. Mang cho ta sự tinh khiết, và ta sẽ trả bằng cuộn giấy trắng, thích hợp cho bút huyền bí.</string>
     <string name="LibrarianQuest_2_Epilogue">*Thủ thư lướt qua các bản mã, gật gù ở mỗi trang.*\nVâng... vâng! Chúng đã tồn tại. Và bạn đã xứng đáng nhận phần thưởng này: chiếc đơn kính của chính tôi, được mài giũa đến mức lấp lánh. Với nó, một kệ sách cho ra không chỉ các bản mã - còn cả các cuốn thư cuốn, trôi lững lờ sau những cuốn sách. Giữ nó bên cạnh, giữ nó sạch sẽ. Và hãy tiếp tục đọc.</string>
     <string name="LibrarianQuest_2_InProgress">Những quyển pháp bản, nhớ kỹ - _ba quyển_. Đeo kính đơn, tìm một cái kệ sách sâu trong lòng hang, và xem xét nó; những gì lăng kính tìm thấy, kệ sách sẽ cho. Mất kính đơn? Lấy cái khác, tôi có một ngăn kéo đầy. Chỉ cần... mang pháp bản của tôi về nhà.</string>
     <string name="LibrarianQuest_2_Prologue">Bạn muốn thêm? Haha! Tốt - tôi biết là sẽ thích bạn. Những cuốn sách sống sót sau đợt độc hơi đã bị mang đi: các học giả làm rơi chúng xuống sâu dưới cống, và những kệ sách đó đã nuốt chửng hết chúng.\nĐây - lấy chiếc kính đơn cũ của tôi đi. Đeo nó, cầm nó trước bất kỳ kệ sách nào ở đó... ống kính nhìn thấy những gì ẩn sau sách, và một kệ sách được kiểm tra đôi khi cho ra một tài liệu. Mang cho tôi _ba tài liệu_ và tôi sẽ chỉ cho bạn một ống kính thật trông như thế nào.</string>
@@ -1668,6 +1673,7 @@ by drazool from reddit</string>
     <string name="PlayerId_idle">Gửi mã trong tin nhắn cho tác giả trên trang web bạn đã đăng ký, sau đó nhấn Kiểm tra.</string>
     <string name="PlayerId_linked">Quảng cáo bị tắt và đặc quyền được kích hoạt cho đến %s.</string>
     <string name="PlayerId_noBinding">Chưa có trạng thái hoạt động nào được liên kết với mã này. Nếu bạn vừa gửi mã, hãy đợi một chút và kiểm tra lại.</string>
+    <string name="PlayerId_row">ID Người Chơi</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Một giọt chất độc chết người lấp lánh trên đầu mũi tên này.</string>
     <string name="PoisonArrow_Name">mũi tên độc</string>
@@ -3159,6 +3165,13 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
 
 
 
