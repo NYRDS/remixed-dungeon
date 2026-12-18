@@ -168,7 +168,12 @@ end
 
 local nextCallbackId = _G.WindowCallbacksNextId or 1
 
-local function register(callback)
+-- track (when called with a list) collects the ids window.lua must free when
+-- the window hides - the sticky widgets' callbacks (grids, icontext, sticky
+-- buttons, settings) stay registered while the window lives and are freed by
+-- the onHide wrapper; the shared button dispatcher and the onHide id are
+-- one-shot (GameLoop.callWindowCallback consumes them)
+local function register(callback, track)
     if type(callback) ~= "function" then
         return 0
     end
@@ -176,29 +181,35 @@ local function register(callback)
     nextCallbackId = nextCallbackId + 1
     _G.WindowCallbacksNextId = nextCallbackId
     _G.WindowCallbacks[id] = callback
+    if track then
+        track[#track + 1] = id
+    end
     return id
 end
 
 -- collect onClick handlers in the same document order java numbers buttons
 -- (rows may be raw java widgets - skipped here)
-local function collect(node, callbacks)
+local function collect(node, callbacks, stats)
     if type(node) ~= "table" then
         return
     end
     if node.h then
         for _, child in ipairs(node.h) do
-            collect(child, callbacks)
+            collect(child, callbacks, stats)
         end
     elseif node.v then
         for _, child in ipairs(node.v) do
-            collect(child, callbacks)
+            collect(child, callbacks, stats)
         end
     elseif node.scroll and node.scroll.rows then
         for _, child in ipairs(node.scroll.rows) do
-            collect(child, callbacks)
+            collect(child, callbacks, stats)
         end
     elseif node.button and node.button.onClick then
         callbacks[#callbacks + 1] = node.button.onClick
+        if not node.button.sticky and stats then
+            stats.oneShot = stats.oneShot + 1
+        end
     end
 end
 
@@ -206,47 +217,54 @@ end
 -- callbacks - tapping does NOT hide the window (the tapped info window
 -- stacks on top, a selected recipe row just re-shows). Rows may nest in
 -- h/v boxes and scroll zones, so the walk recurses like java's collect
-local function wireIconText(rows)
+local function wireIconText(rows, track)
     for _, row in ipairs(rows or {}) do
         if type(row) == "table" then
             if row.icontext then
-                row.icontext.callback = register(row.icontext.onClick)
+                row.icontext.callback = register(row.icontext.onClick, track)
             end
             if row.sprites then
-                row.sprites.callback = register(row.sprites.onClick)
+                row.sprites.callback = register(row.sprites.onClick, track)
             end
             if row.grid then
-                row.grid.callback = register(row.grid.onCell)
+                row.grid.callback = register(row.grid.onCell, track)
                 -- the long-press callback travels by its own id (the java
                 -- cell treats 0 = none, so an absent onCellLong stays inert)
-                row.grid.longCallback = register(row.grid.onCellLong)
+                row.grid.longCallback = register(row.grid.onCellLong, track)
             end
             if row.imageButton then
-                row.imageButton.callback = register(row.imageButton.onClick)
+                row.imageButton.callback = register(row.imageButton.onClick, track)
             end
             if row.iconButton then
-                row.iconButton.callback = register(row.iconButton.onClick)
+                row.iconButton.callback = register(row.iconButton.onClick, track)
             end
             -- settings widgets (windows r2 s6): these fire REPEATEDLY through
             -- callWindowCallbackRet - the id stays registered, and a returned
             -- string applies as the widget label (selector re-label pattern)
             if row.checkbox then
-                row.checkbox.onClick = register(row.checkbox.onClick)
+                row.checkbox.onClick = register(row.checkbox.onClick, track)
             end
             if row.selector then
-                row.selector.onPlus    = register(row.selector.onPlus)
-                row.selector.onMinus   = register(row.selector.onMinus)
-                row.selector.onDefault = register(row.selector.onDefault)
+                row.selector.onPlus    = register(row.selector.onPlus, track)
+                row.selector.onMinus   = register(row.selector.onMinus, track)
+                row.selector.onDefault = register(row.selector.onDefault, track)
             end
             if row.slider then
-                row.slider.onChange = register(row.slider.onChange)
+                row.slider.onChange = register(row.slider.onChange, track)
+            end
+            if row.button and row.button.sticky and row.button.onClick then
+                -- a sticky button stays on screen and re-taps: it gets its own
+                -- repeatable id (java prefers it over the shared one-shot
+                -- dispatcher, which the first consuming click would kill for
+                -- every later button of the window - bd r2hp)
+                row.button.persistentCallback = register(row.button.onClick, track)
             end
             if row.h then
-                wireIconText(row.h)
+                wireIconText(row.h, track)
             elseif row.v then
-                wireIconText(row.v)
+                wireIconText(row.v, track)
             elseif row.scroll then
-                wireIconText(row.scroll.rows)
+                wireIconText(row.scroll.rows, track)
             end
         end
     end
@@ -256,24 +274,30 @@ end
 function window.build(spec)
     spec = spec or {}
 
-    wireIconText(spec.rows)
+    local tracked = {}
+    wireIconText(spec.rows, tracked)
     for _, tab in ipairs(spec.tabs or {}) do
-        wireIconText(tab.rows)
+        wireIconText(tab.rows, tracked)
     end
 
     local callbacks = {}
+    local stats = { oneShot = 0 }
     for _, row in ipairs(spec.rows or {}) do
-        collect(row, callbacks)
+        collect(row, callbacks, stats)
     end
     for _, tab in ipairs(spec.tabs or {}) do
         for _, row in ipairs(tab.rows or {}) do
-            collect(row, callbacks)
+            collect(row, callbacks, stats)
         end
     end
 
-    -- one dispatcher per window: java passes the button index
+    -- one dispatcher per window: java passes the button index. The dispatcher
+    -- is one-shot (the first consuming click kills it), so it only earns its
+    -- registry entry when some button actually hides the window - a purely
+    -- sticky window (settings/charWnd) re-taps its buttons forever and would
+    -- strand the dispatcher + every captured row closure on the first click
     local callbackId = 0
-    if #callbacks > 0 then
+    if #callbacks > 0 and stats.oneShot > 0 then
         callbackId = register(function(index)
             local fn = callbacks[index]
             if fn then
@@ -285,16 +309,21 @@ function window.build(spec)
     -- java reads onHide as a callback id. r4-r5 bug: the raw function never
     -- crossed (it is not an int, the key stayed 0) and the hook never fired -
     -- the trade window's bag refresh was silently dead. r6a: registered here.
+    -- r8: the wrapper also frees the sticky widgets' ids - they stay
+    -- registered while the window lives (grids/icontext/sticky buttons must
+    -- re-tap), and would leak the captured cells/items if nothing cleared
+    -- them when the window went away (bd r2hp)
     local id = spec.id
-    local onHideFn = spec.onHide
-    if id then
-        -- the registry clears itself on hide, then the user hook runs
-        local userFn = onHideFn
-        onHideFn = function()
+    local userFn = spec.onHide
+    local onHideFn = function()
+        if id then
             _G.ScriptedWindows[id] = nil
-            if type(userFn) == "function" then
-                userFn()
-            end
+        end
+        for _, freedId in ipairs(tracked) do
+            _G.WindowCallbacks[freedId] = nil
+        end
+        if type(userFn) == "function" then
+            userFn()
         end
     end
     local onHideId = register(onHideFn)

@@ -486,9 +486,27 @@ public class GameLoop {
     }
 
     // lua-side modal dialogs (scripts/lib/window.lua) keep their callbacks in
-    // _G.WindowCallbacks under a counter id; one-shot, like the item selector above
+    // _G.WindowCallbacks under a counter id. One-shot: the consuming dispatch
+    // serves only the widgets whose window dies with the interaction - the
+    // hide-on-click button (the click hides first, the callback runs after)
+    // and the onHide hook itself. window.lua frees the sticky widgets' ids on
+    // their window's hide, so nothing leaks here either way.
     @LuaInterface
     public static void callWindowCallback(int callbackId, Object... params) {
+        if (invokeWindowCallback(callbackId, params)) {
+            LuaEngine.getGlobals().get("WindowCallbacks").set(callbackId, LuaValue.NIL);
+        }
+    }
+
+    // the repeatable dispatch for the sticky widgets - grids, icontext rows,
+    // image/icon buttons and sticky buttons live on windows that stay open
+    // and must keep answering taps (the one-shot dispatch left every bag tap
+    // after the first one dead - bd r2hp)
+    public static void callWindowCallbackPersistent(int callbackId, Object... params) {
+        invokeWindowCallback(callbackId, params);
+    }
+
+    private static boolean invokeWindowCallback(int callbackId, Object... params) {
         LuaValue callbacks = LuaEngine.getGlobals().get("WindowCallbacks");
 
         if (callbacks != null && callbacks.istable()) {
@@ -500,10 +518,10 @@ public class GameLoop {
                 }
 
                 callback.invoke(luaParams);
-
-                callbacks.set(callbackId, LuaValue.NIL);
+                return true;
             }
         }
+        return false;
     }
 
     // the settings widgets (checkbox/selector/slider in ScriptedWindow) fire

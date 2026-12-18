@@ -114,13 +114,26 @@ public class WndBag {
 		}
 	}
 
-	// the old updateItems: re-show the live lua bag (any refresh of an open bag)
+	// the old updateItems: re-show the live lua bag (any refresh of an open bag).
+	// The old java window rebuilt its grid in place; the lua one rebuilds by
+	// re-showing, so the stale live bag is hidden first - showing over it
+	// would stack a second bag that outlives the refresh (bd r2hp)
 	@LuaInterface
 	public static void updateItems() {
 		if (!hasLiveBag()) {
 			return;
 		}
-		ScriptedWindow.show("wndBag", liveOwner, liveSpecBag, liveListener, liveMode, liveTitle, liveEntityNames);
+		Window  old  = liveBag.get();
+		Char    owner      = liveOwner;
+		Bag     specBag    = liveSpecBag;
+		Listener listener  = liveListener;
+		Mode    mode       = liveMode;
+		String  title      = liveTitle;
+		String[] entities  = liveEntityNames;
+
+		old.hide(); // fires the lua onHide - clears the live-bag registration
+
+		ScriptedWindow.show("wndBag", owner, specBag, listener, mode, title, entities);
 	}
 
 	public static boolean hasLiveBag() {
@@ -190,6 +203,7 @@ public class WndBag {
 	}
 
 	// the ItemButton.placeItem enable switch: is the item selectable in this mode
+	@LuaInterface
 	public static boolean modeEnables(@NotNull Item item, @NotNull Mode mode, String @Nullable [] entityNames) {
 		switch (mode) {
 			case ALL:
@@ -238,11 +252,13 @@ public class WndBag {
 	}
 
 	// the old hideOnSelect: the shop modes keep the bag open on selection
+	@LuaInterface
 	public static boolean hideOnSelect(@NotNull Mode mode) {
 		return !(mode == Mode.FOR_SALE || mode == Mode.FOR_BUY);
 	}
 
 	// the bag-mode alchemy badge gate (ItemButton's ALL/QUICKSLOT semantics)
+	@LuaInterface
 	public static boolean modeShowsAlchemy(@NotNull Mode mode) {
 		return mode == Mode.ALL || mode == Mode.QUICKSLOT;
 	}

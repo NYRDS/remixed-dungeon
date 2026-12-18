@@ -27,10 +27,16 @@ end
 
 function wndItem.show(item, actor, withActions)
 	local rows = {
-		{ icon = item, title = RPD.JavaUtils:capitalize(item:toString()),
-		  color = RPD.TradeHelper:titleColor(item) },
+		{ icon = item, title = RPD.JavaUtils:capitalize(item:toString()) },
 		{ text = item:info() },
 	}
+
+	-- the item level tint (TradeHelper.titleColor: 0 = none - hardlight(0)
+	-- would paint the title black, the java WndItem only tinted level != 0)
+	local titleColor = RPD.TradeHelper:titleColor(item)
+	if titleColor ~= 0 then
+		rows[1].color = titleColor
+	end
 
 	-- the java debug line appended to the info (cooldown + owner kind)
 	if RPD.Util:isDebug() then

@@ -434,7 +434,17 @@ public class ScriptedWindow extends Window {
         if (button.istable()) {
             String label = button.get("label").tojstring();
             final int index = buttons.size() + 1;
-            SButton btn = new SButton(label, () -> GameLoop.callWindowCallback(callbackId, index));
+            // a sticky button stays on screen and re-taps: window.lua gives it
+            // its own repeatable id - the shared dispatcher is one-shot, the
+            // first consuming click would leave every later button dead
+            final int stickyCallbackId = button.get("persistentCallback").optint(0);
+            SButton btn = new SButton(label, () -> {
+                if (stickyCallbackId > 0) {
+                    GameLoop.callWindowCallbackPersistent(stickyCallbackId, index);
+                } else {
+                    GameLoop.callWindowCallback(callbackId, index);
+                }
+            });
 
             LuaValue bWidth = button.get("width");
             String w = bWidth.tojstring();
@@ -515,7 +525,7 @@ public class ScriptedWindow extends Window {
                 ? PixelScene.createMultilineHighlighted(str(node.get("text")), fontSize(node))
                 : PixelScene.createMultiline(str(node.get("text")), fontSize(node));
         LuaValue color = node.get("color");
-        if (color.isnumber()) {
+        if (color.isnumber() && color.toint() != 0) {
             text.hardlight(color.toint());
         }
         text.maxWidth(node.get("maxWidth").optint(innerWidth));
@@ -556,10 +566,13 @@ public class ScriptedWindow extends Window {
         addAfter(circle, chrome);
     }
 
-    // icon-row title color: item level tint, e.g. ItemSlot.UPGRADED / DEGRADED
+    // icon-row title color: item level tint (ItemSlot.UPGRADED / DEGRADED).
+    // 0 = "no tint" (TradeHelper:titleColor's plain-case sentinel) - it must
+    // not reach hardlight(0), which paints the label black: the java WndItem
+    // only tinted when the level was known and non-zero (bd r2hp)
     private static void titleColor(LuaValue node, TitleBar titlebar) {
         LuaValue color = node.get("color");
-        if (color.isnumber()) {
+        if (color.isnumber() && color.toint() != 0) {
             titlebar.color(color.toint());
         }
     }
@@ -1341,7 +1354,7 @@ public class ScriptedWindow extends Window {
                 add(new TouchArea(0, 0, width, height) {
                     @Override
                     protected void onClick(Touchscreen.Touch touch) {
-                        GameLoop.callWindowCallback(callbackId, 0);
+                        GameLoop.callWindowCallbackPersistent(callbackId, 0);
                     }
                 });
             }
@@ -1573,8 +1586,10 @@ public class ScriptedWindow extends Window {
 
         @Override
         protected void onClick() {
+            // the bag stays open across taps (item popups, shop dialogs stack
+            // on top) - the cell callback must survive its own fires
             if (callbackId > 0 && contentPresent()) {
-                GameLoop.callWindowCallback(callbackId, cellIndex);
+                GameLoop.callWindowCallbackPersistent(callbackId, cellIndex);
             }
         }
 
@@ -1583,7 +1598,7 @@ public class ScriptedWindow extends Window {
         @Override
         protected boolean onLongClick() {
             if (longCallbackId > 0 && contentPresent()) {
-                GameLoop.callWindowCallback(longCallbackId, cellIndex);
+                GameLoop.callWindowCallbackPersistent(longCallbackId, cellIndex);
                 return true;
             }
             return false;
@@ -1789,7 +1804,7 @@ public class ScriptedWindow extends Window {
         @Override
         protected void onClick() {
             if (callbackId > 0) {
-                GameLoop.callWindowCallback(callbackId, 0);
+                GameLoop.callWindowCallbackPersistent(callbackId, 0);
             }
         }
     }
@@ -1830,14 +1845,14 @@ public class ScriptedWindow extends Window {
             add(new TouchArea(label) {
                 @Override
                 protected void onClick(Touchscreen.Touch touch) {
-                    GameLoop.callWindowCallback(callbackId, 0);
+                    GameLoop.callWindowCallbackPersistent(callbackId, 0);
                 }
             });
             if (icon != null) {
                 add(new TouchArea(icon) {
                     @Override
                     protected void onClick(Touchscreen.Touch touch) {
-                        GameLoop.callWindowCallback(callbackId, 0);
+                        GameLoop.callWindowCallbackPersistent(callbackId, 0);
                     }
                 });
             }
@@ -1845,7 +1860,7 @@ public class ScriptedWindow extends Window {
                 add(new TouchArea(rightLabel) {
                     @Override
                     protected void onClick(Touchscreen.Touch touch) {
-                        GameLoop.callWindowCallback(callbackId, 0);
+                        GameLoop.callWindowCallbackPersistent(callbackId, 0);
                     }
                 });
             }
@@ -1931,7 +1946,7 @@ public class ScriptedWindow extends Window {
         @Override
         protected void onClick() {
             if (callbackId > 0) {
-                GameLoop.callWindowCallback(callbackId, 0);
+                GameLoop.callWindowCallbackPersistent(callbackId, 0);
             }
         }
     }

@@ -26,6 +26,10 @@ local function doBuy(item, shop, n)
     -- true = whole stack bought, the shop restocks; false = partial, re-show
     if RPD.TradeHelper:buy(item, shop, n) then
         RPD.TradeHelper:restock(shop)
+        -- post-transaction refresh: the dialog's onHide refresh ran BEFORE
+        -- this click's transaction (the button hides first) - the bag would
+        -- keep showing the just-bought stack and miss the restock
+        RPD.TradeHelper:refreshBag()
     else
         tradeItem.show(item, shop, true)
         RPD.TradeHelper:refreshBag() -- the re-shown window replaced this one
@@ -34,8 +38,13 @@ end
 
 local function doSell(item, shop, n)
     -- 0 = partial stack, re-show; 1 = whole stack gone; 2 = cannot unequip
-    if RPD.TradeHelper:sell(item, shop, n) == 0 then
+    local sold = RPD.TradeHelper:sell(item, shop, n)
+    if sold == 0 then
         tradeItem.show(item, shop, false)
+        RPD.TradeHelper:refreshBag()
+    elseif sold == 1 then
+        -- the sold stack must leave the bag (the dialog's onHide refresh ran
+        -- before this click's transaction - the button hides first)
         RPD.TradeHelper:refreshBag()
     end
 end

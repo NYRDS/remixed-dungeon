@@ -166,6 +166,7 @@ tasks.register('runHeadless', JavaExec) {
 }
 
 tasks.register('headlessShadowJar', ShadowJar) {
+    dependsOn classes
     archiveBaseName.set('RemixedDungeon-Headless')
     archiveVersion.set('')
     archiveClassifier.set('')

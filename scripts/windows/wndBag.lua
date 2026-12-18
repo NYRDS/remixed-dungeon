@@ -116,9 +116,10 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 	local width = RPD.WndHelper:getLimitedWidth(SLOT * cols + MARGIN * (cols - 1))
 	local hero = isHero(owner)
 
-	-- the tap routing (java ItemButton.onClick): a listener gets the item
-	-- (the bag hides on select outside the shop modes); no listener opens the
-	-- item popup - the bag itself never closes here
+	-- the tap routing (java ItemButton.onClick): a listener gets the item and
+	-- the bag hides first outside the shop modes (the shop keeps it open
+	-- under the trade dialog); no listener opens the item popup - the bag
+	-- itself never closes here
 	local function cellTap(cells, index)
 		local cell = cells[index]
 		local item = cell and cell.item
@@ -126,6 +127,9 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 			return
 		end
 		if listener ~= nil then
+			if RPD.WndBag:hideOnSelect(mode) then
+				RPD.WndBag:setLiveHidden()
+			end
 			listener:onSelect(item, item:getOwner())
 		else
 			require "scripts.windows.wndItem".show(item, item:getOwner(), true)
@@ -140,6 +144,12 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 		local cell = cells[index]
 		local item = cell and cell.item
 		if item ~= nil and item:valid() then
+			-- the java one hid the bag first: it covers the quickslot bar the
+			-- "select a slot" prompt points at, and its outside-tap blocker
+			-- would eat the slot tap (bd r2hp)
+			if RPD.WndBag:hideOnSelect(mode) then
+				RPD.WndBag:setLiveHidden()
+			end
 			RPD.QuickSlot:selectSlotFor(item:quickSlotContent())
 		end
 	end
