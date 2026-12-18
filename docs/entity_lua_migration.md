@@ -16,7 +16,9 @@ registry; artifacts = only the IActingItem interface; quests = lua
 npc scripts, e.g. WandMaker.lua; blobs/plants/traps/spells/items all
 script/data — Freezing.java and Plant.java are executor/base classes).
 
-Candidates, ranked, with verified numbers:
+Candidates, ranked, with verified numbers (STATUS 2026-12-18: only the
+hero endgame remains — items 1-5 all shipped or resolved, see their
+sections):
 
 1. **bd kjis — lua dup cleanup** — DONE 2026-12-04: ShieldLeft gained an
    `onBlock(buff, enemy, lvl, buffLevel)` no-op hook after a successful
@@ -30,6 +32,10 @@ Candidates, ranked, with verified numbers:
    snapshot, room.doors never populated, RPD.setCell existed only via
    LuaCustomPainter's monkey-patch) — LuaPainter.java + all four
    scripts/painters/*.lua deleted, docs/map_generation.md trimmed.
+   12-18 residual folds (bd rliz): DelayedMobSpawner deleted,
+   ItemStatusHandler folded into ItemStatusHandlerKinds, Backpack ->
+   Bag("Backpack") data kind, Enchantment+Glyph onto the KindEnchantment
+   shared base (random() drift unified to null-on-empty).
 2. **bd itja — levelObjects→lua** — ALREADY SHIPPED (batches 20/21,
    4159d7cd8/1379557a3, verified live 2026-12-04): the census was stale —
    kind scripts live in `scripts/objects/` (not `scripts/levelObjects/`)
@@ -39,15 +45,29 @@ Candidates, ranked, with verified numbers:
    (CustomObject dispatcher, Deco appearance base, Trap executor +
    scripts/traps/*.lua, LevelObject/LevelObjectsFactory registry,
    Presser/ITrigger interfaces) — stays java per the FFI ruling.
-3. **bd x47s** (bug, prerequisite): the 7 alchemy carcass-count failures
-   block any confident alchemy→data migration (AlchemyRecipes package,
-   672L) — fix first, then move recipes to data.
-4. **Layer-3 windows** (approved 12-04), verified sizes: WndBag 475L
-   (keystone — every inventory selection flows through it) → WndItem
-   166L → WndJournal 209L → WndStory 101L. Total 951L.
-5. **bd 0p9e — levels collapse**: verified 24 *Level.java (16 built-in
-   watabou + 8 nyrds incl. CustomLevel/PredesignedLevel) + 28 painters
-   (27 + 1). Biggest rock; the save-bundle kind-tag blocker stands.
+3. **bd x47s** — DONE 2026-12-04 (1ee9c5e11): the two lost stackable
+   flags (Carcass desc + rotten_food.init) fixed; test_alchemy 42/42.
+4. **Layer-3 windows** — DONE (window rounds r1/r2, 12-11..12-18; the
+   window ledger appendix below tracks what shipped where).
+5. **bd 0p9e — levels collapse** — DONE 2026-12-18 (slices 1-3):
+   the built-in level tree rides kind scripts now. `CustomLevel` carries
+   the plumbing (desc table, hooks, kind tag); `ScriptedLevel`/
+   `ScriptedBossLevel` are the instantiable anchors; bespoke room-layout
+   builds stayed java as thin subclasses (blobs ruling). Deleted:
+   Sewer/Prison/Caves/City/Halls/Guts/Necro/IceCaves levels + Last/
+   FakeLastLevel (11 files). Re-parented, build kept: SewerBoss,
+   PrisonBoss, HallsBoss, IceCavesBoss, NecroBoss, CavesBoss, CityBoss,
+   ShadowLord, LastShop (config = `scripts/levels/<Kind>.lua`). Still
+   java on purpose: DeadEndLevel (DeadEnd fallback machinery),
+   TownShopLevel (Maze mod uses the kind), SpiderLevel (CommonLevel
+   parent, chamber machinery), Predesigned/Random/TestLevel (data/test
+   tools). Room painters stay java (Room.Type machinery, shared — they
+   were never per-level clones). Save compat: level kind tag in the
+   bundle + legacy `__className` retag + `Bundle.addAlias` for every
+   deleted class name. Old saves restore onto the anchors and reload
+   their kind script. Level-kind scripts are moddable: a mod shipping
+   `scripts/levels/<Kind>.lua` shadows the built-in level behavior
+   (require resolves mod streams first).
 6. **Hero.java 1223L / Belongings 790L** — the hero-is-just-a-mob
    endgame; explicitly not next.
 
