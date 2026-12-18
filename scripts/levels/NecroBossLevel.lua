@@ -5,6 +5,7 @@
 -- stay in NecroBossLevel.java.
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local desc = {
     tiles            = "tiles_necropolis.png",
@@ -29,25 +30,19 @@ function module.desc()
     return desc
 end
 
-function module.tileName(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Prison_TileWater")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("City_TileHighGrass")
-    elseif tile == Terrain.UNLOCKED_EXIT or tile == Terrain.LOCKED_EXIT then
-        return RPD.StringsManager:getVar("PortalGate_Name")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.WATER]         = "Prison_TileWater",
+    [Terrain.HIGH_GRASS]    = "City_TileHighGrass",
+    [Terrain.UNLOCKED_EXIT] = "PortalGate_Name",
+    [Terrain.LOCKED_EXIT]   = "PortalGate_Name",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("Halls_TileDescBookshelf")
-    elseif tile == Terrain.UNLOCKED_EXIT then
+module.tileDesc = tiles.lookup {
+    [Terrain.BOOKSHELF] = "Halls_TileDescBookshelf",
+    [Terrain.UNLOCKED_EXIT] = function()
         return RPD.JavaUtils:format(RPD.StringsManager:getVar("PortalExit_Desc"),
                 RPD.StringsManager:getVar("PortalExit_Desc_Necropolis"))
-    end
-    return nil
-end
+    end,
+}
 
 return module

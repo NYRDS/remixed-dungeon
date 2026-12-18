@@ -5,6 +5,7 @@
 --
 local RPD = require "scripts/lib/commonClasses"
 local caves = require "scripts/levels/lib/cavesDeco"
+local tiles = require "scripts/levels/lib/tiles"
 
 local desc = {
     -- the java class overrode tilesTexEx only; the base tiles texture
@@ -56,34 +57,22 @@ function module.onCreateMobs(level)
     end
 end
 
-function module.tileName(tile)
-    if tile == Terrain.GRASS then
-        return RPD.StringsManager:getVar("IceCaves_TileGrass")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("IceCaves_TileHighGrass")
-    elseif tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Caves_TileWater")
-    elseif tile == Terrain.STATUE or tile == Terrain.STATUE_SP then
-        return RPD.StringsManager:getVar("IceCaves_TileStatue")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.GRASS]      = "IceCaves_TileGrass",
+    [Terrain.HIGH_GRASS] = "IceCaves_TileHighGrass",
+    [Terrain.WATER]      = "Caves_TileWater",
+    [Terrain.STATUE]     = "IceCaves_TileStatue",
+    [Terrain.STATUE_SP]  = "IceCaves_TileStatue",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.ENTRANCE then
-        return RPD.StringsManager:getVar("Caves_TileDescEntrance")
-    elseif tile == Terrain.EXIT then
-        return RPD.StringsManager:getVar("Caves_TileDescExit")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("IceCaves_TileDescHighGrass")
-    elseif tile == Terrain.WALL_DECO then
-        return RPD.StringsManager:getVar("IceCaves_TileDescDeco")
-    elseif tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("Caves_TileDescBookshelf")
-    elseif tile == Terrain.STATUE or tile == Terrain.STATUE_SP then
-        return RPD.StringsManager:getVar("IceCaves_TileDescStatue")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.ENTRANCE]   = "Caves_TileDescEntrance",
+    [Terrain.EXIT]       = "Caves_TileDescExit",
+    [Terrain.HIGH_GRASS] = "IceCaves_TileDescHighGrass",
+    [Terrain.WALL_DECO]  = "IceCaves_TileDescDeco",
+    [Terrain.BOOKSHELF]  = "Caves_TileDescBookshelf",
+    [Terrain.STATUE]     = "IceCaves_TileDescStatue",
+    [Terrain.STATUE_SP]  = "IceCaves_TileDescStatue",
+}
 
 return module

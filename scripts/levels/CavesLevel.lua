@@ -6,6 +6,7 @@
 --
 local RPD = require "scripts/lib/commonClasses"
 local caves = require "scripts/levels/lib/cavesDeco"
+local tiles = require "scripts/levels/lib/tiles"
 
 local desc = {
     tiles            = "tiles2.png",
@@ -44,30 +45,18 @@ function module.onDecorate(level)
     caves.chasmSeams(level)
 end
 
-function module.tileName(tile)
-    if tile == Terrain.GRASS then
-        return RPD.StringsManager:getVar("Caves_TileGrass")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("Caves_TileHighGrass")
-    elseif tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Caves_TileWater")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.GRASS]      = "Caves_TileGrass",
+    [Terrain.HIGH_GRASS] = "Caves_TileHighGrass",
+    [Terrain.WATER]      = "Caves_TileWater",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.ENTRANCE then
-        return RPD.StringsManager:getVar("Caves_TileDescEntrance")
-    elseif tile == Terrain.EXIT then
-        return RPD.StringsManager:getVar("Caves_TileDescExit")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("Caves_TileDescHighGrass")
-    elseif tile == Terrain.WALL_DECO then
-        return RPD.StringsManager:getVar("Caves_TileDescDeco")
-    elseif tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("Caves_TileDescBookshelf")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.ENTRANCE]  = "Caves_TileDescEntrance",
+    [Terrain.EXIT]      = "Caves_TileDescExit",
+    [Terrain.HIGH_GRASS] = "Caves_TileDescHighGrass",
+    [Terrain.WALL_DECO] = "Caves_TileDescDeco",
+    [Terrain.BOOKSHELF] = "Caves_TileDescBookshelf",
+}
 
 return module

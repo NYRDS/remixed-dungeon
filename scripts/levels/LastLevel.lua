@@ -3,6 +3,7 @@
 -- old LastLevel.java - a fixed 7x7 layout, fully expressed here via onBuild.
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local Painter = RPD.Painter
 local Terrain = RPD.Terrain
@@ -68,26 +69,18 @@ function module.onCreateItems(level)
     level:drop(RPD.ItemFactory:itemByName("Amulet"), pedestal, RPD.Heap.Type.HEAP)
 end
 
-function module.tileName(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("LastLevel_TileWater")
-    elseif tile == Terrain.GRASS then
-        return RPD.StringsManager:getVar("LastLevel_TileGrass")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("LastLevel_TileHighGrass")
-    elseif tile == Terrain.STATUE or tile == Terrain.STATUE_SP then
-        return RPD.StringsManager:getVar("LastLevel_TileStatue")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.WATER]      = "LastLevel_TileWater",
+    [Terrain.GRASS]      = "LastLevel_TileGrass",
+    [Terrain.HIGH_GRASS] = "LastLevel_TileHighGrass",
+    [Terrain.STATUE]     = "LastLevel_TileStatue",
+    [Terrain.STATUE_SP]  = "LastLevel_TileStatue",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("LastLevel_TileDescWater")
-    elseif tile == Terrain.STATUE or tile == Terrain.STATUE_SP then
-        return RPD.StringsManager:getVar("LastLevel_TileDescStatue")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.WATER]     = "LastLevel_TileDescWater",
+    [Terrain.STATUE]    = "LastLevel_TileDescStatue",
+    [Terrain.STATUE_SP] = "LastLevel_TileDescStatue",
+}
 
 return module

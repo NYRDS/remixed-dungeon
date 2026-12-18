@@ -5,6 +5,7 @@
 -- texts and torch visuals live here.
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local NecroExitPainter = luajava.bindClass("com.watabou.pixeldungeon.levels.painters.NecroExitPainter")
 
@@ -131,20 +132,13 @@ function module.onHeroDescend(level, cell)
     end
 end
 
-function module.tileName(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Prison_TileWater")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.WATER] = "Prison_TileWater",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.EMPTY_DECO then
-        return RPD.StringsManager:getVar("Prison_TileDescDeco")
-    elseif tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("Prison_TileDescBookshelf")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.EMPTY_DECO] = "Prison_TileDescDeco",
+    [Terrain.BOOKSHELF]  = "Prison_TileDescBookshelf",
+}
 
 return module

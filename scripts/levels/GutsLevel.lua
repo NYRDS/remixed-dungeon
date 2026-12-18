@@ -5,6 +5,7 @@
 -- tiles as the non-isometric base - the desc mirrors that exactly.
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local desc = {
     tiles            = "tiles0.png",
@@ -71,30 +72,18 @@ function module.onDecorate(level)
     level:placeEntranceSign()
 end
 
-function module.tileName(tile)
-    if tile == Terrain.GRASS then
-        return RPD.StringsManager:getVar("Guts_TileGrass")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("Guts_TileHighGrass")
-    elseif tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Guts_TileWater")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.GRASS]      = "Guts_TileGrass",
+    [Terrain.HIGH_GRASS] = "Guts_TileHighGrass",
+    [Terrain.WATER]      = "Guts_TileWater",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.ENTRANCE then
-        return RPD.StringsManager:getVar("Guts_TileDescEntrance")
-    elseif tile == Terrain.EXIT then
-        return RPD.StringsManager:getVar("Guts_TileDescExit")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("Guts_TileDescHighGrass")
-    elseif tile == Terrain.WALL_DECO then
-        return RPD.StringsManager:getVar("Guts_TileDescDeco")
-    elseif tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("Guts_TileDescBookshelf")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.ENTRANCE]   = "Guts_TileDescEntrance",
+    [Terrain.EXIT]       = "Guts_TileDescExit",
+    [Terrain.HIGH_GRASS] = "Guts_TileDescHighGrass",
+    [Terrain.WALL_DECO]  = "Guts_TileDescDeco",
+    [Terrain.BOOKSHELF]  = "Guts_TileDescBookshelf",
+}
 
 return module

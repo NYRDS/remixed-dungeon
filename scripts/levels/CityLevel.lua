@@ -5,6 +5,7 @@
 -- here.
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local desc = {
     tiles            = "tiles3.png",
@@ -50,30 +51,20 @@ function module.onCreateItems(level)
     end
 end
 
-function module.tileName(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("City_TileWater")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("City_TileHighGrass")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.WATER]      = "City_TileWater",
+    [Terrain.HIGH_GRASS] = "City_TileHighGrass",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.ENTRANCE then
-        return RPD.StringsManager:getVar("City_TileDescEntrance")
-    elseif tile == Terrain.EXIT then
-        return RPD.StringsManager:getVar("City_TileDescExit")
-    elseif tile == Terrain.WALL_DECO or tile == Terrain.EMPTY_DECO then
-        return RPD.StringsManager:getVar("City_TileDescDeco")
-    elseif tile == Terrain.EMPTY_SP then
-        return RPD.StringsManager:getVar("City_TileDescEmptySP")
-    elseif tile == Terrain.STATUE or tile == Terrain.STATUE_SP then
-        return RPD.StringsManager:getVar("City_TileDescStatue")
-    elseif tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("City_TileDescBookshelf")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.ENTRANCE]  = "City_TileDescEntrance",
+    [Terrain.EXIT]      = "City_TileDescExit",
+    [Terrain.WALL_DECO] = "City_TileDescDeco",
+    [Terrain.EMPTY_DECO] = "City_TileDescDeco",
+    [Terrain.EMPTY_SP]  = "City_TileDescEmptySP",
+    [Terrain.STATUE]    = "City_TileDescStatue",
+    [Terrain.STATUE_SP] = "City_TileDescStatue",
+    [Terrain.BOOKSHELF] = "City_TileDescBookshelf",
+}
 
 return module

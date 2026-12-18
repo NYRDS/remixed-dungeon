@@ -5,6 +5,7 @@
 -- live here; the shrinking view distance rides the viewDistanceBase desc.
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local TerrainFlags = RPD.TerrainFlags
 local Terrain = RPD.Terrain
@@ -107,28 +108,19 @@ function module.onCreateMobs(level)
     end
 end
 
-function module.tileName(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Halls_TileWater")
-    elseif tile == Terrain.GRASS then
-        return RPD.StringsManager:getVar("Halls_TileGrass")
-    elseif tile == Terrain.HIGH_GRASS then
-        return RPD.StringsManager:getVar("Halls_TileHighGrass")
-    elseif tile == Terrain.STATUE or tile == Terrain.STATUE_SP then
-        return RPD.StringsManager:getVar("Halls_TileStatue")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.WATER]      = "Halls_TileWater",
+    [Terrain.GRASS]      = "Halls_TileGrass",
+    [Terrain.HIGH_GRASS] = "Halls_TileHighGrass",
+    [Terrain.STATUE]     = "Halls_TileStatue",
+    [Terrain.STATUE_SP]  = "Halls_TileStatue",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Halls_TileDescWater")
-    elseif tile == Terrain.STATUE or tile == Terrain.STATUE_SP then
-        return RPD.StringsManager:getVar("Halls_TileDescStatue")
-    elseif tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("Halls_TileDescBookshelf")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.WATER]     = "Halls_TileDescWater",
+    [Terrain.STATUE]    = "Halls_TileDescStatue",
+    [Terrain.STATUE_SP] = "Halls_TileDescStatue",
+    [Terrain.BOOKSHELF] = "Halls_TileDescBookshelf",
+}
 
 return module

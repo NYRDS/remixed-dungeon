@@ -5,6 +5,7 @@
 -- PrisonBossLevel.java.
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local desc = {
     tiles            = "tiles1_boss.png",
@@ -30,18 +31,12 @@ function module.desc()
     return desc
 end
 
-function module.tileName(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Prison_TileWater")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.WATER] = "Prison_TileWater",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.EMPTY_DECO then
-        return RPD.StringsManager:getVar("Prison_TileDescDeco")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.EMPTY_DECO] = "Prison_TileDescDeco",
+}
 
 return module

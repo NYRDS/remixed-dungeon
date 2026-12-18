@@ -11,6 +11,7 @@
 -- tileName/tileDesc: sewer tile texts
 --
 local RPD = require "scripts/lib/commonClasses"
+local tiles = require "scripts/levels/lib/tiles"
 
 local desc = {
     tiles            = "tiles0.png",
@@ -106,20 +107,13 @@ function module.onCreateItems(level)
     end
 end
 
-function module.tileName(tile)
-    if tile == Terrain.WATER then
-        return RPD.StringsManager:getVar("Sewer_TileWater")
-    end
-    return nil
-end
+module.tileName = tiles.lookup {
+    [Terrain.WATER] = "Sewer_TileWater",
+}
 
-function module.tileDesc(tile)
-    if tile == Terrain.EMPTY_DECO then
-        return RPD.StringsManager:getVar("Sewer_TileDescDeco")
-    elseif tile == Terrain.BOOKSHELF then
-        return RPD.StringsManager:getVar("Sewer_TileDescBookshelf")
-    end
-    return nil
-end
+module.tileDesc = tiles.lookup {
+    [Terrain.EMPTY_DECO] = "Sewer_TileDescDeco",
+    [Terrain.BOOKSHELF]  = "Sewer_TileDescBookshelf",
+}
 
 return module
