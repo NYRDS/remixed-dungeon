@@ -20,12 +20,17 @@ local Utils           = luajava.bindClass("com.watabou.pixeldungeon.utils.Utils"
 local ScriptedWindow  = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
 local WndVkPlayLink   = "com.nyrds.pixeldungeon.windows.WndVkPlayLink"
 local WndPlayerId     = "com.nyrds.pixeldungeon.windows.WndPlayerId"
+local WndTranslationLoad = "com.nyrds.pixeldungeon.windows.WndTranslationLoad"
 
 local GameScene       = luajava.bindClass("com.watabou.pixeldungeon.scenes.GameScene")
 
 -- script-to-script call (no java crossing) - the picker applies via
 -- onLangSelect below
 local langWnd = require "scripts/windows/wndSelectLanguage"
+
+-- translation packs ride the multilayer mod stack; this java helper knows
+-- which languages are fully built in (en/ru) and which have a pack installed
+local TranslationPacks = luajava.bindClass("com.nyrds.util.TranslationPacks")
 
 -- beta.8 parity: exactly these 18 languages are offered
 local langNames = {"English",
@@ -83,8 +88,15 @@ function wndSettings.show()
 end
 
 -- the language picker's select hook (the java anonymous onSelect)
+-- en/ru are fully localized; any other language switches only when a
+-- translation pack layer is installed, otherwise the load dialog offers
+-- what is on the device and the language stays as it was
 function wndSettings.onLangSelect(index)
-    GamePreferences:uiLanguage(lang[index])
+    local code = lang[index]
+    if TranslationPacks:selectLanguage(code) then
+        return
+    end
+    RPD.GameLoop:addToScene(luajava.newInstance(WndTranslationLoad, code))
 end
 
 wndSettings.langNames = langNames

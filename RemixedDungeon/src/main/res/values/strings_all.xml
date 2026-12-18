@@ -2812,6 +2812,16 @@ Your opinion matters!</string>
     <string name="WndModInstall_PleaseUpdate">Please update Remixed Dungeon before installing this mod</string>
     <string name="WndModInstall_Version">version</string>
     <string name="WndModSelect_AreYouSure">Deleting mod: %s, are you sure?</string>
+    <string name="WndModStack_Title">Mod stack</string>
+    <string name="WndModStack_BaseLayer">Remixed (base game, always active)</string>
+    <string name="WndModStack_EmptyHint">No mods stacked. Add one below - the top entry wins when mods override the same file.</string>
+    <string name="WndModStack_AddMod">Add mod…</string>
+    <string name="WndModStack_Apply">Apply and restart</string>
+    <string name="WndModStack_GetMore">Get more mods…</string>
+    <string name="WndModStack_NoMoreMods">No other mods installed.</string>
+    <string name="WndTranslationLoad_Title">Translation</string>
+    <string name="WndTranslationLoad_Body">The %s translation is not installed yet. The game falls back to English until a translation pack is loaded.</string>
+    <string name="WndTranslationLoad_Hint">Translation packs come from the mod catalog (Mods button on the title screen) or can be copied into the mods folder.</string>
     <string name="WndModSelect_ReallyDelete">Really delete?</string>
     <string name="WndModsDisclaimer_install">Install local mod</string>
     <string name="WndModsDisclaimer_manage">Manage mods list</string>

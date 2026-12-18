@@ -14,6 +14,7 @@ import com.nyrds.platform.support.Ads;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.ModdingBase;
 import com.nyrds.util.ModdingMode;
+import com.nyrds.util.TranslationPacks;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.scenes.GameScene;
@@ -170,6 +171,11 @@ public class GamePreferences {
 
     public static void uiLanguage(String lang) {
         Preferences.INSTANCE.put(CommonPrefs.KEY_LOCALE, lang);
+
+        // keep the translation layer in step with the picked language: drops
+        // stale packs, stacks the first installed pack for non-builtin
+        // languages (en/ru are fully localized in the base game)
+        TranslationPacks.syncActive(lang);
 
         setSelectedLanguage();
         GameLoop.resetScene();

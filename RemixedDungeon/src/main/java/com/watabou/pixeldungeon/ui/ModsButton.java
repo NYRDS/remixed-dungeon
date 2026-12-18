@@ -3,6 +3,7 @@ package com.watabou.pixeldungeon.ui;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
+import com.watabou.pixeldungeon.windows.WndModStack;
 import com.nyrds.pixeldungeon.windows.WndModsDisclaimer;
 import com.nyrds.platform.game.Game;
 import com.nyrds.util.DownloadStateListener;
@@ -31,7 +32,7 @@ public class ModsButton extends ImageButton implements InterstitialPoint, Downlo
         add(text);
 
         text2 = PixelScene.createText(GuiProperties.titleFontSize());
-        text2.text(GamePreferences.activeMod());
+        text2.text(stackSummary());
         add(text2);
 
         setSize(DashboardItem.SIZE, DashboardItem.SIZE);
@@ -41,11 +42,20 @@ public class ModsButton extends ImageButton implements InterstitialPoint, Downlo
         needUpdate = true;
     }
 
+    // the subtitle: top mod name, or "top+N" when a stack is active
+    static String stackSummary() {
+        java.util.List<String> mods = com.nyrds.util.ModdingBase.activeMods();
+        if (mods.size() <= 1) {
+            return com.nyrds.util.ModdingBase.activeMod();
+        }
+        return mods.get(0) + "+" + (mods.size() - 1);
+    }
+
     @Override
     public void update() {
         if (needUpdate) {
             needUpdate = false;
-            text2.text(GamePreferences.activeMod());
+            text2.text(stackSummary());
         }
         super.update();
     }
@@ -67,7 +77,9 @@ public class ModsButton extends ImageButton implements InterstitialPoint, Downlo
 
     @Override
     protected void onClick() {
-        Game.requestInternetPermission(this);
+        // the stack manager works offline; the catalog flow (with its
+        // permission request and disclaimer) lives under its "Get more mods"
+        GameLoop.pushUiTask(() -> GameLoop.addToScene(new WndModStack(this)));
     }
 
     @Override
