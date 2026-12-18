@@ -7,7 +7,7 @@ import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.DungeonTilemap;
 import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
+import com.watabou.utils.RandomVisual;
 
 /**
  * The Halls fire-stream visual (was a private inner class of HallsLevel,
@@ -25,7 +25,7 @@ public class Stream extends Group {
 
 		this.pos = pos;
 
-		delay = Random.Float(2);
+		delay = RandomVisual.Float(2);
 	}
 
 	@Override
@@ -37,12 +37,12 @@ public class Stream extends Group {
 
 			if ((delay -= GameLoop.elapsed) <= 0) {
 
-				delay = Random.Float(2);
+				delay = RandomVisual.Float(2);
 
 				PointF p = DungeonTilemap.tileToWorld(pos);
 				((FireParticle) recycle(FireParticle.class)).reset(
-						p.x + Random.Float(DungeonTilemap.SIZE),
-						p.y + Random.Float(DungeonTilemap.SIZE));
+						p.x + RandomVisual.Float(DungeonTilemap.SIZE),
+						p.y + RandomVisual.Float(DungeonTilemap.SIZE));
 			}
 		}
 	}
