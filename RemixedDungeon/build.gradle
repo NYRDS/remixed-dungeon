@@ -142,6 +142,11 @@ android {
             manifest.srcFile 'src/android/AndroidManifest.xml'
             //java.srcDirs = ['src/android/java']
             //res.srcDirs = ['src/android/res'] # need to sync transifex first
+            // res compiles from a generated copy: en+ru ship fully localized,
+            // every other locale is slimmed to the minimal menu + translation
+            // loader keys (bd wjs7, tools/min_locale.py). The source res/ tree
+            // stays complete for the translation-maintenance pipeline.
+            res.srcDirs = [layout.buildDirectory.dir('generated/slim_res')]
         }
     }
     androidResources {
@@ -269,3 +274,25 @@ if (getGradle().getStartParameter().getTaskRequests()
     apply plugin: 'com.huawei.agconnect'
 }
 */
+
+// slim copy of res/ for the minimal localization (see sourceSets.main.res)
+tasks.register('generateSlimRes', Copy) {
+    from file('src/main/res')
+    into layout.buildDirectory.dir('generated/slim_res')
+    doLast {
+        def script = rootProject.file('tools/min_locale.py')
+        def slimDir = layout.buildDirectory.dir('generated/slim_res').get().asFile
+        try {
+            exec {
+                commandLine 'python3', script.absolutePath, slimDir.absolutePath
+            }
+        } catch (Exception ignored) {
+            // no python3 on this machine: the copy ships full locales
+            println 'min_locale: python3 unavailable, shipping full locales'
+        }
+    }
+}
+
+tasks.matching { it.name == 'preBuild' }.configureEach {
+    dependsOn 'generateSlimRes'
+}

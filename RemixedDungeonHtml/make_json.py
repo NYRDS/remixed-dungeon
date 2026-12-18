@@ -2,7 +2,11 @@
 import json
 import os
 import re
+import sys
 from lxml import etree as ElementTree
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+import min_locale
 
 xml_ext = '.xml'
 values_dir = '../RemixedDungeon/src/main/res/'
@@ -105,6 +109,10 @@ for locale in locales:
     jsonData = open(f"l10ns/strings_{locale}.json", "w", encoding='utf8')
 
     for key, jsonStr in d_strings[locale].items():
+        # bd wjs7: non-en/ru locales ship only the minimal menu + loader keys;
+        # the rest arrives via loadable translation packs
+        if min_locale.is_minimal_locale(locale) and not min_locale.keep_key(key):
+            continue
         jsonData.write(unescape(json.dumps([key, jsonStr], ensure_ascii=False)))
         jsonData.write("\n")
 
