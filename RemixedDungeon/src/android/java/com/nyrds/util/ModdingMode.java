@@ -18,6 +18,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -48,27 +49,43 @@ public class ModdingMode extends ModdingBase{
 	}
 
 
-	static private ArrayList<String> mActiveModsList;
-
 	static private boolean mTextRenderingMode = false;
 
+	/**
+	 * Activates a mod stack. {@code mod} is a single mod name or a "|"-joined
+	 * list, highest priority first (e.g. "Remixed RPG|HiFi DLC"). Entries whose
+	 * directory does not exist are dropped with a warning; if none survive the
+	 * game stays on the base game. Kept the single-arg single-mod name for
+	 * compat with the ~dozen launchers calling it.
+	 */
 	public static void selectMod(String mod) {
 		try {
 			useRetroHeroSprites = false;
 
 			assetsExistenceCache.clear();
 
-			File modPath = FileSystem.getExternalStorageFile(mod);
-			if ((modPath.exists() && modPath.isDirectory()) || mod.equals(ModdingMode.REMIXED)) {
-				mActiveMod = mod;
+			List<String> layers = new ArrayList<>();
+			for (String part : mod.split("\\|")) {
+				String layer = part.trim();
+				if (layer.isEmpty() || layer.equals(ModdingMode.REMIXED)) {
+					continue;
+				}
+				File modPath = FileSystem.getExternalStorageFile(layer);
+				if (modPath.exists() && modPath.isDirectory()) {
+					layers.add(layer);
+				} else {
+					GLog.w("mod layer missing, dropped: %s", layer);
+				}
 			}
 
-			if(!mod.equals(ModdingMode.REMIXED)) {
+			ModdingBase.setModStack(layers);
+
+			if(!ModdingBase.activeMod().equals(ModdingMode.REMIXED)) {
 				useRetroHeroSprites = hasRetroSpriteOverrides() && !hasModernHeroSpriteOverrides();
 			}
 		} catch (Exception e) {
 			EventCollector.logException(e);
-			mActiveMod = ModdingMode.REMIXED;
+			ModdingBase.setModStack(Collections.emptyList());
 		}
 	}
 
@@ -77,7 +94,7 @@ public class ModdingMode extends ModdingBase{
 	 * Returns true if the mod has any PNG files under the "hero/" directory (recursive).
 	 */
 	public static boolean hasRetroSpriteOverrides() {
-		if (mActiveMod.equals(REMIXED)) {
+		if (ModdingBase.activeMod().equals(REMIXED)) {
 			return false;
 		}
 		List<String> pngFiles = listResources("hero", (dir, name) -> name.toLowerCase().endsWith(".png"));
@@ -88,23 +105,19 @@ public class ModdingMode extends ModdingBase{
 	 * Checks if the active mod provides modern hero sprite overrides.
 	 */
 	public static boolean hasModernHeroSpriteOverrides() {
-		if (mActiveMod.equals(REMIXED)) {
+		if (ModdingBase.activeMod().equals(REMIXED)) {
 			return false;
 		}
 		return isResourceExistInMod("hero_modern/");
 	}
 
 	public static int activeModVersion() {
-		if (mActiveMod.equals(ModdingMode.REMIXED)) {
+		if (ModdingBase.activeMod().equals(ModdingMode.REMIXED)) {
 			return GameLoop.versionCode;
 		}
 
 		JSONObject version = JsonHelper.tryReadJsonFromAssets("version.json");
 		return version.optInt("version");
-	}
-
-	public static String activeMod() {
-		return mActiveMod;
 	}
 
 	public static String getSoundById(String id) {
@@ -162,20 +175,16 @@ public class ModdingMode extends ModdingBase{
 		return res;
 	}
 
-	public static boolean inMod() {
-		return !mActiveMod.equals(REMIXED);
-	}
-
-	@LuaInterface
-	public static boolean inRemixed() {return dlcSet.contains(mActiveMod); }
-
 	public static boolean isResourceExists(String resName) {
 		return isAssetExist(resName) || isResourceExistInMod(resName);
 	}
 
+	// first active layer providing the file, top of the stack wins
 	public static boolean isResourceExistInMod(String resName) {
-		if (!mActiveMod.equals(REMIXED)) {
-			return FileSystem.getExternalStorageFile(mActiveMod + "/" + resName).exists();
+		for (String mod : ModdingBase.activeMods()) {
+			if (FileSystem.getExternalStorageFile(mod + "/" + resName).exists()) {
+				return true;
+			}
 		}
 		return false;
 	}
@@ -209,10 +218,12 @@ public class ModdingMode extends ModdingBase{
 		collectResources(path, filter, resList, fullList);
 
 		if(inMod()) {
-			String resourcesPath = mActiveMod + "/" + path;
-			if(isResourceExistInMod(path)) {
-				String[] modList = FileSystem.getExternalStorageFile(resourcesPath).list();
-				collectResources(path, filter, resList, modList);
+			for (String mod : ModdingBase.activeMods()) {
+				String resourcesPath = mod + "/" + path;
+				if(FileSystem.getExternalStorageFile(resourcesPath).exists()) {
+					String[] modList = FileSystem.getExternalStorageFile(resourcesPath).list();
+					collectResources(path, filter, resList, modList);
+				}
 			}
 		}
 
@@ -241,8 +252,8 @@ public class ModdingMode extends ModdingBase{
 	}
 
 	public static File getFile(String resName) {
-		if (!mActiveMod.equals(REMIXED)) {
-			return FileSystem.getExternalStorageFile(mActiveMod + "/" + resName);
+		if (!ModdingBase.activeMod().equals(REMIXED)) {
+			return FileSystem.getExternalStorageFile(ModdingBase.activeMod() + "/" + resName);
 		}
 		return null;
 	}
@@ -279,10 +290,12 @@ public class ModdingMode extends ModdingBase{
 
 	public static @NotNull InputStream getInputStream(String resName) {
 		try {
-			if (!mActiveMod.equals(REMIXED) && isModdingAllowed(resName)) {
-				File file = FileSystem.getExternalStorageFile(mActiveMod + "/" + resName);
-				if (file.exists()) {
-					return new FileInputStream(file);
+			if (isModdingAllowed(resName)) {
+				for (String mod : ModdingBase.activeMods()) {
+					File file = FileSystem.getExternalStorageFile(mod + "/" + resName);
+					if (file.exists()) {
+						return new FileInputStream(file);
+					}
 				}
 			}
 
@@ -332,11 +345,11 @@ public class ModdingMode extends ModdingBase{
 				return modAsset;
 			}
 
-			// true only when the decode above came from the mod dir;
+			// true only when the decode above came from a mod dir;
 			// otherwise it already IS the builtin asset and re-decoding
 			// the same file just to compare pixel areas is pure waste
-			boolean decodedFromMod = !mActiveMod.equals(REMIXED) && isModdingAllowed(resName)
-					&& FileSystem.getExternalStorageFile(mActiveMod + "/" + resName).exists();
+			boolean decodedFromMod = !ModdingBase.activeMod().equals(REMIXED) && isModdingAllowed(resName)
+					&& isResourceExistInMod(resName);
 
 			if(decodedFromMod && isAssetExist(resName)) {
 				BitmapData baseAsset = BitmapData.decodeStream(getInputStreamBuiltIn(resName));

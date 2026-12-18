@@ -8,18 +8,25 @@ import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.app.RemixedDungeonApp;
 import com.nyrds.platform.game.Game;
+import com.nyrds.util.ModdingBase;
 import com.nyrds.util.ModError;
 import com.nyrds.util.ModdingMode;
 import com.nyrds.util.Util;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
+import com.nyrds.platform.storage.FileSystem;
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -94,39 +101,45 @@ public class StringsManager {
 			BufferedReader br = new BufferedReader(isr);
 
 			while ((line = br.readLine()) != null) {
-				JSONArray entry = new JSONArray(line);
-
-				String keyString = entry.getString(0);
-				Integer key = keyToInt.get(keyString);
-
-				if (entry.length() == 2) {
-					String value = entry.getString(1);
-
-					if (key != null) {
-						stringMap.put(key, value);
-					}
-
-					sStringMap.put(keyString, value);
-				}
-
-				if (entry.length() > 2) {
-					String[] values = new String[entry.length() - 1];
-					for (int i = 1; i < entry.length(); i++) {
-						values[i - 1] = entry.getString(i);
-					}
-
-					if (key != null) {
-						stringsMap.put(key, values);
-					}
-
-					sStringsMap.put(keyString, values);
-				}
+				parseStringsLine(line, resource);
 			}
 			br.close();
-		} catch (JSONException e) {
-			Game.toast("malformed json: [%s] in [%s] ignored ", line, resource);
 		} catch (ModError ignored) {
         }
+	}
+
+	private static void parseStringsLine(@NotNull String line, String resource) {
+		try {
+			JSONArray entry = new JSONArray(line);
+
+			String keyString = entry.getString(0);
+			Integer key = keyToInt.get(keyString);
+
+			if (entry.length() == 2) {
+				String value = entry.getString(1);
+
+				if (key != null) {
+					stringMap.put(key, value);
+				}
+
+				sStringMap.put(keyString, value);
+			}
+
+			if (entry.length() > 2) {
+				String[] values = new String[entry.length() - 1];
+				for (int i = 1; i < entry.length(); i++) {
+					values[i - 1] = entry.getString(i);
+				}
+
+				if (key != null) {
+					stringsMap.put(key, values);
+				}
+
+				sStringsMap.put(keyString, values);
+			}
+		} catch (JSONException e) {
+			Game.toast("malformed json: [%s] in [%s] ignored ", line, resource);
+		}
 	}
 
 	private static Locale userSelectedLocale;
@@ -165,12 +178,36 @@ public class StringsManager {
 
 		clearModStrings();
 
-		String modStrings = Utils.format("strings_%s.json", lang);
+		// parse every layer's strings table, bottom of the stack first so the
+		// top layer wins. A layer without strings_<lang>.json may still ship
+		// strings_en.json - that is what the old single-mod path applied.
+		String langStrings = Utils.format("strings_%s.json", lang);
+		List<String> layers = new ArrayList<>(ModdingBase.activeMods());
+		Collections.reverse(layers);
+		for (String mod : layers) {
+			File layerDir = FileSystem.getExternalStorageFile(mod);
+			if (new File(layerDir, langStrings).exists()) {
+				parseStringsFromLayer(mod, langStrings);
+			} else if (new File(layerDir, "strings_en.json").exists()) {
+				parseStringsFromLayer(mod, "strings_en.json");
+			}
+		}
+	}
 
-		if (ModdingMode.isResourceExistInMod(modStrings)) {
-			parseStrings(modStrings);
-		} else if (ModdingMode.isResourceExistInMod("strings_en.json")) {
-			parseStrings("strings_en.json");
+	// parse a strings table from a specific layer dir (not the resolved
+	// top-layer file) so lower layers contribute their overrides too
+	@SneakyThrows
+	private static void parseStringsFromLayer(String mod, String resource) {
+		String line = Utils.EMPTY_STRING;
+		try {
+			InputStream fis = new FileInputStream(FileSystem.getExternalStorageFile(mod + "/" + resource));
+			InputStreamReader isr = new InputStreamReader(fis, StandardCharsets.UTF_8);
+			BufferedReader br = new BufferedReader(isr);
+			while ((line = br.readLine()) != null) {
+				parseStringsLine(line, resource);
+			}
+			br.close();
+		} catch (ModError ignored) {
 		}
 	}
 

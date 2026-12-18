@@ -51,7 +51,7 @@ public enum Rankings {
 		rec.win		    = winLevel  != gameOver.LOSE;
 		rec.heroClass	= hero.getHeroClass();
 		rec.score	    = score(winLevel);
-		rec.mod			= GamePreferences.activeMod();
+		rec.mod			= ModdingBase.activeMod();
 		rec.gameId      = Dungeon.gameId;
 
 

@@ -211,9 +211,13 @@ public class GamePreferences {
         Preferences.INSTANCE.put(CommonPrefs.KEY_CLASSIC_FONT, value);
     }
 
-    public static void activeMod(String mod) {
-        Preferences.INSTANCE.put(CommonPrefs.KEY_ACTIVE_MOD, mod);
-        ModdingMode.selectMod(activeMod());
+    /**
+     * Sets the mod stack from a "|"-joined string, highest priority first
+     * ("ModA|ModB"). A single name is a stack of one; "Remixed" clears it.
+     */
+    public static void activeMods(String mods) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_ACTIVE_MOD, mods);
+        ModdingMode.selectMod(activeMods());
 
         setSelectedLanguage();
 
@@ -222,8 +226,18 @@ public class GamePreferences {
         ModsButton.modUpdated();
     }
 
-    public static String activeMod() {
+    public static void activeMod(String mod) {
+        activeMods(mod);
+    }
+
+    // raw pref value - may be a "|"-joined stack; use ModdingBase.activeMod()
+    // where a single mod name is needed (saves, rankings, display)
+    public static String activeMods() {
         return Preferences.INSTANCE.getString(CommonPrefs.KEY_ACTIVE_MOD, ModdingBase.REMIXED);
+    }
+
+    public static String activeMod() {
+        return activeMods();
     }
 
     public static boolean realtime() {

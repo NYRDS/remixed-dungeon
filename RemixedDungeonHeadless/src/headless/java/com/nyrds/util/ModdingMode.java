@@ -3,6 +3,7 @@ package com.nyrds.util;
 import com.nyrds.LuaInterface;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.RemixedDungeon;
+import com.nyrds.platform.util.PUtil;
 import com.nyrds.platform.gfx.BitmapData;
 import com.nyrds.platform.storage.FileSystem;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -15,6 +16,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.SequenceInputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -35,23 +37,40 @@ public class ModdingMode extends ModdingBase {
 
     static private boolean mTextRenderingMode = false;
 
+    /**
+     * Activates a mod stack. {@code mod} is a single mod name or a "|"-joined
+     * list, highest priority first (e.g. "Remixed RPG|HiFi DLC"). Entries whose
+     * directory does not exist are dropped with a warning; if none survive the
+     * game stays on the base game.
+     */
     public static void selectMod(String mod) {
         try {
             useRetroHeroSprites = false;
 
             assetsExistenceCache.clear();
 
-            File modPath = FileSystem.getExternalStorageFile(mod);
-            if ((modPath.exists() && modPath.isDirectory()) || mod.equals(ModdingBase.REMIXED)) {
-                mActiveMod = mod;
+            List<String> layers = new ArrayList<>();
+            for (String part : mod.split("\\|")) {
+                String layer = part.trim();
+                if (layer.isEmpty() || layer.equals(ModdingBase.REMIXED)) {
+                    continue;
+                }
+                File modPath = FileSystem.getExternalStorageFile(layer);
+                if (modPath.exists() && modPath.isDirectory()) {
+                    layers.add(layer);
+                } else {
+                    PUtil.slog("ModdingMode", "mod layer missing, dropped: " + layer);
+                }
             }
+
+            ModdingBase.setModStack(layers);
 
         } catch (Exception e) {
             EventCollector.logException(e);
-            mActiveMod = ModdingBase.REMIXED;
+            ModdingBase.setModStack(Collections.emptyList());
         } finally {
             FileSystem.reinitAllCaches();
-            if (!mod.equals(ModdingBase.REMIXED)) {
+            if (!ModdingBase.activeMod().equals(ModdingBase.REMIXED)) {
                 useRetroHeroSprites = hasRetroSpriteOverrides() && !hasModernHeroSpriteOverrides();
             }
         }
@@ -62,7 +81,7 @@ public class ModdingMode extends ModdingBase {
      * Returns true if the mod has any PNG files under the "hero/" directory (recursive).
      */
     public static boolean hasRetroSpriteOverrides() {
-        if (mActiveMod.equals(ModdingBase.REMIXED)) {
+        if (ModdingBase.activeMod().equals(ModdingBase.REMIXED)) {
             return false;
         }
         List<String> pngFiles = listResources("hero", (dir, name) -> name.toLowerCase().endsWith(".png"));
@@ -73,7 +92,7 @@ public class ModdingMode extends ModdingBase {
      * Checks if the active mod provides modern hero sprite overrides.
      */
     public static boolean hasModernHeroSpriteOverrides() {
-        if (mActiveMod.equals(ModdingBase.REMIXED)) {
+        if (ModdingBase.activeMod().equals(ModdingBase.REMIXED)) {
             return false;
         }
         return isResourceExistInMod("hero_modern/");
@@ -218,24 +237,41 @@ public class ModdingMode extends ModdingBase {
         }
     }
 
+    /**
+     * Line-merge read across the whole layer stack: the base file first, then
+     * every layer's copy if present. Later streams win (parseStrings overwrites
+     * key by key) - used for the strings_XX.json tables a translation pack or
+     * content mod overlays over the base language.
+     */
     public static @NotNull InputStream getInputMergedInputStream(String resName) {
-        InputStream modStream = null;
+        List<InputStream> streams = new ArrayList<>();
+
         try {
-            modStream = new BOMInputStream(new FileInputStream(FileSystem.getInternalStorageFile(resName)));
+            streams.add(new BOMInputStream(new FileInputStream(FileSystem.getInternalStorageFileBase(resName))));
         } catch (Exception e) {
-            // ignore
+            // ignore - caller reports the missing file below
         }
 
-        try {
-            InputStream builtInStream = new BOMInputStream(new FileInputStream(FileSystem.getInternalStorageFileBase(resName)));
-            if(modStream == null) {
-                return builtInStream;
+        for (String mod : ModdingBase.activeMods()) {
+            File layerFile = FileSystem.getExternalStorageFile(mod + "/" + resName);
+            if (layerFile.exists()) {
+                try {
+                    streams.add(new BOMInputStream(new FileInputStream(layerFile)));
+                } catch (IOException ignored) {
+                    // unreadable layer file just doesn't contribute lines
+                }
             }
-            return new SequenceInputStream(builtInStream, modStream);
-        } catch (IOException | SecurityException | ModError e) {
-            throw new ModError("Missing file: " + resName, e);
         }
 
+        if (streams.isEmpty()) {
+            throw new ModError("Missing file: " + resName);
+        }
+
+        InputStream merged = streams.get(0);
+        for (int i = 1; i < streams.size(); i++) {
+            merged = new SequenceInputStream(merged, streams.get(i));
+        }
+        return merged;
     }
 
     public static @NotNull InputStream getInputStream(String resName) {

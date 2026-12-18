@@ -2,10 +2,13 @@ package com.nyrds.util;
 
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.jetbrains.annotations.NotNull;
@@ -18,6 +21,14 @@ public class ModdingBase {
 
     @NotNull
     static String mActiveMod = REMIXED;
+
+    // mod stack, highest priority first ("layers"): the resolver searches
+    // each layer's dir in this order, then falls back to the built-in assets.
+    // mActiveMod is always mActiveMods' first entry (or REMIXED) so the
+    // single-mod code paths (saves, rankings, ads ids, version gates) keep
+    // working untouched. Never contains REMIXED itself.
+    @NotNull
+    protected static final List<String> mActiveMods = new ArrayList<>();
     public static final String NO_FILE = "___no_file";
     public static final Set<String> sizeAgnosticFiles = new HashSet<>();
 
@@ -94,16 +105,67 @@ public class ModdingBase {
         return mActiveMod;
     }
 
+    /**
+     * The active mod stack, highest priority first, base game excluded.
+     * Single-mod setups return a one-element list (or empty for Remixed).
+     */
+    @NotNull
+    public static List<String> activeMods() {
+        return Collections.unmodifiableList(mActiveMods);
+    }
+
+    /**
+     * Full search order for resolvers: every active layer top-first, then the
+     * implicit "Remixed" base. Layer dirs are searched in this exact order
+     * before the built-in assets.
+     */
+    @NotNull
+    public static List<String> modStack() {
+        List<String> ret = new ArrayList<>(mActiveMods);
+        ret.add(REMIXED);
+        return ret;
+    }
+
+    /**
+     * Installs a new layer stack (highest priority first). "Remixed" entries
+     * are ignored; duplicates keep the first occurrence. mActiveMod stays the
+     * top layer so single-mod call sites keep working.
+     */
+    public static void setModStack(@NotNull List<String> layers) {
+        List<String> stack = new ArrayList<>();
+        for (String layer : layers) {
+            if (layer.equals(REMIXED) || stack.contains(layer)) {
+                continue;
+            }
+            stack.add(layer);
+        }
+        mActiveMods.clear();
+        mActiveMods.addAll(stack);
+        mActiveMod = stack.isEmpty() ? REMIXED : stack.get(0);
+    }
+
     public static boolean inMod() {
-        return !mActiveMod.equals(REMIXED);
+        return !mActiveMods.isEmpty();
     }
 
     @LuaInterface
     public static boolean inRemixed() {
+        for (String mod : mActiveMods) {
+            if (dlcSet.contains(mod)) {
+                return true;
+            }
+        }
         return dlcSet.contains(mActiveMod);
     }
 
+    // modding-sensitive overrides (accessories/banners) are allowed only when
+    // every active layer is trusted
     static boolean trustedMod() {
+        for (String mod : mActiveMods) {
+            if (!trustedMods.contains(mod)) {
+                return false;
+            }
+        }
         return trustedMods.contains(mActiveMod);
     }
 

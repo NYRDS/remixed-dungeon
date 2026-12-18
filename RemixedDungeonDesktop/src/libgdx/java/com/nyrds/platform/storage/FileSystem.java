@@ -20,7 +20,9 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -58,22 +60,28 @@ public class FileSystem {
 	}
 
 	private static String[] getAllResPaths() {
-		return new String[]{
-				"data/mods/" + ModdingBase.activeMod() + "/",
-				"data/mods/Remixed/",
-				FileSystem.getUserDataPath("mods/" + ModdingBase.activeMod() + "/"),
-				"mods/Remixed/",
-				"../assets/",
-				"../d_assets/",
-				"../l10ns/",
-				"./",
-		};
+		// the mod layer stack, highest priority first: every layer's data/
+		// and mods/ dirs precede the base game overlay, then the raw assets
+		List<String> paths = new ArrayList<>();
+		for (String mod : ModdingBase.activeMods()) {
+			paths.add("data/mods/" + mod + "/");
+			paths.add(FileSystem.getUserDataPath("mods/" + mod + "/"));
+		}
+		paths.add("data/mods/Remixed/");
+		paths.add("mods/Remixed/");
+		paths.add("../assets/");
+		paths.add("../d_assets/");
+		paths.add("../l10ns/");
+		paths.add("./");
+		return paths.toArray(new String[0]);
 	}
 
 	private static String[] getModResPaths() {
-		return new String[]{
-				FileSystem.getUserDataPath("mods/" + ModdingBase.activeMod() + "/")
-		};
+		List<String> paths = new ArrayList<>();
+		for (String mod : ModdingBase.activeMods()) {
+			paths.add(FileSystem.getUserDataPath("mods/" + mod + "/"));
+		}
+		return paths.toArray(new String[0]);
 	}
 
 
