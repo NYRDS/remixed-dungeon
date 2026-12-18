@@ -1349,6 +1349,7 @@ Parede
     <string name="LibrarianNPC_Name">bibliotecário</string>
     <string name="LibrarianNPC_Name_Objective">bibliotecário</string>
     <string name="LibrarianQuest_3_InProgress">Ainda sem o livro? Os xamãs gnolls das cavernas o carregam - aquele que gagueja faíscas ao conjurar, esse é o único. Pegue deles, traga o livro para mim... e tente não lê-lo no caminho. Algumas daquelas páginas ainda mordem.</string>
+    <string name="LibrarianQuest_4_Prologue">Chegou a hora. Minha pesquisa bateu no último muro: tudo sobre a magia ritual dos anões estava em UM livro, e o velho rei o trancou em seu arquivo pessoal atrás do trono. Ele me deve um favor desde o ano em que a cidade alagou.\nA guarda dele não abrirá para você – mas dizem que você tem jeito com coroas. Derrote o rei – e então faça uma escolha que eu era velho demais para fazer: a vida dele pela biblioteca dele. Traga-me o Livro do Ritual, e minha estante de trabalhos concluídos é sua.</string>
     <string name="Librarian_Upstairs_Sealed">O caminho para cima está selado – o velho bibliotecário guarda a chave, e seu preço é um favor.</string>
     <string name="LibraryBook_Description">Este volume é realmente enorme. Ele contém todo o conhecimento que os aventureiros descobriram no calabouço.</string>
     <string name="LibraryBook_Name">Livro da biblioteca</string>
@@ -3178,6 +3179,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

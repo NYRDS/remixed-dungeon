@@ -2706,6 +2706,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndKeys_Action_PageDown">Seite nach unten</string>
     <string name="WndKeys_Action_PageUp">Seite hoch</string>
     <string name="WndKeys_Action_Search">Suchen</string>
+    <string name="WndKeys_Action_Target">Ziel anvisieren</string>
     <string name="WndKeys_PressKey">neue Taste drücken, Esc abbricht - für:</string>
     <string name="WndKeys_Reset">Auf Standardwerte zurücksetzen</string>
     <string name="WndKeys_Title">Tastatur</string>
@@ -3184,6 +3185,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

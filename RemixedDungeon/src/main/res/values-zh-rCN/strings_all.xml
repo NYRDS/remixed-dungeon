@@ -338,6 +338,7 @@
     <string name="BoneSaw_Name">骨锯</string>
     <string name="BoneShard_Info">从被击败敌人身上获取的锋利骨头碎片。这些碎片异常坚固，在制作中非常有用。</string>
     <string name="BoneShard_Name">骨片</string>
+    <string name="BookOfTheRitual_Story">仪式很简单。页边的名字就是它的代价。你现在明白了为什么泥土装订不烧毁：它已经烧过一次，并记住了。\n你拒绝大声朗读剩下的文字。</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">扔出，命中，回手，就是这么简单。</string>
     <string name="Boomerang_Name"> 回力镖</string>
@@ -3142,6 +3143,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 
