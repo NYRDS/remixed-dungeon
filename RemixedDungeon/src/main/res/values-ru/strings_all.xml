@@ -1249,6 +1249,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="King_Name">Царь Дворфов</string>
     <string name="King_Name_Objective">Царя Дворфов</string>
     <string name="King_SpareAsk">Старый король стоит на коленях, тяжело дыша. Жизнь его в твоих руках — что ты сделаешь с ней?</string>
+    <string name="King_Spare_Yes">Пощадить короля</string>
     <string name="King_Spared">Король Дварфов опускает свой топор.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Железная скоба, плотно охватывающая пальцы.</string>
@@ -3250,6 +3251,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

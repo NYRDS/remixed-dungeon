@@ -1245,6 +1245,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="KindOfBow_ChooseArrows">WYBIERZ STRZAŁY</string>
     <string name="KindOfBow_SelectArrowKind">Ile strzał  użyć?</string>
     <string name="KindOfWeapon_EquipCursed">stękasz z bólu kiedy twój chwyt mimowolnie zaciska się wokół %s</string>
+    <string name="KingArchive_Description">Ciężka półka za cienką kurtyną. Kregosłupy to wszystko krasnoludzkie - a jeden z nich delikatnie dudni, gdy odwracasz wzrok.</string>
     <string name="King_Defense">sparowano</string>
     <string name="King_Desc">Ostatni król krasnoludów był znany ze swego głębokiego zrozumienia procesów życia i śmierci. Przekonał członków jego dworu by zgodzili się uczestniczyć w rytuale, który powinien był dać im dar wiecznej młodości. Koniec końców tylko Król go otrzymał - i armię nieumarłych jako dodatek.</string>
     <string name="King_Gender">masculine</string>
@@ -3208,6 +3209,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 

@@ -1359,6 +1359,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="LibrarianQuest_4_Epilogue">*Envuelve el libro en tres telas, lo cierra en una caja de hierro y solo entonces exhala.*\nHecho. No tienes idea de lo que cargabas — y pretendo que siga así. Aquí: un pergamino para tu arma y mi Tomo. El resto de mi investigación... lo haré solo.\nY héroe — si alguna vez encuentras otro libro encuadernado en arcilla: no se lo des a nadie. Quémalo.</string>
     <string name="LibrarianQuest_4_Prologue">Es el momento. Mi investigación chocó contra el último muro: todo sobre la magia ritual de los enanos estaba en UN solo libro, y el viejo rey lo encerró en su archivo personal detrás del trono. Me debe un favor desde el año en que la ciudad se inundó.\nSu guardia no lo abrirá por ti – pero se dice que te las arreglas con las coronas. Derrota al rey – y luego toma una decisión que yo fui demasiado viejo para tomar: su vida por su biblioteca. Tráeme el Libro del Ritual, y mi estantería de trabajos terminados será tuya.</string>
     <string name="LibrarianQuest_4_Waiting">Todavía no, todavía no... mi investigación necesita madurar, y tu reputación también. Vuelve cuando las montañas dejen de temblar - la fama del destructor de gólems llega hasta aquí.</string>
+    <string name="LibrarianTimer_Name">Investigación en maduración</string>
     <string name="LibraryBook_Description">Este tomo es enorme. Tiene todo el conocimiento que los aventureros han descubierto de la mazmorra.</string>
     <string name="LibraryBook_Name">Libro de la biblioteca</string>
     <string name="Lich_Desc">El nigromante ha encontrado la muerta en las profundidades de la Necrópolis, toda la energía malvada de este lugar se unió con su cuerpo, por lo que se termino convirtiendo en el Lich. Un mago no-muerto, sin voluntad y controlado por poderes malvados.</string>
@@ -3185,6 +3186,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

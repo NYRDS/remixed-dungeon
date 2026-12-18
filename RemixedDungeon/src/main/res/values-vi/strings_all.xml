@@ -741,6 +741,7 @@ by drazool from reddit</string>
     <string name="Dungeon_Tips_2">Hãy nhớ rằng tăng sức mạnh không phải là cách duy nhất để sử dụng trang bị tốt hơn, bạn có thể đi theo cách khác bằng cách giảm yêu cầu sức mạnh của vật phẩm bằng Cuộn Nâng Cấp.</string>
     <string name="Dungeon_Tips_20">Pixel-Mart. Giá đặc biệt cho những người săn quỷ!</string>
     <string name="Dungeon_Tips_21">Văn bản được viết bằng ngôn ngữ của quỷ.</string>
+    <string name="Dungeon_Tips_22">Văn bản này được viết bằng ngôn ngữ quỷ.</string>
     <string name="Dungeon_Tips_23">Văn bản được viết bằng ngôn ngữ quỷ dữ.</string>
     <string name="Dungeon_Tips_3">Bạn có thể dùng vàng của mình ở các cửa hàng hoặc dịch vụ trong thị trấn hoặc ngục.</string>
     <string name="Dungeon_Tips_4">Cẩn thận Goo!</string>
@@ -3155,6 +3156,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

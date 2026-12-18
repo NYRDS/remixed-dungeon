@@ -333,6 +333,7 @@
     <string name="BoneSaw_Name">Πριόνι Οστών</string>
     <string name="BoneShard_Info">Ένα κοφτερό θραύσμα οστού από ηττημένο εχθρό. Αυτά τα θραύσματα είναι εκπληκτικά ανθεκτικά και χρήσιμα στην κατασκευή.</string>
     <string name="BoneShard_Name">Θραύσμα Οστού</string>
+    <string name="BookOfTheRitual_Story">Το τελετουργικό είναι απλό. Τα ονόματα στο περιθώριο είναι η τιμή του. Καταλαβαίνεις τώρα γιατί ο πηλός δεσμός δεν καίγεται: έχει καεί μια φορά, και θυμάται.\nΤο υπόλοιπο κείμενο αρνείσαι να το διαβάσεις φωνητά.</string>
     <string name="Boomerang_Gender">neuter</string>
     <string name="Boomerang_Info">Αφού ριχθεί στον εχθρό, αυτό το κυρτό ξύλινο όπλο ρίψης θα επιστρέψει στα χέρια του χρήστη.</string>
     <string name="Boomerang_Name">μπούμερανγκ</string>
@@ -3152,6 +3153,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 
