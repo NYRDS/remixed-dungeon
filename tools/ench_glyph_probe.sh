@@ -30,17 +30,17 @@ probe() { echo "[$1] $(lua_eval "$2")"; }
 
 probe "ench-random" 'local RPD=require "scripts.lib.commonClasses" local e=RPD.Enchantment:random() return e ~= nil and e:getEntityKind() or "NIL"'
 probe "glyph-random" 'local RPD=require "scripts.lib.commonClasses" local g=RPD.Glyph:random() return g ~= nil and g:getEntityKind() or "NIL"'
-probe "ench-hasKind" 'local RPD=require "scripts.lib.commonClasses" return tostring(RPD.Enchantment.hasKind("Flame")).."/"..tostring(RPD.Enchantment.hasKind("NoSuchEnchant"))'
-probe "glyph-hasKind" 'local RPD=require "scripts.lib.commonClasses" return tostring(RPD.Glyph.hasKind("Swiftness")).."/"..tostring(RPD.Glyph.hasKind("NoSuchGlyph"))'
-probe "ench-byKind" 'local RPD=require "scripts.lib.commonClasses" local e=RPD.Enchantment.byKind("Flame") return e ~= nil and e:getEntityKind() or "NIL"'
-probe "glyph-glowing" 'local RPD=require "scripts.lib.commonClasses" local g=RPD.Glyph:random() return g ~= nil and tostring(g:glowing():getColor()) or "NIL"'
-probe "ench-name" 'local RPD=require "scripts.lib.commonClasses" local e=RPD.Enchantment.byKind("Flame") return e ~= nil and e:name("Longsword", 0) or "NIL"'
-probe "glyph-name" 'local RPD=require "scripts.lib.commonClasses" local g=RPD.Glyph.byKind("Swiftness") return g ~= nil and g:name("Mail armor") or "NIL"'
+probe "ench-hasKind" 'local RPD=require "scripts.lib.commonClasses" return tostring(RPD.Enchantment:hasKind("Fire")).."/"..tostring(RPD.Enchantment:hasKind("NoSuchEnchant"))'
+probe "glyph-hasKind" 'local RPD=require "scripts.lib.commonClasses" return tostring(RPD.Glyph:hasKind("Viscosity")).."/"..tostring(RPD.Glyph:hasKind("NoSuchGlyph"))'
+probe "ench-byKind" 'local RPD=require "scripts.lib.commonClasses" local e=RPD.Enchantment:byKind("Fire") return e ~= nil and e:getEntityKind() or "NIL"'
+probe "glyph-glowing" 'local RPD=require "scripts.lib.commonClasses" local g=RPD.Glyph:random() return g ~= nil and tostring(g:glowing() ~= nil) or "NIL"'
+probe "ench-name" 'local RPD=require "scripts.lib.commonClasses" local e=RPD.Enchantment:byKind("Fire") return e ~= nil and e:name("Longsword", 0) or "NIL"'
+probe "glyph-name" 'local RPD=require "scripts.lib.commonClasses" local g=RPD.Glyph:byKind("Viscosity") return g ~= nil and g:name("Mail armor") or "NIL"'
 
 # real weapon enchant via ItemUtils + resolver-backed restore
-probe "enchant-weapon" 'local RPD=require "scripts.lib.commonClasses" local w=RPD.ItemFactory:itemByName("Sword") w:enchant(RPD.Enchantment.byKind("Flame")) local e=w.enchantment return e ~= nil and e:getEntityKind() or "NO-ENCH"'
-probe "inscribe-armor" 'local RPD=require "scripts.lib.commonClasses" local a=RPD.ItemFactory:itemByName("MailArmor") a:inscribe(RPD.Glyph.byKind("Swiftness")) local g=a.glyph return g ~= nil and g:getEntityKind() or "NO-GLYPH"'
-probe "glyph-system-tag" 'local RPD=require "scripts.lib.commonClasses" local g=RPD.Glyph.byKind("Swiftness") return g:getEntitySystem()'
+probe "enchant-weapon" 'local RPD=require "scripts.lib.commonClasses" local w=RPD.ItemFactory:itemByName("Sword") w:enchant(RPD.Enchantment:byKind("Fire")) local e=w.enchantment return e ~= nil and e:getEntityKind() or "NO-ENCH"'
+probe "inscribe-armor" 'local RPD=require "scripts.lib.commonClasses" local a=RPD.ItemFactory:itemByName("MailArmor") a:inscribe(RPD.Glyph:byKind("Viscosity")) local g=a.glyph return g ~= nil and g:getEntityKind() or "NO-GLYPH"'
+probe "glyph-system-tag" 'local RPD=require "scripts.lib.commonClasses" local g=RPD.Glyph:byKind("Viscosity") return g:getEntitySystem()'
 
 echo "=== errors ==="
 grep -cE "attempt to|ModError|KindEnchantment|Enchantment.java|Glyph.java" "$WORK/mods/RePdLogFile.log" 2>/dev/null || echo 0
