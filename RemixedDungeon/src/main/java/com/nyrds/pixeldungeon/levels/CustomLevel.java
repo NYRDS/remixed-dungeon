@@ -89,6 +89,20 @@ public abstract class CustomLevel extends CommonLevel {
 			color1 = colors.rawget("top").optint(color1);
 			color2 = colors.rawget("bottom").optint(color2);
 		}
+
+		int objectsKind = descInt("objectsKind", _objectsKind);
+		_objectsKind = objectsKind;
+
+		int viewDistance = descInt("viewDistance", -1);
+		if (viewDistance > 0) {
+			this.viewDistance = viewDistance;
+		} else {
+			// halls-style formula: shrinks with depth, floor 1
+			int viewDistanceBase = descInt("viewDistanceBase", -1);
+			if (viewDistanceBase > 0) {
+				this.viewDistance = Math.max(viewDistanceBase - com.watabou.pixeldungeon.Dungeon.depth, 1);
+			}
+		}
 	}
 
 	// the kind's desc table (textures, patch params, visuals); empty outside
@@ -117,21 +131,27 @@ public abstract class CustomLevel extends CommonLevel {
 		return desc().rawget(key).optint(defVal);
 	}
 
-	// call an optional kind-script hook with coerced args
-	protected void runHook(String hook, Object... args) {
+	// call an optional kind-script hook with coerced args, returning the lua
+	// result (NIL when the hook is absent)
+	protected LuaValue callHook(String hook, Object... args) {
 		LuaTable m = module;
 		if (m == null) {
-			return;
+			return LuaValue.NIL;
 		}
 		LuaValue f = m.rawget(hook);
 		if (!f.isfunction()) {
-			return;
+			return LuaValue.NIL;
 		}
 		LuaValue[] luaArgs = new LuaValue[args.length];
 		for (int i = 0; i < args.length; i++) {
 			luaArgs[i] = CoerceJavaToLua.coerce(args[i]);
 		}
-		f.invoke(LuaValue.varargsOf(luaArgs));
+		return f.invoke(LuaValue.varargsOf(luaArgs)).arg1();
+	}
+
+	// call an optional kind-script hook with coerced args
+	protected void runHook(String hook, Object... args) {
+		callHook(hook, args);
 	}
 
 	@Override

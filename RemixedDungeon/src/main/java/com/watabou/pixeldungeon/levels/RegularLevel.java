@@ -194,7 +194,7 @@ public abstract class RegularLevel extends CustomLevel {
 	}
 
 
-	protected Room exitRoom(int index) {
+	public Room exitRoom(int index) {
 		return exits.get(index);
 	}
 
@@ -828,6 +828,11 @@ public abstract class RegularLevel extends CustomLevel {
 
 	public Room getRoomExit() {
 		return exitRoom(0);
+	}
+
+	// lua-facing: quest NPCs spawn inside the entrance room (wandmaker)
+	public Room getEntranceRoom() {
+		return roomEntrance;
 	}
 
 	protected void setRoomExit(Room roomExit) {

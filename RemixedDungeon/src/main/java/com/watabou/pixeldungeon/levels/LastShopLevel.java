@@ -1,39 +1,20 @@
 
 package com.watabou.pixeldungeon.levels;
 
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.noosa.Scene;
-import com.watabou.pixeldungeon.Assets;
+import com.nyrds.pixeldungeon.levels.ScriptedLevel;
 import com.watabou.pixeldungeon.QuestBridge;
-import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.levels.Room.Type;
 import com.watabou.utils.Graph;
 import com.watabou.utils.Random;
 import java.util.List;
 
-public class LastShopLevel extends RegularLevel {
-	
-	{
-		color1 = 0x4b6636;
-		color2 = 0xf2f2f2;
-	}
-
-	@Override
-	protected String tilesTexXyz() {
-		return Assets.TILES_CITY_XYZ;
-	}
-
-	@Override
-	public String tilesTex() {
-		return Assets.TILES_CITY;
-	}
-	
-	@Override
-	public String waterTex() {
-		return Assets.WATER_CITY;
-	}
-	
+/**
+ * The imp-shop at the end of the dungeon (12-18 fold, bd 0p9e): the bespoke
+ * shop-room layout stays java; decoration, tile texts, textures, city smoke
+ * visuals and the no-mob/no-respawn flags ride
+ * scripts/levels/LastShopLevel.lua.
+ */
+public class LastShopLevel extends ScriptedLevel {
 	@Override
 	protected boolean build() {
 		
@@ -112,89 +93,13 @@ public class LastShopLevel extends RegularLevel {
 		return true;
 	}
 	
-	@Override
-	protected void decorate() {	
-		
-		for (int i=0; i < getLength(); i++) {
-			if (map[i] == Terrain.EMPTY && Random.Int( 10 ) == 0) { 
-				
-				map[i] = Terrain.EMPTY_DECO;
-				
-			} else if (map[i] == Terrain.WALL && Random.Int( 8 ) == 0) {
-				
-				map[i] = Terrain.WALL_DECO;
-				
-			} else if (map[i] == Terrain.SECRET_DOOR) {
-				
-				map[i] = Terrain.DOOR;
-				
-			}
-		}
-		
-		if (QuestBridge.isCompleted("imp")) {
-			placeEntranceSign();
-		}
-	}
 	
-	@Override
-	protected void createMobs() {	
-	}
 	
-	public Actor respawner() {
-		return null;
-	}
 	
-	@Override
-	protected void createItems() {
-		dropBones();
-	}
 	
-	@Override
-	public int randomRespawnCell() {
-		return INVALID_CELL;
-	}
 	
-	@Override
-	public String tileName( int tile ) {
-		switch (tile) {
-		case Terrain.WATER:
-            return StringsManager.getVar(R.string.LastShopLevel_TileWater);
-            case Terrain.HIGH_GRASS:
-                return StringsManager.getVar(R.string.LastShopLevel_TileHighGrass);
-            default:
-			return super.tileName( tile );
-		}
-	}
 	
-	@Override
-	public String tileDesc(int tile) {
-		switch (tile) {
-		case Terrain.ENTRANCE:
-            return StringsManager.getVar(R.string.LastShopLevel_TileDescEntrance);
-            case Terrain.EXIT:
-                return StringsManager.getVar(R.string.LastShopLevel_TileDescExit);
-            case Terrain.WALL_DECO:
-		case Terrain.EMPTY_DECO:
-            return StringsManager.getVar(R.string.LastShopLevel_TileDescDeco);
-            case Terrain.EMPTY_SP:
-                return StringsManager.getVar(R.string.LastShopLevel_TileDescEmptySP);
-            default:
-			return super.tileDesc( tile );
-		}
-	}
 
-	@Override
-	protected boolean[] water() {
-		return Patch.generate(this, 0.35f, 4 );
-	}
 
-	@Override
-	protected boolean[] grass() {
-		return Patch.generate(this, 0.30f, 3 );
-	}
 	
-	@Override
-	public void addVisuals( Scene scene ) {
-		CityLevel.addVisuals( this, scene );
-	}
 }

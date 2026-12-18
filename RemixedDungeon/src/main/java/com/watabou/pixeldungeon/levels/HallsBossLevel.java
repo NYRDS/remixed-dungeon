@@ -1,12 +1,9 @@
 
 package com.watabou.pixeldungeon.levels;
 
-import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.pixeldungeon.levels.ScriptedBossLevel;
 import com.nyrds.pixeldungeon.mobs.common.MobFactory;
 import com.nyrds.platform.EventCollector;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.noosa.Scene;
-import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.effects.CellEmitter;
@@ -15,30 +12,10 @@ import com.watabou.pixeldungeon.levels.painters.Painter;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.utils.Random;
 
-public class HallsBossLevel extends BossLevel {
+public class HallsBossLevel extends ScriptedBossLevel {
 	
-	{
-		color1 = 0x801500;
-		color2 = 0xa68521;
-		
-		viewDistance = 3;
-		_objectsKind = 5;
-	}
 
-	@Override
-	protected String tilesTexXyz() {
-		return Assets.TILES_GUTS_XYZ;
-	}
-
-	@Override
-	public String tilesTex() {
-		return Assets.TILES_GUTS;
-	}
 	
-	@Override
-	public String waterTex() {
-		return Assets.WATER_GUTS;
-	}
 
 	@Override
 	protected boolean build() {
@@ -82,15 +59,6 @@ public class HallsBossLevel extends BossLevel {
 		return true;
 	}
 	
-	@Override
-	protected void decorate() {	
-		
-		for (int i=0; i < getLength(); i++) {
-			if (map[i] == Terrain.EMPTY && Random.Int( 10 ) == 0) { 
-				map[i] = Terrain.EMPTY_DECO;
-			}
-		}
-	}
 
 	@Override
 	protected void pressHero(int cell, Hero hero) {
@@ -140,40 +108,8 @@ public class HallsBossLevel extends BossLevel {
 		CellEmitter.get( cell ).start( FlameParticle.FACTORY, 0.1f, 3 );
 	}
 
-	@Override
-	public String tileName( int tile ) {
-		switch (tile) {
-		case Terrain.WATER:
-            return StringsManager.getVar(R.string.Halls_TileWater);
-            case Terrain.GRASS:
-                return StringsManager.getVar(R.string.Halls_TileGrass);
-            case Terrain.HIGH_GRASS:
-                return StringsManager.getVar(R.string.Halls_TileHighGrass);
-            case Terrain.STATUE:
-		case Terrain.STATUE_SP:
-            return StringsManager.getVar(R.string.Halls_TileStatue);
-            default:
-			return super.tileName( tile );
-		}
-	}
 	
-	@Override
-	public String tileDesc(int tile) {
-		switch (tile) {
-		case Terrain.WATER:
-            return StringsManager.getVar(R.string.Halls_TileDescWater);
-            case Terrain.STATUE:
-		case Terrain.STATUE_SP:
-            return StringsManager.getVar(R.string.Halls_TileDescStatue);
-            default:
-			return super.tileDesc( tile );
-		}
-	}
 	
-	@Override
-	public void addVisuals( Scene scene ) {
-		HallsLevel.addVisuals( this, scene );
-	}
 
 	private int _RoomLeft() {
 		return getWidth() / 2 - 1;

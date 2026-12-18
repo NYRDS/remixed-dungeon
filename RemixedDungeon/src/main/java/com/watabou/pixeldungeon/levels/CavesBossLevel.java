@@ -1,6 +1,8 @@
 
 package com.watabou.pixeldungeon.levels;
 
+import com.nyrds.pixeldungeon.levels.ScriptedBossLevel;
+
 import com.nyrds.pixeldungeon.levels.LevelTools;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.ml.R;
@@ -18,35 +20,11 @@ import com.watabou.pixeldungeon.levels.painters.Painter;
 import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.utils.Random;
 
-public class CavesBossLevel extends BossLevel {
+public class CavesBossLevel extends ScriptedBossLevel {
 	
-	{
-		color1 = 0x534f3e;
-		color2 = 0xb9d661;
-		
-		viewDistance = 6;
-		_objectsKind = 2;
-	}
 
-	@Override
-	protected String tilesTexXyz() {
-		return Assets.TILES_CAVES_XYZ;
-	}
 
-	@Override
-	public String tilesTex() {
-		return Assets.TILES_CAVES;
-	}
 
-	@Override
-	public String tilesTexEx() {
-		return Assets.TILES_CAVES_X;
-	}
-
-	@Override
-	public String waterTex() {
-		return Assets.WATER_CAVES;
-	}
 
 	@Override
 	protected boolean build() {
@@ -183,40 +161,8 @@ public class CavesBossLevel extends BossLevel {
 		return cx < _RoomLeft()-1 || cx > _RoomRight()+1 || cy < _RoomTop()-1 || cy > _RoomBottom()+1;
 	}
 	
-	@Override
-	public String tileName( int tile ) {
-		switch (tile) {
-		case Terrain.GRASS:
-            return StringsManager.getVar(R.string.Caves_TileGrass);
-            case Terrain.HIGH_GRASS:
-                return StringsManager.getVar(R.string.Caves_TileHighGrass);
-            case Terrain.WATER:
-                return StringsManager.getVar(R.string.Caves_TileWater);
-            default:
-			return super.tileName( tile );
-		}
-	}
 	
-	@Override
-	public String tileDesc( int tile ) {
-		switch (tile) {
-		case Terrain.ENTRANCE:
-            return StringsManager.getVar(R.string.Caves_TileDescEntrance);
-            case Terrain.EXIT:
-                return StringsManager.getVar(R.string.Caves_TileDescExit);
-            case Terrain.HIGH_GRASS:
-                return StringsManager.getVar(R.string.Caves_TileDescHighGrass);
-            case Terrain.WALL_DECO:
-                return StringsManager.getVar(R.string.Caves_TileDescDeco);
-            default:
-			return super.tileDesc( tile );
-		}
-	}
 	
-	@Override
-	public void addVisuals( Scene scene ) {
-		CavesLevel.addVisuals( this, scene );
-	}
 
 	private int _RoomLeft() {
 		return getWidth() / 2 - 2;

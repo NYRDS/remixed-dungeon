@@ -1,6 +1,8 @@
 
 package com.watabou.pixeldungeon.levels;
 
+import com.nyrds.pixeldungeon.levels.ScriptedBossLevel;
+
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.Treasury;
 import com.nyrds.pixeldungeon.levels.LevelTools;
@@ -28,13 +30,7 @@ import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
-public class CityBossLevel extends BossLevel {
-	
-	{
-		color1 = 0x4b6636;
-		color2 = 0xf2f2f2;
-		_objectsKind =3;
-	}
+public class CityBossLevel extends ScriptedBossLevel {
 	
 	private static final int TOP			= 2;
 	private static final int HALL_WIDTH		= 12;	// widened from 7 so the 8x8 chess board + ring fits
@@ -53,20 +49,8 @@ public class CityBossLevel extends BossLevel {
 	private final int[] lootRoomCells = { INVALID_CELL, INVALID_CELL };
 
 
-	@Override
-	protected String tilesTexXyz() {
-		return Assets.TILES_CITY_XYZ;
-	}
 
-	@Override
-	public String tilesTex() {
-		return Assets.TILES_CITY;
-	}
 	
-	@Override
-	public String waterTex() {
-		return Assets.WATER_CITY;
-	}
 
 	@Override
 	protected boolean build() {
@@ -487,44 +471,8 @@ public class CityBossLevel extends BossLevel {
 		return cell / getWidth() < arenaDoor / getWidth();
 	}
 	
-	@Override
-	public String tileName( int tile ) {
-		switch (tile) {
-		case Terrain.WATER:
-            return StringsManager.getVar(R.string.City_TileWater);
-            case Terrain.HIGH_GRASS:
-                return StringsManager.getVar(R.string.City_TileHighGrass);
-            default:
-			return super.tileName( tile );
-		}
-	}
 	
-	@Override
-	public String tileDesc(int tile) {
-		switch (tile) {
-		case Terrain.ENTRANCE:
-            return StringsManager.getVar(R.string.City_TileDescEntrance);
-            case Terrain.EXIT:
-                return StringsManager.getVar(R.string.City_TileDescExit);
-            case Terrain.WALL_DECO:
-		case Terrain.EMPTY_DECO:
-            return StringsManager.getVar(R.string.City_TileDescDeco);
-            case Terrain.EMPTY_SP:
-                return StringsManager.getVar(R.string.City_TileDescEmptySP);
-            case Terrain.STATUE:
-		case Terrain.STATUE_SP:
-            return StringsManager.getVar(R.string.City_TileDescStatue);
-            case Terrain.BOOKSHELF:
-                return StringsManager.getVar(R.string.City_TileDescBookshelf);
-            default:
-			return super.tileDesc( tile );
-		}
-	}
 	
-	@Override
-	public void addVisuals( Scene scene ) {
-		CityLevel.addVisuals( this, scene );
-	}
 
 	private int _Left() {
 		return (getWidth() - HALL_WIDTH) / 2;

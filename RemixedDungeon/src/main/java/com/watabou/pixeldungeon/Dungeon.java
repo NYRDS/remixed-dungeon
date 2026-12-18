@@ -10,8 +10,6 @@ import com.nyrds.pixeldungeon.game.ModQuirks;
 import com.nyrds.pixeldungeon.items.Treasury;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.items.common.Library;
-import com.nyrds.pixeldungeon.levels.IceCavesLevel;
-import com.nyrds.pixeldungeon.levels.NecroLevel;
 import com.nyrds.pixeldungeon.levels.objects.LevelObjectsFactory;
 import com.nyrds.pixeldungeon.mechanics.buffs.BuffFactory;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellFactory;
@@ -371,12 +369,18 @@ public class Dungeon {
             return null;
         });
 
-        // level classes folded onto the kind-script anchors (bd 0p9e slice 1):
-        // old level saves carry the folded class name - alias them onto the
-        // shared body; the level re-tags its kind from the legacy name at
-        // restore and loads scripts/levels/<Kind>.lua
-        Bundle.addAlias(com.nyrds.pixeldungeon.levels.ScriptedLevel.class,
-                "com.watabou.pixeldungeon.levels.SewerLevel");
+        // level classes folded onto the kind-script anchors (bd 0p9e slices
+        // 1+3): old level saves carry the folded class name - alias them onto
+        // the shared body; the level re-tags its kind from the legacy name at
+        // restore and loads scripts/levels/<Kind>.lua. Boss levels whose
+        // bespoke build stays java keep their class names (no alias needed).
+        String[] foldedRegular = {"SewerLevel", "PrisonLevel", "CavesLevel", "CityLevel",
+                "HallsLevel", "GutsLevel", "NecroLevel", "IceCavesLevel",
+                "LastLevel", "FakeLastLevel"};
+        for (String kind : foldedRegular) {
+            Bundle.addAlias(com.nyrds.pixeldungeon.levels.ScriptedLevel.class,
+                    "com.watabou.pixeldungeon.levels." + kind);
+        }
     }
 
 
@@ -567,12 +571,14 @@ public class Dungeon {
     }
 
     public static boolean shopOnLevel(Level level) {
-        if (level instanceof NecroLevel || level instanceof IceCavesLevel) {
+        // necropolis/ice-caves depths never carry shops (was instanceof
+        // NecroLevel/IceCavesLevel - both kinds now ride the ScriptedLevel
+        // anchor, so the kind tag answers)
+        String kind = level.levelKind();
+        if (kind.equals("NecroLevel") || kind.equals("IceCavesLevel")) {
             return false;
-        } else {
-            return depth == 6 || depth == 11 || depth == 16 || depth == 27;
         }
-
+        return depth == 6 || depth == 11 || depth == 16 || depth == 27;
     }
 
     @LuaInterface

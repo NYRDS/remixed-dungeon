@@ -1443,7 +1443,7 @@ public abstract class Level implements Bundlable {
 		return randomRespawnCell();
 	}
 
-	protected void dropBones() {
+	public void dropBones() {
 		drop( Bones.get(), getRandomTerrainCell(Terrain.EMPTY), Heap.Type.SKELETON);
 	}
 

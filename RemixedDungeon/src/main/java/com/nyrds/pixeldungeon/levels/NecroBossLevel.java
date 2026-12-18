@@ -6,41 +6,21 @@ import com.nyrds.platform.util.StringsManager;
 import com.watabou.noosa.Scene;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.actors.hero.Hero;
-import com.watabou.pixeldungeon.levels.BossLevel;
-import com.watabou.pixeldungeon.levels.CityLevel;
+import com.nyrds.pixeldungeon.levels.ScriptedBossLevel;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.pixeldungeon.levels.painters.Painter;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Random;
 
-public class NecroBossLevel extends BossLevel {
-	
-	{
-		color1 = 0x4b6636;
-		color2 = 0xf2f2f2;
-
-		_objectsKind = 7;
-	}
+public class NecroBossLevel extends ScriptedBossLevel {
 	
 	private static final int TOP			= 2;
 	private static final int HALL_WIDTH		= 9;
 	private static final int HALL_HEIGHT	= 9;
 	private static final int CHAMBER_HEIGHT	= 4;
 
-	@Override
-	protected String tilesTexXyz() {
-		return Assets.TILES_NECRO_XYZ;
-	}
 
-	@Override
-	public String tilesTex() {
-		return Assets.TILES_NECRO;
-	}
 	
-	@Override
-	public String waterTex() {
-		return Assets.WATER_NECRO;
-	}
 
 	@Override
 	protected boolean build() {
@@ -106,37 +86,8 @@ public class NecroBossLevel extends BossLevel {
 		return cell / getWidth() < arenaDoor / getWidth();
 	}
 	
-	@Override
-	public String tileName( int tile ) {
-		switch (tile) {
-		case Terrain.WATER:
-            return StringsManager.getVar(R.string.Prison_TileWater);
-            case Terrain.HIGH_GRASS:
-                return StringsManager.getVar(R.string.City_TileHighGrass);
-            case Terrain.UNLOCKED_EXIT:
-		case Terrain.LOCKED_EXIT:
-            return StringsManager.getVar(R.string.PortalGate_Name);
-            default:
-			return super.tileName( tile );
-		}
-	}
 	
-	@Override
-	public String tileDesc(int tile) {
-		switch (tile) {
-		case Terrain.BOOKSHELF:
-            return StringsManager.getVar(R.string.Halls_TileDescBookshelf);
-            case Terrain.UNLOCKED_EXIT:
-                return Utils.format(R.string.PortalExit_Desc, StringsManager.getVar(R.string.PortalExit_Desc_Necropolis));
-		default:
-			return super.tileDesc( tile );
-		}
-	}
 	
-	@Override
-	public void addVisuals( Scene scene ) {
-		CityLevel.addVisuals( this, scene );
-	}
 
 	private int _Left() {
 		return (getWidth() - HALL_WIDTH) / 2;

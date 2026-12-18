@@ -1,13 +1,9 @@
 package com.nyrds.pixeldungeon.utils;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.levels.FakeLastLevel;
-import com.nyrds.pixeldungeon.levels.GutsLevel;
-import com.nyrds.pixeldungeon.levels.IceCavesBossLevel;
-import com.nyrds.pixeldungeon.levels.IceCavesLevel;
-import com.nyrds.pixeldungeon.levels.NecroBossLevel;
-import com.nyrds.pixeldungeon.levels.NecroLevel;
 import com.nyrds.pixeldungeon.levels.PredesignedLevel;
+import com.nyrds.pixeldungeon.levels.IceCavesBossLevel;
+import com.nyrds.pixeldungeon.levels.NecroBossLevel;
 import com.nyrds.pixeldungeon.levels.RandomLevel;
 import com.nyrds.pixeldungeon.levels.ScriptedLevel;
 import com.nyrds.pixeldungeon.levels.ShadowLordLevel;
@@ -24,17 +20,12 @@ import com.watabou.pixeldungeon.Challenges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.levels.CavesBossLevel;
-import com.watabou.pixeldungeon.levels.CavesLevel;
 import com.watabou.pixeldungeon.levels.CityBossLevel;
-import com.watabou.pixeldungeon.levels.CityLevel;
 import com.watabou.pixeldungeon.levels.DeadEndLevel;
 import com.watabou.pixeldungeon.levels.HallsBossLevel;
-import com.watabou.pixeldungeon.levels.HallsLevel;
-import com.watabou.pixeldungeon.levels.LastLevel;
 import com.watabou.pixeldungeon.levels.LastShopLevel;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.PrisonBossLevel;
-import com.watabou.pixeldungeon.levels.PrisonLevel;
 import com.watabou.pixeldungeon.levels.SewerBossLevel;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndStory;
@@ -120,27 +111,27 @@ public class DungeonGenerator {
 		registerLevelKind("SewerBossLevel", SewerBossLevel.class);
 
 		registerLevelClass(SpiderLevel.class);
-		registerLevelClass(PrisonLevel.class);
+		registerLevelKind("PrisonLevel", ScriptedLevel.class);
 		registerLevelClass(PrisonBossLevel.class);
-		registerLevelClass(CavesLevel.class);
+		registerLevelKind("CavesLevel", ScriptedLevel.class);
 		registerLevelClass(CavesBossLevel.class);
-		registerLevelClass(CityLevel.class);
+		registerLevelKind("CityLevel", ScriptedLevel.class);
 		registerLevelClass(CityBossLevel.class);
 		registerLevelClass(LastShopLevel.class);
-		registerLevelClass(HallsLevel.class);
+		registerLevelKind("HallsLevel", ScriptedLevel.class);
 		registerLevelClass(HallsBossLevel.class);
-		registerLevelClass(LastLevel.class);
+		registerLevelKind("LastLevel", ScriptedLevel.class);
 		registerLevelClass(DeadEndLevel.class);
 
 		registerLevelClass(PredesignedLevel.class);
-		registerLevelClass(GutsLevel.class);
+		registerLevelKind("GutsLevel", ScriptedLevel.class);
 		registerLevelClass(ShadowLordLevel.class);
-		registerLevelClass(FakeLastLevel.class);
+		registerLevelKind("FakeLastLevel", ScriptedLevel.class);
 
-		registerLevelClass(NecroLevel.class);
+		registerLevelKind("NecroLevel", ScriptedLevel.class);
 		registerLevelClass(NecroBossLevel.class);
 
-		registerLevelClass(IceCavesLevel.class);
+		registerLevelKind("IceCavesLevel", ScriptedLevel.class);
 		registerLevelClass(IceCavesBossLevel.class);
 		registerLevelClass(RandomLevel.class);
 		registerLevelClass(TownShopLevel.class);

@@ -24,7 +24,7 @@ import com.watabou.pixeldungeon.utils.GLog;
  *   --fps=N              frame pacing (default 30)
  *   --bench-levels=S     generate a level per size and exit, S like 32,64,96,128
  *   --bench-runs=N       generations per size for --bench-levels (default 10)
- *   --bench-level-class= fully qualified Level subclass for --bench-levels (default SewerLevel)
+ *   --bench-level-class= fully qualified Level subclass for --bench-levels (default ScriptedLevel)
  *   --bench-seed=N       seed for --bench-levels
  *   --bench-dump=DIR     write the first generated level per size as text into DIR
  *   --bench-turns=N      per-turn cost benchmark: N simulation rounds per size, same size flags
@@ -213,7 +213,7 @@ public class HeadlessLauncher {
 
 		String benchLevels = null;
 		int[] benchSizes = new int[0];
-		String benchLevelClass = "com.watabou.pixeldungeon.levels.SewerLevel";
+		String benchLevelClass = "com.nyrds.pixeldungeon.levels.ScriptedLevel";
 		int benchRuns = 10;
 		long benchSeed = 1;
 		int benchTurns = 0;
