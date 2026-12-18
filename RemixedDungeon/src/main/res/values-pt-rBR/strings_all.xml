@@ -344,7 +344,7 @@
     <string name="BoneSaw_Name">Serra de Ossos</string>
     <string name="BoneShard_Info">Um fragmento de osso afiado colhido de um inimigo derrotado. Estes fragmentos são surpreendentemente duráveis e úteis na fabricação.</string>
     <string name="BoneShard_Name">Fragmento de osso</string>
-    <string name="Bookshelf_Found">Atrás dos livros você descobre %1!</string>
+    <string name="Bookshelf_Found">Atrás dos livros você descobre %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Lançada para o inimigo esse míssil liso de madeira curvada voltará para as mãos de seu lançador.</string>
     <string name="Boomerang_Name">bumerangue</string>
