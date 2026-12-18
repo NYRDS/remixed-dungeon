@@ -2064,6 +2064,11 @@ public class ScriptedWindow extends Window {
             if (icon == null) {
                 label = PixelScene.createText(GuiProperties.titleFontSize());
                 label.text(title);
+                // the label must join the scene graph: without add() every
+                // labeled tab rendered as empty chrome (the s4 icon branch
+                // refactor dropped it - the bag tabs masked it with icons,
+                // charWnd/journal/save-slot tabs went label-less, bd r2hp)
+                add(label);
             } else {
                 label = null;
                 add(icon);
