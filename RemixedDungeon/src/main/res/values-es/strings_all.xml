@@ -114,6 +114,7 @@
     <string name="AzuterronNPC_Quest_End">Excelente. Toma esta poción, de seguro te sera útil.</string>
     <string name="AzuterronNPC_Quest_Reminder">Ayudame y te ayudaré.</string>
     <string name="AzuterronNPC_Quest_Start">Huh, por qué... oh, puedes verme, no es así? Eso significa que no eres uno de \&quot;ellos\&quot;. Veo que no te llevas mucho con estos mounstros tampoco. Te cuento algo, si me apañas con un pequeño problemita, entonces te ofreceré mi asistencia. En alguna parte de este nivel encontrarás a una bestia de la oscuridad, un _Espíritu Traicionero_. Mátalo, toma su _corazón_ y vuelve conmigo. Y una cosa más, si estás interesado en comprar mis productos, no dudes en preguntar.</string>
+    <string name="Backpack_Name">Mochila</string>
     <string name="Backstab_Aware">La víctima no debería estar al tanto de ti para una buena puñalada por la espalda.</string>
     <string name="Backstab_Info">Golpe silencioso por la espalda. Deshonesto, pero extremadamente efectivo, el daño de la puñalada por la espalda crecerá con el nivel de habilidad del ejecutante.\n\nUna puñalada por la espalda exitosa ignorará por completo la armadura de la víctima o las habilidades de defensa especiales.</string>
     <string name="Backstab_Name">Puñalada por la espalda</string>
@@ -243,7 +244,6 @@
     <string name="BellaNPC_Yes_End_Game">Acepto (Fin del juego)</string>
     <string name="Belongings_CantWearBoth">No puedes equiparte %1$s y %2$s al mismo tiempo!</string>
     <string name="Belongings_Name">Mochila</string>
-    <string name="Backpack_Name">Mochila</string>
     <string name="BishopNPC_Desc">Obispo de la Santa Iglesia de Santa el Profundo Señor</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">obispo</string>
@@ -1241,6 +1241,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="KindOfBow_SelectArrowKind">¿Qué flechas debería usar?</string>
     <string name="KindOfWeapon_EquipCursed">haces una mueca de dolor cuando involuntariamente agarras con fuerza tu %s</string>
     <string name="KingArchive_Emptied">No queda nada salvo genealogías enanas y libros de contabilidad.</string>
+    <string name="KingArchive_Looted">Detrás de los volúmenes escritos por enanos encuentras el Libro del Ritual.</string>
     <string name="King_Defense">repelido</string>
     <string name="King_Desc">El último rey de los enanos fue conocido por su amplio conocimiento de los procesos de la vida y la muerte. Persuadió a miembros de su corte para que participasen en un ritual que debía garantizarles la juventud eterna. Al final él fue el único que la consiguió... Con un ejército de no-muertos como premio.</string>
     <string name="King_Gender">masculine</string>
@@ -3188,6 +3189,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

@@ -108,6 +108,7 @@
     <string name="AzuterronNPC_Quest_End">棒极了。把这瓶药水拿去吧，当然，它是有益的。</string>
     <string name="AzuterronNPC_Quest_Reminder">如果你帮助我，那我将帮助你。</string>
     <string name="AzuterronNPC_Quest_Start">嗯……为什么……噢，你能看到我，对吗？这说明你并不是“它们”的一份子。看你也不喜欢这里的怪物，告诉你，只要你能帮我解决一个小问题，我就会给你提供帮助。在这一楼层的某处有一只暗黑怪物，一只_叛逆魂灵_，干掉它，把它的_心脏_拿给我。还有一件事，如果你有兴趣购买我的物资，请尽管开口</string>
+    <string name="Backpack_Name">背包</string>
     <string name="Backstab_Aware">受害者应该不知道你背后捅了他一刀。</string>
     <string name="Backstab_Info">背后的无声一击，不正直，但非常有效，背刺的伤害会随着施术者技能等级的提高而增加。\n\n成功的背刺将完全忽略受害者的护甲或特殊防御能力。</string>
     <string name="Backstab_Name">背刺</string>
@@ -237,7 +238,6 @@
     <string name="BellaNPC_Yes_End_Game">好啊（结束游戏）</string>
     <string name="Belongings_CantWearBoth">你不能同时装备%1$s和%2$s！</string>
     <string name="Belongings_Name">背包</string>
-    <string name="Backpack_Name">背包</string>
     <string name="BishopNPC_Desc">神圣大教堂主教、深渊领主——圣诞老人</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">主教</string>
@@ -1214,6 +1214,7 @@
     <string name="Journal_Garden">静谧花园</string>
     <string name="Journal_Ghost">悲伤幽灵</string>
     <string name="Journal_Imp">野心勃勃的小恶魔</string>
+    <string name="Journal_Librarian2">古卷狩猎</string>
     <string name="Journal_PlagueDoctorNPC">瘟疫巫医</string>
     <string name="Journal_ScarecrowNPC">稻草人</string>
     <string name="Journal_Statue">活化石像</string>
@@ -3144,6 +3145,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

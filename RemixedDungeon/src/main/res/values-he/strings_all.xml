@@ -464,6 +464,7 @@
     <string name="GnollArmor_Info">בעלי חליפת סגן הגנול (Gnoll-Lieutenant) ידועים ביכולתם לשכנע אפילו המונים זועמים במיוחד, להיות משרתים נאמנים של הכתר.</string>
     <string name="GnollCostume_Name">תחפושת גנול</string>
     <string name="GnollTamahawk_Gender">masculine</string>
+    <string name="GnollTamahawk_Name">טומאהוק גנול</string>
     <string name="Gnoll_Desc">גנולים הם דמויי צבועים. הם שוכנים בביובים ובמבוכים, ויוצאים לפשוט על פני השטח מדי פעם. סיירי הגנולים הם חברים רגילים בלהקה, הם לא חזקים כמו בריונים ולא חכמים כמו שאמאנים.</string>
     <string name="Gnoll_Gender">masculine</string>
     <string name="Gold_Info1">מטבע זהב אחד.</string>
@@ -1862,6 +1863,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

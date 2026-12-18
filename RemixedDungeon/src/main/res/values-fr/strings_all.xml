@@ -111,6 +111,7 @@
     <string name="AzuterronNPC_Quest_End">Excellent. Prend cette potion, tu en tireras certainement profit.</string>
     <string name="AzuterronNPC_Quest_Reminder">Aide-moi et je t\'aiderai.</string>
     <string name="AzuterronNPC_Quest_Start">Oh, quoi ... mais tu me vois ! C\'est que tu n\'es pas l\'un d\' \&quot;eux\&quot;. Je vois que toi non plus tu n\'aimes pas tous ces monstres. J\'ai un petit problème. Si tu m\'aides à le résoudre, je t\'aiderai également. Quelque part dans cet étage, tu trouveras une créature de l\'ombre, un _Esprit Perfide_. Tue-le,  arrache-lui le coeur et reviens me voir. Encore une chose, si tu es intéressé : j\'ai des choses à vendre. N\'hésite pas à demander.</string>
+    <string name="Backpack_Name">sac à dos</string>
     <string name="Backstab_Aware">La victime ne devrait pas être consciente de vous pour un bon coup de poignard dans le dos.</string>
     <string name="Backstab_Info">Un coup en douce dans le dos. Traître, mais très efficace, les dégâts du coup dans le dos grandiront avec le niveau de compétence.\n\nUn coup dans le dos réalisé avec succès ignorera totalement l\'armure de la victime ou ses capacités spéciales de défense.</string>
     <string name="Backstab_Name">Coup dans le dos</string>
@@ -240,7 +241,6 @@
     <string name="BellaNPC_Yes_End_Game">Bien sûr (Terminer la partie)</string>
     <string name="Belongings_CantWearBoth">Vous ne pouvez pas équipez %1$s et %2$s en même temps!</string>
     <string name="Belongings_Name">sac à dos</string>
-    <string name="Backpack_Name">sac à dos</string>
     <string name="BishopNPC_Desc">Évêque de la Sainte Église du Saint Seigneur des Profondeurs</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Évêque</string>
@@ -1222,6 +1222,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="Journal_Garden">Jardin</string>
     <string name="Journal_Ghost">Fantôme triste</string>
     <string name="Journal_Imp">Diablotin ambitieux</string>
+    <string name="Journal_Librarian">Anciens codex</string>
     <string name="Journal_Librarian4">Le Livre du Rituel</string>
     <string name="Journal_PlagueDoctorNPC">Médecin de la peste</string>
     <string name="Journal_ScarecrowNPC">Epouvantail</string>
@@ -3198,6 +3199,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

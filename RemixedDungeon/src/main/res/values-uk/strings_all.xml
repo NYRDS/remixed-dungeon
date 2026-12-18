@@ -116,6 +116,7 @@
     <string name="AzuterronNPC_Quest_End">Чудово. Візьми це зілля, я впевнений, воно стане тобі в нагоді.</string>
     <string name="AzuterronNPC_Quest_Reminder">Допоможи мені, і я допоможу тобі.</string>
     <string name="AzuterronNPC_Quest_Start">Хм, чому... ох, ти можеш мене бачити, чи не так? Стало бути ти не один з \&quot;них\&quot;. Я так бачу ти теж не в захваті від цього засилля монстрів. Знаєш що, якби ти мені допоміг в одні справі, то я стався б тобі в нагоді. Десь тут причаївся _Підступний дух_. Вбий його, та принеси мені його _серце_. І звичайно ж, якщо забажаєш придбати щось з моїх припасів, звертайся.</string>
+    <string name="Backpack_Name">рюкзак</string>
     <string name="Backstab_Aware">Жертва не повинна помічати вас для успішного удару в спину.</string>
     <string name="Backstab_Info">Mutanė zbliznu. Bezčestný, ale extrémne účinný, poškodenie zblíznu vzrastá so úrovňou vedomia vykonávateľa.
 
@@ -250,7 +251,6 @@
     <string name="BellaNPC_Yes_End_Game">Так (Кінець гри)</string>
     <string name="Belongings_CantWearBoth">Ви не можете одягти %1$s та %2$s одночасно!</string>
     <string name="Belongings_Name">рюкзак</string>
-    <string name="Backpack_Name">рюкзак</string>
     <string name="BishopNPC_Desc">Єпископ святої церкви Санти - Лорда Глибин</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Єпископ</string>
@@ -1707,6 +1707,7 @@
     <string name="PlayerId_bindCap">До цього статусу вже прив\'язано три пристрої. Надішліть автору повідомлення зі словом «unbind», а потім перевірте знову.</string>
     <string name="PlayerId_copied">Код скопійовано.</string>
     <string name="PlayerId_desc">Ігровий ID пов\'язує ваш статус сторонника з цим пристроєм. Надішліть цей код у повідомленні автору, потім натисніть «Перевірити».</string>
+    <string name="PlayerId_title">ID гравця</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Наконечник цієї стріли виблискує каплею смертельної отрути.</string>
     <string name="PoisonArrow_Name">отруйна стріла</string>
@@ -3196,6 +3197,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

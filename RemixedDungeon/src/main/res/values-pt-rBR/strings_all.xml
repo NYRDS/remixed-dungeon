@@ -111,6 +111,7 @@
     <string name="AzuterronNPC_Quest_End">Excelente. Pegue esta poção, certamente você a achará útil.</string>
     <string name="AzuterronNPC_Quest_Reminder">Ajude-me e eu lhe ajudarei.</string>
     <string name="AzuterronNPC_Quest_Start">Hun, porquê... oh, você consegue me ver, não consegue? Isso significa que você não é um \&quot;deles\&quot;. Eu vejo que você também não se afeiçoou por todos esses monstros. Te digo uma coisa, se você me ajudar com esse pequeno problema, então eu irei te oferecer a minha assistência. Em algum lugar neste nível, você irá encontrar a besta da escuridão, um espírito traiçoeiro. Mate-o, pegue o seu coração e volte para mim. E mais uma coisa, se você está interessado em comprar meus suprimentos, não hesite em perguntar.</string>
+    <string name="Backpack_Name">mochila</string>
     <string name="Backstab_Aware">A vítima não deve estar ciente de você para uma boa facada nas costas.</string>
     <string name="Backstab_Info">Um golpe silencioso nas costas. Desonesto, mas extremamente eficaz, o dano de apunhalar irá aumentar com o nível de habilidade do usuário.\n\nUma punhalada bem sucedida irá ignorar completamente a armadura ou habilidades defensivas da vítima.</string>
     <string name="Backstab_Name">Apunhalar</string>
@@ -240,7 +241,6 @@
     <string name="BellaNPC_Yes_End_Game">Aceitar (Fim do jogo)</string>
     <string name="Belongings_CantWearBoth">Você não pode equipar %1$s e %2$s ao mesmo tempo!</string>
     <string name="Belongings_Name">mochila</string>
-    <string name="Backpack_Name">mochila</string>
     <string name="BishopNPC_Desc">Bispo da Santa Igreja do Papai Noel, o Senhor das Profundezas</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Bispo</string>
@@ -2707,6 +2707,7 @@ remix.31.1\n
     <string name="WndKeys_Action_MoveDown">Mover para baixo</string>
     <string name="WndKeys_Action_MoveLeft">Mover para a esquerda</string>
     <string name="WndKeys_Action_PageDown">Página abaixo</string>
+    <string name="WndKeys_PressKey">pressione uma nova tecla, Esc cancela - para:</string>
     <string name="WndKeys_Reset">Restaurar padrões</string>
     <string name="WndKeys_Title">Teclado</string>
     <string name="WndLibrary_Catalogue_Empty">Catálogo vazio</string>
@@ -3181,6 +3182,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

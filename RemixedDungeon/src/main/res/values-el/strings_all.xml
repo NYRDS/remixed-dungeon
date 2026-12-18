@@ -108,6 +108,7 @@
     <string name="AzuterronNPC_Quest_End">Έξοχα. Έλα, πάρε αυτό το φίλτρο. Σίγουρα θα σου φανεί χρήσιμο.</string>
     <string name="AzuterronNPC_Quest_Reminder">Βοήθησέ με, για να σε βοηθήσω.</string>
     <string name="AzuterronNPC_Quest_Start">Ε, τι έγινε... α, με βλέπεις λοιπόν ε; Αυτό σημαίνει ότι δεν είσαι απ\' «αυτούς». Βλέπω ούτε εσύ τα συμπαθείς τα τέρατα. Λοιπόν, κοίτα να δεις... αν με βοηθήσεις με ένα μικρό θεματάκι, θα σου προσφέρω τις υπηρεσίες μου. Κάπου σε αυτόν τον όροφο θα βρεις ένα δημιούργημα του σκότους: το _Δόλιο πνεύμα._ Εξόντωσέ το, πάρε την _καρδιά_ του και γύρνα σε εμένα. Και κάτι ακόμη: αν σε ενδιαφέρει να αγοράσεις το εμπόρευμά μου, να μου το πεις.</string>
+    <string name="Backpack_Name">σακίδιο</string>
     <string name="Backstab_Aware">Ο στόχος του πισώπλατου χτυπήματος δεν πρέπει να σε έχει υπόψην του.</string>
     <string name="Backstab_Info">Ένα σιωπηλό πισώπλατο χτύπημα. Ανέντιμο, αλλά εξαιρετικά αποτελεσματικό. Η ζημιά του πισώπλατου χτυπήματος μεγαλώνει με το επίπεδο ικανότητας του εκτελεστή.\n\nΈνα επιτυχημένο πισώπλατο χτύπημα θα αγνοήσει εντελώς την πανοπλία, όπως και ειδικές αμυντικές ικανότητες.</string>
     <string name="Backstab_Name">Πισώπλατο χτύπημα</string>
@@ -237,7 +238,6 @@
     <string name="BellaNPC_Yes_End_Game">Ναι (τέλος παιχνιδιού)</string>
     <string name="Belongings_CantWearBoth">Δεν μπορείς να εξοπλίσεις τα εφόδια: %1$s και %2$s ταυτόχρονα!</string>
     <string name="Belongings_Name">σακίδιο</string>
-    <string name="Backpack_Name">σακίδιο</string>
     <string name="BishopNPC_Desc">Ο επίσκοπος της ιερής εκκλησίας του Σάντα, του άρχοντα των εγκάτων.</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">επίσκοπος</string>
@@ -2685,6 +2685,7 @@ remix.32\n
     <string name="WndJournal_Title">Ημερολόγιο</string>
     <string name="WndKeys_Action_Bind">Προσθήκη γρήγορης υπόδειξης</string>
     <string name="WndKeys_Action_MoveDown">Μετακίνηση κάτω</string>
+    <string name="WndKeys_Action_MoveRight">Δεξιά</string>
     <string name="WndKeys_Action_PageUp">Σελίδα πάνω</string>
     <string name="WndLibrary_Catalogue_Instruction">Επίλεξε μία από τις παρακάτω κατηγορίες.</string>
     <string name="WndLibrary_Catalogue_Title">Βιβλιοθήκη</string>
@@ -3155,6 +3156,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

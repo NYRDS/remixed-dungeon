@@ -117,6 +117,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="AzuterronNPC_Quest_End">Exzellent. Hier, nimm diesen Trank, du wirst ihn sicher großartig finden.</string>
     <string name="AzuterronNPC_Quest_Reminder">Hilf mir und ich werde dir helfen</string>
     <string name="AzuterronNPC_Quest_Start">Huh, warum... oh, du kannst mich sehen, nicht wahr? Das bedeutet, das du nicht zu \&quot;Ihnen\&quot; gehörst. Dazu sehe ich, dass du all diese Monster nicht lieb hast. Weißt du was? Wenn du mir mit einem kleinen Problem hilfst, biete ich dir meinen Beistand an. Irgendwo auf dieser Ebene wirst du ein Monster der Dunkelheit finden, einen _Heimtückischen Geist_. Vernichte ihn, nimm sein _Herz_ und komm zurück zu mir. Und eines noch! Wenn du daran interessiert bist, meine Angebote zu kaufen, scheue dich nicht, zu fragen.</string>
+    <string name="Backpack_Name">Rucksack</string>
     <string name="Backstab_Aware">Das Opfer sollte dich nicht bemerken, um erfolgreich gemeuchelt zu werden.</string>
     <string name="Backstab_Info">Stiller Schlag in den Rücken. Unehrlicher, aber äußerst effektiv. Meuchel-Schaden wächst mit der Fähigkeitsstufe.\n\nErfolgreiches Meucheln ignoriert die Rüstung des Opfers oder spezielle Verteidigungsfähigkeiten vollständig.</string>
     <string name="Backstab_Name">Meucheln</string>
@@ -246,7 +247,6 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BellaNPC_Yes_End_Game">Sicher (Beende das Spiel)</string>
     <string name="Belongings_CantWearBoth">Du kannst %1$s und %2$s nicht gleichzeitig tragen!</string>
     <string name="Belongings_Name">Rucksack</string>
-    <string name="Backpack_Name">Rucksack</string>
     <string name="BishopNPC_Desc">Bischof der heiligen Kirche von Santa dem Tiefenfürst</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Bischof</string>
@@ -354,6 +354,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BoneShard_Info">Ein scharfer Knochensplitter, der von einem besiegten Gegner geerntet wurde. Diese Splitter sind überraschend langlebig und nützlich beim Handwerk.</string>
     <string name="BoneShard_Name">Knochensplitter</string>
     <string name="BookOfTheRitual_Name">Buch des Rituals</string>
+    <string name="BookOfTheRitual_RatKing">Die Krone trinkt das Ritual - und du hörst auf, der zu sein, der sie trägt. Der Boden erfährt, was ein Rattenkönig ist.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Auf den Gegner geworfen findet dieses hölzerne Wurfgeschoss wieder zurück in die Hand des Angreifes.</string>
     <string name="Boomerang_Name">Boomerang</string>
@@ -3188,6 +3189,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

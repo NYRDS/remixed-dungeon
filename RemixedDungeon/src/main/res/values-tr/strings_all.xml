@@ -114,6 +114,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="AzuterronNPC_Quest_End">Harika. Bu iksiri al, faydasını göreceksin.</string>
     <string name="AzuterronNPC_Quest_Reminder">Bana yardım et ve ben de sana yardım edeyim.</string>
     <string name="AzuterronNPC_Quest_Start">Neden... Beni görüyorsun, değil mi? Demek ki sen \&quot;onlardan\&quot; değilsin. Görüyorum ki sen de bu canavarlardan hoşlanmıyorsun. Bak ne diyeceğim, eğer bana küçük bir sorun için yardım edersen, sana yardımımı sunacağım. Bu seviyede bir yerde bir karanlık canavarı, bir _Hain Ruh_ bulacaksın. Onu öldür, kalbini al ve bana geri dön. Ve bir şey daha, malzemelerimi satın almakla ilgileniyorsanız, sormaktan çekinmeyin</string>
+    <string name="Backpack_Name">sırt çantası</string>
     <string name="Backstab_Aware">İyi bir arkadan bıçaklama için hedef senden haberdar olmamalı.</string>
     <string name="Backstab_Info">Arkadan sessiz vuruş. Dürüst olmayan, ancak son derece etkili, arkadan bıçaklama hasarı, icracı beceri seviyesiyle birlikte artacaktır.\n\nBaşarılı bir arkadan bıçaklama, kurbanın zırhını veya özel savunma yeteneklerini tamamen yok sayar.</string>
     <string name="Backstab_Name">Arkadan bıçaklama</string>
@@ -243,7 +244,6 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BellaNPC_Yes_End_Game">Elbette (Oyunun sonu)</string>
     <string name="Belongings_CantWearBoth">%1$s ve %2$s öğelerini aynı anda kuşanamazsın!</string>
     <string name="Belongings_Name">sırt çantası</string>
-    <string name="Backpack_Name">sırt çantası</string>
     <string name="BishopNPC_Desc">Kutsal Santa Kilisesi Piskoposu Derinlik Lordu</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Piskopos</string>
@@ -349,6 +349,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BoneSaw_Name">Kemikli testere</string>
     <string name="BoneShard_Info">Yenen düşmanın üzerinden toplanan keskin kemik parçası. Bu kırıntılar şaşırtıcı derecede dayanıklı ve işleme kullanılabilir.</string>
     <string name="BoneShard_Name">Kemik Parçası</string>
+    <string name="BookOfTheRitual_Name">Ritüel Kitabı</string>
     <string name="BookOfTheRitual_Story">Ritüel basittir. Kenardaki isimler bedelidir. Şimdi anlıyorsun neden kil bağ yanmaz: bir kez yandı ve hatırlıyor.\nMetnin geri kalanını sesli okumayı reddediyorsun.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Bu ağaçtan yapılmış bumerang düşmana attıktan sonra ellerine geri dönecek</string>
@@ -3195,6 +3196,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

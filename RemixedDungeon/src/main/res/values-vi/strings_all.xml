@@ -107,6 +107,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="AzuterronNPC_Quest_End">Tuyệt vời. Đây, uống bình thuốc này đi, chắc chắn nó sẽ có ích cho bạn.</string>
     <string name="AzuterronNPC_Quest_Reminder">Giúp tôi và tôi sẽ giúp bạn.</string>
     <string name="AzuterronNPC_Quest_Start">Ha, tại sao... ôi, ngươi nhìn thấy ta, phải không? Nghĩa là ngươi không phải là \&quot;họ\&quot;. Ta thấy ngươi cũng không mấy hứng thú với đám quái vật này. Nói cho ta biết, nếu ngươi giúp ta giải quyết một vấn đề nhỏ, thì ta sẽ giúp ngươi. Ở đâu đó trên tầng này, ngươi sẽ tìm thấy một sinh vật bóng tối, một _Treacherous Spirit_. Hãy giết nó, lấy _trái tim_ của nó và quay lại gặp ta. Và thêm một điều, nếu ngươi quan tâm mua đồ của ta, đừng ngần ngại hỏi.</string>
+    <string name="Backpack_Name">ba lô</string>
     <string name="Backstab_Aware">Nạn nhân không nên nhận ra bạn để thực hiện đâm lén tốt.</string>
     <string name="Backstab_Info">Đòn đánh lén từ phía sau. Không trung thực, nhưng cực kỳ hiệu quả, sát thương đâm lưng sẽ tăng theo trình độ người thực hiện.\n\nĐòn đâm lưng thành công sẽ hoàn toàn bỏ qua giáp hoặc khả năng phòng thủ đặc biệt của nạn nhân.</string>
     <string name="Backstab_Name">đâm lén</string>
@@ -234,7 +235,6 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BellaNPC_Yes_End_Game">Chắc chắn rồi (Kết thúc trò chơi)</string>
     <string name="Belongings_CantWearBoth">Bạn không thể trang bị %1$s và %2$s cùng một lúc!</string>
     <string name="Belongings_Name">ba lô</string>
-    <string name="Backpack_Name">ba lô</string>
     <string name="BishopNPC_Desc">Giám mục của Giáo hội Thánh của Santa Chúa Sâu</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Giám mục</string>
@@ -1342,6 +1342,7 @@ by drazool from reddit</string>
     <string name="LibrarianQuest_2_Prologue">Bạn muốn thêm? Haha! Tốt - tôi biết là sẽ thích bạn. Những cuốn sách sống sót sau đợt độc hơi đã bị mang đi: các học giả làm rơi chúng xuống sâu dưới cống, và những kệ sách đó đã nuốt chửng hết chúng.\nĐây - lấy chiếc kính đơn cũ của tôi đi. Đeo nó, cầm nó trước bất kỳ kệ sách nào ở đó... ống kính nhìn thấy những gì ẩn sau sách, và một kệ sách được kiểm tra đôi khi cho ra một tài liệu. Mang cho tôi _ba tài liệu_ và tôi sẽ chỉ cho bạn một ống kính thật trông như thế nào.</string>
     <string name="LibrarianQuest_3_Epilogue">*Người thủ thư mở sách phép thuật, và lâu lắm mới nói được lời nào.\nChữ runa của người lùn... vậy đó mới là nơi nó đi đến. Đây là phép thuật chiến đấu của người lùn, loại đã từng thiêu rụi dưới các ngọn núi - bạn đường nguy hiểm, nhưng chính xác là thứ nghiên cứu của ta đang thiếu.\nHãy lấy Sách Kiến Thức - các kệ sách phía trên giờ đã mở cho ngươi. Cổng dịch trong sảnh đọc sách dẫn lên trên; hãy đi, xem thư viện có thể là gì.</string>
     <string name="LibrarianQuest_3_Prologue">Nghiên cứu của ta đã bế tắc. Mọi đường đi đều dẫn đến cùng một kẽ hở: phép thuật của những trận chiến xưa, và không một trang giấy nào còn sót lại về nó.\nTrừ một. Các chamán gnoll ở hang động đã lấy trộm một _cuốn sách phép thuật_ từ một nhà phiêu lưu đã chết - ta đã thấy những tia lửa lấp lánh từ nó, cuốn sách đó THỰC SỰ tồn tại. Hãy lấy nó lại cho ta. Đổi lại: _Sách Kiến Thức_ của ta... và con đường lên trên, mà ta sẽ mở phong ấn cho ngươi.</string>
+    <string name="LibrarianQuest_4_Epilogue">*Anh ta bọc cuốn sách trong ba miếng vải, nhét nó vào một chiếc hộp sắt, và chỉ sau đó mới thở ra.*\nXong. Bạn không hề biết mình đã mang theo thứ gì - và tôi định giữ bí mật như vậy. Đây: một cuốn thư cho vũ khí của bạn và cuốn Tome của tôi. Phần còn lại của nghiên cứu... tôi sẽ làm một mình.\nVà anh hùng - nếu bạn từng tìm thấy một cuốn sách bìa đất nung khác: đừng đưa cho bất kỳ ai. Hãy đốt nó.</string>
     <string name="LibrarianQuest_4_Failed">*Người thủ thư nhìn ngươi, rồi nhìn hai bàn tay rỗng của ngươi, và lắc đầu chậm rãi.*\nVậy cuốn sách đã lấy đi ngươi rồi. Nó lấy mỗi người theo một cách - một tâm trí, một linh hồn, một cái tên. Về nhà đi, người hùng. Nghiên cứu của ta tiếp tục mà không có trang cuối cùng.</string>
     <string name="LibrarianQuest_4_InProgress">Cuốn sách nằm trong kho lưu trữ riêng của nhà vua - các buồng cung điện, sau ngai vàng. Ta sẽ không bảo ngươi chỉ việc LẤY nó: nghi thức không thích bị mượn. Ngươi đội một vương miện của chính loại mình... ngươi sẽ hiểu khi mở nó ra.\nVà nghe đây - nếu nhà vua vẫn còn hít thở, hãy... lịch sự. Ông ta nợ ta một lời nhờ.</string>
     <string name="LibrarianQuest_4_Prologue">Đã đến lúc. Nghiên cứu của ta chạm đến bức tường cuối cùng: mọi thứ về phép thuật nghi lễ của người lùn nằm trong DUY NHẤT một cuốn sách, và vị già vua đã khóa nó trong kho lưu trữ cá nhân của mình sau ngai vàng. Vua nợ ta một ân huệ từ năm thành phố bị lũ lụt.\nVệ sĩ của ông sẽ không mở nó cho ngươi - nhưng ta nghe ngươi có cách đối phó với những chiếc vương miện. Đánh bại vị vua - và sau đó hãy làm một lựa chọn mà ta đã già quá không thể làm: mạng sống của ông đổi lấy thư viện của ông. Mang cho ta Sách Nghi Lễ, và kệ sách thành quả của ta sẽ thuộc về ngươi.</string>
@@ -3158,6 +3159,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
