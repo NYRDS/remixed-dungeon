@@ -201,7 +201,10 @@ public class Belongings implements Iterable<Item>, Bundlable {
     public Belongings(Char owner) {
         this.owner = owner;
 
-        backpack = new Backpack();
+        // was actors/hero/Backpack.java (folded 12-18): a Bag subclass that
+        // only set a name - now the "Backpack" data kind, named via
+        // Backpack_Name strings
+        backpack = new Bag("Backpack");
         backpack.setOwner(owner);
 
         collect(new Gold(0));

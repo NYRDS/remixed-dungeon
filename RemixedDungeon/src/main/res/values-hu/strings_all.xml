@@ -235,6 +235,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BellaNPC_Yes_End_Game">Simán! (játék vége)</string>
     <string name="Belongings_CantWearBoth">Nem tudod egyszerre %1$s és %2$s felszerelni!</string>
     <string name="Belongings_Name">hátizsák</string>
+    <string name="Backpack_Name">hátizsák</string>
     <string name="BishopNPC_Desc">A Szent Templom Püspöke, a Mélység Mikulása</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Püspök</string>

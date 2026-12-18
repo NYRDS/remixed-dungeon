@@ -229,6 +229,11 @@ public class Bag extends Item implements Iterable<Item> {
 			setImage(imageOverride);
 		}
 		bagPrice = kindScript.runOptional("price", 50);
+		// name/info resolve in Item's field initializers, before bagKind lands
+		// (getEntityKind still answers "Bag" there) - re-read the kind's authored
+		// strings now that the kind is known
+		name = getClassParam("Name", name, false);
+		info = getClassParam("Info", info, false);
 	}
 
 	public String getEntityKind() {

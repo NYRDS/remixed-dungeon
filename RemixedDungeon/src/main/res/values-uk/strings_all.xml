@@ -250,6 +250,7 @@
     <string name="BellaNPC_Yes_End_Game">Так (Кінець гри)</string>
     <string name="Belongings_CantWearBoth">Ви не можете одягти %1$s та %2$s одночасно!</string>
     <string name="Belongings_Name">рюкзак</string>
+    <string name="Backpack_Name">рюкзак</string>
     <string name="BishopNPC_Desc">Єпископ святої церкви Санти - Лорда Глибин</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Єпископ</string>

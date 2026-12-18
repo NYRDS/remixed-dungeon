@@ -241,6 +241,7 @@
     <string name="BellaNPC_Yes_End_Game">Ага (Закончить игру)</string>
     <string name="Belongings_CantWearBoth">Ты не можешь использовать %1$s и %2$s одновременно!</string>
     <string name="Belongings_Name">рюкзак</string>
+    <string name="Backpack_Name">рюкзак</string>
     <string name="BishopNPC_Desc">Епископ Святейшей церкви Санты Повелителя Глубин.</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Епископ</string>

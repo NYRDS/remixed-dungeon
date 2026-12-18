@@ -234,6 +234,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BellaNPC_Yes_End_Game">Chắc chắn rồi (Kết thúc trò chơi)</string>
     <string name="Belongings_CantWearBoth">Bạn không thể trang bị %1$s và %2$s cùng một lúc!</string>
     <string name="Belongings_Name">ba lô</string>
+    <string name="Backpack_Name">ba lô</string>
     <string name="BishopNPC_Desc">Giám mục của Giáo hội Thánh của Santa Chúa Sâu</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Giám mục</string>

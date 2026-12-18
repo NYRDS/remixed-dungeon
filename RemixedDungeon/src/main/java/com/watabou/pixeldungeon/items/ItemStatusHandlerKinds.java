@@ -9,13 +9,14 @@ import java.util.HashSet;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Kind-keyed variant of {@link ItemStatusHandler}: identification state
- * (random per-run image + known set) keyed by entity-kind strings instead of
- * classes, so framework classes can serve whole item categories
- * (potions/scrolls batches). Saves keep the legacy key format
- * ("class &lt;legacyPackage&gt;.&lt;Kind&gt;_image") verbatim - old saves
- * from the per-class era and new saves stay interchangeable in both
- * directions.
+ * Identification state (random per-run image + known set) keyed by
+ * entity-kind strings instead of classes, so framework classes can serve
+ * whole item categories (potions/scrolls batches). Saves keep the legacy key
+ * format ("class &lt;legacyPackage&gt;.&lt;Kind&gt;_image") verbatim - old
+ * saves from the per-class era and new saves stay interchangeable in both
+ * directions. Was the kind-keyed variant of the generic class-keyed
+ * ItemStatusHandler; that class is folded away (only indexByImage survived
+ * it, kept here).
  */
 public class ItemStatusHandlerKinds {
 
@@ -132,5 +133,16 @@ public class ItemStatusHandlerKinds {
 
 	public boolean allKnown() {
 		return known.size() == kinds.length;
+	}
+
+	// was ItemStatusHandler.indexByImage - the generic class-keyed handler is
+	// gone, this static is all that survived it
+	public static int indexByImage(int image, Integer[] allImages) {
+		for (int i = 0; i < allImages.length; ++i) {
+			if (allImages[i] == image) {
+				return i;
+			}
+		}
+		return 0;
 	}
 }

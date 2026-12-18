@@ -138,6 +138,7 @@
     <string name="BellaNPC_No">لا، ليس معك</string>
     <string name="Belongings_CantWearBoth">لا يمكنك تجهيز %1$s و %2$s في نفس الوقت!</string>
     <string name="Belongings_Name">حقيبة ظهر</string>
+    <string name="Backpack_Name">حقيبة ظهر</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name_Objective">الأسقف</string>
     <string name="BishopQuest_1_1_Epilogue">أباركك يا بني — الأموات القلقون ينامون بسلام الليلة بفضلِك. لكن طاعون الموتى أعمق من العظام. عد إليّ عندما تكون مستعداً للمحنة التالية، وخذ هذا الشراب لجراحك.</string>

@@ -243,6 +243,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BellaNPC_Yes_End_Game">Elbette (Oyunun sonu)</string>
     <string name="Belongings_CantWearBoth">%1$s ve %2$s öğelerini aynı anda kuşanamazsın!</string>
     <string name="Belongings_Name">sırt çantası</string>
+    <string name="Backpack_Name">sırt çantası</string>
     <string name="BishopNPC_Desc">Kutsal Santa Kilisesi Piskoposu Derinlik Lordu</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Piskopos</string>

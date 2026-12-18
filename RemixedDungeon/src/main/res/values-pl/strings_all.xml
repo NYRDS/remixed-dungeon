@@ -245,6 +245,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="BellaNPC_Yes_End_Game">Oczywiście (Zakończ grę)</string>
     <string name="Belongings_CantWearBoth">Nie możesz założyć %1$s i %2$s jednocześnie!</string>
     <string name="Belongings_Name">plecak</string>
+    <string name="Backpack_Name">plecak</string>
     <string name="BishopNPC_Desc">Biskup Najświętszego Kościoła pod wezwaniem Santy, Władcy Otchłani</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Biskup</string>

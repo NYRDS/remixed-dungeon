@@ -617,7 +617,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		// the null-deref is a JS error that escapes catch(Exception)
 		if (wandHandler != null) {
 			image = wandHandler.index(kind);
-			wandWood = StringsManager.getVars(R.array.Wand_Wood_Types)[ItemStatusHandler.indexByImage(image, wandImages)];
+			wandWood = StringsManager.getVars(R.array.Wand_Wood_Types)[ItemStatusHandlerKinds.indexByImage(image, wandImages)];
 		}
 	}
 
@@ -774,7 +774,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		if (inHandler() && ringHandler != null) {
 			image = ringHandler.index(kind);
 		}
-		gem = StringsManager.getVars(R.array.Ring_Gems)[ItemStatusHandler.indexByImage(image, images)];
+		gem = StringsManager.getVars(R.array.Ring_Gems)[ItemStatusHandlerKinds.indexByImage(image, images)];
 	}
 
 	// the ring's kind script; null for non-ring instances

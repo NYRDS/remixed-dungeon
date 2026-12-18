@@ -232,6 +232,7 @@
     <string name="BellaNPC_Yes_End_Game">물론이죠(게임 끝내기)</string>
     <string name="Belongings_CantWearBoth">%1$s와 %2$s는 동시에 착용할 수 없습니다!</string>
     <string name="Belongings_Name">가방</string>
+    <string name="Backpack_Name">가방</string>
     <string name="BishopNPC_Desc">심연의 군주 산타를 모시는 성스러운 교회의 성직자</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">성직자</string>

@@ -240,6 +240,7 @@
     <string name="BellaNPC_Yes_End_Game">Aceitar (Fim do jogo)</string>
     <string name="Belongings_CantWearBoth">Você não pode equipar %1$s e %2$s ao mesmo tempo!</string>
     <string name="Belongings_Name">mochila</string>
+    <string name="Backpack_Name">mochila</string>
     <string name="BishopNPC_Desc">Bispo da Santa Igreja do Papai Noel, o Senhor das Profundezas</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Bispo</string>

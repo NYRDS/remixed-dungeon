@@ -242,6 +242,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BellaNPC_Yes_End_Game">Tentu (Akhiri permainan)</string>
     <string name="Belongings_CantWearBoth">Anda tidak dapat melengkapi %1$s dan %2$s secara bersamaan!</string>
     <string name="Belongings_Name">Tas punggung</string>
+    <string name="Backpack_Name">Tas punggung</string>
     <string name="BishopNPC_Desc">Menteri Gereja Suci Santa the Depth Lord</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Uskup</string>

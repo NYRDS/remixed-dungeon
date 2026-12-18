@@ -238,6 +238,7 @@
     <string name="BellaNPC_Yes_End_Game">もちろん（最終戦）</string>
     <string name="Belongings_CantWearBoth">%1$sと%2$sを同時に装備することはできない！</string>
     <string name="Belongings_Name">バックパック</string>
+    <string name="Backpack_Name">バックパック</string>
     <string name="BishopNPC_Desc">サンタ・デプス・ロード教会司教</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">司教</string>

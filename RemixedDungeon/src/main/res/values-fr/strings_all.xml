@@ -240,6 +240,7 @@
     <string name="BellaNPC_Yes_End_Game">Bien sûr (Terminer la partie)</string>
     <string name="Belongings_CantWearBoth">Vous ne pouvez pas équipez %1$s et %2$s en même temps!</string>
     <string name="Belongings_Name">sac à dos</string>
+    <string name="Backpack_Name">sac à dos</string>
     <string name="BishopNPC_Desc">Évêque de la Sainte Église du Saint Seigneur des Profondeurs</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Évêque</string>

@@ -44,7 +44,6 @@ import com.watabou.pixeldungeon.actors.CharUtils;
 import com.watabou.pixeldungeon.actors.blobs.Blob;
 import com.watabou.pixeldungeon.actors.blobs.Freezing;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.hero.Backpack;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.actors.hero.HeroClass;
@@ -498,7 +497,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 		if (potionHandler != null) {
 			image = potionHandler.index(kind);
 		}
-		potionColor = StringsManager.getVars(R.array.Potion_Colors)[ItemStatusHandler.indexByImage(image, potionImages)];
+		potionColor = StringsManager.getVars(R.array.Potion_Colors)[ItemStatusHandlerKinds.indexByImage(image, potionImages)];
 		applyRootKind();
 		if (knownHarmful()) {
 			setDefaultAction(AC_THROW);
@@ -529,7 +528,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 		if (scrollHandler != null) {
 			image = scrollHandler.index(kind);
 		}
-		scrollRune = StringsManager.getVars(R.array.Scroll_Runes)[ItemStatusHandler.indexByImage(image, scrollImages)];
+		scrollRune = StringsManager.getVars(R.array.Scroll_Runes)[ItemStatusHandlerKinds.indexByImage(image, scrollImages)];
 	}
 
 	private void initFood() {
@@ -686,7 +685,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 		if (!GameScene.isSceneReady() || !Dungeon.level.cellValid(cell)) {
 			return;
 		}
-		Splash.at(cell, splashColors[ItemStatusHandler.indexByImage(image, potionImages)], 5);
+		Splash.at(cell, splashColors[ItemStatusHandlerKinds.indexByImage(image, potionImages)], 5);
 	}
 
 	public float potionBasePrice() {
@@ -1555,7 +1554,9 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
             }
         }
 
-        if (items.size() < (container instanceof Backpack ? container.getSize() + 1 : container.getSize())) {
+        // the hero's root backpack gets one extra slot (was: instanceof
+        // actors/hero/Backpack, folded into the "Backpack" bag kind)
+        if (items.size() < (container.getEntityKind().equals("Backpack") ? container.getSize() + 1 : container.getSize())) {
             items.add(this);
             items.sort(itemComparator);
 

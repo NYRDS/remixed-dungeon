@@ -239,6 +239,7 @@
     <string name="BellaNPC_Yes_End_Game">好啊(結束遊戲)</string>
     <string name="Belongings_CantWearBoth">你不能同時裝備%1$s和%2$s!</string>
     <string name="Belongings_Name">背包</string>
+    <string name="Backpack_Name">背包</string>
     <string name="BishopNPC_Desc">聖誕老人 \&quot; 深淵領主 \&quot; 的神聖殿堂大主教</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">主教</string>
