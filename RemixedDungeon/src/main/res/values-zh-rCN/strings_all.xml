@@ -1671,6 +1671,7 @@
     <string name="Poison_Name_1">淬毒%s</string>
     <string name="Poison_Name_2">淬毒%s</string>
     <string name="PolishedMonocle_Info">一枚精心打磨的透镜，是图书管理员的骄傲。对准书架时，它不仅能显现法典，还能发现夹在书页间的卷轴，但绝不会显现最强大的那些。</string>
+    <string name="PolishedMonocle_Name">抛光单片眼镜</string>
     <string name="PortalExit_Desc">此传送门会引领你到%s的第一层。</string>
     <string name="PortalExit_Desc_IceCaves">霜冻洞穴</string>
     <string name="PortalExit_Desc_Necropolis">死灵都市</string>
@@ -3140,6 +3141,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

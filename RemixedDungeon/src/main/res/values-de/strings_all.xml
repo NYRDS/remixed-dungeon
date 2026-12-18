@@ -278,6 +278,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Bishop_QuestCompleted">Priester-Klasse freigeschaltet</string>
     <string name="Bishop_Ritual_Accepted">*Der Bischof öffnet das Buch nicht. Er hält es über die Kerze, bis der Ton sich spaltet, und was herauskommt, ist kein Rauch.*\nEs ist getan. Das Ding war nie ein Buch, Held - es war ein Mund. Mein Segen für dein Haus: Stärke für den Körper, Wissen für den Rest. Der alte Bibliothekar wird verstehen. Er tut es immer.</string>
     <string name="Bishop_Ritual_Ask">Das Ding unter deinem Arm summt vor einer Gier, die ich nur zu gut kenne. Gib es mir, Held - ich habe schlimmere Bücher für bessere Menschen verbrannt.</string>
+    <string name="Bishop_Ritual_No">Behalt es</string>
     <string name="Bishop_bye">Ich werde für dich beten, mein Kind.</string>
     <string name="Bishop_great_bless">Großer Segen - %d g</string>
     <string name="Bishop_lesser_bless">Kleiner Segen - %d g</string>
@@ -3182,6 +3183,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

@@ -347,6 +347,7 @@
     <string name="BoneSaw_Name">Sega d\'Osso</string>
     <string name="BoneShard_Info">Un frammento osseo affilato raccolto da un nemico sconfitto. Questi frammenti sono sorprendentemente duraturi e utili per la creazione.</string>
     <string name="BoneShard_Name">Frammento d\'osso</string>
+    <string name="Bookshelf_Found">Dietro i libri scopri %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Quando lanciato ai nemici questo sottile, curvo, missile di legno tornerà nelle mani del lanciatore. </string>
     <string name="Boomerang_Name">bumerang</string>
@@ -3164,6 +3165,8 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
+
 
 
 

@@ -348,6 +348,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BoneSaw_Name">Kemikli testere</string>
     <string name="BoneShard_Info">Yenen düşmanın üzerinden toplanan keskin kemik parçası. Bu kırıntılar şaşırtıcı derecede dayanıklı ve işleme kullanılabilir.</string>
     <string name="BoneShard_Name">Kemik Parçası</string>
+    <string name="BookOfTheRitual_Story">Ritüel basittir. Kenardaki isimler bedelidir. Şimdi anlıyorsun neden kil bağ yanmaz: bir kez yandı ve hatırlıyor.\nMetnin geri kalanını sesli okumayı reddediyorsun.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Bu ağaçtan yapılmış bumerang düşmana attıktan sonra ellerine geri dönecek</string>
     <string name="Boomerang_Name">bumerang</string>
@@ -3191,6 +3192,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

@@ -1497,6 +1497,7 @@ by drazool from reddit</string>
     <string name="Multiplicity_Txt">%s của tính đa dạng</string>
     <string name="Mushroom_Eat_Message">Cái nấm này có vị kỳ lạ!</string>
     <string name="MysteryMeat_Info">Ăn ở mức độ rủi ro của riêng bạn!</string>
+    <string name="MysteryMeat_Info1">Ôi nóng quá!</string>
     <string name="MysteryMeat_Info2">Ngươi không cảm thấy chân mình nữa!</string>
     <string name="MysteryMeat_Info3">Bạn cảm thấy không khỏe.</string>
     <string name="MysteryMeat_Info4">Bạn no căng.</string>
@@ -3151,6 +3152,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
