@@ -2405,6 +2405,7 @@ by drazool from reddit</string>
     <string name="VkPlayLink_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_doneDesktop">Xong! Tài khoản đã liên kết. Đăng nhập cùng VK ID trên phiên bản di động để tắt quảng cáo ở đó.</string>
     <string name="VkPlayLink_failed">Không thể xác nhận giao dịch. Kiểm tra kết nối internet và thử lại.</string>
+    <string name="VkPlayLink_idle">Đăng nhập bằng VK ID của bạn để liên kết mua hàng và tắt quảng cáo.</string>
     <string name="VkPlayLink_linked">Quảng cáo bị tắt cho đến %s.</string>
     <string name="VkPlayLink_needGameCenter">Khởi chạy trò chơi thông qua ứng dụng VK Play (Game Center) — nó cung cấp vé mua hàng cần thiết để liên kết.</string>
     <string name="VkPlayLink_noConnection">Không thể kết nối đến dịch vụ xác minh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
@@ -3157,6 +3158,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

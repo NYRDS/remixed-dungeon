@@ -1357,6 +1357,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="LibrarianQuest_4_Prologue">Il est temps. Mes recherches butent sur un dernier mur : tout sur la magie rituelle des nains était dans UN seul livre, et le vieux roi l\'a enfermé dans ses archives personnelles derrière le trône. Il me doit une faveur depuis l\'année de la grande inondation.\nSa garde ne l\'ouvrira pas pour vous - mais on dit que vous avez le don avec les couronnes. Battez le roi - puis faites un choix que j\'étais trop vieux pour faire : sa vie pour sa bibliothèque. Apportez-moi le Livre du Rituel, et mon rayonnage d\'ouvrages achevés sera à vous.</string>
     <string name="LibrarianQuest_4_Waiting">Pas encore, pas encore... mes recherches doivent mûrir, et ta réputation aussi. Reviens quand les montagnes cesseront de trembler - la renommée du briseur de golems parvient jusqu\'ici.</string>
     <string name="LibrarianTimer_Info">La dernière requête du vieil bibliothécaire prend forme quelque part dans la bibliothèque - et votre renommée continue de se répandre. Donnez-lui du temps.</string>
+    <string name="Librarian_Upstairs_Sealed">Le chemin vers le haut est scellé - le vieux bibliothécaire garde la clé, et son prix est une faveur.</string>
     <string name="LibraryBook_Description">Ce livre est vraiment épais. Il relate toutes les conaissances découvertes par les aventuriers dans le donjon</string>
     <string name="LibraryBook_Name">Livre de la Bibliothèque</string>
     <string name="Lich_Desc">Le nécromancier a connu le trépas dans les tréfonds de la Nécropole, et alors que l\'énergie maléfique de cet endroit emplissait son corps, il a finit par se transformer en une Liche. Ce sorcier mort-vivant, marionnette sans volonté, est contrôlé par des forces malveillantes.</string>
@@ -3197,6 +3198,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 
