@@ -172,11 +172,9 @@ public class GamePreferences {
     public static void uiLanguage(String lang) {
         Preferences.INSTANCE.put(CommonPrefs.KEY_LOCALE, lang);
 
-        // keep the translation layer in step with the picked language: drops
-        // stale packs, stacks the first installed pack for non-builtin
-        // languages (en/ru are fully localized in the base game)
-        TranslationPacks.syncActive(lang);
-
+        // translation-pack layering is driven by the picker path
+        // (TranslationPacks.selectLanguage) - not here: the boot-time
+        // uiLanguage() re-apply must never mutate the mod stack
         setSelectedLanguage();
         GameLoop.resetScene();
     }
