@@ -1699,7 +1699,9 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlateArmor_Name">Plattenrüstung</string>
     <string name="PlayerId_bindCap">Diesem Status sind bereits drei Geräte verknüpft. Senden Sie das Wort \'unbind\' in einer Nachricht an den Autor und prüfen Sie dann erneut.</string>
     <string name="PlayerId_copied">Code kopiert.</string>
+    <string name="PlayerId_done">Fertig! Werbung ist deaktiviert bis %s.</string>
     <string name="PlayerId_failed">Code konnte nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
+    <string name="PlayerId_idle">Senden Sie den Code in einer Nachricht an den Autor auf der Plattform, auf der Sie abonniert haben, und tippen Sie dann auf Prüfen.</string>
     <string name="PlayerId_noBinding">Diesem Code ist noch kein aktiver Status zugeordnet. Falls Sie ihn gerade erst gesendet haben, warten Sie einen Moment und prüfen Sie erneut.</string>
     <string name="PlayerId_noConnection">Der Verifikationsdienst ist nicht erreichbar. Überprüfe deine Internetverbindung und versuche es erneut.</string>
     <string name="PlayerId_row">Spieler-ID</string>
@@ -2709,6 +2711,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndKeys_Action_MoveUp">Nach oben bewegen</string>
     <string name="WndKeys_Action_PageDown">Seite nach unten</string>
     <string name="WndKeys_Action_PageUp">Seite hoch</string>
+    <string name="WndKeys_Action_Rest">Rasten</string>
     <string name="WndKeys_Action_Search">Suchen</string>
     <string name="WndKeys_Action_Target">Ziel anvisieren</string>
     <string name="WndKeys_PressKey">neue Taste drücken, Esc abbricht - für:</string>
@@ -3189,6 +3192,9 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
+
 
 
 

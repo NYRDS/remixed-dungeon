@@ -1012,6 +1012,7 @@ by drazool from reddit</string>
     <string name="HeroClass_NecromancerPerks_1">Pháp sư gọi hồn sử dụng mana để thi triển pháp thuật Chết chóc.</string>
     <string name="HeroClass_NecromancerPerks_2">Pháp sư gọi hồn bắt đầu với một chiếc áo choàng độc đáo, cấp 1 điểm mana cho mỗi sinh vật bị tiêu diệt.</string>
     <string name="HeroClass_NecromancerPerks_3">Pháp sư gọi hồn bắt đầu với một chiếc chìa khóa xương cấp 7.</string>
+    <string name="HeroClass_NecromancerPerks_4">Thuốc hồi phục được nhận diện từ đầu.</string>
     <string name="HeroClass_None">thường dân</string>
     <string name="HeroClass_PlagueDoctorPerks_0">Bác sĩ dịch hạch thu hoạch [yellow:Tuyến độc], [yellow:Cơ quan thối rữa], [yellow:Mảnh xương] từ kẻ thù bị giết.</string>
     <string name="HeroClass_PlagueDoctorPerks_1">Bác sĩ dịch là bậc thầy giả kim và có thể sử dụng công thức độc đáo.</string>
@@ -1837,6 +1838,7 @@ by drazool from reddit</string>
     <string name="RegenerationBuff_Info">Chức năng hồi phục tự nhiên được thể hiện dưới dạng buff để làm cho mọi thứ dễ dàng hơn.</string>
     <string name="RegenerationBuff_Name">Tái tạo tự nhiên</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Trò chơi của chúng tôi đã bị lỗi...\n Xin lỗi.\nVui lòng gửi báo cáo lỗi để giúp chúng tôi khắc phục.</string>
+    <string name="ResultDescriptions_Bleeding">Chết vì chảy máu trên tầng %d</string>
     <string name="ResultDescriptions_Boss">Bị giết bởi boss %1$s ở tầng %2$d</string>
     <string name="ResultDescriptions_Burning">Bị thiêu rụi trên cấp độ %d</string>
     <string name="ResultDescriptions_Fall">Ngã chết ở cấp %d</string>
@@ -3132,6 +3134,7 @@ by drazool from reddit</string>
     <string name="town_deco_vat_desc">Chiếc chậu đá này đầy ắp nước thánh.</string>
     <string name="town_deco_vat_name">chậu</string>
     <string name="town_deco_wall_beam_desc">Dùng làm một điểm tựa vững chắc cho công trình này.</string>
+    <string name="town_deco_wall_beam_name">Độn</string>
     <string name="town_deco_wall_brazier_desc">Hơi nước từ than tàn bốc lên lấp đầy căn phòng bằng mùi hương thơm tho.</string>
     <string name="town_deco_wall_brazier_name">Bát lửa</string>
     <string name="town_deco_wall_candles_desc">Những ngọn nến đã tắt, nhưng hương thơm dễ chịu vẫn còn lan tỏa.</string>
@@ -3165,6 +3168,9 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 
 
