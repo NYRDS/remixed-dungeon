@@ -9,6 +9,7 @@ import com.nyrds.pixeldungeon.levels.NecroBossLevel;
 import com.nyrds.pixeldungeon.levels.NecroLevel;
 import com.nyrds.pixeldungeon.levels.PredesignedLevel;
 import com.nyrds.pixeldungeon.levels.RandomLevel;
+import com.nyrds.pixeldungeon.levels.ScriptedLevel;
 import com.nyrds.pixeldungeon.levels.ShadowLordLevel;
 import com.nyrds.pixeldungeon.levels.TestLevel;
 import com.nyrds.pixeldungeon.levels.TownShopLevel;
@@ -35,7 +36,6 @@ import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.PrisonBossLevel;
 import com.watabou.pixeldungeon.levels.PrisonLevel;
 import com.watabou.pixeldungeon.levels.SewerBossLevel;
-import com.watabou.pixeldungeon.levels.SewerLevel;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndStory;
 import com.watabou.utils.Random;
@@ -83,6 +83,13 @@ public class DungeonGenerator {
 		mLevelKindList.put(levelClass.getSimpleName(), levelClass);
 	}
 
+	// a kind whose java class name no longer matches the kind string
+	// (folded levels live on shared anchors; the kind string is the
+	// save/story/lua contract)
+	private static void registerLevelKind(String kind, Class<? extends Level> levelClass) {
+		mLevelKindList.put(kind, levelClass);
+	}
+
 	public static void reset() {
 		initLevelsMap();
 	}
@@ -107,8 +114,11 @@ public class DungeonGenerator {
 
 		mLevelKindList = new HashMap<>();
 
-		registerLevelClass(SewerLevel.class);
-		registerLevelClass(SewerBossLevel.class);
+		// kinds folded onto the kind-script anchors (bd 0p9e): the kind string
+		// stays the save/story/lua contract, the class is the common body
+		registerLevelKind("SewerLevel", ScriptedLevel.class);
+		registerLevelKind("SewerBossLevel", SewerBossLevel.class);
+
 		registerLevelClass(SpiderLevel.class);
 		registerLevelClass(PrisonLevel.class);
 		registerLevelClass(PrisonBossLevel.class);

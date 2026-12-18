@@ -604,7 +604,7 @@ public abstract class RegularLevel extends CustomLevel {
 		return 3 + Dungeon.depth % 5 + Random.Int(4);
 	}
 
-	protected void placeEntranceSign() {
+	public void placeEntranceSign() {
 		int attempts = 0;
 		while (attempts++ < 100) {
 			int pos = roomEntrance.random(this);
@@ -615,7 +615,7 @@ public abstract class RegularLevel extends CustomLevel {
 		}
 	}
 
-	protected void placeBarrels(int num) {
+	public void placeBarrels(int num) {
 		for (int i = 0; i < num; i++) {
 			int pos = getRandomTerrainCell(Terrain.EMPTY);
 			if (cellValid(pos) && isCellNonOccupied(pos)) {
@@ -826,7 +826,7 @@ public abstract class RegularLevel extends CustomLevel {
 		}
 	}
 
-	protected Room getRoomExit() {
+	public Room getRoomExit() {
 		return exitRoom(0);
 	}
 
@@ -835,7 +835,7 @@ public abstract class RegularLevel extends CustomLevel {
 		exits.add(roomExit);
 	}
 
-	int getEmptyCellFromRoom(Room room){
+	public int getEmptyCellFromRoom(Room room){
 		int pos;
 
 		do {

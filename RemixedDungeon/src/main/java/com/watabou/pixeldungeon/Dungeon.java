@@ -370,6 +370,13 @@ public class Dungeon {
             }
             return null;
         });
+
+        // level classes folded onto the kind-script anchors (bd 0p9e slice 1):
+        // old level saves carry the folded class name - alias them onto the
+        // shared body; the level re-tags its kind from the legacy name at
+        // restore and loads scripts/levels/<Kind>.lua
+        Bundle.addAlias(com.nyrds.pixeldungeon.levels.ScriptedLevel.class,
+                "com.watabou.pixeldungeon.levels.SewerLevel");
     }
 
 

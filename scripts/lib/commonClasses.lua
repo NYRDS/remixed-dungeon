@@ -328,6 +328,9 @@ local RPD = {
     CharUtils = CharUtils,
     MobSpawner = MobSpawner,
     LevelTools = LevelTools,
+    -- quest trySpawn relay for level kind scripts (was java-side only; the
+    -- levels fold moved the spawn calls into scripts/levels/<Kind>.lua)
+    QuestBridge = luajava.bindClass("com.watabou.pixeldungeon.QuestBridge"),
     SimpleWand = Wand,
     ChaosCommon = ChaosCommon,
     StringsManager = StringsManager,

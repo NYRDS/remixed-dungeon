@@ -55,7 +55,9 @@ local function pickHeroClass()
         local HeroClass = luajava.bindClass("com.watabou.pixeldungeon.actors.hero.HeroClass")
         local values = HeroClass:values()
         local pool = {}
-        for i = 0, values.length - 1 do
+        -- java arrays index 1-based from lua: values[0] is nil and killed the
+        -- whole pool build (vanilla-only fallback masked it)
+        for i = 1, values.length do
             local kind = values[i]
             local k = tostring(kind:getEntityKind())
             if k ~= "NONE" and kind:allowed() then

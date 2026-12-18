@@ -329,6 +329,16 @@ public abstract class Level implements Bundlable {
 		return tileName(tile);
 	}
 
+	// raw map tile (no water/pit layer merge - level-gen hooks like
+	// onDecorate need the plain value)
+	@LuaInterface
+	public int getTile(int cell) {
+		if (!cellValid(cell)) {
+			return INVALID_CELL;
+		}
+		return map[cell];
+	}
+
 	@LuaInterface
 	public int getTileType(int cell) {
 		int tile = map[cell];

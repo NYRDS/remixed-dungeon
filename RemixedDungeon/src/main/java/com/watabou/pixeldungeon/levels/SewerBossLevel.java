@@ -1,53 +1,28 @@
 
 package com.watabou.pixeldungeon.levels;
 
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.util.StringsManager;
-import com.watabou.noosa.Scene;
-import com.watabou.pixeldungeon.Assets;
-import com.watabou.pixeldungeon.actors.hero.Hero;
+import com.nyrds.pixeldungeon.levels.ScriptedBossLevel;
 import com.watabou.pixeldungeon.levels.Room.Type;
 import com.watabou.utils.Graph;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
-import java.util.HashSet;
 
+/**
+ * The Goo arena. Was a full BossLevel subclass (12-18 fold, bd 0p9e): only
+ * the bespoke room-layout generation stays java (blobs ruling - room layout
+ * gen is computational), the rest rides scripts/levels/SewerBossLevel.lua -
+ * textures, patch params, the boss-exit wall decoration, tile texts, water
+ * sinks and the arena press (desc "arenaExitRoom").
+ */
+public class SewerBossLevel extends ScriptedBossLevel {
 
-
-public class SewerBossLevel extends BossLevel {
-
-	{
-		color1 = 0x48763c;
-		color2 = 0x59994a;
-	}
-
-	@Override
-	protected String tilesTexXyz() {
-		return Assets.TILES_SEWERS_XYZ;
-	}
-
-    @Override
-	public String tilesTex() {
-		return Assets.TILES_SEWERS;
-	}
-	
-	@Override
-	public String tilesTexEx() {
-		return Assets.TILES_SEWERS_X;
-	}
-	
-	@Override
-	public String waterTex() {
-		return Assets.WATER_SEWERS;
-	}
-	
 	@Override
 	protected boolean build() {
 
 		if(!initRooms()){
 			return false;
 		}
-	
+
 		int distance;
 		int retry = 0;
 		int minDistance = (int)Math.sqrt( rooms.size() );
@@ -59,7 +34,7 @@ public class SewerBossLevel extends BossLevel {
 				}
 				roomEntrance = Random.element( rooms );
 			} while (roomEntrance.width() < 4 || roomEntrance.height() < 4);
-			
+
 			innerRetry = 0;
 			do {
 				if (innerRetry++ > 10) {
@@ -67,16 +42,16 @@ public class SewerBossLevel extends BossLevel {
 				}
 				setRoomExit(Random.element( rooms ));
 			} while (getRoomExit() == roomEntrance || getRoomExit().width() < 6 || getRoomExit().height() < 6 || getRoomExit().top == 0);
-	
+
 			Graph.buildDistanceMap( rooms, getRoomExit());
 			distance = roomEntrance.distance();
-			
+
 			if (retry++ > 10) {
 				return false;
 			}
-			
+
 		} while (distance < minDistance);
-		
+
 		roomEntrance.type = Type.ENTRANCE;
 		getRoomExit().type = Type.SEWER_BOSS_EXIT;
 
@@ -84,8 +59,7 @@ public class SewerBossLevel extends BossLevel {
 
 		buildPath(roomEntrance, getRoomExit());
 
-		var ignoredRooms = new HashSet<Room.Type>();
-		ignoredRooms.add(Type.NULL);
+		java.util.Set<Room.Type> ignoredRooms = java.util.Collections.singleton(Type.NULL);
 
 		connectRooms(ignoredRooms);
 
@@ -98,13 +72,13 @@ public class SewerBossLevel extends BossLevel {
 		placeKingRoom();
 
 		paint();
-		
+
 		paintWater();
-		
+
 		paintGrass();
-		
+
 		placeTraps();
-		
+
 		return true;
 	}
 
@@ -122,67 +96,6 @@ public class SewerBossLevel extends BossLevel {
 			Room kingsRoom = Random.element( candidates );
 			kingsRoom.connect(getRoomExit());
 			kingsRoom.type = Type.RAT_KING;
-		}
-	}
-
-	protected boolean[] water() {
-		return Patch.generate(this, 0.5f, 5 );
-	}
-	
-	protected boolean[] grass() {
-		return Patch.generate(this, 0.40f, 4 );
-	}
-	
-	@Override
-	protected void decorate() {	
-		int start = getRoomExit().top * getWidth() + getRoomExit().left + 1;
-		int end = start + getRoomExit().width() - 1;
-		for (int i=start; i < end; i++) {
-			if (map[i]==Terrain.WALL) {
-				map[i] = Terrain.WALL_DECO;
-				map[i + getWidth()] = Terrain.WATER;
-			} else {
-				map[i + getWidth()] = Terrain.EMPTY;
-			}
-		}
-
-		placeEntranceSign();
-	}
-	
-	@Override
-	public void addVisuals( Scene scene ) {
-		SewerLevel.addVisuals( this, scene );
-	}
-
-
-	@Override
-	protected void pressHero(int cell, Hero ch) {
-
-		super.pressHero( cell, ch );
-
-		if (!enteredArena && getRoomExit().inside( cell )) {
-			enteredArena = true;
-			spawnBoss(getEmptyCellFromRoom(getRoomExit()));
-		}
-	}
-
-	@Override
-	public String tileName( int tile ) {
-		switch (tile) {
-		case Terrain.WATER:
-            return StringsManager.getVar(R.string.Sewer_TileWater);
-            default:
-			return super.tileName( tile );
-		}
-	}
-	
-	@Override
-	public String tileDesc(int tile) {
-		switch (tile) {
-		case Terrain.EMPTY_DECO:
-            return StringsManager.getVar(R.string.Sewer_TileDescDeco);
-            default:
-			return super.tileDesc( tile );
 		}
 	}
 }
