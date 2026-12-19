@@ -27,7 +27,12 @@ return trap.init(function(cell, char, data)
                 cellToDrop = cell
             end
 
-            level:drop(item, cellToDrop).sprite:drop(cell)
+            -- spriteless platforms (headless test bot) have no heap sprite -
+            -- the item-drop bounce is purely visual, skip it there
+            local heap = level:drop(item, cellToDrop)
+            if heap ~= nil and heap.sprite ~= nil then
+                heap.sprite:drop(cell)
+            end
         end
     end
 
