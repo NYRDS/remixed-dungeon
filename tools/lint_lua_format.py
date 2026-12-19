@@ -13,6 +13,12 @@ Rules (lua call sites):
   E1  `RPD.textById(...):format(...)` / `textById(...):format(...)` /
       `StringsManager:maybeId(...):format(...)` — raw format on a text lookup.
   E2  `string.format(RPD.textById(...), ...)` — same via string.format.
+  E6  java FQN string literal matching no class in any source set — the
+      wrong-package disease (12-19 QA: wndSettings.lua bound com.nyrds
+      WndPlayerId/WndTranslationLoad while the classes live in com.watabou;
+      headless/desktop classForName swallows the CNFE into an Object.class
+      fallback and the failure surfaces later as an unrelated coercion
+      error). BuildConfig/R are allow-listed (flavor-generated).
   W1  `:format(...)` where the receiver is a bare identifier (variable) —
       manual review: make sure the variable can never hold translated text.
 
@@ -56,6 +62,61 @@ import os
 
 TEXT_LOOKUP = re.compile(r'(?:RPD\.)?textById\s*\(|StringsManager\s*:\s*maybeId\s*\(|(?:RPD\.)?maybeId\s*\(')
 
+# E6: java FQN string literals - broad shape (the wrong-package disease hits
+# through `local W = "com.x.Y"` indirection as well as direct bindClass, so
+# every FQN-shaped literal is checked, not just call-site arguments)
+JAVA_FQN = re.compile(r'"((?:com|org)\.[A-Za-z0-9_$]+(?:\.[A-Za-z0-9_$]+)+)"')
+GENERATED_OK = re.compile(r'(?:^|\.)(?:BuildConfig|R)$')
+
+CLASS_INDEX_EXCLUDE = {'build', '.git', '.gradle', '.idea', 'node_modules', '.opencode', '.zcode', 'wiki-data'}
+_class_index = None
+_repo_root = None
+
+
+def java_class_index(repo_root):
+    """fqn -> .java file path, dotted-inner-class form pointing at the base
+    file; indexed once per run."""
+    global _class_index, _repo_root
+    if _class_index is not None and _repo_root == repo_root:
+        return _class_index
+    names = {}
+    for dirpath, dirnames, files in os.walk(repo_root):
+        dirnames[:] = [d for d in dirnames if d not in CLASS_INDEX_EXCLUDE]
+        for f in files:
+            if f.endswith('.java'):
+                parts = os.path.relpath(os.path.join(dirpath, f[:-5]), repo_root).split(os.sep)
+                if 'java' not in parts:
+                    continue                  # not under a java source root
+                fqn = '.'.join(parts[parts.index('java') + 1:])
+                names[fqn] = os.path.join(dirpath, f)
+                if '$' in fqn:
+                    names[fqn.replace('$', '.')] = os.path.join(dirpath, f)
+    _class_index, _repo_root = names, repo_root
+    return names
+
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+_inner_class_cache = {}
+
+
+def inner_class_exists(fqn):
+    """Is com.x.Outer$Inner declared inside Outer.java? Only reachable by
+    scanning the base file's content (inner classes share their file)."""
+    base, inner = fqn.rsplit('$', 1)
+    base_path = java_class_index(REPO_ROOT).get(base)
+    if base_path is None:
+        return False
+    cached = _inner_class_cache.get(base_path)
+    if cached is None:
+        try:
+            cached = open(base_path, encoding='utf8', errors='replace').read()
+        except OSError:
+            cached = ''
+        _inner_class_cache[base_path] = cached
+    return re.search(r'\b(?:class|enum|interface|record)\s+(?:[A-Za-z0-9_$]+\s+)*' + re.escape(inner) + r'\b',
+                     cached) is not None
+
 
 def match_paren(src, open_idx):
     """Index of the paren closing src[open_idx]=='('."""
@@ -78,6 +139,23 @@ def line_of(src, idx):
 def lint_file(path):
     errors, warnings = [], []
     src = open(path, encoding='utf8', errors='replace').read()
+
+    # E6: java class-name string that resolves to no real class in any source
+    # set - the wrong-package disease (com.nyrds WndPlayerId/WndTranslationLoad
+    # vs the real com.watabou ones, 2026-12-19 QA round): headless/desktop
+    # classForName swallows the CNFE into an Object.class fallback and the
+    # failure only surfaces later as an unrelated coercion error
+    class_idx = java_class_index(REPO_ROOT)
+    for m in JAVA_FQN.finditer(src):
+        name = m.group(1)
+        if GENERATED_OK.search(name):
+            continue                      # flavor-generated (BuildConfig, R)
+        if name in class_idx or name.replace('$', '.') in class_idx:
+            continue
+        if '$' in name and inner_class_exists(name):
+            continue                      # inner class: declared inside the base .java
+        errors.append((line_of(src, m.start()), path,
+                       'E6 java class not found in any source set: ' + name))
 
     # E1: text lookup result directly formatted
     for m in TEXT_LOOKUP.finditer(src):
