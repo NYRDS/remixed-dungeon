@@ -1257,6 +1257,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="King_Info4">Ty... wybaczasz mi? Wtedy otrzymasz to, co ukrywa pałac: moje archiwum, bohaterze. Czytaj, i bądź ostrożny z tym, co czytasz.</string>
     <string name="King_Name">Król Krasnoludów</string>
     <string name="King_Name_Objective">Król Krasnoludów</string>
+    <string name="King_Spare_Yes">Ułaskaw króla</string>
     <string name="King_Spared">Król Krasnoludów opuszcza swoją siekierę.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Kawałek żelaza dopasowany do knykci.</string>
@@ -2760,6 +2761,7 @@ remix.32.1\n
     <string name="WndModInstall_Version">wersja</string>
     <string name="WndModSelect_AreYouSure">Usuwanie modyfikacji %s, Jesteś pewien?</string>
     <string name="WndModSelect_ReallyDelete">Na pewno usunąć? </string>
+    <string name="WndModStack_AddMod">Dodaj mod…</string>
     <string name="WndModsDisclaimer_install">Zainstaluj lokalną modyfikacje</string>
     <string name="WndModsDisclaimer_manage">Organizuj liste modyfikacji</string>
     <string name="WndModsDisclaimer_title">Mody</string>
@@ -3213,6 +3215,8 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
+
 
 
 

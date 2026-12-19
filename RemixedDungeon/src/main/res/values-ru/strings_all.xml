@@ -347,6 +347,7 @@
     <string name="BoneShard_Info">Острый осколок кости, добытый из побеждённого врага. Эти осколки удивительно прочны и полезны в изготовлении.</string>
     <string name="BoneShard_Name">Осколок кости</string>
     <string name="BookOfTheRitual_Info">Тонкий том, переплётённый в обожжённой глине. Дварфские руны жгут, когда пытаешься их переписать, а поля заполнены именами — каждое зачёркнуто. Последняя страница пуста. Твоё имя идеально вписалось бы туда.</string>
+    <string name="BookOfTheRitual_RatKing">Корона выпивает ритуал — и ты перестаешь быть тем, кто её носит. Пол узнаёт, что такое Король Крыс.</string>
     <string name="BookOfTheRitual_Story">Ритуал прост. Имена на полях — это его цена. Ты теперь понимаешь, почему глиняный переплёт не горит: он уже сгорал однажды и помнит.\nОстальной текст ты отказываешься читать вслух.</string>
     <string name="Bookshelf_Found">За книгами вы находите %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -1226,6 +1227,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Journal_Imp">Амбициозный бес</string>
     <string name="Journal_Librarian">Старые кодексы</string>
     <string name="Journal_Librarian2">Охота за кодексом</string>
+    <string name="Journal_Librarian3">Украденная книга заклинаний</string>
     <string name="Journal_Librarian4">Книга Ритуала</string>
     <string name="Journal_PlagueDoctorNPC">Чумной доктор</string>
     <string name="Journal_ScarecrowNPC">Пугало</string>
@@ -3266,6 +3268,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
+
 
 
 
