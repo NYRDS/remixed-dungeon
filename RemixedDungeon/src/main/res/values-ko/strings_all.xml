@@ -258,6 +258,7 @@
     <string name="BishopQuest_5_1_Epilogue">주님의 일이 완료되었습니다! 오늘부터 당신은 사제의 길을 걸을 수 있습니다. 이 축복과 자비를 받으십시오, 내 자녀여 — 당신은 이를 얻었습니다.</string>
     <string name="BishopQuest_5_1_Prologue">마지막 시련이 남았습니다, 가장 힘든 것으로. 지옥이 그대의 일을 주시하고, 그 딸들을 보냈습니다, 내 아이여. _서큐버스_들이 깊은 전당을 거닐고, 그들의 속삭임은 달콤한 독입니다. _두 서큐버스_를 추방하시오, 그러면 사제의 신비를 그대에게 전수하겠소.</string>
     <string name="Bishop_QuestCompleted">사제 클래스 해금</string>
+    <string name="Bishop_Ritual_Accepted">주교는 책을 열지 않는다. 촛불 위에 책을 올려두고 점토가 갈라질 때까지 기다리는데, 거기서 나온 것은 연기가 아니다.\n끝났다. 그건 책이 아니었어, 영웅아 - 그건 입이었지. 내 축복이 네 집에 내리길: 몸에겐 힘, 나머지엔 지식을. 늙은 사서는 이해할 거야. 언제나 그랬듯이.</string>
     <string name="Bishop_bye">산타께서 당신의 앞길을 비추시기를.</string>
     <string name="Bishop_great_bless">굉장한 축복 - %d 골드</string>
     <string name="Bishop_lesser_bless">작은 축복 - %d 골드</string>
@@ -1326,6 +1327,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LibrarianNPC_Message_Not_Ready">미...미안해요.. 도서관은 아직 개방되지 않았어요..</string>
     <string name="LibrarianNPC_Name">사서</string>
     <string name="LibrarianNPC_Name_Objective">사서</string>
+    <string name="LibrarianQuest_2_Prologue">더 원해? 하! 좋아 - 네가 마음에 들 줄 알았어. 증기 중독에서 살아남은 책들은 학자들이 하수구 아래 깊은 곳으로 떨어뜨렸고, 그곳의 선반들이 그걸 통째로 삼켜버렸지.\n자 - 내 옛 단안경을 가져가. 쓰고, 거기 아래에 있는 책장에 대봐... 렌즈가 책 뒤에 숨은 걸 볼 수 있어, 그리고 조사된 선반은 때때로 코덱스를 내놓지. _세 개의 코덱스_를 가져오면 진짜 렌즈가 어떻게 생겼는지 보여줄게.</string>
     <string name="LibrarianQuest_4_Prologue">때가 되었네. 내 연구가 마지막 벽에 부딪혔어: 드워프들의 의식 마법에 대한 모든 것이 단 한 권의 책에 있었고, 늙은 왕이 그걸 옥좌 뒤의 개인 기록실에 가둬뒀지. 도시가 홍수에 잠겼던 해부터 그는 내게 빚을 졌어.\n그의 경비병은 너에게 열어주지 않을 거야 — 하지만 왕관을 다루는 재주가 있다더군. 왕을 물리쳐 — 그리고 내가 너무 늙어서 못 내린 선택을 하게: 그의 목숨과 그의 도서관을 맞바꾸는 거야. 의식의 책을 내게 가져오면, 내 완성된 작품들이 놓인 선반은 네 차지가 될 거야.</string>
     <string name="LibrarianQuest_4_Waiting">아직 아니야, 아직... 내 연구가 무르익어야 하고, 너의 명성도 그래. 산이 흔들림을 멈출 때 다시 와라 — 골렘 격파자의 명성이 이곳까지 닿았으니까.</string>
     <string name="LibraryBook_Description">이 책은 정말로 거대하다. 이 책은 모험가들이 던전에서 발견한 모든 정보를 담고 있다.</string>
@@ -3139,6 +3141,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
+
 
 
 

@@ -1161,6 +1161,7 @@
     <string name="Thief_Name">גנב מטורף</string>
     <string name="TitleScene_Badges">תגים</string>
     <string name="TitleScene_Highscores">ציונים גבוהים</string>
+    <string name="TitleScene_Mods">מודים</string>
     <string name="TitleScene_Play">שחק</string>
     <string name="TomeOfKnowledge_Name">ספר הידע</string>
     <string name="TomeOfMastery_ACRead">קרא</string>
@@ -1299,6 +1300,7 @@
     <string name="WndHats_UnequipButton">הסר כובע</string>
     <string name="WndHero_Awareness">מודעות</string>
     <string name="WndHero_DefenceSkill">מיומנות הגנה</string>
+    <string name="WndHero_Satiety">שובע</string>
     <string name="WndHero_StaCatalogus">קטלוגים</string>
     <string name="WndHero_StaJournal">יומן</string>
     <string name="WndHero_Stealth">התגנבות</string>
@@ -1864,6 +1866,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 

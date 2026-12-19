@@ -1587,6 +1587,7 @@
     <string name="PetInventory_GiveToPet">给宠物</string>
     <string name="PetInventory_HeroBackpackFull">你的背包已满了</string>
     <string name="PetInventory_PetBackpackFull">宠物的背包满了</string>
+    <string name="PetInventory_TakeAll">全部取走</string>
     <string name="PetInventory_TakeFromPet">从宠物拿取</string>
     <string name="PetInventory_TakeN">拿取 %d</string>
     <string name="PetInventory_Title">宠物背包</string>
@@ -3145,6 +3146,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 
