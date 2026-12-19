@@ -1462,7 +1462,7 @@ Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="Mob_StaFleeingStatus">Ez a %s menekül</string>
     <string name="Mob_StaFleeingStatus2">%1$s menekül ettől: %2$s</string>
     <string name="Mob_StaGuardStatus">%s őrt áll</string>
-    <string name="Mob_StaHeroPartyStatus">Ez a %1 követi a párt</string>
+    <string name="Mob_StaHeroPartyStatus">Ez a %s követi a párt</string>
     <string name="Mob_StaHuntingStatus">Ez a %s vadászik</string>
     <string name="Mob_StaHuntingStatus2">%1$s erre vadászik: %2$s</string>
     <string name="Mob_StaPassiveStatus">Ez a %s békés</string>
