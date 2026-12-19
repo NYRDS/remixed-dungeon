@@ -17,6 +17,7 @@ local desc = {
     noMobs           = true,
     noRandomItems    = true,
     noRespawn        = true,
+    noRespawner      = true,
     visuals          = { WATER = "Stream" },
 }
 

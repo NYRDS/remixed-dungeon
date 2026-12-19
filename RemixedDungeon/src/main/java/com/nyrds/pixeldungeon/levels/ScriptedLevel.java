@@ -23,6 +23,8 @@ import org.luaj.vm2.LuaValue;
  *                        blacksmith's (quest roll via QuestBridge, once/run)
  *   minRoomSize        - RegularLevel room splitter floor (Halls uses 6)
  *   nMobsBase          - random mob budget base (default 3, Guts uses 12)
+ *   boss_level         - boss semantics: no treasury/feeling passes, no
+ *                        respawner actor, randomRespawnCell -> INVALID_CELL
  *   noMobs / noRandomItems / noRespawn - suppress the corresponding base pass
  * hooks: onBuild(level)->bool, onDecorate(level), onCreateMobs(level) [post],
  *        onCreateItems(level) [pre], onHeroDescend(level, cell)
@@ -117,6 +119,14 @@ public class ScriptedLevel extends RegularLevel {
 			return INVALID_CELL;
 		}
 		return super.randomRespawnCell();
+	}
+
+	@Override
+	public boolean isBossLevel() {
+		// boss_level in desc() is the scripted analogue of the java boss
+		// levels' hardwired flag - gates the treasury/feeling passes, the
+		// respawner actor and randomRespawnCell (FakeLastLevel)
+		return getProperty("boss_level", false) || super.isBossLevel();
 	}
 
 	@Override

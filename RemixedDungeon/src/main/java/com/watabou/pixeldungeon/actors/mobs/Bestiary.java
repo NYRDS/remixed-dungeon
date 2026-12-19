@@ -84,7 +84,15 @@ public class Bestiary {
 			currentLevelFeelingBestiary = Feelings.optJSONObject(feeling);
 		}
 
-		JSONObject levelDesc = bestiaryData.getJSONObject(DungeonGenerator.getCurrentLevelKind());
+		JSONObject levelDesc = bestiaryData.optJSONObject(DungeonGenerator.getCurrentLevelKind());
+
+		if (levelDesc == null) {
+			// kind with no bestiary chapter (mod levels, LastLevel/FakeLastLevel
+			// before the respawner guards) - spawn the empty-desc RAT fallback
+			// quietly instead of ModError-spamming every respawn tick
+			currentLevelBestiary = new JSONObject();
+			return;
+		}
 
 		if (!levelDesc.has(currentLevelId)) {
 			currentLevelId = Integer.toString(DungeonGenerator.getCurrentLevelDepth());
