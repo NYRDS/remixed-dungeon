@@ -11,9 +11,11 @@
 -- examinations).
 --
 -- Hide semantics (the java overrides): markers clear on every close
--- (CharUtils.clearMarkers in onHide - back press included) and the selector
--- readies (readyAndIdle) - the java window closed only via back/outside tap,
--- so onHide IS the back path here.
+-- (CharUtils.clearMarkers in onHide) and the selector readies on the
+-- user-dismiss path only (onBack = back key + outside tap; the java
+-- onBackPressed). readyAndIdle must NOT run on the action-button hide - it
+-- would null the nextAction the button just queued, and Hit/Taunt would close
+-- the window without ever acting (bd 416z).
 --
 
 local RPD    = require "scripts/lib/commonClasses"
@@ -109,6 +111,8 @@ function charWnd.show(chr, selector)
         tabs   = tabs,
         onHide = function()
             RPD.CharUtils:clearMarkers()
+        end,
+        onBack = function()
             selector:readyAndIdle()
         end,
     }

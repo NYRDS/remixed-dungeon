@@ -96,6 +96,7 @@ public class ScriptedWindow extends Window {
     private int innerWidth;
     private final int callbackId;
     private final int onHideId;
+    private final int onBackId;
     private final boolean modal;
     private final String scriptedId;
     private final List<SButton> buttons = new ArrayList<>();
@@ -147,6 +148,7 @@ public class ScriptedWindow extends Window {
         innerWidth = Math.max(1, width - padX * 2);
         callbackId = spec.get("callback").optint(0);
         onHideId = spec.get("onHide").optint(0);
+        onBackId = spec.get("onBack").optint(0);
         modal = spec.get("modal").optboolean(false);
         scriptedId = str(spec.get("id"));
         int gap = spec.get("gap").optint(0);
@@ -756,6 +758,15 @@ public class ScriptedWindow extends Window {
     public void onBackPressed() {
         if (!modal) {
             super.onBackPressed();
+            // user-dismiss hook (back key + outside tap - both land here),
+            // AFTER hide() so the onHide cleanup ran first. Distinct from
+            // onHide: a hide-on-click button fires only onHide, and a window
+            // that queues a game action on click (charWnd mob actions) must
+            // NOT re-ready the selector there - readyAndIdle() would null the
+            // just-queued nextAction and the action would never run (bd 416z)
+            if (onBackId != 0) {
+                GameLoop.callWindowCallback(onBackId, 0);
+            }
         }
     }
 

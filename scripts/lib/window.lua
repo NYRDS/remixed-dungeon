@@ -328,6 +328,15 @@ function window.build(spec)
     end
     local onHideId = register(onHideFn)
 
+    -- onBack: user-dismiss hook (back key + outside tap), NOT fired when a
+    -- button hides the window. charWnd needs the split: readying the selector
+    -- in onHide nulled the nextAction the mob action button had just queued -
+    -- Hit/Taunt closed the window and never ran (bd 416z)
+    local onBackId = 0
+    if type(spec.onBack) == "function" then
+        onBackId = register(spec.onBack)
+    end
+
     local wnd = luajava.newInstance("com.nyrds.pixeldungeon.windows.ScriptedWindow", {
         width     = spec.width,
         padX      = spec.padX,
@@ -343,6 +352,7 @@ function window.build(spec)
         rows      = spec.rows,
         callback  = callbackId,
         onHide    = onHideId,
+        onBack    = onBackId,
     })
 
     if id then
