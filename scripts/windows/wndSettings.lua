@@ -19,8 +19,8 @@ local BuildConfig     = luajava.bindClass("com.nyrds.pixeldungeon.ml.BuildConfig
 local Utils           = luajava.bindClass("com.watabou.pixeldungeon.utils.Utils")
 local ScriptedWindow  = luajava.bindClass("com.nyrds.pixeldungeon.windows.ScriptedWindow")
 local WndVkPlayLink   = "com.nyrds.pixeldungeon.windows.WndVkPlayLink"
-local WndPlayerId     = "com.nyrds.pixeldungeon.windows.WndPlayerId"
-local WndTranslationLoad = "com.nyrds.pixeldungeon.windows.WndTranslationLoad"
+local WndPlayerId     = "com.watabou.pixeldungeon.windows.WndPlayerId"
+local WndTranslationLoad = "com.watabou.pixeldungeon.windows.WndTranslationLoad"
 
 local GameScene       = luajava.bindClass("com.watabou.pixeldungeon.scenes.GameScene")
 

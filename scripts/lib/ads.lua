@@ -4,8 +4,8 @@
 --- DateTime: 10/17/21 12:13 PM
 ---
 
-rewardVideo =  luajava.newInstance("com.nyrds.pixeldungeon.support.AdsRewardVideo")
-interstitial = luajava.newInstance("com.nyrds.pixeldungeon.support.AdsInterstitial")
+rewardVideo =  luajava.newInstance("com.nyrds.platform.support.AdsRewardVideo")
+interstitial = luajava.newInstance("com.nyrds.platform.support.AdsInterstitial")
 
 ads = {
     rewardVideoReady = function()
