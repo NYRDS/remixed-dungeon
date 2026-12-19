@@ -53,6 +53,12 @@ EXTRA_SET = [
     "test_server",
 ]
 
+# tests that only boot a server under --start-server (opt-in convention)
+EXTRA_ARGS = {
+    "test_path_traversal": ["--start-server"],
+    "test_turn_economy": ["--start-server"],
+}
+
 # excluded from --set all: GL/window-bound or interactive harnesses that can
 # never pass against the no-GL headless build
 GUI_BOUND = {
@@ -103,6 +109,12 @@ def run_one(name, port, timeout, game_dir, jar):
     env = dict(os.environ)
     env["RPD_HEADLESS_JAR"] = jar
     env["RPD_GAME_DIR"] = game_dir
+    # the game's uiLanguage defaults to the SYSTEM locale and the headless
+    # build persists prefs to ~/.local/share/remixed-dungeon/preferences.hjson
+    # (shared across ALL runs on this box) - point user.home at the throwaway
+    # dir so prefs start empty and pin en like the en_US CI runners
+    env["JAVA_TOOL_OPTIONS"] = (f"-Duser.home={game_dir}"
+                                " -Duser.language=en -Duser.country=US")
     env.setdefault("NO_PROXY", "*")
     env.setdefault("no_proxy", "*")
     env.pop("ALL_PROXY", None)
@@ -111,7 +123,7 @@ def run_one(name, port, timeout, game_dir, jar):
     env.pop("http_proxy", None)
     env.pop("HTTPS_PROXY", None)
     env.pop("https_proxy", None)
-    cmd = [sys.executable, os.path.join(HERE, name + ".py"), "--port", str(port)]
+    cmd = [sys.executable, os.path.join(HERE, name + ".py"), "--port", str(port)] + EXTRA_ARGS.get(name, [])
     start = time.time()
     with open(log_path, "w") as log:
         try:
