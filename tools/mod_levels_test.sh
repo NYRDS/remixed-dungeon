@@ -18,10 +18,13 @@
 # Usage: bash tools/mod_levels_test.sh [path/to/RemixedDungeon-Headless.jar]
 #   DURATION (default 240), MIN_COVERAGE_LINES (3), TARGETS (space-
 #   separated subset by slug, default all), BASE_PORT (11611),
-#   WORK (default /tmp/rpd_levels_test) override env.
+#   WORK (default /tmp/rpd_levels_test), REPO (default this repo; point it
+#   at e.g. ~/StudioProjects/rpd-beta8-gold to battery another branch),
+#   MIRROR (default the mods mirror) override env.
 # NOTE: run alone - concurrent JVM load can perturb frame pacing.
 set -u
-REPO=/home/mike/StudioProjects/remixed-dungeon
+REPO=${REPO:-/home/mike/StudioProjects/remixed-dungeon}
+MIRROR=${MIRROR:-/home/mike/StudioProjects/remixed-dungeon-mods}
 MIRROR=/home/mike/StudioProjects/remixed-dungeon-mods
 PORT=${BASE_PORT:-11611}
 JAR=${1:-$REPO/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar}
