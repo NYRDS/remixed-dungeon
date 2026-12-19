@@ -1371,6 +1371,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="LibrarianQuest_3_Prologue">Meine Forschungen sind ins Stocken geraten. Jede Spur endet an der gleichen Lücke: die Magie der alten Schlachten, und keine einzige erhaltene Seite darüber.\nAußer einer. Die Gnoll-Schamanen der Höhlen haben ein _Zauberbuch_ von einem toten Abenteurer gestohlen - ich habe die Funken gesehen, die sie stammeln, dieses Buch ist ECHT. Hol es für mich zurück. Als Gegenleistung: mein _Buch des Wissens_... und der Weg nach oben, den ich persönlich für dich öffnen werde.</string>
     <string name="LibrarianQuest_4_Failed">*Der Bibliothekar schaut dich an, dann auf deine leeren Hände, und schüttelt langsam den Kopf.*\nAlso hat das Buch dich doch geholt. Es holt jeden anders - einen Verstand, eine Seele, einen Namen. Geh nach Hause, Held. Meine Forschung geht ohne ihre letzte Seite weiter.</string>
     <string name="LibrarianQuest_4_InProgress">Das Buch liegt im Privatarchiv des Königs - in den Palastgemächern, hinter seinem Thron. Ich werde dir nicht sagen, es einfach zu NEHMEN: das Ritual mag es nicht, ausgeliehen zu werden. Du trägst eine Krone deiner eigenen Art... du wirst verstehen, wenn du es öffnest.\nUnd hör zu - wenn der König noch atmet, sei... höflich. Er schuldet mir auch einen Gefallen.</string>
+    <string name="LibrarianQuest_4_Prologue">Es ist Zeit. Meine Forschung hat die letzte Wand erreicht: Alles über die Ritualmagie der Zwerge stand in EINEM Buch, und der alte König schloss es in seinem persönlichen Archiv hinter dem Thron ein. Er schuldet mir einen Gefallen seit dem Jahr, als die Stadt überflutet wurde.\nSeine Wache wird es dir nicht öffnen - aber man hört, du hast ein Händchen für Kronen. Besiege den König - und triff dann eine Wahl, zu der ich zu alt war: sein Leben für seine Bibliothek. Bring mir das Buch des Rituals, und mein Regal vollendeter Arbeit gehört dir.</string>
     <string name="LibrarianQuest_4_Retired">*Die Bibliothek ist leiser geworden. Der Schreibtisch, den du kanntest, ist leer gefegt; die Lichter oben sind aus.*\nDer Bischof behält nun, was mein war. Lies in Frieden, Held - manche Geschichten enden besser, als sie es sollten.</string>
     <string name="LibrarianTimer_Info">Die neueste Bitte des alten Bibliothekars nimmt irgendwo in der Bibliothek Gestalt an – und dein Ruhm breitet sich weiter aus. Gib ihm Zeit.</string>
     <string name="LibrarianTimer_Name">Reifende Forschung</string>
@@ -3192,6 +3193,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

@@ -1358,6 +1358,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="LibrarianQuest_2_Prologue">Tu en veux plus ? Ha ! Bien - je savais que tu me plaisais. Les livres qui ont survécu à l\'empoisonnement par les vapeurs ont été emportés : des érudits les ont fait tomber dans les profondeurs sous les égouts, et les étagères là-bas les ont engloutis entièrement.\nVoici - prends mon vieux monocle. Porte-le, tiens-le face à n\'importe quelle étagère là-bas... la lentille voit ce qui se cache derrière les livres, et une étagère examinée donne parfois un codex. Apporte-moi _trois codex_ et je te montrerai à quoi ressemble une vraie lentille.</string>
     <string name="LibrarianQuest_4_Epilogue">*Il enveloppe le livre dans trois étoffes, le referme dans une boîte de fer, et seulement alors expire.*\nC\'est fait. Vous n\'avez aucune idée de ce que vous portiez — et je compte bien que ça reste ainsi. Voici : un parchemin pour votre arme et mon Tome. Le reste de mes recherches... je le ferai seul.\nEt héros — si vous trouvez un autre livre lié d\'argile : ne le donnez à personne. Brûlez-le.</string>
     <string name="LibrarianQuest_4_Prologue">Il est temps. Mes recherches butent sur un dernier mur : tout sur la magie rituelle des nains était dans UN seul livre, et le vieux roi l\'a enfermé dans ses archives personnelles derrière le trône. Il me doit une faveur depuis l\'année de la grande inondation.\nSa garde ne l\'ouvrira pas pour vous - mais on dit que vous avez le don avec les couronnes. Battez le roi - puis faites un choix que j\'étais trop vieux pour faire : sa vie pour sa bibliothèque. Apportez-moi le Livre du Rituel, et mon rayonnage d\'ouvrages achevés sera à vous.</string>
+    <string name="LibrarianQuest_4_Retired">*La bibliothèque est plus calme maintenant. Le bureau que tu connaissais est nettoyé à fond ; les lumières de l\'étage sont éteintes.*\nL\'Évêque garde maintenant ce qui était à moi. Lis en paix, héros - certaines histoires finissent mieux qu\'elles ne commençaient.</string>
     <string name="LibrarianQuest_4_Waiting">Pas encore, pas encore... mes recherches doivent mûrir, et ta réputation aussi. Reviens quand les montagnes cesseront de trembler - la renommée du briseur de golems parvient jusqu\'ici.</string>
     <string name="LibrarianTimer_Info">La dernière requête du vieil bibliothécaire prend forme quelque part dans la bibliothèque - et votre renommée continue de se répandre. Donnez-lui du temps.</string>
     <string name="Librarian_Upstairs_Sealed">Le chemin vers le haut est scellé - le vieux bibliothécaire garde la clé, et son prix est une faveur.</string>
@@ -3203,6 +3204,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

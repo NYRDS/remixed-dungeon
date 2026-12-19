@@ -1210,6 +1210,7 @@ by drazool from reddit</string>
     <string name="Journal_Ghost">Hồn ma buồn</string>
     <string name="Journal_Imp">Kẻ quỷ tham lam</string>
     <string name="Journal_Librarian">Các cuốn sách cổ</string>
+    <string name="Journal_Librarian2">Săn tìm Codex</string>
     <string name="Journal_Librarian4">Sách Lễ Hội</string>
     <string name="Journal_PlagueDoctorNPC">Bác sĩ dịch hạch</string>
     <string name="Journal_ScarecrowNPC">Người gác điền</string>
@@ -2852,6 +2853,7 @@ by drazool from reddit</string>
     <string name="WndTradeItem_SellAll">Bán tất cả cho %dg</string>
     <string name="WndTradeItem_SellN">Bán %1$d cho %2$dg</string>
     <string name="WndTradeItem_Sold">Bạn đã bán %1$s của mình với giá %2$d</string>
+    <string name="WndTranslationLoad_Download">Tải xuống %s</string>
     <string name="WndWandmaker_Battle">Gậy chiến đấu</string>
     <string name="WndWandmaker_Farawell">Chúc may mắn trong hành trình của bạn, %s!</string>
     <string name="WndWandmaker_Message">Ồ, tôi thấy bạn đã thành công! Tôi hy vọng điều đó không gây phiền cho bạn quá nhiều. Như đã hứa, bạn có thể chọn một trong những cây đũa phép chất lượng cao của tôi.</string>
@@ -3168,6 +3170,8 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
 
 
 

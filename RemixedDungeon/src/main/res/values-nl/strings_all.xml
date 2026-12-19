@@ -106,6 +106,7 @@
     <string name="AzuterronNPC_Quest_End">Uitstekend. Hier, neem dit drankje, vast zul je er baat bij hebben.</string>
     <string name="AzuterronNPC_Quest_Reminder">Help mij en ik help jou.</string>
     <string name="AzuterronNPC_Quest_Start">Hè, waarom... oh, je ziet me, toch? Dat betekent dat je niet een van \&quot;hen\&quot; bent. Ik zie dat je ook niet van al die monsters houdt. Luister, als je me helpt met een klein probleem, dan zal ik je mijn hulp aanbieden. Ergens op dit niveau vind je een beest van de duisternis, een _Verraderlijke Geest_. Dood hem, neem zijn _hart_ en keer terug naar me. En nog een ding, als je geïnteresseerd bent in het kopen van mijn voorraden, aarzel niet om te vragen</string>
+    <string name="Backpack_Name">rugzak</string>
     <string name="Backstab_Aware">Het slachtoffer mag niet op zijn hoede zijn voor een succesvolle rugstoot.</string>
     <string name="Backstab_Info">Stille slag in de rug. Oneerlijk, maar uiterst effectief, backstab schade groeit met de vaardigheid van de uitvoerder.\n\nEen geslaagde backstab negeert de pantser of speciale verdedigingsvaardigheden van het slachtoffer volledig.</string>
     <string name="Backstab_Name">rugstoot</string>
@@ -235,7 +236,6 @@
     <string name="BellaNPC_Yes_End_Game">Zeker (Beëindig het spel)</string>
     <string name="Belongings_CantWearBoth">Je kunt %1$s en %2$s niet tegelijkertijd uitrusten!</string>
     <string name="Belongings_Name">rugzak</string>
-    <string name="Backpack_Name">rugzak</string>
     <string name="BishopNPC_Desc">Bisschop van de Heilige Kerk van Santa de Heer der Diepten</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Bisschop</string>
@@ -2745,6 +2745,8 @@
     <string name="WndModInstall_Version">versie</string>
     <string name="WndModSelect_AreYouSure">Modus verwijderen: %s, weet je het zeker?</string>
     <string name="WndModSelect_ReallyDelete">Echt verwijderen?</string>
+    <string name="WndModStack_GetMore">Meer mods downloaden…</string>
+    <string name="WndModStack_Title">Modstapel</string>
     <string name="WndModsDisclaimer_install">Lokale mod installeren</string>
     <string name="WndModsDisclaimer_manage">Mod-lijst beheren</string>
     <string name="WndModsDisclaimer_title">Mods</string>
@@ -3201,6 +3203,8 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
 
 
 

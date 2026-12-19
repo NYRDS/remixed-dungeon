@@ -1221,6 +1221,7 @@
     <string name="WandOfBlink_Name">שרביט הבזק</string>
     <string name="WandOfDisintegration_Info">מקל זה פולט אלומת אנרגיה הרסנית, החודרת את כל היצורים בדרכה. ככל שהיא פוגעת ביותר מטרות, כך היא גורמת נזק רב יותר לכל אחת מהן.</string>
     <string name="WandOfDisintegration_Name">שרביט התפוררות</string>
+    <string name="WandOfFirebolt_Info">שרביט זה משחרר פרצי אש קסומים. הוא יצית שטח דליק, ויגרום נזק וישרוף יצור שהוא פוגע בו.</string>
     <string name="WandOfFlock_Info">נפנוף קל בשרביט זה מזמן עדר של כבשים קסומות, ויוצר מכשול חסין זמני.</string>
     <string name="WandOfIcebolt_Info">שרביט זה יורה כדור קרח הגורם נזק קל למטרה. יש גם סיכוי להאט או אפילו להקפיא את האויב.</string>
     <string name="WandOfIcebolt_Info1">הרגת את עצמך עם שרביט הקרח שלך...</string>
@@ -1866,6 +1867,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

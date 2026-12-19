@@ -1224,6 +1224,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Journal_Garden">Сад</string>
     <string name="Journal_Ghost">Печальный призрак</string>
     <string name="Journal_Imp">Амбициозный бес</string>
+    <string name="Journal_Librarian">Старые кодексы</string>
     <string name="Journal_Librarian2">Охота за кодексом</string>
     <string name="Journal_Librarian4">Книга Ритуала</string>
     <string name="Journal_PlagueDoctorNPC">Чумной доктор</string>
@@ -2794,19 +2795,14 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndModInstall_PleaseUpdate">Пожалуйста, обновите Remixed Dungeon, прежде чем устанавливать этот мод</string>
     <string name="WndModInstall_Version">версия</string>
     <string name="WndModSelect_AreYouSure">Удаляем мод %s, уверены?</string>
-    <string name="WndModStack_Title">Стек модов</string>
-    <string name="WndModStack_BaseLayer">Remixed (базовая игра, всегда активна)</string>
-    <string name="WndModStack_EmptyHint">Моды не добавлены. Добавьте мод ниже — верхний элемент имеет приоритет при совпадении файлов.</string>
+    <string name="WndModSelect_ReallyDelete">Точно удалить?</string>
     <string name="WndModStack_AddMod">Добавить мод…</string>
     <string name="WndModStack_Apply">Применить и перезапустить</string>
+    <string name="WndModStack_BaseLayer">Remixed (базовая игра, всегда активна)</string>
+    <string name="WndModStack_EmptyHint">Моды не добавлены. Добавьте мод ниже — верхний элемент имеет приоритет при совпадении файлов.</string>
     <string name="WndModStack_GetMore">Скачать моды…</string>
     <string name="WndModStack_NoMoreMods">Других модов не установлено.</string>
-    <string name="WndTranslationLoad_Title">Перевод</string>
-    <string name="WndTranslationLoad_Body">Перевод (%s) ещё не установлен. Пока пакет перевода не загружен, игра использует английский текст.</string>
-    <string name="WndTranslationLoad_Hint">Пакеты перевода берите из каталога модов (кнопка «Моды» на титульном экране) или скопируйте в папку mods.</string>
-    <string name="WndTranslationLoad_Use">Использовать: %s</string>
-    <string name="WndTranslationLoad_Download">Скачать %s</string>
-    <string name="WndModSelect_ReallyDelete">Точно удалить?</string>
+    <string name="WndModStack_Title">Стек модов</string>
     <string name="WndModsDisclaimer_install">Установить локальный мод.</string>
     <string name="WndModsDisclaimer_manage">Управление списком модов.</string>
     <string name="WndModsDisclaimer_title">Моды</string>
@@ -2947,6 +2943,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndTradeItem_SellAll">Продать все за %dg</string>
     <string name="WndTradeItem_SellN">Продать %1$d за %2$dg</string>
     <string name="WndTradeItem_Sold">Ты продал предмет %1$s за %2$dg</string>
+    <string name="WndTranslationLoad_Body">Перевод (%s) ещё не установлен. Пока пакет перевода не загружен, игра использует английский текст.</string>
+    <string name="WndTranslationLoad_Download">Скачать %s</string>
+    <string name="WndTranslationLoad_Hint">Пакеты перевода берите из каталога модов (кнопка «Моды» на титульном экране) или скопируйте в папку mods.</string>
+    <string name="WndTranslationLoad_Title">Перевод</string>
+    <string name="WndTranslationLoad_Use">Использовать: %s</string>
     <string name="WndWandmaker_Battle">Боевая палочка</string>
     <string name="WndWandmaker_Farawell">Удачи тебе в твоих свершениях, %s!</string>
     <string name="WndWandmaker_Message">О, я вижу, ты преуспел! Надеюсь, это не доставило тебе особых хлопот. Как обещано, ты волен выбрать одну из моих лучших палочек.</string>
@@ -3265,6 +3266,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

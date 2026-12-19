@@ -2715,6 +2715,7 @@ otro lugar del nivel.</string>
     <string name="WndJournal_Logbook">Diario de registros</string>
     <string name="WndJournal_Title">Diario</string>
     <string name="WndKeys_Action_Bind">Asignar ranura rápida</string>
+    <string name="WndKeys_Action_Examine">Examinar</string>
     <string name="WndKeys_Action_Help">Ayuda del teclado</string>
     <string name="WndKeys_Action_Inventory">Inventario</string>
     <string name="WndKeys_Action_MoveDown">Mover abajo</string>
@@ -3194,6 +3195,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 
