@@ -269,7 +269,17 @@ public class GameLoop {
                 Random.enterDeterministicScope();
                 try {
                     while ((task = uiTasks.poll()) != null) {
-                        task.run();
+                        try {
+                            task.run();
+                        } catch (Throwable t) {
+                            // a bad UI task must not kill the render thread:
+                            // nothing catches above the loop, a thrown task
+                            // wedged the whole game silently (a black screen
+                            // with the web server still answering) - log and
+                            // keep draining
+                            EventCollector.logException(t);
+                            GLog.w("UI task failed: %s", t.toString());
+                        }
                     }
                 } finally {
                     Random.exitDeterministicScope();

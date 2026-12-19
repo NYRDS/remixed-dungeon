@@ -4,6 +4,7 @@ package com.watabou.pixeldungeon.ui;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.ui.Button;
+import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.PseudoItem;
@@ -32,6 +33,12 @@ public class ItemSlot extends Button {
 
     @Setter
     private boolean inQuickSlot;
+
+    // the Char the status texts read against when set (the shop buy lists
+    // display the SELLER's items: the strength requirement must tint against
+    // the buying hero, not the item's owner, bd bug1) - null = the owner
+    @Setter
+    private Char viewer;
 
     private static final String TXT_LEVEL = "%+d";
 
@@ -159,7 +166,7 @@ public class ItemSlot extends Button {
             if(typicalStr>0 && !inQuickSlot) {
                 if (item.isLevelKnown()) {
                     topRight.text(eitem.knownStatsText());
-                    if (!eitem.statsRequirementsSatisfied()) {
+                    if (!eitem.statsRequirementsSatisfiedFor(viewer)) {
                         topRight.hardlight(DEGRADED);
                     } else {
                         topRight.resetColor();

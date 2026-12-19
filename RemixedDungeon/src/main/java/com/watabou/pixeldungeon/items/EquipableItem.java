@@ -3041,7 +3041,14 @@ public class EquipableItem extends Item implements UnknownItem {
 	}
 
 	public boolean statsRequirementsSatisfied() {
-		return displayedRequiredSTR() <= getOwner().effectiveSTR();
+		return statsRequirementsSatisfiedFor(null);
+	}
+
+	// the requirement against a VIEWER rather than the owner: the shop buy
+	// lists display the SELLER's items, the tint must read against the
+	// buying hero's strength (bd bug1) - null viewer = the owner, as before
+	public boolean statsRequirementsSatisfiedFor(@Nullable Char viewer) {
+		return displayedRequiredSTR() <= (viewer != null ? viewer : getOwner()).effectiveSTR();
 	}
 
 	// the equippability badge of the pet bag grid (was WndPetBag's reflection

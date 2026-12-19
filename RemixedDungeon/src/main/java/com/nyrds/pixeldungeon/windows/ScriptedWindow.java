@@ -1484,6 +1484,14 @@ public class ScriptedWindow extends Window {
             this.catalogIcon = cellIcon(cell);
             this.specEnabled = cell.get("enabled").optboolean(true);
 
+            // { viewer = <Char> }: the strength-requirement tint reads against
+            // this Char instead of the item's owner - the shop buy lists show
+            // the SELLER's items but must tint against the buying hero (bd bug1)
+            LuaValue viewerVal = cell.get("viewer");
+            if (viewerVal.isuserdata() && viewerVal.touserdata() instanceof Char) {
+                setViewer((Char) viewerVal.touserdata());
+            }
+
             // ItemSlot.item is @NotNull - icon-only cells (library catalogue)
             // skip it and get their art from catalogIcon in layout
             if (this.item != null) {

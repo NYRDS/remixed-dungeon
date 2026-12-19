@@ -57,8 +57,11 @@ local function equippedCell(item, slotName, placeholder, belongings, mode, entit
 end
 
 -- one bag's grid cells (java WndBag.placeItems): equipped first (heroes),
--- backpack items (no gold), empty-slot padding (margin 5), gold last
-local function bagCells(owner, bag, mode, entityNames)
+-- backpack items (no gold), empty-slot padding (margin 5), gold last.
+-- viewer = the Char the strength-requirement tint reads against (the shop
+-- buy lists display the SELLER's items but must read against the buying
+-- hero, bd bug1) - nil evaluates against the item's owner, as before
+local function bagCells(owner, bag, mode, entityNames, viewer)
 	local cells  = {}
 	local hero   = isHero(owner)
 	local belongings = owner:getBelongings()
@@ -83,7 +86,7 @@ local function bagCells(owner, bag, mode, entityNames)
 		if item:getEntityKind() == "Gold" or item:imageFile() == "items/gold.png" then
 			gold = item
 		else
-			cells[#cells + 1] = { item = item, enabled = RPD.WndBag:modeEnables(item, mode, entityNames) }
+			cells[#cells + 1] = { item = item, enabled = RPD.WndBag:modeEnables(item, mode, entityNames), viewer = viewer }
 			count = count + 1
 		end
 	end
@@ -154,6 +157,15 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 		end
 	end
 
+	-- the buy list displays the SELLER's items: the strength-requirement tint
+	-- must read against the buying hero, not the item's owner (bd bug1).
+	-- Declared BEFORE gridFor/pageFor - a local declared after the closure
+	-- that references it compiles as a GLOBAL lookup and stays nil forever
+	local viewer = nil
+	if mode == RPD.BackpackMode.FOR_BUY then
+		viewer = RPD.Dungeon.hero
+	end
+
 	-- each grid captures ITS OWN cells (the tab pages must not share state)
 	local function gridFor(pageCells, pageCols, pageRows)
 		return { grid = {
@@ -167,7 +179,7 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 	end
 
 	local function pageFor(b)
-		local pageCells, pageCols, pageRows = bagCells(owner, b, mode, entityNames)
+		local pageCells, pageCols, pageRows = bagCells(owner, b, mode, entityNames, viewer)
 		local pageTitle = title ~= nil and title or RPD.JavaUtils:capitalize(b:name())
 		return {
 			title = pageTitle,
@@ -212,7 +224,7 @@ function wndBag.show(owner, bag, listener, mode, title, entityNames)
 		end
 	else
 		-- a mob's bag (the take-from-pet picker): no tabs
-		local pageCells, pageCols, pageRows = bagCells(owner, bag, mode, entityNames)
+		local pageCells, pageCols, pageRows = bagCells(owner, bag, mode, entityNames, viewer)
 		local pageRowsSpec = { titleRow }
 		if mode == RPD.BackpackMode.FOR_BUY then
 			pageRowsSpec[2] = {
