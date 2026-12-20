@@ -22,6 +22,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: true
+          # the gitlink scope check walks the pushed commits
+          fetch-depth: 0
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -36,6 +38,18 @@ jobs:
 
       - name: Lint lua format call sites
         run: python3 tools/lint_lua_format.py
+
+      # a submodule pointer bump must never ride inside a strings commit (the
+      # l10n agent shipped a teavm + luaj bump that way, bd snap-bcv)
+      - name: Submodule bumps never ride with translated strings
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            RANGE="$BEFORE..HEAD"
+          else
+            RANGE="$(git merge-base "origin/${{ github.base_ref || 'master' }}" HEAD)..HEAD"
+          fi
+          tools/check_gitlink_scope.sh "$RANGE"
 
       - name: Check autoTest probe pools cover all script kinds
         run: python3 tools/check_test_pools.py
