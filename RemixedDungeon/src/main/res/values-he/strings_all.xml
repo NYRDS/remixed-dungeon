@@ -711,7 +711,7 @@
     <string name="MeleeWeapon_Info6a">בגלל הכוח הלא מספק שלך, הדיוק והמהירות של ההתקפה שלך עם %s מופחתים.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">שכיר חרב</string>
-    <string name="Metabolism_Txt">%1 a metabolizmus</string>
+    <string name="Metabolism_Txt">%s a metabolizmus</string>
     <string name="MimicAmulet_Gender">masculine</string>
     <string name="MimicAmulet_Name">מימיק</string>
     <string name="MimicPie_Desc">מימיקים הם יצורים קסומים שיכולים לקבל כל צורה שירצו. זה נראה כמו מאפה גדול וטעים</string>
