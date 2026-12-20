@@ -45,6 +45,27 @@ public abstract class BaseWebServer extends NanoHTTPD {
     // Debug endpoint routing map
     private static final Map<String, Function<NanoHTTPD.IHTTPSession, NanoHTTPD.Response>> debugEndpoints = new HashMap<>();
 
+    /**
+     * Runs a read handler on the game thread, so it sees the simulation
+     * between steps instead of mid-step. Headless (no game loop instance)
+     * runs inline - the same thread either way.
+     */
+    private static Function<NanoHTTPD.IHTTPSession, NanoHTTPD.Response> onGameThread(
+            Function<NanoHTTPD.IHTTPSession, NanoHTTPD.Response> handler) {
+        return session -> {
+            if (GameLoop.instance() == null) {
+                return handler.apply(session);
+            }
+            final NanoHTTPD.Response[] out = new NanoHTTPD.Response[1];
+            boolean done = GameLoop.pushUiTaskAndWait(() -> out[0] = handler.apply(session));
+            if (!done || out[0] == null) {
+                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.SERVICE_UNAVAILABLE,
+                        "application/json", "{\"error\":\"game thread busy\"}");
+            }
+            return out[0];
+        };
+    }
+
     // platform layers may add endpoints for stuff main cannot see (android PackageManager etc)
     public static void registerDebugEndpoint(String path, Function<NanoHTTPD.IHTTPSession, NanoHTTPD.Response> handler) {
         debugEndpoints.put(path, handler);
@@ -77,12 +98,12 @@ public abstract class BaseWebServer extends NanoHTTPD {
         debugEndpoints.put("/debug/spawn_at", DebugEndpoints::handleDebugSpawnAt);
         debugEndpoints.put("/debug/start_game", DebugEndpoints::handleDebugStartGame);
         debugEndpoints.put("/debug/continue_game", DebugEndpoints::handleDebugContinueGame);
-        debugEndpoints.put("/debug/get_game_state", DebugEndpoints::handleDebugGetGameState);
-        debugEndpoints.put("/debug/get_hero_info", DebugEndpoints::handleDebugGetHeroInfo);
-        debugEndpoints.put("/debug/get_level_info", DebugEndpoints::handleDebugGetLevelInfo);
-        debugEndpoints.put("/debug/get_mobs", DebugEndpoints::handleDebugGetMobs);
-        debugEndpoints.put("/debug/get_items", DebugEndpoints::handleDebugGetItems);
-        debugEndpoints.put("/debug/get_inventory", DebugEndpoints::handleDebugGetInventory);
+        debugEndpoints.put("/debug/get_game_state", onGameThread(DebugEndpoints::handleDebugGetGameState));
+        debugEndpoints.put("/debug/get_hero_info", onGameThread(DebugEndpoints::handleDebugGetHeroInfo));
+        debugEndpoints.put("/debug/get_level_info", onGameThread(DebugEndpoints::handleDebugGetLevelInfo));
+        debugEndpoints.put("/debug/get_mobs", onGameThread(DebugEndpoints::handleDebugGetMobs));
+        debugEndpoints.put("/debug/get_items", onGameThread(DebugEndpoints::handleDebugGetItems));
+        debugEndpoints.put("/debug/get_inventory", onGameThread(DebugEndpoints::handleDebugGetInventory));
         debugEndpoints.put("/debug/set_hero_stat", DebugEndpoints::handleDebugSetHeroStat);
         debugEndpoints.put("/debug/kill_mob", DebugEndpoints::handleDebugKillMob);
         debugEndpoints.put("/debug/remove_item", DebugEndpoints::handleDebugRemoveItem);
@@ -94,10 +115,10 @@ public abstract class BaseWebServer extends NanoHTTPD {
         // legacy name used by mod_compat_sweep.sh - same handler
         debugEndpoints.put("/debug/lua_eval", DebugEndpoints::handleDebugRunLua);
         debugEndpoints.put("/debug/set_dungeon_seed", DebugEndpoints::handleDebugSetDungeonSeed);
-        debugEndpoints.put("/debug/get_tile_info", DebugEndpoints::handleDebugGetTileInfo);
+        debugEndpoints.put("/debug/get_tile_info", onGameThread(DebugEndpoints::handleDebugGetTileInfo));
         debugEndpoints.put("/debug/handle_cell", DebugEndpoints::handleDebugHandleCell);
-        debugEndpoints.put("/debug/get_mob_positions", DebugEndpoints::handleDebugGetMobPositions);
-        debugEndpoints.put("/debug/get_hero_position", DebugEndpoints::handleDebugGetHeroPosition);
+        debugEndpoints.put("/debug/get_mob_positions", onGameThread(DebugEndpoints::handleDebugGetMobPositions));
+        debugEndpoints.put("/debug/get_hero_position", onGameThread(DebugEndpoints::handleDebugGetHeroPosition));
         debugEndpoints.put("/debug/move_hero", DebugEndpoints::handleDebugMoveHero);
         debugEndpoints.put("/debug/hero_attack", DebugEndpoints::handleDebugHeroAttack);
         debugEndpoints.put("/debug/wait_ticks", DebugEndpoints::handleDebugWaitTicks);
@@ -123,15 +144,15 @@ public abstract class BaseWebServer extends NanoHTTPD {
         debugEndpoints.put("/debug/ui_slots", DebugEndpoints::handleDebugUiSlots);
         debugEndpoints.put("/debug/reveal_map", DebugEndpoints::handleDebugRevealMap);
         debugEndpoints.put("/debug/get_warehouse_rooms", DebugEndpoints::handleDebugGetWarehouseRooms);
-        debugEndpoints.put("/debug/observe", DebugEndpoints::handleDebugObserve);
+        debugEndpoints.put("/debug/observe", onGameThread(DebugEndpoints::handleDebugObserve));
         debugEndpoints.put("/debug/get_map", DebugEndpoints::handleDebugGetMap);
-        debugEndpoints.put("/debug/hero_status", DebugEndpoints::handleDebugHeroStatus);
+        debugEndpoints.put("/debug/hero_status", onGameThread(DebugEndpoints::handleDebugHeroStatus));
         debugEndpoints.put("/debug/move_to", DebugEndpoints::handleDebugMoveTo);
         debugEndpoints.put("/debug/remote/spawn", DebugEndpoints::handleRemoteSpawn);
         debugEndpoints.put("/debug/remote/possess", DebugEndpoints::handleRemotePossess);
         debugEndpoints.put("/debug/remote/release", DebugEndpoints::handleRemoteRelease);
-        debugEndpoints.put("/debug/remote/list", DebugEndpoints::handleRemoteList);
-        debugEndpoints.put("/debug/char_status", DebugEndpoints::handleCharStatus);
+        debugEndpoints.put("/debug/remote/list", onGameThread(DebugEndpoints::handleRemoteList));
+        debugEndpoints.put("/debug/char_status", onGameThread(DebugEndpoints::handleCharStatus));
         // test endpoints: drive the pet order flow and probe AI-state survival of damage
         debugEndpoints.put("/debug/order_pet", DebugEndpoints::handleDebugOrderPet);
         debugEndpoints.put("/debug/make_pet", DebugEndpoints::handleDebugMakePet);
