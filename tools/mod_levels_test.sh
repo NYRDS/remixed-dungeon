@@ -56,12 +56,16 @@ slug_of() { printf '%s' "$1" | tr -c 'a-zA-Z0-9' '_'; }
 if [ -n "${TARGETS:-}" ]; then
   NAMES=()
   for want in $TARGETS; do
+    # match case-insensitively: slug_of keeps case (Conundrum -> Conundrum,
+    # D.U.N.G.E.O.N -> D_U_N_G_E_O_N) and a lowercase TARGETS=conundrum used
+    # to match NOTHING while remaining targets still ran - silent subset trap
+    lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
     for name in "${ALL_NAMES[@]}"; do
-      [ "$(slug_of "$name")" = "$want" ] && NAMES+=("$name")
+      [ "$(lower "$(slug_of "$name")")" = "$(lower "$want")" ] && NAMES+=("$name")
     done
   done
   if [ ${#NAMES[@]} -eq 0 ]; then
-    echo "no TARGETS match: $TARGETS (valid slugs: base $(for n in "${ALL_NAMES[@]:1}"; do slug_of "$n"; done))" >&2
+    echo "no TARGETS match: $TARGETS (valid slugs, case-insensitive: base $(for n in "${ALL_NAMES[@]:1}"; do slug_of "$n"; done))" >&2
     exit 1
   fi
 else
