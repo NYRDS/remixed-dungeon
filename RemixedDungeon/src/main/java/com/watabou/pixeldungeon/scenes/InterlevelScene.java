@@ -43,6 +43,10 @@ public class InterlevelScene extends PixelScene {
 
     public static Position returnTo;
 
+    // a caller-supplied DESCEND destination (debug descend_to): descend() otherwise
+    // resolves the next level from the tile under the hero and never looked at it
+    private static Position descendTarget;
+
     public static boolean fallIntoPit;
 
     private enum Phase {
@@ -101,6 +105,7 @@ public class InterlevelScene extends PixelScene {
                 }
             } finally {
                 Random.exitDeterministicScope();
+                descendTarget = null;
                 if (latchRef != null) {
                     latchRef.countDown();
                 }
@@ -144,6 +149,7 @@ public class InterlevelScene extends PixelScene {
     static public void scheduleAndWait(Mode mode, Position position, String logMessage) {
         java.util.concurrent.CountDownLatch latch = armLevelLoadedLatch();
         returnTo = position;
+        descendTarget = mode == Mode.DESCEND ? position : null;
         GameLoop.pushUiTask(() -> {
             Do(mode);
             GLog.i(logMessage);
@@ -264,7 +270,8 @@ public class InterlevelScene extends PixelScene {
         Position thisPosition = Dungeon.currentPosition();
         Level newLevel;
 
-        next = DungeonGenerator.descend(thisPosition);
+        next = descendTarget != null ? descendTarget : DungeonGenerator.descend(thisPosition);
+        descendTarget = null;
 
         if(next == null) {
             restoreAtPosition(thisPosition);

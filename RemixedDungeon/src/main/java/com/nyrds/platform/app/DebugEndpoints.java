@@ -2608,17 +2608,21 @@ public class DebugEndpoints {
                         targetLevelId, currentLevelId, exits.toString()));
             }
 
-            // Schedule InterlevelScene transition on GL thread and wait for level load
+            // Schedule InterlevelScene transition on GL thread and wait for level load.
+            // The position is the DESCEND destination itself - descend() would otherwise step
+            // down from whatever tile the hero stands on and land somewhere else
             final Position position = new Position();
             position.levelId = targetLevelId;
             InterlevelScene.scheduleAndWait(InterlevelScene.Mode.DESCEND, position, "Descending to: " + targetLevelId);
 
-            String levelKind = DungeonGenerator.getLevelKind(targetLevelId);
-            int depth = DungeonGenerator.getLevelDepth(targetLevelId);
+            // report where the hero actually is, not the request
+            String arrivedLevelId = DungeonGenerator.getCurrentLevelId();
+            String levelKind = DungeonGenerator.getLevelKind(arrivedLevelId);
+            int depth = DungeonGenerator.getLevelDepth(arrivedLevelId);
 
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
                 String.format("{\"success\":true,\"from\":\"%s\",\"to\":\"%s\",\"kind\":\"%s\",\"depth\":%d}",
-                    currentLevelId, targetLevelId, levelKind, depth));
+                    currentLevelId, arrivedLevelId, levelKind, depth));
         } catch (Exception e) {
             GLog.w("Error in handleDebugDescendTo: " + e.getMessage());
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
