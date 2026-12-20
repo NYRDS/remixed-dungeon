@@ -2,6 +2,8 @@ package com.nyrds.platform.app;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3WindowAdapter;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3WindowListener;
 import com.nyrds.lua.LuaSandbox;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.BuildConfig;
@@ -183,8 +185,35 @@ public class RemixedDungeonApp {
         }
         cfg.enableGLDebugOutput(true, System.err);
 
+        final RemixedDungeon game = new RemixedDungeon();
 
-        final Lwjgl3Application app = new Lwjgl3Application(new RemixedDungeon(), cfg);
+        // The lwjgl3 loop never invokes ApplicationListener.pause()/resume() - without this
+        // the desktop build only saved on level transitions and window close, so a crash lost
+        // everything done since the last transition. Mirror the Android lifecycle instead:
+        // focus loss / minimize = pause (GameScene.pause saves), regain / restore = resume.
+        cfg.setWindowListener(new Lwjgl3WindowAdapter() {
+            @Override
+            public void focusLost() {
+                game.pause();
+            }
+
+            @Override
+            public void focusGained() {
+                game.resume();
+            }
+
+            @Override
+            public void iconified(boolean iconified) {
+                if (iconified) {
+                    game.pause();
+                } else {
+                    game.resume();
+                }
+            }
+        });
+
+
+        final Lwjgl3Application app = new Lwjgl3Application(game, cfg);
     }
 
     private static void probeModules() {

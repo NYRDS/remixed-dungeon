@@ -167,7 +167,7 @@ public abstract class RegularLevel extends CustomLevel {
 				if (r.isRoomIsolatedFrom(connectedRoom)) {
 					buildPath(connectedRoom,r);
 					isolatedCounter++;
-					GLog.i("%s isolated rooms: %d | %d ",r.type.toString(), isolatedCounter, roomCounter);
+					GLog.debug("%s isolated rooms: %d | %d ",r.type.toString(), isolatedCounter, roomCounter);
 				} else {
 					if(connectedRoom.width()>=3 || connectedRoom.height()>=3) {
 						connectedRooms.add(r);
