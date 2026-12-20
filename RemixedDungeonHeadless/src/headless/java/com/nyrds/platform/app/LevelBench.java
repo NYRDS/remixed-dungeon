@@ -97,8 +97,9 @@ public class LevelBench {
 					long started = System.nanoTime();
 					level.create(side, side);
 					ns = System.nanoTime() - started;
-				} catch (RuntimeException e) {
+				} catch (Exception e) {
 					// this size is beyond what the level kind supports - say so and go on
+					// (paintRoom throws a checked Exception, not only runtime ones)
 					levels = null;
 					System.out.println("LEVELBENCH " + side + " " + side * side + " FAILED after "
 							+ level.buildAttempts + " build passes: " + e);
