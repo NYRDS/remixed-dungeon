@@ -64,9 +64,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Calendar;
 import java.util.Collection;
-import java.util.GregorianCalendar;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -135,6 +133,20 @@ public class Dungeon {
     @NotNull
     public static List<Hero> heroes() {
         return party;
+    }
+
+    /**
+     * Night mode doubles the respawn pace and changes mob loot, so it is part
+     * of the simulation: a device clock here made one seed play out differently
+     * per time zone (and after a reload past 07:00). Derived from the run seed
+     * and the depth instead - same 7-in-24 odds per floor, same result always.
+     */
+    static boolean isNight(long seed, int depth) {
+        long z = seed ^ (depth * 0x9E3779B97F4A7C15L);
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        z = z ^ (z >>> 31);
+        return Long.remainderUnsigned(z, 24) < 7;
     }
 
     public static boolean hasHeroParty() {
@@ -614,7 +626,7 @@ public class Dungeon {
             setIsometricMode(false);
         }
 
-        nightMode = new GregorianCalendar().get(Calendar.HOUR_OF_DAY) < 7;
+        nightMode = isNight(rngSeed, depth);
 
         Actor.init(level);
 
@@ -849,11 +861,6 @@ public class Dungeon {
             bundle.put(RNG_SEED_HI, (int) (rngSeed >> 32));
             bundle.put(RNG_SEED_LO, (int) rngSeed);
 
-            long rngState = Random.getState();
-            bundle.put(RNG_STATE_HI, (int) (rngState >> 32));
-            bundle.put(RNG_STATE_LO, (int) rngState);
-            bundle.put(ACTOR_SEQ, Actor.nextSeq());
-
             // hero-owned pets live in level.mobs in memory but are persisted here,
             // never inside level save files
             List<Mob> heroPets = new ArrayList<>();
@@ -917,9 +924,6 @@ public class Dungeon {
 
             bundle.put(MOVE_TIMEOUT, moveTimeoutIndex);
 
-            bundle.put(SCRIPTS_DATA,
-                    LuaEngine.require(LuaEngine.SCRIPTS_LIB_STORAGE).get("serializeGameData").call().checkjstring());
-
             bundle.put(LAST_USED_ID, EntityIdSource.getNextId());
 
             long luaStart = System.nanoTime();
@@ -929,13 +933,22 @@ public class Dungeon {
             CharsList.storeInBundle(bundle);
             bundle.put(MOD, ModdingBase.activeMod());
 
+            byte[] modBytes = modDataBytes();
+
+            // last: every serialization hook above may still draw from the
+            // game stream - the saved position must be the one the walk ended at
+            long rngState = Random.getState();
+            bundle.put(RNG_STATE_HI, (int) (rngState >> 32));
+            bundle.put(RNG_STATE_LO, (int) rngState);
+            bundle.put(ACTOR_SEQ, Actor.nextSeq());
+
             // T1: the graph walk above reads live state and the lua calls run only
             // on the game thread, so the bytes are produced here under stepLock;
             // the durable write itself leaves the critical path via SaveIO
             long encodeStart = System.nanoTime();
             byte[] gameBytes = Bundle.writeBytes(bundle);
             SaveIO.writeSave(fileName, gameBytes);
-            SaveIO.writeSave(SaveUtils.modDataFile(), modDataBytes());
+            SaveIO.writeSave(SaveUtils.modDataFile(), modBytes);
             GLog.toFile("save-perf: game walk=%dms (lua=%dms java=%dms luaBytes=%d) encode=%dms bytes=%d file=%s",
                     (encodeStart - walkStart) / 1000000, luaMs,
                     (encodeStart - walkStart) / 1000000 - luaMs, gameScripts.length(),
