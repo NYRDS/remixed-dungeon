@@ -3,6 +3,7 @@ package com.nyrds.platform.app;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.game.Game;
 import com.watabou.pixeldungeon.Dungeon;
+import com.nyrds.pixeldungeon.items.Treasury;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.RegularLevel;
 import com.watabou.pixeldungeon.levels.TerrainFlags;
@@ -16,7 +17,9 @@ import java.nio.file.Paths;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.TreeSet;
 
 /**
@@ -57,7 +60,8 @@ public class LevelBench {
 
 		System.out.println("LEVELBENCH level=" + levelClassName + " id=" + levelId
 				+ " runs=" + runs + " seed=" + seed
-				+ " columns: side cells rooms avgMs minMs maxMs buildPasses maxBuildPasses mapHash");
+				+ " columns: side cells rooms avgMs minMs maxMs buildPasses maxBuildPasses mapHash"
+				+ " (+ UNSTABLE line when runs of a size produce different maps)");
 
 		// the descriptor's depth drives feelings, chamber counts, feelings of the level kind
 		int depthBefore = Dungeon.depth;
@@ -71,12 +75,18 @@ public class LevelBench {
 			long maxNs = 0;
 			int buildPasses = 0;
 			int maxBuildPasses = 0;
+			String runHash = null;
+			Set<Long> rngEnds = new HashSet<>();
+			int firstDifferingRun = -1;
 
 			for (int i = 0; i < runs; i++) {
 				Level level = ctor.newInstance();
 				level.levelId = levelId;
 
 				Random.seedNewGame(seed);
+				// loot category odds decay with every roll of a run - start each
+				// generation from the fresh odds a new run does
+				Treasury.reset();
 				Random.enterDeterministicScope();
 				// generation reads "the current level" (visibility, hero position) -
 				// stand in for it, the way a real level load does
@@ -96,6 +106,19 @@ public class LevelBench {
 				} finally {
 					Random.exitDeterministicScope();
 					Dungeon.level = previousLevel;
+				}
+
+				// every run of a size must produce the same map; a differing map is
+				// state leaking between generations
+				if (runHash != null && !runHash.equals(mapHash(level)) && firstDifferingRun < 0) {
+					firstDifferingRun = i;
+				}
+				runHash = mapHash(level);
+				// the stream position may still differ: one-time run events (a
+				// quest NPC spawn) do not repeat - reported as a note, not a failure
+				if (rngEnds.add(Random.getState()) && rngEnds.size() == 2) {
+					System.out.println("LEVELBENCH " + side + " note: stream position differs between runs"
+							+ " (one-time run events carried over, maps compared separately)");
 				}
 
 				totalNs += ns;
@@ -143,6 +166,10 @@ public class LevelBench {
 					side, side * side, rooms(levels.get(0)),
 					totalNs / 1e6 / runs, minNs / 1e6, maxNs / 1e6,
 					buildPasses, maxBuildPasses, mapHash(levels.get(0))));
+			if (firstDifferingRun >= 0) {
+				System.out.println("LEVELBENCH " + side + " UNSTABLE: run #" + firstDifferingRun
+						+ " has a different map than the previous one - state leaks into generation");
+			}
 		}
 	}
 

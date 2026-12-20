@@ -25,10 +25,13 @@ public class TreasuryPainter extends Painter {
 		
 		int n = Random.IntRange( 2, 3 );
 		for (int i=0; i < n; i++) {
+			// a pile never lands on a cell that already holds one: the mimic
+			// heap is "fed" by the second drop (Heap.drop -> open) and the
+			// mimic spawns during generation instead of lying in wait
 			int pos;
 			do {
 				pos = room.random(level);
-			} while (!level.isCellSafeForPrize(pos));
+			} while (!level.isCellSafeForPrize(pos) || level.getHeap(pos) != null);
 			level.drop( new Gold().random(), pos, i == 0 && heapType == Heap.Type.CHEST ? Heap.Type.MIMIC : heapType);
 		}
 		
@@ -37,7 +40,7 @@ public class TreasuryPainter extends Painter {
 				int pos;
 				do {
 					pos = room.random(level);
-				} while (!level.isCellSafeForPrize(pos));
+				} while (!level.isCellSafeForPrize(pos) || level.getHeap(pos) != null);
 				level.drop( new Gold( Random.IntRange( 1, 3 ) ), pos, Heap.Type.HEAP );
 			}
 		}
