@@ -176,7 +176,7 @@ class TestRunner:
             print("  PASS: game state healthy after reload")
             self.passed += 1
         else:
-            print("  FAIL: no hero in game state after reload")
+            print(f"  FAIL: no hero in game state after reload: {state}")
             self.failed += 1
 
     def run_all(self):

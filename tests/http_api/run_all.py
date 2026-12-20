@@ -57,6 +57,10 @@ EXTRA_SET = [
 EXTRA_ARGS = {
     "test_path_traversal": ["--start-server"],
     "test_turn_economy": ["--start-server"],
+    "test_carcass_upgrade": ["--start-server"],
+    "test_llm_control": ["--start-server"],
+    "test_pet_transition": ["--start-server"],
+    "test_remote_chars": ["--start-server"],
 }
 
 # excluded from --set all: GL/window-bound or interactive harnesses that can
@@ -75,6 +79,9 @@ GUI_BOUND = {
     "window_compare",
     "ui_audit",
     "benchmark_ai_states",
+    # needs a running desktop game that already owns a humanoid pet (manual
+    # fixture); drives windows and saves screenshots, boots nothing itself
+    "test_pet_windows",
 }
 
 

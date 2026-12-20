@@ -6,8 +6,10 @@ every pet window (overflow/fits/labels), then walks the real flows -
 give (quantity picker), equip/unequip (item popup), take - asserting game
 state after each. Screenshots land in OUT for eyeballing.
 
-Run: python3 tests/http_api/test_pet_windows.py [OUT] (desktop, a started game)
+Run: python3 tests/http_api/test_pet_windows.py [--port 8080] [OUT]
+(desktop, a started game that owns a humanoid pet)
 """
+import argparse
 import json
 import sys
 import time
@@ -15,9 +17,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-BASE = "http://127.0.0.1:8080"
+_args = argparse.ArgumentParser(description="Pet windows E2E")
+_args.add_argument("--host", default="127.0.0.1")
+_args.add_argument("--port", type=int, default=8080)
+_args.add_argument("out", nargs="?", default="/tmp/pet_wnd")
+_args = _args.parse_args()
+BASE = f"http://{_args.host}:{_args.port}"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/pet_wnd"
+OUT = _args.out
 PET_KIND = "Zombie"  # humanoid: has equipment slots, unlike the rat
 
 FAILURES = []

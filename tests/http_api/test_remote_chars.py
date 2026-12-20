@@ -27,6 +27,7 @@ import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from game_client import GameClient
+from headless_server import server_command
 from log_monitor import LogMonitor
 
 
@@ -46,20 +47,14 @@ class TestRunner:
 
     def start_server(self) -> bool:
         print("STARTING GAME SERVER")
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        project_root = os.path.dirname(os.path.dirname(script_dir))
-        self.log_file = tempfile.mktemp(prefix="game_llm_control_", suffix=".log")
-        cmd = [
-            "./gradlew",
-            "-p",
-            "RemixedDungeonDesktop",
-            "runDesktopGameWithWebServer",
-            "--args=--webserver=8080 --windowed",
-        ]
+        self.log_file = tempfile.mktemp(prefix="game_remote_chars_", suffix=".log")
+        # shared headless launcher (RPD_HEADLESS_JAR + RPD_GAME_DIR, honours
+        # --port) - the legacy desktop-gradle launch hangs on displayless boxes
+        cmd, workdir = server_command(str(self.port))
         log_handle = open(self.log_file, "w")
         self.server_process = subprocess.Popen(
             cmd,
-            cwd=project_root,
+            cwd=workdir,
             stdout=log_handle,
             stderr=subprocess.STDOUT,
             preexec_fn=os.setsid,

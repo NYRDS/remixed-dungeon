@@ -574,8 +574,13 @@ def main():
         check(r.ok, "delete downloaded-style mod")
         r = HTTP.post(api + "delete", json={"name": MOD}, timeout=10)
         check(r.ok, "delete mod")
-        time.sleep(3)
-        r = HTTP.get(api + "files", params={"mod": MOD}, timeout=10)
+        # the delete lands on the game thread - poll instead of a fixed sleep
+        # (a slow box answered 200 once and failed the suite)
+        for _ in range(20):
+            r = HTTP.get(api + "files", params={"mod": MOD}, timeout=10)
+            if r.status_code == 404:
+                break
+            time.sleep(0.5)
         check(r.status_code == 404, "mod dir gone")
 
         print("\nALL PASS")

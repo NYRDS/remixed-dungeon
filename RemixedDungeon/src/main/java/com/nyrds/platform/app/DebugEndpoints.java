@@ -819,7 +819,9 @@ public class DebugEndpoints {
             int exitPos = Dungeon.level.hasExit(0) ? Dungeon.level.getExit(0) : -1;
             int exitX = (exitPos >= 0 && levelW > 0) ? exitPos % levelW : -1;
             int exitY = (exitPos >= 0 && levelW > 0) ? exitPos / levelW : -1;
-            int compassPos = Dungeon.level.getCompassTarget();
+            // a level without a compass set has none to report - not an error
+            // (getCompassTarget throws; the UI paths all guard with hasCompassTarget)
+            int compassPos = Dungeon.level.hasCompassTarget() ? Dungeon.level.getCompassTarget() : -1;
             int compassX = (compassPos >= 0 && levelW > 0) ? compassPos % levelW : -1;
             int compassY = (compassPos >= 0 && levelW > 0) ? compassPos / levelW : -1;
 
