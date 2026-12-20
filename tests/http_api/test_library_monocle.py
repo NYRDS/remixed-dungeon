@@ -174,14 +174,22 @@ def test_monocle_codex(t: MonocleTester) -> bool:
         return False
     print("✓ Monocle equipped (artifact slot)")
 
-    cells = t.make_shelves(40)
+    # the library offers only a handful of cells, and one pass over them
+    # misses with p~0.1 (25% per examine): re-make the shelves (fresh state)
+    # and go again - four rounds miss with p~1e-4
     found_on = None
-    for cell in cells:
-        if t.examine(cell):
-            found_on = cell
+    tries = 0
+    for _ in range(4):
+        cells = t.make_shelves(40)
+        for cell in cells:
+            tries += 1
+            if t.examine(cell):
+                found_on = cell
+                break
+        if found_on is not None:
             break
     if found_on is None:
-        print(f"✗ no codex in {len(cells)} shelf examines (p~{0.75 ** len(cells):.4f})")
+        print(f"✗ no codex in {tries} shelf examines (p~{0.75 ** tries:.4f})")
         return False
     print(f"✓ codex found on shelf {found_on}")
 

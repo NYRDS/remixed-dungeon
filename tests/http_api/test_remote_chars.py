@@ -194,18 +194,23 @@ class TestRunner:
         st = self.get(f"/debug/char_status?id={pid}")
         self.check("foe: fraction DUNGEON", st.get("fraction") == "DUNGEON", str(st))
 
+        # a rat swings and can miss (25%): order the attack until one lands
         before = self.get("/debug/hero_status")["hp"]
-        r = self.raw_get(f"/debug/move_to?char={pid}&x={hs['x']}&y={hs['y']}")
-        self.check("foe: resolved Attack", "Attack" in str(r.get("resolved", "")),
-                   str(r.get("resolved")))
-
-        deadline = time.time() + 30
         after = before
-        while time.time() < deadline:
-            after = self.get("/debug/hero_status")["hp"]
+        for attempt in range(6):
+            r = self.raw_get(f"/debug/move_to?char={pid}&x={hs['x']}&y={hs['y']}")
+            if attempt == 0:
+                self.check("foe: resolved Attack", "Attack" in str(r.get("resolved", "")),
+                           str(r.get("resolved")))
+            deadline = time.time() + 10
+            while time.time() < deadline:
+                after = self.get("/debug/hero_status")["hp"]
+                if after < before:
+                    break
+                time.sleep(0.5)
             if after < before:
                 break
-            time.sleep(0.5)
+            hs = self.get("/debug/hero_status")
         self.check("foe: hero took damage", after < before, f"hp {before} -> {after}")
 
     def test_multi_puppet_interleave(self):
