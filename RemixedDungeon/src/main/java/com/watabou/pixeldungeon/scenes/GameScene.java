@@ -594,6 +594,8 @@ public class GameScene extends PixelScene {
 
     private static boolean observeRequested = false;
 
+    private static int sizeMismatchFrames = 0;
+
     public static void observeRequest() {
         observeRequested = true;
     }
@@ -618,13 +620,21 @@ public class GameScene extends PixelScene {
             return;
         }
 
-        if (Dungeon.visible.length != Dungeon.level.map.length) {
-            throw new TrackedRuntimeException("Dungeon.visible.length != level.map.length");
+        // A level switch resizes the size-dependent arrays (Dungeon.
+        // initSizeDependentStuff) and swaps Dungeon.level in separate steps on
+        // the game thread - a frame landing in between sees a mismatch for a
+        // few ms and must just be skipped, not reported (bd snap-brm). A
+        // mismatch that persists for a second is a real bug and still is.
+        int cellCount = Dungeon.level.map.length;
+        if (Dungeon.visible.length != cellCount || fog.getLength() != cellCount) {
+            if (++sizeMismatchFrames > 60) {
+                EventCollector.logException(
+                        new TrackedRuntimeException(Utils.format("Dungeon.visible %d / fog %d != level %d",
+                                Dungeon.visible.length, fog.getLength(), cellCount)));
+            }
+            return;
         }
-
-        if (Dungeon.visible.length != fog.getLength()) {
-            throw new TrackedRuntimeException("Dungeon.visible.length != fog.getLength()");
-        }
+        sizeMismatchFrames = 0;
 
         super.update();
 
