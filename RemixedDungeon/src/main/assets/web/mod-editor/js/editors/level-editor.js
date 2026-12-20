@@ -462,8 +462,13 @@ export async function levelEditor(content, ctx) {
 
   function cellAt(event) {
     const rect = canvas.getBoundingClientRect();
-    const x = Math.floor((event.clientX - rect.left) / zoom);
-    const y = Math.floor((event.clientY - rect.top) / zoom);
+    // CSS may scale the canvas down (max-width on phones) - map the event
+    // through the rect scale; dividing raw CSS pixels by zoom silently
+    // paints the wrong cell whenever the canvas is not 1:1
+    const scaleX = rect.width > 0 ? canvas.width / rect.width : 1;
+    const scaleY = rect.height > 0 ? canvas.height / rect.height : 1;
+    const x = Math.floor((event.clientX - rect.left) * scaleX / zoom);
+    const y = Math.floor((event.clientY - rect.top) * scaleY / zoom);
     if (x < 0 || y < 0 || x >= level.width || y >= level.height) { return null; }
     return { x, y, cell: y * level.width + x };
   }

@@ -349,6 +349,9 @@ async function renderStringsManager(content, ctx) {
 }
 
 // strings_<lang>.json: one ["Key", "value"] pair per line.
+// Lines with more than two elements are string ARRAYS (gendered variants,
+// hero-class perk lists) - the editor must keep every element, not truncate
+// to the first value (a pairs-only round-trip silently dropped them).
 // diffs key coverage against the mod's (or builtin) english file and can
 // seed a new language file with the missing keys.
 export async function stringsEditor(content, ctx) {
@@ -357,13 +360,17 @@ export async function stringsEditor(content, ctx) {
   await renderStringsManager(content, ctx);
 
   const lines = ctx.content.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-  const pairs = [];
+  const rows = [];
   for (const line of lines) {
     try {
       const entry = JSON.parse(line);
-      pairs.push([String(entry[0]), String(entry[1])]);
+      if (!Array.isArray(entry) || entry.length < 2) {
+        rows.push(['', ['malformed line: ' + line]]);
+        continue;
+      }
+      rows.push([String(entry[0]), entry.slice(1).map(String)]);
     } catch (e) {
-      pairs.push(['', 'malformed line: ' + line]);
+      rows.push(['', ['malformed line: ' + line]]);
     }
   }
 
@@ -371,18 +378,46 @@ export async function stringsEditor(content, ctx) {
   table.className = 'pairs';
   content.appendChild(table);
 
-  function addRow(key, value) {
+  function addRow(key, values) {
     const tr = document.createElement('tr');
     const keyCell = document.createElement('td');
     const valCell = document.createElement('td');
     const keyInput = document.createElement('input');
     keyInput.value = key;
     keyInput.placeholder = 'Key';
-    const valInput = document.createElement('input');
-    valInput.value = value;
-    valInput.placeholder = 'value';
     keyCell.appendChild(keyInput);
-    valCell.appendChild(valInput);
+
+    const valsDiv = document.createElement('div');
+    valsDiv.className = 'pair-vals';
+
+    function valInputs() { return valsDiv.querySelectorAll('input'); }
+
+    function addValInput(value) {
+      const wrap = document.createElement('div');
+      wrap.className = 'pair-val';
+      const valInput = document.createElement('input');
+      valInput.value = value;
+      valInput.placeholder = valsDiv.children.length ? 'value ' + (valsDiv.children.length + 1) : 'value';
+      wrap.appendChild(valInput);
+      // array lines have 2+ elements; removing down to one keeps the pair shape
+      if (valsDiv.children.length > 0) {
+        const rm = document.createElement('button');
+        rm.textContent = '−';
+        rm.title = 'remove this value';
+        rm.addEventListener('click', () => wrap.remove());
+        wrap.appendChild(rm);
+      }
+      valsDiv.appendChild(wrap);
+    }
+    for (const v of values) { addValInput(v); }
+
+    const addVal = document.createElement('button');
+    addVal.textContent = '+ value';
+    addVal.title = 'add another array element (gendered variant / perks list)';
+    addVal.addEventListener('click', () => addValInput(''));
+    valCell.appendChild(valsDiv);
+    valCell.appendChild(addVal);
+
     tr.appendChild(keyCell);
     tr.appendChild(valCell);
     const delCell = document.createElement('td');
@@ -395,11 +430,11 @@ export async function stringsEditor(content, ctx) {
     return tr;
   }
 
-  for (const [k, v] of pairs) { addRow(k, v); }
+  for (const [k, vs] of rows) { addRow(k, vs); }
 
   const add = document.createElement('button');
   add.textContent = '+ pair';
-  add.addEventListener('click', () => addRow('', ''));
+  add.addEventListener('click', () => addRow('', ['']));
   content.appendChild(add);
   content.appendChild(document.createTextNode(' '));
 
@@ -408,9 +443,10 @@ export async function stringsEditor(content, ctx) {
   save.addEventListener('click', async () => {
     const out = [];
     for (const tr of table.querySelectorAll('tr')) {
-      const [keyInput, valInput] = tr.querySelectorAll('input');
-      if (!keyInput.value && !valInput.value) { continue; }
-      out.push(JSON.stringify([keyInput.value, valInput.value]));
+      const keyInput = tr.querySelector('td input');
+      const vals = [...tr.querySelectorAll('.pair-val input')].map(i => i.value);
+      if (!keyInput.value && vals.every(v => !v)) { continue; }
+      out.push(JSON.stringify([keyInput.value, ...vals]));
     }
     try {
       await api.saveModFile(ctx.mod, ctx.file, out.join('\n') + '\n');

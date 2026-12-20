@@ -29,9 +29,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 import org.json.JSONArray;
@@ -356,12 +359,14 @@ public class ModEditorEndpoints {
         return "application/octet-stream";
     }
 
-    // binary assets a mod may carry: sprite/item/effect sheets and the
-    // sound files mods ship in sound/
+    // binary assets a mod may carry: sprite/item/effect sheets, the sound
+    // files mods ship in sound/, fonts/ overrides (loaded through the
+    // ModdingMode overlay) and jpg artwork
     private static boolean isBinaryAssetName(String file) {
         String lower = file.toLowerCase();
-        return lower.endsWith(".png") || lower.endsWith(".ogg")
-            || lower.endsWith(".mp3") || lower.endsWith(".wav");
+        return lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+            || lower.endsWith(".ttf") || lower.endsWith(".otf")
+            || lower.endsWith(".ogg") || lower.endsWith(".mp3") || lower.endsWith(".wav");
     }
 
     // null = payload matches its extension. Sniffed, not trusted - the
@@ -374,6 +379,24 @@ public class ModEditorEndpoints {
         if (lower.endsWith(".png")) {
             if ((bytes[0] & 0xFF) != 0x89 || bytes[1] != 'P' || bytes[2] != 'N' || bytes[3] != 'G') {
                 return "Not a PNG payload";
+            }
+            return null;
+        }
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) {
+            // JPEG SOI marker (+ the third byte of a usual JFIF/EXIF header)
+            if ((bytes[0] & 0xFF) != 0xFF || (bytes[1] & 0xFF) != 0xD8 || (bytes[2] & 0xFF) != 0xFF) {
+                return "Not a JPEG payload";
+            }
+            return null;
+        }
+        if (lower.endsWith(".ttf") || lower.endsWith(".otf")) {
+            // sfnt wrappers: 0x00010000 (ttf), 'OTTO' (otf), 'true', 'ttcf'
+            boolean ttf  = bytes[0] == 0x00 && bytes[1] == 0x01 && bytes[2] == 0x00 && bytes[3] == 0x00;
+            boolean otto = bytes[0] == 'O' && bytes[1] == 'T' && bytes[2] == 'T' && bytes[3] == 'O';
+            boolean tru  = bytes[0] == 't' && bytes[1] == 'r' && bytes[2] == 'u' && bytes[3] == 'e';
+            boolean coll = bytes[0] == 't' && bytes[1] == 't' && bytes[2] == 'c' && bytes[3] == 'f';
+            if (!ttf && !otto && !tru && !coll) {
+                return "Not a TrueType/OpenType payload";
             }
             return null;
         }
@@ -971,7 +994,7 @@ public class ModEditorEndpoints {
         }
         if (!isBinaryAssetName(file)) {
             return err(NanoHTTPD.Response.Status.BAD_REQUEST,
-                "Only .png, .ogg, .mp3 and .wav files are accepted");
+                "Only .png, .jpg, .ttf, .otf, .ogg, .mp3 and .wav files are accepted");
         }
 
         byte[] bytes = BaseWebServer.instance.base64Decode(base64);
@@ -1193,6 +1216,7 @@ public class ModEditorEndpoints {
         validateLevels(modName, errors, warnings);
         validateTreasury(modName, errors, warnings);
         validateBestiary(modName, errors, warnings);
+        validateHeroesDesc(modName, errors, warnings);
 
         JSONObject result = new JSONObject();
         result.put("success", errors.isEmpty());
@@ -1619,6 +1643,85 @@ public class ModEditorEndpoints {
         }
         double d = ((Number) value).doubleValue();
         return !Double.isNaN(d) && !Double.isInfinite(d);
+    }
+
+    // hero class/subclass registry entries (heroesDesc/<Kind>.json). The
+    // registry mirrors the engine's data kinds: a subclass entry (one naming
+    // "subClassOf") needs title/desc/subClassOf - HeroSubClass.fromDesc
+    // getString-throws on a missing key, which crashes registry init, so
+    // that trio is an ERROR. Class entries are all-optional; the playability
+    // gate (HeroClass.allowed) is an initHeroes.json section, so its absence
+    // warns. Parent kinds outside vanilla+this-mod can only warn - another
+    // stacked mod may supply them.
+    private static final String[] VANILLA_HERO_CLASSES = {
+        "NONE", "WARRIOR", "MAGE", "ROGUE", "HUNTRESS",
+        "ELF", "NECROMANCER", "GNOLL", "PRIEST", "DOCTOR"
+    };
+
+    private static void validateHeroesDesc(String modName, List<String> errors, List<String> warnings) {
+        File dir = modFile(modName, "heroesDesc");
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return;
+        }
+
+        Set<String> knownClasses = new HashSet<>(Arrays.asList(VANILLA_HERO_CLASSES));
+        Map<String, JSONObject> descKinds = new HashMap<>();
+        for (File file : files) {
+            if (!file.getName().toLowerCase().endsWith(".json")) {
+                continue;
+            }
+            String kind = file.getName().substring(0, file.getName().length() - 5);
+            String rel = "heroesDesc/" + file.getName();
+            try {
+                JSONObject desc = JsonHelper.readJsonFromStream(new FileInputStream(file), rel);
+                descKinds.put(kind, desc);
+                if (!desc.has("subClassOf")) {
+                    knownClasses.add(kind);
+                }
+            } catch (Exception e) {
+                // the generic json pass already reported the parse problem
+            }
+        }
+
+        for (Map.Entry<String, JSONObject> entry : descKinds.entrySet()) {
+            String kind = entry.getKey();
+            JSONObject desc = entry.getValue();
+            String rel = "heroesDesc/" + kind + ".json";
+
+            if (desc.has("subClassOf")) {
+                for (String required : new String[]{"title", "desc", "subClassOf"}) {
+                    if (!desc.has(required)) {
+                        errors.add(rel + ": subclass entry is missing \"" + required
+                            + "\" - the registry throws on it at game start");
+                    }
+                }
+                String parent = desc.optString("subClassOf", "");
+                if (!knownClasses.contains(parent)) {
+                    warnings.add(rel + ": subClassOf \"" + parent
+                        + "\" is not a class of this mod (or vanilla) - needs the parent mod stacked to be selectable");
+                }
+            } else {
+                boolean vanilla = Arrays.asList(VANILLA_HERO_CLASSES).contains(kind);
+                if (!vanilla) {
+                    File initHeroes = modFile(modName, "hero/initHeroes.json");
+                    boolean hasSection = false;
+                    if (initHeroes.isFile()) {
+                        try {
+                            JSONObject ih = JsonHelper.readJsonFromStream(
+                                new FileInputStream(initHeroes), "hero/initHeroes.json");
+                            hasSection = ih.has(kind);
+                        } catch (Exception e) {
+                            // unparseable initHeroes is the generic json pass's business
+                        }
+                    }
+                    if (!hasSection) {
+                        warnings.add(rel + ": class " + kind
+                            + " has no hero/initHeroes.json section - it will not be selectable until one is added");
+                    }
+                }
+            }
+        }
     }
 
     // existence: mod dir first, then the builtin/active-mod resource

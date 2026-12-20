@@ -18,6 +18,8 @@ import { treasuryEditor } from './editors/treasury-editor.js';
 import { initHeroesEditor } from './editors/init-heroes-editor.js';
 import { plantsEditor } from './editors/plants-editor.js';
 import { bestiaryEditor } from './editors/bestiary-editor.js';
+import { heroDescEditor } from './editors/hero-desc-editor.js';
+import { accessoryEditor } from './editors/accessory-editor.js';
 import { campaignEditor } from './editors/campaign-editor.js';
 import { templateFor } from './editors/templates.js';
 import { uploadFile } from './upload.js';
@@ -309,9 +311,10 @@ async function openWorkspace(modName) {
         } catch (e) { alert(e.message); }
       },
       onUpload: async dir => {
-        // binary assets (png sheets, sound files) - picked locally, stored
-        // verbatim; the picker's own file name becomes the mod file name
-        const path = await uploadFile(modName, null, '*/*', ['.png', '.ogg', '.mp3', '.wav']);
+        // binary assets (png/jpg art, sound files, fonts) - picked locally,
+        // stored verbatim; the picker's own file name becomes the mod file name
+        const path = await uploadFile(modName, null, '*/*',
+          ['.png', '.jpg', '.jpeg', '.ogg', '.mp3', '.wav', '.ttf', '.otf']);
         if (path) {
           // upload without a suggested name saved under the picker's name at
           // mod root - move it into the target dir when one is open
@@ -340,6 +343,34 @@ async function openWorkspace(modName) {
           await api.renameModFile(modName, path, newPath);
           refreshTree();
           openFile(modName, newPath);
+        } catch (e) { alert(e.message); }
+      },
+      onCopy: async path => {
+        const name = path.split('/').pop();
+        const dot = name.lastIndexOf('.');
+        const suggested = dot > 0
+          ? name.slice(0, dot) + '_copy' + name.slice(dot)
+          : name + '_copy';
+        const dir = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '';
+        const to = window.prompt('Copy ' + name + ' to:', dir + suggested);
+        if (!to || to === path) { return; }
+        try {
+          if (/\.(png|jpg|jpeg|ttf|otf|ogg|mp3|wav)$/i.test(to)) {
+            // binary copy: fetch raw bytes, store verbatim via save_binary
+            const res = await fetch(api.rawUrl(modName, path));
+            if (!res.ok) { throw new Error('read failed: ' + res.status); }
+            const buffer = await res.arrayBuffer();
+            let binary = '';
+            const bytes = new Uint8Array(buffer);
+            for (let i = 0; i < bytes.length; i += 0x8000) {
+              binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            }
+            await api.saveBinary(modName, to, btoa(binary));
+          } else {
+            const data = await api.readModFile(modName, path);
+            await api.saveModFile(modName, to, data.content);
+          }
+          refreshTree();
         } catch (e) { alert(e.message); }
       }
     });
@@ -595,6 +626,18 @@ async function openFile(modName, file) {
     if (lower.startsWith('plantsdesc/') && lower.endsWith('.json')) {
       content.innerHTML = '';
       adoptEditor(await plantsEditor(content, { mod: modName, file, api, onSaved: () => currentRefreshTree && currentRefreshTree() }));
+      return;
+    }
+    // hero class/subclass registry entries (HeroClass/HeroSubClass data kinds)
+    if (lower.startsWith('heroesdesc/') && lower.endsWith('.json')) {
+      content.innerHTML = '';
+      adoptEditor(await heroDescEditor(content, { mod: modName, file, api, onSaved: () => currentRefreshTree && currentRefreshTree() }));
+      return;
+    }
+    // cosmetic accessories (Accessory data kinds)
+    if (lower.startsWith('accessoriesdesc/') && lower.endsWith('.json')) {
+      content.innerHTML = '';
+      adoptEditor(await accessoryEditor(content, { mod: modName, file, api, onSaved: () => currentRefreshTree && currentRefreshTree() }));
       return;
     }
     // hero loadouts (hero/initHeroes.json, hero/initHeroesDebug.json)

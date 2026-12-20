@@ -95,6 +95,11 @@ input.bad, textarea.bad { border-color: #a33; }
 table.pairs { border-collapse: collapse; width: 100%; }
 table.pairs th, table.pairs td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #2c2924; }
 table.pairs input { width: 100%; }
+/* strings array lines: one input per element, stacked; − drops an element */
+.pair-vals { display: flex; flex-direction: column; gap: 4px; }
+.pair-val { display: flex; gap: 4px; }
+.pair-val input { flex: 1; min-width: 0; }
+.pair-val button, table.pairs td > button { flex: none; }
 
 .mod-list { list-style: none; padding: 0; margin: 0; }
 .mod-list li {
@@ -203,6 +208,15 @@ button, .btn, select, label, .label, .clickable-entry, summary { touch-action: m
 
   #content { padding: 10px; }
 
+  /* the level painter's map is the editor's primary surface: on phones the
+     9-row tool grid pushed the canvas below the fold entirely - flex-column
+     ordering lifts the map right under the Save bar, controls follow.
+     align-self keeps flex from stretching the canvas (cellAt reads CSS-scaled
+     coordinates, and a stretched canvas used to break paint cell mapping) */
+  #content { display: flex; flex-direction: column; }
+  #content > canvas.sprite-preview { order: -1; align-self: flex-start; max-width: 100%; }
+  #content > .editor-bar { order: -2; }
+
   /* the fixed bottom-right "working..." chip covers content on narrow
      screens (bd 33n) - in flow it becomes a full-bleed strip under the
      topbar (which itself wraps to variable height, so no fixed top works) */
@@ -221,4 +235,8 @@ button, .btn, select, label, .label, .clickable-entry, summary { touch-action: m
 @media (max-width: 480px) {
   .field-grid { grid-template-columns: 1fr; gap: 2px 10px; }
   .field-grid label { margin-top: 8px; }
+  /* stacked single-column forms: a full-width checkbox floats center and
+     looks detached from its label - keep it a compact tap target that hugs
+     the left edge under its label */
+  .field-grid input[type="checkbox"] { width: 26px; height: 26px; justify-self: start; margin: 0; }
 }
