@@ -723,26 +723,42 @@ public class Hero extends Char {
         }
     }
 
+    /**
+     * Runs AFTER {@link #dieInternal} (hooks, death animation and destroy
+     * already happened exactly once, same as the single-hero path).
+     */
     private void fallInParty(@NotNull NamedEntityKind cause) {
-        Actor.remove(this);
-
+        // control passes to the next living member; the run ends with the LAST hero
+        boolean handedOver = false;
         if (Dungeon.isActiveHero(this)) {
             for (Hero companion : Dungeon.heroes()) {
                 if (companion != this && companion.isAlive()) {
                     Dungeon.setHero(companion);
+                    handedOver = true;
                     break;
                 }
             }
         }
         Dungeon.heroes().remove(this);
 
-        super.dieInternal(cause);
-
-        // last one standing fell - ordinary game over
         if (!Dungeon.hero().isAlive()) {
+            // last one standing fell - ordinary game over
             Actor.fixTime();
             Dungeon.deleteGame(false);
             Hero.reallyDie(this, cause);
+            return;
+        }
+
+        if (handedOver) {
+            Actor.fixTime();
+            Dungeon.observe();
+            // scene UI (toolbar, status pane, indicators) is bound to the hero it
+            // was built around - rebuild it around the new one, as switchToHero does.
+            // A death during scene creation lands the same way: the create in
+            // progress finishes and the reset replaces it on the next frame.
+            if (GameLoop.scene() instanceof GameScene) {
+                GameLoop.resetScene();
+            }
         }
     }
 

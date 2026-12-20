@@ -382,6 +382,13 @@ public class GameScene extends PixelScene {
 
         Actor.add(hero);
         hero.regenSprite();
+        // inactive party members are ordinary chars standing on the level:
+        // their sprites are rebuilt with the scene like everyone else's
+        for (Hero companion : Dungeon.heroes()) {
+            if (companion != hero) {
+                companion.regenSprite();
+            }
+        }
         //it is a chance for another level change right here if level entrance is at CHASM for example
         switch (appearMode) {
             case RESURRECT:
@@ -434,6 +441,12 @@ public class GameScene extends PixelScene {
         hero.updateSprite();
         hero.readyAndIdle();
         QuickSlot.refresh(hero);
+
+        for (Hero companion : Dungeon.heroes()) {
+            if (companion != hero) {
+                companion.updateSprite();
+            }
+        }
 
         //doSelfTest();
 
