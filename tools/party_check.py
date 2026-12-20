@@ -30,6 +30,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JAR = os.path.join(REPO, "RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8097
 WORK = "/tmp/rpd_party_check"
+# headless FileSystem resolves game data as ../assets ../d_assets ../l10ns of
+# the cwd - the layout gradle runHeadless uses
+RUNDIR = os.environ.get("RUNDIR") or os.path.join(REPO, "RemixedDungeonHeadless/src/headless/rundir")
 
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 failed = []
@@ -174,11 +177,12 @@ def damage_until_dead(cls):
 
 def boot():
     os.makedirs(WORK, exist_ok=True)
+    os.makedirs(RUNDIR, exist_ok=True)
     log = open(os.path.join(WORK, "out.log"), "w")
     proc = subprocess.Popen(
         ["java", "--add-opens", "java.base/java.util=ALL-UNNAMED", "-jar", JAR,
          "--webserver=%d" % PORT, "--mod=Remixed", "--fps=60"],
-        cwd=os.path.join(REPO, "rundir"), stdout=log, stderr=subprocess.STDOUT)
+        cwd=RUNDIR, stdout=log, stderr=subprocess.STDOUT)
     for _ in range(30):
         time.sleep(2)
         try:
@@ -213,8 +217,6 @@ def main():
 
 def run():
     print(get("start_game", **{"class": "WARRIOR", "difficulty": 0, "seed": 12345}))
-    if not os.path.exists(os.path.join(REPO, "rundir/saves")) or True:
-        pass
     settle()
     ticks(2)
 

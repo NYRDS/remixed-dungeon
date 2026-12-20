@@ -28,6 +28,10 @@
 set -u
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 JAR=$REPO/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar
+# headless FileSystem resolves game data as ../assets ../d_assets ../l10ns of
+# the cwd - only this layout (the one gradle runHeadless uses) holds
+RUNDIR=${RUNDIR:-$REPO/RemixedDungeonHeadless/src/headless/rundir}
+mkdir -p "$RUNDIR"
 SEED=${1:-12345}
 TICKS=${2:-20}
 WALK_STEPS=${WALK_STEPS:-12}
@@ -280,7 +284,7 @@ wait_ready() { # port tag -> 0 when level is loaded and the hero is valid
 start_run() { # port tag
   local port=$1 tag=$2
   local log="$WORK/$tag.out"
-  ( cd "$REPO/rundir" && exec java --add-opens java.base/java.util=ALL-UNNAMED \
+  ( cd "$RUNDIR" && exec java --add-opens java.base/java.util=ALL-UNNAMED \
       -jar "$JAR" --webserver=$port --mod=Remixed --fps=60 ) > "$log" 2>&1 &
   echo $! > "$WORK/$tag.pid"
 
@@ -295,7 +299,7 @@ start_run() { # port tag
   # ui-task drain may lag right after boot
   # bones.dat is shared file state that level gen injects as entities - clear
   # it so every run starts with the same external inputs
-  rm -f "$REPO/rundir/saves/bones.dat"
+  rm -f "$RUNDIR/saves/bones.dat"
   local ok=0
   for try in 1 2 3; do
     "${NOPROXY[@]}" curl -s -m 90 "http://127.0.0.1:$port/debug/start_game?class=WARRIOR&difficulty=0&seed=$SEED" > "$WORK/$tag.start.json"
