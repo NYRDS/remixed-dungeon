@@ -9,8 +9,32 @@ on:
     branches: [ "*" ]  # This will trigger the workflow on pull requests to any branch
 
 jobs:
+  # Every platform reads its version from version.properties, and a tag is the
+  # only thing that publishes. A tag whose name differs from VERSION_NAME would
+  # ship artifacts labelled with another version under this release (master sat
+  # on 32.4.beta.7 while 32.4.beta.8..29 were tagged): fail here, before any
+  # platform builds, instead. No-op outside tag pushes.
+  version-guard:
+    name: Tag matches VERSION_NAME
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: '${{ github.ref }}'
+      - name: Compare
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION_NAME=$(grep -E '^VERSION_NAME=' version.properties | cut -d= -f2- | tr -d '[:space:]')
+          if [ "$VERSION_NAME" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match version.properties VERSION_NAME=${VERSION_NAME} - bump version.properties and move the tag"
+            exit 1
+          fi
+          echo "tag ${GITHUB_REF_NAME} matches VERSION_NAME"
+
   apk:
     name: Generate APK
+    needs: version-guard
     runs-on: ubuntu-latest
 
     steps:
@@ -69,6 +93,7 @@ jobs:
 
   package-linux:
     name: Package Linux X64
+    needs: version-guard
     runs-on: ubuntu-latest
 
     steps:
@@ -106,8 +131,16 @@ jobs:
           name: linux-bundle
           path: 'dist/*'  # Adjust this path to match the output of your Linux bundle
 
+      - name: Upload Linux bundle to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          if-no-files-found: error
+
   package-windows:
     name: Package Windows X64
+    needs: version-guard
     runs-on: ubuntu-latest
 
     steps:
@@ -145,8 +178,16 @@ jobs:
           name: windows-bundle
           path: 'dist/*'  # Adjust this path to match the output of your Windows bundle
 
+      - name: Upload Windows bundle to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          if-no-files-found: error
+
   package-appimage:
     name: Package AppImage
+    needs: version-guard
     runs-on: ubuntu-latest
 
     steps:
