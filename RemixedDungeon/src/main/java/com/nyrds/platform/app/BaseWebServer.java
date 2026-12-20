@@ -111,7 +111,7 @@ public abstract class BaseWebServer extends NanoHTTPD {
         debugEndpoints.put("/debug/get_dungeon_seed", DebugEndpoints::handleDebugGetDungeonSeed);
         debugEndpoints.put("/debug/state_hash", DebugEndpoints::handleDebugStateHash);
         debugEndpoints.put("/debug/run_lua", DebugEndpoints::handleDebugRunLua);
-        debugEndpoints.put("/debug/proxy_roundtrip", DebugEndpoints::handleDebugProxyRoundtrip);
+        debugEndpoints.put("/debug/listener_roundtrip", DebugEndpoints::handleDebugListenerRoundtrip);
         // legacy name used by mod_compat_sweep.sh - same handler
         debugEndpoints.put("/debug/lua_eval", DebugEndpoints::handleDebugRunLua);
         debugEndpoints.put("/debug/set_dungeon_seed", DebugEndpoints::handleDebugSetDungeonSeed);

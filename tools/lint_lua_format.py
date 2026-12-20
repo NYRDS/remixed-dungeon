@@ -10,6 +10,9 @@ NOT — a raw `textById(...):format(x, y)` on a positional string dies with
 RPD.JavaUtils:format (java-side).
 
 Rules (lua call sites):
+  E7  `luajava.createProxy(...)` — unavailable on every platform (no
+      java.lang.reflect.Proxy under TeaVM); use luajava.newInstance on an
+      @LuaInterface bridge class (LuaWndBagListener takes the closure).
   E1  `RPD.textById(...):format(...)` / `textById(...):format(...)` /
       `StringsManager:maybeId(...):format(...)` — raw format on a text lookup.
   E2  `string.format(RPD.textById(...), ...)` — same via string.format.
@@ -66,6 +69,7 @@ TEXT_LOOKUP = re.compile(r'(?:RPD\.)?textById\s*\(|StringsManager\s*:\s*maybeId\
 # through `local W = "com.x.Y"` indirection as well as direct bindClass, so
 # every FQN-shaped literal is checked, not just call-site arguments)
 JAVA_FQN = re.compile(r'"((?:com|org)\.[A-Za-z0-9_$]+(?:\.[A-Za-z0-9_$]+)+)"')
+CREATE_PROXY = re.compile(r'\bluajava\s*\.\s*createProxy\b')
 GENERATED_OK = re.compile(r'(?:^|\.)(?:BuildConfig|R)$')
 
 CLASS_INDEX_EXCLUDE = {'build', '.git', '.gradle', '.idea', 'node_modules', '.opencode', '.zcode', 'wiki-data'}
@@ -156,6 +160,15 @@ def lint_file(path):
             continue                      # inner class: declared inside the base .java
         errors.append((line_of(src, m.start()), path,
                        'E6 java class not found in any source set: ' + name))
+
+    # E7: luajava.createProxy - unavailable on EVERY platform (2026-12-20
+    # ruling: no java.lang.reflect.Proxy under TeaVM, so the JVM-only shim was
+    # removed too); calling it is a nil-call LuaError. Comments are skipped.
+    for m in CREATE_PROXY.finditer(re.sub(r'--.*$', '', src, flags=re.M)):
+        errors.append((line_of(src, m.start()), path,
+                       'E7 luajava.createProxy does not exist on any platform - '
+                       'wrap the closure with luajava.newInstance(LuaWndBagListener, fn) '
+                       'or another @LuaInterface bridge class'))
 
     # E1: text lookup result directly formatted
     for m in TEXT_LOOKUP.finditer(src):

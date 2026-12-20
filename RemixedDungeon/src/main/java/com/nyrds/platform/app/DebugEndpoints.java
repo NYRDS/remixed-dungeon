@@ -90,6 +90,7 @@ import com.watabou.utils.Bundle;
 import com.watabou.pixeldungeon.utils.StateHash;
 import com.watabou.utils.Random;
 import fi.iki.elonen.NanoHTTPD;
+import java.io.ByteArrayInputStream;
 import java.lang.reflect.Field;
 import java.net.URLDecoder;
 import java.util.ArrayList;
@@ -6263,41 +6264,42 @@ public class DebugEndpoints {
             new JSONObject(ok).toString());
     }
 
-    // End-to-end check of luajava.createProxy: build a WndBag$Listener proxy
-    // from lua exactly like published mods do, then fire onSelect from the java
-    // side exactly like WndBag does, and report whether the closure ran.
-    public static NanoHTTPD.Response handleDebugProxyRoundtrip(NanoHTTPD.IHTTPSession session) {
+    // End-to-end check of the createProxy replacement: build a LuaWndBagListener
+    // around a lua closure from lua exactly the way mods do, fire onSelect from
+    // the java side exactly like WndBag does, and report whether the closure ran.
+    // Also asserts luajava.createProxy is gone - it is unavailable on every platform.
+    public static NanoHTTPD.Response handleDebugListenerRoundtrip(NanoHTTPD.IHTTPSession session) {
         boolean throwInCallback = session.getParameters().containsKey("throw");
         final String[] result = new String[1];
         final String[] error = new String[1];
 
-        // proxy creation and dispatch touch the lua engine - game thread
+        // listener creation and dispatch touch the lua engine - game thread
         CountDownLatch latch = new CountDownLatch(1);
         GameLoop.pushUiTask(() -> {
             try {
                 String callbackBody = throwInCallback
-                    ? "error('boom-proxy-test')"
-                    : "_G.proxyRoundtripHits = (_G.proxyRoundtripHits or 0) + 1";
+                    ? "error('boom-listener-test')"
+                    : "_G.listenerRoundtripHits = (_G.listenerRoundtripHits or 0) + 1";
                 LuaValue chunk = LuaEngine.getGlobals().load(
-                        new java.io.ByteArrayInputStream((
-                                "_G.proxyRoundtripHits = nil\n"
-                                + "_G.proxyRoundtripProxy = luajava.createProxy("
-                                + "\"com.watabou.pixeldungeon.windows.WndBag$Listener\", "
-                                + "{ onSelect = function(item, sel) " + callbackBody + " end })\n"
-                                + "return type(_G.proxyRoundtripProxy)").getBytes()),
-                        "=debug_proxy_roundtrip", "t", LuaEngine.getGlobals());
-                String proxyType = chunk.call().tojstring();
+                        new ByteArrayInputStream((
+                                "_G.listenerRoundtripHits = nil\n" +
+                                "assert(luajava.createProxy == nil, 'createProxy must not exist')\n" +
+                                "_G.listenerRoundtrip = luajava.newInstance('com.nyrds.pixeldungeon.windows.LuaWndBagListener'," +
+                                "  function(item, sel) " + callbackBody + " end)\n" +
+                                "return type(_G.listenerRoundtrip)").getBytes()),
+                        "=debug_listener_roundtrip", "t", LuaEngine.getGlobals());
+                String listenerType = chunk.call().tojstring();
 
-                Object proxyObj = LuaEngine.getGlobals().get("proxyRoundtripProxy").checkuserdata();
-                if (!(proxyObj instanceof WndBag.Listener)) {
-                    error[0] = "proxy is not a WndBag.Listener: " + proxyObj.getClass().getName();
+                Object listenerObj = LuaEngine.getGlobals().get("listenerRoundtrip").checkuserdata();
+                if (!(listenerObj instanceof WndBag.Listener)) {
+                    error[0] = "not a WndBag.Listener: " + listenerObj.getClass().getName();
                     return;
                 }
-                ((WndBag.Listener) proxyObj).onSelect(null, null);
+                ((WndBag.Listener) listenerObj).onSelect(null, null);
 
-                int hits = LuaEngine.getGlobals().get("proxyRoundtripHits").optint(0);
-                result[0] = String.format("proxy=%s javaDispatchHits=%d throw=%s dispatchSurvived=true",
-                        proxyType, hits, throwInCallback);
+                int hits = LuaEngine.getGlobals().get("listenerRoundtripHits").optint(0);
+                result[0] = String.format("listener=%s createProxy=nil javaDispatchHits=%d throw=%s dispatchSurvived=true",
+                        listenerType, hits, throwInCallback);
             } catch (Exception e) {
                 error[0] = e.getMessage();
             } finally {
@@ -6308,7 +6310,7 @@ public class DebugEndpoints {
         try {
             if (!latch.await(10, TimeUnit.SECONDS)) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                    "{\"error\":\"Timeout waiting for proxy roundtrip\"}");
+                    "{\"error\":\"Timeout waiting for listener roundtrip\"}");
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

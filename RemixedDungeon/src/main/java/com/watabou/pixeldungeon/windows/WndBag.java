@@ -23,7 +23,8 @@ import org.jetbrains.annotations.Nullable;
  * The bag-window API shell (windows r2 s4): the window itself moved to
  * scripts/windows/wndBag.lua (the ScriptedWindow `grid` widget); this class
  * keeps the mod-facing surface - the Mode enum (Remixed RPG binds it),
- * the Listener interface (Remixed RPG createProxies WndBag$Listener) - and
+ * the Listener interface (mods wrap a lua closure in LuaWndBagListener;
+ * luajava.createProxy does not exist - no Proxy under TeaVM) - and
  * the java-side selection state: the live bag spec (for refresh and the
  * missile-equip dimming), the last-bag memory, and the mode filter that used
  * to be ItemButton.placeItem's switch.
