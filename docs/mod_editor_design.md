@@ -95,13 +95,18 @@ libs. This is the complete map and what the editor does for each:
 | Levels | `levelsDesc/*.json` maps | **level painter**: terrain palette from `Terrain.java`, resize, entrance/exit/multiexit, mob placement, tile-var painting, `customTiles` toggle; unknown keys preserved; **WYSIWYG tiles view** (see below) |
 | Campaign | `levelsDesc/Dungeon.json` (Levels + Graph) | **visual graph editor**: nodes = levels (auto-laid out by depth, draggable, layout kept in localStorage), anchor-drag wires exits + mirrored entrances, exit-index badges, edge/node Delete-key, per-level property form (kind/depth/file/music/fallbackMusic/script/treasury/feeling/nMobs/viewDistance/maxBrightness/objectsKind/size/isSafe/noFogOfWar/noBuild/isStatic + unknown keys preserved), rename id (rewrites all Graph refs), "+ level" with auto-wire, per-node "new level file" from template, Entrance select, double-click opens the level painter, live graph-issue mirror; legacy 3-tuple Graph shapes bounce to the text editor |
 | Tilesets | `tilesets/*.png` | tileset picker in the level editor + copy-into-mod; image editor |
-| Strings / l10n | `strings_*.json` | **pairs editor** (per-line `[key, value]`) + **per-language manager**: coverage vs the mod's/builtin english, add-language seeding |
+| Strings / l10n | `strings_*.json` | **pairs editor** (per-line `[key, value]`; >2-element lines are string arrays - gendered variants, hero perks - and keep one input per element) + **per-language manager**: coverage vs the mod's/builtin english, add-language seeding |
 | Sound | `sound/*.mp3/ogg/wav` | audio editor (playback + upload replace); tree upload; magic-checked saves |
 | Hero customization | `hero/`, `hero_modern/` pngs | image editor / upload; clone builtin for a full set |
 | Plants | `plantsDesc/*.json` | **form**: imageIndex with clickable plants.png sheet preview; unknown keys preserved; template |
 | Treasury (loot tables) | `levelsDesc/*Treasury.json` | **form**: v0 and v1 (categories + item weights, categoryChance / settings.probabilities + decayFactor); non-numeric weights refuse to save; template |
 | Spawn tables | `levelsDesc/Bestiary.json` | **form**: per-level-kind depth tables (mob kinds + weights) + Feelings (Chance + terrain groups); mob-kind datalist; template |
 | Hero init | `hero/initHeroes.json`, `hero/initHeroesDebug.json` | **form**: per-class sections (stats, equipment slots, item/quickslot entries with inline-json extras, keyword lists), `common`/`non_expert`; unknown keys preserved |
+| Hero class registry | `heroesDesc/*.json` (+ `scripts/heroes/*.lua` powers) | **form**: class entries (title/perks/armorKind/masteryBadge/tag, gender select, tomeGivesMastery, forbiddenActions/friendlyMobs/immunities/resistances comma lists) and subclass entries (`subClassOf` + title/desc + defense lists); unknown keys preserved; template; the hint spells out the playability recipe (initHeroes section, head sprite, strings, optional powers script) |
+| Accessories | `accessoriesDesc/*.json` | **form**: image frame with click-to-pick `items/accessories.png` preview (28px frames), cover flags, nonIap, badge, forbiddenClass; unknown keys preserved; template |
+| Enchants / glyphs / blobs | `scripts/enchants/*.lua`, `scripts/glyphs/*.lua`, `scripts/blobs/*.lua` | text editor + new-file templates (kind scripts: chance/glowing + proc / defenceProc; blobbase affect) |
+| Level kinds (scripts) | `scripts/levels/*.lua` | text editor + new-file template (kind-script desc table + optional hooks; the kind string must stay in DungeonGenerator's registered set) |
+| Hero powers | `scripts/heroes/*.lua` | text editor + new-file template (hero.init CharModifier hooks, Priest precedent) |
 | Actors | `scripts/actors/*.lua` | text editor + template |
 | NPCs | `scripts/npc/*.lua` | text editor + template |
 | Painters | `scripts/painters/*.lua` | text editor |
@@ -174,7 +179,9 @@ POST:
   existence check ("read-only" beats "unknown") unless the platform
   opts in (`canWriteMainMod`: desktop dev, headless).
 - **Binary saves**: extension allowlist + magic-byte sniff per format
-  (PNG `89 50 4E 47`, OGG `OggS`, WAV `RIFF`, MP3 ID3/MPEG sync).
+  (PNG `89 50 4E 47`, JPEG `FF D8 FF`, TTF/OTF sfnt
+  `00 01 00 00`/`OTTO`/`true`/`ttcf`, OGG `OggS`, WAV `RIFF`,
+  MP3 ID3/MPEG sync).
 - **Zip export**: top-level dir = mod name (what `UnzipTask` expects),
   5000-file budget.
 - **Clone budgets**: depth ≤ 16, ≤ 5000 files, ≤ 128 MB; failure cleans
@@ -191,7 +198,8 @@ Errors:
 
 - any `.json` that neither parses strictly nor survives the hjson
   lenient path the loaders use
-- `strings_*.json` line not a `["key","value"]` pair
+- `strings_*.json` line not a `["key","value",…]` pair (arrays welcome,
+  at least a key plus one value)
 - any `.lua` that does not compile (engine luaj, on the game thread)
 - mob chain: **explicit** `spriteDesc` pointing at nothing; resolved
   spriteDesc's `texture` missing; `scriptFile` missing
@@ -202,6 +210,9 @@ Errors:
   probability; unknown version (the numeric-weight rules mirror the live
   Crashlytics `getDouble`/NaN family)
 - bestiary: non-object section/depth table; non-numeric mob weight
+- heroesDesc: subclass entry (one naming `subClassOf`) missing `title`,
+  `desc` or `subClassOf` - `HeroSubClass.fromDesc` getString-throws on a
+  missing key, which crashes registry init at game start
 
 Warnings:
 
@@ -215,6 +226,10 @@ Warnings:
   probability 0 (never rolls); every item weight 0 (dead category); v0
   category without `categoryChance` (misaligns the roll lists)
 - bestiary: unknown mob kind (the game falls back to a rat)
+- heroesDesc: class entry with no `hero/initHeroes.json` section of the
+  same name (`HeroClass.allowed` gates the class picker on it - the class
+  exists but is not selectable); `subClassOf` naming a parent outside
+  vanilla + this mod (another stacked layer may still supply it)
 
 ## 8. Testing
 

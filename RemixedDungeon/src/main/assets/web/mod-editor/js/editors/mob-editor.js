@@ -13,7 +13,7 @@ const FRACTIONS = ['DUNGEON', 'NEUTRAL', 'HEROES', 'ANY'];
 // NamedEntityKind names the engine matches immunities()/resistances() against
 // (Char.resist) - the union of what builtin mob descs use. Free text still
 // works: mod-defined kinds are valid too.
-const DEFENSE_KINDS = [
+export const DEFENSE_KINDS = [
   'Amok', 'Bleeding', 'Blindness', 'Burning', 'Charm', 'ConfusionGas', 'Death',
   'Electricity', 'Fire', 'Frost', 'Leech', 'Paralysis', 'Poison', 'Regeneration',
   'Roots', 'ScrollOfPsionicBlast', 'Sleep', 'Stun', 'Terror', 'ToxicGas',

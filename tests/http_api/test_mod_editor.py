@@ -278,6 +278,68 @@ def main():
                       timeout=10)
         check(r.ok, "delete saved ogg")
 
+        # -- fonts + jpg binaries (round 10) ------------------------------
+        # mods ship fonts/ overrides (loaded through the ModdingMode overlay)
+        # and jpg artwork; both are magic-sniffed like png/ogg
+        ttf = b"\x00\x01\x00\x00" + b"\x00" * 64
+        r = HTTP.post(api + "save_binary", json={"mod": MOD, "file": "fonts/pixel.ttf",
+                                                 "data": base64.b64encode(ttf).decode()},
+                      timeout=10)
+        check(r.ok, "save_binary accepts ttf payload")
+        r = HTTP.post(api + "save_binary", json={"mod": MOD, "file": "fonts/fake.otf",
+                                                 "data": base64.b64encode(b"\x89PNG\r\n\x1a" + b"x" * 32).decode()},
+                      timeout=10)
+        check(r.status_code == 400, "png bytes named .otf bounce (magic mismatch)")
+        jpg = b"\xff\xd8\xff\xe0" + b"\x00" * 64
+        r = HTTP.post(api + "save_binary", json={"mod": MOD, "file": "items/art.jpg",
+                                                 "data": base64.b64encode(jpg).decode()},
+                      timeout=10)
+        check(r.ok, "save_binary accepts jpg payload")
+        r = HTTP.post(api + "save_binary", json={"mod": MOD, "file": "items/fake.jpeg",
+                                                 "data": base64.b64encode(b"GIF89a" + b"x" * 32).decode()},
+                      timeout=10)
+        check(r.status_code == 400, "gif bytes named .jpeg bounce (magic mismatch)")
+        r = HTTP.post(api + "delete_file", json={"mod": MOD, "file": "fonts/pixel.ttf"},
+                      timeout=10)
+        check(r.ok, "delete saved ttf")
+        r = HTTP.post(api + "delete_file", json={"mod": MOD, "file": "items/art.jpg"},
+                      timeout=10)
+        check(r.ok, "delete saved jpg")
+
+        # -- heroesDesc registry validation (round 10) ---------------------
+        # subclass entries need title/desc/subClassOf (registry getString-throws
+        # on a missing key at game start = error); classes need an
+        # initHeroes.json section to be playable (= warning)
+        r = HTTP.post(api + "save", json={"mod": MOD, "file": "heroesDesc/BrokenSub.json",
+                                          "content": '{"subClassOf":"MAGE"}'}, timeout=10)
+        check(r.ok, "save broken subclass json (parses fine)")
+        r = HTTP.post(api + "save", json={"mod": MOD, "file": "heroesDesc/QaClass.json",
+                                          "content": '{"title":"HeroClass_QaClass",'
+                                                     '"perks":"HeroClass_QaClassPerks"}'}, timeout=10)
+        check(r.ok, "save qa class json")
+        r = HTTP.post(api + "validate", json={"name": MOD}, timeout=30)
+        v = r.json()
+        check(any("BrokenSub" in e and "title" in e for e in v.get("errors", [])),
+              "subclass missing title reported as error: %s" % v.get("errors", [])[:2])
+        check(any("QaClass" in w and "initHeroes" in w for w in v.get("warnings", [])),
+              "class without initHeroes section warns: %s" % v.get("warnings", [])[:2])
+        r = HTTP.post(api + "save", json={"mod": MOD, "file": "hero/initHeroes.json",
+                                          "content": '{"QaClass":{}}'}, timeout=10)
+        check(r.ok, "save initHeroes with QaClass section")
+        r = HTTP.post(api + "validate", json={"name": MOD}, timeout=30)
+        v = r.json()
+        check(not any("QaClass" in w and "initHeroes" in w for w in v.get("warnings", [])),
+              "initHeroes section clears the playability warning")
+        r = HTTP.post(api + "delete_file", json={"mod": MOD, "file": "heroesDesc/BrokenSub.json"},
+                      timeout=10)
+        check(r.ok, "delete broken subclass")
+        r = HTTP.post(api + "delete_file", json={"mod": MOD, "file": "heroesDesc/QaClass.json"},
+                      timeout=10)
+        check(r.ok, "delete qa class")
+        r = HTTP.post(api + "delete_file", json={"mod": MOD, "file": "hero/initHeroes.json"},
+                      timeout=10)
+        check(r.ok, "delete initHeroes")
+
         # -- clone builtin (bd b4i) ----------------------------------------
         # while Remixed is active, so the clone is the pure builtin view
         r = HTTP.post(api + "clone_builtin", json={"to": "FullClone", "title": "Full Clone"},

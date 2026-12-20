@@ -297,6 +297,136 @@ return mob.init({
   'plantsDesc/': {
     hint: 'plant sprite-frame override (behavior goes to scripts/plants/)',
     content: JSON.stringify({ imageIndex: 0 }, null, 3) + '\n'
+  },
+  'heroesDesc/': {
+    hint: 'hero class descriptor (add a loadout section to hero/initHeroes.json + hero/head/<Kind>_NONE.png to make it playable)',
+    // every authored key derives from the file base name; add "subClassOf"
+    // (and swap title->desc) to turn the entry into a subclass of a class
+    dynamic: path => {
+      const kind = path.split('/').pop().replace(/\.json$/i, '');
+      return JSON.stringify({
+        title: 'HeroClass_' + kind,
+        perks: 'HeroClass_' + kind + 'Perks',
+        armorKind: 'ClassArmor',
+        gender: 'MASCULINE',
+        tomeGivesMastery: true
+      }, null, 3) + '\n';
+    }
+  },
+  'accessoriesDesc/': {
+    hint: 'accessory (frame in items/accessories.png; worn overlay = hero_modern/accessories/<Kind>.png)',
+    content: JSON.stringify({ image: 0 }, null, 3) + '\n'
+  },
+  'scripts/heroes/': {
+    hint: 'hero class powers (CharModifier hooks; loaded when heroesDesc/<Kind>.json exists)',
+    content: `local RPD = require "scripts/lib/commonClasses"
+local hero = require "scripts/lib/hero"
+
+return hero.init{
+    -- bonus damage on hit (return the new damage)
+    attackProc = function(self, cls, attacker, defender, damage)
+        return damage
+    end,
+
+    -- reduce incoming damage (return the new damage)
+    damage = function(self, cls, dmg, src, target)
+        return dmg
+    end
+}
+`
+  },
+  'scripts/levels/': {
+    hint: 'level kind script (kind scripts anchor on ScriptedLevel; kind must be a registered DungeonGenerator kind)',
+    content: `--
+-- Level kind script: per-level surface for a registered level kind
+-- (textures, patch params, hooks). The kind string in Dungeon.json must be
+-- one DungeonGenerator registers (SewerLevel, PrisonLevel, ...).
+--
+local RPD = require "scripts/lib/commonClasses"
+
+local desc = {
+    tiles           = "tiles0.png",
+    colors          = { top = 0x534f3e, bottom = 0xb9d661 },
+    objectsKind     = 1,
+    viewDistance    = 6,
+    nMobsBase       = 3,
+    waterAmount     = 0.45,
+    waterFeelAmount = 0.60,
+    waterPasses     = 5,
+    grassAmount     = 0.40,
+    grassFeelAmount = 0.60,
+    grassPasses     = 4,
+}
+
+local module = {}
+
+function module.desc()
+    return desc
+end
+
+-- optional hooks (all optional, see CustomLevel):
+-- module.onBuild(level) -> bool        full bespoke build (fixed layouts)
+-- module.onDecorate(level)
+-- module.onCreateMobs(level)           after the base pass
+-- module.onCreateItems(level)          before the base pass
+-- module.onHeroDescend(level, cell)
+
+return module
+`
+  },
+  'scripts/enchants/': {
+    hint: 'weapon enchant kind (chance + proc; name string key <Kind>_Txt)',
+    content: `local RPD = require "scripts/lib/commonClasses"
+
+return {
+    desc = function()
+        return {
+            chance  = 10,
+            glowing = { color = 0xFF4400 },
+        }
+    end,
+
+    proc = function(self, enchant, weapon, attacker, defender, damage)
+        -- roll against chance; return true when the proc fired
+        return false
+    end,
+}
+`
+  },
+  'scripts/glyphs/': {
+    hint: 'armor glyph kind (chance + defenceProc; name string key <Kind>_Txt)',
+    content: `local RPD = require "scripts/lib/commonClasses"
+
+return {
+    desc = function()
+        return {
+            chance = 1,
+        }
+    end,
+
+    defenceProc = function(self, glyph, armor, attacker, defender, damage)
+        return damage
+    end,
+}
+`
+  },
+  'scripts/blobs/': {
+    hint: 'blob (area effect) kind (affect cells; mode persist/normal)',
+    content: `local RPD  = require "scripts/lib/commonClasses"
+local blob = require "scripts/lib/blobbase"
+
+return blob.init{
+    desc = function()
+        return {
+            mode = "normal",
+        }
+    end,
+
+    affect = function(self, gas, cells)
+        -- mutate level.map / apply buffs for each cell in cells
+    end,
+}
+`
   }
 };
 

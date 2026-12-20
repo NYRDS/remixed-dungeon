@@ -8,7 +8,7 @@ let openDirsMod = null;
 const openDirs = new Set();
 
 // opts: { mod, onOpen(file), onNewFile(dir), onUpload(dir),
-//         onRename(entryPath), onDelete(entryPath) }
+//         onRename(entryPath), onDelete(entryPath), onCopy(entryPath) }
 export function renderTree(container, opts) {
   container.innerHTML = '';
   const root = document.createElement('ul');
@@ -105,6 +105,18 @@ export function renderTree(container, opts) {
           opts.onRename(filePath);
         });
         li.appendChild(ren);
+      }
+      if (opts.onCopy) {
+        const copy = document.createElement('span');
+        copy.textContent = ' ⧉';
+        copy.className = 'tree-act';
+        copy.style.color = '#8a8';
+        copy.title = 'copy file';
+        copy.addEventListener('click', e => {
+          e.stopPropagation();
+          opts.onCopy(filePath);
+        });
+        li.appendChild(copy);
       }
       const x = document.createElement('span');
       x.textContent = ' ×';
