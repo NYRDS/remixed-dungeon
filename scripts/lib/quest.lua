@@ -51,7 +51,10 @@ end
 quest.give = function(name, chr, conditions)
     conditions = conditions or {}
 
-    quest.state(name, {hero = chr, conditions = conditions, kills = {}})
+    -- state lives in the game storage and is serialized with every save:
+    -- plain values only (a java object here made the encoder throw and
+    -- every save fail while the quest was active)
+    quest.state(name, {heroId = chr and chr:getId() or 0, conditions = conditions, kills = {}})
 
     getConditions()
 

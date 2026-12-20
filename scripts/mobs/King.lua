@@ -25,6 +25,29 @@ local function quest4FetchStage()
     return not st.spared
 end
 
+-- a free, object-free passable cell beside the king, then within 2 cells:
+-- getEmptyCellNextTo alone comes up empty when the king yields in a doorway
+-- or a corridor corner, and the archive was silently skipped
+local function archiveCell(level, pos)
+    local w = level:getWidth()
+    for radius = 1, 2 do
+        for dy = -radius, radius do
+            for dx = -radius, radius do
+                if math.max(math.abs(dx), math.abs(dy)) == radius then
+                    local cell = pos + dx + dy * w
+                    if cell >= 0 and cell < level:getLength()
+                            and level:isPassable(cell)
+                            and level:getTopLevelObject(cell) == nil
+                            and RPD.Actor:findChar(cell) == nil then
+                        return cell
+                    end
+                end
+            end
+        end
+    end
+    return -1
+end
+
 local function spareKing(self)
     local quest = require "scripts/lib/quest"
     local st = quest.state(QUEST_4)
@@ -37,8 +60,8 @@ local function spareKing(self)
 
     -- the archive: one bookshelf beside the king
     local level = RPD.Dungeon.level
-    local cell = level:getEmptyCellNextTo(self:getPos())
-    if cell ~= -1 and level:getTopLevelObject(cell) == nil then
+    local cell = archiveCell(level, self:getPos())
+    if cell ~= -1 then
         level:putLevelObject("KingArchive", cell)
     end
 

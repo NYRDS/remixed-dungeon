@@ -65,15 +65,25 @@ class BishopQuestTester:
         raise RuntimeError("BishopNPC not found on current level")
 
     def bishop_state(self) -> Dict[str, float]:
-        """Parse the serpent-dumped luaData of the Bishop."""
-        raw = self.bishop().get("luaData", "")
-        state = {}
-        for key in ("questIndex", "questVariant", "questInProgress"):
-            m = re.search(rf"{key}=([0-9a-z.]+)", raw)
-            if m:
-                val = m.group(1)
-                state[key] = val == "true" if key == "questInProgress" else float(val)
-        return state
+        """Quest state of the Bishop, read through lua (the luaData wire format
+        is binary since the LuaTableIO switch - no text to regex any more)."""
+        raw = self.run_lua(
+            'local RPD = require "scripts/lib/commonClasses" '
+            'local moblib = require "scripts/lib/mob" '
+            'local mobs = RPD.Dungeon.level.mobs '
+            'local arr = mobs:toArray() '
+            'for i = 1, mobs:size() do '
+            '  local m = arr[i] '
+            '  if m:getEntityKind() == "BishopNPC" then '
+            '    local d = moblib.restoreData(m) or {} '
+            '    return tostring(d.questIndex or 0) .. "|" .. tostring(d.questVariant or 0) '
+            '           .. "|" .. tostring(d.questInProgress or false) '
+            '  end '
+            'end '
+            'return "0|0|false"')
+        index, variant, in_progress = raw.split("|")
+        return {"questIndex": float(index), "questVariant": float(variant),
+                "questInProgress": in_progress == "true"}
 
     def interact_bishop(self) -> Dict[str, Any]:
         b = self.bishop()
