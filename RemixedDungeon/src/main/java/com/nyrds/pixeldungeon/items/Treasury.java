@@ -11,6 +11,7 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -58,6 +59,8 @@ public class Treasury {
 
     private static Treasury defaultTreasury;
     private static final Map<String, Treasury> treasurySet = new HashMap<>();
+    private static final String DECAYED_PROBS_IDS = "decayedProbsIds";
+    private static final String DECAYED_PROBS = "decayedProbs";
 
     public static void reset() {
         defaultTreasury = null;
@@ -65,6 +68,50 @@ public class Treasury {
         // divides the category prob by decayFactor) - they must not leak into
         // the next game or its gen diverges from a fresh-seed replay
         treasurySet.clear();
+    }
+
+    /**
+     * The decayed category weights are run state: every roll divides a
+     * category's odds by the decay factor, so a reload that starts from fresh
+     * odds rolls different loot than the uninterrupted run did. Saves carry
+     * them per level id (floats as their int bits, comma separated); a save
+     * without the node simply keeps the fresh odds.
+     */
+    public static void storeDecayedProbs(@NotNull Bundle bundle) {
+        String[] ids = new String[treasurySet.size()];
+        String[] probs = new String[ids.length];
+        int n = 0;
+        for (Map.Entry<String, Treasury> entry : treasurySet.entrySet()) {
+            ids[n] = entry.getKey();
+            StringBuilder sb = new StringBuilder();
+            for (Float prob : entry.getValue().probs) {
+                if (sb.length() > 0) {
+                    sb.append(',');
+                }
+                sb.append(Float.floatToIntBits(prob));
+            }
+            probs[n++] = sb.toString();
+        }
+        bundle.put(DECAYED_PROBS_IDS, ids);
+        bundle.put(DECAYED_PROBS, probs);
+    }
+
+    public static void restoreDecayedProbs(@NotNull Bundle bundle) {
+        String[] ids = bundle.getStringArray(DECAYED_PROBS_IDS);
+        String[] probs = bundle.getStringArray(DECAYED_PROBS);
+        for (int i = 0; i < ids.length && i < probs.length; i++) {
+            if (ids[i].isEmpty() || probs[i].isEmpty()) {
+                continue;
+            }
+            if (!treasurySet.containsKey(ids[i])) {
+                treasurySet.put(ids[i], create(DungeonGenerator.getLevelProperty(ids[i], "treasury", "Treasury.json")));
+            }
+            Treasury treasury = treasurySet.get(ids[i]);
+            String[] parts = probs[i].split(",");
+            for (int c = 0; c < parts.length && c < treasury.probs.size(); c++) {
+                treasury.probs.set(c, Float.intBitsToFloat(Integer.parseInt(parts[c])));
+            }
+        }
     }
 
     public static Treasury get() {

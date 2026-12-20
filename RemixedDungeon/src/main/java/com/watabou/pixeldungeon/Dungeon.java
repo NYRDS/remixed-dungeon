@@ -827,6 +827,7 @@ public class Dungeon {
     private static final String MOVE_TIMEOUT = "move_timeout";
     private static final String LAST_USED_ID = "lastUsedId";
     private static final String MOD = "mod";
+    private static final String TREASURY_DECAY = "decayedProbs";
     private static final String REALTIME = "realtime";
     private static final String CHALLENGES = "challenges";
     private static final String FACILITATIONS = "facilations";
@@ -934,6 +935,7 @@ public class Dungeon {
             bundle.put(MOD, ModdingBase.activeMod());
 
             byte[] modBytes = modDataBytes();
+            Treasury.storeDecayedProbs(bundle);
 
             // last: every serialization hook above may still draw from the
             // game stream - the saved position must be the one the walk ended at
@@ -1096,6 +1098,10 @@ public class Dungeon {
 
             if(fullLoad) {
                 reset();
+            }
+
+            if (fullLoad && bundle.contains(TREASURY_DECAY)) {
+                Treasury.restoreDecayedProbs(bundle);
             }
 
             Dungeon.gameId = bundle.optString(GAME_ID, Utils.UNKNOWN);
