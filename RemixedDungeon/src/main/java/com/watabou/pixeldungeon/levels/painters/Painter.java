@@ -1,6 +1,7 @@
 
 package com.watabou.pixeldungeon.levels.painters;
 
+import com.nyrds.LuaInterface;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
@@ -8,6 +9,7 @@ import com.watabou.utils.Point;
 import com.watabou.utils.Rect;
 import java.util.Arrays;
 
+@LuaInterface
 public class Painter {
 
 	protected static int pasWidth;

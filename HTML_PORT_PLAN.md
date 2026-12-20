@@ -13,6 +13,33 @@ the running state doc.
 Serving setup: `python3 RemixedDungeonHtml/make_webapp.py --skip-build` then
 `python3 RemixedDungeonHtml/serve.py --port 8081` → http://127.0.0.1:8081
 
+## Session 19 (2026-12-20): master cannot start a game - one blocker fixed, one open
+
+`scripts/stuff/htmlport/teavm015_check.js` against a fresh build of master
+(phases 1 and 2) never reaches GameScene. Since built-in level generation
+moved onto the data/lua path, lua binds three classes that carry no
+@LuaInterface - and the html build serves `Class.forName` ONLY for annotated
+classes (`LuaReflectionSupplier`). FIXED: `levels.painters.Painter`,
+`levels.painters.NecroExitPainter`, `QuestBridge` are annotated now (the
+JVM sandbox logged "unregistered class" for the first and third and fell
+back to plain reflection; TeaVM has no fallback). Before: fatal
+`Class.forName com.watabou.pixeldungeon.levels.painters.Painter` at boot.
+
+STILL OPEN (bd: html newgame stuck in InterlevelScene): with that fixed, the
+newgame entrypoint loads `scripts/services/scene.lua` and stops at frame 5 in
+InterlevelScene with a LuaError whose message is
+`io error: java.io.FileNotFoundException` (an `IoLib` open failure reported
+through `error()` from a Java method called out of lua). Every
+`require`d module name used by scripts resolves to a file that IS shipped in
+`build/webapp/assets/scripts`, no lua script calls `io.*` outside
+serpent/StackTracePlus, and the only 404s are favicon.ico. Which file is
+missing was not identified - the TeaVM build runs luaj file opens on
+resumable fibers, so an entry log on `IoLib.rawopenfile` shows just the
+successful `scene.lua` open. Next step: log the failing open inside the
+fiber-resumed path, or bisect `scene.lua`'s requires (gameScene,
+interlevelScene, autoTestAi, detTestAi). Until then the html port is not
+playable on master; the PWA/continue phases cannot be re-verified.
+
 ## Session 18 (2026-12-15): PWA quality round - slots FIXED, IDB storage, SW, orientation
 
 Mike's ask: quality mobile PWA (ios/android/desktop), auto portrait/landscape,

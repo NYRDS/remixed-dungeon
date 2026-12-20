@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.lua.LuaEngine;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
@@ -10,6 +11,7 @@ import org.luaj.vm2.lib.jse.CoerceJavaToLua;
  * layout gates); all quest decisions and state are lua-side and persist
  * via the scripts storage bundle node.
  */
+@LuaInterface
 public class QuestBridge {
 
 	/**

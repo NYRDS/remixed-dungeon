@@ -1,10 +1,12 @@
 package com.watabou.pixeldungeon.levels.painters;
 
+import com.nyrds.LuaInterface;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
 import com.watabou.utils.Point;
 
+@LuaInterface
 public class NecroExitPainter extends ExitPainter {
 
 	public static void paint( Level level, Room room ) {
