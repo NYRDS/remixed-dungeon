@@ -53,6 +53,7 @@ public class KeyEvent {
 	public static final int KEYCODE_A = 29;
 	public static final int KEYCODE_D = 32;
 	public static final int KEYCODE_Z = 49;
+	public static final int KEYCODE_P = 44;
 	public static final int KEYCODE_F1 = 131;
 	public static final int KEYCODE_PAGE_UP = 92;
 	public static final int KEYCODE_PAGE_DOWN = 93;

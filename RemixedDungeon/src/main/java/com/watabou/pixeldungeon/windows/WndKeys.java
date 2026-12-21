@@ -69,6 +69,7 @@ public class WndKeys extends Window {
 			case MOVE_LEFT: return StringsManager.getVar(R.string.WndKeys_Action_MoveLeft);
 			case MOVE_RIGHT: return StringsManager.getVar(R.string.WndKeys_Action_MoveRight);
 			case INVENTORY: return StringsManager.getVar(R.string.WndKeys_Action_Inventory);
+			case SPELLS: return StringsManager.getVar(R.string.WndKeys_Action_Spells);
 			case EXAMINE: return StringsManager.getVar(R.string.WndKeys_Action_Examine);
 			case SEARCH: return StringsManager.getVar(R.string.WndKeys_Action_Search);
 			case REST: return StringsManager.getVar(R.string.WndKeys_Action_Rest);

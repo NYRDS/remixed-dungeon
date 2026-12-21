@@ -19,6 +19,7 @@ public class KeyBindings {
 		MOVE_LEFT(KeyEvent.KEYCODE_A, "key_move_left"),
 		MOVE_RIGHT(KeyEvent.KEYCODE_D, "key_move_right"),
 		INVENTORY(KeyEvent.KEYCODE_I, "key_inventory"),
+		SPELLS(KeyEvent.KEYCODE_P, "key_spells"),
 		EXAMINE(KeyEvent.KEYCODE_E, "key_examine"),
 		// search moved here from S when WASD landed (Z, the classic roguelike key)
 		SEARCH(KeyEvent.KEYCODE_Z, "key_search"),

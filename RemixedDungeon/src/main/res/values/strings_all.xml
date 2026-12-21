@@ -2790,6 +2790,7 @@ Your opinion matters!</string>
     <string name="WndKeys_Action_PageUp">Page up</string>
     <string name="WndKeys_Action_Rest">Rest</string>
     <string name="WndKeys_Action_Search">Search</string>
+    <string name="WndKeys_Action_Spells">Spells</string>
     <string name="WndKeys_Action_Target">Target enemy</string>
     <string name="WndKeys_PressKey">press a new key, Esc cancels - for:</string>
     <string name="WndKeys_Reset">Reset to defaults</string>

@@ -136,6 +136,7 @@ public class Toolbar extends Component {
 
         btnInventory = new InventoryTool();
         btnInventory.setKeyHint(KeyBindings.label(KeyBindings.Action.INVENTORY.code()));
+        btnSpells.setKeyHint(KeyBindings.label(KeyBindings.Action.SPELLS.code()));
         btnWait.setKeyHint(KeyBindings.label(KeyBindings.Action.REST.code()));
         btnSearch.setKeyHint(KeyBindings.label(KeyBindings.Action.SEARCH.code()));
         btnInfo.setKeyHint(KeyBindings.label(KeyBindings.Action.EXAMINE.code()));

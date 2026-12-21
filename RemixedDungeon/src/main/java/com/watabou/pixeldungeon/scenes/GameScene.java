@@ -975,6 +975,10 @@ public class GameScene extends PixelScene {
             selectItem(hero, null, WndBag.Mode.ALL, null);
             return;
         }
+        if (keyCode == KeyBindings.Action.SPELLS.code()) {
+            GameScene.show(ScriptedWindow.show("wndHeroSpells", hero, null));
+            return;
+        }
         if (keyCode == KeyBindings.Action.EXAMINE.code()) {
             hero.selectCell(informer);
             return;

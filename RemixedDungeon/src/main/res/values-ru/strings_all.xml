@@ -2775,6 +2775,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndKeys_Action_PageUp">Страница вверх</string>
     <string name="WndKeys_Action_Rest">Отдых</string>
     <string name="WndKeys_Action_Search">Поиск</string>
+    <string name="WndKeys_Action_Spells">Заклинания</string>
     <string name="WndKeys_Action_Target">Цель-враг</string>
     <string name="WndKeys_PressKey">нажмите новую клавишу, Esc - отмена, для:</string>
     <string name="WndKeys_Reset">Сбросить к стандартным</string>
