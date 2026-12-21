@@ -47,6 +47,13 @@ public class Button extends Component {
 	// keyboard hint badge (e.g. the digit a dialog button answers to),
 	// label comes from the assigning policy - not limited to numeric keys
 	private BitmapText keyHint;
+
+	// layout audit: the digit badge is corner chrome that may legitimately sit
+	// over the label's tail (a full icon+label row fills its button) - the
+	// sibling-overlap check must not treat it as a layout defect (bd hpa1)
+	public Gizmo keyHintBadge() {
+		return keyHint;
+	}
 	private String keyHintLabel;
 
 	@Override

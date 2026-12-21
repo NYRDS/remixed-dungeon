@@ -564,7 +564,11 @@ public class ScriptedWindow extends Window {
         circle.setRecipe(stringList(spec.get("inputs")), stringList(spec.get("outputs")));
         circle.alpha(0.3f);
         circle.setScale(0.4f);
-        circle.setPos(width / 2f - circle.width / 2f, height / 2f - circle.height / 2f);
+        // the texture upload is deferred to the first GL bind - width reads 0
+        // here, so center on the fixed base size instead of circle.width()
+        // (the old math parked the FX at the window's bottom-right corner)
+        float drawn = TransmutationCircle.BASE_SIZE * 0.4f;
+        circle.setPos((width - drawn) / 2f, (height - drawn) / 2f);
         addAfter(circle, chrome);
     }
 
@@ -1527,6 +1531,16 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // the alchemy "*" corner marker: a named class so the layout audit can
+    // exempt it from the sibling-overlap check - it rides the cell's corner
+    // over the icon's transparent padding BY DESIGN (shipped 12-10 alchemy
+    // round, vision QA clean)
+    private static class CornerBadge extends BitmapText {
+        CornerBadge() {
+            super(PixelScene.getFont1x());
+        }
+    }
+
     // one grid cell: the ItemButton visuals (bg tint, status texts, alchemy
     // badge) minus the WndBag coupling - tap routes to the grid's lua callback
     private class GridCell extends ItemSlot {
@@ -1607,7 +1621,7 @@ public class ScriptedWindow extends Window {
             bg = new ColorBlock(ItemGrid.SLOT_SIZE, ItemGrid.SLOT_SIZE, ItemGrid.NORMAL);
             add(bg);
 
-            alchemyIndicator = new BitmapText(PixelScene.getFont1x());
+            alchemyIndicator = new CornerBadge();
             alchemyIndicator.text("*");
             alchemyIndicator.hardlight(0xFFFF00);
             add(alchemyIndicator);

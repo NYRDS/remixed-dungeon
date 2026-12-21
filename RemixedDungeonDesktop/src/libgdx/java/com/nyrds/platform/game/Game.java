@@ -124,6 +124,10 @@ public class Game implements ApplicationListener, InputProcessor {
 
         if (paused) {
             gameLoop.framesSinceInit = 0;
+            // no update/draw while paused, but the debug endpoints queue their
+            // work on uiTasks - a window that lost focus (the QA harness
+            // resizes steal it) must not wedge the web server (bd hpa1)
+            gameLoop.drainUiTasksOnly();
             return;
         }
 

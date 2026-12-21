@@ -10,6 +10,7 @@ import com.watabou.noosa.Scene;
 import com.watabou.noosa.Text;
 import com.watabou.noosa.TouchArea;
 import com.watabou.noosa.particles.Emitter;
+import com.watabou.noosa.ui.Button;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.ui.ScrollPane;
@@ -44,8 +45,15 @@ public class UiAudit {
 	private static final float POS_EPS = 2.5f;
 
 	public static JSONObject dumpSceneWindows() {
+		return dumpSceneWindows(true);
+	}
+
+	// withRects: include elementRects in every dumped window - the ui_tree
+	// handler wants the full layout map (its consumers read rects, not just
+	// verdicts); the open_window sweep stays on the lean dump
+	public static JSONObject dumpSceneWindows(boolean withRects) {
 		try {
-			return dumpSceneWindowsImpl();
+			return dumpSceneWindowsImpl(withRects);
 		} catch (JSONException e) {
 			throw new TrackedRuntimeException(e);
 		}
@@ -53,7 +61,7 @@ public class UiAudit {
 
 	// android's org.json throws a checked JSONException from put, the desktop
 	// library's does not - the throwing internals sit behind the wrappers
-	private static JSONObject dumpSceneWindowsImpl() throws JSONException {
+	private static JSONObject dumpSceneWindowsImpl(boolean withRects) throws JSONException {
 		JSONObject resp = new JSONObject();
 		Camera ui = PixelScene.uiCamera;
 		if (ui != null) {
@@ -68,7 +76,7 @@ public class UiAudit {
 		}
 		JSONArray windows = new JSONArray();
 		for (Window w : found) {
-			windows.put(dumpWindow(w));
+			windows.put(dumpWindow(w, withRects));
 		}
 		resp.put("windows", windows);
 		return resp;
@@ -84,6 +92,72 @@ public class UiAudit {
 		List<Window> found = new ArrayList<>();
 		collect(scene, found, 0);
 		return found.isEmpty() ? null : found.get(found.size() - 1);
+	}
+
+	// debug (/debug/window_tap hit report): the deepest VISIBLE content
+	// element of wnd whose rect contains the window-local point (x,y) - the
+	// same units every dump reports. Tells a test what its tap landed on
+	// (button label, tab, grid cell) without a screenshot.
+	public static JSONObject elementAt(Window wnd, float x, float y) {
+		try {
+			return elementAtImpl(wnd, x, y);
+		} catch (JSONException e) {
+			throw new TrackedRuntimeException(e);
+		}
+	}
+
+	private static JSONObject elementAtImpl(Window wnd, float x, float y) throws JSONException {
+		Set<Gizmo> scrolled = new HashSet<>();
+		collectScrollContents(wnd, scrolled, 0);
+		Gizmo[] best = {null};
+		int[] bestDepth = {-1};
+		findElementAt(wnd, scrolled, x, y, 0, bestDepth, best);
+		if (!(best[0] instanceof IPlaceable)) {
+			return null;
+		}
+		IPlaceable p = (IPlaceable) best[0];
+		JSONObject rec = new JSONObject();
+		rec.put("c", nameOf(best[0]));
+		rec.put("x", Math.round(p.getX()));
+		rec.put("y", Math.round(p.getY()));
+		rec.put("w", Math.round(p.width()));
+		rec.put("h", Math.round(p.height()));
+		if (best[0] instanceof Text) {
+			rec.put("text", snippet(((Text) best[0]).text()));
+		}
+		if (scrolled.contains(best[0])) {
+			rec.put("scrolled", true);
+		}
+		return rec;
+	}
+
+	private static void findElementAt(Group group, Set<Gizmo> scrolled,
+	                                  float x, float y, int depth, int[] bestDepth, Gizmo[] best) {
+		if (depth > 16) {
+			return;
+		}
+		for (Gizmo g : group.getMembersSnapshot()) {
+			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter
+					|| g instanceof ScrollPane) {
+				continue; // same skip list as walk(): not content
+			}
+			String cls = g.getClass().getSimpleName();
+			if (cls.equals("Speck") || cls.contains("HeroSprite")) {
+				continue;
+			}
+			if (g instanceof IPlaceable && chainVisible(g)) {
+				IPlaceable p = (IPlaceable) g;
+				if (x >= p.getX() && x < p.getX() + p.width() && y >= p.getY() && y < p.getY() + p.height()) {
+					if (depth > bestDepth[0]) {
+						bestDepth[0] = depth;
+						best[0] = g;
+					}
+				}
+			}
+			if (g instanceof Group) {
+				findElementAt((Group) g, scrolled, x, y, depth + 1, bestDepth, best);
+			}
+		}
 	}
 
 	// collect windows from the scene tree regardless of sceneMode (the
@@ -102,14 +176,22 @@ public class UiAudit {
 	}
 
 	public static JSONObject dumpWindow(Window wnd) {
+		return dumpWindow(wnd, false);
+	}
+
+	// withRects also dumps every content element's rect ("elementRects"):
+	// class + window-local rect + hidden/scrolled flags. Off by default -
+	// the open_window sweep would carry the extra payload 3300 times; the
+	// harness asks for it when it wants the full layout map.
+	public static JSONObject dumpWindow(Window wnd, boolean withRects) {
 		try {
-			return dumpWindowImpl(wnd);
+			return dumpWindowImpl(wnd, withRects);
 		} catch (JSONException e) {
 			throw new TrackedRuntimeException(e);
 		}
 	}
 
-	private static JSONObject dumpWindowImpl(Window wnd) throws JSONException {
+	private static JSONObject dumpWindowImpl(Window wnd, boolean withRects) throws JSONException {
 		JSONObject resp = new JSONObject();
 		resp.put("class", wnd.getClass().getSimpleName());
 		if (wnd instanceof ScriptedWindow) {
@@ -138,6 +220,7 @@ public class UiAudit {
 		List<JSONObject> texts = new ArrayList<>();
 		Set<Gizmo> scrolled = new HashSet<>();
 		int[] elementCount = {0};
+		JSONArray elementRects = withRects ? new JSONArray() : null;
 
 		// scroll pane content is clipped by the pane's own content camera by
 		// design - exempt those subtrees from the frame/text-fit checks. The
@@ -153,10 +236,13 @@ public class UiAudit {
 		collectTabStrip(wnd, tabStrip, 0);
 		scrolled.addAll(tabStrip);
 
-		walk(wnd, wnd, scrolled, violations, texts, elementCount, 0);
+		walk(wnd, wnd, scrolled, violations, texts, elementCount, elementRects, 0);
 		checkSiblingOverlaps(wnd, scrolled, violations);
 
 		resp.put("elements", elementCount[0]);
+		if (withRects) {
+			resp.put("elementRects", elementRects);
+		}
 		resp.put("violations", String.join(" | ", violations));
 		resp.put("texts", texts);
 		resp.put("overflow", violations.isEmpty() ? "" : String.join("; ", violations));
@@ -165,7 +251,7 @@ public class UiAudit {
 
 	private static void walk(Window wnd, Group group, Set<Gizmo> scrolled,
 	                         List<String> violations, List<JSONObject> texts,
-	                         int[] elementCount, int depth) throws JSONException {
+	                         int[] elementCount, JSONArray elementRects, int depth) throws JSONException {
 		if (depth > 16) {
 			return;
 		}
@@ -180,14 +266,18 @@ public class UiAudit {
 				continue;
 			}
 			String cls = g.getClass().getSimpleName();
-			boolean decorative = cls.equals("Speck") || cls.contains("HeroSprite");
+			boolean decorative = cls.equals("Speck") || cls.contains("HeroSprite")
+					|| cls.equals("TransmutationCircle");
 			if (decorative) {
-				continue; // shimmer particles / the avatar that overlaps the chrome corner
+				// shimmer particles / the chrome-corner avatar / the alchemy
+				// FX: a background layer that overlaps the content and pokes
+				// past the frame by design (the window camera clips it)
+				continue;
 			}
 
 			if (!(g instanceof IPlaceable)) {
 				if (g instanceof Group) {
-					walk(wnd, (Group) g, scrolled, violations, texts, elementCount, depth + 1);
+					walk(wnd, (Group) g, scrolled, violations, texts, elementCount, elementRects, depth + 1);
 				}
 				continue;
 			}
@@ -197,6 +287,22 @@ public class UiAudit {
 			float h = p.height();
 			float x = p.getX();
 			float y = p.getY();
+
+			if (elementRects != null) {
+				JSONObject rec = new JSONObject();
+				rec.put("c", nameOf(g));
+				rec.put("x", Math.round(x));
+				rec.put("y", Math.round(y));
+				rec.put("w", Math.round(w));
+				rec.put("h", Math.round(h));
+				if (!chainVisible(g)) {
+					rec.put("hidden", true);
+				}
+				if (scrolled.contains(g)) {
+					rec.put("scrolled", true);
+				}
+				elementRects.put(rec);
+			}
 
 			if (g instanceof Text) {
 				Text t = (Text) g;
@@ -244,7 +350,7 @@ public class UiAudit {
 			}
 
 			if (g instanceof Group) {
-				walk(wnd, (Group) g, scrolled, violations, texts, elementCount, depth + 1);
+				walk(wnd, (Group) g, scrolled, violations, texts, elementCount, elementRects, depth + 1);
 			}
 		}
 	}
@@ -311,6 +417,14 @@ public class UiAudit {
 		checkGroupOverlaps(wnd, scrolled, violations, 0);
 	}
 
+	// the keyboard digit badge sits at the button's top-right corner BY
+	// DESIGN and a full icon+label row legitimately reaches under it - not a
+	// layout defect (bd hpa1: the ru difficulty picker flagged it)
+	private static boolean isKeyHintBadge(Gizmo g) {
+		return g.getParent() instanceof Button
+				&& ((Button) g.getParent()).keyHintBadge() == g;
+	}
+
 	private static void checkGroupOverlaps(Group group, Set<Gizmo> scrolled, List<String> violations, int depth) {
 		if (depth > 16) {
 			return;
@@ -326,8 +440,9 @@ public class UiAudit {
 				continue;
 			}
 			String ocls = g.getClass().getSimpleName();
-			if (ocls.equals("Speck") || ocls.contains("HeroSprite")) {
-				continue; // shimmer particles / the chrome-corner avatar
+			if (ocls.equals("Speck") || ocls.contains("HeroSprite")
+					|| ocls.equals("TransmutationCircle")) {
+				continue; // shimmer particles / the chrome-corner avatar / the alchemy FX
 			}
 			members.add(g);
 		}
@@ -337,6 +452,14 @@ public class UiAudit {
 				Gizmo gj = members.get(j);
 				if (!chainVisible(gi) || !chainVisible(gj)) {
 					continue; // hidden tab pages overlap by construction
+				}
+				if (isKeyHintBadge(gi) || isKeyHintBadge(gj)) {
+					continue; // the digit badge rides the button's corner
+				}
+				String icls = gi.getClass().getSimpleName();
+				String jcls = gj.getClass().getSimpleName();
+				if (icls.equals("CornerBadge") || jcls.equals("CornerBadge")) {
+					continue; // the alchemy "*" marker rides the cell's corner
 				}
 				if (gi.getParent() == gj || gj.getParent() == gi) {
 					continue;

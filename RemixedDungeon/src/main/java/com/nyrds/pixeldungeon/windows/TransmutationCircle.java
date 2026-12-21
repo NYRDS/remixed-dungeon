@@ -32,6 +32,11 @@ public class TransmutationCircle extends Image {
 
     // Constants
     private static final int SIZE = 512;
+
+    // the sprite's fixed base size for placement math: the texture upload is
+    // deferred to the first GL bind (updateTexture), so width() reads 0
+    // until then and "center by circle.width()" silently no-ops (bd hpa1)
+    public static final int BASE_SIZE = SIZE;
     private static final float CENTER = SIZE / 2.0f;
     private static final float GLOW_FALLOFF = 14.0f;
     private static final float CORE_THICKNESS = 4.0f;

@@ -122,6 +122,8 @@ public class Game {
                     gameLoop.framesSinceInit = 0;
                 } else if (paused) {
                     gameLoop.framesSinceInit = 0;
+                    // paused but the debug endpoints' uiTasks still drain (bd hpa1)
+                    gameLoop.drainUiTasksOnly();
                 } else {
                     gameLoop.onFrame();
                 }

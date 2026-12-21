@@ -61,6 +61,9 @@ EXTRA_ARGS = {
     "test_llm_control": ["--start-server"],
     "test_pet_transition": ["--start-server"],
     "test_remote_chars": ["--start-server"],
+    # desktop-only (GL) but self-booting: geometry-only by default so the
+    # verdict never depends on the vision model being up (bd hpa1)
+    "ui_audit": ["--boot", "--no-vision"],
 }
 
 # excluded from --set all: GL/window-bound or interactive harnesses that can

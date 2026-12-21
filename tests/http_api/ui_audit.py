@@ -227,18 +227,6 @@ def lua(code, timeout=60):
     return api("/debug/lua_eval?code=" + urllib.parse.quote(code))
 
 
-def wait_ready(deadline_s=90):
-    t0 = time.time()
-    while time.time() - t0 < deadline_s:
-        try:
-            if "hero" in api("/debug/get_game_state"):
-                return True
-        except Exception:
-            pass
-        time.sleep(1.5)
-    return False
-
-
 def qwen_vision(png_bytes, wnd, lang, orient, timeout_s=90):
     """Ask qwen-flash on vtrm5 to inspect the shot. Returns 'PASS' or notes."""
     url = os.environ.get("RPD_VISION_URL", "http://10.10.10.43:8080") + "/v1/chat/completions"
@@ -369,6 +357,75 @@ def classify(resp):
     return ("fail" if notes else "pass"), "; ".join(notes)
 
 
+def fetch_registry():
+    """The server's open_window registry (/debug/window_list). Returns
+    (names, drift_note): the endpoint is the single source of truth, the
+    hardcoded WINDOWS list only covers builds too old to have it - a drift
+    between the two means a case was added to the switch without the
+    registry (or vice versa)."""
+    try:
+        r = api("/debug/window_list")
+        if r.get("success"):
+            server_list = list(r.get("windows", []))
+            note = ""
+            local = set(WINDOWS)
+            remote = set(server_list)
+            if local != remote:
+                only_local = sorted(local - remote)
+                only_remote = sorted(remote - local)
+                parts = []
+                if only_local:
+                    parts.append("local-only (stale harness list): " + ",".join(only_local))
+                if only_remote:
+                    parts.append("server-only (missing from harness): " + ",".join(only_remote))
+                note = "; ".join(parts)
+            return server_list, note
+    except Exception:
+        pass
+    return None, "no /debug/window_list on this build - using the hardcoded list"
+
+
+def wedge_heal():
+    """The desktop loop pauses on window focus loss (a resize can steal it)
+    and a paused old build never drains uiTasks: open_window answers
+    success with no window. Resume the game and give the scene a frame."""
+    api("/debug/resume_game")
+    time.sleep(SETTLE_S)
+
+
+def wait_ready(deadline_s=90, want_size=None):
+    """Playable hero AND, when want_size is given, a scene actually rebuilt
+    for that canvas. Resume first: since GameLoop drains ui tasks while
+    paused, the endpoints answer even on a frozen scene - and a scene that
+    never rebuilds after a window_size flip lays every window out on the
+    OLD budget (stale landscape cameras in a portrait pass, bd hpa1).
+    The game field flips synchronously with the resize, so the ui canvas
+    orientation (rebuilt with the scene) is the real proof."""
+    t0 = time.time()
+    while time.time() - t0 < deadline_s:
+        api("/debug/resume_game")
+        try:
+            if "hero" not in api("/debug/get_game_state"):
+                continue
+            if want_size is None:
+                return True
+            tree = api("/debug/ui_tree")
+            if (tree or {}).get("game") != "%dx%d" % want_size:
+                continue
+            ui = (tree.get("ui") or "0x0").split("x")
+            if len(ui) != 2 or not all(v.isdigit() for v in ui):
+                continue
+            uiw, uih = int(ui[0]), int(ui[1])
+            gw, gh = want_size
+            if (uiw >= uih) != (gw >= gh):
+                continue  # the scene still carries the other orientation
+            return True
+        except Exception:
+            pass
+        time.sleep(1.5)
+    return False
+
+
 def main():
     global BASE
     ap = argparse.ArgumentParser()
@@ -401,6 +458,13 @@ def main():
     if "hero" not in api("/debug/get_game_state"):
         sys.exit("start a game first (/debug/start_game) or pass --boot")
 
+    server_windows, registry_note = fetch_registry()
+    if server_windows and not args.windows:
+        windows = server_windows
+        print(f"registry from the server: {len(windows)} windows", flush=True)
+        if registry_note:
+            print(f"REGISTRY DRIFT: {registry_note}", flush=True)
+
     # session fixtures: pet with items + stocked backpack (persist across
     # scene resets - only need one pass)
     if api("/debug/lua_eval?code=" + urllib.parse.quote(PET_SETUP)).get("result") != "ok":
@@ -413,7 +477,7 @@ def main():
     results = {}       # results[orient][lang][wnd] = {...}
     for orient, w, h in ORIENTS:
         api(f"/debug/window_size?w={w}&h={h}")
-        if not wait_ready():
+        if not wait_ready(want_size=(w, h)):
             print(f"{orient}: scene never settled after resize", flush=True)
             return 2
         for lang in langs:
@@ -422,13 +486,26 @@ def main():
                 results.setdefault(orient, {}).setdefault(lang, {"__lang__": {
                     "status": "fail", "notes": f"switch failed: {json.dumps(r)[:120]}"}})
                 continue
-            if not wait_ready():
+            if not wait_ready(want_size=(w, h)):
                 results.setdefault(orient, {}).setdefault(lang, {"__lang__": {
                     "status": "fail", "notes": "scene never settled after switch"}})
                 continue
             print(f"== {orient}/{lang}", flush=True)
+            healed = False
             for wnd in windows:
                 resp = api(f"/debug/open_window?wnd={wnd}")
+                if "not initialized" in str(resp.get("error", "")):
+                    # boot race: get_game_state says hero but Dungeon.level
+                    # lands a frame later - wait and retry once
+                    time.sleep(2)
+                    resp = api(f"/debug/open_window?wnd={wnd}")
+                if resp.get("success") and resp.get("window") is None and not healed:
+                    # no-window = the paused-loop signature (focus loss wedges
+                    # ui tasks on builds without the drain fix): resume and
+                    # retry once before calling it a failure
+                    healed = True
+                    wedge_heal()
+                    resp = api(f"/debug/open_window?wnd={wnd}")
                 if do_shots:
                     # throwaway capture flushes a full frame, the second one is kept
                     get("/debug/screenshot", timeout=20)
@@ -443,6 +520,20 @@ def main():
                        "settled": resp.get("_settled"),
                        "window_class": (resp.get("audit") or {}).get("class"),
                        "texts": len((resp.get("audit") or {}).get("texts", []))}
+                if status == "fail":
+                    # keep the full element-rect map of a failing window in the
+                    # report: the geometry evidence replaces the eyeball/vision
+                    # pass for triage (which widget, where, how big)
+                    try:
+                        tree = api("/debug/ui_tree")
+                        cls = rec["window_class"]
+                        for win in (tree or {}).get("windows", []):
+                            if win.get("class") == cls or cls is None:
+                                rec["elementRects"] = win.get("elementRects", [])
+                                rec["textDetails"] = win.get("texts", [])
+                                break
+                    except Exception:
+                        pass
                 shot_path = os.path.join(shots_dir, orient, lang, wnd + ".png")
                 if do_shots and (status == "fail" or lang in VISION_LANGS):
                     png = get("/debug/screenshot", timeout=20)
@@ -506,6 +597,7 @@ def main():
     meta = {"date": time.strftime("%Y-%m-%d %H:%M"), "langs": langs,
             "orients": [o[0] for o in ORIENTS], "windows": windows,
             "combos_run": combos_run, "combos_failed": combos_failed,
+            "registry_note": registry_note,
             "vision_shots": len(vision_jobs), "skipped": SKIPPED}
     report = {"meta": meta, "results": results,
               "by_window": by_window, "by_lang": by_lang,

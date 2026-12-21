@@ -155,6 +155,44 @@ public class GameLoop {
         return latch.getCount() == 0;
     }
 
+    /**
+     * Run every pending ui task WITHOUT the surrounding frame (update/draw
+     * stay frozen). The platform loops skip onFrame while paused, and a
+     * paused desktop window (focus loss - a QA harness resize steals focus
+     * mid-sweep) used to wedge every debug endpoint for the 5s wait per
+     * call, mass-failing whole audit passes (bd hpa1): the paused early
+     * return in the platform Game.render calls this, so endpoints stay
+     * answerable while the game itself is paused.
+     */
+    public void drainUiTasksOnly() {
+        Runnable task;
+        // uiTasks are UI-originated game mutations (window buttons, debug
+        // endpoints) - part of the causal chain, so they draw from the
+        // seeded stream like the logic step itself. stepLock serializes
+        // against the in-flight logic step: the paused callers have no
+        // lock held yet, the onFrame caller re-enters its own monitor.
+        synchronized (stepLock) {
+            Random.enterDeterministicScope();
+            try {
+                while ((task = uiTasks.poll()) != null) {
+                    try {
+                        task.run();
+                    } catch (Throwable t) {
+                        // a bad UI task must not kill the render thread:
+                        // nothing catches above the loop, a thrown task
+                        // wedged the whole game silently (a black screen
+                        // with the web server still answering) - log and
+                        // keep draining
+                        EventCollector.logException(t);
+                        GLog.w("UI task failed: %s", t.toString());
+                    }
+                }
+            } finally {
+                Random.exitDeterministicScope();
+            }
+        }
+    }
+
     static public Future<?> stepExecute(Runnable task) {
         return instance().stepExecutor.submit(task);
     }
@@ -262,28 +300,7 @@ public class GameLoop {
 
         synchronized (stepLock) {
             if (framesSinceInit > 2) {
-                Runnable task;
-                // uiTasks are UI-originated game mutations (window buttons, debug
-                // endpoints) - part of the causal chain, so they draw from the
-                // seeded stream like the logic step itself
-                Random.enterDeterministicScope();
-                try {
-                    while ((task = uiTasks.poll()) != null) {
-                        try {
-                            task.run();
-                        } catch (Throwable t) {
-                            // a bad UI task must not kill the render thread:
-                            // nothing catches above the loop, a thrown task
-                            // wedged the whole game silently (a black screen
-                            // with the web server still answering) - log and
-                            // keep draining
-                            EventCollector.logException(t);
-                            GLog.w("UI task failed: %s", t.toString());
-                        }
-                    }
-                } finally {
-                    Random.exitDeterministicScope();
-                }
+                drainUiTasksOnly();
 
                 if (!Game.softPaused && loadingOrSaving.get() == 0) {
                     try {

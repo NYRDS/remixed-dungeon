@@ -54,6 +54,14 @@ public class Touchscreen {
             down = true;
         }
 
+        // debug/tests (/debug/window_tap): a synthetic tap at screen pixel
+        // coords, dispatched straight onto the event signal like a real one
+        public Touch(float sx, float sy) {
+            start = new PointF(sx, sy);
+            current = new PointF(sx, sy);
+            down = true;
+        }
+
         public void update(PointerEvent e) {
             current.set(e.x, e.y);
         }

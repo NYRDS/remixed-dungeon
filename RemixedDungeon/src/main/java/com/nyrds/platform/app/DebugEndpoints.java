@@ -30,8 +30,10 @@ import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.pixeldungeon.windows.WndInstallingMod;
 import com.nyrds.pixeldungeon.windows.WndLibrary;
 import com.nyrds.platform.compatibility.RectF;
+import com.nyrds.platform.game.Game;
 import com.nyrds.platform.gfx.BitmapData;
 import com.nyrds.platform.gl.Texture;
+import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.platform.storage.SaveUtils;
 import com.nyrds.util.ModdingMode;
 import com.nyrds.util.Mods;
@@ -88,6 +90,8 @@ import com.watabou.pixeldungeon.windows.WndTitledMessage;
 import com.watabou.pixeldungeon.windows.elements.GenericInfo;
 import com.watabou.utils.Bundle;
 import com.watabou.pixeldungeon.utils.StateHash;
+import com.watabou.utils.Point;
+import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 import fi.iki.elonen.NanoHTTPD;
 import java.io.ByteArrayInputStream;
@@ -3410,6 +3414,156 @@ public class DebugEndpoints {
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", holder[0].toString());
     }
 
+    // the /debug/open_window registry: every sweepable window name, one entry
+    // per case in the switch below. SINGLE SOURCE OF TRUTH for the harnesses -
+    // /debug/window_list serves it, so ui_audit.py never hardcodes the list
+    // and a new case here is swept automatically. Keep in sync with the switch.
+    public static final String[] OPEN_WINDOW_REGISTRY = {
+        // --- scripted lua windows (migration r1..r7 + s2..s6) ---
+        "chooseway_lua", "chooseway_lua_lich", "tileskind_lua", "balance_lua",
+        "stepontrap_lua", "chasmjump_lua", "resurrect_lua", "resurrect_lua_necro",
+        "portal_lua", "portal_lua_return", "trade_buy_lua", "trade_sell_lua",
+        "tabs_lua", "scroll_lua",
+        "infoitem_lua", "infoitem_up_lua", "infoitem_heap_lua", "infocell_lua",
+        "badge_lua", "classwnd_lua", "classwnd_mastery_lua",
+        "charwnd_lua", "charwnd_mob_lua", "catalogus_lua",
+        "petbag", "petoptions", "petselect", "wndpetitem_lua", "wndpetquantity_lua",
+        "herobag", "wnditem_lua", "wndjournal_lua", "wndbuffinfo_lua",
+        "wndherospells_lua", "wndspellinfo_lua", "wndlibrarycatalogue_lua",
+        "wnditemalchemy_lua", "wndalchemy_lua", "wndrecipechecker_lua",
+        "wndselectlanguage_lua", "wndingamemenu_lua", "wndsettingsingame_lua",
+        "wndinuigsettings_lua", "wnduigsettings_lua", "wndgameplaysettings_lua",
+        "wndgameplaycustomization_lua", "wnddifficultyoptions_lua",
+        "wndshopoptions_lua", "wndsaveslotselect_lua", "wndrankingloading_lua",
+        "settings",
+        // --- remaining java windows (stays-java set) ---
+        "optionstest", "msgtest", "msgplain", "infotest",
+        "error_wnd", "story_wnd", "keys_wnd", "quest_wnd", "library_wnd",
+        "hats_wnd", "hatinfo_wnd", "premiumsettings_wnd", "donate_wnd",
+        "cryptodonate_wnd", "dontlikeads_wnd", "modselect_wnd", "modinfo_wnd",
+        "installingmod_wnd",
+    };
+
+    // /debug/resume_game - un-pause the platform loop. The desktop window
+    // pauses on focus loss (a harness-driven window resize steals focus) and
+    // a paused loop renders no frames, so /debug/screenshot would hand back a
+    // stale framebuffer forever. resume() touches GL (SystemText invalidate),
+    // so it runs on the render thread through the ui task queue - the queue
+    // drains while paused (GameLoop.drainUiTasksOnly), which is exactly the
+    // state this endpoint exists to leave.
+    public static NanoHTTPD.Response handleDebugResumeGame(NanoHTTPD.IHTTPSession session) {
+        if (Game.instance() == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.SERVICE_UNAVAILABLE, "application/json",
+                "{\"error\":\"no game instance\"}");
+        }
+        boolean wasPaused = Game.isPaused();
+        boolean done = GameLoop.pushUiTaskAndWait(() -> {
+            if (Game.isPaused()) {
+                Game.instance().resume();
+            }
+        });
+        if (!done) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.SERVICE_UNAVAILABLE, "application/json",
+                "{\"error\":\"game loop not draining uiTasks - resume not applied\"}");
+        }
+        JSONObject resp = new JSONObject();
+        resp.put("success", true);
+        resp.put("wasPaused", wasPaused);
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
+    }
+
+    // /debug/window_list - the open_window registry as JSON. The sweep
+    // harnesses derive their window set from this; a registry/switch drift
+    // shows up as an unknown-wnd error instead of a silently unswept window.
+    public static NanoHTTPD.Response handleDebugWindowList(NanoHTTPD.IHTTPSession session) {
+        JSONArray arr = new JSONArray();
+        for (String wnd : OPEN_WINDOW_REGISTRY) {
+            arr.put(wnd);
+        }
+        JSONObject resp = new JSONObject();
+        resp.put("success", true);
+        resp.put("windows", arr);
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
+    }
+
+    // /debug/window_tap?x=&y=[&screen=1] - a synthetic tap through the REAL
+    // input path (Touchscreen.event), like a finger on the display. x/y are
+    // window-local UI units - the same numbers /debug/ui_tree reports - so a
+    // test can tap any dumped element (button label, tab, grid cell) without
+    // a vision model. screen=1 takes raw framebuffer pixels instead. The tap
+    // is converted through the top window's own camera (windows may live on
+    // a resized camera), and the response names the deepest element hit.
+    public static NanoHTTPD.Response handleDebugWindowTap(NanoHTTPD.IHTTPSession session) {
+        float x = Float.NaN, y = Float.NaN;
+        boolean screenUnits = false;
+        try {
+            String query = session.getQueryParameterString();
+            if (query != null) {
+                for (String param : query.split("&")) {
+                    if (param.startsWith("x=")) {
+                        x = Float.parseFloat(URLDecoder.decode(param.substring(2), "UTF-8"));
+                    } else if (param.startsWith("y=")) {
+                        y = Float.parseFloat(URLDecoder.decode(param.substring(2), "UTF-8"));
+                    } else if (param.equals("screen=1")) {
+                        screenUnits = true;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                createErrorResponse("Bad x/y: " + e.getMessage()).toString());
+        }
+        if (Float.isNaN(x) || Float.isNaN(y)) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
+                "{\"error\":\"Missing x/y (window-local UI units; add screen=1 for framebuffer px)\"}");
+        }
+
+        final float fx = x, fy = y;
+        final boolean screenPx = screenUnits;
+        final JSONObject[] holder = new JSONObject[1];
+        GameLoop.pushUiTaskAndWait(() -> {
+            try {
+                Window top = UiAudit.topWindow();
+                Camera cam = top != null ? top.camera() : PixelScene.uiCamera;
+                if (cam == null) {
+                    holder[0] = createErrorResponse("no scene to tap");
+                    return;
+                }
+                Point sp = screenPx ? new Point(Math.round(fx), Math.round(fy)) : cam.cameraToScreen(fx, fy);
+
+                JSONObject resp = new JSONObject();
+                resp.put("success", true);
+                JSONObject tapped = new JSONObject();
+                tapped.put("x", sp.x);
+                tapped.put("y", sp.y);
+                resp.put("screenPoint", tapped);
+                if (top != null) {
+                    // what the tap will land on, in the dump's window-local
+                    // units - computed BEFORE the dispatch: the tap usually
+                    // closes the window and hides its content
+                    PointF local = cam.screenToCamera(sp.x, sp.y);
+                    JSONObject hit = UiAudit.elementAt(top, local.x, local.y);
+                    if (hit != null) {
+                        resp.put("hit", hit);
+                    }
+                }
+
+                Touchscreen.Touch touch = new Touchscreen.Touch(sp.x, sp.y);
+                Touchscreen.event.dispatch(touch);
+                Touchscreen.event.dispatch(touch.up());
+
+                holder[0] = resp;
+            } catch (Exception e) {
+                holder[0] = createErrorResponse("window_tap failed: " + e.getMessage());
+            }
+        });
+        if (holder[0] == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+                "{\"error\":\"ui task not executed within timeout\"}");
+        }
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", holder[0].toString());
+    }
+
     public static NanoHTTPD.Response handleDebugOpenWindow(NanoHTTPD.IHTTPSession session) {
         try {
             String query = session.getQueryParameterString();
@@ -3437,6 +3591,9 @@ public class DebugEndpoints {
             final String[] result = new String[3];
             final JSONObject[] auditHolder = new JSONObject[1];
             final ScriptedWindow[] scriptedSample = new ScriptedWindow[1];
+            // elements=1: include the full element-rect map in the audit
+            // (default off - the sweep harness carries this response 3300x)
+            final boolean withRects = query != null && query.contains("elements=1");
 
             GameLoop.pushUiTaskAndWait(() -> {
                 // one sample at a time: hide whatever the previous open_window
@@ -4294,7 +4451,7 @@ public class DebugEndpoints {
                     sample = lastSampleWindow;
                 }
                 if (sample != null) {
-                    auditHolder[0] = UiAudit.dumpWindow(sample);
+                    auditHolder[0] = UiAudit.dumpWindow(sample, withRects);
                     if (sample instanceof ScriptedWindow) {
                         scriptedSample[0] = (ScriptedWindow) sample;
                     }

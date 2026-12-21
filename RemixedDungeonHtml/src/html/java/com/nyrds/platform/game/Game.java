@@ -184,6 +184,9 @@ public class Game implements ApplicationListener, InputProcessor {
                 resume();
             } else {
                 gameLoop.framesSinceInit = 0;
+                // hidden tab: no update/draw, but the debug endpoints' uiTasks
+                // still drain (bd hpa1)
+                gameLoop.drainUiTasksOnly();
                 return;
             }
         }
