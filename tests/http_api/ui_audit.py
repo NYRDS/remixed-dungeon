@@ -283,6 +283,59 @@ def qwen_vision(png_bytes, wnd, lang, orient, timeout_s=90):
         return f"VISION-ERROR: {str(e)[:120]}"
 
 
+# open_window answers before the first layout pass and /debug/screenshot can
+# hand back a half-rendered frame (dim layer + empty window body): this much
+# idle time lets the layout, the scroll zones and the frame settle (bd k4ps)
+SETTLE_S = 0.45
+
+
+SETTLED_GAME = {}
+
+
+def settled_view(resp):
+    """The opened window's geometry read back AFTER the layout settled.
+
+    The open_window audit is computed at construction time: a flexible scroll
+    zone or a tab strip resizes the window afterwards, so a 120x20 "fits"
+    verdict could hide a window drawn past the screen edges. Returns the
+    ui_tree entry of the opened window (topmost match on its class), or None.
+    """
+    try:
+        tree = api("/debug/ui_tree")
+    except Exception:
+        return None
+    wins = (tree or {}).get("windows") or []
+    if not wins:
+        return None
+    SETTLED_GAME.clear()
+    SETTLED_GAME.update(zip(("w", "h"), (tree.get("game") or "0x0").split("x")))
+    cls = (resp.get("audit") or {}).get("class")
+    top = None
+    for w in wins:
+        if not cls or w.get("class") == cls:
+            top = w  # the last match is the topmost one
+    return top or wins[-1]
+
+
+def merge_settled(resp, view):
+    """Fold the settled geometry into the open_window response for classify().
+    Returns a note when the drawn size differs from the reported one."""
+    if not view:
+        return ""
+    a = resp.setdefault("audit", {})
+    if view.get("violations"):
+        a["violations"] = (a.get("violations") or "") + ("; " if a.get("violations") else "") + view["violations"]
+    if view.get("fits") is not None:
+        resp["fits"] = view["fits"]
+    a["width"], a["height"] = view.get("width"), view.get("height")
+    drawn = "%sx%s" % (view.get("width"), view.get("height"))
+    rec = {"settled_size": drawn, "screen_rect": view.get("screenRect"), "overflow": view.get("overflow", "")}
+    resp["_settled"] = rec
+    if str(resp.get("size")) not in (drawn, "None"):
+        return "resized after open: %s -> %s" % (resp.get("size"), drawn)
+    return ""
+
+
 def classify(resp):
     """Geometry verdict from the open_window response. Returns (status, notes)."""
     if not resp.get("success"):
@@ -301,6 +354,18 @@ def classify(resp):
     if a.get("width") is not None and a.get("height") is not None:
         if a["width"] <= 1 or a["height"] <= 1:
             notes.append("degenerate window size %sx%s" % (a["width"], a["height"]))
+    # the tab strip hangs below the box, the chrome around it: a window whose
+    # chrome rect leaves the canvas is drawn cut even when "fits" says yes
+    # screenRect and the game size share the framebuffer pixel units (the
+    # "ui" field is ui-camera units, a different scale)
+    rect = (resp.get("_settled") or {}).get("screen_rect")
+    if rect and SETTLED_GAME.get("w", "").isdigit():
+        gw, gh = int(SETTLED_GAME["w"]), int(SETTLED_GAME["h"])
+        if rect["x"] < 0 or rect["y"] < 0 or rect["x"] + rect["w"] > gw or rect["y"] + rect["h"] > gh:
+            notes.append("chrome outside the canvas: rect %s vs game %dx%d" % (rect, gw, gh))
+    resized = (resp.get("_settled") or {}).get("resized_note")
+    if resized:
+        notes.append(resized)
     return ("fail" if notes else "pass"), "; ".join(notes)
 
 
@@ -364,9 +429,18 @@ def main():
             print(f"== {orient}/{lang}", flush=True)
             for wnd in windows:
                 resp = api(f"/debug/open_window?wnd={wnd}")
+                if do_shots:
+                    # throwaway capture flushes a full frame, the second one is kept
+                    get("/debug/screenshot", timeout=20)
+                time.sleep(SETTLE_S)
+                view = settled_view(resp)
+                resized_note = merge_settled(resp, view)
+                if view is not None:
+                    resp["_settled"]["resized_note"] = resized_note
                 status, notes = classify(resp)
                 rec = {"status": status, "notes": notes,
                        "size": resp.get("size"),
+                       "settled": resp.get("_settled"),
                        "window_class": (resp.get("audit") or {}).get("class"),
                        "texts": len((resp.get("audit") or {}).get("texts", []))}
                 shot_path = os.path.join(shots_dir, orient, lang, wnd + ".png")

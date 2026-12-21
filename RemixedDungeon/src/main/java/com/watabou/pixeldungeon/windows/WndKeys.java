@@ -29,7 +29,9 @@ import org.jetbrains.annotations.NotNull;
 @LuaInterface
 public class WndKeys extends Window {
 
-	private static final int WIDTH = 150;
+	// clamped per instance: the window lays out in defaultZoom units and
+	// 150 ran past a narrow portrait canvas (title cut at the left edge)
+	private final int wndWidth;
 	private static final int ROW_HEIGHT = 16;
 
 	private final Component rows = new Component();
@@ -44,15 +46,17 @@ public class WndKeys extends Window {
 	public WndKeys() {
 		super();
 
+		wndWidth = WndHelper.getLimitedWidth(150);
+
 		title = PixelScene.createMultiline(StringsManager.getVar(R.string.WndKeys_Title), GuiProperties.titleFontSize());
-		title.maxWidth(WIDTH - MARGIN * 2);
+		title.maxWidth(wndWidth - MARGIN * 2);
 		title.setX(MARGIN);
 		title.setY(MARGIN);
 		title.hardlight(TITLE_COLOR);
 		add(title);
 
 		prompt = PixelScene.createMultiline("", GuiProperties.regularFontSize());
-		prompt.maxWidth(WIDTH - MARGIN * 2);
+		prompt.maxWidth(wndWidth - MARGIN * 2);
 		prompt.setX(MARGIN);
 		prompt.setY(title.bottom() + MARGIN);
 		prompt.setVisible(false);
@@ -93,12 +97,12 @@ public class WndKeys extends Window {
 
 		for (KeyBindings.Action action : KeyBindings.Action.values()) {
 			RedButton row = rebindingRow(action);
-			row.setRect(0, y, WIDTH - MARGIN * 2, ROW_HEIGHT);
+			row.setRect(0, y, wndWidth - MARGIN * 2, ROW_HEIGHT);
 			rows.add(row);
 			y += ROW_HEIGHT + 1;
 		}
 
-		rows.setSize(WIDTH - MARGIN * 2, y);
+		rows.setSize(wndWidth - MARGIN * 2, y);
 
 		float zoneTop = MARGIN + title.height() + MARGIN + (prompt.isVisible() ? 20 : 0);
 		float resetH = ROW_HEIGHT + 2;
@@ -111,7 +115,7 @@ public class WndKeys extends Window {
 			zone.camera = camera;
 			add(zone);
 		}
-		zone.setRect(MARGIN, zoneTop, WIDTH - MARGIN * 2, zoneH);
+		zone.setRect(MARGIN, zoneTop, wndWidth - MARGIN * 2, zoneH);
 
 		if (resetBtn == null) {
 			resetBtn = new RedButton(StringsManager.getVar(R.string.WndKeys_Reset)) {
@@ -125,9 +129,9 @@ public class WndKeys extends Window {
 			};
 			add(resetBtn);
 		}
-		resetBtn.setRect(MARGIN, zoneTop + zoneH + MARGIN, WIDTH - MARGIN * 2, resetH);
+		resetBtn.setRect(MARGIN, zoneTop + zoneH + MARGIN, wndWidth - MARGIN * 2, resetH);
 
-		resize(WIDTH, (int) (zoneTop + zoneH + MARGIN + resetH + MARGIN));
+		resize(wndWidth, (int) (zoneTop + zoneH + MARGIN + resetH + MARGIN));
 	}
 
 	// PageUp/PageDown page the list itself

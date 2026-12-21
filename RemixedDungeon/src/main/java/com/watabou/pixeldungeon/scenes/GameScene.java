@@ -162,7 +162,7 @@ public class GameScene extends PixelScene {
         toolbar.setRect(0, uiCamera.height - toolbar.height(), uiCamera.width, toolbar.height());
         attack.setPos(uiCamera.width - attack.width(), toolbar.top() - attack.height());
         resume.setPos(uiCamera.width - resume.width(), attack.top() - resume.height());
-        log.setRect(0, toolbar.top(), attack.left(), 0);
+        log.setRect(0, toolbar.contentTop(), attack.left(), 0);
         busy.setX(1);
         busy.setY(statusPane.bottom() + 2);
     }
@@ -339,7 +339,8 @@ public class GameScene extends PixelScene {
 
         log = new GameLog();
         log.camera = uiCamera;
-        log.setRect(0, toolbar.top(), attack.left(), 0);
+        // above the small action buttons, not just the quickslot strip (bd ini0)
+        log.setRect(0, toolbar.contentTop(), attack.left(), 0);
         if (!hideUI) add(log);
 
         if (Dungeon.depth < Statistics.deepestFloor) {

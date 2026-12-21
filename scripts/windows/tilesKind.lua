@@ -32,11 +32,14 @@ function tilesKind.make()
 
     return window.build{
         width      = WIDTH,
+        maxHeight  = RPD.WndHelper:getAlmostFullscreenHeight(),
         gap        = GAP,
         rows       = {
             { h = { { text = RPD.textById("WndTilesKind_Title"), size = "title" } }, align = "center" },
             { h = { { image = "ui/xyz_tiles.png" } }, align = "center" },
-            { h = { { text = RPD.textById("WndTilesKind_text") } }, align = "center" },
+            -- the text in the flexible scroll zone: a long locale ran the window
+        -- past the landscape canvas (ru: 169 of 160)
+        { scroll = { rows = { { h = { { text = RPD.textById("WndTilesKind_text") } }, align = "center" } } } },
             -- stacked full-width: side-by-side auto buttons overlap in the
             -- narrow window in RU ("Новый вид" cut behind "Классический вид")
             -- - the java original had the same wart, faithful until this fix

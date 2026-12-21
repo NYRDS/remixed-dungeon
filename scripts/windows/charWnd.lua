@@ -42,15 +42,19 @@ local function statsTab(chr, width)
         } }
     end
 
+    -- the stat rows live in the flexible scroll zone: a long locale ran the
+    -- page past the screen and the tab strip hung below it (bd bikk)
+    local stats = {}
     local pairs = RPD.CharUtils:statsPairs(chr)
     for i = 0, pairs:size() - 1 do
         local label, value = pairs:get(i):match("^(.*)|(.*)$")
         if label == "" and value == "" then
-            rows[#rows + 1] = { pad = 2 } -- the java group break
+            stats[#stats + 1] = { pad = 2 } -- the java group break
         else
-            rows[#rows + 1] = { h = { { text = label }, { text = value } }, align = "width" }
+            stats[#stats + 1] = { h = { { text = label }, { text = value } }, align = "width" }
         end
     end
+    rows[#rows + 1] = { scroll = { rows = stats } }
 
     -- the java tab ends with a final pos += GAP on top of the resize +GAP
     return { title = RPD.textById("WndHero_Stats"), padBottom = 6, rows = rows }
@@ -71,7 +75,8 @@ local function buffsTab(chr)
             },
         }
     end
-    return { title = RPD.textById("WndHero_Buffs"), padBottom = 2, rows = rows }
+    return { title = RPD.textById("WndHero_Buffs"), padBottom = 2,
+             rows = { { scroll = { rows = rows } } } }
 end
 
 local function descTab(chr, selector, width)
@@ -82,7 +87,9 @@ local function descTab(chr, selector, width)
     if chr ~= selector then
         rows[3] = RPD.CharUtils:makeActionsBlock(width, chr, selector)
     end
-    return { title = RPD.textById("WndHero_Info"), padTop = 4, padBottom = 4, gap = 8, rows = rows }
+    -- the description scrolls, the title stays pinned above it
+    return { title = RPD.textById("WndHero_Info"), padTop = 4, padBottom = 4, gap = 8,
+             rows = { rows[1], { scroll = { rows = { rows[2], rows[3] }, gap = 8 } } } }
 end
 
 function charWnd.show(chr, selector)
@@ -105,10 +112,13 @@ function charWnd.show(chr, selector)
         RPD.CharUtils:markTarget(chr)
     end
 
+    -- the tab strip hangs BELOW the window box (25px, the java TAB_HEIGHT):
+    -- reserve it, or the strip leaves the screen on a short canvas
     local wnd = window.build{
-        width  = width,
-        id     = "charWnd",
-        tabs   = tabs,
+        width     = width,
+        maxHeight = RPD.WndHelper:getAlmostFullscreenHeight() - 25,
+        id        = "charWnd",
+        tabs      = tabs,
         onHide = function()
             RPD.CharUtils:clearMarkers()
         end,

@@ -9,6 +9,7 @@ import com.nyrds.pixeldungeon.windows.ScriptedWindow;
 import com.nyrds.pixeldungeon.windows.VBox;
 import com.nyrds.pixeldungeon.windows.VHBox;
 import android.view.KeyEvent;
+import com.nyrds.platform.game.RemixedDungeon;
 import com.nyrds.platform.input.Keys;
 import com.watabou.noosa.ui.Component;
 import com.watabou.pixeldungeon.Chrome;
@@ -293,5 +294,24 @@ public class Toolbar extends Component {
     @Override
     public float top() {
         return toolbar.top();
+    }
+
+    // where the free space above the toolbar really starts - for the game
+    // log. In landscape the small action buttons rise above the quickslot
+    // strip and a few px above top(), so log lines anchored at top() ran
+    // over the buttons once the log filled (bd ini0). Portrait stacks the
+    // buttons in a side column the log never crosses.
+    public float contentTop() {
+        float top = top();
+        if (!RemixedDungeon.landscape()) {
+            return top;
+        }
+        for (Tool tool : new Tool[]{btnWait, btnSearch, btnInfo, btnPetInventory, btnSpells, btnInventory}) {
+            // not laid out yet (before the first layout pass)
+            if (tool.isVisible() && tool.getY() > 0) {
+                top = Math.min(top, tool.top());
+            }
+        }
+        return top;
     }
 }

@@ -61,7 +61,7 @@ def process_xml(in_file_name:str, jsonData):
         entry_name = entry.get("name")
 
         if entry.tag == "string" and entry_name is not None:
-            jsonStr = (unescape(str(entry.text)).replace(r"\'", "'")
+            jsonStr = (unescape(entry.text or '').replace(r"\'", "'")
                        .replace(r"\’", "’")
                        .replace(r"\?", "?")
                        .replace(r"\ n","\n")

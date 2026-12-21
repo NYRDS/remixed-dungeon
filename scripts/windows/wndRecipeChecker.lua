@@ -45,17 +45,22 @@ function wndRecipeChecker.show(chr)
 				},
 			}
 		end
-		rows[#rows + 1] = { scroll = { rows = scrollRows, gap = 2, h = 150 } }
+		-- no fixed h: the flexible zone absorbs the maxHeight deficit (the
+		-- 150px zone ran the window past a short landscape canvas)
+		rows[#rows + 1] = { scroll = { rows = scrollRows, gap = 2 } }
 	end
 
 	return window.show{
-		id     = "wndRecipeChecker",
-		width  = 124,
-		padX   = 2,
-		gap    = 2,
-		rows   = {
+		id        = "wndRecipeChecker",
+		width     = RPD.WndHelper:getLimitedWidth(124), -- the portrait canvas is ~134 wide
+		padX      = 2,
+		gap       = 2,
+		maxHeight = RPD.WndHelper:getAlmostFullscreenHeight(),
+		rows      = {
 			{ text = "Available Recipes", size = "title", color = 0xCC33FF },
-			{ v = rows },
+			-- not nested in a v box: the flexible zone must belong to the
+			-- window body to take the cap
+			rows[1],
 		},
 	}
 end

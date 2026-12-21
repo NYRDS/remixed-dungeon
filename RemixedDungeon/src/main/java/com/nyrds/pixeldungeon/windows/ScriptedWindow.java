@@ -1274,6 +1274,19 @@ public class ScriptedWindow extends Window {
         }
     }
 
+    // debug: the label fit state of every button, '|' separated
+    @LuaInterface
+    public String debugButtonFits() {
+        StringBuilder sb = new StringBuilder();
+        for (SButton b : buttons) {
+            if (sb.length() > 0) {
+                sb.append('|');
+            }
+            sb.append(b.debugFit());
+        }
+        return sb.toString();
+    }
+
     // debug/tests: the number of grid cells built (0 without a grid row)
     @LuaInterface
     public int debugCellCount() {

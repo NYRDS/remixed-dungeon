@@ -29,7 +29,9 @@ function resurrect.show(ankh)
     end
 
     return window.show{
-        width = 160, -- the java original was fullscreen-width: one long text
+        -- clamped to the canvas: a portrait phone canvas is ~134 wide and
+        -- the fixed 160 window lost both edges (bd 6i2a)
+        width = RPD.WndHelper:getLimitedWidth(160), -- the java original was fullscreen-width: one long text
                      -- line, cramped edges; 160 wraps the message to 2-3 lines
         modal = true,
         padX  = 2,

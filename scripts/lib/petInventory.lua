@@ -34,8 +34,14 @@ function petInventory.hpTitle(pet)
 	if hp < maxHp then
 		color = hp > maxHp / 2 and 0xFFFF44 or 0xFF4444
 	end
+	-- ASCII-only capitalization: string.sub counts BYTES, sub(1, 1) of a
+	-- Cyrillic/CJK name is half a code point and rendered as tofu boxes
+	-- ("зомби" came out as 6 garbage glyphs). Non-ASCII mob names are
+	-- capitalized by their translation already
 	local name = pet:getName()
-	name = name:sub(1, 1):upper() .. name:sub(2)
+	if name:byte(1) ~= nil and name:byte(1) < 128 then
+		name = name:sub(1, 1):upper() .. name:sub(2)
+	end
 	return {
 		text  = string.format("%s HP: %d/%d", name, hp, maxHp),
 		color = color,

@@ -3440,9 +3440,14 @@ public class DebugEndpoints {
 
             GameLoop.pushUiTaskAndWait(() -> {
                 // one sample at a time: hide whatever the previous open_window
-                // call (or the game) left on the scene
-                Window prev = UiAudit.topWindow();
-                if (prev != null) {
+                // call (or the game) left on the scene - the WHOLE stack, a
+                // popup opened over a bag hid alone and the bag stayed under
+                // every later sample (its title read as part of the pet bag)
+                for (int i = 0; i < 10; i++) {
+                    Window prev = UiAudit.topWindow();
+                    if (prev == null) {
+                        break;
+                    }
                     prev.hide();
                 }
                 Hero hero = Dungeon.hero();

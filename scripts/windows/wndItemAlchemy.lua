@@ -136,6 +136,9 @@ function wndItemAlchemy.show(baseItem, chr, selectedIdx)
 	else
 		rows[#rows + 1] = { text = RPD.textById("WndItemAlchemy_SelectRecipe"), maxWidth = width - 8 }
 	end
+	-- the wrapped description's last line sat flush on the button row (the
+	-- box gap is 1px, the descenders hung under the buttons, bd xm5y)
+	rows[#rows + 1] = { pad = 2 }
 
 	-- consume + produce; re-show while any recipe for this item stays brewable
 	local function transmute(times)

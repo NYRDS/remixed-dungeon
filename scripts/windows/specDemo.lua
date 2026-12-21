@@ -27,7 +27,7 @@ end
 -- button per page (buttons number across pages in document order)
 function specDemo.showTabs()
     return window.show{
-        width = 160,
+        width = RPD.WndHelper:getLimitedWidth(160), -- the canvas is narrower in portrait
         id    = "specDemoTabs",
         tabs  = {
             {

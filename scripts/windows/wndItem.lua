@@ -70,9 +70,12 @@ function wndItem.show(item, actor, withActions)
 
 	if #buttons > 0 then
 		-- the java WndItem flows the action buttons side-by-side (VHBox rows
-		-- that evenly fill the width): up to three per row
-		for i = 1, #buttons, 3 do
-			local count = math.min(3, #buttons - i + 1)
+		-- that evenly fill the width): up to three per row. Portrait (a 120
+		-- wide window) keeps two per row - thirds left ~30px per label and
+		-- long-locale actions broke mid-word ("ВЫЛОЖ/ИТЬ", bd lsb9)
+		local perRow = RPD.RemixedDungeon:landscape() and 3 or 2
+		for i = 1, #buttons, perRow do
+			local count = math.min(perRow, #buttons - i + 1)
 			local widthKey
 			if count == 1 then widthKey = nil -- full width (the default)
 			elseif count == 2 then widthKey = "half"

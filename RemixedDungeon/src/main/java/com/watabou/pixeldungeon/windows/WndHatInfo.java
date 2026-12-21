@@ -120,8 +120,10 @@ public class WndHatInfo extends Window {
 		//Resizing window - size to the content, capped by the screen; the
 		//description scroll zone absorbs whatever does not fit (the old fixed
 		//159 cap let the desc text AND the buy button hang below the window
-		//edge entirely, the button unreachable)
-		int needed = (int) (preview.bottom() + GAP + BUTTON_HEIGHT + GAP);
+		//edge entirely, the button unreachable). The description height is
+		//part of the content: without it a short desc got a 10px zone and its
+		//text spilled over the button (bd ckz8)
+		int needed = (int) (preview.bottom() + GAP + info.height() + GAP + BUTTON_HEIGHT + GAP);
 		int h = Math.min(needed, WndHelper.getAlmostFullscreenHeight());
 		float zoneTop = preview.bottom() + GAP;
 		float zoneH = h - zoneTop - BUTTON_HEIGHT - GAP * 2;
