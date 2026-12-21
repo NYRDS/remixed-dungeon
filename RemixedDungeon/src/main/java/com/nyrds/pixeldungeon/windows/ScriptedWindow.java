@@ -1094,7 +1094,9 @@ public class ScriptedWindow extends Window {
             boolean inside = false;
             // a Component keeps its own x/y apart from Visual's fields
             while (cur != null) {
-                if (cur instanceof Component) {
+                // a BasicBox child already carries the box offset - the box's
+                // own link is skipped (KeyNav.chainOffset)
+                if (cur instanceof Component && !(cur instanceof BasicBox)) {
                     x += ((Component) cur).getX();
                     y += ((Component) cur).getY();
                     w = ((Component) cur).width();
@@ -1196,6 +1198,54 @@ public class ScriptedWindow extends Window {
                 debugNavButtons((Group) gizmo, sb);
             }
         }
+    }
+
+    // debug/tests: the nav list as KeyNav sees it, screen order - "x,y wxh"
+    // per line (the rects nearest() compares)
+    @LuaInterface
+    public String debugNavScreenRects() {
+        KeyNav nav = createKeyNav();
+        StringBuilder sb = new StringBuilder();
+        for (Button b : debugNavList()) {
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            float[] r = nav.debugScreenRect(b);
+            sb.append(String.format(java.util.Locale.US, "%.0f,%.0f %.0fx%.0f", r[0], r[1], r[2], r[3]));
+        }
+        return sb.toString();
+    }
+
+    private java.util.List<Button> debugNavList() {
+        java.util.List<Button> out = new java.util.ArrayList<>();
+        debugCollect(this, out);
+        return out;
+    }
+
+    private static void debugCollect(Group group, java.util.List<Button> out) {
+        for (Gizmo gizmo : group.getMembersSnapshot()) {
+            if (gizmo instanceof Button) {
+                Button button = (Button) gizmo;
+                if (button.isVisible() && button.isActive() && button.isKeyNavigable()) {
+                    out.add(button);
+                }
+            }
+            if (gizmo instanceof Group) {
+                debugCollect((Group) gizmo, out);
+            }
+        }
+    }
+
+    // debug/tests: the dialog button under the keyboard cursor as
+    // "x,y wxh" (parent-relative), "" without one
+    @LuaInterface
+    public String debugKeyFocus() {
+        Button f = keyFocused();
+        if (f == null) {
+            return "";
+        }
+        return Math.round(f.getX()) + "," + Math.round(f.getY()) + " "
+                + Math.round(f.width()) + "x" + Math.round(f.height());
     }
 
     // debug/tests: per scroll zone "scrollY/zoneHeight/contentHeight"

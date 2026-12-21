@@ -2,6 +2,7 @@ package com.watabou.pixeldungeon.ui;
 
 import android.view.KeyEvent;
 import com.nyrds.pixeldungeon.game.KeyBindings;
+import com.nyrds.pixeldungeon.windows.BasicBox;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
@@ -121,6 +122,12 @@ public class KeyNav {
 	// the cursor stays
 	// buttons of one scene live in different cameras and zooms (the title
 	// dashboard vs the corner icons) - the cursor compares screen rects
+	// debug/tests: the rect the cursor's geometry works with, for a button
+	// of this owner (same chain sum as nearest())
+	public float[] debugScreenRect(Button b) {
+		return screenRect(b);
+	}
+
 	private static float[] screenRect(Button b) {
 		Camera c = b.camera();
 		Point p = c.cameraToScreen(rootX(b), rootY(b));
@@ -141,9 +148,16 @@ public class KeyNav {
 		return owner;
 	}
 
-	private static float sumAxis(Button b, boolean xAxis) {
+	// the x (or y) of a widget inside its camera owner's space: the chain
+	// sum below. A BasicBox (HBox/VBox/Selector) places its children at
+	// box.pos + offset - they carry the box's offset already - so the box's
+	// own link is skipped, or its offset counts twice
+	public static float chainOffset(Gizmo g, Gizmo owner, boolean xAxis) {
 		float sum = 0;
-		for (Gizmo g = b; g != null && g != cameraOwner(b); g = g.getParent()) {
+		for (; g != null && g != owner; g = g.getParent()) {
+			if (g instanceof BasicBox) {
+				continue;
+			}
 			if (g instanceof Component) {
 				sum += xAxis ? ((Component) g).getX() : ((Component) g).getY();
 			} else if (g instanceof Visual) {
@@ -151,6 +165,10 @@ public class KeyNav {
 			}
 		}
 		return sum;
+	}
+
+	private static float sumAxis(Button b, boolean xAxis) {
+		return chainOffset(b, cameraOwner(b), xAxis);
 	}
 
 	private static float rootX(Button b) {

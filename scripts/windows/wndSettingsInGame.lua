@@ -80,7 +80,7 @@ end
 
 -- the java zoom handler: retarget the main camera and remember the delta
 function wndSettingsInGame.zoom(value)
-    Camera.main:zoom(value)
+    Camera.main:setZoom(value)
     GamePreferences:zoom(value - PixelScene.defaultZoom)
 end
 

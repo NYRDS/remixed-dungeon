@@ -149,6 +149,13 @@ public class Camera extends Gizmo {
 			scroll.x + width / 2, 
 			scroll.y + height / 2 );
 	}
+
+	// lua-facing twin: luajava resolves the public field `zoom` before the
+	// method, so Camera.main:zoom(v) from a script calls a number
+	@LuaInterface
+	public void setZoom( float value ) {
+		zoom( value );
+	}
 	
 	public void zoom( float value, float fx, float fy ) {
 		
