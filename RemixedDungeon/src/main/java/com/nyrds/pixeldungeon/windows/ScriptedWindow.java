@@ -953,8 +953,11 @@ public class ScriptedWindow extends Window {
         case KeyEvent.KEYCODE_DPAD_CENTER:
             if (focusedCell != null) {
                 focusedCell.activate();
+                return true;
             }
-            return true;
+            // no cell cursor: the button cursor's Enter (plain buttons and
+            // image buttons - the spell book has no grid)
+            return super.onKeyPressed(code);
         case KeyEvent.KEYCODE_B:
             if (focusedCell != null) {
                 focusedCell.bindQuickslot();

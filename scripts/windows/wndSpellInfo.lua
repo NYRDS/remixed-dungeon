@@ -24,6 +24,16 @@ function wndSpellInfo.show(spell, hero)
 			imageButton = {
 				icon     = Icons:get(Icons.BTN_TARGET),
 				onClick  = function()
+					-- the java window hid itself and its owner before the
+					-- targeting started; left open they covered the crosshair
+					-- and swallowed the arrows and Enter
+					local registry = _G.ScriptedWindows or {}
+					for _, id in ipairs({ "wndSpellInfo", "wndHeroSpells" }) do
+						local w = registry[id]
+						if w ~= nil then
+							w:hide()
+						end
+					end
 					RPD.SpellHelper:castSpell(hero, spell)
 				end,
 			},
