@@ -22,7 +22,8 @@ printf exactly as before. Every existing call site is therefore compatible.
 | `{1:obj}` | the argument in a grammatical role | `{0} ударил {1:obj}` |
 | `{0:#Nlg_Points}` | a count with the right plural form | `… is {0:#Nlg_Points} per hit.` |
 
-Roles in use: `obj` (direct object), `gen` ("of"), `dat`, `abl` ("from"), `loc`;
+Roles in use: `obj` (direct object), `gen` ("of"), `dat`, `abl` ("from"), `loc`,
+`indef` (the noun phrase with its indefinite article, "un rat");
 Korean adds `subj` and `topic` (particles, glued to the word - the template
 carries the space after the slot). A role on a plain string is ignored except
 for the rule languages below.
@@ -175,7 +176,7 @@ the live locale, in this order:
 | Suffix | Property | Languages that need it |
 |---|---|---|
 | `_m` `_f` `_n` | gender of the subject | ru, uk, pl (all three: uderzył / uderzyła / uderzyło); ar, he (`_m` `_f` only: قتلك / قتلتك, הביס / הביסה) |
-| `_p2` | second person: the hero is the subject | ar, he, fr, it, es, pt-rBR, nl, de, el, tr, hu ("vous frappez", "sen vurdun", "eltaláltad") |
+| `_p2` | second person: the hero is the subject | ar, he, fr, it, es, pt-rBR, nl, de, el, tr, hu ("vous frappez", "sen vurdun", "eltaláltál").  Shipped 2026-12-22 (bd c1no); el drops the hero slot (Greek pro-drop), hu conjugates the indefinite form with `egy` in the template |
 
 Not needed: en, tr, hu, ja, ko, vi, in, ms, zh-rCN, zh-rTW for gender;
 ru, uk, pl, en, ja, ko, zh, vi, in, ms for person (the past-tense verb does not
@@ -210,7 +211,7 @@ desktop, headless and translation-pack builds.
 | Property | Where it exists in the locale set | Needed? |
 |---|---|---|
 | Animacy | ru, uk: accusative of an animate masculine is the genitive; pl: plural masculine splits into personal and non-personal | Not as a flag. ru/uk are baked into each stored `<Kind>_Name_Objective`; pl would need it only for a plural subject, which no template has |
-| Noun class of a kind (the article of a name) | de and nl (der/die/das, de/het), el (ο/η/το), es, fr, it, pt-rBR (un/una, le/la, il/lo/la, o/a) | Not yet. Item sentences hard-code one form ("a/az %s" in hu, "Eine typische {0}" in de, "Typowa {0}" in pl) and are wrong for kinds of another class. The fix is a stored article or adjective form per kind (`<Kind>_Name_Indef`), not a suffix |
+| Noun class of a kind (the article of a name) | de and nl (der/die/das, de/het), el (ο/η/το), es, fr, it, pt-rBR (un/una, le/la, il/lo/la, o/a) | The mob object of the hero-as-attacker lines is stored per kind (`<Kind>_Name_Indef`, `{1:indef}`) in fr, it, es, pt-rBR, nl and de - `nlg_forms.py --lang indef` generates it from the head-noun gender table, de also stores the dative for the theft victim.  Still open: the definite article (mob-vs-mob lines, `Mob_Attacking`), the item articles (the stolen object), the el articles, and the item sentences that hard-code one form ("a/az %s" in hu, "Eine typische {0}" in de, "Typowa {0}" in pl) |
 | Number of the subject | every language that agrees: plural verb forms, ar and he also dual | Not yet: no template names several beings. It would be `_pl` in the same lookup |
 | Gender of the hero as a second-person subject | ar, he | No: differs only in unwritten marks |
 | Register | ko and ja use one polite form; vi picks a pronoun (bạn / ngươi) | No: fixed per template |

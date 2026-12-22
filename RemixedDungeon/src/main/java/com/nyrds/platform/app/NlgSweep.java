@@ -42,10 +42,14 @@ public final class NlgSweep {
     private NlgSweep() {}
 
     // message key, then who plays each slot (0 = the swept kind, 1 = the hero, 2 = an item);
-    // the grammatical role of every slot is read from the template itself
+    // the grammatical role of every slot is read from the template itself.
+    // A hero-first row renders the _p2 variant: the hero is the subject, the
+    // kind stands in the object role (indef where the language stores it)
     private static final String[][] MESSAGES = {
             {"Char_Hit", "0", "1"},
+            {"Char_Hit", "1", "0"},
             {"Char_Defeat", "0", "1"},
+            {"Char_Defeat", "1", "0"},
             {"Char_Kill", "0"},
             {"Char_Stole", "0", "2", "1"},   // thief -> you
             {"Char_Stole", "1", "2", "0"},   // you -> kind
@@ -179,8 +183,17 @@ public final class NlgSweep {
             for (String[] message : MESSAGES) {
                 // gender variants for the *_0/_1/_2 arrays, a single pass for plain keys
                 boolean indexed = message[0].startsWith("Char_");
+                boolean heroFirst = message[1].equals("1");
                 for (int gender = 0; gender < (indexed ? 3 : 1); gender++) {
-                    String tpl = indexed ? template(message[0], gender) : StringsManager.getVar(message[0]);
+                    if (heroFirst && gender == 0) {
+                        continue;   // no neuter hero: the masculine and feminine ones render
+                    }
+                    String tpl;
+                    if (heroFirst) {
+                        tpl = Nlg.template(message[0], gender, true);
+                    } else {
+                        tpl = indexed ? template(message[0], gender) : StringsManager.getVar(message[0]);
+                    }
                     if (tpl.isEmpty()) {
                         issue(failures, lang, message[0] + "_" + gender, "", "no_template", "hard");
                         continue;
@@ -188,7 +201,7 @@ public final class NlgSweep {
                     String[] roles = Nlg.rolesOf(tpl);   // the roles come from the template itself
                     for (Named kind : kinds) {
                         Named[] who = {kind, hero, item};
-                        Named attacker = gender == kind.gender ? kind : genders[gender];
+                        Named attacker = heroFirst ? hero : (gender == kind.gender ? kind : genders[gender]);
                         int argc = message.length - 1;
                         Named[] args = new Named[argc];
                         for (int i = 0; i < argc; i++) {
@@ -225,7 +238,8 @@ public final class NlgSweep {
                                 }
                             }
                         }
-                        if (kinds.indexOf(kind) < SAMPLE_KINDS && message[0].equals("Char_Hit") && (!indexed || gender == kind.gender)) {
+                        if (kinds.indexOf(kind) < SAMPLE_KINDS && message[0].equals("Char_Hit")
+                                && (heroFirst || (!indexed || gender == kind.gender))) {
                             samples.put(text);
                         }
                     }

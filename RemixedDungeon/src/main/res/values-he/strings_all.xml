@@ -267,6 +267,7 @@
     <string name="CharAction_Take">לקחת</string>
     <string name="CharInfo_Level">זהו %2$s ברמה %1$d.</string>
     <string name="Char_Hit">{0} היכה את {1:obj}</string>
+    <string name="Char_Hit_p2">{0} היכית את {1:obj}</string>
     <string name="Char_Kill">{0} הרג אותך...</string>
     <string name="Char_StaDodged_1">התחמק</string>
     <string name="Char_StaDodged_2">התחמקה</string>
@@ -279,6 +280,7 @@
     <string name="Char_StaStunned">מבולבל</string>
     <string name="Char_StaVision">חזון</string>
     <string name="Char_Stole">{0} גנב את {1:obj} של {2}!</string>
+    <string name="Char_Stole_p2">{0} גנבת את {1:obj} של {2}!</string>
     <string name="CharmSpell_Info">כולם ראויים למעט אהבה, נכון?</string>
     <string name="CharmSpell_Name">הקסמה</string>
     <string name="Chasm_Chasm">תהום</string>
@@ -2038,6 +2040,7 @@
 
 
     <string name="Char_Defeat">{0} הביס את {1:obj}</string>
+    <string name="Char_Defeat_p2">{0} הבסת את {1:obj}</string>
     <string name="Char_Defeat_f">{0} הביסה את {1:obj}</string>
     <string name="Nlg_ComboHits_one">{0} מכה קומבו!</string>
     <string name="Nlg_ComboHits_two">{0} מכות קומבו!</string>

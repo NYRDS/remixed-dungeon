@@ -494,7 +494,9 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="CharAction_Taunt">alay et</string>
     <string name="CharInfo_Level">Bu, %1$d %2$s düzeyindedir.</string>
     <string name="Char_Defeat">{0} {1:obj} yendi</string>
+    <string name="Char_Defeat_p2">{0} {1:obj} yendin</string>
     <string name="Char_Hit">{0} {1:obj} vurdu</string>
+    <string name="Char_Hit_p2">{0} {1:obj} vurdun</string>
     <string name="Char_Kill">{0} seni öldürdü...</string>
     <string name="Char_Name">canavar</string>
     <string name="Char_Name_Objective">canavar</string>
@@ -517,6 +519,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Char_StaStunned">sersemlemiş</string>
     <string name="Char_StaVision">görüş</string>
     <string name="Char_Stole">{0} {2:abl} {1:obj} çaldı!</string>
+    <string name="Char_Stole_p2">{0} {2:abl} {1:obj} çaldın!</string>
     <string name="Char_YouMissed">%1$s %2$s saldırın</string>
     <string name="ChargrilledMeat_Info">Ortalama bir biftek gibi görünüyor.</string>
     <string name="ChargrilledMeat_Name">kebap</string>

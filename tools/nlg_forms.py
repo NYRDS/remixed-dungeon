@@ -14,6 +14,10 @@ language without regular rules (ru, uk, pl) has to store the form.
                                    table, en: hand table) - run BEFORE the
                                    form generators, a kind only enters their
                                    scope once it has a gender
+  nlg_forms.py --lang indef        <Kind>_Name_Indef (noun phrase with the
+                                   indefinite article) for the hero-as-attacker
+                                   combat lines of fr/it/es/pt-rBR/nl/de; de
+                                   also stores the dative <Kind>_Name_Dat
   nlg_forms.py --check             CI gate: fails only for the languages that
                                     are declared complete (COMPLETE below)
   nlg_forms.py --report            list what is missing, per language
@@ -31,13 +35,101 @@ RES = Path("RemixedDungeon/src/main/res")
 RULES = {"tr": {"obj", "dat", "abl", "gen", "loc"}, "hu": {"obj", "dat", "abl"},
          "ko": {"obj", "subj", "topic", "dat"}}
 ROLE_SUFFIX = {"obj": "Objective", "gen": "Gen", "dat": "Dat", "abl": "Abl",
-               "ins": "Ins", "loc": "Loc"}
+               "ins": "Ins", "loc": "Loc", "indef": "Indef"}
 # languages that already carry every stored role the templates ask for; the
 # check fails only for these, the rest is reported so the gap stays visible
 COMPLETE = {"ru", "uk", "pl"}
 # languages whose names are used without an article, where the nominative is
 # acceptable in every role (German mob names: "traf Skorpion", "von Skorpion")
 NOMINATIVE_OK = {"de"}
+# languages that carry <Kind>_Name_Indef for every being (the _p2 combat lines
+# render the mob object through the {1:indef} slot there); the check fails for
+# these and reports the rest
+INDEF_COMPLETE = {"fr", "it", "es", "pt-rBR", "nl", "de"}
+# head noun gender per being per language: fr, it, es, pt-rBR, de
+# (nl has one indefinite article "een" and needs no table)
+INDEF_GENDERS = {
+    "Acidic": ("m", "m", "m", "m", "m"), "AirElemental": ("m", "m", "m", "m", "m"),
+    "Albino": ("m", "m", "f", "m", "f"), "ArmoredStatue": ("f", "f", "f", "f", "f"),
+    "AzuterronNPC": ("f", "m", "m", "m", "m"), "Bandit": ("m", "m", "m", "m", "m"),
+    "BardNPC": ("m", "m", "m", "m", "m"), "Bat": ("f", "m", "m", "m", "f"),
+    "Bee": ("f", "f", "f", "f", "f"), "BishopNPC": ("m", "m", "m", "m", "m"),
+    "BlackCat": ("m", "m", "f", "m", "f"), "Blacksmith": ("m", "m", "m", "m", "m"),
+    "Brute": ("m", "m", "m", "m", "m"), "BurningFist": ("m", "m", "m", "m", "f"),
+    "CagedKobold": ("m", "m", "m", "m", "m"), "ColdSpirit": ("m", "m", "m", "m", "f"),
+    "Crab": ("m", "m", "m", "m", "f"), "Crystal": ("m", "m", "m", "m", "m"),
+    "DM300": ("m", "m", "m", "m", "n"), "DeathKnight": ("m", "m", "m", "m", "m"),
+    "Deathling": ("m", "m", "m", "m", "m"), "DeepSnail": ("m", "f", "m", "m", "f"),
+    "DreadKnight": ("m", "m", "m", "m", "m"), "DrunkardNPC": ("m", "m", "m", "m", "m"),
+    "EarthElemental": ("m", "m", "m", "m", "m"), "EnslavedSoul": ("f", "f", "f", "f", "f"),
+    "ExplodingSkull": ("m", "m", "m", "m", "m"), "Eye": ("m", "m", "m", "m", "n"),
+    "FetidRat": ("m", "m", "f", "m", "f"), "FireElemental": ("m", "m", "m", "m", "m"),
+    "FortuneTellerNPC": ("f", "f", "f", "f", "f"), "Ghost": ("m", "m", "m", "m", "m"),
+    "Gnoll": ("m", "m", "m", "m", "m"), "GoldenStatue": ("f", "f", "f", "f", "f"),
+    "Golem": ("m", "m", "m", "m", "m"), "Goo": ("m", "m", "f", "m", "m"),
+    "HealerNPC": ("m", "m", "m", "m", "m"), "Hedgehog": ("m", "m", "m", "m", "m"),
+    "IceElemental": ("m", "m", "m", "m", "m"), "IceGuardian": ("m", "m", "m", "m", "m"),
+    "IceGuardianCore": ("m", "m", "m", "m", "m"), "Imp": ("m", "m", "m", "m", "m"),
+    "ImpShopkeeper": ("m", "m", "m", "m", "m"), "InnKeeperNPC": ("m", "m", "m", "m", "m"),
+    "JarOfSouls": ("f", "m", "m", "m", "n"), "King": ("m", "m", "m", "m", "m"),
+    "Kobold": ("m", "m", "m", "m", "m"), "KoboldIcemancer": ("m", "m", "m", "m", "m"),
+    "Larva": ("f", "f", "f", "f", "f"), "LibrarianNPC": ("m", "f", "m", "m", "m"),
+    "Lich": ("f", "m", "m", "m", "m"), "MercenaryNPC": ("m", "m", "m", "m", "m"),
+    "Mimic": ("m", "m", "m", "f", "m"), "MimicAmulet": ("m", "m", "m", "m", "m"),
+    "MimicPie": ("m", "m", "m", "f", "m"), "MirrorImage": ("f", "f", "f", "f", "n"),
+    "Monk": ("m", "m", "m", "m", "m"), "NecromancerNPC": ("m", "m", "m", "m", "m"),
+    "Nightmare": ("m", "m", "f", "m", "m"), "Piranha": ("m", "m", "f", "f", "m"),
+    "PlagueDoctor": ("m", "m", "m", "m", "m"), "PlagueDoctorNPC": ("m", "m", "m", "m", "m"),
+    "PseudoRat": ("m", "m", "f", "m", "f"), "Rat": ("m", "m", "f", "m", "f"),
+    "RatKing": ("m", "m", "m", "m", "m"), "RottingFist": ("m", "m", "m", "m", "f"),
+    "RunicSkull": ("m", "m", "m", "m", "m"), "ScarecrowNPC": ("m", "m", "m", "m", "f"),
+    "Scorpio": ("m", "m", "m", "m", "m"), "Senior": ("m", "m", "m", "m", "m"),
+    "ServantNPC": ("m", "f", "m", "f", "m"), "ServiceManNPC": ("m", "m", "m", "m", "m"),
+    "Shadow": ("f", "f", "f", "f", "m"), "ShadowLord": ("m", "m", "m", "m", "m"),
+    "Shaman": ("m", "m", "m", "m", "m"), "ShamanElder": ("m", "m", "m", "m", "m"),
+    "Sheep": ("m", "f", "f", "f", "n"), "Shielded": ("f", "m", "m", "m", "m"),
+    "Shopkeeper": ("m", "m", "m", "m", "m"), "Skeleton": ("m", "m", "m", "m", "n"),
+    "Snail": ("m", "f", "m", "m", "f"), "SpiderEgg": ("m", "m", "m", "m", "n"),
+    "SpiderElite": ("m", "m", "f", "m", "m"), "SpiderExploding": ("f", "m", "f", "f", "f"),
+    "SpiderGuard": ("f", "m", "m", "f", "m"), "SpiderMind": ("f", "m", "f", "f", "f"),
+    "SpiderMindAmber": ("f", "m", "f", "f", "f"), "SpiderNest": ("m", "m", "m", "m", "m"),
+    "SpiderQueen": ("f", "m", "f", "f", "f"), "SpiderServant": ("f", "m", "f", "f", "m"),
+    "Spinner": ("m", "m", "f", "f", "f"), "SpiritOfPain": ("m", "m", "m", "m", "m"),
+    "Statue": ("f", "f", "f", "f", "f"), "Succubus": ("m", "m", "m", "m", "m"),
+    "SuspiciousRat": ("m", "m", "f", "m", "f"), "Swarm": ("m", "m", "m", "m", "m"),
+    "Tengu": ("m", "m", "m", "m", "m"), "Thief": ("m", "m", "m", "m", "m"),
+    "TownGuardNPC": ("m", "f", "m", "m", "f"), "TownShopkeeper": ("m", "m", "m", "m", "m"),
+    "TownsfolkMovieNPC": ("m", "m", "m", "m", "m"), "TownsfolkNPC": ("m", "m", "m", "m", "m"),
+    "TownsfolkSilentNPC": ("m", "m", "m", "m", "m"), "TreacherousSpirit": ("m", "m", "m", "m", "m"),
+    "Undead": ("m", "m", "m", "m", "m"), "WandMaker": ("m", "m", "m", "m", "m"),
+    "Warlock": ("m", "m", "m", "m", "m"), "WaterElemental": ("m", "m", "m", "m", "m"),
+    "Worm": ("m", "m", "m", "f", "m"), "Wraith": ("m", "m", "m", "m", "m"),
+    "YogsBrain": ("m", None, "m", "m", "n"), "YogsEye": ("m", None, "m", "m", "n"),
+    "YogsHeart": ("m", None, "m", "m", "n"), "YogsTeeth": ("m", "m", "m", "m", "n"),
+    "Zombie": ("m", "m", "m", "m", "m"), "ZombieGnoll": ("m", "m", "m", "m", "m"),
+}
+# proper names take no article ("du triffst Yog-Dzewa")
+INDEF_PROPER = {"Yog"}
+# plural names: fr des / it dei / es unos / pt uns, de and nl take the bare plural
+INDEF_PLURAL = {"YogsTeeth"}
+# it names that already carry their article - left without an Indef form
+INDEF_IT_SKIP = {"YogsBrain", "YogsEye", "YogsHeart"}
+# German adjectives heading a name take the mixed (weak) declension after the
+# accusative article: "du triffst einen Giftigen Skorpion".  Nouns that merely
+# end in -er (Verkäufer, Eiswächter) are not in the table and stay untouched.
+DE_ADJ_M_ACC = {
+    "Giftiger": "Giftigen", "Fließender": "Fließenden", "Ehrgeiziger": "Ehrgeizigen",
+    "Betrunkener": "Betrunkenen", "trauriger": "traurigen", "Riesiger": "Riesigen",
+    "Heimtückischer": "Heimtückischen", "Verrückter": "Verrückten", "Älterer": "Älteren",
+    "eingesperrter": "eingesperrten", "alter": "alten", "Fremder": "Fremden",
+    "Untoter": "Untoten", "Angestellter": "Angestellten",
+}
+
+
+def _de_accusative(name):
+    first = name.split(" ")[0]
+    adj = DE_ADJ_M_ACC.get(first)
+    return adj + name[len(first):] if adj else name
 
 
 RU_MANUAL = {
@@ -157,9 +249,20 @@ def missing(locale):
     texts = strings(locale)
     lang = code(locale)
     out = []
+    beings = being_kinds()
     for role in sorted(roles_in_templates(texts)):
         if role == "obj":
             continue   # obj falls back to the legacy <Kind>_Name_Objective
+        if role == "indef":
+            # the {1:indef} slot only renders beings, and only the article
+            # languages promise to store it for every one of them
+            if lang in INDEF_COMPLETE:
+                for kind in sorted(beings & {k[:-len("_Name")] for k in texts if k.endswith("_Name")}):
+                    if kind in INDEF_PROPER or (lang == "it" and kind in INDEF_IT_SKIP):
+                        continue   # bare name, or the name already carries an article
+                    if not texts.get(kind + "_Name_Indef"):
+                        out.append((kind, role))
+            continue
         if role in RULES.get(lang, ()) or lang in NOMINATIVE_OK:
             continue   # a regular rule (or the article-less nominative) covers it
         for kind in kinds_with_gender(texts):
@@ -556,6 +659,78 @@ def generate_pl():
     print("pl: %d forms written, %d kinds skipped" % (n, skipped))
 
 
+# ---- indefinite noun phrases ({1:indef} of the hero-as-attacker lines) ----
+
+INDEF_COLUMN = {"fr": 0, "it": 1, "es": 2, "pt-rBR": 3, "de": 4}
+
+
+def _it_uno_trigger(name):
+    """Italian un / uno: uno before s+consonant, z, gn, ps, x, y."""
+    return re.match(r"^(s[^aeiouàèéìòù]|z|gn|ps|x|y)", name.lower()) is not None
+
+
+def indef_article(lang, gender, name, plural):
+    low = name[0].lower() if name else ""
+    if lang == "fr":
+        return "des " if plural else ("une " if gender == "f" else "un ")
+    if lang == "es":
+        return "unos " if plural else ("una " if gender == "f" else "un ")
+    if lang == "pt-rBR":
+        return "uns " if plural else ("uma " if gender == "f" else "um ")
+    if lang == "nl":
+        return "" if plural else "een "
+    if lang == "de":
+        if plural:
+            return ""
+        return {"m": "einen ", "f": "eine ", "n": "ein "}[gender]
+    if lang == "it":
+        if plural:
+            return "dei " if gender == "m" else "delle "
+        if gender == "f":
+            return "un'" if low in "aeiouàèéìòù" else "una "
+        return "uno " if _it_uno_trigger(name) else "un "
+    raise AssertionError(lang)
+
+
+def generate_indef():
+    """<Kind>_Name_Indef: the noun phrase with its indefinite article, the form
+    the {1:indef} slot of the _p2 combat lines renders.  German also stores the
+    dative (<Kind>_Name_Dat, "von einem Skorpion")."""
+    total = 0
+    for locale in ("values-fr", "values-it", "values-es", "values-pt-rBR", "values-nl", "values-de"):
+        texts = strings(locale)
+        lang = code(locale)
+        changes, skipped = [], 0
+        for kind in sorted(being_kinds()):
+            name = texts.get(kind + "_Name")
+            if not name or "%" in name or texts.get(kind + "_Name_Indef"):
+                continue
+            if lang == "it" and kind in INDEF_IT_SKIP:
+                skipped += 1
+                print("  it: name already carries an article,", kind, repr(name))
+                continue
+            if kind in INDEF_PROPER:
+                continue   # the bare name is the indefinite form
+            gender = None
+            plural = kind in INDEF_PLURAL
+            if lang != "nl":   # nl has one indefinite article for every noun
+                gender = INDEF_GENDERS.get(kind, (None,) * 5)[INDEF_COLUMN[lang]]
+            if gender is None and not plural and lang != "nl":
+                skipped += 1
+                print("  no", lang, "gender for", kind, repr(name))
+                continue
+            stripped = name.strip()
+            body = _de_accusative(stripped) if lang == "de" else stripped
+            form = indef_article(lang, gender, body, plural) + body
+            changes.append((kind, kind + "_Name_Indef", form))
+            if lang == "de" and not plural and not texts.get(kind + "_Name_Dat"):
+                dat = {"m": "einem ", "f": "einer ", "n": "einem "}[gender] + name.strip()
+                changes.append((kind, kind + "_Name_Dat", dat))
+        total += write(locale, changes)
+        print("%s: %d indefinite forms written, %d skipped" % (lang, len(changes), skipped))
+    print("indef: %d forms written" % total)
+
+
 def main():
     argv = sys.argv[1:]
     if "--lang" in argv:
@@ -567,6 +742,8 @@ def main():
             generate_pl()
         elif lang == "genders":
             generate_genders()
+        elif lang == "indef":
+            generate_indef()
         elif lang in MANUAL:
             generate_slavic(lang)
         else:

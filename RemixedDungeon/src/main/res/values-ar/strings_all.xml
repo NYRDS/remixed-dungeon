@@ -284,7 +284,9 @@
     <string name="CharAction_Steal">سرقة</string>
     <string name="CharAction_Take">التقاط</string>
     <string name="Char_Defeat">هزم {0} الـ{1:obj}</string>
+    <string name="Char_Defeat_p2">{0} هزمت الـ{1:obj}</string>
     <string name="Char_Hit">{0} ضرب {1:obj}</string>
+    <string name="Char_Hit_p2">{0} ضربت {1:obj}</string>
     <string name="Char_Kill">{0} قتلك...</string>
     <string name="Char_Kill_f">{0} قتلتك...</string>
     <string name="Char_OutParalysis">كسر الألم شلل %s</string>
@@ -301,6 +303,7 @@
     <string name="Char_StaStunned">مذهول</string>
     <string name="Char_StaVision">رؤية</string>
     <string name="Char_Stole">{0} سرق {1:obj} من {2}!</string>
+    <string name="Char_Stole_p2">{0} سرقت {1:obj} من {2}!</string>
     <string name="ChargrilledMeat_Info">يبدو وكأنه ستيك جيد.</string>
     <string name="ChargrilledMeat_Name">لحم مشوي على الجمر</string>
     <string name="CharmBuff_Name">مسحور</string>
