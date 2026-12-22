@@ -500,15 +500,15 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="CharAction_Take">nehmen</string>
     <string name="CharAction_Taunt">verspotten</string>
     <string name="CharInfo_Level">Dies ist ein Level-%1$d %2$s.</string>
-    <string name="Char_Defeat_0">%1$s vernichtete %2$s</string>
-    <string name="Char_Defeat_1">%1$s vernichtete %2$s</string>
-    <string name="Char_Defeat_2">%1$s vernichtete %2$s</string>
-    <string name="Char_Hit_0">%1$s trifft %2$s</string>
-    <string name="Char_Hit_1">%1$s trifft %2$s</string>
-    <string name="Char_Hit_2">%1$s trifft %2$s</string>
-    <string name="Char_Kill_0">%s hat dich getötet...</string>
-    <string name="Char_Kill_1">%s hat dich getötet...</string>
-    <string name="Char_Kill_2">%s hat dich getötet...</string>
+    <string name="Char_Defeat_0">{0} vernichtete {1:obj}</string>
+    <string name="Char_Defeat_1">{0} vernichtete {1:obj}</string>
+    <string name="Char_Defeat_2">{0} vernichtete {1:obj}</string>
+    <string name="Char_Hit_0">{0} trifft {1:obj}</string>
+    <string name="Char_Hit_1">{0} trifft {1:obj}</string>
+    <string name="Char_Hit_2">{0} trifft {1:obj}</string>
+    <string name="Char_Kill_0">{0} hat dich getötet...</string>
+    <string name="Char_Kill_1">{0} hat dich getötet...</string>
+    <string name="Char_Kill_2">{0} hat dich getötet...</string>
     <string name="Char_Name">Monster</string>
     <string name="Char_Name_Objective">Monster</string>
     <string name="Char_OutParalysis">Der Schmerz riss %s aus der Lähmung</string>
@@ -529,9 +529,9 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="Char_StaSlowed">verlangsamt</string>
     <string name="Char_StaStunned">betäubt</string>
     <string name="Char_StaVision">Vision</string>
-    <string name="Char_Stole_0">%1$shat%2$svon%3$sgestohlen!</string>
-    <string name="Char_Stole_1">%1$shat%2$svon%3$sgestohlen!</string>
-    <string name="Char_Stole_2">%1$shat%2$svon%3$sgestohlen!</string>
+    <string name="Char_Stole_0">{0} hat {1:obj} von {2:dat} gestohlen!</string>
+    <string name="Char_Stole_1">{0} hat {1:obj} von {2:dat} gestohlen!</string>
+    <string name="Char_Stole_2">{0} hat {1:obj} von {2:dat} gestohlen!</string>
     <string name="Char_YouMissed">%1$s %2$s deinen Angriff</string>
     <string name="ChargrilledMeat_Info">Es sieht nach einem annehmbaren Steak aus.</string>
     <string name="ChargrilledMeat_Name">Gebratenes Fleisch</string>
@@ -1496,7 +1496,7 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="MissileWeapon_Sure">Willst du es wirklich als Nahkampfwaffe ausrüsten?</string>
     <string name="MissileWeapon_Yes">Ja, ich weiß was ich tue.</string>
     <string name="MobAi_status">Dieser %1$s ist %2$s</string>
-    <string name="Mob_Attacking">Zähle diesen %s als tot!</string>
+    <string name="Mob_Attacking">Zähle diesen {0:obj} als tot!</string>
     <string name="Mob_Cannot_Be_Pet">Der Wille eines \&quot;%s\&quot; ist schwach genug um es zu kontrolieren!</string>
     <string name="Mob_CantDoIt">Ich kann das nicht machen. Ich habe kleine Pfoten.</string>
     <string name="Mob_Desc">Richtige Beschreibung folgt!</string>
@@ -2056,10 +2056,10 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ScrollOfTeleportation_Info">Der Spruch auf diesem Pergament wird den Leser sofort an eine zufällige Position des momentanen Levels Teleportieren. Das kann genutzt werden um in einer gefährlichen Situation zu entkommen, kann aber den unglücklichen Leser an einen viel gefährlicheren Ort bringen.</string>
     <string name="ScrollOfTeleportation_Name">Schriftrolle der Teleportation</string>
     <string name="ScrollOfTeleportation_NoTeleport">Die starke magische Aura dieses Ortes hindert dich daran, dich zu Teleportieren.</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Die starke magische Aura dieses Ortes hindert %sdaran,
+    <string name="ScrollOfTeleportation_NoTeleport2">Die starke magische Aura dieses Ortes hindert {0:obj}daran,
  dich zu Teleportieren.</string>
     <string name="ScrollOfTeleportation_Teleport">Innerhalb eines Augenblickes wurdest du an eine andere Stelle dieses Levels Teleportiert.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Innerhalb eines Augenblickes wurde%s zu
+    <string name="ScrollOfTeleportation_Teleport2">Innerhalb eines Augenblickes wurde{0:obj} zu
  einer andere Stelle dieses Levels teleportiert.</string>
     <string name="ScrollOfTerror_Info">Ein roter Blitz wird alle Kreaturen in deinem Sichtfeld mit Angst überfluten und sie werden daraufhin versuchen zu Fliehen. Greifst du einen fliehenden Gegner an, wird der Effekt aufgehoben.</string>
     <string name="ScrollOfTerror_Info1">Die Schriftrolle erleuchtet in einem grell-rotem Blitz</string>
@@ -2538,7 +2538,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WandOfTelekinesis_Name">Zauberstab der Telekinese</string>
     <string name="WandOfTelekinesis_YouNowHave">Du hast auf magische Weise %s in deinen Rucksack befördert</string>
     <string name="WandOfTeleportation_Info">Ein Schuss von diesem Stab wird eine Kreatur gegen ihren Willen an einen zufälligen Platz auf dem momentanen Level Teleportieren.</string>
-    <string name="WandOfTeleportation_Info1">%1$s hat %2$s irgedwohin Teleportiert</string>
+    <string name="WandOfTeleportation_Info1">{0} hat {1:obj} irgedwohin Teleportiert</string>
     <string name="WandOfTeleportation_Info2">nichts ist geschehen</string>
     <string name="WandOfTeleportation_Name">Zauberstab der Teleportation</string>
     <string name="Wand_ACZap">ZAPP</string>

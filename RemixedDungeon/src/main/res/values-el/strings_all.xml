@@ -476,15 +476,15 @@
     <string name="CharAction_Take">Πάρε</string>
     <string name="CharAction_Taunt">Πρόκληση</string>
     <string name="CharInfo_Level">- %2$s επιπέδου %1$d.</string>
-    <string name="Char_Defeat_0">%1$s εξόντωσε: %2$s</string>
-    <string name="Char_Defeat_1">%1$s εξόντωσε: %2$s</string>
-    <string name="Char_Defeat_2">%1$s εξόντωσε: %2$s</string>
-    <string name="Char_Hit_0">%1$s χτυπά: %2$s</string>
-    <string name="Char_Hit_1">%1$s χτυπά: %2$s</string>
-    <string name="Char_Hit_2">%1$s χτυπά: %2$s</string>
-    <string name="Char_Kill_0">Εξοντώθηκες από: %s...</string>
-    <string name="Char_Kill_1">Εξοντώθηκες από: %s...</string>
-    <string name="Char_Kill_2">Εξοντώθηκες από: %s...</string>
+    <string name="Char_Defeat_0">{0} εξόντωσε: {1:obj}</string>
+    <string name="Char_Defeat_1">{0} εξόντωσε: {1:obj}</string>
+    <string name="Char_Defeat_2">{0} εξόντωσε: {1:obj}</string>
+    <string name="Char_Hit_0">{0} χτυπά: {1:obj}</string>
+    <string name="Char_Hit_1">{0} χτυπά: {1:obj}</string>
+    <string name="Char_Hit_2">{0} χτυπά: {1:obj}</string>
+    <string name="Char_Kill_0">Εξοντώθηκες από: {0}...</string>
+    <string name="Char_Kill_1">Εξοντώθηκες από: {0}...</string>
+    <string name="Char_Kill_2">Εξοντώθηκες από: {0}...</string>
     <string name="Char_Name">τέρας</string>
     <string name="Char_Name_Objective">τέρας</string>
     <string name="Char_OutParalysis">Ο πόνος ακύρωσε την παράλυση του πλάσματος: %s</string>
@@ -505,9 +505,9 @@
     <string name="Char_StaSlowed">επιβράδυνση</string>
     <string name="Char_StaStunned">ακινητοποίηση</string>
     <string name="Char_StaVision">όραση</string>
-    <string name="Char_Stole_0">%1$s έκλεψε: %2$s από: %3$s!</string>
-    <string name="Char_Stole_1">%1$s έκλεψε: %2$s από: %3$s!</string>
-    <string name="Char_Stole_2">%1$s έκλεψε: %2$s από: %3$s!</string>
+    <string name="Char_Stole_0">{0} έκλεψε: {1:obj} από: {2}!</string>
+    <string name="Char_Stole_1">{0} έκλεψε: {1:obj} από: {2}!</string>
+    <string name="Char_Stole_2">{0} έκλεψε: {1:obj} από: {2}!</string>
     <string name="Char_YouMissed">%1$s %2$s: ήρωας</string>
     <string name="ChargrilledMeat_Info">Φαίνεται σαν μια καλή μπριζόλα.</string>
     <string name="ChargrilledMeat_Name">ψημένο κρέας</string>
@@ -1441,7 +1441,7 @@
     <string name="MissileWeapon_Sure">Θέλεις σίγουρα να το χρησιμοποιήσεις ως όπλο μάχης σώμα με σώμα;</string>
     <string name="MissileWeapon_Yes">Ναι, ξέρω τι κάνω</string>
     <string name="MobAi_status">- %1$s: %2$s</string>
-    <string name="Mob_Attacking">%s; Πες ότι εξοντώθηκε ήδη!</string>
+    <string name="Mob_Attacking">{0:obj}; Πες ότι εξοντώθηκε ήδη!</string>
     <string name="Mob_Cannot_Be_Pet">Η θέληση του πλάσματος «%s» είναι υπερβολικά ισχυρή!</string>
     <string name="Mob_CantDoIt">Δεν μπορώ να το κάνω αυτό.</string>
     <string name="Mob_Desc">Η περιγραφή θα προστεθεί σύντομα!</string>
@@ -1987,9 +1987,9 @@
     <string name="ScrollOfTeleportation_Name">πάπυρος τηλεμεταφοράς</string>
     <string name="ScrollOfTeleportation_NoTeleport">Η ισχυρή μαγική αύρα αυτού του μέρους εμποδίζει την τηλεμεταφορά!</string>
     <string name="ScrollOfTeleportation_NoTeleport2">Η ισχυρή μαγική αύρα αυτού του μέρους εμποδίζει την τηλεμεταφορά
-    του πλάσματος (%s)!</string>
+    του πλάσματος ({0:obj})!</string>
     <string name="ScrollOfTeleportation_Teleport">Τηλεμεταφέρθηκες εν ριπή οφθαλμού σε ένα άλλο σημείο του ορόφου.</string>
-    <string name="ScrollOfTeleportation_Teleport2">%s: τηλεμεταφέρθηκε σε ένα άλλο σημείο του επιπέδου.</string>
+    <string name="ScrollOfTeleportation_Teleport2">{0:obj}: τηλεμεταφέρθηκε σε ένα άλλο σημείο του επιπέδου.</string>
     <string name="ScrollOfTerror_Info">Μια λάμψη κόκκινου φωτός θα κατακλύσει με τρόμο όλα τα ορατά πλάσματα, και θα τρέξουν να ξεφύγουν. Με την επίθεση σε εχθρό που διαφεύγει, η επίδραση ακυρώνεται.</string>
     <string name="ScrollOfTerror_Info1">Ο πάπυρος εκπέμπει μια κόκκινη λάμψη.</string>
     <string name="ScrollOfTerror_Info2">Μια κόκκινη λάμψη εκπέμπεται και ο εχθρός (%s) το σκάει!</string>
@@ -2457,7 +2457,7 @@
     <string name="WandOfTelekinesis_Name">ραβδί τηλεκίνησης</string>
     <string name="WandOfTelekinesis_YouNowHave">Μετέφερες μαγικά το εφόδιο (%s) στο σακίδιο</string>
     <string name="WandOfTeleportation_Info">Μια ριπή του ραβδιού θα τηλεμεταφέρει ένα πλάσμα σε ένα τυχαίο σημείο του ορόφου παρά τη θέλησή του.</string>
-    <string name="WandOfTeleportation_Info1">%1$s τηλεμετέφερε: %2$s.</string>
+    <string name="WandOfTeleportation_Info1">{0} τηλεμετέφερε: {1:obj}.</string>
     <string name="WandOfTeleportation_Info2">Δεν συνέβη κάτι.</string>
     <string name="WandOfTeleportation_Name">ραβδί τηλεμεταφοράς</string>
     <string name="Wand_ACZap">ΕΞΑΠΟΛΥΣΕ</string>

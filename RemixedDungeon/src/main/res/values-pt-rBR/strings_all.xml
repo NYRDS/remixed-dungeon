@@ -489,15 +489,15 @@
     <string name="CharAction_Take">tomar</string>
     <string name="CharAction_Taunt">insultar</string>
     <string name="CharInfo_Level">Este é um nível %1$d%2$s</string>
-    <string name="Char_Defeat_0">%1$s derrotou %2$s</string>
-    <string name="Char_Defeat_1">%1$s derrotou %2$s</string>
-    <string name="Char_Defeat_2">%1$s derrotou %2$s</string>
-    <string name="Char_Hit_0">%1$s bateu em %2$s</string>
-    <string name="Char_Hit_1">%1$s bateu em %2$s</string>
-    <string name="Char_Hit_2">%1$s bateu em %2$s</string>
-    <string name="Char_Kill_0">%s te matou...</string>
-    <string name="Char_Kill_1">%s te matou...</string>
-    <string name="Char_Kill_2">%s te matou...</string>
+    <string name="Char_Defeat_0">{0} derrotou {1:obj}</string>
+    <string name="Char_Defeat_1">{0} derrotou {1:obj}</string>
+    <string name="Char_Defeat_2">{0} derrotou {1:obj}</string>
+    <string name="Char_Hit_0">{0} bateu em {1:obj}</string>
+    <string name="Char_Hit_1">{0} bateu em {1:obj}</string>
+    <string name="Char_Hit_2">{0} bateu em {1:obj}</string>
+    <string name="Char_Kill_0">{0} te matou...</string>
+    <string name="Char_Kill_1">{0} te matou...</string>
+    <string name="Char_Kill_2">{0} te matou...</string>
     <string name="Char_Name">mob</string>
     <string name="Char_Name_Objective">mob</string>
     <string name="Char_OutParalysis">A dor de %s causou paralisia</string>
@@ -518,9 +518,9 @@
     <string name="Char_StaSlowed">lento</string>
     <string name="Char_StaStunned">atordoado</string>
     <string name="Char_StaVision">visão</string>
-    <string name="Char_Stole_0">%1$s roubou %2$s de  %3$s!</string>
-    <string name="Char_Stole_1">%1$s roubou %2$s de  %3$s!</string>
-    <string name="Char_Stole_2">%1$s roubou %2$s de  %3$s!</string>
+    <string name="Char_Stole_0">{0} roubou {1:obj} de  {2}!</string>
+    <string name="Char_Stole_1">{0} roubou {1:obj} de  {2}!</string>
+    <string name="Char_Stole_2">{0} roubou {1:obj} de  {2}!</string>
     <string name="Char_YouMissed">%1$s %2$s seu ataque</string>
     <string name="ChargrilledMeat_Info">Parece ser um bife decente.</string>
     <string name="ChargrilledMeat_Name">carne grelhada</string>
@@ -1467,7 +1467,7 @@ Parede
     <string name="MissileWeapon_Sure">Você realmente quer equipar isto como uma arma?</string>
     <string name="MissileWeapon_Yes">Sim, tenho certeza</string>
     <string name="MobAi_status">Este %1$s é %2$s</string>
-    <string name="Mob_Attacking">Conte este %s como morto!</string>
+    <string name="Mob_Attacking">Conte este {0:obj} como morto!</string>
     <string name="Mob_Cannot_Be_Pet">A vontade de \&quot;%s\&quot;  é muito forte para controlar-lo!</string>
     <string name="Mob_CantDoIt">Eu não posso fazer isso. Eu tenho patas pequenas.</string>
     <string name="Mob_Desc">A descrição real está chegando em breve!</string>
@@ -2015,10 +2015,10 @@ Parede
     <string name="ScrollOfTeleportation_Info">O feitiço neste pergaminho transporta instantaneamente o leitor para um local aleatório no nível atual. Ele pode ser usado para escapar de uma situação perigosa, mas um leitor azarado pode acabar em um lugar ainda mais perigoso.</string>
     <string name="ScrollOfTeleportation_Name">Pergaminho do Teletransporte</string>
     <string name="ScrollOfTeleportation_NoTeleport">A forte aura magia deste lugar impede seu teletransporte!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">A forte aura mágica deste lugar impede %s
+    <string name="ScrollOfTeleportation_NoTeleport2">A forte aura mágica deste lugar impede {0:obj}
 de teletransporte!</string>
     <string name="ScrollOfTeleportation_Teleport">Em um piscar de olhos você foi teletransportado para outro local do nível.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Em um piscar de olhos %s foram teletransportados para
+    <string name="ScrollOfTeleportation_Teleport2">Em um piscar de olhos {0:obj} foram teletransportados para
 outro local do nível.</string>
     <string name="ScrollOfTerror_Info">Um flash de luz vermelha irá causar terror a todas as criaturas em seu campo de visão, fazendo com que fujam de você. Atacar um inimigo em fuga irá dissipar o efeito.</string>
     <string name="ScrollOfTerror_Info1">O pergaminho emite um flash brilhante de luz vermelha</string>
@@ -2492,7 +2492,7 @@ outro local do nível.</string>
     <string name="WandOfTelekinesis_Name">Varinha de Telecinésia</string>
     <string name="WandOfTelekinesis_YouNowHave">Você magicamente transportou %s para a sua mochila</string>
     <string name="WandOfTeleportation_Info">Uma explosão desta varinha teleportará uma criatura contra a sua vontade para um lugar aleatório no nível atual.</string>
-    <string name="WandOfTeleportation_Info1">%1$s teleportou %2$s para algum lugar</string>
+    <string name="WandOfTeleportation_Info1">{0} teleportou {1:obj} para algum lugar</string>
     <string name="WandOfTeleportation_Info2">nada aconteceu</string>
     <string name="WandOfTeleportation_Name">Varinha do Teleporte</string>
     <string name="Wand_ACZap">ZAP</string>

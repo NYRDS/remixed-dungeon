@@ -70,6 +70,7 @@ import com.watabou.pixeldungeon.sprites.MissileSprite;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.BArray;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndOptions;
@@ -96,7 +97,7 @@ import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 
 
-public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWithId, HasPositionOnLevel, UnknownItem {
+public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWithId, HasPositionOnLevel, UnknownItem, Nlg.Formed {
 
 	// ---- root family plumbing (2026-12-04 fold, slice e: the potion/scroll/
 	// ---- food/key/codex frameworks folded into Item root; the equipable
@@ -1771,6 +1772,16 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
                 return Utils.format(TXT_TO_STRING, name());
             }
         }
+    }
+
+    /** The item name in a grammatical role, see {@link Nlg.Formed}. */
+    @Override
+    public String nameForm(String role) {
+        String plain = name();
+        if (role == null || role.isEmpty() || "nom".equals(role)) {
+            return plain;
+        }
+        return Nlg.entityForm(getEntityKind(), plain, role);
     }
 
     public String name() {

@@ -71,6 +71,7 @@ import com.watabou.pixeldungeon.sprites.DummySprite;
 import com.watabou.pixeldungeon.sprites.Glowing;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.utils.Bundle;
@@ -96,7 +97,7 @@ import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
 
 
-public abstract class Char extends Actor implements HasPositionOnLevel, Presser, ItemOwner, NamedEntityKindWithId, Doom {
+public abstract class Char extends Actor implements HasPositionOnLevel, Presser, ItemOwner, NamedEntityKindWithId, Nlg.Formed, Doom {
 
     public static final String IMMUNITIES = "immunities";
     public static final String RESISTANCES = "resistances";
@@ -525,7 +526,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         if (CharUtils.hit(this, enemy, false)) {
 
             if (visibleFight) {
-                GLog.i(StringsManager.getVars(R.array.Char_Hit)[getGender()], getName(), enemy.getName_objective());
+                GLog.i(Nlg.msg("Char_Hit", getGender(), this, enemy));
             }
 
             int dmg = damageRoll();
@@ -571,7 +572,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                 enemySprite.flash();
 
                 if (!enemy.isAlive() && !Dungeon.isPlayerHero(enemy)) {
-                    GLog.i(StringsManager.getVars(R.array.Char_Defeat)[getGender()], getName(), enemy.getName_objective());
+                    GLog.i(Nlg.msg("Char_Defeat", getGender(), this, enemy));
                 }
             }
 
@@ -2521,6 +2522,27 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return StringsManager.maybeId(getClassDef().optString("name_objective", getEntityKind() + "_Name_Objective"));
     }
 
+    /**
+     * The name in a grammatical role. A stored form ({@code name_<role>} in the class def,
+     * {@code <Kind>_Name_<Role>} string) wins; otherwise the regular rules of the
+     * current language apply to the plain name.
+     */
+    @Override
+    public String nameForm(String role) {
+        if (role == null || role.isEmpty() || "nom".equals(role)) {
+            return getName();
+        }
+        if ("obj".equals(role)) {
+            String stored = getName_objective();
+            return stored.equals(getName()) ? Nlg.inflect(getName(), role) : stored;
+        }
+        String own = getClassDef().optString("name_" + role);
+        if (!own.isEmpty()) {
+            return StringsManager.maybeId(own);
+        }
+        return Nlg.entityForm(getEntityKind(), getName(), role);
+    }
+
     public String getDefenceVerb() {
         return StringsManager.maybeId(getClassDef().optString("defenceVerb", StringsManager.getVars(R.array.Char_StaDodged)[getGender()]));
     }
@@ -2677,7 +2699,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                     Utils.indefinite(getName()), Dungeon.depth));
         }
 
-        GLog.n(StringsManager.getVars(R.array.Char_Kill)[getGender()], getName());
+        GLog.n(Nlg.msg("Char_Kill", getGender(), this));
     }
 
     public WndBag.Mode sellMode(Char chr) {

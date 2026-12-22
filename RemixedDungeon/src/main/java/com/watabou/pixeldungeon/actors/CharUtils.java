@@ -84,6 +84,7 @@ import com.watabou.pixeldungeon.ui.Icons;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.Window;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.elements.CharTitle;
@@ -177,7 +178,7 @@ public class CharUtils {
         }
 
         Item item = victim.getBelongings().randomUnequipped();
-        GLog.w(StringsManager.getVars(R.array.Char_Stole)[thief.getGender()], thief.getName(), item.name(), victim.getName_objective());
+        GLog.w(Nlg.msg("Char_Stole", thief.getGender(), thief, item, victim));
         item.detachAll(victim.getBelongings().backpack);
         thief.collect(item);
 
@@ -371,8 +372,7 @@ public class CharUtils {
         ch.setPos(pos);
         ch.getSprite().place(ch.getPos());
         ch.getSprite().setVisible(Dungeon.isCellVisible(pos));
-        GLog.i(Utils.format(R.string.WandOfTeleportation_Info1, caster.getName(),
-                ch.getName_objective()));
+        GLog.i(Nlg.format(StringsManager.getVar(R.string.WandOfTeleportation_Info1), caster, ch));
     }
 
     /**
@@ -579,12 +579,12 @@ public class CharUtils {
         int pos = level.randomRespawnCell();
 
         if (!level.cellValid(pos)) {
-            GLog.w(Utils.format(R.string.ScrollOfTeleportation_NoTeleport2, ch.getName_objective()));
+            GLog.w(Nlg.format(StringsManager.getVar(R.string.ScrollOfTeleportation_NoTeleport2), ch));
         } else {
             CharUtils.appear(ch, pos);
             level.press(pos, ch);
             ch.observe();
-            GLog.i(Utils.format(R.string.ScrollOfTeleportation_Teleport2, ch.getName_objective()));
+            GLog.i(Nlg.format(StringsManager.getVar(R.string.ScrollOfTeleportation_Teleport2), ch));
         }
     }
 
@@ -592,7 +592,7 @@ public class CharUtils {
     public static void teleportRandom(@NotNull Char ch) {
         Level level = ch.level();
         if (level.isBossLevel() || !ch.isMovable()) {
-            GLog.w(Utils.format(R.string.ScrollOfTeleportation_NoTeleport2, ch.getName_objective()));
+            GLog.w(Nlg.format(StringsManager.getVar(R.string.ScrollOfTeleportation_NoTeleport2), ch));
             return;
         }
 

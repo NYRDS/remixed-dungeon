@@ -144,6 +144,7 @@ public abstract class BaseWebServer extends NanoHTTPD {
         debugEndpoints.put("/debug/resume_game", DebugEndpoints::handleDebugResumeGame);
         debugEndpoints.put("/debug/window_click", DebugEndpoints::handleDebugWindowClick);
         debugEndpoints.put("/debug/set_lang", DebugEndpoints::handleDebugSetLanguage);
+        debugEndpoints.put("/debug/nlg_sweep", NlgSweep::handle);
         debugEndpoints.put("/debug/ui_slots", DebugEndpoints::handleDebugUiSlots);
         debugEndpoints.put("/debug/reveal_map", DebugEndpoints::handleDebugRevealMap);
         debugEndpoints.put("/debug/get_warehouse_rooms", DebugEndpoints::handleDebugGetWarehouseRooms);

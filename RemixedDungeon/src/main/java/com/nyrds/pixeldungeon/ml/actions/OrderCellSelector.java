@@ -8,7 +8,9 @@ import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.CharUtils;
 import com.watabou.pixeldungeon.scenes.CellSelector;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
+import com.nyrds.platform.util.StringsManager;
 import org.jetbrains.annotations.NotNull;
 
 class OrderCellSelector implements CellSelector.Listener {
@@ -64,7 +66,7 @@ class OrderCellSelector implements CellSelector.Listener {
             target.setState(MobAi.getStateByTag("KillOrder"));
             target.setEnemy(attack.target);
             // caveman: name the victim, not the pet twice. objective case for ru grammar
-            target.say(Utils.format(R.string.Mob_Attacking, attack.target.getName_objective()));
+            target.say(Nlg.format(StringsManager.getVar(R.string.Mob_Attacking), attack.target));
             return;
         }
 

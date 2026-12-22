@@ -499,15 +499,15 @@
     <string name="CharAction_Take">take</string>
     <string name="CharAction_Taunt">taunt</string>
     <string name="CharInfo_Level">This is a level %1$d %2$s.</string>
-    <string name="Char_Defeat_0">%1$s defeated %2$s</string>
-    <string name="Char_Defeat_1">%1$s defeated %2$s</string>
-    <string name="Char_Defeat_2">%1$s defeated %2$s</string>
-    <string name="Char_Hit_0">%1$s hit %2$s</string>
-    <string name="Char_Hit_1">%1$s hit %2$s</string>
-    <string name="Char_Hit_2">%1$s hit %2$s</string>
-    <string name="Char_Kill_0">%s killed you...</string>
-    <string name="Char_Kill_1">%s killed you...</string>
-    <string name="Char_Kill_2">%s killed you...</string>
+    <string name="Char_Defeat_0">{0} defeated {1:obj}</string>
+    <string name="Char_Defeat_1">{0} defeated {1:obj}</string>
+    <string name="Char_Defeat_2">{0} defeated {1:obj}</string>
+    <string name="Char_Hit_0">{0} hit {1:obj}</string>
+    <string name="Char_Hit_1">{0} hit {1:obj}</string>
+    <string name="Char_Hit_2">{0} hit {1:obj}</string>
+    <string name="Char_Kill_0">{0} killed you...</string>
+    <string name="Char_Kill_1">{0} killed you...</string>
+    <string name="Char_Kill_2">{0} killed you...</string>
     <string name="Char_Name">mob</string>
     <string name="Char_Name_Objective">mob</string>
     <string name="Char_OutParalysis">The pain snapped %s out of paralysis</string>
@@ -528,9 +528,9 @@
     <string name="Char_StaSlowed">slowed</string>
     <string name="Char_StaStunned">stunned</string>
     <string name="Char_StaVision">vision</string>
-    <string name="Char_Stole_0">%1$s stole %2$s from %3$s!</string>
-    <string name="Char_Stole_1">%1$s stole %2$s from %3$s!</string>
-    <string name="Char_Stole_2">%1$s stole %2$s from %3$s!</string>
+    <string name="Char_Stole_0">{0} stole {1:obj} from {2}!</string>
+    <string name="Char_Stole_1">{0} stole {1:obj} from {2}!</string>
+    <string name="Char_Stole_2">{0} stole {1:obj} from {2}!</string>
     <string name="Char_YouMissed">%1$s %2$s your attack</string>
     <string name="ChargrilledMeat_Info">It looks like a decent steak.</string>
     <string name="ChargrilledMeat_Name">chargrilled meat</string>
@@ -1497,7 +1497,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MissileWeapon_Sure">Do you really want to equip it as a melee weapon?</string>
     <string name="MissileWeapon_Yes">Yes, I know what I\'m doing</string>
     <string name="MobAi_status">This %1$s is %2$s</string>
-    <string name="Mob_Attacking">Count this %s as dead!</string>
+    <string name="Mob_Attacking">Count this {0:obj} as dead!</string>
     <string name="Mob_Cannot_Be_Pet">The will of a \&quot;%s\&quot; is to strong to control!</string>
     <string name="Mob_CantDoIt">I can\'t do it. I have little paws.</string>
     <string name="Mob_Desc">Real description is coming soon!</string>
@@ -2046,10 +2046,10 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ScrollOfTeleportation_Info">The spell on this parchment instantly transports the reader to a random location on the dungeon level. It can be used to escape a dangerous situation, but the unlucky reader might find himself in an even more dangerous place.</string>
     <string name="ScrollOfTeleportation_Name">Scroll of Teleportation</string>
     <string name="ScrollOfTeleportation_NoTeleport">Strong magic aura of this place prevents you from teleporting!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Strong magic aura of this place prevents %s
+    <string name="ScrollOfTeleportation_NoTeleport2">Strong magic aura of this place prevents {0:obj}
     from teleporting!</string>
     <string name="ScrollOfTeleportation_Teleport">In a blink of an eye you were teleported to another location of the level.</string>
-    <string name="ScrollOfTeleportation_Teleport2">In a blink of an eye %s were teleported to
+    <string name="ScrollOfTeleportation_Teleport2">In a blink of an eye {0:obj} were teleported to
     another location of the level.</string>
     <string name="ScrollOfTerror_Info">A flash of red light will overwhelm all creatures in your field of view with terror, and they will turn and flee. Attacking a fleeing enemy will dispel the effect.</string>
     <string name="ScrollOfTerror_Info1">The scroll emits a brilliant flash of red light</string>
@@ -2546,7 +2546,7 @@ Your opinion matters!</string>
     <string name="WandOfTelekinesis_Name">Wand of Telekinesis</string>
     <string name="WandOfTelekinesis_YouNowHave">You have magically transported %s into your backpack</string>
     <string name="WandOfTeleportation_Info">A blast from this wand will teleport a creature against its will to a random place on the current level.</string>
-    <string name="WandOfTeleportation_Info1">%1$s teleported %2$s to somewhere</string>
+    <string name="WandOfTeleportation_Info1">{0} teleported {1:obj} to somewhere</string>
     <string name="WandOfTeleportation_Info2">nothing happened</string>
     <string name="WandOfTeleportation_Name">Wand of Teleportation</string>
     <string name="Wand_ACZap">ZAP</string>

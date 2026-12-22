@@ -492,15 +492,15 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="CharAction_Take">al</string>
     <string name="CharAction_Taunt">alay et</string>
     <string name="CharInfo_Level">Bu, %1$d %2$s düzeyindedir.</string>
-    <string name="Char_Defeat_0">%1$s yendi %2$s</string>
-    <string name="Char_Defeat_1">%1$s yendi %2$s</string>
-    <string name="Char_Defeat_2">%1$s yendi %2$s</string>
-    <string name="Char_Hit_0">%1$s vurdu %2$s</string>
-    <string name="Char_Hit_1">%1$s vurdu %2$s</string>
-    <string name="Char_Hit_2">%1$s vurdu %2$s</string>
-    <string name="Char_Kill_0">%s seni öldürdü...</string>
-    <string name="Char_Kill_1">%s seni öldürdü...</string>
-    <string name="Char_Kill_2">%s seni öldürdü...</string>
+    <string name="Char_Defeat_0">{0} yendi {1:obj}</string>
+    <string name="Char_Defeat_1">{0} yendi {1:obj}</string>
+    <string name="Char_Defeat_2">{0} yendi {1:obj}</string>
+    <string name="Char_Hit_0">{0} vurdu {1:obj}</string>
+    <string name="Char_Hit_1">{0} vurdu {1:obj}</string>
+    <string name="Char_Hit_2">{0} vurdu {1:obj}</string>
+    <string name="Char_Kill_0">{0} seni öldürdü...</string>
+    <string name="Char_Kill_1">{0} seni öldürdü...</string>
+    <string name="Char_Kill_2">{0} seni öldürdü...</string>
     <string name="Char_Name">canavar</string>
     <string name="Char_Name_Objective">canavar</string>
     <string name="Char_OutParalysis">Ağrı %s\'yı felçten uyandırdı</string>
@@ -521,9 +521,9 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Char_StaSlowed">yavaşladı</string>
     <string name="Char_StaStunned">sersemlemiş</string>
     <string name="Char_StaVision">görüş</string>
-    <string name="Char_Stole_0">%1$s%3$sden %2$s çaldı!</string>
-    <string name="Char_Stole_1">%1$s%3$sden %2$s çaldı!</string>
-    <string name="Char_Stole_2">%1$s%3$sden %2$s çaldı!</string>
+    <string name="Char_Stole_0">{0} {2:abl} {1:obj} çaldı!</string>
+    <string name="Char_Stole_1">{0} {2:abl} {1:obj} çaldı!</string>
+    <string name="Char_Stole_2">{0} {2:abl} {1:obj} çaldı!</string>
     <string name="Char_YouMissed">%1$s %2$s saldırın</string>
     <string name="ChargrilledMeat_Info">Ortalama bir biftek gibi görünüyor.</string>
     <string name="ChargrilledMeat_Name">kebap</string>
@@ -1474,7 +1474,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="MissileWeapon_Sure">Saldırı silahı olarak kullanmak istediğine emin misin?</string>
     <string name="MissileWeapon_Yes">Evet, ne yaptığımı biliyorum</string>
     <string name="MobAi_status">Bu %1$s, %2$s</string>
-    <string name="Mob_Attacking">Bu %s karakterini öldü say!</string>
+    <string name="Mob_Attacking">Bu {0:obj} karakterini öldü say!</string>
     <string name="Mob_Cannot_Be_Pet">\&quot;%s\&quot; iradesinin kontrol edilmesi için çok güçlü!</string>
     <string name="Mob_CantDoIt">Yapamam. Küçük pençelerim var.</string>
     <string name="Mob_Desc">Gerçek açıklama yakında gelecek!</string>
@@ -2022,10 +2022,10 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="ScrollOfTeleportation_Info">Bu parşömen üzerindeki büyü, okuyucuyu anında zindan katında rastgele bir yere götürür. Tehlikeli bir durumdan kaçmak için kullanılabilir, ancak şanssız okuyucu kendini daha da tehlikeli bir yerde bulabilir.</string>
     <string name="ScrollOfTeleportation_Name">ışınlanma parşömeni</string>
     <string name="ScrollOfTeleportation_NoTeleport">Bu yerin güçlü büyü aurası ışınlanmanızı engelliyor!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Bu yerin güçlü sihirli aurası %s engeller
+    <string name="ScrollOfTeleportation_NoTeleport2">Bu yerin güçlü sihirli aurası {0:obj} engeller
 ışınlanmaktan!</string>
     <string name="ScrollOfTeleportation_Teleport">Göz açıp kapayıncaya kadar seviyenin başka bir yerine ışınlandınız.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Göz açıp kapayıncaya kadar %s teleport edildi
+    <string name="ScrollOfTeleportation_Teleport2">Göz açıp kapayıncaya kadar {0:obj} teleport edildi
 seviyenin başka bir yeri.</string>
     <string name="ScrollOfTerror_Info">Kırmızı bir ışık parlaması, görüş alanınızdaki tüm yaratıkları dehşete düşürür ve dönüp kaçarlar. Kaçan bir düşmana saldırmak etkiyi yok eder.</string>
     <string name="ScrollOfTerror_Info1">Parşömen parlak bir kırmızı ışık yaydı</string>
@@ -2503,7 +2503,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="WandOfTelekinesis_Name">Telekinezi Asası</string>
     <string name="WandOfTelekinesis_YouNowHave">%s nesnesini sihirli bir yolla çantan ışınladın</string>
     <string name="WandOfTeleportation_Info">Bu asadan çıkan ışın hedefini rastgele bir yere ışınlar.</string>
-    <string name="WandOfTeleportation_Info1">%2$s, %1$s tarafından bir yere ışınlandı</string>
+    <string name="WandOfTeleportation_Info1">{1:obj}, {0} tarafından bir yere ışınlandı</string>
     <string name="WandOfTeleportation_Info2">hiçbir şey olmadı</string>
     <string name="WandOfTeleportation_Name">Işınlanma Asası</string>
     <string name="Wand_ACZap">VUR</string>

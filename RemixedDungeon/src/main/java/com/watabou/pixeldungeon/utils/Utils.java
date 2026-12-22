@@ -51,7 +51,7 @@ public class Utils {
         String formatString = null;
         try {
             formatString = StringsManager.getVar(StringFormatId);
-            return String.format(Locale.ROOT, formatString, args);
+            return format(formatString, args);
         } catch (Exception e) {
             EventCollector.logException(new RuntimeException(
                     "Format error for ID " + StringFormatId + " (\"" + formatString + "\")", e));
@@ -59,7 +59,17 @@ public class Utils {
         }
     }
 
+    /**
+     * Printf template, or a slot template when the text contains {@code {n}} / {@code {n:role}}.
+     */
     public static String format(String format, Object... args) {
+        if (format != null && format.indexOf('{') >= 0) {
+            return Nlg.format(format, args);
+        }
+        return legacyFormat(format, args);
+    }
+
+    static String legacyFormat(String format, Object... args) {
         try {
             return String.format(Locale.ROOT, format, args);
         } catch (Exception e) {

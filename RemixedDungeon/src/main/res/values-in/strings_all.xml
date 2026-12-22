@@ -478,15 +478,15 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="CharAction_Take">mengambil</string>
     <string name="CharAction_Taunt">mengejek</string>
     <string name="CharInfo_Level">Ini adalah level %1$d %2$s.</string>
-    <string name="Char_Defeat_0">%1$s mengalahkan %2$s</string>
-    <string name="Char_Defeat_1">%1$s mengalahkan %2$s</string>
-    <string name="Char_Defeat_2">%1$s mengalahkan %2$s</string>
-    <string name="Char_Hit_0">%1$s mengenai %2$s</string>
-    <string name="Char_Hit_1">%1$s mengenai %2$s</string>
-    <string name="Char_Hit_2">%1$s mengenai %2$s</string>
-    <string name="Char_Kill_0">%s membunuh Anda...</string>
-    <string name="Char_Kill_1">%s membunuh Anda...</string>
-    <string name="Char_Kill_2">%s membunuh Anda...</string>
+    <string name="Char_Defeat_0">{0} mengalahkan {1:obj}</string>
+    <string name="Char_Defeat_1">{0} mengalahkan {1:obj}</string>
+    <string name="Char_Defeat_2">{0} mengalahkan {1:obj}</string>
+    <string name="Char_Hit_0">{0} mengenai {1:obj}</string>
+    <string name="Char_Hit_1">{0} mengenai {1:obj}</string>
+    <string name="Char_Hit_2">{0} mengenai {1:obj}</string>
+    <string name="Char_Kill_0">{0} membunuh Anda...</string>
+    <string name="Char_Kill_1">{0} membunuh Anda...</string>
+    <string name="Char_Kill_2">{0} membunuh Anda...</string>
     <string name="Char_Name">monster</string>
     <string name="Char_Name_Objective">monster</string>
     <string name="Char_OutParalysis">Rasa sakit mengeluarkan %s dari kelumpuhan</string>
@@ -507,9 +507,9 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Char_StaSlowed">diperlambat</string>
     <string name="Char_StaStunned">Membingungkan</string>
     <string name="Char_StaVision">penglihatan</string>
-    <string name="Char_Stole_0">%1$s mencuri %2$s dari %3$s!</string>
-    <string name="Char_Stole_1">%1$s mencuri %2$s dari %3$s!</string>
-    <string name="Char_Stole_2">%1$s mencuri %2$s dari %3$s!</string>
+    <string name="Char_Stole_0">{0} mencuri {1:obj} dari {2}!</string>
+    <string name="Char_Stole_1">{0} mencuri {1:obj} dari {2}!</string>
+    <string name="Char_Stole_2">{0} mencuri {1:obj} dari {2}!</string>
     <string name="Char_YouMissed">%1$s %2$s serangan Anda</string>
     <string name="ChargrilledMeat_Info">Terlihat seperti daging sapi layak makan.</string>
     <string name="ChargrilledMeat_Name">daging bakar</string>
@@ -1437,7 +1437,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="MissileWeapon_Sure">Apakah Anda yakin akan menggunakan ini sebagai senjata jarak dekat?</string>
     <string name="MissileWeapon_Yes">Ya, aku yakin apa yang kulakukan</string>
     <string name="MobAi_status">Ini %1$s adalah %2$s</string>
-    <string name="Mob_Attacking">Hitung %s ini sebagai sudah mati!</string>
+    <string name="Mob_Attacking">Hitung {0:obj} ini sebagai sudah mati!</string>
     <string name="Mob_Cannot_Be_Pet">Keinginan \&quot;%s\&quot; adalah kuat untuk dikendalikan!</string>
     <string name="Mob_CantDoIt">Saya tidak bisa melakukannya. Saya memiliki cakar kecil.</string>
     <string name="Mob_Desc">Deskripsi sebenarnya akan datang!</string>
@@ -1981,10 +1981,10 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="ScrollOfTeleportation_Info">Mantra pada perkamen ini langsung membawa pembaca ke lokasi acak di tingkat penjara bawah tanah. Ini dapat digunakan untuk melarikan diri dari situasi berbahaya, tetapi pembaca yang tidak beruntung mungkin menemukan dirinya di tempat yang lebih berbahaya.</string>
     <string name="ScrollOfTeleportation_Name">Gulungan Teleportasi</string>
     <string name="ScrollOfTeleportation_NoTeleport">Aura sihir yang kuat dari tempat ini mencegahmu dari teleportasi!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Aura sihir yang kuat dari tempat ini mencegah %s 
+    <string name="ScrollOfTeleportation_NoTeleport2">Aura sihir yang kuat dari tempat ini mencegah {0:obj} 
   dari teleportasi!</string>
     <string name="ScrollOfTeleportation_Teleport">Dalam sekejap mata Anda diteleportasi ke lokasi lain dari level tersebut.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Dalam sekejap mata %s diteleportasi ke
+    <string name="ScrollOfTeleportation_Teleport2">Dalam sekejap mata {0:obj} diteleportasi ke
   lokasi lain dari tingkat.</string>
     <string name="ScrollOfTerror_Info">Kilatan lampu merah akan membanjiri semua makhluk di bidang pandang Anda dengan teror, dan mereka akan berbalik dan melarikan diri. Menyerang musuh yang melarikan diri akan menghilangkan efeknya.</string>
     <string name="ScrollOfTerror_Info1">Gulungan itu memancarkan kilatan cahaya merah yang cemerlang</string>
@@ -2455,7 +2455,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WandOfTelekinesis_Name">Tongkat Telekinesis</string>
     <string name="WandOfTelekinesis_YouNowHave">Anda telah secara ajaib memindahkan %s ke dalam ransel Anda</string>
     <string name="WandOfTeleportation_Info">Ledakan dari tongkat ini akan memindahkan makhluk di luar kehendaknya ke tempat acak pada level saat ini.</string>
-    <string name="WandOfTeleportation_Info1">%1$s teleportasi %2$s ke suatu tempat</string>
+    <string name="WandOfTeleportation_Info1">{0} teleportasi {1:obj} ke suatu tempat</string>
     <string name="WandOfTeleportation_Info2">tidak terjadi apa-apa</string>
     <string name="WandOfTeleportation_Name">tongkat teleportasi</string>
     <string name="Wand_ACZap">TEMBAK</string>

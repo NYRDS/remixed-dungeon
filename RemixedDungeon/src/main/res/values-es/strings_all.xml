@@ -497,15 +497,15 @@
     <string name="CharAction_Take">tomar</string>
     <string name="CharAction_Taunt">provocar</string>
     <string name="CharInfo_Level">Esto es un nivel %1$d%2$s.</string>
-    <string name="Char_Defeat_0">%1$s derrotó a %2$s</string>
-    <string name="Char_Defeat_1">%1$s derrotó a %2$s</string>
-    <string name="Char_Defeat_2">%1$s derrotó a %2$s</string>
-    <string name="Char_Hit_0">%1$s golpea a %2$s</string>
-    <string name="Char_Hit_1">%1$s golpea a %2$s</string>
-    <string name="Char_Hit_2">%1$s golpea a %2$s</string>
-    <string name="Char_Kill_0">%s te ha matado...</string>
-    <string name="Char_Kill_1">%s te ha matado...</string>
-    <string name="Char_Kill_2">%s te ha matado...</string>
+    <string name="Char_Defeat_0">{0} derrotó a {1:obj}</string>
+    <string name="Char_Defeat_1">{0} derrotó a {1:obj}</string>
+    <string name="Char_Defeat_2">{0} derrotó a {1:obj}</string>
+    <string name="Char_Hit_0">{0} golpea a {1:obj}</string>
+    <string name="Char_Hit_1">{0} golpea a {1:obj}</string>
+    <string name="Char_Hit_2">{0} golpea a {1:obj}</string>
+    <string name="Char_Kill_0">{0} te ha matado...</string>
+    <string name="Char_Kill_1">{0} te ha matado...</string>
+    <string name="Char_Kill_2">{0} te ha matado...</string>
     <string name="Char_Name">enemigo</string>
     <string name="Char_Name_Objective">enemigo</string>
     <string name="Char_OutParalysis">El dolor sacó a %s de la parálisis</string>
@@ -526,9 +526,9 @@
     <string name="Char_StaSlowed">ralentizado</string>
     <string name="Char_StaStunned">aturdido</string>
     <string name="Char_StaVision">visión</string>
-    <string name="Char_Stole_0">%1$s robó %2$s de %3$s!</string>
-    <string name="Char_Stole_1">%1$s robó %2$s de %3$s!</string>
-    <string name="Char_Stole_2">%1$s robó %2$s de %3$s!</string>
+    <string name="Char_Stole_0">{0} robó {1:obj} de {2}!</string>
+    <string name="Char_Stole_1">{0} robó {1:obj} de {2}!</string>
+    <string name="Char_Stole_2">{0} robó {1:obj} de {2}!</string>
     <string name="Char_YouMissed">%1$s %2$s tu ataque</string>
     <string name="ChargrilledMeat_Info">Parece un bistec decente.</string>
     <string name="ChargrilledMeat_Name">carne a la brasa</string>
@@ -1485,7 +1485,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="MissileWeapon_Sure">¿De verdad quieres equiparla como arma cuerpo a cuerpo?</string>
     <string name="MissileWeapon_Yes">Sí, se lo que estoy haciendo</string>
     <string name="MobAi_status">Este %1$s es %2$s</string>
-    <string name="Mob_Attacking">¡Considera a este %s como muerto!</string>
+    <string name="Mob_Attacking">¡Considera a este {0:obj} como muerto!</string>
     <string name="Mob_Cannot_Be_Pet">¡La voluntad de \&quot;%s\&quot;  es demasiado fuerte para controlarla!</string>
     <string name="Mob_CantDoIt">No puedo hacer esto. Tengo patas pequeñas.</string>
     <string name="Mob_Desc">¡Pronto tendremos una descripción más fiable!</string>
@@ -2048,10 +2048,10 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="ScrollOfTeleportation_Info">El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el nivel actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún mas peligroso.</string>
     <string name="ScrollOfTeleportation_Name">Pergamino de teletransportación</string>
     <string name="ScrollOfTeleportation_NoTeleport">¡El fuerte aura mágica de este lugar impide que te teletransportes!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">¡El fuerte aura mágica de este lugar impide a %s
+    <string name="ScrollOfTeleportation_NoTeleport2">¡El fuerte aura mágica de este lugar impide a {0:obj}
     que se teletransporte!</string>
     <string name="ScrollOfTeleportation_Teleport">En un segundo fuiste teletransportado a otro lugar de la mazmorra.</string>
-    <string name="ScrollOfTeleportation_Teleport2">En un abrir y cerrar de ojos %s fue teletransportado a
+    <string name="ScrollOfTeleportation_Teleport2">En un abrir y cerrar de ojos {0:obj} fue teletransportado a
 otro lugar del nivel.</string>
     <string name="ScrollOfTerror_Info">Un destello de luz roja abrumará a todas las criaturas en tu campo visual, aterrorizándolas y haciendo que se den la vuelta y huyan. Atacar a un enemigo que está huyendo disipará el efecto.</string>
     <string name="ScrollOfTerror_Info1">El pergamino emite un destello brillante de luz roja</string>
@@ -2526,7 +2526,7 @@ otro lugar del nivel.</string>
     <string name="WandOfTelekinesis_Name">Varita de Telequinesis</string>
     <string name="WandOfTelekinesis_YouNowHave">Has transportado mágicamente %s a tu mochila</string>
     <string name="WandOfTeleportation_Info">Un disparo de esta varita teletransportará a una criatura en contra de su voluntad a un lugar al azar en el mismo nivel.</string>
-    <string name="WandOfTeleportation_Info1">%1$s teletransportado %2$s a algún lugar</string>
+    <string name="WandOfTeleportation_Info1">{0} teletransportado {1:obj} a algún lugar</string>
     <string name="WandOfTeleportation_Info2">no pasó nada</string>
     <string name="WandOfTeleportation_Name">Varita de Teletransportación</string>
     <string name="Wand_ACZap">Disparar</string>

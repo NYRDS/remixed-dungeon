@@ -477,15 +477,15 @@
     <string name="CharAction_Take">もらう</string>
     <string name="CharAction_Taunt">挑発</string>
     <string name="CharInfo_Level">これはレベル%1$d%2$sだ</string>
-    <string name="Char_Defeat_0">%1$s は %2$s を倒した</string>
-    <string name="Char_Defeat_1">%1$s は %2$s を倒した</string>
-    <string name="Char_Defeat_2">%1$s は %2$s を倒した</string>
-    <string name="Char_Hit_0">%1$s は %2$s を攻撃した</string>
-    <string name="Char_Hit_1">%1$s は %2$s を攻撃した</string>
-    <string name="Char_Hit_2">%1$s は %2$s を攻撃した</string>
-    <string name="Char_Kill_0">%s はあなたを殺した...</string>
-    <string name="Char_Kill_1">%s はあなたを殺した...</string>
-    <string name="Char_Kill_2">%s はあなたを殺した...</string>
+    <string name="Char_Defeat_0">{0} は {1:obj} を倒した</string>
+    <string name="Char_Defeat_1">{0} は {1:obj} を倒した</string>
+    <string name="Char_Defeat_2">{0} は {1:obj} を倒した</string>
+    <string name="Char_Hit_0">{0} は {1:obj} を攻撃した</string>
+    <string name="Char_Hit_1">{0} は {1:obj} を攻撃した</string>
+    <string name="Char_Hit_2">{0} は {1:obj} を攻撃した</string>
+    <string name="Char_Kill_0">{0} はあなたを殺した...</string>
+    <string name="Char_Kill_1">{0} はあなたを殺した...</string>
+    <string name="Char_Kill_2">{0} はあなたを殺した...</string>
     <string name="Char_Name">敵</string>
     <string name="Char_Name_Objective">敵</string>
     <string name="Char_OutParalysis">痛みが%sを麻痺から解き放った</string>
@@ -506,9 +506,9 @@
     <string name="Char_StaSlowed">遅滞</string>
     <string name="Char_StaStunned">びっくり</string>
     <string name="Char_StaVision">透視</string>
-    <string name="Char_Stole_0">%1$sは%3$sから%2$sを奪った！</string>
-    <string name="Char_Stole_1">%1$sは%3$sから%2$sを奪った！</string>
-    <string name="Char_Stole_2">%1$sは%3$sから%2$sを奪った！</string>
+    <string name="Char_Stole_0">{0}は{2}から{1:obj}を奪った！</string>
+    <string name="Char_Stole_1">{0}は{2}から{1:obj}を奪った！</string>
+    <string name="Char_Stole_2">{0}は{2}から{1:obj}を奪った！</string>
     <string name="Char_YouMissed">%1$s %2$sあなたの攻撃</string>
     <string name="ChargrilledMeat_Info">まともなステーキに見える。</string>
     <string name="ChargrilledMeat_Name">炭火焼肉</string>
@@ -1451,7 +1451,7 @@
     <string name="MissileWeapon_Sure">本当にそれを近接武器として装備するのか？</string>
     <string name="MissileWeapon_Yes">ああ、自分が何をしているかは分かっている</string>
     <string name="MobAi_status">この%1$sは%2$sである</string>
-    <string name="Mob_Attacking">%sは死んだことにしてくれ！</string>
+    <string name="Mob_Attacking">{0:obj}は死んだことにしてくれ！</string>
     <string name="Mob_Cannot_Be_Pet">\&quot;%s\&quot; の意志は制御できないほど強い！</string>
     <string name="Mob_CantDoIt">僕にはできないよ。前足が小さいから。</string>
     <string name="Mob_Desc">本当の説明は近日公開！</string>
@@ -1997,9 +1997,9 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="ScrollOfTeleportation_Info">この羊皮紙に書かれた呪文は、読み手を階層内のランダムな場所に瞬時に移動させる。危険な状況から逃れるために使うこともできるが、運の悪い読み手はさらに危険な場所に身を置くことになるかもしれない。</string>
     <string name="ScrollOfTeleportation_Name">転移のスクロール</string>
     <string name="ScrollOfTeleportation_NoTeleport">この場所の強い魔法のオーラは、テレポートを妨げる！</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">この場所の強い魔法のオーラは%sのテレポートを妨げる！</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">この場所の強い魔法のオーラは{0:obj}のテレポートを妨げる！</string>
     <string name="ScrollOfTeleportation_Teleport">瞬く間に、あなたは階層の別の場所にテレポートされた。</string>
-    <string name="ScrollOfTeleportation_Teleport2">瞬く間に%sはテレポートした。
+    <string name="ScrollOfTeleportation_Teleport2">瞬く間に{0:obj}はテレポートした。
 階層の別の場所にテレポートされた。</string>
     <string name="ScrollOfTerror_Info">赤い閃光は視界にいるすべての生き物を恐怖で圧倒し、彼らは一目散に逃げ去るだろう。逃げ惑う敵を攻撃すると、この効果は解除される。</string>
     <string name="ScrollOfTerror_Info1">スクロールは鮮やかな赤い閃光を発した</string>
@@ -2472,7 +2472,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WandOfTelekinesis_Name">念動の杖</string>
     <string name="WandOfTelekinesis_YouNowHave">あなたは %s を荷物の中に魔法のように運びこんだ。</string>
     <string name="WandOfTeleportation_Info">この杖からの一吹きは、生き物の意思を無視して、現在の階層のランダムな場所へテレポートさせる。</string>
-    <string name="WandOfTeleportation_Info1">%1$s は %2$s をどこかへテレポートさせた</string>
+    <string name="WandOfTeleportation_Info1">{0} は {1:obj} をどこかへテレポートさせた</string>
     <string name="WandOfTeleportation_Info2">何も起こらなかった</string>
     <string name="WandOfTeleportation_Name">追放の杖</string>
     <string name="Wand_ACZap">振る</string>

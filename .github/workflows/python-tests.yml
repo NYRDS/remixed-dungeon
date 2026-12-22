@@ -54,6 +54,14 @@ jobs:
       - name: Check autoTest probe pools cover all script kinds
         run: python3 tools/check_test_pools.py
 
+      # language aware text (bd nrm6): converted messages must be slot templates,
+      # and every language with full forms (ru) must have them for all roles
+      - name: NLG templates converted
+        run: python3 tools/nlg_migrate_templates.py . --check
+
+      - name: NLG name forms
+        run: python3 tools/nlg_forms.py --check
+
       - name: L10n printf smoke test (all locales)
         run: |
           mkdir /tmp/l10n_smoke_cls

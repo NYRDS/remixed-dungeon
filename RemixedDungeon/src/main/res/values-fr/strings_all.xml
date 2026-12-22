@@ -488,15 +488,15 @@
     <string name="CharAction_Take">prendre</string>
     <string name="CharAction_Taunt">moquer</string>
     <string name="CharInfo_Level">%2$sest au niveau %1$d.</string>
-    <string name="Char_Defeat_0">%1$s avez vaincu %2$s</string>
-    <string name="Char_Defeat_1">%1$s avez vaincu %2$s</string>
-    <string name="Char_Defeat_2">%1$s avez vaincu %2$s</string>
-    <string name="Char_Hit_0">%1$s frappe %2$s</string>
-    <string name="Char_Hit_1">%1$s frappe %2$s</string>
-    <string name="Char_Hit_2">%1$s frappe %2$s</string>
-    <string name="Char_Kill_0">%s vous a tué...</string>
-    <string name="Char_Kill_1">%s vous a tué...</string>
-    <string name="Char_Kill_2">%s vous a tué...</string>
+    <string name="Char_Defeat_0">{0} avez vaincu {1:obj}</string>
+    <string name="Char_Defeat_1">{0} avez vaincu {1:obj}</string>
+    <string name="Char_Defeat_2">{0} avez vaincu {1:obj}</string>
+    <string name="Char_Hit_0">{0} frappe {1:obj}</string>
+    <string name="Char_Hit_1">{0} frappe {1:obj}</string>
+    <string name="Char_Hit_2">{0} frappe {1:obj}</string>
+    <string name="Char_Kill_0">{0} vous a tué...</string>
+    <string name="Char_Kill_1">{0} vous a tué...</string>
+    <string name="Char_Kill_2">{0} vous a tué...</string>
     <string name="Char_Name">ennemi</string>
     <string name="Char_Name_Objective">ennemi</string>
     <string name="Char_OutParalysis">La douleur libère %s de la paralysie</string>
@@ -517,9 +517,9 @@
     <string name="Char_StaSlowed">ralenti</string>
     <string name="Char_StaStunned">étourdi</string>
     <string name="Char_StaVision">vision</string>
-    <string name="Char_Stole_0">%1$s a volé %2$s à %3$s !</string>
-    <string name="Char_Stole_1">%1$s a volé %2$s à %3$s !</string>
-    <string name="Char_Stole_2">%1$s a volé %2$s à %3$s !</string>
+    <string name="Char_Stole_0">{0} a volé {1:obj} à {2} !</string>
+    <string name="Char_Stole_1">{0} a volé {1:obj} à {2} !</string>
+    <string name="Char_Stole_2">{0} a volé {1:obj} à {2} !</string>
     <string name="Char_YouMissed">%1$s %2$s votre attaque</string>
     <string name="ChargrilledMeat_Info">Ca ressemble à un bon steak.</string>
     <string name="ChargrilledMeat_Name">viande grillée</string>
@@ -1478,7 +1478,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="MissileWeapon_Sure">Voulez vous vraiment vous en équiper en tant qu\'arme de mêlée ?</string>
     <string name="MissileWeapon_Yes">Oui, je sais ce que je fais</string>
     <string name="MobAi_status">Ce %1$s est %2$s</string>
-    <string name="Mob_Attacking">Considère ce %s comme mort !</string>
+    <string name="Mob_Attacking">Considère ce {0:obj} comme mort !</string>
     <string name="Mob_Cannot_Be_Pet">La volonté de \&quot;%s\&quot; est trop forte pour être contrôlée !</string>
     <string name="Mob_CantDoIt">Je ne peux pas le faire. J\'ai des petites pattes.</string>
     <string name="Mob_Desc">La vraie description arrive bientôt !</string>
@@ -2037,10 +2037,10 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ScrollOfTeleportation_Info">Le sort de ce parchemin téléportera instantanément le lecteur à un endroit aléatoire de l\'étage. Il peut être utilisé pour s\'échapper d\'une situation périlleuse, mais le lecteur malchanceux pourrait se retrouver dans un endroit encore plus dangereux.</string>
     <string name="ScrollOfTeleportation_Name">parchemin de téléportation</string>
     <string name="ScrollOfTeleportation_NoTeleport">La forte aura magique de cet endroit empêche la téléportation !</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Une forte aura magique dans cet endroit empêche %s
+    <string name="ScrollOfTeleportation_NoTeleport2">Une forte aura magique dans cet endroit empêche {0:obj}
   d\'être téléportés !</string>
     <string name="ScrollOfTeleportation_Teleport">Vous êtes téléporté en un clin d\'oeil.</string>
-    <string name="ScrollOfTeleportation_Teleport2">En un clin d\'œil %s ont été téléportés vers
+    <string name="ScrollOfTeleportation_Teleport2">En un clin d\'œil {0:obj} ont été téléportés vers
     un autre endroit du niveau.</string>
     <string name="ScrollOfTerror_Info">Un flash de lumière rouge va submerger de terreur toutes les créatures du champ de vision, qui fuiront. Attaquer un de ces fuyards dissipera l\'effet.</string>
     <string name="ScrollOfTerror_Info1">Le parchemin émet un flash brillant de lumière rouge</string>
@@ -2515,7 +2515,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WandOfTelekinesis_Name">Baguette de télékinésie</string>
     <string name="WandOfTelekinesis_YouNowHave">Vous avez transporté magiquement %s dans votre sac</string>
     <string name="WandOfTeleportation_Info">Le tir de cette baguette téléportera une créature contre sa volonté à un endroit aléatoire de l\'étage.</string>
-    <string name="WandOfTeleportation_Info1">%1$s a téléporté %2$s quelque part</string>
+    <string name="WandOfTeleportation_Info1">{0} a téléporté {1:obj} quelque part</string>
     <string name="WandOfTeleportation_Info2">il ne s\'est rien passé</string>
     <string name="WandOfTeleportation_Name">Baguette de téléportation</string>
     <string name="Wand_ACZap">TIRER</string>

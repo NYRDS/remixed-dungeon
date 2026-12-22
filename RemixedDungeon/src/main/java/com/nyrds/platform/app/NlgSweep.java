@@ -1,0 +1,185 @@
+package com.nyrds.platform.app;
+
+import com.nyrds.platform.util.StringsManager;
+import com.watabou.pixeldungeon.utils.Nlg;
+import com.watabou.pixeldungeon.utils.Utils;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.net.URLDecoder;
+import java.util.ArrayList;
+import java.util.List;
+
+import fi.iki.elonen.NanoHTTPD;
+
+/**
+ * /debug/nlg_sweep?kinds=Rat,Gnoll,...  - renders every converted message of
+ * the active language with every named entity kind and reports what is wrong:
+ * <ul>
+ *   <li>leftover_slot - a slot or a printf specifier survived the rendering</li>
+ *   <li>uninflected - a role was asked for that neither a stored form nor a
+ *       regular rule of this language provides (the nominative was used)</li>
+ *   <li>no_gender - the kind has no gender, the message picked a default</li>
+ * </ul>
+ * The kinds are read by the harness from the strings (there is no runtime
+ * enumeration of string keys) and posted here; the sweep then runs in the
+ * LIVE locale, so the harness switches languages first.
+ */
+public final class NlgSweep {
+
+    private NlgSweep() {}
+
+    // message key, then who plays each slot (0 = the swept kind, 1 = the hero, 2 = an item);
+    // the grammatical role of every slot is read from the template itself
+    private static final String[][] MESSAGES = {
+            {"Char_Hit", "0", "1"},
+            {"Char_Defeat", "0", "1"},
+            {"Char_Kill", "0"},
+            {"Char_Stole", "0", "2", "1"},   // thief -> you
+            {"Char_Stole", "1", "2", "0"},   // you -> kind
+            {"Mob_Attacking", "0"},
+            {"WandOfTeleportation_Info1", "1", "0"},
+            {"ScrollOfTeleportation_NoTeleport2", "0"},
+            {"ScrollOfTeleportation_Teleport2", "0"},
+    };
+    private static final int SAMPLE_KINDS = 8;
+
+    private static final class Named implements Nlg.Formed {
+        final String kind, nom;
+        final int gender;
+
+        Named(String kind) {
+            this.kind = kind;
+            this.nom = StringsManager.getVar(kind + "_Name");
+            this.gender = Utils.genderFromString(StringsManager.getVar(kind + "_Gender"));
+        }
+
+        Named(String nom, int gender) {
+            this.kind = "";
+            this.nom = nom;
+            this.gender = gender;
+        }
+
+        @Override
+        public String nameForm(String role) {
+            return Nlg.entityForm(kind, nom, role);
+        }
+    }
+
+    private static String param(NanoHTTPD.IHTTPSession session, String name) {
+        String query = session.getQueryParameterString();
+        if (query == null) {
+            return "";
+        }
+        for (String p : query.split("&")) {
+            if (p.startsWith(name + "=")) {
+                try {
+                    return URLDecoder.decode(p.substring(name.length() + 1), "UTF-8");
+                } catch (Exception e) {
+                    return "";
+                }
+            }
+        }
+        return "";
+    }
+
+    public static NanoHTTPD.Response handle(NanoHTTPD.IHTTPSession session) {
+        JSONObject report = new JSONObject();
+        JSONArray failures = new JSONArray();
+        JSONArray samples = new JSONArray();
+        int checked = 0;
+        try {
+            String lang = Nlg.language();
+            report.put("lang", lang);
+
+            List<Named> kinds = new ArrayList<>();
+            for (String kind : param(session, "kinds").split(",")) {
+                kind = kind.trim();
+                if (!kind.isEmpty() && !StringsManager.getVar(kind + "_Name").isEmpty()) {
+                    kinds.add(new Named(kind));
+                }
+            }
+            Named hero = new Named("Hero");
+            Named item = new Named(StringsManager.getVar("Dagger_Name"), Utils.MASCULINE);
+            Named[] genders = {
+                    new Named("x", Utils.NEUTER), new Named("x", Utils.MASCULINE), new Named("x", Utils.FEMININE)};
+
+            for (String[] message : MESSAGES) {
+                // gender variants for the *_0/_1/_2 arrays, a single pass for plain keys
+                boolean indexed = message[0].startsWith("Char_");
+                for (int gender = 0; gender < (indexed ? 3 : 1); gender++) {
+                    String tpl = indexed ? template(message[0], gender) : StringsManager.getVar(message[0]);
+                    if (tpl.isEmpty()) {
+                        issue(failures, lang, message[0] + "_" + gender, "", "no_template", "hard");
+                        continue;
+                    }
+                    String[] roles = Nlg.rolesOf(tpl);   // the roles come from the template itself
+                    for (Named kind : kinds) {
+                        Named[] who = {kind, hero, item};
+                        Named attacker = gender == kind.gender ? kind : genders[gender];
+                        int argc = message.length - 1;
+                        Named[] args = new Named[argc];
+                        for (int i = 0; i < argc; i++) {
+                            args[i] = who[Integer.parseInt(message[1 + i])];
+                            String role = i < roles.length ? roles[i] : "";
+                            if (role.isEmpty()) {
+                                args[i] = attacker;   // a bare slot is the acting side
+                            }
+                        }
+                        String text = Nlg.format(tpl, (Object[]) args);
+                        checked++;
+                        if (text.indexOf('{') >= 0 || text.indexOf('%') >= 0) {
+                            issue(failures, lang, message[0], kind.kind, "leftover_slot", "hard");
+                        }
+                        for (int i = 0; i < argc; i++) {
+                            String role = i < roles.length ? roles[i] : "";
+                            if (role.isEmpty()) {
+                                continue;
+                            }
+                            boolean stored = !Nlg.storedForm(args[i].kind, role).isEmpty();
+                            if (!stored && !Nlg.ruled(lang, role)) {
+                                issue(failures, lang, message[0], args[i].kind + ":" + role, "uninflected",
+                                        "obj".equals(role) ? "soft" : "hard");
+                            }
+                        }
+                        if (kinds.indexOf(kind) < SAMPLE_KINDS && message[0].equals("Char_Hit") && (!indexed || gender == kind.gender)) {
+                            samples.put(text);
+                        }
+                    }
+                }
+            }
+            report.put("kinds", kinds.size());
+            report.put("checked", checked);
+            report.put("failures", failures);
+            report.put("samples", samples);
+            report.put("hard", count(failures, "hard"));
+            report.put("soft", count(failures, "soft"));
+        } catch (Exception e) {
+            report.put("error", String.valueOf(e));
+        }
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
+                report.toString());
+    }
+
+    /** Gender variant of a message, empty when the language has none. */
+    private static String template(String baseKey, int gender) {
+        String[] vars = StringsManager.getVars(baseKey);
+        return gender < vars.length ? vars[gender] : "";
+    }
+
+    private static void issue(JSONArray into, String lang, String message, String kind, String what, String severity) {
+        into.put(new JSONObject().put("lang", lang).put("message", message).put("kind", kind)
+                .put("what", what).put("severity", severity));
+    }
+
+    private static int count(JSONArray failures, String severity) {
+        int n = 0;
+        for (int i = 0; i < failures.length(); i++) {
+            if (severity.equals(failures.optJSONObject(i).optString("severity"))) {
+                n++;
+            }
+        }
+        return n;
+    }
+}

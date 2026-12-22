@@ -61,6 +61,8 @@ def locale_of_values_dir(dirname):
 
 
 def is_minimal_locale(locale_code):
+    if os.environ.get("RPD_FULL_LOCALES"):
+        return False   # tests and audits: every locale in full (tests/http_api/test_nlg.py)
     return locale_code is not None and locale_code not in FULL_LOCALES
 
 

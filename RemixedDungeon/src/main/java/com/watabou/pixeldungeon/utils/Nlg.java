@@ -1,0 +1,478 @@
+package com.watabou.pixeldungeon.utils;
+
+import com.nyrds.platform.util.StringsManager;
+import com.nyrds.pixeldungeon.game.GamePreferences;
+
+/**
+ * Language aware assembly of non static text.
+ *
+ * A template may address its arguments as slots:
+ * <ul>
+ *   <li>{@code {0}} - argument as is</li>
+ *   <li>{@code {1:obj}} - argument in a grammatical role (obj, gen, dat, abl, ...)</li>
+ * </ul>
+ * Templates without slots go through the legacy printf path unchanged.
+ *
+ * Roles are resolved by the argument itself when it is {@link Formed}, otherwise by
+ * the regular rules of the current language (suffixes and particles of tr/hu/ko).
+ * No morphology libraries, no reflection: every form is either stored as a string
+ * ({@code <Kind>_Name_<Role>}) or produced by a deterministic rule.
+ */
+public final class Nlg {
+
+    private Nlg() {}
+
+    /** Implemented by anything that can name itself in a grammatical role. */
+    public interface Formed {
+        String nameForm(String role);
+    }
+
+    public static final int OTHER = 0, ZERO = 1, ONE = 2, TWO = 3, FEW = 4, MANY = 5;
+    private static final String[] CATS = {"other", "zero", "one", "two", "few", "many"};
+
+    // ---- language ----
+
+    /** Resource folder style code of the UI language: "en", "ru", "pt-rBR", "in"... */
+    public static String language() {
+        String lang = GamePreferences.uiLanguage();
+        if (lang == null || lang.isEmpty()) {
+            return "en";
+        }
+        return lang.replace('_', '-').toLowerCase();
+    }
+
+    // ---- plural categories (CLDR, integers) ----
+
+    public static int pluralCategory(String lang, long n) {
+        if (lang == null) {
+            return OTHER;
+        }
+        String full = lang.replace('_', '-').toLowerCase();
+        String l = full.split("-")[0];
+        long m10 = n % 10, m100 = n % 100;
+
+        if (l.startsWith("zh") || l.equals("ja") || l.equals("ko") || l.equals("vi")
+                || l.equals("in") || l.equals("id") || l.equals("ms")) {
+            return OTHER;
+        }
+        if (l.equals("ar")) {
+            if (n == 0) return ZERO;
+            if (n == 1) return ONE;
+            if (m100 == 1) return ONE;
+            if (n == 2) return TWO;
+            if (m100 >= 3 && m100 <= 10) return FEW;
+            if (m100 >= 11 && m100 <= 99) return MANY;
+            return OTHER;
+        }
+        if (l.equals("ru") || l.equals("uk")) {
+            if (m10 == 1 && m100 != 11) return ONE;
+            if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return FEW;
+            return MANY;
+        }
+        if (l.equals("pl")) {
+            if (n == 1) return ONE;
+            if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return FEW;
+            return MANY;
+        }
+        if (l.equals("he")) {
+            if (n == 1) return ONE;
+            if (n == 2) return TWO;
+            return OTHER;
+        }
+        if (l.equals("fr") || l.startsWith("pt")) {
+            return (n == 0 || n == 1) ? ONE : OTHER;
+        }
+        return n == 1 ? ONE : OTHER;
+    }
+
+    public static int pluralCategory(long n) {
+        return pluralCategory(language(), n);
+    }
+
+    /** Whether the regular rules of a language produce this role. */
+    public static boolean ruled(String lang, String role) {
+        if (lang == null || role == null) {
+            return false;
+        }
+        switch (lang.split("-")[0]) {
+            case "tr":
+                return "obj".equals(role) || "dat".equals(role) || "abl".equals(role)
+                        || "gen".equals(role) || "loc".equals(role);
+            case "hu":
+                return "obj".equals(role) || "dat".equals(role) || "abl".equals(role);
+            case "ko":
+                return "obj".equals(role) || "subj".equals(role) || "topic".equals(role) || "dat".equals(role);
+            default:
+                return false;
+        }
+    }
+
+    // ---- rendering ----
+
+    /**
+     * Legacy printf template or slot template, whichever the text is.
+     * Never throws: a malformed slot is left as written.
+     */
+    public static String format(String template, Object... args) {
+        if (template == null) {
+            return "";
+        }
+        if (template.indexOf('{') < 0) {
+            // a printf template only knows plain names
+            Object[] plain = new Object[args.length];   // a plain copy: args may be a typed array
+            System.arraycopy(args, 0, plain, 0, args.length);
+            for (int i = 0; i < plain.length; i++) {
+                if (plain[i] instanceof Formed) {
+                    plain[i] = ((Formed) plain[i]).nameForm(null);
+                }
+            }
+            return Utils.legacyFormat(template, plain);
+        }
+        return render(template, args);
+    }
+
+    /** Gender indexed message: variant {@code baseKey_<gender>} of the current locale. */
+    public static String msg(String baseKey, int gender, Object... args) {
+        String[] vars = StringsManager.getVars(baseKey);
+        if (vars.length == 0) {
+            return "";
+        }
+        if (gender < 0 || gender >= vars.length) {
+            gender = vars.length - 1;
+        }
+        return format(vars[gender], args);
+    }
+
+    /** Plural message: variant {@code baseKey_<category>} (other, one, few, many, zero, two). */
+    public static String plural(String baseKey, long n, Object... args) {
+        String tpl = StringsManager.getVar(baseKey + "_" + CATS[pluralCategory(n)]);
+        if (tpl.isEmpty()) {
+            tpl = StringsManager.getVar(baseKey + "_other");
+        }
+        if (tpl.isEmpty()) {
+            tpl = StringsManager.getVar(baseKey);
+        }
+        return format(tpl, args);
+    }
+
+    /** Role of each numbered slot of a template, "" for a bare slot; short when a slot is unused. */
+    public static String[] rolesOf(String tpl) {
+        java.util.Map<Integer, String> roles = new java.util.TreeMap<>();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\{(\\d+)(?::([a-z]+))?\\}").matcher(tpl);
+        while (m.find()) {
+            roles.put(Integer.parseInt(m.group(1)), m.group(2) == null ? "" : m.group(2));
+        }
+        String[] out = new String[roles.isEmpty() ? 0 : ((java.util.TreeMap<Integer, String>) roles).lastKey() + 1];
+        java.util.Arrays.fill(out, "");
+        for (java.util.Map.Entry<Integer, String> e : roles.entrySet()) {
+            out[e.getKey()] = e.getValue();
+        }
+        return out;
+    }
+
+    static String render(String tpl, Object[] args) {
+        StringBuilder sb = new StringBuilder(tpl.length() + 32);
+        int i = 0, n = tpl.length();
+        while (i < n) {
+            char c = tpl.charAt(i);
+            if (c == '{') {
+                int j = tpl.indexOf('}', i);
+                if (j > i) {
+                    String token = tpl.substring(i + 1, j);
+                    String value = slot(token, args);
+                    if (value != null) {
+                        sb.append(value);
+                        i = j + 1;
+                        continue;
+                    }
+                }
+            }
+            sb.append(c);
+            i++;
+        }
+        return sb.toString();
+    }
+
+    private static String slot(String token, Object[] args) {
+        int colon = token.indexOf(':');
+        String head = colon < 0 ? token : token.substring(0, colon);
+        String role = colon < 0 ? null : token.substring(colon + 1);
+        int idx;
+        try {
+            idx = Integer.parseInt(head);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        if (idx < 0 || idx >= args.length) {
+            return null;
+        }
+        return inRole(args[idx], role);
+    }
+
+    /** The value in a grammatical role; {@code null} role leaves it as is. */
+    public static String inRole(Object value, String role) {
+        if (value == null) {
+            return "";
+        }
+        if (value instanceof Formed) {
+            return ((Formed) value).nameForm(role);
+        }
+        if (role == null || role.isEmpty()) {
+            return String.valueOf(value);
+        }
+        return inflect(String.valueOf(value), role);
+    }
+
+    /**
+     * Explicit form stored for an entity: {@code <Kind>_Name_<Role>}, empty when absent.
+     * {@code obj} is the legacy {@code <Kind>_Name_Objective}.
+     */
+    public static String storedForm(String kind, String role) {
+        String key = "obj".equals(role)
+                ? kind + "_Name_Objective"
+                : kind + "_Name_" + Character.toUpperCase(role.charAt(0)) + role.substring(1);
+        return StringsManager.getVar(key);
+    }
+
+    /**
+     * The name of an entity kind in a grammatical role: a stored form wins
+     * ({@code <Kind>_Name_<Role>}; obj is the legacy {@code <Kind>_Name_Objective}),
+     * a stored form equal to the plain name counts as "not provided", and then
+     * the regular rules of the current language apply.
+     */
+    public static String entityForm(String kind, String nom, String role) {
+        if (role == null || role.isEmpty() || "nom".equals(role) || nom == null) {
+            return nom == null ? "" : nom;
+        }
+        String stored = storedForm(kind, role);
+        if (!stored.isEmpty() && !stored.equals(nom)) {
+            return stored;
+        }
+        return inflect(nom, role);
+    }
+
+    /**
+     * Regular rules of the active language for a name that has no stored form.
+     * Languages without rules return the name unchanged.
+     */
+    public static String inflect(String name, String role) {
+        return inflect(language(), name, role);
+    }
+
+    /** Same, for an explicit language code (resource folder style). */
+    public static String inflect(String lang, String name, String role) {
+        if (name == null || name.isEmpty() || role == null) {
+            return name;
+        }
+        switch (lang == null ? "en" : lang.toLowerCase()) {
+            case "tr":
+                return tr(name, role);
+            case "hu":
+                return hu(name, role);
+            case "ko":
+                return ko(name, role);
+            default:
+                return name;
+        }
+    }
+
+    /** Inflects the last word of a phrase, keeps trailing punctuation glued to it. */
+    private static String lastWord(String phrase, Suffix rule) {
+        int end = phrase.length();
+        while (end > 0 && !Character.isLetter(phrase.charAt(end - 1))) {
+            end--;
+        }
+        int start = end;
+        while (start > 0 && Character.isLetter(phrase.charAt(start - 1))) {
+            start--;
+        }
+        String word = phrase.substring(start, end);
+        if (word.isEmpty()) {
+            return phrase;
+        }
+        return phrase.substring(0, start) + rule.apply(word) + phrase.substring(end);
+    }
+
+    private interface Suffix {
+        String apply(String word);
+    }
+
+    // ---- Turkish: vowel harmony + final consonant softening ----
+
+    private static String tr(String name, String role) {
+        String suffix;
+        switch (role) {
+            case "obj": suffix = ""; break;       // accusative (last vowel + optional buffer y)
+            case "dat": suffix = "a"; break;       // dative
+            case "abl": suffix = "dan"; break;     // ablative
+            case "gen": suffix = "n"; break;       // genitive (last vowel + n)
+            case "loc": suffix = "da"; break;      // locative
+            default: return name;
+        }
+        return lastWord(name, word -> trWord(word, suffix));
+    }
+
+    private static String trWord(String word, String suffix) {
+        String w = lowercaseTr(word);
+        int vowel = -1;
+        char last = w.charAt(w.length() - 1);
+        for (int i = w.length() - 1; i >= 0; i--) {
+            if ("aeıioöuü".indexOf(w.charAt(i)) >= 0) {
+                vowel = i;
+                break;
+            }
+        }
+        if (vowel < 0) {
+            return word;   // not a Turkish word - leave it
+        }
+        char v = w.charAt(vowel);
+        boolean front = "eiöü".indexOf(v) >= 0;
+        boolean rounded = "ouöü".indexOf(v) >= 0;
+        boolean vowelEnd = "aeıioöuü".indexOf(last) >= 0;
+
+        String out;
+        if (suffix.equals("dan")) {
+            // ablative: buffer consonant mirrors the voicing of the last sound
+            boolean voiceless = "fstkçşhp".indexOf(last) >= 0;
+            String onset = vowelEnd ? "d" : (voiceless ? "t" : "d");
+            out = word + onset + (front ? "en" : "an");
+        } else if (suffix.equals("da")) {
+            boolean voiceless = "fstkçşhp".indexOf(last) >= 0;
+            String onset = vowelEnd ? "d" : (voiceless ? "t" : "d");
+            out = word + onset + (front ? "e" : "a");
+        } else if (suffix.equals("a")) {
+            out = trSoften(word, w, vowelEnd) + (front ? "e" : "a");
+        } else {
+            // vowel initial: ı/i/u/ü and ın/in/un/ün follow the last vowel
+            String s = !front && !rounded ? "ı" : front && !rounded ? "i" : !front ? "u" : "ü";
+            s += suffix;   // "" for the accusative, "n" for the genitive
+            String base = trSoften(word, w, vowelEnd);
+            if (vowelEnd) {
+                // vowel ending takes a buffer y before ı/i/u/ü
+                base = base + "y";
+            }
+            out = base + s;
+        }
+        return keepCase(word, out);
+    }
+
+    private static String trSoften(String word, String lower, boolean vowelEnd) {
+        if (vowelEnd) {
+            return word;
+        }
+        char last = lower.charAt(lower.length() - 1);
+        char soft;
+        switch (last) {
+            case 'p': soft = 'b'; break;
+            case 'ç': soft = 'c'; break;
+            case 't': soft = 'd'; break;
+            case 'k': soft = 'ğ'; break;
+            case 'g': soft = 'ğ'; break;
+            default: return word;
+        }
+        return word.substring(0, word.length() - 1) + soft;
+    }
+
+    private static String lowercaseTr(String s) {
+        return s.replace('I', 'ı').replace('İ', 'i').toLowerCase(java.util.Locale.ROOT);
+    }
+
+    // ---- Hungarian: accusative / dative / ablative / genitive suffixes ----
+
+    private static String hu(String name, String role) {
+        String suffix;
+        switch (role) {
+            case "obj": suffix = "t"; break;
+            case "dat": suffix = "nak"; break;
+            case "abl": suffix = "tol"; break;
+            default: return name;
+        }
+        return lastWord(name, word -> huWord(word, suffix));
+    }
+
+    private static String huWord(String word, String suffix) {
+        String w = word.toLowerCase(java.util.Locale.ROOT);
+        String vowels = "aeiouáéíóöőúüű";
+        int vowel = -1;
+        for (int i = w.length() - 1; i >= 0; i--) {
+            if (vowels.indexOf(w.charAt(i)) >= 0) {
+                vowel = i;
+                break;
+            }
+        }
+        if (vowel < 0) {
+            return word;
+        }
+        boolean front = "eéiíöőüű".indexOf(w.charAt(vowel)) >= 0;
+        String out;
+        if (suffix.equals("t")) {
+            char finalCh = w.charAt(w.length() - 1);
+            if (finalCh == 'a') {
+                out = word.substring(0, word.length() - 1) + "át";   // low a lengthens
+            } else if (finalCh == 'e' || finalCh == 'é') {
+                out = word.substring(0, word.length() - 1) + "ét";
+            } else if (vowels.indexOf(finalCh) >= 0) {
+                out = word + "t";
+            } else if (finalCh == 'y') {
+                out = word + "t";   // a final y only closes a digraph (ly, ny, ty)
+            } else {
+                // linking vowel agrees with the last vowel of the word
+                char v = w.charAt(vowel);
+                // unrounded vowels take a linking vowel, rounded ones take the suffix directly
+                out = "öőuúüű".indexOf(v) >= 0 ? word + "t"
+                        : word + ("aáoó".indexOf(v) >= 0 ? "o" : "e") + "t";
+            }
+        } else if (suffix.equals("nak")) {
+            out = word + (front ? "nek" : "nak");
+        } else {
+            out = word + (front ? "től" : "tól");
+        }
+        return keepCase(word, out);
+    }
+
+    // ---- Korean: particles chosen by the final syllable ----
+
+    private static String ko(String name, String role) {
+        int end = name.length();
+        while (end > 0 && !Character.isLetter(name.charAt(end - 1))) {
+            end--;
+        }
+        if (end == 0) {
+            return name;
+        }
+        char last = name.charAt(end - 1);
+        Boolean batchim = null;
+        if (last >= 0xAC00 && last <= 0xD7A3) {
+            batchim = (last - 0xAC00) % 28 != 0;
+        }
+        String particle;
+        switch (role) {
+            case "subj":
+                particle = batchim == null ? "이/가" : batchim ? "이" : "가";
+                break;
+            case "topic":
+                particle = batchim == null ? "은/는" : batchim ? "은" : "는";
+                break;
+            case "obj":
+                particle = batchim == null ? "을/를" : batchim ? "을" : "를";
+                break;
+            case "dat":
+                particle = "에게";
+                break;
+            default:
+                return name;
+        }
+        // subject/topic take a space (as the existing strings do), object and dative do not
+        boolean spaced = "subj".equals(role) || "topic".equals(role);
+        return name.substring(0, end) + (spaced ? " " : "") + particle + name.substring(end);
+    }
+
+    // ---- helpers ----
+
+    private static String keepCase(String original, String modified) {
+        if (!modified.isEmpty() && Character.isUpperCase(original.charAt(0))) {
+            return Character.toUpperCase(modified.charAt(0)) + modified.substring(1);
+        }
+        return modified;
+    }
+}

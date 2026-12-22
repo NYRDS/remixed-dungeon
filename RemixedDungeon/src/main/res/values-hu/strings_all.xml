@@ -479,15 +479,15 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="CharAction_Take">elvesz</string>
     <string name="CharAction_Taunt">kigúnyol</string>
     <string name="CharInfo_Level">Ez egy %1$d szintű %2$s.</string>
-    <string name="Char_Defeat_0">%1$s legyőzte %2$s-t.</string>
-    <string name="Char_Defeat_1">%1$s legyőzte %2$s-t.</string>
-    <string name="Char_Defeat_2">%1$s legyőzte %2$s-t.</string>
-    <string name="Char_Hit_0">%1$s eltalálta %2$s-t</string>
-    <string name="Char_Hit_1">%1$s eltalálta %2$s-t</string>
-    <string name="Char_Hit_2">%1$s eltalálta %2$s-t</string>
-    <string name="Char_Kill_0">%s megölt téged...</string>
-    <string name="Char_Kill_1">%s megölt téged...</string>
-    <string name="Char_Kill_2">%s megölt téged...</string>
+    <string name="Char_Defeat_0">{0} legyőzte {1:obj}.</string>
+    <string name="Char_Defeat_1">{0} legyőzte {1:obj}.</string>
+    <string name="Char_Defeat_2">{0} legyőzte {1:obj}.</string>
+    <string name="Char_Hit_0">{0} eltalálta {1:obj}</string>
+    <string name="Char_Hit_1">{0} eltalálta {1:obj}</string>
+    <string name="Char_Hit_2">{0} eltalálta {1:obj}</string>
+    <string name="Char_Kill_0">{0} megölt téged...</string>
+    <string name="Char_Kill_1">{0} megölt téged...</string>
+    <string name="Char_Kill_2">{0} megölt téged...</string>
     <string name="Char_Name">szörny</string>
     <string name="Char_Name_Objective">szörny</string>
     <string name="Char_OutParalysis">A fájdalom kizökkentette %s-t a bénulásból</string>
@@ -508,9 +508,9 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Char_StaSlowed">lassítva</string>
     <string name="Char_StaStunned">kábult</string>
     <string name="Char_StaVision">látomás</string>
-    <string name="Char_Stole_0">%1$s ellopta: %2$s innen: %3$s !</string>
-    <string name="Char_Stole_1">%1$s ellopta: %2$s innen: %3$s !</string>
-    <string name="Char_Stole_2">%1$s ellopta: %2$s innen: %3$s !</string>
+    <string name="Char_Stole_0">{0} ellopta: {1:obj} innen: {2:abl}!</string>
+    <string name="Char_Stole_1">{0} ellopta: {1:obj} innen: {2:abl}!</string>
+    <string name="Char_Stole_2">{0} ellopta: {1:obj} innen: {2:abl}!</string>
     <string name="Char_YouMissed">%1$s %2$s a támadásodat.</string>
     <string name="ChargrilledMeat_Info">Úgy néz ki mint egy jó steak.</string>
     <string name="ChargrilledMeat_Name">Rostonsült hús</string>
@@ -1447,7 +1447,7 @@ Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="MissileWeapon_Sure">Ezt tényleg kézifegyverként akarod hordani?</string>
     <string name="MissileWeapon_Yes">Igen, tudom mit csinálok</string>
     <string name="MobAi_status">Ez a(z) %1$s %2$s</string>
-    <string name="Mob_Attacking">Számold ezt a %s-t halottnak!</string>
+    <string name="Mob_Attacking">Számold ezt a {0:obj} halottnak!</string>
     <string name="Mob_Cannot_Be_Pet">Túl erős a(z) \&quot;%s\&quot; akarata hogy irányítsd!</string>
     <string name="Mob_CantDoIt">Nem tudom megtenni. Apró mancsaim vannak.</string>
     <string name="Mob_Desc">Hamarosan valódi leírás kerül ide!</string>
@@ -2001,10 +2001,10 @@ Van valami érdekességem a számodra!
     <string name="ScrollOfTeleportation_Info">A varázsige ami a pergamenen van azonnal elteleportálja a használóját egy véletlenszerű helyre a kazamata jelenlegi szintjén. Jól jöhet a meneküléshez egy veszélyes helyzetből, de a szerencsétlen olvasó akár még rosszab helyzetben is találhatja magát.</string>
     <string name="ScrollOfTeleportation_Name">A Teleportáció Tekercse</string>
     <string name="ScrollOfTeleportation_NoTeleport">Egy erős mágikus aura megakadályozza hogy itt teleportálj!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Az itteni erős mágikus aura megakadályozza %s
+    <string name="ScrollOfTeleportation_NoTeleport2">Az itteni erős mágikus aura megakadályozza {0:obj}
 hogy teleportáljon</string>
     <string name="ScrollOfTeleportation_Teleport">Egy szempillantás alatt elteleportáltál egy másik helyre a szinten.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Egy szempillantás alatt %s elteleportált
+    <string name="ScrollOfTeleportation_Teleport2">Egy szempillantás alatt {0:obj} elteleportált
 egy másik helyre a szinten. </string>
     <string name="ScrollOfTerror_Info">Egy vörös villanás a körülötted levő összes teremtményt halálra rémíti, aminek hatására az összes fejvesztve menekülni kezd. Ha maegtámadod a menekülő lényeket a hatás azonnal szertefoszlik.</string>
     <string name="ScrollOfTerror_Info1">A tekercs egy ragyogó vöröss villanást bocsájt ki magából</string>
@@ -2477,7 +2477,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="WandOfTelekinesis_Name">A Telekinézis Pálcája</string>
     <string name="WandOfTelekinesis_YouNowHave">Mágikusan transztortáltad a hátizsákodba ezt: %s </string>
     <string name="WandOfTeleportation_Info">A pálca robbanása véletlenszerű helyre teleportálja a lényeket akaratuk ellenére, az adott szinten.</string>
-    <string name="WandOfTeleportation_Info1">%1$s elteleportálta %2$s -t valahová</string>
+    <string name="WandOfTeleportation_Info1">{0} elteleportálta {1:obj} valahová</string>
     <string name="WandOfTeleportation_Info2">semmi nem történt</string>
     <string name="WandOfTeleportation_Name">A Teleportáció Pálcája</string>
     <string name="Wand_ACZap">Suhintás</string>

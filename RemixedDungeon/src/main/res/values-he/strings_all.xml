@@ -151,7 +151,6 @@
     <string name="Blacksmith_Txt3">עופרת זהב כהה. 15 חתיכות. ברצינות, זה כזה קשה?</string>
     <string name="Blacksmith_Txt4">אמרתי שאני צריך דם עטלף על המעדר. זוז, זוז!</string>
     <string name="Blacksmith_Verify1">בחר 2 פריטים שונים, לא את אותו פריט פעמיים!</string>
-    <string name="Blacksmith_Verify2">בחר 2 פריטים מאותו סוג!</string>
     <string name="Blacksmith_Verify4">אני לא עובד עם פריטים מקוללים!</string>
     <string name="Blacksmith_Verify6">אני לא יכול לשחזר את הפריטים האלה!</string>
     <string name="BlankScroll_Info">סתר לוח ריק. אולי משהו יכול לכתוב עליו?</string>
@@ -258,12 +257,15 @@
     <string name="CharAction_Steal">לגנוב</string>
     <string name="CharAction_Take">לקחת</string>
     <string name="CharInfo_Level">זהו %2$s ברמה %1$d.</string>
-    <string name="Char_Hit_0">%1$s היכה את %2$s</string>
-    <string name="Char_Hit_1">%1$s היכה את %2$s</string>
-    <string name="Char_Hit_2">%1$s היכה את %2$s</string>
-    <string name="Char_Kill_1">%s הרג אותך...</string>
-    <string name="Char_Kill_2">%s הרג אותך...</string>
+    <string name="Char_Hit_0">{0} היכה את {1:obj}</string>
+    <string name="Char_Hit_1">{0} היכה את {1:obj}</string>
+    <string name="Char_Hit_2">{0} היכה את {1:obj}</string>
+    <string name="Char_Kill_1">{0} הרג אותך...</string>
+    <string name="Char_Kill_0">{0} הרג אותך...</string>
+    <string name="Char_Kill_2">{0} הרג אותך...</string>
     <string name="Char_StaDodged_1">התחמק</string>
+    <string name="Char_StaDodged_2">התחמקה</string>
+    <string name="Char_StaDodged_0">התחמק</string>
     <string name="Char_StaFrightened">מבוהל</string>
     <string name="Char_StaMind">שכל</string>
     <string name="Char_StaParalysed">משותק</string>
@@ -271,7 +273,9 @@
     <string name="Char_StaRooted">מושרש</string>
     <string name="Char_StaStunned">מבולבל</string>
     <string name="Char_StaVision">חזון</string>
-    <string name="Char_Stole_2">%1$s גנב את %2$s של %3$s!</string>
+    <string name="Char_Stole_2">{0} גנב את {1:obj} של {2}!</string>
+    <string name="Char_Stole_1">{0} גנב את {1:obj} של {2}!</string>
+    <string name="Char_Stole_0">{0} גנב את {1:obj} של {2}!</string>
     <string name="CharmSpell_Info">כולם ראויים למעט אהבה, נכון?</string>
     <string name="CharmSpell_Name">הקסמה</string>
     <string name="Chasm_Chasm">תהום</string>
@@ -1010,7 +1014,7 @@
     <string name="ScrollOfRemoveCurse_Info">הכתובת על המגילה הזו תסיר מיד מהנשק, השריון, הטבעות והפריטים הנישאים של הקורא כל קסם רע שעלול למנוע מהלובש להסיר אותם.</string>
     <string name="ScrollOfRemoveCurse_NoProced">התיק שלך זורח באור מטהר, אבל שום דבר לא קורה.</string>
     <string name="ScrollOfTeleportation_NoTeleport">אאורה קסומה חזקה של המקום הזה מונעת ממך לטלפורט!</string>
-    <string name="ScrollOfTeleportation_Teleport2">בהרף עין %s טלפורטו למיקום אחר ברמה.</string>
+    <string name="ScrollOfTeleportation_Teleport2">בהרף עין {0:obj} טלפורטו למיקום אחר ברמה.</string>
     <string name="ScrollOfTerror_Info">הבזק של אור אדום ישתלט על כל היצורים בשדה הראייה שלך בפחד, והם יסתובבו ויברחו. תקיפת אויב בורח תסיר את ההשפעה.</string>
     <string name="ScrollOfTerror_Info1">המגילה פולטת הבזק אדום בוהק</string>
     <string name="ScrollOfTerror_Info3">המגילה פולטת הבזק בהיר של אור אדום והמפלצות נמלטות!</string>
@@ -1216,7 +1220,6 @@
     <string name="Undead_Defense">נבלם</string>
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name_Objective">גמד מת-חי</string>
-    <string name="Ushanka_Info">כובע אושאנקה חמים ונעים, מעוטר בכוכב אדום קלאסי. בן לוויה מושלם לחבר הנלחם נגד הצינוק המרושע והקר.</string>
     <string name="Using_Failed_Because_Magic">קסם רב עוצמה מונע ממך להשתמש ב\&quot;%s\&quot;.</string>
     <string name="VampireSkull_Info">המסכה הזו עשויה מגולגולת של ערפד טבעית לחלוטין. למעשה זהו גולגולת... גולגולת של ערפד בעל ראש גדול. מצמרר.</string>
     <string name="VertigoBuff_Info">תחושת הסחרחורת מקשה על הליכה ישרה!</string>
@@ -1413,7 +1416,6 @@
     <string name="WndTradeItem_Sell1">למכור 1 עבור %dg</string>
     <string name="WndTradeItem_SellAll">מכור הכל עבור %dg</string>
     <string name="WndTradeItem_Sold">מכרת את ה-%1$s תמורת %2$d</string>
-    <string name="WndTranslationLoad_Download">הורד %s</string>
     <string name="WndWandmaker_Battle">שרביט קרב</string>
     <string name="Wnd_Button_Back">חזרה</string>
     <string name="Wnd_Button_Cancel">ביטול</string>
@@ -1956,17 +1958,7 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <string name="Char_Defeat_0">{0} הביס את {1:obj}</string>
+    <string name="Char_Defeat_2">{0} הביסה את {1:obj}</string>
+    <string name="Char_Defeat_1">{0} הביס את {1:obj}</string>
 </resources>

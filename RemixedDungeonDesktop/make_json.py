@@ -75,6 +75,10 @@ def process_xml(in_file_name:str, jsonData):
             jsonData.write(json.dumps([entry_name, jsonStr], ensure_ascii=False))
             jsonData.write("\n")
 
+# where the strings_<lang>.json files go (default: the desktop game's l10ns)
+L10N_DIR = os.environ.get("RPD_L10N_DIR", "src/desktop/l10ns")
+os.makedirs(L10N_DIR, exist_ok=True)
+
 locale_remap = { 'pt-rBR': 'pt_BR', 'zh-rCN':'zh_CN', 'zh-rTW':'zh_TW'}
 for root, dirs, files in os.walk(values_dir):
     if 'values' not in root:
@@ -91,7 +95,7 @@ for root, dirs, files in os.walk(values_dir):
     locales.append(locale_code)
     d_strings[locale_code] = {}
 
-    jsonData = open(f"src/desktop/l10ns/strings_{locale_code}.json", "w", encoding='utf8')
+    jsonData = open(f"{L10N_DIR}/strings_{locale_code}.json", "w", encoding='utf8')
     for file in files:
 
         if file.endswith(xml_ext):
@@ -102,7 +106,7 @@ for root, dirs, files in os.walk(values_dir):
 
 
 for locale in locales:
-    jsonData = open(f"src/desktop/l10ns/strings_{locale}.json", "w", encoding='utf8')
+    jsonData = open(f"{L10N_DIR}/strings_{locale}.json", "w", encoding='utf8')
 
     for key, jsonStr in d_strings[locale].items():
         # bd wjs7: non-en/ru locales ship only the minimal menu + loader keys;
