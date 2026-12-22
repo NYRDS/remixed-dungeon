@@ -59,7 +59,9 @@ _db = None
 def db():
     global _db
     if _db is None:
-        _db = sqlite3.connect(DB_PATH)
+        # check_same_thread=False: ThreadingHTTPServer serves requests on
+        # different threads; traffic is negligible, real locking deferred
+        _db = sqlite3.connect(DB_PATH, check_same_thread=False)
         _db.execute(
             "CREATE TABLE IF NOT EXISTS bindings ("
             "page_id TEXT PRIMARY KEY, gc_uid TEXT NOT NULL, bound_at INTEGER NOT NULL)"
@@ -437,20 +439,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         sys.stderr.write("cb: vk_id=%s\n" % vk_id)
 
-        try:
-            owned = owns_game(vk_id)
-        except Exception as exc:
-            sys.stderr.write("cb: ownership check failed: %r\n" % (exc,))
-            fail("Сервис VK Play недоступен, попробуйте позже.", "VK Play service unreachable, try later.")
-            return
-
-        if not owned:
-            fail(
-                "Игра Remixed Pixel Dungeon не найдена в вашей библиотеке VK Play.",
-                "Remixed Pixel Dungeon was not found in your VK Play library.",
-            )
-            return
-
+        # The OAuth user id lives in the vk.com id space; the VK Play
+        # ownership API only knows GameCenter uids, so ownership is never
+        # checked against vk_id here: the desktop flow proves it with the
+        # GAS-validated gc_uid below, the mobile flow relies on the binding.
         exp = int(time.time()) + TOKEN_TTL_DAYS * 86400
         token = mint_token(vk_id, exp)
 

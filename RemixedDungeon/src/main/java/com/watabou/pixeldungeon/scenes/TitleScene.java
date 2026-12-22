@@ -169,8 +169,9 @@ public class TitleScene extends PixelScene {
         String lang = GamePreferences.uiLanguage();
         final boolean ruUser = lang.equals("ru");
 
-        // Add "Play on PC" button for Russian users
-        if (ruUser) {
+        // Add "Play on PC" button for Russian users; not in the VK Play
+        // build itself - that player already owns the PC version
+        if (ruUser && !BuildConfig.FLAVOR_market.equals("vkplay")) {
             ImageButton btnPlayOnPC = new ImageButton(Icons.VK_PLAY.get()) {
                 @Override
                 protected void onClick() {
