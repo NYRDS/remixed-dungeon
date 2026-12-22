@@ -750,6 +750,19 @@ local RPD = {
 
         fmt = StringsManager:maybeId(fmt)
 
+        -- a slot template ({0}, {1:obj}, {0:#Family}) is rendered by the java
+        -- side only: it knows the name forms of entities and the plural
+        -- families, so hand the arguments over untouched
+        if fmt:find("{%d+") then
+            local Nlg = luajava.bindClass("com.watabou.pixeldungeon.utils.Nlg")
+            local n = select("#", ...)
+            if n == 0 then return Nlg:lua0(fmt)
+            elseif n == 1 then return Nlg:lua1(fmt, ...)
+            elseif n == 2 then return Nlg:lua2(fmt, ...)
+            elseif n == 3 then return Nlg:lua3(fmt, ...)
+            else return Nlg:lua4(fmt, select(1, 4, ...)) end
+        end
+
         -- undo StringsManager auto-quote wrapping of printf specs (3af2952a1):
         -- quoted "%1$d" specs and the %"% d"-style artifacts the quoting regex
         -- leaves when it crosses a literal %% pair (shields.lua invalid option '%"')

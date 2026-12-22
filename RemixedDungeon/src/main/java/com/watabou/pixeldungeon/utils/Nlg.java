@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon.utils;
 
+import com.nyrds.LuaInterface;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 
@@ -189,6 +190,35 @@ public final class Nlg {
             out[e.getKey()] = e.getValue();
         }
         return out;
+    }
+
+    // Lua entry points. luajava cannot coerce into a varargs method that has an
+    // int overload beside it (Utils.format), and scripts pass entities that
+    // should be able to name themselves in a role - so a fixed arity per width.
+
+    @LuaInterface
+    public static String lua0(String template) {
+        return format(template);
+    }
+
+    @LuaInterface
+    public static String lua1(String template, Object a) {
+        return format(template, a);
+    }
+
+    @LuaInterface
+    public static String lua2(String template, Object a, Object b) {
+        return format(template, a, b);
+    }
+
+    @LuaInterface
+    public static String lua3(String template, Object a, Object b, Object c) {
+        return format(template, a, b, c);
+    }
+
+    @LuaInterface
+    public static String lua4(String template, Object a, Object b, Object c, Object d) {
+        return format(template, a, b, c, d);
     }
 
     static String render(String tpl, Object[] args) {

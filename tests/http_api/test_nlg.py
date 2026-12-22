@@ -134,6 +134,27 @@ def main():
                     soft[f["what"]] = soft.get(f["what"], 0) + 1
             if soft:
                 print("        soft:", ", ".join("%s x%d" % kv for kv in sorted(soft.items())))
+        # the script side must render through the same layer: entities created
+        # in Lua take their forms, counts pluralize, printf strings still work
+        lua_cases = {
+            "return RPD.format(\"{0} x {1}\", \"a\", \"b\")": "a x b",
+            "return RPD.format(\"Char_Stole_1\", RPD.Dungeon.hero, "
+            "RPD.ItemFactory:itemByName(\"WandOfMagicMissile\"), RPD.MobFactory:mobByName(\"Rat\"))":
+                "украл предмет Палочку Волшебных Зарядов у сумчатой крысы!",
+            "return RPD.format(\"MeleeWeapon_Info2a\", 3)": "Средний урон 3 единицы за удар.",
+            "return RPD.format(\"%1$s и %2$s\", \"а\", \"б\")": "а и б",
+        }
+        r = api(base, "/debug/set_lang?lang=ru")
+        time.sleep(1.5)
+        for code, expected in lua_cases.items():
+            res = api(base, "/debug/lua_eval?code=" + urllib.parse.quote(
+                'local RPD = require "scripts/lib/commonClasses" ' + code))
+            got = res.get("result") if res.get("success") else res.get("error", "")[:120]
+            ok = isinstance(got, str) and expected in got
+            print("lua %-4s %s" % ("ok" if ok else "FAIL", (got if isinstance(got, str) else str(got))[:90]))
+            if not ok:
+                failed = True
+
         os.makedirs(args.out, exist_ok=True)
         with open(os.path.join(args.out, "report.json"), "w", encoding="utf-8") as fh:
             json.dump(report, fh, ensure_ascii=False, indent=1)
