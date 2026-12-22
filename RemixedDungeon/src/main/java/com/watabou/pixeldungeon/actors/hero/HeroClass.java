@@ -124,7 +124,9 @@ public class HeroClass implements CharModifier, NamedEntityKind {
     private final String perksId;      // string-array id, nullable (classes only)
     private final String armorKind;
     private final String masteryBadgeName; // Badges.Badge enum name, nullable
-    private int gender;
+    // the enum era defaulted every class but the Huntress to masculine; the
+    // registry must keep that, or ru/uk/pl show the neuter verb for the hero
+    private int gender = Utils.MASCULINE;
     private String tag;
 
     // false = the class has its own mastery item (or none) - the generic
