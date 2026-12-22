@@ -86,6 +86,9 @@ public class NlgTest {
     public void turkishEndings() {
         String tr = "tr";
         assertEquals("gnollu", Nlg.inflect(tr, "gnoll", "obj"));
+        assertEquals("arabanın", Nlg.inflect(tr, "araba", "gen"));   // no y before the genitive
+        assertEquals("kedinin", Nlg.inflect(tr, "kedi", "gen"));
+        assertEquals("langı", Nlg.inflect(tr, "lang", "obj"));         // final g does not soften
         assertEquals("gnolla", Nlg.inflect(tr, "gnoll", "dat"));
         assertEquals("gnolldan", Nlg.inflect(tr, "gnoll", "abl"));
         assertEquals("gnollun", Nlg.inflect(tr, "gnoll", "gen"));
@@ -116,11 +119,11 @@ public class NlgTest {
     public void koreanParticles() {
         String ko = "ko";
         assertEquals("쥐를", Nlg.inflect(ko, "쥐", "obj"));          // ends with a vowel
-        assertEquals("쥐 가", Nlg.inflect(ko, "쥐", "subj"));
+        assertEquals("쥐가", Nlg.inflect(ko, "쥐", "subj"));
         assertEquals("강을", Nlg.inflect(ko, "강", "obj"));          // ends with a final consonant
-        assertEquals("강 이", Nlg.inflect(ko, "강", "subj"));
+        assertEquals("강이", Nlg.inflect(ko, "강", "subj"));
         assertEquals("고양이를", Nlg.inflect(ko, "고양이", "obj"));   // ends with a vowel
-        assertEquals("고양이 가", Nlg.inflect(ko, "고양이", "subj"));
+        assertEquals("고양이가", Nlg.inflect(ko, "고양이", "subj"));
         assertEquals("고양이에게", Nlg.inflect(ko, "고양이", "dat"));
         assertEquals("gnoll을/를", Nlg.inflect(ko, "gnoll", "obj"));  // not hangul: both shown
     }

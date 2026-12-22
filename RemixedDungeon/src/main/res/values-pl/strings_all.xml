@@ -534,9 +534,9 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Char_Defeat_0">{0} pokonało {1:obj}</string>
     <string name="Char_Defeat_1">{0} pokonał {1:obj}</string>
     <string name="Char_Defeat_2">{0} pokonała {1:obj}</string>
-    <string name="Char_Hit_0"> {0} uderzyło {1:obj}</string>
-    <string name="Char_Hit_1"> {0} uderzył {1:obj}</string>
-    <string name="Char_Hit_2"> {0} uderzyła {1:obj}</string>
+    <string name="Char_Hit_0">{0} uderzyło {1:obj}</string>
+    <string name="Char_Hit_1">{0} uderzył {1:obj}</string>
+    <string name="Char_Hit_2">{0} uderzyła {1:obj}</string>
     <string name="Char_Kill_0">{0} zabiło Cię...</string>
     <string name="Char_Kill_1">{0} zabił Cię...</string>
     <string name="Char_Kill_2">{0} zabiła Cię...</string>
@@ -1598,7 +1598,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="MissileWeapon_Sure">Czy aby na pewno chcesz tego używać jako broni białej?</string>
     <string name="MissileWeapon_Yes">Tak, wiem co robię</string>
     <string name="MobAi_status">%1$sto %2$s</string>
-    <string name="Mob_Attacking">Uznaj {0:obj}za trupa</string>
+    <string name="Mob_Attacking">Uznaj {0:obj} za trupa</string>
     <string name="Mob_Cannot_Be_Pet">Wola  \&quot;%s\&quot;  jest zbyt silna by mogła być kontrolowana</string>
     <string name="Mob_CantDoIt">Nie mogę tego zrobić. Mam drobne łapy.</string>
     <string name="Mob_Desc">Prawdziwe opisy pojawią się wkrótce!</string>

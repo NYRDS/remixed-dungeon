@@ -49,6 +49,7 @@ local PathFinder       = luajava.bindClass("com.watabou.utils.PathFinder")
 local Sample           = luajava.bindClass("com.nyrds.platform.audio.Sample")
 local Music            = luajava.bindClass("com.nyrds.platform.audio.MusicManager")
 local StringsManager   = luajava.bindClass("com.nyrds.platform.util.StringsManager")
+local Nlg               = luajava.bindClass("com.watabou.pixeldungeon.utils.Nlg")
 local CharUtils        = luajava.bindClass("com.watabou.pixeldungeon.actors.CharUtils")
 local ModQuirks        = luajava.bindClass("com.nyrds.pixeldungeon.game.ModQuirks")
 local Util             = luajava.bindClass("com.nyrds.util.Util")
@@ -754,7 +755,6 @@ local RPD = {
         -- side only: it knows the name forms of entities and the plural
         -- families, so hand the arguments over untouched
         if fmt:find("{%d+") then
-            local Nlg = luajava.bindClass("com.watabou.pixeldungeon.utils.Nlg")
             local n = select("#", ...)
             if n == 0 then return Nlg:lua0(fmt)
             elseif n == 1 then return Nlg:lua1(fmt, ...)

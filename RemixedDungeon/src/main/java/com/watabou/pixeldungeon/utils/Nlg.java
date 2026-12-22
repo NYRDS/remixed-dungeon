@@ -4,6 +4,13 @@ import com.nyrds.LuaInterface;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 /**
  * Language aware assembly of non static text.
  *
@@ -178,15 +185,21 @@ public final class Nlg {
     }
 
     /** Role of each numbered slot of a template, "" for a bare slot; short when a slot is unused. */
+    private static final Pattern SLOT = Pattern.compile("\\{(\\d+)(?::(#?[a-z_A-Z0-9]+))?\\}");
+
     public static String[] rolesOf(String tpl) {
-        java.util.Map<Integer, String> roles = new java.util.TreeMap<>();
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\{(\\d+)(?::(#?[a-z_A-Z0-9]+))?\\}").matcher(tpl);
+        Map<Integer, String> roles = new TreeMap<>();
+        Matcher m = SLOT.matcher(tpl);
         while (m.find()) {
             roles.put(Integer.parseInt(m.group(1)), m.group(2) == null ? "" : m.group(2));
         }
-        String[] out = new String[roles.isEmpty() ? 0 : ((java.util.TreeMap<Integer, String>) roles).lastKey() + 1];
-        java.util.Arrays.fill(out, "");
-        for (java.util.Map.Entry<Integer, String> e : roles.entrySet()) {
+        int last = -1;
+        for (int key : roles.keySet()) {
+            last = key;
+        }
+        String[] out = new String[last + 1];
+        Arrays.fill(out, "");
+        for (Map.Entry<Integer, String> e : roles.entrySet()) {
             out[e.getKey()] = e.getValue();
         }
         return out;
@@ -273,7 +286,17 @@ public final class Nlg {
         try {
             n = Long.parseLong(String.valueOf(value));
         } catch (NumberFormatException e) {
-            return String.valueOf(value);
+            // lua numbers may arrive as "3.0": an integral value is still a count
+            double d;
+            try {
+                d = Double.parseDouble(String.valueOf(value));
+            } catch (NumberFormatException e2) {
+                return String.valueOf(value);
+            }
+            if (d != Math.floor(d) || Double.isInfinite(d)) {
+                return String.valueOf(value);
+            }
+            n = (long) d;
         }
         String tpl = pluralTemplate(family, n);
         return tpl.isEmpty() ? String.valueOf(value) : render(tpl, new Object[]{n});
@@ -334,7 +357,7 @@ public final class Nlg {
         if (name == null || name.isEmpty() || role == null) {
             return name;
         }
-        switch (lang == null ? "en" : lang.toLowerCase()) {
+        switch (lang == null ? "en" : lang.toLowerCase(Locale.ROOT)) {
             case "tr":
                 return tr(name, role);
             case "hu":
@@ -413,14 +436,12 @@ public final class Nlg {
         } else if (suffix.equals("a")) {
             out = trSoften(word, w, vowelEnd) + (front ? "e" : "a");
         } else {
-            // vowel initial: ı/i/u/ü and ın/in/un/ün follow the last vowel
-            String s = !front && !rounded ? "ı" : front && !rounded ? "i" : !front ? "u" : "ü";
-            s += suffix;   // "" for the accusative, "n" for the genitive
-            String base = trSoften(word, w, vowelEnd);
-            if (vowelEnd) {
-                // vowel ending takes a buffer y before ı/i/u/ü
-                base = base + "y";
-            }
+            // the suffix starts with a vowel chosen by the last vowel of the word;
+            // "" for the accusative, "n" for the genitive
+            String s = (!front && !rounded ? "ı" : front && !rounded ? "i" : !front ? "u" : "ü") + suffix;
+            // a vowel ending takes a buffer before it: y for the accusative (arabayı),
+            // n for the genitive (arabanın)
+            String base = trSoften(word, w, vowelEnd) + (vowelEnd ? (suffix.isEmpty() ? "y" : "n") : "");
             out = base + s;
         }
         return keepCase(word, out);
@@ -437,14 +458,13 @@ public final class Nlg {
             case 'ç': soft = 'c'; break;
             case 't': soft = 'd'; break;
             case 'k': soft = 'ğ'; break;
-            case 'g': soft = 'ğ'; break;
             default: return word;
         }
         return word.substring(0, word.length() - 1) + soft;
     }
 
     private static String lowercaseTr(String s) {
-        return s.replace('I', 'ı').replace('İ', 'i').toLowerCase(java.util.Locale.ROOT);
+        return s.replace('I', 'ı').replace('İ', 'i').toLowerCase(Locale.ROOT);
     }
 
     // ---- Hungarian: accusative / dative / ablative / genitive suffixes ----
@@ -461,7 +481,7 @@ public final class Nlg {
     }
 
     private static String huWord(String word, String suffix) {
-        String w = word.toLowerCase(java.util.Locale.ROOT);
+        String w = word.toLowerCase(Locale.ROOT);
         String vowels = "aeiouáéíóöőúüű";
         int vowel = -1;
         for (int i = w.length() - 1; i >= 0; i--) {

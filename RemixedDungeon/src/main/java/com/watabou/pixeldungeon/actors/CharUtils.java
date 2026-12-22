@@ -372,7 +372,7 @@ public class CharUtils {
         ch.setPos(pos);
         ch.getSprite().place(ch.getPos());
         ch.getSprite().setVisible(Dungeon.isCellVisible(pos));
-        GLog.i(Nlg.format(StringsManager.getVar(R.string.WandOfTeleportation_Info1), caster, ch));
+        GLog.i(Utils.format(R.string.WandOfTeleportation_Info1, caster, ch));
     }
 
     /**
@@ -579,12 +579,12 @@ public class CharUtils {
         int pos = level.randomRespawnCell();
 
         if (!level.cellValid(pos)) {
-            GLog.w(Nlg.format(StringsManager.getVar(R.string.ScrollOfTeleportation_NoTeleport2), ch));
+            GLog.w(Utils.format(R.string.ScrollOfTeleportation_NoTeleport2, ch));
         } else {
             CharUtils.appear(ch, pos);
             level.press(pos, ch);
             ch.observe();
-            GLog.i(Nlg.format(StringsManager.getVar(R.string.ScrollOfTeleportation_Teleport2), ch));
+            GLog.i(Utils.format(R.string.ScrollOfTeleportation_Teleport2, ch));
         }
     }
 
@@ -592,7 +592,7 @@ public class CharUtils {
     public static void teleportRandom(@NotNull Char ch) {
         Level level = ch.level();
         if (level.isBossLevel() || !ch.isMovable()) {
-            GLog.w(Nlg.format(StringsManager.getVar(R.string.ScrollOfTeleportation_NoTeleport2), ch));
+            GLog.w(Utils.format(R.string.ScrollOfTeleportation_NoTeleport2, ch));
             return;
         }
 

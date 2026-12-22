@@ -1781,7 +1781,10 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         if (role == null || role.isEmpty() || "nom".equals(role)) {
             return plain;
         }
-        return Nlg.entityForm(getEntityKind(), plain, role);
+        // the stored forms are inflections of <Kind>_Name: a name that shows
+        // something else (an unknown or generated name) is inflected as it is
+        boolean plainName = plain.equals(StringsManager.getVar(getEntityKind() + "_Name"));
+        return plainName ? Nlg.entityForm(getEntityKind(), plain, role) : Nlg.inflect(plain, role);
     }
 
     public String name() {

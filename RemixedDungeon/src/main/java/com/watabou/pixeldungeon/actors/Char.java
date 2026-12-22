@@ -2534,7 +2534,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         }
         if ("obj".equals(role)) {
             String stored = getName_objective();
-            return stored.equals(getName()) ? Nlg.inflect(getName(), role) : stored;
+            // maybeId returns its argument when the string is absent
+            boolean missing = stored.isEmpty() || stored.equals(getEntityKind() + "_Name_Objective");
+            return missing || stored.equals(getName()) ? Nlg.inflect(getName(), role) : stored;
         }
         String own = getClassDef().optString("name_" + role);
         if (!own.isEmpty()) {

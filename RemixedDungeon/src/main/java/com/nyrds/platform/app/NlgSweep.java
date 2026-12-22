@@ -20,6 +20,8 @@ import fi.iki.elonen.NanoHTTPD;
  *   <li>leftover_slot - a slot or a printf specifier survived the rendering</li>
  *   <li>uninflected - a role was asked for that neither a stored form nor a
  *       regular rule of this language provides (the nominative was used)</li>
+ *   <li>glued_slot - a slot value runs straight into the next word of the
+ *       template without a space</li>
  *   <li>no_gender - the kind has no gender, the message picked a default</li>
  * </ul>
  * The kinds are read by the harness from the strings (there is no runtime
@@ -142,6 +144,9 @@ public final class NlgSweep {
                         if (text.indexOf('{') >= 0 || text.indexOf('%') >= 0) {
                             issue(failures, lang, message[0], kind.kind, "leftover_slot", "hard");
                         }
+                        if (gluedSlot(tpl, args)) {
+                            issue(failures, lang, message[0], kind.kind, "glued_slot", "hard");
+                        }
                         for (int i = 0; i < argc; i++) {
                             String role = i < roles.length ? roles[i] : "";
                             if (role.isEmpty()) {
@@ -205,10 +210,50 @@ public final class NlgSweep {
                 report.toString());
     }
 
-    /** Gender variant of a message, empty when the language has none. */
     private static String template(String baseKey, int gender) {
         String[] vars = StringsManager.getVars(baseKey);
         return gender < vars.length ? vars[gender] : "";
+    }
+
+    /**
+     * A slot whose rendered value ends in a letter and is followed by a letter
+     * of the template ("{0:obj}za" -> "szczuraza"). Skipped for the scripts
+     * that glue their particles to the word.
+     */
+    private static boolean gluedSlot(String tpl, Named[] args) {
+        String base = Nlg.language().split("-")[0];
+        if ("ja".equals(base) || "zh".equals(base) || "ko".equals(base)) {
+            return false;
+        }
+        int from = 0;
+        while (true) {
+            int open = tpl.indexOf('{', from);
+            if (open < 0) {
+                return false;
+            }
+            int close = tpl.indexOf('}', open);
+            if (close < 0) {
+                return false;
+            }
+            from = close + 1;
+            String token = tpl.substring(open + 1, close);
+            int colon = token.indexOf(':');
+            int idx;
+            try {
+                idx = Integer.parseInt(colon < 0 ? token : token.substring(0, colon));
+            } catch (NumberFormatException e) {
+                continue;
+            }
+            if (idx >= args.length || from >= tpl.length()) {
+                continue;
+            }
+            String role = colon < 0 ? null : token.substring(colon + 1);
+            String value = role != null && role.startsWith("#") ? "1" : args[idx].nameForm(role);
+            if (!value.isEmpty() && Character.isLetter(value.charAt(value.length() - 1))
+                    && Character.isLetter(tpl.charAt(from))) {
+                return true;
+            }
+        }
     }
 
     private static void issue(JSONArray into, String lang, String message, String kind, String what, String severity) {

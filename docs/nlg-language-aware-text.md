@@ -36,7 +36,9 @@ Entry points:
 
 - `Nlg.msg("Char_Hit", gender, attacker, target)` — the `_0/_1/_2` gender variant.
 - `Nlg.format(template, args...)`, `Nlg.plural("Family", n, args...)`.
-- `Utils.format(...)` — unchanged signature, slot aware.
+- `Utils.format(...)` — unchanged signature, slot aware. With a string id it
+  accepts entities too: `Utils.format(R.string.X, this, enemy)` is the short
+  form of `Nlg.format(StringsManager.getVar(R.string.X), this, enemy)`.
 - Lua: `RPD.format(id, ...)` renders slot templates through the same layer.
 
 ## Where a form comes from
@@ -84,6 +86,9 @@ locale in full, `RPD_L10N_DIR` redirects their output — used by the sweep.
 - `/debug/nlg_sweep?kinds=A,B,…` renders every converted message with every
   kind in the **live** language: leftover slots, missing forms, and every count
   slot for 0, 1, 2, 3, 5, 11, 21, 22, 25, 100, 101 (all-integer arguments).
+  A slot value that runs into the next word of the template without a space
+  (`{0:obj}za` -> "szczuraza") is `glued_slot`, hard outside ja/zh/ko, whose
+  particles are glued by design.
   `obj` findings of the stored-form languages are **not** raised at runtime:
   their accusatives are stored only where they differ from the nominative, and
   `nlg_forms.py --check` verifies that table statically; the runtime cannot
@@ -109,8 +114,9 @@ sentences (weapon and armor info, combo, movie theatre) in 13 languages. The
 locales (Turkish SOV order, Japanese particle spacing, the Greek article on the
 hero, the German preposition/case slips, embedded newlines) and completed the
 ar/he data: all mob/NPC names, the seven message keys each was missing, and the
-plural families their count sentences need. Every locale renders grammatical
-non-static text; the sweep is hard-green for all 22.
+plural families their count sentences need. The sweep is hard-green for all
+22; a follow-up review fixed the Turkish genitive, the Polish `Mob_Attacking`
+spacing and the stray leading space of the Polish `Char_Hit`.
 
 Item and character **descriptions** are static strings per kind; the info panel
 joins whole sentences, which is safe. Item names are now passed as entities into
@@ -118,10 +124,22 @@ those sentences, so a language can request a case form there.
 
 Not done:
 
-- Verb agreement with the hero as subject: `fr/it/de` conjugate by person, and
-  the hero is a second-person pronoun (`tu`/`vous`/`du`) while the templates
-  carry a third-person verb - "vous frappe le rat". Pre-existing (printf era),
-  needs person-aware variants or conjugation, not worth a slot template.
+- Verb agreement with the hero as subject: `fr/it/de/es/pt/nl` conjugate by
+  person, and the hero is a second-person pronoun (`tu`/`vous`/`du`) while the
+  templates carry a third-person verb - "vous frappe le rat"; `tr` and `hu`
+  have the same gap ("sen ... vurdu", "eltalálta"). Pre-existing (printf era).
+  The fix is a person variant of the lines where the hero is the attacker
+  (`Char_Hit`, `Char_Defeat`, `Char_Stole`), see bd.
+- Articles: the Romance and Germanic locales use bare nominatives ("golpea
+  rata"); grammatical text needs "al rata"/"le rat", i.e. an article per kind
+  per language.
+- The gender variants `_0/_1/_2` are three identical strings in 15 of the 22
+  locales. They cannot simply be dropped: the array lives in one
+  `string_arrays.xml` pointing at `@string/X_0..2`, so a locale without `_1`
+  would fall back to the English one, and mods reference ids like
+  `Char_Stole_1` by name.
+- Korean shows `을/를` for a name that does not end in a Hangul syllable
+  (generated names), as `Armor_Info4` does with `은/는`.
 - Generated names (enchanted items, affixes) have no forms.
 - Gender variants are still indexed 0/1/2 (neuter/masculine/feminine); languages
   with another inventory copy one form, which is correct for them today.
