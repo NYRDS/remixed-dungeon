@@ -32,7 +32,7 @@
     <string name="AirElemental_Desc">Воздушные элементали - это летающие магические существа из ожившего воздуха.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">воздушный элементаль</string>
-    <string name="AirElemental_Name_Objective">элементаля</string>
+    <string name="AirElemental_Name_Objective">воздушного элементаля</string>
     <string name="AlarmTrap_Desc">Ловушка издаёт пронзающий звук, разносящийся по подземелью!</string>
     <string name="Albino_Desc">Сумчатые крысы - агрессивные, но довольно слабые обитатели канализации. Тем не менее, в больших количествах, они могут представлять опасность.</string>
     <string name="Albino_Gender">feminine</string>
@@ -96,7 +96,7 @@
     <string name="ArmoredStatue_Desc">Вряд ли кому-то могло показаться что это очередная обычная статуя. И дело не столько в светящихся красных глазах, но в факте того что никто, в здравом уме, не стал бы одевать статую в _%s_.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">ожившая статуя</string>
-    <string name="ArmoredStatue_Name_Objective">статую</string>
+    <string name="ArmoredStatue_Name_Objective">ожившую статую</string>
     <string name="Artifact_Limit">Ты можешь носить не больше 2 артефактов за раз.</string>
     <string name="AttackDelay_Increased">Не получается использовать предмет %s как следует. Медленные взмахи, тяжёлое дыхание…</string>
     <string name="Attack_Cooldown">Задержка между атаками</string>
@@ -223,7 +223,7 @@
     <string name="Bat_Desc">Эти шустрые назойливые обитатели пещер способны одолеть более крупного соперника за счёт того, что с каждым успешным ударом они восполняют часть своего здоровья.</string>
     <string name="Bat_Gender">feminine</string>
     <string name="Bat_Name">летучая мышь-вампир</string>
-    <string name="Bat_Name_Objective">вампира</string>
+    <string name="Bat_Name_Objective">летучую мышь-вампира</string>
     <string name="BattleAxe_Gender">masculine</string>
     <string name="BattleAxe_Info">В каждом взмахе этого грозного оружия чувствуется вес огромного стального лезвия.</string>
     <string name="BattleAxe_Name">боевой топор</string>
@@ -288,7 +288,7 @@
     <string name="BlackCat_Desc">Это чёрная кошка</string>
     <string name="BlackCat_Gender">feminine</string>
     <string name="BlackCat_Name">Чёрная кошка</string>
-    <string name="BlackCat_Name_Objective">кошку</string>
+    <string name="BlackCat_Name_Objective">Чёрную кошку</string>
     <string name="BlackCat_Phrases_0">Фрррр</string>
     <string name="BlackCat_Phrases_1">Мяу...</string>
     <string name="BlackCat_Phrases_2">Мяу!</string>
@@ -640,7 +640,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Crab_Desc">Эти огромные крабы находятся на вершине пищевой цепочки канализации. Они поразительно быстры, а их прочный хитин способен выдерживать множество ударов.</string>
     <string name="Crab_Gender">masculine</string>
     <string name="Crab_Name">сточный краб</string>
-    <string name="Crab_Name_Objective">краба</string>
+    <string name="Crab_Name_Objective">сточного краба</string>
     <string name="CrippleBuff_Info">Тело искалечено, но борьба продолжается.</string>
     <string name="CrippleBuff_Name">Травмирован</string>
     <string name="Crystal_Desc">Большой сияющий кристалл парит в воздухе. Наверное, он наполнен магией.</string>
@@ -776,7 +776,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="EarthElemental_Desc">Земляные элементали - это массы земли, движимые силами природы.</string>
     <string name="EarthElemental_Gender">masculine</string>
     <string name="EarthElemental_Name">земляной элементаль</string>
-    <string name="EarthElemental_Name_Objective">элементаля</string>
+    <string name="EarthElemental_Name_Objective">земляного элементаля</string>
     <string name="EarthrootBuff_Info">Из земли проросли корни, прочность которых легко заменяет броню.</string>
     <string name="EarthrootBuff_Name">Растительная броня</string>
     <string name="Earthroot_Desc">Когда существо касается Земляного Корня, его окутывает природная броня.</string>
@@ -933,7 +933,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="GoldenStatue_Desc">Верится с трудом, но эта восхитительная статуя не является обычной декорацией, напротив, это коварный монстр, поджидающий беспечного искателя приключений. На первый взгляд ты мог бы поклястся, что _%s_ был продолжением руки этой статуи.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">золотая статуя</string>
-    <string name="GoldenStatue_Name_Objective">статую</string>
+    <string name="GoldenStatue_Name_Objective">золотую статую</string>
     <string name="GoldenSword_Gender">masculine</string>
     <string name="GoldenSword_Info">Как правило, оружие сделанное из столь мягкого металла, как золота, сойдёт разве что за украшение. Но не смотря на это, данный меч выглядит вполне способным разрубить что-нибудь.</string>
     <string name="GoldenSword_Name">золотой меч</string>
@@ -980,7 +980,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HealerNPC_Message2">Если проголодаетесь или вас, не дай бог, ранят - непременно возвращайтесь!</string>
     <string name="HealerNPC_Message3">Ох, почему же церковь не позволяет носить шапки... здесь так холодно.</string>
     <string name="HealerNPC_Name">городской священик</string>
-    <string name="HealerNPC_Name_Objective">священика</string>
+    <string name="HealerNPC_Name_Objective">городского священика</string>
     <string name="Healing_Info">Незаменимое заклинание для каждого путешественника. Восстанавливает 1/3 от максимального запаса здоровья заклинателя.</string>
     <string name="Healing_Name">Исцеление</string>
     <string name="HealthArrow_Gender">feminine</string>
@@ -1269,7 +1269,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">%s убил тебя ледяной стрелой...</string>
     <string name="KoboldIcemancer_Name">кобольд ледомант</string>
-    <string name="KoboldIcemancer_Name_Objective">кобольда</string>
+    <string name="KoboldIcemancer_Name_Objective">кобольда ледоманта</string>
     <string name="Kobold_Desc">Считалось что кобольды это не более чем легенда. Предки теперешних гноллов, кобольды обитали глубоко в холодных пещерах. Говорят что их народ овладел искусством инженерии и машиностроения задолго до дворфов.</string>
     <string name="Kobold_Gender">masculine</string>
     <string name="Kobold_Name">кобольд</string>
@@ -1648,7 +1648,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Piranha_Desc">Эти плотоядные рыбы не являются исконными обитателями пещерных водоёмов. Они были выведены специально для защиты затопленных сокровищниц.</string>
     <string name="Piranha_Gender">feminine</string>
     <string name="Piranha_Name">огромная пиранья</string>
-    <string name="Piranha_Name_Objective">пиранью</string>
+    <string name="Piranha_Name_Objective">огромную пиранью</string>
     <string name="PirateSet_Info">Арр! Чувствуешь в себе силы присоединиться к нашим парням!? Или ты просто очередная сухопутная крыса? Надеюсь что нет, эта штуковина ведь только для пиратов, эээ в смысле... Арр!</string>
     <string name="PirateSet_Name">Пиратский Набор</string>
     <string name="PlagueDoctorMaskHood_Info">Вырезанный из черного дерева череп, его полые глазницы сияют неземным мерцанием аметистовых самоцветов. Каждый ваш вдох проходит через целый лабиринт трубок и фильтров, неся с собой аромат целебных трав и специй, маскирующих налипшую на вас гниль. Но это не просто маска. Тяжелый капюшон из однотонного бархата окутывает лицо и голову тенью. Капюшон, словно крыло ворона, струится по спине, а его края оторочены бахромой из костяно-белого кружева, что создает леденящий душу контраст. Вместе маска и капюшон создают призрачный образ, мрачное свидетельство бесконечной борьбы с силами разложения.</string>
@@ -1873,7 +1873,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Rat_Desc">Сумчатые крысы - агрессивные, но довольно слабые обитатели канализации. Тем не менее, в больших количествах, они могут представлять опасность.</string>
     <string name="Rat_Gender">feminine</string>
     <string name="Rat_Name">сумчатая крыса</string>
-    <string name="Rat_Name_Objective">крысу</string>
+    <string name="Rat_Name_Objective">сумчатую крысу</string>
     <string name="Ration_Info">Дёшево и сердито: вяленое мясо, немного печенек - и так далее.</string>
     <string name="Ration_Name">сухпаёк</string>
     <string name="RawFish_Info">Сырая рыба, ешьте на свой страх и риск</string>
@@ -2110,7 +2110,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Senior_Desc">Монахи - это фанатики, посвятившие себя защите секретов своего народа от чужаков. Они не полагаются на броню и оружие, доверившись искусству рукопашного боя.</string>
     <string name="Senior_Gender">masculine</string>
     <string name="Senior_Name">старший монах</string>
-    <string name="Senior_Name_Objective">монаха</string>
+    <string name="Senior_Name_Objective">старшего монаха</string>
     <string name="ServantNPC_Desc">Очень занятая официантка.</string>
     <string name="ServantNPC_Gender">feminine</string>
     <string name="ServantNPC_Name">официантка</string>
@@ -2144,7 +2144,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ShamanElder_Desc">Это гнолл выглядит куда старше других шаманов, наверняка он кто-то важный в племени. Вокруг него мерцает странная аура, похоже она отражает все что приближается к ней.</string>
     <string name="ShamanElder_Gender">masculine</string>
     <string name="ShamanElder_Name">старший шаман</string>
-    <string name="ShamanElder_Name_Objective">шамана</string>
+    <string name="ShamanElder_Name_Objective">старшего шамана</string>
     <string name="Shaman_Desc">Умнейшие из гноллов способны освоить шаманизм. Гнолл-шаман охотно использует боевые заклятия, компенсируя недостаток физической силы, а также чтобы обезопасить свой высокий статус в обществе.</string>
     <string name="Shaman_Gender">masculine</string>
     <string name="Shaman_Killed">%s убивает тебя разрядом молнии...</string>
@@ -2248,11 +2248,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpiderEgg_Desc">Это яйцо с мягкой оболочкой медленно пульсирует, внутри просматривается что-то многоногое.</string>
     <string name="SpiderEgg_Gender">neuter</string>
     <string name="SpiderEgg_Name">паучье яйцо</string>
-    <string name="SpiderEgg_Name_Objective">яйцо</string>
+    <string name="SpiderEgg_Name_Objective">паучье яйцо</string>
     <string name="SpiderElite_Desc">Подобно солдатам, пауки-стражи поклялись защищать свое королевство. Яд элитного стража деориентирует жертву.</string>
     <string name="SpiderElite_Gender">masculine</string>
     <string name="SpiderElite_Name">Элитный паучий страж</string>
-    <string name="SpiderElite_Name_Objective">паука</string>
+    <string name="SpiderElite_Name_Objective">Элитного паучьего стража</string>
     <string name="SpiderExploding_Desc">В спокойное для колонии время эти трудяги безобидны, но при появлении опасности молниеносно бросаются на неприятеля, сорвав первое попавшееся растение, тем самым выполняя роль смертника.</string>
     <string name="SpiderExploding_Gender">masculine</string>
     <string name="SpiderExploding_Name">паук-рабочий</string>
@@ -2272,14 +2272,14 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpiderNest_Desc">Кокон из тончайшего шёлка скрывает в себе нечто живое.</string>
     <string name="SpiderNest_Gender">masculine</string>
     <string name="SpiderNest_Name">паучий кокон</string>
-    <string name="SpiderNest_Name_Objective">кокон</string>
+    <string name="SpiderNest_Name_Objective">паучий кокон</string>
     <string name="SpiderQueenCarapace_Info">Осколок панциря Королевы Пауков. Внутри кусочек паучьей гланды, почти как живая. </string>
     <string name="SpiderQueenCarapace_Name">Панцирь Королевы Пауков</string>
     <string name="SpiderQueen_Desc">Тело прекрасной девушки, скрещённое с отвратительным пауком. В её подчинении находятся все обитатели данного логова. Встреча с данной особой чревата смертельными последствиям, так что не ждите пощады. Вы в её владениях!</string>
     <string name="SpiderQueen_DieInfo">Паучья королева убита! Теперь я должен вернуться на 5ый уровень и продолжить путешествие в Глубины.</string>
     <string name="SpiderQueen_Gender">feminine</string>
     <string name="SpiderQueen_Name">королева пауков</string>
-    <string name="SpiderQueen_Name_Objective">королеву</string>
+    <string name="SpiderQueen_Name_Objective">королеву пауков</string>
     <string name="SpiderServant_Desc">Самые многочисленные представители паучьего логова. Защищает территорию от внезапных посягательств. Его хелицеры снабжены ядовитыми железами, поэтому внезапный укус чреват отравлением.</string>
     <string name="SpiderServant_Gender">masculine</string>
     <string name="SpiderServant_Name">паук-солдат</string>
@@ -2287,7 +2287,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Spinner_Desc">Эти пушистые зелёные пауки стараются избегать прямых столкновений, предпочитая выжидать издали, пока их жертва, запутанная в паутине, медленно гибнет от яда.</string>
     <string name="Spinner_Gender">masculine</string>
     <string name="Spinner_Name">пещерный паук</string>
-    <string name="Spinner_Name_Objective">паука</string>
+    <string name="Spinner_Name_Objective">пещерного паука</string>
     <string name="SpiritOfPain_Desc">Осколок ожившей тьмы.</string>
     <string name="SpiritOfPain_Gender">masculine</string>
     <string name="SpiritOfPain_Name">дух боли</string>
@@ -2322,7 +2322,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Statue_Desc">Может показаться, что это просто очередная неприметная статуя, но красные светящиеся глаза выдают её намерения. Хоть статуя и сработана из камня, её оружие, _%s_, выглядит настоящим.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">ожившая статуя</string>
-    <string name="Statue_Name_Objective">статую</string>
+    <string name="Statue_Name_Objective">ожившую статую</string>
     <string name="Stench_Txt">%s зловония</string>
     <string name="StoneBloodBuff_Info">Кровь превращается в камень, вязкость которой подстраивается под близлежащие стены и значительно облегчает прохождение через них, но какой ценой.</string>
     <string name="StoneBloodBuff_Name">Каменная Кровь</string>
@@ -2359,7 +2359,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Swarm_Desc">Смертоносный рой мух злобно жужжит. Каждая немагическая атака разобьёт его на два роя поменьше, каждый из которых не менее опасен, чем полноценный рой.</string>
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">рой мух</string>
-    <string name="Swarm_Name_Objective">рой</string>
+    <string name="Swarm_Name_Objective">рой мух</string>
     <string name="Swing_Name_0">Дикое %s</string>
     <string name="Swing_Name_1">Дикий %s</string>
     <string name="Swing_Name_2">Дикая %s</string>
@@ -2384,7 +2384,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Thief_Desc">Глубинные уровни подземелья всегда служили хорошим укрытием для всякого рода преступников. Но не всякий преступник мог сохранить рассудок, будучи отлучённым от дневного света на долгое время. Давным-давно эти безумные бандиты и воры позабыли, кто они и зачем совершают преступления.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name">свихнувшийся вор</string>
-    <string name="Thief_Name_Objective">вора</string>
+    <string name="Thief_Name_Objective">свихнувшегося вора</string>
     <string name="Thief_Stole">%1$s украл у тебя предмет %2$s!</string>
     <string name="TitleScene_About">Об игре</string>
     <string name="TitleScene_Badges">Значки</string>
@@ -2586,7 +2586,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WaterElemental_Desc">Водные элементали встречаются около больших водоёмов. Обычно эти магически связанные волны просто бродят по округе.</string>
     <string name="WaterElemental_Gender">masculine</string>
     <string name="WaterElemental_Name">водный элементаль</string>
-    <string name="WaterElemental_Name_Objective">элементаля</string>
+    <string name="WaterElemental_Name_Objective">водного элементаля</string>
     <string name="WaterOfAwareness_Info">Вода этого источника излучает силу знаний. Сделай глоток, чтобы раскрыть все секреты своей экипировки.</string>
     <string name="WaterOfAwareness_Procced">Сделав глоток, ты чувствуешь, как знания переполняют твой разум. Теперь ты знаешь всё о надетых на тебя вещах. Ты также чувствуешь все предметы на этом уровне и знаешь все его секреты.</string>
     <string name="WaterOfHealth_Info">Вода этого источника излучает силу здоровья. Сделай глоток, чтобы залечить свои раны и утолить голод.</string>
