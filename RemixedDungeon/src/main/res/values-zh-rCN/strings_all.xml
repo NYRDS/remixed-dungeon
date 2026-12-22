@@ -1662,6 +1662,7 @@
     <string name="Plant_Seed">%s种子</string>
     <string name="PlateArmor_Desc">巨大的金属板接合成的装甲，给予那些强壮到足够负担它惊人重量的冒险家以无可匹敌的防护。</string>
     <string name="PlateArmor_Name">板甲</string>
+    <string name="PlayerId_check">检查</string>
     <string name="PlayerId_linked">广告已禁用，特权将持续至 %s。</string>
     <string name="PlayerId_noBinding">此代码尚未关联任何活动状态。如果您刚刚发送了代码，请稍等片刻再检查一次。</string>
     <string name="PlayerId_noConnection">无法连接验证服务。请检查您的网络连接并重试。</string>
@@ -3147,6 +3148,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

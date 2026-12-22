@@ -473,6 +473,7 @@
     <string name="GameScene_NightMode">احذر، فالمتاهة أكثر خطورة في الليل!</string>
     <string name="GameScene_Secrets">الأجواء توحي بأن هذا الطابق يخفي العديد من الأسرار.</string>
     <string name="GameScene_Water">تسمع صوت الماء يتطاير حولك.</string>
+    <string name="GameScene_Welcome">مرحباً بك في المستوى %d من Remixed Dungeon!</string>
     <string name="GameScene_WelcomeBack">مرحباً بعودتك إلى المستوى %d من Remixed Dungeon!</string>
     <string name="GasImmuneBuff_Name">مناعة الغاز</string>
     <string name="Ghost_Defense">تهرب</string>
@@ -646,6 +647,7 @@
     <string name="Journal_Azuterron">غريب</string>
     <string name="Journal_Caged_Kobold">كوبولد مسجون</string>
     <string name="Journal_Imp">عفريت طموح</string>
+    <string name="Journal_Librarian4">كتاب الطقوس</string>
     <string name="Journal_PlagueDoctorNPC">طبيب الطاعون</string>
     <string name="Journal_WellHealt">بئر الصحة</string>
     <string name="Keyring_Name">حلقة المفاتيح</string>
@@ -1569,6 +1571,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

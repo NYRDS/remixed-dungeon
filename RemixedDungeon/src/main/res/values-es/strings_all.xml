@@ -2880,6 +2880,7 @@ otro lugar del nivel.</string>
     <string name="WndTradeItem_SellAll">Vender todo por %dg</string>
     <string name="WndTradeItem_SellN">Vender %1$d por %2$dg</string>
     <string name="WndTradeItem_Sold">Has vendido tu %1$s por %2$dg</string>
+    <string name="WndTranslationLoad_Download">Descargar %s</string>
     <string name="WndWandmaker_Battle">Varita de Batalla</string>
     <string name="WndWandmaker_Farawell">¡Buena suerte en tu búsqueda, %s!</string>
     <string name="WndWandmaker_Message">¡Oh, veo que lo has conseguido! Espero que no te haya causado demasiados problemas. Como prometí, puedes escoger una de mis varitas de alta calidad.</string>
@@ -3197,6 +3198,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

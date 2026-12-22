@@ -2872,6 +2872,7 @@ by drazool from reddit</string>
     <string name="WndTradeItem_SellAll">Bán tất cả cho %dg</string>
     <string name="WndTradeItem_SellN">Bán %1$d cho %2$dg</string>
     <string name="WndTradeItem_Sold">Bạn đã bán %1$s của mình với giá %2$d</string>
+    <string name="WndTranslationLoad_Body">Bản dịch %s chưa được cài đặt. Trò chơi sẽ sử dụng tiếng Anh cho đến khi gói bản dịch được tải.</string>
     <string name="WndTranslationLoad_Download">Tải xuống %s</string>
     <string name="WndTranslationLoad_Title">Bản dịch</string>
     <string name="WndTranslationLoad_Use">Sử dụng %s</string>
@@ -3192,6 +3193,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 
