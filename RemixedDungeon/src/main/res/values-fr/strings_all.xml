@@ -310,6 +310,7 @@
     <string name="Blacksmith_Gold1">Hé l\'humain ! Tu veux te rendre utile, pas vrai ? Prends c\'te pioche et va miner du _minerai d\'or noir_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Radin... Ok, ok, je n\'ai pas d\'argent, mais je peux forger pour toi. T\'as de la chance, je suis le seul forgeron des environs.</string>
     <string name="Blacksmith_LooksBetter">votre %s a l\'air mieux maintenant</string>
     <string name="Blacksmith_Name">forgeron troll</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Tu te fous de moi ? Elle est où ma pioche ?!</string>
     <string name="Blacksmith_Txt3">Du minerai noir. 15 morceaux. Sérieusement, c\'est si dur que ça ?</string>
     <string name="Blacksmith_Txt4">J\'ai dit que j\'avais besoin de sang de chauve-souris sur la pioche. Allez allez !</string>
@@ -890,6 +891,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Ghost_Defense">esquivé</string>
     <string name="Ghost_Desc">Le fantôme est à peine visible. On dirait un miasme de lumières défaillantes avec un visage des plus attristés.</string>
     <string name="Ghost_Name">fantôme triste</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">fantôme</string>
     <string name="Ghost_Rat1">Boujour aventurier... J\'étais comme vous, un jour, fort et confiant... Et maintenant je suis décédé... Mais je ne peux pas quitter cet endroit... Pas tant que je n\'aurai pas pris ma revanche... Tuez le _rat fétide_, celui qui a pris ma vie...</string>
     <string name="Ghost_Rat2">S\'il vous plaît... Aidez-moi... Détruisez cette abomination...</string>
@@ -991,6 +993,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Hedgehog_Info3">Est-ce que tu aimes le thé avec de la confiture de framboise ?</string>
     <string name="Hedgehog_Info4">Prends cette tarte</string>
     <string name="Hedgehog_Name">hérisson</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Médecin de la Peste</string>
     <string name="HeroClass_Elf">elfe</string>
     <string name="HeroClass_ElfPerks_0">Les Elfes commencent avec 15 points de Santé et 9 points de Force.</string>
@@ -1157,6 +1160,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="ImpShopkeeper_Desc">Les diablotins sont des démons mineurs. On ne les remarque pas pour leur force ou leur aptitude à la magie, mais plutôt pour leur intelligence et leur sociabilité. Beaucoup de diablotins préfèrent vivre parmi les non-démons.</string>
     <string name="ImpShopkeeper_Greetings">Salut, l\'ami !</string>
     <string name="ImpShopkeeper_Name">diablotin ambitieux</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">A plus, %s !</string>
     <string name="Imp_Defense">esquivé</string>
     <string name="Imp_Desc">Les diablotins sont des démons mineurs. On ne les remarque pas pour leur force ou leur aptitude à la magie, mais plutôt pour leur intelligence et leur sociabilité. Beaucoup de diablotins préfèrent vivre parmi les non-démons.</string>
@@ -1166,6 +1170,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Imp_Monks1">Etes vous un aventurier ? J\'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;)\nMoi, j\'aurai besoin qu\'on me débarasse des _moines_. Vous voyez, j\'aimerais établir un petit commerce par ici, mais ces dingues n\'achètent jamais rien et effrayent les autres clients... Alors, s\'il vous plaît, tuez... disons _8_ d\'entre eux, et la récompense est à vous. </string>
     <string name="Imp_Monks2">Oh, vous êtes encore en vie ! Je savais que votre kung-fu était plus fort ;) Au fait, n\'oubliez pas de ramasser les jetons de ces moines.</string>
     <string name="Imp_Name">diablotin ambitieux</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">feminine</string>
     <string name="IncendiaryDart_Info">Les pointes de chacune de ces flèchettes sont conçues pour se ficher dans la cible pendant que les composants instables explosent en flammes brillantes.</string>
     <string name="IncendiaryDart_Name">flèchette incendiaire</string>
@@ -2136,6 +2141,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Shopkeeper_BuyPrompt">Laissez-moi voir votre inventaire</string>
     <string name="Shopkeeper_Desc">Ce mec un peu épais aurait plus sa place dans le quartier marchand d\'une grande ville que dans un donjon. Ses prix expliquent pourquoi il préfère établir son business ici.</string>
     <string name="Shopkeeper_Name">marchand</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Choisissez un objet à vendre</string>
     <string name="Shopkeeper_SellPrompt">J\'ai beaucoup de matériel à vendre</string>
     <string name="Shopkeeper_text">Bienvenue dans votre succursale Pixel-Market.\nQue puis-je faire pour vous ?</string>
@@ -2385,6 +2391,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="TownScript_NeedWeapon">Je n\'irai pas au donjon à main nues !\n Cela vaudrait peut-être la peine de visiter l\'échoppe d\'abord ?</string>
     <string name="TownShopkeeper_Desc">Ce type est un commerçant typique. Vous devinez qu\'il sait déjà quel est votre prix. </string>
     <string name="TownShopkeeper_Name">commerçant</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">commerçant</string>
     <string name="TownsfolkMovieNPC_Desc">Un des habitants du coin. Même si ce n\'est qu\'un simple citoyen, les habits qu\'il porte ont l\'air bien chers. </string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2457,6 +2464,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WandMaker_Dust1">Oh, quelle agréable surprise de rencontrer quelqu\'un à un tel endroit ! Je suis venu ici pour un ingrédient rare, la _poussière de mort_. Elle peut être récoltée sur les restes des squelettes, et il y en a beaucoup dans le coin. Etant un magicien, je peux me défendre contre les monstres d\'ici, mais je me perds très facilement, c\'est très embarrassant. Vous pourriez peut-être m\'aider ? Je serai heureux de payer vos services avec l\'un de mes meilleurs sceptres.</string>
     <string name="WandMaker_Dust2">Vous avez la poussière des morts , %s ? Les piles d\'ossements sont les endroits à vérifier.</string>
     <string name="WandMaker_Name">vieux fabricant de sceptres</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Les baies de cet arbrisseau ont le goût délicieux de la mort.</string>
     <string name="WandMaker_RotberryInfo">La graine pousse un rugissement qui se répends en écho dans tout le donjon !</string>
     <string name="WandMaker_RotberryName">Rougebaie</string>

@@ -298,6 +298,7 @@
     <string name="Blacksmith_Gold1">이봐 인간! 쓸만해지고 싶나, 응? 이 곡괭이를 가져다가 이걸로 _어두운 금 원석_을 좀 캐다 줘, _15개_ 면 충분하겠네. 보상은 뭐냐고? 이 탐욕스러운... \n알았어, 알았다고, 내가 보상해줄 돈은 없지만 아이템 제련은 해줄 수 있지. 운 좋은 줄 알아, 이 근처에 대장장이는 나밖에 없으니.</string>
     <string name="Blacksmith_LooksBetter">당신의 %s는(은) 확실히 좋아진것같다.</string>
     <string name="Blacksmith_Name">트롤 대장장이</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">지금 장난해? 내 곡괭이 어디 갔어?!</string>
     <string name="Blacksmith_Txt3">어두운 금 원석. 15개. 솔직히 그게 그렇게 어렵냐?</string>
     <string name="Blacksmith_Txt4">박쥐 피 묻혀오라고 했잖아. 빨리 빨리!</string>
@@ -878,6 +879,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Ghost_Defense">회피</string>
     <string name="Ghost_Desc">이 유령은 거의 보이지 않는다. 그것은 슬픈 얼굴을 한 희미한 빛으로 된 형상없는 얼룩 같이 보인다.</string>
     <string name="Ghost_Name">슬픈 유령</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">Hantu</string>
     <string name="Ghost_Rat1">반갑게 모험가여... 한때는 나도 당신과 같았다네 - 강하고 자신감이 넘쳤지... 하지만 지금은 죽었어... 하지만 난 이곳을 떠날수 없네... 복수하기 전까지는 말야... 내 목숨을 앗아간, _악취나는 쥐_를 없애 주게...</string>
     <string name="Ghost_Rat2">제발... 도와주게...그 끔찍한 놈을 없애 주게...</string>
@@ -978,6 +980,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Hedgehog_Info3">딸기잼으로 만든 차를 좋아 하세요?</string>
     <string name="Hedgehog_Info4">이 파이 드세요</string>
     <string name="Hedgehog_Name">고슴도치</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">역학 의사</string>
     <string name="HeroClass_Elf">엘프</string>
     <string name="HeroClass_ElfPerks_0">엘프는 15 점의 체력과 9 점의 힘으로 시작합니다.</string>
@@ -1142,6 +1145,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ImpShopkeeper_Desc">임프들은 하급 데몬들이다. 그들이 유명한건 힘도 마법 재능도 아닌, 영리함과 사회성 때문이다. 많은 임프들은 데몬이 아닌 것들과 살아가는 것을 좋아한다.</string>
     <string name="ImpShopkeeper_Greetings">안녕, 친구!</string>
     <string name="ImpShopkeeper_Name">야망있는 임프</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">나중에 봐요, %s!</string>
     <string name="Imp_Defense">회피</string>
     <string name="Imp_Desc">임프들은 하급 데몬들이다. 그들이 유명한건 힘도 마법 재능도 아닌, 영리함과 사회성 때문이다. 많은 임프들은 데몬이 아닌 것들과 살아가는 것을 좋아한다.</string>
@@ -1151,6 +1155,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Imp_Monks1">모험가이신가요? 전 모험가들이 좋아요! 누군가를 죽이고 싶을땐 언제나 그들에게 믿고 맡길 수 있죠. 내 말이 맞죠? 당연히 댓가도 드리죠. :)\n제 경우엔 _수도승_을 죽이고 싶어요. 보세요. 여기서 조그만한 사업을 하나 시작하려고 하는데요, 이 미치광이들은 아무 것도 안 살 거고 손님들만 겁줘서 쫒아낼 거에요. 그러니 제발, 좀 죽여줘요... 한.._8 마리_정도면 보상하겠습니다.</string>
     <string name="Imp_Monks2">오, 당신 아직 살아 있네요! 역시 당신의 쿵푸가 더 강할줄 알았아요 :) 드워프 토큰 챙기는거 잊지 마요.</string>
     <string name="Imp_Name">야망있는 임프</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">이 다트끝에 있는 스파이크는 목표물에 도달하면 화려한 불꽃을 내며 폭발하도록 설계되어 있습니다.</string>
     <string name="IncendiaryDart_Name">방화 다트</string>
@@ -2093,6 +2098,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Shopkeeper_BuyPrompt">어디, 물건 한 번 봅시다</string>
     <string name="Shopkeeper_Desc">이 통통한 남자는 던전보다는 어딘가 큰 도시의 상가나 있을 법하지만, 그가 제시하는 가격을 들어보면 왜 여기서 장사하는 걸 더 좋아하는지 이해가 된다.</string>
     <string name="Shopkeeper_Name">상점 주인</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">판매할 아이템을 선택 하세요</string>
     <string name="Shopkeeper_SellPrompt">팔 물건이 있다</string>
     <string name="Shopkeeper_text">픽셀 마트 분점에 오신 걸 환영합니다.\n무엇을 도와드릴까요?</string>
@@ -2341,6 +2347,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="TownScript_NeedWeapon">맨손으로 던전에 가고 싶진 않아! 마을에 있는 상점에 먼저 가는 게 좋지 않을까?</string>
     <string name="TownShopkeeper_Desc">이 사람은 일반적인 상인으로, 당신은 그가 당신의 가치를 안다고 말할 수 있습니다.</string>
     <string name="TownShopkeeper_Name">상인</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">상인</string>
     <string name="TownsfolkMovieNPC_Desc">현지인들 중 한명입니다. 확실히 일반인이라고는 해도, 옷들은 비싸 보입니다.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2410,6 +2417,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WandMaker_Dust1">오, 이런 장소에서 이렇게 괜찮은 사람을 만나서 기쁘네! 난 여기 희귀한 재료를 찾으러 왔어 - _시체 먼지_라네. 던전에 널려 있는 시체 더미에서 얻을 수 있다네. 마법 사용자로서 여기의 몬스터로부터 자기보호는 할 수 있지만 부끄럽게도 길을 잃어버렸다네. 날 도와주지 않겠나? 날 도와 준다면 내 최고의 마법봉으로 기꺼이 보상하겠네.</string>
     <string name="WandMaker_Dust2">시체 먼지를 찾는 건 잘되어가는가, %s? 가장 먼저 찾아봐야 할 장소는 뼈 무더기라네.</string>
     <string name="WandMaker_Name">마법봉 만드는 노인</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">이 나무 열매의 맛은 달콤하다- 달콤한 죽음.</string>
     <string name="WandMaker_RotberryInfo">그 씨앗은 으르렁하는 소리를 내었고, 그 소리는 던전 전체로 퍼져나갔다.</string>
     <string name="WandMaker_RotberryName">썩은딸기의 씨</string>

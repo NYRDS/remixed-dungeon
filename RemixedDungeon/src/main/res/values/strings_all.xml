@@ -317,6 +317,7 @@
     <string name="Blacksmith_Gold1">Hey human! Wanna be useful, eh? Take dis pickaxe and mine me some _dark gold ore_, _15 pieces_ should be enough. What do you mean, how am I gonna pay? You greedy...\nOk, ok, I don\'t have money to pay, but I can do some smithin\' for you. Consider yourself lucky, I\'m the only blacksmith around.</string>
     <string name="Blacksmith_LooksBetter">your %s certainly looks better now</string>
     <string name="Blacksmith_Name">troll blacksmith</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Are you kiddin\' me? Where is my pickaxe?!</string>
     <string name="Blacksmith_Txt3">Dark gold ore. 15 pieces. Seriously, is it dat hard?</string>
     <string name="Blacksmith_Txt4">I said I need bat blood on the pickaxe. Chop chop!</string>
@@ -903,6 +904,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Ghost_Defense">evaded</string>
     <string name="Ghost_Desc">The ghost is barely visible. It looks like a shapeless spot of faint light with a sorrowful face.</string>
     <string name="Ghost_Name">sad ghost</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">ghost</string>
     <string name="Ghost_Rat1">Hello adventurer... Once I was like you - strong and confident... And now I\'m dead... But I can\'t leave this place... Not until I have my revenge... Slay the _fetid rat_, that has taken my life...</string>
     <string name="Ghost_Rat2">Please... Help me... Slay the abomination...</string>
@@ -1004,6 +1006,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Hedgehog_Info3">Do You like tea with raspberry jam?</string>
     <string name="Hedgehog_Info4">Take this pie</string>
     <string name="Hedgehog_Name">hedgehog</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Plague Doctor</string>
     <string name="HeroClass_Elf">elf</string>
     <string name="HeroClass_ElfPerks_0">Elves start with 15 points of Health. and 9 points of Strength.</string>
@@ -1171,6 +1174,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ImpShopkeeper_Desc">Imps are lesser demons. They are notable for neither their strength nor their magic talent. But they are quite smart and sociable, and many of imps prefer to live and do business among non-demons.</string>
     <string name="ImpShopkeeper_Greetings">Hello, friend!</string>
     <string name="ImpShopkeeper_Name">ambitious imp</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">See you, %s!</string>
     <string name="Imp_Defense">evaded</string>
     <string name="Imp_Desc">Imps are lesser demons. They are notable for neither their strength nor their magic talent, but they are quite smart and sociable. Many imps prefer to live among non-demons.</string>
@@ -1180,6 +1184,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Imp_Monks1">Are you an adventurer? I love adventurers! You can always rely on them if something needs to be killed. Am I right? For a bounty, of course ;)\nIn my case this is _monks_ who need to be killed. You see, I\'m going to start a little business here, but these lunatics don\'t buy anything themselves and will scare away other customers. So please, kill... let\'s say _8 of them_ and a reward is yours.</string>
     <string name="Imp_Monks2">Oh, you are still alive! I knew that your kung-fu is stronger ;) Just don\'t forget to grab these monks\' tokens.</string>
     <string name="Imp_Name">ambitious imp</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">The spike on each of these darts is designed to pin it to its target while the unstable compounds strapped to its length burst into brilliant flames.</string>
     <string name="IncendiaryDart_Name">incendiary dart</string>
@@ -2152,6 +2157,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Shopkeeper_BuyPrompt">Let see your inventory</string>
     <string name="Shopkeeper_Desc">This stout guy looks more appropriate for a trade district in some large city than for a dungeon. His prices explain why he prefers to do business here.</string>
     <string name="Shopkeeper_Name">shopkeeper</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Select an item to sell</string>
     <string name="Shopkeeper_SellPrompt">I have stuff to sell</string>
     <string name="Shopkeeper_text">Welcome to the local Pixel-Mart branch.\nHow can I help you?</string>
@@ -2405,6 +2411,7 @@ Your opinion matters!</string>
     <string name="TownScript_NeedWeapon">I will not go to dungeon barehanded!\nMaybe it\'s worth visiting the town shop first?</string>
     <string name="TownShopkeeper_Desc">This guy is a typical shopkeeper. You can tell he already knows your price.</string>
     <string name="TownShopkeeper_Name">shopkeeper</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">shopkeeper</string>
     <string name="TownsfolkMovieNPC_Desc">One of the locals. Even though this is clearly a commoner, those clothes do look expensive.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2495,6 +2502,7 @@ Your opinion matters!</string>
     <string name="WandMaker_Dust1">Oh, what a pleasant surprise to meet a decent person in such place! I came here for a rare ingredient - _corpse dust_. It can be gathered from skeletal remains and there is an ample number of them in the dungeon. Being a magic user, I\'m quite able to defend myself against local monsters, but I\'m getting lost in no time, it\'s very embarrassing. Probably you could help me? I would be happy to pay for your service with one of my best wands.</string>
     <string name="WandMaker_Dust2">Any luck with corpse dust, %s? Bone piles are the most obvious places to look through.</string>
     <string name="WandMaker_Name">old wandmaker</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Berries of this shrub taste like sweet, sweet death.</string>
     <string name="WandMaker_RotberryInfo">The seed emits a roar that echoes throughout the dungeon!</string>
     <string name="WandMaker_RotberryName">Rotberry</string>

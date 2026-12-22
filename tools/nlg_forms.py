@@ -9,6 +9,11 @@ language without regular rules (ru, uk, pl) has to store the form.
                                    uk needs pip install pymorphy3-dicts-uk)
   nlg_forms.py --lang pl           generate Polish forms (rule + tables below)
   nlg_forms.py --lang items        item accusatives for ru/uk
+  nlg_forms.py --lang genders      <Kind>_Gender for named beings that have
+                                   none (ru/uk: pymorphy3 tag, pl: head-noun
+                                   table, en: hand table) - run BEFORE the
+                                   form generators, a kind only enters their
+                                   scope once it has a gender
   nlg_forms.py --check             CI gate: fails only for the languages that
                                     are declared complete (COMPLETE below)
   nlg_forms.py --report            list what is missing, per language
@@ -62,6 +67,8 @@ UK_MANUAL = {
     "Lich": "ліча", "Mimic": "міміка", "MimicAmulet": "міміка", "MimicPie": "міміка",
     "Pickaxe": "кірки", "RatKing": "короля щурів", "ScarecrowNPC": "пугача",
     "Worm": "черв\\'яка", "Zombie": "зомбі", "Hero": "тебе",
+    # pymorphy inflects only the first part of the hyphenated "Троль-коваль"
+    "Blacksmith": "Троля-коваля",
 }
 
 PL_NOUNS = {
@@ -101,36 +108,20 @@ PL_NOUNS = {
     "nieznajomy": ("nieznajomego", "m"), "duchowny": ("duchownego", "m"), "telepata": ("telepaty", "m"),
     "mózg": ("mózgu", "m"), "zęby": ("zębów", "p"), "zombiak": ("zombiaka", "m"), "robak": ("robaka", "m"),
     "widmo": ("widma", "n"), "dzewa": ("dzewy", "f"), "wampir": ("wampira", "m"),
+    "kowal": ("kowala", "m"), "jeż": ("jeża", "m"), "imp": ("impa", "m"),
+    "handlarz": ("handlarza", "m"), "kosturnik": ("kosturnika", "m"),
 }
 
+# Polish: the last word of these names is already a genitive ("jajo pająka",
+# "kowal trolli"), the head noun stands first and the tail is left alone
 PL_COMPLEMENT = {"pająka", "much", "krasnoludów", "szału", "chaosu", "yog", "zimna", "ciemności",
                  "śmierci", "grozy", "dusz", "męki", "ognia", "lodu", "wody", "powietrza", "ziemi", "boga",
-                 "plagi", "duszy", "mrozu"}
+                 "plagi", "duszy", "mrozu", "trolli"}
 # masculine nouns whose accusative is the nominative (things, not beings)
 PL_INANIMATE = {"posąg", "sztylet", "miecz", "łuk", "topór", "kostur", "kastet", "kołczan", "oszczep",
                 "kilof", "bumerang", "tomahawk", "buzdygan", "szlam", "klingen", "kokon", "mózg", "pancerz",
                 "młot", "odłamek"}
 # kind -> (accusative, genitive) for the names a rule cannot compose
-PL_MANUAL = {
-    "Claymore": ("Claymore", "Claymore\\'a"), "DM300": ("DM-300", "DM-300"),
-    "Kusarigama": ("kusarigamę", "kusarigamy"), "Shuriken": ("shuriken", "shurikena"),
-    "ScarecrowNPC": ("stracha na wróble", "stracha na wróble"),
-    "Yog": ("Yoga-Dzewę", "Yoga-Dzewy"), "Tengu": ("Tengu", "Tengu"),
-    "Hero": ("ciebie", "ciebie"), "Char": ("potwora", "potwora"),
-}
-
-PL_INANIMATE = {"posąg", "sztylet", "miecz", "łuk", "topór", "kostur", "kastet", "kołczan", "oszczep",
-                "kilof", "bumerang", "tomahawk", "buzdygan", "szlam", "klingen", "kokon", "mózg", "pancerz",
-                "młot", "odłamek"}
-# kind -> (accusative, genitive) for the names a rule cannot compose
-PL_MANUAL = {
-    "Claymore": ("Claymore", "Claymore\\'a"), "DM300": ("DM-300", "DM-300"),
-    "Kusarigama": ("kusarigamę", "kusarigamy"), "Shuriken": ("shuriken", "shurikena"),
-    "ScarecrowNPC": ("stracha na wróble", "stracha na wróble"),
-    "Yog": ("Yoga-Dzewę", "Yoga-Dzewy"), "Tengu": ("Tengu", "Tengu"),
-    "Hero": ("ciebie", "ciebie"), "Char": ("potwora", "potwora"),
-}
-
 PL_MANUAL = {
     "Claymore": ("Claymore", "Claymore\\'a"), "DM300": ("DM-300", "DM-300"),
     "Kusarigama": ("kusarigamę", "kusarigamy"), "Shuriken": ("shuriken", "shurikena"),
@@ -177,6 +168,14 @@ def missing(locale):
     return out
 
 
+def missing_genders(locale):
+    """Named beings of the game without a <Kind>_Gender string: they report
+    neuter, and ru/uk/pl then conjugate the wrong verb over them."""
+    texts = strings(locale)
+    named = {k[:-len("_Name")] for k in texts if k.endswith("_Name")}
+    return sorted(being_kinds() & named - {k[:-len("_Gender")] for k in texts if k.endswith("_Gender")})
+
+
 # ---- writing ----
 
 def insert_after_name(raw, kind, key, form, texts):
@@ -208,6 +207,100 @@ def all_kinds(texts):
     if "Hero_Name" in texts:
         kinds.add("Hero")
     return sorted(kinds)
+
+
+MOBS_DESC = Path("RemixedDungeon/src/main/assets/mobsDesc")
+
+
+def being_kinds():
+    """Every mob/npc kind of the game: one descriptor file each.  These are
+    the kinds Char.getGender() resolves, so a named one needs <Kind>_Gender."""
+    if not MOBS_DESC.is_dir():
+        return set()
+    return {p.stem for p in MOBS_DESC.glob("*.json")}
+
+
+# ---- gender of a being ----
+
+GENDER_TOKEN = {"masc": "masculine", "femn": "feminine", "neut": "neuter"}
+PL_GENDER = {"m": "masculine", "f": "feminine", "n": "neuter"}
+# kinds the dictionaries cannot tag: en names are not Slavic, the hyphenated
+# "тролль-кузнец" / "Троль-коваль" have no single-word parse
+GENDER_MANUAL = {
+    "en": {"Blacksmith": "masculine", "Ghost": "masculine", "Hedgehog": "masculine",
+           "Imp": "masculine", "ImpShopkeeper": "masculine", "Shopkeeper": "masculine",
+           "TownShopkeeper": "masculine", "WandMaker": "masculine"},
+    "ru": {"Blacksmith": "masculine"},
+    "uk": {"Blacksmith": "masculine"},
+}
+
+
+def gender_slavic(lang, name):
+    """Gender of a name group: the tag of its head noun."""
+    morph = _morph(lang)
+    for candidate in [p for p in morph.parse(name.split()[-1].lower()) if "NOUN" in p.tag]:
+        token = GENDER_TOKEN.get(str(candidate.tag.gender))
+        if token:
+            return token
+    return None
+
+
+def gender_pl(name):
+    """Gender of a name group: the column of the head-noun table."""
+    words = name.strip().rstrip(".").split()
+    low = [w.lower() for w in words]
+    tail = low[-1]
+    if tail in PL_COMPLEMENT:
+        head = 0
+    elif tail in PL_NOUNS:
+        head = len(words) - 1
+    else:
+        head = len(words) - 1
+        while head > 0 and low[head] not in PL_NOUNS:
+            head -= 1
+    if low[head] in PL_NOUNS:
+        return PL_GENDER.get(PL_NOUNS[low[head]][1])
+    return None
+
+
+def generate_genders():
+    """<Kind>_Gender for the named beings that have none: ru/uk from the
+    pymorphy3 tag, pl from the head-noun table, en from a hand table.  The
+    token is a language neutral English word everywhere, so the other locales
+    copy en."""
+    en = strings("values")
+    todo = [k for k in sorted(being_kinds() & {x[:-len("_Name")] for x in en if x.endswith("_Name")})
+            if not en.get(k + "_Gender")]
+    en_token = {}
+    for kind in todo:
+        token = GENDER_MANUAL["en"].get(kind)
+        if not token:
+            print("  no english gender for", kind, repr(en.get(kind + "_Name")))
+            continue
+        en_token[kind] = token
+    total = 0
+    for locale in locales():
+        texts = strings(locale)
+        lang = code(locale)
+        changes = []
+        for kind, token in en_token.items():
+            name = texts.get(kind + "_Name")
+            if texts.get(kind + "_Gender") or not name or "%" in name:
+                continue
+            if lang in ("ru", "uk"):
+                got = gender_slavic(lang, name) or GENDER_MANUAL.get(lang, {}).get(kind)
+            elif lang == "pl":
+                got = gender_pl(name)
+            else:
+                got = token
+            if got != token and got is not None:
+                print("  WARNING %s %s: computed %s, en says %s" % (lang, kind, got, token))
+            if not got:
+                print("  no gender for", lang, kind, repr(name))
+                continue
+            changes.append((kind, kind + "_Gender", got))
+        total += write(locale, changes)
+    print("genders: %d strings written" % total)
 
 
 # ---- Slavic (pymorphy3) ----
@@ -306,11 +399,26 @@ def slavic_accusative(morph, name):
 def generate_slavic(lang):
     texts = strings("values-" + lang)
     morph = _morph(lang)
+    beings = being_kinds()
     changes, skipped = [], 0
     for kind in all_kinds(texts):
-        key = kind + "_Name_Gen"
         name = texts.get(kind + "_Name")
-        if texts.get(key) or not name or "%" in name:
+        if not name or "%" in name:
+            continue
+        # a being can be the target of the hero ("ударил торговца"): the
+        # objective is the animate accusative, for a masculine being the
+        # genitive.  Items have their own generator (things are inanimate).
+        # appended first so it lands after Name_Gen in the file
+        if kind in beings and not texts.get(kind + "_Name_Objective"):
+            gender_gram = {"masculine": "masc", "feminine": "femn", "neuter": "neut"}.get(
+                    (texts.get(kind + "_Gender") or "").strip())
+            acc = MANUAL[lang].get(kind)
+            if not acc and gender_gram:
+                acc = slavic_case(morph, name, "accs", ("anim", gender_gram))
+            if acc and acc.lower() != name.lower():
+                changes.append((kind, kind + "_Name_Objective", acc))
+        key = kind + "_Name_Gen"
+        if texts.get(key):
             continue
         form = MANUAL[lang].get(kind) or slavic_case(morph, name, "gent")
         if not form:
@@ -457,6 +565,8 @@ def main():
                 generate_item_objectives(one)
         elif lang == "pl":
             generate_pl()
+        elif lang == "genders":
+            generate_genders()
         elif lang in MANUAL:
             generate_slavic(lang)
         else:
@@ -464,6 +574,7 @@ def main():
     bad = failing = 0
     for locale in locales():
         miss = missing(locale)
+        miss += [(k, "gender") for k in missing_genders(locale)]
         if not miss:
             continue
         print("%-6s %3d forms missing%s" % (code(locale), len(miss),

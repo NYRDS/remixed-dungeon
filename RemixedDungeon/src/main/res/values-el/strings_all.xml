@@ -300,6 +300,7 @@
     <string name="Blacksmith_Gold1">Ε, άνθρωπε! Θέλεις να κάνεις ένα καλό, ε; Πάρε τούτη την αξίνα και εξόρυξε λίγο _μετάλλευμα σκοτεινού χρυσού._ _15 κομμάτια_ είναι αρκετά. Τι εννοείς πώς θα σε πληρώσω; Παλιοτσιφούτ...\nΚαλά, καλά. Δεν έχω λεφτά να σου δώσω, αλλά μπορώ να σου κάνω λίγη σιδηρουργική. Να ευχαριστείς την τύχη σου, είμαι ο μόνος σιδεράς εδώ γύρω.</string>
     <string name="Blacksmith_LooksBetter">Το εφόδιο (%s) δείχνει καλύτερο πλέον.</string>
     <string name="Blacksmith_Name">τρολ σιδηρουργός</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Με δουλεύεις; Πού είναι η αξίνα μου;!</string>
     <string name="Blacksmith_Txt3">Μετάλλευμα σκοτεινού χρυσού. 15 κομμάτια. Καλά, τόσο δύσκολο είναι;</string>
     <string name="Blacksmith_Txt4">Είπα θέλω αίμα νυχτερίδας στην αξίνα. Άντε, άντε!</string>
@@ -879,6 +880,7 @@
     <string name="Ghost_Defense">απέφυγε</string>
     <string name="Ghost_Desc">Το φάντασμα είναι μετά βίας ορατό. Φαίνεται σαν ακαθόριστο σχήμα αχνού φωτός με θλιμμένη όψη.</string>
     <string name="Ghost_Name">θλιμμένο φάντασμα</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">φάντασμα</string>
     <string name="Ghost_Rat1">Γεια σου... Κάποτε ήμουν σαν κι εσένα... είχα δύναμη και σθένος... μέχρι που σκοτώθηκα... Μα δεν μπορώ να φύγω από εδώ... όχι προτού πάρω την εκδίκησή μου... Εξόντωσε τον _βρομερό αρουραίο_ που μου στέρησε τη ζωή...</string>
     <string name="Ghost_Rat2">Σε παρακαλώ... Βοήθησέ με... Εξόντωσε το έκτρωμα...</string>
@@ -978,6 +980,7 @@
     <string name="Hedgehog_Info3">Σου αρέσει το τσάι με μαρμελάδα σμέουρου;</string>
     <string name="Hedgehog_Info4">Πάρε την πίτα</string>
     <string name="Hedgehog_Name">σκαντζόχοιρος</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Γιατρός Επιδημιών</string>
     <string name="HeroClass_Elf">Ξωτικό</string>
     <string name="HeroClass_ElfPerks_0">Τα Ξωτικά ξεκινούν με 15 ζωή και 9 δύναμη.</string>
@@ -1140,6 +1143,7 @@
     <string name="ImpShopkeeper_Desc">Τα δαιμόνια είναι κατώτεροι δαίμονες. Δεν είναι φημισμένα για τη δύναμη ή το μαγικό τους ταλέντο, αλλά είναι αρκετά έξυπνα και κοινωνικά. Πολλά δαιμόνια προτιμούν να ζουν και να συναλλάσσονται με μη δαίμονες.</string>
     <string name="ImpShopkeeper_Greetings">Γεια σου!</string>
     <string name="ImpShopkeeper_Name">φιλόδοξο δαιμόνιο</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">%s! Τα λέμε!</string>
     <string name="Imp_Defense">απέφυγε</string>
     <string name="Imp_Desc">Τα δαιμόνια είναι κατώτεροι δαίμονες. Δεν είναι φημισμένα για τη δύναμη ή το μαγικό τους ταλέντο, αλλά είναι αρκετά έξυπνα και κοινωνικά. Πολλά δαιμόνια προτιμούν να ζουν ανάμεσα σε μη δαίμονες.</string>
@@ -1149,6 +1153,7 @@
     <string name="Imp_Monks1">Είσαι απ\' αυτούς τους εξερευνητές; Λατρεύω τους εξερευνητές! Μπορείς πάντα να βασιστείς πάνω τους όταν θέλεις κάτι να εξοντωθεί. Έχω δίκιο; Έναντι αμοιβής προφανώς. ;-)\nΕγώ έχω κάποιους _μοναχούς_ που θέλω να σκοτωθούν. Θα ξεκινήσω, βλέπεις, μια μικρή επιχείρηση εδώ... Αλλά αυτοί οι παλαβοί δεν αγοράζουν τίποτα και θα τρομάξουν και τους πελάτες μου. Γι\' αυτό, σκότωσε σε παρακαλώ... ας πούμε _8 απ\' αυτούς_ και μια ανταμοιβή θα γίνει δική σου.</string>
     <string name="Imp_Monks2">Α, ζεις ακόμα! Το ήξερα ότι το κουνγκ φου σου είναι καλύτερο ;-) Μόνο μη ξεχάσεις να μαζέψεις τα αναγνωριστικά των μοναχών.</string>
     <string name="Imp_Name">φιλόδοξο δαιμόνιο</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">neuter</string>
     <string name="IncendiaryDart_Info">Η αιχμές σε αυτά τα βελάκια τα κάνουν να καρφώνονται στον στόχο, και οι ασταθείς χημικές τους ουσίες ξεσπάνε σε λαμπρές φλόγες.</string>
     <string name="IncendiaryDart_Name">εμπρηστικό βελάκι</string>
@@ -2089,6 +2094,7 @@
     <string name="Shopkeeper_BuyPrompt">Ας δούμε το εμπόρευμά σου</string>
     <string name="Shopkeeper_Desc">Αυτός ο εύσωμος τύπος δείχνει πιο ταιριαστός σε εμπορικό κατάστημα μεγαλούπολης παρά σε κατακόμβη. Οι τιμές του εξηγούν γιατί προτιμά να εμπορεύεται εδώ.</string>
     <string name="Shopkeeper_Name">καταστηματάρχης</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Επίλεξε το αντικείμενο προς πώληση</string>
     <string name="Shopkeeper_SellPrompt">Έχω πράγματα να πουλήσω</string>
     <string name="Shopkeeper_text">Καλωσόρισες στο τοπικό κατάστημα Pixel-Mart.\nΠώς μπορώ να βοηθήσω;</string>
@@ -2337,6 +2343,7 @@
     <string name="TownScript_NeedWeapon">Δεν θα μπω στην κατακόμβη με γυμνά χέρια!\nΜήπως πρέπει να επισκευτώ το κατάστημα της πόλης πρώτα;</string>
     <string name="TownShopkeeper_Desc">Αυτός είναι ο κλασικός καταστηματάρχης. Το νιώθεις ότι γνωρίζει ήδη την τιμή σου.</string>
     <string name="TownShopkeeper_Name">καταστηματάρχης</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">καταστηματάρχης</string>
     <string name="TownsfolkMovieNPC_Desc">Ένας από τους ντόπιους. Αν και δεν είναι παρά ένας απλός κάτοικος, αυτά τα ρούχα φαίνονται ακριβά.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2404,6 +2411,7 @@
     <string name="WandMaker_Dust1">Α! Τι ευχάριστη έκπληξη να συναντώ ένα αξιόλογο πρόσωπο σε αυτό το μέρος! Ήρθα για να βρω ένα σπάνιο συστατικό: τη _σκόνη σορού._ Μπορεί να βρεθεί στα σκελετικά απομεινάρια που υπάρχουν σε πληθώρα μες στην κατακόμβη. Όντας χρήστης μαγείας, είμαι πολύ ικανός να αμυνθώ από τα τέρατα. Χάνομαι όμως πολύ εύκολα... ντρέπομαι που το λέω. Μήπως μπορείς να με βοηθήσεις εσύ; Θα χαρώ να πληρώσω για τις υπηρεσίες σου με ένα από τα καλύτερα ραβδιά μου.</string>
     <string name="WandMaker_Dust2">%s! Έχουμε κάποιο νέο για τη σκόνη σορού; Οι σωροί από κόκκαλα είναι το πιο προφανή σημεία για να ψάξεις.</string>
     <string name="WandMaker_Name">γέρος ραβδοποιός</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Οι καρποί αυτού του θάμνου έχουν γεύση γλυκού, γλυκού θανάτου.</string>
     <string name="WandMaker_RotberryInfo">Ο σπόρος ελευθερώνει μια κραυγή που αντηχεί στην κατακόμβη!</string>
     <string name="WandMaker_RotberryName">σαπιόμουρο</string>

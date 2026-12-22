@@ -302,6 +302,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Blacksmith_Gold1">Hej ember! Nem akarod hasznosítani magad, he? Vedd ezt a csákányt és bányásszá nekem némi _sötét arany rögöt_, _15 darab_ elég kell hogy legyen. Hogy érted azt hogy hogyan fogok fizetni? Te kapzsi kis... \nRendben, rendben, nincsen pénzem amivel ki tudnálak fizetni, de van valami ami szerintem megteszi. Nagy szerencséd van, a környéken én vagyok az egyetlen kovács.</string>
     <string name="Blacksmith_LooksBetter">a/az %s-d határozottan jobban néz ki</string>
     <string name="Blacksmith_Name">troll kovács</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Viccelsz velem? Hol a csákányom?!</string>
     <string name="Blacksmith_Txt3">Sötét aranyérc. 15 darab. Őszintén, ilyen nehéz?</string>
     <string name="Blacksmith_Txt4">Mondom legyen denevér véres a csákány. Hip Hopp!</string>
@@ -884,6 +885,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Ghost_Defense">kikerülve</string>
     <string name="Ghost_Desc">A szellem épphogy látszik. Úgy néz ki mint egy alaktalan halvány folt egy bánatos arccal.</string>
     <string name="Ghost_Name">bús szellem</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">szellemet</string>
     <string name="Ghost_Rat1">Heló kalandor... Valaha én olyan voltam mint te - erős és magabiztos... És most halott vagyok... De nem hagyhatom el ezt a helyet... Addig nem, amíg nem nyerem el a bosszúmat... Öld meg a _bűzös patkányt_, aki elvette az életemet...</string>
     <string name="Ghost_Rat2">Kérlek... Segíts... Öld meg a förtelmet...</string>
@@ -984,6 +986,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Hedgehog_Info3">Szereted a teát málnalekvárral?</string>
     <string name="Hedgehog_Info4">Fogadd el ezt a pitét</string>
     <string name="Hedgehog_Name">sündisznó</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Leprás Orvos</string>
     <string name="HeroClass_Elf">tünde</string>
     <string name="HeroClass_ElfPerks_0">Az Elfek 15 Életerőponttal és 9 Erőponttal kezdenek.</string>
@@ -1149,6 +1152,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="ImpShopkeeper_Desc">Az ördögfiókák kisebb démonok. Nem híresek túl nagy erejükről, vagy hatalmas varázs tudományukról, de elég okosak és barátságosak. A legtöbb ördögfióka kerüli a többi démon társoságát, és él tőlük külön.</string>
     <string name="ImpShopkeeper_Greetings">Szia barátom!</string>
     <string name="ImpShopkeeper_Name">becsvágyó kisördög</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Még látjuk egymást, %s!</string>
     <string name="Imp_Defense">kikerülve</string>
     <string name="Imp_Desc">Az ördögfiókák kisebb démonok. Nem híresek túl nagy erejükről, vagy hatalmas varázs tudományukról, de elég okosak és barátságosak. A legtöbb ördögfióka kerüli a többi démon társoságát, és él tőlük külön.</string>
@@ -1158,6 +1162,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Imp_Monks1">Te kalandor vagy? Imádom a kalandorokat! Mindig számíthatsz rájuk ha valamit meg kell ölni. Nem de bár? Egy kis adományért cserébe természetesen ;)\nAz én esetemben a _szerzetesek_ azok akiket meg kellene ölni. Tudod, egy kis vállalkozást fogok itt indítani, de ezek a holdkórosok nem vesznek semmit sem maguknak, csak elijesztik a többi vevőmet. Szóval kérlek, ölj meg... mondjuk _8-at belőlük_ és a jutalom a tied.</string>
     <string name="Imp_Monks2">Oh, még mindig életben vagy! Tudtam hogy a te kung-fu-d erősebb ;) Csak ne felejtsd összegyűjteni a szerzetesek érmiét.</string>
     <string name="Imp_Name">becsvágyó kisördög</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Ezeknek a dartoknak a hegye arra lett tervezve, hogy belefúródjon a célba, viszont a rákötött instabil összetevők szép kis tüzet okoznak becsapódáskor.</string>
     <string name="IncendiaryDart_Name">Gyujtós dobónyíl</string>
@@ -2106,6 +2111,7 @@ egy másik helyre a szinten. </string>
     <string name="Shopkeeper_BuyPrompt">Lássuk a készleted</string>
     <string name="Shopkeeper_Desc">Ez a fickó sokkal inkább elinne egy városi boltba ami a kereskedő negyedben van mintsem a kazamatában. Az árai megmagyarázzák hogy miért itt akar üzletelni.</string>
     <string name="Shopkeeper_Name">eladó</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Válaszd ki a tárgyat amit el akarsz adni.</string>
     <string name="Shopkeeper_SellPrompt">Van néhány eldani való cuccom</string>
     <string name="Shopkeeper_text">Üdvözlet a helyi Pixel-Mart üzletágban.\nMiben segíthetek?</string>
@@ -2356,6 +2362,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="TownScript_NeedWeapon">Nem megyek le a kazamatába üres kézzel!\nTalán érdemes lenne meglátogatni a város boltját elsőnek?</string>
     <string name="TownShopkeeper_Desc">Ez a fickó egy tipikus boltos. Már látod rajta, hogy meg tudja mondani mennyibe kerülsz.</string>
     <string name="TownShopkeeper_Name">eladó</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">eladó</string>
     <string name="TownsfolkMovieNPC_Desc">Egyvalaki a helyiek közül. Bár köztük ő csak átlagos, az öltözéke elég drágának látszik</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2425,6 +2432,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="WandMaker_Dust1">Oh, milyen kellemes meglepetés egy illedelmes személlyel találkozni egy ilyen helyen! Egy nagyon ritka alapanyag miatt jöttem ide - egy adag  _hullaporért_. Ezeket csontvázmaradványoknál kell keresned amiből bőségesen akad itt a kazamatában. Mágia használóként, elég könnyen meg tudom védeni magam az itteni szörnyetegektől, de hamar eltévednék, ami elég nagy szégyen. Valószínűleg te tudnál nekem segíteni ugye? Boldogan adnám neked oda az egyik legjobb pálcámat fizetségül cserébe.</string>
     <string name="WandMaker_Dust2">Szerencsével jártál a hullaport illetően, %s? A csontrakások a legegyértelműbb helyek ahol keresheted.</string>
     <string name="WandMaker_Name">öreg pálcakészítő</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Ennek a bokornak a bogyói édesek, édesek mint a halál.</string>
     <string name="WandMaker_RotberryInfo">A mag egy hangos üvöltést bocsájtott ki magából ami az egész kazamatában viszhangzott.</string>
     <string name="WandMaker_RotberryName">Zombogyó</string>

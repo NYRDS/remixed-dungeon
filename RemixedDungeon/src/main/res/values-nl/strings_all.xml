@@ -308,6 +308,7 @@
     <string name="Blacksmith_Gold1">Hey mens! Wil je nuttig zijn, hé? Pak die houweel en ontgin voor me wat _donker gouderts_, _15 stukken_ zou genoeg moeten zijn. Wat bedoel je, hoe ga ik betalen? Je gierige...\nOké, oké, ik heb geen geld om te betalen, maar ik kan wat smeden voor je. Reken je gelukkig, ik ben de enige smid in de buurt.</string>
     <string name="Blacksmith_LooksBetter">je %s ziet er nu zeker beter uit</string>
     <string name="Blacksmith_Name">trol-smid</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Maak je me voor gek? Waar is mijn pikhouweel?!</string>
     <string name="Blacksmith_Txt3">Donker gouderts. 15 stukken. Echt nu, is dat zo moeilijk?</string>
     <string name="Blacksmith_Txt4">Ik zei dat ik vleermuisbloed op de houweel nodig heb. Chop chop!</string>
@@ -881,6 +882,7 @@
     <string name="Ghost_Defense">ontweek</string>
     <string name="Ghost_Desc">De geest is nauwelijks zichtbaar. Het lijkt op een vormloze vlek van zwak licht met een droevig gezicht.</string>
     <string name="Ghost_Name">droevige geest</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">geest</string>
     <string name="Ghost_Rat1">Hallo avonturier... Ik was ooit als jij - sterk en vol vertrouwen... En nu ben ik dood... Maar ik kan deze plek niet verlaten... Niet voordat ik mijn wraak heb... Dood de _stinkende rat_, die mijn leven heeft genomen...</string>
     <string name="Ghost_Rat2">Alsjeblieft... Help me... Dood het onheil...</string>
@@ -982,6 +984,7 @@
     <string name="Hedgehog_Info3">Hou je van thee met frambozenjam?</string>
     <string name="Hedgehog_Info4">Neem deze taart</string>
     <string name="Hedgehog_Name">egel</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Pestdokter</string>
     <string name="HeroClass_Elf">elf</string>
     <string name="HeroClass_ElfPerks_0">Elven beginnen met 15 levenspunten en 9 krachtpunten.</string>
@@ -1148,6 +1151,7 @@
     <string name="ImpShopkeeper_Desc">Imps zijn mindere demonen. Zij zijn niet bijzonder door hun kracht noch hun magisch talent. Maar ze zijn redelijk slim en sociaal, en veel imps prefereren om te leven en zaken te doen onder niet-demonen.</string>
     <string name="ImpShopkeeper_Greetings">Hallo, vriend!</string>
     <string name="ImpShopkeeper_Name">ambitieze duiveltje</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Tot ziens, %s!</string>
     <string name="Imp_Defense">ontweek</string>
     <string name="Imp_Desc">Imps zijn mindere demonen. Ze zijn niet bekend om hun kracht of hun magisch talent, maar ze zijn behoorlijk slim en gezellig. Veel imps wonen liever tussen niet-demonen.</string>
@@ -1157,6 +1161,7 @@
     <string name="Imp_Monks1">Ben je een avonturier? Ik hou van avonturiers! Je kunt altijd op hen rekenen als er iets gedood moet worden. Heb ik gelijk? Voor een beloning, natuurlijk ;)\nIn mijn geval zijn het _monken_ die gedood moeten worden. Je ziet, ik wil hier een klein zakje beginnen, maar deze gekken kopen zelf niets en schrikken andere klanten weg. Dus alsjeblieft, dood... laten we zeggen _8 van hen_ en de beloning is van jou.</string>
     <string name="Imp_Monks2">Oh, je leeft nog! Ik wist dat jouw kung-fu sterker is ;) Vergeet alleen niet om deze monnikentekens te pakken.</string>
     <string name="Imp_Name">ambitieus duiveltje</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">De punt van elke van deze darten is ontworpen om zich in het doel te boeren, terwijl de onstabiele stoffen aan de zijkant in heldere vlammen ontbranden.</string>
     <string name="IncendiaryDart_Name">brandpijl</string>
@@ -2134,6 +2139,7 @@
     <string name="Shopkeeper_BuyPrompt">Laat me je inventaris zien</string>
     <string name="Shopkeeper_Desc">Deze gevestigde man past beter in een handelswijk van een grote stad dan in een kerker. Zijn prijzen verklaren waarom hij er zo graag zakendoet.</string>
     <string name="Shopkeeper_Name">winkelier</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Selecteer een item om te verkopen</string>
     <string name="Shopkeeper_SellPrompt">Ik heb spullen te verkopen</string>
     <string name="Shopkeeper_text">Welkom bij de lokale Pixel-Mart-filiaal.\nHoe kan ik u helpen?</string>
@@ -2382,6 +2388,7 @@
     <string name="TownScript_NeedWeapon">Ik ga niet wapenloos de dungeon in!\nMisschien is het de moeite waard om eerst de stads winkel te bezoeken?</string>
     <string name="TownShopkeeper_Desc">Deze kerel is een typische winkelier. Je ziet meteen dat hij je prijs al kent.</string>
     <string name="TownShopkeeper_Name">winkelier</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">winkelier</string>
     <string name="TownsfolkMovieNPC_Desc">Een van de plaatselijke bewoners. Hoewel dit duidelijk een gewone burger is, zien die kleren er duur uit.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2454,6 +2461,7 @@
     <string name="WandMaker_Dust1">Oh, wat een aangename verrassing om een fatsoenlijk mens te ontmoeten in zo\'n plaats! Ik ben hier gekomen voor een zeldzame ingrediënt - _lijkenstof_. Die kan verzameld worden van skeletten en er is er overvloed in de kerker. Als tovenaar kan ik me redelijk verweeren tegen de lokale monsters, maar ik loop me in geen tijd verdwaald, het is heel embarrassant. Zou je me kunnen helpen? Ik betaal je graag met een van mijn beste staven.</string>
     <string name="WandMaker_Dust2">Enig geluk met lijkstof, %s? Botstapels zijn de meest voor de hand liggende plekken om te doorzoeken.</string>
     <string name="WandMaker_Name">oude toverstafmaker</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">De bessen van deze struik smaken naar een zoete, zoete dood.</string>
     <string name="WandMaker_RotberryInfo">Het zaad stoot een brul uit die door het hele kerker weerklinkt!</string>
     <string name="WandMaker_RotberryName">Rotbes</string>

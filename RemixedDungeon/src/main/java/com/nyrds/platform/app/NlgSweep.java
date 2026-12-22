@@ -108,6 +108,15 @@ public final class NlgSweep {
                     kinds.add(new Named(kind));
                 }
             }
+            // a kind without a <Kind>_Gender string reports neuter: the Slavic
+            // verb is then wrong over every being of it (Hero is exempt - its
+            // gender is a property of the hero class definition)
+            for (Named kind : kinds) {
+                if (!"Hero".equals(kind.kind) && StringsManager.getVar(kind.kind + "_Gender").isEmpty()) {
+                    issue(failures, lang, "", kind.kind, "no_gender",
+                            Nlg.storesForms(lang) ? "hard" : "soft");
+                }
+            }
             Named hero = new Named("Hero");
             // a real item kind: items carry a stored objective only when it differs from the name
             Named item = new Named("ShortSword");

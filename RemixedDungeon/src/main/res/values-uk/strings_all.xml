@@ -341,6 +341,9 @@
 Добре, добре, немає у мене грошей, але я можу запропонувати тобі свою майстерність. Вважай, що ти щасливчик, знайшов єдиного коваля в цій місцині.</string>
     <string name="Blacksmith_LooksBetter">твій %s тепер виглядає краще</string>
     <string name="Blacksmith_Name">Троль-коваль</string>
+    <string name="Blacksmith_Name_Objective">Троля-коваля</string>
+    <string name="Blacksmith_Name_Gen">Троля-коваля</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Ти що, знущаєшся з мене? Де моя кірка?!</string>
     <string name="Blacksmith_Txt3">Чорна золота руда. 15 шматків. Ну серйозно, невже це так важко?</string>
     <string name="Blacksmith_Txt4">Я сказав, що вістря має бути у крові кажана. Йди, йди!</string>
@@ -979,6 +982,8 @@
     <string name="Ghost_Defense">ухилився</string>
     <string name="Ghost_Desc">Ти ледь можеш розгледіти привида. Він більше схожий на димку з сумним обличчям.</string>
     <string name="Ghost_Name">Сумний привид</string>
+    <string name="Ghost_Name_Gen">Сумного привида</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">привидіння</string>
     <string name="Ghost_Rat1">Привіт, мандрівнику... Колись я був таким же як і ти - сильним та впевненим... Тепер я мертвий... Але не можу покинути це місце... Доки я не завершу свою помсту... Вбий за мене _огидного щура_, який позбавила мене життя...</string>
     <string name="Ghost_Rat2">Прошу... Допоможи мені... Здолай цю тварюку...</string>
@@ -1093,6 +1098,9 @@
     <string name="Hedgehog_Info3">А ти полюбляєш чай з малиновим варенням?</string>
     <string name="Hedgehog_Info4">Візьми цей пиріжок</string>
     <string name="Hedgehog_Name">їжак</string>
+    <string name="Hedgehog_Name_Objective">їжака</string>
+    <string name="Hedgehog_Name_Gen">їжака</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Чумний Доктор</string>
     <string name="HeroClass_Elf">ельф</string>
     <string name="HeroClass_ElfPerks_0">Ельфи починаються з 15 пунктами здоров\'я та 9 пунктами сили.</string>
@@ -1264,6 +1272,9 @@
     <string name="ImpShopkeeper_Desc">Біси - нижчі демони. Вони не славляться своєю силою чи магічною могутністю, але достатньо розумні та охочі до спілкування. Багато хто бісів надають перевагу жити та вести бізнес не з демонами.</string>
     <string name="ImpShopkeeper_Greetings">Привіт, друже!</string>
     <string name="ImpShopkeeper_Name">амбітний біс</string>
+    <string name="ImpShopkeeper_Name_Objective">амбітного біса</string>
+    <string name="ImpShopkeeper_Name_Gen">амбітного біса</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Побачимося, %s!</string>
     <string name="Imp_Defense">ухилився</string>
     <string name="Imp_Desc">Біси - нижчі демони. Вони не славляться своєю силою чи магічною могутністю, але достатньо розумні та охочі до спілкування. Багато хто бісів надають перевагу жити не з демонами.</string>
@@ -1275,6 +1286,9 @@
 В нашому випадку _монахи_ дуже потребують свого вбивства. Дивись в чому справа, я хотів розпочати тут одну справу, але ці фанатики самі нічого не купляють, ще й інших покупців лякають. Тому прошу, прибий... скажімо, _8 монахів_, і я в боргу не залишуся.</string>
     <string name="Imp_Monks2">О, ти гляди, не помер! Я знав, що твоє кунг-фу сильніше ;) Тільки не забудь зібрати з цих монахів жетони.</string>
     <string name="Imp_Name">амбітний біс</string>
+    <string name="Imp_Name_Objective">амбітного біса</string>
+    <string name="Imp_Name_Gen">амбітного біса</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Кінчик дротика розрахований на те, аби надійно впитися в ціль, в той час як суміш, якою він змащений, охопить жертву полум\'ям.</string>
     <string name="IncendiaryDart_Name">вогняний дротик</string>
@@ -2307,6 +2321,9 @@
     <string name="Shopkeeper_BuyPrompt">Подивимося ваш інвентар</string>
     <string name="Shopkeeper_Desc">Цей трохи пухлий індивідуум більше підходить для торгівлі десь в міському кварталі, а ніж в підземеллі. Хоча, судячи по цінах, йому і тут непогано.</string>
     <string name="Shopkeeper_Name">торговець</string>
+    <string name="Shopkeeper_Name_Objective">торговця</string>
+    <string name="Shopkeeper_Name_Gen">торговця</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Обери предмет для продажу</string>
     <string name="Shopkeeper_SellPrompt">Я маю дещо на продаж</string>
     <string name="Shopkeeper_text">Ласкаво просимо до місцевого філіалу ПіксельМарт.\nЧим можу допомогти?</string>
@@ -2585,6 +2602,9 @@
     <string name="TownScript_NeedWeapon">Я не піду до підземелля з голими рукам!\nМоже варто відвідати міський магазин, спершу?</string>
     <string name="TownShopkeeper_Desc">Цей чоловік - типовий крамар. Можеш не сумніватися, він вже знає тобі ціну.</string>
     <string name="TownShopkeeper_Name">крамар</string>
+    <string name="TownShopkeeper_Name_Objective">крамаря</string>
+    <string name="TownShopkeeper_Name_Gen">крамаря</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">крамар</string>
     <string name="TownsfolkMovieNPC_Desc">Один із місцевих. Попри те, що це явно простолюдин, його одяг виглядає досить коштовно</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2665,6 +2685,9 @@
     <string name="WandMaker_Dust1">О, який приємний сюрприз, зустріти гідну людину в такій місцині! Я прийшов сюди в пошуках рідкісного інгредієнту, _трупного пилу_. Її можна зібрати з залишків кісток, яких тут вистачає. Як людина, яка знається на магії, я непогано даю ради місцевим монстрам, але заблукати для мене - раз плюнути, от сором, чесне слово. Чи не допоможеш старій людині? Я готовий оплатити твій час однією зі своїх чарівних паличок.</string>
     <string name="WandMaker_Dust2">Як наші пильні справи, %s? Я б в першу чергу оглянув купи кісток.</string>
     <string name="WandMaker_Name">старий майстер</string>
+    <string name="WandMaker_Name_Objective">старого майстера</string>
+    <string name="WandMaker_Name_Gen">старого майстера</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Ягоди з цього куща мають солодкуватий присмак, присмак смерті.</string>
     <string name="WandMaker_RotberryInfo">Насіння випускає рев, який луною несеться по підземеллю!</string>
     <string name="WandMaker_RotberryName">Гнилівка</string>

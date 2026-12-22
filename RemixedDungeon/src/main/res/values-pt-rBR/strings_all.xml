@@ -311,6 +311,7 @@
     <string name="Blacksmith_Gold1">Ei humano! Quer ser útil, não é? Tome este picareta e me consiga algumas pedras de _Ouro Escuro_, _15 peças_ devem ser suficiente. O que quer dizer, como é que eu vou te pagar? Você gananciosos...\nOk, ok, eu não tenho dinheiro para pagar, mas posso forjar para você. Considere-se com sorte, eu sou o único ferreiro por perto.</string>
     <string name="Blacksmith_LooksBetter">%s parece estar muito melhor agora</string>
     <string name="Blacksmith_Name">Troll Ferreiro.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Você está brincando comigo? Onde está a minha picareta?!</string>
     <string name="Blacksmith_Txt3">Minério de Ouro Escuro. 15 peças. Sério, não é assim tão difícil?</string>
     <string name="Blacksmith_Txt4">Eu disse que preciso sangue de morcego na picareta. Chop chop!</string>
@@ -892,6 +893,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="Ghost_Defense">evitou</string>
     <string name="Ghost_Desc">O fantasma é pouco visível. Parece uma mancha disforme de luz fraca com uma cara triste.</string>
     <string name="Ghost_Name">fantasma triste</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">fantasma</string>
     <string name="Ghost_Rat1">Olá aventureiro... Uma vez eu era como você - forte e confiante... E agora eu estou morto... Mas eu não posso deixar este lugar... Não até eu ter a minha vingança... Mate o _Rato Fétido_, que tomou a minha vida...</string>
     <string name="Ghost_Rat2">Por favor... Ajude-me... Mate essa abominação...</string>
@@ -993,6 +995,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="Hedgehog_Info3">Você gosta de chá com geleia de framboesa?</string>
     <string name="Hedgehog_Info4">Pegue esta torta</string>
     <string name="Hedgehog_Name">ouriço</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Médico da Peste</string>
     <string name="HeroClass_Elf">Elfo</string>
     <string name="HeroClass_ElfPerks_0">Elfos começam com 15 pontos de Vida e 9 pontos de Força.</string>
@@ -1159,6 +1162,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="ImpShopkeeper_Desc">São demônios menores. Eles não são notáveis por sua força nem por seu talento mágico, mas eles são muito inteligentes e sociáveis. Muitos diabinhos preferem viver e fazer negócios entre os não-demônios.</string>
     <string name="ImpShopkeeper_Greetings">Olá Amigo!</string>
     <string name="ImpShopkeeper_Name">diabinho ambicioso</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Até logo, %s!</string>
     <string name="Imp_Defense">evitou</string>
     <string name="Imp_Desc">São demônios menores. Eles não são notáveis por sua força nem por seu talento mágico, mas eles são muito inteligentes e sociáveis. Muitos diabinhos preferem viver entre os não-demônios.</string>
@@ -1168,6 +1172,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="Imp_Monks1">Você é um aventureiro? Eu amo aventureiros! Você sempre pode contar com eles, se algo precisa ser morto. Estou certo? Em troca uma recompensa, é claro;)\nNo meu caso, são _Monges_ que precisam ser mortos. Você vê, eu estou começand um pequeno negócio aqui, mas esses lunáticos não comprar nada e ainda assustam os outros clientes! Então, por favor, mate ... digamos _8 deles_ e a recompensa será sua.</string>
     <string name="Imp_Monks2">Oh, você ainda está vivo! Eu sabia que o kung-fu é mais forte;) Só não se esqueça de pegar estes símbolos dos monges.</string>
     <string name="Imp_Name">diabinho ambicioso</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">A ponta de cada um desses dardos é projetada para fixar-se no alvo, enquanto os compostos instáveis amarrados em sua extensão explodem em chamas brilhantes.</string>
     <string name="IncendiaryDart_Name">dardo incendiário</string>
@@ -2120,6 +2125,7 @@ outro local do nível.</string>
     <string name="Shopkeeper_BuyPrompt">Deixe-me ver o que você tem</string>
     <string name="Shopkeeper_Desc">Esse cara gordo parece mais apropriado para um distrito comercial em alguma grande cidade do que para um calabouço. Seus preços explicam por que ele prefere fazer negócios aqui.</string>
     <string name="Shopkeeper_Name">comerciante</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Selecione um item para vender</string>
     <string name="Shopkeeper_SellPrompt">Eu tenho coisas para vender</string>
     <string name="Shopkeeper_text">Bem-vindo à filial local da Pixel-Mart.\nComo posso ajudá-lo?</string>
@@ -2368,6 +2374,7 @@ outro local do nível.</string>
     <string name="TownScript_NeedWeapon">Eu não pretendo ir para o calabouço com as minhas mãos vazias!\nPor que não visito a loja da cidade primeiro?</string>
     <string name="TownShopkeeper_Desc">Este homem é um comerciante típico. Pode se dizer que ele já sabe o seu preço.</string>
     <string name="TownShopkeeper_Name">comerciante</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">comerciante</string>
     <string name="TownsfolkMovieNPC_Desc">Um dos moradores. Mesmo pareça claramente com um plebeu, aquelas roupas parecem caras</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2440,6 +2447,7 @@ outro local do nível.</string>
     <string name="WandMaker_Dust1">Oh, que surpresa agradável encontrar uma pessoa decente em tal lugar! Eu vim aqui para um ingrediente raro - _Pó de Cadáver_. Ela pode ser obtida de restos de esqueletos e há um amplo número deles no calabouço. Sendo um usuário de magia, eu sou bem capaz de me defender contra os monstros locais, mas eu estou ficando perdido e tenho pouco tempo, é muito constrangedor. Provavelmente, você poderia me ajudar? Eu ficaria feliz em pagar por seu serviço com uma das minhas melhores varinhas.</string>
     <string name="WandMaker_Dust2">Alguma sorte com o Pó de Cadáver, %s? Pilhas de Ossos são os lugares mais óbvios para procurar.</string>
     <string name="WandMaker_Name">velho fabricante de varinhas</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Berries deste arbusto tem gosto de doce, doce morte.</string>
     <string name="WandMaker_RotberryInfo">A semente emite um rugido que ecoa em todo o calabouço!</string>
     <string name="WandMaker_RotberryName">Rotberry</string>

@@ -309,6 +309,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Blacksmith_Gold1">Này người! Muốn làm việc hữu ích chứ? Lên cái cuốc này và đào cho ta ít _khoáng vàng đen_, _15 miếng_ là đủ rồi. Cái gì? Như thế nào mà ta trả tiền? Ngươi tham lam...\nỪ, ừ, ta không có tiền trả, nhưng ta có thể làm đồ sắt cho ngươi. Coi ngươi may mắn, ta là thợ rèn duy nhất ở đây.</string>
     <string name="Blacksmith_LooksBetter">%s của bạn trông tốt hơn bây giờ</string>
     <string name="Blacksmith_Name">thợ rèn troll</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Bạn đang đùa tôi sao? Cái cuốc của tôi đâu rồi?!</string>
     <string name="Blacksmith_Txt3">Kháng kim. 15 mảnh. Thật sự, có khó lắm sao?</string>
     <string name="Blacksmith_Txt4">Tôi đã nói tôi cần máu dơi trên cái rào. Nhanh lên nào!</string>
@@ -890,6 +891,7 @@ by drazool from reddit</string>
     <string name="Ghost_Defense">né tránh</string>
     <string name="Ghost_Desc">Ma gần như không thể nhìn thấy. Nó trông như một đốm ánh sáng mờ vô hình với một khuôn mặt buồn bã.</string>
     <string name="Ghost_Name">ma buồn</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">ma</string>
     <string name="Ghost_Rat1">Chào ngươi, người phiêu lưu... Trước đây ta giống như ngươi - mạnh mẽ và tự tin... Và bây giờ ta đã chết... Nhưng ta không thể rời khỏi nơi này... Chưa cho đến khi ta được trả thù... Hãy giết con _chuột hôi thối_, đã cướp đi cuộc đời ta...</string>
     <string name="Ghost_Rat2">Làm ơn... Giúp tôi... Tiêu diệt quái vật kia...</string>
@@ -991,6 +993,7 @@ by drazool from reddit</string>
     <string name="Hedgehog_Info3">Bạn có thích trà với mứt mâm xôi không?</string>
     <string name="Hedgehog_Info4">Nhận cái bánh này</string>
     <string name="Hedgehog_Name">nhím</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Bác Sĩ Dịch Hạch</string>
     <string name="HeroClass_Elf">yêu tinh</string>
     <string name="HeroClass_ElfPerks_0">Yêu tinh bắt đầu với 15 điểm Sức khỏe và 9 điểm Sức mạnh.</string>
@@ -1157,6 +1160,7 @@ by drazool from reddit</string>
     <string name="ImpShopkeeper_Desc">Quỷ nhỏ là những loài quỷ thấp kém. Chúng không nổi bật về sức mạnh hay tài năng phép thuật. Nhưng chúng khá thông minh và hòa đồng, và nhiều quỷ nhỏ thích sống và kinh doanh cùng những người không phải quỷ.</string>
     <string name="ImpShopkeeper_Greetings">Xin chào, bạn!</string>
     <string name="ImpShopkeeper_Name">imp tham vọng</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Hẹn gặp lại, %s!</string>
     <string name="Imp_Defense">đã né</string>
     <string name="Imp_Desc">Imp là những con quỷ cấp thấp. Chúng không nổi bật về sức mạnh hay tài năng phép thuật, nhưng lại khá thông minh và dễ gần. Nhiều imp thích sống giữa những người không phải quỷ.</string>
@@ -1166,6 +1170,7 @@ by drazool from reddit</string>
     <string name="Imp_Monks1">Bạn có phải là phiêu lưu gia? Tôi yêu thích những phiêu lưu gia! Bạn luôn có thể dựa vào họ khi cần giết cái gì đó. Đúng không? Dĩ nhiên là phải trả tiền ;)\nTrong trường hợp của tôi là _mönk_ cần bị tiêu diệt. Các bạn thấy, tôi định mở một chút kinh doanh ở đây, nhưng những kẻ điên khùng này không mua gì cả và sẽ làm hoảng sợ khách khác. Vậy hãy giúp tôi tiêu diệt... nói là _8 người_ và phần thưởng sẽ thuộc về bạn.</string>
     <string name="Imp_Monks2">Ôi, bạn vẫn còn sống! Tôi biết rằng kung-fu của bạn mạnh hơn ;) Chỉ đừng quên nhặt những tín chỉ của các nhà sư này.</string>
     <string name="Imp_Name">imp tham vọng</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Đầu nhọn của mỗi phi tiêu này được thiết kế để ghim vào mục tiêu trong khi các hợp chất không ổn định buộc dọc theo chiều dài của nó bùng nổ thành những ngọn lửa rực rỡ.</string>
     <string name="IncendiaryDart_Name">phi tiêu phóng hỏa</string>
@@ -2133,6 +2138,7 @@ by drazool from reddit</string>
     <string name="Shopkeeper_BuyPrompt">Để tôi xem hàng hóa của bạn</string>
     <string name="Shopkeeper_Desc">Người đàn ông này trông giống như một thương nhân ở khu thương mại thành phố lớn hơn là ở hang động. Giá cả của anh ấy giải thích vì sao anh ấy thích làm ăn ở đây.</string>
     <string name="Shopkeeper_Name">Người bán hàng</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Chọn một vật phẩm để bán</string>
     <string name="Shopkeeper_SellPrompt">Tôi có đồ để bán</string>
     <string name="Shopkeeper_text">Chào mừng đến chi nhánh Pixel-Mart địa phương.\nTôi có thể giúp gì cho bạn?</string>
@@ -2383,6 +2389,7 @@ by drazool from reddit</string>
     <string name="TownScript_NeedWeapon">Ta sẽ không vào hầm ngục với tay trắng!\nCó lẽ đáng ghé cửa hàng trấn trước đã?</string>
     <string name="TownShopkeeper_Desc">Anh ta là một chủ cửa hàng điển hình. Rõ ràng anh ta đã biết giá của bạn rồi.</string>
     <string name="TownShopkeeper_Name">Người bán hàng</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">người bán hàng</string>
     <string name="TownsfolkMovieNPC_Desc">Một người dân địa phương. Dù rõ ràng chỉ là thường dân, bộ quần áo của hắn lại trông rất đắt tiền.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2455,6 +2462,7 @@ by drazool from reddit</string>
     <string name="WandMaker_Dust1">Ôi, thật bất ngờ dễ chịu khi gặp được một người đàng hoàng ở nơi này! Tôi đến đây để tìm một nguyên liệu hiếm - _bụi xác chết_. Nó có thể thu thập từ những bộ xương, và trong dungeon có rất nhiều. Là một pháp sư, tôi hoàn toàn có thể tự vệ trước quái vật nơi đây, nhưng tôi lạc mất chỉ trong chốc lát — thật xấu hổ. Có lẽ bạn có thể giúp tôi? Tôi sẽ vui lòng trả công cho bạn bằng một trong những cây đũa phép tốt nhất của mình.</string>
     <string name="WandMaker_Dust2">Có tin gì về bụi xác chết, %s? Những đống xương là nơi dễ tìm nhất.</string>
     <string name="WandMaker_Name">người làm gậy phép già</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Quả mọng trên bụi này có vị ngọt ngào, ngọt ngào như cái chết.</string>
     <string name="WandMaker_RotberryInfo">Hạt giống phát ra tiếng gầm vang khắp hầm ngục!</string>
     <string name="WandMaker_RotberryName">Quả thối</string>

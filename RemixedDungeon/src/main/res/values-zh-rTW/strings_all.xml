@@ -304,6 +304,7 @@
     <string name="Blacksmith_Gold1">嘿，人類！想要做個有用點的人嗎？拿著這個鎬子給我挖點_暗金礦_，只要_15塊_。什麼？我要如何報答你？你……真是貪婪。 好吧，好吧，我沒錢付給你，但我可以給你鍛造。想想你有多走運吧，我可是這附近唯一的鐵匠。</string>
     <string name="Blacksmith_LooksBetter">你的 %s 看起來更強大了</string>
     <string name="Blacksmith_Name">巨魔鐵匠</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">你在逗我玩嗎？我的鎬子呢？</string>
     <string name="Blacksmith_Txt3">暗金礦，15個，我認真的。這難道很難嗎？</string>
     <string name="Blacksmith_Txt4">我說了我需要鎬子上沾有蝙蝠血，趕快！</string>
@@ -893,6 +894,7 @@
     <string name="Ghost_Defense">回避</string>
     <string name="Ghost_Desc">這個幽靈已經幾乎不能被看見了。它看起來像是由一片無形的昏暗光斑和一張悲痛的面孔所組成的。</string>
     <string name="Ghost_Name">悲傷幽靈</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">鬼</string>
     <string name="Ghost_Rat1">你好冒險者……曾經我也像你一樣——強壯而自信……雖然現在我已經死了……但是我無法離開這個地方……除非我完成我的復仇……殺死_腐臭老鼠_，那個帶走我生命的東西……</string>
     <string name="Ghost_Rat2">求求你……幫幫我……殺死那個令人憎恨的東西……</string>
@@ -993,6 +995,7 @@
     <string name="Hedgehog_Info3">你喜歡用樹莓果醬配茶嗎？</string>
     <string name="Hedgehog_Info4">拿上這個派吧</string>
     <string name="Hedgehog_Name">刺猬</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">瘟疫醫生</string>
     <string name="HeroClass_Elf">精靈</string>
     <string name="HeroClass_ElfPerks_0">精靈以15點生命值和9點力量開始遊戲。</string>
@@ -1159,6 +1162,7 @@
     <string name="ImpShopkeeper_Desc">小惡魔是一種低等惡魔。它們並沒有強大的的力量或魔法，但是它們十分的睿智且善於交際。許多小惡魔更傾向於在沒有其他惡魔的環境中生活，與那些非惡魔進行交易。</string>
     <string name="ImpShopkeeper_Greetings">你好，朋友！</string>
     <string name="ImpShopkeeper_Name">野心勃勃的小惡魔</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">下次見，%s！</string>
     <string name="Imp_Defense">回避</string>
     <string name="Imp_Desc">小惡魔是一種低等惡魔。它們並沒有強大的的力量或魔法，但是它們十分的睿智且善於交際。許多小惡魔更傾向於在沒有其他惡魔的環境中生活。</string>
@@ -1170,6 +1174,7 @@
 對我來說，我需要你幹掉一些_武僧_。你看，我要在這地方弄點小本生意，但那些武僧瘋子根本不會照顧我的生意，還會嚇跑我的顧客！所以，請殺死…呃…_8個武僧_，獎勵就是你的了。</string>
     <string name="Imp_Monks2">噢，你還活著！我就知道你的功夫比他們更強：)只是別忘了拿走他們的武僧徽記。</string>
     <string name="Imp_Name">野心勃勃的小惡魔</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">鏢頭牢牢插在敵人身上，而鏢身上的不穩定無機熔點低分子混合物（燃料）繼以起燃。</string>
     <string name="IncendiaryDart_Name">引燃飛鏢</string>
@@ -2112,6 +2117,7 @@
     <string name="Shopkeeper_BuyPrompt">讓我們看看您的庫存</string>
     <string name="Shopkeeper_Desc">這種人更應該在城市裏做買賣而不是在這。當然，他的價格解釋了一切。</string>
     <string name="Shopkeeper_Name">商店店主</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">選擇出售一件物品</string>
     <string name="Shopkeeper_SellPrompt">我有貨色要賣</string>
     <string name="Shopkeeper_text">歡迎來到當地的商店分店。\n有什麼我能為您提供的幫助？</string>
@@ -2361,6 +2367,7 @@
     <string name="TownScript_NeedWeapon">我不會赤手空拳去地牢！\n也許值得先去鎮上的商店看看？</string>
     <string name="TownShopkeeper_Desc">平凡的商人，卻知道您的斤兩。</string>
     <string name="TownShopkeeper_Name">商人</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">商店店主</string>
     <string name="TownsfolkMovieNPC_Desc">城鎮居民之一。顯而易見，他只是泛泛布衣，但他的衣服看起來價值不菲。</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2428,6 +2435,7 @@
     <string name="WandMaker_Dust1">哦，在這地方遇到一個正常人對我來說真是個驚喜！我來這的原因是為了尋找一種屍塵。它可能在遺骸下面但是這裏有太多遺骸了。作為一個魔法使用者，我有能力擊敗這裏的生物，但我所剩的時間不多了，這就很尷尬了啊。沒準你可以幫我？我很樂意用我的一根最好的法杖來交換它。</string>
     <string name="WandMaker_Dust2">你還沒找到屍塵嗎，%s？多翻翻遺骸。</string>
     <string name="WandMaker_Name">老杖匠</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">這種漿果攜帶者死亡的甜蜜。</string>
     <string name="WandMaker_RotberryInfo">種子發出的悲鳴聲回蕩在地牢中！</string>
     <string name="WandMaker_RotberryName">腐莓</string>

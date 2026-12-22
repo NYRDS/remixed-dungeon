@@ -71,7 +71,13 @@ is accepted everywhere.
     adjective rules.
   - `--lang items` item accusatives for ru/uk (only where they differ from the
     nominative).
-  - `--check` fails only for languages declared complete (`COMPLETE`).
+  - `--lang genders` the `<Kind>_Gender` of named beings that have none
+    (ru/uk: the pymorphy3 tag of the head noun, pl: the head-noun table, en:
+    a hand table; the token is a language neutral English word, the other
+    locales copy it).  Run before the form generators - a kind only enters
+    their scope once it has a gender.
+  - `--check` fails only for languages declared complete (`COMPLETE`) and
+    verifies the genders of every named being.
 - Plural families: `Nlg_<Family>_<category>` with the CLDR categories of the
   language (`Nlg_Points_one/_few/_many`, `Nlg_Points_one/_other`…).
 - Regenerate the desktop/headless string JSON with `python3 make_json.py` in
@@ -89,6 +95,11 @@ locale in full, `RPD_L10N_DIR` redirects their output — used by the sweep.
   A slot value that runs into the next word of the template without a space
   (`{0:obj}za` -> "szczuraza") is `glued_slot`, hard outside ja/zh/ko, whose
   particles are glued by design.
+  A named being without a `<Kind>_Gender` string reports neuter and is
+  `no_gender` - hard for ru/uk/pl (the verb is wrong over that being), soft
+  elsewhere.  The static counterpart is `nlg_forms.py --check`, which also
+  demands a gender for every named being of `mobsDesc` and, for the complete
+  languages, its stored forms.
   `obj` findings of the stored-form languages are **not** raised at runtime:
   their accusatives are stored only where they differ from the nominative, and
   `nlg_forms.py --check` verifies that table statically; the runtime cannot

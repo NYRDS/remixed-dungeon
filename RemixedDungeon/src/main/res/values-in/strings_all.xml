@@ -304,6 +304,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Blacksmith_Gold1">Hei manusia! Kau ingin berguna, kan? Ambil kapak ini dan carikan aku _Biji emas hitam_, _15 buah_sudah cukup harusnya. Apa maksudmu, bagaimana saya membayarnya? Kau rakus...\nOk, ok, aku tidak punya uang untuk membayarmu, tapi aku bisa membuatkan sesuatu untukmu. Anggap saja kau beruntung, aku satu-satunya pandai besi didaerah ini.</string>
     <string name="Blacksmith_LooksBetter">Anda 1%s lebih terlihat membaik sekarang</string>
     <string name="Blacksmith_Name">troll pandai besi</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Apa kau bercanda? Dimana kapak ku?!</string>
     <string name="Blacksmith_Txt3">Biji emas hitam. 15 buah. Serius, sesusah itukah?</string>
     <string name="Blacksmith_Txt4">Aku bilang aku butuh darah kalelawar di kapakku. Chop chop!</string>
@@ -871,6 +872,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Ghost_Defense">menghindar</string>
     <string name="Ghost_Desc">Hantu itu hampir tidak terlihat. Itu terlihat seperti titik cahaya redup tak berbentuk dengan wajah sedih.</string>
     <string name="Ghost_Name">hantu sedih</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">hantu</string>
     <string name="Ghost_Rat1">Halo petualang... Saat saya sepertimu - kuat dan percaya diri... dan sekarang aku mati... Tapi aku tidak bisa meninggalkan tempat ini... Tidak sampai saya balas dendam.... Bunuh...Tikus Busuk_, yang telah mengambil nyawaku...</string>
     <string name="Ghost_Rat2">Tolong... Tolong aku... Bunuh mahluk itu...</string>
@@ -972,6 +974,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Hedgehog_Info3">Apa Anda ingin teh dengan selai raspberry?</string>
     <string name="Hedgehog_Info4">Ampil kue pie ini</string>
     <string name="Hedgehog_Name">landak</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Dokter Wabah</string>
     <string name="HeroClass_Elf">elf</string>
     <string name="HeroClass_ElfPerks_0">Elf memulai dengan 15 titik Kesehatan dan 9 titik Kekuatan.</string>
@@ -1137,6 +1140,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="ImpShopkeeper_Desc">Imp adalah iblis yang lebih rendah. Mereka terkenal baik karena kekuatan maupun bakat sihir mereka. Tapi mereka cukup pintar dan mudah bergaul, dan banyak dari imp lebih suka hidup dan berbisnis di antara non-iblis.</string>
     <string name="ImpShopkeeper_Greetings">Hai, teman!</string>
     <string name="ImpShopkeeper_Name">imp ambisius</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Sampai jumpa, %s!</string>
     <string name="Imp_Defense">menghindar</string>
     <string name="Imp_Desc">Imp adalah iblis yang lebih rendah. Mereka terkenal baik karena kekuatan maupun bakat sihir mereka, tetapi mereka cukup pintar dan mudah bergaul. Banyak imp lebih suka hidup di antara non-iblis.</string>
@@ -1146,6 +1150,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Imp_Monks1">Apakah Anda seorang petualang? Saya suka petualang! Anda selalu dapat mengandalkan mereka jika ada sesuatu yang perlu dibunuh. Apakah saya benar? Untuk hadiah, tentu saja ;)\nDalam kasus saya ini adalah _monks_ yang perlu dibunuh. Anda tahu, saya akan memulai bisnis kecil di sini, tetapi orang gila ini tidak membeli apa pun sendiri dan akan menakuti pelanggan lain. Jadi tolong, bunuh... katakanlah _8 dari mereka_ dan hadiah menjadi milikmu.</string>
     <string name="Imp_Monks2">Ah, kamu masih hidup! Saya tahu bahwa kung-fu Anda lebih kuat ;) Jangan lupa untuk mengambil token biksu ini.</string>
     <string name="Imp_Name">imp ambisius</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Lonjakan pada masing-masing anak panah ini dirancang untuk menjepitnya ke targetnya sementara senyawa tidak stabil yang diikatkan pada panjangnya meledak menjadi nyala api yang cemerlang.</string>
     <string name="IncendiaryDart_Name">dart membakar</string>
@@ -2087,6 +2092,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Shopkeeper_BuyPrompt">Coba kita lihat barang-barangmu</string>
     <string name="Shopkeeper_Desc">Pria kekar ini terlihat lebih cocok untuk distrik perdagangan di beberapa kota besar daripada untuk penjara bawah tanah. Harganya menjelaskan mengapa dia lebih suka berbisnis di sini.</string>
     <string name="Shopkeeper_Name">penjaga toko</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Pilih barang untuk dijual</string>
     <string name="Shopkeeper_SellPrompt">Saya mempunyai barang untuk dijual</string>
     <string name="Shopkeeper_text">Selamat datang di cabang lokal Pixel-Mart.\nAda yang bisa dibantu?</string>
@@ -2336,6 +2342,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="TownScript_NeedWeapon">Saya tidak akan pergi ke dungeon dengan tangan kosong!\nMungkin ada baiknya mengunjungi toko kota terlebih dahulu?</string>
     <string name="TownShopkeeper_Desc">Orang ini adalah penjaga toko biasa. Anda dapat memberitahu dia sudah tahu harga Anda.</string>
     <string name="TownShopkeeper_Name">penjaga toko</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">penjaga toko</string>
     <string name="TownsfolkMovieNPC_Desc">Salah satu penduduk setempat. Meskipun ini jelas orang biasa, pakaian itu memang terlihat mahal.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2404,6 +2411,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WandMaker_Dust1">Oh, kejutan yang menyenangkan bertemu orang yang baik di tempat seperti itu! Saya datang ke sini untuk bahan langka - _debu mayat_. Itu dapat dikumpulkan dari sisa-sisa kerangka dan ada banyak dari mereka di ruang bawah tanah. Menjadi pengguna sihir, aku cukup bisa membela diri melawan monster lokal, tapi aku tersesat dalam waktu singkat, itu sangat memalukan. Mungkin Anda bisa membantu saya? Saya akan dengan senang hati membayar layanan Anda dengan salah satu tongkat terbaik saya.</string>
     <string name="WandMaker_Dust2">Apakah Anda beruntung dengan debu mayat, %s ? Tumpukan tulang adalah tempat yang paling jelas untuk dilihat.</string>
     <string name="WandMaker_Name">pembuat tongkat tua</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Buah beri dari semak ini rasanya seperti kematian yang manis dan manis.</string>
     <string name="WandMaker_RotberryInfo">Benih itu mengeluarkan raungan yang bergema di seluruh ruang bawah tanah!</string>
     <string name="WandMaker_RotberryName">Murbei</string>

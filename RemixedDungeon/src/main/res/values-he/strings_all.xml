@@ -542,6 +542,7 @@
     <string name="Hedgehog_Info3">האם אתה אוהב תה עם ריבת פטל?</string>
     <string name="Hedgehog_Info4">קח את הפאי הזה</string>
     <string name="Hedgehog_Name">קיפוד</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">רופא הדבר</string>
     <string name="HeroClass_Elf">אלף</string>
     <string name="HeroClass_ElfPerks_2">אלפים מתחילים עם קשת עץ משופרת וחבילת חיצים.</string>
@@ -632,6 +633,7 @@
     <string name="Ignite_Info">מדליק את התא הנבחר. ניתן להשתמש כדי לשרוף עשב, דמויות וחפצים.</string>
     <string name="Ignite_Name">הצתה</string>
     <string name="ImpShopkeeper_Name">אימפ שאפתן</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">נתראה, %s!</string>
     <string name="Imp_Desc">אימפים הם שדים נחותים. הם אינם ידועים בכוחם או בכישרונם הקסום, אבל הם די חכמים וחברתיים. אימפים רבים מעדיפים לחיות בקרב יצורים שאינם שדים.</string>
     <string name="IncendiaryDart_Gender">masculine</string>
@@ -1131,6 +1133,7 @@
     <string name="ShootInEye_Name">ירי בעין</string>
     <string name="Shopkeeper_Buy">בחר פריט לקנייה</string>
     <string name="Shopkeeper_Name">סוחר</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_SellPrompt">יש לי דברים למכור</string>
     <string name="ShortSword_ACReforge">לעצב מחדש</string>
     <string name="ShortSword_Gender">feminine</string>

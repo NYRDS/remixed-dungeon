@@ -317,6 +317,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Blacksmith_Gold1">Hey Mensch! Willst du dich nützlich machen? Nimm diese Spitzhacke und baue etwas _dunkles Golderz_ für mich ab, _15 Stück_ sollten genügen. Was willst du? Wie ich dich bezahle? Du gieriger...\nOkay, okay, ich habe kein Geld um dich zu bezahlen, aber ich kann etwas für dich schmieden. Du kannst dich glücklich schätzen, ich bin der einzige Schmied in der Gegend.</string>
     <string name="Blacksmith_LooksBetter">Dein/e %s schaut nun besser aus</string>
     <string name="Blacksmith_Name">Trollschmied</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Willst du mich verarschen? Wo ist meine Spitzhacke?!</string>
     <string name="Blacksmith_Txt3">Dunkles Golderz. 15 Stück. Ernsthaft, ist das so schwer?</string>
     <string name="Blacksmith_Txt4">Ich sagte ich brauche Fledermausblut auf der Spitzhacke. Hopp, hopp!</string>
@@ -903,6 +904,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Ghost_Defense">ausgewichen</string>
     <string name="Ghost_Desc">Der Geist ist kaum sichtbar. Er sieht wie ein formloses, schwaches Licht mit einem traurigen Gesicht aus.</string>
     <string name="Ghost_Name">trauriger Geist</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">Geist</string>
     <string name="Ghost_Rat1">Hallo Abenteurer... Einst war ich wie du - stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Platz nicht verlassen... Nicht bevor ich mich gerächt habe... Erlege die _stinkende Ratte_, die mir das Leben genommen hat...</string>
     <string name="Ghost_Rat2">Bitte... Hilf mir... Erschlage die Abschäulichkeit...</string>
@@ -1004,6 +1006,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Hedgehog_Info3">Magst du Tee mit Himbeermarmelade?</string>
     <string name="Hedgehog_Info4">Nimm diese Torte</string>
     <string name="Hedgehog_Name">Igel</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Pestarzt</string>
     <string name="HeroClass_Elf">Elf</string>
     <string name="HeroClass_ElfPerks_0">Elfen beginnen mit 15 Gesundheitspunkten und 9 Stärkepunkten.</string>
@@ -1170,6 +1173,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="ImpShopkeeper_Desc">Kobolde sind niedere Dämonen. Sie sind weder bekannt wegen ihrer Stärke, noch wegen ihres magischen Talents. Dennoch sind sie recht intelligent und gesellig. Viele Kobolde bevorzugen es unter Nicht-Dämonen zu leben und mit ihnen Geschäfte zu machen.</string>
     <string name="ImpShopkeeper_Greetings">Hallo, Freund!</string>
     <string name="ImpShopkeeper_Name">Ehrgeiziger Kobold</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Aufwiedersehen  %s!</string>
     <string name="Imp_Defense">ausgewichen</string>
     <string name="Imp_Desc">Kobolde sind niedrige Dämonen. Sie sind weder bekannt wegen ihrer Stärke oder ihrem magischen Talent, aber sie sind recht intelligent und gesellig. Viele Kobolde bevorzugen es unter Nicht-Dämonen zu leben.</string>
@@ -1179,6 +1183,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Imp_Monks1">Bist du ein Abenteurer ? Ich mag Abenteurer. Du kannst dich immer auf sie verlassen wenn etwas getötet werden muss. Hab ich recht ? Natürlich nur für eine Belohnung ;)\nIn. In meinem Fall sind es _Mönche_ die getötet werden müssen. Wie du siehst bau ich mir hier gerade ein kleines Geschäft auf, aber diese Mönche kaufen nie etwas und verschrecken nur andere Kunden. Also ... könntest du _ 8 von denen_ töten, dann bekommst du eine Belohnung.</string>
     <string name="Imp_Monks2">Oh, du lebst noch. Ich wusste doch das dein Kung-Fu besser ist als ihres :) Aber vergiss nicht, dir die Mönch-Abzeichen zu holen.</string>
     <string name="Imp_Name">Ehrgeiziger Kobold</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Jede dieser Pfeilspitzen ist dafür gemacht, solange in einem Gegner zu verweilen, bis dieser in hellen Flammen aufgeht.</string>
     <string name="IncendiaryDart_Name">Feuerpfeil</string>
@@ -2152,6 +2157,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Shopkeeper_Desc">Dieser dicke Typ sieht eher danach aus als würde er in einer großen Stadt handel treiben als in einem Verließ.
 Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="Shopkeeper_Name">Verkäufer</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Wähle einen Gegenstand zum Verkaufen</string>
     <string name="Shopkeeper_SellPrompt">Ich habe etwas zu verkaufen.</string>
     <string name="Shopkeeper_text">Willkommen bei der lokalen Pixel-Mart-Filiale.\nWie kann ich Ihnen helfen?</string>
@@ -2402,6 +2408,7 @@ Die Statue ist aus Stein während das _%s_ echt aussieht.</string>
     <string name="TownScript_NeedWeapon">Ich gehe nicht in den Dungeon ohne Waffe!\nVielleicht lohnt es sich erst mal im Laden vorbei zu schauen?</string>
     <string name="TownShopkeeper_Desc">Dieser Typ ist ein durchschnittlicher Händler. Man kann sagen, dass er immer weiß, wieviel etwas kostet.</string>
     <string name="TownShopkeeper_Name">Händler</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">Händler</string>
     <string name="TownsfolkMovieNPC_Desc">Einer der Einheimischen. Obwohl dies eindeutig einer aus der Mittelschicht ist, sehen diese Kleider teuer aus</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2476,6 +2483,7 @@ Ich bin hier weil ich eine seltene Zutat suche: einen _Faulbeerensamen_. Da ich 
 Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Überresten von Skelletten auffindbar von denen es hier eine Menge gibt. Da ich mich der Kunst des Zaubern bediene, kann ich mich zwar gegen die Monster verteidigen, würde mich aber ganz schnell verlaufen. Das ist echt beschämend. Vielleicht könntest du mir ja helfen. Ich würde liebend gerne diesen Dienst mit meinem besten Zauberstab vergüten.</string>
     <string name="WandMaker_Dust2">Hattest du Glück mit dem Leichenstaub, %s? Knochenhaufen sind der offensichtlichste Ort zum Nachschauen.</string>
     <string name="WandMaker_Name">alter Zauberstabmacher</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Die Beeren dieses Strauchs schmecken wie süßer, süßer Tod.</string>
     <string name="WandMaker_RotberryInfo">Der Samen entfesselt ein Brüllen das durch den gesamten Dungeon hallt!</string>
     <string name="WandMaker_RotberryName">Faulbeere</string>

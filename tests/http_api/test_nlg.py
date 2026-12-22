@@ -17,6 +17,7 @@ Needs the headless jar: RPD_HEADLESS_JAR=<path to RemixedDungeon-Headless.jar>.
 A throwaway game dir is prepared the way CI does it.
 """
 import argparse
+import glob
 import json
 import os
 import signal
@@ -44,7 +45,12 @@ OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 def kinds():
     path = os.path.join(REPO, "RemixedDungeon/src/main/res/values/strings_all.xml")
     names = {e.get("name") for e in ET.parse(path).getroot() if e.get("name")}
-    return sorted(k[:-len("_Gender")] for k in names if k.endswith("_Gender"))
+    gendered = {k[:-len("_Gender")] for k in names if k.endswith("_Gender")}
+    # every being of the game (mobs, npcs): the ones without a <Kind>_Gender
+    # string are what the no_gender finding is for
+    mobs = {os.path.splitext(os.path.basename(p))[0] for p in
+            glob.glob(os.path.join(REPO, "RemixedDungeon/src/main/assets/mobsDesc", "*.json"))}
+    return sorted(gendered | mobs)
 
 
 def game_dir():

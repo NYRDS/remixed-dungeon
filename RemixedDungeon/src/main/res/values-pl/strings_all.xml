@@ -338,6 +338,9 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Blacksmith_Gold1">Hej, człowieku! Chcesz się na coś przydać, hę? Weź ten kilof i wydobądź mi trochę _Rudy Mrocznego Złota_. Myślę, że _15 kawałków_ powinno wystarczyć. Jak ci mam zapłacić? Jesteś chciwy... \nDobrze, dobrze, nie mam złota by ci zapłacić, ale mogę odwalić dla ciebie trochę kowalskiej roboty! Uznaj siebie za szczęściarza, bo jestem jedynym kowalem w okolicy.</string>
     <string name="Blacksmith_LooksBetter">%s zdecydowanie wygląda lepiej</string>
     <string name="Blacksmith_Name">kowal trolli</string>
+    <string name="Blacksmith_Name_Gen">kowala trolli</string>
+    <string name="Blacksmith_Name_Objective">kowala trolli</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Żarty se robisz? Gdzie jest mój kilof?!</string>
     <string name="Blacksmith_Txt3">Ruda Mrocznego Złota. 15 kawałków. Naprawdę? To aż takie trudne?</string>
     <string name="Blacksmith_Txt4">Powiedziałem, że potrzebuję krwi nietoperza na tym kilofie! Siek, siek!</string>
@@ -972,6 +975,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Ghost_Defense">unik</string>
     <string name="Ghost_Desc">Ten duch jest ledwo widoczny. Wygląda jak bezkształtna masa światła z twarzą wypełnioną cierpieniem.</string>
     <string name="Ghost_Name">smutny duch</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Gen">smutnego ducha</string>
     <string name="Ghost_Name_Objective">smutnego ducha</string>
     <string name="Ghost_Rat1">Witaj podróżniku... Kiedyś byłem taki jak ty - silny i pewny siebie... Ale teraz jestem martwy... Ale nie mogę opuścić tego miejsca... Nie dopóki nie dopełni się moja zemsta! Zabij _cuchnącego ściekoszczura_, który pozbawił mnie życia lata temu... Jedyne co pamiętam ze starcia z nim to smród... Otumaniający smród...</string>
@@ -1093,6 +1097,9 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Hedgehog_Info3">Lubisz herbatkę z dżemem malinowym?</string>
     <string name="Hedgehog_Info4">Weź to ciastko.</string>
     <string name="Hedgehog_Name">jeż</string>
+    <string name="Hedgehog_Name_Gen">jeża</string>
+    <string name="Hedgehog_Name_Objective">jeża</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Lekarz Plagi</string>
     <string name="HeroClass_Elf">elf</string>
     <string name="HeroClass_ElfPerks_0">Elfy zaczynają z 15 punktami życia i 9 punktami siły.</string>
@@ -1263,6 +1270,9 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="ImpShopkeeper_Desc">Impy to pomniejsze demony. Nie są podziwiane ze względu na ich siłę czy talent magiczny, lecz ich inteligencję i zdolności retoryczne. Wiele impów woli żyć pośród nie-demonów.</string>
     <string name="ImpShopkeeper_Greetings">Witaj przyjacielu!</string>
     <string name="ImpShopkeeper_Name">ambitny imp</string>
+    <string name="ImpShopkeeper_Name_Gen">ambitnego impa</string>
+    <string name="ImpShopkeeper_Name_Objective">ambitnego impa</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Do zobaczenia, %s!</string>
     <string name="Imp_Defense">unik</string>
     <string name="Imp_Desc">Impy to pomniejsze demony. Nie są podziwiane ze względu na ich siłę czy talent magiczny, lecz ich inteligencję i zdolności retoryczne. Wiele impów woli żyć pośród nie-demonów.</string>
@@ -1272,6 +1282,9 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Imp_Monks1">Jesteś podróżnikiem? Kocham podróżników! Możesz na nich zawsze polegać jeśli chodzi o zabijanie czegoś. Mam rację? Oczywiście nie bez nagrody ;)\nW moim przypadku są to _Akolici_, które muszą zostać wykończone. Widzisz, zamierzam założyć tutaj mój mały interes, lecz te głupie golemy mu nie służą! Przeciwnie! Wiesz, trudno negocjować z chodzącymi kupami granitu, niech je szlag! Więc proszę, zabij powiedzmy... _8 z nich_, a nagroda będzie twoja!</string>
     <string name="Imp_Monks2">Oh, ty jeszcze żyjesz! Wiedziałem że twoje kung-fu jest silniejsze ;) Nie zapomnij zabrać tokenów z ciał poległych akolitów.</string>
     <string name="Imp_Name">ambitny imp</string>
+    <string name="Imp_Name_Gen">ambitnego impa</string>
+    <string name="Imp_Name_Objective">ambitnego impa</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">feminine</string>
     <string name="IncendiaryDart_Info">Kolec każdej z tych rzutek pokryty jest łatwopalną substancją, która po trafieniu we wroga natychmiast staje w płomieniach.</string>
     <string name="IncendiaryDart_Name">rzutka zapalająca</string>
@@ -2296,6 +2309,9 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Shopkeeper_BuyPrompt">Pokaż mi swoje towary.</string>
     <string name="Shopkeeper_Desc">Ten starszy jegomość wygląda na kogoś, kto pasowałby bardziej do dystryktu handlowego w dużym mieście niż tej klitki w lochu. Jego ceny wyjaśniają czemu woli prowadzić swój interes w takim miejscu.</string>
     <string name="Shopkeeper_Name">handlarz</string>
+    <string name="Shopkeeper_Name_Gen">handlarza</string>
+    <string name="Shopkeeper_Name_Objective">handlarza</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Wybierz przedmiot do sprzedaży</string>
     <string name="Shopkeeper_SellPrompt">Mam kilka rzeczy na sprzedaż</string>
     <string name="Shopkeeper_text">Witamy w Pixel-Markecie! \nW czym mogę pomóc?</string>
@@ -2579,6 +2595,9 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="TownScript_NeedWeapon">Nie pójdę do lochu z gołymi rękami! \ Może warto najpierw odwiedzić sklep miejski?</string>
     <string name="TownShopkeeper_Desc">Ta osoba to typowy sklepikarz. Z jego oczu można wyczytać że już dokonał twojej wyceny.</string>
     <string name="TownShopkeeper_Name">handlarz</string>
+    <string name="TownShopkeeper_Name_Gen">handlarza</string>
+    <string name="TownShopkeeper_Name_Objective">handlarza</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">handlarz</string>
     <string name="TownsfolkMovieNPC_Desc">Jeden z lokalsów. Mimo, że wygląda nadzwyczaj zwyczajnie, przyodziany jest w drogo wyglądające szaty.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2656,6 +2675,9 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="WandMaker_Dust1">Och, cóż za miła niespodzianka spotkać tak obyczajnego człowieka w takim miejscu! Przybyłem tutaj po rzadki składnik -_trupi pył_. Może zostać pozyskany z kościanych szczątków, a tych jest tutaj całkiem sporo. Będąc użytkownikiem magii, mogę chronić się przed lokalnymi potworami, lecz zupełnie brakuje mi czasu na takie wyzwania, co jest nieco żenujące. Może mógłbyś mi pomóc? Byłbym szczęśliwy, mogąc ci się odwdzięczyć jednym z mych najlepszych kosturów.</string>
     <string name="WandMaker_Dust2">Jakieś postępy w poszukiwaniu trupiego pyłu, %s? Stosy kości to najbardziej oczywiste miejsca do zbadania.</string>
     <string name="WandMaker_Name">stary kosturnik</string>
+    <string name="WandMaker_Name_Gen">starego kosturnika</string>
+    <string name="WandMaker_Name_Objective">starego kosturnika</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Jagody z tego krzewu smakują jak słodycz, słodycz śmierci.</string>
     <string name="WandMaker_RotberryInfo">Nasiono wyzwala ryk, który rozchodzi się echem po lochu!</string>
     <string name="WandMaker_RotberryName">Pętojagoda</string>
