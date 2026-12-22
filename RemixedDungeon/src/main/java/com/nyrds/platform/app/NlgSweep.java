@@ -149,12 +149,15 @@ public final class NlgSweep {
                             }
                             boolean stored = !Nlg.storedForm(args[i].kind, role).isEmpty();
                             if (!stored && !Nlg.ruled(lang, role)) {
-                                // obj: a thing without a stored form keeps its nominative, so that
-                                // is always soft; the other roles are hard where the language
-                                // promises stored forms
-                                boolean hard = !"obj".equals(role) && !Nlg.ruled(lang, role) && Nlg.storesForms(lang);
-                                issue(failures, lang, message[0], args[i].kind + ":" + role, "uninflected",
-                                        hard ? "hard" : "soft");
+                                // obj of a stored-form language is checked statically by
+                                // nlg_forms.py --check: an accusative equal to the
+                                // nominative is legitimately unstored there, so the
+                                // runtime has nothing to add
+                                boolean runtimeChecked = "obj".equals(role) && Nlg.storesForms(lang);
+                                if (!runtimeChecked) {
+                                    issue(failures, lang, message[0], args[i].kind + ":" + role, "uninflected",
+                                            Nlg.storesForms(lang) ? "hard" : "soft");
+                                }
                             }
                         }
                         if (kinds.indexOf(kind) < SAMPLE_KINDS && message[0].equals("Char_Hit") && (!indexed || gender == kind.gender)) {
@@ -173,7 +176,7 @@ public final class NlgSweep {
                 }
                 String one = null, many = null;
                 for (long n : COUNTS) {
-                    String text = Nlg.format(tpl, n, n, "Item", "Item");
+                    String text = Nlg.format(tpl, n, n, n, n);
                     countRendered++;
                     if (text.isEmpty() || text.indexOf('{') >= 0 || text.indexOf('%') >= 0
                             || text.indexOf("#") >= 0) {
