@@ -64,6 +64,10 @@ public final class NlgSweep {
             "Armor_Info4", "ShieldStrTemplate", "Combo_Combo", "WndMovieTheatre_Instruction_2",
     };
     private static final long[] COUNTS = {0, 1, 2, 3, 5, 11, 21, 22, 25, 100, 101};
+    private static final String[] STATUS_KEYS = {
+            "Char_StaCrippled", "Char_StaDizzy", "Char_StaFrightened", "Char_StaInvisible",
+            "Char_StaParalysed", "Char_StaPoisoned", "Char_StaRooted", "Char_StaSlowed", "Char_StaStunned",
+    };
     private static final int SAMPLE_KINDS = 8;
 
     private static final class Named implements Nlg.Formed {
@@ -243,6 +247,22 @@ public final class NlgSweep {
                             samples.put(text);
                         }
                     }
+                }
+            }
+            // the floating status labels: the Slavic participle has a
+            // feminine over a feminine char (uk Rooted is a verb phrase and
+            // stays gender-free)
+            for (String key : STATUS_KEYS) {
+                String masc = Nlg.msg(key, Utils.MASCULINE);
+                if (masc.isEmpty()) {
+                    issue(failures, lang, key, "", "no_template", "hard");
+                    continue;
+                }
+                checked++;
+                String fem = Nlg.msg(key, Utils.FEMININE);
+                boolean genderFree = lang.startsWith("uk") && key.equals("Char_StaRooted");
+                if (Nlg.storesForms(lang) && !genderFree && fem.equals(masc)) {
+                    issue(failures, lang, key, "", "no_gender", "hard");
                 }
             }
             // counts: every count slot of the language must render to a non-empty text

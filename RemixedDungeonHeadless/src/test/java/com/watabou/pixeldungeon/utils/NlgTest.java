@@ -177,6 +177,16 @@ public class NlgTest {
     }
 
     @Test
+    public void statusLabelPicksTheGenderVariant() {
+        clearTable();
+        putString("Char_StaPoisoned", "отравлен");
+        putString("Char_StaPoisoned_f", "отравлена");
+        assertEquals("отравлена", Nlg.statusLabel("Char_StaPoisoned", Utils.FEMININE));
+        assertEquals("отравлен", Nlg.statusLabel("Char_StaPoisoned", Utils.MASCULINE));
+        assertEquals("отравлен", Nlg.statusLabel("Char_StaPoisoned", 7));  // no letter: the base
+    }
+
+    @Test
     public void theHeroSubjectPicksTheSecondPerson() {
         clearTable();
         putString("TestMsg_p2_m", "p2-m");

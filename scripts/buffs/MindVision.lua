@@ -19,7 +19,7 @@ return buff.init{
     end,
 
     attachVisual = function(self, buff)
-        buff.target:showStatus(RPD.CharSprite.POSITIVE, RPD.textById("Char_StaMind"))
-        buff.target:showStatus(RPD.CharSprite.POSITIVE, RPD.textById("Char_StaVision"))
+        buff.target:showStatus(RPD.CharSprite.POSITIVE, RPD.statusLabel(buff.target, "Char_StaMind"))
+        buff.target:showStatus(RPD.CharSprite.POSITIVE, RPD.statusLabel(buff.target, "Char_StaVision"))
     end
 }

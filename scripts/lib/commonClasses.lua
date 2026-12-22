@@ -746,6 +746,13 @@ local RPD = {
         return luajava.newInstance(Bundle, jsonDesc):get("entity")
     end,
 
+    statusLabel = function(target, key)
+        if target == nil then
+            return StringsManager:maybeId(key)
+        end
+        return Nlg:statusLabel(key, target:getGender())
+    end,
+
     format = function(fmt, ...)
         local args, order = {...}, {}
 

@@ -215,6 +215,14 @@ public final class Nlg {
         return format(template(baseKey, gender, secondPerson), args);
     }
 
+    /** The floating status label of a char: the closest variant of its gender
+     * in the live locale - the Slavic participle has a feminine
+     * (Char_StaParalysed_f over a feminine char), the plain label elsewhere. */
+    @LuaInterface
+    public static String statusLabel(String baseKey, int gender) {
+        return msg(baseKey, gender);
+    }
+
     /** Plural message: variant {@code baseKey_<category>} (other, one, few, many, zero, two). */
     public static String plural(String baseKey, long n, Object... args) {
         return format(pluralTemplate(baseKey, n), args);

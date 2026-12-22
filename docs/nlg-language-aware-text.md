@@ -100,6 +100,11 @@ locale in full, `RPD_L10N_DIR` redirects their output — used by the sweep.
   renders through the production `Char.nameForm` / `Item.nameForm` rather than
   the sweep's own entityForm path, so the glue defects are caught where they
   are produced.
+  The floating status labels (`Char_Sta*`, the one-word sprite text of a
+  buff) render through `Nlg.statusLabel` with the char's gender: ru/uk/pl
+  carry the feminine participle (`Char_StaPoisoned_f`), everywhere else the
+  plain label serves.  The sweep checks that the feminine differs from the
+  masculine in the complete languages.
   A named being without a `<Kind>_Gender` string reports neuter and is
   `no_gender` - hard for ru/uk/pl (the verb is wrong over that being), soft
   elsewhere.  The static counterpart is `nlg_forms.py --check`, which also

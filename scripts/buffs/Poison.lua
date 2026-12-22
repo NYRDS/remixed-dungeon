@@ -31,6 +31,6 @@ return buff.init{
 
     attachVisual = function(self, buff)
         RPD.Sfx.CellEmitter:center(buff.target:getPos()):burst(RPD.Sfx.PoisonParticle.SPLASH, 5)
-                buff.target:showStatus(RPD.CharSprite.NEGATIVE, RPD.textById("Char_StaPoisoned"))
+                buff.target:showStatus(RPD.CharSprite.NEGATIVE, RPD.statusLabel(buff.target, "Char_StaPoisoned"))
     end
 }

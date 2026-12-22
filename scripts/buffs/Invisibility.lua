@@ -26,6 +26,6 @@ return buff.init{
     end,
 
     attachVisual = function(self, buff)
-        buff.target:showStatus(RPD.CharSprite.POSITIVE, RPD.textById("Char_StaInvisible"))
+        buff.target:showStatus(RPD.CharSprite.POSITIVE, RPD.statusLabel(buff.target, "Char_StaInvisible"))
     end
 }

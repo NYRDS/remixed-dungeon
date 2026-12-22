@@ -18,6 +18,6 @@ return buff.init{
     end,
 
     attachVisual = function(self, buff)
-        buff.target:showStatus(RPD.CharSprite.NEGATIVE, RPD.textById("Char_StaRooted"))
+        buff.target:showStatus(RPD.CharSprite.NEGATIVE, RPD.statusLabel(buff.target, "Char_StaRooted"))
     end
 }
