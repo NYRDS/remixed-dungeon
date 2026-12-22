@@ -2712,6 +2712,7 @@ remix.31.1\n
     <string name="WndKeys_Action_Hero">Herói</string>
     <string name="WndKeys_Action_MoveDown">Mover para baixo</string>
     <string name="WndKeys_Action_MoveLeft">Mover para a esquerda</string>
+    <string name="WndKeys_Action_MoveRight">Mover para a direita</string>
     <string name="WndKeys_Action_PageDown">Página abaixo</string>
     <string name="WndKeys_PressKey">pressione uma nova tecla, Esc cancela - para:</string>
     <string name="WndKeys_Reset">Restaurar padrões</string>
@@ -3188,6 +3189,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

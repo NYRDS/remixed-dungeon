@@ -1513,6 +1513,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">moine nain</string>
     <string name="Monk_Name_Objective">moine nain</string>
+    <string name="Monocle_Info">Une lentille cerclée de laiton sur une courte chaîne. Pointée vers une étagère, elle indique parfois un codex caché derrière les livres.</string>
     <string name="Monocle_Name">monocle</string>
     <string name="MoongraceBuff_Info">L\'air ambiant devient plus saturé, ce qui permet une meilleure concentration et restauration des réserves magiques.</string>
     <string name="MoongraceBuff_Name">Mana paradisiaque</string>
@@ -3207,6 +3208,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

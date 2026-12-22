@@ -1205,6 +1205,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Journal_Garden">정원</string>
     <string name="Journal_Ghost">슬픈 유령</string>
     <string name="Journal_Imp">야심만만한 임프</string>
+    <string name="Journal_Librarian2">코덱스 사냥</string>
     <string name="Journal_PlagueDoctorNPC">역병 의사</string>
     <string name="Journal_ScarecrowNPC">허수아비</string>
     <string name="Journal_Statue">살아 움직이는 조각상</string>
@@ -3142,6 +3143,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 
