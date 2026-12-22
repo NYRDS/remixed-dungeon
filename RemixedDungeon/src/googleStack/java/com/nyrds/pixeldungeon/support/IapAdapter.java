@@ -93,6 +93,20 @@ public class IapAdapter implements PurchasesUpdatedListener {
 	private final Map<String, ProductDetails> mPlayProducts = new HashMap<>();
 	private final Set<String> mPlayOwnedSkus = ConcurrentHashMap.newKeySet();
 	private final ConcurrentLinkedQueue<Runnable> mPlayRequests = new ConcurrentLinkedQueue<>();
+
+	// RuStore never reuses a product code once deleted: supporter_level_3 was
+	// burned there in 2025, so the game sku is sold under this console code
+	private static final String RUBY_GAME_SKU = "supporter_level_3";
+	private static final String RUBY_RUSTORE_CODE = "supporter_level_3_ruby";
+
+	// both take keys already lowercased
+	private static String toRuStoreCode(String sku) {
+		return RUBY_GAME_SKU.equals(sku) ? RUBY_RUSTORE_CODE : sku;
+	}
+
+	private static String toGameSku(String code) {
+		return RUBY_RUSTORE_CODE.equals(code) ? RUBY_GAME_SKU : code;
+	}
 	private boolean mPlayServiceConnected;
 	private boolean mPlayServiceConnecting;
 
@@ -131,7 +145,7 @@ public class IapAdapter implements PurchasesUpdatedListener {
 						// quest hats are never sold: don't even ask the console for them
 						continue;
 					}
-					ids.add(new ProductId(sku));
+					ids.add(new ProductId(toRuStoreCode(sku)));
 					}
 					// products missing from a store's console are simply absent from the
 					// result - prices fall back to the other store, buys route there too
@@ -151,7 +165,7 @@ public class IapAdapter implements PurchasesUpdatedListener {
 
 	private void onProductsLoaded(List<Product> products) {
 		for (Product product : products) {
-			mProducts.put(product.getProductId().getValue().toLowerCase(Locale.ROOT), product);
+			mProducts.put(toGameSku(product.getProductId().getValue().toLowerCase(Locale.ROOT)), product);
 		}
 		mIsServiceConnected = true;
 	}
@@ -336,7 +350,7 @@ public class IapAdapter implements PurchasesUpdatedListener {
 				continue;
 			}
 			ProductPurchase productPurchase = (ProductPurchase) purchase;
-			String sku = productPurchase.getProductId().getValue().toLowerCase(Locale.ROOT);
+			String sku = toGameSku(productPurchase.getProductId().getValue().toLowerCase(Locale.ROOT));
 			ProductPurchaseStatus status = productPurchase.getStatus();
 
 			if (status == ProductPurchaseStatus.CONFIRMED || status == ProductPurchaseStatus.PAID) {
@@ -460,7 +474,7 @@ public class IapAdapter implements PurchasesUpdatedListener {
 				// nullable (null-checked only for productId) - nulls reproduce the
 				// Kotlin defaults: auto orderId, quantity 1
 				ProductPurchaseParams params = new ProductPurchaseParams(
-						new ProductId(sku), null, null, null, null, null);
+						new ProductId(toRuStoreCode(sku)), null, null, null, null, null);
 
 				// sdkTheme default = SdkTheme.LIGHT (verified in purchase$default)
 				Task<ProductPurchaseResult> task = client().getPurchaseInteractor()
@@ -479,7 +493,7 @@ public class IapAdapter implements PurchasesUpdatedListener {
 	}
 
 	private void onPurchaseResult(ProductPurchaseResult result) {
-		String sku = result.getProductId().getValue().toLowerCase(Locale.ROOT);
+		String sku = toGameSku(result.getProductId().getValue().toLowerCase(Locale.ROOT));
 		mOwnedSkus.add(sku);
 		if (result.getPurchaseId() != null) {
 			acknowledgePurchase(result.getPurchaseId());
