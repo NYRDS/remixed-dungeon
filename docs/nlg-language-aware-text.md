@@ -25,8 +25,11 @@ printf exactly as before. Every existing call site is therefore compatible.
 Roles in use: `obj` (direct object), `gen` ("of"), `dat`, `abl` ("from"), `loc`,
 `indef` (the noun phrase with its indefinite article, "un rat");
 Korean adds `subj` and `topic` (particles, glued to the word - the template
-carries the space after the slot). A role on a plain string is ignored except
-for the rule languages below.
+carries the space after the slot). A slot argument that is not an entity is
+already-formed text: it renders verbatim in every role, deterministically
+(bd qhje) - a plain string is never inflected by guesswork; a caller who needs
+an inflected form passes the entity and lets the stored form or the language
+rule produce it.
 
 A language may render a pronoun slot as a full noun phrase: `es` stores the
 hero object as `al héroe`, `fr` as `le héros`, `it` as `l'eroe`, `el` as
@@ -40,7 +43,11 @@ Entry points:
 - `Utils.format(...)` — unchanged signature, slot aware. With a string id it
   accepts entities too: `Utils.format(R.string.X, this, enemy)` is the short
   form of `Nlg.format(StringsManager.getVar(R.string.X), this, enemy)`.
-- Lua: `RPD.format(id, ...)` renders slot templates through the same layer.
+- Lua: `RPD.format(id, ...)` renders slot templates through the same layer;
+  `RPD.Nlg:luaMsg1(key, gender, entity)` is the `Nlg.msg` route for the
+  agreement-bearing sentences the scripts render (Brute_Enraged, Heal_Cast).
+  The gender-indexed lookups pick the closest `_p2/_m/_f/_n` variant the
+  locale carries.
 
 ## Where a form comes from
 
@@ -125,12 +132,47 @@ RPD_HEADLESS_JAR=$PWD/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.
   python3 tests/http_api/test_nlg.py --port 11007 [--langs en,ru,pl]
 ```
 
+The sweep renders every message id the call sites feed an entity into - the
+whole `NlgSweep.MESSAGES` table, not only the ten `Nlg.msg` sites (bd qhje).
+Two call-site guards back it statically, both in CI (`python-tests.yml`):
+
+- `tools/lint_lua_format.py` E8 - no sentence assembly in lua: no raw
+  `string.format`/`:format` over a variable holding an `RPD.format`/`textById`
+  result, no `..` chain mixing a `:name()` with sentence text; E9 - no plain
+  name passed into a role slot (`{n:obj}`...) of a template; a bare `{n}`
+  takes already-formed text, so it stays allowed. Debug/example scaffolding
+  (`Test*`, `*Example*`, `*Probe*`, `test/`) is out of scope.
+- `tools/nlg_java_audit.py` - every java `Utils.format` / `GLog.*` /
+  `String.format` / `Nlg.msg` call whose arguments mention a plain
+  `getName()`/`name()`/`toString()` must appear, one line per site, in
+  `tools/nlg_java_audit_allowlist.txt` (the remaining deliberate shapes:
+  labels, debug logs, the indefinite-article kill descriptions). A new site
+  fails the build; the list can only shrink (`--update` rewrites it, keeping
+  the reason comments).
+
 ## Covered, and not
 
-Converted to templates in all 22 locales: `Char_Hit`, `Char_Defeat`, `Char_Kill`,
-`Char_Stole`, `Mob_Attacking`, `WandOfTeleportation_Info1`,
-`ScrollOfTeleportation_NoTeleport2`, `ScrollOfTeleportation_Teleport2`; count
-sentences (weapon and armor info, combo, movie theatre) in 13 languages. The
+Converted to templates in all 22 locales: the combat messages (`Char_Hit`,
+`Char_Defeat`, `Char_Kill`, `Char_Stole`, `Char_YouMissed`, `Char_SmbMissed`,
+`Eye_Kill`), the mob/item action lines (`Mob_Attacking`, `Mob_ItemUse`,
+`Mob_PetDied`, `Mob_Cannot_Be_Pet`, `Mob_ReadyForOrder`, `Monk_Disarm`,
+`Burning_Burns`, `Frost_Shatter`, `Char_OutParalysis`, `CharInfo_Level`), the
+item event lines (`Stylus_Inscribed`, `ChaosCrystal_ScrollFused`,
+`ShortSword_Reforged`, `WandOfMagicMissile_Desinchanted`, `ArmorKit_Upgraded`,
+`Weightstone_*`, `ScrollOf*_LooksBetter`, `Blacksmith_LooksBetter`,
+`Statue`/`ArmoredStatue`/`GoldenStatue_Desc`, `SpellBook_Info_Identified`,
+`Bookshelf_Found`, `Carcass_Necromancy`, `CurseItem_*`, `Accuracy_Decreased`,
+`Accuracy_DecreasedDoctor`, `AttackDelay_Increased`, `Armor_EquipCursed`,
+`KindOfWeapon_EquipCursed`, `EquipableItem_Unequip`, `Weapon_Identify`,
+`Armor_Identify`, `Potion_ItemFliesAway`, `Potion_RuneDissaperaed`,
+`ScrollOfLullaby_Info2`, `ScrollOfTerror_Info2`, `Brute_Enraged` with ru/uk/pl
+gender variants, `Ooze_Death`, the spell-cast lines), the trade and pet lines
+(`WndTradeItem_*`, `PetInventory_*`, `WndPetSelect_PetLabel`,
+`WndItemAlchemy_Title`, `WndInfoItem_Inside`, `Spells_SummonLimitReached`),
+the death-screen rank descriptions (`ResultDescriptions_Mob/Boss/Glyph/Wand/
+Trap`), `WandOfTeleportation_Info1`, `ScrollOfTeleportation_NoTeleport2`,
+`ScrollOfTeleportation_Teleport2`; count sentences (weapon and armor info,
+combo, movie theatre) in 13 languages. The
 2026-12-22 pass fixed the template-level defects the sweep exposed in all 22
 locales (Turkish SOV order, Japanese particle spacing, the Greek article on the
 hero, the German preposition/case slips, embedded newlines) and completed the
@@ -138,6 +180,17 @@ ar/he data: all mob/NPC names, the seven message keys each was missing, and the
 plural families their count sentences need. The sweep is hard-green for all
 22; a follow-up review fixed the Turkish genitive, the Polish `Mob_Attacking`
 spacing and the stray leading space of the Polish `Char_Hit`.
+The same-day bd qhje pass converted every call site that assembled a sentence
+around a plain name to the entity-in-a-slot shape, in java and in lua.
+
+Not converted on purpose (label shapes and debug, see
+`tools/nlg_java_audit_allowlist.txt` for the java census): the item
+`toString` labels (`Dagger +1`, `x3`), the STR labels, the per-kind
+`killReport` strings already routed through `Nlg.msg` in
+`CharUtils.checkDeathReport`, and the debug logs. The kill descriptions keep
+`Utils.indefinite(name)` for the English article until the item indef forms
+are generated for en (`{0:indef}` over a kind without a stored form would drop
+the article).
 
 Item and character **descriptions** are static strings per kind; the info panel
 joins whole sentences, which is safe. Item names are now passed as entities into

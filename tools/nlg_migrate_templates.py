@@ -173,7 +173,7 @@ OVERRIDES = {
     ("values-pl", "Potion_ItemFliesAway"): "{0} odlatuje w nieznane...",
     # pl "została ulepszona" is feminine over an item of any gender -> the
     # impersonal -no form
-    ("values-pl", "ArmorKit_Upgraded"): "Dzięki zestawowi narzędzi ulepszono: {0}",
+    ("values-pl", "ArmorKit_Upgraded"): "Dzięki zestawowi narzędzi ulepszono: {0}.",
     # pl "To jest poziom %1$d %2$s" is word-by-word English: reworded
     ("values-pl", "CharInfo_Level"): "To jest {1} na poziomie {0}.",
     # ru "с %s" asks for the instrumental: regrouped on the genitive instead

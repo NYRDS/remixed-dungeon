@@ -88,7 +88,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ArmorKit_Info">Używając tego zestawu małych narzędzi i materiałów, każdy może przemienić jakąkolwiek zbroję w \&quot;epicką zbroję\&quot;, która zachowa właściwości oryginalnego pancerza, ale też zapewni specjalną zdolność zależną od klasy postaci. Żadne umiejętności krawiectwa, garbowania skóry lub kowalstwa nie są wymagane.</string>
     <string name="ArmorKit_Name">zestaw narzędzi płatnerskich</string>
     <string name="ArmorKit_SelectArmor">Wybierz pancerz do ulepszenia</string>
-    <string name="ArmorKit_Upgraded">Dzięki zestawowi narzędzi ulepszono: {0}</string>
+    <string name="ArmorKit_Upgraded">Dzięki zestawowi narzędzi ulepszono: {0}.</string>
     <string name="Armor_EquipCursed">twój {0} zaciska się boleśnie wokół ciebie</string>
     <string name="Armor_Glyph">glif</string>
     <string name="Armor_Identify">zaznajomiłeś się już wystarczająco z {0:obj}, aby go zidentyfikować. Jest to {1}.</string>
