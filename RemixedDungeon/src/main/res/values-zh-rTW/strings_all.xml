@@ -65,7 +65,7 @@
     <string name="Anathema_Name">詛咒</string>
     <string name="AnesthesiaBuff_Info">不感覺疼痛也不會從攻擊中醒來，但仍受到傷害。</string>
     <string name="AnesthesiaBuff_Name">麻醉</string>
-    <string name="Anesthesia_Cast">%s 깊은 잠에 빠진다.</string>
+    <string name="Anesthesia_Cast">{0} 깊은 잠에 빠진다.</string>
     <string name="Anesthesia_Info">讓目標陷入深度、非自然的睡眠。即使是最猛烈的攻擊也無法將其從這沉睡中喚醒。</string>
     <string name="Anesthesia_Name">麻醉</string>
     <string name="Ankh_Info">此古老的不朽的象徵可以使您從死亡中復活。但會使您丟失所有未裝備的道具。</string>
@@ -322,7 +322,7 @@
     <string name="Bleeding_Death">你流血過多而死……</string>
     <string name="BlessedBuff_Info">祝願那些被祝福的人們精準度和閃避增加！</string>
     <string name="BlessedBuff_Name">祝福</string>
-    <string name="BlessingSpell_Cast">%s 受到祝福。</string>
+    <string name="BlessingSpell_Cast">{0} 受到祝福。</string>
     <string name="BlessingSpell_Info">一句溫柔的祈禱，將恩典覆蓋靈魂：攻擊與防禦暫時提升。不潔之物無法接受——不死生物與惡魔反倒被聖言壓制。</string>
     <string name="BlessingSpell_Name">祝福</string>
     <string name="BlindnessBuff_Info">완전히 눈이 감겨, 주변의 소리만 들릴 뿐이다.</string>
@@ -371,7 +371,7 @@
     <string name="CagedKobold_Name">被囚禁的狗頭人</string>
     <string name="CagedKobold_Name_Objective">被囚禁的狗頭人</string>
     <string name="CagedKobold_Quest_End">哦，謝謝，太感謝了！你是怎麼找到這把鑰匙的？你...拆了那個武器？！令人吃驚！好吧，我說過我要幫助你，所以我打算跟隨你一整子。*被囚禁的狗頭人變成了一根蠟燭</string>
-    <string name="Calm_Cast">%s 平靜下來了。</string>
+    <string name="Calm_Cast">{0} 平靜下來了。</string>
     <string name="Calm_Info">周圍有很多憤怒的生物，讓我們幫助它們平靜下來。</string>
     <string name="Calm_Name">平靜</string>
     <string name="CandleOfMindVision_Info">看上去是一根普通的蠟燭，而不是你所期望的強大武器。奇怪的是雖然這根蠟燭沒有被點燃，但十分溫暖。</string>
@@ -479,7 +479,7 @@
     <string name="CharAction_Steal">偷</string>
     <string name="CharAction_Take">拿取</string>
     <string name="CharAction_Taunt">嘲諷</string>
-    <string name="CharInfo_Level">這是 %1$s 級的 %2$s。</string>
+    <string name="CharInfo_Level">這是 {0} 級的 {1}。</string>
     <string name="Char_Defeat">{0}擊殺了{1:obj}</string>
     <string name="Char_Hit">{0}攻擊了{1:obj}</string>
     <string name="Char_Kill">{0}殺了你......</string>
@@ -509,7 +509,7 @@
     <string name="ChargrilledMeat_Name">烤肉</string>
     <string name="CharmBuff_Info">身心都被魅惑了！</string>
     <string name="CharmBuff_Name">魅惑</string>
-    <string name="CharmSpell_Cast">%s被魅惑了。</string>
+    <string name="CharmSpell_Cast">{0}被魅惑了。</string>
     <string name="CharmSpell_Info">每個人都值得被愛，對吧？</string>
     <string name="CharmSpell_Name">魅惑</string>
     <string name="Chasm_Chasm">裂縫</string>
@@ -958,7 +958,7 @@
     <string name="Halls_TileWater">冷巖漿</string>
     <string name="Haste_Info">急速會讓實行者以極快的速度移動，他周圍的一切都會顯得靜止。如此急速會消耗大量的能量，所以只能在很短的時間內使用。\n\n熟練的大師能夠在較長的時間內保持急速。</string>
     <string name="Haste_Name">急速</string>
-    <string name="Heal_Cast">%s 被治愈了。</string>
+    <string name="Heal_Cast">{0} 被治愈了。</string>
     <string name="Heal_Info">在地牢中相當實用的法術，不是嗎？</string>
     <string name="Heal_Name">治療</string>
     <string name="HealerNPC_Desc">虛無縹緲的直覺告訴我，眼前的老人懂得如何弄法杖。</string>
@@ -1692,8 +1692,8 @@
     <string name="Possess_CantPossessSelf">你不能對自己使用</string>
     <string name="Possess_Info">黑暗的藝術 \&quot; 心靈控制 \&quot;。施法者可以扭曲大多數生物的意志。</string>
     <string name="Possess_Name">靈魂控制</string>
-    <string name="Possess_Possessed">%s正在等待您的命令</string>
-    <string name="Possess_PossessionFailed">%s的自我意識太過強烈</string>
+    <string name="Possess_Possessed">{0}正在等待您的命令</string>
+    <string name="Possess_PossessionFailed">{0}的自我意識太過強烈</string>
     <string name="Potential_Txt">電勢 %s</string>
     <string name="PotionBelt_Info">您可以把許多藥水瓶放在帶邊，以免凍鋒令瓶身碎裂。</string>
     <string name="PotionBelt_Name">藥水腰帶</string>

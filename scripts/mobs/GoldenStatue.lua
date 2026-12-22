@@ -47,6 +47,6 @@ return mob.init{
         if not item:valid() then
             return self:name()
         end
-        return RPD.format("GoldenStatue_Desc", item:name())
+        return RPD.format("GoldenStatue_Desc", item)
     end
 }

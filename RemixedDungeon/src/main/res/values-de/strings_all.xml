@@ -75,7 +75,7 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
     <string name="AncientSpellBook_Story">Du öffnest das gestohlene Buch vorsichtig. Die Seiten sind voll mit eckigen Runen, die du nicht erkennst - Spalten davon, und Diagrammen von Feuer, das sich unter Stein ausbreitet.\nWas dies für eine Sprache ist, sie ist alt, diszipliniert und kriegerisch. Ein Wort wiederholt sich auf jeder Seite, scharf wie ein Meißel: ein Name, vielleicht, des Ortes, von dem all dieses Feuer kam.\nJemand band dieses Buch in Gnoll-Leder, um zu verbergen, was es ist. Ein Bibliothekar würde es auf einen Blick erkennen.</string>
     <string name="AnesthesiaBuff_Info">Fühlt keinen Schmerz und wacht durch Angriffe nicht auf, erleidet aber trotzdem Schaden.</string>
     <string name="AnesthesiaBuff_Name">Anästhesie</string>
-    <string name="Anesthesia_Cast">%s versinkt in einen tiefen Traum ohne Träume.</string>
+    <string name="Anesthesia_Cast">{0} versinkt in einen tiefen Traum ohne Träume.</string>
     <string name="Anesthesia_Info">Beeinflusst das Ziel mit einem tiefen, unnatürlichen Schlaf. Selbst die heftigsten Angriffe werden es nicht aus diesem Schlaf wecken.</string>
     <string name="Anesthesia_Name">Anästhesie</string>
     <string name="Ankh_Info">Dieses antike Symbol der Unsterblichkeit gewährt dir die Fähigkeit, dich nach deinem Tod wiederzubeleben. Beim Wiederauferstehen gehen jedoch alle nicht-ausgestatteten Gegenstände verloren.</string>
@@ -359,7 +359,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Bleeding_Death">Du bist verblutet</string>
     <string name="BlessedBuff_Info">Mögen Präzision und Ausweichmanöver denjenigen zuteil werden, die von diesem Segen berührt werden!</string>
     <string name="BlessedBuff_Name">Gesegnet</string>
-    <string name="BlessingSpell_Cast">%s wird gesegnet.</string>
+    <string name="BlessingSpell_Cast">{0} wird gesegnet.</string>
     <string name="BlessingSpell_Info">Ein stilles Gebet, das jede Seele in Gnade hüllt: Angriff und Verteidigung werden für eine Weile verbessert. Das Unheilige kann es nicht empfangen — Untote und Dämonen werden stattdessen vom heiligen Wort niedergedrückt.</string>
     <string name="BlessingSpell_Name">Segen</string>
     <string name="BlindnessBuff_Info">Vollständig blind, nur Geräusche können gehört werden.</string>
@@ -419,7 +419,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="CagedKobold_Name_Indef">einen eingesperrten Kobold</string>
     <string name="CagedKobold_Name_Objective">eingesperrter Kobold</string>
     <string name="CagedKobold_Quest_End">Oh vielen, vielen Dank! Wie hast du bloß den Schlüssel gefunden? Du... du hast die Waffe zerstört?! Das ist unglaublich! Weißt du was, ich sagte, dass ich dir helfen werde und ich glaube, ich weiß auch wie ich das am besten mache. Ich werde eine Weile bei dir bleiben. * Eingesperrter Kobold hat sich in eine Kerze verwandelt</string>
-    <string name="Calm_Cast">%s beruhigt sich.</string>
+    <string name="Calm_Cast">{0} beruhigt sich.</string>
     <string name="Calm_Info">Es gibt viele verärgerte Kreaturen in der Umgebung, lass uns ihnen helfen.</string>
     <string name="Calm_Name">Beruhigen</string>
     <string name="CandleOfMindVision_Info">Sieht aus wie eine normale Kerze, nicht etwas, das du in einem gefährlichen Verlies erwartest. Seltsamerweise ist es ziemlich warm, obwohl es nicht angezündet wurde.</string>
@@ -528,7 +528,7 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="CharAction_Steal">stehlen</string>
     <string name="CharAction_Take">nehmen</string>
     <string name="CharAction_Taunt">verspotten</string>
-    <string name="CharInfo_Level">Dies ist ein Level-%1$d %2$s.</string>
+    <string name="CharInfo_Level">Dies ist ein Level-{0} {1}.</string>
     <string name="Char_Defeat">{0} vernichtete {1:obj}</string>
     <string name="Char_Defeat_p2">{0} hast {1:indef} vernichtet</string>
     <string name="Char_Hit">{0} trifft {1:obj}</string>
@@ -561,7 +561,7 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="ChargrilledMeat_Name">Gebratenes Fleisch</string>
     <string name="CharmBuff_Info">Geist und Körper waren verzaubert!</string>
     <string name="CharmBuff_Name">Verzaubert</string>
-    <string name="CharmSpell_Cast">%s ist betört</string>
+    <string name="CharmSpell_Cast">{0} ist betört</string>
     <string name="CharmSpell_Info">Jeder verdient etwas Liebe, oder nicht?</string>
     <string name="CharmSpell_Name">Bezaubern</string>
     <string name="Chasm_Chasm">Abgrund</string>
@@ -1044,7 +1044,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Halls_TileWater">Erkaltete Lava</string>
     <string name="Haste_Info">Die Eile ermöglicht es dem Nutzer, sich mit solch extremer Geschwindigkeit zu bewegen, dass alles um ihn herum statisch erscheint. Eine solche Eile wird viel Energie verbrauchen, so dass eine Nutzung nur für kurze Zeit möglich ist.\n\nErfahrene Meister können über einen längeren Zeitraum in Eile bleiben.</string>
     <string name="Haste_Name">Eilen</string>
-    <string name="Heal_Cast">%s wird geheilt.</string>
+    <string name="Heal_Cast">{0} wird geheilt.</string>
     <string name="Heal_Info">Ein ziemlich nützlicher Zauberspruch im Dungeon, oder?</string>
     <string name="Heal_Name">Heilung</string>
     <string name="HealerNPC_Desc">Ein alter Mann. Er sieht aus, wie jemand der Zauberstäbe herstellt.</string>
@@ -1858,8 +1858,8 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Possess_CantPossessSelf">Du kannst nicht Besitz von dir selbst ergreifen</string>
     <string name="Possess_Info">Die dunkle Kunst der Gedankenkontrolle erlaubt dem Nutzer, den Willen der meisten Kreaturen zu bändigen.</string>
     <string name="Possess_Name">Besitzergreifung</string>
-    <string name="Possess_Possessed">%s wartet auf deine Anweisungen.</string>
-    <string name="Possess_PossessionFailed">Der Wille von %s ist zu stark.</string>
+    <string name="Possess_Possessed">{0} wartet auf deine Anweisungen.</string>
+    <string name="Possess_PossessionFailed">Der Wille von {0} ist zu stark.</string>
     <string name="Potential_Txt">%s der Macht</string>
     <string name="PotionBelt_Info">Dieser starke Ledergürtel ist fähig alle deine Tränke zu halten, während es sie vor Schütteln und Frost schützt.</string>
     <string name="PotionBelt_Name">Trankgürtel</string>
@@ -2978,6 +2978,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndMovieTheatre_Thank_You">Danke, dass du teilgenommen hast!</string>
     <string name="WndMovieTheatre_Title">Kino</string>
     <string name="WndMovieTheatre_Watch">Werbung ansehen</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">Tier auswählen</string>
     <string name="WndPlayGames_BackupProgress">Sichere Spielfortschritt</string>

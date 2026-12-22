@@ -474,7 +474,7 @@
     <string name="CharAction_Steal">훔치다</string>
     <string name="CharAction_Take">가지다</string>
     <string name="CharAction_Taunt">도발</string>
-    <string name="CharInfo_Level">%1$d 레벨 %2$s입니다.</string>
+    <string name="CharInfo_Level">{0} 레벨 {1}입니다.</string>
     <string name="Char_Defeat">{0:subj} {1:obj} 죽였다.</string>
     <string name="Char_Hit">{0:subj} {1:obj} 때렸습니다.</string>
     <string name="Char_Kill">{0:subj} 당신을 죽였습니다...</string>
@@ -504,7 +504,7 @@
     <string name="ChargrilledMeat_Name">익힌 고기</string>
     <string name="CharmBuff_Info">정신과 육체가 매혹되었다!</string>
     <string name="CharmBuff_Name">매혹</string>
-    <string name="CharmSpell_Cast">%s 매혹되었다.</string>
+    <string name="CharmSpell_Cast">{0} 매혹되었다.</string>
     <string name="CharmSpell_Info">모두 사랑이 필요하죠, 그렇죠?</string>
     <string name="CharmSpell_Name">매혹</string>
     <string name="Chasm_Chasm">틈</string>
@@ -943,7 +943,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Halls_TileWater">차가운 용암</string>
     <string name="Haste_Info">신속은 사용자가 극도로 빠른 속도로 이동할 수 있게 해주어 마치 주변의 모든 것이 정지해 있는 것처럼 보이게 합니다. 이러한 신속은 많은 에너지를 소비하므로 오직 짧은 시간 동안만 사용할 수 있습니다.\n\n숙련된 마스터들은 더 오랜 시간 동안 신속 상태를 유지할 수 있습니다.</string>
     <string name="Haste_Name">극한의 신속</string>
-    <string name="Heal_Cast">%s이(가) 치유되었습니다.</string>
+    <string name="Heal_Cast">{0}이(가) 치유되었습니다.</string>
     <string name="Heal_Info">Menyembuhkan luka.</string>
     <string name="Heal_Name">치유</string>
     <string name="HealerNPC_Desc">어째서인지 마법봉을 만드는 누군가와 닮은 노인이다.</string>
@@ -1675,8 +1675,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Possess_CantPossessSelf">자신을 목표로 할 수 없습니다.</string>
     <string name="Possess_Info">정신을 지배하는 흑마법은 시전자로 하여금 대부분의 생명체의 의지를 제 뜻대로 조종할 수 있게 합니다</string>
     <string name="Possess_Name">정신 지배</string>
-    <string name="Possess_Possessed">%s는 당신의 명령을 기다리고 있습니다.</string>
-    <string name="Possess_PossessionFailed">%s의 의지는 조종당하기엔 너무 강했습니다!</string>
+    <string name="Possess_Possessed">{0}는 당신의 명령을 기다리고 있습니다.</string>
+    <string name="Possess_PossessionFailed">{0}의 의지는 조종당하기엔 너무 강했습니다!</string>
     <string name="Potential_Txt">전격의 %s</string>
     <string name="PotionBelt_Info">이 튼튼한 가죽 벨트는 깨지기 쉬운 여러 물약들이 동파하는 것을 방지하며 보관할 수 있습니다.</string>
     <string name="PotionBelt_Name">물약 벨트</string>

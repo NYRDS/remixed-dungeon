@@ -43,6 +43,7 @@ ROLES = {
     "Mob_PetDied": [""],
     "Mob_Cannot_Be_Pet": [""],
     "Mob_ItemUse": ["", "obj"],
+    "CharInfo_Level": [None, ""],             # the level, then the char
     # ---- lua call sites (bd qhje step 2) ----
     "Potion_ItemFliesAway": [""],
     "Potion_RuneDissaperaed": [""],           # pl: gen after "z"
@@ -68,6 +69,14 @@ ROLES = {
     "WndInfoItem_Inside": [""],
     "Char_OutParalysis": ["obj"],
     "Spells_SummonLimitReached": ["", None],  # the limit is a plain number
+    # the spell-cast lines: the target is the subject
+    "Heal_Cast": [""],
+    "CharmSpell_Cast": [""],
+    "Anesthesia_Cast": [""],
+    "BlessingSpell_Cast": [""],
+    "Calm_Cast": [""],
+    "Possess_Possessed": [""],
+    "Possess_PossessionFailed": [""],  # the will OF <x>: gen in the slavic locales
     "Mob_ReadyForOrder": [""],
     "Stylus_Inscribed": ["obj", "obj"],       # second: per language (STYLUS_ARMOR)
     "ChaosCrystal_ScrollFused": [""],
@@ -126,6 +135,10 @@ ROLES_LOCALE = {
     ("values-ru", "Carcass_Necromancy"): ["gen"],
     ("values-uk", "Carcass_Necromancy"): ["gen"],
     ("values-pl", "Carcass_Necromancy"): ["gen"],
+    ("values-ru", "Possess_PossessionFailed"): ["gen"],
+    ("values-uk", "Possess_PossessionFailed"): ["gen"],
+    ("values-pl", "Possess_PossessionFailed"): ["gen"],
+    ("values-tr", "Possess_PossessionFailed"): ["gen"],
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
 # third argument of Char_Stole ("stole an item from <victim>")
@@ -161,6 +174,8 @@ OVERRIDES = {
     # pl "została ulepszona" is feminine over an item of any gender -> the
     # impersonal -no form
     ("values-pl", "ArmorKit_Upgraded"): "Dzięki zestawowi narzędzi ulepszono: {0}",
+    # pl "To jest poziom %1$d %2$s" is word-by-word English: reworded
+    ("values-pl", "CharInfo_Level"): "To jest {1} na poziomie {0}.",
     # ru "с %s" asks for the instrumental: regrouped on the genitive instead
     ("values-ru", "WndItemAlchemy_Title"): "Рецепты алхимии для предмета {0}",
     # ru "что _%s_ был продолжением" binds the copula to the weapon's gender ->
@@ -207,12 +222,18 @@ SUFFIX_VARIANTS = {
     "values-ru": {
         # "%s впал в неистовство!" binds the past tense to the brute
         "Brute_Enraged": {"_n": "{0} впало в неистовство!", "_f": "{0} впала в неистовство!"},
+        "Heal_Cast": {"_f": "{0} исцелена.", "_n": "{0} исцелено."},
+        "CharmSpell_Cast": {"_f": "{0} очарована.", "_n": "{0} очаровано."},
     },
     "values-uk": {
-        "Brute_Enraged": {"_n": "{0} впало у несамовитість!", "_f": "{0} впала у несамовитість!"},
+        "Brute_Enraged": {"_n": "{0} розлютилося!", "_f": "{0} розлютилася!"},
+        "Heal_Cast": {"_f": "{0} загоєна.", "_n": "{0} загоєно."},
+        "CharmSpell_Cast": {"_f": "{0} закохнена.", "_n": "{0} закохнене."},
     },
     "values-pl": {
         "Brute_Enraged": {"_n": "{0} wpadło w szał!", "_f": "{0} wpadła w szał!"},
+        "Heal_Cast": {"_f": "{0} jest leczona.", "_n": "{0} jest leczone."},
+        "CharmSpell_Cast": {"_m": "{0} zostało urokliwy.", "_f": "{0} została urokliwa."},
     },
 }
 

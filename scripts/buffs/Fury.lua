@@ -27,7 +27,7 @@ return buff.init{
 
     attachVisual = function(self, buff)
         local target = buff.target
-        RPD.GLog:w(RPD.JavaUtils:format(RPD.textById("Brute_Enraged"), { target:getName() }), {})
+        RPD.GLog:w(RPD.Nlg:luaMsg1("Brute_Enraged", target:getGender(), target), {})
         target:showStatus(RPD.CharSprite.NEGATIVE, RPD.textById("Brute_StaEnraged"))
     end
 }

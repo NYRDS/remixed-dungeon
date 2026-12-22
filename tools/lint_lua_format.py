@@ -16,6 +16,16 @@ Rules (lua call sites):
   E1  `RPD.textById(...):format(...)` / `textById(...):format(...)` /
       `StringsManager:maybeId(...):format(...)` — raw format on a text lookup.
   E2  `string.format(RPD.textById(...), ...)` — same via string.format.
+  E8  sentence assembly in lua: `string.format` / `:format` whose format
+      argument is a variable holding an RPD.format / textById / maybeId /
+      JavaUtils:format result, and `..` concatenation where an operand is a
+      `:name()` / `:getName()` / `.name` call and another operand is
+      sentence text (a literal with a space and a letter). "\n" paragraph
+      joins, id construction, label + number shapes stay allowed.
+  E9  `RPD.format` / `RPD.glog*` / `:say` / `:yell` given a `:name()` /
+      `:getName()` / `.name` / `:toString()` argument while the message id is
+      a slot template ({n}) — the entity itself is the argument (the slot
+      resolves the grammatical role), never the plain name.
   E6  java FQN string literal matching no class in any source set — the
       wrong-package disease (12-19 QA: wndSettings.lua bound com.nyrds
       WndPlayerId/WndTranslationLoad while the classes live in com.watabou;
@@ -140,7 +150,127 @@ def line_of(src, idx):
     return src.count('\n', 0, idx) + 1
 
 
-def lint_file(path):
+# ---- E8/E9: sentence assembly in lua (bd qhje) ----
+
+NAME_CALL = re.compile(r'(?::\s*(?:get_?[Nn]ame|name|toString)\s*\(\s*\)|(?<!\.)\.\s*name\b(?!\s*[_.\w]))')
+# a sentence-ish literal: a space and a run of two or more letters (prose,
+# not an id/label token like "x " or a bare identifier)
+PROSE_LITERAL = re.compile(r'"[^"\\\n]*\s[A-Za-zÀ-ÿа-яА-ЯёЁ]{2,}[^"\\\n]*"')
+SLOT_TEMPLATE = re.compile(r'\{\d+(?::[^}]+)?\}')
+
+# debug / example scaffolding is out of scope for the sentence rules
+DEBUG_FILE = re.compile(r'(?:^|/)(?:Test[A-Za-z0-9_]*|.*Example[A-Za-z0-9_]*|.*Probe[A-Za-z0-9_]*)\.lua$|(?:^|/)test/')
+
+_slot_ids_cache = None
+
+
+def slot_template_ids(res_dir):
+    """id -> set of slot positions that carry a grammatical role ({n:role}).
+    A bare {n} slot takes already-formed text, so a plain name is fine there;
+    only a role slot demands the entity (it resolves the grammatical form)."""
+    global _slot_ids_cache
+    if _slot_ids_cache is not None:
+        return _slot_ids_cache
+    ids = {}
+    entry = re.compile(r'<string name="([^"]+)"[^>]*>(.*?)</string>', re.S)
+    slot = re.compile(r'\{(\d+)(?::([A-Za-z_#0-9]+))?\}')
+    for name in ('strings_all.xml', 'strings_not_translate.xml'):
+        f = os.path.join(res_dir, 'values', name)
+        if not os.path.isfile(f):
+            continue
+        for m in entry.finditer(open(f, encoding='utf8', errors='replace').read()):
+            for sm in slot.finditer(m.group(2)):
+                if sm.group(2) and not sm.group(2).startswith('#'):
+                    ids.setdefault(m.group(1), set()).add(int(sm.group(1)))
+    _slot_ids_cache = ids
+    return ids
+
+
+def split_args(src, open_idx):
+    """Top-level comma-separated argument strings of the call opening at src[open_idx]."""
+    close_idx = match_paren(src, open_idx)
+    if close_idx < 0:
+        return None, []
+    body = src[open_idx + 1: close_idx]
+    args, depth, start = [], 0, 0
+    in_str = None
+    for i, c in enumerate(body):
+        if in_str:
+            if c == in_str and (i == 0 or body[i - 1] != '\\'):
+                in_str = None
+            continue
+        if c in '"\'':
+            in_str = c
+        elif c in '({[':
+            depth += 1
+        elif c in ')}]':
+            depth -= 1
+        elif c == ',' and depth == 0:
+            args.append(body[start:i])
+            start = i + 1
+    args.append(body[start:])
+    return close_idx, [a.strip() for a in args if a.strip()]
+
+
+def lint_sentences(path, src, slot_ids):
+    """E8 + E9 over one lua source."""
+    errors = []
+    bare = re.sub(r'--.*$', '', src, flags=re.M)   # comments out
+
+    # E8a: string.format / :format over a variable that holds an NLG result
+    nlg_vars = set()
+    for m in re.finditer(r'local\s+([A-Za-z_]\w*)\s*=\s*(?:.*?\b(?:RPD\s*\.\s*)?format\s*\(|'
+                         r'.*?(?:RPD\s*\.\s*)?textById\s*\(|.*?StringsManager\s*:\s*maybeId\s*\(|'
+                         r'.*?JavaUtils\s*:\s*format\s*\()', bare):
+        nlg_vars.add(m.group(1))
+    for m in re.finditer(r'string\s*\.\s*format\s*\(\s*([A-Za-z_]\w*)\b', bare):
+        if m.group(1) in nlg_vars:
+            errors.append((line_of(bare, m.start()), path,
+                           'E8 string.format over an NLG result variable "' + m.group(1)
+                           + '" - render through RPD.format / one slot template'))
+    for m in re.finditer(r'([A-Za-z_]\w*)\s*:\s*format\s*\(', bare):
+        if m.group(1) in nlg_vars:
+            errors.append((line_of(bare, m.start()), path,
+                           'E8 raw :format over an NLG result variable "' + m.group(1)
+                           + '" - render through RPD.format / one slot template'))
+
+    # E8b: sentence concatenation - a name call inside a .. chain that also
+    # carries sentence text ("\n" joins, id building and label+number are
+    # letter-free on their other side and stay allowed)
+    for line_match in re.finditer(r'[^\n]*\.\.[^\n]*', bare):
+        line = line_match.group(0)
+        if '..' not in line or not NAME_CALL.search(line):
+            continue
+        if PROSE_LITERAL.search(line):
+            errors.append((line_of(bare, line_match.start()), path,
+                           'E8 sentence built by concatenation with a name (use one slot template '
+                           'with the entity): ' + line.strip()[:80]))
+
+    # E9: a plain name passed into a ROLE slot of a slot template (a bare
+    # {n} takes already-formed text and a plain name is fine there)
+    for m in re.finditer(r'(?:RPD\s*\.\s*)?(?:format|glog\w*|plog\w*)\s*\(|:\s*(?:say|yell)\s*\(', bare):
+        open_p = bare.index('(', m.start())
+        _, args = split_args(bare, open_p)
+        if not args:
+            continue
+        first = args[0]
+        id_match = re.search(r'"([A-Za-z0-9_]+)"', first)
+        if not id_match or id_match.group(1) not in slot_ids:
+            continue
+        roles = slot_ids[id_match.group(1)]
+        for pos, arg in enumerate(args[1:]):
+            if pos not in roles:
+                continue
+            if NAME_CALL.search(arg) and 'indefinite' not in arg:
+                slot_desc = '{' + str(pos) + ':role}'
+                errors.append((line_of(bare, open_p), path,
+                               'E9 plain name into a role slot ' + slot_desc + ' of "'
+                               + id_match.group(1) + '" - pass the entity (RPD.format("'
+                               + id_match.group(1) + '", item)) so the role resolves: ' + arg[:60]))
+    return errors
+
+
+def lint_file(path, slot_ids=frozenset()):
     errors, warnings = [], []
     src = open(path, encoding='utf8', errors='replace').read()
 
@@ -211,15 +341,19 @@ def lint_file(path):
             continue                      # java String.format: %n$-safe by definition
         warnings.append((line_of(src, i), path, 'W1 format on variable receiver: ' + receiver[:60]))
 
+    # E8/E9: sentence assembly - skipped for the debug / example scaffolding
+    if not DEBUG_FILE.search(path.replace(os.sep, '/')):
+        errors += lint_sentences(path, src, slot_ids)
+
     return errors, warnings
 
 
-def lint_roots(roots):
+def lint_roots(roots, slot_ids=frozenset()):
     all_errors, all_warnings = [], []
     for root in roots:
         files = sorted(glob.glob(os.path.join(root, '**', '*.lua'), recursive=True))
         for f in files:
-            e, w = lint_file(f)
+            e, w = lint_file(f, slot_ids)
             all_errors += e
             all_warnings += w
     return all_errors, all_warnings
@@ -374,10 +508,12 @@ def main():
     if lua_only:
         args = args[1:]
     roots = args if args else ['scripts']
-    errors, warnings = lint_roots(roots)
+    res_dir = 'RemixedDungeon/src/main/res'
+    # E9 needs the slot-template inventory of the default locale
+    slot_ids = slot_template_ids(res_dir) if os.path.isdir(res_dir) else frozenset()
+    errors, warnings = lint_roots(roots, slot_ids)
     scanned = list(roots)
     if not lua_only:
-        res_dir = 'RemixedDungeon/src/main/res'
         if os.path.isdir(res_dir):
             e, w = check_strings(res_dir, roots[0] if roots else 'scripts')
             errors += e

@@ -926,7 +926,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 	public void summoningRead(@NotNull Char reader) {
 		Level level = Dungeon.level;
 		if (level.isBossLevel() || !level.cellValid(level.randomRespawnCell())) {
-			GLog.w(Utils.format(R.string.Using_Failed_Because_Magic, name()));
+			GLog.w(Utils.format(R.string.Using_Failed_Because_Magic, this));
 			return;
 		}
 		int cell = level.getEmptyCellNextTo(reader.getPos());
@@ -936,7 +936,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 			if (mob.canBePet()) {
 				Mob.makePet(mob, reader.getId());
 			} else {
-				GLog.w(Utils.format(R.string.Mob_Cannot_Be_Pet, mob.getName()));
+				GLog.w(Utils.format(R.string.Mob_Cannot_Be_Pet, mob));
 			}
 			CharUtils.appear(mob, cell);
 		} else {
@@ -1570,7 +1570,7 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         }
 
         if (owner == Dungeon.hero() && owner.isAlive()) {
-            GLog.n(StringsManager.getVar(R.string.Item_PackFull), name());
+            GLog.n(StringsManager.getVar(R.string.Item_PackFull), this);
         }
 
         setOwner(CharsList.DUMMY);

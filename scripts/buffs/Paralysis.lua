@@ -26,8 +26,7 @@ return buff.init{
         if RPD.Random:Int(dmg) >= RPD.Random:Int(target:hp()) then
             buff:detach()
             if RPD.CharUtils:isVisible(target) then
-                RPD.GLog:i(RPD.JavaUtils:format(RPD.textById("Char_OutParalysis"),
-                    { target:getName_objective() }), {})
+                RPD.GLog:i(RPD.format(RPD.textById("Char_OutParalysis"), target), {})
             end
         end
         return dmg

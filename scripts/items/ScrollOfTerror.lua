@@ -28,7 +28,7 @@ return scroll.init{
         if count == 0 then
             RPD.glog(RPD.textById("ScrollOfTerror_Info1"))
         elseif count == 1 then
-            RPD.glog(RPD.format(RPD.textById("ScrollOfTerror_Info2"), affected:getName()))
+            RPD.glog(RPD.format(RPD.textById("ScrollOfTerror_Info2"), affected))
         else
             RPD.glog(RPD.textById("ScrollOfTerror_Info3"))
         end

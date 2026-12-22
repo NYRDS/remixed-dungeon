@@ -15,7 +15,7 @@ return hero.init{
                     badWeapon = chr:getSecondaryWeapon()
                 end
                 if badWeapon:valid() then
-                    chr:yell(RPD.format("Accuracy_DecreasedDoctor", badWeapon:name()))
+                    chr:yell(RPD.format("Accuracy_DecreasedDoctor", badWeapon))
                 else
                     chr:yell(RPD.textById("Accuracy_DecreasedDoctorBareHands"))
                 end

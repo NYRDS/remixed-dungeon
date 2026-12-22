@@ -361,7 +361,7 @@ public class InterlevelScene extends PixelScene {
             return;
         }
         EventCollector.logException(cause,"rescue failed");
-        error = Utils.format("Sorry, but something terrible happens with backup save for %s\n",Dungeon.heroClass.name());
+        error = Utils.format(R.string.Interlevel_BackupSaveError, Dungeon.heroClass.name());
     }
 
     private boolean tryLoadFromSlot(String slot) {

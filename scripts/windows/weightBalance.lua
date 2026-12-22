@@ -22,7 +22,7 @@ local function apply(stone, weapon, forSpeed)
     stone:detach(owner:getBelongings().backpack)
 
     RPD.ItemUtils:imbueWeapon(weapon, forSpeed)
-    RPD.glogp(RPD.format(forSpeed and "Weightstone_Fast" or "Weightstone_Accurate", weapon:name()))
+    RPD.glogp(RPD.format(forSpeed and "Weightstone_Fast" or "Weightstone_Accurate", weapon))
 
     owner:doOperate(TIME_TO_APPLY)
     RPD.playSound("snd_miss") -- Assets.SND_MISS
@@ -43,7 +43,7 @@ function weightBalance.show(weapon, stone)
     local rows = {
         -- the java window kept the title bar at the window edge, inset text and buttons
         { icon = weapon, title = RPD.JavaUtils:capitalize(weapon:toString()), dx = -GAP },
-        { text = RPD.format("Weightstone_WndChoice", weapon:name()) },
+        { text = RPD.format("Weightstone_WndChoice", weapon) },
     }
     -- offer() returns nothing for an already-chosen way
     for _, row in ipairs({ offer("Weightstone_WndSpeed", true), offer("Weightstone_WndAccuracy", false) }) do

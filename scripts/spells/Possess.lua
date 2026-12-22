@@ -27,14 +27,14 @@ return spell.init{
     castOnChar = function(self, spell, caster, target)
 
         if not target:canBePet() then
-            RPD.glogn("Possess_PossessionFailed",target:getName())
+            RPD.glogn(RPD.Nlg:luaMsg1("Possess_PossessionFailed",target:getGender(),target))
             return true
         end
 
         RPD.Mob:makePet(target, caster)
         target:setState(RPD.MobAi:getStateByTag("ControlledAi"))
         RPD.Dungeon.hero:setControlTarget(target)
-        RPD.glogp("Possess_Possessed",target:getName())
+        RPD.glogp(RPD.Nlg:luaMsg1("Possess_Possessed",target:getGender(),target))
         return true
 
     end

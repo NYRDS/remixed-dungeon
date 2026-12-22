@@ -74,7 +74,7 @@
     <string name="AnesthesiaBuff_Info">Не чувствует боли и не просыпается от атак, но всё ещё получает урон.</string>
     <string name="AnesthesiaBuff_Name">Анестезия</string>
     <string name="AnesthesiaBuff_Name_Objective">Анестезию</string>
-    <string name="Anesthesia_Cast">%s погружается в глубокий сон без сновидений.</string>
+    <string name="Anesthesia_Cast">{0} погружается в глубокий сон без сновидений.</string>
     <string name="Anesthesia_Info">Вызывает глубокий, неестественный сон у вашей цели. Даже самые жестокие атаки не разбудят её от этого сна.</string>
     <string name="Anesthesia_Name">Анестезия</string>
     <string name="Anesthesia_Name_Objective">Анестезию</string>
@@ -354,7 +354,7 @@
     <string name="Bleeding_Death">Ты истёк кровью...</string>
     <string name="BlessedBuff_Info">Да прибудет точность и уклонение для тех, кого коснулось благословение!</string>
     <string name="BlessedBuff_Name">Благословлён</string>
-    <string name="BlessingSpell_Cast">%s получает благословение.</string>
+    <string name="BlessingSpell_Cast">{0} получает благословение.</string>
     <string name="BlessingSpell_Info">Тихая молитва, окутывающая любую душу благодатью: на некоторое время улучшаются атака и защита. Нечисть не вместит её — нежить и демоны вместо этого отягощаются святым словом.</string>
     <string name="BlessingSpell_Name">Благословение</string>
     <string name="BlindnessBuff_Info">Полностью ослеплен, разве что слышны звуки вокруг.</string>
@@ -414,7 +414,7 @@
     <string name="CagedKobold_Name_Gen">заточённого кобольда</string>
     <string name="CagedKobold_Name_Objective">заточённого кобольда</string>
     <string name="CagedKobold_Quest_End">О, спасибо тебе большое! Как ты смог отыскать ключ? Ты... ты уничтожил орудие?! Невероятно! Знаешь что, я обещал помочь, и я кое-что придумал. Пока всё не уляжется, я побуду у тебя. *Заточённый Кобольд превратился в свечу</string>
-    <string name="Calm_Cast">%s успокаивается.</string>
+    <string name="Calm_Cast">{0} успокаивается.</string>
     <string name="Calm_Info">Вокруг так много злобы и агрессии, давайте поможем им.</string>
     <string name="Calm_Name">Успокоение</string>
     <string name="CandleOfMindVision_Info">Выглядит как обычная свеча, странно найти нечто подобное в опасном подземелье. Самое странное что она очень тёплая, хотя её не зажигали.</string>
@@ -529,7 +529,7 @@
     <string name="CharAction_Steal">украсть</string>
     <string name="CharAction_Take">взять</string>
     <string name="CharAction_Taunt">насмешка</string>
-    <string name="CharInfo_Level">Это существо: %2$s уровня %1$d.</string>
+    <string name="CharInfo_Level">Это существо: {1} уровня {0}.</string>
     <string name="Char_Defeat">{0} одолел {1:obj}</string>
     <string name="Char_Defeat_n">{0} одолело {1:obj}</string>
     <string name="Char_Defeat_f">{0} одолела {1:obj}</string>
@@ -577,7 +577,11 @@
     <string name="ChargrilledMeat_Name">приготовленное на углях мясо</string>
     <string name="CharmBuff_Info">Очарование помутняет разум.</string>
     <string name="CharmBuff_Name">Зачарован</string>
-    <string name="CharmSpell_Cast">%s очарован.</string>
+    <string name="CurseItem_AlreadyCursed">Этот предмет уже проклят!</string>
+    <string name="CurseItem_Cursed">Ты проклял свой предмет {0:obj}!</string>
+    <string name="CharmSpell_Cast">{0} очарован.</string>
+    <string name="CharmSpell_Cast_n">{0} очаровано.</string>
+    <string name="CharmSpell_Cast_f">{0} очарована.</string>
     <string name="CharmSpell_Info">Каждому нужно немного любви, ведь так?</string>
     <string name="CharmSpell_Name">Очарование</string>
     <string name="Chasm_Chasm">Пропасть</string>
@@ -1063,7 +1067,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Haste_Info">Спешка позволяет двигаться с настолько невообразимой скоростью что все вокруг выглядит замершим. Движение с такой скоростью требует огромного напряжения сил и возможно только на краткий период времени.\n\nВеликие мастера способны дольше выдерживать такую скорость.</string>
     <string name="Haste_Name">Неимоверная Спешка</string>
     <string name="Haste_Name_Objective">Неимоверную Спешку</string>
-    <string name="Heal_Cast">%s исцелён.</string>
+    <string name="Heal_Cast">{0} исцелён.</string>
+    <string name="Heal_Cast_n">{0} исцелено.</string>
+    <string name="Heal_Cast_f">{0} исцелена.</string>
     <string name="Heal_Info">Довольно полезное заклятье в Подземелье, верно?</string>
     <string name="Heal_Name">Исцеление</string>
     <string name="HealerNPC_Desc">Этот старик весьма походит на того, кто мог бы заниматься производством волшебных палочек.</string>
@@ -1877,8 +1883,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Possess_CantPossessSelf">Ты не можешь овладеть самим собой</string>
     <string name="Possess_Info">Тёмное искусство контроля над разумом позволит заклинателю сломить волю большинства существ.</string>
     <string name="Possess_Name">Одержимость</string>
-    <string name="Possess_Possessed">%s ожидает твоих приказов</string>
-    <string name="Possess_PossessionFailed">Воля %s слишком сильна</string>
+    <string name="Possess_Possessed">{0} ожидает твоих приказов</string>
+    <string name="Possess_PossessionFailed">Воля {0:gen} слишком сильна</string>
     <string name="Potential_Txt">%s потенциала</string>
     <string name="PotionBelt_Info">На этот крепкий кожаный пояс можно закрепить все твои зелья, также он не даст склянке лопнуть на морозе.</string>
     <string name="PotionBelt_Name">пояс для зелий</string>
@@ -3062,6 +3068,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndMovieTheatre_Thank_You">Спасибо вам за участие!</string>
     <string name="WndMovieTheatre_Title">Кинотеатр</string>
     <string name="WndMovieTheatre_Watch">посмотреть рекламу</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">Выберите питомца</string>
     <string name="WndPlayGames_BackupProgress">Сохранить Прогресс Игры</string>

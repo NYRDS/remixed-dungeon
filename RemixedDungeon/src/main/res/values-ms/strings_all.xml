@@ -66,7 +66,7 @@
     <string name="Anathema_Name">Anatema</string>
     <string name="AnesthesiaBuff_Info">Tidak merasai kesakitan dan tidak akan bangun dari serangan, tetapi masih menerima kerosakan.</string>
     <string name="AnesthesiaBuff_Name">Anestesia</string>
-    <string name="Anesthesia_Cast">%s terlelap ke dalam tidur yang mendalam dan tanpa mimpi.</string>
+    <string name="Anesthesia_Cast">{0} terlelap ke dalam tidur yang mendalam dan tanpa mimpi.</string>
     <string name="Anesthesia_Info">Menghasilkan tidur yang mendalam dan tidak wajar pada sasaran anda. Bahkan serangan yang paling keganasan tidak akan membangunkan mereka dari tidur ini.</string>
     <string name="Anesthesia_Name">Anestesia</string>
     <string name="Ankh_Info">Simbol purba keabadian yang dapat mengembalikan nyawa selepas kematian. Jika dibangkitkan semula semua item yang dimiliki akan hilang kecuali yang masih dipakai.</string>
@@ -314,7 +314,7 @@
     <string name="Bleeding_Death">Anda mati kerana pendarahan...</string>
     <string name="BlessedBuff_Info">Semoga ketepatan dan pengelakan datang kepada mereka yang disentuh berkat!</string>
     <string name="BlessedBuff_Name">Diberkati</string>
-    <string name="BlessingSpell_Cast">%s diberkati.</string>
+    <string name="BlessingSpell_Cast">{0} diberkati.</string>
     <string name="BlessingSpell_Info">Doa yang tenang yang membungkus jiwa dalam keberkatan: serangan dan pertahanan diperbaiki untuk sementara. Najis tidak boleh menerimanya — makhluk tak bertubuh dan iblis dibebani oleh kata suci.</string>
     <string name="BlessingSpell_Name">Berkah</string>
     <string name="BlindnessBuff_Info">Sepenuhnya dibutakan, hanya bunyi di sekeliling yang boleh didengar.</string>
@@ -364,7 +364,7 @@
     <string name="CagedKobold_Name_Objective">kobold terkurung</string>
     <string name="CagedKobold_Quest_End">Oh, terima kasih, terima kasih banyak-banyak! Macamana kamu jumpa kunci ini? Kamu...kamu berjaya musnahkan senjata tu?! Hebat! tahu tak, aku akan bantu kamu, dan aku tahu langkah terbaik ialah mengikut kamu buat masa ini. Kobold terkurung bertukar menjadi lilin</string>
 
-    <string name="Calm_Cast">%s menjadi tenang.</string>
+    <string name="Calm_Cast">{0} menjadi tenang.</string>
     <string name="Calm_Info">Di sini ada banyak makhluk yang marah, mari kita bantu mereka.</string>
     <string name="Calm_Name">Tenang</string>
     <string name="CandleOfMindVision_Info">Rupanya seperti lilin biasa, anda tidak menjangka ia boleh ditemui dalam kurungan bawah tanah ini. Yang peliknya lilin ini berasa suam bila dipegang walaupun belum lagi dinyalakan.</string>
@@ -472,7 +472,7 @@
     <string name="CharAction_Steal">curi</string>
     <string name="CharAction_Take">ambil</string>
     <string name="CharAction_Taunt">provokasi</string>
-    <string name="CharInfo_Level">Ini adalah level %1$d %2$s.</string>
+    <string name="CharInfo_Level">Ini adalah level {0} {1}.</string>
     <string name="Char_Defeat">{0} menewaskan {1:obj}</string>
     <string name="Char_Hit">{0} pukul {1:obj}</string>
     <string name="Char_Kill">{0} bunuh anda...</string>
@@ -502,7 +502,7 @@
     <string name="ChargrilledMeat_Name">daging dibakar dengan arang</string>
     <string name="CharmBuff_Info">Fikiran dan badan telah dipukau!</string>
     <string name="CharmBuff_Name">Dipukau</string>
-    <string name="CharmSpell_Cast">%s dibuai.</string>
+    <string name="CharmSpell_Cast">{0} dibuai.</string>
     <string name="CharmSpell_Info">Setiap orang berhak mendapat sedikit kasih sayang, bukan?</string>
     <string name="CharmSpell_Name">Pesona</string>
     <string name="Chasm_Chasm">Jurang</string>
@@ -938,7 +938,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Halls_TileWater">Lahar sejuk</string>
     <string name="Haste_Info">Kerenginan akan membolehkan pelaku bergerak dengan kelajuan yang sangat ekstrem sehingga segalanya di sekelilingnya akan nampak statik. Kerenginan ini akan menggunakan banyak tenaga jadi hanya boleh digunakan untuk tempoh masa yang singkat.\n\nPenguasa yang mahir mampu kekal dalam keadaan kerenginan selama tempoh yang lebih lama.</string>
     <string name="Haste_Name">Extreme Haste</string>
-    <string name="Heal_Cast">%s telah disembuhkan.</string>
+    <string name="Heal_Cast">{0} telah disembuhkan.</string>
     <string name="Heal_Info">Jurus ini agak berguna di Dungeon, bukan?</string>
     <string name="Heal_Name">Sembuh</string>
     <string name="HealerNPC_Desc">Orang tua, kelihatan beliau seperti pembuat tongkat sakti.</string>
@@ -1663,8 +1663,8 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Possess_CantPossessSelf">Anda tidak boleh merasuki diri anda sendiri</string>
     <string name="Possess_Info">Seni kegelapan mengawal minda yang membolehkan penyihir mengawal kehendak kebanyakan makhluk</string>
     <string name="Possess_Name">Rasuk</string>
-    <string name="Possess_Possessed">%s menunggu perintah anda</string>
-    <string name="Possess_PossessionFailed">Semangat  %s terlalu kuat</string>
+    <string name="Possess_Possessed">{0} menunggu perintah anda</string>
+    <string name="Possess_PossessionFailed">Semangat  {0} terlalu kuat</string>
     <string name="Potential_Txt">%s potensi</string>
     <string name="PotionBelt_Info">Tali pinggang kulit yang tebal ini dapat menyimpan semua posyen anda serta melindunginya dari pecah kerana faktor kesejukan.</string>
     <string name="PotionBelt_Name">tali pinggang posyen</string>

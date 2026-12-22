@@ -50,7 +50,7 @@ end
 
 -- a select-button label: "Name HP: x/y" (java WndPetSelect.getPetDisplayName)
 function petInventory.petButtonLabel(pet)
-	return string.format("%s %s", pet:getName(), RPD.format("WndPetSelect_HP", pet:hp(), pet:ht()))
+	return RPD.format("WndPetSelect_PetLabel", pet, pet:hp(), pet:ht())
 end
 
 -- the equippability badge of one grid cell (java EquipableItem.equipBadge):

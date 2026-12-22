@@ -472,28 +472,28 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     @LuaInterface
     public void yell(int str) {
-        GLog.n(StringsManager.getVar(R.string.Mob_Yell), getName(), StringsManager.getVar(str));
+        GLog.n(StringsManager.getVar(R.string.Mob_Yell), this, StringsManager.getVar(str));
     }
 
 
     @LuaInterface
     public void yell(String str) {
-        GLog.n(StringsManager.getVar(R.string.Mob_Yell), getName(), StringsManager.maybeId(str));
+        GLog.n(StringsManager.getVar(R.string.Mob_Yell), this, StringsManager.maybeId(str));
     }
 
     @LuaInterface
     public void say(String str) {
-        GLog.i(StringsManager.getVar(R.string.Mob_Yell), getName(), StringsManager.maybeId(str));
+        GLog.i(StringsManager.getVar(R.string.Mob_Yell), this, StringsManager.maybeId(str));
     }
 
     @LuaInterface
     public void yell(String str, int index) {
-        GLog.n(StringsManager.getVar(R.string.Mob_Yell), getName(), StringsManager.maybeId(str, index));
+        GLog.n(StringsManager.getVar(R.string.Mob_Yell), this, StringsManager.maybeId(str, index));
     }
 
     @LuaInterface
     public void say(String str, int index) {
-        GLog.i(StringsManager.getVar(R.string.Mob_Yell), getName(), StringsManager.maybeId(str, index));
+        GLog.i(StringsManager.getVar(R.string.Mob_Yell), this, StringsManager.maybeId(str, index));
     }
 
     @LuaInterface
@@ -584,9 +584,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                 String defense = enemy.defenseVerb();
                 enemy.showStatus(CharSprite.NEUTRAL, defense);
                 if (this == Dungeon.hero()) {
-                    GLog.i(StringsManager.getVar(R.string.Char_YouMissed), enemy.getName(), defense);
+                    GLog.i(StringsManager.getVar(R.string.Char_YouMissed), enemy, defense);
                 } else {
-                    GLog.i(StringsManager.getVar(R.string.Char_SmbMissed), enemy.getName(), defense, getName());
+                    GLog.i(StringsManager.getVar(R.string.Char_SmbMissed), enemy, defense, this);
                 }
 
                 Sample.INSTANCE.play(Assets.SND_MISS);
@@ -2382,11 +2382,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         }
 
         if (!Util.isDebug()) {
-            return description + "\n\n" + String.format(StringsManager.getVar(R.string.CharInfo_Level), lvl(), name());
+            return description + "\n\n" + Utils.format(R.string.CharInfo_Level, lvl(), this);
         }
 
         return description + "\n\n"
-                + String.format(StringsManager.getVar(R.string.CharInfo_Level), lvl(), name()) + "\n\n"
+                + Utils.format(R.string.CharInfo_Level, lvl(), this) + "\n\n"
                 + Utils.format("id: %d owner: %d", getId(), getOwnerId());
     }
 
@@ -2695,7 +2695,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     public void onHeroDeath() {
         if (isBoss()) {
-            Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.BOSS), getName(), Dungeon.depth));
+            Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.BOSS), this, Dungeon.depth));
         } else {
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB),
                     Utils.indefinite(getName()), Dungeon.depth));

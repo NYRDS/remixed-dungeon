@@ -18,7 +18,7 @@ return mob.init{
                 local item  = items:get(math.random(0,items:size()-1))
                 item:removeItemFrom(enemy)
                 self:loot(item)
-                RPD.glog("%s stole %s from %s", self:name(), item:name(), enemy:name())
+                RPD.glogn(RPD.format("Char_Stole", self, item, enemy))
                 RPD.setAi(self, "ThiefFleeing")
             end
         end

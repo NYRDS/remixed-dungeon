@@ -39,7 +39,7 @@ return spell.init{
 
         target:getSprite():emitter():burst(RPD.Sfx.ShaftParticle.GOLD_FACTORY, 6)
         RPD.playSound("snd_ray")
-        RPD.glogp("BlessingSpell_Cast", target:getName())
+        RPD.glogp(RPD.Nlg:luaMsg1("BlessingSpell_Cast", target:getGender(), target))
         return true
     end
 }

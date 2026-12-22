@@ -38,7 +38,7 @@ return itemLib.init{
                 owner:getSprite():centerEmitter():start(
                     RPD.Sfx.Speck:factory(RPD.Sfx.Speck.KIT), 0.05, 10)
 
-                RPD.glogw(RPD.format("ArmorKit_Upgraded", armor:name()))
+                RPD.glogw(RPD.format("ArmorKit_Upgraded", armor))
 
                 local classArmor = RPD.ClassArmor:upgrade(owner, armor)
                 if owner:getItemFromSlot(RPD.Slot.ARMOR) == armor then

@@ -26,7 +26,7 @@ return spell.init{
 
     castOnChar = function(self, spell, caster, chr)
         RPD.affectBuff(chr, RPD.Buffs.Sleep, caster:skillLevel()):setSource(caster)
-        RPD.glogp("Calm_Cast", chr:getName())
+        RPD.glogp(RPD.Nlg:luaMsg1("Calm_Cast", chr:getGender(), chr))
         return true
     end
 }

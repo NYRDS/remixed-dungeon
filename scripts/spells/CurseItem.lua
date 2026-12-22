@@ -29,13 +29,13 @@ return spell.init{
             if item then
                 -- Check if the item is already cursed
                 if item:isCursed() then
-                    RPD.glog("That item is already cursed!")
+                    RPD.glogn("CurseItem_AlreadyCursed")
                 else
                     -- Curse the selected item
                     item:setCursed(true);
                     item:setCursedKnown(true);
 
-                    RPD.glog("You have cursed your " .. item:name() .. "!")
+                    RPD.glogn(RPD.format("CurseItem_Cursed", item))
                     
                     -- Apply a visual effect
                     RPD.zapEffect(chr:getPos(), chr:getPos(), "RPD.Sfx.ShadowParticle")

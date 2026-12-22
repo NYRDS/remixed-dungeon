@@ -71,7 +71,7 @@ public class TradeHelper {
     }
 
     public static String buyTitle(Item item, ItemOwner shop) {
-        return Utils.format(R.string.WndTradeItem_Sale, item.toString(), buyPrice(item, shop));
+        return Utils.format(R.string.WndTradeItem_Sale, item, buyPrice(item, shop));
     }
 
     // --- transactions (was WndTradeItem.buy/sell minus the UI) ---
@@ -87,7 +87,7 @@ public class TradeHelper {
         int price = buyPrice(bought, shop);
         Dungeon.hero().spendGold(price);
 
-        GLog.i(StringsManager.getVar(R.string.WndTradeItem_Bought), bought.name(), price);
+        GLog.i(StringsManager.getVar(R.string.WndTradeItem_Bought), bought, price);
 
         if (!bought.doPickUp(Dungeon.hero())) {
             bought.doDrop(Dungeon.hero());
@@ -109,7 +109,7 @@ public class TradeHelper {
         int price = sellPrice(sold, shop);
         new Gold(price).doPickUp(customer);
 
-        GLog.i(StringsManager.getVar(R.string.WndTradeItem_Sold), sold.name(), price);
+        GLog.i(StringsManager.getVar(R.string.WndTradeItem_Sold), sold, price);
         return sold == item ? 1 : 0;
     }
 

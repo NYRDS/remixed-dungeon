@@ -59,6 +59,11 @@ jobs:
       - name: NLG templates converted
         run: python3 tools/nlg_migrate_templates.py . --check
 
+      # bd qhje: no new java call site may pass a plain name into a formatted
+      # message - every remaining site lives in tools/nlg_java_audit_allowlist.txt
+      - name: NLG java call-site audit
+        run: python3 tools/nlg_java_audit.py
+
       - name: NLG name forms
         run: python3 tools/nlg_forms.py --check
 

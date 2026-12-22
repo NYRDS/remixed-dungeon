@@ -72,7 +72,7 @@
     <string name="AncientSpellBook_Name">antico libro degli incantesimi</string>
     <string name="AnesthesiaBuff_Info">Non sente dolore e non si sveglia dagli attacchi, ma subisce comunque danni.</string>
     <string name="AnesthesiaBuff_Name">Anestesia</string>
-    <string name="Anesthesia_Cast">%s cade in un sonno profondo e senza sogni.</string>
+    <string name="Anesthesia_Cast">{0} cade in un sonno profondo e senza sogni.</string>
     <string name="Anesthesia_Info">Mély, természetes alvást idéz elő az áldozatodon. Még a legerősebb támadások sem ébresztik fel ebből az álomból.</string>
     <string name="Anesthesia_Name">Anestesia</string>
     <string name="Ankh_Info">Questo antico simbolo di immortalità garantisce una capacità di tornare in vita dopo la morte. Al momento della risurrezione tutti gli oggetti non equipaggiati andranno persi.</string>
@@ -343,7 +343,7 @@
     <string name="Bleeding_Death">Hai sanguinato a morte...</string>
     <string name="BlessedBuff_Info">Che precisione e scatto vengano per coloro che sono toccati dalla benedizione!</string>
     <string name="BlessedBuff_Name">Benedetto</string>
-    <string name="BlessingSpell_Cast">%s è benedetto.</string>
+    <string name="BlessingSpell_Cast">{0} è benedetto.</string>
     <string name="BlessingSpell_Info">Una preghiera silenziosa che avvolge qualsiasi anima nella grazia: attacco e difesa migliorano per un po\'. Gli empi non possono riceverla — i non-morti e i demoni vengono invece oppressi dalla parola santa.</string>
     <string name="BlessingSpell_Name">Benedizione</string>
     <string name="BlindnessBuff_Info">Completamente accecato, si possono solo sentire i suoni intorno.</string>
@@ -396,7 +396,7 @@
     <string name="CagedKobold_Name_Indef">un coboldo in gabbia</string>
     <string name="CagedKobold_Name_Objective">coboldo in gabbia</string>
     <string name="CagedKobold_Quest_End">Oh, grazie, grazie mille! Come hai fatto a trovare la chiave? Tu... hai distrutto l\'arma?! È incredibile! Sai una cosa, ho detto che ti avrei aiutato, e penso di sapere il modo migliore per farlo. Starò con te per un po\'. * Il Kobold imprigionato si è trasformato in una candela</string>
-    <string name="Calm_Cast">%s si calma.</string>
+    <string name="Calm_Cast">{0} si calma.</string>
     <string name="Calm_Info">Ci sono molte creature aggravate in giro, aiutiamole.</string>
     <string name="Calm_Name">Calma</string>
     <string name="CandleOfMindVision_Info">Sembra una candela normale, niente che ti aspetteresti di trovare in una pericolosa sottoterra. Stranamente è piuttosto calda al tatto, nonostante non sia ancora stata accesa.</string>
@@ -504,7 +504,7 @@
     <string name="CharAction_Steal">rubare</string>
     <string name="CharAction_Take">prendi</string>
     <string name="CharAction_Taunt">provocazione</string>
-    <string name="CharInfo_Level">Questo è un %2$s di livello %1$d.</string>
+    <string name="CharInfo_Level">Questo è un {1} di livello {0}.</string>
     <string name="Char_Defeat">{0} ha sconfitto {1:obj}</string>
     <string name="Char_Defeat_p2">{0} hai sconfitto {1:indef}</string>
     <string name="Char_Hit">{0} colpisce {1:obj}</string>
@@ -537,7 +537,7 @@
     <string name="ChargrilledMeat_Name">carne grigliata</string>
     <string name="CharmBuff_Info">La mente e il corpo sono stati stregati!</string>
     <string name="CharmBuff_Name">Affascinato</string>
-    <string name="CharmSpell_Cast">%s è incantato.</string>
+    <string name="CharmSpell_Cast">{0} è incantato.</string>
     <string name="CharmSpell_Info">Ognuno merita un po\' d\'amore, vero?</string>
     <string name="CharmSpell_Name">Fascino</string>
     <string name="Chasm_Chasm">Baratro</string>
@@ -996,7 +996,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Halls_TileWater">Lava fredda</string>
     <string name="Haste_Info">La corsa permetterà al personaggio di muoversi con una velocità tale che tutto intorno a lui apparirà statico. Una tale fretta consumerà molta energia, quindi è possibile usarla solo per un breve periodo di tempo.\n\nI maestri esperti sono in grado di rimanere veloci per un periodo di tempo più lungo.</string>
     <string name="Haste_Name">Corsa Estrema</string>
-    <string name="Heal_Cast">%s è guarito.</string>
+    <string name="Heal_Cast">{0} è guarito.</string>
     <string name="Heal_Info">Un incantesimo piuttosto utile nel Dungeon, vero?</string>
     <string name="Heal_Name">Guarigione</string>
     <string name="HealerNPC_Desc">Un vecchio, sembra quasi qualcuno che potrebbe fabbricare bacchette magiche.</string>
@@ -1764,8 +1764,8 @@ Potrebbe bruciare?</string>
     <string name="Possess_CantPossessSelf">Non puoi possederti da solo</string>
     <string name="Possess_Info">L\'oscura arte del controllo mentale permette al lanciatore di piegare il volere di molte creature</string>
     <string name="Possess_Name">Possessione</string>
-    <string name="Possess_Possessed">%s sta attendendo i tuoi comandi</string>
-    <string name="Possess_PossessionFailed">La volontà di %s è troppo forte</string>
+    <string name="Possess_Possessed">{0} sta attendendo i tuoi comandi</string>
+    <string name="Possess_PossessionFailed">La volontà di {0} è troppo forte</string>
     <string name="Potential_Txt">%s del potenziale</string>
     <string name="PotionBelt_Info">Questo resistente cinturone di pelle è capace di conservare tutte le tue pozioni proteggendole dall\'infrangersi a causa del gelo.</string>
     <string name="PotionBelt_Name">cintura delle pozioni</string>

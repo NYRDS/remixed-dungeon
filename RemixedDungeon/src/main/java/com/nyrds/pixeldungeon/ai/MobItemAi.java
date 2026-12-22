@@ -60,7 +60,7 @@ public class MobItemAi {
 
             if (Dungeon.isCellVisible(mob.getPos())) {
                 GLog.i(StringsManager.getVar(R.string.Mob_ItemUse),
-                        mob.getName(), bestItem.name());
+                        mob, bestItem);
             }
 
             Char enemy = mob.getEnemy();

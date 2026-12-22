@@ -291,6 +291,18 @@ public final class Nlg {
         return format(template, a, b, c, d);
     }
 
+    // fixed arity wrappers of msg: the scripts route the gender variants of an
+    // agreement-bearing sentence through them (Brute_Enraged over the brute)
+    @LuaInterface
+    public static String luaMsg1(String baseKey, int gender, Object a) {
+        return msg(baseKey, gender, a);
+    }
+
+    @LuaInterface
+    public static String luaMsg2(String baseKey, int gender, Object a, Object b) {
+        return msg(baseKey, gender, a, b);
+    }
+
     static String render(String tpl, Object[] args) {
         StringBuilder sb = new StringBuilder(tpl.length() + 32);
         int i = 0, n = tpl.length();

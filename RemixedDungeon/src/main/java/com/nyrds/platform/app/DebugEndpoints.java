@@ -3378,10 +3378,15 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleDebugToggleUI(NanoHTTPD.IHTTPSession session) {
         try {
             final boolean[] uiHidden = new boolean[1];
-            // caveman: hideUI is read by the render loop - flip it on the game thread
+            // hideUI is only read when a GameScene is built: flip the flag and
+            // re-apply it to the LIVE scene's HUD (no-op outside a game scene)
             GameLoop.pushUiTaskAndWait(() -> {
                 GameScene.hideUI = !GameScene.hideUI;
                 uiHidden[0] = GameScene.hideUI;
+                Scene scene = GameLoop.scene();
+                if (scene instanceof GameScene) {
+                    ((GameScene) scene).applyHideUI();
+                }
             });
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
                 String.format("{\"success\":true,\"uiHidden\":%b,\"message\":\"UI is now %s\"}",

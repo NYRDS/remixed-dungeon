@@ -111,7 +111,7 @@ public class UiAudit {
 		collectScrollContents(wnd, scrolled, 0);
 		Gizmo[] best = {null};
 		int[] bestDepth = {-1};
-		findElementAt(wnd, scrolled, x, y, 0, bestDepth, best);
+		findElementAt(wnd, scrolled, x, y, 0, bestDepth, best, null);
 		if (!(best[0] instanceof IPlaceable)) {
 			return null;
 		}
@@ -131,21 +131,35 @@ public class UiAudit {
 		return rec;
 	}
 
+	// clip = the ScrollPane viewport the subtree lives under (null = none): a
+	// scrolled-out row still carries its window-local rect, but a tap can only
+	// land on what the pane shows
 	private static void findElementAt(Group group, Set<Gizmo> scrolled,
-	                                  float x, float y, int depth, int[] bestDepth, Gizmo[] best) {
+	                                  float x, float y, int depth, int[] bestDepth, Gizmo[] best,
+	                                  Component clip) {
 		if (depth > 16) {
 			return;
 		}
 		for (Gizmo g : group.getMembersSnapshot()) {
-			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter
-					|| g instanceof ScrollPane) {
+			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter) {
 				continue; // same skip list as walk(): not content
+			}
+			if (g instanceof ScrollPane) {
+				// the pane itself is an invisible viewport; its content is
+				// reachable only inside the pane's rect
+				Component content = ((ScrollPane) g).content();
+				if (content instanceof Group) {
+					findElementAt((Group) content, scrolled, x, y, depth + 1, bestDepth, best, (ScrollPane) g);
+				}
+				continue;
 			}
 			String cls = g.getClass().getSimpleName();
 			if (cls.equals("Speck") || cls.contains("HeroSprite")) {
 				continue;
 			}
-			if (g instanceof IPlaceable && chainVisible(g)) {
+			if (g instanceof IPlaceable && chainVisible(g)
+					&& (clip == null || (x >= clip.getX() && x < clip.getX() + clip.width()
+					&& y >= clip.getY() && y < clip.getY() + clip.height()))) {
 				IPlaceable p = (IPlaceable) g;
 				if (x >= p.getX() && x < p.getX() + p.width() && y >= p.getY() && y < p.getY() + p.height()) {
 					if (depth > bestDepth[0]) {
@@ -155,7 +169,7 @@ public class UiAudit {
 				}
 			}
 			if (g instanceof Group) {
-				findElementAt((Group) g, scrolled, x, y, depth + 1, bestDepth, best);
+				findElementAt((Group) g, scrolled, x, y, depth + 1, bestDepth, best, clip);
 			}
 		}
 	}
@@ -258,11 +272,20 @@ public class UiAudit {
 		for (Gizmo g : group.getMembersSnapshot()) {
 			elementCount[0]++;
 
-			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter
-					|| g instanceof ScrollPane) {
-				// frame / interaction / particle layers, not content; the
-				// scroll pane itself is an invisible viewport (its rect may
-				// extend past the window by design slack)
+			if (g instanceof NinePatch || g instanceof TouchArea || g instanceof Emitter) {
+				// frame / interaction / particle layers, not content
+				continue;
+			}
+			if (g instanceof ScrollPane) {
+				// the pane itself is an invisible viewport (its rect may
+				// extend past the window by design slack), but its rows ARE
+				// content: descend, so elementRects / elementAt / the text
+				// records cover them. Every member sits in `scrolled`, so
+				// the frame checks below still skip them.
+				Component content = ((ScrollPane) g).content();
+				if (content instanceof Group) {
+					walk(wnd, (Group) content, scrolled, violations, texts, elementCount, elementRects, depth + 1);
+				}
 				continue;
 			}
 			String cls = g.getClass().getSimpleName();

@@ -67,7 +67,7 @@
     <string name="AncientSpellBook_Story">盗まれた本を慎重に開く。ページには見知らぬ角ばったルーン文字がびっしりと詰まっている——列をなし、石の下で広がる炎の図解もある。\n何語かはわからないが、古く、規律正しく、軍事的だ。ノミのように鋭い一語が全ページに繰り返されている: この火がすべてどこから来たのか、その場所の名なのだろう。\n誰かがグノールの革でこの本を装丁し、正体を隠した。司書なら一目で見抜くだろう。</string>
     <string name="AnesthesiaBuff_Info">痛みを感じず攻撃からも目覚めないが、ダメージは受け続ける。</string>
     <string name="AnesthesiaBuff_Name">麻酔</string>
-    <string name="Anesthesia_Cast">%sは深く、夢も見ない眠りに落ちた。</string>
+    <string name="Anesthesia_Cast">{0}は深く、夢も見ない眠りに落ちた。</string>
     <string name="Anesthesia_Info">대상을 깊고 비자연스러운 잠들게 합니다. 가장 폭력적인 공격도 이 잠에서 깨우지 못합니다.</string>
     <string name="Anesthesia_Name">麻酔</string>
     <string name="Ankh_Info">この古代の不死のシンボルは、死後に蘇る能力を与える。復活すると、装備していないアイテムはすべて失われる。</string>
@@ -320,7 +320,7 @@
     <string name="Bleeding_Death">あなたは出血死した...</string>
     <string name="BlessedBuff_Info">祝福に触れた人々に、正確さと身軽さが訪れますように！</string>
     <string name="BlessedBuff_Name">祝福</string>
-    <string name="BlessingSpell_Cast">%s は祝福された。</string>
+    <string name="BlessingSpell_Cast">{0} は祝福された。</string>
     <string name="BlessingSpell_Name">祝福</string>
     <string name="BlindnessBuff_Info">完全に目が見えなくなり、周囲の音だけが聞こえる。</string>
     <string name="BlindnessBuff_Name">盲目</string>
@@ -368,7 +368,7 @@
     <string name="CagedKobold_Name">檻の中のコボルド</string>
     <string name="CagedKobold_Name_Objective">檻の中のコボルド</string>
     <string name="CagedKobold_Quest_End">ああ、ありがとう、本当にありがとう！どうやって鍵を見つけたんだ？武器を破壊したのか？信じられない！あのな、俺はお前を助けると言ったろ。そして、そのための最善の方法を知っていると思う。しばらくの間、付き合うよ。\&quot;檻の中のコボルト\&quot;はロウソクになった。</string>
-    <string name="Calm_Cast">%s calms down.</string>
+    <string name="Calm_Cast">{0} calms down.</string>
     <string name="Calm_Info">この辺りには攻撃的な生き物がたくさんいる。彼らを落ち着かせてあげよう。</string>
     <string name="Calm_Name">カーム</string>
     <string name="CandleOfMindVision_Info">見た目は普通のロウソクで、危険なダンジョンにあるとは思えない。奇妙なことに、まだ火が点いていないにもかかわらず、触るとかなり温かい。</string>
@@ -477,7 +477,7 @@
     <string name="CharAction_Steal">盗む</string>
     <string name="CharAction_Take">もらう</string>
     <string name="CharAction_Taunt">挑発</string>
-    <string name="CharInfo_Level">これはレベル%1$d%2$sだ</string>
+    <string name="CharInfo_Level">これはレベル{0}{1}だ</string>
     <string name="Char_Defeat">{0}は{1:obj}を倒した</string>
     <string name="Char_Hit">{0}は{1:obj}を攻撃した</string>
     <string name="Char_Kill">{0} はあなたを殺した...</string>
@@ -507,7 +507,7 @@
     <string name="ChargrilledMeat_Name">炭火焼肉</string>
     <string name="CharmBuff_Info">心も体も魅了された！</string>
     <string name="CharmBuff_Name">魅了</string>
-    <string name="CharmSpell_Cast">%sは魅了された。</string>
+    <string name="CharmSpell_Cast">{0}は魅了された。</string>
     <string name="CharmSpell_Info">誰だって愛されて当然だろう？</string>
     <string name="CharmSpell_Name">チャーム</string>
     <string name="Chasm_Chasm">割れ目</string>
@@ -950,7 +950,7 @@
     <string name="Halls_TileWater">冷たい溶岩</string>
     <string name="Haste_Info">ヘイストは、使用者が非常に速いスピードで動くことを可能にし、彼の周りのすべてが静止して見えるようになる。このようなヘイストは多くのエネルギーを消費するため、使用できるのは短時間だけである。</string>
     <string name="Haste_Name">エクストリームヘイスト</string>
-    <string name="Heal_Cast">%sが治癒された。</string>
+    <string name="Heal_Cast">{0}が治癒された。</string>
     <string name="Heal_Info">ダンジョンではかなり役に立つ呪文だろう？</string>
     <string name="Heal_Name">ヒール</string>
     <string name="HealerNPC_Desc">杖を作っていそうな老人だ。</string>
@@ -1682,8 +1682,8 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Possess_CantPossessSelf">自分に憑依することはできない</string>
     <string name="Possess_Info">マインドコントロールの暗黒術で、術者はほとんどの生き物の意思を曲げ、意のままにあやつることができる。</string>
     <string name="Possess_Name">憑依</string>
-    <string name="Possess_Possessed">%sはあなたの命令を待っている</string>
-    <string name="Possess_PossessionFailed">%sの意志は強すぎる</string>
+    <string name="Possess_Possessed">{0}はあなたの命令を待っている</string>
+    <string name="Possess_PossessionFailed">{0}の意志は強すぎる</string>
     <string name="Potential_Txt">感電の %s</string>
     <string name="PotionBelt_Info">この丈夫な革製のベルトは、霜による粉砕からポーションを守りながら、すべてのポーションを収納することができる。</string>
     <string name="PotionBelt_Name">ポーションベルト</string>

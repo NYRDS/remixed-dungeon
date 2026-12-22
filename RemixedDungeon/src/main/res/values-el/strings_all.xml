@@ -66,7 +66,7 @@
     <string name="Anathema_Name">Ανάθημα</string>
     <string name="AnesthesiaBuff_Info">Δεν νιώθει πόνο και δεν ξυπνάει από επιθέσεις, αλλά συνεχίζει να δέχεται ζημιά.</string>
     <string name="AnesthesiaBuff_Name">Αναισθησία</string>
-    <string name="Anesthesia_Cast">%s βυθίζεται σε βαθύ, ατάραχο ύπνο.</string>
+    <string name="Anesthesia_Cast">{0} βυθίζεται σε βαθύ, ατάραχο ύπνο.</string>
     <string name="Anesthesia_Info">Προκαλεί έναν βαθύ, αφύσικο ύπνο στον στόχο σας. Ακόμη και οι πιο βίαιες επιθέσεις δεν θα τον ξυπνήσουν από αυτόν τον ύπνο.</string>
     <string name="Anesthesia_Name">Αναισθησία</string>
     <string name="Ankh_Info">Αυτό το αρχαίο σύμβολο αθανασίας σού επιτρέπει να επιστρέψεις στη ζωή μετά τον θάνατο. Με την ανάσταση, όλα τα μη εξοπλισμένα αντικείμενα χάνονται.</string>
@@ -318,7 +318,7 @@
     <string name="Bleeding_Death">Πέθανες από αιμορραγία...</string>
     <string name="BlessedBuff_Info">Είθε η ακρίβεια και η αποφυγή να ακούσουν το κάλεσμα αυτών που αγγίχτηκαν από την ευλογία!</string>
     <string name="BlessedBuff_Name">Ευλογία</string>
-    <string name="BlessingSpell_Cast">Το %1$s ευλογείται.</string>
+    <string name="BlessingSpell_Cast">Το {0} ευλογείται.</string>
     <string name="BlessingSpell_Info">Μια ησυχία προσευχή που τυλίγει κάθε ψυχή στην χάρη: η επίθεση και η άμυνα βελτιώνονται για μια στιγμή. Το ανιερό δεν μπορεί να τη δεχτεί — οι νεκροί και τα δαιμόνια βαρύνονται από το άγιο λόγο.</string>
     <string name="BlindnessBuff_Info">Παντελής τύφλωση. Μόνο οι ήχοι μπορούν να γίνουν αντιληπτοί.</string>
     <string name="BlindnessBuff_Name">Τύφλωση</string>
@@ -367,7 +367,7 @@
     <string name="CagedKobold_Name">φυλακισμένος καλικάντζαρος</string>
     <string name="CagedKobold_Name_Objective">φυλακισμένος καλικάντζαρος</string>
     <string name="CagedKobold_Quest_End">Ω, σε ευχαριστώ, σε ευχαριστώ πολύ! Πώς κατάφερες να βρεις το κλειδί; Κα... κατέστρεψες το όπλο;! Αυτό είναι απίστευτο! Ξέρεις τι; Είπα ότι θα σε βοηθήσω και ξέρω και τον τρόπο. Θα σε συντροφεύσω στο ταξίδι σου για λίγο. *Ο φυλακισμένος καλικάντζαρος μετατράπηκε σε κερί.</string>
-    <string name="Calm_Cast">%s ηρεμεί.</string>
+    <string name="Calm_Cast">{0} ηρεμεί.</string>
     <string name="Calm_Info">Είναι πολλά τα επιθετικά πλάσματα εδώ γύρω. Ας τα βοηθήσουμε.</string>
     <string name="Calm_Name">Γαλήνεμα</string>
     <string name="CandleOfMindVision_Info">Μοιάζει με ένα απλό κερί, κάτι που δεν περίμενες να βρεις στην κατακόμβη. Είναι, παραδόξως, αρκετά ζεστό στο άγγιγμα, αν και δεν είναι αναμμένο.</string>
@@ -476,7 +476,7 @@
     <string name="CharAction_Steal">Κλοπή</string>
     <string name="CharAction_Take">Πάρε</string>
     <string name="CharAction_Taunt">Πρόκληση</string>
-    <string name="CharInfo_Level">- %2$s επιπέδου %1$d.</string>
+    <string name="CharInfo_Level">- {1} επιπέδου {0}.</string>
     <string name="Char_Defeat">{0} εξόντωσε: {1:obj}</string>
     <string name="Char_Defeat_p2">εξόντωσες: {1:indef}</string>
     <string name="Char_Hit">{0} χτυπά: {1:obj}</string>
@@ -509,7 +509,7 @@
     <string name="ChargrilledMeat_Name">ψημένο κρέας</string>
     <string name="CharmBuff_Info">Το σώμα και το πνεύμα έχουν γοητευθεί!</string>
     <string name="CharmBuff_Name">Γοητεία</string>
-    <string name="CharmSpell_Cast">%s είναι γοητευμένος/η.</string>
+    <string name="CharmSpell_Cast">{0} είναι γοητευμένος/η.</string>
     <string name="CharmSpell_Info">Όλοι αξίζουν λίγη αγάπη, έτσι δεν είναι;</string>
     <string name="CharmSpell_Name">Γοητεία</string>
     <string name="Chasm_Chasm">Χάσμα</string>
@@ -946,7 +946,7 @@
     <string name="Halls_TileWater">Ψυχρή λάβα</string>
     <string name="Haste_Info">Η φούρια επιτρέπει στον χρήστη να κινείται με τόσο απίστευτη ταχύτητα, που όλα γύρω του φαίνονται στάσιμα. Η φούρια καταναλώνει υπερβολική ενέργεια, γι\' αυτό και η χρήση της διαρκεί μόνο για λίγο.\n\nΟι μύστες μπορούν να μείνουν υπό την επήρεια της φούριας για μεγαλύτερο χρονικό διάστημα.</string>
     <string name="Haste_Name">Άσβεστη φούρια</string>
-    <string name="Heal_Cast">%s θεραπεύτηκε.</string>
+    <string name="Heal_Cast">{0} θεραπεύτηκε.</string>
     <string name="Heal_Info">Ένα πολύ χρήσιμο ξόρκι για την κατακόμβη, ή όχι;</string>
     <string name="Heal_Name">Θεραπεία</string>
     <string name="HealerNPC_Desc">Ένας ηλικιωμένος άντρας. Φαίνεται σαν άτομο που θα κατασκεύαζε ραβδιά.</string>
@@ -1672,8 +1672,8 @@
     <string name="Possess_CantPossessSelf">Δεν μπορείς να κυριεύσεις τον εαυτό σου.</string>
     <string name="Possess_Info">Η σκοτεινή τέχνη του ελέγχου του νου επιτρέπει στον χρήστη να υποτάσσει τη θέληση των περισσότερων πλασμάτων.</string>
     <string name="Possess_Name">Κατοχή</string>
-    <string name="Possess_Possessed">- %s σε αναμονή για τις διαταγές σου</string>
-    <string name="Possess_PossessionFailed">Η θέληση του στόχου (%s) είναι πολύ ισχυρή.</string>
+    <string name="Possess_Possessed">- {0} σε αναμονή για τις διαταγές σου</string>
+    <string name="Possess_PossessionFailed">Η θέληση του στόχου ({0}) είναι πολύ ισχυρή.</string>
     <string name="Potential_Txt">%s δυναμικού</string>
     <string name="PotionBelt_Info">Αυτή η στιβαρή δερμάτινη ζώνη αποθηκεύει όλα σου τα φίλτρα. Αποτρέπει το σπάσιμο των φίλτρων εξ αιτίας του κρύου.</string>
     <string name="PotionBelt_Name">ζώνη φίλτρων</string>

@@ -67,7 +67,7 @@
     <string name="AncientSpellBook_Story">Je opent het gestolen boek voorzichtig. De pagina\'s zijn volgekrop met hoekige runen die je niet herkent - kolommen ervan, en diagrammen van vuur dat zich onder de steen uitbreidt.\nWat dit voor taal is, het is oud, gedisciplineerd en oorlogslustig. E\'e\'n woord herhaalt zich op elke pagina, scherp als een beitel: een naam, misschien, van de plaats waar al dit vandaan kwam.\nIemand heeft dit boek in gnoll-leren gebonden om te verbergen wat het is. Een bibliothecaris zou het op een blik herkennen.</string>
     <string name="AnesthesiaBuff_Info">Voelt geen pijn en wakert niet op bij aanvallen, maar krijgt nog steeds schade.</string>
     <string name="AnesthesiaBuff_Name">Narcose</string>
-    <string name="Anesthesia_Cast">%s valt in een diepe, droomloze slaap.</string>
+    <string name="Anesthesia_Cast">{0} valt in een diepe, droomloze slaap.</string>
     <string name="Anesthesia_Info">Roept een diepe, onnatuurlijke slaap op bij je doelwit. Zelfs de meest gewelddadige aanvallen zullen hen niet uit deze sluimer wekken.</string>
     <string name="Anesthesia_Name">Anesthesie</string>
     <string name="Ankh_Info">Dit oude symbool van onsterfelijkheid geeft de mogelijkheid om na de dood tot leven terug te keren. Bij de opstanding gaan alle niet-uitgeruste voorwerpen verloren.</string>
@@ -338,7 +338,7 @@
     <string name="Bleeding_Death">Je bent doodgebloed...</string>
     <string name="BlessedBuff_Info">Moge precisie en ontwijken komen voor hen die door de zegen zijn geraakt!</string>
     <string name="BlessedBuff_Name">Gezegend</string>
-    <string name="BlessingSpell_Cast">%s wordt gezegend.</string>
+    <string name="BlessingSpell_Cast">{0} wordt gezegend.</string>
     <string name="BlessingSpell_Info">Een stil gebed dat de priester in genade hult: aanval en verdediging worden even verbeterd.</string>
     <string name="BlessingSpell_Name">Zegen</string>
     <string name="BlindnessBuff_Info">Volledig verblind, alleen de geluiden om je heen kunnen worden gehoord.</string>
@@ -397,7 +397,7 @@
     <string name="CagedKobold_Name_Indef">een gekooide kobold</string>
     <string name="CagedKobold_Name_Objective">opgesloten kobold</string>
     <string name="CagedKobold_Quest_End">Oh, dank je wel, heel erg bedankt! Hoe heb je de sleutel weten te vinden? Je... je hebt het wapen vernield?! Dat is ongelooflijk! Weet je wat, ik zei dat ik je zou helpen, en ik denk dat ik de beste manier weet. Ik blijf even bij je. * De gekooide kobold is omgezet in een kaars</string>
-    <string name="Calm_Cast">%s kalmeert.</string>
+    <string name="Calm_Cast">{0} kalmeert.</string>
     <string name="Calm_Info">Er zijn veel geïrriteerde wezens om ons heen, laten we hen helpen.</string>
     <string name="Calm_Name">Kalmte</string>
     <string name="CandleOfMindVision_Info">Lijkt op een gewone kaars, niet iets wat je zou verwachten in een gevaarlijk duistere kelder. Raar genoeg is hij vrij warm aan de kant, ondanks dat hij nog niet was aangebrand.</string>
@@ -504,7 +504,7 @@
     <string name="CharAction_Steal">stelen</string>
     <string name="CharAction_Take">pakken</string>
     <string name="CharAction_Taunt">uitdagen</string>
-    <string name="CharInfo_Level">Dit is een %2$s op niveau %1$d.</string>
+    <string name="CharInfo_Level">Dit is een {1} op niveau {0}.</string>
     <string name="Char_Defeat">{0} versloeg {1:obj}</string>
     <string name="Char_Defeat_p2">{0} versloeg {1:indef}</string>
     <string name="Char_Hit">{0} raakte {1:obj}</string>
@@ -537,7 +537,7 @@
     <string name="ChargrilledMeat_Name">gegrild vlees</string>
     <string name="CharmBuff_Info">Geest en lichaam waren betoverd!</string>
     <string name="CharmBuff_Name">Betoverd</string>
-    <string name="CharmSpell_Cast">%s is betoverd.</string>
+    <string name="CharmSpell_Cast">{0} is betoverd.</string>
     <string name="CharmSpell_Info">Iedereen verdient een beetje liefde, toch?</string>
     <string name="CharmSpell_Name">Charme</string>
     <string name="Chasm_Chasm">Afgrond</string>
@@ -986,7 +986,7 @@
     <string name="Halls_TileWater">Koude lava</string>
     <string name="Haste_Info">Extreme Haast stelt de uitvoerder in staat om zich met zo\'n extreme snelheid te bewegen, dat alles om hem heen stilstaand lijkt. Zulke haast verbruikt veel energie, dus het is maar korte tijd mogelijk.\n\nErvaren meesters kunnen de haast langer volhouden.</string>
     <string name="Haste_Name">Extreme Haast</string>
-    <string name="Heal_Cast">%s is genezen.</string>
+    <string name="Heal_Cast">{0} is genezen.</string>
     <string name="Heal_Info">Een behoorlijk nuttige spreuk in de Dungeon, toch?</string>
     <string name="Heal_Name">Genezing</string>
     <string name="HealerNPC_Desc">Een oude man, op de een of andere manier lijkt hij op iemand die toverstaven zou maken.</string>
@@ -1779,8 +1779,8 @@
     <string name="Possess_CantPossessSelf">Je kunt jezelf niet bezitten</string>
     <string name="Possess_Info">De donkere kunst van geestelijke controle stelt de spreker in staat de wil van de meeste wezens te buigen.</string>
     <string name="Possess_Name">Bezetting</string>
-    <string name="Possess_Possessed">%s wacht op jouw bevelen</string>
-    <string name="Possess_PossessionFailed">Wil van %s is te sterk</string>
+    <string name="Possess_Possessed">{0} wacht op jouw bevelen</string>
+    <string name="Possess_PossessionFailed">Wil van {0} is te sterk</string>
     <string name="Potential_Txt">%s potentieel</string>
     <string name="PotionBelt_Info">Deze sterke leren riem kan al je drankjes bevatten en beschermt ze tegen het breken door vorst.</string>
     <string name="PotionBelt_Name">drankgordel</string>

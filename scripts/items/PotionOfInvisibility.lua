@@ -20,7 +20,7 @@ return potion.init{
     end,
     moistenScroll = function(self, item, scroll, owner)
         item:detachMoistenItems(scroll, math.floor(3 * item:qualityFactor()))
-        RPD.glog(RPD.textById("Potion_RuneDissaperaed"), scroll:name())
+        RPD.glog(RPD.textById("Potion_RuneDissaperaed"), scroll)
         item:moistenEffective(owner)
         return "BlankScroll" -- replacement kind; quantity handled by the framework
     end,

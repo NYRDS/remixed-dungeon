@@ -26,7 +26,7 @@ return spell.init{
 
     castOnChar = function(self, spell, caster, chr)
         RPD.affectBuff(chr, "Charm", math.sqrt(caster:skillLevel() * caster:lvl()) + 5 ):setSource(caster)
-        RPD.glogp("CharmSpell_Cast", chr:getName())
+        RPD.glogp(RPD.Nlg:luaMsg1("CharmSpell_Cast", chr:getGender(), chr))
         return true
     end
 }

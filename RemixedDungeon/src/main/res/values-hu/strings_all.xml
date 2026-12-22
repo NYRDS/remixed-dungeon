@@ -64,7 +64,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Anathema_Info">Egy kizárás szava. A megjelölt ellenség minden forrásból eggyel felével több sébeket kap — a élőhalottak és démonok továbbra is megjelölve maradnak.</string>
     <string name="AnesthesiaBuff_Info">Fájdalmat nem érez, és a támadásokból sem ébred fel, de továbbra is sérülést szenved.\n</string>
     <string name="AnesthesiaBuff_Name">Anesztézia</string>
-    <string name="Anesthesia_Cast">%s mély, álom nélküli álomba esik.</string>
+    <string name="Anesthesia_Cast">{0} mély, álom nélküli álomba esik.</string>
     <string name="Anesthesia_Info">Mély, természetes alvást idéz elő az áldozatodon. Még a legerőszakosabb támadások sem ébresztik fel ebből az álomból.</string>
     <string name="Anesthesia_Name">Érzéstelenítés</string>
     <string name="Ankh_Info">A halhatatlanság ősi szimbóluma képessé tesz rá hogy visszatérj a halálból. Feléledéskor minden a táskádban levő tárgyat elveszíted.</string>
@@ -320,7 +320,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Bleeding_Death">Elvéreztél...</string>
     <string name="BlessedBuff_Info">A pontosság és a kitérés szálljon azokra, akiket megérintett az áldás!</string>
     <string name="BlessedBuff_Name">Megáldott</string>
-    <string name="BlessingSpell_Cast">%s megáldozat.</string>
+    <string name="BlessingSpell_Cast">{0} megáldozat.</string>
     <string name="BlessingSpell_Info">Egy csendes ima, ami kegyelembe burkolja bármely lelket: a támadás és a védelem egy ideig javul. A szentelen nem fogadhatja el — az élőhalottak és a démonok helyette a szent szó nehézségére szorulnak.</string>
     <string name="BlessingSpell_Name">Áldás</string>
     <string name="BlindnessBuff_Info">Teljes vakság, csak a körülötte lévő hangok hallhatók.</string>
@@ -370,7 +370,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="CagedKobold_Name">ketrecbe zárt kobold</string>
     <string name="CagedKobold_Name_Objective">ketrecbe zárt kobold</string>
     <string name="CagedKobold_Quest_End">Ó, köszönöm szépen! Hogy találtad meg a kulcsot? Te... legyőzted a Fegyvert ?!? Hihetetlen! Tudod mit, azt mondtam, segítek neked és már tudom is hogy hogyan. Egy kicsit veled maradok. * A bezárt kobold egy gyertyává változott.</string>
-    <string name="Calm_Cast">%s megnyugszik.</string>
+    <string name="Calm_Cast">{0} megnyugszik.</string>
     <string name="Calm_Info">Több idegesített lény vesz körül minket, segítsünk nekik.</string>
     <string name="Calm_Name">Nyugalom</string>
     <string name="CandleOfMindVision_Info">Átlagos gyertyának tűnik, nem olyasmi, amit egy veszélyes katakombában elképzelnél. Azért fura, hogy langyos a tapintása annak ellenére, hogy még nincs is meggyújtva.</string>
@@ -479,7 +479,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="CharAction_Steal">ellop</string>
     <string name="CharAction_Take">elvesz</string>
     <string name="CharAction_Taunt">kigúnyol</string>
-    <string name="CharInfo_Level">Ez egy %1$d szintű %2$s.</string>
+    <string name="CharInfo_Level">Ez egy {0} szintű {1}.</string>
     <string name="Char_Defeat">{0} legyőzte {1:obj}.</string>
     <string name="Char_Defeat_p2">{0} legyőztél egy {1:obj}.</string>
     <string name="Char_Hit">{0} eltalálta {1:obj}</string>
@@ -512,7 +512,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="ChargrilledMeat_Name">Rostonsült hús</string>
     <string name="CharmBuff_Info">Elbájolta az elmét és a testet!</string>
     <string name="CharmBuff_Name">Megbűvölt</string>
-    <string name="CharmSpell_Cast">%1$s meghhypnotizálva</string>
+    <string name="CharmSpell_Cast">{0} meghhypnotizálva</string>
     <string name="CharmSpell_Info">Mindenkinek jár egy kis szeretet, nem igaz?</string>
     <string name="CharmSpell_Name">Bájolás</string>
     <string name="Chasm_Chasm">Szakadék</string>
@@ -952,7 +952,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Halls_TileWater">Hideg láva</string>
     <string name="Haste_Info">Gyorsaság lehetővé teszi a karakter számára, hogy olyan extrém sebességgel mozogjon, amelyben minden körülötte lévő megálltnak tűnik. Az ilyen gyorsaság sok energiát fogyaszt, ezért csak rövid ideig tartható fenn. A jártas mesterek képesek hosszabb ideig is ilyen sebességben maradni.</string>
     <string name="Haste_Name">Extrém Gyorsaság</string>
-    <string name="Heal_Cast">%1$s meggyógyult.</string>
+    <string name="Heal_Cast">{0} meggyógyult.</string>
     <string name="Heal_Info">Elég hasznos varázslat a Kazamatában, igaz?</string>
     <string name="Heal_Name">Gyógyítás</string>
     <string name="HealerNPC_Desc">Egy idős ember, úgy néz ki mint aki varázsbotokat készít</string>
@@ -1681,8 +1681,8 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Possess_CantPossessSelf">Nem szállhatod meg magad</string>
     <string name="Possess_Info">A sötét művészete a gondolat irányításnak lehetővé teszi a varázslat használóját hogy a legtöbb lény elméjét irányítsa</string>
     <string name="Possess_Name">Birtok</string>
-    <string name="Possess_Possessed">%s a parancsodra vár</string>
-    <string name="Possess_PossessionFailed">%s akarata túl erős</string>
+    <string name="Possess_Possessed">{0} a parancsodra vár</string>
+    <string name="Possess_PossessionFailed">{0} akarata túl erős</string>
     <string name="Potential_Txt">Potenciális %s</string>
     <string name="PotionBelt_Info">Ez a masszív bőr öv képes tárolni az összes főzetedet és bájitalodat, míg védi azokat nehogy összetörjenek a hidegtől.</string>
     <string name="PotionBelt_Name">Főzettartó öv</string>

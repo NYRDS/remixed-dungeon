@@ -56,6 +56,6 @@ return mob.init{
             -- naked enslaved statue: gearGranted blocks refill, plain name
             return self:name()
         end
-        return RPD.format("Statue_Desc", item:name())
+        return RPD.format("Statue_Desc", item)
     end
 }

@@ -42,7 +42,7 @@ return spell.init{
 
         if count >= limit then
             if reallyCast then
-                RPD.glogw(RPD.JavaUtils:format(RPD.textById("Spells_SummonLimitReached"), { spell:name(), limit }))
+                RPD.glogw(RPD.format("Spells_SummonLimitReached", spell:name(), limit))
             end
             return false
         end

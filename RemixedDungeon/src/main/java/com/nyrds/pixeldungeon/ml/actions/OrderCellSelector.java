@@ -73,7 +73,7 @@ class OrderCellSelector implements CellSelector.Listener {
 
     @Override
     public String prompt() {
-        return Utils.capitalize(Utils.format(R.string.Mob_ReadyForOrder, target.getName()));
+        return Utils.capitalize(Utils.format(R.string.Mob_ReadyForOrder, target));
     }
 
     @Override

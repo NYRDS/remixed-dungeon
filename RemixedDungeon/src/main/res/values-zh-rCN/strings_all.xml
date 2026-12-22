@@ -66,7 +66,7 @@
     <string name="Anathema_Name">诅咒</string>
     <string name="AnesthesiaBuff_Info">不感到疼痛且不会因攻击醒来，但仍会受到伤害。</string>
     <string name="AnesthesiaBuff_Name">麻醉</string>
-    <string name="Anesthesia_Cast">%s陷入了深沉无梦的睡眠。</string>
+    <string name="Anesthesia_Cast">{0}陷入了深沉无梦的睡眠。</string>
     <string name="Anesthesia_Info">使目标陷入深度且不自然的睡眠。即使最猛烈的攻击也无法将其从沉睡中唤醒。</string>
     <string name="Anesthesia_Name">麻醉</string>
     <string name="Ankh_Info">这个古老的不朽的象征可以让你从死亡中复活，只不过所有未装备的物品都会丢失。</string>
@@ -372,7 +372,7 @@
     <string name="CagedKobold_Name">被囚禁的狗头人</string>
     <string name="CagedKobold_Name_Objective">被囚禁的狗头人</string>
     <string name="CagedKobold_Quest_End">哦，谢谢，太感谢了！你是怎么找到这把钥匙的？你……拆了那件武器？！令人吃惊！好吧，我说过我要帮助你，所以我打算跟随你一整子。*被囚禁的狗头人变成了一根蜡烛</string>
-    <string name="Calm_Cast">%s się uspokaja.</string>
+    <string name="Calm_Cast">{0} się uspokaja.</string>
     <string name="Calm_Info">周围有很多令人讨厌的生物，让我们帮助他们吧。</string>
     <string name="Calm_Name">平静</string>
     <string name="CandleOfMindVision_Info">看上去是一根普通的蜡烛，而不是你期望的强大武器。奇怪的是虽然这根蜡烛没有被点燃，但十分温暖。</string>
@@ -480,7 +480,7 @@
     <string name="CharAction_Steal">偷</string>
     <string name="CharAction_Take">拿</string>
     <string name="CharAction_Taunt">嘲讽</string>
-    <string name="CharInfo_Level">这是一只%1$d级%2$s。</string>
+    <string name="CharInfo_Level">这是一只{0}级{1}。</string>
     <string name="Char_Defeat">{0}击杀了{1:obj}</string>
     <string name="Char_Hit">{0}攻击了{1:obj}</string>
     <string name="Char_Kill">{0}杀了你…………</string>
@@ -950,7 +950,7 @@
     <string name="Halls_TileWater">冷岩浆</string>
     <string name="Haste_Info">急速会让实行者以极快的速度移动，他周围的一切都会显得静止。如此急速会消耗大量的能量，所以只能在很短的时间内使用。\n\n熟练的大师能够在较长的时间内保持急速。</string>
     <string name="Haste_Name">急速</string>
-    <string name="Heal_Cast">%s zostało wyleczone.</string>
+    <string name="Heal_Cast">{0} zostało wyleczone.</string>
     <string name="Heal_Info">在地牢这是个很有用的咒语，对吧？</string>
     <string name="Heal_Name">治愈</string>
     <string name="HealerNPC_Desc">虚无缥缈的直觉告诉我，眼前的老人懂得如何制作法杖。</string>
@@ -1690,8 +1690,8 @@
     <string name="Possess_CantPossessSelf">你不能对自己使用</string>
     <string name="Possess_Info">内心控制的黑暗力量允许施法者扭曲大多数生物的意志</string>
     <string name="Possess_Name">灵魂控制</string>
-    <string name="Possess_Possessed">%s正在等待你的命令</string>
-    <string name="Possess_PossessionFailed">%s的意志过于强大</string>
+    <string name="Possess_Possessed">{0}正在等待你的命令</string>
+    <string name="Possess_PossessionFailed">{0}的意志过于强大</string>
     <string name="Potential_Txt">电势之%s</string>
     <string name="PotionBelt_Info">这条坚韧的挎带可以装进你所有的药水，并且保护它们不被冻碎。</string>
     <string name="PotionBelt_Name">药水背带</string>

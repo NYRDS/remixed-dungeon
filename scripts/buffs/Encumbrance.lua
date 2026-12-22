@@ -32,12 +32,12 @@ return buff.init{
 
         if math.random() < 0.05 then
             local target = buff.target
-            target:yell(RPD.format(RPD.oneOf(phrases), target:getBelongings():encumbranceCheck():name()))
+            target:yell(RPD.format(RPD.oneOf(phrases), target:getBelongings():encumbranceCheck()))
         end
     end,
 
     attachTo = function(self, buff, target)
-        target:yell(RPD.format(RPD.oneOf(phrases), target:getBelongings():encumbranceCheck():name()))
+        target:yell(RPD.format(RPD.oneOf(phrases), target:getBelongings():encumbranceCheck()))
         return true
     end,
 

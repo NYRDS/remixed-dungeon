@@ -192,7 +192,7 @@ return itemLib.init{
             end
             pet:setPos(spawnPos)
             level:spawnMob(pet, 0, casterPos)
-            RPD.glogp(RPD.format("Carcass_Necromancy", pet:getName()))
+            RPD.glogp(RPD.format("Carcass_Necromancy", pet))
         else
             RPD.glogn(RPD.format("Carcass_Necromancy_Failed", srcName(self)))
             return

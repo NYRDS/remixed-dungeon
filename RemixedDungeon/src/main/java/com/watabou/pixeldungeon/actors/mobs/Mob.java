@@ -742,7 +742,7 @@ public class Mob extends Char implements IZapper {
         Hero hero = Dungeon.hero();
 
         if (isPet()) { // pets die quietly otherwise - the hero often can't even see the fight
-            GLog.n(Utils.format(R.string.Mob_PetDied, getName()));
+            GLog.n(Utils.format(R.string.Mob_PetDied, this));
         }
 
         if (!cause.getEntityKind().equals(Chasm.class.getSimpleName())) {

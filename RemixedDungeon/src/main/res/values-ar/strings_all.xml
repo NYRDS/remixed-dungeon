@@ -48,7 +48,7 @@
     <string name="Amulet_Info">تعويذة ييندور هي أقوى قطعة أثرية معروفة من أصل مجهول. يُقال إنها قادرة على تحقيق أي رغبة إذا كانت إرادة صاحبها قوية بما يكفي لـ \&quot;إقناعها\&quot; بالقيام بذلك.</string>
     <string name="Amulet_Name">تميمة يندور</string>
     <string name="AnesthesiaBuff_Info">لا يشعر بالألم ولا يستيقظ من الهجمات، لكنه لا يزال يتلقى الضرر.</string>
-    <string name="Anesthesia_Cast">%s يسقط في نوم عميق بلا أحلام.</string>
+    <string name="Anesthesia_Cast">{0} يسقط في نوم عميق بلا أحلام.</string>
     <string name="Anesthesia_Info">يُسبّب نومًا عميقًا وغير طبيعي لهدفك. حتى أعنف الهجمات لن توقظهم من هذا النوم.</string>
     <string name="Ankh_Name">عنخ</string>
     <string name="ArmorKit_ACAplly">تطبيق</string>
@@ -218,7 +218,7 @@
     <string name="CagedKobold_Name">كوبولد مسجون</string>
     <string name="CagedKobold_Name_Objective">كوبولد مسجون</string>
     <string name="CagedKobold_Quest_End">أوه، شكراً لك، شكراً جزيلاً! كيف تمكنت من العثور على المفتاح؟ أنت... أنت دمرت السلاح؟! هذا أمر لا يصدق! تعلم، قلت إنني سأساعدك، وأعتقد أنني أعرف أفضل طريقة للقيام بذلك. سأبقى معك لفترة. * تحول الكوبولد المسجون إلى شمعة</string>
-    <string name="Calm_Cast">%s يهدأ.</string>
+    <string name="Calm_Cast">{0} يهدأ.</string>
     <string name="Calm_Info">هناك العديد من المخلوقات الغاضبة حولنا، دعونا نساعدهم.</string>
     <string name="CandleOfMindVision_Info">يبدو كشمعة عادية، ليس شيئاً تتوقع العثور عليه في زنزنة خطيرة. الغريب أنه دافئ جداً عند لمسه، رغم أنه لم يُشعل بعد.</string>
     <string name="CandleOfMindVision_Info_Exhausted">لقد احترقت الشمعة، ولم تعد تضيء عندما تمسك بها. يبدو أنه لا يمكنك استخدامها بعد الآن.</string>
@@ -550,7 +550,7 @@
     <string name="Halls_TileWater">لावा باردة</string>
     <string name="Haste_Info">تتيح العجلة للمستخدم التحرك بسرعة قصوى لدرجة أن كل ما حوله يبدو متجمداً. تستهلك هذه السرعة الكثير من الطاقة لذا لا يمكن استخدامها إلا لفترة قصيرة.\n\nالأساتذة المهرة قادرون على الحفاظ على العجلة لفترة أطول.</string>
     <string name="Haste_Name">سرعة قصوى</string>
-    <string name="Heal_Cast">تم شفاء %s.</string>
+    <string name="Heal_Cast">تم شفاء {0}.</string>
     <string name="Heal_Name">شفاء</string>
     <string name="HealerNPC_Gender">masculine</string>
     <string name="HealerNPC_Message1">علاج مجاني لكل مغامر!</string>

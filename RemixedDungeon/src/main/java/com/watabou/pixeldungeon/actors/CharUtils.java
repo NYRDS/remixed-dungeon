@@ -124,7 +124,7 @@ public class CharUtils {
         if (!victim.isAlive() && Dungeon.isPlayerHero(victim)) {
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB),
                     Utils.indefinite(attacker.getName()), Dungeon.depth));
-            GLog.n(desc, attacker.getName());
+            GLog.n(Nlg.msg(StringsManager.maybeId(desc), attacker.getGender(), attacker));
         }
     }
 
@@ -200,7 +200,7 @@ public class CharUtils {
             EquipableItem weapon = victim.getItemFromSlot(slot);
 
             if (!"Knuckles".equals(weapon.getEntityKind()) && !weapon.isCursed() && victim.getBelongings().drop(weapon)) {
-                GLog.w(StringsManager.getVar(R.string.Monk_Disarm), disarmer.getName(), weapon.name());
+                GLog.w(StringsManager.getVar(R.string.Monk_Disarm), disarmer, weapon);
                 return true;
             }
         }
@@ -542,7 +542,7 @@ public class CharUtils {
 
             @Override
             public String actionText(Item srcItem) {
-                return Utils.format(R.string.Burning_Burns, srcItem.toString());
+                return Utils.format(R.string.Burning_Burns, srcItem);
             }
         });
     }
@@ -565,7 +565,7 @@ public class CharUtils {
             @Override
             public String actionText(Item srcItem) {
                 if (srcItem.isPotionFamily()) {
-                    return Utils.format(R.string.Frost_Shatter, srcItem.toString());
+                    return Utils.format(R.string.Frost_Shatter, srcItem);
                 }
                 return null;
             }

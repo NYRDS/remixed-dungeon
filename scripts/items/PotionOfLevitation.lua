@@ -19,17 +19,17 @@ return potion.init{
     end,
     moistenArrow = function(self, item, arrow, owner)
         item:detachMoistenItems(arrow, math.floor(10 * item:qualityFactor()))
-        RPD.glog(RPD.textById("Potion_ItemFliesAway"), arrow:name())
+        RPD.glog(RPD.textById("Potion_ItemFliesAway"), arrow)
         item:moistenEffective(owner)
     end,
     moistenScroll = function(self, item, scroll, owner)
         item:detachMoistenItems(scroll, math.floor(3 * item:qualityFactor()))
-        RPD.glog(RPD.textById("Potion_ItemFliesAway"), scroll:name())
+        RPD.glog(RPD.textById("Potion_ItemFliesAway"), scroll)
         item:moistenEffective(owner)
     end,
     moistenRottenFood = function(self, item, food, owner)
         item:detachMoistenItems(food, math.floor(1 * item:qualityFactor()))
-        RPD.glog(RPD.textById("Potion_ItemFliesAway"), food:name())
+        RPD.glog(RPD.textById("Potion_ItemFliesAway"), food)
         item:moistenEffective(owner)
     end,
 }

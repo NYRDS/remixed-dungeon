@@ -106,7 +106,7 @@ function wndItemAlchemy.show(baseItem, chr, selectedIdx)
 
 	local rows = {}
 	rows[#rows + 1] = {
-		text     = RPD.format("WndItemAlchemy_Title", baseItem:name()),
+		text     = RPD.format("WndItemAlchemy_Title", baseItem),
 		size     = "title",
 		color    = 0xCC33FF,
 		maxWidth = width - 4,

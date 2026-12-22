@@ -1034,7 +1034,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 		if (!isLevelKnown() && --hitsToKnow <= 0) {
 			setLevelKnown(true);
-			GLog.i(Nlg.msg("Weapon_Identify", Dungeon.hero.getGender(), name(), toString()));
+			GLog.i(Nlg.msg("Weapon_Identify", Dungeon.hero.getGender(), this, toString()));
 			Badges.validateItemLevelAcquired(this);
 		}
 	}
@@ -1110,9 +1110,9 @@ public class EquipableItem extends Item implements UnknownItem {
 				return super.info();
 			}
 			if (isEquipped(Dungeon.hero())) {
-				return Utils.format(R.string.Ring_Info3a, desc(), name(), (isCursed() ? StringsManager.getVar(R.string.Ring_Info3b) : "."));
+				return Utils.format(R.string.Ring_Info3a, desc(), this, (isCursed() ? StringsManager.getVar(R.string.Ring_Info3b) : "."));
 			} else if (isCursed() && isCursedKnown()) {
-				return Utils.format(R.string.Ring_Info4, desc(), name());
+				return Utils.format(R.string.Ring_Info4, desc(), this);
 			} else {
 				return desc();
 			}
@@ -1916,7 +1916,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 
 		if (encumbrance > 0 && Random.Float() < 0.05) {
-			user.yell(Utils.format(R.string.Accuracy_Decreased, name()));
+			user.yell(Utils.format(R.string.Accuracy_Decreased, this));
 		}
 
 		return
@@ -1938,7 +1938,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 
 		if (encumbrance > 0 && Random.Float() < 0.05) {
-			user.yell(Utils.format(R.string.AttackDelay_Increased, name()));
+			user.yell(Utils.format(R.string.AttackDelay_Increased, this));
 		}
 
 		return
@@ -2469,15 +2469,15 @@ public class EquipableItem extends Item implements UnknownItem {
 	public void equippedCursed() {
 		if (isRing()) {
 			// was Artifact.equippedCursed (rings say it in their own words)
-			GLog.n(Utils.format(R.string.Ring_Info2, name()));
+			GLog.n(Utils.format(R.string.Ring_Info2, this));
 			return;
 		}
 		if (isArmorFamilyInst()) {
 			// was Armor.equippedCursed
-			GLog.n(StringsManager.getVar(R.string.Armor_EquipCursed), name());
+			GLog.n(StringsManager.getVar(R.string.Armor_EquipCursed), this);
 			return;
 		}
-		GLog.n(StringsManager.getVar(R.string.KindOfWeapon_EquipCursed), name());
+		GLog.n(StringsManager.getVar(R.string.KindOfWeapon_EquipCursed), this);
 	}
 
 	// was Weapon.storeInBundle (imbue) + MeleeWeapon/Armor storeInBundle (luaData)
@@ -2547,7 +2547,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			Sample.INSTANCE.play(Assets.SND_EVOKE);
 			Item.upgradeFx(selector);
 			ItemUtils.evoke(selector);
-			GLog.w(StringsManager.getVar(R.string.ShortSword_Reforged), item.name());
+			GLog.w(StringsManager.getVar(R.string.ShortSword_Reforged), item);
 			((EquipableItem) item).safeUpgrade();
 			selector.spend(TIME_TO_REFORGE);
 			Badges.validateItemLevelAcquired(item);
@@ -2870,7 +2870,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			Sample.INSTANCE.play( Assets.SND_EVOKE );
 			Item.upgradeFx( selector );
 			ItemUtils.evoke( selector );
-			GLog.w(StringsManager.getVar(R.string.WandOfMagicMissile_Desinchanted), item.name() );
+			GLog.w(StringsManager.getVar(R.string.WandOfMagicMissile_Desinchanted), item );
 			item.upgrade();
 			selector.spend( TIME_TO_DISENCHANT );
 			Badges.validateItemLevelAcquired( item );
@@ -2970,7 +2970,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 
 		if (isCursed()) {
-			GLog.w(StringsManager.getVar(R.string.EquipableItem_Unequip), name());
+			GLog.w(StringsManager.getVar(R.string.EquipableItem_Unequip), this);
 			return false;
 		}
 
@@ -3018,7 +3018,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			if (!isLevelKnown()) {
 				if (--hitsToKnow <= 0) {
 					setLevelKnown(true);
-					GLog.w(Nlg.msg("Armor_Identify", Dungeon.hero.getGender(), name(), toString()));
+					GLog.w(Nlg.msg("Armor_Identify", Dungeon.hero.getGender(), this, toString()));
 					Badges.validateItemLevelAcquired(this);
 				}
 			}

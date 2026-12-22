@@ -1,0 +1,50 @@
+# NLG java audit allowlist (bd qhje) - one line per remaining site
+# where a plain name is passed into a formatted message. The list
+# can only shrink: a NEW site fails tools/nlg_java_audit.py.
+# Deliberate shapes carry a reason on the comment line above them.
+#
+# kill description: the indefinite article of the plain name is deliberate (en a/an; the entity indef forms are a data follow-up)
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java::Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB), Utils.indefinite(getName()), Dungeon.depth)
+# kill description: indefinite article of the plain name (see Char.java entry)
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java::Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB), Utils.indefinite(attacker.getName()), Dungeon.depth)
+# debug state dump
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java::String.format( "actor %s really confused! states=%s enemy=%s enemyValid=%s humanoid=%s items=%d wands=%d speed=%.3f buffs=[%s]", getEntityKind(), tags, enemy == null ? "null" : enemy.getEntityKind(), enemy == null ? "null" : enemy.valid(), isHumanoid(), getBelongings().itemCount(), getBelongings().wandCount(), (double) speed(), buffNames.toString())
+# toString() is the identified-level label, a bare slot takes verbatim text
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java::Nlg.msg("Weapon_Identify", Dungeon.hero.getGender(), this, toString())
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java::Utils.format("%s: \"%d\"", super.toString(), STR)
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java::Utils.format(R.string.Armor_ToString, super.toString(), requiredSTR())
+# toString() is the identified-level label, a bare slot takes verbatim text
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java::Nlg.msg("Armor_Identify", Dungeon.hero.getGender(), this, toString())
+# item toString labels ("Dagger +1", "x3") - label shapes, out of scope
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.format(TXT_TO_STRING_LVL_X, name(), level(), quantity())
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.format(TXT_TO_STRING_LVL, name(), level())
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.format(TXT_TO_STRING_X, name(), quantity())
+# item toString labels ("Dagger +1", "x3") - label shapes, out of scope
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.format(TXT_TO_STRING, name())
+# glyph names are compound phrases with no stored forms - verbatim slot
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java::Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.GLYPH),name(), Dungeon.depth)
+# glyph name (not an entity) - verbatim slot, gender falls back to <Kind>_Gender or neuter
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java::Nlg.msg("Char_Kill", gender, name())
+# debug log
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/InterlevelScene.java::GLog.w("LevelChanger error: %s", e.toString())
+# hero class name, bare slot (a label prefix)
+RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/InterlevelScene.java::Utils.format(R.string.Interlevel_BackupSaveError, Dungeon.heroClass.name())
+# debug log
+RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/windows/ScriptedWindow.java::GLog.w("Window layout overflow: %s", sb.toString().trim())
+RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/game/GameLoop.java::GLog.w("UI task failed: %s", t.toString())
+RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/levels/objects/sprites/LevelObjectSprite.java::Utils.format("bad index %d in image %s for %s", image, texture.toString(), object.getEntityKind())
+# debug log
+RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/utils/DungeonGenerator.java::Utils.format("wrong next level index %d from %s on %s", index, nextLevelSet.toString(), current.levelId)
+RemixedDungeon/src/main/java/com/nyrds/platform/storage/SaveSlots.java::GLog.toFile("Failed to delete stale slot file: %s", file.getName())
+# debug endpoints / JSON API - out of scope per ticket
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format("{\"count\":%d,\"mobs\":%s}", Dungeon.level.mobs.size(), mobsJson.toString())
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format("{\"count\":%d,\"items\":%s}", heaps.size(), itemsJson.toString())
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format("\"backpack\":%s}", backpackJson.toString())
+# debug endpoints / JSON API - out of scope per ticket
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format("{\"count\":%d,\"mobs\":%s}", Dungeon.level.mobs.size(), mobsJson.toString())
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format( "{\"x\":%d,\"y\":%d,\"pos\":%d,\"class\":\"%s\"}", x, y, pos, Dungeon.hero().getHeroClass().name() )
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format("{\"error\":\"'%s' is not a valid exit from current level '%s'\",\"availableExits\":%s}", targetLevelId, currentLevelId, exits.toString())
+# debug endpoints / JSON API - out of scope per ticket
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format("{\"error\":\"Multiple entrances available\",\"entrances\":%s}", options.toString())
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format(Locale.ROOT, "{\"id\":%d,\"class\":\"%s\",\"active\":%b,\"alive\":%b,\"pos\":%d,\"hp\":%d,\"time\":%.2f}", partyHero.getId(), partyHero.getHeroClass().name(), Dungeon.isActiveHero(partyHero), partyHero.isAlive(), partyHero.getPos(), partyHero.hp(), partyHero.actorTime())
+RemixedDungeon/src/main/java/com/nyrds/platform/app/DebugEndpoints.java::String.format( "{\"alive\":%b,\"hp\":%d,\"ht\":%d,\"pos\":%d,\"x\":%d,\"y\":%d," + "\"action\":\"%s\",\"levelId\":\"%s\",\"depth\":%d," + "\"type\":\"%s\",\"fraction\":\"%s\",\"remote\":%b,\"reverted\":%b,\"revertAfter\":%d," + "\"speed\":%f,\"str\":%d,\"atk\":%d,\"def\":%d,\"dmgMin\":%d,\"dmgMax\":%d," + "\"state\":\"%s\",\"buffs\":[%s],\"inventory\":%s}", chr.isAlive(), chr.hp(), chr.ht(), pos, pos % width, pos / width, actionName, DungeonGenerator.getCurrentLevelId(), Dungeon.depth, chr.getEntityKind(), chr.fraction().name(), chr instanceof Mob && isRemote((Mob) chr), reverted, chr instanceof Mob ? ((Mob) chr).remoteRevertAfter : 0, chr.speed(), chr.effectiveSTR(), chr.getBaseAttackSkill(), chr.getBaseDefenseSkill(), chr instanceof Mob ? ((Mob) chr).getDmgMin() : 0, chr instanceof Mob ? ((Mob) chr).getDmgMax() : 0, chr.getState().getTag(), buffs, inv.toString() )

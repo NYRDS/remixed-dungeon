@@ -90,7 +90,7 @@ public class PetInventoryManager {
         // Update item owner to pet
         detached.setOwner(pet);
 
-        GLog.i(StringsManager.getVar(R.string.PetInventory_GaveItem), detached.name(), pet.getName());
+        GLog.i(StringsManager.getVar(R.string.PetInventory_GaveItem), detached, pet);
         pet.updateSprite();
         // Refresh the hero's bag UI if open (a lua pet bag re-shows itself)
         WndBag.updateItems();
@@ -142,7 +142,7 @@ public class PetInventoryManager {
         // Update item owner to hero
         detached.setOwner(hero);
 
-        GLog.i(StringsManager.getVar(R.string.PetInventory_TookItem), detached.name(), pet.getName());
+        GLog.i(StringsManager.getVar(R.string.PetInventory_TookItem), detached, pet);
         pet.updateSprite();
         // Refresh the hero's bag UI if open (a lua pet bag re-shows itself)
         WndBag.updateItems();

@@ -72,7 +72,7 @@
     <string name="AncientSpellBook_Story">Vous ouvrez prudemment le livre volé. Les pages sont remplies de runes angulaires que vous ne reconnaissez pas - des colonnes entières, et des diagrammes de feu se propageant sous la pierre.\nQuelle que soit cette langue, elle est ancienne, disciplinée et guerrière. Un mot se répète sur chaque page, tranchant comme un ciseau : un nom, peut-être, du lieu d\'où vient tout ce feu.\nQuelqu\'un a relié ce livre en cuir de gnoll pour cacher sa nature. Un bibliothécaire le reconnaîtrait d\'un coup d\'œil.</string>
     <string name="AnesthesiaBuff_Info">Ne sent pas la douleur et ne se réveille pas des attaques, mais subit quand même des dégâts.</string>
     <string name="AnesthesiaBuff_Name">Anesthésie</string>
-    <string name="Anesthesia_Cast">%s plonge dans un profond sommeil sans rêves.</string>
+    <string name="Anesthesia_Cast">{0} plonge dans un profond sommeil sans rêves.</string>
     <string name="Anesthesia_Info">Provoque un sommeil profond et surnaturel chez votre cible. Même les attaques les plus violentes ne la réveilleront pas de ce sommeil.</string>
     <string name="Anesthesia_Name">Anesthésie</string>
     <string name="Ankh_Info">Cet ancien symbole d\'immortalité offre la vie après la mort. La résurrection implique cependant la perte de tous les objets non-équipés.</string>
@@ -341,7 +341,7 @@
     <string name="Bleeding_Death">L\'hémorragie vous a fait perdre trop de sang...</string>
     <string name="BlessedBuff_Info">Que la précision et l\'évasion viennent pour ceux qui sont touchés par la bénédiction !</string>
     <string name="BlessedBuff_Name">Béni</string>
-    <string name="BlessingSpell_Cast">%s est béni.</string>
+    <string name="BlessingSpell_Cast">{0} est béni.</string>
     <string name="BlessingSpell_Info">Une prière silencieuse qui enveloppe toute âme de grâce : l\'attaque et la défense sont améliorées pour un temps. Les impies ne peuvent la recevoir — les morts-vivants et les démons sont au contraire accablés par la parole sacrée.</string>
     <string name="BlessingSpell_Name">Bénédiction</string>
     <string name="BlindnessBuff_Info">Complètement aveuglé, seuls les bruits environnants peuvent êtres perçus.</string>
@@ -395,7 +395,7 @@
     <string name="CagedKobold_Name_Objective">kobold en cage</string>
     <string name="CagedKobold_Quest_End">Oh, merci, vraiment ! Comment as-tu pu trouver la clé ? Tu as... détruit cette arme ? C\'est incroyable ! Tu sais quoi, j\'ai dis que j\'allais t\'aider, et je crois savoir quel est le meilleur moyen. Je vais t\'accompagner un moment.\n
  * Le Kobold en cage s\'est transformé en une bougie</string>
-    <string name="Calm_Cast">%s se calme.</string>
+    <string name="Calm_Cast">{0} se calme.</string>
     <string name="Calm_Info">Il y a beaucoup de créatures exaspérées dans le coin, aidons-les.</string>
     <string name="Calm_Name">Calme</string>
     <string name="CandleOfMindVision_Info">Ça ressembe à une bougie normale, pas à quelque chose qu\'on trouverait dans un dangereux donjon. Bizarrement, elle est plutôt chaude, même si elle n\'a pas été allumée.</string>
@@ -503,7 +503,7 @@
     <string name="CharAction_Steal">voler</string>
     <string name="CharAction_Take">prendre</string>
     <string name="CharAction_Taunt">moquer</string>
-    <string name="CharInfo_Level">%2$sest au niveau %1$d.</string>
+    <string name="CharInfo_Level">{1}est au niveau {0}.</string>
     <string name="Char_Defeat">{0} a vaincu {1:obj}</string>
     <string name="Char_Defeat_p2">{0} avez vaincu {1:indef}</string>
     <string name="Char_Hit">{0} frappe {1:obj}</string>
@@ -536,7 +536,7 @@
     <string name="ChargrilledMeat_Name">viande grillée</string>
     <string name="CharmBuff_Info">Le corps et l\'esprit ont été charmés !</string>
     <string name="CharmBuff_Name">Charmé</string>
-    <string name="CharmSpell_Cast">%s is charmed.</string>
+    <string name="CharmSpell_Cast">{0} is charmed.</string>
     <string name="CharmSpell_Info">Tout le monde mérite un peu d\'amour, non ?</string>
     <string name="CharmSpell_Name">Charmer</string>
     <string name="Chasm_Chasm">Gouffre</string>
@@ -996,7 +996,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Halls_TileWater">Lave froide</string>
     <string name="Haste_Info">La hâte permet à l\'utilisateur de se déplacer à une vitesse si extrême que tout ce qui l\'entoure semble statique. Cette hâte consomme beaucoup d\'énergie et ne peut donc être utilisée que pendant une courte période.\n\nLes maîtres expérimentés sont capables de rester hâtifs pendant une plus longue période.</string>
     <string name="Haste_Name">Célérité extrême</string>
-    <string name="Heal_Cast">%s est guéri.</string>
+    <string name="Heal_Cast">{0} est guéri.</string>
     <string name="Heal_Info">Un sort plutôt utile dans un Donjon, pas vrai ?</string>
     <string name="Heal_Name">Soin</string>
     <string name="HealerNPC_Desc">Un vieil homme, dont on pourrait penser qu\'il fabrique des sceptres magiques.</string>
@@ -1781,8 +1781,8 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Possess_CantPossessSelf">Vous ne pouvez pas vous posséder vous-même</string>
     <string name="Possess_Info">L\'art sombre du contrôle de l\'esprit permet au lanceur du sort de plier la volonté de la plupart des créatures</string>
     <string name="Possess_Name">Possession</string>
-    <string name="Possess_Possessed">%s attend vos ordres</string>
-    <string name="Possess_PossessionFailed">%s a une volonté trop forte</string>
+    <string name="Possess_Possessed">{0} attend vos ordres</string>
+    <string name="Possess_PossessionFailed">{0} a une volonté trop forte</string>
     <string name="Potential_Txt">%s de potentiel</string>
     <string name="PotionBelt_Info">Cette ceinture de cuir robuste est capable de stocker toutes vos potions en les protégeant du gel qui pourrait faire éclater les fioles.</string>
     <string name="PotionBelt_Name">Ceinture à potions</string>

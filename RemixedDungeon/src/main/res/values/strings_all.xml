@@ -72,7 +72,7 @@
     <string name="Anathema_Name">Anathema</string>
     <string name="AnesthesiaBuff_Info">Feels no pain and won\'t wake up from attacks, but still takes damage.</string>
     <string name="AnesthesiaBuff_Name">Anesthesia</string>
-    <string name="Anesthesia_Cast">%s falls into a deep, dreamless sleep.</string>
+    <string name="Anesthesia_Cast">{0} falls into a deep, dreamless sleep.</string>
     <string name="Anesthesia_Info">Induces a deep, unnatural sleep in your target. Even the most violent attacks won\'t wake them from this slumber.</string>
     <string name="Anesthesia_Name">Anesthesia</string>
     <string name="Ankh_Info">This ancient symbol of immortality grants an ability to return to life after death. Upon resurrection all non-equipped items are lost.</string>
@@ -335,7 +335,7 @@
     <string name="Bleeding_Death">You bled to death...</string>
     <string name="BlessedBuff_Info">May precision and evasion come for those touched by the blessing!</string>
     <string name="BlessedBuff_Name">Blessed</string>
-    <string name="BlessingSpell_Cast">%s is blessed.</string>
+    <string name="BlessingSpell_Cast">{0} is blessed.</string>
     <string name="BlessingSpell_Info">A quiet prayer that wraps any soul in grace: attack and defense are improved for a while. The unholy cannot receive it — undead and demons are instead weighed down by the holy word.</string>
     <string name="BlessingSpell_Name">Blessing</string>
     <string name="BlindnessBuff_Info">Completely blinded, only the sounds around can be heard.</string>
@@ -391,7 +391,7 @@
     <string name="CagedKobold_Name">caged kobold</string>
     <string name="CagedKobold_Name_Objective">caged kobold</string>
     <string name="CagedKobold_Quest_End">Oh, thank you, thank you so much! How you managed to find the key? You... you destroyed the weapon?! That\'s incredible! You know what, I said I\'ll help you, and I think I know the best way to do it. I\'ll stick with you for a while. * Caged Kobold has turned into a candle</string>
-    <string name="Calm_Cast">%s calms down.</string>
+    <string name="Calm_Cast">{0} calms down.</string>
     <string name="Calm_Info">There are a lot of aggravated creatures around, let us help them.</string>
     <string name="Calm_Name">Calm</string>
     <string name="CandleOfMindVision_Info">Looks like a regular candle, not something you would expect to find in a dangerous dungeon. Weirdly enough it\'s rather warm to the touch, despite the fact that it wasn\'t lit yet.</string>
@@ -499,7 +499,7 @@
     <string name="CharAction_Steal">steal</string>
     <string name="CharAction_Take">take</string>
     <string name="CharAction_Taunt">taunt</string>
-    <string name="CharInfo_Level">This is a level %1$d %2$s.</string>
+    <string name="CharInfo_Level">This is a level {0} {1}.</string>
     <string name="Char_Defeat_0">{0} defeated {1:obj}</string>
     <string name="Char_Defeat_1">{0} defeated {1:obj}</string>
     <string name="Char_Defeat_2">{0} defeated {1:obj}</string>
@@ -553,7 +553,9 @@
     <string name="ChargrilledMeat_Name">chargrilled meat</string>
     <string name="CharmBuff_Info">The mind and body was charmed!</string>
     <string name="CharmBuff_Name">Charmed</string>
-    <string name="CharmSpell_Cast">%s is charmed.</string>
+    <string name="CurseItem_AlreadyCursed">That item is already cursed!</string>
+    <string name="CurseItem_Cursed">You have cursed your {0:obj}!</string>
+    <string name="CharmSpell_Cast">{0} is charmed.</string>
     <string name="CharmSpell_Info">Everyone deserve some love, right?</string>
     <string name="CharmSpell_Name">Charm</string>
     <string name="Chasm_Chasm">Chasm</string>
@@ -993,7 +995,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Halls_TileWater">Cold lava</string>
     <string name="Haste_Info">Haste will allow the performer to move with such extreme speed, that everything around him will appear static. Such haste will consume a lot of energy so using it is possible for only a short period of time.\n\nSkilled masters are able to stay hasted for a longer period of time.</string>
     <string name="Haste_Name">Extreme Haste</string>
-    <string name="Heal_Cast">%s is healed.</string>
+    <string name="Heal_Cast">{0} is healed.</string>
     <string name="Heal_Info">A pretty useful spell in Dungeon, right?</string>
     <string name="Heal_Name">Heal</string>
     <string name="HealerNPC_Desc">An old man, somehow he looks like someone who would be making wands.</string>
@@ -1753,8 +1755,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Possess_CantPossessSelf">You can\'t possess yourself</string>
     <string name="Possess_Info">The dark art of mind control allows the caster to bend the will of most creatures</string>
     <string name="Possess_Name">Possession</string>
-    <string name="Possess_Possessed">%s is awaiting for your commands</string>
-    <string name="Possess_PossessionFailed">Will of %s is too strong</string>
+    <string name="Possess_Possessed">{0} is awaiting for your commands</string>
+    <string name="Possess_PossessionFailed">Will of {0} is too strong</string>
     <string name="Potential_Txt">%s of potential</string>
     <string name="PolishedMonocle_Info">A meticulously polished lens, the pride of a librarian. Held up to a bookshelf it reveals not only codices, but also scrolls slipped between the pages, though never the mightiest ones.</string>
     <string name="PolishedMonocle_Name">polished monocle</string>
@@ -2865,6 +2867,7 @@ Your opinion matters!</string>
     <string name="WndMovieTheatre_Thank_You">Thank you for your participation!</string>
     <string name="WndMovieTheatre_Title">Movie Theatre</string>
     <string name="WndMovieTheatre_Watch">watch an Ad</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">Select Pet</string>
     <string name="WndPlayGames_BackupProgress">Backup Game Progress</string>

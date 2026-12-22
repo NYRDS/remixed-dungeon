@@ -78,7 +78,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="AncientSpellBook_Story">Ostrożnie otwierasz skradzioną książkę. Strony są zatłoczone kątowitymi runami, których nie rozpoznajesz - kolumny z nich, i diagramy ognia rozprzestrzeniającego się pod kamieniem.\nJakimkolwiek by to językiem było, jest stary, zdyscyplinowany i wojenny. Jedno słowo powtarza się na każdej stronie, ostre jak dłuto: nazwa, może, miejsca, skąd ten cały ogień przyszedł.\nKtoś oprawił tę książkę w skórę gnolla, by ukryć, co to jest. Bibliotekarz poznaje to na pierwszy rzut oka.</string>
     <string name="AnesthesiaBuff_Info">Nie odczuwa bólu i nie obudzi się od ataków, ale nadal otrzymuje obrażenia.</string>
     <string name="AnesthesiaBuff_Name">Anestezja</string>
-    <string name="Anesthesia_Cast">%s zapada w głęboki, bezseny sen.</string>
+    <string name="Anesthesia_Cast">{0} zapada w głęboki, bezseny sen.</string>
     <string name="Anesthesia_Info">Wywołuje głęboki, nienaturalny sen u twojego celu. Nawet najgwałtowniejsze ataki nie zbudzą go z tej drzemki.</string>
     <string name="Anesthesia_Name">Anestezja</string>
     <string name="Ankh_Info">Starożytny symbol nieśmiertelności daje możliwość zmartwychwstania po zgonie. Po wskrzeszeniu, wszystkie przedmioty, które nie są wyposażone zostaną utracone.</string>
@@ -359,7 +359,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Bleeding_Death">Wykrwawiłeś się na śmierć...</string>
     <string name="BlessedBuff_Info">Niech finezja i zwinność nawiedzą tych, dotkniętych błogosławieństwem!</string>
     <string name="BlessedBuff_Name">Pobłogosławiony</string>
-    <string name="BlessingSpell_Cast">%s otrzymuje błogosławieństwo.</string>
+    <string name="BlessingSpell_Cast">{0} otrzymuje błogosławieństwo.</string>
     <string name="BlessingSpell_Info">Cicha modlitwa, która owija każdą duszę łaską: atak i obrona są poprawiane na pewien czas. Nieczystość nie może jej przyjąć — nieumarli i demony zamiast tego są obciążone świętym słowem.</string>
     <string name="BlessingSpell_Name">Błogosławieństwo</string>
     <string name="BlindnessBuff_Info">Kompletnie oślepiony, jedyne co odczuwasz to dźwięki otoczenia.</string>
@@ -418,7 +418,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="CagedKobold_Name_Gen">uwięzionego kobolda</string>
     <string name="CagedKobold_Name_Objective">uwięzionego kobolda</string>
     <string name="CagedKobold_Quest_End">Och dzięki, wielkie dzięki! Jak udało ci się znaleźć klucz? Tty... ty zniszczyłeś broń?! To nadzwyczajne! Wiesz ty co, obiecałem ci pomóc i chyba wiem jak najlepiej mogę ci się przysłużyć. Chwilę się z tobą pokręcę! * Uwięziony Kobold zamienił się w świecę</string>
-    <string name="Calm_Cast">%s uspokaja się.</string>
+    <string name="Calm_Cast">{0} uspokaja się.</string>
     <string name="Calm_Info">Sporo tu  rozwścieczonych istot, pomóżmy im.</string>
     <string name="Calm_Name">Spokój</string>
     <string name="CandleOfMindVision_Info">Wygląda jak zwykła świeczka, nie jest to coś co spodziewałbyś się znaleźć w tym niebezpiecznym lochu. O dziwo jest ona ciepła w dotyku, mimo tego że nie została nawet zapalona.</string>
@@ -536,7 +536,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="CharAction_Steal">Ukradnij</string>
     <string name="CharAction_Take">weź</string>
     <string name="CharAction_Taunt">kpina</string>
-    <string name="CharInfo_Level">To jest poziom %1$d %2$s</string>
+    <string name="CharInfo_Level">To jest {1} na poziomie {0}.</string>
     <string name="Char_Defeat">{0} pokonał {1:obj}</string>
     <string name="Char_Defeat_n">{0} pokonało {1:obj}</string>
     <string name="Char_Defeat_f">{0} pokonała {1:obj}</string>
@@ -584,7 +584,11 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ChargrilledMeat_Name">grillowane mięso</string>
     <string name="CharmBuff_Info">Twój umysł i ciało zostały zauroczone!</string>
     <string name="CharmBuff_Name">Zauroczony</string>
-    <string name="CharmSpell_Cast">%s zostało urokliwe.</string>
+    <string name="CurseItem_AlreadyCursed">Ten przedmiot jest już przeklęty!</string>
+    <string name="CurseItem_Cursed">Przekląłeś swój przedmiot: {0:obj}!</string>
+    <string name="CharmSpell_Cast">{0} zostało urokliwe.</string>
+    <string name="CharmSpell_Cast_f">{0} została urokliwa.</string>
+    <string name="CharmSpell_Cast_m">{0} zostało urokliwy.</string>
     <string name="CharmSpell_Info">Każdy zasługuje na odrobinę miłości, co nie?</string>
     <string name="CharmSpell_Name">Urok</string>
     <string name="Chasm_Chasm">Otchłań</string>
@@ -1073,7 +1077,9 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Halls_TileWater">Zimna lawa</string>
     <string name="Haste_Info">Pośpiech pozwoli poruszać się z ekstremalną prędkością, wszystko wokół niego będzie się wydawać statyczne. Taki pośpiech zużywa dużo energii, więc jest to możliwe tylko przez krótki okres czasu.\n\n Uzdolniony mistrz jest w stanie działać w pośpiechu przez dłuższy czas.</string>
     <string name="Haste_Name">Ekstremalny Pośpiech</string>
-    <string name="Heal_Cast">%s jest leczony.</string>
+    <string name="Heal_Cast">{0} jest leczony.</string>
+    <string name="Heal_Cast_n">{0} jest leczone.</string>
+    <string name="Heal_Cast_f">{0} jest leczona.</string>
     <string name="Heal_Info">Bez niego do Podziemi ani rusz, prawda ?</string>
     <string name="Heal_Name">Leczenie</string>
     <string name="HealerNPC_Desc">Starzec, wygląda na kogoś kto mógłby trudnić się wytworem kosturów.</string>
@@ -1878,8 +1884,8 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Possess_CantPossessSelf">Nie możesz opętać samego siebie</string>
     <string name="Possess_Info">Ta mroczna sztuka kontroli umysłu jest w stanie pozbawić wolnej woli większość istot.</string>
     <string name="Possess_Name">Opętanie</string>
-    <string name="Possess_Possessed">%s czeka na twoje rozkazy</string>
-    <string name="Possess_PossessionFailed">Wola %s jest zbyt silna</string>
+    <string name="Possess_Possessed">{0} czeka na twoje rozkazy</string>
+    <string name="Possess_PossessionFailed">Wola {0:gen} jest zbyt silna</string>
     <string name="Potential_Txt">%s porażenia</string>
     <string name="PotionBelt_Info">Ten porządny skórzany pas jest w stanie przechowywać twe eliksiry, Chroniąc je przed popękaniem w wyniku zimna.</string>
     <string name="PotionBelt_Name">pas na eliksiry</string>
@@ -3016,6 +3022,7 @@ remix.32.1\n
     <string name="WndMovieTheatre_Thank_You">Dziękujemy za udział!</string>
     <string name="WndMovieTheatre_Title">Kino</string>
     <string name="WndMovieTheatre_Watch">Obejrzyj reklame</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">Wybierz towarzysza</string>
     <string name="WndPlayGames_BackupProgress">Stwórz kopię Postępu Gry</string>

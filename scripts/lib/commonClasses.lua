@@ -340,6 +340,7 @@ local RPD = {
     Char = Char,
     -- RPD.Utils is LuaUtils; java watabou Utils rides under JavaUtils
     JavaUtils = Utils,
+    Nlg = Nlg,
     ResultDescriptions = ResultDescriptions,
     ResultReason = ResultReason,
     Electricity = Electricity,

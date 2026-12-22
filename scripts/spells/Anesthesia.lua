@@ -32,7 +32,7 @@ return spell.init{
             -- Sound effect
             RPD.playSound("snd_meld")
 
-            RPD.glogp("Anesthesia_Cast", target:getName())
+            RPD.glogp(RPD.Nlg:luaMsg1("Anesthesia_Cast", target:getGender(), target))
             return true
         end
         return false

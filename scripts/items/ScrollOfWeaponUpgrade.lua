@@ -17,7 +17,7 @@ return scroll.init{
     onItemSelected = function(self, item, selector)
         RPD.Scroll:uncurseAndFx(selector, item)
         item:upgrade(true)
-        RPD.glogp(RPD.format("ScrollOfWeaponUpgrade_LooksBetter", item:name()))
+        RPD.glogp(RPD.format("ScrollOfWeaponUpgrade_LooksBetter", item))
         RPD.Badges:validateItemLevelAcquired(item)
         RPD.Scroll:upgradeFx(selector)
     end,

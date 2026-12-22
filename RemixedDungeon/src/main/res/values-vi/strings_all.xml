@@ -64,7 +64,7 @@
     <string name="AncientSpellBook_Story">Bạn cẩn thận mở cuốn sách bị đánh cắp. Các trang chật chội những chữ runes góc cạnh bạn không nhận ra - hàng ngàn của chúng, và những sơ đồ lửa lan truyền dưới đá.\nDù ngôn ngữ này là gì, nó đã cũ, kỷ luật và hiếu chiến. Một từ lặp lại trên mỗi trang, sắc bén như đục: có lẽ là tên của nơi mà tất cả ngọn lửa này đến từ.\nAi đó đã bọc cuốn sách này bằng da gnoll để che giấu bản chất của nó. Một thư viện viên sẽ nhận ra ngay lập tức.</string>
     <string name="AnesthesiaBuff_Info">Không cảm thấy đau và không tỉnh dậy từ các cuộc tấn công, nhưng vẫn nhận sát thương.</string>
     <string name="AnesthesiaBuff_Name">Gây mê</string>
-    <string name="Anesthesia_Cast">%s rơi vào một giấc ngủ sâu, không mộng.</string>
+    <string name="Anesthesia_Cast">{0} rơi vào một giấc ngủ sâu, không mộng.</string>
     <string name="Anesthesia_Info">Gây ra giấc ngủ sâu, phi tự nhiên cho mục tiêu. Ngay cả những đòn tấn công tàn bạo nhất cũng không đánh thức được chúng khỏi giấc ngủ này.</string>
     <string name="Anesthesia_Name">Gây mê</string>
     <string name="Ankh_Info">Biểu tượng cổ xưa này của sự bất tử ban cho khả năng hồi sinh sau cái chết. Khi hồi sinh, tất cả vật phẩm không được trang bị sẽ bị mất.</string>
@@ -327,7 +327,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Bleeding_Death">Bạn đã chết vì mất máu...</string>
     <string name="BlessedBuff_Info">Cầu mong sự chính xác và né tránh sẽ đến với những ai được chúc phước!</string>
     <string name="BlessedBuff_Name">Được Chúc Phước</string>
-    <string name="BlessingSpell_Cast">%s được chúc phước.</string>
+    <string name="BlessingSpell_Cast">{0} được chúc phước.</string>
     <string name="BlessingSpell_Info">Một lời cầu nguyện lặng lẽ bao trùm vinh quang lên bất kỳ linh hồn nào: tấn công và phòng thủ được cải thiện trong một thời gian. Những kẻ bất khiết không thể nhận được nó — xác sống và quỷ dữ thay vào đó bị đè bẹp bởi lời thánh.</string>
     <string name="BlessingSpell_Name">Chúc phúc</string>
     <string name="BlindnessBuff_Info">Hoàn toàn bị mù, chỉ nghe được những âm thanh xung quanh.</string>
@@ -383,7 +383,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CagedKobold_Name">kobold trong lồng</string>
     <string name="CagedKobold_Name_Objective">kobold bị nhốt</string>
     <string name="CagedKobold_Quest_End">Oh, cảm ơn bạn, cảm ơn rất nhiều! Làm sao bạn tìm được chìa khóa? Bạn... bạn đã phá hủy vũ khí?! Đó là không thể tin nổi! Bạn biết sao không, tôi nói sẽ giúp bạn, và tôi nghĩ tôi biết cách tốt nhất. Tôi sẽ ở lại với bạn một lúc. * Kobold bị giam đã biến thành một ngọn nến</string>
-    <string name="Calm_Cast">%s bình tĩnh lại.</string>
+    <string name="Calm_Cast">{0} bình tĩnh lại.</string>
     <string name="Calm_Info">Có rất nhiều sinh vật đang bị kích động xung quanh, hãy giúp chúng.</string>
     <string name="Calm_Name">Bình Tĩnh</string>
     <string name="CandleOfMindVision_Info">Trông như một cây nến bình thường, không phải thứ bạn mong đợi tìm thấy trong ngục nguy hiểm. Lạ thay nó khá ấm khi chạm vào, mặc dù nó chưa được thắp.</string>
@@ -489,7 +489,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="CharAction_Steal">trộm</string>
     <string name="CharAction_Take">Nhặt lấy</string>
     <string name="CharAction_Taunt">khiêu khích</string>
-    <string name="CharInfo_Level">Đây là %2$s cấp %1$d.</string>
+    <string name="CharInfo_Level">Đây là {1} cấp {0}.</string>
     <string name="Char_Defeat">{0} đã đánh bại {1:obj}</string>
     <string name="Char_Hit">{0} đánh {1:obj}</string>
     <string name="Char_Kill">{0} đã giết bạn...</string>
@@ -519,7 +519,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ChargrilledMeat_Name">thịt nướng than hoa</string>
     <string name="CharmBuff_Info">Tâm trí và cơ thể đã bị mê hoặc!</string>
     <string name="CharmBuff_Name">Bị Truyền Tĩnh</string>
-    <string name="CharmSpell_Cast">%s bị quyến rũ.</string>
+    <string name="CharmSpell_Cast">{0} bị quyến rũ.</string>
     <string name="CharmSpell_Info">Mọi người đều cần chút tình yêu, phải không?</string>
     <string name="CharmSpell_Name">Mê Hoặc</string>
     <string name="Chasm_Chasm">Vực</string>
@@ -957,7 +957,7 @@ by drazool from reddit</string>
     <string name="Halls_TileWater">Dung nham lạnh</string>
     <string name="Haste_Info">Thần Tốc cho phép người thi triển di chuyển với tốc độ cực độ, khiến mọi thứ xung quanh dường như tĩnh止. Việc di chuyển với tốc độ như vậy tiêu tốn rất nhiều năng lượng nên chỉ có thể duy trì trong một thời gian ngắn.\n\nCác bậc thầy thành thạo có thể duy trì trạng thái Thần Tốc lâu hơn.</string>
     <string name="Haste_Name">Tốc Độ Cực Nhanh</string>
-    <string name="Heal_Cast">%s đã được chữa trị.</string>
+    <string name="Heal_Cast">{0} đã được chữa trị.</string>
     <string name="Heal_Info">Một phép thuật khá hữu ích trong ngục, phải không?</string>
     <string name="Heal_Name">Chữa lành</string>
     <string name="HealerNPC_Desc">Een oude man, op de een of andere manier lijkt hij op iemand die toverstokken zou maken.</string>
@@ -1715,8 +1715,8 @@ by drazool from reddit</string>
     <string name="Possess_CantPossessSelf">Bạn không thể chiếm hữu chính mình</string>
     <string name="Possess_Info">Nghệ thuật đen tối của kiểm soát tâm trí cho phép người thi phép cong vẹo ý chí của hầu hết các sinh vật.</string>
     <string name="Possess_Name">Ám</string>
-    <string name="Possess_Possessed">%s đang chờ lệnh của bạn</string>
-    <string name="Possess_PossessionFailed">Ý chí của %s quá mạnh</string>
+    <string name="Possess_Possessed">{0} đang chờ lệnh của bạn</string>
+    <string name="Possess_PossessionFailed">Ý chí của {0} quá mạnh</string>
     <string name="Potential_Txt">%s của tiềm năng</string>
     <string name="PotionBelt_Info">Chiếc đai da chắc chắn này có thể đựng tất cả bình thuốc của bạn, đồng thời bảo vệ chúng không bị vỡ do giá lạnh.</string>
     <string name="PotionBelt_Name">dây đai thuốc</string>

@@ -43,7 +43,7 @@ end
 local function reveal(chr, found)
     RPD.Library:identify("item", found:getEntityKind())
     chr:collectAnimated(found)
-    RPD.glogp(RPD.format("Bookshelf_Found", found:name()))
+    RPD.glogp(RPD.format("Bookshelf_Found", found))
 end
 
 local bookshelf = {}

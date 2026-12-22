@@ -167,7 +167,7 @@ public class ItemUtils {
 			return false;
 		}
 
-		GLog.w(StringsManager.getVar(R.string.Stylus_Inscribed), glyph.name(), armor.name() );
+		GLog.w(StringsManager.getVar(R.string.Stylus_Inscribed), glyph, armor);
 
 		armor.inscribe( glyph );
 		return true;
@@ -260,7 +260,7 @@ public class ItemUtils {
 		// the shared self-kill fail report (Avalanche/Firebolt/Lightning/
 		// MagicMissile/Icebolt): owner==hero && dead -> Dungeon.fail(WAND)
 		if ((wand.getOwner() instanceof Hero) && !wand.getOwner().isAlive()) {
-			Dungeon.fail( Utils.format( ResultDescriptions.getDescription(ResultDescriptions.Reason.WAND), wand.name(), Dungeon.depth ) );
+			Dungeon.fail( Utils.format( ResultDescriptions.getDescription(ResultDescriptions.Reason.WAND), wand, Dungeon.depth ) );
 			GLog.n(StringsManager.getVar(R.string.WandOfAvalanche_Info1));
 		}
 	}
@@ -669,7 +669,7 @@ public class ItemUtils {
 	public static Item chaosFuseResult(@NotNull Item item) {
 		if (item.isScrollFamily()) {
 			Item newItem = ItemFactory.itemByName(Item.SCROLL_WEAPON_UPGRADE);
-			GLog.p(StringsManager.getVar(R.string.ChaosCrystal_ScrollFused), newItem.name());
+			GLog.p(StringsManager.getVar(R.string.ChaosCrystal_ScrollFused), newItem);
 			return newItem;
 		}
 

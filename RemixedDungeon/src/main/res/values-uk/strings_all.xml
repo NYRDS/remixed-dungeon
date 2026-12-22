@@ -74,7 +74,7 @@
     <string name="AnesthesiaBuff_Info">Не відчуває болю і не прокидається від атак, але все одно отримує шкоду.</string>
     <string name="AnesthesiaBuff_Name">Анестезія</string>
     <string name="AnesthesiaBuff_Name_Objective">Анестезію</string>
-    <string name="Anesthesia_Cast">%s поринає в глибокий сон без сновидінь.</string>
+    <string name="Anesthesia_Cast">{0} поринає в глибокий сон без сновидінь.</string>
     <string name="Anesthesia_Info">Викликає глибокий, не природний сон у цільової істоти. Навіть найжорсткіші атаки не розбудять її з цього сну.</string>
     <string name="Anesthesia_Name">Анестезія</string>
     <string name="Anesthesia_Name_Objective">Анестезію</string>
@@ -363,7 +363,7 @@
     <string name="Bleeding_Death">Твоя кровотеча призвела до смерті...</string>
     <string name="BlessedBuff_Info">Нехай точність і ухилення приходять до тих, хто торкнувся благословення!</string>
     <string name="BlessedBuff_Name">Благословенний</string>
-    <string name="BlessingSpell_Cast">%1$s благословено.</string>
+    <string name="BlessingSpell_Cast">{0} благословено.</string>
     <string name="BlessingSpell_Info">Тиха молитва, що огортає священика благодаттю: атака та захист покращуються на деякий час.</string>
     <string name="BlessingSpell_Name">Благословення</string>
     <string name="BlindnessBuff_Info">Повністю осліплено, можна почути лише звуки навколо.</string>
@@ -422,7 +422,7 @@
     <string name="CagedKobold_Name_Gen">заточеного кобольта</string>
     <string name="CagedKobold_Name_Objective">заточеного кобольта</string>
     <string name="CagedKobold_Quest_End">О, дякую тобі, щиро дякую! Як ти відшукав ключа? Ти... ти знищів зброю?! Неймовірно! Знаєш що, я обіцяв допомогти, і я дещо надумав. Доки все не вщухне, я побуду поряд з тобою. *Заточений кобольт перетворився в свічку</string>
-    <string name="Calm_Cast">%s заспокоюється.</string>
+    <string name="Calm_Cast">{0} заспокоюється.</string>
     <string name="Calm_Info">Навколо дуже багато розджарених істот, допоможемо їм.</string>
     <string name="Calm_Name">Спокій</string>
     <string name="CandleOfMindVision_Info">Виглядає як звичайна свічка, дивно знайти щось таке в підземеллі. Дивно те, що вона тепла, хоч її не запалювали.</string>
@@ -535,7 +535,7 @@
     <string name="CharAction_Steal">викрасти</string>
     <string name="CharAction_Take">взяти</string>
     <string name="CharAction_Taunt">дратувати</string>
-    <string name="CharInfo_Level">Це істота: %2$s рівня %1$d.</string>
+    <string name="CharInfo_Level">Це істота: {1} рівня {0}.</string>
     <string name="Char_Defeat">{0} здолав {1:obj}</string>
     <string name="Char_Defeat_n">{0} здолало {1:obj}</string>
     <string name="Char_Defeat_f">{0} здолала {1:obj}</string>
@@ -581,7 +581,11 @@
     <string name="ChargrilledMeat_Name">смажене м\'ясо</string>
     <string name="CharmBuff_Info">Розум і тіло зачаровані!</string>
     <string name="CharmBuff_Name">Зачарований</string>
-    <string name="CharmSpell_Cast">%s закохнений.</string>
+    <string name="CurseItem_AlreadyCursed">Цей предмет вже проклятий!</string>
+    <string name="CurseItem_Cursed">Ти прокляв свій предмет {0:obj}!</string>
+    <string name="CharmSpell_Cast">{0} закохнений.</string>
+    <string name="CharmSpell_Cast_n">{0} закохнене.</string>
+    <string name="CharmSpell_Cast_f">{0} закохнена.</string>
     <string name="CharmSpell_Info">Кожен заслуговує на трішку кохання, чи не так?</string>
     <string name="CharmSpell_Name">Чар</string>
     <string name="Chasm_Chasm">Провалля</string>
@@ -1076,7 +1080,9 @@
     <string name="Halls_TileWater">Холодна лава</string>
     <string name="Haste_Info">Поспіх дозволяє рухатися з надзвичайною швидкістю, через що все навколо здається нерухомим. Такий поспіх споживає багато енергії, тому використовувати його можна лише короткий проміжок часу.\n\nДосвідчені майстри здатні залишатися в стані поспіху довше.</string>
     <string name="Haste_Name">Неймоверний поспіх</string>
-    <string name="Heal_Cast">%s загоєно.</string>
+    <string name="Heal_Cast">{0} загоєно.</string>
+    <string name="Heal_Cast_n">{0} загоєно.</string>
+    <string name="Heal_Cast_f">{0} загоєна.</string>
     <string name="Heal_Info">Досить корисне закляття у Підземеллі, правда?</string>
     <string name="Heal_Name">Зцілення</string>
     <string name="HealerNPC_Desc">Цей старий схожий на того, хто міг би займатись виробництвом чарівних паличок.</string>
@@ -1877,8 +1883,8 @@
     <string name="Possess_CantPossessSelf">Ви не можете зачаклувати самого себе</string>
     <string name="Possess_Info">Темне мистецтво контролю розуму дозволяє творцю закляття підкорити волю більшості істот. </string>
     <string name="Possess_Name">Одержимість</string>
-    <string name="Possess_Possessed">%s очікує ваших наказів</string>
-    <string name="Possess_PossessionFailed">%s має досить сильну волю</string>
+    <string name="Possess_Possessed">{0} очікує ваших наказів</string>
+    <string name="Possess_PossessionFailed">{0:gen} має досить сильну волю</string>
     <string name="Potential_Txt">%s потенціалу</string>
     <string name="PotionBelt_Info">На цей міцний шкіряний пояс можна почепити всі твої склянки з зіллям, захищаючи їх від морозу.</string>
     <string name="PotionBelt_Name">пояс для зілля</string>
@@ -2988,6 +2994,7 @@
     <string name="WndMovieTheatre_Thank_You">Дякуємо за участь!</string>
     <string name="WndMovieTheatre_Title">Кінотеатр</string>
     <string name="WndMovieTheatre_Watch">Переглянути рекламу</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">Виберіть улюбленця</string>
     <string name="WndPlayGames_BackupProgress">Зберегти ігровий поступ</string>

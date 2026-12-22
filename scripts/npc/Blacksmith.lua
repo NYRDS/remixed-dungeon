@@ -62,7 +62,7 @@ local function reforge(item1, item2)
         first:doUnequip(hero, true)
     end
     first:upgrade()
-    RPD.glog(RPD.textById("Blacksmith_LooksBetter"), first:name())
+    RPD.glog(RPD.textById("Blacksmith_LooksBetter"), first)
     hero:spendAndNext(2)
     RPD.Badges:validateItemLevelAcquired(first)
 

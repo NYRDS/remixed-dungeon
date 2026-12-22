@@ -253,7 +253,11 @@ public class TransmutationCircle extends Image {
     }
 
     // the generated texture is dropped unreferenced at regeneration; see
-    // updateTexture - the orphan drain releases its GL id on the GL thread
+    // updateTexture - the orphan drain releases its GL id on the GL thread.
+    // destroy() runs on whichever thread hides the window: a touch (GL
+    // thread) or a key / scripted click (update thread). Texture.delete()
+    // routes the off-thread case through the same orphan drain - a direct
+    // glDeleteTextures there aborted the desktop JVM (Escape in wndAlchemy)
     @Override
     public void destroy() {
         super.destroy();

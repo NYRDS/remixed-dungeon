@@ -163,7 +163,7 @@
     <string name="BlankScroll_Info">סתר לוח ריק. אולי משהו יכול לכתוב עליו?</string>
     <string name="BlankScroll_ReallyBlank">המגילה ריקה</string>
     <string name="BleedingBuff_Name">מדמם</string>
-    <string name="BlessingSpell_Cast">%s מתברך.</string>
+    <string name="BlessingSpell_Cast">{0} מתברך.</string>
     <string name="BloodTransfusion_FullHP">הדם שלך כבר במלוא הקיבולת.</string>
     <string name="BloodTransfusion_Info">מנקז כמעט את כל הדם ממטרה כדי לרפא את עצמך. טקס אפל של הקרבה והישרדות.</string>
     <string name="BloodTransfusion_Name">עירוי דם</string>
@@ -193,7 +193,7 @@
     <string name="CagedKobold_Name">קובולד כלוא</string>
     <string name="CagedKobold_Name_Objective">קובולד בכלוב</string>
     <string name="CagedKobold_Quest_End">אוי, תודה לך, תודה רבה! איך הצלחת למצוא את המפתח? אתה... אתה השמדת את הנשק?! זה מדהים! אתה יודע מה, אמרתי שאעזור לך, ואני חושב שאני יודע את הדרך הטובה ביותר. אני אשאר איתך לזמן מה. * הקובולד הכלוא הפך לנר</string>
-    <string name="Calm_Cast">%s נרגע.</string>
+    <string name="Calm_Cast">{0} נרגע.</string>
     <string name="CandleOfMindVision_Info">נראה כמו נר רגיל, לא משהו שהיית מצפה למצוא בצינוק מסוכן. מוזר שזה די חם למגע, למרות שזה עדיין לא הודלק.</string>
     <string name="CandleOfMindVision_Info_Exhausted">הנר דלק וכבה, הוא כבר לא נדלק כשאתה מחזיק בו. נראה שלא תוכל להשתמש בו יותר.</string>
     <string name="CandleOfMindVision_Info_Lighted">הנר נדלק ברגע שהוצאת אותו מתרמילך. הלהבה פולטת אור סגול חלש, וכשאתה מביט דרכו, כל המפלצות הקרובות נראות לעיניך.</string>
@@ -265,7 +265,7 @@
     <string name="CharAction_Scare">להפחיד</string>
     <string name="CharAction_Steal">לגנוב</string>
     <string name="CharAction_Take">לקחת</string>
-    <string name="CharInfo_Level">זהו %2$s ברמה %1$d.</string>
+    <string name="CharInfo_Level">זהו {1} ברמה {0}.</string>
     <string name="Char_Hit">{0} היכה את {1:obj}</string>
     <string name="Char_Hit_p2">{0} היכית את {1:obj}</string>
     <string name="Char_Kill">{0} הרג אותך...</string>
@@ -522,7 +522,7 @@
     <string name="Halberd_Name">האלברד</string>
     <string name="Halls_TileDescBookshelf">ספרים בשפות עתיקות בוערים במדף הספרים.</string>
     <string name="Halls_TileStatue">עמוד</string>
-    <string name="Heal_Cast">%s נרפא.</string>
+    <string name="Heal_Cast">{0} נרפא.</string>
     <string name="Heal_Name">ריפוי</string>
     <string name="HealerNPC_Gender">masculine</string>
     <string name="HealerNPC_Message1">טיפול חינם לכל מטייל!</string>

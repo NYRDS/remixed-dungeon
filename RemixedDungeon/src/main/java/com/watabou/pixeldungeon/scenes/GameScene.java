@@ -639,6 +639,14 @@ public class GameScene extends PixelScene {
 
         super.update();
 
+        // hideUI is read once, at scene creation (the members are only added
+        // when it is off). /debug/toggle_ui flips the flag on a LIVE scene,
+        // so it is re-applied here - after the children's update(), which is
+        // where busy/attack/resume set their own visibility
+        if (hideUI) {
+            hideHud();
+        }
+
         water.offset(waterSx * GameLoop.elapsed, waterSy * GameLoop.elapsed);
 
         Actor.process(GameLoop.elapsed);
@@ -1431,6 +1439,47 @@ public class GameScene extends PixelScene {
                 resume.setPos(uiCamera.width - resume.width(), attack.top() - resume.height());
                 resume.update();
             }
+        }
+    }
+
+    // live counterpart of the hideUI gate at scene creation. Hiding is
+    // re-applied every update (see update()); showing restores only the
+    // members that never touch their own visibility - attack/resume/busy
+    // decide theirs in their update()
+    public void applyHideUI() {
+        if (hideUI) {
+            hideHud();
+            return;
+        }
+        if (statusPane != null) {
+            statusPane.setVisible(true);
+        }
+        if (toolbar != null) {
+            toolbar.setVisible(true);
+        }
+        if (log != null) {
+            log.setVisible(true);
+        }
+    }
+
+    private void hideHud() {
+        if (statusPane != null) {
+            statusPane.setVisible(false);
+        }
+        if (toolbar != null) {
+            toolbar.setVisible(false);
+        }
+        if (attack != null) {
+            attack.setVisible(false);
+        }
+        if (resume != null) {
+            resume.setVisible(false);
+        }
+        if (log != null) {
+            log.setVisible(false);
+        }
+        if (busy != null) {
+            busy.setVisible(false);
         }
     }
 

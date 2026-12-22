@@ -68,6 +68,6 @@ return mob.init{
         if not item:valid() then
             return self:name()
         end
-        return RPD.format("ArmoredStatue_Desc", item:name())
+        return RPD.format("ArmoredStatue_Desc", item)
     end
 }
