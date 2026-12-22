@@ -3,14 +3,20 @@
 
 Which forms a language needs comes from its templates: a slot such as
 {2:gen} asks every entity that can stand there for <Kind>_Name_Gen.  A
-language without regular rules (ru, uk, pl, de) has to store the form.
+language without regular rules (ru, uk, pl) has to store the form.
 
-  nlg_forms.py --lang ru            generate missing Russian forms (pymorphy3)
-  nlg_forms.py --check              CI gate: every stored form is complete
-                                    for the roles the templates use
-  nlg_forms.py --report             list what is missing, per language
+  nlg_forms.py --lang ru|uk        generate missing Slavic forms (pymorphy3;
+                                   uk needs pip install pymorphy3-dicts-uk)
+  nlg_forms.py --lang pl           generate Polish forms (rule + tables below)
+  nlg_forms.py --lang items        item accusatives for ru/uk
+  nlg_forms.py --check             CI gate: fails only for the languages that
+                                    are declared complete (COMPLETE below)
+  nlg_forms.py --report            list what is missing, per language
 """
+import glob
+import os
 import re
+import site
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -21,12 +27,14 @@ RULES = {"tr": {"obj", "dat", "abl", "gen", "loc"}, "hu": {"obj", "dat", "abl"},
          "ko": {"obj", "subj", "topic", "dat"}}
 ROLE_SUFFIX = {"obj": "Objective", "gen": "Gen", "dat": "Dat", "abl": "Abl",
                "ins": "Ins", "loc": "Loc"}
-
 # languages that already carry every stored role the templates ask for; the
 # check fails only for these, the rest is reported so the gap stays visible
-COMPLETE = {"ru"}
+COMPLETE = {"ru", "uk", "pl"}
+# languages whose names are used without an article, where the nominative is
+# acceptable in every role (German mob names: "traf Skorpion", "von Skorpion")
+NOMINATIVE_OK = {"de"}
 
-# names a dictionary cannot derive: kind -> genitive, by hand
+
 RU_MANUAL = {
     "AirElemental": "воздушного элементаля", "EarthElemental": "земляного элементаля",
     "FireElemental": "огненного элементаля", "IceElemental": "ледяного элементаля",
@@ -38,8 +46,98 @@ RU_MANUAL = {
     "Kusarigama": "кусаригама", "Zombie": "зомби", "DM300": "ДМ-300",
     "CurareDart": "дротика с кураре", "Glaive": "глефы", "Lich": "лича",
     "Mimic": "мимика", "MimicAmulet": "мимика", "MimicPie": "мимика", "YogsEye": "глаза Йога",
+    "Hero": "тебя",
 }
 
+UK_MANUAL = {
+    "AirElemental": "повітряного елементаля", "EarthElemental": "земляного елементаля",
+    "FireElemental": "вогняного елементаля", "IceElemental": "крижаного елементаля",
+    "WaterElemental": "водяного елементаля", "Albino": "щура-альбіноса",
+    "Brute": "гнолла-громили", "ColdSpirit": "духа холоду", "Gnoll": "гнолла-розвідника",
+    "KoboldIcemancer": "кобольта-кригоманта", "SpiderMind": "Псі-павука",
+    "Senior": "старшого монаха", "Shaman": "гнолла-шамана", "Tengu": "Тенґу",
+    "Undead": "дворфа-нежиті", "Yog": "Йога-Джеви", "Kusarigama": "касурігама",
+    "BellaNPC": "Белли", "CurareDart": "дротика з кураре", "DM300": "DM-300",
+    "Deathling": "смертлика", "InnKeeperNPC": "господаря таверни", "King": "Короля Дворфів",
+    "Lich": "ліча", "Mimic": "міміка", "MimicAmulet": "міміка", "MimicPie": "міміка",
+    "Pickaxe": "кірки", "RatKing": "короля щурів", "ScarecrowNPC": "пугача",
+    "Worm": "черв\\'яка", "Zombie": "зомбі", "Hero": "тебе",
+}
+
+PL_NOUNS = {
+    "skorpion": ("skorpiona", "m"), "żywiołak": ("żywiołaka", "m"), "szczur": ("szczura", "m"),
+    "albinos": ("albinosa", "m"), "strzała": ("strzały", "f"), "rzutka": ("rzutki", "f"),
+    "posąg": ("posągu", "m"), "bandyta": ("bandyty", "m"), "bard": ("barda", "m"),
+    "nietoperz": ("nietoperza", "m"), "topór": ("topora", "m"), "pszczoła": ("pszczoły", "f"),
+    "bella": ("belli", "f"), "biskup": ("biskupa", "m"), "kot": ("kota", "m"),
+    "czaszka": ("czaszki", "f"), "bumerang": ("bumerangu", "m"), "okrutnik": ("okrutnika", "m"),
+    "pięść": ("pięści", "f"), "kobold": ("kobolda", "m"), "klingen": ("klingena", "m"),
+    "łuk": ("łuku", "m"), "kostur": ("kostura", "m"), "miecz": ("miecza", "m"),
+    "duch": ("ducha", "m"), "kusza": ("kuszy", "f"), "krab": ("kraba", "m"),
+    "kryształ": ("kryształu", "m"), "sztylet": ("sztyletu", "m"), "rycerz": ("rycerza", "m"),
+    "trupiarz": ("trupiarza", "m"), "slimak": ("slimaka", "m"), "pijaczyna": ("pijaczyny", "f"),
+    "dusza": ("duszy", "f"), "oko": ("oka", "n"), "ściekoszczur": ("ściekoszczura", "m"),
+    "wróżbitka": ("wróżbitki", "f"), "glewia": ("glewii", "f"), "zwiadowca": ("zwiadowcy", "m"),
+    "tomahawk": ("tomahawka", "m"), "golem": ("golema", "m"), "szlam": ("szlamu", "m"),
+    "halabarda": ("halabardy", "f"), "serce": ("serca", "n"), "gwardzista": ("gwardzisty", "m"),
+    "karczmarz": ("karczmarza", "m"), "słój": ("słoju", "m"), "oszczep": ("oszczepu", "m"),
+    "król": ("króla", "m"), "kastet": ("kastetu", "m"), "kriomanta": ("kriomanty", "m"),
+    "larwa": ("larwy", "f"), "bibliotekarz": ("bibliotekarza", "m"), "licz": ("licza", "m"),
+    "buzdygan": ("buzdygana", "m"), "najemnik": ("najemnika", "m"), "mimik": ("mimika", "m"),
+    "odbicie": ("odbicia", "n"), "mnich": ("mnicha", "m"), "nekromanta": ("nekromanty", "m"),
+    "koszmar": ("koszmaru", "m"), "kilof": ("kilofa", "m"), "pirania": ("piranii", "f"),
+    "lekarz": ("lekarza", "m"), "pałka": ("pałki", "f"), "kołczan": ("kołczana", "m"),
+    "strach": ("stracha", "m"), "służący": ("służącego", "m"), "pracownik": ("pracownika", "m"),
+    "cień": ("cienia", "m"), "książę": ("księcia", "m"), "szaman": ("szamana", "m"),
+    "owca": ("owcy", "f"), "shuriken": ("shruikena", "m"), "szkielet": ("szkieletu", "m"),
+    "socjolog": ("socjologa", "m"), "odłamek": ("odłamka", "m"), "włócznia": ("włóczni", "f"),
+    "pancerz": ("pancerza", "m"), "jajo": ("jaja", "n"), "strażnik": ("strażnika", "m"),
+    "robotnik": ("robotnika", "m"), "wartownik": ("wartownika", "m"), "pająk": ("pająka", "m"),
+    "kokon": ("kokonu", "m"), "królowa": ("królowej", "f"), "żołnierz": ("żołnierza", "m"),
+    "prządnik": ("prządnika", "m"), "sukkub": ("sukkuba", "m"), "rój": ("roju", "m"),
+    "tengu": ("tengu", "m"), "złodziej": ("złodzieja", "m"), "mieszczanin": ("mieszczanina", "m"),
+    "nieumarły": ("nieumarłego", "m"), "młot": ("młota", "m"),
+    "czarnoksiężnik": ("czarnoksiężnika", "m"), "gnoll": ("gnolla", "m"), "krasnolud": ("krasnoluda", "m"),
+    "nieznajomy": ("nieznajomego", "m"), "duchowny": ("duchownego", "m"), "telepata": ("telepaty", "m"),
+    "mózg": ("mózgu", "m"), "zęby": ("zębów", "p"), "zombiak": ("zombiaka", "m"), "robak": ("robaka", "m"),
+    "widmo": ("widma", "n"), "dzewa": ("dzewy", "f"), "wampir": ("wampira", "m"),
+}
+
+PL_COMPLEMENT = {"pająka", "much", "krasnoludów", "szału", "chaosu", "yog", "zimna", "ciemności",
+                 "śmierci", "grozy", "dusz", "męki", "ognia", "lodu", "wody", "powietrza", "ziemi", "boga",
+                 "plagi", "duszy", "mrozu"}
+# masculine nouns whose accusative is the nominative (things, not beings)
+PL_INANIMATE = {"posąg", "sztylet", "miecz", "łuk", "topór", "kostur", "kastet", "kołczan", "oszczep",
+                "kilof", "bumerang", "tomahawk", "buzdygan", "szlam", "klingen", "kokon", "mózg", "pancerz",
+                "młot", "odłamek"}
+# kind -> (accusative, genitive) for the names a rule cannot compose
+PL_MANUAL = {
+    "Claymore": ("Claymore", "Claymore\\'a"), "DM300": ("DM-300", "DM-300"),
+    "Kusarigama": ("kusarigamę", "kusarigamy"), "Shuriken": ("shuriken", "shurikena"),
+    "ScarecrowNPC": ("stracha na wróble", "stracha na wróble"),
+    "Yog": ("Yoga-Dzewę", "Yoga-Dzewy"), "Tengu": ("Tengu", "Tengu"),
+    "Hero": ("ciebie", "ciebie"), "Char": ("potwora", "potwora"),
+}
+
+PL_INANIMATE = {"posąg", "sztylet", "miecz", "łuk", "topór", "kostur", "kastet", "kołczan", "oszczep",
+                "kilof", "bumerang", "tomahawk", "buzdygan", "szlam", "klingen", "kokon", "mózg", "pancerz",
+                "młot", "odłamek"}
+# kind -> (accusative, genitive) for the names a rule cannot compose
+PL_MANUAL = {
+    "Claymore": ("Claymore", "Claymore\\'a"), "DM300": ("DM-300", "DM-300"),
+    "Kusarigama": ("kusarigamę", "kusarigamy"), "Shuriken": ("shuriken", "shurikena"),
+    "ScarecrowNPC": ("stracha na wróble", "stracha na wróble"),
+    "Yog": ("Yoga-Dzewę", "Yoga-Dzewy"), "Tengu": ("Tengu", "Tengu"),
+    "Hero": ("ciebie", "ciebie"), "Char": ("potwora", "potwora"),
+}
+
+PL_MANUAL = {
+    "Claymore": ("Claymore", "Claymore\\'a"), "DM300": ("DM-300", "DM-300"),
+    "Kusarigama": ("kusarigamę", "kusarigamy"), "Shuriken": ("shuriken", "shurikena"),
+    "ScarecrowNPC": ("stracha na wróble", "stracha na wróble"),
+    "Yog": ("Yoga-Dzewę", "Yoga-Dzewy"), "Tengu": ("Tengu", "Tengu"),
+    "Hero": ("ciebie", "ciebie"), "Char": ("potwora", "potwora"),
+}
 
 def strings(locale):
     path = RES / locale / "strings_all.xml"
@@ -71,15 +169,61 @@ def missing(locale):
     for role in sorted(roles_in_templates(texts)):
         if role == "obj":
             continue   # obj falls back to the legacy <Kind>_Name_Objective
-        if role in RULES.get(lang, ()):
-            continue   # a regular rule of this language covers it
+        if role in RULES.get(lang, ()) or lang in NOMINATIVE_OK:
+            continue   # a regular rule (or the article-less nominative) covers it
         for kind in kinds_with_gender(texts):
             if not texts.get("%s_Name_%s" % (kind, ROLE_SUFFIX[role])):
                 out.append((kind, role))
     return out
 
 
-# ---- Russian generation ----
+# ---- writing ----
+
+def insert_after_name(raw, kind, key, form, texts):
+    """Replace the string <key> or place it right after <kind>_Name."""
+    if key in texts:
+        return re.sub(r'<string name="%s">[^<]*</string>' % re.escape(key),
+                      lambda m: '<string name="%s">%s</string>' % (key, form), raw)
+    line = '    <string name="%s">%s</string>\n' % (key, form)
+    m = re.search(r'[ \t]*<string name="%s_Name">[^\n]*\n' % re.escape(kind), raw)
+    return raw[:m.end()] + line + raw[m.end():] if m else raw.replace("</resources>", line + "</resources>")
+
+
+def write(locale, changes):
+    """changes: list of (kind, key, form)."""
+    path = RES / locale / "strings_all.xml"
+    raw = path.read_text(encoding="utf-8")
+    texts = strings(locale)
+    for kind, key, form in changes:
+        raw = insert_after_name(raw, kind, key, form, texts)
+    ET.fromstring(raw)
+    path.write_text(raw, encoding="utf-8")
+    return len(changes)
+
+
+def all_kinds(texts):
+    """Every being that can stand in a combat message: the gendered kinds
+    plus the hero (it has no gender key, its "you" has to decline)."""
+    kinds = set(kinds_with_gender(texts))
+    if "Hero_Name" in texts:
+        kinds.add("Hero")
+    return sorted(kinds)
+
+
+# ---- Slavic (pymorphy3) ----
+
+DICTS = {"uk": glob.glob(os.path.join(site.getusersitepackages(), "pymorphy3_dicts_uk", "data"))}
+MANUAL = {"ru": RU_MANUAL, "uk": UK_MANUAL}
+
+
+def _morph(lang):
+    try:
+        import pymorphy3
+    except ImportError:
+        sys.exit("pymorphy3 is not installed: pip install pymorphy3")
+    path = DICTS.get(lang)
+    return pymorphy3.MorphAnalyzer(path=path[0], lang=lang) if path else pymorphy3.MorphAnalyzer()
+
 
 def _parse(morph, word, prefer=None):
     parses = morph.parse(word)
@@ -90,20 +234,34 @@ def _parse(morph, word, prefer=None):
     return parses[0]
 
 
-def ru_genitive(morph, name):
-    """Genitive of a name group.  The head noun is inflected first and the
-    adjectives before it agree with it.  When the last word is already in the
-    genitive (меч хаоса), the head is the first noun of the group instead.
-    Returns None when the dictionary has no answer."""
+OBLIQUE = {"gent", "datv", "ablt", "loct"}
+
+
+def slavic_case(morph, name, case, extra=()):
+    """A case form of a name group.  The head noun is inflected first and the
+    adjectives before it agree with it.  When the last word is already in an
+    oblique case (меч хаоса), the head is the first noun of the group instead.
+    Returns None when the dictionary has no answer or nothing changes."""
     parts = name.split()
     lower = [w.lower() for w in parts]
     head = len(parts) - 1
-    if "gent" in _parse(morph, lower[-1], "NOUN").tag and len(parts) > 1:
+    # "паличка шаленості": when the last word's main reading is an oblique
+    # case, the words after the first noun are left alone
+    last_nouns = [p for p in morph.parse(lower[-1]) if "NOUN" in p.tag]
+    if last_nouns and any(g in last_nouns[0].tag for g in OBLIQUE) and len(parts) > 1:
         head = 0
-    hf = _parse(morph, lower[head], "NOUN").inflect({"gent"})
+    head_parses = [p for p in morph.parse(lower[head]) if "NOUN" in p.tag]
+    if not head_parses:
+        return None   # not a noun group (a spell or buff phrase)
+    hf = None
+    for candidate in head_parses:          # the first reading the dictionary can inflect
+        hf = candidate.inflect({case} | set(extra))
+        if hf:
+            break
     if not hf or hf.word == lower[head]:
         return None
-    grams = {"gent"} | {g for g in ("masc", "femn", "neut", "plur", "sing") if g in hf.tag}
+    # adjectives take the case and the gender of the head (animacy is the noun's business)
+    grams = {case} | {g for g in ("masc", "femn", "neut", "plur", "sing") if g in hf.tag}
     out = []
     for i, (w, lw) in enumerate(zip(parts, lower)):
         if i == head:
@@ -122,46 +280,188 @@ def ru_genitive(morph, name):
     return " ".join(out)
 
 
-def generate_ru():
-    try:
-        import pymorphy3
-    except ImportError:
-        sys.exit("pymorphy3 is not installed: pip install pymorphy3")
-    morph = pymorphy3.MorphAnalyzer()
-    locale = "values-ru"
-    path = RES / locale / "strings_all.xml"
-    raw = path.read_text(encoding="utf-8")
-    texts = strings(locale)
-    made = skipped = 0
-    # everything that already carries an objective form takes a genitive too (the hero has no gender key)
-    kinds = sorted(set(kinds_with_gender(texts)) | {k[:-len("_Name_Objective")] for k in texts if k.endswith("_Name_Objective")})
-    for kind in kinds:
+# item names a rule must not touch (phrases, or already an oblique form)
+ITEM_SKIP = {"Раз и в Глаз", "Щурності", "Голова Крампуса", "Амулет Эндора", "Амулет Ендора",
+              "Ядро Ледяного Стража", "Ядро крижаного стража"}
+
+
+def slavic_accusative(morph, name):
+    """Accusative of a thing's name (items are inanimate: masculine = nominative).
+    None when it equals the nominative - then no key is needed."""
+    words = name.lower().split()
+    # a genitive inside the group ("ядро ледяного стража") belongs to a longer
+    # chain than this rule composes: leave such names and listed oddities alone
+    for w in words[1:-1]:
+        nouns = [q for q in morph.parse(w) if "NOUN" in q.tag]
+        if nouns and any(g in nouns[0].tag for g in OBLIQUE):
+            return None
+    if name in ITEM_SKIP:
+        return None
+    form = slavic_case(morph, name, "accs", ("inan",))
+    if form and form.lower() == name.lower():
+        return None
+    return form
+
+
+def generate_slavic(lang):
+    texts = strings("values-" + lang)
+    morph = _morph(lang)
+    changes, skipped = [], 0
+    for kind in all_kinds(texts):
         key = kind + "_Name_Gen"
-        if texts.get(key):
-            continue
         name = texts.get(kind + "_Name")
-        if not name or "%" in name:
+        if texts.get(key) or not name or "%" in name:
             continue
-        form = RU_MANUAL.get(kind) or ru_genitive(morph, name)
+        form = MANUAL[lang].get(kind) or slavic_case(morph, name, "gent")
         if not form:
             skipped += 1
             print("  no genitive for", kind, repr(name))
             continue
-        m = re.search(r'[ \t]*<string name="%s_Name">[^\n]*\n' % re.escape(kind), raw)
-        line = '    <string name="%s">%s</string>\n' % (key, form)
-        raw = raw[:m.end()] + line + raw[m.end():] if m else raw.replace("</resources>", line + "</resources>")
-        made += 1
-    ET.fromstring(raw)
-    path.write_text(raw, encoding="utf-8")
-    print("ru: generated %d genitive forms, skipped %d" % (made, skipped))
+        changes.append((kind, key, form))
+    n = write("values-" + lang, changes)
+    print("%s: %d genitive forms written, %d without an answer" % (lang, n, skipped))
+
+
+def generate_item_objectives(lang):
+    """<Kind>_Name_Objective for things (keys with an _Info and no gender):
+    what the 'stole <item>' line needs.  A hand curated objective stays."""
+    texts = strings("values-" + lang)
+    morph = _morph(lang)
+    changes, skipped = [], 0
+    for kind in sorted(k[:-len("_Info")] for k in texts if k.endswith("_Info")):
+        name = texts.get(kind + "_Name")
+        if not name or "%" in name or kind + "_Gender" in texts or texts.get(kind + "_Name_Objective"):
+            continue
+        form = slavic_accusative(morph, name)
+        if not form:
+            skipped += 1
+            continue
+        changes.append((kind, kind + "_Name_Objective", form))
+    n = write("values-" + lang, changes)
+    print("%s: %d item objectives written, %d unchanged (= nominative)" % (lang, n, skipped))
+
+
+# ---- Polish ----
+
+
+def _pl_adj(word, gender, case):
+    """Adjective or participle agreeing with a noun of the given gender.
+    For the masculine accusative of a thing the caller passes case "acc_nom"."""
+    low = word.lower()
+    if case == "acc_nom":
+        return word
+    if low.endswith("i"):                      # soft stem: elficki -> elfickiego, gnolli -> gnollego
+        if case == "gen" or gender == "m":
+            return word[:-2] + "ego" if low[-2] == "l" else word + "ego"
+        return word
+    if low.endswith("y"):
+        return word[:-1] + ("ego" if case == "gen" or gender == "m" else "e")
+    if low.endswith("a"):
+        if gender != "f":
+            return word
+        if case == "gen":
+            return word[:-1] + ("iej" if low[-2] in "kg" else "ej")
+        return word[:-1] + "ą"
+    if low.endswith("e") and case == "gen" and gender != "f":
+        return word + "go"
+    return word
+
+
+def _pl_noun(low, case, gender):
+    gen, _ = PL_NOUNS[low]
+    if case == "gen":
+        return gen
+    if gender == "p":
+        return gen
+    if gender == "m":
+        return low if low in PL_INANIMATE else gen   # beings take the genitive, things the nominative
+    if gender == "f" and low.endswith("a"):
+        return low[:-1] + "ę"
+    return low
+
+
+def pl_form(name, case):
+    """Name group in the accusative ("acc") or genitive ("gen").
+    None when a word of the name is not covered by the tables."""
+    words = name.strip().rstrip(".").split()
+    low = [w.lower() for w in words]
+    hyphen_head = "-" in words[-1] and low[-1].split("-")[-1] in PL_NOUNS
+    tail = low[-1].split("-")[-1] if hyphen_head else low[-1]
+    if tail in PL_COMPLEMENT:
+        head = 0                      # "jajo pająka": the last word is already a genitive
+    elif tail in PL_NOUNS:
+        head = len(words) - 1
+    else:
+        head = len(words) - 1         # a postposed adjective: "topór bitewny"
+        while head > 0 and low[head] not in PL_NOUNS:
+            head -= 1
+        if low[head] not in PL_NOUNS:
+            return None
+    head_key = low[head].split("-")[-1] if "-" in words[head] else low[head]
+    gender = PL_NOUNS[head_key][1]
+    # a thing in the accusative keeps its adjectives in the nominative too
+    adj_case = "acc_nom" if case == "acc" and gender == "m" and head_key in PL_INANIMATE else case
+    out = []
+    for i, (w, lw) in enumerate(zip(words, low)):
+        first = w[0].isupper()
+
+        def cap(x):
+            return x[0].upper() + x[1:] if first and x else x
+
+        if i == head:
+            stem = w.rsplit("-", 1)[0] + "-" if hyphen_head else ""
+            out.append(cap(stem + _pl_noun(lw.split("-")[-1] if hyphen_head else lw, case, gender)))
+        elif lw in PL_NOUNS:
+            out.append(cap(_pl_noun(lw, case, PL_NOUNS[lw][1])))
+        elif head == 0 and i > head and tail in PL_COMPLEMENT:
+            out.append(w)
+        else:
+            out.append(cap(_pl_adj(w, gender, adj_case)))
+    return " ".join(out)
+
+
+def generate_pl():
+    texts = strings("values-pl")
+    changes, skipped = [], 0
+    for kind in all_kinds(texts):
+        name = texts.get(kind + "_Name")
+        if not name or "%" in name:
+            continue
+        current = texts.get(kind + "_Name_Objective")
+        need_acc = not current or current.lower() == name.lower()
+        if not need_acc and texts.get(kind + "_Name_Gen"):
+            continue
+        if kind in PL_MANUAL:
+            acc, gen = PL_MANUAL[kind]
+        else:
+            acc, gen = pl_form(name, "acc"), pl_form(name, "gen")
+        if need_acc and not acc or not texts.get(kind + "_Name_Gen") and not gen:
+            skipped += 1
+            print("  no Polish form for", kind, repr(name))
+            continue
+        # a hand curated objective stays (the plain name, or its copy, does not)
+        if need_acc:
+            changes.append((kind, kind + "_Name_Objective", acc))
+        if not texts.get(kind + "_Name_Gen"):
+            changes.append((kind, kind + "_Name_Gen", gen))
+    n = write("values-pl", changes)
+    print("pl: %d forms written, %d kinds skipped" % (n, skipped))
 
 
 def main():
     argv = sys.argv[1:]
-    if "--lang" in argv and argv[argv.index("--lang") + 1] == "ru":
-        generate_ru()
-    bad = 0
-    failing = 0
+    if "--lang" in argv:
+        lang = argv[argv.index("--lang") + 1]
+        if lang == "items":
+            for one in ("ru", "uk"):
+                generate_item_objectives(one)
+        elif lang == "pl":
+            generate_pl()
+        elif lang in MANUAL:
+            generate_slavic(lang)
+        else:
+            sys.exit("unknown --lang " + lang)
+    bad = failing = 0
     for locale in locales():
         miss = missing(locale)
         if not miss:

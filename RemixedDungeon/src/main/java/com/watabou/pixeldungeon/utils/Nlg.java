@@ -107,6 +107,18 @@ public final class Nlg {
         }
     }
 
+    /**
+     * Languages that commit to a stored form for every role their templates
+     * ask for; elsewhere a nominative in a role is tolerated.
+     */
+    public static boolean storesForms(String lang) {
+        if (lang == null) {
+            return false;
+        }
+        String base = lang.split("-")[0];
+        return "ru".equals(base) || "uk".equals(base) || "pl".equals(base);
+    }
+
     // ---- rendering ----
 
     /**

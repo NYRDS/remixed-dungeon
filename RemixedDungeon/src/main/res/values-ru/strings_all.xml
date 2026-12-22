@@ -69,13 +69,16 @@
     <string name="Amulet_Name">Амулет Эндора</string>
     <string name="Anathema_Info">Слово отлучения. Помеченный враг принимает в полтора раза больше урона от любого источника — нежить и демоны остаются помеченными дольше.</string>
     <string name="Anathema_Name">Анафема</string>
+    <string name="Anathema_Name_Objective">Анафему</string>
     <string name="AncientSpellBook_Info">Тяжёлая, изношенная в путях книга. Переплёт гнолльский, страницы — нет, кто бы это ни писал, знал письма, которых племена не знали.</string>
     <string name="AncientSpellBook_Name">древняя книга заклинаний</string>
     <string name="AnesthesiaBuff_Info">Не чувствует боли и не просыпается от атак, но всё ещё получает урон.</string>
     <string name="AnesthesiaBuff_Name">Анестезия</string>
+    <string name="AnesthesiaBuff_Name_Objective">Анестезию</string>
     <string name="Anesthesia_Cast">%s погружается в глубокий сон без сновидений.</string>
     <string name="Anesthesia_Info">Вызывает глубокий, неестественный сон у вашей цели. Даже самые жестокие атаки не разбудят её от этого сна.</string>
     <string name="Anesthesia_Name">Анестезия</string>
+    <string name="Anesthesia_Name_Objective">Анестезию</string>
     <string name="Ankh_Info">Древний символ бессмертия, дарующий возможность вернуться к жизни после смерти. При воскрешении все ненадетые вещи теряются.</string>
     <string name="Ankh_Name">Анх</string>
     <string name="AntiEntropy_Txt">%s антиэнтропии</string>
@@ -224,6 +227,7 @@
 И скажу я вам что было очень весело нам. </string>
     <string name="BarkskinBuff_Info">Тело покрыто твёрдой корой, которая блокирует некоторый урон.</string>
     <string name="BarkskinBuff_Name">Кожа-кора</string>
+    <string name="BarkskinBuff_Name_Objective">Кожу-кору</string>
     <string name="Barrel_Desc">С виду обычная бочка. Но подходя ближе ты начинаешь чувствовать странный маслянистый запах. Похоже бочка довольно лёгкая, скорее всего ты сможешь её сдвинуть.</string>
     <string name="Barrel_Name">бочка</string>
     <string name="Barrel_Pumpkin_Desc">Весьма странно и довольно жутко видеть резную тыкву, лежащей на полу подземелья. Ты отчётливо чувствуешь исходящую от неё опасность. Но ты всегда можешь её оттолкнуть, верно?</string>
@@ -363,6 +367,7 @@
     <string name="BodyArmorSpell_Name">Тело-щит</string>
     <string name="BoneSaw_Info">Хирургическая пила тонкой работы, созданная для быстрого вскрытия. Её урон и скорость атаки растут с мастерством Чумного доктора. Критические удары выбивают дополнительные собираемые части, безжалостно эффективна против парализованных врагов.</string>
     <string name="BoneSaw_Name">Костяная пила</string>
+    <string name="BoneSaw_Name_Objective">Костяную пилу</string>
     <string name="BoneShard_Info">Острый осколок кости, добытый из побеждённого врага. Эти осколки удивительно прочны и полезны в изготовлении.</string>
     <string name="BoneShard_Name">Осколок кости</string>
     <string name="BookOfTheRitual_Info">Тонкий том, переплётённый в обожжённой глине. Дварфские руны жгут, когда пытаешься их переписать, а поля заполнены именами — каждое зачёркнуто. Последняя страница пуста. Твоё имя идеально вписалось бы туда.</string>
@@ -413,12 +418,15 @@
     <string name="CandleOfMindVision_Info_Exhausted">Свеча выгорела, и больше не загорается у тебя в руках. Похоже ты больше не сможешь её использовать.</string>
     <string name="CandleOfMindVision_Info_Lighted">Свеча загорелась как только её вынули из рюкзака. Пламя излучает лёгкий лиловый свет, сквозь него ты можешь видеть ближайших монстров.</string>
     <string name="CandleOfMindVision_Name">Свеча Видений</string>
+    <string name="CandleOfMindVision_Name_Objective">Свечу Видений</string>
     <string name="Candy_Info">Это конфета такая красивая и так приятно пахнет. Неужели тебе придётся её кому-то отдать?</string>
     <string name="Candy_Name">конфета</string>
+    <string name="Candy_Name_Objective">конфету</string>
     <string name="Candy_Warning_1">Не следовало тебе есть эту конфету. Ты ведь обещал что вернёшь её владельцу. Не то чтобы она оказала на тебя заметное действие, голод она не утолила. Это ведь всего лишь конфета.</string>
     <string name="Candy_Warning_2">Вот эта точно была лишней. Из-за переедания конфет у тебя заболел живот.</string>
     <string name="Capotain_Info">Высокая шляпа, опоясанная кожаным ремешком. Обычно данный головной убор приписывают приверженцам пуританской веры. Но не обязательно быть религиозным чтобы её носить. Что странно, на ней есть бирка на которой написано \&quot;Соломон\&quot;.</string>
     <string name="Capotain_Name">Пуританская Шляпа</string>
+    <string name="Capotain_Name_Objective">Пуританскую Шляпу</string>
     <string name="Carcass_Devoured">Ты пожрал труп %s!</string>
     <string name="Carcass_DissectFailed">Вы рассекли %s, но не нашли ничего ценного.</string>
     <string name="Carcass_DissectMessage">Вы разобрали тушу и получили %s.</string>
@@ -660,6 +668,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ConfusionGas_Info">Здесь витает облако дурманящего газа.</string>
     <string name="CorpseDustBuff_Info">Жажда крови наполняет атаки, делая их особенно опасными.</string>
     <string name="CorpseDustBuff_Name">Жажда крови</string>
+    <string name="CorpseDustBuff_Name_Objective">Жажду крови</string>
     <string name="CorpseDust_Info">Горстка трупной пыли неотличима от пыли обыкновенной. Хотя тебя не покидает чувство, что лучше от неё избавится как можно скорее.</string>
     <string name="CorpseDust_Info2">Достаточно взять её в руку чтобы почувствовать беспокойство и гнев. </string>
     <string name="CorpseDust_Name">трупная пыль</string>
@@ -701,6 +710,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DarkSacrifice_Hint">Выбери жертву среди своих слуг!</string>
     <string name="DarkSacrifice_Info">Пожертвуй своим верным прислужником, чтобы устроить взрыв. Сила взрыва зависит от оставшейся жизненной силы слуги и твоего мастерства.</string>
     <string name="DarkSacrifice_Name">Темная Жертва</string>
+    <string name="DarkSacrifice_Name_Objective">Тёмную Жертву</string>
     <string name="DarkSacrifice_Ok">Жизнь за тебя!</string>
     <string name="DarkSacrifice_Resist">У тебя нет власти надо мной!</string>
     <string name="DarkSacrifice_Self">За Плеть!</string>
@@ -747,6 +757,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DewVial_Name">флакончик росы</string>
     <string name="Dewdrop_Info">Кристально чистая капля росы.</string>
     <string name="Dewdrop_Name">капля росы</string>
+    <string name="Dewdrop_Name_Objective">каплю росы</string>
     <string name="DieHardBuff_Info">Скорость регенерации увеличена.</string>
     <string name="DieHardBuff_Name">Крепкий Орешек</string>
     <string name="DieHardSpell_Info">Временно повышает регенерацию делая тебя настоящим Крепким Орешком.</string>
@@ -774,6 +785,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DriedRose_Info">Эта роза высохла много лет тому назад, но, несмотря на это, сохранила каждый лепесток.</string>
     <string name="DriedRose_Info2">Однако она не потеряла своего очарования. Она так прекрасна, что ты хочешь оставить её себе... Навсегда.</string>
     <string name="DriedRose_Name">сухая роза</string>
+    <string name="DriedRose_Name_Objective">сухую розу</string>
     <string name="Drink_ACDrink">ВЫПИТЬ</string>
     <string name="Drink_Message">Этот напиток так освежает!</string>
     <string name="DrunkardNPC_Desc">Завсегдатай трактира в своём обычном состоянии. </string>
@@ -821,6 +833,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="EarthElemental_Name_Objective">земляного элементаля</string>
     <string name="EarthrootBuff_Info">Из земли проросли корни, прочность которых легко заменяет броню.</string>
     <string name="EarthrootBuff_Name">Растительная броня</string>
+    <string name="EarthrootBuff_Name_Objective">Растительную броню</string>
     <string name="Earthroot_Desc">Когда существо касается Земляного Корня, его окутывает природная броня.</string>
     <string name="Earthroot_Name">Земляной Корень</string>
     <string name="ElfArmor_ACSpecial">Зов Природы </string>
@@ -853,6 +866,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="EquipableItem_Unequip">Ты не можешь снять проклятый предмет %s!</string>
     <string name="Exhumation_Info">Вскрытие могил зловеще само по себе, однако для слуг самой Смерти этого мало.\nИсполнитель этого Темного Ритуала имеет отличный шанс (растущий с уровнем мастерства) подчинить бедную душу лежащего здесь.</string>
     <string name="Exhumation_Name">Эксгумация</string>
+    <string name="Exhumation_Name_Objective">Эксгумацию</string>
     <string name="Exhumation_NoGrave">Здесь нет могилы чтобы её вскрыть.</string>
     <string name="Exhumation_Ok">Я подчиняюсь.</string>
     <string name="Exorcism_Info">Слово силы, изгоняющее нечисть. Наносит тяжёлый святой урон одной цели — удвоенный по нежити, которая вдобавок замедляется.</string>
@@ -885,6 +899,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="FetidRat_Name_Objective">мерзкую крысу</string>
     <string name="Fez_Info">Шапочка в виде усечённого конуса из красной ткани с кисточкой на макушке. И нет, она не может сделать мир трёхмерным.</string>
     <string name="Fez_Name">Феска</string>
+    <string name="Fez_Name_Objective">Феску</string>
     <string name="FilteredMask_Info">Респиратор это устройство предназначенное защищать носителя от вдыхания дымов, паров, газов и микрочастиц таких как пыль и микроорганизмы.
 \n\nЭтот респиратор, однако, исключительно декоративный.</string>
     <string name="FilteredMask_Name">Респиратор</string>
@@ -913,6 +928,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="FortuneTellerNPC_Name_Objective">гадалку</string>
     <string name="FreezeGlobe_Info">Замораживает выбранного персонажа, лишая его возможности осуществлять какие-либо действия, на короткий промежуток времени.</string>
     <string name="FreezeGlobe_Name">Заморозка</string>
+    <string name="FreezeGlobe_Name_Objective">Заморозку</string>
     <string name="FriedFish_Info">Жареная рыба, выглядит аппетитно</string>
     <string name="FriedFish_Name">жареная рыба</string>
     <string name="FriedFish_Taste">Вкуснечка!</string>
@@ -922,6 +938,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="FrostArrow_Name_Gen">морозной стрелы</string>
     <string name="FrostAuraBuff_Info">Тело окружает мороз, который замедляет все, что находится поблизости.</string>
     <string name="FrostAuraBuff_Name">Морозная Аура</string>
+    <string name="FrostAuraBuff_Name_Objective">Морозную Ауру</string>
     <string name="FrostBuff_Info">Ледяная корка покрывает тело, не позволяющая совершать каких-либо действий.</string>
     <string name="FrostBuff_Name">Заморожен</string>
     <string name="Frost_Shatter">%s лопается от холода!</string>
@@ -1032,6 +1049,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Halls_TileWater">Холодная лава</string>
     <string name="Haste_Info">Спешка позволяет двигаться с настолько невообразимой скоростью что все вокруг выглядит замершим. Движение с такой скоростью требует огромного напряжения сил и возможно только на краткий период времени.\n\nВеликие мастера способны дольше выдерживать такую скорость.</string>
     <string name="Haste_Name">Неимоверная Спешка</string>
+    <string name="Haste_Name_Objective">Неимоверную Спешку</string>
     <string name="Heal_Cast">%s исцелён.</string>
     <string name="Heal_Info">Довольно полезное заклятье в Подземелье, верно?</string>
     <string name="Heal_Name">Исцеление</string>
@@ -1183,6 +1201,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HideInGrassSpell_NeedGrassToHide">Даже я не могу спрятаться на пустом месте.</string>
     <string name="HolyWater_Info">Омовение святой водой. Ошпаривает и замедляет нежить на выбранной клетке и вокруг неё.</string>
     <string name="HolyWater_Name">Святая Вода</string>
+    <string name="HolyWater_Name_Objective">Святую Воду</string>
     <string name="Horror_Name_0">Жуткое %s</string>
     <string name="Horror_Name_1">Жуткий %s</string>
     <string name="Horror_Name_2">Жуткая %s</string>
@@ -1475,6 +1494,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LightningBolt_Info">Заклятье известное ещё древнейшим шаманам вдарит по твоим врагам.
 Эффект удвоится, если враги окажутся достаточно глупы, чтобы стоять на воде.</string>
     <string name="LightningBolt_Name">Молния</string>
+    <string name="LightningBolt_Name_Objective">Молнию</string>
     <string name="LightningTrap_Desc">Тебя пришибло разрядом электрической ловушки...</string>
     <string name="LightningTrap_Name">электрическая ловушка</string>
     <string name="LloidsBeacon_ACReturn">ВОЗВРАТ</string>
@@ -1502,6 +1522,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MageArmor_NotMage">Этот доспех доступен лишь магу!</string>
     <string name="MagicArrow_Info">Старая добрая волшебная стрела, отличный выбор когда закончились боеприпасы.</string>
     <string name="MagicArrow_Name">Волшебная стрела</string>
+    <string name="MagicArrow_Name_Objective">Волшебную стрелу</string>
     <string name="MagicTorch_Info">Заклинание, которое производит свет, озаряющий тёмные уровни подземелья.</string>
     <string name="MagicTorch_Name">Волшебный факел</string>
     <string name="MailArmor_Desc">Сочленение металлических колец образует прочный, но в тоже время не сковывающий движения доспех.</string>
@@ -1510,6 +1531,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ManaPotion_Name">Зелье Маны</string>
     <string name="ManaRegenerationBuff_Info">Регенерация маны сделана как бафф чтобы все было проще.</string>
     <string name="ManaRegenerationBuff_Name">Регенерация Маны</string>
+    <string name="ManaRegenerationBuff_Name_Objective">Регенерацию Маны</string>
     <string name="ManaShieldBuff_Info">Образовался магический щит, который полностью поглотит последующий входящий урон.</string>
     <string name="ManaShieldBuff_Name">Магический щит</string>
     <string name="Mana_Cost">Нужно Маны: </string>
@@ -1517,6 +1539,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MedicineMask_Info">Медицинская маска предназначена, чтобы улавливать микробные частицы в капельках жидкости и аэрозоля в выдохе носителя.
 \n\nНошение маски показывает что вы заботитесь о здоровье окружающих.</string>
     <string name="MedicineMask_Name">Медицинская маска</string>
+    <string name="MedicineMask_Name_Objective">Медицинскую маску</string>
     <string name="MedicineMask_Obtained">Медицинская маска получена</string>
     <string name="MeleeWeapon_Info1a">%1$s - %2$s оружие ближнего боя %3$d порядка.</string>
     <string name="MeleeWeapon_Info1b"> </string>
@@ -1636,9 +1659,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MysteryMeat_Name">подозрительное мясо</string>
     <string name="NatureArmorSpell_Info">Эльфы тоже могут танковать, особенно когда они под защитой самой Матери Природы.</string>
     <string name="NatureArmorSpell_Name">Природная Броня</string>
+    <string name="NatureArmorSpell_Name_Objective">Природную Броню</string>
     <string name="NecromancerArmor_Info">Это броня позволит Некроманту призывать до двух Смертёнышей, по 5 душ за каждого. Эти прислужники-нежить будут следовать за своим хозяином и атаковать его врагов. Смертёныши становятся сильнее с каждым уровнем героя. </string>
     <string name="NecromancerArmor_Info2">В этой броне некромант может призвать \&quot;Некротизм\&quot;, ужасающую болезнь поражающую любое существо в поле зрения, мертвое или живое.</string>
     <string name="NecromancerArmor_Name">Костяная броня</string>
+    <string name="NecromancerArmor_Name_Objective">Костяную броню</string>
     <string name="NecromancerArmor_NotNecromancer">Только некроманты могут использовать эту броню!</string>
     <string name="NecromancerNPC_Desc">Этот мужчина средних лет выглядит слегка раздражёным и взволнованным одновременно. Он одет в составной доспех состоящий из скреплёных костей.</string>
     <string name="NecromancerNPC_Gender">masculine</string>
@@ -1654,6 +1679,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="NecromancerRobe_Info">Эта роба позволит Некроманту призвать Смертёныша, потратив 5 душ. Смертёныш, это прислужник-нежить, который становится сильнее вместе со своим хозяином.</string>
     <string name="NecromancerRobe_Info2">Это роба напитана темной магией позволяющей Некроманту пленять души падших от его руки существ.</string>
     <string name="NecromancerRobe_Name">роба некроманта</string>
+    <string name="NecromancerRobe_Name_Objective">робу некроманта</string>
     <string name="NecromancerRobe_PetLimitReached">Некромантия: лимит призыва достигнут (Текущий максимум: %d)!</string>
     <string name="Necromancer_ACSpecial">НЕКРОМАНТИЯ</string>
     <string name="Necromancy_BecameALich">Ты стал Личём! Твоя сила возросла и ты теперь можешь содержать в два раза больше душ! Но ты потерял %1$d Силы.</string>
@@ -1749,6 +1775,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctorMaskHood_Name">Маска Чумного Доктора с капюшоном</string>
     <string name="PlagueDoctorMask_Info">Это... это не просто маска. Это... барьер.Щит от сил разложения, с которыми неустанно борется Чумной Доктор. Изготовленная из лучшего эбенового дерева, она искусно вырезана в виде хищного черепа. Его полые глазницы заполнены сверкающими аметистами, которые тускло пульсируют, подобно угасающим уголькам костра. Каждый ваш вдох, каждое произнесенное вами слово проходит через целую сеть лабиринтов, состоящую из трубок и фильтров. Воздух внутри наполнен отваром целебных трав и экзотических специй, маскирующих зловоние смерти, которое липнет к вам, как саван.</string>
     <string name="PlagueDoctorMask_Name">Маска Чумного Доктора</string>
+    <string name="PlagueDoctorMask_Name_Objective">Маску Чумного Доктора</string>
     <string name="PlagueDoctorNPC_After_Quest">Я им покажу, я им всем покажу!</string>
     <string name="PlagueDoctorNPC_After_Quest_2">Ты ещё здесь? Вот! Возьми это.</string>
     <string name="PlagueDoctorNPC_Desc">Всё тело этого горбатого человека скрывает кожаный комбинезон. От него исходит резкий запах лекарств и... чеснока?</string>
@@ -1929,6 +1956,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PumpkinPie_Name">тыквенный пирог</string>
     <string name="Pumpkin_Info">Давным давно, Люди-тыквы были гордым и процветающим народом. Но всё изменилось, когда пришли люди, оставляющие за собой лишь разруху. Теперь единственным напоминанием о тех страшных событиях служат отрубленные, выскобленные головы Людей-тыкв.</string>
     <string name="Pumpkin_Name">Тыква</string>
+    <string name="Pumpkin_Name_Objective">Тыкву</string>
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Посох из твёрдого дерева, его концы окованы железом.</string>
     <string name="Quarterstaff_Name">боевой посох</string>
@@ -1951,12 +1979,15 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RankingsScene_Total">Всего игр сыграно: </string>
     <string name="RatArmor_Info">Кожаная броня, изготовленная из крысиной шкуры. Скорее всего оно не заразное...</string>
     <string name="RatArmor_Name">крысиная броня</string>
+    <string name="RatArmor_Name_Objective">крысиную броню</string>
     <string name="RatHide_Info">Маленький, грязнущий лоскут плоти и меха. Неужели такое и вправду кому-то пригодится?</string>
     <string name="RatHide_Name">крысья шкурка</string>
+    <string name="RatHide_Name_Objective">крысью шкурку</string>
     <string name="RatKingCrownBuff_Info">Приветствуйте крысиного лорда, каждая крыса должна повиноваться и восхвалять великую крысность!</string>
     <string name="RatKingCrownBuff_Name">Крыссность</string>
     <string name="RatKingCrown_Info">Золотая корона Его Крыссности, символ его власти </string>
     <string name="RatKingCrown_Name">Корона крысиного короля</string>
+    <string name="RatKingCrown_Name_Objective">Корону крысиного короля</string>
     <string name="RatKing_Desc">Эта крыса слегка крупнее обычной. На её голове виднеется малюсенькая корона.</string>
     <string name="RatKing_Died">Король умер! Да здравствует Король!</string>
     <string name="RatKing_Gender">masculine</string>
@@ -1983,6 +2014,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RawFish_Taste">Рыбненько!</string>
     <string name="RegenerationBuff_Info">Функция естественной регенерации реализована в форме баффа, дабы упростить работу.</string>
     <string name="RegenerationBuff_Name">Естественная регенерация</string>
+    <string name="RegenerationBuff_Name_Objective">Естественную регенерацию</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Наша игра упала...\n Пардоньте. \n Пожалуйста пришлите отчёт, чтобы мы могли поскорее это исправить.</string>
     <string name="ResultDescriptions_Bleeding">Истёк кровью на уровне %d</string>
     <string name="ResultDescriptions_Boss">Убит боссом (%1$s) на уровне %2$d</string>
@@ -2334,6 +2366,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Snail_Name_Objective">улитку</string>
     <string name="SnipersMarkBuff_Info">Эта метка была оставлена снайпером.</string>
     <string name="SnipersMarkBuff_Name">Метка снайпера</string>
+    <string name="SnipersMarkBuff_Name_Objective">Метку снайпера</string>
     <string name="SociologistNPC_AlreadyTaken">Ты уже участвовал в этом опросе, возвращайся позже</string>
     <string name="SociologistNPC_Desc">Этот социолог охвачен священным рвением сбора общественного мнения</string>
     <string name="SociologistNPC_DownloadError">Извините, что-то пошло не так, попробуйте снова позже</string>
@@ -2358,6 +2391,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpellBook_Info">Это больше похоже на стопку случайных страниц, нежели на книгу. Но возможно ты сможешь что-то из неё вычленить, при должном внимании.</string>
     <string name="SpellBook_Info_Identified">Среди этих страниц отыскался полный текст заклинания \&quot;%1$s\&quot;.\n\&quot;%2$s\&quot;</string>
     <string name="SpellBook_Name">Книга Заклинаний</string>
+    <string name="SpellBook_Name_Objective">Книгу Заклинаний</string>
     <string name="Spell_SelectACell">Выберете цель</string>
     <string name="Spell_SelectAChar">Выбери цель (существо).</string>
     <string name="Spells_NotEnoughSP">Недостаточно маны для заклинания \&quot;%1$s\&quot;.</string>
@@ -2611,6 +2645,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Undead_Name_Objective">нежить</string>
     <string name="Ushanka_Info">Тёплая и уютная шапка-ушанка, крашенная красной звездой. Идеальный напарник, для товарища, в битве супротив злого и холодного подземелья.</string>
     <string name="Ushanka_Name">Ушанка</string>
+    <string name="Ushanka_Name_Objective">Ушанку</string>
     <string name="Using_Failed_Because_Blind">Ты не можешь использовать \&quot;%s\&quot; во время слепоты.</string>
     <string name="Using_Failed_Because_Magic">Могущественная магия не позволяет использовать \&quot;%s\&quot;.</string>
     <string name="VampireSkull_Info">Эта маска выполнена из полностью натурального черепа вампира. По-большому счёту это и есть череп... череп большеголового вампира. Жуть.</string>
@@ -2620,6 +2655,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="View_Distance">Дальность обзора</string>
     <string name="VileEssence_Info">Концентрированная субстанция порчи, извлеченная из побежденного врага. Это темное вещество пульсирует злобной энергией и высоко ценится в алхимических процессах.</string>
     <string name="VileEssence_Name">Презренная субстанция</string>
+    <string name="VileEssence_Name_Objective">Презренную субстанцию</string>
     <string name="Viscosity_Status">отложено %d</string>
     <string name="Viscosity_Txt">%s вязкости</string>
     <string name="VkPlayLink_desc">Купили Remixed Pixel Dungeon для ПК в VK Play? Войдите через тот же VK ID — и реклама в мобильной версии отключится.</string>
@@ -2653,16 +2689,21 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WandOfAmok_Info">Лиловый свет, испускаемый этой палочкой, заставит цель впасть в буйство и атаковать всех существ без разбора в зоне досягаемости.</string>
     <string name="WandOfAmok_Info1">ничего не произошло</string>
     <string name="WandOfAmok_Name">Палочка Буйства</string>
+    <string name="WandOfAmok_Name_Objective">Палочку Буйства</string>
     <string name="WandOfAvalanche_Info">Когда разряд палочки ударяет в стену (или другое твёрдое препятствие), он вызывает обвал камней, нанося урон и оглушая всех существ в области действия.</string>
     <string name="WandOfAvalanche_Info1">Ты убился собственной Палочкой Камнепада...</string>
     <string name="WandOfAvalanche_Name">Палочка Камнепада</string>
+    <string name="WandOfAvalanche_Name_Objective">Палочку Камнепада</string>
     <string name="WandOfBlink_Info">Эта палочка позволит тебе телепортироваться в выбранное место. Существа и неодушевлённые предметы помешают телепортации.</string>
     <string name="WandOfBlink_Name">Палочка Скачка</string>
+    <string name="WandOfBlink_Name_Objective">Палочку Скачка</string>
     <string name="WandOfDisintegration_Info">Эта палочка извергает луч разрушительной энергии, пронзающий всех существ на пути. Чем больше целей он поразит, тем больше урона получит каждая из них.</string>
     <string name="WandOfDisintegration_Name">Палочка Дезинтеграции</string>
+    <string name="WandOfDisintegration_Name_Objective">Палочку Дезинтеграции</string>
     <string name="WandOfFirebolt_Info">Эта палочка выпускает сгусток волшебного пламени, который может поджечь воспламеняющуюся среду, а также нанести урон и поджечь цель.</string>
     <string name="WandOfFirebolt_Info1">Ты погорел от собственной Палочки Огнеплюя...</string>
     <string name="WandOfFirebolt_Name">Палочка Огнеплюя</string>
+    <string name="WandOfFirebolt_Name_Objective">Палочку Огнеплюя</string>
     <string name="WandOfFlock_Info">Взмах этой палочки призовёт стадо волшебных овец, которые образуют временное непреодолимое препятствие.</string>
     <string name="WandOfFlock_Name">Палочка Стада</string>
     <string name="WandOfFlock_SheepBaa_0">Бее!</string>
@@ -2674,33 +2715,42 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WandOfIcebolt_Info">Эта палочка запускает ледяной снаряд, который наносит небольшой урон цели. Так же есть шанс замедлить или даже заморозить противника.</string>
     <string name="WandOfIcebolt_Info1">Ты убил себя своей собственной ледяной стрелой...</string>
     <string name="WandOfIcebolt_Name">Палочка Ледяной Стрелы</string>
+    <string name="WandOfIcebolt_Name_Objective">Палочку Ледяной Стрелы</string>
     <string name="WandOfLightning_Info">Эта палочка испускает разряд молний, поражающий несколько стоящих рядом целей.</string>
     <string name="WandOfLightning_Info1">Ты спалился на собственной Палочке Молний...</string>
     <string name="WandOfLightning_Name">Палочка Молний</string>
+    <string name="WandOfLightning_Name_Objective">Палочку Молний</string>
     <string name="WandOfMagicMissile_ACDisenchant">РАЗВОПЛОТИТЬ</string>
     <string name="WandOfMagicMissile_Desinchanted">ты развоплотил Палочку Волшебных Зарядов, использовав её энергию для улучшения предмета %s</string>
     <string name="WandOfMagicMissile_Info">Эта палочка выпускает заряд волшебной энергии, нанося средний урон цели.</string>
     <string name="WandOfMagicMissile_Info1">Ты пришлёпнул себя собственной Палочкой Волшебных Зарядов...</string>
     <string name="WandOfMagicMissile_Name">Палочка Волшебных Зарядов</string>
+    <string name="WandOfMagicMissile_Name_Objective">Палочку Волшебных Зарядов</string>
     <string name="WandOfMagicMissile_SelectWand">Выбери палочку для улучшения</string>
     <string name="WandOfPoison_Info">Этот порочный кусок древесины извергает сгусток яда, отравляющий твою цель. Отравленное существо получает периодический урон вплоть до окончания действия эффекта. Продолжительность эффекта возрастает с уровнем палочки.</string>
     <string name="WandOfPoison_Info1">ничего не произошло</string>
     <string name="WandOfPoison_Name">Палочка Яда</string>
+    <string name="WandOfPoison_Name_Objective">Палочку Яда</string>
     <string name="WandOfRegrowth_Info">\&quot;В окончании одной жизни новая жизнь берёт своё начало... Бесконечный цикл нерушим!\&quot;</string>
     <string name="WandOfRegrowth_Info1">ничего не произошло</string>
     <string name="WandOfRegrowth_Name">Палочка Роста</string>
+    <string name="WandOfRegrowth_Name_Objective">Палочку Роста</string>
     <string name="WandOfShadowbolt_Info">Этот жезл источает тёмную, зловещую энергию.</string>
     <string name="WandOfShadowbolt_Name">Палочка теневой стрелы</string>
+    <string name="WandOfShadowbolt_Name_Objective">Палочку теневой стрелы</string>
     <string name="WandOfSlowness_Info">Эта палочка наложит на цель временный эффект, уменьшающий её скорость атаки и движения</string>
     <string name="WandOfSlowness_Info1">ничего не произошло</string>
     <string name="WandOfSlowness_Name">Палочка Замедления</string>
+    <string name="WandOfSlowness_Name_Objective">Палочку Замедления</string>
     <string name="WandOfTelekinesis_Info">Волна магической силы окажет воздействие на всё, что попадётся ей на пути, разряжая ловушки, сминая высокие растения, открывая закрытые двери и наоборот. А также оттолкнёт монстров назад.</string>
     <string name="WandOfTelekinesis_Name">Палочка Телекинеза</string>
+    <string name="WandOfTelekinesis_Name_Objective">Палочку Телекинеза</string>
     <string name="WandOfTelekinesis_YouNowHave">Ты волшебным образом переместил %s в свой рюкзак</string>
     <string name="WandOfTeleportation_Info">Разряд этой палочки перенесёт указанное существо в случайную точку текущего уровня, хочет оно того или нет.</string>
     <string name="WandOfTeleportation_Info1">{0} куда-то телепортировал {1:obj}</string>
     <string name="WandOfTeleportation_Info2">ничего не произошло</string>
     <string name="WandOfTeleportation_Name">Палочка Телепортации</string>
+    <string name="WandOfTeleportation_Name_Objective">Палочку Телепортации</string>
     <string name="Wand_ACZap">ВЗМАХНУТЬ</string>
     <string name="Wand_Damage">В качестве оружия ближнего боя эта палочка нанесёт %d урона за удар.</string>
     <string name="Wand_Fizzles">твоя палочка издаёт потрескивание; наверное, в ней кончились заряды</string>
@@ -2823,6 +2873,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WindGust_Name">Порыв ветра</string>
     <string name="WizardHat_Info">Восхитительная шёлковая шляпа, украшенная звёздными узорами. Когда-то считалось, что величайшие волшебники носили особые одеяния, которые увеличивали их волшебные силы. Эта шляпа, конечно, не даёт фактического прироста к магическим способностям, но когда ты её носишь, ты почти чувствуешь что давняя молва не врёт.</string>
     <string name="WizardHat_Name">Шляпа волшебника</string>
+    <string name="WizardHat_Name_Objective">Шляпу волшебника</string>
     <string name="WndBag_BuySubtitle">(У тебя есть %dg)</string>
     <string name="WndBlacksmith_Prompt">Ладно, сделка есть сделка, расклад такой: я перекую тебе два предмета в один, но лучший качеством.</string>
     <string name="WndBlacksmith_Reforge">Перековать</string>

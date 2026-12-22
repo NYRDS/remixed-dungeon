@@ -69,6 +69,13 @@ OVERRIDES = {
     ("values-pl", "Char_Stole_0"): "{0} ukradło {1:obj} od {2:gen}",
     ("values-pl", "Char_Stole_1"): "{0} ukradł {1:obj} od {2:gen}",
     ("values-pl", "Char_Stole_2"): "{0} ukradła {1:obj} od {2:gen}",
+    # Spanish: the personal "a" belongs to the object form ("al héroe"), not to the sentence
+    ("values-es", "Char_Hit_0"): "{0} golpea {1:obj}", ("values-es", "Char_Hit_1"): "{0} golpea {1:obj}",
+    ("values-es", "Char_Hit_2"): "{0} golpea {1:obj}",
+    ("values-es", "Char_Defeat_0"): "{0} derrotó {1:obj}", ("values-es", "Char_Defeat_1"): "{0} derrotó {1:obj}",
+    ("values-es", "Char_Defeat_2"): "{0} derrotó {1:obj}",
+    ("values-es", "Char_Stole_0"): "{0} robó {1:obj} de {2}!", ("values-es", "Char_Stole_1"): "{0} robó {1:obj} de {2}!",
+    ("values-es", "Char_Stole_2"): "{0} robó {1:obj} de {2}!",
     ("values-hu", "Char_Stole_0"): "{0} ellopta: {1:obj} innen: {2:abl}!",
     ("values-hu", "Char_Stole_1"): "{0} ellopta: {1:obj} innen: {2:abl}!",
     ("values-hu", "Char_Stole_2"): "{0} ellopta: {1:obj} innen: {2:abl}!",

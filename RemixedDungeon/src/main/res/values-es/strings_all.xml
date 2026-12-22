@@ -497,12 +497,12 @@
     <string name="CharAction_Take">tomar</string>
     <string name="CharAction_Taunt">provocar</string>
     <string name="CharInfo_Level">Esto es un nivel %1$d%2$s.</string>
-    <string name="Char_Defeat_0">{0} derrotó a {1:obj}</string>
-    <string name="Char_Defeat_1">{0} derrotó a {1:obj}</string>
-    <string name="Char_Defeat_2">{0} derrotó a {1:obj}</string>
-    <string name="Char_Hit_0">{0} golpea a {1:obj}</string>
-    <string name="Char_Hit_1">{0} golpea a {1:obj}</string>
-    <string name="Char_Hit_2">{0} golpea a {1:obj}</string>
+    <string name="Char_Defeat_0">{0} derrotó {1:obj}</string>
+    <string name="Char_Defeat_1">{0} derrotó {1:obj}</string>
+    <string name="Char_Defeat_2">{0} derrotó {1:obj}</string>
+    <string name="Char_Hit_0">{0} golpea {1:obj}</string>
+    <string name="Char_Hit_1">{0} golpea {1:obj}</string>
+    <string name="Char_Hit_2">{0} golpea {1:obj}</string>
     <string name="Char_Kill_0">{0} te ha matado...</string>
     <string name="Char_Kill_1">{0} te ha matado...</string>
     <string name="Char_Kill_2">{0} te ha matado...</string>
@@ -1094,7 +1094,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Hero_LockedChest">Este cofre está cerrado y no tienes la llave.</string>
     <string name="Hero_LockedDoor">No tienes la llave adecuada</string>
     <string name="Hero_Name">el héroe</string>
-    <string name="Hero_Name_Objective">el héroe</string>
+    <string name="Hero_Name_Objective">al héroe</string>
     <string name="Hero_NewLevel">¡Bienvenido al nivel %d! Ahora estás más centrado y sano. Te resulta más fácil golpear a los enemigos y esquivar su ataques.</string>
     <string name="Hero_NoticedSmth">Has notado algo</string>
     <string name="Hero_Search">buscar</string>

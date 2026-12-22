@@ -1098,7 +1098,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Hero_LockedChest">Die Truhe ist verschlossen, und du hast keinen passenden Schlüssel</string>
     <string name="Hero_LockedDoor">Du hast keinen passenden Schlüssel</string>
     <string name="Hero_Name">du</string>
-    <string name="Hero_Name_Objective">du</string>
+    <string name="Hero_Name_Objective">dich</string>
     <string name="Hero_NewLevel">Du hast Level %d erreicht! Du hast nun mehr Lebenskraft und kannst dich besser konzentrieren. Es ist einfacher für dich geworden einen Gegner zu treffen und seinen Angriffen auszuweichen.</string>
     <string name="Hero_NoticedSmth">Du bemerkst etwas</string>
     <string name="Hero_Search">suchen</string>

@@ -101,7 +101,11 @@ public final class NlgSweep {
                 }
             }
             Named hero = new Named("Hero");
-            Named item = new Named(StringsManager.getVar("Dagger_Name"), Utils.MASCULINE);
+            // a real item kind: items carry a stored objective only when it differs from the name
+            Named item = new Named("ShortSword");
+            if (item.nom.isEmpty()) {
+                item = new Named("x", Utils.MASCULINE);
+            }
             Named[] genders = {
                     new Named("x", Utils.NEUTER), new Named("x", Utils.MASCULINE), new Named("x", Utils.FEMININE)};
 
@@ -139,8 +143,12 @@ public final class NlgSweep {
                             }
                             boolean stored = !Nlg.storedForm(args[i].kind, role).isEmpty();
                             if (!stored && !Nlg.ruled(lang, role)) {
+                                // obj: a thing without a stored form keeps its nominative, so that
+                                // is always soft; the other roles are hard where the language
+                                // promises stored forms
+                                boolean hard = !"obj".equals(role) && !Nlg.ruled(lang, role) && Nlg.storesForms(lang);
                                 issue(failures, lang, message[0], args[i].kind + ":" + role, "uninflected",
-                                        "obj".equals(role) ? "soft" : "hard");
+                                        hard ? "hard" : "soft");
                             }
                         }
                         if (kinds.indexOf(kind) < SAMPLE_KINDS && message[0].equals("Char_Hit") && (!indexed || gender == kind.gender)) {

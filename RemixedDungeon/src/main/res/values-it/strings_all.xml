@@ -1084,7 +1084,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Hero_LockedChest">Questo cassa è bloccata e non si dispone della chiave corrispondente</string>
     <string name="Hero_LockedDoor">Non si dispone della chiave corrispondente</string>
     <string name="Hero_Name">tu</string>
-    <string name="Hero_Name_Objective">tu</string>
+    <string name="Hero_Name_Objective">ti</string>
     <string name="Hero_NewLevel">Benvenuti al livello %d! Ora sei più sano e più concentrato. Adesso è più facile per te colpire i nemici e schivare i loro attacchi.</string>
     <string name="Hero_NoticedSmth">Hai notato qualcosa</string>
     <string name="Hero_Search">cerca</string>

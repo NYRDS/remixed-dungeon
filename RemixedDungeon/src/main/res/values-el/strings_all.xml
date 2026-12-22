@@ -1067,7 +1067,7 @@
     <string name="Hero_LockedChest">Το σεντούκι είναι κλειδωμένο και δεν έχεις το αντίστοιχο κλειδί.</string>
     <string name="Hero_LockedDoor">Δεν έχεις το αντίστοιχο κλειδί.</string>
     <string name="Hero_Name">ήρωας</string>
-    <string name="Hero_Name_Objective">ήρωας</string>
+    <string name="Hero_Name_Objective">ήρωα</string>
     <string name="Hero_NewLevel">Επίπεδο %d! Η ζωή και η συγκέντρωσή σου αυξάνονται. Μπορείς να αποφεύγεις και να πετυχαίνεις επιθέσεις ευκολότερα.</string>
     <string name="Hero_NoticedSmth">Παρατήρησες κάτι.</string>
     <string name="Hero_Search">αναζήτηση</string>

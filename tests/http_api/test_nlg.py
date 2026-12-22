@@ -35,7 +35,7 @@ from headless_server import server_command  # noqa: E402
 LANGS_DEFAULT = ["en", "ru", "uk", "pl", "de", "tr", "hu", "ko", "ja", "ar", "he", "fr",
                  "es", "it", "pt_BR", "nl", "el", "vi", "in", "ms", "zh_CN", "zh_TW"]
 # languages whose non-object roles are fully stored; "uninflected" fails there
-COMPLETE = ["ru"]
+COMPLETE = ["ru", "uk", "pl"]
 FOLDER = {"en": "values", "pt_BR": "values-pt-rBR", "zh_CN": "values-zh-rCN", "zh_TW": "values-zh-rTW"}
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))

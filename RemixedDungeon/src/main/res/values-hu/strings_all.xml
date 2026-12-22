@@ -1075,7 +1075,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Hero_LockedChest">A láda zárva van, és nincs hozzá kulcsod.</string>
     <string name="Hero_LockedDoor">Nincs hozzá megfelelő kulcsod.</string>
     <string name="Hero_Name">te</string>
-    <string name="Hero_Name_Objective">te</string>
+    <string name="Hero_Name_Objective">téged</string>
     <string name="Hero_NewLevel">%d. szintű lettél! Most már egészségesebbnek és koncentráltabbnak érzed magad. Könnyebb eltalálnod az ellenfeleket, és kitérni a támadásaik elől.</string>
     <string name="Hero_NoticedSmth">Észrevettél valamit.</string>
     <string name="Hero_Search">keresés</string>
