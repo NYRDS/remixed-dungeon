@@ -130,6 +130,13 @@ android {
             //java.srcDirs = ['src/android/java']
             //res.srcDirs = ['src/android/res'] # need to sync transifex first
         }
+        // Google stack shared between the googlePlay and ruStore flavors:
+        // GMS availability, Play Billing signature check, Play Games cloud saves,
+        // Firebase EventCollector/RemoteConfig. ruStore reads Google purchases
+        // (restore only - never charges via Play) so a player switching stores
+        // keeps hats and supporter tiers bought on Google Play (bd 5dn3).
+        googlePlay.java.srcDirs 'src/googleStack/java'
+        ruStore.java.srcDirs 'src/googleStack/java'
     }
     androidResources {
         noCompress 'mp3', 'ogg'
@@ -232,6 +239,22 @@ dependencies {
     googlePlayImplementation 'com.google.firebase:firebase-crashlytics'
     googlePlayImplementation 'com.google.firebase:firebase-perf'
     googlePlayImplementation 'com.google.firebase:firebase-config'
+
+    // ruStore flavor carries the Google stack for cross-store purchase
+    // inheritance + Firebase telemetry + Play Games saves (bd 5dn3). Restore
+    // only - doPurchase stays on the RuStore Pay SDK. No play-services-ads
+    // (Yandex-only mediation here, no Appodeal/GAM).
+    ruStoreImplementation 'com.google.android.gms:play-services-base:18.9.0'
+    ruStoreImplementation 'com.google.android.gms:play-services-auth:21.4.0'
+    ruStoreImplementation "com.google.android.gms:play-services-games-v2:21.0.0"
+    ruStoreImplementation 'com.android.billingclient:billing:8.0.0'
+
+    ruStoreImplementation platform('com.google.firebase:firebase-bom:34.5.0')
+
+    ruStoreImplementation 'com.google.firebase:firebase-analytics'
+    ruStoreImplementation 'com.google.firebase:firebase-crashlytics'
+    ruStoreImplementation 'com.google.firebase:firebase-perf'
+    ruStoreImplementation 'com.google.firebase:firebase-config'
 /*
     huaweiImplementation 'com.huawei.hms:ads-lite:13.4.30.301'
     huaweiImplementation 'com.huawei.hms:hianalytics:5.0.0.300'
@@ -244,7 +267,9 @@ dependencies {
 }
 
 if (getGradle().getStartParameter().getTaskRequests()
-        .toString().contains("GooglePlay")) {
+        .toString().contains("GooglePlay")
+        || getGradle().getStartParameter().getTaskRequests()
+        .toString().contains("RuStore")) {
     apply plugin: 'com.google.firebase.crashlytics'
     apply plugin: 'com.google.gms.google-services'
     apply plugin: 'com.google.firebase.firebase-perf'

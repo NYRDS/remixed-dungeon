@@ -2,6 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Play Billing: purchase restore only (inherit Google Play buys on the
+         same device, bd 5dn3). The ruStore flavor never charges via Play. -->
+    <uses-permission android:name="com.android.vending.BILLING"/>
+    <!-- AD_ID: needed by both Play Billing analytics-free restore and Yandex ads -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+
     <application>
         <!-- RuStore Pay SDK init (values via getApiField placeholders, build.gradle).
              Payments fail without the scheme meta-data + matching intent-filter. -->
@@ -11,6 +17,19 @@
         <meta-data
             android:name="sdk_pay_scheme_value"
             android:value="${rustoreScheme}" />
+
+        <!-- Play Games (cloud saves) - app_id is CI-injected (strings_api_signature.xml) -->
+        <meta-data android:name="com.google.android.gms.games.APP_ID"
+                   android:value="@string/app_id"/>
+
+        <meta-data android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="${crashlyticsCollectionEnabled}"/>
+        <meta-data
+            android:name="firebase_performance_collection_deactivated"
+            android:value="${performanceCollectionDeactivated}" />
 
         <activity
             android:name="com.nyrds.platform.game.RemixedDungeon"
