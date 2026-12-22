@@ -20,6 +20,7 @@ import com.watabou.pixeldungeon.ui.ModsButton;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.elements.Tool;
 import java.util.Locale;
+import java.util.UUID;
 
 public class GamePreferences {
     public static boolean noSound = false;
@@ -100,6 +101,44 @@ public class GamePreferences {
 
     public static void vkPlayToken(String value) {
         Preferences.INSTANCE.put(CommonPrefs.KEY_VKPLAY_TOKEN, value);
+    }
+
+    // supporter perks bound to a Player ID live only while the external
+    // subscription is active - playerIdLevel() is re-derived from a server
+    // token at startup (PlayerIdEntitlements.revalidate).
+    public static int playerIdLevel() {
+        return Preferences.INSTANCE.getInt(CommonPrefs.KEY_PLAYERID_LEVEL, 0);
+    }
+
+    public static void playerIdLevel(int value) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_LEVEL, value);
+    }
+
+    public static boolean playerIdNoAds() {
+        return playerIdLevel() > 0;
+    }
+
+    public static String playerIdToken() {
+        return Preferences.INSTANCE.getString(CommonPrefs.KEY_PLAYERID_TOKEN, "");
+    }
+
+    public static void playerIdToken(String value) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_TOKEN, value);
+    }
+
+    public static String playerIdDevice() {
+        String device = Preferences.INSTANCE.getString(CommonPrefs.KEY_PLAYERID_DEVICE, "");
+        if (device.isEmpty()) {
+            device = UUID.randomUUID().toString();
+            Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_DEVICE, device);
+        }
+        return device;
+    }
+
+    // the effective supporter ladder: one-time IAP and time-boxed external
+    // subscription compose (docs/gameplay_design_decisions.md 2026-11-22)
+    public static int supporterLevel() {
+        return Math.max(donated(), playerIdLevel());
     }
 
     public static void lastClass(int value) {

@@ -101,7 +101,7 @@ public class AdsUtilsCommon {
     }
 
     public static void displayTopBanner() {
-        if(GamePreferences.vkPlayNoAds()) {
+        if(GamePreferences.vkPlayNoAds() || GamePreferences.playerIdNoAds()) {
             return;
         }
         if(AdsUtils.bannerIndex()<0) {
@@ -110,7 +110,7 @@ public class AdsUtilsCommon {
     }
 
     public static void showInterstitial(InterstitialPoint retTo) {
-        if(GamePreferences.vkPlayNoAds()) {
+        if(GamePreferences.vkPlayNoAds() || GamePreferences.playerIdNoAds()) {
             retTo.returnToWork(true);
             return;
         }

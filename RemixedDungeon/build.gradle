@@ -135,6 +135,9 @@ android {
         // Firebase EventCollector/RemoteConfig. ruStore reads Google purchases
         // (restore only - never charges via Play) so a player switching stores
         // keeps hats and supporter tiers bought on Google Play (bd 5dn3).
+        // googlePlay ships Play Billing only (Mike ruling 2026-12-23): the
+        // RuStore-free IapAdapter lives in src/googlePlay, the composite
+        // dual-store one in src/ruStore - nothing in googleStack needs RuStore
         googlePlay.java.srcDirs 'src/googleStack/java'
         ruStore.java.srcDirs 'src/googleStack/java'
     }
@@ -240,11 +243,8 @@ dependencies {
     googlePlayImplementation 'com.google.firebase:firebase-perf'
     googlePlayImplementation 'com.google.firebase:firebase-config'
 
-    // RuStore billing rides the googlePlay flavor too (bd 1631): purchases
-    // stay Play-primary, RuStore is the RU fallback + both stores restore.
-    googlePlayImplementation platform('ru.rustore.sdk:bom:2026.10.01')
-    googlePlayImplementation 'ru.rustore.sdk:pay'
-    googlePlayImplementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+    // RuStore billing left the googlePlay flavor on 2026-12-23 (Mike ruling) -
+    // Play Billing only there; the composite dual-store adapter is ruStore-only.
 
     // ruStore flavor carries the Google stack for cross-store purchase
     // inheritance + Firebase telemetry + Play Games saves (bd 5dn3). Restore

@@ -28,7 +28,9 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.PermissionChecker;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
+import com.nyrds.pixeldungeon.support.PlayerIdEntitlements;
 import com.nyrds.pixeldungeon.support.PlayGamesAdapter;
+import com.nyrds.pixeldungeon.support.VKPlayEntitlements;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.app.RemixedDungeonApp;
 import com.nyrds.platform.audio.MusicManager;
@@ -162,9 +164,10 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
             iap.onNewIntent(getIntent());
         }
 
-        // entitlement revoke re-check: a VK Play refund brings the ads back
-        // (no-op when nothing is linked)
+        // entitlement lapse/revoke re-check: Player ID binding lapse and
+        // VK Play refund both return the ads (no-op when nothing is active)
         VKPlayEntitlements.revalidate();
+        PlayerIdEntitlements.revalidate();
 
         try {
             GameLoop.version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -185,7 +188,7 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 
     public static void syncAdsState() {
 
-        if(GamePreferences.donated() > 0 || GamePreferences.vkPlayNoAds()) {
+        if(GamePreferences.donated() > 0 || GamePreferences.vkPlayNoAds() || GamePreferences.playerIdNoAds()) {
             Ads.removeEasyModeBanner();
             return;
         }

@@ -2413,6 +2413,20 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="VileEssence_Name">Презренная субстанция</string>
     <string name="Viscosity_Status">отложено %d</string>
     <string name="Viscosity_Txt">%s вязкости</string>
+
+    <string name="PlayerId_title">Player ID</string>
+    <string name="PlayerId_desc">Player ID привязывает статус поддержки к этому устройству. Отправьте этот код сообщением автору, затем нажмите «Проверить».</string>
+    <string name="PlayerId_row">Player ID</string>
+    <string name="PlayerId_idle">Отправьте код сообщением автору на площадке, где вы оформили подписку, затем нажмите «Проверить».</string>
+    <string name="PlayerId_copy">Копировать код</string>
+    <string name="PlayerId_copied">Код скопирован.</string>
+    <string name="PlayerId_check">Проверить</string>
+    <string name="PlayerId_linked">Реклама отключена, бонусы активны до %s.</string>
+    <string name="PlayerId_done">Готово! Реклама отключена до %s.</string>
+    <string name="PlayerId_noBinding">Активный статус для этого кода пока не найден. Если вы только что отправили код, немного подождите и проверьте снова.</string>
+    <string name="PlayerId_bindCap">К этому статусу уже привязаны три устройства. Отправьте автору сообщение со словом «unbind», затем проверьте снова.</string>
+    <string name="PlayerId_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>
+    <string name="PlayerId_failed">Не удалось проверить код. Проверьте интернет и попробуйте снова.</string>
     <string name="WandHolster_Info">Изящное изделие, сработанное из кожи экзотического зверя, уместит в себе волшебные палочки в количестве до %d.</string>
     <string name="WandHolster_Name">чехол для палочек</string>
     <string name="WandMaker_Berry1">О, какой приятный сюрприз, встретить достойного человека в таком месте! Я пришёл сюда в поисках редкого ингредиента, _семян Гниловики_. Как человек, осведомлённый в магии, я вполне справляюсь с местными монстрами, но заблудиться для меня - раз плюнуть, стыдоба, честное слово. Не поможешь старику? Я с радостью оплачу твои старания одной из своих лучших волшебных палочек.</string>

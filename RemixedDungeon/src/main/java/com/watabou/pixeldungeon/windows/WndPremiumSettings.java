@@ -68,7 +68,7 @@ public class WndPremiumSettings extends Window {
 						new WndOptions(assetName, Utils.EMPTY_STRING, options) {
 							@Override
 							public void onSelect(int index) {
-								if (GamePreferences.donated() >= material2level.get(options[index])) {
+								if (GamePreferences.supporterLevel() >= material2level.get(options[index])) {
 									Assets.use(assetKind, index);
 									GameLoop.scene().add(
 											new WndMessage("ok!"));

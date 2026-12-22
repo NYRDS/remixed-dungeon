@@ -27,7 +27,7 @@ public class WndDifficultyOptions extends WndOptions {
     }
 
     private static boolean noAds() {
-        return GamePreferences.donated() > 0 || GamePreferences.vkPlayNoAds() || ! Utils.isAndroid();
+        return GamePreferences.donated() > 0 || GamePreferences.vkPlayNoAds() || GamePreferences.playerIdNoAds() || ! Utils.isAndroid();
     }
 
     @Override

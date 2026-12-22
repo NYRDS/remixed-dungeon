@@ -327,7 +327,7 @@ public class WndSaveSlotSelect extends WndTabbed implements InterstitialPoint {
 
         Game.softPaused = true;
 
-        if (GamePreferences.donated() < 1 && !GamePreferences.vkPlayNoAds()) {
+        if (GamePreferences.donated() < 1 && !GamePreferences.vkPlayNoAds() && !GamePreferences.playerIdNoAds()) {
             Ads.displaySaveAndLoadAd(new ReturnOnlyOnce(this));
         } else {
             returnToWork(true);

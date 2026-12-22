@@ -8,6 +8,7 @@ import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.windows.WndGameplaySettings;
 import com.nyrds.pixeldungeon.windows.WndUiSettings;
 import com.nyrds.pixeldungeon.windows.WndVkPlayLink;
+import com.watabou.pixeldungeon.windows.WndPlayerId;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.utils.Utils;
 
@@ -45,12 +46,26 @@ public class WndSettings extends WndMenuCommon {
         boolean vkPlayDesktop = BuildConfig.FLAVOR_platform.equals("desktop")
                 && BuildConfig.FLAVOR_market.equals("vkplay");
         if ((adsFlavor || vkPlayDesktop) && GamePreferences.donated() == 0
+                && !GamePreferences.playerIdNoAds()
                 && "ru".equals(GamePreferences.uiLanguage())) {
             menuItems.add(new MenuButton(R.string.VkPlayLink_row) {
                 @Override
                 protected void onClick() {
                     super.onClick();
                     WndSettings.this.add(new WndVkPlayLink());
+                }
+            });
+        }
+
+        // Player ID: every android flavor (fdroid has no IAP, this is its only
+        // supporter path); hidden once any entitlement already disables ads.
+        // Neutral name/strings on purpose - no platform brand in the APK.
+        if (Utils.isAndroid() && GamePreferences.donated() == 0 && !GamePreferences.playerIdNoAds()) {
+            menuItems.add(new MenuButton(R.string.PlayerId_row) {
+                @Override
+                protected void onClick() {
+                    super.onClick();
+                    WndSettings.this.add(new WndPlayerId());
                 }
             });
         }
