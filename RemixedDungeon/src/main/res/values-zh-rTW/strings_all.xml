@@ -508,7 +508,7 @@
     <string name="Char_StaSlowed">緩速</string>
     <string name="Char_StaStunned">擊暈</string>
     <string name="Char_StaVision">意象</string>
-    <string name="Char_Stole_0">{0} 從{2}身上偷走了{1:obj}！</string>
+    <string name="Char_Stole_0">{0}從{2}身上偷走了{1:obj}！</string>
     <string name="Char_Stole_1">{0}把{2}的{1:obj}偷竊了！</string>
     <string name="Char_Stole_2">{0}把{2}的{1:obj}偷竊了！</string>
     <string name="Char_YouMissed">%1$s %2$s了您的攻擊</string>

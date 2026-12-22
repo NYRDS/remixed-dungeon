@@ -2185,7 +2185,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ScrollOfTeleportation_NoTeleport">Silna magiczna aura tego miejsca uniemożliwia ci teleportowanie się!</string>
     <string name="ScrollOfTeleportation_NoTeleport2">Silna aura magiczna tego miejsca nie pozwala {0:obj} teleportować się!</string>
     <string name="ScrollOfTeleportation_Teleport">W mgnieniu oka przeteleportowałeś się do innego miejsca na poziomie.</string>
-    <string name="ScrollOfTeleportation_Teleport2">W mgnieniu oka teleportowało Cię w inne miejsce na {0:obj}m poziomie.</string>
+    <string name="ScrollOfTeleportation_Teleport2">W mgnieniu oka przeniesiono {0:obj} w inne miejsce na poziomie.</string>
     <string name="ScrollOfTerror_Info">Błysk czerwonego światła przepełni wszystkie stworzenia w zasięgu wzroku nieopanowanym lękiem, sprawiając że rozpierzchną się one w popłochu. Atakowanie uciekającego przeciwnika przerwie efekt.</string>
     <string name="ScrollOfTerror_Info1">Zwój wyzwala jasny błysk czerwonego światła</string>
     <string name="ScrollOfTerror_Info2">Zwój wyzwala jasny błysk czerwonego światła i sprawia że %s czmycha w popłochu!</string>

@@ -487,9 +487,9 @@
     <string name="CharAction_Take">prendre</string>
     <string name="CharAction_Taunt">moquer</string>
     <string name="CharInfo_Level">%2$sest au niveau %1$d.</string>
-    <string name="Char_Defeat_0">{0} avez vaincu {1:obj}</string>
-    <string name="Char_Defeat_1">{0} avez vaincu {1:obj}</string>
-    <string name="Char_Defeat_2">{0} avez vaincu {1:obj}</string>
+    <string name="Char_Defeat_0">{0} a vaincu {1:obj}</string>
+    <string name="Char_Defeat_1">{0} a vaincu {1:obj}</string>
+    <string name="Char_Defeat_2">{0} a vaincu {1:obj}</string>
     <string name="Char_Hit_0">{0} frappe {1:obj}</string>
     <string name="Char_Hit_1">{0} frappe {1:obj}</string>
     <string name="Char_Hit_2">{0} frappe {1:obj}</string>
@@ -1083,7 +1083,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Hero_LockedChest">Ce coffre est verrouillé et vous n\'en avez pas la clé</string>
     <string name="Hero_LockedDoor">Vous n\'avez pas la bonne clé</string>
     <string name="Hero_Name">vous</string>
-    <string name="Hero_Name_Objective">vous</string>
+    <string name="Hero_Name_Objective">le héros</string>
     <string name="Hero_NewLevel">Bienvenue au niveau %d ! Vous êtes désormais en meilleure santé et plus concentré. Il vous est plus facile de toucher vos ennemis et d\'esquiver leurs attaques.</string>
     <string name="Hero_NoticedSmth">Vous remarquez quelque chose</string>
     <string name="Hero_Search">recherche</string>

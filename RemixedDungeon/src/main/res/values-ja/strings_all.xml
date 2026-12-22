@@ -477,12 +477,12 @@
     <string name="CharAction_Take">もらう</string>
     <string name="CharAction_Taunt">挑発</string>
     <string name="CharInfo_Level">これはレベル%1$d%2$sだ</string>
-    <string name="Char_Defeat_0">{0} は {1:obj} を倒した</string>
-    <string name="Char_Defeat_1">{0} は {1:obj} を倒した</string>
-    <string name="Char_Defeat_2">{0} は {1:obj} を倒した</string>
-    <string name="Char_Hit_0">{0} は {1:obj} を攻撃した</string>
-    <string name="Char_Hit_1">{0} は {1:obj} を攻撃した</string>
-    <string name="Char_Hit_2">{0} は {1:obj} を攻撃した</string>
+    <string name="Char_Defeat_0">{0}は{1:obj}を倒した</string>
+    <string name="Char_Defeat_1">{0}は{1:obj}を倒した</string>
+    <string name="Char_Defeat_2">{0}は{1:obj}を倒した</string>
+    <string name="Char_Hit_0">{0}は{1:obj}を攻撃した</string>
+    <string name="Char_Hit_1">{0}は{1:obj}を攻撃した</string>
+    <string name="Char_Hit_2">{0}は{1:obj}を攻撃した</string>
     <string name="Char_Kill_0">{0} はあなたを殺した...</string>
     <string name="Char_Kill_1">{0} はあなたを殺した...</string>
     <string name="Char_Kill_2">{0} はあなたを殺した...</string>
@@ -2472,7 +2472,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WandOfTelekinesis_Name">念動の杖</string>
     <string name="WandOfTelekinesis_YouNowHave">あなたは %s を荷物の中に魔法のように運びこんだ。</string>
     <string name="WandOfTeleportation_Info">この杖からの一吹きは、生き物の意思を無視して、現在の階層のランダムな場所へテレポートさせる。</string>
-    <string name="WandOfTeleportation_Info1">{0} は {1:obj} をどこかへテレポートさせた</string>
+    <string name="WandOfTeleportation_Info1">{0}は{1:obj}をどこかへテレポートさせた</string>
     <string name="WandOfTeleportation_Info2">何も起こらなかった</string>
     <string name="WandOfTeleportation_Name">追放の杖</string>
     <string name="Wand_ACZap">振る</string>

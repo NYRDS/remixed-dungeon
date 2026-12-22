@@ -492,12 +492,12 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="CharAction_Take">al</string>
     <string name="CharAction_Taunt">alay et</string>
     <string name="CharInfo_Level">Bu, %1$d %2$s düzeyindedir.</string>
-    <string name="Char_Defeat_0">{0} yendi {1:obj}</string>
-    <string name="Char_Defeat_1">{0} yendi {1:obj}</string>
-    <string name="Char_Defeat_2">{0} yendi {1:obj}</string>
-    <string name="Char_Hit_0">{0} vurdu {1:obj}</string>
-    <string name="Char_Hit_1">{0} vurdu {1:obj}</string>
-    <string name="Char_Hit_2">{0} vurdu {1:obj}</string>
+    <string name="Char_Defeat_0">{0} {1:obj} yendi</string>
+    <string name="Char_Defeat_1">{0} {1:obj} yendi</string>
+    <string name="Char_Defeat_2">{0} {1:obj} yendi</string>
+    <string name="Char_Hit_0">{0} {1:obj} vurdu</string>
+    <string name="Char_Hit_1">{0} {1:obj} vurdu</string>
+    <string name="Char_Hit_2">{0} {1:obj} vurdu</string>
     <string name="Char_Kill_0">{0} seni öldürdü...</string>
     <string name="Char_Kill_1">{0} seni öldürdü...</string>
     <string name="Char_Kill_2">{0} seni öldürdü...</string>
@@ -2022,11 +2022,9 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="ScrollOfTeleportation_Info">Bu parşömen üzerindeki büyü, okuyucuyu anında zindan katında rastgele bir yere götürür. Tehlikeli bir durumdan kaçmak için kullanılabilir, ancak şanssız okuyucu kendini daha da tehlikeli bir yerde bulabilir.</string>
     <string name="ScrollOfTeleportation_Name">ışınlanma parşömeni</string>
     <string name="ScrollOfTeleportation_NoTeleport">Bu yerin güçlü büyü aurası ışınlanmanızı engelliyor!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Bu yerin güçlü sihirli aurası {0:obj} engeller
-ışınlanmaktan!</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Bu yerin güçlü sihirli aurası {0:obj} ışınlanmaktan alıkoyuyor!</string>
     <string name="ScrollOfTeleportation_Teleport">Göz açıp kapayıncaya kadar seviyenin başka bir yerine ışınlandınız.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Göz açıp kapayıncaya kadar {0:obj} teleport edildi
-seviyenin başka bir yeri.</string>
+    <string name="ScrollOfTeleportation_Teleport2">Göz açıp kapayıncaya kadar {0:obj} seviyenin başka bir yerine ışınlandı.</string>
     <string name="ScrollOfTerror_Info">Kırmızı bir ışık parlaması, görüş alanınızdaki tüm yaratıkları dehşete düşürür ve dönüp kaçarlar. Kaçan bir düşmana saldırmak etkiyi yok eder.</string>
     <string name="ScrollOfTerror_Info1">Parşömen parlak bir kırmızı ışık yaydı</string>
     <string name="ScrollOfTerror_Info2">Parşömen parlak bir kırmızı ışık yaydı ve %s kaçmaya başladı!</string>

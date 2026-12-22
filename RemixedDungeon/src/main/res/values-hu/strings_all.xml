@@ -2001,8 +2001,7 @@ Van valami érdekességem a számodra!
     <string name="ScrollOfTeleportation_Info">A varázsige ami a pergamenen van azonnal elteleportálja a használóját egy véletlenszerű helyre a kazamata jelenlegi szintjén. Jól jöhet a meneküléshez egy veszélyes helyzetből, de a szerencsétlen olvasó akár még rosszab helyzetben is találhatja magát.</string>
     <string name="ScrollOfTeleportation_Name">A Teleportáció Tekercse</string>
     <string name="ScrollOfTeleportation_NoTeleport">Egy erős mágikus aura megakadályozza hogy itt teleportálj!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Az itteni erős mágikus aura megakadályozza {0:obj}
-hogy teleportáljon</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Az itteni erős mágikus aura megakadályozza, hogy {0} teleportáljon</string>
     <string name="ScrollOfTeleportation_Teleport">Egy szempillantás alatt elteleportáltál egy másik helyre a szinten.</string>
     <string name="ScrollOfTeleportation_Teleport2">Egy szempillantás alatt {0:obj} elteleportált
 egy másik helyre a szinten. </string>

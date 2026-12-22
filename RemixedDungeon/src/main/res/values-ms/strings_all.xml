@@ -1976,7 +1976,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="ScrollOfTeleportation_Info">Mantera dalam kertas kekulit ini mengalih pembaca serta-merta ke lokasi lain secara rawak dalam aras kurungan bawah tanah. Ia boleh digunakan untuk lari dari situasi merbahaya, tetapi pembaca malang mungkin beralih ke tempat yang lebih bahaya.</string>
     <string name="ScrollOfTeleportation_Name">Skrol Teleportasi</string>
     <string name="ScrollOfTeleportation_NoTeleport">Aura tenaga ajaib yang kuat dalam tempat ini menghalang anda beralih lokasi!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Aura magik yang kuat di tempat ini mencegah {0:obj}\nsupaya tidak dapat teleportasi!</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Aura magik yang kuat di tempat ini mencegah {0:obj} supaya tidak dapat teleportasi!</string>
     <string name="ScrollOfTeleportation_Teleport">Dalam sekelip mata anda beralih ke lokasi lain dalam aras ini.</string>
     <string name="ScrollOfTeleportation_Teleport2">Dalam sekelip mata {0:obj} telah diteleportasi ke lokasi lain dalam aras ini.</string>
     <string name="ScrollOfTerror_Info">Satu denyar cahaya merah yang menyelubungi semua makhluk dalam pandangan anda menyebabkan mereka ketakutan, berpatah balik dan lari ketakutan. Jika menyerang musuh yang melarikan diri akan membatalkan kesan ini.</string>

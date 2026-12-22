@@ -2199,8 +2199,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ScrollOfTeleportation_NoTeleport2">Сильная магическая аура этого места {0:obj}
 мешает телепортации!</string>
     <string name="ScrollOfTeleportation_Teleport">В мгновение ока ты переместился в другую область уровня.</string>
-    <string name="ScrollOfTeleportation_Teleport2">В мгновение ока {0:obj} были телепортированы в
-другое расположения уровня.</string>
+    <string name="ScrollOfTeleportation_Teleport2">В мгновение ока {0:obj} были телепортированы в другую часть уровня.</string>
     <string name="ScrollOfTerror_Info">Красная вспышка повергнет всех видимых существ в ужас, обращая их в бегство. Атакуя убегающего врага, ты снимешь с него заклятие.</string>
     <string name="ScrollOfTerror_Info1">Свиток испускает яркую вспышку красного света</string>
     <string name="ScrollOfTerror_Info2">Свиток испускает яркую вспышку красного света, и %s спасается бегством!</string>

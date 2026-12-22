@@ -1084,7 +1084,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Hero_LockedChest">Questo cassa è bloccata e non si dispone della chiave corrispondente</string>
     <string name="Hero_LockedDoor">Non si dispone della chiave corrispondente</string>
     <string name="Hero_Name">tu</string>
-    <string name="Hero_Name_Objective">ti</string>
+    <string name="Hero_Name_Objective">l\'eroe</string>
     <string name="Hero_NewLevel">Benvenuti al livello %d! Ora sei più sano e più concentrato. Adesso è più facile per te colpire i nemici e schivare i loro attacchi.</string>
     <string name="Hero_NoticedSmth">Hai notato qualcosa</string>
     <string name="Hero_Search">cerca</string>
@@ -2490,7 +2490,7 @@ Potrebbe bruciare?</string>
     <string name="WandOfTelekinesis_Name">Bacchetta Di Telecinesi</string>
     <string name="WandOfTelekinesis_YouNowHave">si è magicamente trasportato %s nel vostro zaino</string>
     <string name="WandOfTeleportation_Info">Un tuffo e questa bacchetta  teletrasporterà una creatura contro la sua volontà in un posto a caso sul livello attuale.</string>
-    <string name="WandOfTeleportation_Info1">{0} teletrasportato {1:obj} da qualche parte </string>
+    <string name="WandOfTeleportation_Info1">{0} ha teletrasportato {1:obj} da qualche parte</string>
     <string name="WandOfTeleportation_Info2">non è successo nulla</string>
     <string name="WandOfTeleportation_Name">Bacchetta di Teletrasporto</string>
     <string name="Wand_ACZap">ZAP</string>

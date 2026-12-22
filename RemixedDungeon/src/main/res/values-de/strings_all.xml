@@ -2047,11 +2047,9 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ScrollOfTeleportation_Info">Der Spruch auf diesem Pergament wird den Leser sofort an eine zufällige Position des momentanen Levels Teleportieren. Das kann genutzt werden um in einer gefährlichen Situation zu entkommen, kann aber den unglücklichen Leser an einen viel gefährlicheren Ort bringen.</string>
     <string name="ScrollOfTeleportation_Name">Schriftrolle der Teleportation</string>
     <string name="ScrollOfTeleportation_NoTeleport">Die starke magische Aura dieses Ortes hindert dich daran, dich zu Teleportieren.</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Die starke magische Aura dieses Ortes hindert {0:obj}daran,
- dich zu Teleportieren.</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Die starke magische Aura dieses Ortes hindert {0:obj} daran, sich zu teleportieren.</string>
     <string name="ScrollOfTeleportation_Teleport">Innerhalb eines Augenblickes wurdest du an eine andere Stelle dieses Levels Teleportiert.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Innerhalb eines Augenblickes wurde{0:obj} zu
- einer andere Stelle dieses Levels teleportiert.</string>
+    <string name="ScrollOfTeleportation_Teleport2">Innerhalb eines Augenblickes wurde {0:obj} an eine andere Stelle dieses Levels teleportiert.</string>
     <string name="ScrollOfTerror_Info">Ein roter Blitz wird alle Kreaturen in deinem Sichtfeld mit Angst überfluten und sie werden daraufhin versuchen zu Fliehen. Greifst du einen fliehenden Gegner an, wird der Effekt aufgehoben.</string>
     <string name="ScrollOfTerror_Info1">Die Schriftrolle erleuchtet in einem grell-rotem Blitz</string>
     <string name="ScrollOfTerror_Info2">Die Schriftrolle erleuchtet in einem grell-rotem Blitz und die %s flüchten!</string>
@@ -2529,7 +2527,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WandOfTelekinesis_Name">Zauberstab der Telekinese</string>
     <string name="WandOfTelekinesis_YouNowHave">Du hast auf magische Weise %s in deinen Rucksack befördert</string>
     <string name="WandOfTeleportation_Info">Ein Schuss von diesem Stab wird eine Kreatur gegen ihren Willen an einen zufälligen Platz auf dem momentanen Level Teleportieren.</string>
-    <string name="WandOfTeleportation_Info1">{0} hat {1:obj} irgedwohin Teleportiert</string>
+    <string name="WandOfTeleportation_Info1">{0} hat {1:obj} irgendwohin teleportiert</string>
     <string name="WandOfTeleportation_Info2">nichts ist geschehen</string>
     <string name="WandOfTeleportation_Name">Zauberstab der Teleportation</string>
     <string name="Wand_ACZap">ZAPP</string>

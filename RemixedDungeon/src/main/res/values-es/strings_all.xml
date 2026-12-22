@@ -2518,7 +2518,7 @@ otro lugar del nivel.</string>
     <string name="WandOfTelekinesis_Name">Varita de Telequinesis</string>
     <string name="WandOfTelekinesis_YouNowHave">Has transportado mágicamente %s a tu mochila</string>
     <string name="WandOfTeleportation_Info">Un disparo de esta varita teletransportará a una criatura en contra de su voluntad a un lugar al azar en el mismo nivel.</string>
-    <string name="WandOfTeleportation_Info1">{0} teletransportado {1:obj} a algún lugar</string>
+    <string name="WandOfTeleportation_Info1">{0} ha teletransportado {1:obj} a algún lugar</string>
     <string name="WandOfTeleportation_Info2">no pasó nada</string>
     <string name="WandOfTeleportation_Name">Varita de Teletransportación</string>
     <string name="Wand_ACZap">Disparar</string>

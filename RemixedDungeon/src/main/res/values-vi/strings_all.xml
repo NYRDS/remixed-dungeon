@@ -2029,7 +2029,7 @@ by drazool from reddit</string>
     <string name="ScrollOfTeleportation_Info">Chữ phép trên trang giấy này ngay lập tức đưa người đọc đến một vị trí ngẫu nhiên trên tầng ngục. Nó có thể dùng để thoát khỏi tình huống nguy hiểm, nhưng người đọc thiếu may mắn có thể rơi vào nơi còn nguy hiểm hơn.</string>
     <string name="ScrollOfTeleportation_Name">Cuộn Dịch Chuyển</string>
     <string name="ScrollOfTeleportation_NoTeleport">Sức mạnh ma pháp của nơi này ngăn cản việc dịch chuyển của bạn!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Aura ma thuật mạnh mẽ ở nơi này ngăn {0:obj}\n    không thể dịch chuyển!</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Aura ma thuật mạnh mẽ ở nơi này ngăn {0:obj} không thể dịch chuyển!</string>
     <string name="ScrollOfTeleportation_Teleport">Trong nháy mắt, bạn đã được dịch chuyển đến một vị trí khác trên cấp độ này.</string>
     <string name="ScrollOfTeleportation_Teleport2">Chỉ trong một nháy mắt {0:obj} đã bị dịch chuyển đến một vị trí khác của tầng.</string>
     <string name="ScrollOfTerror_Info">Một nhát chớp ánh sáng đỏ sẽ bao phủ tất cả sinh vật trong tầm nhìn của bạn với nỗi sợ hãi, khiến chúng quay lưng chạy trốn. Tấn công một kẻ thù đang bỏ chạy sẽ xóa bỏ hiệu ứng này.</string>

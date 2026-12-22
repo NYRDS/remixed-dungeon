@@ -532,9 +532,8 @@ public final class Nlg {
             default:
                 return name;
         }
-        // subject/topic take a space (as the existing strings do), object and dative do not
-        boolean spaced = "subj".equals(role) || "topic".equals(role);
-        return name.substring(0, end) + (spaced ? " " : "") + particle + name.substring(end);
+        // the particle is glued to the word, the templates carry the space after it
+        return name.substring(0, end) + particle + name.substring(end);
     }
 
     // ---- helpers ----
