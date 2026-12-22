@@ -904,6 +904,7 @@ by drazool from reddit</string>
     <string name="GnollCostume_Name">Trang phục Gnoll</string>
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="GnollTamahawk_Info">Một chiếc Rìu Tomahawk truyền thống được tạo ra bởi các bậc thầy Gnoll, nơi mỗi bộ lạc có thiết kế độc đáo riêng. Chiếc Rìu này nhẹ hơn một chút so với các đối thủ của nó.</string>
+    <string name="GnollTamahawk_Name">rìu chiến gnoll</string>
     <string name="Gnoll_BecomeGuardianDesc">Tr\u1edf th\u00e0nh Ng\u01b0\u1eddi G\u00e1c</string>
     <string name="Gnoll_BecomeWitchdoctorDesc">Trở thành Y sĩ</string>
     <string name="Gnoll_Desc">Gnoll là những nhân loại giống linh cẩu. Chúng sống trong cống và ngục tối, thỉnh thoảng lên bề mặt để cướp phá. Trinh sát Gnoll là thành viên bình thường của bầy, không mạnh mẽ như kẻ cục súc và không thông minh như pháp sư.</string>
@@ -3200,6 +3201,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

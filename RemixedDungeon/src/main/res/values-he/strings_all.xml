@@ -617,6 +617,7 @@
     <string name="JarOfSouls_Name">כד נשמות</string>
     <string name="Javelin_Gender">neuter</string>
     <string name="Javelin_Name">כידון</string>
+    <string name="Journal_Alchemy">סיר אלכימיה</string>
     <string name="Journal_Caged_Kobold">קובולד בכלוב</string>
     <string name="Journal_Imp">שד שאפתני</string>
     <string name="Journal_Librarian3">ספר הכישופים הגנוב</string>
@@ -962,6 +963,7 @@
     <string name="RottingFist_Gender">masculine</string>
     <string name="RottingFist_Name">אגרוף מרקיב</string>
     <string name="RottingFist_Name_Objective">אגרוף נרקב</string>
+    <string name="RoyalShield_desc">מגן מתכת מלא. כן, הוא כבד, אבל רק הוא יכול לספק לך את ההגנה הטובה ביותר.</string>
     <string name="RubyBow_Gender">masculine</string>
     <string name="RubyBow_Name">קשת אודם</string>
     <string name="RubyCrossbow_Gender">masculine</string>
@@ -1870,6 +1872,8 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 

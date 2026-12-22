@@ -1703,6 +1703,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlateArmor_Desc">Wuchtige Metallplatten wurden zu einem Anzug verbunden der unvergleichlichen Schutz für jeden Abenteurer bietet, der stark genug ist sein erdrückendes Gewicht zu ertragen.</string>
     <string name="PlateArmor_Name">Plattenrüstung</string>
     <string name="PlayerId_bindCap">Diesem Status sind bereits drei Geräte verknüpft. Senden Sie das Wort \'unbind\' in einer Nachricht an den Autor und prüfen Sie dann erneut.</string>
+    <string name="PlayerId_check">Prüfen</string>
     <string name="PlayerId_copied">Code kopiert.</string>
     <string name="PlayerId_done">Fertig! Werbung ist deaktiviert bis %s.</string>
     <string name="PlayerId_failed">Code konnte nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
@@ -3202,6 +3203,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

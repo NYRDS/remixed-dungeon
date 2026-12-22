@@ -904,6 +904,7 @@
     <string name="Potion_ACMoisten">ترطيب</string>
     <string name="Potion_Colors_13">كوارتز</string>
     <string name="Potion_Colors_15">لؤلؤي</string>
+    <string name="Potion_Colors_4">ذهبي</string>
     <string name="Potion_Colors_5">ماجينتا</string>
     <string name="Potion_Colors_7">عاجي</string>
     <string name="Potion_Colors_8">كهرماني</string>
@@ -1571,6 +1572,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
