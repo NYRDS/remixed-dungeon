@@ -2689,6 +2689,7 @@ remix.32\n
     <string name="WndKeys_Action_MoveDown">Μετακίνηση κάτω</string>
     <string name="WndKeys_Action_MoveRight">Δεξιά</string>
     <string name="WndKeys_Action_PageUp">Σελίδα πάνω</string>
+    <string name="WndKeys_Action_Rest">Ησυχία</string>
     <string name="WndLibrary_Catalogue_Instruction">Επίλεξε μία από τις παρακάτω κατηγορίες.</string>
     <string name="WndLibrary_Catalogue_Title">Βιβλιοθήκη</string>
     <string name="WndLibrary_Codex_Btn">Ιστορίες</string>
@@ -3159,6 +3160,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

@@ -1692,6 +1692,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="PlateArmor_Desc">Ogromne płytki metalu są złączone ze sobą w pancerz, który zapewnia niezrównaną ochronę każdemu poszukiwaczowi przygód, silnemu na tyle, by móc udźwignąć jego przytłaczającą wagę.</string>
     <string name="PlateArmor_Name">zbroja płytowa</string>
     <string name="PlayerId_check">Sprawdź</string>
+    <string name="PlayerId_copied">Skopiowano kod.</string>
     <string name="PlayerId_failed">Nie można sprawdzić kodu. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
     <string name="PlayerId_linked">Reklamy są wyłączone, a dodatki aktywne do %s.</string>
     <string name="PlayerId_noBinding">Aktywny status dla tego kodu nie został jeszcze znaleziony. Jeśli właśnie wysłałeś kod, poczekaj chwilę i sprawdź ponownie.</string>
@@ -3218,6 +3219,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 

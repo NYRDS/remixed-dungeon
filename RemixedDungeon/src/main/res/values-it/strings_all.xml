@@ -1679,6 +1679,7 @@ Potrebbe bruciare?</string>
     <string name="PlateArmor_Name">armatura a piastre</string>
     <string name="PlayerId_copied">Codice copiato.</string>
     <string name="PlayerId_desc">L\'ID giocatore collega il tuo status di sostenitore a questo dispositivo. Invia questo codice in un messaggio all\'autore, poi tocca Verifica.</string>
+    <string name="PlayerId_idle">Invia il codice in un messaggio all\'autore sul sito dove ti sei iscritto, poi tocca Verifica.</string>
     <string name="PlayerId_noBinding">Nessuno stato attivo è collegato a questo codice. Se l\'hai appena inviato, attendi un momento e riprova.</string>
     <string name="PlayerId_title">ID giocatore</string>
     <string name="PoisonArrow_Gender">feminine</string>
@@ -3179,6 +3180,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 

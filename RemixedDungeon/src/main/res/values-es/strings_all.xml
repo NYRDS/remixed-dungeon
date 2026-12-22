@@ -2750,6 +2750,7 @@ otro lugar del nivel.</string>
     <string name="WndModSelect_AreYouSure">Borrar mod: %s, estas seguro?</string>
     <string name="WndModSelect_ReallyDelete">borrar de verdad?</string>
     <string name="WndModStack_BaseLayer">Remixed (juego base, siempre activo)</string>
+    <string name="WndModStack_EmptyHint">No hay mods apilados. Agrega uno abajo: la entrada superior gana cuando los mods sobrescriben el mismo archivo.</string>
     <string name="WndModsDisclaimer_install">Instalar mod local</string>
     <string name="WndModsDisclaimer_manage">Gestionar</string>
     <string name="WndModsDisclaimer_title">Mods</string>
@@ -3207,6 +3208,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

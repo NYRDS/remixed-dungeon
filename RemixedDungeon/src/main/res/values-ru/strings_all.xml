@@ -274,6 +274,7 @@
     <string name="Bishop_QuestCompleted">Класс «Священник» разблокирован</string>
     <string name="Bishop_Ritual_Accepted">*Епископ не открывает книгу. Он держит её над свечой, пока глина не треснет, и выходящее — это не дым.*\nСделано. Эта вещь никогда не была книгой, герой — это был рот. Моё благословение на твой дом: силу телу, знания — остальному. Старый библиотекарь поймёт. Он всегда понимает.</string>
     <string name="Bishop_Ritual_Ask">Вещь у тебя под мышкой гудит от голода, который я знаю слишком хорошо. Отдай её мне, герой — я сжигал худшие книги за лучших людей.</string>
+    <string name="Bishop_Ritual_Yes">Отдать книгу</string>
     <string name="Bishop_bye">Я буду молиться за тебя, дитя моё.</string>
     <string name="Bishop_great_bless">Великое Благословение - %d g</string>
     <string name="Bishop_lesser_bless">Малое благословение - %d g</string>
@@ -3272,6 +3273,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

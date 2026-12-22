@@ -1351,6 +1351,7 @@
     <string name="LibrarianNPC_Name_Objective">圖書管理員</string>
     <string name="LibrarianQuest_4_Failed">*圖書館員看著你，又看著你空空的雙手，緩緩搖了搖頭。*\n果然書還是奪走了你。它以不同方式奪走每個人——有的奪走心智，有的奪走靈魂，有的奪走名字。回家去吧，英雄。我的研究將在沒有最後一頁的情況下繼續。</string>
     <string name="LibrarianQuest_4_Waiting">還沒到時候，還沒到時候……我的研究需要時間成熟，你的名聲也是。等山脈不再震動時再回來吧——擊碎魔像者的名聲甚至傳到了這裡。</string>
+    <string name="LibrarianTimer_Info">老圖書管理員最新的請求正在圖書館的某處成形——而你的名聲仍在傳播。請給它一些時間。</string>
     <string name="LibraryBook_Description">這本巨著真厚。裏頭盛滿所有有關冒險者在地牢中下發掘的事物的知識。</string>
     <string name="LibraryBook_Name">圖書</string>
     <string name="Lich_Desc">死靈法師在亡靈之城的深處死了，然後這個地方的邪惡能量進入了他的身體，將他轉化為巫妖。他是不死的巫師，一個由邪惡力量操控的提線木偶。</string>
@@ -3151,6 +3152,7 @@
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">您留意到數張塔羅牌在有絲巾鋪墊的桌子上以一特殊順序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
 
 
 

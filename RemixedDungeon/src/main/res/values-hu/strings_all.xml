@@ -1658,6 +1658,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Plant_Seed">%s magja</string>
     <string name="PlateArmor_Desc">Hatalmas fémlemezek kapcsolódnak egymáshoz a kivételes védelemért, feltéve ha a kalandor elbírja a hatalmas súlyát.</string>
     <string name="PlateArmor_Name">lemez páncél</string>
+    <string name="PlayerId_noBinding">Ehhez a kódhoz még nincs csatolva aktív státusz. Ha most küldted el, várj egy kicsit és ellenőrizd újra.</string>
     <string name="PlayerId_title">Játékos azonosító</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Egyetlen méregcsepp csillog a nyílvessző hegyén.</string>
@@ -3135,6 +3136,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

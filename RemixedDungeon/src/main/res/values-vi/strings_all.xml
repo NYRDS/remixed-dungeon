@@ -2746,6 +2746,7 @@ by drazool from reddit</string>
     <string name="WndModStack_EmptyHint">Không có mod nào được xếp chồng. Thêm một bên dưới - mục trên cùng ưu tiên khi mod ghi đè cùng một tệp.</string>
     <string name="WndModStack_GetMore">Tải thêm mod…</string>
     <string name="WndModStack_NoMoreMods">Không có mod nào khác được cài đặt.</string>
+    <string name="WndModStack_Title">Ngăn xếp mod</string>
     <string name="WndModsDisclaimer_install">Cài đặt mod cục bộ</string>
     <string name="WndModsDisclaimer_manage">Quản lý mod</string>
     <string name="WndModsDisclaimer_title">Bản sửa đổi</string>
@@ -3204,6 +3205,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

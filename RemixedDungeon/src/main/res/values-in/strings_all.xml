@@ -1327,6 +1327,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="LibrarianNPC_Name_Objective">pustakawan</string>
     <string name="LibrarianQuest_2_Prologue">Mau lagi? Ha! Bagus - aku tau aku suka sama kamu. Buku-buku yang selamat dari racun uap dibawa pergi: para cendekiawan menjatuhkannya ke kedalaman di bawah saluran air, dan rak-rak di sana menelan mereka utuh.\nIni - ambil monokel lamaku. Kenakan, pegang ke rak buku mana pun di sana... lensa melihat apa yang tersembunyi di balik buku-buku, dan rak yang diperiksa kadang memberikan kodeks. Bawakan aku _tiga kodeks_ dan aku akan tunjukkan seperti apa lensa asli.</string>
     <string name="LibrarianQuest_4_Epilogue">*Dia membungkus buku itu dengan tiga kain, menutupnya dalam kotak besi, dan baru kemudian dia menghela napas.*\nSelesai. Kamu tidak tahu apa yang kau bawa - dan aku berniat mempertahankannya begitu. Ini: gulungan untuk senjatamu dan Tomoku. Sisa penelitianku... aku akan lakukan sendirian.\nDan pahlawan - jika kau pernah menemukan buku terikat tanah liat lain: bawalah ke siapa pun. Bakar itu.</string>
+    <string name="LibrarianQuest_4_Retired">*Perpustakaan lebih sunyi sekarang. Meja yang kau kenal sudah bersih total; lampu lantai atas sudah mati.*\nUskup Agung sekarang memegang milikku. Baca dengan tenang, pahlawan — beberapa cerita berakhir lebih baik dari yang diperkirakan.</string>
     <string name="LibraryBook_Description">Buku ini sangat besar. Ini memiliki semua pengetahuan, yang petualang telah temukan di dalam dungeon.</string>
     <string name="LibraryBook_Name">Buku perpustakaan</string>
     <string name="Lich_Desc">Necromancer telah menemui ajalnya di kedalaman necropolis, dan secara bertahap, kekuatan jahat yang mengalir ke tubuhnya mengubahnya menjadi Lich. Seorang penyihir kematian, boneka tanpa kehendak, dikendalikan oleh kekuatan jahat ...</string>
@@ -3145,6 +3146,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 
