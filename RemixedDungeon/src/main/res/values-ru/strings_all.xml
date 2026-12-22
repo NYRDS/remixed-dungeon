@@ -3214,8 +3214,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="VkPlayLink_signIn">Войти через VK ID</string>
     <string name="VkPlayLink_idle"/>
     <string name="VkPlayLink_waiting">Ожидаем вход через VK ID. Завершите его в браузере — окно обновится автоматически.</string>
-    <string name="VkPlayLink_done">Готово! Реклама отключена до %s.</string>
-    <string name="VkPlayLink_linked">Реклама отключена до %s.</string>
+    <string name="VkPlayLink_done">Готово! Реклама отключена.</string>
+    <string name="VkPlayLink_linked">Реклама отключена.</string>
     <string name="VkPlayLink_failed">Не удалось подтвердить покупку. Проверьте интернет и попробуйте снова.</string>
     <string name="VkPlayLink_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>
 

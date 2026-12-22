@@ -39,7 +39,7 @@ CLIENT_SECRET = os.environ.get("VKID_CLIENT_SECRET", "")
 VKPLAY_GMRID = os.environ.get("VKPLAY_GMRID", "42406")
 VKPLAY_API_SECRET = os.environ.get("VKPLAY_API_SECRET", "")
 TOKEN_SECRET = os.environ.get("RPD_VKPLAY_TOKEN_SECRET", "")
-TOKEN_TTL_DAYS = int(os.environ.get("RPD_VKPLAY_TOKEN_TTL_DAYS", "30"))
+TOKEN_TTL_DAYS = int(os.environ.get("RPD_VKPLAY_TOKEN_TTL_DAYS", "36500"))
 GAME_PLATFORM_APPID = 2038660  # VK Play platform app id of Remixed Pixel Dungeon
 DB_PATH = os.environ.get("RPD_VKPLAY_DB", "/opt/rpd-vkplay/bindings.db")
 
@@ -480,9 +480,9 @@ class Handler(BaseHTTPRequestHandler):
             render_page(
                 lang_ok,
                 "Remixed Dungeon",
-                "Готово! Реклама в мобильной версии отключена на 30 дней."
+                "Готово! Реклама в мобильной версии отключена."
                 if lang_ok
-                else "Done! Mobile ads are disabled for 30 days.",
+                else "Done! Mobile ads are disabled.",
                 True,
             ),
         )

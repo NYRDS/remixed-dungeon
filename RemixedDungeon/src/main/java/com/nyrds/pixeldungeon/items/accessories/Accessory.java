@@ -97,6 +97,18 @@ public class Accessory {
         return allAccessoriesList.get(name).newInstance();
     }
 
+    // store skus arrive lowercased; a sku that is not an accessory (supporter
+    // levels) is not filtered out
+    @SneakyThrows
+    public static boolean nonIapSku(String sku) {
+        for (Map.Entry<String, Class<? extends Accessory>> entry : allAccessoriesList.entrySet()) {
+            if (entry.getKey().equalsIgnoreCase(sku)) {
+                return entry.getValue().newInstance().nonIap();
+            }
+        }
+        return false;
+    }
+
     private String getClassParam(String paramName, String defaultValue) {
         return Utils.getClassParam(this.getClass().getSimpleName(), paramName, defaultValue, false);
     }

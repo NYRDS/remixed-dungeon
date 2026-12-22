@@ -3188,8 +3188,8 @@ Your opinion matters!</string>
     <string name="VkPlayLink_signIn">Sign in via VK ID</string>
     <string name="VkPlayLink_idle">Sign in with your VK ID to link your purchase and disable ads.</string>
     <string name="VkPlayLink_waiting">Waiting for the VK ID sign-in. Finish it in the browser; this window updates automatically.</string>
-    <string name="VkPlayLink_done">Done! Ads are disabled until %s.</string>
-    <string name="VkPlayLink_linked">Ads are disabled until %s.</string>
+    <string name="VkPlayLink_done">Done! Ads are disabled.</string>
+    <string name="VkPlayLink_linked">Ads are disabled.</string>
     <string name="VkPlayLink_failed">Could not confirm the purchase. Check your internet connection and try again.</string>
     <string name="VkPlayLink_noConnection">Cannot reach the verification service. Check your internet connection and try again.</string>
 

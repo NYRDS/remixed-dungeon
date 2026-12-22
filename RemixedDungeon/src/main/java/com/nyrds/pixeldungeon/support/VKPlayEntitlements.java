@@ -15,9 +15,6 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -32,6 +29,10 @@ import org.json.JSONObject;
  * keeps it under the nonce for a short while, the game polls
  * /rpd/vkplay/poll?nonce=... and finally validates the token via
  * /rpd/vkplay/verify (which also re-checks the VK Play purchase).
+ *
+ * The entitlement does not expire: the token carries a far-future expiry
+ * and {@link #revalidate()} re-checks the purchase on every launch, so a
+ * refund is the only thing that revokes it.
  */
 public class VKPlayEntitlements {
 
@@ -140,20 +141,6 @@ public class VKPlayEntitlements {
 
 	public static boolean hasEntitlement() {
 		return GamePreferences.vkPlayNoAds();
-	}
-
-	public static String expiryDate() {
-		String token = GamePreferences.vkPlayToken();
-		String[] parts = token.split("\\.");
-		if (parts.length != 4 || !parts[2].matches("\\d+")) {
-			return "";
-		}
-		try {
-			Date d = new Date(Long.parseLong(parts[2]) * 1000L);
-			return new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(d);
-		} catch (Exception e) {
-			return "";
-		}
 	}
 
 	private static final String ERR_NOT_LINKED = "not_linked";

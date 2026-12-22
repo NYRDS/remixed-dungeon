@@ -23,8 +23,7 @@ public class WndVkPlayLink extends WndTitledMessage implements VKPlayEntitlement
 				StringsManager.getVar(R.string.VkPlayLink_desc));
 
 		if (VKPlayEntitlements.hasEntitlement()) {
-			setText(String.format(StringsManager.getVar(R.string.VkPlayLink_linked),
-					VKPlayEntitlements.expiryDate()));
+			setText(StringsManager.getVar(R.string.VkPlayLink_linked));
 			button = null;
 			return;
 		}

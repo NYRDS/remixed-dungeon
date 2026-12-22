@@ -127,12 +127,11 @@ public class IapAdapter implements PurchasesUpdatedListener {
 				try {
 					List<ProductId> ids = new ArrayList<>();
 					for (String sku : skuList) {
-						Accessory accessory = Accessory.getByName(sku);
-						if (accessory != null && accessory.nonIap()) {
-							// quest hats are never sold: don't even ask the console for them
-							continue;
-						}
-						ids.add(new ProductId(sku));
+					if (Accessory.nonIapSku(sku)) {
+						// quest hats are never sold: don't even ask the console for them
+						continue;
+					}
+					ids.add(new ProductId(sku));
 					}
 					// products missing from a store's console are simply absent from the
 					// result - prices fall back to the other store, buys route there too
