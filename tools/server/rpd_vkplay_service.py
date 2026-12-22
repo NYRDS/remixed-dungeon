@@ -23,7 +23,6 @@ hosts; secrets come from the environment (see rpd-vkplay.service).
 import base64
 import hashlib
 import hmac
-import html
 import json
 import os
 import secrets
@@ -45,7 +44,6 @@ GAME_PLATFORM_APPID = 2038660  # VK Play platform app id of Remixed Pixel Dungeo
 DB_PATH = os.environ.get("RPD_VKPLAY_DB", "/opt/rpd-vkplay/bindings.db")
 
 REDIRECT_PATH = "/rpd/vkplay/cb"
-DEEP_LINK = "rpd://vkplay-linked"
 
 # nonce -> (token, expiry); in-memory, single-use, short-lived. The game polls
 # /rpd/vkplay/poll with its nonce right after completing the OAuth consent.
@@ -250,38 +248,30 @@ PAGE = """<!DOCTYPE html>
 <title>Remixed Dungeon</title>
 <style>
 body {{ font-family: sans-serif; background: #1d1d21; color: #ddd; text-align: center; padding: 2em; }}
-a, button {{ color: #7ec850; }}
-#token {{ width: 90%; max-width: 34em; background: #2a2a2e; color: #aaa; border: 1px solid #444;
-          padding: .6em; font-size: .8em; word-break: break-all; }}
 .hidden {{ display: none; }}
 </style></head><body>
 <h3>{title}</h3>
 <p>{status}</p>
 <div class="{token_hidden}">
   <p>{hint}</p>
-  <p><a id="dl" href="{deeplink}">{open_game}</a></p>
-  <p><textarea id="token" rows="3" readonly onclick="this.select()">{token}</textarea></p>
-  <p><button onclick="var t=document.getElementById('token');t.select();document.execCommand('copy');this.textContent='{copied}'">{copy}</button></p>
 </div>
 </body></html>"""
 
 
-def render_page(lang_ok: bool, title: str, status: str, token: str = ""):
+def render_page(lang_ok: bool, title: str, status: str, granted: bool = False):
+    # The token never travels through this page: the game polls for it.
+    # No rpd:// handler exists on any platform, so the page must not offer
+    # a deep link or a code to copy.
     ru = lang_ok
     ctx = {
         "title": title,
         "status": status,
-        "token_hidden": "hidden" if not token else "",
-        "deeplink": html.escape(f"{DEEP_LINK}?token={token}") if token else "",
-        "token": html.escape(token),
+        "token_hidden": "" if granted else "hidden",
         "hint": (
-            "Вернитесь в игру — окно должно заполниться само. Если игра не открылась, скопируйте код ниже и вставьте её в окне игры."
+            "Можно закрыть эту вкладку и вернуться в окно игры."
             if ru
-            else "Return to the game — the window should fill in automatically. If the game did not open, copy the code below and paste it into the game window."
+            else "You can close this tab and return to the game window."
         ),
-        "open_game": "Вернуться в игру" if ru else "Return to the game",
-        "copy": "Скопировать" if ru else "Copy",
-        "copied": "Скопировано!" if ru else "Copied!",
     }
     return PAGE.format(**ctx).encode("utf-8")
 
@@ -472,7 +462,7 @@ class Handler(BaseHTTPRequestHandler):
                     "Готово! Аккаунт привязан — реклама в мобильной версии отключена."
                     if lang_ok
                     else "Done! Account linked - mobile ads are disabled.",
-                    token,
+                    True,
                 ),
             )
             return
@@ -493,7 +483,7 @@ class Handler(BaseHTTPRequestHandler):
                 "Готово! Реклама в мобильной версии отключена на 30 дней."
                 if lang_ok
                 else "Done! Mobile ads are disabled for 30 days.",
-                token,
+                True,
             ),
         )
 
