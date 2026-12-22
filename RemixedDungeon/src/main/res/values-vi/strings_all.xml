@@ -267,6 +267,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopQuest_AllDone">Con đã đi hết con đường dài, con ơi, và nhà thờ không bao giờ quên. Cánh cửa của ta luôn mở cho con.</string>
     <string name="Bishop_QuestCompleted">Lớp Linh mục đã được mở khóa</string>
     <string name="Bishop_Ritual_Accepted">*Giám Mục không mở cuốn sách. Ông ta cầm nó trên ngọn nến cho đến khi đất nung tách ra, và thứ xuất hiện không phải là khói.*\nXong rồi. Cái đó chưa bao giờ là một cuốn sách, anh hùng – nó là một cái miệng. Phước lành của ta cho ngôi nhà ngươi: sức mạnh cho thân thể, tri thức cho phần còn lại. Thư ký già sẽ hiểu. Ông ta luôn hiểu.</string>
+    <string name="Bishop_Ritual_Ask">Vật thể dưới cánh tay bạn rùng rùng vì sự khao khát mà tôi hiểu quá rõ. Hãy đưa nó cho tôi, hỡi anh hùng - tôi đã thiêu những cuốn sách tồi tệ hơn cho những người tốt hơn.</string>
     <string name="Bishop_Ritual_No">Giữ lại</string>
     <string name="Bishop_Ritual_Yes">Tra quyển sách ấy</string>
     <string name="Bishop_bye">Tôi sẽ cầu nguyện cho con ơi.</string>
@@ -345,6 +346,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BookOfTheRitual_Info">Một cuốn sách mỏng đóng bằng đất nung. Các ký hiệu rune của người lùn nóng rát khi bạn cố sao chép chúng, và các lề trang đầy tên - mỗi tên đều bị gạch chéo. Trang cuối để trống. Tên của bạn sẽ khớp hoàn hảo.</string>
     <string name="BookOfTheRitual_Name">Sách nghi thức</string>
     <string name="BookOfTheRitual_RatKing">Chiếc vương miện hút trọn nghi lễ - và ngươi không còn là người đội nó. Sàn nhà trải nghiệm ra Vua Chuột là gì.</string>
+    <string name="BookOfTheRitual_Story">Nghi thức rất đơn giản. Những cái tên ở lề trang chính là cái giá của nó. Bây giờ bạn hiểu tại sao bìa đất nung không bị cháy: nó đã bị thiêu một lần rồi, và nó nhớ.\nPhần còn lại của văn bản bạn từ chối đọc to.</string>
     <string name="BookOfTheRitual_Survived">Những lời ngữ cố gắng tiêu diệt bạn - nhưng thất bại. Bạn quỳ gối nơi đâu đó rạng ngời, cơ thể suýt rơi vỡ... nhưng vẫn còn kiên cường.</string>
     <string name="Bookshelf_Found">Sau những cuốn sách bạn phát hiện %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -1324,6 +1326,7 @@ by drazool from reddit</string>
     <string name="Level_TileFireTrap">Bẫy lửa</string>
     <string name="Level_TileFloor">Sàn</string>
     <string name="Level_TileGrass">Cỏ</string>
+    <string name="Level_TileGrippingTrap">Bẫy cước</string>
     <string name="Level_TileHighGrass">Cỏ cao</string>
     <string name="Level_TileInactiveTrap">Bẫy đã kích hoạt</string>
     <string name="Level_TileLightningTrap">bẫy sét</string>
@@ -1678,6 +1681,7 @@ by drazool from reddit</string>
     <string name="Plant_ACPlant">TRỒNG</string>
     <string name="Plant_Info">Ném hạt giống này vào nơi bạn muốn trồng %1$s.\n\n%2$s</string>
     <string name="Plant_Seed">hạt giống %s</string>
+    <string name="PlateArmor_Desc">Những tấm kim loại khổng lồ được ghép lại thành một bộ giáp cung cấp sự bảo vệ tuyệt đối cho bất kỳ phiêu lưu gia nào đủ mạnh để gánh chịu trọng lượng khủng khiếp của nó.</string>
     <string name="PlateArmor_Name">áo giáp tấm</string>
     <string name="PlayerId_bindCap">Ba thiết bị đã được liên kết với trạng thái này. Gửi từ \&quot;unbind\&quot; trong tin nhắn cho tác giả, sau đó kiểm tra lại.</string>
     <string name="PlayerId_copied">Đã sao chép mã.</string>
@@ -1687,6 +1691,7 @@ by drazool from reddit</string>
     <string name="PlayerId_idle">Gửi mã trong tin nhắn cho tác giả trên trang web bạn đã đăng ký, sau đó nhấn Kiểm tra.</string>
     <string name="PlayerId_linked">Quảng cáo bị tắt và đặc quyền được kích hoạt cho đến %s.</string>
     <string name="PlayerId_noBinding">Chưa có trạng thái hoạt động nào được liên kết với mã này. Nếu bạn vừa gửi mã, hãy đợi một chút và kiểm tra lại.</string>
+    <string name="PlayerId_noConnection">Không thể kết nối đến dịch vụ xác minh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
     <string name="PlayerId_row">ID Người Chơi</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Một giọt chất độc chết người lấp lánh trên đầu mũi tên này.</string>
@@ -2343,6 +2348,7 @@ by drazool from reddit</string>
     <string name="TitleScene_About">Giới thiệu</string>
     <string name="TitleScene_Badges">Huy hiệu</string>
     <string name="TitleScene_Highscores">Bảng xếp hạng</string>
+    <string name="TitleScene_InternalStorageLow">Không đủ dung lượng\n trong bộ nhớ trong\n Tiến độ của bạn có thể bị mất!</string>
     <string name="TitleScene_Mods">Mod</string>
     <string name="TitleScene_Play">Chơi</string>
     <string name="TitleScene_PlayOnPC">Chơi trên PC</string>
@@ -2627,6 +2633,7 @@ by drazool from reddit</string>
     <string name="WndDonate_ruby">hồng ngọc</string>
     <string name="WndDonate_rubyDonate">quyên góp ruby</string>
     <string name="WndDonate_rubyDonateText">Sự hào phóng của bạn sẽ giúp chúng tôi tiếp tục cải thiện Remixed Dungeon!</string>
+    <string name="WndDonate_rubyDonateText2">Cũng mở khóa các lớp nhân vật và nội dung bổ sung.</string>
     <string name="WndDonate_silver">bạc</string>
     <string name="WndDonate_silverDonate">quyên góp bạc</string>
     <string name="WndDonate_silverDonateText">Mọi khoản quyên góp đều sẽ giúp phát triển dự án</string>
@@ -3193,6 +3200,13 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
 
 
 

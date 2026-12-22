@@ -65,6 +65,7 @@
     <string name="Amulet_Name">Amuleto de Yendor </string>
     <string name="Anathema_Info">Una palabra de excomuni\u00f3n. El enemigo marcado recibe una vez y media el da\u00f1o de cualquier fuente \u2014 los no-muertos y demonios permanecen marcados m\u00e1s tiempo.</string>
     <string name="Anathema_Name">Anatema</string>
+    <string name="AncientSpellBook_Info">Un libro pesado y gastado por los viajes. La encuadernación es de gnoll, las páginas no - quien lo escribió conocía letras que las tribus nunca aprendieron.</string>
     <string name="AncientSpellBook_Story">Abres con cuidado el libro robado. Las páginas están llenas de runas angulares que no reconoces - columnas de ellas, y diagramas de fuego extendiéndose bajo la piedra.\nSea cual sea la lengua de este libro, es antigua, disciplinada y belicosa. Una palabra se repite en cada página, afilada como un cincel: un nombre, quizás, del lugar del que proviene todo este fuego.\nAlguien encuadernó este libro en cuero de gnoll para ocultar su naturaleza. Un bibliotecario lo reconocería de un vistazo.</string>
     <string name="AnesthesiaBuff_Info">No siente dolor y no se despierta con los ataques, pero aún recibe daño.</string>
     <string name="AnesthesiaBuff_Name">Anestesia</string>
@@ -1252,6 +1253,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="King_Info3">¡Cómo te atreves!</string>
     <string name="King_Name">Rey de los Enanos</string>
     <string name="King_Name_Objective">Rey de los Enanos</string>
+    <string name="King_SpareAsk">El viejo rey se arrodilla, respirando con dificultad. Su vida está en tus manos - ¿qué harás con ella?</string>
     <string name="King_Spared">El Rey Enano baja su hacha.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Un pedazo de hierro moldeado para ajustarse alrededor de los nudillos.</string>
@@ -1365,6 +1367,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="LibrarianQuest_4_Epilogue">*Envuelve el libro en tres telas, lo cierra en una caja de hierro y solo entonces exhala.*\nHecho. No tienes idea de lo que cargabas — y pretendo que siga así. Aquí: un pergamino para tu arma y mi Tomo. El resto de mi investigación... lo haré solo.\nY héroe — si alguna vez encuentras otro libro encuadernado en arcilla: no se lo des a nadie. Quémalo.</string>
     <string name="LibrarianQuest_4_Prologue">Es el momento. Mi investigación chocó contra el último muro: todo sobre la magia ritual de los enanos estaba en UN solo libro, y el viejo rey lo encerró en su archivo personal detrás del trono. Me debe un favor desde el año en que la ciudad se inundó.\nSu guardia no lo abrirá por ti – pero se dice que te las arreglas con las coronas. Derrota al rey – y luego toma una decisión que yo fui demasiado viejo para tomar: su vida por su biblioteca. Tráeme el Libro del Ritual, y mi estantería de trabajos terminados será tuya.</string>
     <string name="LibrarianQuest_4_Waiting">Todavía no, todavía no... mi investigación necesita madurar, y tu reputación también. Vuelve cuando las montañas dejen de temblar - la fama del destructor de gólems llega hasta aquí.</string>
+    <string name="LibrarianTimer_Info">La última petición del viejo bibliotecario está tomando forma en algún lugar de la biblioteca - y tu fama sigue extendiéndose. Dale tiempo.</string>
     <string name="LibrarianTimer_Name">Investigación en maduración</string>
     <string name="LibraryBook_Description">Este tomo es enorme. Tiene todo el conocimiento que los aventureros han descubierto de la mazmorra.</string>
     <string name="LibraryBook_Name">Libro de la biblioteca</string>
@@ -1696,6 +1699,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="PlayerId_done">¡Hecho! Los anuncios están deshabilitados hasta %s.</string>
     <string name="PlayerId_failed">No se pudo verificar el código. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
     <string name="PlayerId_linked">Los anuncios están desactivados y las ventajas están activas hasta %s.</string>
+    <string name="PlayerId_noBinding">Aún no hay ningún estado activo vinculado a este código. Si acaba de enviarlo, espere un momento y vuelva a comprobar.</string>
     <string name="PlayerId_row">ID de jugador</string>
     <string name="PlayerId_title">ID de jugador</string>
     <string name="PoisonArrow_Gender">feminine</string>
@@ -2881,6 +2885,7 @@ otro lugar del nivel.</string>
     <string name="WndTradeItem_SellN">Vender %1$d por %2$dg</string>
     <string name="WndTradeItem_Sold">Has vendido tu %1$s por %2$dg</string>
     <string name="WndTranslationLoad_Download">Descargar %s</string>
+    <string name="WndTranslationLoad_Title">Traducción</string>
     <string name="WndWandmaker_Battle">Varita de Batalla</string>
     <string name="WndWandmaker_Farawell">¡Buena suerte en tu búsqueda, %s!</string>
     <string name="WndWandmaker_Message">¡Oh, veo que lo has conseguido! Espero que no te haya causado demasiados problemas. Como prometí, puedes escoger una de mis varitas de alta calidad.</string>
@@ -3198,6 +3203,11 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
+
+
+
 
 
 

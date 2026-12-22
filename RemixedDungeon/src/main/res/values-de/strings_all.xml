@@ -1247,6 +1247,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="KindOfBow_ChooseArrows">WÄHLE PFEILE AUS</string>
     <string name="KindOfBow_SelectArrowKind">Welche Pfeile soll ich benutzen?</string>
     <string name="KindOfWeapon_EquipCursed">Du zuckst zusammen, als du dein %s unfreiwillig festhälst.</string>
+    <string name="KingArchive_Description">Ein schweres Bücherregal hinter einem dünnen Vorhang. Die Buchrücken sind alle zwergisch - und einer von ihnen summt leise, wenn man wegschaut.</string>
     <string name="KingArchive_Looted">Hinter den von Zwergen geschriebenen Bänden findest du das Buch des Rituals.</string>
     <string name="KingArchive_Name">das Archiv des Königs</string>
     <string name="King_Defense">pariert</string>
@@ -1374,6 +1375,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="LibrarianQuest_4_InProgress">Das Buch liegt im Privatarchiv des Königs - in den Palastgemächern, hinter seinem Thron. Ich werde dir nicht sagen, es einfach zu NEHMEN: das Ritual mag es nicht, ausgeliehen zu werden. Du trägst eine Krone deiner eigenen Art... du wirst verstehen, wenn du es öffnest.\nUnd hör zu - wenn der König noch atmet, sei... höflich. Er schuldet mir auch einen Gefallen.</string>
     <string name="LibrarianQuest_4_Prologue">Es ist Zeit. Meine Forschung hat die letzte Wand erreicht: Alles über die Ritualmagie der Zwerge stand in EINEM Buch, und der alte König schloss es in seinem persönlichen Archiv hinter dem Thron ein. Er schuldet mir einen Gefallen seit dem Jahr, als die Stadt überflutet wurde.\nSeine Wache wird es dir nicht öffnen - aber man hört, du hast ein Händchen für Kronen. Besiege den König - und triff dann eine Wahl, zu der ich zu alt war: sein Leben für seine Bibliothek. Bring mir das Buch des Rituals, und mein Regal vollendeter Arbeit gehört dir.</string>
     <string name="LibrarianQuest_4_Retired">*Die Bibliothek ist leiser geworden. Der Schreibtisch, den du kanntest, ist leer gefegt; die Lichter oben sind aus.*\nDer Bischof behält nun, was mein war. Lies in Frieden, Held - manche Geschichten enden besser, als sie es sollten.</string>
+    <string name="LibrarianQuest_4_Waiting">Noch nicht, noch nicht... meine Forschung muss reifen, und dein Ruf auch. Komm zurück, wenn die Berge aufhören zu beben - der Ruhm des Golem-Zermalmers reicht bis hierher.</string>
     <string name="LibrarianTimer_Info">Die neueste Bitte des alten Bibliothekars nimmt irgendwo in der Bibliothek Gestalt an – und dein Ruhm breitet sich weiter aus. Gib ihm Zeit.</string>
     <string name="LibrarianTimer_Name">Reifende Forschung</string>
     <string name="Librarian_Upstairs_Sealed">Der Weg nach oben ist versiegelt - der alte Bibliothekar bewahrt den Schlüssel auf, und sein Preis ist ein Gefallen.</string>
@@ -1526,6 +1528,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">Zwergenmönch</string>
     <string name="Monk_Name_Objective">Zwergenmönch</string>
+    <string name="Monocle_Info">Eine messinggerahmte Linse an einer kurzen Kette. Wird sie an ein Bücherregal gehalten, zeigt sie manchmal auf einen Kodex, der hinter den Büchern versteckt ist.</string>
     <string name="MoongraceBuff_Info">Die Luft in der Nähe wird gesättigter, was eine bessere Konzentration und Wiederherstellung der magischen Reserven ermöglicht.</string>
     <string name="MoongraceBuff_Name">Himmlische Manna</string>
     <string name="Moongrace_Desc">Diese Pflanzen wachsen in geringer Zahl und sind als Quelle natürlicher Magie bekannt.</string>
@@ -2715,6 +2718,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndKeys_Action_PageUp">Seite hoch</string>
     <string name="WndKeys_Action_Rest">Rasten</string>
     <string name="WndKeys_Action_Search">Suchen</string>
+    <string name="WndKeys_Action_Spells">Zauber</string>
     <string name="WndKeys_Action_Target">Ziel anvisieren</string>
     <string name="WndKeys_PressKey">neue Taste drücken, Esc abbricht - für:</string>
     <string name="WndKeys_Reset">Auf Standardwerte zurücksetzen</string>
@@ -2738,7 +2742,9 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndModInstall_Version">Version</string>
     <string name="WndModSelect_AreYouSure">Mod löschen: %s, bist du sicher?</string>
     <string name="WndModSelect_ReallyDelete">Wirklich löschen?</string>
+    <string name="WndModStack_Apply">Anwenden und neu starten</string>
     <string name="WndModStack_GetMore">Weitere Mods herunterladen…</string>
+    <string name="WndModStack_NoMoreMods">Keine weiteren Mods installiert.</string>
     <string name="WndModsDisclaimer_install">Lokalen Mod installieren</string>
     <string name="WndModsDisclaimer_manage">Mods-Liste verwalten</string>
     <string name="WndModsDisclaimer_title">Mods</string>
@@ -3196,6 +3202,12 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
+
+
+
+
 
 
 
