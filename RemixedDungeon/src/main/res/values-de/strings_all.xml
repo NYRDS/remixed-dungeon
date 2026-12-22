@@ -1529,6 +1529,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Monk_Name">Zwergenmönch</string>
     <string name="Monk_Name_Objective">Zwergenmönch</string>
     <string name="Monocle_Info">Eine messinggerahmte Linse an einer kurzen Kette. Wird sie an ein Bücherregal gehalten, zeigt sie manchmal auf einen Kodex, der hinter den Büchern versteckt ist.</string>
+    <string name="Monocle_Name">Monokel</string>
     <string name="MoongraceBuff_Info">Die Luft in der Nähe wird gesättigter, was eine bessere Konzentration und Wiederherstellung der magischen Reserven ermöglicht.</string>
     <string name="MoongraceBuff_Name">Himmlische Manna</string>
     <string name="Moongrace_Desc">Diese Pflanzen wachsen in geringer Zahl und sind als Quelle natürlicher Magie bekannt.</string>
@@ -3205,6 +3206,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

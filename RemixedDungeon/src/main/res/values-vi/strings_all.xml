@@ -627,6 +627,7 @@ by drazool from reddit</string>
     <string name="CorpseDust_Name">bụi xác</string>
     <string name="CorpseExplosion_Info">Biến một xác chết thành một đám mây khí độc chết người, lan truyền bệnh tật và độc tố đến tất cả kẻ thù gần đó.</string>
     <string name="CorpseExplosion_Name">Nổ Xác Chết</string>
+    <string name="CorpseExplosion_NoCorpse">Không có xác tại vị trí đó.</string>
     <string name="Crab_Defense">đã chặn</string>
     <string name="Crab_Desc">Những con cua khổng lồ này đứng ở đỉnh chuỗi thức ăn trong hệ thống cống rã. Chúng cực kỳ nhanh nhẹn và vỏ chitin dày có thể chịu đựng được những cú đập mạnh.</string>
     <string name="Crab_Gender">masculine</string>
@@ -3202,6 +3203,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

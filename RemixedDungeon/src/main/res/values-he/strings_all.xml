@@ -557,6 +557,7 @@
     <string name="Hero_StaPoison">אתה מורעל!</string>
     <string name="Hero_StaRoots">אינך יכול לזוז!</string>
     <string name="Hero_StaVertigo">הכל מסתובב סביבך!</string>
+    <string name="Hero_StaWeakness">אתה מרגיש מוחלש!</string>
     <string name="Hero_Wait">...</string>
     <string name="HideInGrassSpell_NeedGrassToHide">אפילו אני לא יכול להסתתר במישור גלוי.</string>
     <string name="Horror_Name_1">אימתני %s</string>
@@ -1872,6 +1873,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
