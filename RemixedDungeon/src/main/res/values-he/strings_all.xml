@@ -19,7 +19,7 @@
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
     <string name="AboutScene_Txt_Intro">רמיקסד דאנג\'ון מאת NYRDS מבוסס על קוד המקור של Pixel Dungeon מאת Watabou.</string>
     <string name="Accuracy_Decreased">למה חשבתי שאני יכול להשתמש ב-{0}? כלי לא נכון, ידיים לא נכונות!</string>
-    <string name="Accuracy_DecreasedDoctor">כל תנופה של ה-%s מפיצה פגימות. מסור העצמות שלי מרפא... זה מדביק.</string>
+    <string name="Accuracy_DecreasedDoctor">כל תנופה של ה-{0} מפיצה פגימות. מסור העצמות שלי מרפא... זה מדביק.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">ידיים חשופות מזהמות את הטכניקה שלי. בלי החיתוך הנקי של המסור, המטרה שלי מתפרקת לכאוס.</string>
     <string name="Acidic_Gender">masculine</string>
     <string name="Acidic_Name">עקרב חומצי</string>
@@ -49,7 +49,7 @@
     <string name="Amulet_Info">האמולט של ינדור הוא הארטיפקט החזק ביותר הידוע ממקור לא ידוע. נאמר שהוא יכול להגשים כל משאלה אם רצונו של הבעלים חזק מספיק כדי \&quot;לשכנע\&quot; אותו לעשות זאת.</string>
     <string name="Ankh_Info">זהו סמל עתיק של חיי נצח, המאפשר חזרה לחיים לאחר המוות. בעת התחייה, כל הפריטים שלא צוידו נאבדים.</string>
     <string name="ArmorKit_Name">ערכת שריון</string>
-    <string name="ArmorKit_Upgraded">החלת ערכת שריון לשדרוג %s שלך</string>
+    <string name="ArmorKit_Upgraded">החלת ערכת שריון לשדרוג {0} שלך</string>
     <string name="Armor_Info2">\n\nבגלל כוחך הלא מספיק, מהירות התנועה וכישור ההגנה שלך פחתו.</string>
     <string name="Armor_Info3">\n\nבגלל כוחך הלא מספיק, לבישת שריון זה תפחית את מהירות התנועה ואת יכולת ההגנה שלך.</string>
     <string name="Armor_Info4">\n\n{0} טיפוסי מספק ספיגת נזק של עד {1:#Nlg_Points} בהתקפה ודורש {2:#Nlg_StrPoints}.</string>
@@ -153,7 +153,7 @@
     <string name="Blacksmith_Completed">אוי, חזרת... עדיף מאוחר מאשר אף פעם.</string>
     <string name="Blacksmith_Desc">נפח הטרול הזה נראה כמו שכל הטרולים נראים: הוא גבוה ורזה, ועורו דומה לאבן הן בצבע והן במרקם. נפח הטרול מתעסק עם כלים קטנים באופן לא פרופורציונלי.</string>
     <string name="Blacksmith_Gold1">היי, בן אדם! רוצה להיות מועיל, אה? קח את המעדר הזה ותחפור לי קצת _עפרת זהב אפלה_, _15 חתיכות_ יספיקו. למה אתה מתכוון, איך אני אשלם? אתה חמדן...\nבסדר, בסדר, אין לי כסף לשלם, אבל אני יכול לעשות עבודת נפחות בשבילך. תחשיב את עצמך בר מזל, אני הנפח היחיד בסביבה.</string>
-    <string name="Blacksmith_LooksBetter">ה%s שלך נראה הרבה יותר טוב עכשיו</string>
+    <string name="Blacksmith_LooksBetter">ה{0} שלך נראה הרבה יותר טוב עכשיו</string>
     <string name="Blacksmith_Txt2">אתה צוחק עליי? איפה המעדר שלי?!</string>
     <string name="Blacksmith_Txt3">עופרת זהב כהה. 15 חתיכות. ברצינות, זה כזה קשה?</string>
     <string name="Blacksmith_Txt4">אמרתי שאני צריך דם עטלף על המעדר. זוז, זוז!</string>
@@ -175,7 +175,7 @@
     <string name="Bow_Info1">זהו נשק טווח. הוא חסר תועלת לכולם מלבד אלפים בטווח קרוב מאוד. כשקשת מצוידת אפשר לירות חצים.\n\n</string>
     <string name="Bowknot_Name">קשר פרפר</string>
     <string name="Brute_Desc">ברוטים הם הגדולים, החזקים והקשוחים ביותר מכל הגנולים. כשהם נפצעים קשה, הם משתוללים וגורמים נזק רב עוד יותר לאויביהם.</string>
-    <string name="Brute_Enraged">%s נכנס לזעם!</string>
+    <string name="Brute_Enraged">{0} נכנס לזעם!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">גנול ברוט</string>
     <string name="BurningBuff_Info">הגוף לכוד בלהבות בוערות!</string>
@@ -206,7 +206,7 @@
     <string name="Carcass_DissectResult_Many">השגת %2$d פריטים מתוך %1$s.</string>
     <string name="Carcass_DissectResult_One">השגת פריט אחד מתוך %1$s.</string>
     <string name="Carcass_Name">שרידי %s</string>
-    <string name="Carcass_Necromancy">החיית את הגופה של %s!</string>
+    <string name="Carcass_Necromancy">החיית את הגופה של {0}!</string>
     <string name="Carcass_Necromancy_Failed">הניסיון שלך להעלות את גופת %s נכשל!</string>
     <string name="Carcass_SelectItem">בחר פריט</string>
     <string name="Caves_TileDescHighGrass">פטריות ענקיות חוסמות את הנוף.</string>
@@ -786,7 +786,7 @@
     <string name="MobAi_status">זה %1$s הוא %2$s</string>
     <string name="Mob_Attacking">חשב את {0:obj} כמת!</string>
     <string name="Mob_GoingTo">כבר בדרך!</string>
-    <string name="Mob_ItemUse">%1$s משתמש ב-%2$s</string>
+    <string name="Mob_ItemUse">{0} משתמש ב-{1:obj}</string>
     <string name="Mob_StaFleeingStatus">זה %s בורח</string>
     <string name="Mob_StaFleeingStatus2">זה %1$s בורח מ-%2$s</string>
     <string name="Mob_StaHuntingStatus">זה %s צד</string>
@@ -824,7 +824,7 @@
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">סיוט</string>
     <string name="Nightmare_Name_Objective">סיוט</string>
-    <string name="Ooze_Death">%s בולע אותך...</string>
+    <string name="Ooze_Death">{0} בולע אותך...</string>
     <string name="Order_Info">בריכוז נכון, הפקודות שלך כמעט בלתי ניתנות לערעור.</string>
     <string name="Order_Name">ציווי</string>
     <string name="Order_Resist">איך אתה מעז?!!</string>
@@ -930,10 +930,10 @@
     <string name="Potion_FoodRefreshed">%s עכשיו נראה אכיל</string>
     <string name="Potion_Harmfull">שיקוי מזיק!</string>
     <string name="Potion_Info">בקבוקון זה מכיל נוזל %s מסתחרר. מי יודע מה יקרה כשתשתה או תזרוק אותו?</string>
-    <string name="Potion_ItemFliesAway">%s פשוט עף מהידיים שלך.</string>
+    <string name="Potion_ItemFliesAway">{0} פשוט עף מהידיים שלך.</string>
     <string name="Potion_MoistenUseless">נראה שבזבזת את השיקוי הזה.</string>
     <string name="Potion_No">לא, שיניתי את דעתי</string>
-    <string name="Potion_RuneDissaperaed">הרונה נעלמה מ-%s.</string>
+    <string name="Potion_RuneDissaperaed">הרונה נעלמה מ-{0}.</string>
     <string name="Potion_Shatter">הבקבוק מתנפץ ו-%s נוזל מתפזר ללא נזק</string>
     <string name="Potion_SureDrink">האם אתה בטוח שאתה רוצה לשתות את זה? ברוב המקרים כדאי לזרוק שיקויים כאלה על אויבים.</string>
     <string name="Potion_SureThrow">האם אתה בטוח שאתה רוצה לזרוק את זה? ברוב המקרים הגיוני לשתות את זה.</string>
@@ -1158,11 +1158,11 @@
     <string name="Spear_Gender">neuter</string>
     <string name="Spear_Info">מוט עץ דק שבקצהו ברזל מחודד.</string>
     <string name="Spear_Name">חנית</string>
-    <string name="SpellBook_Info_Identified">בין הדפים האלה גילית טקסט מלא של כישוף \&quot;%1$s\&quot;.\n\&quot; %2$s \&quot;</string>
+    <string name="SpellBook_Info_Identified">בין הדפים האלה גילית טקסט מלא של כישוף \&quot;{0}\&quot;.\n\&quot; {1} \&quot;</string>
     <string name="Spell_SelectAChar">בחר מטרה.</string>
     <string name="Spells_NotEnoughSP">אין לך מספיק מנה כדי ללחוש לחש \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">אתה לא יכול לבצע %s כאשר הנשמה שלך מנותקת מהגוף.</string>
-    <string name="Spells_SummonLimitReached">%1$s: הגעת למגבלת הזימון (מקסימום נוכחי: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: הגעת למגבלת הזימון (מקסימום נוכחי: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">השריון הזה עשוי מכיטין ישן של עכביש וסוג כלשהו של בד. הכי מפתיע, נראה שהוא עדיין מכיל בלוטות עכביש מתפקדות. אם תלחץ על הלוחות מספיק חזק, הם יורים רשת. וסוליות מחורצות מאפשרות לך לנוע בחופשיות על רשת כזו.</string>
     <string name="SpiderArmor_Name">שריון עכביש</string>
@@ -1357,7 +1357,7 @@
     <string name="Weightstone_Info">בעזרת משקולת, אתה יכול לאזן את נשק הקרב שלך כדי להגביר את המהירות או הדיוק שלו.</string>
     <string name="Weightstone_Name">אבן משקל</string>
     <string name="Weightstone_WndCancel">לא נורא</string>
-    <string name="Weightstone_WndChoice">איך תרצה לאזן את ה-%s שלך?</string>
+    <string name="Weightstone_WndChoice">איך תרצה לאזן את ה-{0} שלך?</string>
     <string name="Welcome_Text_31_1">    remix.31.1\n\n    - משחקיות:\n\n    -- התאמות אישיות חדשות!\n\n    -- סוג עכביש חדש!\n\n    -- עכבישי-פסי כעת מחזקים עכבישים אחרים במקום להחליש את הגיבור.\n\n    - תיקוני באגים\n\n    </string>
     <string name="WindGust_Name">משב רוח</string>
     <string name="WndCatalogus_Title">קטלוגים</string>
@@ -1399,13 +1399,13 @@
     <string name="WndHero_Str">כוח</string>
     <string name="WndImp_Message">הו כן! אתה הגיבור שלי!\nבנוגע לגמול שלך, אין לי מזומן איתי כרגע, אבל יש לי משהו טוב יותר בשבילך. זו טבעת ירושה משפחתית: סבא שלי לקח אותה מאצבעו של פלדין מת.</string>
     <string name="WndImp_Reward">קח את הטבעת</string>
-    <string name="WndInfoItem_Inside">אתה רואה %s בפנים, אבל כדי לפתוח את התיבה אתה צריך מפתח זהב.</string>
+    <string name="WndInfoItem_Inside">אתה רואה {0} בפנים, אבל כדי לפתוח את התיבה אתה צריך מפתח זהב.</string>
     <string name="WndInfoItem_NeedKey">אבל כדי לפתוח אותו תצטרך מפתח זהב.</string>
     <string name="WndInfoItem_Owner">קבר עתיק זה עשוי להכיל משהו שימושי, אבל הבעלים שלו בוודאי יתנגד לבדיקה.</string>
     <string name="WndInfoItem_Remains">זה כל מה שנותר מאחד מקודמיך. אולי כדאי לבדוק אם יש שם חפצים יקרי ערך.</string>
     <string name="WndInstallingMod_please_wait">מתקין מוד, נא להמתין...</string>
     <string name="WndInstallingMod_skipping_file">מדלג על %s</string>
-    <string name="WndItemAlchemy_Title">מתכוני אלכימיה עם %s</string>
+    <string name="WndItemAlchemy_Title">מתכוני אלכימיה עם {0}</string>
     <string name="WndItemAlchemy_Transmute">התמרה</string>
     <string name="WndJournal_Levels">רמות</string>
     <string name="WndJournal_Logbook">ספר רישום</string>

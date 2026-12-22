@@ -21,7 +21,7 @@
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; особая благодарность Arex и всем нашим пользователям.</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon от NYRDS основана на исходном коде Pixel Dungeon от Watabou</string>
     <string name="Accuracy_Decreased">Зачем я думал, что смогу использовать предмет {0}? Не тот инструмент, не те руки!</string>
-    <string name="Accuracy_DecreasedDoctor">Каждый взмах этим предметом %s сеет несовершенство. Моя Пила лечит… а это калечит.</string>
+    <string name="Accuracy_DecreasedDoctor">Каждый взмах этим предметом {0} сеет несовершенство. Моя Пила лечит… а это калечит.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Голые руки оскверняют технику. Без чистого реза Пилы моя точность никуда не годиться.</string>
     <string name="Acidic_Desc">Эти огромные членистоногие создания стараются избегать ближнего боя, выстреливая ядовитые иглы с большого расстояния.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -85,7 +85,7 @@
     <string name="ArmorKit_Info">Используя этот набор маленьких инструментов и материалов, любой способен превратить броню в \&quot;эпическую броню\&quot;, сохраняя свойства прежней брони, но при этом давая носителю особую способность, в зависимости от класса персонажа. Не требует навыков вышивания, кожевника или кузнеца.</string>
     <string name="ArmorKit_Name">инструменты</string>
     <string name="ArmorKit_SelectArmor">Выбери броню для улучшения</string>
-    <string name="ArmorKit_Upgraded">ты применил инструменты для улучшения предмета %s</string>
+    <string name="ArmorKit_Upgraded">ты применил инструменты для улучшения предмета {0}</string>
     <string name="Armor_EquipCursed">{0} болезненно впивается в твою кожу</string>
     <string name="Armor_Glyph">глиф</string>
     <string name="Armor_Identify">Ты достаточно хорошо знаком с предметом {0:obj}, чтобы его опознать. Это {1}.</string>
@@ -101,7 +101,7 @@
     <string name="Armor_Info7b">, а поскольку он проклят, ты не в силах его снять</string>
     <string name="Armor_Info8">\n\nТы чувствуешь зловещую силу, затаившуюся в предмете %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Вряд ли кому-то могло показаться что это очередная обычная статуя. И дело не столько в светящихся красных глазах, но в факте того что никто, в здравом уме, не стал бы одевать статую в _%s_.</string>
+    <string name="ArmoredStatue_Desc">Вряд ли кому-то могло показаться что это очередная обычная статуя. И дело не столько в светящихся красных глазах, но в факте того что никто, в здравом уме, не стал бы одевать статую в _{0:obj}_.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">ожившая статуя</string>
     <string name="ArmoredStatue_Name_Gen">ожившей статуи</string>
@@ -332,7 +332,7 @@
     <string name="Blacksmith_Desc">Этот тролль-кузнец ничем не отличим от прочих троллей: высокий и сутулый, кожа его подобна камню. Тролль-кузнец орудует непропорционально маленькими инструментами.</string>
     <string name="Blacksmith_GetLost">Я занят. Отвали!</string>
     <string name="Blacksmith_Gold1">Эй, человечек! Хочешь принести пользу, а? Возьми-ка эт кирку, да копни мне _самородков мракозлата_, _штук 15_ хватит. Чё значит, сколько я заплачу? Ну ты жадный...\nЛадно, ладно, нету у меня денег, но я могу предложить тебе своё ремесло. Ты, считай, везунчик, нашёл единственного кузнеца в округе.</string>
-    <string name="Blacksmith_LooksBetter">твой предмет %s теперь выглядит лучше</string>
+    <string name="Blacksmith_LooksBetter">твой предмет {0} теперь выглядит лучше</string>
     <string name="Blacksmith_Name">тролль-кузнец</string>
     <string name="Blacksmith_Name_Objective">тролля-кузнеца</string>
     <string name="Blacksmith_Name_Gen">тролля-кузнеца</string>
@@ -376,7 +376,7 @@
     <string name="BookOfTheRitual_Info">Тонкий том, переплётённый в обожжённой глине. Дварфские руны жгут, когда пытаешься их переписать, а поля заполнены именами — каждое зачёркнуто. Последняя страница пуста. Твоё имя идеально вписалось бы туда.</string>
     <string name="BookOfTheRitual_RatKing">Корона выпивает ритуал — и ты перестаешь быть тем, кто её носит. Пол узнаёт, что такое Король Крыс.</string>
     <string name="BookOfTheRitual_Story">Ритуал прост. Имена на полях — это его цена. Ты теперь понимаешь, почему глиняный переплёт не горит: он уже сгорал однажды и помнит.\nОстальной текст ты отказываешься читать вслух.</string>
-    <string name="Bookshelf_Found">За книгами вы находите %1$s!</string>
+    <string name="Bookshelf_Found">За книгами вы находите {0}!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Брошенное во врага, это изогнутое деревянное оружие вернётся в руку владельца.</string>
     <string name="Boomerang_Name">бумеранг</string>
@@ -386,7 +386,9 @@
     <string name="Bowknot_Info">Заколка с милой розовой ленточкой завязанной в узел бантиком.</string>
     <string name="Bowknot_Name">Бант</string>
     <string name="Brute_Desc">Громилы - самые большие, сильные и выносливые из всех гноллов. Будучи израненными, они впадают в неистовство, нанося увеличенный урон.</string>
-    <string name="Brute_Enraged">%s впал в неистовство!</string>
+    <string name="Brute_Enraged">{0} впал в неистовство!</string>
+    <string name="Brute_Enraged_f">{0} впала в неистовство!</string>
+    <string name="Brute_Enraged_n">{0} впало в неистовство!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">гнолл-громила</string>
     <string name="Brute_Name_Gen">гнолла-громилы</string>
@@ -436,7 +438,7 @@
     <string name="Carcass_Info">Останки абсолютно мертвого монстра %s.</string>
     <string name="Carcass_Kick">Это существо, %s, совершенно мертво, нет смысла бить его дальше.</string>
     <string name="Carcass_Name">Останки %s</string>
-    <string name="Carcass_Necromancy">Ты поднял нежить %s!</string>
+    <string name="Carcass_Necromancy">Ты поднял нежить {0:gen}!</string>
     <string name="Carcass_Necromancy_Failed">Твоя попытка поднять нежить %s провалилась!</string>
     <string name="Carcass_SelectItem">Выберите предмет</string>
     <string name="Carcass_TooFarToDissect">Вам нужно подойти ближе, чтобы разобрать тушу.</string>
@@ -540,7 +542,7 @@
     <string name="Char_Name">монстр</string>
     <string name="Char_Name_Gen">монстра</string>
     <string name="Char_Name_Objective">монстра</string>
-    <string name="Char_OutParalysis">Боль избавляет %s от паралича</string>
+    <string name="Char_OutParalysis">Боль избавляет {0:obj} от паралича</string>
     <string name="Char_SmbMissed">{0} {1} от атаки монстра {2:gen}</string>
     <string name="Char_StaAmok">буйствует</string>
     <string name="Char_StaBleeding">кровотечение</string>
@@ -1014,7 +1016,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Gold_Name">золото</string>
     <string name="GoldenKey_Info">Засечки на этом ключе имеют миниатюрную, замысловатую форму. Наверное он подойдёт к какому-нибудь сундуку?</string>
     <string name="GoldenKey_Name">золотой ключ</string>
-    <string name="GoldenStatue_Desc">Верится с трудом, но эта восхитительная статуя не является обычной декорацией, напротив, это коварный монстр, поджидающий беспечного искателя приключений. На первый взгляд ты мог бы поклястся, что _%s_ был продолжением руки этой статуи.</string>
+    <string name="GoldenStatue_Desc">Верится с трудом, но эта восхитительная статуя не является обычной декорацией, напротив, это коварный монстр, поджидающий беспечного искателя приключений. На первый взгляд тебе могло показаться, что рука этой статуи — это на самом деле _{0}_.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">золотая статуя</string>
     <string name="GoldenStatue_Name_Gen">золотой статуи</string>
@@ -1622,7 +1624,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mob_FollowMe">Следую за тобой!</string>
     <string name="Mob_GoingTo">Уже бегу!</string>
     <string name="Mob_Guarding">Охраняю это место!</string>
-    <string name="Mob_ItemUse">%1$s использует %2$s</string>
+    <string name="Mob_ItemUse">{0} использует {1:obj}</string>
     <string name="Mob_PetDied">Погиб питомец: {0}</string>
     <string name="Mob_ReadyForOrder">Субъект {0} готов к вашим указаниям.</string>
     <string name="Mob_StaAmokStatus">%1$s в безумной ярости</string>
@@ -1720,7 +1722,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="No_Valid_Cell">Поблизости нету походящей клетки.</string>
     <string name="OozeBuff_Info">Едкая слизь разъедает плоть!</string>
     <string name="OozeBuff_Name">Едкая слизь</string>
-    <string name="Ooze_Death">%s сжирает тебя...</string>
+    <string name="Ooze_Death">{0} сжирает тебя...</string>
     <string name="Order_Info">При должной концентрации твои приказы почти неоспоримы.</string>
     <string name="Order_Name">Приказ</string>
     <string name="Order_Resist">Да как ты смеешь?!!</string>
@@ -1940,11 +1942,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Potion_FoodRefreshed">%s теперь выглядит свежим</string>
     <string name="Potion_Harmfull">Вредное зелье!</string>
     <string name="Potion_Info">В этом флаконе содержится %s зелье. Кто знает, что станется, если его выпить или швырнуть?</string>
-    <string name="Potion_ItemFliesAway">Предмет %s вырвался из рук и улетел.</string>
+    <string name="Potion_ItemFliesAway">Предмет {0} вырвался из рук и улетел.</string>
     <string name="Potion_MoistenUseless">Похоже, это зелье потрачено впустую.</string>
     <string name="Potion_Name">%s зелье</string>
     <string name="Potion_No">Нет, я передумал</string>
-    <string name="Potion_RuneDissaperaed">Руна исчезла с предмета %s.</string>
+    <string name="Potion_RuneDissaperaed">Руна исчезла с предмета {0}.</string>
     <string name="Potion_SelectForMoisten">Что смазываем?</string>
     <string name="Potion_Shatter">Флакон разбивается и %s зелье безвредно растекается</string>
     <string name="Potion_SureDrink">Ты уверен, что стоит это пить? Обычно такие зелья кидают во врагов.</string>
@@ -2195,7 +2197,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ScrollOfIdentify_Name">Свиток Опознания</string>
     <string name="ScrollOfLullaby_Info">Убаюкивающая мелодия, создаваемая свитком, усыпляет всех существ в поле зрения, позволяя тебе сбежать или давая возможность нанести неожиданный удар.</string>
     <string name="ScrollOfLullaby_Info1">Свиток испускает убаюкивающую мелодию.</string>
-    <string name="ScrollOfLullaby_Info2">Свиток испускает убаюкивающую мелодию и %s засыпает!</string>
+    <string name="ScrollOfLullaby_Info2">Свиток испускает убаюкивающую мелодию и {0} засыпает!</string>
     <string name="ScrollOfLullaby_Info3">Свиток испускает убаюкивающую мелодию и монстры засыпают!</string>
     <string name="ScrollOfLullaby_Name">Свиток Колыбельной</string>
     <string name="ScrollOfMagicMapping_Info">При прочтении свитка в твоей памяти отчётливо выстроится картина, показывающая карту уровня и все его секреты. Но расположение предметов и существ останется неизвестным.</string>
@@ -2226,16 +2228,16 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ScrollOfTeleportation_Teleport2">В мгновение ока {0:obj} были телепортированы в другую часть уровня.</string>
     <string name="ScrollOfTerror_Info">Красная вспышка повергнет всех видимых существ в ужас, обращая их в бегство. Атакуя убегающего врага, ты снимешь с него заклятие.</string>
     <string name="ScrollOfTerror_Info1">Свиток испускает яркую вспышку красного света</string>
-    <string name="ScrollOfTerror_Info2">Свиток испускает яркую вспышку красного света, и %s спасается бегством!</string>
+    <string name="ScrollOfTerror_Info2">Свиток испускает яркую вспышку красного света, и {0} спасается бегством!</string>
     <string name="ScrollOfTerror_Info3">Свиток испускает яркую вспышку красного света, и монстры спасаются бегством!</string>
     <string name="ScrollOfTerror_Name">Свиток Ужаса</string>
     <string name="ScrollOfUpgrade_Info">Этот свиток улучшит единственную вещь, повышая её качество. Сила и ёмкость палочки возрастёт; оружие получит больший урон или увеличит меткость; броня получит большую защиту; возможности кольца возрастут. Оружие и броня также потребуют меньше силы для использования, а любой проклятый предмет будет очищен.</string>
     <string name="ScrollOfUpgrade_InvTitle">Выбери предмет для улучшения</string>
-    <string name="ScrollOfUpgrade_LooksBetter">%s теперь действительно выглядит лучше</string>
+    <string name="ScrollOfUpgrade_LooksBetter">{0} теперь действительно выглядит лучше</string>
     <string name="ScrollOfUpgrade_Name">Свиток Улучшения</string>
     <string name="ScrollOfWeaponUpgrade_Info">Этот свиток улучшит оружие ближнего боя, повысив его качество. В отличие от простого Свитка Улучшения, эта версия не разрушит чары, наложенные на предмет. Даже наоборот, он сможет наделить случайным эффектом незачарованный предмет.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Выбери предмет для улучшения</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">%s теперь действительно выглядит лучше</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">{0} теперь действительно выглядит лучше</string>
     <string name="ScrollOfWeaponUpgrade_Name">Свиток Улучшения Оружия</string>
     <string name="Scroll_ACRead">ЧИТАТЬ</string>
     <string name="Scroll_Blinded">Ты не можешь прочесть свиток, будучи ослеплённым</string>
@@ -2403,7 +2405,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpeedBuff_Info">От тела исходит заряд бодрости и энергии, а движения ощущаются быстрее обычного.</string>
     <string name="SpeedBuff_Name">Ускорение</string>
     <string name="SpellBook_Info">Это больше похоже на стопку случайных страниц, нежели на книгу. Но возможно ты сможешь что-то из неё вычленить, при должном внимании.</string>
-    <string name="SpellBook_Info_Identified">Среди этих страниц отыскался полный текст заклинания \&quot;%1$s\&quot;.\n\&quot;%2$s\&quot;</string>
+    <string name="SpellBook_Info_Identified">Среди этих страниц отыскался полный текст заклинания \&quot;{0}\&quot;.\n\&quot;{1}\&quot;</string>
     <string name="SpellBook_Name">Книга Заклинаний</string>
     <string name="SpellBook_Name_Objective">Книгу Заклинаний</string>
     <string name="Spell_SelectACell">Выберете цель</string>
@@ -2411,7 +2413,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Spells_NotEnoughSP">Недостаточно маны для заклинания \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">Вы не можете использовать %s пока Ваша душа вне тела.</string>
     <string name="Spells_NotTooFast">Ты пока не можешь применить %s</string>
-    <string name="Spells_SummonLimitReached">%1$s: лимит призыва достигнут (Текущий максимум: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: лимит призыва достигнут (Текущий максимум: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Эта броня изготовлена из старого паучьего хитина и некоей ткани. Что удивительно, похоже что она содержит функционирующие паутинные железы. Если нажать на пластины достаточно сильно, то она выстреливает паутину. А зубчатые подошвы позволяют тебе беспрепятственно передвигаться по такой паутине.</string>
     <string name="SpiderArmor_Name">паучья броня</string>
@@ -2504,7 +2506,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="StartScene_Warning">Прогресс текущей игры будет потерян.</string>
     <string name="StartScene_WinGame">Чтобы открыть \&quot;Испытания\&quot;, пройдите игру любым персонажем.</string>
     <string name="StartScene_Yes">Да, начать новую игру</string>
-    <string name="Statue_Desc">Может показаться, что это просто очередная неприметная статуя, но красные светящиеся глаза выдают её намерения. Хоть статуя и сработана из камня, её оружие, _%s_, выглядит настоящим.</string>
+    <string name="Statue_Desc">Может показаться, что это просто очередная неприметная статуя, но красные светящиеся глаза выдают её намерения. Хоть статуя и сработана из камня, её оружие, _{0}_, выглядит настоящим.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">ожившая статуя</string>
     <string name="Statue_Name_Gen">ожившей статуи</string>
@@ -2823,14 +2825,14 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Weapon_Incompatible">Взаимодействие несовместимых типов магии разрушило чары, наложенные на это оружие!</string>
     <string name="Web_Info">Здесь всё покрыто паутиной.</string>
     <string name="Weightstone_ACApply">ПРИМЕНИТЬ</string>
-    <string name="Weightstone_Accurate">ты сбалансировал предмет %s, сделав его точнее</string>
-    <string name="Weightstone_Fast">ты сбалансировал предмет %s, сделав его быстрее</string>
+    <string name="Weightstone_Accurate">ты сбалансировал предмет {0}, сделав его точнее</string>
+    <string name="Weightstone_Fast">ты сбалансировал предмет {0}, сделав его быстрее</string>
     <string name="Weightstone_Info">При помощи грузила ты можешь сбалансировать ближнее оружие, увеличивая его скорость и меткость.</string>
     <string name="Weightstone_Name">грузило</string>
     <string name="Weightstone_Select">Выбери оружие для балансировки</string>
     <string name="Weightstone_WndAccuracy">На меткость</string>
     <string name="Weightstone_WndCancel">Забудь об этом</string>
-    <string name="Weightstone_WndChoice">Как ты хочешь сбалансировать предмет %s?</string>
+    <string name="Weightstone_WndChoice">Как ты хочешь сбалансировать предмет {0}?</string>
     <string name="Weightstone_WndSpeed">На скорость</string>
     <string name="Welcome_Ok">Ладушки!</string>
     <string name="Welcome_Text_30_1">
@@ -2984,7 +2986,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndInfoCell_Nothing">Здесь ничего нет.</string>
     <string name="WndInfoItem_Chest">Сундук</string>
     <string name="WndInfoItem_CrystalChest">Хрустальный сундук</string>
-    <string name="WndInfoItem_Inside">Внутри ты видишь предмет - %s, но, чтобы открыть сундук, понадобится золотой ключ.</string>
+    <string name="WndInfoItem_Inside">Внутри ты видишь предмет - {0}, но, чтобы открыть сундук, понадобится золотой ключ.</string>
     <string name="WndInfoItem_LockedChest">Запертый сундук</string>
     <string name="WndInfoItem_NeedKey"> Но, чтобы открыть, тебе понадобится золотой ключ.</string>
     <string name="WndInfoItem_Owner">В этой древней гробнице может оказаться нечто полезное, но владелец вряд ли оценит твой энтузиазм.</string>
@@ -2999,7 +3001,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndItemAlchemy_ExecuteRecipe">Выполнить рецепт</string>
     <string name="WndItemAlchemy_NoRecipes">Нет доступных рецептов с этим предметом и вашим текущим инвентарем.</string>
     <string name="WndItemAlchemy_SelectRecipe">Выберите рецепт</string>
-    <string name="WndItemAlchemy_Title">Рецепты алхимии с %s</string>
+    <string name="WndItemAlchemy_Title">Рецепты алхимии для предмета {0}</string>
     <string name="WndItemAlchemy_Transmute">Трансмутация</string>
     <string name="WndJournal_Levels">Уровни</string>
     <string name="WndJournal_Logbook">Журнал</string>

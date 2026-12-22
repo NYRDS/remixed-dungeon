@@ -21,7 +21,7 @@
     <string name="AboutScene_Translation_Names">Rémi Schneider &amp;amp; Emmanuel Dempuré &amp;amp; Bastien PIXEL&amp;amp; Nikolay &amp;amp; Clément Tetu &amp;amp; Tib de Bar &amp;amp; Laurent Stehlin &amp;amp; Corvus06</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon par NYRDS est basé sur le code source de Pixel Dungeon de Watabou.</string>
     <string name="Accuracy_Decreased">Pourquoi ai-je pensé que je pourrais utiliser un {0} ? Mauvais outil, mauvaises mains !</string>
-    <string name="Accuracy_DecreasedDoctor">Chaque coup de ce %s répand l\'imperfection. Ma Scie Osseuse guérit… cela infecte.</string>
+    <string name="Accuracy_DecreasedDoctor">Chaque coup de ce {0} répand l\'imperfection. Ma Scie Osseuse guérit… cela infecte.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Mes mains nues infectent ma technique. Sans la coupe nette de la Scie, ma précision se perd dans le chaos.</string>
     <string name="Acidic_Desc">Ces énormes arachnides démoniaques évitent le combat rapproché à tout prix, en tirant des dards barbelés à longues portées et qui vous paralysent.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -82,7 +82,7 @@
     <string name="ArmorKit_Info">Utiliser cet ensemble de petits outils et matériaux permet à quiconque de transformer n\'importe quelle armure en \&quot;armure épique\&quot; qui gardera les propriétés de l\'armure originale, mais offrira  à son porteur une capacité spéciale en fonction de sa classe. Aucune compétence de couture, de travail du cuir, ou de forge n\'est requise.</string>
     <string name="ArmorKit_Name">kit pour armure</string>
     <string name="ArmorKit_SelectArmor">Choisissez une armure à améliorer</string>
-    <string name="ArmorKit_Upgraded">Vous utilisez votre kit pour améliorer votre %s</string>
+    <string name="ArmorKit_Upgraded">Vous utilisez votre kit pour améliorer votre {0}</string>
     <string name="Armor_EquipCursed">Votre {0} vous enserre douloureusement</string>
     <string name="Armor_Glyph">glyphe</string>
     <string name="Armor_Identify">Vous vous êtes assez familiarisé avec votre {0:obj} pour l\'identifier. C\'est {1}.</string>
@@ -98,7 +98,7 @@
     <string name="Armor_Info7b">, et parce qu\'elle est maudite, vous n\'arrivez pas à l\'enlever</string>
     <string name="Armor_Info8">\n\nVous pouvez ressentir une énergie maléfique cachée dans l\' %s</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Personne ne pourrait penser que c\'est juste une statue ordinaire. Non seulement à cause de ses yeux rouges lumineux, mais aussi parce que personne ne poserait d\'_%s_ sur une telle chose.</string>
+    <string name="ArmoredStatue_Desc">Personne ne pourrait penser que c\'est juste une statue ordinaire. Non seulement à cause de ses yeux rouges lumineux, mais aussi parce que personne ne poserait d\'_{0:obj}_ sur une telle chose.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">statue animée</string>
     <string name="ArmoredStatue_Name_Indef">une statue animée</string>
@@ -320,7 +320,7 @@
     <string name="Blacksmith_Desc">Ce forgeron troll a l\'air d\'un troll comme un autre : il est grand et maigre, et sa peau ressemble à de la pierre, que ce soit sa couleur ou sa texture. Il est en train de travailer avec des outils trop petits pour lui.</string>
     <string name="Blacksmith_GetLost">Je suis occupé, là. Débarrassez moi le plancher !</string>
     <string name="Blacksmith_Gold1">Hé l\'humain ! Tu veux te rendre utile, pas vrai ? Prends c\'te pioche et va miner du _minerai d\'or noir_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Radin... Ok, ok, je n\'ai pas d\'argent, mais je peux forger pour toi. T\'as de la chance, je suis le seul forgeron des environs.</string>
-    <string name="Blacksmith_LooksBetter">votre %s a l\'air mieux maintenant</string>
+    <string name="Blacksmith_LooksBetter">votre {0} a l\'air mieux maintenant</string>
     <string name="Blacksmith_Name">forgeron troll</string>
     <string name="Blacksmith_Name_Indef">un forgeron troll</string>
     <string name="Blacksmith_Gender">masculine</string>
@@ -368,7 +368,7 @@
     <string name="Bowknot_Info">Un joli ruban rose brillant noué et attaché à une épingle à cheveux.</string>
     <string name="Bowknot_Name">Noeud papillon</string>
     <string name="Brute_Desc">Les brutes sont les plus grands, les plus forts et les plus résistants de tous les gnolls. Quand ils sont sérieusement blessés, ils passent en mode berzerk, infligeant encore plus de dégâts à leurs ennemis.</string>
-    <string name="Brute_Enraged">%s devient enragé !</string>
+    <string name="Brute_Enraged">{0} devient enragé !</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">gnoll brutal</string>
     <string name="Brute_Name_Indef">un gnoll brutal</string>
@@ -417,7 +417,7 @@
     <string name="Carcass_Info">Restes de %s totalement mort.</string>
     <string name="Carcass_Kick">Ce %s est totalement mort, inutile de le frapper.</string>
     <string name="Carcass_Name">Restes de %s</string>
-    <string name="Carcass_Necromancy">Vous avez ressuscité le cadavre de %s!</string>
+    <string name="Carcass_Necromancy">Vous avez ressuscité le cadavre de {0}!</string>
     <string name="Carcass_Necromancy_Failed">Votre tentative de réanimation du cadavre de %s a échoué!</string>
     <string name="Carcass_SelectItem">Sélectionnez un objet</string>
     <string name="Carcass_TooFarToDissect">Vous devez vous rapprocher pour disséquer la carcasse.</string>
@@ -511,7 +511,7 @@
     <string name="Char_Kill">{0} vous a tué...</string>
     <string name="Char_Name">ennemi</string>
     <string name="Char_Name_Objective">ennemi</string>
-    <string name="Char_OutParalysis">La douleur libère %s de la paralysie</string>
+    <string name="Char_OutParalysis">La douleur libère {0:obj} de la paralysie</string>
     <string name="Char_SmbMissed">{0} {1} l\'attaque de {2}</string>
     <string name="Char_StaAmok">pris de folie meurtrière</string>
     <string name="Char_StaBleeding">hémorragie</string>
@@ -952,7 +952,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Gold_Name">or</string>
     <string name="GoldenKey_Info">Les encoches de cette clé dorée sont petites et complexes. Peut-être que ça peut ouvrir une serrure de coffre ?</string>
     <string name="GoldenKey_Name">Clé dorée</string>
-    <string name="GoldenStatue_Desc">C\'est impensable, cette magnifique statue n\'est pas une décoration, mais une créature malicieuse attendant l\'aventurier sans méfiance. Au premier abord vous auriez juré que cette _%s_ était juste une partie de son bras.</string>
+    <string name="GoldenStatue_Desc">C\'est impensable, cette magnifique statue n\'est pas une décoration, mais une créature malicieuse attendant l\'aventurier sans méfiance. Au premier abord vous auriez juré que cette _{0}_ était juste une partie de son bras.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">statue en or</string>
     <string name="GoldenStatue_Name_Indef">une statue en or</string>
@@ -1537,7 +1537,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Mob_FollowMe">Je te suis !</string>
     <string name="Mob_GoingTo">Déjà en mouvement !</string>
     <string name="Mob_Guarding">Je garde cet endroit !</string>
-    <string name="Mob_ItemUse">%1$s utilise %2$s</string>
+    <string name="Mob_ItemUse">{0} utilise {1:obj}</string>
     <string name="Mob_PetDied">Votre animal est mort : {0}</string>
     <string name="Mob_ReadyForOrder">{0} attend votre ordre.</string>
     <string name="Mob_StaAmokStatus">Ce %1$s pète un plomb</string>
@@ -1635,7 +1635,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="No_Valid_Cell">Il n\'y a aucune case disponible à proximité. </string>
     <string name="OozeBuff_Info">Le suintement caustique dévore la chair !</string>
     <string name="OozeBuff_Name">Suintement caustique</string>
-    <string name="Ooze_Death">%s vous a tué...</string>
+    <string name="Ooze_Death">{0} vous a tué...</string>
     <string name="Order_Info">Avec une bonne concentration, vos ordres sont presque indéniables.</string>
     <string name="Order_Name">Ordre</string>
     <string name="Order_Resist">Comment osez-vous !?</string>
@@ -1846,11 +1846,11 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Potion_FoodRefreshed">%s semble maintenant comestible</string>
     <string name="Potion_Harmfull">Potion dangereuse !</string>
     <string name="Potion_Info">Cette fiole contient un liquide %s. Qui sait ce qu\'il fera quand il sera bu ou lancé ?</string>
-    <string name="Potion_ItemFliesAway">%s s\'envole de vos mains.</string>
+    <string name="Potion_ItemFliesAway">{0} s\'envole de vos mains.</string>
     <string name="Potion_MoistenUseless">On dirait que vous avez gaspillé cette potion.</string>
     <string name="Potion_Name">potion %s</string>
     <string name="Potion_No">Non, j\'ai changé d\'avis</string>
-    <string name="Potion_RuneDissaperaed">Rune disparue du %s</string>
+    <string name="Potion_RuneDissaperaed">Rune disparue du {0}</string>
     <string name="Potion_SelectForMoisten">Sélectionnez l\'objet à humecter</string>
     <string name="Potion_Shatter">La fiole éclate et du liquide %s éclabousse le sol, inoffensif.</string>
     <string name="Potion_SureDrink">Etes vous sûr de vouloir la boire ? En général, on jette ce genre de potions vers les ennemis.</string>
@@ -2076,7 +2076,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ScrollOfIdentify_Name">Parchemin d\'identification</string>
     <string name="ScrollOfLullaby_Info">Une mélodie apaisante endormira toutes les créatures de votre champ de vision, vous donnant l\'opportunité de fuir ou de faire une attaque surprise.</string>
     <string name="ScrollOfLullaby_Info1">Le parchemin fredonne une mélodie apaisante.</string>
-    <string name="ScrollOfLullaby_Info2">Le parchemin fredonne une mélodie apaisante et le %s s\'endort !</string>
+    <string name="ScrollOfLullaby_Info2">Le parchemin fredonne une mélodie apaisante et le {0} s\'endort !</string>
     <string name="ScrollOfLullaby_Info3">Le parchemin fredonne une douce mélodie et les monstres s\'endorment !</string>
     <string name="ScrollOfLullaby_Name">Parchemin de berceuse</string>
     <string name="ScrollOfMagicMapping_Info">En lisant ce parchemin, une image d\'une clarté cristalline se gravera dans votre mémoire, vous alertant de la disposition précise des pièces de l\'étage et révélant tous ses secrets. La localisation des objets et des créatures restera inconnue.</string>
@@ -2108,16 +2108,16 @@ Vous maintenez le %s prête à l\'emploi.</string>
     un autre endroit du niveau.</string>
     <string name="ScrollOfTerror_Info">Un flash de lumière rouge va submerger de terreur toutes les créatures du champ de vision, qui fuiront. Attaquer un de ces fuyards dissipera l\'effet.</string>
     <string name="ScrollOfTerror_Info1">Le parchemin émet un flash brillant de lumière rouge</string>
-    <string name="ScrollOfTerror_Info2">Le parchemin émet un flash brillant de lumière rouge et le %s s\'enfuit !</string>
+    <string name="ScrollOfTerror_Info2">Le parchemin émet un flash brillant de lumière rouge et le {0} s\'enfuit !</string>
     <string name="ScrollOfTerror_Info3">Le parchemin émet un flash brillant de lumière rouge et les monstres s\'enfuient !</string>
     <string name="ScrollOfTerror_Name">Parchemin de terreur</string>
     <string name="ScrollOfUpgrade_Info">Le parchemin améliorera un objet, augmentant sa qualité. Un sceptre sera plus puissant et aura plus de charges; une arme infligera plus de dommages et atteindra plus souvent sa cible; une armure résistera à plus de coups; l\'effet dune bague s\'intensifiera sur son porteur. Les armes et les armures vont requérir aussi moins de force, et les éventuelles malédictions de l\'objet seront retirées.</string>
     <string name="ScrollOfUpgrade_InvTitle">Choisissez un objet à améliorer</string>
-    <string name="ScrollOfUpgrade_LooksBetter">votre %s a l\'air mieux maintenant</string>
+    <string name="ScrollOfUpgrade_LooksBetter">votre {0} a l\'air mieux maintenant</string>
     <string name="ScrollOfUpgrade_Name">Parchemin d\'amélioration</string>
     <string name="ScrollOfWeaponUpgrade_Info">Le parchemin va améliorer une arme de mélée, augmentant sa qualité. Par rapport à un parchemin d\'amélioration classique, cette version spécialisée n\'enlèvera jamais l\'enchantement d\'une arme, au contraire, elle peut même octroyer un enchantement aléatoire à une arme non-enchantée.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Choisissez une arme à améliorer</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">votre %s a l\'air mieux maintenant</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">votre {0} a l\'air mieux maintenant</string>
     <string name="ScrollOfWeaponUpgrade_Name">Parchemin d\'amélioration d\'arme</string>
     <string name="Scroll_ACRead">LIRE</string>
     <string name="Scroll_Blinded">Vous ne pouvez pas lire un parchemin en étant aveugle </string>
@@ -2278,14 +2278,14 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="SpeedBuff_Info">Vivacité et énergie émanent du corps, et les mouvement semblent plus rapides que la normale.</string>
     <string name="SpeedBuff_Name">Vitesse</string>
     <string name="SpellBook_Info">On dirait plus une compilation de feuilles qui ont été cousues ensemble qu\'un véritable livre. Vous pourrez éventuellement en tirer quelque chose si vous en prenez le temps. </string>
-    <string name="SpellBook_Info_Identified">Dans ces pages, vous avez découvert le texte complet du sort \&quot;%1$s\&quot;. \n\&quot; %2$s\&quot;</string>
+    <string name="SpellBook_Info_Identified">Dans ces pages, vous avez découvert le texte complet du sort \&quot;{0}\&quot;. \n\&quot; {1}\&quot;</string>
     <string name="SpellBook_Name">Livre de sorts</string>
     <string name="Spell_SelectACell">Sélectionnez la cellule cible.</string>
     <string name="Spell_SelectAChar">Sélectionnez une cible.</string>
     <string name="Spells_NotEnoughSP">Vous manquez de mana pour lancer un sort \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">Vous ne pouvez pas continuer %s tant que votre âme est séparée de votre corps.</string>
     <string name="Spells_NotTooFast">%s n\'est pas prêt à être utilisé.</string>
-    <string name="Spells_SummonLimitReached">%1$s : limite d\'invocation atteinte (Max actuel: %2$d)! </string>
+    <string name="Spells_SummonLimitReached">{0} : limite d\'invocation atteinte (Max actuel: {1})! </string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Cette armure est fabriquée avec d\'anciennes carcasses et un tissu étrange. Aussi surprenant soit-il, on dirait qu\'elle contient encore des filières fonctionnelles. En exerçant assez de pression sur une des plaques, celle-ci expulse une toile d\'araignée. Le dessous hérissé des bottes vous permet de marcher sur la toile librement.</string>
     <string name="SpiderArmor_Name">armure araignée</string>
@@ -2377,7 +2377,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="StartScene_Warning">Votre progression actuelle sera perdue.</string>
     <string name="StartScene_WinGame">Pour débloquer les \&quot;Challenges\&quot;, finissez le jeu avec n\'importe quel personnage.</string>
     <string name="StartScene_Yes">Oui, une nouvelle partie</string>
-    <string name="Statue_Desc">On pourrait penser que ce n\'est qu\'une autre de ces statues un peu moches du donjon, mais ses yeux rouges luminescents la mettent à part. Tandis que la statue est faite de pierre, le %s qu\'elle porte a bien l\'air réel.</string>
+    <string name="Statue_Desc">On pourrait penser que ce n\'est qu\'une autre de ces statues un peu moches du donjon, mais ses yeux rouges luminescents la mettent à part. Tandis que la statue est faite de pierre, le {0} qu\'elle porte a bien l\'air réel.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">statue animée</string>
     <string name="Statue_Name_Indef">une statue animée</string>
@@ -2673,14 +2673,14 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="Weapon_Incompatible">L\'interaction entre les différents types de magie a annulé l\'enchantement de cette arme !</string>
     <string name="Web_Info">Tout est couvert d\'une toile épaisse ici</string>
     <string name="Weightstone_ACApply">APPLIQUER</string>
-    <string name="Weightstone_Accurate">Vous équilibrez votre %s pour la rendre plus précis</string>
-    <string name="Weightstone_Fast">Vous équilibrez votre %s pour la rendre plus rapide</string>
+    <string name="Weightstone_Accurate">Vous équilibrez votre {0} pour la rendre plus précis</string>
+    <string name="Weightstone_Fast">Vous équilibrez votre {0} pour la rendre plus rapide</string>
     <string name="Weightstone_Info">En utilisant une pierre d\'équilibre, vous pouvez équilibrer une arme de mélée pour augmenter sa vitesse ou sa précision.</string>
     <string name="Weightstone_Name">Pierre d\'équilibre</string>
     <string name="Weightstone_Select">Choisissez une arme à équilibrer</string>
     <string name="Weightstone_WndAccuracy">Pour la précision</string>
     <string name="Weightstone_WndCancel">En fait non</string>
-    <string name="Weightstone_WndChoice">Comment voulez vous équilibrer votre %s ?</string>
+    <string name="Weightstone_WndChoice">Comment voulez vous équilibrer votre {0} ?</string>
     <string name="Weightstone_WndSpeed">Pour la vitesse</string>
     <string name="Welcome_Ok">Okey!</string>
     <string name="Welcome_Text_30_1">
@@ -2817,7 +2817,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndInfoCell_Nothing">Il n\'y a rien ici.</string>
     <string name="WndInfoItem_Chest">Coffre</string>
     <string name="WndInfoItem_CrystalChest">Coffre de cristal</string>
-    <string name="WndInfoItem_Inside">Vous pouvez voir %s dedans, mais pour ouvrir le coffre, vous aurez besoin d\'une clé dorée.</string>
+    <string name="WndInfoItem_Inside">Vous pouvez voir {0} dedans, mais pour ouvrir le coffre, vous aurez besoin d\'une clé dorée.</string>
     <string name="WndInfoItem_LockedChest">Coffre verrouillé</string>
     <string name="WndInfoItem_NeedKey">Mais vous aurez besoin d\'une clé dorée pour l\'ouvrir.</string>
     <string name="WndInfoItem_Owner">L\'ancienne tombe pourrait renfermer quelque chose d\'utile, mais son propriétaire refusera certainement que vous vérifiez.</string>
@@ -2832,7 +2832,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndItemAlchemy_ExecuteRecipe">Exécuter la recette</string>
     <string name="WndItemAlchemy_NoRecipes">Aucune recette disponible avec cet objet et votre inventaire actuel.</string>
     <string name="WndItemAlchemy_SelectRecipe">Sélectionnez une recette</string>
-    <string name="WndItemAlchemy_Title">Recettes d\'alchimie avec %s</string>
+    <string name="WndItemAlchemy_Title">Recettes d\'alchimie avec {0}</string>
     <string name="WndItemAlchemy_Transmute">Transmuter</string>
     <string name="WndJournal_Levels">Niveaux</string>
     <string name="WndJournal_Logbook">Journal</string>

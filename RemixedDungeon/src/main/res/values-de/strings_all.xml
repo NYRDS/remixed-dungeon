@@ -21,7 +21,7 @@
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp;amp: Omen267901</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon by NYRDS basierend auf dem ursprünglichem Pixel Dungeon von Watabou.</string>
     <string name="Accuracy_Decreased">Warum dachte ich, dass ich ein {0} benutzen könnte? Falsches Werkzeug, falsche Hände!</string>
-    <string name="Accuracy_DecreasedDoctor">Jeder Schwung mit diesem %s verbreitet Unvollkommenheit. Meine Knochensäge heilt… dies infiziert.</string>
+    <string name="Accuracy_DecreasedDoctor">Jeder Schwung mit diesem {0} verbreitet Unvollkommenheit. Meine Knochensäge heilt… dies infiziert.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Nackte Hände infizieren meine Technik. Ohne den sauberen Schnitt der Säge gerät mein Ziel ins Chaos.</string>
     <string name="Acidic_Desc">Dieses riesige, spinnenartige, dämonische Wesen vermeidet Nahkampf mit allen Mitteln. Es schießt gezackte Dornen mit lähmender Wirkung aus großer Entfernung ab.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -85,7 +85,7 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
     <string name="ArmorKit_Info">Das Kit besteht aus kleinen Werkzeugen und Materialien. Jeder kann dieses verwenden um eine beliebige Rüstung in eine epische Rüstung aufzuwerten. Diese Rüstung behält ihre ursprünglichen Eigenschaften, ermöglicht aber ihrem Träger das Ausüben einer speziellen Klassentechnik. Es werden keine Fähigkeiten in Schneiderei, Lederverarbeitung und Schmiedekunst benötigt.</string>
     <string name="ArmorKit_Name">Rüstungsset</string>
     <string name="ArmorKit_SelectArmor">Wähle eine Rüstung zum verbessern</string>
-    <string name="ArmorKit_Upgraded">Du hast dein Rüstungsset benutzt, um deine %s zu verbessern.</string>
+    <string name="ArmorKit_Upgraded">Du hast dein Rüstungsset benutzt, um deine {0} zu verbessern.</string>
     <string name="Armor_EquipCursed">Deine {0} schnürt dich schmerzhaft ein.</string>
     <string name="Armor_Glyph">Glyphe</string>
     <string name="Armor_Identify">Du bist nun vertraut genug mit deiner {0:obj} um sie zu identifizieren. Es ist eine {1}.</string>
@@ -105,7 +105,7 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
 \n\nDu spürst, dass eine bösartige Magie in dieser %s lauert.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
     <string name="ArmoredStatue_Desc">Denke bloß nicht, dass es nur noch so eine häßliche Statue ist.
-Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niemand eine neue _%s_ diesem Ding geben würde.</string>
+Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niemand eine neue _{0:obj}_ diesem Ding geben würde.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">Lebendige Statue</string>
     <string name="ArmoredStatue_Name_Dat">einer Lebendigen Statue</string>
@@ -337,7 +337,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Blacksmith_Desc">Dieser Trollschmied sieht so aus wie alle Trolle auch: Er ist groß und dürr, und seine Haut gleicht Stein, in beidem: Farbe und Beschaffenheit. Der Trollschmied arbeitet mit unproportional kleinen Werkzeugen.</string>
     <string name="Blacksmith_GetLost">Ich bin beschäftigt. Verschwinde!</string>
     <string name="Blacksmith_Gold1">Hey Mensch! Willst du dich nützlich machen? Nimm diese Spitzhacke und baue etwas _dunkles Golderz_ für mich ab, _15 Stück_ sollten genügen. Was willst du? Wie ich dich bezahle? Du gieriger...\nOkay, okay, ich habe kein Geld um dich zu bezahlen, aber ich kann etwas für dich schmieden. Du kannst dich glücklich schätzen, ich bin der einzige Schmied in der Gegend.</string>
-    <string name="Blacksmith_LooksBetter">Dein/e %s schaut nun besser aus</string>
+    <string name="Blacksmith_LooksBetter">Dein/e {0} schaut nun besser aus</string>
     <string name="Blacksmith_Name">Trollschmied</string>
     <string name="Blacksmith_Name_Dat">einem Trollschmied</string>
     <string name="Blacksmith_Name_Indef">einen Trollschmied</string>
@@ -380,7 +380,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BookOfTheRitual_Name">Buch des Rituals</string>
     <string name="BookOfTheRitual_RatKing">Die Krone trinkt das Ritual - und du hörst auf, der zu sein, der sie trägt. Der Boden erfährt, was ein Rattenkönig ist.</string>
     <string name="BookOfTheRitual_Survived">Die Worte versuchen, dich zu vernichten - und scheitern. Du kniest an einem hellen Ort, dein Körper hält kaum zusammen... aber er hält.</string>
-    <string name="Bookshelf_Found">Hinter den Büchern entdeckst du %1$s!</string>
+    <string name="Bookshelf_Found">Hinter den Büchern entdeckst du {0}!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Auf den Gegner geworfen findet dieses hölzerne Wurfgeschoss wieder zurück in die Hand des Angreifes.</string>
     <string name="Boomerang_Name">Boomerang</string>
@@ -390,7 +390,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Bowknot_Info">Eine glitzernde, rosa Schleife, die an eine Haarnadel geheftet ist.</string>
     <string name="Bowknot_Name">Knoten</string>
     <string name="Brute_Desc">Schläger sind die größten, stärksten und zähesten unter den Gnollen. Wenn sie ernsthaft verletzt sind, fallen sie in einen Berserkerzustand und fügen ihren Feinden sogar noch mehr Schaden zu.</string>
-    <string name="Brute_Enraged">Der %s bekommt einen Wutanfall!</string>
+    <string name="Brute_Enraged">Der {0} bekommt einen Wutanfall!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">Gnollschläger</string>
     <string name="Brute_Name_Dat">einem Gnollschläger</string>
@@ -536,7 +536,7 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="Char_Kill">{0} hat dich getötet...</string>
     <string name="Char_Name">Monster</string>
     <string name="Char_Name_Objective">Monster</string>
-    <string name="Char_OutParalysis">Der Schmerz riss %s aus der Lähmung</string>
+    <string name="Char_OutParalysis">Der Schmerz riss {0:obj} aus der Lähmung</string>
     <string name="Char_SmbMissed">{0} {1} {2}\'s Angriff</string>
     <string name="Char_StaAmok">rasend</string>
     <string name="Char_StaBleeding">blutend</string>
@@ -997,7 +997,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Gold_Name">Gold</string>
     <string name="GoldenKey_Info">Die Einkerbungen dieses goldenen Schlüssels sind klein und verworren. Vielleicht kann er ein Truhenschloss öffnen?</string>
     <string name="GoldenKey_Name">Goldener Schlüssel </string>
-    <string name="GoldenStatue_Desc">Es ist wirklich schwer zu glauben, dass diese prächtige Statue nicht einfach nur Dekoration, sondern eine tückische Kreatur ist, die auf unwissende Abenteurer wartet. Auf den ersten Blick hättest du schwören können, dass dessen _%s_ ein Teil seines Armes ist.</string>
+    <string name="GoldenStatue_Desc">Es ist wirklich schwer zu glauben, dass diese prächtige Statue nicht einfach nur Dekoration, sondern eine tückische Kreatur ist, die auf unwissende Abenteurer wartet. Auf den ersten Blick hättest du schwören können, dass dessen _{0}_ ein Teil seines Armes ist.</string>
     <string name="GoldenStatue_Gender">masculine</string>
     <string name="GoldenStatue_Name">goldene Statue</string>
     <string name="GoldenStatue_Name_Dat">einer goldenen Statue</string>
@@ -1609,7 +1609,7 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="Mob_FollowMe">Ich folge dir!</string>
     <string name="Mob_GoingTo">Bereits unterwegs!</string>
     <string name="Mob_Guarding">Ich bewache diesen Ort!</string>
-    <string name="Mob_ItemUse">%1$s benutzt %2$s</string>
+    <string name="Mob_ItemUse">{0} benutzt {1:obj}</string>
     <string name="Mob_PetDied">Dein Haustier ist gestorben: {0}</string>
     <string name="Mob_ReadyForOrder">{0}für deine Bestellung bereit.</string>
     <string name="Mob_StaAmokStatus">Dieser %1$s läuft Amok</string>
@@ -1708,7 +1708,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="No_Valid_Cell">Hier ist kein passendes Feld in der nähe.</string>
     <string name="OozeBuff_Info">Ätzender Schlamm löst das Fleisch auf.</string>
     <string name="OozeBuff_Name">Ätzender Schlamm</string>
-    <string name="Ooze_Death">%s hat dich getötet...</string>
+    <string name="Ooze_Death">{0} hat dich getötet...</string>
     <string name="Order_Info">Mit guter Konzentration werden deine Befehle fast unbestreitbar.</string>
     <string name="Order_Name">Befehlen</string>
     <string name="Order_Resist">Wie kannst du es wagen?!!</string>
@@ -1923,11 +1923,11 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Potion_FoodRefreshed">%s sieht nun genießbar aus</string>
     <string name="Potion_Harmfull">Gefährlicher Trank!</string>
     <string name="Potion_Info">Diese Flasche enthält eine %se Flüssigkeit. Wer weiß, was sie tun wird, wenn du sie trinkst oder wirfst?</string>
-    <string name="Potion_ItemFliesAway">%s fliegt dir gerade aus deinen Händen.</string>
+    <string name="Potion_ItemFliesAway">{0} fliegt dir gerade aus deinen Händen.</string>
     <string name="Potion_MoistenUseless">Es sieht so aus, als ob du diesen Trank gerade verschwendet hättest.</string>
     <string name="Potion_Name">%ser Trank</string>
     <string name="Potion_No">Nein, ich habe es mir anders überlegt</string>
-    <string name="Potion_RuneDissaperaed">Die Rune ist von %s verschwunden.</string>
+    <string name="Potion_RuneDissaperaed">Die Rune ist von {0} verschwunden.</string>
     <string name="Potion_SelectForMoisten">Wähle einen Gegenstand zum Benetzen aus</string>
     <string name="Potion_Shatter">Das Glas zerbricht und %se Flüssigkeit breitet sich harmlos aus</string>
     <string name="Potion_SureDrink">Bist du sicher, dass du das trinken möchtest? In den meisten Fällen solltest du solche Tränke auf deine Feinde werfen.</string>
@@ -2160,7 +2160,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ScrollOfIdentify_Name">Schriftrolle der Identifikation</string>
     <string name="ScrollOfLullaby_Info">Eine einschläfernde Melodie wird alle Kreaturen in deinem Sichtfeld in einen tiefen Schlaf versetzen, was dir die Chance gibt zu fliehen, oder einen Überraschungsangriff zu machen.</string>
     <string name="ScrollOfLullaby_Info1">Die Schriftrolle bringt eine beruhigende Melodie hervor.</string>
-    <string name="ScrollOfLullaby_Info2">Die Schriftrolle bringt eine beruhigende Melodie hervor und die %s schlafen ein!</string>
+    <string name="ScrollOfLullaby_Info2">Die Schriftrolle bringt eine beruhigende Melodie hervor und die {0} schlafen ein!</string>
     <string name="ScrollOfLullaby_Info3">Die Schriftrolle bringt eine beruhigende Melodie hervor und die Monster schlafen ein!</string>
     <string name="ScrollOfLullaby_Name">Schriftrolle des Schlaflieds</string>
     <string name="ScrollOfMagicMapping_Info">Wenn diese Schriftrolle gelesen wird, wird ein Kristallklares Bild des momentanen Levels in deinen Erinnerungen gespeichert, das dir alle Verborgenen Türen zeigt. Die Plätze der Gegenstände und der Kreaturen wird weiterhin verborgen bleiben.</string>
@@ -2190,16 +2190,16 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ScrollOfTeleportation_Teleport2">Innerhalb eines Augenblickes wurde {0:obj} an eine andere Stelle dieses Levels teleportiert.</string>
     <string name="ScrollOfTerror_Info">Ein roter Blitz wird alle Kreaturen in deinem Sichtfeld mit Angst überfluten und sie werden daraufhin versuchen zu Fliehen. Greifst du einen fliehenden Gegner an, wird der Effekt aufgehoben.</string>
     <string name="ScrollOfTerror_Info1">Die Schriftrolle erleuchtet in einem grell-rotem Blitz</string>
-    <string name="ScrollOfTerror_Info2">Die Schriftrolle erleuchtet in einem grell-rotem Blitz und die %s flüchten!</string>
+    <string name="ScrollOfTerror_Info2">Die Schriftrolle erleuchtet in einem grell-rotem Blitz und die {0} flüchten!</string>
     <string name="ScrollOfTerror_Info3">Die Schriftrolle erleuchtet in einem grell-rotem Blitz und die Monster flüchten!</string>
     <string name="ScrollOfTerror_Name">Schriftrolle des Schreckens</string>
     <string name="ScrollOfUpgrade_Info">Dieser Zettel wird einen einzelnen Gegenstand verbessern und erhöht dessen Qualität. Ein Stab wird stärker und kann öfters genutzt werden, eine Waffe wird mehr Schaden machen und trifft häufiger, eine Rüstung wird mehr Treffer abhalten oder der Effekt eines Ringes wird verstärkt werden. Waffen und Rüstungen brauchen weniger Kraft um getragen zu werden und eventuelle Flüche werden gleich mit entfernt.</string>
     <string name="ScrollOfUpgrade_InvTitle">Wähle einen Gegenstand zum verbessern</string>
-    <string name="ScrollOfUpgrade_LooksBetter">Dein/e %s sieht nun besser aus</string>
+    <string name="ScrollOfUpgrade_LooksBetter">Dein/e {0} sieht nun besser aus</string>
     <string name="ScrollOfUpgrade_Name">Schriftrolle der Aufrüstung</string>
     <string name="ScrollOfWeaponUpgrade_Info">Dieser Zettel wird eine Nahkampfwaffe verbessern und erhöht die Qualität des Gegenstandes. Im Gegensatz zu dem normalen Spruch der Verbesserung, wird diese spezielle Version niemals eine Verzauberung auf der Waffe zerstören. Außerdem ist dieser Spruch in der Lage eine nicht verzauberte Waffe mit einer zufälligen Verzauberung zu versehen.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Wähle eine Nahkampfwaffe zum Verbessern</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">Dein/e %s sieht nun besser aus</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">Dein/e {0} sieht nun besser aus</string>
     <string name="ScrollOfWeaponUpgrade_Name">Schriftrolle der Waffenaufrüstung</string>
     <string name="Scroll_ACRead">LESEN</string>
     <string name="Scroll_Blinded">Du kannst keine Schriftrolle lesen, solange Du geblendet bist</string>
@@ -2373,14 +2373,14 @@ Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="SpeedBuff_Info">Der Körper strahlt Lebendigkeit und Energie aus und die Bewegungen fühlen sich schneller an als sonst.</string>
     <string name="SpeedBuff_Name">Geschwindigkeit</string>
     <string name="SpellBook_Info">Es sieht eher wie eine Zusammenstellung von zusammengenähten Seiten aus, als wie ein richtiges Buch. Du kannst vielleicht etwas daraus machen, wenn du dich genug darauf konzentrierst.</string>
-    <string name="SpellBook_Info_Identified">In diesen Seiten hast du den kompletten Text eines \&quot;%1$s\&quot; Zaubers gefunden.\n\&quot; %2$s \&quot;</string>
+    <string name="SpellBook_Info_Identified">In diesen Seiten hast du den kompletten Text eines \&quot;{0}\&quot; Zaubers gefunden.\n\&quot; {1} \&quot;</string>
     <string name="SpellBook_Name">Zauberbuch</string>
     <string name="Spell_SelectACell">Wähle ein Zielfeld.</string>
     <string name="Spell_SelectAChar">Wähle ein Lebewesen als Ziel aus.</string>
     <string name="Spells_NotEnoughSP">Du hast nicht genug Mana um einen \&quot;%1$s\&quot; Zauberspruch zu wirken.</string>
     <string name="Spells_NotInOwnBody">Du kannst %s nicht ausführen, solange deine Seele von deinem Körper getrennt ist.</string>
     <string name="Spells_NotTooFast">%s ist noch nicht zum Benutzen bereit</string>
-    <string name="Spells_SummonLimitReached">%1$s: Beschwörungslimit erreicht (derzeitiges Maximum: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: Beschwörungslimit erreicht (derzeitiges Maximum: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Diese Rüstung besteht aus alten Spinnenkörpern und einem seltsamen Stoff. Überraschenderweise scheint es noch funktionsfähige Spinndrüsen zu enthalten. Wenn Du genügend Druck auf diese ausübst, verschießen sie Spinnweben. Die stachelige Oberfläche der Schuhsohlen erlaubt es dir, auf diesem Netz frei zu gehen.</string>
     <string name="SpiderArmor_Name">Spinnenrüstung</string>
@@ -2484,7 +2484,7 @@ Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="StartScene_WinGame">Um »Herausforderungen« freizuschalten, gewinne das Spiel mit einer beliebigen Klasse.</string>
     <string name="StartScene_Yes">Ja, starte ein neues Spiel</string>
     <string name="Statue_Desc">Während du denkst, dass es wieder nur eine hässliche Statue ist, stellst du fest, dass die Augen rot leuchten.
-Die Statue ist aus Stein während das _%s_ echt aussieht.</string>
+Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">Lebende Statue</string>
     <string name="Statue_Name_Dat">einer Lebenden Statue</string>
@@ -2797,14 +2797,14 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="Weapon_Incompatible">Die Wechselwirkung verschiedener Magietypen hat die Verzauberung dieser Waffe aufgehoben.</string>
     <string name="Web_Info">Hier ist alles mit dicken Spinnennetzen bedeckt.</string>
     <string name="Weightstone_ACApply">ANWENDEN</string>
-    <string name="Weightstone_Accurate">Die Attribute vom %s wurden abgestimmt, es ist jetzt genauer.</string>
-    <string name="Weightstone_Fast">Die Attribute vom %s wurden abgestimmt, es ist jetzt schneller.</string>
+    <string name="Weightstone_Accurate">Die Attribute vom {0} wurden abgestimmt, es ist jetzt genauer.</string>
+    <string name="Weightstone_Fast">Die Attribute vom {0} wurden abgestimmt, es ist jetzt schneller.</string>
     <string name="Weightstone_Info">Du kannst den Gewichtsstein dazu verwenden, eine deiner Waffen zu verschnellern oder dessen Genauigkeit zu erhöhen.</string>
     <string name="Weightstone_Name">Gewichtsstein</string>
     <string name="Weightstone_Select">Wähle eine Waffe zum Ausgleichen</string>
     <string name="Weightstone_WndAccuracy">Für Genauigkeit</string>
     <string name="Weightstone_WndCancel">Vergiss es</string>
-    <string name="Weightstone_WndChoice">Wie möchtest du dein %s ausgleichen?</string>
+    <string name="Weightstone_WndChoice">Wie möchtest du dein {0} ausgleichen?</string>
     <string name="Weightstone_WndSpeed">Für Schnelligkeit</string>
     <string name="Welcome_Ok">Okay!</string>
     <string name="Welcome_Text_30_1">remix.30.1\n- Spielmechanik:\n-- Gnoll-Unterklassen!\n-- Schnecken!\n-- Chaos-Gegenstände Skalierung abgeschwächt.\n-- Mana-Trank ist ab jetzt ein normaler Trank.\n-- Abzeichen können jetzt auch in offiziellen DLCs erhalten werden (aber nicht in Mods).\n-- Fehler behoben\n</string>
@@ -2906,7 +2906,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndInfoCell_Nothing">Hier ist nichts.</string>
     <string name="WndInfoItem_Chest">Kiste</string>
     <string name="WndInfoItem_CrystalChest">Kristallkiste</string>
-    <string name="WndInfoItem_Inside">Du kannst %s im Inneren erkennen, aber um die Kiste zu öffnen benötigst du einen goldenen Schlüssel.</string>
+    <string name="WndInfoItem_Inside">Du kannst {0} im Inneren erkennen, aber um die Kiste zu öffnen benötigst du einen goldenen Schlüssel.</string>
     <string name="WndInfoItem_LockedChest">Versperrte Kiste</string>
     <string name="WndInfoItem_NeedKey">Du brauchst einen goldenen Schlüssel um dies zu öffnen.</string>
     <string name="WndInfoItem_Owner">Dieses antike Grab kann etwas nützliches enthalten, aber sein Besitzer wird es sicherlich nicht einfach hergeben.</string>
@@ -2921,7 +2921,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndItemAlchemy_ExecuteRecipe">Rezept ausführen</string>
     <string name="WndItemAlchemy_NoRecipes">Keine Rezepte vorhanden</string>
     <string name="WndItemAlchemy_SelectRecipe">Rezept auswählen</string>
-    <string name="WndItemAlchemy_Title">Alchemierezepte mit %s</string>
+    <string name="WndItemAlchemy_Title">Alchemierezepte mit {0}</string>
     <string name="WndItemAlchemy_Transmute">Transmutieren</string>
     <string name="WndJournal_Levels">Levels</string>
     <string name="WndJournal_Logbook">Logbuch</string>

@@ -23,7 +23,7 @@
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon di NYRDS basato su Pixel Dungeon Source di Watabou.</string>
     <string name="Accuracy_Decreased">Perché ho pensato di poter usare un {0}? Strumento sbagliato, mani sbagliate!</string>
-    <string name="Accuracy_DecreasedDoctor">Ogni oscillazione di questo %s diffonde imperfezione. Il mio Bisturi cura… questo infetta.</string>
+    <string name="Accuracy_DecreasedDoctor">Ogni oscillazione di questo {0} diffonde imperfezione. Il mio Bisturi cura… questo infetta.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Mani nude infettano la mia tecnica. Senza il taglio pulito della Sega, la mia precisione si deteriora nel caos.</string>
     <string name="Acidic_Desc">Queste creature demoniche simili ad aracnidi evitano i combattimenti ravvicinati ad ogni costo, lanciando punte paralizzanti da lunghe distanze.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -82,7 +82,7 @@
     <string name="ArmorKit_Info">Utilizzando questo kit di piccoli attrezzi e materiali chiunque può trasformare una qualunque armatura in un\' \"armatura epica\", che manterrà tutte le proprietà dell\'armatura originale, ma inoltre fornirà al suo indossatore un\'abilità speciale a seconda della classe. Non sono richieste abilità in sartoria, conciatura o metallurgia.</string>
     <string name="ArmorKit_Name">Kit per armature</string>
     <string name="ArmorKit_SelectArmor">Seleziona l\'armatura d\'aggiornare</string>
-    <string name="ArmorKit_Upgraded">Hai utilizzato il Kit per armature per migliorare la tua %s</string>
+    <string name="ArmorKit_Upgraded">Hai utilizzato il Kit per armature per migliorare la tua {0}</string>
     <string name="Armor_EquipCursed">il tuo {0} ti si stringe addosso dolorosamente</string>
     <string name="Armor_Glyph">glifo</string>
     <string name="Armor_Identify">hai abbastanza confidenza con il/la tuo/a {0:obj} per identificarlo/a. È {1}.</string>
@@ -101,7 +101,7 @@
     <string name="Armor_Info8">
 \n\nPuoi sentire una magia malevola celarsi all\'interno del/dello/della/dell\' %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Non puoi nemmeno iniziare a pensare che sia solamente un\'altra statua brutta, ma il fatto che nessuno metta un _%s_ su quella cosa. </string>
+    <string name="ArmoredStatue_Desc">Non puoi nemmeno iniziare a pensare che sia solamente un\'altra statua brutta, ma il fatto che nessuno metta un _{0:obj}_ su quella cosa. </string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">statua animata</string>
     <string name="ArmoredStatue_Name_Indef">una statua animata</string>
@@ -322,7 +322,7 @@
     <string name="Blacksmith_Desc">Questo fabbro troll si presenta come tutti i troll guardandolo : è alto e magro, la sua pelle assomiglia alla pietra sia a colori e alla consistenza. Il fabbro troll sa armeggiare con piccoli attrezzi in modo non proporzionale </string>
     <string name="Blacksmith_GetLost">Sono occupato. Sparisci!</string>
     <string name="Blacksmith_Gold1">Hey umano!  Vuoi essere utile, eh? Prendi il piccone e mina del _dark gold ore_, _15 pieces_ dovrebbe essere sufficiente. Cosa vuol dire come ho intenzione di pagare? Sei avido...\nOk, ok, non ho soldi da darti, ma in cambio ti posso offrire i miei servigi per un po. Considerati fortunato, io sono l\'unico fabbro qui attorno.</string>
-    <string name="Blacksmith_LooksBetter">%s sembra migliore ora</string>
+    <string name="Blacksmith_LooksBetter">{0} sembra migliore ora</string>
     <string name="Blacksmith_Name">fabbro troll</string>
     <string name="Blacksmith_Name_Indef">un fabbro troll</string>
     <string name="Blacksmith_Gender">masculine</string>
@@ -361,7 +361,7 @@
     <string name="BoneSaw_Name">Sega d\'Osso</string>
     <string name="BoneShard_Info">Un frammento osseo affilato raccolto da un nemico sconfitto. Questi frammenti sono sorprendentemente duraturi e utili per la creazione.</string>
     <string name="BoneShard_Name">Frammento d\'osso</string>
-    <string name="Bookshelf_Found">Dietro i libri scopri %1$s!</string>
+    <string name="Bookshelf_Found">Dietro i libri scopri {0}!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Quando lanciato ai nemici questo sottile, curvo, missile di legno tornerà nelle mani del lanciatore. </string>
     <string name="Boomerang_Name">bumerang</string>
@@ -370,7 +370,7 @@
     <string name="Bowknot_Info">Un bel fiocco dal colore rosa vivace, attaccato su una forcina per capelli.</string>
     <string name="Bowknot_Name">Nodo a fiocco</string>
     <string name="Brute_Desc">I bruti sono i più grandi, i più forti e i più duri di tutti gli gnoll. Quando gravemente feriti, si infuriano, infliggendo danni maggiori ai loro nemici.</string>
-    <string name="Brute_Enraged">%s è Infuriato!</string>
+    <string name="Brute_Enraged">{0} è Infuriato!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">gnoll bruto</string>
     <string name="Brute_Name_Indef">uno gnoll bruto</string>
@@ -418,7 +418,7 @@
     <string name="Carcass_Info">resti di una creatura completamente morta %s.</string>
     <string name="Carcass_Kick">Questo %s è completamente morto, non serve calciarlo.</string>
     <string name="Carcass_Name">resti di %s</string>
-    <string name="Carcass_Necromancy">Hai rianimato il cadavere di %s!</string>
+    <string name="Carcass_Necromancy">Hai rianimato il cadavere di {0}!</string>
     <string name="Carcass_Necromancy_Failed">Il tuo tentativo di rianimare il cadavere di %s è fallito!</string>
     <string name="Carcass_SelectItem">Seleziona un oggetto</string>
     <string name="Carcass_TooFarToDissect">Devi avvicinarti di più per dissezionare la carcassa.</string>
@@ -512,7 +512,7 @@
     <string name="Char_Kill">{0} ti ha ucciso...</string>
     <string name="Char_Name">mob</string>
     <string name="Char_Name_Objective">mob</string>
-    <string name="Char_OutParalysis">Il dolore porta %s fuori dalla paralisi</string>
+    <string name="Char_OutParalysis">Il dolore porta {0:obj} fuori dalla paralisi</string>
     <string name="Char_SmbMissed">{0} {1} l\'attacco di {2}</string>
     <string name="Char_StaAmok">follia</string>
     <string name="Char_StaBleeding">sanguinante</string>
@@ -952,7 +952,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Gold_Name">oro</string>
     <string name="GoldenKey_Info">Le tacche su questa chiave dorata sono piccole ed intricate. Forse può aprire la serratura di qualche scrigno?</string>
     <string name="GoldenKey_Name">chiave d\'oro</string>
-    <string name="GoldenStatue_Desc">È davvero difficile crederci, questa magnifica statua non è solo un ornamento, ma una maligna creatura che attende avventurieri sprovveduti. A prima vista avresti potuto giurare che  il suo _%s_ fosse solo una parte del suo braccio. </string>
+    <string name="GoldenStatue_Desc">È davvero difficile crederci, questa magnifica statua non è solo un ornamento, ma una maligna creatura che attende avventurieri sprovveduti. A prima vista avresti potuto giurare che  il suo _{0}_ fosse solo una parte del suo braccio. </string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">statua d\'oro</string>
     <string name="GoldenStatue_Name_Indef">una statua d\'oro</string>
@@ -1532,7 +1532,7 @@ Potrebbe bruciare?</string>
     <string name="Mob_FollowMe">Ti seguo!</string>
     <string name="Mob_GoingTo">Ci sto già andando!</string>
     <string name="Mob_Guarding">Sto guardando questo posto!</string>
-    <string name="Mob_ItemUse">%1$s usa %2$s</string>
+    <string name="Mob_ItemUse">{0} usa {1:obj}</string>
     <string name="Mob_PetDied">Il tuo animale è morto: {0}</string>
     <string name="Mob_ReadyForOrder">{0} pronto per il tuo ordine.</string>
     <string name="Mob_StaAmokStatus">Questo %1$s è impazzito</string>
@@ -1623,7 +1623,7 @@ Potrebbe bruciare?</string>
     <string name="No_Valid_Cell">Non c\'è nessuna cella adatta qui vicino.</string>
     <string name="OozeBuff_Info">La melma caustica sta divorando la carne!</string>
     <string name="OozeBuff_Name">Melma Caustica</string>
-    <string name="Ooze_Death">%s ti ha ucciso...</string>
+    <string name="Ooze_Death">{0} ti ha ucciso...</string>
     <string name="Order_Info">Con la giusta concentrazione, i tuoi ordini sono quasi incontestabili.</string>
     <string name="Order_Name">Ordine</string>
     <string name="Order_Resist">Come osi?!!</string>
@@ -1829,11 +1829,11 @@ Potrebbe bruciare?</string>
     <string name="Potion_FoodRefreshed">%s ora sembra commestibile</string>
     <string name="Potion_Harmfull">Pozione Malefica!</string>
     <string name="Potion_Info">Questa boccetta contiene un vorticoso liquido %s. Chi sa che cosa farà quando bevuto o gettato atterra?</string>
-    <string name="Potion_ItemFliesAway">%s appena volato via dalle vostre mani.</string>
+    <string name="Potion_ItemFliesAway">{0} appena volato via dalle vostre mani.</string>
     <string name="Potion_MoistenUseless">Pare che tu abbia appena sprecato questa pozione.</string>
     <string name="Potion_Name">pozione %s </string>
     <string name="Potion_No">No, ho cambiato idea</string>
-    <string name="Potion_RuneDissaperaed">Runa scomparsa dal %s.</string>
+    <string name="Potion_RuneDissaperaed">Runa scomparsa dal {0}.</string>
     <string name="Potion_SelectForMoisten">Selezionare item per inumidire</string>
     <string name="Potion_Shatter">La boccetta si frantuma e un liquido %s si sparge senza provocare danno</string>
     <string name="Potion_SureDrink">Sei sicuro di volerla bere? Nella maggior parte dei casi dovresti buttare queste pozioni contro i nemici.</string>
@@ -2058,7 +2058,7 @@ Potrebbe bruciare?</string>
     <string name="ScrollOfIdentify_Name">Pergamena dell\'identità</string>
     <string name="ScrollOfLullaby_Info">Una melodia rilassante metterà tutte le creature nel vostro campo visivo in un sonno profondo, dandovi la possibilità di fuggire o fare un attacco a sorpresa contro di loro.</string>
     <string name="ScrollOfLullaby_Info1">la pergamena emette una melodia rilassante.</string>
-    <string name="ScrollOfLullaby_Info2">la pergamena emette una melodia rilassante e %s si addormenta!</string>
+    <string name="ScrollOfLullaby_Info2">la pergamena emette una melodia rilassante e {0} si addormenta!</string>
     <string name="ScrollOfLullaby_Info3">la pergamena emette una melodia rilassante e i mostri si addormentano!</string>
     <string name="ScrollOfLullaby_Name">Pergamena del sonno</string>
     <string name="ScrollOfMagicMapping_Info">Quando questa pergamena viene letta, un\'immagine di una chiarezza cristallina rimarrà impressa nella vostra memoria, per segnalare la disposizione precisa del livello e rivelando tutti i segreti nascosti. Le posizioni di oggetti e creature rimarranno sconosciute.</string>
@@ -2088,16 +2088,16 @@ Potrebbe bruciare?</string>
     <string name="ScrollOfTeleportation_Teleport2">In un batter d\'occhio {0:obj} è stato teletrasportato in un\'altra posizione del livello.</string>
     <string name="ScrollOfTerror_Info">Un lampo di luce rossa sopraffane tutte le creature nel vostro campo visivo con il terrore, e si gireranno e fuggiranno. Attaccare un nemico in fuga farà dissipare l\'effetto.</string>
     <string name="ScrollOfTerror_Info1">La pergamena emette un brillante lampo di luce rossa</string>
-    <string name="ScrollOfTerror_Info2">La pergamena emette un brillante lampo di luce rossa e L\' %s fugge!</string>
+    <string name="ScrollOfTerror_Info2">La pergamena emette un brillante lampo di luce rossa e L\' {0} fugge!</string>
     <string name="ScrollOfTerror_Info3">La pergamena emette un brillante lampo di luce rossa e i mostri fuggiscono</string>
     <string name="ScrollOfTerror_Name">Pergamena del Terrore</string>
     <string name="ScrollOfUpgrade_Info">Questa pergamena migliorerà un singolo oggetto, aumentando la sua qualità. Una bacchetta aumenterà in potenza e in numero di cariche; un\'arma infliggerà più danno o colpirà più spesso; un\'armatura parerà un maggiore numero di colpi; l\'effetto di un anello su chi lo indossa diverrà più intenso. Inoltre le armi e le armature richiederanno meno forza per essere usate e ogni maledizione presente sull\'oggetto svanirà.</string>
     <string name="ScrollOfUpgrade_InvTitle">Seleziona un item d\'aggiornare</string>
-    <string name="ScrollOfUpgrade_LooksBetter">La tua %s sembra migliore ora</string>
+    <string name="ScrollOfUpgrade_LooksBetter">La tua {0} sembra migliore ora</string>
     <string name="ScrollOfUpgrade_Name">Pergamena d\'aggiornamento</string>
     <string name="ScrollOfWeaponUpgrade_Info">Questa pergamena aggiornerà un\'arma da mischia, migliorandone la qualità. A differenza di una normale pergamena d\'aggiornamento, questa versione speciale non potrà distruggere l\'incantesimo su l\'arma. Al contrario, è in grado di permeare l\'arma con un incantesimo casuale.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Seleziona un\'arma per l\'aggiornamento</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">La tua %s sembra migliore ora</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">La tua {0} sembra migliore ora</string>
     <string name="ScrollOfWeaponUpgrade_Name">Pergamena d\'aggiornamento arma</string>
     <string name="Scroll_ACRead">LEGGI</string>
     <string name="Scroll_Blinded">Non è possibile leggere una pergamena mentre sei accecato</string>
@@ -2258,14 +2258,14 @@ Potrebbe bruciare?</string>
     <string name="SpeedBuff_Info">Vivacità ed energia emanano dal corpo, e i movimenti si percepiscono più veloci del solito.</string>
     <string name="SpeedBuff_Name">Velocità</string>
     <string name="SpellBook_Info">Sembra più un insieme di pagine diverse cucite insieme che un vero e proprio libro. Potresti essere in grado di cavarci fuori qualcosa se gli presterai la giusta attenzione.</string>
-    <string name="SpellBook_Info_Identified">In queste pagine hai scoperto il testo completo della magia \"%1$s\".\n\"%2$s\"</string>
+    <string name="SpellBook_Info_Identified">In queste pagine hai scoperto il testo completo della magia \"{0}\".\n\"{1}\"</string>
     <string name="SpellBook_Name">Libro di magia</string>
     <string name="Spell_SelectACell">Seleziona una cella bersaglio.</string>
     <string name="Spell_SelectAChar">Seleziona un essere bersaglio.</string>
     <string name="Spells_NotEnoughSP">Non hai abbastanza mana per lanciare la magia \"%1$s\"</string>
     <string name="Spells_NotInOwnBody">Non puoi eseguire %s mentre la tua anima è separata dal corpo.</string>
     <string name="Spells_NotTooFast">%s non è ancora pronto per essere usato</string>
-    <string name="Spells_SummonLimitReached">%1$s: limite di evocazioni raggiunto (Limite attuale: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: limite di evocazioni raggiunto (Limite attuale: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Quest\'armatura é composta di vecchie carcasse di ragno e uno strano tessuto. Incredibilmente, trovi ghiandole filatrici ancora funzionanti. Applicando la giusta pressione su una delle piastre, lancia ragnatele. Gli spuntoni sotto gli stivali ti permettono di camminare su di esse.</string>
     <string name="SpiderArmor_Name">armatura di ragno</string>
@@ -2358,7 +2358,7 @@ Potrebbe bruciare?</string>
     <string name="StartScene_Warning">I progressi della tua partita corrente saranno cancellati.</string>
     <string name="StartScene_WinGame">Per sbloccare \"Sfide\", vinci il gioco con qualsiasi altra classe </string>
     <string name="StartScene_Yes">Si, inizia una nuova partita</string>
-    <string name="Statue_Desc">Potresti pensare che sia solamente un\'altra delle brutte statue di questo dungeon, ma i suoi ardenti occhi rossi parlano da sé... Mentre la statua in sé è fatta di pietra, la_%s-, ciò che bandisce, sembra vero. </string>
+    <string name="Statue_Desc">Potresti pensare che sia solamente un\'altra delle brutte statue di questo dungeon, ma i suoi ardenti occhi rossi parlano da sé... Mentre la statua in sé è fatta di pietra, la_{0}-, ciò che bandisce, sembra vero. </string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">Statua Animata</string>
     <string name="Statue_Name_Indef">una Statua Animata</string>
@@ -2652,14 +2652,14 @@ Potrebbe bruciare?</string>
     <string name="Weapon_Incompatible">L\'interazione di diversi tipi di magia ha annullato l\'incantesimo su questa arma</string>
     <string name="Web_Info">Ogni cosa è coperta da una fitta ragnatela qui.</string>
     <string name="Weightstone_ACApply">APPLICA</string>
-    <string name="Weightstone_Accurate">Hai bilanciato il/la tuo/tua %s per renderlo/a più preciso/a</string>
-    <string name="Weightstone_Fast">Hai bilanciato il/la tuo/tua %s per renderlo/a più veloce.</string>
+    <string name="Weightstone_Accurate">Hai bilanciato il/la tuo/tua {0} per renderlo/a più preciso/a</string>
+    <string name="Weightstone_Fast">Hai bilanciato il/la tuo/tua {0} per renderlo/a più veloce.</string>
     <string name="Weightstone_Info">Usando una pietra bilanciante, puoi bilanciare la tua arma da mischia per aumentarne la velocità o la precisione.</string>
     <string name="Weightstone_Name">Pietra Bilanciante</string>
     <string name="Weightstone_Select">Scegli un\'arma da bilanciare</string>
     <string name="Weightstone_WndAccuracy">Per la precisione</string>
     <string name="Weightstone_WndCancel">Lascia stare</string>
-    <string name="Weightstone_WndChoice">Come vorresti bilanciare il/la tuo/tua %s?</string>
+    <string name="Weightstone_WndChoice">Come vorresti bilanciare il/la tuo/tua {0}?</string>
     <string name="Weightstone_WndSpeed">Per la velocità</string>
     <string name="Welcome_Ok">Vabbene!</string>
     <string name="Welcome_Text_30_1">remix.30.1\n- Gameplay:\n-- Gnoll Alt Sınıfları!\n-- Salyangozlar!\n-- Kaos Eşyaları ilerlemesi azaltıldı.\n-- Mana İksiri artık sıradan bir iksirdir.\n-- Rozetler artık DLC\'leri oynarken elde edilebilir (ancak modlar değil).\n- Düzeltilen hatalar\n</string>
@@ -2786,7 +2786,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="WndInfoCell_Nothing">Non c\'è niente qui.</string>
     <string name="WndInfoItem_Chest">Cassa</string>
     <string name="WndInfoItem_CrystalChest">Cassa in cristallo </string>
-    <string name="WndInfoItem_Inside">Si può vedere %s dentro, ma per aprire la cassa è necessaria una chiave d\'oro.</string>
+    <string name="WndInfoItem_Inside">Si può vedere {0} dentro, ma per aprire la cassa è necessaria una chiave d\'oro.</string>
     <string name="WndInfoItem_LockedChest">Cassa bloccata</string>
     <string name="WndInfoItem_NeedKey">Ma per aprirlo è necessaria una chiave d\'oro.</string>
     <string name="WndInfoItem_Owner">Questa antica tomba potrebbe contenere qualcosa di utile, ma il suo proprietario certamente avrà da ridire sulla cosa.</string>
@@ -2801,7 +2801,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="WndItemAlchemy_ExecuteRecipe">Esegui Ricetta</string>
     <string name="WndItemAlchemy_NoRecipes">Nessuna ricetta disponibile con questo oggetto e il tuo inventario attuale.</string>
     <string name="WndItemAlchemy_SelectRecipe">Seleziona ricetta</string>
-    <string name="WndItemAlchemy_Title">Ricette di alchimia con %s</string>
+    <string name="WndItemAlchemy_Title">Ricette di alchimia con {0}</string>
     <string name="WndItemAlchemy_Transmute">Trasmuta</string>
     <string name="WndJournal_Levels">Livelli</string>
     <string name="WndJournal_Logbook">Registro attività</string>

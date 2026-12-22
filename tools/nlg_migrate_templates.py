@@ -42,6 +42,32 @@ ROLES = {
     "Frost_Shatter": [""],
     "Mob_PetDied": [""],
     "Mob_Cannot_Be_Pet": [""],
+    "Mob_ItemUse": ["", "obj"],
+    # ---- lua call sites (bd qhje step 2) ----
+    "Potion_ItemFliesAway": [""],
+    "Potion_RuneDissaperaed": [""],           # pl: gen after "z"
+    "ScrollOfLullaby_Info2": [""],
+    "ScrollOfTerror_Info2": [""],
+    "Blacksmith_LooksBetter": [""],
+    "ArmorKit_Upgraded": [""],
+    "ScrollOfUpgrade_LooksBetter": [""],
+    "ScrollOfWeaponUpgrade_LooksBetter": [""],
+    "Statue_Desc": [""],                      # the wielded weapon, an apposition
+    "ArmoredStatue_Desc": ["obj"],            # "dress the statue in <weapon>"
+    "GoldenStatue_Desc": [""],
+    "SpellBook_Info_Identified": ["", None],  # the spell text is verbatim
+    "Bookshelf_Found": [""],
+    "Carcass_Necromancy": [""],               # the corpse of <species>: gen in ru/uk/pl
+    "Accuracy_DecreasedDoctor": [""],         # pl: gen after "z"
+    "Brute_Enraged": [""],
+    "Ooze_Death": [""],
+    "Weightstone_Fast": [""],
+    "Weightstone_Accurate": [""],
+    "Weightstone_WndChoice": [""],
+    "WndItemAlchemy_Title": [""],
+    "WndInfoItem_Inside": [""],
+    "Char_OutParalysis": ["obj"],
+    "Spells_SummonLimitReached": ["", None],  # the limit is a plain number
     "Mob_ReadyForOrder": [""],
     "Stylus_Inscribed": ["obj", "obj"],       # second: per language (STYLUS_ARMOR)
     "ChaosCrystal_ScrollFused": [""],
@@ -94,6 +120,12 @@ ROLES_LOCALE = {
     # keep the name as an apposition after "предмете/предмет" (nominative)
     ("values-ru", "Stylus_Inscribed"): ["obj", ""],
     ("values-uk", "Stylus_Inscribed"): ["obj", ""],
+    # "from <x>" / "corpse of <x>" - the genitive of the slavic locales
+    ("values-pl", "Potion_RuneDissaperaed"): ["gen"],
+    ("values-pl", "Accuracy_DecreasedDoctor"): ["gen"],
+    ("values-ru", "Carcass_Necromancy"): ["gen"],
+    ("values-uk", "Carcass_Necromancy"): ["gen"],
+    ("values-pl", "Carcass_Necromancy"): ["gen"],
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
 # third argument of Char_Stole ("stole an item from <victim>")
@@ -106,8 +138,40 @@ STOLE_VICTIM = {
     "values-de": "dat", "values-tr": "abl", "values-hu": "abl",
 }
 
-# (locale, key) -> full replacement, applied instead of the generic transform
+# variants a locale is missing altogether: value taken from the masculine form
+# unless an explicit text is given (key -> text), feminine / neuter by language.
+# The combat messages are NOT here: since bd y0gd they are collapsed to the
+# base key plus suffix variants, and a legacy _0/_1/_2 inserted back would
+# fight that (the rebase resolution of the bot commits removed them).
+NEW_VARIANTS = {
+    "values-ar": {
+        "Char_StaDodged_0": "تجنبت",
+    },
+    "values-he": {
+        "Char_StaDodged_0": "התחמק", "Char_StaDodged_2": "התחמקה",
+    },
+}
+
+# whole-message rewrites where the existing translation carries a verb that
+# agrees with a gender the argument does not have (an item of any gender, an
+# unknown mob): the sentence is reshaped to keep it grammatical over anything
 OVERRIDES = {
+    # pl past tense agrees: the flying thing may be of any gender -> present
+    ("values-pl", "Potion_ItemFliesAway"): "{0} odlatuje w nieznane...",
+    # pl "została ulepszona" is feminine over an item of any gender -> the
+    # impersonal -no form
+    ("values-pl", "ArmorKit_Upgraded"): "Dzięki zestawowi narzędzi ulepszono: {0}",
+    # ru "с %s" asks for the instrumental: regrouped on the genitive instead
+    ("values-ru", "WndItemAlchemy_Title"): "Рецепты алхимии для предмета {0}",
+    # ru "что _%s_ был продолжением" binds the copula to the weapon's gender ->
+    # the dash construction carries no agreement
+    ("values-ru", "GoldenStatue_Desc"):
+        "Верится с трудом, но эта восхитительная статуя не является обычной "
+        "декорацией, напротив, это коварный монстр, поджидающий беспечного "
+        "искателя приключений. На первый взгляд тебе могло показаться, что "
+        "рука этой статуи — это на самом деле _{0}_.",
+
+    # ---- the pre-existing conversions of the combat messages ----
     ("values-de", "Char_Stole_0"): "{0} hat {1:obj} von {2:dat} gestohlen!",
     ("values-de", "Char_Stole_1"): "{0} hat {1:obj} von {2:dat} gestohlen!",
     ("values-de", "Char_Stole_2"): "{0} hat {1:obj} von {2:dat} gestohlen!",
@@ -136,17 +200,19 @@ OVERRIDES = {
     ("values-hu", "Char_Stole_2"): "{0} ellopta: {1:obj} innen: {2:abl}!",
 }
 
-# variants a locale is missing altogether: value taken from the masculine form
-# unless an explicit text is given (key -> text), feminine / neuter by language.
-# The combat messages are NOT here: since bd y0gd they are collapsed to the
-# base key plus suffix variants, and a legacy _0/_1/_2 inserted back would
-# fight that (the rebase resolution of the bot commits removed them).
-NEW_VARIANTS = {
-    "values-ar": {
-        "Char_StaDodged_0": "تجنبت",
+# gender suffix variants a locale is missing over an agreement-bearing
+# sentence: the argument entity drives the variant at run time
+# (Nlg.luaMsg1 / Nlg.msg - a suffix wins over the plain base)
+SUFFIX_VARIANTS = {
+    "values-ru": {
+        # "%s впал в неистовство!" binds the past tense to the brute
+        "Brute_Enraged": {"_n": "{0} впало в неистовство!", "_f": "{0} впала в неистовство!"},
     },
-    "values-he": {
-        "Char_StaDodged_0": "התחמק", "Char_StaDodged_2": "התחמקה",
+    "values-uk": {
+        "Brute_Enraged": {"_n": "{0} впало у несамовитість!", "_f": "{0} впала у несамовитість!"},
+    },
+    "values-pl": {
+        "Brute_Enraged": {"_n": "{0} wpadło w szał!", "_f": "{0} wpadła w szał!"},
     },
 }
 
@@ -357,6 +423,19 @@ def migrate_file(path, locale):
             else:
                 raw = raw.replace("</resources>", line + "</resources>")
             added += 1
+    # gender suffix variants of the agreement-bearing sentences (bd qhje)
+    for base_key, variants in SUFFIX_VARIANTS.get(locale, {}).items():
+        for suffix, value in variants.items():
+            key = base_key + suffix
+            if 'name="%s"' % key not in raw:
+                anchor = re.search(r'[ \t]*<string name="%s">[^\n]*\n' % re.escape(base_key), raw)
+                line = '    <string name="%s">%s</string>\n' % (key, value)
+                if anchor:
+                    raw = raw[:anchor.end()] + line + raw[anchor.end():]
+                else:
+                    raw = raw.replace("</resources>", line + "</resources>")
+                added += 1
+
     # count sentences on top of the shared plural families
     families = FAMILIES.get(locale, {})
     for family, variants in families.items():
@@ -414,6 +493,10 @@ def main():
                     pending.append((locale, key, text))
                 if key in COUNT_KEYS.get(locale, {}) and "#" not in text:
                     pending.append((locale, key, text))
+                base = re.sub(r"(_[a-z]+)$", "", key)
+                for suffix in SUFFIX_VARIANTS.get(locale, {}).get(base, {}):
+                    if base + suffix not in strings_keys:
+                        pending.append((locale, base + suffix, "missing gender suffix variant"))
                 # every count slot needs its plural families in the same locale
                 for family in set(re.findall(r":#([A-Za-z0-9_]+)\}", text)):
                     if not any(k.startswith(family + "_") for k in strings_keys):

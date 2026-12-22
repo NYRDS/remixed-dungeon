@@ -21,7 +21,7 @@
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon oleh NYRDS berdasarkan pixel Dungeon sumber oleh Watabou. sumber</string>
     <string name="Accuracy_Decreased">Kenapa aku berpikir bisa menggunakan {0}? Alat salah, tangan pun salah!</string>
-    <string name="Accuracy_DecreasedDoctor">Setiap ayunan %s ini menyebarkan ketidaksempurnaan. Gergaji Tulang saya menyembuhkan... ini justru menginfeksi.</string>
+    <string name="Accuracy_DecreasedDoctor">Setiap ayunan {0} ini menyebarkan ketidaksempurnaan. Gergaji Tulang saya menyembuhkan... ini justru menginfeksi.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Tangan telanjang mencemari teknik saya. Tanpa potongan bersih Gergaji, ambisi saya membusuk menjadi kekacauan.</string>
     <string name="Acidic_Desc">Arachnida raksasa ini adalah makhluk yang menghindari serangan jarak dekat dengan segala cara, menembak duri bergerigi yang melumpuhkan dari jarak jauh.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -77,7 +77,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="ArmorKit_Info">Menggunakan kit alat dan bahan kecil ini, siapa pun dapat mengubah baju besi apa pun menjadi \&quot;baju besi epik\&quot;, yang akan menyimpan semua properti dari baju besi asli, tetapi juga akan memberikan pemakainya kemampuan khusus tergantung pada kelasnya. Tidak diperlukan keahlian menjahit, pengerjaan kulit, atau pandai besi.</string>
     <string name="ArmorKit_Name">Perlengkapan zirah</string>
     <string name="ArmorKit_SelectArmor">Pilih zirah untuk ditingkatkan</string>
-    <string name="ArmorKit_Upgraded">Anda mengaplikasikan perlengkapan zirah untuk meningkatkan %s Anda</string>
+    <string name="ArmorKit_Upgraded">Anda mengaplikasikan perlengkapan zirah untuk meningkatkan {0} Anda</string>
     <string name="Armor_EquipCursed"> {0} anda mengencangkan dirinya di sekeliling anda dengan menyakitkan</string>
     <string name="Armor_Glyph">glif</string>
     <string name="Armor_Identify">sekarang Anda sudah mengenal {0:obj} Anda dengan cukup baik untuk mengenalinya. Ini adalah {1}.</string>
@@ -97,7 +97,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Armor_Info8">
 \n\nAnda dapat merasakan sihir jahat meliputi %s ini.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Anda tidak akan berpikir ini hanyalah patung jelek lainnya. Bukan hanya mata merah berkilaunya saja, tapi tidak ada orang yang akan meletakkan _%s_ asli di benda seperti ini.</string>
+    <string name="ArmoredStatue_Desc">Anda tidak akan berpikir ini hanyalah patung jelek lainnya. Bukan hanya mata merah berkilaunya saja, tapi tidak ada orang yang akan meletakkan _{0:obj}_ asli di benda seperti ini.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">patung tersihir</string>
     <string name="ArmoredStatue_Name_Objective">patung tersihir</string>
@@ -302,7 +302,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Blacksmith_Desc">Troll pandai besi ini terlihat sama dengan troll lainnya. Ia pendek dan kurus, dan kulitnya menyerupai baru baik warna maupun teksturnya. Ia sedang mengutak-atik dengan alat kecil yang tidak proporsional.</string>
     <string name="Blacksmith_GetLost">Saya sedang sibuk. Pergilah!</string>
     <string name="Blacksmith_Gold1">Hei manusia! Kau ingin berguna, kan? Ambil kapak ini dan carikan aku _Biji emas hitam_, _15 buah_sudah cukup harusnya. Apa maksudmu, bagaimana saya membayarnya? Kau rakus...\nOk, ok, aku tidak punya uang untuk membayarmu, tapi aku bisa membuatkan sesuatu untukmu. Anggap saja kau beruntung, aku satu-satunya pandai besi didaerah ini.</string>
-    <string name="Blacksmith_LooksBetter">Anda 1%s lebih terlihat membaik sekarang</string>
+    <string name="Blacksmith_LooksBetter">Anda 1{0} lebih terlihat membaik sekarang</string>
     <string name="Blacksmith_Name">troll pandai besi</string>
     <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Apa kau bercanda? Dimana kapak ku?!</string>
@@ -347,7 +347,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Bowknot_Info">Sebuah pita cantik merah muda, berkilau terikat pada sebuah simpul dan tersambung ke sebuah pin rambut.</string>
     <string name="Bowknot_Name">Ikatan simpul</string>
     <string name="Brute_Desc">Gnoll besar adalah yang terbesar, terkuat dan tertangguh dari gnoll lainnya. Saat sedikit terluka, mereka akan mengamuk, menyebabkan serangan lebih besar ke musuh mereka.</string>
-    <string name="Brute_Enraged">%s menjadi marah!</string>
+    <string name="Brute_Enraged">{0} menjadi marah!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">gnoll besar</string>
     <string name="Brute_Name_Objective">gnoll besar</string>
@@ -392,7 +392,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Carcass_Info">sisa-sisa %s yang benar-benar mati.</string>
     <string name="Carcass_Kick">%s ini sudah benar-benar mati, tidak perlu menendangnya lagi.</string>
     <string name="Carcass_Name">bangkai %s</string>
-    <string name="Carcass_Necromancy">\&quot;Kamu telah membangkitkan mayat %s!\&quot;</string>
+    <string name="Carcass_Necromancy">\&quot;Kamu telah membangkitkan mayat {0}!\&quot;</string>
     <string name="Carcass_Necromancy_Failed">\&quot;Upaya Anda untuk menghidupkan mayat %s gagal!\&quot;</string>
     <string name="Carcass_SelectItem">Pilih sebuah item</string>
     <string name="Carcass_TooFarToDissect">Anda perlu lebih dekat untuk membedah bangkai.</string>
@@ -484,7 +484,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Char_Kill">{0} membunuh Anda...</string>
     <string name="Char_Name">monster</string>
     <string name="Char_Name_Objective">monster</string>
-    <string name="Char_OutParalysis">Rasa sakit mengeluarkan %s dari kelumpuhan</string>
+    <string name="Char_OutParalysis">Rasa sakit mengeluarkan {0:obj} dari kelumpuhan</string>
     <string name="Char_SmbMissed">{0} {1} serangan {2}</string>
     <string name="Char_StaAmok">amukan</string>
     <string name="Char_StaBleeding">berdarah</string>
@@ -896,7 +896,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Gold_Name">emas</string>
     <string name="GoldenKey_Info">Takik pada kunci emas ini kecil dan rumit. Mungkin itu bisa membuka peti yang di kunci?</string>
     <string name="GoldenKey_Name">kunci emas</string>
-    <string name="GoldenStatue_Desc">Sangat sulit dipercaya bahwa, patung hebat ini bukanlah hanya dekorasi, melainkan sebuah makhluk jahat yang menunggu petualang yang tidak menyadarinya. Di pandangan pertama Anda dapat meyakinkan diri bahwa _%s_ nya itu hanya bagian dari lengannya.</string>
+    <string name="GoldenStatue_Desc">Sangat sulit dipercaya bahwa, patung hebat ini bukanlah hanya dekorasi, melainkan sebuah makhluk jahat yang menunggu petualang yang tidak menyadarinya. Di pandangan pertama Anda dapat meyakinkan diri bahwa _{0}_ nya itu hanya bagian dari lengannya.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">patung emas</string>
     <string name="GoldenStatue_Name_Objective">patung emas</string>
@@ -1440,7 +1440,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Mob_Desc">Deskripsi sebenarnya akan datang!</string>
     <string name="Mob_Died">Anda mendengar ada sesuatu mati di kejauhan</string>
     <string name="Mob_GoingTo">Sudah dalam perjalanan!</string>
-    <string name="Mob_ItemUse">%1$s menggunakan %2$s</string>
+    <string name="Mob_ItemUse">{0} menggunakan {1:obj}</string>
     <string name="Mob_PetDied">Hewan peliharaanmu mati: {0}</string>
     <string name="Mob_ReadyForOrder">{0} siap untuk pesanan Anda.</string>
     <string name="Mob_StaAmokStatus">%1$s ini mengamuk</string>
@@ -1532,7 +1532,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="No_Valid_Cell">Tidak ada sel yang cocok di dekatnya.</string>
     <string name="OozeBuff_Info">Cairan kaustik menggerogoti daging!</string>
     <string name="OozeBuff_Name">cairan kaustik</string>
-    <string name="Ooze_Death">%s membunuhmu...</string>
+    <string name="Ooze_Death">{0} membunuhmu...</string>
     <string name="Order_Info">Dengan konsentrasi yang tepat, pesanan Anda hampir tidak dapat disangkal.</string>
     <string name="Order_Name">Memesan</string>
     <string name="Order_Resist">Beraninya kamu?!!</string>
@@ -1731,11 +1731,11 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Potion_FoodRefreshed">Sekarang %s kelihatannya dapat dimakan</string>
     <string name="Potion_Harmfull">Ramuan berbahaya!</string>
     <string name="Potion_Info">Botol ini terisi dengan cairan %s yang berputar-putar. Siapa yang tahu apa yang akan terjadi saat diminum atau dilempar?</string>
-    <string name="Potion_ItemFliesAway">%s hanya terbang pergi dari tangan Anda.</string>
+    <string name="Potion_ItemFliesAway">{0} hanya terbang pergi dari tangan Anda.</string>
     <string name="Potion_MoistenUseless">Sepertinya Anda hanya membuang ramuan ini.</string>
     <string name="Potion_Name">Ramuan %s</string>
     <string name="Potion_No">Tidak, saya berubah pikiran</string>
-    <string name="Potion_RuneDissaperaed">Rune menghilang dari %s</string>
+    <string name="Potion_RuneDissaperaed">Rune menghilang dari {0}</string>
     <string name="Potion_SelectForMoisten">Pilih item untuk dibasahi</string>
     <string name="Potion_Shatter">Botolnya pecah dan cairan %s terpercik dengan tidak membahayakan</string>
     <string name="Potion_SureDrink">Apa Anda yakin untuk meminum ini? Di kebanyakan keadaan Anda harusnya melemparkan ramuan seperti ini ke musuh Anda.</string>
@@ -1953,7 +1953,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="ScrollOfIdentify_Name">Gulungan identifikasi</string>
     <string name="ScrollOfLullaby_Info">Melodi yang menenangkan akan membuat semua makhluk di bidang pandang Anda tertidur lelap, memberi Anda kesempatan untuk melarikan diri atau melakukan serangan mendadak pada mereka.</string>
     <string name="ScrollOfLullaby_Info1">Gulungan itu mengucapkan melodi yang menenangkan.</string>
-    <string name="ScrollOfLullaby_Info2">Gulungan mengucapkan melodi yang menenangkan dan %s tertidur!</string>
+    <string name="ScrollOfLullaby_Info2">Gulungan mengucapkan melodi yang menenangkan dan {0} tertidur!</string>
     <string name="ScrollOfLullaby_Info3">Gulungan itu mengucapkan melodi yang menenangkan dan monster-monster itu tertidur!</string>
     <string name="ScrollOfLullaby_Name">Gulungan Nina Bobo</string>
     <string name="ScrollOfMagicMapping_Info">Saat gulungan ini dibaca, gambar kejernihan kristal akan terukir ke dalam memori Anda, mengingatkan Anda tentang tata letak level yang tepat dan mengungkapkan semua rahasia tersembunyi. Lokasi item dan makhluk akan tetap tidak diketahui.</string>
@@ -1985,16 +1985,16 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
   lokasi lain dari tingkat.</string>
     <string name="ScrollOfTerror_Info">Kilatan lampu merah akan membanjiri semua makhluk di bidang pandang Anda dengan teror, dan mereka akan berbalik dan melarikan diri. Menyerang musuh yang melarikan diri akan menghilangkan efeknya.</string>
     <string name="ScrollOfTerror_Info1">Gulungan itu memancarkan kilatan cahaya merah yang cemerlang</string>
-    <string name="ScrollOfTerror_Info2">Gulungan memancarkan kilatan cahaya merah yang cemerlang dan %s melarikan diri!</string>
+    <string name="ScrollOfTerror_Info2">Gulungan memancarkan kilatan cahaya merah yang cemerlang dan {0} melarikan diri!</string>
     <string name="ScrollOfTerror_Info3">Gulungan itu memancarkan kilatan cahaya merah yang cemerlang dan monster-monster itu melarikan diri!</string>
     <string name="ScrollOfTerror_Name">Gulungan Teror</string>
     <string name="ScrollOfUpgrade_Info">gulungan ini akan meningkatkan satu item, meningkatkan kualitasnya. Sebuah tongkat akan meningkatkan kekuatan dan jumlahnya dari casnya ; senjata menimbulkan lebih banyak kerusakan atau menemukan tandanya lebih sering;zirah akan menangkis pukulan tambahan; efek cincin pada nya pemakainya akan meningkat. senjata dan zirah juga akan membutuhkan lebih sedikit kekuatan untuk digunakan, dan kutukan apa pun pada item itu akan diangkat.</string>
     <string name="ScrollOfUpgrade_InvTitle">Pilih item untuk ditingkatkan</string>
-    <string name="ScrollOfUpgrade_LooksBetter">Anda 1%s lebih terlihat membaik sekarang</string>
+    <string name="ScrollOfUpgrade_LooksBetter">Anda 1{0} lebih terlihat membaik sekarang</string>
     <string name="ScrollOfUpgrade_Name">Gulungan peningkatan</string>
     <string name="ScrollOfWeaponUpgrade_Info">Gulungan ini akan meningkatkan senjata jarak dekat, meningkatkan kualitasnya. Berbeda dengan Gulungan peningkatan biasa, versi khusus ini tidak akan pernah menghancurkan sihir pada senjata. Sebaliknya, ia mampu mengilhami senjata yang tidak disihir dengan sihir acak.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Pilih Senjata Untuk Di Tingkatkan</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">Anda 1%s lebih terlihat membaik sekarang</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">Anda 1{0} lebih terlihat membaik sekarang</string>
     <string name="ScrollOfWeaponUpgrade_Name">Gulungan meningkatkan senjata</string>
     <string name="Scroll_ACRead">BACA</string>
     <string name="Scroll_Blinded">Anda tidak dapat membaca gulungan saat dibutakan</string>
@@ -2143,14 +2143,14 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="SpeedBuff_Info">Kelincahan dan energi memancar dari tubuh, dan gerakan terasa lebih cepat dari biasanya.</string>
     <string name="SpeedBuff_Name">Kecepatan</string>
     <string name="SpellBook_Info">Itu mungkin terlihat seperti kumpulan bermacam macam halaman yang disatukan dan menjadi buku yang sesungguhnya. kamu mungkin dapat mengeluarkan sesuatu darinya bila kamu menaruh perhatian penuh kepadanya</string>
-    <string name="SpellBook_Info_Identified">Dengan halaman halaman ini kamu sudah menemukan kalimat utuh dari mantra\&quot;%1$s\&quot;.\n\&quot;%2$s\&quot;</string>
+    <string name="SpellBook_Info_Identified">Dengan halaman halaman ini kamu sudah menemukan kalimat utuh dari mantra\&quot;{0}\&quot;.\n\&quot;{1}\&quot;</string>
     <string name="SpellBook_Name">Buku Mantra</string>
     <string name="Spell_SelectACell">pilih sel target</string>
     <string name="Spell_SelectAChar">Pilih makhluk target.</string>
     <string name="Spells_NotEnoughSP">Kamu tidak memiliki cukup mana untuk merapal mantra \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">Anda tidak dapat melakukan %s saat jiwa Anda terpisah dari tubuh.</string>
     <string name="Spells_NotTooFast">%s belum siap digunakan</string>
-    <string name="Spells_SummonLimitReached">%1$s: batas pemanggilan tercapai (Batas saat ini: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: batas pemanggilan tercapai (Batas saat ini: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">zirah ini terbuat dari kitin laba-laba tua dan beberapa jenis pakaian. yang paling mengejutkan, ternyata masih mengandung fungsi kelenjar laba-laba. jika Anda menekan lempengan cukup keras, kemudian mereka menembak jaring. Dan sol bergerigi memungkinkan Anda untuk bergerak bebas di jenis jaring seperti itu.</string>
     <string name="SpiderArmor_Name">zirah laba-laba</string>
@@ -2231,7 +2231,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="StartScene_Warning">Permainan kamu saat ini akan di hapus.</string>
     <string name="StartScene_WinGame">Untuk membuka \&quot;Tantangan\&quot;, menangkan permainan dengan karakter kelas apapun</string>
     <string name="StartScene_Yes">Iya, mulai permainan baru</string>
-    <string name="Statue_Desc">Anda akan berpikir ini hanyalah patung jelek lainnya dari dungeon ini, tapi mata merah berkilaunya membuka kedoknya. Walaupun patungnya sendiri terbuat dari batu,  _%s_, yang dipegannya, terlihat nyata.</string>
+    <string name="Statue_Desc">Anda akan berpikir ini hanyalah patung jelek lainnya dari dungeon ini, tapi mata merah berkilaunya membuka kedoknya. Walaupun patungnya sendiri terbuat dari batu,  _{0}_, yang dipegannya, terlihat nyata.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">patung tersihir</string>
     <string name="Statue_Name_Objective">patung tersihir</string>
@@ -2506,14 +2506,14 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Weapon_Incompatible">Interaksi dari berbagai tipe sihir telah mantra di senjata ini!</string>
     <string name="Web_Info">Semua disini tertutup sarang laba-laba tebal</string>
     <string name="Weightstone_ACApply">TERAPKAN</string>
-    <string name="Weightstone_Accurate">kamu menyeimbangkan %s mu membuatnya lebih akurat</string>
-    <string name="Weightstone_Fast">kamu menyeimbangkan %s mu membuatnya lebih cepat</string>
+    <string name="Weightstone_Accurate">kamu menyeimbangkan {0} mu membuatnya lebih akurat</string>
+    <string name="Weightstone_Fast">kamu menyeimbangkan {0} mu membuatnya lebih cepat</string>
     <string name="Weightstone_Info">Dengan pemberat, kamu dapat menyeimbangkan senjata jarak dekatmu untuk meningkatkan kecepatan atau akurasinya</string>
     <string name="Weightstone_Name">pemberat</string>
     <string name="Weightstone_Select">Pilih senjata yang akan diseimbangkan</string>
     <string name="Weightstone_WndAccuracy">Untuk akurasi</string>
     <string name="Weightstone_WndCancel">Lupakan</string>
-    <string name="Weightstone_WndChoice">Bagaimana Anda ingin menyeimbangkan %s Anda?</string>
+    <string name="Weightstone_WndChoice">Bagaimana Anda ingin menyeimbangkan {0} Anda?</string>
     <string name="Weightstone_WndSpeed">Untuk kecepatan</string>
     <string name="Welcome_Ok">Ok!</string>
     <string name="Welcome_Text_30_1">
@@ -2654,7 +2654,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WndInfoCell_Nothing">Tak ada apa-apa di sini.</string>
     <string name="WndInfoItem_Chest">Peti</string>
     <string name="WndInfoItem_CrystalChest">Peti Kristal</string>
-    <string name="WndInfoItem_Inside">Anda dapat melihat %s di dalamnya, tapi untuk membukanya Anda butuh kunci emas.</string>
+    <string name="WndInfoItem_Inside">Anda dapat melihat {0} di dalamnya, tapi untuk membukanya Anda butuh kunci emas.</string>
     <string name="WndInfoItem_LockedChest">Peti terkunci</string>
     <string name="WndInfoItem_NeedKey">Tapi untuk membukanya Anda butuh kunci emas.</string>
     <string name="WndInfoItem_Owner">Kuburan kuno ini mungkin menyimpan sesuatu yang berguna, tapi penunggunya adalah sesuatu yang harus diperiksa.</string>
@@ -2669,7 +2669,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WndItemAlchemy_ExecuteRecipe">Jalankan Resep</string>
     <string name="WndItemAlchemy_NoRecipes">Tidak ada resep tersedia dengan item ini dan inventaris Anda saat ini.</string>
     <string name="WndItemAlchemy_SelectRecipe">Pilih resep</string>
-    <string name="WndItemAlchemy_Title">Resep alkimia dengan %s</string>
+    <string name="WndItemAlchemy_Title">Resep alkimia dengan {0}</string>
     <string name="WndItemAlchemy_Transmute">Transmutasi</string>
     <string name="WndJournal_Levels">Level</string>
     <string name="WndJournal_Logbook">Buku catatan</string>

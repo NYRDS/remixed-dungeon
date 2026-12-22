@@ -20,7 +20,7 @@
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901;丘比</string>
     <string name="AboutScene_Txt_Intro">混合地牢是由NYRDS以Watabou的Pixel Dungeon源碼為基礎制作的。</string>
     <string name="Accuracy_Decreased">為什麼我會認為我能使用{0}？錯誤的工具，錯誤的手法！</string>
-    <string name="Accuracy_DecreasedDoctor">每次揮動這個%s都會散播不完美。我的骨鋸能治癒……這個卻會感染。</string>
+    <string name="Accuracy_DecreasedDoctor">每次揮動這個{0}都會散播不完美。我的骨鋸能治癒……這個卻會感染。</string>
     <string name="Accuracy_DecreasedDoctorBareHands">赤手空拳會污染我的技術。沒有鋸子的乾淨切割，我的瞄準就會淪為混亂的混沌。</string>
     <string name="Acidic_Desc">這些巨大的節肢類惡魔生物會盡可能的避免近距離戰鬥，並且在遠處射出能致殘的鋸齒尖刺。</string>
     <string name="Acidic_Gender">masculine</string>
@@ -75,7 +75,7 @@
     <string name="ArmorKit_Info">使用這配件包裡的工具和材料，任何人都能將任意防具打造成 \&quot;史詩護甲\&quot;，它會繼承原護甲的所有屬性，並依據職業為穿戴者提供一個特殊能力。完全無需裁縫、製皮或打鐵。</string>
     <string name="ArmorKit_Name">護甲改造包</string>
     <string name="ArmorKit_SelectArmor">選擇升級一件護甲</string>
-    <string name="ArmorKit_Upgraded">您將護甲升級包用以提升您的%s</string>
+    <string name="ArmorKit_Upgraded">您將護甲升級包用以提升您的{0}</string>
     <string name="Armor_EquipCursed">你的{0}緊緊的束縛著你，讓你疼痛無比！</string>
     <string name="Armor_Glyph">附魔刻印</string>
     <string name="Armor_Identify">你現在已經熟悉了{0:obj}的性質，以致能夠自行鑒定它。這件裝備是{1}</string>
@@ -93,7 +93,7 @@
     <string name="Armor_Info8">
 您能感受到 %s 中潛伏著一股惡意的魔力。</string>
     <string name="Armor_ToString">%1$s : %2$d</string>
-    <string name="ArmoredStatue_Desc">你無法相信這只是地牢另一座醜陋的雕像。不僅因為它眼中發著紅光，事實上，如果它只是一座雕像的話，不會有人把真正的_%s_放在它身上。</string>
+    <string name="ArmoredStatue_Desc">你無法相信這只是地牢另一座醜陋的雕像。不僅因為它眼中發著紅光，事實上，如果它只是一座雕像的話，不會有人把真正的_{0:obj}_放在它身上。</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">活化石像</string>
     <string name="ArmoredStatue_Name_Objective">活化石像</string>
@@ -302,7 +302,7 @@
     <string name="Blacksmith_Desc">這只巨魔看起來和任何其他巨魔一樣：又高又瘦，皮膚的色澤和紋理看起來就像石頭一樣。這位巨魔鐵匠正拿著一把與他體型不相稱的小錘子不停地修補。</string>
     <string name="Blacksmith_GetLost">我很忙，快滾吧！</string>
     <string name="Blacksmith_Gold1">嘿，人類！想要做個有用點的人嗎？拿著這個鎬子給我挖點_暗金礦_，只要_15塊_。什麼？我要如何報答你？你……真是貪婪。 好吧，好吧，我沒錢付給你，但我可以給你鍛造。想想你有多走運吧，我可是這附近唯一的鐵匠。</string>
-    <string name="Blacksmith_LooksBetter">你的 %s 看起來更強大了</string>
+    <string name="Blacksmith_LooksBetter">你的 {0} 看起來更強大了</string>
     <string name="Blacksmith_Name">巨魔鐵匠</string>
     <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">你在逗我玩嗎？我的鎬子呢？</string>
@@ -348,7 +348,7 @@
     <string name="Bowknot_Info">一個美麗閃亮的粉色絲帶打成了一個結，系在了一個發夾上。</string>
     <string name="Bowknot_Name">蝴蝶結</string>
     <string name="Brute_Desc">暴徒是豺狼人中體型最為巨大，最為強壯，最為堅韌的。當受到嚴重的傷害時，他們會變得狂暴，對他們的敵人造成大量傷害。</string>
-    <string name="Brute_Enraged">%s被激怒了！</string>
+    <string name="Brute_Enraged">{0}被激怒了！</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">豺狼暴徒</string>
     <string name="Brute_Name_Objective">豺狼暴徒</string>
@@ -393,7 +393,7 @@
     <string name="Carcass_Info">已死亡%s的殘骸。</string>
     <string name="Carcass_Kick">這隻%s已經完全死了,沒有必要再踢它。</string>
     <string name="Carcass_Name">%s 的遺骸</string>
-    <string name="Carcass_Necromancy">你已復活了%s 的屍體！</string>
+    <string name="Carcass_Necromancy">你已復活了{0} 的屍體！</string>
     <string name="Carcass_Necromancy_Failed">你嘗試復活%s 的屍體失敗了！</string>
     <string name="Carcass_SelectItem">選擇一個物品</string>
     <string name="Carcass_TooFarToDissect">你需要離得更近才能解剖屍體。</string>
@@ -485,7 +485,7 @@
     <string name="Char_Kill">{0}殺了你......</string>
     <string name="Char_Name">怪物</string>
     <string name="Char_Name_Objective">怪物</string>
-    <string name="Char_OutParalysis">疼痛使%s的麻痺解除了</string>
+    <string name="Char_OutParalysis">疼痛使{0:obj}的麻痺解除了</string>
     <string name="Char_SmbMissed">{0}{1}了{2} 的攻擊</string>
     <string name="Char_StaAmok">狂亂</string>
     <string name="Char_StaBleeding">流血</string>
@@ -917,7 +917,7 @@
     <string name="Gold_Name">金幣</string>
     <string name="GoldenKey_Info">這把金鑰匙的凸凹紋路很精密，也許能解開些寶箱的鎖？</string>
     <string name="GoldenKey_Name">金鑰匙</string>
-    <string name="GoldenStatue_Desc">雖然難以置信，但這尊瑰麗的雕像不僅僅是個裝飾品，而是對掉以輕心的冒險者懷有深深惡意的生物。你發誓當你第一眼看到它時，那把_%s_只是它手臂的一部分。</string>
+    <string name="GoldenStatue_Desc">雖然難以置信，但這尊瑰麗的雕像不僅僅是個裝飾品，而是對掉以輕心的冒險者懷有深深惡意的生物。你發誓當你第一眼看到它時，那把_{0}_只是它手臂的一部分。</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">金制雕像</string>
     <string name="GoldenStatue_Name_Objective">金制雕像</string>
@@ -1465,7 +1465,7 @@
     <string name="Mob_Desc">真正的說明即將到來！</string>
     <string name="Mob_Died">你聽到有什麼東西在遠處死去了</string>
     <string name="Mob_GoingTo">已經在路上了！</string>
-    <string name="Mob_ItemUse">%1$s 使用 %2$s</string>
+    <string name="Mob_ItemUse">{0} 使用 {1:obj}</string>
     <string name="Mob_PetDied">你的寵物死了：{0}</string>
     <string name="Mob_ReadyForOrder">{0}準備好接受你的命令了。</string>
     <string name="Mob_StaAmokStatus">這個 %1$s 正在發狂</string>
@@ -1556,7 +1556,7 @@
     <string name="No_Valid_Cell">沒有召喚的空間</string>
     <string name="OozeBuff_Info">腐蝕性黏液正在侵蝕血肉！</string>
     <string name="OozeBuff_Name">腐蝕黏液</string>
-    <string name="Ooze_Death">%s殺了您……</string>
+    <string name="Ooze_Death">{0}殺了您……</string>
     <string name="Order_Info">適當專注下，你的命令幾乎無可否認。</string>
     <string name="Order_Name">Order</string>
     <string name="Order_Resist">你好大的膽子！</string>
@@ -1757,11 +1757,11 @@
     <string name="Potion_FoodRefreshed">%s現在看起來能吃了。</string>
     <string name="Potion_Harmfull">這個藥水是有害的！</string>
     <string name="Potion_Info">這個瓶子裏裝著不斷旋轉的%s液體。誰知道飲用或投擲它時會怎麼樣呢？</string>
-    <string name="Potion_ItemFliesAway">%s從你的手中飄走了。</string>
+    <string name="Potion_ItemFliesAway">{0}從你的手中飄走了。</string>
     <string name="Potion_MoistenUseless">看起來你只是在浪費這瓶藥水。</string>
     <string name="Potion_Name">%s藥水</string>
     <string name="Potion_No">不，我改主意了</string>
-    <string name="Potion_RuneDissaperaed">符文從%s上消失了。</string>
+    <string name="Potion_RuneDissaperaed">符文從{0}上消失了。</string>
     <string name="Potion_SelectForMoisten">選擇你要浸潤的物品</string>
     <string name="Potion_Shatter">瓶子碎裂開來，%s色液體無害地濺出了。</string>
     <string name="Potion_SureDrink">你真的確認你想要喝這瓶藥水嗎？在大多數情況下你應該將這種藥水扔向你的敵人。</string>
@@ -1980,7 +1980,7 @@
     <string name="ScrollOfIdentify_Name">鑒定卷軸</string>
     <string name="ScrollOfLullaby_Info">一段舒緩的旋律會讓你視野中的所有敵人陷入沈睡中，讓你有機會逃跑或是突襲他們。</string>
     <string name="ScrollOfLullaby_Info1">這張卷軸發出了一種舒緩的旋律。</string>
-    <string name="ScrollOfLullaby_Info2">這張卷軸發出了一種舒緩的旋律使%s陷入了沈睡！</string>
+    <string name="ScrollOfLullaby_Info2">這張卷軸發出了一種舒緩的旋律使{0}陷入了沈睡！</string>
     <string name="ScrollOfLullaby_Info3">這張卷軸發出了一種舒緩的旋律使怪物陷入了沈睡！</string>
     <string name="ScrollOfLullaby_Name">催眠卷軸</string>
     <string name="ScrollOfMagicMapping_Info">讀了這張卷軸後，你清楚知道了這層的地形、陷阱、隱藏門。但你不知道這層有什麼怪物和物品。</string>
@@ -2010,16 +2010,16 @@
     <string name="ScrollOfTeleportation_Teleport2">眨眼之間 {0:obj} 就被傳送到該層的另一個位置。</string>
     <string name="ScrollOfTerror_Info">發出紅光，恐懼敵人。攻擊它們會使恐懼失效。</string>
     <string name="ScrollOfTerror_Info1">這卷軸造成了一道紅色的光芒</string>
-    <string name="ScrollOfTerror_Info2">這卷軸造成了一道紅色的光芒，%s逃跑了！</string>
+    <string name="ScrollOfTerror_Info2">這卷軸造成了一道紅色的光芒，{0}逃跑了！</string>
     <string name="ScrollOfTerror_Info3">這卷軸造成了一道紅色的光芒，怪物們逃跑了！</string>
     <string name="ScrollOfTerror_Name">恐懼卷軸</string>
     <string name="ScrollOfUpgrade_Info">強化一件物品。將使法杖效果更強並增加最大充能數；武器傷害更高並提高命中；護甲會提供更高的防禦效果；戒指效果會更好。同時也會降低武器和防具的重量以及驅除物品上的詛咒。</string>
     <string name="ScrollOfUpgrade_InvTitle">選擇升級一件裝備</string>
-    <string name="ScrollOfUpgrade_LooksBetter">你的%s看起來更強大了</string>
+    <string name="ScrollOfUpgrade_LooksBetter">你的{0}看起來更強大了</string>
     <string name="ScrollOfUpgrade_Name">升級卷軸</string>
     <string name="ScrollOfWeaponUpgrade_Info">只能強化武器的升級卷軸，但能為其附魔或保留其原來的附魔。</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">選擇強化一件武器</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">你的%s看起來更強大了</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">你的{0}看起來更強大了</string>
     <string name="ScrollOfWeaponUpgrade_Name">武器強化卷軸</string>
     <string name="Scroll_ACRead">閱讀</string>
     <string name="Scroll_Blinded">您暫時失明，不能閱讀</string>
@@ -2168,14 +2168,14 @@
     <string name="SpeedBuff_Info">身體散發出活力和能量，動作感覺比平常更快。</string>
     <string name="SpeedBuff_Name">速度</string>
     <string name="SpellBook_Info">它看起來更像是各種頁面縫在一起拼湊的，而不是一本實際的書。如果您付出足夠的時間的話，您也許可以從中獲益。</string>
-    <string name="SpellBook_Info_Identified">閱覽完這些頁面你發現\&quot;%1$s\&quot;術式的全文.\n\&quot; %2$s \&quot;</string>
+    <string name="SpellBook_Info_Identified">閱覽完這些頁面你發現\&quot;{0}\&quot;術式的全文.\n\&quot; {1} \&quot;</string>
     <string name="SpellBook_Name">魔法書殘頁</string>
     <string name="Spell_SelectACell">選擇一個位置</string>
     <string name="Spell_SelectAChar">選擇一個目標生物</string>
     <string name="Spells_NotEnoughSP">你沒有足夠的瑪那來釋放 \&quot;%1$s\&quot; 這個技能</string>
     <string name="Spells_NotInOwnBody">當你的靈魂與身體分離時，你不能%s。</string>
     <string name="Spells_NotTooFast">%s 沒有準備好使用</string>
-    <string name="Spells_SummonLimitReached">%1$s: 召喚上限提升 (最大值: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: 召喚上限提升 (最大值: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">這種鎧甲是由一些老蜘蛛屍體和一些奇怪的布料組成的。令人驚訝的是，它裏面依然包含著蜘蛛的吐絲功能。只要它受到足夠的力量就能噴出網來。此外這蜘蛛腳一樣的鞋子能讓你在網上自由移動。</string>
     <string name="SpiderArmor_Name">蜘蛛護甲</string>
@@ -2256,7 +2256,7 @@
     <string name="StartScene_Warning">您當前的所有進度會被清除。</string>
     <string name="StartScene_WinGame">使用任意角色完成遊戲來解鎖「挑戰」。</string>
     <string name="StartScene_Yes">是的，重新開始</string>
-    <string name="Statue_Desc">你以為這只是地牢裏的另一座醜陋的雕像，但它發出紅光的眼睛讓你放棄了剛才的想法。 盡管雕像本身是用石頭做的，但它手上握著_%s_，看起來像是真的。</string>
+    <string name="Statue_Desc">你以為這只是地牢裏的另一座醜陋的雕像，但它發出紅光的眼睛讓你放棄了剛才的想法。 盡管雕像本身是用石頭做的，但它手上握著_{0}_，看起來像是真的。</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">活化石像</string>
     <string name="Statue_Name_Objective">活化石像</string>
@@ -2530,14 +2530,14 @@
     <string name="Weapon_Incompatible">不同屬性魔法的沖突使得這把武器的附魔失去了效力！</string>
     <string name="Web_Info">這兒蓋滿了粘膩的網。</string>
     <string name="Weightstone_ACApply">使用</string>
-    <string name="Weightstone_Accurate">經過強化後，您的%s變得更加順手</string>
-    <string name="Weightstone_Fast">經過強化後，您的%s變得更加輕盈</string>
+    <string name="Weightstone_Accurate">經過強化後，您的{0}變得更加順手</string>
+    <string name="Weightstone_Fast">經過強化後，您的{0}變得更加輕盈</string>
     <string name="Weightstone_Info">使用強化石能令您的近戰武器攻速更快或者更精準。</string>
     <string name="Weightstone_Name">強化石</string>
     <string name="Weightstone_Select">選擇一件武器來強化</string>
     <string name="Weightstone_WndAccuracy">命中</string>
     <string name="Weightstone_WndCancel">算了</string>
-    <string name="Weightstone_WndChoice">您希望怎樣強化這件%s?</string>
+    <string name="Weightstone_WndChoice">您希望怎樣強化這件{0}?</string>
     <string name="Weightstone_WndSpeed">速度</string>
     <string name="Welcome_Ok">棒極了！</string>
     <string name="Welcome_Text_30_1">remix.30.1\n- 遊戲玩法:\n-- 狼人 subclass!\n-- 蝸牛!\n-- Chaos 物品進度削弱。\n-- 魔法藥水現在是普通藥水。\n-- 徽章現在可以在玩 DLC 時獲得(但不是 mods)。\n- 修復錯誤\n</string>
@@ -2658,7 +2658,7 @@
     <string name="WndInfoCell_Nothing">那裏甚麼也沒有。</string>
     <string name="WndInfoItem_Chest">寶箱</string>
     <string name="WndInfoItem_CrystalChest">水晶寶箱</string>
-    <string name="WndInfoItem_Inside">你能感覺到面有 %s，但是你需要一把金鑰匙才能打開這個寶箱。</string>
+    <string name="WndInfoItem_Inside">你能感覺到面有 {0}，但是你需要一把金鑰匙才能打開這個寶箱。</string>
     <string name="WndInfoItem_LockedChest">上鎖的寶箱</string>
     <string name="WndInfoItem_NeedKey">您需要一把金鑰匙來打開它。</string>
     <string name="WndInfoItem_Owner">這座墳墓裏可能有一些有用的東西，但它的主人肯定不太歡迎您深入探究。</string>
@@ -2673,7 +2673,7 @@
     <string name="WndItemAlchemy_ExecuteRecipe">執行配方</string>
     <string name="WndItemAlchemy_NoRecipes">沒有可用於此物品和你當前庫存可用的配方。</string>
     <string name="WndItemAlchemy_SelectRecipe">選擇配方</string>
-    <string name="WndItemAlchemy_Title">含 %s 的煉金配方</string>
+    <string name="WndItemAlchemy_Title">含 {0} 的煉金配方</string>
     <string name="WndItemAlchemy_Transmute">轉化</string>
     <string name="WndJournal_Levels">特殊地點</string>
     <string name="WndJournal_Logbook">地牢樓層日誌</string>

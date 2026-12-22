@@ -25,7 +25,7 @@ Lufix
 (oraz inni)</string>
     <string name="AboutScene_Txt_Intro">Remixed Pixel Dungeon stworzony przez NYRDS, bazuje na kodzie źródłowym Pixel Dungeon, napisanym przez Watabou.</string>
     <string name="Accuracy_Decreased">Dlaczego uważasz ze mogę używać {0}? Nieodpowiednie narzędzie w nieodpowiednich rękach!!</string>
-    <string name="Accuracy_DecreasedDoctor">Każdy cios z %s rozsiewa ułomność.. Piła chirurgiczna.. Leczy ta ułomność </string>
+    <string name="Accuracy_DecreasedDoctor">Każdy cios z {0:gen} rozsiewa ułomność.. Piła chirurgiczna.. Leczy ta ułomność </string>
     <string name="Accuracy_DecreasedDoctorBareHands">Gołe ręce nie są w moim stylu. Bez piły mam cela jak baba z wesela.</string>
     <string name="Acidic_Desc">Te ogromne pająkopodobne demoniczne kreatury unikają walki w zwarciu, by strzelając z oddali w swą ofiarę, kaleczyć ją ząbkowanymi kolcami.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -88,7 +88,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ArmorKit_Info">Używając tego zestawu małych narzędzi i materiałów, każdy może przemienić jakąkolwiek zbroję w \&quot;epicką zbroję\&quot;, która zachowa właściwości oryginalnego pancerza, ale też zapewni specjalną zdolność zależną od klasy postaci. Żadne umiejętności krawiectwa, garbowania skóry lub kowalstwa nie są wymagane.</string>
     <string name="ArmorKit_Name">zestaw narzędzi płatnerskich</string>
     <string name="ArmorKit_SelectArmor">Wybierz pancerz do ulepszenia</string>
-    <string name="ArmorKit_Upgraded">%s została ulepszona dzięki zestawowi narzędzi</string>
+    <string name="ArmorKit_Upgraded">Dzięki zestawowi narzędzi ulepszono: {0}</string>
     <string name="Armor_EquipCursed">twój {0} zaciska się boleśnie wokół ciebie</string>
     <string name="Armor_Glyph">glif</string>
     <string name="Armor_Identify">zaznajomiłeś się już wystarczająco z {0:obj}, aby go zidentyfikować. Jest to {1}.</string>
@@ -107,7 +107,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Armor_Info7b">, ponieważ jest to przeklęte, jesteś bezsilny w próbach usunięcia tego ze swego ciała.</string>
     <string name="Armor_Info8">\n\nMożesz odczuć mroczną magię przenikającą %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Nikt nigdy nie wątpił w to, że nie jest to kolejna zwykła rzeźba. Nie chodzi tu nawet o te świecące, czerwone oczy, ale o  _%s_, którego nikt o zdrowych zmysłach nie powierzyłby takiej statui.</string>
+    <string name="ArmoredStatue_Desc">Nikt nigdy nie wątpił w to, że nie jest to kolejna zwykła rzeźba. Nie chodzi tu nawet o te świecące, czerwone oczy, ale o  _{0:obj}_, którego nikt o zdrowych zmysłach nie powierzyłby takiej statui.</string>
     <string name="ArmoredStatue_Gender">masculine</string>
     <string name="ArmoredStatue_Name">ożywiony posąg</string>
     <string name="ArmoredStatue_Name_Gen">ożywionego posągu</string>
@@ -337,7 +337,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Blacksmith_Desc">Ten kowal trolli wygląda jak każdy troll: jest wysoki i chudy, jego skóra przypomina kamień z koloru jak i wyglądu. Kowal trolli pracuje z nieproporcjonalnie małymi narzędziami.</string>
     <string name="Blacksmith_GetLost">Jestem zajęty. Spadaj stąd!</string>
     <string name="Blacksmith_Gold1">Hej, człowieku! Chcesz się na coś przydać, hę? Weź ten kilof i wydobądź mi trochę _Rudy Mrocznego Złota_. Myślę, że _15 kawałków_ powinno wystarczyć. Jak ci mam zapłacić? Jesteś chciwy... \nDobrze, dobrze, nie mam złota by ci zapłacić, ale mogę odwalić dla ciebie trochę kowalskiej roboty! Uznaj siebie za szczęściarza, bo jestem jedynym kowalem w okolicy.</string>
-    <string name="Blacksmith_LooksBetter">%s zdecydowanie wygląda lepiej</string>
+    <string name="Blacksmith_LooksBetter">{0} zdecydowanie wygląda lepiej</string>
     <string name="Blacksmith_Name">kowal trolli</string>
     <string name="Blacksmith_Name_Gen">kowala trolli</string>
     <string name="Blacksmith_Name_Objective">kowala trolli</string>
@@ -390,7 +390,9 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Bowknot_Info">Piękna, różowa połyskująca wstążka zawiązana w kokardę i umieszczona na spince do włosów.</string>
     <string name="Bowknot_Name">Kokarda</string>
     <string name="Brute_Desc">Okrutnicy to najwięksi, najsilniejsi i najwytrzymalsi spośród wszystkich gnolli. Kiedy są ciężko ranni przechodzą w stan berserka, zadając jeszcze więcej obrażeń swym wrogom.</string>
-    <string name="Brute_Enraged">%s staje się wściekły!</string>
+    <string name="Brute_Enraged">{0} staje się wściekły!</string>
+    <string name="Brute_Enraged_f">{0} wpadła w szał!</string>
+    <string name="Brute_Enraged_n">{0} wpadło w szał!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">gnoll okrutnik</string>
     <string name="Brute_Name_Gen">gnolla okrutnika</string>
@@ -438,7 +440,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Carcass_Info">Szczątki totalnie martwego %s,</string>
     <string name="Carcass_Kick">%s jest totalnie martwy, nie ma powodu żeby to kopać.</string>
     <string name="Carcass_Name">Szczątki %s</string>
-    <string name="Carcass_Necromancy">Ożywiono zwłoki %s</string>
+    <string name="Carcass_Necromancy">Ożywiono zwłoki {0:gen}</string>
     <string name="Carcass_Necromancy_Failed">Twoja próba ożywienia zwłok %s zawiodła!</string>
     <string name="Carcass_SelectItem">Wybierz przedmiot</string>
     <string name="Carcass_TooFarToDissect">Musisz być bliżej, aby dokonać sekcji zwłok.</string>
@@ -547,7 +549,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Char_Name">potwór</string>
     <string name="Char_Name_Gen">potwora</string>
     <string name="Char_Name_Objective">potwora</string>
-    <string name="Char_OutParalysis">Ból sprawił, że %s został wyrwany z paraliżu</string>
+    <string name="Char_OutParalysis">Ból sprawił, że {0:obj} został wyrwany z paraliżu</string>
     <string name="Char_SmbMissed">{0} {1} atak {2:gen}</string>
     <string name="Char_StaAmok">amok</string>
     <string name="Char_StaBleeding">krwawienie</string>
@@ -1023,7 +1025,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Gold_Name">złoto</string>
     <string name="GoldenKey_Info">Wyszczerbienia na tym złotym kluczu są małe i intrygujące. Może otwierają zamek jakiejś skrzyni?</string>
     <string name="GoldenKey_Name">złoty klucz</string>
-    <string name="GoldenStatue_Desc">Aż trudno uwierzyć, że ten piękny posąg nie służy tylko do dekoracji, ale jest złośliwą kreaturą, która tylko czeka na nieprzygotowanego wędrowca. Na pierwszy rzut oka mógłbyś przysiąc, że _%s_ jest częścią jego ręki.</string>
+    <string name="GoldenStatue_Desc">Aż trudno uwierzyć, że ten piękny posąg nie służy tylko do dekoracji, ale jest złośliwą kreaturą, która tylko czeka na nieprzygotowanego wędrowca. Na pierwszy rzut oka mógłbyś przysiąc, że _{0}_ jest częścią jego ręki.</string>
     <string name="GoldenStatue_Gender">masculine</string>
     <string name="GoldenStatue_Name">złoty posąg</string>
     <string name="GoldenStatue_Name_Gen">złotego posągu</string>
@@ -1629,7 +1631,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Mob_FollowMe">Idę za tobą!</string>
     <string name="Mob_GoingTo">Nadchodzi!</string>
     <string name="Mob_Guarding">Strzegę tego miejsca!</string>
-    <string name="Mob_ItemUse">%1$s używa %2$s</string>
+    <string name="Mob_ItemUse">{0} używa {1:obj}</string>
     <string name="Mob_PetDied">Twój zwierzak zginął: {0}</string>
     <string name="Mob_ReadyForOrder">{0} gotowy na twoje rozkazy</string>
     <string name="Mob_StaAmokStatus">%1$s biegnie w szale</string>
@@ -1724,7 +1726,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="No_Valid_Cell">W pobliżu nie ma odpowiedniej komórki/miejsca.</string>
     <string name="OozeBuff_Info">Toksyczny Szlam pożera ścierwo!</string>
     <string name="OozeBuff_Name">Toksyczny Szlam</string>
-    <string name="Ooze_Death">%s zabił cię...</string>
+    <string name="Ooze_Death">{0} zabił cię...</string>
     <string name="Order_Info">Przy odpowiednim skupieniu twoje rozkazy są niemal niepodważalne!</string>
     <string name="Order_Name">Rozkaz</string>
     <string name="Order_Resist">Jak śmiesz?!!</string>
@@ -1941,11 +1943,11 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Potion_FoodRefreshed">%s teraz wygląda całkiem dobrze</string>
     <string name="Potion_Harmfull">Szkodliwy eliksir!</string>
     <string name="Potion_Info">Ta fiolka zawiera wirującą %s ciecz. Któż wie co się stanie po jej wypiciu lub rzuceniu?</string>
-    <string name="Potion_ItemFliesAway">%s odleciał w nieznane...</string>
+    <string name="Potion_ItemFliesAway">{0} odlatuje w nieznane...</string>
     <string name="Potion_MoistenUseless">Wygląda na to, że właśnie zmarnowałeś ten eliksir.</string>
     <string name="Potion_Name">%s eliksir</string>
     <string name="Potion_No">Nie, zmieniłem zdanie</string>
-    <string name="Potion_RuneDissaperaed">Runa zniknęła z %s.</string>
+    <string name="Potion_RuneDissaperaed">Runa zniknęła z {0:gen}.</string>
     <string name="Potion_SelectForMoisten">Wybierz przedmiot, który chcesz nasączyć miksturą.</string>
     <string name="Potion_Shatter">Fiolka roztrzaskuje się nieszkodliwie rozlewając %s ciecz</string>
     <string name="Potion_SureDrink">Jesteś pewien, że chcesz to wypić? Najrozsądniej będzie jeśli rzucisz tym we wrogów.</string>
@@ -2181,7 +2183,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ScrollOfIdentify_Name">Zwój Identyfikacji</string>
     <string name="ScrollOfLullaby_Info">Kojąco brzmiąca melodia zmorzy wszystkie istoty w zasięgu wzroku głębokim snem, dając ci szansę na ucieczkę, lub na atak z zaskoczenia.</string>
     <string name="ScrollOfLullaby_Info1">Zwój wyzwala kojącą melodię.</string>
-    <string name="ScrollOfLullaby_Info2">Zwój wyzwala kojącą melodię, sprawiając że %s zasypia!</string>
+    <string name="ScrollOfLullaby_Info2">Zwój wyzwala kojącą melodię, sprawiając że {0} zasypia!</string>
     <string name="ScrollOfLullaby_Info3">Zwój wyzwala kojącą melodię i wszystkie potwory wokół pogrążają się we śnie!</string>
     <string name="ScrollOfLullaby_Name">Zwój Kołysanki</string>
     <string name="ScrollOfMagicMapping_Info">Kiedy ten zwój zostanie przeczytany, krystalicznie czysty obraz poziomu Lochu, na którym aktualnie się znajdujesz, ujawni się w twej głowie, dając ci precyzyjną informację o pomieszczeniach i ukrytych obiektach na mapie. Pozycje wrogów i przedmiotów pozostają jednak ukryte.</string>
@@ -2211,16 +2213,16 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ScrollOfTeleportation_Teleport2">W mgnieniu oka przeniesiono {0:obj} w inne miejsce na poziomie.</string>
     <string name="ScrollOfTerror_Info">Błysk czerwonego światła przepełni wszystkie stworzenia w zasięgu wzroku nieopanowanym lękiem, sprawiając że rozpierzchną się one w popłochu. Atakowanie uciekającego przeciwnika przerwie efekt.</string>
     <string name="ScrollOfTerror_Info1">Zwój wyzwala jasny błysk czerwonego światła</string>
-    <string name="ScrollOfTerror_Info2">Zwój wyzwala jasny błysk czerwonego światła i sprawia że %s czmycha w popłochu!</string>
+    <string name="ScrollOfTerror_Info2">Zwój wyzwala jasny błysk czerwonego światła i sprawia że {0} czmycha w popłochu!</string>
     <string name="ScrollOfTerror_Info3">Zwój wyzwala jasny błysk czerwonego światła sprawiając że potwory czmychają w popłochu!</string>
     <string name="ScrollOfTerror_Name">Zwój Terroru</string>
     <string name="ScrollOfUpgrade_Info">Ten zwój ulepszy pojedynczy przedmiot, polepszając jego jakość. Kostur zyska większą moc i liczbę ładunków; broń będzie zadawać więcej obrażeń i stanie się bardziej celna; zbroja będzie mogła wchłaniać więcej obrażeń; efekt pierścienia zostanie spotęgowany. Bronie i zbroje będą wymagały mniej siły do użycia, a klątwy zostaną zdjęte z wybranego przedmiotu.</string>
     <string name="ScrollOfUpgrade_InvTitle">Wybierz przedmiot do ulepszenia</string>
-    <string name="ScrollOfUpgrade_LooksBetter">%s wygląda teraz zdecydowanie lepiej</string>
+    <string name="ScrollOfUpgrade_LooksBetter">{0} wygląda teraz zdecydowanie lepiej</string>
     <string name="ScrollOfUpgrade_Name">Zwój Ulepszenia</string>
     <string name="ScrollOfWeaponUpgrade_Info">Ten zwój ulepszy broń białą, polepszając jej jakość. W przeciwieństwie do zwykłego Zwoju Ulepszenia, ta wyspecjalizowana wersja nigdy nie zniszczy zaklęcia na broni. Przeciwnie, jest w stanie zakląć niezaklęty przedmiot losowym efektem.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Wybierz broń do ulepszenia</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">%s wygląda teraz zdecydowanie lepiej</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">{0} wygląda teraz zdecydowanie lepiej</string>
     <string name="ScrollOfWeaponUpgrade_Name">Zwój Ulepszenia Broni</string>
     <string name="Scroll_ACRead">CZYTAJ</string>
     <string name="Scroll_Blinded">Nie możesz przeczytać tego zwoju kiedy jesteś oślepiony</string>
@@ -2391,14 +2393,14 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="SpeedBuff_Info">Rześkość i energia emanują z ciała, czyniąc ruchy szybszymi niż zazwyczaj.</string>
     <string name="SpeedBuff_Name">Szybkość</string>
     <string name="SpellBook_Info">Wygląda to bardziej na zbiór zszytych losowych stronic, aniżeli na pełnoprawną księgę. Być może jeśli odpowiednio się skupisz, uda ci się coś z tego rozczytać. </string>
-    <string name="SpellBook_Info_Identified">Pośród kartek odnalazłeś pełny tekst zaklęcia \&quot;%1$s\&quot;.\n\&quot; %2$s \&quot;</string>
+    <string name="SpellBook_Info_Identified">Pośród kartek odnalazłeś pełny tekst zaklęcia \&quot;{0}\&quot;.\n\&quot; {1} \&quot;</string>
     <string name="SpellBook_Name">Księga Zaklęć</string>
     <string name="Spell_SelectACell">Wybierz cel </string>
     <string name="Spell_SelectAChar">Wybierz istotę jako cel.</string>
     <string name="Spells_NotEnoughSP">Nie masz wystarczająco punktów many aby rzucić zaklęcie  \&quot;%1$s\&quot; .</string>
     <string name="Spells_NotInOwnBody">Nie możesz wykonać %s, gdy twoja dusza oddzieliła się od ciała.</string>
     <string name="Spells_NotTooFast">%s nie jest jeszcze gotowy do użycia.</string>
-    <string name="Spells_SummonLimitReached">%1$s : osiągnięty limit przyzwanych jednostek  (Maksymalna ilość %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0} : osiągnięty limit przyzwanych jednostek  (Maksymalna ilość {1})!</string>
     <string name="SpiderArmor_Gender">masculine</string>
     <string name="SpiderArmor_Info">Ta zbroja została wykonana ze starych, pajęczych karapaksów i dziwnej tkaniny. Zaskakującym jest fakt, że pancerz nadal posiada działające kądziołki przędne, Jeżeli wywołasz wystarczająco duży nacisk na jednej z chitynowych płytek, wystrzeli pajęczą sieć. Kolczaste podeszwy pozwalają ci swobodnie przemierzać tę sieć.</string>
     <string name="SpiderArmor_Name">pajęczy pancerz </string>
@@ -2492,7 +2494,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="StartScene_Warning">Twoja obecna gra zostanie usunięta.</string>
     <string name="StartScene_WinGame">Aby odblokować \&quot;Wyzwania\&quot;, przejdź grę jakąkolwiek postacią.</string>
     <string name="StartScene_Yes">Tak, zacznij nową grę</string>
-    <string name="Statue_Desc">Pomyślałbyś że to kolejny brzydki posąg, który można znaleźć w tym lochu, gdyby nie te czerwone oczy połyskujące w mroku. Podczas gdy sam wykonany jest z kamienia, _%s_ w jego dłoniach wygląda na zupełnie prawdziwy.</string>
+    <string name="Statue_Desc">Pomyślałbyś że to kolejny brzydki posąg, który można znaleźć w tym lochu, gdyby nie te czerwone oczy połyskujące w mroku. Podczas gdy sam wykonany jest z kamienia, _{0}_ w jego dłoniach wygląda na zupełnie prawdziwy.</string>
     <string name="Statue_Gender">masculine</string>
     <string name="Statue_Name">żywy posąg</string>
     <string name="Statue_Name_Gen">żywego posągu</string>
@@ -2795,14 +2797,14 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Weapon_Incompatible">Interakcja różnych typów magii usunęła zaklęcie z tej broni!</string>
     <string name="Web_Info">Wszystko tutaj jest spowite grubą siecią.</string>
     <string name="Weightstone_ACApply">UŻYJ</string>
-    <string name="Weightstone_Accurate">%s został zbalansowany by uczynić go celniejszym</string>
-    <string name="Weightstone_Fast">%s został zbalansowany by uczynić go szybszym</string>
+    <string name="Weightstone_Accurate">{0} został zbalansowany by uczynić go celniejszym</string>
+    <string name="Weightstone_Fast">{0} został zbalansowany by uczynić go szybszym</string>
     <string name="Weightstone_Info">Używając tej dziwnej osełki możesz zbalansować swą broń, czyniąc ją szybszą lub celniejszą.</string>
     <string name="Weightstone_Name">osełka balansująca</string>
     <string name="Weightstone_Select">Wybierz broń do zbalansowania</string>
     <string name="Weightstone_WndAccuracy">Dla celności</string>
     <string name="Weightstone_WndCancel">Nieważne</string>
-    <string name="Weightstone_WndChoice">Jak chcesz zbalansować twój %s?</string>
+    <string name="Weightstone_WndChoice">Jak chcesz zbalansować twój {0}?</string>
     <string name="Weightstone_WndSpeed">Dla szybkości</string>
     <string name="Welcome_Ok">Jasne!</string>
     <string name="Welcome_Text_30_1">
@@ -2951,7 +2953,7 @@ remix.32.1\n
     <string name="WndInfoCell_Nothing">Tutaj nic nie ma.</string>
     <string name="WndInfoItem_Chest">Skrzynia</string>
     <string name="WndInfoItem_CrystalChest">Kryształowa skrzynia</string>
-    <string name="WndInfoItem_Inside">Możesz dostrzec %s wewnątrz skrzyni, ale by ją otworzyć potrzebujesz złotego klucza.</string>
+    <string name="WndInfoItem_Inside">Możesz dostrzec {0} wewnątrz skrzyni, ale by ją otworzyć potrzebujesz złotego klucza.</string>
     <string name="WndInfoItem_LockedChest">Zamknięta skrzynia</string>
     <string name="WndInfoItem_NeedKey">Ale by to otworzyć potrzebujesz złotego klucza.</string>
     <string name="WndInfoItem_Owner">Ten starożytny grobowiec może zawierać coś przydatnego, ale właściciel będzie zdecydowanie niezadowolony z naruszenia jego spoczynku.</string>
@@ -2966,7 +2968,7 @@ remix.32.1\n
     <string name="WndItemAlchemy_ExecuteRecipe">Wykonaj przepis</string>
     <string name="WndItemAlchemy_NoRecipes">Brak dostępnych przepisów z tym przedmiotem i twoim obecnym ekwipunkiem.</string>
     <string name="WndItemAlchemy_SelectRecipe">Wybierz przepis</string>
-    <string name="WndItemAlchemy_Title">Przepisy alchemiczne z %s</string>
+    <string name="WndItemAlchemy_Title">Przepisy alchemiczne z {0}</string>
     <string name="WndItemAlchemy_Transmute">Transmutacja</string>
     <string name="WndJournal_Levels">Poziomy</string>
     <string name="WndJournal_Logbook">Dziennik</string>

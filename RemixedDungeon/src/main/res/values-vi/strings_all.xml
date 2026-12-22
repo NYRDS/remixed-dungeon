@@ -21,7 +21,7 @@
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon bởi NYRDS dựa trên mã nguồn Pixel Dungeon của Watabou.</string>
     <string name="Accuracy_Decreased">Tại sao tôi nghĩ mình có thể dùng {0}? Cụm sai, tay sai!</string>
-    <string name="Accuracy_DecreasedDoctor">Mỗi lần gióg %s này lan truyền sự không hoàn hảo. Cây cưa xương của tôi chữa lành... cái này gây nhiễm.</string>
+    <string name="Accuracy_DecreasedDoctor">Mỗi lần gióg {0} này lan truyền sự không hoàn hảo. Cây cưa xương của tôi chữa lành... cái này gây nhiễm.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Tay trần làm nhiễm bẩn kỹ thuật. Không có đường cắt sạch của Rọc, sự ngắm bắn của tôi trở nên hỗn loạn.</string>
     <string name="Acidic_Desc">Những sinh vật khổng lồ giống bọ cạp ác quỷ này tránh xa chiến đấu cận chiến bằng mọi cách, bắn các gai nhọn gây tê liệt từ khoảng cách xa.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -74,7 +74,7 @@
     <string name="ArmorKit_Info">Sử dụng bộ công cụ và vật liệu nhỏ này, bất kỳ ai cũng có thể biến bất kỳ chiếc giáp nào thành \&quot;giáp sử thi\&quot;, giữ lại tất cả thuộc tính của giáp gốc, nhưng cũng cung cấp cho người đeo một khả năng đặc biệt tùy thuộc vào lớp nhân vật. Không cần kỹ năng may vá, da công hoặc rèn đúc.</string>
     <string name="ArmorKit_Name">bộ nâng cấp giáp</string>
     <string name="ArmorKit_SelectArmor">Chọn một giáp để nâng cấp</string>
-    <string name="ArmorKit_Upgraded">Bạn đã áp dụng bộ nâng cấp giáp để nâng cấp %s của mình</string>
+    <string name="ArmorKit_Upgraded">Bạn đã áp dụng bộ nâng cấp giáp để nâng cấp {0} của mình</string>
     <string name="Armor_EquipCursed">chiếc {0} của bạn siết chặt quanh cơ thể bạn gây đau đớn</string>
     <string name="Armor_Glyph">chữ khắc</string>
     <string name="Armor_Identify">bạn đã đủ quen thuộc với {0:obj} để nhận diện nó. Nó là {1}.</string>
@@ -91,7 +91,7 @@
 
 Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Không ai có thể nghĩ rằng đó chỉ là một bức tượng bình thường. Không chỉ vì đôi mắt phát sáng đỏ, mà còn vì không ai lại đặt một _%s_ thực sự lên một thứ như vậy.</string>
+    <string name="ArmoredStatue_Desc">Không ai có thể nghĩ rằng đó chỉ là một bức tượng bình thường. Không chỉ vì đôi mắt phát sáng đỏ, mà còn vì không ai lại đặt một _{0:obj}_ thực sự lên một thứ như vậy.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">tượng hoạt động</string>
     <string name="ArmoredStatue_Name_Objective">tượng hoạt động</string>
@@ -307,7 +307,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Blacksmith_Desc">Người thợ rèn trogl này trông giống như tất cả trogl: hắn cao và gầy, da hắn giống đá cả về màu lẫn kết cấu. Người thợ rèn trogl đang bận rộn với những công cụ nhỏ một cách không cân xứng.</string>
     <string name="Blacksmith_GetLost">Tôi đang bận. Cút đi!</string>
     <string name="Blacksmith_Gold1">Này người! Muốn làm việc hữu ích chứ? Lên cái cuốc này và đào cho ta ít _khoáng vàng đen_, _15 miếng_ là đủ rồi. Cái gì? Như thế nào mà ta trả tiền? Ngươi tham lam...\nỪ, ừ, ta không có tiền trả, nhưng ta có thể làm đồ sắt cho ngươi. Coi ngươi may mắn, ta là thợ rèn duy nhất ở đây.</string>
-    <string name="Blacksmith_LooksBetter">%s của bạn trông tốt hơn bây giờ</string>
+    <string name="Blacksmith_LooksBetter">{0} của bạn trông tốt hơn bây giờ</string>
     <string name="Blacksmith_Name">thợ rèn troll</string>
     <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Bạn đang đùa tôi sao? Cái cuốc của tôi đâu rồi?!</string>
@@ -350,7 +350,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BookOfTheRitual_RatKing">Chiếc vương miện hút trọn nghi lễ - và ngươi không còn là người đội nó. Sàn nhà trải nghiệm ra Vua Chuột là gì.</string>
     <string name="BookOfTheRitual_Story">Nghi thức rất đơn giản. Những cái tên ở lề trang chính là cái giá của nó. Bây giờ bạn hiểu tại sao bìa đất nung không bị cháy: nó đã bị thiêu một lần rồi, và nó nhớ.\nPhần còn lại của văn bản bạn từ chối đọc to.</string>
     <string name="BookOfTheRitual_Survived">Những lời ngữ cố gắng tiêu diệt bạn - nhưng thất bại. Bạn quỳ gối nơi đâu đó rạng ngời, cơ thể suýt rơi vỡ... nhưng vẫn còn kiên cường.</string>
-    <string name="Bookshelf_Found">Sau những cuốn sách bạn phát hiện %1$s!</string>
+    <string name="Bookshelf_Found">Sau những cuốn sách bạn phát hiện {0}!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Khi ném vào kẻ địch, vũ khí gỗ cong, phẳng này sẽ quay trở lại tay người ném.</string>
     <string name="Boomerang_Name">boomerang</string>
@@ -360,7 +360,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Bowknot_Info">Một dải ruy-băng hồng lấp lánh xinh xắn, được thắt thành nơ và gắn vào một chiếc kẹp tóc.</string>
     <string name="Bowknot_Name">Nơ</string>
     <string name="Brute_Desc">Quái nhân là những kẻ to lớn, mạnh mẽ và cứng rắn nhất trong tất cả các gnoll. Khi bị thương nặng, chúng phát cuồng và gây sát thương lớn hơn cho kẻ thù.</string>
-    <string name="Brute_Enraged">%s trở nên điên cuồng!</string>
+    <string name="Brute_Enraged">{0} trở nên điên cuồng!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">gnoll hung bạo</string>
     <string name="Brute_Name_Objective">gnoll brute</string>
@@ -404,7 +404,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Carcass_Info">tàn tích của quái vật hoàn toàn chết %s.</string>
     <string name="Carcass_Kick">Con %s này đã hoàn toàn chết, không cần phải đá nó.</string>
     <string name="Carcass_Name">tàn dư của %s</string>
-    <string name="Carcass_Necromancy">Bạn đã hồi sinh thi thể của %s!</string>
+    <string name="Carcass_Necromancy">Bạn đã hồi sinh thi thể của {0}!</string>
     <string name="Carcass_Necromancy_Failed">Việc hồi sinh thi thể của %s đã thất bại!</string>
     <string name="Carcass_SelectItem">Chọn một vật phẩm</string>
     <string name="Carcass_TooFarToDissect">Bạn cần đến gần hơn để giải phẫu xác.</string>
@@ -495,7 +495,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_Kill">{0} đã giết bạn...</string>
     <string name="Char_Name">quái vật</string>
     <string name="Char_Name_Objective">quái vật</string>
-    <string name="Char_OutParalysis">Nỗi đau khiến %s thoát khỏi tê liệt</string>
+    <string name="Char_OutParalysis">Nỗi đau khiến {0:obj} thoát khỏi tê liệt</string>
     <string name="Char_SmbMissed">{0} {1} đòn tấn công của {2}</string>
     <string name="Char_StaAmok">phát cuồng</string>
     <string name="Char_StaBleeding">chảy máu</string>
@@ -916,7 +916,7 @@ by drazool from reddit</string>
     <string name="Gold_Name">vàng</string>
     <string name="GoldenKey_Info">Những khía trên chiếc chìa khóa vàng này rất nhỏ và tinh xảo. Có lẽ nó có thể mở ổ khóa của một chiếc rương nào đó?</string>
     <string name="GoldenKey_Name">chìa khóa vàng</string>
-    <string name="GoldenStatue_Desc">Thật khó để tin rằng, bức tượng huyền thoại này không chỉ là một vật trang trí khác, mà là một sinh vật ác độc đang chờ đợi một người phiêu lưu không đề phòng. Ngay từ cái nhìn đầu tiên, bạn đã từng thề rằng _%s_ của nó chỉ là một phần của cánh tay nó.</string>
+    <string name="GoldenStatue_Desc">Thật khó để tin rằng, bức tượng huyền thoại này không chỉ là một vật trang trí khác, mà là một sinh vật ác độc đang chờ đợi một người phiêu lưu không đề phòng. Ngay từ cái nhìn đầu tiên, bạn đã từng thề rằng _{0}_ của nó chỉ là một phần của cánh tay nó.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">tượng vàng</string>
     <string name="GoldenStatue_Name_Objective">bức tượng vàng</string>
@@ -1485,7 +1485,7 @@ by drazool from reddit</string>
     <string name="Mob_FollowMe">Đi theo bạn!</string>
     <string name="Mob_GoingTo">Đang đi rồi!</string>
     <string name="Mob_Guarding">Đang gác lại nơi này!</string>
-    <string name="Mob_ItemUse">%1$s sử dụng %2$s</string>
+    <string name="Mob_ItemUse">{0} sử dụng {1:obj}</string>
     <string name="Mob_PetDied">Thú cưng của bạn đã chết: {0}</string>
     <string name="Mob_ReadyForOrder">{0} sẵn sàng cho lệnh của bạn.</string>
     <string name="Mob_StaAmokStatus">%1$s đang điên loạn</string>
@@ -1574,7 +1574,7 @@ by drazool from reddit</string>
     <string name="No_Valid_Cell">Không có ô phù hợp nào gần đây.</string>
     <string name="OozeBuff_Info">Nhầy ăn mòn đang ăn mòn thịt!</string>
     <string name="OozeBuff_Name">Chất nhầy ăn mòn</string>
-    <string name="Ooze_Death">%s nuốt chửng bạn...</string>
+    <string name="Ooze_Death">{0} nuốt chửng bạn...</string>
     <string name="Order_Info">Với sự tập trung thích hợp, các mệnh lệnh của bạn gần như không thể chối cãi.</string>
     <string name="Order_Name">Mệnh lệnh</string>
     <string name="Order_Resist">Làm sao dám?!!</string>
@@ -1780,11 +1780,11 @@ by drazool from reddit</string>
     <string name="Potion_FoodRefreshed">%s bây giờ trông có vẻ ăn được</string>
     <string name="Potion_Harmfull">Chai thuốc độc hại!</string>
     <string name="Potion_Info">Bình này chứa chất lỏng xoáy màu %s. Ai biết nó sẽ làm gì khi uống hoặc ném?</string>
-    <string name="Potion_ItemFliesAway">%s vừa bay vụt khỏi tay bạn.</string>
+    <string name="Potion_ItemFliesAway">{0} vừa bay vụt khỏi tay bạn.</string>
     <string name="Potion_MoistenUseless">Có vẻ bạn vừa lãng phí bình thuốc này.</string>
     <string name="Potion_Name">%s thuốc</string>
     <string name="Potion_No">Không, tôi đã thay đổi chủ ý</string>
-    <string name="Potion_RuneDissaperaed">Chữ ký biến mất khỏi %s.</string>
+    <string name="Potion_RuneDissaperaed">Chữ ký biến mất khỏi {0}.</string>
     <string name="Potion_SelectForMoisten">Chọn vật phẩm để bôi</string>
     <string name="Potion_Shatter">Lọ thủy tinh vỡ nát và %s chất lỏng văng ra vô hại</string>
     <string name="Potion_SureDrink">Bạn có chắc chắn muốn uống nó không? Trong hầu hết các trường hợp, bạn nên ném loại thuốc này vào kẻ thù của mình.</string>
@@ -2002,7 +2002,7 @@ by drazool from reddit</string>
     <string name="ScrollOfIdentify_Name">cuộn nhận diện</string>
     <string name="ScrollOfLullaby_Info">Một giai điệu êm dịu sẽ đưa tất cả sinh vật trong tầm nhìn của bạn vào giấc ngủ sâu, cho bạn cơ hội trốn thoát hoặc tấn công bất ngờ.</string>
     <string name="ScrollOfLullaby_Info1">Cuộn giấy phát ra giai điệu dịu dàng.</string>
-    <string name="ScrollOfLullaby_Info2">Cuộn giấy vang lên giai điệu dịu dàng và %s đã chìm vào giấc ngủ!</string>
+    <string name="ScrollOfLullaby_Info2">Cuộn giấy vang lên giai điệu dịu dàng và {0} đã chìm vào giấc ngủ!</string>
     <string name="ScrollOfLullaby_Info3">Cuộn giấy phát ra giai điệu êm dịu và quái vật ngủ say!</string>
     <string name="ScrollOfLullaby_Name">Cuộn bài ru</string>
     <string name="ScrollOfMagicMapping_Info">Khi đọc cuộn giấy này, một hình ảnh rõ nét như pha lê sẽ khắc sâu vào trí nhớ của bạn, cho bạn biết bố cục chính xác của tầng và tiết lộ mọi bí mật ẩn giấu. Vị trí của vật phẩm và sinh vật vẫn chưa được biết.</string>
@@ -2032,16 +2032,16 @@ by drazool from reddit</string>
     <string name="ScrollOfTeleportation_Teleport2">Chỉ trong một nháy mắt {0:obj} đã bị dịch chuyển đến một vị trí khác của tầng.</string>
     <string name="ScrollOfTerror_Info">Một nhát chớp ánh sáng đỏ sẽ bao phủ tất cả sinh vật trong tầm nhìn của bạn với nỗi sợ hãi, khiến chúng quay lưng chạy trốn. Tấn công một kẻ thù đang bỏ chạy sẽ xóa bỏ hiệu ứng này.</string>
     <string name="ScrollOfTerror_Info1">Cuốn sách toả ra một luồng ánh sáng đỏ chói lòa</string>
-    <string name="ScrollOfTerror_Info2">Cuộn giấy bắn ra một tia chớp đỏ rực và %s bỏ chạy!</string>
+    <string name="ScrollOfTerror_Info2">Cuộn giấy bắn ra một tia chớp đỏ rực và {0} bỏ chạy!</string>
     <string name="ScrollOfTerror_Info3">Cuộn giấy phát ra một tia sáng đỏ rực và lũ quái vật bỏ chạy!</string>
     <string name="ScrollOfTerror_Name">Cuộn Giấy Kinh Hoàng</string>
     <string name="ScrollOfUpgrade_Info">Cuộn giấy này sẽ nâng cấp một vật phẩm duy nhất, cải thiện chất lượng của nó. Một cây đũa phép sẽ tăng sức mạnh và số lượng điện tích; một vũ khí sẽ gây thêm sát thương hoặc tìm điểm yếu thường xuyên hơn; một bộ giáp sẽ đỡ thêm nhiều đòn; hiệu quả của chiếc nhẫn lên người đeo sẽ được tăng cường. Vũ khí và giáp cũng sẽ yêu cầu ít sức mạnh hơn để sử dụng, và mọi lời nguyền trên vật phẩm sẽ được hóa giải.</string>
     <string name="ScrollOfUpgrade_InvTitle">Chọn một vật phẩm để nâng cấp</string>
-    <string name="ScrollOfUpgrade_LooksBetter">%s của bạn trông tốt hơn rồi</string>
+    <string name="ScrollOfUpgrade_LooksBetter">{0} của bạn trông tốt hơn rồi</string>
     <string name="ScrollOfUpgrade_Name">Cuộn Nâng Cấp</string>
     <string name="ScrollOfWeaponUpgrade_Info">Cuộn này sẽ nâng cấp một vũ khí cận chiến, cải thiện chất lượng của nó. Khác với Cuộn Nâng Cấp thông thường, phiên bản chuyên biệt này sẽ không bao giờ phá hủy phép thuật đang có trên vũ khí. Ngược lại, nó có thể phù phép ngẫu nhiên cho một vũ khí chưa có phép thuật.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Chọn vũ khí để nâng cấp</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">%s của bạn trông tốt hơn bây giờ</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">{0} của bạn trông tốt hơn bây giờ</string>
     <string name="ScrollOfWeaponUpgrade_Name">Cuộn Nâng Cấp Vũ Khí</string>
     <string name="Scroll_ACRead">ĐỌC</string>
     <string name="Scroll_Blinded">Bạn không thể đọc cuộn khi bị mù</string>
@@ -2190,14 +2190,14 @@ by drazool from reddit</string>
     <string name="SpeedBuff_Info">Sức sống và năng lượng tỏa ra từ cơ thể, và chuyển động cảm thấy nhanh hơn bình thường.</string>
     <string name="SpeedBuff_Name">Tốc độ</string>
     <string name="SpellBook_Info">Nó trông giống như một bộ sưu tập các trang giấy được may lại với nhau hơn là một cuốn sách thực sự. Bạn có thể hiểu được điều gì đó từ nó nếu bạn đủ chú ý.</string>
-    <string name="SpellBook_Info_Identified">Trong những trang này bạn đã tìm thấy toàn bộ nội dung của phép thuật \&quot;%1$s\&quot;.\n\&quot; %2$s \&quot;</string>
+    <string name="SpellBook_Info_Identified">Trong những trang này bạn đã tìm thấy toàn bộ nội dung của phép thuật \&quot;{0}\&quot;.\n\&quot; {1} \&quot;</string>
     <string name="SpellBook_Name">Sách Phép Thuật</string>
     <string name="Spell_SelectACell">Chọn một ô mục tiêu.</string>
     <string name="Spell_SelectAChar">Chọn một mục tiêu.</string>
     <string name="Spells_NotEnoughSP">Bạn không đủ mana để thi triển phép \&quot;%1$s\&quot;.</string>
     <string name="Spells_NotInOwnBody">Bạn không thể thực hiện %s khi linh hồn bạn tách rời khỏi cơ thể.</string>
     <string name="Spells_NotTooFast">%s chưa sẵn sàng để sử dụng</string>
-    <string name="Spells_SummonLimitReached">%1$s: đã đạt giới hạn triệu hồi (Tối đa hiện tại: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: đã đạt giới hạn triệu hồi (Tối đa hiện tại: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Bộ giáp này được làm từ lớp vỏ chitin cũ của nhện và một số loại vải. Đáng ngạc nhiên nhất là nó dường như vẫn chứa các tuyến nhện hoạt động. Nếu bạn ấn mạnh vào các tấm, chúng sẽ bắn ra mạng nhện. Và đế giày có răng cưa cho phép bạn di chuyển tự do trên loại mạng đó.</string>
     <string name="SpiderArmor_Name">giáp nhện</string>
@@ -2278,7 +2278,7 @@ by drazool from reddit</string>
     <string name="StartScene_Warning">Tiến trình trò chơi hiện tại sẽ bị xóa.</string>
     <string name="StartScene_WinGame">Để mở khóa \&quot;Thử thách\&quot;, hãy thắng trò chơi với bất kỳ lớp nhân vật nào.</string>
     <string name="StartScene_Yes">Có, bắt đầu trò chơi mới</string>
-    <string name="Statue_Desc">Bạn có thể nghĩ đó chỉ là một bức tượng xấu xí khác của ngục tối này, nhưng đôi mắt phát sáng đỏ của nó làm lộ bản chất. Dù bức tượng bản thân làm từ đá, nhưng _%s_ mà nó cầm trên tay trông như thật.</string>
+    <string name="Statue_Desc">Bạn có thể nghĩ đó chỉ là một bức tượng xấu xí khác của ngục tối này, nhưng đôi mắt phát sáng đỏ của nó làm lộ bản chất. Dù bức tượng bản thân làm từ đá, nhưng _{0}_ mà nó cầm trên tay trông như thật.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">tượng sống</string>
     <string name="Statue_Name_Objective">tượng động</string>
@@ -2558,14 +2558,14 @@ by drazool from reddit</string>
     <string name="Weapon_Incompatible">Tương tác của các loại ma thuật khác nhau đã làm mất đi bùa chú trên vũ khí này!</string>
     <string name="Web_Info">Mọi thứ ở đây đều bị bao phủ bởi một lớp mạng nhện dày.</string>
     <string name="Weightstone_ACApply">ÁP DỤNG</string>
-    <string name="Weightstone_Accurate">bạn đã cân bằng %s để nó chính xác hơn</string>
-    <string name="Weightstone_Fast">bạn đã cân bằng %s để làm nó nhanh hơn</string>
+    <string name="Weightstone_Accurate">bạn đã cân bằng {0} để nó chính xác hơn</string>
+    <string name="Weightstone_Fast">bạn đã cân bằng {0} để làm nó nhanh hơn</string>
     <string name="Weightstone_Info">Sử dụng đá cân, bạn có thể cân bằng vũ khí cận chiến của mình để tăng tốc độ hoặc độ chính xác.</string>
     <string name="Weightstone_Name">đá cân</string>
     <string name="Weightstone_Select">Chọn một vũ khí để cân bằng</string>
     <string name="Weightstone_WndAccuracy">Độ chính xác</string>
     <string name="Weightstone_WndCancel">Không sao đâu</string>
-    <string name="Weightstone_WndChoice">Bạn muốn cân bằng %s như thế nào?</string>
+    <string name="Weightstone_WndChoice">Bạn muốn cân bằng {0} như thế nào?</string>
     <string name="Weightstone_WndSpeed">Tốc độ</string>
     <string name="Welcome_Ok">Được thôi!</string>
     <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - Lối chơi:\n\n    -- Phân lớp Gnoll!\n\n    -- Ốc sên!\n\n    -- Giảm sức mạnh tiến trình vật phẩm Hỗn loạn.\n\n    -- Thuốc mana giờ là thuốc thường.\n\n    -- Huy hiệu giờ có thể nhận khi chơi DLC (nhưng không phải mod).\n\n    - Lỗi đã sửa\n\n    </string>
@@ -2688,7 +2688,7 @@ by drazool from reddit</string>
     <string name="WndInfoCell_Nothing">Không có gì ở đây.</string>
     <string name="WndInfoItem_Chest">Rương</string>
     <string name="WndInfoItem_CrystalChest">Rương pha lê</string>
-    <string name="WndInfoItem_Inside">Bạn có thể thấy %s bên trong, nhưng để mở rương bạn cần một chìa khóa vàng.</string>
+    <string name="WndInfoItem_Inside">Bạn có thể thấy {0} bên trong, nhưng để mở rương bạn cần một chìa khóa vàng.</string>
     <string name="WndInfoItem_LockedChest">Rương bị khóa</string>
     <string name="WndInfoItem_NeedKey">Nhưng để mở nó, bạn cần một chìa khóa vàng.</string>
     <string name="WndInfoItem_Owner">Ngòi mộ cổ này có thể chứa vật hữu ích, nhưng chủ sở hữu chắc chắn sẽ phản đối việc kiểm tra.</string>
@@ -2703,7 +2703,7 @@ by drazool from reddit</string>
     <string name="WndItemAlchemy_ExecuteRecipe">Thực hiện công thức</string>
     <string name="WndItemAlchemy_NoRecipes">Không có công thức nào khả dụng với vật phẩm này và túi đồ hiện tại của bạn.</string>
     <string name="WndItemAlchemy_SelectRecipe">Chọn công thức</string>
-    <string name="WndItemAlchemy_Title">Công thức luyện đan với %s</string>
+    <string name="WndItemAlchemy_Title">Công thức luyện đan với {0}</string>
     <string name="WndItemAlchemy_Transmute">Chuyển hóa</string>
     <string name="WndJournal_Levels">Cấp độ</string>
     <string name="WndJournal_Logbook">Nhật ký</string>

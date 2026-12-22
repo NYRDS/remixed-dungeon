@@ -20,7 +20,7 @@
     <string name="AboutScene_Translation_Names">SamuraiF</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon by NYRDS based on Pixel Dungeon Source by Watabou.</string>
     <string name="Accuracy_Decreased">どうして{0}で良いと思ったんだ？道具も手も間違っている！</string>
-    <string name="Accuracy_DecreasedDoctor">%sの一振りごとに不完全さが広がる。私の解剖のこぎりは治療し…感染させる。</string>
+    <string name="Accuracy_DecreasedDoctor">{0}の一振りごとに不完全さが広がる。私の解剖のこぎりは治療し…感染させる。</string>
     <string name="Accuracy_DecreasedDoctorBareHands">素手は私の技術を蝕む。ノコギリの切れ味がなければ、狙いは狂い、混沌としてしまうだろう。</string>
     <string name="Acidic_Desc">この巨大なクモのような悪魔のような生き物は、あらゆる手段を使って接近戦を避け、遠距離から致命的な鋸歯状のトゲを放つ。</string>
     <string name="Acidic_Gender">masculine</string>
@@ -77,7 +77,7 @@
     <string name="ArmorKit_Info">この小さなツールと材料キットを使えば、誰でもどんな鎧でも \&quot;エピック・アーマー \&quot;に作り変えることができる。\&quot;エピック・アーマー \&quot;は元の鎧の特性はそのままに、着用者のクラスに応じて特別な能力を発揮する。仕立てや革細工、鍛冶の技術は必要ない。</string>
     <string name="ArmorKit_Name">アーマーキット</string>
     <string name="ArmorKit_SelectArmor">強化する鎧を選択</string>
-    <string name="ArmorKit_Upgraded">あなたは、アーマーキットで %s を強化した</string>
+    <string name="ArmorKit_Upgraded">あなたは、アーマーキットで {0} を強化した</string>
     <string name="Armor_EquipCursed"> {0} があなたを痛いくらい締め付けた</string>
     <string name="Armor_Glyph">刻印</string>
     <string name="Armor_Identify">あなたは今 {0:obj} を識別するために十分精通している。これは {1} だ。</string>
@@ -92,7 +92,7 @@
     <string name="Armor_Info7b">、それは呪われているため、あなたは取り除くことが出来ない</string>
     <string name="Armor_Info8">あなたは %s に潜んでいる邪悪な魔力を感じることが出来る。</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">誰も、これが普通の彫像だと思い始めることさえできない。赤く光る目だけでなく、誰もこんなものに実際の「%s」を付けないという事実がそうさせるのだ。</string>
+    <string name="ArmoredStatue_Desc">誰も、これが普通の彫像だと思い始めることさえできない。赤く光る目だけでなく、誰もこんなものに実際の「{0:obj}」を付けないという事実がそうさせるのだ。</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">生ける彫像</string>
     <string name="ArmoredStatue_Name_Objective">生ける彫像</string>
@@ -300,7 +300,7 @@
     <string name="Blacksmith_Desc">このトロールの鍛冶屋は、トロールが皆そうであるように、背が高くて痩せていて、肌の色も質感も石に似ている。トロールの鍛冶屋は不釣り合いなほど小さな道具をいじっている。</string>
     <string name="Blacksmith_GetLost">俺は忙しいんだ。失せろ！</string>
     <string name="Blacksmith_Gold1">おい、人間！ちと手伝ってくれんか？つるはしで影金鉱石を掘って来て欲しい。15個もあれば十分なんだが。なに？いくら払うかだと？...まったく、強欲者め...わかった。払う金はないが、お前のために鍛冶をしてやろう。この辺に鍛冶屋は俺だけだぞ。それで良いだろう？ほら、つるはしは貸してやろう。</string>
-    <string name="Blacksmith_LooksBetter">あなたの %s は良くなったように見える</string>
+    <string name="Blacksmith_LooksBetter">あなたの {0} は良くなったように見える</string>
     <string name="Blacksmith_Name">トロールの鍛冶屋</string>
     <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">冗談だろ？俺のつるはしをどこにやった？</string>
@@ -345,7 +345,7 @@
     <string name="Bowknot_Info">かわいらしいピンクのキラキラしたリボンを結び、ヘアピンにつけたもの。</string>
     <string name="Bowknot_Name">蝶結び</string>
     <string name="Brute_Desc">ブルートはノールの中で最も大きく、強く、タフである。重傷を負うと凶暴化し、敵にさらなるダメージを与える。</string>
-    <string name="Brute_Enraged">%s は激怒した！</string>
+    <string name="Brute_Enraged">{0} は激怒した！</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">ノールブルート</string>
     <string name="Brute_Name_Objective">ノールブルート</string>
@@ -390,7 +390,7 @@
     <string name="Carcass_Info">完全に死んだ %sの死体</string>
     <string name="Carcass_Kick">この %sは完全に死んでいるので、蹴る必要はない。</string>
     <string name="Carcass_Name">%sの死体</string>
-    <string name="Carcass_Necromancy">あなたは%sの死体を蘇らせた！</string>
+    <string name="Carcass_Necromancy">あなたは{0}の死体を蘇らせた！</string>
     <string name="Carcass_Necromancy_Failed">あなたは%sの死体を蘇らせようとしたが失敗した。</string>
     <string name="Carcass_SelectItem">アイテムを選択</string>
     <string name="Carcass_TooFarToDissect">死体を解剖するには、もっと近づく必要がある。</string>
@@ -483,7 +483,7 @@
     <string name="Char_Kill">{0} はあなたを殺した...</string>
     <string name="Char_Name">敵</string>
     <string name="Char_Name_Objective">敵</string>
-    <string name="Char_OutParalysis">痛みが%sを麻痺から解き放った</string>
+    <string name="Char_OutParalysis">痛みが{0:obj}を麻痺から解き放った</string>
     <string name="Char_SmbMissed">{0} {1} {2} の攻撃</string>
     <string name="Char_StaAmok">逆上</string>
     <string name="Char_StaBleeding">出血</string>
@@ -909,7 +909,7 @@
     <string name="Gold_Name">ゴールド</string>
     <string name="GoldenKey_Info">この金の鍵の切り込みは小さく、複雑だ。もしかしたら、どこかのチェストの鍵を開けることができるかもしれない。</string>
     <string name="GoldenKey_Name">金の鍵</string>
-    <string name="GoldenStatue_Desc">この立派な像がただの飾りではなく、無防備な冒険者を待ち構えている悪意ある生き物だとは、本当に信じられない。一見したところ、この像の「%s」は腕の一部に過ぎない。</string>
+    <string name="GoldenStatue_Desc">この立派な像がただの飾りではなく、無防備な冒険者を待ち構えている悪意ある生き物だとは、本当に信じられない。一見したところ、この像の「{0}」は腕の一部に過ぎない。</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">金の像</string>
     <string name="GoldenStatue_Name_Objective">金の像</string>
@@ -1456,7 +1456,7 @@
     <string name="Mob_FollowMe">あなたについてきている！</string>
     <string name="Mob_GoingTo">もう行っている!</string>
     <string name="Mob_Guarding">この場所を守っている！</string>
-    <string name="Mob_ItemUse">%1$sが%2$sを使用</string>
+    <string name="Mob_ItemUse">{0}が{1:obj}を使用</string>
     <string name="Mob_PetDied">ペットが死亡しました：{0}</string>
     <string name="Mob_ReadyForOrder">{0}は命令を待っている。</string>
     <string name="Mob_StaAmokStatus">%1$sが暴走している</string>
@@ -1547,7 +1547,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="No_Valid_Cell">近くに適当なセルがない。</string>
     <string name="OozeBuff_Info">腐食性の滲出液が肉を蝕んでいる！</string>
     <string name="OozeBuff_Name">苛性粘液</string>
-    <string name="Ooze_Death">%s はあなたを殺した...</string>
+    <string name="Ooze_Death">{0} はあなたを殺した...</string>
     <string name="Order_Info">適切な集中力があれば、あなたの命令はほとんど否定できない。</string>
     <string name="Order_Name">オーダー</string>
     <string name="Order_Resist">よくも言ってくれたな？！</string>
@@ -1747,11 +1747,11 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Potion_FoodRefreshed">%s は食べられそうだ</string>
     <string name="Potion_Harmfull">有害なポーション！</string>
     <string name="Potion_Info">このフラスコには渦巻く%sの液体が入っている。飲んだり投げたりしてどうなるかは誰にもわからない。</string>
-    <string name="Potion_ItemFliesAway">%s はあなたの手から飛び去った。</string>
+    <string name="Potion_ItemFliesAway">{0} はあなたの手から飛び去った。</string>
     <string name="Potion_MoistenUseless">あなたはこのポーションを無駄にしたようだ。</string>
     <string name="Potion_Name">%s のポーション</string>
     <string name="Potion_No">いや、気が変わった</string>
-    <string name="Potion_RuneDissaperaed">ルーンは%s から消え去った。</string>
+    <string name="Potion_RuneDissaperaed">ルーンは{0} から消え去った。</string>
     <string name="Potion_SelectForMoisten">塗布するアイテムを選択</string>
     <string name="Potion_Shatter">フラスコが砕け、%sの液体が無害に飛び散る。</string>
     <string name="Potion_SureDrink">本当に飲むのか？ほとんどの場合、このようなポーションは敵に投げつけるべきだ。</string>
@@ -1969,7 +1969,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="ScrollOfIdentify_Name">識別のスクロール</string>
     <string name="ScrollOfLullaby_Info">心地よいメロディが視界内の生き物を深い眠りに誘い、逃走や奇襲を仕掛けるチャンスを与えてくれる。</string>
     <string name="ScrollOfLullaby_Info1">スクロールが心地よいメロディーを奏でる。</string>
-    <string name="ScrollOfLullaby_Info2">スクロールは心地よいメロディを発し、 %s は眠りに落ちた！</string>
+    <string name="ScrollOfLullaby_Info2">スクロールは心地よいメロディを発し、 {0} は眠りに落ちた！</string>
     <string name="ScrollOfLullaby_Info3">スクロールは心地よいメロディを発し、モンスターは眠りに落ちた！</string>
     <string name="ScrollOfLullaby_Name">子守唄のスクロール</string>
     <string name="ScrollOfMagicMapping_Info">このスクロールを読むと、鮮明なイメージがあなたの記憶に刻まれ、この階層の正確な構造と隠された秘密がすべて明らかになる。ただしアイテムや生き物の位置まではわからない。</string>
@@ -2000,16 +2000,16 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
 階層の別の場所にテレポートされた。</string>
     <string name="ScrollOfTerror_Info">赤い閃光は視界にいるすべての生き物を恐怖で圧倒し、彼らは一目散に逃げ去るだろう。逃げ惑う敵を攻撃すると、この効果は解除される。</string>
     <string name="ScrollOfTerror_Info1">スクロールは鮮やかな赤い閃光を発した</string>
-    <string name="ScrollOfTerror_Info2">スクロールは鮮やかな赤い閃光を発して、 %s は逃げ出した！</string>
+    <string name="ScrollOfTerror_Info2">スクロールは鮮やかな赤い閃光を発して、 {0} は逃げ出した！</string>
     <string name="ScrollOfTerror_Info3">スクロールは鮮やかな赤い閃光を発して、モンスターは逃げ出した！</string>
     <string name="ScrollOfTerror_Name">恐怖のスクロール</string>
     <string name="ScrollOfUpgrade_Info">このスクロールは1つのアイテムを強化し、その品質を向上させる。杖は威力とチャージ回数が増加し、武器はより多くのダメージを与えたり、より正確に攻撃出来るようになり、鎧はより多くの打撃をそらすようになり、リングは着用者に与える効果が強くなる。また、武器や防具を使用するのに必要な筋力も少なくなり、アイテムにかけられた呪いも解ける。</string>
     <string name="ScrollOfUpgrade_InvTitle">強化するアイテムを選択</string>
-    <string name="ScrollOfUpgrade_LooksBetter">あなたの %s は良くなったように見える</string>
+    <string name="ScrollOfUpgrade_LooksBetter">あなたの {0} は良くなったように見える</string>
     <string name="ScrollOfUpgrade_Name">強化のスクロール</string>
     <string name="ScrollOfWeaponUpgrade_Info">このスクロールは近接武器をアップグレードし、その品質を向上させる。通常のアップグレードの巻物とは違い、この特別なスクロールは武器のエンチャントを破壊することはない。それどころか、エンチャントされていない武器にランダムなエンチャントを付与することができる。</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">強化する武器を選択</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">あなたの %s は良くなったように見える</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">あなたの {0} は良くなったように見える</string>
     <string name="ScrollOfWeaponUpgrade_Name">武器強化のスクロール</string>
     <string name="Scroll_ACRead">読む</string>
     <string name="Scroll_Blinded">あなたは盲目なためスクロールを読むことが出来ない</string>
@@ -2158,14 +2158,14 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="SpeedBuff_Info">活力とエネルギーが体から発散され、動きがいつもより速く感じられる。</string>
     <string name="SpeedBuff_Name">加速</string>
     <string name="SpellBook_Info">実際の本というよりは、いろいろなページを縫い合わせたもののように見える。十分に注意を払えば、そこから何かを作ることができるかもしれない。</string>
-    <string name="SpellBook_Info_Identified">このページの中で、あなたは「%1$s」の呪文の全文を発見した。%2$s</string>
+    <string name="SpellBook_Info_Identified">このページの中で、あなたは「{0}」の呪文の全文を発見した。{1}</string>
     <string name="SpellBook_Name">呪文書</string>
     <string name="Spell_SelectACell">対象のセルを選択する。</string>
     <string name="Spell_SelectAChar">対象となる存在を選択する。</string>
     <string name="Spells_NotEnoughSP">あなたには「%1$s」の呪文を唱えるだけのマナがない。</string>
     <string name="Spells_NotInOwnBody">魂が肉体から切り離された状態では、%sを実行することはできない。</string>
     <string name="Spells_NotTooFast">%s はまだ使うことが出来ない</string>
-    <string name="Spells_SummonLimitReached">%1$s：召喚制限に達した（現在の最大値は %2$d）！</string>
+    <string name="Spells_SummonLimitReached">{0}：召喚制限に達した（現在の最大値は {1}）！</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">この鎧は古いクモのキチン質と衣服のようなものでできている。最も驚くべきことに、クモの腺がまだ機能しているようだ。プレートを強く押すと、蜘蛛の巣が飛び出すのだ。そして、ギザギザの靴底は、そのような網の上を自由に動くことを可能にする。</string>
     <string name="SpiderArmor_Name">スパイダーアーマー</string>
@@ -2247,7 +2247,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="StartScene_Warning">現在進行中のゲームが消去されます。</string>
     <string name="StartScene_WinGame">\&quot;挑戦\&quot;をアンロックするには、いずれかのキャラクタークラスでゲームをクリアする必要があります。</string>
     <string name="StartScene_Yes">はい、新しいゲームを始めます</string>
-    <string name="Statue_Desc">このダンジョンにある醜い彫像のひとつかと思いきや、赤く光る目がそうではないと物語っている。像自体は石でできているが、振り回している「%s」は本物のように見える。</string>
+    <string name="Statue_Desc">このダンジョンにある醜い彫像のひとつかと思いきや、赤く光る目がそうではないと物語っている。像自体は石でできているが、振り回している「{0}」は本物のように見える。</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">生ける彫像</string>
     <string name="Statue_Name_Objective">生ける彫像</string>
@@ -2523,14 +2523,14 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Weapon_Incompatible">異なる種類の魔法の相互作用によって、この武器のエンチャントは無効化された！</string>
     <string name="Web_Info">ここではすべてが分厚い蜘蛛の巣で覆われている。</string>
     <string name="Weightstone_ACApply">適応する</string>
-    <string name="Weightstone_Accurate">あなたの %s をより正確にするためにバランスをとった</string>
-    <string name="Weightstone_Fast">あなたの %s を速くするためにバランスをとった</string>
+    <string name="Weightstone_Accurate">あなたの {0} をより正確にするためにバランスをとった</string>
+    <string name="Weightstone_Fast">あなたの {0} を速くするためにバランスをとった</string>
     <string name="Weightstone_Info">重石を使うことで、近接武器のバランスを整えて速度や精度を高めることが出来る。</string>
     <string name="Weightstone_Name">重石</string>
     <string name="Weightstone_Select">バランスをとる武器を選択</string>
     <string name="Weightstone_WndAccuracy">正確さを</string>
     <string name="Weightstone_WndCancel">なにも重視しない</string>
-    <string name="Weightstone_WndChoice">あなたは %s の何を重視する？</string>
+    <string name="Weightstone_WndChoice">あなたは {0} の何を重視する？</string>
     <string name="Weightstone_WndSpeed">速さを</string>
     <string name="Welcome_Ok">オーケー！</string>
     <string name="Welcome_Text_30_1">
@@ -2684,7 +2684,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WndInfoCell_Nothing">ここには何もない。</string>
     <string name="WndInfoItem_Chest">箱</string>
     <string name="WndInfoItem_CrystalChest">クリスタルの箱</string>
-    <string name="WndInfoItem_Inside">中に %s が見えるが、開けるためには金の鍵が必要だ。</string>
+    <string name="WndInfoItem_Inside">中に {0} が見えるが、開けるためには金の鍵が必要だ。</string>
     <string name="WndInfoItem_LockedChest">鍵付き箱</string>
     <string name="WndInfoItem_NeedKey">それを開けるには金の鍵が必要だ。</string>
     <string name="WndInfoItem_Owner">この古い墓には使えるものがあるかもしれないが、持ち主は間違いなく確認することに反対するだろう。</string>
@@ -2699,7 +2699,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WndItemAlchemy_ExecuteRecipe">レシピを実行</string>
     <string name="WndItemAlchemy_NoRecipes">このアイテムと現在のインベントリでは利用可能なレシピはありません。</string>
     <string name="WndItemAlchemy_SelectRecipe">レシピを選択</string>
-    <string name="WndItemAlchemy_Title">%s の錬金術レシピ</string>
+    <string name="WndItemAlchemy_Title">{0} の錬金術レシピ</string>
     <string name="WndItemAlchemy_Transmute">変換</string>
     <string name="WndJournal_Levels">階層</string>
     <string name="WndJournal_Logbook">ログブック</string>

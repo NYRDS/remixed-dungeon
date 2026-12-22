@@ -22,7 +22,7 @@
 (місце для тих, хто зможе це все вичитати та перевірити :) )</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon від NYRDS основана на Pixel Dungeon Source від Watabou.</string>
     <string name="Accuracy_Decreased">Чому я подумав, що зможу використати {0}? Неправильний інструмент, неправильні руки!</string>
-    <string name="Accuracy_DecreasedDoctor">Кожен замах цим %s поширює недосконалість. Моя Косторіз лікує… це заражає.</string>
+    <string name="Accuracy_DecreasedDoctor">Кожен замах цим {0} поширює недосконалість. Моя Косторіз лікує… це заражає.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Порожні руки заражають мою техніку. Без чіткого різу Пилки моя ціль перетворюється на хаос.</string>
     <string name="Acidic_Desc">Ці величезні членистоногі намагаються уникати ближнього бою, стріляючи отруйними голками з великої відстані.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -85,7 +85,7 @@
     <string name="ArmorKit_Info">Використовуючи цей набір матеріалів та інструментів, будь-хто може переробити свою броню в \&quot;епічну\&quot;, зберігаючи попередні властивості, ще й додаючи особливу здібність, яка залежить від класу героя. Жодних навичок шиття, коваля чи кожум\'яки не потребується.</string>
     <string name="ArmorKit_Name">інструменти</string>
     <string name="ArmorKit_SelectArmor">Оберіть броню для покращення</string>
-    <string name="ArmorKit_Upgraded">Ти застосував набір інструментів для покращення свого предмета %s</string>
+    <string name="ArmorKit_Upgraded">Ти застосував набір інструментів для покращення свого предмета {0}</string>
     <string name="Armor_EquipCursed">{0} боляче впивається в твою шкіру</string>
     <string name="Armor_Glyph">гліф</string>
     <string name="Armor_Identify">Ти доволі знайомий з {0:obj}, щоб ідентифікувати її. Це {1}.</string>
@@ -106,7 +106,7 @@
 
 Ти можеш відчути злісну магію, приховану у %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Навряд чи кому могло прийти в голову що це звичайна статуя. І справа не в червоних очах, що виблискують в темряві, а в тому, що ніхто в ясному розумі не вдів би на неї _%s_.</string>
+    <string name="ArmoredStatue_Desc">Навряд чи кому могло прийти в голову що це звичайна статуя. І справа не в червоних очах, що виблискують в темряві, а в тому, що ніхто в ясному розумі не вдів би на неї _{0:obj}_.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">жива статуя</string>
     <string name="ArmoredStatue_Name_Gen">живої статуї</string>
@@ -340,7 +340,7 @@
     <string name="Blacksmith_GetLost">Я зайнятий. Зникни!</string>
     <string name="Blacksmith_Gold1">Агов, людинка! Хочеш бути чимось корисним, га?  Візьми цю кірку, та наколупай мені _самородків чорного золота_, _штук 15_ буде досить. Скільки заплачу? Ти гляди який жадібний...
 Добре, добре, немає у мене грошей, але я можу запропонувати тобі свою майстерність. Вважай, що ти щасливчик, знайшов єдиного коваля в цій місцині.</string>
-    <string name="Blacksmith_LooksBetter">твій %s тепер виглядає краще</string>
+    <string name="Blacksmith_LooksBetter">твій {0} тепер виглядає краще</string>
     <string name="Blacksmith_Name">Троль-коваль</string>
     <string name="Blacksmith_Name_Objective">Троля-коваля</string>
     <string name="Blacksmith_Name_Gen">Троля-коваля</string>
@@ -384,7 +384,7 @@
     <string name="BoneShard_Name">Уламок кістки</string>
     <string name="BookOfTheRitual_Info">Тонкий том, пов\'язаний у спеклій гліні. Гномі руни pálють, коли ви намагаєтесь їх скопіювати, а поля повні імен — кожне викреслене. Остання сторінка порожня. Ваше ім\'я там ідеально вписалося б.</string>
     <string name="BookOfTheRitual_Lich">Слова проходять крізь тебе, як вода крізь труп. Десь у глибинах твій старий учитель посміхається і стає сильнішим.</string>
-    <string name="Bookshelf_Found">За книгами ви знаходите %1$s!</string>
+    <string name="Bookshelf_Found">За книгами ви знаходите {0}!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Ця дерев\'яна вигнута зброя, кинута у ворога, повертається до руки власника.</string>
     <string name="Boomerang_Name">бумеранг</string>
@@ -394,7 +394,9 @@
     <string name="Bowknot_Info">Рожева прикраса, блискуча стрічка зав\'язана у вузол з кріпленням до волосся.</string>
     <string name="Bowknot_Name">Бант</string>
     <string name="Brute_Desc">Громили - найбільші, найсильніші та найвитриваліші з усіх гноллів. Маючи значні пошкодження, вони здатні впадати в лють, завдаючи значної шкоди супротивнику.</string>
-    <string name="Brute_Enraged">%s розлютився!</string>
+    <string name="Brute_Enraged">{0} розлютився!</string>
+    <string name="Brute_Enraged_f">{0} впала у несамовитість!</string>
+    <string name="Brute_Enraged_n">{0} впало у несамовитість!</string>
     <string name="Brute_Gender">masculine</string>
     <string name="Brute_Name">гнолл громила</string>
     <string name="Brute_Name_Gen">гнолла-громили</string>
@@ -443,7 +445,7 @@
     <string name="Carcass_Info">рештки повністю мертвого %s.</string>
     <string name="Carcass_Kick">Ця істота, %s, совершенно мертва, немає сенсу бити її далі.</string>
     <string name="Carcass_Name">решки %s</string>
-    <string name="Carcass_Necromancy">Ти підняв тіло %s!</string>
+    <string name="Carcass_Necromancy">Ти підняв тіло {0:gen}!</string>
     <string name="Carcass_Necromancy_Failed">Спроба підняти тіло %s не вдалася!</string>
     <string name="Carcass_SelectItem">Виберіть предмет</string>
     <string name="Carcass_TooFarToDissect">Вам потрібно підійти ближче, щоб розчленувати труп.</string>
@@ -545,7 +547,7 @@
     <string name="Char_Kill_f">{0} вбила тебе </string>
     <string name="Char_Name">монстр</string>
     <string name="Char_Name_Objective">монстра</string>
-    <string name="Char_OutParalysis">Біль звільняє %s від паралічу</string>
+    <string name="Char_OutParalysis">Біль звільняє {0:obj} від паралічу</string>
     <string name="Char_SmbMissed">{0} {1} від атаки монстра {2:gen}</string>
     <string name="Char_StaAmok">буяє</string>
     <string name="Char_StaBleeding">кровотеча</string>
@@ -1027,7 +1029,7 @@
     <string name="Gold_Name">золото</string>
     <string name="GoldenKey_Info">Насічки на ключі мають дрібну та заплутану форму. Можливо цей ключ підійде до якоїсь скрині?</string>
     <string name="GoldenKey_Name">золотий ключ</string>
-    <string name="GoldenStatue_Desc">Складно повірити в це, але ця надзвичайна статуя не є звичайним елементом декору, навпаки, це підступний монстр, який чекає обачного шукача пригод. На перший погляд ти міг би закластися, що _%s_ є продовженням руки цієї статуї.</string>
+    <string name="GoldenStatue_Desc">Складно повірити в це, але ця надзвичайна статуя не є звичайним елементом декору, навпаки, це підступний монстр, який чекає обачного шукача пригод. На перший погляд ти міг би закластися, що _{0}_ є продовженням руки цієї статуї.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">золота статуя</string>
     <string name="GoldenStatue_Name_Gen">золотої статуї</string>
@@ -1629,7 +1631,7 @@
     <string name="Mob_FollowMe">Йду за тобою!</string>
     <string name="Mob_GoingTo">Вже біжу!</string>
     <string name="Mob_Guarding">Охороню це місце!</string>
-    <string name="Mob_ItemUse">%1$s використовує %2$s</string>
+    <string name="Mob_ItemUse">{0} використовує {1:obj}</string>
     <string name="Mob_PetDied">Ваш улюбленець загинув: {0}</string>
     <string name="Mob_ReadyForOrder">{0} готовий до ваших наказів.</string>
     <string name="Mob_StaAmokStatus">%1$s поводиться несамовито</string>
@@ -1726,7 +1728,7 @@
     <string name="OozeBuff_Info">Каустичний слиз роз\'їдає плотину!</string>
     <string name="OozeBuff_Name">Каустична Смола</string>
     <string name="OozeBuff_Name_Objective">Каустичну Смолу</string>
-    <string name="Ooze_Death">%s вбив тебе...</string>
+    <string name="Ooze_Death">{0} вбив тебе...</string>
     <string name="Order_Info">З належною зосередженістю ваші накази майже невідворотні.</string>
     <string name="Order_Name">Наказ</string>
     <string name="Order_Resist">Як ти наважився?!</string>
@@ -1940,11 +1942,11 @@
     <string name="Potion_FoodRefreshed">%s тепер виглядає їстівним</string>
     <string name="Potion_Harmfull">Шкідливе зілля!</string>
     <string name="Potion_Info">Ця колба містить %s зілля, що обертається в середині. Хто знає що трапиться, якщо це випити або кинути?</string>
-    <string name="Potion_ItemFliesAway">Предмет %s вилетів з твоїх рук.</string>
+    <string name="Potion_ItemFliesAway">Предмет {0} вилетів з твоїх рук.</string>
     <string name="Potion_MoistenUseless">Схоже, що зілля витрачено дарма.</string>
     <string name="Potion_Name">%s зілля</string>
     <string name="Potion_No">Ні, я змінив своє думку</string>
-    <string name="Potion_RuneDissaperaed">Руна зникла з %s.</string>
+    <string name="Potion_RuneDissaperaed">Руна зникла з {0}.</string>
     <string name="Potion_SelectForMoisten">Обери предмет для змазування</string>
     <string name="Potion_Shatter">Колба розбилася і %s зілля розливається, не завдаючи шкоди.</string>
     <string name="Potion_SureDrink">Ви впевнені, що хочете випити це? Зазвичай такі зілля кидають в своїх ворогів.</string>
@@ -2192,7 +2194,7 @@
     <string name="ScrollOfIdentify_Name">Сувій розпізнавання</string>
     <string name="ScrollOfLullaby_Info">Колискова мелодія, що генерую свиток. заколихує всіх монстрів в полі зору, даючи можливість утекти чи завдати несподіваного удару.</string>
     <string name="ScrollOfLullaby_Info1">Сувій видає заспокійливу колискову.</string>
-    <string name="ScrollOfLullaby_Info2">Сувій видає заспокійливу колискову і %s засинає!</string>
+    <string name="ScrollOfLullaby_Info2">Сувій видає заспокійливу колискову і {0} засинає!</string>
     <string name="ScrollOfLullaby_Info3">Сувій видає заспокійливу колискову і монстри засинають!</string>
     <string name="ScrollOfLullaby_Name">Сувій колискової</string>
     <string name="ScrollOfMagicMapping_Info">Коли читаєш сувій, в твоїй голові чітко проявиться картина, яка вкаже карту рівня та всі його секрети. Проте положення предметів та монстрів залишиться невідомим.</string>
@@ -2222,16 +2224,16 @@
     <string name="ScrollOfTeleportation_Teleport2">Не моргнувши й оком, {0:obj} було перенесено в іншу точку рівня.</string>
     <string name="ScrollOfTerror_Info">Червоний спалах закляття викликає жах у ворогів, які починають тікати. Атакуючи ворога, що утікає, ти знімаєш закляття.</string>
     <string name="ScrollOfTerror_Info1">Сувій випускає спалах червоного світла.</string>
-    <string name="ScrollOfTerror_Info2">Сувій випускає спалах червоного світла і %s тікає!</string>
+    <string name="ScrollOfTerror_Info2">Сувій випускає спалах червоного світла і {0} тікає!</string>
     <string name="ScrollOfTerror_Info3">Сувій випускає спалах червоного світла і монстри тікають!</string>
     <string name="ScrollOfTerror_Name">Сувій жаху</string>
     <string name="ScrollOfUpgrade_Info">Цей сувій покращує одну єдину річ, збільшуючи її якість. Сила та місткість палички зростає; зброя наносить більшої шкоди чи покращує влучність; броня отримує більший захист; можливості кілець зростуть. Зброя та броня потребуватимуть меншої сили для використання, а будь-який предмет очищено.</string>
     <string name="ScrollOfUpgrade_InvTitle">Обери предмет для покращення</string>
-    <string name="ScrollOfUpgrade_LooksBetter">%s тепер дійсно виглядає краще</string>
+    <string name="ScrollOfUpgrade_LooksBetter">{0} тепер дійсно виглядає краще</string>
     <string name="ScrollOfUpgrade_Name">Сувій покращення</string>
     <string name="ScrollOfWeaponUpgrade_Info">Цей сувій покращує зброю ближнього бою, збільшуючи її якість. На відміну від сувою покращення, ця версія не зруйную чари, які було накладено. Навіть навпаки, зможе наділити випадковим ефектом не зачаровану річ.</string>
     <string name="ScrollOfWeaponUpgrade_InvTitle">Обери зброю для покращення</string>
-    <string name="ScrollOfWeaponUpgrade_LooksBetter">%s тепер дійсно виглядає краще</string>
+    <string name="ScrollOfWeaponUpgrade_LooksBetter">{0} тепер дійсно виглядає краще</string>
     <string name="ScrollOfWeaponUpgrade_Name">Сувій покращення зброї</string>
     <string name="Scroll_ACRead">ЧИТАТИ</string>
     <string name="Scroll_Blinded">Ти не можеш читати, поки ти осліплений</string>
@@ -2399,7 +2401,7 @@
     <string name="SpeedBuff_Info">Від тіла йде життєва енергія, і рухи відчуваються швидшими за звичай.</string>
     <string name="SpeedBuff_Name">Швидкість</string>
     <string name="SpellBook_Info">Це скоріш за все схоже на кіпку сторінок, а ніж на книгу. Проте є можливість з неї щось дістати, якщо приділити достатню увагу.</string>
-    <string name="SpellBook_Info_Identified">Серед сторінок виявився повний текст закляття \&quot;%1$s\&quot;.\n\&quot;%2$s\&quot;</string>
+    <string name="SpellBook_Info_Identified">Серед сторінок виявився повний текст закляття \&quot;{0}\&quot;.\n\&quot;{1}\&quot;</string>
     <string name="SpellBook_Name">Книга Заклинань</string>
     <string name="SpellBook_Name_Objective">Книгу Заклинань</string>
     <string name="Spell_SelectACell">Оберіть ціль.</string>
@@ -2407,7 +2409,7 @@
     <string name="Spells_NotEnoughSP">Тобі не вистачає мани для закляття «%1$s».</string>
     <string name="Spells_NotInOwnBody">Ти не можеш використовувати %sдоки твоя душа поза тілом.</string>
     <string name="Spells_NotTooFast">%s ще не готове до використання</string>
-    <string name="Spells_SummonLimitReached">%1$s: ліміт прикликання досягнуто (поточний максимум: %2$d)!</string>
+    <string name="Spells_SummonLimitReached">{0}: ліміт прикликання досягнуто (поточний максимум: {1})!</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Ця броня виготовлена зі старого хітину павука та шмаття тканини. Дивно те, що вона містить функціонуючи павучі залози. Якщо натиснути на пластини досить сильно, то вона вистрілює павутиння. А зубчаті підошви дозволяють безперешкодно пересуватись по цьому павутинню.</string>
     <string name="SpiderArmor_Name">павуча броня</string>
@@ -2500,7 +2502,7 @@
     <string name="StartScene_Warning">Твій поточний ігровий прогрес буде втрачено.</string>
     <string name="StartScene_WinGame">Щоб відкрити \&quot;Випробування\&quot;, пройдіть гру будь-яким персонажем.</string>
     <string name="StartScene_Yes">Так, розпочати нову гру</string>
-    <string name="Statue_Desc">Може здатися, що це просто ще одна звичайна статуя, але червоні очі, що виблискують в темряві, не приховують свої злі наміри. Хоча вона і зроблена з каменю, її _%s_ виглядає справжнім.</string>
+    <string name="Statue_Desc">Може здатися, що це просто ще одна звичайна статуя, але червоні очі, що виблискують в темряві, не приховують свої злі наміри. Хоча вона і зроблена з каменю, її _{0}_ виглядає справжнім.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">жива статуя</string>
     <string name="Statue_Name_Gen">живої статуї</string>
@@ -2815,14 +2817,14 @@
     <string name="Weapon_Incompatible">Взаємодія несумісних типів магії зняло зачарування з зброї!</string>
     <string name="Web_Info">Все навкруги покрито павутинням.</string>
     <string name="Weightstone_ACApply">ЗАСТОСУВАТИ</string>
-    <string name="Weightstone_Accurate">ти збалансував %s на влучність</string>
-    <string name="Weightstone_Fast">ти збалансував %s на швидкість</string>
+    <string name="Weightstone_Accurate">ти збалансував {0} на влучність</string>
+    <string name="Weightstone_Fast">ти збалансував {0} на швидкість</string>
     <string name="Weightstone_Info">За допомогою грузила ти можеш збалансувати свою зброю, збільшуючи його швидкість чи влучність.</string>
     <string name="Weightstone_Name">грузило</string>
     <string name="Weightstone_Select">Обери зброю для балансування</string>
     <string name="Weightstone_WndAccuracy">На влучність</string>
     <string name="Weightstone_WndCancel">Я передумав</string>
-    <string name="Weightstone_WndChoice">Як ти бажаєш збалансувати предмет %s?</string>
+    <string name="Weightstone_WndChoice">Як ти бажаєш збалансувати предмет {0}?</string>
     <string name="Weightstone_WndSpeed">На швидкість</string>
     <string name="Welcome_Ok">Добре!</string>
     <string name="Welcome_Text_30_1">remix.30.1\n- Gameplay:\n-- Gnoll Subclasses!\n-- Snails!\n-- Chaos Items progression nerfed.\n-- Mana Potion is regular potion from now.\n-- Badges now obtainable when playing DLC\'s (but not mods).\n- Bugs fixed</string>
@@ -2931,7 +2933,7 @@
     <string name="WndInfoCell_Nothing">Тут нічого нема.</string>
     <string name="WndInfoItem_Chest">Скриня</string>
     <string name="WndInfoItem_CrystalChest">Кришталева скриня</string>
-    <string name="WndInfoItem_Inside">У середині ти бачиш предмет %s, але, щоб відкрити скриню, потрібен золотий ключ.</string>
+    <string name="WndInfoItem_Inside">У середині ти бачиш предмет {0}, але, щоб відкрити скриню, потрібен золотий ключ.</string>
     <string name="WndInfoItem_LockedChest">Замкнена скриня</string>
     <string name="WndInfoItem_NeedKey">Але, щоб відкрити, тобі потрібен золотий ключ.</string>
     <string name="WndInfoItem_Owner">У цій старовинній гробниці може бути щось корисне, але власник навряд чи оцінить твій ентузіазм.</string>
@@ -2946,7 +2948,7 @@
     <string name="WndItemAlchemy_ExecuteRecipe">Виконати рецепт</string>
     <string name="WndItemAlchemy_NoRecipes">Немає доступних рецептів з цим предметом та вашим поточним інвентарем.</string>
     <string name="WndItemAlchemy_SelectRecipe">Оберіть рецепт</string>
-    <string name="WndItemAlchemy_Title">Алхімічні рецепти з %s</string>
+    <string name="WndItemAlchemy_Title">Алхімічні рецепти з {0}</string>
     <string name="WndItemAlchemy_Transmute">Трансмутація</string>
     <string name="WndJournal_Levels">Рівні</string>
     <string name="WndJournal_Logbook">Формуляр</string>
