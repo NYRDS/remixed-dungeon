@@ -25,10 +25,11 @@ import java.util.regex.Pattern;
  * </ul>
  * Templates without slots go through the legacy printf path unchanged.
  *
- * Roles are resolved by the argument itself when it is {@link Formed}, otherwise by
- * the regular rules of the current language (suffixes and particles of tr/hu/ko).
- * No morphology libraries, no reflection: every form is either stored as a string
- * ({@code <Kind>_Name_<Role>}) or produced by a deterministic rule.
+ * Roles are resolved by the argument itself when it is {@link Formed} (a stored
+ * form {@code <Kind>_Name_<Role>} or the regular rules of the current language -
+ * the suffixes and particles of tr/hu/ko). Any other argument is already-formed
+ * text and renders verbatim in every role. No morphology libraries, no
+ * reflection, no guesswork over plain strings.
  */
 public final class Nlg {
 
@@ -358,7 +359,13 @@ public final class Nlg {
         return tpl.isEmpty() ? String.valueOf(value) : render(tpl, new Object[]{n});
     }
 
-    /** The value in a grammatical role; {@code null} role leaves it as is. */
+    /**
+     * The value in a grammatical role; {@code null} role leaves it as is.
+     * A value that is not a {@link Formed} entity is already-formed text:
+     * it renders verbatim in every role, deterministically - it is never
+     * inflected by guesswork (a caller who wants an inflected form passes
+     * the entity and lets the stored form or the language rule produce it).
+     */
     public static String inRole(Object value, String role) {
         if (value == null) {
             return "";
@@ -366,10 +373,7 @@ public final class Nlg {
         if (value instanceof Formed) {
             return ((Formed) value).nameForm(role);
         }
-        if (role == null || role.isEmpty()) {
-            return String.valueOf(value);
-        }
-        return inflect(String.valueOf(value), role);
+        return String.valueOf(value);
     }
 
     /**

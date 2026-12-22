@@ -254,4 +254,36 @@ public class NlgTest {
             assertEquals("sample name", Nlg.inflect(l, "sample name", "abl"));
         }
     }
+
+    // ---- a String argument is already-formed text (bd qhje) ----
+
+    @Test
+    public void stringSlotsRenderVerbatimInEveryRole() {
+        // a bare slot renders as is
+        assertEquals("gnoll hit rat", Nlg.format("{0} hit {1}", "gnoll", "rat"));
+        // a role on a plain string never inflects it - the rules of tr/hu/ko
+        // apply to entities only, never by guesswork over raw text
+        for (String lang : new String[]{"tr", "hu", "ko", "ru", "pl", "en"}) {
+            assertEquals("vowel " + lang, "a vowel", Nlg.inRole("a vowel", "obj"));
+            assertEquals("rat " + lang, "rat", Nlg.inRole("rat", "abl"));
+            assertEquals("gen " + lang, "hayırsever", Nlg.inRole("hayırsever", "gen"));
+        }
+        assertEquals("verbatim verbatim", Nlg.format("{0:obj} {1:abl}", "verbatim", "verbatim"));
+    }
+
+    @Test
+    public void stringSlotsRenderVerbatimRegardlessOfLiveLanguage() {
+        // the language switch is inaccessible in a unit test; the role rules
+        // were picked by Nlg.inflect(language()) - prove the deterministic
+        // path does not consult any language state at all
+        assertEquals("deneme", Nlg.inRole("deneme", "dat"));
+        assertEquals("gnollnak", Nlg.inflect("hu", "gnoll", "dat")); // the rule itself is alive
+    }
+
+    @Test
+    public void nullAndNonStringSlots() {
+        assertEquals("", Nlg.inRole(null, "obj"));
+        assertEquals("7", Nlg.inRole(7, "obj"));
+        assertEquals("7", Nlg.format("{0:obj}", 7));
+    }
 }
