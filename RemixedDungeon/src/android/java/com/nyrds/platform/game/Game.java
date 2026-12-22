@@ -36,6 +36,7 @@ import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.gfx.SystemText;
 import com.nyrds.platform.input.Keys;
 import com.nyrds.platform.input.PointerEvent;
+import com.nyrds.pixeldungeon.support.VKPlayEntitlements;
 import com.nyrds.platform.support.Ads;
 import com.nyrds.platform.support.Iap;
 import com.nyrds.util.ReportingExecutor;
@@ -160,6 +161,10 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
         if (savedInstanceState == null) {
             iap.onNewIntent(getIntent());
         }
+
+        // entitlement revoke re-check: a VK Play refund brings the ads back
+        // (no-op when nothing is linked)
+        VKPlayEntitlements.revalidate();
 
         try {
             GameLoop.version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;

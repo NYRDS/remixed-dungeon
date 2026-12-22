@@ -40,7 +40,9 @@ public class WndSettings extends WndMenuCommon {
 
         boolean adsFlavor = Utils.isAndroid()
                 && (BuildConfig.FLAVOR_market.equals("googlePlay") || BuildConfig.FLAVOR_market.equals("ruStore"));
-        if (adsFlavor && GamePreferences.donated() == 0) {
+        // ru locale only (Mike ruling 2026-12-22): the PC edition lives on VK Play,
+        // and the link window copy exists in en + ru
+        if (adsFlavor && GamePreferences.donated() == 0 && "ru".equals(GamePreferences.uiLanguage())) {
             menuItems.add(new MenuButton(R.string.VkPlayLink_row) {
                 @Override
                 protected void onClick() {
