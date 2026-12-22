@@ -126,6 +126,15 @@ public class NlgTest {
     }
 
     @Test
+    public void countSlotsFollowThePluralFamily() {
+        // the family is looked up in the string table, which a unit test does not
+        // have: an unknown family degrades to the bare number, never to a slot
+        assertEquals("3", Nlg.count("Nlg_NoSuchFamily", 3));
+        assertEquals("x", Nlg.count("Nlg_NoSuchFamily", "x"));
+        assertEquals("3", Nlg.format("{0:#Nlg_NoSuchFamily}", 3));
+    }
+
+    @Test
     public void languagesWithoutRulesKeepTheName() {
         for (String l : new String[]{"en", "ru", "uk", "pl", "de", "fr", "ja"}) {
             assertEquals("sample name", Nlg.inflect(l, "sample name", "obj"));

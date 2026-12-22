@@ -113,6 +113,157 @@ KO = [
 ]
 
 
+# ---- counts ----
+# A count slot {0:#Family} renders the number with the plural family
+# Family_<category> of the language (CLDR category of that number).  The
+# families below are shared by every sentence that counts; the sentences keep
+# their translation with the count phrase cut out.  Languages not listed keep
+# their printf sentence (their count words do not inflect).
+FAMILIES = {
+    "values": {"Nlg_Points": {"one": "{0} point", "other": "{0} points"},
+               "Nlg_StrPoints": {"one": "{0} point of strength", "other": "{0} points of strength"},
+               "Nlg_Times": {"one": "{0} time", "other": "{0} times"}},
+    "values-de": {"Nlg_Points": {"one": "{0} Punkt", "other": "{0} Punkte"},
+                  "Nlg_StrPoints": {"one": "{0} Stärkepunkt", "other": "{0} Stärkepunkte"},
+                  "Nlg_Times": {"one": "{0} Mal", "other": "{0} Mal"}},
+    "values-nl": {"Nlg_Points": {"one": "{0} punt", "other": "{0} punten"},
+                  "Nlg_StrPoints": {"one": "{0} krachtspunt", "other": "{0} krachtspunten"},
+                  "Nlg_Times": {"one": "{0} keer", "other": "{0} keer"}},
+    "values-fr": {"Nlg_Points": {"one": "{0} point", "other": "{0} points"},
+                  "Nlg_StrPoints": {"one": "{0} point de force", "other": "{0} points de force"},
+                  "Nlg_Times": {"one": "{0} fois", "other": "{0} fois"}},
+    "values-es": {"Nlg_Points": {"one": "{0} punto", "other": "{0} puntos"},
+                  "Nlg_StrPoints": {"one": "{0} punto de fuerza", "other": "{0} puntos de fuerza"},
+                  "Nlg_Times": {"one": "{0} vez", "other": "{0} veces"}},
+    "values-it": {"Nlg_Points": {"one": "{0} punto", "other": "{0} punti"},
+                  "Nlg_StrPoints": {"one": "{0} punto di forza", "other": "{0} punti di forza"},
+                  "Nlg_Times": {"one": "{0} volta", "other": "{0} volte"}},
+    "values-pt-rBR": {"Nlg_Points": {"one": "{0} ponto", "other": "{0} pontos"},
+                      "Nlg_StrPoints": {"one": "{0} ponto de força", "other": "{0} pontos de força"},
+                      "Nlg_Times": {"one": "{0} vez", "other": "{0} vezes"}},
+    "values-el": {"Nlg_Points": {"one": "{0} πόντο", "other": "{0} πόντοι"},
+                  "Nlg_Times": {"one": "{0} φορά", "other": "{0} φορές"}},
+    "values-ru": {"Nlg_Points": {"one": "{0} единица", "few": "{0} единицы", "many": "{0} единиц"},
+                  "Nlg_StrPoints": {"one": "{0} очко силы", "few": "{0} очка силы", "many": "{0} очков силы"},
+                  "Nlg_Times": {"one": "{0} раз", "few": "{0} раза", "many": "{0} раз"}},
+    "values-uk": {"Nlg_Points": {"one": "{0} одиниця", "few": "{0} одиниці", "many": "{0} одиниць"},
+                  "Nlg_StrPoints": {"one": "{0} очко сили", "few": "{0} очка сили", "many": "{0} очок сили"},
+                  "Nlg_Times": {"one": "{0} раз", "few": "{0} рази", "many": "{0} разів"}},
+    "values-pl": {"Nlg_Points": {"one": "{0} punkt", "few": "{0} punkty", "many": "{0} punktów"},
+                  # after "do" (up to) the count stands in the genitive
+                  "Nlg_PointsGen": {"one": "{0} punktu", "few": "{0} punktów", "many": "{0} punktów"},
+                  "Nlg_StrPoints": {"one": "{0} punkt Siły", "few": "{0} punkty Siły", "many": "{0} punktów Siły"},
+                  "Nlg_ComboHits": {"one": "{0} ciosu", "few": "{0} ciosów", "many": "{0} ciosów"}},
+    "values-ar": {"Nlg_Points": {"zero": "{0} نقطة", "one": "{0} نقطة", "two": "{0} نقطتان",
+                                 "few": "{0} نقاط", "many": "{0} نقطة", "other": "{0} نقطة"},
+                  "Nlg_StrPoints": {"zero": "{0} نقطة قوة", "one": "{0} نقطة قوة", "two": "{0} نقطتا قوة",
+                                    "few": "{0} نقاط قوة", "many": "{0} نقطة قوة", "other": "{0} نقطة قوة"},
+                  "Nlg_ComboHits": {"zero": "ضربة", "one": "ضربة", "two": "ضربتان", "few": "ضربات",
+                                    "many": "ضربة", "other": "ضربة"}},
+    "values-he": {"Nlg_ComboHits": {"one": "{0} מכה קומבו!", "two": "{0} מכות קומבו!", "other": "{0} מכות קומבו!"},
+                  "Nlg_Times": {"one": "{0} פעם", "two": "{0} פעמיים", "other": "{0} פעמים"}},
+}
+
+COUNT_KEYS = {
+    "values": {
+        "MeleeWeapon_Info2a": "Its average damage is {0:#Nlg_Points} per hit.",
+        "MeleeWeapon_Info2b": "Its typical average damage is {0:#Nlg_Points} per hit and usually it requires {1:#Nlg_StrPoints}.",
+        "MissileWeapon_Info1": "\\n\\nAverage damage of this weapon equals to {0:#Nlg_Points} per hit.",
+        "Wand_Damage": "When this wand is used as a melee weapon, its average damage is {0:#Nlg_Points} per hit.",
+        "Armor_Info4": "\\n\\nTypical {0} provides damage absorption up to {1:#Nlg_Points} per attack and requires {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "Wearer of the shield should have at least {0:#Nlg_StrPoints} to use it properly.",
+        "WndMovieTheatre_Instruction_2": "You watched {0} out of {1:#Nlg_Times}. You will get an additional opportunity to watch a movie for every new hero level reached.",
+    },
+    "values-de": {
+        "MeleeWeapon_Info2a": "Der typische Schaden dieser Waffe sind {0:#Nlg_Points} pro Treffer.",
+        "MeleeWeapon_Info2b": "Der typische Schaden dieser Waffe sind {0:#Nlg_Points} pro Treffer, normalerweise benötigt ein Angriff {1:#Nlg_StrPoints}.",
+        "MissileWeapon_Info1": "\\n\\nDer durchschnittliche Schaden dieser Waffe ist {0:#Nlg_Points} pro Treffer.",
+        "Wand_Damage": "Wenn dieser Zauberstab im Nahkampf benutzt wird, beträgt der durchschnittliche Schaden {0:#Nlg_Points} pro Treffer.",
+        "Armor_Info4": "\\n\\n\\nEine typische {0} absorbiert bis zu {1:#Nlg_Points} pro Angriff und benötigt {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "Die Trägerin oder der Träger des Schilds sollte mindestens {0:#Nlg_StrPoints} besitzen, um ihn richtig benutzen zu können.",
+        "WndMovieTheatre_Instruction_2": "Du hast {0} von {1:#Nlg_Times} geguckt. Du wirst zusätzliche Gelegenheiten um Filme zu gucken erhalten, für jeden neuen Level.",
+    },
+    "values-nl": {
+        "MissileWeapon_Info1": "\\n\\nDe gemiddelde schade van dit wapen is {0:#Nlg_Points} per slag.",
+        "Wand_Damage": "Wanneer deze toverstok als slagwapen wordt gebruikt, is de gemiddelde schade {0:#Nlg_Points} per slag.",
+        "Armor_Info4": "\\n\\nTypische {0} biedt schadeabsorptie tot {1:#Nlg_Points} per aanval en vereist {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "De drager van het schild moet minimaal {0:#Nlg_StrPoints} hebben om het goed te kunnen gebruiken.",
+        "WndMovieTheatre_Instruction_2": "Je hebt {0} van de {1:#Nlg_Times} gekeken. Je krijgt een extra kans om een film te kijken voor elk nieuw heldenniveau dat je bereikt.",
+    },
+    "values-fr": {
+        "MeleeWeapon_Info2a": "Ses dommages moyens sont de {0:#Nlg_Points} par coup.",
+        "MissileWeapon_Info1": "\\nLes dommages moyens de cette arme sont de {0:#Nlg_Points} par coup.",
+        "Wand_Damage": "Quand cette baguette est utilisée comme arme de mêlée, ses dommages moyens sont de {0:#Nlg_Points} par coup.",
+        "Armor_Info4": "\\n\\nUne {0} typique procure jusqu\\'à {1:#Nlg_Points} d\\'absorption de dégâts par attaque et requiert {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "L\\'utilisateur du bouclier doit avoir au moins {0:#Nlg_StrPoints} pour l\\'utiliser correctement.",
+        "WndMovieTheatre_Instruction_2": "Vous avez regardé {0} parmi les {1:#Nlg_Times} disponibles. Vous pourrez voir un film de plus à chaque nouveau niveau de héros que vous atteindrez. ",
+    },
+    "values-es": {
+        "MeleeWeapon_Info2a": "Su daño promedio es de {0:#Nlg_Points} por golpe",
+        "MissileWeapon_Info1": "\\n\\n\\nEl daño promedio de esta arma de {0:#Nlg_Points} por golpe.",
+        "Wand_Damage": "Cuando esta varita es utilizada como arma cuerpo a cuerpo, su promedio de daño es de {0:#Nlg_Points} por golpe.",
+        "Armor_Info4": "\\n\\n\\nLa típica {0} te protege de hasta {1:#Nlg_Points} de daño por ataque y requiere {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "El portador del escudo debe tener al menos {0:#Nlg_StrPoints} para usarlo apropiadamente.",
+        "WndMovieTheatre_Instruction_2": "Ha visto {0} de {1:#Nlg_Times}. Tendrá oportunidades adicionales de ver películas, por cada nivel que suba el héroe. ",
+    },
+    "values-it": {
+        "MeleeWeapon_Info2a": "il suo massimo danno è di {0:#Nlg_Points} per colpo.",
+        "MissileWeapon_Info1": "\\n\\n\\nIl danno medio di quest\\'arma equivale a {0:#Nlg_Points} per colpo. ",
+        "Wand_Damage": "Quando questa bacchetta viene usata come arma da mischia, il suo danno medio è di {0:#Nlg_Points} per colpo.",
+        "Armor_Info4": "\\n\\n\\nTipica {0} provvede un assorbimento del danno fino a {1:#Nlg_Points} per attacco e richiede {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "Chi indossa lo scudo deve avere almeno {0:#Nlg_StrPoints} per usarlo correttamente.",
+        "WndMovieTheatre_Instruction_2": "Hai guardato {0} su {1:#Nlg_Times}. Otterrai un\\'opportunità aggiuntiva per guardare un film per ogni nuovo livello dell\\'eroe raggiunto.",
+    },
+    "values-pt-rBR": {
+        "MissileWeapon_Info1": "\\n\\nA média de dano desta arma é igual a {0:#Nlg_Points} por acerto.",
+        "Wand_Damage": "Quando esta varinha é usada como uma arma branca, seu dano médio é de {0:#Nlg_Points} por acerto.",
+        "Armor_Info4": "\\n\\nUm típico {0} fornece absorção de danos de até {1:#Nlg_Points} por ataque e precisa de {2:#Nlg_StrPoints}.\\u0020",
+        "ShieldStrTemplate": "O usuário do escudo deve ter pelo menos {0:#Nlg_StrPoints} para usá-lo corretamente.",
+        "WndMovieTheatre_Instruction_2": "Você assistiu a {0} de {1:#Nlg_Times}. Você terá mais oportunidade de assistir a um filme a cada vez que o nível herói subir.",
+    },
+    "values-el": {
+        "MeleeWeapon_Info2a": "Η μέση του ζημιά είναι {0:#Nlg_Points} ανά χτύπημα.",
+        "MissileWeapon_Info1": "\\n\\nΗ μέση ζημιά αυτού του όπλου ισοδυναμεί με {0:#Nlg_Points} ανά χτύπημα.",
+        "Wand_Damage": "Όταν αυτό το ραβδί χρησιμοποιείται ως όπλο μάχης σώμα-με-σώμα, η μέση του ζημιά είναι {0:#Nlg_Points} ανά χτύπημα.",
+        "WndMovieTheatre_Instruction_2": "Έχεις παρακολουθήσει {0}/{1:#Nlg_Times}. Με κάθε νέο επίπεδο ήρωα, θα αποκτάς τη δυνατότητα να παρακολουθήσεις ακόμα μία ταινία.",
+    },
+    "values-ru": {
+        "MeleeWeapon_Info2a": "Средний урон {0:#Nlg_Points} за удар.",
+        "MeleeWeapon_Info2b": "Типичный средний урон составляет {0:#Nlg_Points} за удар и, как правило, требует {1:#Nlg_StrPoints}.",
+        "MissileWeapon_Info1": "\\n\\nСредний урон от этого оружия составляет {0:#Nlg_Points} за удар.",
+        "Wand_Damage": "В качестве оружия ближнего боя эта палочка нанесёт {0:#Nlg_Points} за удар.",
+        "Armor_Info4": "\\n\\nКак правило, {0} обеспечивает поглощение урона вплоть до {1:#Nlg_Points} за удар и требует {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "Чтобы использовать этот щит как следует, его обладателю потребуется не меньше чем {0:#Nlg_StrPoints}.",
+        "WndMovieTheatre_Instruction_2": "Вы посмотрели {0} из {1:#Nlg_Times}. Вы получите посмотреть ещё одно видео за каждый новый уровень героя.",
+    },
+    "values-uk": {
+        "MeleeWeapon_Info2a": "Середня шкода становить {0:#Nlg_Points} за удар.",
+        "MissileWeapon_Info1": "\\n\\nСередня шкода від даної зброї складає {0:#Nlg_Points} за удар.",
+        "Wand_Damage": "Під час ближнього бою ця паличка нанесе {0:#Nlg_Points} за удар.",
+        "Armor_Info4": "\\n\\nТипова {0} забезпечує поглинання шкоди до {1:#Nlg_Points} за атаку та вимагає {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "Для правильного використання щита його власникові потрібно щонайменше {0:#Nlg_StrPoints}.",
+        "WndMovieTheatre_Instruction_2": "Ви переглянули {0} разів з {1:#Nlg_Times}. Ви отримаєте ще один квиток на сеанс за кожен рівень героя.",
+    },
+    "values-pl": {
+        "MeleeWeapon_Info2a": "Zadaje średnie obrażenia o wartości {0:#Nlg_Points} na uderzenie.",
+        "MeleeWeapon_Info2b": "Jego średnie obrażenia zazwyczaj wynoszą {0:#Nlg_Points} na uderzenie i wymaga on {1:#Nlg_StrPoints}.",
+        "Combo_Combo": "Udało ci się wykonać kombinację {0:#Nlg_ComboHits}!",
+        "Armor_Info4": "\\n\\nTypowa {0} wchłania do {1:#Nlg_PointsGen} obrażeń i wymaga {2:#Nlg_StrPoints}.",
+        "ShieldStrTemplate": "Osoba nosząca tarczę powinna mieć co najmniej {0:#Nlg_StrPoints}, aby prawidłowo z niej korzystać.",
+    },
+    "values-ar": {
+        "MeleeWeapon_Info2a": "متوسط ضرره {0:#Nlg_Points} لكل ضربة.",
+        "MeleeWeapon_Info2b": "متوسط ضرره المعتاد هو {0:#Nlg_Points} لكل ضربة وعادة ما يتطلب {1:#Nlg_StrPoints}.",
+        "Wand_Damage": "عند استخدام هذه العصا كسلاح قتال قريب، يبلغ متوسط ضررها {0:#Nlg_Points} لكل ضربة.",
+        "Combo_Combo": "مجموعة {0:#Nlg_ComboHits}!",
+    },
+    "values-he": {
+        "Combo_Combo": "{0:#Nlg_ComboHits}",
+        "WndMovieTheatre_Instruction_2": "צפית {0} מתוך {1:#Nlg_Times}. תקבל הזדמנות נוספת לצפות בסרטון עבור כל רמה חדשה שתשיג.",
+    },
+}
+
+
 def convert(locale, key, text):
     if (locale, key) in OVERRIDES:
         return OVERRIDES[(locale, key)]
@@ -155,14 +306,28 @@ def migrate_file(path, locale):
             else:
                 raw = raw.replace("</resources>", line + "</resources>")
             added += 1
+    # count sentences on top of the shared plural families
+    families = FAMILIES.get(locale, {})
+    for family, variants in families.items():
+        anchor = re.search(r'[ \t]*<string name="%s_[a-z]+">[^\n]*\n' % family, raw)
+        lines = "".join('    <string name="%s_%s">%s</string>\n' % (family, cat, text)
+                        for cat, text in variants.items() if ('name="%s_%s"' % (family, cat)) not in raw)
+        if lines:
+            if anchor:
+                raw = raw[:anchor.end()] + lines + raw[anchor.end():]
+            else:
+                raw = raw.replace("</resources>", lines + "</resources>")
+            added += len(lines.splitlines())
+
     pattern = re.compile(r'(<string name=")((?:Char_Hit|Char_Defeat|Char_Kill|Char_Stole)_\d|'
                          r'WandOfTeleportation_Info1|Mob_Attacking|'
-                         r'ScrollOfTeleportation_NoTeleport2|ScrollOfTeleportation_Teleport2)'
+                         r'ScrollOfTeleportation_NoTeleport2|ScrollOfTeleportation_Teleport2|'
+                         + "|".join(re.escape(k) for k in COUNT_KEYS.get(locale, {})) + r')'
                          r'(")(>)([^<]*)(</string>)')
     counters = [0]
 
     def sub(m):
-        new = convert(locale, m.group(2), m.group(5))
+        new = COUNT_KEYS.get(locale, {}).get(m.group(2)) or convert(locale, m.group(2), m.group(5))
         if new != m.group(5):
             counters[0] += 1
             return m.group(1) + m.group(2) + m.group(3) + m.group(4) + new + m.group(6)
@@ -186,11 +351,19 @@ def main():
         if not path.exists():
             continue
         if check:
-            for key, text in re.findall(r'<string name="([^"]+)">([^<]*)</string>',
-                                        path.read_text(encoding="utf-8")):
+            entries = re.findall(r'<string name="([^"]+)">([^<]*)</string>',
+                                 path.read_text(encoding="utf-8"))
+            strings_keys = [k for k, _ in entries]
+            for key, text in entries:
                 base = re.sub(r"_\d$", "", key)
                 if base in ROLES and ("%" in text or ("{" in text and "}" not in text)):
                     pending.append((locale, key, text))
+                if key in COUNT_KEYS.get(locale, {}) and "#" not in text:
+                    pending.append((locale, key, text))
+                # every count slot needs its plural families in the same locale
+                for family in set(re.findall(r":#([A-Za-z0-9_]+)\}", text)):
+                    if not any(k.startswith(family + "_") for k in strings_keys):
+                        pending.append((locale, key, "no plural family " + family))
             continue
         changed, added = migrate_file(path, locale)
         print("%-14s converted %2d, added %d" % (locale, changed, added))

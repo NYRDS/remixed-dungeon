@@ -87,7 +87,7 @@
     <string name="Armor_Info1">Cette %1$s procure jusqu\'à \&quot;%2$d\&quot; points d\'absorption de dégâts par attaque.</string>
     <string name="Armor_Info2">\n\nVotre force est inadéquate, vous êtes ralenti et votre défense est diminuée.</string>
     <string name="Armor_Info3">\n\nVotre force est inadéquate, porter cette armure vous ralentira et diminuera votre défense.</string>
-    <string name="Armor_Info4">\n\nUne %1$s typique procure jusqu\'à %2$d points d\'absorption de dégâts par attaque et requiert %3$d points de force.</string>
+    <string name="Armor_Info4">\n\nUne {0} typique procure jusqu\'à {1:#Nlg_Points} d\'absorption de dégâts par attaque et requiert {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Cette armure est probablement trop lourde pour vous.</string>
     <string name="Armor_Info6">Elle a un glyphe.</string>
     <string name="Armor_Info7a">\n\nVous portez l\' %1$s%2$s.</string>
@@ -272,7 +272,6 @@
     <string name="BishopQuest_AllDone">Tu as parcouru le long chemin, mon enfant, et l\'église n\'oublie pas. Ma porte t\'est toujours ouverte.</string>
     <string name="Bishop_QuestCompleted">Prêtre débloqué</string>
     <string name="Bishop_Ritual_Accepted">*L\'évêque n\'ouvre pas le livre. Il le tient au-dessus de la bougie jusqu\'à ce que l\'argile se fende, et ce qui en sort n\'est pas de la fumée.*\nC\'est fait. Cette chose n\'a jamais été un livre, héros — c\'était une bouche. Ma bénédiction sur votre maison : la force pour le corps, la connaissance pour le reste. Le vieux bibliothécaire comprendra. Il comprend toujours.</string>
-    <string name="Bishop_Ritual_No">Garde-le</string>
     <string name="Bishop_bye">Je prierai pour vous, mon enfant.</string>
     <string name="Bishop_great_bless">Grande bénédiction - %d pièces</string>
     <string name="Bishop_lesser_bless">Petite bénédiction - %d pièces</string>
@@ -1224,7 +1223,6 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="Journal_Ghost">Fantôme triste</string>
     <string name="Journal_Imp">Diablotin ambitieux</string>
     <string name="Journal_Librarian">Anciens codex</string>
-    <string name="Journal_Librarian2">Chasse aux codex</string>
     <string name="Journal_Librarian4">Le Livre du Rituel</string>
     <string name="Journal_PlagueDoctorNPC">Médecin de la peste</string>
     <string name="Journal_ScarecrowNPC">Epouvantail</string>
@@ -1247,7 +1245,6 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="King_Info1">Tu ne peux pas me tuer, %s... Je suis... immortel...</string>
     <string name="King_Info2">Levez-vous, esclaves !</string>
     <string name="King_Info3">Comment osez-vous !</string>
-    <string name="King_Info4">Tu... m\'épargnes ? Alors tu auras ce que le palais cache : mes archives, héros. Lis, et fais attention à ce que tu lis.</string>
     <string name="King_Name">Roi des nains</string>
     <string name="King_Name_Objective">Roi des nains</string>
     <string name="King_Spare_No">Achevez-le</string>
@@ -1360,8 +1357,6 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="LibrarianQuest_1_Prologue">Oh ! Un visiteur... Pardonnez le désordre. Je suis le gardien de cette bibliothèque, et la bibliothèque est... malade.\nLa moitié des vieux codex sont scellés : un alchimiste, il y a longtemps, a traité ces étagères comme un support à potions, et les vapeurs ont collé les pages ensemble. Les _Potions de Pureté_ dissolvent cette croûte - trois devraient suffire pour la première étagère.\nEt un mot de prudence : ne renversez pas des _Potions de Lévitation_ partout, quelle que soit leur couleur - la poussière flottera, ne nettoiera pas. Apportez-moi la pureté, et je paierai en parchemins vierges, adaptés au stylet arcanique.</string>
     <string name="LibrarianQuest_2_InProgress">Les codex, souviens-toi - _trois d\'entre eux_. Porte le monocle, trouve une bibliothèque dans les profondeurs, et examine-la ; ce que la lentille trouve, l\'étagère le livre. Perdu le monocle ? Prends-en un autre, j\'en ai un tiroir plein. Juste... ramène mes codex à la maison.</string>
     <string name="LibrarianQuest_2_Prologue">Tu en veux plus ? Ha ! Bien - je savais que tu me plaisais. Les livres qui ont survécu à l\'empoisonnement par les vapeurs ont été emportés : des érudits les ont fait tomber dans les profondeurs sous les égouts, et les étagères là-bas les ont engloutis entièrement.\nVoici - prends mon vieux monocle. Porte-le, tiens-le face à n\'importe quelle étagère là-bas... la lentille voit ce qui se cache derrière les livres, et une étagère examinée donne parfois un codex. Apporte-moi _trois codex_ et je te montrerai à quoi ressemble une vraie lentille.</string>
-    <string name="LibrarianQuest_3_Epilogue">*Le bibliothécaire ouvre le livre de sorts, et pendant un long moment ne dit rien du tout.*\nDes runes naines... c\'est donc là qu\'il était passé. C\'est de la magie de bataille naine, celle qui brûlait sous les montagnes — une compagnie dangereuse, mais exactement ce qui manquait à mes recherches.\nPrenez le Tome de Connaissance — les étagères du haut sont maintenant accessibles. Le portail dans la salle de lecture mène vers le haut ; allez, voyez ce qu\'une bibliothèque peut être.</string>
-    <string name="LibrarianQuest_3_InProgress">Toujours pas de livre ? Les chamanes gnolls des grottes l\'ont - celui qui bégaie des étincelles quand il lance un sort, c\'est lui. Prends-le-leur, apporte-moi le livre... et essaie de ne pas le lire en chemin. Certaines pages mordent encore.</string>
     <string name="LibrarianQuest_4_Epilogue">*Il enveloppe le livre dans trois étoffes, le referme dans une boîte de fer, et seulement alors expire.*\nC\'est fait. Vous n\'avez aucune idée de ce que vous portiez — et je compte bien que ça reste ainsi. Voici : un parchemin pour votre arme et mon Tome. Le reste de mes recherches... je le ferai seul.\nEt héros — si vous trouvez un autre livre lié d\'argile : ne le donnez à personne. Brûlez-le.</string>
     <string name="LibrarianQuest_4_Failed">*Le bibliothécaire vous regarde, puis regarde vos mains vides, et secoue lentement la tête.*\nAlors le livre vous a pris après tout. Il prend chacun différemment - un esprit, une âme, un nom. Rentrez chez vous, héros. Mes recherches continuent sans sa dernière page.</string>
     <string name="LibrarianQuest_4_Prologue">Il est temps. Mes recherches butent sur un dernier mur : tout sur la magie rituelle des nains était dans UN seul livre, et le vieux roi l\'a enfermé dans ses archives personnelles derrière le trône. Il me doit une faveur depuis l\'année de la grande inondation.\nSa garde ne l\'ouvrira pas pour vous - mais on dit que vous avez le don avec les couronnes. Battez le roi - puis faites un choix que j\'étais trop vieux pour faire : sa vie pour sa bibliothèque. Apportez-moi le Livre du Rituel, et mon rayonnage d\'ouvrages achevés sera à vous.</string>
@@ -1425,7 +1420,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="MeleeWeapon_Info1b">une</string>
     <string name="MeleeWeapon_Info1c">améliorée</string>
     <string name="MeleeWeapon_Info1d">dégradée</string>
-    <string name="MeleeWeapon_Info2a">Ses dommages moyens sont de %d points par coup.</string>
+    <string name="MeleeWeapon_Info2a">Ses dommages moyens sont de {0:#Nlg_Points} par coup.</string>
     <string name="MeleeWeapon_Info2b">Ses dommages moyens sont typiquement de %1$d points par coup et elle requiert %2$d points de force.</string>
     <string name="MeleeWeapon_Info2c">Cette arme est sûrement trop lourde pour vous.</string>
     <string name="MeleeWeapon_Info3a">C\'est une arme plutôt %s.</string>
@@ -1467,8 +1462,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="MirrorImage_Gender">feminine</string>
     <string name="MirrorImage_Name">image miroir</string>
     <string name="MirrorImage_Name_Objective">image miroir</string>
-    <string name="MissileWeapon_Info1">
-Les dommages moyens de cette arme sont de %d points par coup.</string>
+    <string name="MissileWeapon_Info1">\nLes dommages moyens de cette arme sont de {0:#Nlg_Points} par coup.</string>
     <string name="MissileWeapon_Info2">A cause de votre manque de force, la précision et la vitesse de vos coups avec ce %s diminuent.</string>
     <string name="MissileWeapon_Info3">Grâce à votre excès de force les dommages de vos attaques avec ce %s sont augmentés.</string>
     <string name="MissileWeapon_Info4">
@@ -1696,7 +1690,6 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PlateArmor_Name">armure de plates</string>
     <string name="PlayerId_check">Vérifier</string>
     <string name="PlayerId_copy">Copier le code</string>
-    <string name="PlayerId_desc">L\'ID joueur lie votre statut de soutien à cet appareil. Envoyez ce code par message à l\'auteur, puis appuyez sur Vérifier.</string>
     <string name="PlayerId_failed">Impossible de vérifier le code. Vérifiez votre connexion internet et réessayez.</string>
     <string name="PlayerId_idle">Envoyez le code par message à l\'auteur sur le site où vous vous êtes abonné, puis appuyez sur Vérifier.</string>
     <string name="PlayerId_linked">Les publicités sont désactivées et les avantages sont actifs jusqu\'au %s.</string>
@@ -2130,7 +2123,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ShieldBuffReady_Info">Votre bouclier est prêt à parer la prochaine attaque.</string>
     <string name="ShieldBuffReady_Name">Bouclier prêt</string>
     <string name="ShieldInfoTemplate">Ce bouclier bloquera jusqu\'à %1$d des dégâts entrants. Avec %2$d %% de chances. Il faudra %3$3.1f secondes pour récupérer après un blocage réussi.</string>
-    <string name="ShieldStrTemplate">L\'utilisateur du bouclier doit avoir au moins %1$d points de force pour l\'utiliser correctement.</string>
+    <string name="ShieldStrTemplate">L\'utilisateur du bouclier doit avoir au moins {0:#Nlg_StrPoints} pour l\'utiliser correctement.</string>
     <string name="ShieldWeaponInfo">Lorsqu\'il est utilisé comme une arme, ce bouclier inflige en moyenne %1$d dégâts.</string>
     <string name="Shielded_Defense">bloqué</string>
     <string name="Shielded_Desc">Les brutes sont les plus grands, les plus forts et les plus résistants de tous les gnolls. Quand ils sont sérieusement blessés, ils deviennent furieux, infligeant encore plus de dommages à leurs ennemis.</string>
@@ -2519,7 +2512,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WandOfTeleportation_Info2">il ne s\'est rien passé</string>
     <string name="WandOfTeleportation_Name">Baguette de téléportation</string>
     <string name="Wand_ACZap">TIRER</string>
-    <string name="Wand_Damage">Quand cette baguette est utilisée comme arme de mêlée, ses dommages moyens sont de %d points par coup.</string>
+    <string name="Wand_Damage">Quand cette baguette est utilisée comme arme de mêlée, ses dommages moyens sont de {0:#Nlg_Points} par coup.</string>
     <string name="Wand_Fizzles">Votre baguette pétille, elle ne doit plus avoir assez de charges</string>
     <string name="Wand_Name">Baguette %s</string>
     <string name="Wand_Prompt">Choisissez la direction où tirer</string>
@@ -2738,7 +2731,6 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndKeys_Action_PageDown">Page suivante</string>
     <string name="WndKeys_Action_PageUp">Page précédente</string>
     <string name="WndKeys_Action_Search">Rechercher</string>
-    <string name="WndKeys_Action_Spells">Sorts</string>
     <string name="WndKeys_Reset">Réinitialiser par défaut</string>
     <string name="WndKeys_Title">Clavier</string>
     <string name="WndLibrary_Catalogue_Empty">Rien n\'a été découvert pour l\'instant...</string>
@@ -2767,7 +2759,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndModsDisclaimer_title">Mods</string>
     <string name="WndMovieTheatre_Bye">Revenez quand vous le voulez, nous serons ravis de vous revoir ! </string>
     <string name="WndMovieTheatre_Instruction">Bonjour et bienvenue dans notre cinéma, nous offrons un service spécial qui consiste à regarder un film appelé \&quot;Pub\&quot; gratuitement. Si vous le regardez en entier, vous serez recompensés avec %d pièces d\'or!</string>
-    <string name="WndMovieTheatre_Instruction_2">Vous avez regardé %1$d parmi les %2$d disponibles. Vous pourrez voir un film de plus à chaque nouveau niveau de héros que vous atteindrez. </string>
+    <string name="WndMovieTheatre_Instruction_2">Vous avez regardé {0} parmi les {1:#Nlg_Times} disponibles. Vous pourrez voir un film de plus à chaque nouveau niveau de héros que vous atteindrez. </string>
     <string name="WndMovieTheatre_No">s\'en aller</string>
     <string name="WndMovieTheatre_Ok">Vous avez regardé une vidéo \&quot;récompense\&quot; avec succès !</string>
     <string name="WndMovieTheatre_Sorry">Quelque chose a cloché, nous n\'avons pas pu obtenir votre récompense de la vidéo...</string>
@@ -2844,7 +2836,6 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Oui, supprimez moi ça!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Charger une sauvegarde automatique</string>
     <string name="WndSaveSlotSelect_SelectSlot">Choisissez un emplacement</string>
-    <string name="WndSaveSlotSelect_UndoLast">Annuler dernier chargement</string>
     <string name="WndSaveSlotSelect_dontLike">Vous n\'aimez pas les pubs ? Faites un don, et elles disparaîtront. Pour toujours.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Aidez-nous à améliorer les traductions de Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Cliquez ici pour rejoindre l\'équipe de traduction de Remixed Dungeon</string>
@@ -2902,7 +2893,6 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="WndTradeItem_SellAll">Tout vendre pour %d pièces d\'or</string>
     <string name="WndTradeItem_SellN">Vendre %1$d pour %2$dpo</string>
     <string name="WndTradeItem_Sold">Vous avez vendu votre %1$s pour %2$d pièces d\'or</string>
-    <string name="WndTranslationLoad_Download">Télécharger %s</string>
     <string name="WndWandmaker_Battle">Sceptre pour le combat</string>
     <string name="WndWandmaker_Farawell">Bonne chance dans votre quête, %s !</string>
     <string name="WndWandmaker_Message">Oh, je vois que vous avez réussi ! J\'espère ne pas vous avoir trop dérangé. Comme promis, vous pouvez prendre l\'un de mes meilleurs sceptres.</string>
@@ -3412,20 +3402,10 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <string name="Nlg_Points_one">{0} point</string>
+    <string name="Nlg_Points_other">{0} points</string>
+    <string name="Nlg_StrPoints_one">{0} point de force</string>
+    <string name="Nlg_StrPoints_other">{0} points de force</string>
+    <string name="Nlg_Times_one">{0} fois</string>
+    <string name="Nlg_Times_other">{0} fois</string>
 </resources>

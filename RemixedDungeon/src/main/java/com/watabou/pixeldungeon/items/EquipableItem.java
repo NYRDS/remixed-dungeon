@@ -1151,7 +1151,7 @@ public class EquipableItem extends Item implements UnknownItem {
 				}
 			}
 		} else {
-			info.append(Utils.format(R.string.Armor_Info4, name, typicalDR(), typicalSTR()));
+			info.append(Utils.format(R.string.Armor_Info4, this, typicalDR(), typicalSTR()));
 			if (typicalSTR() > hero.effectiveSTR()) {
 				info.append(" ");
 				info.append(StringsManager.getVar(R.string.Armor_Info5));
@@ -1237,20 +1237,20 @@ public class EquipableItem extends Item implements UnknownItem {
 		if (isLevelKnown() && hero.getBelongings().backpack.items.contains(this)) {
 			info.append(p);
 			if (requiredSTR() > hero.effectiveSTR()) {
-				info.append(Utils.format(R.string.MeleeWeapon_Info6a, name));
+				info.append(Utils.format(R.string.MeleeWeapon_Info6a, this));
 			}
 			if (requiredSTR() < hero.effectiveSTR()) {
-				info.append(Utils.format(R.string.MeleeWeapon_Info6b, name));
+				info.append(Utils.format(R.string.MeleeWeapon_Info6b, this));
 			}
 		}
 
 		if (isEquipped(hero)) {
 			info.append(p);
-			info.append(Utils.format(R.string.MeleeWeapon_Info7a, name, (isCursed() ? StringsManager.getVar(R.string.MeleeWeapon_Info7b) : Utils.EMPTY_STRING)));
+			info.append(Utils.format(R.string.MeleeWeapon_Info7a, this, (isCursed() ? StringsManager.getVar(R.string.MeleeWeapon_Info7b) : Utils.EMPTY_STRING)));
 		} else {
 			if (isCursedKnown() && isCursed()) {
 				info.append(p);
-				info.append(Utils.format(R.string.MeleeWeapon_Info7c, name));
+				info.append(Utils.format(R.string.MeleeWeapon_Info7c, this));
 			}
 		}
 
@@ -1274,15 +1274,15 @@ public class EquipableItem extends Item implements UnknownItem {
 			int effectiveSTR = hero.effectiveSTR();
 			int requiredSTR = requiredSTR();
 			if (requiredSTR > effectiveSTR) {
-				info.append(Utils.format(R.string.MissileWeapon_Info2, name));
+				info.append(Utils.format(R.string.MissileWeapon_Info2, this));
 			}
 			if (requiredSTR < effectiveSTR) {
-				info.append(Utils.format(R.string.MissileWeapon_Info3, name));
+				info.append(Utils.format(R.string.MissileWeapon_Info3, this));
 			}
 		}
 
 		if (isEquipped(hero)) {
-			info.append(Utils.format(R.string.MissileWeapon_Info4, name));
+			info.append(Utils.format(R.string.MissileWeapon_Info4, this));
 		}
 
 		return info.toString();

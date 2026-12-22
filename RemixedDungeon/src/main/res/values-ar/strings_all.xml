@@ -327,7 +327,7 @@
     <string name="Codex_Story_6">رمز الأيض - سيتم شفاء البطل جزئياً قبل تطبيق ضرر العدو، لكن الجوع سيزداد بشكل كبير. يعمل فقط إذا لم يكن البطل يتضور جوعاً.</string>
     <string name="Codex_Story_9">غليف الإزاحة - كلما تعرض البطل للضرب، هناك فرصة أن يتم نقله إلى بلاطة عشوائية مرئية. لا يعمل هذا الغليف في مستويات الزعماء.</string>
     <string name="ColdSpirit_Gender">masculine</string>
-    <string name="Combo_Combo">مجموعة %d ضربة!</string>
+    <string name="Combo_Combo">مجموعة {0:#Nlg_ComboHits}!</string>
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">سهم خشبي شائع برأس حديدي.</string>
     <string name="CompositeCrossbow_Gender">masculine</string>
@@ -587,7 +587,6 @@
     <string name="Hero_StaRoots">لا يمكنك التحرك!</string>
     <string name="Hero_StaVertigo">كل شيء يدور حولك!</string>
     <string name="Hero_Wait">انتظار...</string>
-    <string name="Hero_YouNowHave">لديك الآن %s</string>
     <string name="HideInGrassSpell_NeedGrassToHide">حتى أنا لا أستطيع الاختباء في العراء</string>
     <string name="Horror_Name_1">%s مخيف</string>
     <string name="Horror_Name_2">غامض %s</string>
@@ -754,8 +753,8 @@
     <string name="Mana_Cost">تكلفة المانا: </string>
     <string name="MeleeWeapon_Info1c">مُحسَّن</string>
     <string name="MeleeWeapon_Info1d">مُوهَن</string>
-    <string name="MeleeWeapon_Info2a">متوسط ضرره %d نقطة لكل ضربة.</string>
-    <string name="MeleeWeapon_Info2b">متوسط ضرره المعتاد هو %1$d نقطة لكل ضربة وعادة ما يتطلب %2$d نقطة قوة.</string>
+    <string name="MeleeWeapon_Info2a">متوسط ضرره {0:#Nlg_Points} لكل ضربة.</string>
+    <string name="MeleeWeapon_Info2b">متوسط ضرره المعتاد هو {0:#Nlg_Points} لكل ضربة وعادة ما يتطلب {1:#Nlg_StrPoints}.</string>
     <string name="MeleeWeapon_Info2c">هذا السلاح ربما ثقيل جداً عليك.</string>
     <string name="MeleeWeapon_Info3b">سريع</string>
     <string name="MeleeWeapon_Info3c">بطيء</string>
@@ -798,7 +797,6 @@
     <string name="Mob_StaHuntingStatus">هذا %s يصطاد</string>
     <string name="Mob_StaSleepingStatus">هذا %s نائم</string>
     <string name="Mods_AuthorEmail">بريد المؤلف الإلكتروني:</string>
-    <string name="Mods_CreatedBy">تم الإنشاء بواسطة:</string>
     <string name="Mods_Disclaimer">يتم إنشاء المودات من قبل اللاعبين للاعبين.\n\nقد تغير المودات طريقة اللعب بطرق غير متوقعة أو غريبة، لقد تم تحذيرك!\n\nفريق NYRDS غير مسؤول بأي شكل من الأشكال عن محتوى المودات أو جودتها أو استقرارها.\n\nقم بتحميلها على مسؤوليتك الخاصة واستمتع!</string>
     <string name="Mods_RestartRequired">مطلوب إعادة تشغيل</string>
     <string name="Monk_Gender">masculine</string>
@@ -876,7 +874,6 @@
     <string name="PlagueDoctorQuest_3_2_InProgress">هذا ليس مجرد وحش! إنه شهادة حية على قوة السحر الأسود! امسك واحدًا حيًا وسليمًا! فارس الموت هذا... إنه المفتاح!</string>
     <string name="PlagueDoctorQuest_3_2_Prologue">فارس موت! *صوته يتشقق من الحماسة، وأصابعه العظمية ترتجف وهو يمسك قارورة فقاعية مملوءة بسائل عكر فوسفوري*. يا له من كائن… منارة للحياة بعد الموت! القبض على واحد، حياً… سيكون… هائلاً. تخيل الأسرار التي يمكننا فكها! القوة التي تتدفق في عروقه الهيكلية! نعم، فارس موت! إنه حاسم لبحثي! لأنه سيسمح لنا بالغوص أعمق… في ألغاز الحياة… والموت نفسه!</string>
     <string name="PlagueDoctorQuest_4_1_InProgress">خمسة _أقزام_سحرة_، أجسادهم لا تزال تنبض بصدى ضعيف للسحر الأسود! أحضرهم لي، وسأكافئك بـ _جرعة_قوة_ التي ستمنحك قوة عشرة رجال!</string>
-    <string name="PlagueDoctorQuest_4_2_Epilogue">رائع! خمسة _من سحرة الثلج الكوبولد_، جوهرهم الجليدي الآن أصبح لي لاستكشافه! ارتباطهم بالأراضي المتجمدة، إنه لشيء مثير للدهشة حقاً. الطريقة التي يتعاملون بها مع الماء نفسه... أمر مذهل حقاً. *يمدك بقارورة لامعة مملوءة بسائل قرمزي نابض بالحياة* هذا، لجهودك البطولية: _جرعة القوة_! اشرب بعمق واشعر بقوة عشرة محاربين تتدفق في عروقك! تذكر، المعرفة قوة... والقوة هي السلاح الوحيد الذي نملكه ضد الظلام الزاحف. والآن... لنقم بتشريح هذه الأرواح الجليدية ونكشف أسرارها المروعة!</string>
     <string name="PlagueDoctorQuest_4_2_InProgress">أحضر خمسة _كوبولدز-مجمدين_ ميتين! أجسادهم المتجمدة تحمل المفتاح لفتح أسرار سحرهم المبرد!</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*تتشتت أفكاره وهو يتحدث، ويصبح صوته أكثر هدوءاً، بالكاد همس.* أحضر لي اثنتين من *السُّكُّبات*... أحياء. قوتهن... آسر.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*يتمتم، صوته يتكسر مثل غصن هش*. أ-أه، _سوكوبوس_! اثنتان... نعم، اثنتان، حيتان! إنه... همهمة... لأجل بحثي! أنت ترى... فرموناتهما... إنه أمر حاسم لفهم التوازن الدقيق لـ... آه... *يتوقف، يده العظمية تمتد لتعديل قناعه بتوتر، عيناه تحدقان בך בעוצמה קדחנית.* جوهرهما... إنه لغز... لغز جميل، غامض! *يسعل بعنف، محاولًا استعادة رباطة جأشه.* أعدك، لإحضارك اثنين من هؤلاء... الكائنات... ستحظى بامتنانِي الأبدي. اعتبره... نعمة للمعرفة! نعم! من أجل المعرفة!</string>
@@ -1287,7 +1284,7 @@
     <string name="WandOfTelekinesis_Info">موجات القوة السحرية من هذه العصا ستؤثر على جميع الخلايا في طريقها، مما يؤدي إلى تشغيل الفخاخ، وسحق النباتات العالية، وفتح الأبواب المغلقة وإغلاق المفتوحة. كما أنها تدفع الوحوش إلى الخلف.</string>
     <string name="WandOfTeleportation_Info2">لم يحدث شيء</string>
     <string name="Wand_ACZap">زَاب</string>
-    <string name="Wand_Damage">عند استخدام هذه العصا كسلاح قتال قريب، يبلغ متوسط ضررها %d نقطة لكل ضربة.</string>
+    <string name="Wand_Damage">عند استخدام هذه العصا كسلاح قتال قريب، يبلغ متوسط ضررها {0:#Nlg_Points} لكل ضربة.</string>
     <string name="Wand_Name">عصا %s</string>
     <string name="Wand_Prompt">اختر اتجاهًا للإطلاق</string>
     <string name="Wand_SelfTarget">لا يمكنك استهداف نفسك</string>
@@ -1512,7 +1509,6 @@
     <string name="town_deco_crate_bottles_name">صندوق بيرة</string>
     <string name="town_deco_crate_scrolls_desc">هذا الصندوق ممتلئ حتى الحافة بالمعرفة السرية.</string>
     <string name="town_deco_cross_desc">صليب فضي صلب، رمز للدين المحلي - \&quot;شهود سانتا سيد الأعماق\&quot;.</string>
-    <string name="town_deco_cross_name">صليب</string>
     <string name="town_deco_crossroad_desc">عمود خشبي بسيط عليه لوائح على شكل سهم، وقد باهت النص عليها منذ زمن طويل، ربما بسبب قسوة الطقس.</string>
     <string name="town_deco_door_name">باب</string>
     <string name="town_deco_dungeon_door_desc">مدخل إلى الزنزانة.</string>
@@ -1655,17 +1651,22 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <string name="Nlg_Points_zero">{0} نقطة</string>
+    <string name="Nlg_Points_one">{0} نقطة</string>
+    <string name="Nlg_Points_two">{0} نقطتان</string>
+    <string name="Nlg_Points_few">{0} نقاط</string>
+    <string name="Nlg_Points_many">{0} نقطة</string>
+    <string name="Nlg_Points_other">{0} نقطة</string>
+    <string name="Nlg_StrPoints_zero">{0} نقطة قوة</string>
+    <string name="Nlg_StrPoints_one">{0} نقطة قوة</string>
+    <string name="Nlg_StrPoints_two">{0} نقطتا قوة</string>
+    <string name="Nlg_StrPoints_few">{0} نقاط قوة</string>
+    <string name="Nlg_StrPoints_many">{0} نقطة قوة</string>
+    <string name="Nlg_StrPoints_other">{0} نقطة قوة</string>
+    <string name="Nlg_ComboHits_zero">ضربة</string>
+    <string name="Nlg_ComboHits_one">ضربة</string>
+    <string name="Nlg_ComboHits_two">ضربتان</string>
+    <string name="Nlg_ComboHits_few">ضربات</string>
+    <string name="Nlg_ComboHits_many">ضربة</string>
+    <string name="Nlg_ComboHits_other">ضربة</string>
 </resources>

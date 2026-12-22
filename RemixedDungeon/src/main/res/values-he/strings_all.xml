@@ -318,7 +318,7 @@
     <string name="ColdSpirit_Gender">masculine</string>
     <string name="ColdSpirit_Name_Objective">רוח קרה</string>
     <string name="ComboBuff_Name">קומבו</string>
-    <string name="Combo_Combo">%d מכות קומבו!</string>
+    <string name="Combo_Combo">{0:#Nlg_ComboHits}</string>
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">חץ עץ נפוץ עם ראש ברזל.</string>
     <string name="CompositeCrossbow_Gender">masculine</string>
@@ -1344,7 +1344,7 @@
     <string name="WndLocalModInstall_title">התקן מוד ממחלקה מקומית</string>
     <string name="WndModInstall_InstallingMod">מתקין מוד</string>
     <string name="WndModInstall_Version">גרסה</string>
-    <string name="WndMovieTheatre_Instruction_2">צפית %1$d מתוך %2$d פעמים. תקבל הזדמנות נוספת לצפות בסרטון עבור כל רמה חדשה שתשיג.</string>
+    <string name="WndMovieTheatre_Instruction_2">צפית {0} מתוך {1:#Nlg_Times}. תקבל הזדמנות נוספת לצפות בסרטון עבור כל רמה חדשה שתשיג.</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
     <string name="WndPetSelect_Title">בחר חיית מחמד</string>
     <string name="WndPlayGames_Show_Badges">הצג הישגים</string>
@@ -1961,4 +1961,10 @@
     <string name="Char_Defeat_0">{0} הביס את {1:obj}</string>
     <string name="Char_Defeat_2">{0} הביסה את {1:obj}</string>
     <string name="Char_Defeat_1">{0} הביס את {1:obj}</string>
+    <string name="Nlg_ComboHits_one">{0} מכה קומבו!</string>
+    <string name="Nlg_ComboHits_two">{0} מכות קומבו!</string>
+    <string name="Nlg_ComboHits_other">{0} מכות קומבו!</string>
+    <string name="Nlg_Times_one">{0} פעם</string>
+    <string name="Nlg_Times_two">{0} פעמיים</string>
+    <string name="Nlg_Times_other">{0} פעמים</string>
 </resources>

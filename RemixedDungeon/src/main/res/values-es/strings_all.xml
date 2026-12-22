@@ -89,8 +89,7 @@
 \n\nDado que no tienes la fuerza necesaria, tu velocidad de movimiento y tu defensa se han reducido.</string>
     <string name="Armor_Info3">
 \n\nDado que no tienes la fuerza necesaria, esta armadura reducirá tu velocidad de movimiento y tu defensa.</string>
-    <string name="Armor_Info4">
-\n\nLa típica %1$s te protege de hasta %2$d puntos de daño por ataque y requiere %3$d puntos de fuerza.</string>
+    <string name="Armor_Info4">\n\n\nLa típica {0} te protege de hasta {1:#Nlg_Points} de daño por ataque y requiere {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Probablemente esta armadura pese demasiado para ti.</string>
     <string name="Armor_Info6">Está inscrito.</string>
     <string name="Armor_Info7a">
@@ -276,7 +275,6 @@
     <string name="BishopQuest_5_1_Prologue">Queda una prueba, la más dura de todas. El Infierno ha notado tu labor, hijo mío, y ha enviado a sus hijas. _Súcubos_ caminan por los salones profundos, y sus susurros son dulce veneno. Destierra a _dos súcubos_, y te transmitiré los misterios del sacerdocio.</string>
     <string name="BishopQuest_AllDone">Has recorrido el largo camino, hijo mío, y la iglesia no lo olvida. Mi puerta siempre está abierta para ti.</string>
     <string name="Bishop_QuestCompleted">Clase Sacerdote desbloqueada</string>
-    <string name="Bishop_Ritual_Ask">Lo que llevas bajo el brazo zumba con un hambre que conozco demasiado bien. Dámelo, héroe - he quemado peores libros por gente mejor.</string>
     <string name="Bishop_Ritual_No">Quédatelo</string>
     <string name="Bishop_Ritual_Yes">Entrega el libro</string>
     <string name="Bishop_bye">Rezaré por ti mi hijo.</string>
@@ -355,7 +353,6 @@
     <string name="BookOfTheRitual_Lich">Las palabras te atraviesan como agua a través de un cadáver. En algún lugar en las profundidades, tu viejo maestro sonríe y se vuelve más fuerte.</string>
     <string name="BookOfTheRitual_RatKing">La corona bebe el ritual - y dejas de ser quien la porta. El suelo aprende lo que es un Rey Rata.</string>
     <string name="BookOfTheRitual_Story">El ritual es simple. Los nombres en el margen son su precio. Ahora comprendes por qué el encuadernado de arcilla no arde: ya ardió una vez, y lo recuerda.\nEl resto del texto te niegas a leerlo en voz alta.</string>
-    <string name="BookOfTheRitual_Survived">Las palabras intentan deshacerte — y fallan. Estás de rodillas en un lugar brillante, tu cuerpo apenas se mantiene unido... pero se mantiene.</string>
     <string name="Bookshelf_Found">¡Detrás de los libros descubres %1!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Al ser lanzado contra un enemigo, esta arma curva de madera volverá a su lanzador.</string>
@@ -1363,7 +1360,6 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="LibrarianNPC_Name">bibliotecario</string>
     <string name="LibrarianNPC_Name_Objective">bibliotecario</string>
     <string name="LibrarianQuest_1_Epilogue">*Las páginas se resquebrajan, una a una, y la estantería exhala un siglo de humos rancias.\nEspléndido. Aquí - dos pergaminos en blanco de mi propia reserva, y el estilo: inscribe el vacío con él, y lo arcano decidirá el hechizo por ti. El papel es barato, el conocimiento no. Vuelve cuando se asiente el polvo... Tendré más trabajo para ti.</string>
-    <string name="LibrarianQuest_1_InProgress">La primera estantería aún se resiste. _Tres Pociones de Pureza_, recuerda — las tiendas de la mazmorra a veces las venden. Y ten cuidado allí abajo: la pureza también limpia el aire a tu alrededor, así que no la malgastes toda en una sola nube de gas.</string>
     <string name="LibrarianQuest_1_Prologue">¡Oh! Un visitante... Disculpa el desorden. Soy el guardián de esta biblioteca, y la biblioteca está... enferma.\nLa mitad de los viejos códices están fusionados: algún alquimista hace tiempo trató estos estantes como un estante de pociones, y los vapores pegaron las páginas. _Pociones de Purificación_ disuelven esa costra - tres deberían ser suficientes para el primer estante.\nY una palabra de precaución: no salpiques _Pociones de Levitación_ por ahí, sea lo que sea lo que te diga el color - el polvo flotará, no limpiará. Tráeme la pureza, y te pagaré con pergaminos en blanco, aptos para el estilete arcano.</string>
     <string name="LibrarianQuest_2_Prologue">¿Quieres más? ¡Ja! Bien, sabía que me caías bien. Los libros que sobrevivieron al envenenamiento por vapores fueron llevados: los eruditos los dejaron caer en las profundidades bajo las alcantarillas, y las estanterías de allí se los tragaron enteros.\nAquí, toma mi viejo monóculo. Póntelo, alza la vista hacia cualquier estantería de allí abajo... la lente ve lo que se esconde detrás de los libros, y una estantería examinada a veces entrega un códice. Tráeme _tres códices_ y te mostraré cómo es una lente de verdad.</string>
     <string name="LibrarianQuest_3_Epilogue">*El bibliotecario abre el libro de hechizos, y por un buen rato no dice nada en absoluto.*\nRunas enanas... así que ESE es el lugar al que fue. Esto es magia de batalla enana, la clase que ardía bajo las montañas - compañía peligrosa, pero exactamente lo que mi investigación necesitaba.\nToma el Tomo del Conocimiento - los estantes superiores están abiertos para ti ahora. El portal en la sala de lectura conduce hacia arriba; ve, ve lo que una biblioteca puede ser.</string>
@@ -1371,11 +1367,9 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="LibrarianQuest_3_Prologue">Mis estudios se han estancado. Cada pista termina en la misma brecha: la magia de las antiguas batallas, y no queda ni una sola página sobreviviente al respecto.\nExcepto una. Los chamanes gnoll de las cuevas robaron un _libro de hechizos_ de un aventurero muerto - he visto las chispas que balbucean, ese libro es REAL. Recupéralo para mí. A cambio: mi _Tomo del Conocimiento_... y el camino arriba, que desbloquearé para ti personalmente.</string>
     <string name="LibrarianQuest_4_Epilogue">*Envuelve el libro en tres telas, lo cierra en una caja de hierro y solo entonces exhala.*\nHecho. No tienes idea de lo que cargabas — y pretendo que siga así. Aquí: un pergamino para tu arma y mi Tomo. El resto de mi investigación... lo haré solo.\nY héroe — si alguna vez encuentras otro libro encuadernado en arcilla: no se lo des a nadie. Quémalo.</string>
     <string name="LibrarianQuest_4_Prologue">Es el momento. Mi investigación chocó contra el último muro: todo sobre la magia ritual de los enanos estaba en UN solo libro, y el viejo rey lo encerró en su archivo personal detrás del trono. Me debe un favor desde el año en que la ciudad se inundó.\nSu guardia no lo abrirá por ti – pero se dice que te las arreglas con las coronas. Derrota al rey – y luego toma una decisión que yo fui demasiado viejo para tomar: su vida por su biblioteca. Tráeme el Libro del Ritual, y mi estantería de trabajos terminados será tuya.</string>
-    <string name="LibrarianQuest_4_Retired">*La biblioteca está más tranquila ahora. El escritorio que conocías está barrido limpio; las luces de arriba están apagadas.*\nEl Obispo guarda lo que era mío ahora. Lee en paz, héroe - algunas historias terminan mejor de como iban a terminar.</string>
     <string name="LibrarianQuest_4_Waiting">Todavía no, todavía no... mi investigación necesita madurar, y tu reputación también. Vuelve cuando las montañas dejen de temblar - la fama del destructor de gólems llega hasta aquí.</string>
     <string name="LibrarianTimer_Info">La última petición del viejo bibliotecario está tomando forma en algún lugar de la biblioteca - y tu fama sigue extendiéndose. Dale tiempo.</string>
     <string name="LibrarianTimer_Name">Investigación en maduración</string>
-    <string name="Librarian_Upstairs_Sealed">El camino arriba está sellado - el viejo bibliotecario guarda la llave, y su precio es un favor.</string>
     <string name="LibraryBook_Description">Este tomo es enorme. Tiene todo el conocimiento que los aventureros han descubierto de la mazmorra.</string>
     <string name="LibraryBook_Name">Libro de la biblioteca</string>
     <string name="Lich_Desc">El nigromante ha encontrado la muerta en las profundidades de la Necrópolis, toda la energía malvada de este lugar se unió con su cuerpo, por lo que se termino convirtiendo en el Lich. Un mago no-muerto, sin voluntad y controlado por poderes malvados.</string>
@@ -1432,7 +1426,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="MeleeWeapon_Info1b">una</string>
     <string name="MeleeWeapon_Info1c">una mejorada</string>
     <string name="MeleeWeapon_Info1d">una degradada</string>
-    <string name="MeleeWeapon_Info2a">Su daño promedio es de %d puntos por golpe</string>
+    <string name="MeleeWeapon_Info2a">Su daño promedio es de {0:#Nlg_Points} por golpe</string>
     <string name="MeleeWeapon_Info2b">Su daño promedio típico es %1$d puntos por golpe y usualmente requiere %2$d puntos de fuerza.</string>
     <string name="MeleeWeapon_Info2c">Probablemente este arma pese demasiado para ti.</string>
     <string name="MeleeWeapon_Info3a">Esta es un arma más bien %s.</string>
@@ -1474,8 +1468,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">imagen espejo</string>
     <string name="MirrorImage_Name_Objective">imagen espejo</string>
-    <string name="MissileWeapon_Info1">
-\n\nEl daño promedio de esta arma de %d puntos por golpe.</string>
+    <string name="MissileWeapon_Info1">\n\n\nEl daño promedio de esta arma de {0:#Nlg_Points} por golpe.</string>
     <string name="MissileWeapon_Info2">Dado que no tienes la fuerza necesaria, tu puntería y tu velocidad de ataque con %s ha disminuido.</string>
     <string name="MissileWeapon_Info3">Gracias a tu gran fuerza, tu daño de ataque con %s ha aumentado.</string>
     <string name="MissileWeapon_Info4">
@@ -1707,7 +1700,6 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="PlayerId_failed">No se pudo verificar el código. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
     <string name="PlayerId_linked">Los anuncios están desactivados y las ventajas están activas hasta %s.</string>
     <string name="PlayerId_noBinding">Aún no hay ningún estado activo vinculado a este código. Si acaba de enviarlo, espere un momento y vuelva a comprobar.</string>
-    <string name="PlayerId_noConnection">No se puede alcanzar el servicio de verificación. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
     <string name="PlayerId_row">ID de jugador</string>
     <string name="PlayerId_title">ID de jugador</string>
     <string name="PoisonArrow_Gender">feminine</string>
@@ -2141,7 +2133,7 @@ otro lugar del nivel.</string>
     <string name="ShieldBuffReady_Info">Tu escudo está preparado para bloquear el siguiente ataque.</string>
     <string name="ShieldBuffReady_Name">Escudo preparado</string>
     <string name="ShieldInfoTemplate">Este escudo bloqueará hasta un %1$d de daño recibido. Con %2$d %% de posibilidad. Tardará %3$3.1f segundos en recuperarse después de un bloqueo existoso.</string>
-    <string name="ShieldStrTemplate">El portador del escudo debe tener al menos %1$d puntos de Fuerza para usarlo apropiadamente.</string>
+    <string name="ShieldStrTemplate">El portador del escudo debe tener al menos {0:#Nlg_StrPoints} para usarlo apropiadamente.</string>
     <string name="ShieldWeaponInfo">Cuando se utiliza como arma, este escudo inflige una media de %1$d de daño.</string>
     <string name="Shielded_Defense">bloqueado</string>
     <string name="Shielded_Desc">Los brutos son los más grandes, fuertes y resistentes de los gnolls. Cuando están heridos de gravedad enloquecen, infligiendo más daño a sus enemigos.</string>
@@ -2530,7 +2522,7 @@ otro lugar del nivel.</string>
     <string name="WandOfTeleportation_Info2">no pasó nada</string>
     <string name="WandOfTeleportation_Name">Varita de Teletransportación</string>
     <string name="Wand_ACZap">Disparar</string>
-    <string name="Wand_Damage">Cuando esta varita es utilizada como arma cuerpo a cuerpo, su promedio de daño es de %d puntos por golpe.</string>
+    <string name="Wand_Damage">Cuando esta varita es utilizada como arma cuerpo a cuerpo, su promedio de daño es de {0:#Nlg_Points} por golpe.</string>
     <string name="Wand_Fizzles">tu varita chisporrotea; debe de haberse quedado sin cargas</string>
     <string name="Wand_Name">varita %s</string>
     <string name="Wand_Prompt">Escoge una dirección para disparar</string>
@@ -2734,11 +2726,9 @@ otro lugar del nivel.</string>
     <string name="WndKeys_Action_MoveDown">Mover abajo</string>
     <string name="WndKeys_Action_MoveLeft">Mover a la izquierda</string>
     <string name="WndKeys_Action_MoveRight">Mover a la derecha</string>
-    <string name="WndKeys_Action_MoveUp">Mover arriba</string>
     <string name="WndKeys_Action_PageDown">Avanzar página</string>
     <string name="WndKeys_Action_PageUp">Subir página</string>
     <string name="WndKeys_Action_Rest">Descansar</string>
-    <string name="WndKeys_Action_Spells">Hechizos</string>
     <string name="WndKeys_PressKey">presione una tecla nueva, Esc cancela - para:</string>
     <string name="WndKeys_Reset">Restablecer a valores predeterminados</string>
     <string name="WndKeys_Title">Teclado</string>
@@ -2757,7 +2747,6 @@ otro lugar del nivel.</string>
     <string name="WndModInstall_Version">versión</string>
     <string name="WndModSelect_AreYouSure">Borrar mod: %s, estas seguro?</string>
     <string name="WndModSelect_ReallyDelete">borrar de verdad?</string>
-    <string name="WndModStack_AddMod">Añadir mod…</string>
     <string name="WndModStack_BaseLayer">Remixed (juego base, siempre activo)</string>
     <string name="WndModStack_EmptyHint">No hay mods apilados. Agrega uno abajo: la entrada superior gana cuando los mods sobrescriben el mismo archivo.</string>
     <string name="WndModsDisclaimer_install">Instalar mod local</string>
@@ -2765,7 +2754,7 @@ otro lugar del nivel.</string>
     <string name="WndModsDisclaimer_title">Mods</string>
     <string name="WndMovieTheatre_Bye">¡Vuelve cuando quieras, siempre estaremos felices de verte!</string>
     <string name="WndMovieTheatre_Instruction">¡Saludos y bienvenidos a nuestra sala de cine! Brindamos un servicio especial, donde puede ver una película especial llamada anuncio de forma gratuita. ¡Y si lo miras todo, serás recompensado con %d monedas de oro.</string>
-    <string name="WndMovieTheatre_Instruction_2">Ha visto %1$d de %2$d veces. Tendrá oportunidades adicionales de ver películas, por cada nivel que suba el héroe. </string>
+    <string name="WndMovieTheatre_Instruction_2">Ha visto {0} de {1:#Nlg_Times}. Tendrá oportunidades adicionales de ver películas, por cada nivel que suba el héroe. </string>
     <string name="WndMovieTheatre_No">salir</string>
     <string name="WndMovieTheatre_Ok">¡Has visto completamente un vídeo por \&quot;recompensa\&quot;!</string>
     <string name="WndMovieTheatre_Sorry">Algo ha salido mal, no pudimos obtener tu recompensa por el vídeo...</string>
@@ -3275,25 +3264,10 @@ otro lugar del nivel.</string>
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <string name="Nlg_Points_one">{0} punto</string>
+    <string name="Nlg_Points_other">{0} puntos</string>
+    <string name="Nlg_StrPoints_one">{0} punto de fuerza</string>
+    <string name="Nlg_StrPoints_other">{0} puntos de fuerza</string>
+    <string name="Nlg_Times_one">{0} vez</string>
+    <string name="Nlg_Times_other">{0} veces</string>
 </resources>

@@ -71,7 +71,6 @@
     <string name="Anathema_Name">Анафема</string>
     <string name="Anathema_Name_Objective">Анафему</string>
     <string name="AncientSpellBook_Info">Тяжёлая, изношенная в путях книга. Переплёт гнолльский, страницы — нет, кто бы это ни писал, знал письма, которых племена не знали.</string>
-    <string name="AncientSpellBook_Name">древняя книга заклинаний</string>
     <string name="AnesthesiaBuff_Info">Не чувствует боли и не просыпается от атак, но всё ещё получает урон.</string>
     <string name="AnesthesiaBuff_Name">Анестезия</string>
     <string name="AnesthesiaBuff_Name_Objective">Анестезию</string>
@@ -94,7 +93,7 @@
     <string name="Armor_Info1">%1$s обеспечивает поглощение урона вплоть до %2$d очков за удар.</string>
     <string name="Armor_Info2">\n\nИз-за недостаточной силы твоя скорость передвижения и навык защиты понизились. </string>
     <string name="Armor_Info3">\n\nИз-за недостаточной силы ношение этой брони понизит твою скорость передвижения и навык защиты.</string>
-    <string name="Armor_Info4">\n\nКак правило, %1$s обеспечивает поглощение урона вплоть до %2$d очков за удар и требует %3$d очков силы.</string>
+    <string name="Armor_Info4">\n\nКак правило, {0} обеспечивает поглощение урона вплоть до {1:#Nlg_Points} за удар и требует {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Судя по всему, эта броня слишком тяжела для тебя.</string>
     <string name="Armor_Info6">Здесь присутствуют начертания.</string>
     <string name="Armor_Info7a">\n\nТы носишь предмет %1$s%2$s.</string>
@@ -371,10 +370,8 @@
     <string name="BoneShard_Info">Острый осколок кости, добытый из побеждённого врага. Эти осколки удивительно прочны и полезны в изготовлении.</string>
     <string name="BoneShard_Name">Осколок кости</string>
     <string name="BookOfTheRitual_Info">Тонкий том, переплётённый в обожжённой глине. Дварфские руны жгут, когда пытаешься их переписать, а поля заполнены именами — каждое зачёркнуто. Последняя страница пуста. Твоё имя идеально вписалось бы туда.</string>
-    <string name="BookOfTheRitual_Name">Книга Ритуала</string>
     <string name="BookOfTheRitual_RatKing">Корона выпивает ритуал — и ты перестаешь быть тем, кто её носит. Пол узнаёт, что такое Король Крыс.</string>
     <string name="BookOfTheRitual_Story">Ритуал прост. Имена на полях — это его цена. Ты теперь понимаешь, почему глиняный переплёт не горит: он уже сгорал однажды и помнит.\nОстальной текст ты отказываешься читать вслух.</string>
-    <string name="BookOfTheRitual_Survived">Слова пытаются уничтожить тебя — и проваливаются. Ты на коленях где-то на свету, твое тело едва держится цельным... но держится.</string>
     <string name="Bookshelf_Found">За книгами вы находите %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Брошенное во врага, это изогнутое деревянное оружие вернётся в руку владельца.</string>
@@ -1339,9 +1336,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="KindOfBow_ChooseArrows">ВЫБРАТЬ СТРЕЛЫ</string>
     <string name="KindOfBow_SelectArrowKind">Какие стрелы мне использовать?</string>
     <string name="KindOfWeapon_EquipCursed">ты не в силах разжать пальцы, охватившие %s</string>
-    <string name="KingArchive_Emptied">Не осталось ничего, кроме генеалогий гномов и налоговых книг.</string>
     <string name="KingArchive_Looted">За томами, написанными дворфами, вы находите Книгу Ритуала.</string>
-    <string name="KingArchive_Name">архив короля</string>
     <string name="King_Defense">отбился</string>
     <string name="King_Desc">Последний из дворфийских царей известен своими выдающимися познаниями о природе жизни и смерти. Он убедил придворную свиту принять участие в ритуале, обещавшим вечную молодость. В итоге её обрёл лишь он сам, заполучив армию нежити в качестве бонуса.</string>
     <string name="King_Gender">masculine</string>
@@ -1464,14 +1459,10 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LibrarianNPC_Name">библиотекарь</string>
     <string name="LibrarianNPC_Name_Gen">библиотекаря</string>
     <string name="LibrarianNPC_Name_Objective">библиотекаря</string>
-    <string name="LibrarianQuest_1_Epilogue">*Страницы трещат одна за другой, и полка выдыхает век застарелой смради.*\nВеликолепно. Вот — два чистых свитка из моего запаса, и стилус: напиши на чистом им, и тайна сама решит заклинание за тебя. Бумага дешева, знание — нет. Возвращайся, когда осядет пыль... у меня будет для тебя работа.</string>
     <string name="LibrarianQuest_1_InProgress">Первая полка всё ещё сопротивляется. Три зелья чистоты, помни — в лавках подземелья иногда их встречают. И будь осторожен там внизу: чистота также очищает воздух вокруг тебя, так что не трать всё на одно газовое облако.</string>
     <string name="LibrarianQuest_2_Epilogue">*Библиотекарь пролистывает кодексы, кивая на каждой странице.*\nДа... да! Они выжили. И ты заработал это: мой собственный монокль, отполированный до блеска. С ним полка отдает не только кодексы — свитки тоже, засунутые за книги. Храни его близко, храни чистым. И продолжай читать.</string>
     <string name="LibrarianQuest_2_InProgress">Кодексы, помнишь — _три штуки_. Надень монокль, найди книжную полку в глубине и исследуй её; что найдёт линза, то полка и отдаст. Монокль потерял? Возьми другой, у меня целый ящик. Просто... принеси мои кодексы домой.</string>
     <string name="LibrarianQuest_2_Prologue">Хочешь ещё? Ха! Хорошо — я знал, что ты мне понравишься. Книги, выжившие после отравления парами, унесли ученые: они уронили их в глубины под канализацией, и полки там поглотили их целиком.\nВот — возьми моё старое монокль. Надень его, поднеси к любой книжной полке там внизу... линза видит, что скрывается за книгами, и изученная полка иногда выдаёт кодекс. Принеси мне три кодекса и я покажу тебе, как выглядит настоящая линза.</string>
-    <string name="LibrarianQuest_3_Epilogue">*Библиотекарь открывает книгу заклинаний и долго ничего не говорит.*\nРуны гномов... так вот куда она делась. Это гномья боевая магия, та, что горела под горами — опасное общество, но именно того не хватало моим исследованиям.\nБери Трактат Знаний — верхние полки теперь открыты для тебя. Портал в читальном зале ведёт вверх; иди, посмотри, чем может быть библиотека.</string>
-    <string name="LibrarianQuest_3_InProgress">Всё ещё нет книги? Шаманы гноллов в пещерах носят её — тот, что пробегает искрами при колдовстве, он и есть. Забери у них, принеси мне книгу... и постарайся не читать по дороге. Некоторые страницы до сих пор кусаются.</string>
-    <string name="LibrarianQuest_3_Prologue">Мои исследования зашли в тупик. Каждый след ведет в одну и ту же пробел: магия старых битв, и ни одной выжившей страницы об этом.\nКроме одного. Гнолльские шаманы пещер украли _книгу заклинаний_ у мертвого авантюриста — я видел искры, которые они выдавливают, эта книга РЕАЛЬНА. Верни её мне. В обмен: мой _Том знаний_... и путь наверх, который я лично открою для тебя.</string>
     <string name="LibrarianQuest_4_Epilogue">«Он завертывает книгу в три полотенца, замыкает в железном ящике и только тогда выдыхает.»\nГотово. Ты не представляешь, что нес — и я намерен, чтобы так и осталось. Вот: свиток для твоего оружия и моя Тома. Остальное моего исследования... сделаю один.\nИ герой — если найдешь еще одну глиняную книгу: не отдавай никому. Сожги её.</string>
     <string name="LibrarianQuest_4_Failed">*Библиотекарь смотрит на тебя, потом на твои пустые руки, и медленно качает головой.*\nТак книга всё-таки забрала тебя. У каждого по-своему — у кого-то ум, у кого-то душа, у кого-то имя. Иди домой, герой. Моё исследование продолжится без последней страницы.</string>
     <string name="LibrarianQuest_4_InProgress">Книга в частном архиве короля — в палатах дворца, за его троном. Я не скажу тебе просто ВЗЯТЬ её: ритуал не любит, когда его занимают. Ты носишь корону своего рода... поймёшь, когда откроешь.\nИ слушай — если король ещё дышит, будь... вежлив. Он тоже мне должен.</string>
@@ -1480,7 +1471,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LibrarianQuest_4_Waiting">Ещё нет, ещё нет... моему исследованию нужно дозреть, и твоей славе тоже. Возвращайся, когда горы перестанут дрожать — слава победителя големов дошла даже сюда.</string>
     <string name="LibrarianTimer_Info">Новая просьба старого библиотекаря принимает форму где-то в библиотеке — а твоя слава всё ещё распространяется. Дай время.</string>
     <string name="LibrarianTimer_Name">Созревание исследования</string>
-    <string name="Librarian_Upstairs_Sealed">Путь наверх запечатан — старый библиотекарь хранит ключ, и его цена — одолжение.</string>
     <string name="LibraryBook_Description">Этот том невероятно огромен. Он содержит знания, которые искатели приключений вынесли из подземелья.</string>
     <string name="LibraryBook_Name">Библиотечная книга</string>
     <string name="Lich_Desc">Некромант нашел свою смерть в глубинах некрополя, и постепенно, злые силы, что вливались в его тело, превратили его в Лича. В мага-умертвие, безвольную марионетку, управляемую темными силами...</string>
@@ -1545,8 +1535,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MeleeWeapon_Info1b"> </string>
     <string name="MeleeWeapon_Info1c">улучшенное</string>
     <string name="MeleeWeapon_Info1d">ослабленное</string>
-    <string name="MeleeWeapon_Info2a">Средний урон %d единиц за удар.</string>
-    <string name="MeleeWeapon_Info2b">Типичный средний урон составляет %1$d единицы за удар и, как правило, требует %2$d очков силы.</string>
+    <string name="MeleeWeapon_Info2a">Средний урон {0:#Nlg_Points} за удар.</string>
+    <string name="MeleeWeapon_Info2b">Типичный средний урон составляет {0:#Nlg_Points} за удар и, как правило, требует {1:#Nlg_StrPoints}.</string>
     <string name="MeleeWeapon_Info2c">Судя по всему, это оружие слишком тяжело для тебя.</string>
     <string name="MeleeWeapon_Info3a">Это довольно %s оружие.</string>
     <string name="MeleeWeapon_Info3b">быстрое</string>
@@ -1592,7 +1582,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MirrorImage_Name">двойник</string>
     <string name="MirrorImage_Name_Gen">двойника</string>
     <string name="MirrorImage_Name_Objective">двойника</string>
-    <string name="MissileWeapon_Info1">\n\nСредний урон от этого оружия составляет %d единиц за удар.</string>
+    <string name="MissileWeapon_Info1">\n\nСредний урон от этого оружия составляет {0:#Nlg_Points} за удар.</string>
     <string name="MissileWeapon_Info2">Из-за твоей недостаточной силы, скорость и точность атаки оружием %s снижены.</string>
     <string name="MissileWeapon_Info3">За счёт более чем достаточной силы, количество урона от оружия %s увеличено.</string>
     <string name="MissileWeapon_Info4">\n\nТы держишь %s наизготове.</string>
@@ -1831,11 +1821,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlayerId_copy">Копировать код</string>
     <string name="PlayerId_desc">Player ID привязывает статус поддержки к этому устройству. Отправьте этот код сообщением автору, затем нажмите «Проверить».</string>
     <string name="PlayerId_done">Готово! Реклама отключена до %s.</string>
-    <string name="PlayerId_donePermanent">Готово! Реклама отключена бессрочно.</string>
     <string name="PlayerId_failed">Не удалось проверить код. Проверьте интернет и попробуйте снова.</string>
     <string name="PlayerId_idle">Отправьте код сообщением автору на площадке, где вы оформили подписку, затем нажмите «Проверить».</string>
     <string name="PlayerId_linked">Реклама отключена, бонусы активны до %s.</string>
-    <string name="PlayerId_linkedPermanent">Реклама отключена, бонусы активны бессрочно.</string>
     <string name="PlayerId_noBinding">Активный статус для этого кода пока не найден. Если вы только что отправили код, немного подождите и проверьте снова.</string>
     <string name="PlayerId_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>
     <string name="PlayerId_row">Player ID</string>
@@ -2309,7 +2297,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ShieldBuffReady_Info">Твой щит готов блокировать следующую атаку.</string>
     <string name="ShieldBuffReady_Name">Готов</string>
     <string name="ShieldInfoTemplate">Этот щит заблокирует до %1$d очков урона. С шансом %2$d %%. Потребуется %3$3.1f секунд что бы привести его в готовность после успешного блока. </string>
-    <string name="ShieldStrTemplate">Чтобы использовать этот щит как следует, его обладателю потребуется не меньше чем %1$d очков Силы.</string>
+    <string name="ShieldStrTemplate">Чтобы использовать этот щит как следует, его обладателю потребуется не меньше чем {0:#Nlg_StrPoints}.</string>
     <string name="ShieldWeaponInfo">Будучи использованным в качестве оружия этот щит в среднем нанесет %1$dочков урона .</string>
     <string name="Shielded_Defense">прикрылся</string>
     <string name="Shielded_Desc">Громилы - самые большие, сильные и выносливые из всех гноллов. Будучи израненными, они впадают в неистовство, нанося увеличенный урон.</string>
@@ -2752,7 +2740,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WandOfTeleportation_Name">Палочка Телепортации</string>
     <string name="WandOfTeleportation_Name_Objective">Палочку Телепортации</string>
     <string name="Wand_ACZap">ВЗМАХНУТЬ</string>
-    <string name="Wand_Damage">В качестве оружия ближнего боя эта палочка нанесёт %d урона за удар.</string>
+    <string name="Wand_Damage">В качестве оружия ближнего боя эта палочка нанесёт {0:#Nlg_Points} за удар.</string>
     <string name="Wand_Fizzles">твоя палочка издаёт потрескивание; наверное, в ней кончились заряды</string>
     <string name="Wand_Name">%s волшебная палочка</string>
     <string name="Wand_Prompt">Выбери направление взмаха</string>
@@ -3032,7 +3020,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndModsDisclaimer_title">Моды</string>
     <string name="WndMovieTheatre_Bye">Возвращайтесь в любое время, мы вам всегда рады!</string>
     <string name="WndMovieTheatre_Instruction">Здравствуйте и добро пожаловать в наш кинотеатр! Вы можете принять участие в особой акции, посмотрите особый фильм, называемый рекламой, причём совершенно бесплатно. И если вы просмотрите его до конца то вы получите вознаграждение в размере %d золотых монет!</string>
-    <string name="WndMovieTheatre_Instruction_2">Вы посмотрели %1$d из %2$d раз. Вы получите посмотреть ещё одно видео за каждый новый уровень героя.</string>
+    <string name="WndMovieTheatre_Instruction_2">Вы посмотрели {0} из {1:#Nlg_Times}. Вы получите посмотреть ещё одно видео за каждый новый уровень героя.</string>
     <string name="WndMovieTheatre_No">уйти</string>
     <string name="WndMovieTheatre_Ok">Вы успешно просмотрели видео!</string>
     <string name="WndMovieTheatre_Sorry">Что-то пошло не так, мы не смогли доставить вашу награду...</string>
@@ -3550,18 +3538,13 @@ No, there was no place for her in the light, not anymore. She turned from the me
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <string name="Nlg_Points_one">{0} единица</string>
+    <string name="Nlg_Points_few">{0} единицы</string>
+    <string name="Nlg_Points_many">{0} единиц</string>
+    <string name="Nlg_StrPoints_one">{0} очко силы</string>
+    <string name="Nlg_StrPoints_few">{0} очка силы</string>
+    <string name="Nlg_StrPoints_many">{0} очков силы</string>
+    <string name="Nlg_Times_one">{0} раз</string>
+    <string name="Nlg_Times_few">{0} раза</string>
+    <string name="Nlg_Times_many">{0} раз</string>
 </resources>

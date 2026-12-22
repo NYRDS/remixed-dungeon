@@ -87,7 +87,7 @@
     <string name="Armor_Info1">\n\nEsta %1$s concede até \&quot;%2$d\&quot; pontos de absorção de danos por ataque.</string>
     <string name="Armor_Info2">\n\nPor causa de sua força inadequada, sua velocidade de movimento e habilidade de defesa será diminuída.</string>
     <string name="Armor_Info3">\n\nPor causa de sua força inadequada, vestindo esta armadura irá diminuir a sua velocidade de movimento e habilidade de defesa.</string>
-    <string name="Armor_Info4">\n\nUm típico %1$s fornece absorção de danos de até %2$d pontos por ataque e precisa de %3$d pontos de força.\u0020</string>
+    <string name="Armor_Info4">\n\nUm típico {0} fornece absorção de danos de até {1:#Nlg_Points} por ataque e precisa de {2:#Nlg_StrPoints}.\u0020</string>
     <string name="Armor_Info5">Provavelmente, esta armadura é pesada demais para você.</string>
     <string name="Armor_Info6">Possui encantamento.</string>
     <string name="Armor_Info7a">\n\nVocê está vestindo a %1$s%2$s.</string>
@@ -346,7 +346,6 @@
     <string name="BoneSaw_Name">Serra de Ossos</string>
     <string name="BoneShard_Info">Um fragmento de osso afiado colhido de um inimigo derrotado. Estes fragmentos são surpreendentemente duráveis e úteis na fabricação.</string>
     <string name="BoneShard_Name">Fragmento de osso</string>
-    <string name="BookOfTheRitual_Info">Um volume fino encadernado em argila queimada. As runas anãs queimam quando você tenta copiá-las, e as margens estão cheias de nomes — cada um riscado. A última página está em branco. Seu nome se encaixaria perfeitamente ali.</string>
     <string name="BookOfTheRitual_Story">O ritual é simples. Os nomes na margem são o seu preço. Você entende agora por que a encadernação de argila não queima: ela já queimou uma vez, e lembra.\nO resto do texto você se recusa a ler em voz alta.</string>
     <string name="Bookshelf_Found">Atrás dos livros você descobre %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -1458,7 +1457,7 @@ Parede
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">imagem espelhada</string>
     <string name="MirrorImage_Name_Objective">imagem espelhada</string>
-    <string name="MissileWeapon_Info1">\n\nA média de dano desta arma é igual a %d pontos por acerto.</string>
+    <string name="MissileWeapon_Info1">\n\nA média de dano desta arma é igual a {0:#Nlg_Points} por acerto.</string>
     <string name="MissileWeapon_Info2">Por causa de sua força inadequada a precisão e velocidade do seu ataque com %s é diminuída.</string>
     <string name="MissileWeapon_Info3">Por causa de seu excesso de força o dano de seu ataque com %s é aumentado.</string>
     <string name="MissileWeapon_Info4">\n\nVocê mantém o %s pronto.</string>
@@ -2108,7 +2107,7 @@ outro local do nível.</string>
     <string name="ShieldBuffReady_Info">Seu escudo está pronto para bloquear o próximo ataque.</string>
     <string name="ShieldBuffReady_Name">O escudo está pronto</string>
     <string name="ShieldInfoTemplate">Esse escudo bloqueará até %1$d do dano recebido. Com %2$d %% de chance. Levará %3$3.1f segundos para recuperar após o bloqueio bem-sucedido.</string>
-    <string name="ShieldStrTemplate">O usuário do escudo deve ter pelo menos %1$d pontos de força para usá-lo corretamente.</string>
+    <string name="ShieldStrTemplate">O usuário do escudo deve ter pelo menos {0:#Nlg_StrPoints} para usá-lo corretamente.</string>
     <string name="ShieldWeaponInfo">Quando usado como arma, este escudo causará %1$d de dano em média.</string>
     <string name="Shielded_Defense">bloqueou</string>
     <string name="Shielded_Desc">Brutamontes são os maiores, mais fortes e mais resistentes de todos os gnolls. Quando gravemente feridos, eles ficam furiosos, causando ainda mais danos aos seus inimigos. Este Brutamontes está usando um gigantesco escudo!</string>
@@ -2496,7 +2495,7 @@ outro local do nível.</string>
     <string name="WandOfTeleportation_Info2">nada aconteceu</string>
     <string name="WandOfTeleportation_Name">Varinha do Teleporte</string>
     <string name="Wand_ACZap">ZAP</string>
-    <string name="Wand_Damage">Quando esta varinha é usada como uma arma branca, seu dano médio é de %d pontos por acerto.</string>
+    <string name="Wand_Damage">Quando esta varinha é usada como uma arma branca, seu dano médio é de {0:#Nlg_Points} por acerto.</string>
     <string name="Wand_Fizzles">sua varinha chiou; ele deve estar sem cargas por enquanto</string>
     <string name="Wand_Name">varinha de %s</string>
     <string name="Wand_Prompt">Escolha uma direção para atirar</string>
@@ -2744,7 +2743,7 @@ remix.31.1\n
     <string name="WndModsDisclaimer_title">Mods</string>
     <string name="WndMovieTheatre_Bye">Volte a qualquer hora, nós estamos sempre felizes em vê-lo!</string>
     <string name="WndMovieTheatre_Instruction">Saudações e bem-vindo ao nosso cinema! Nós fornecemos um serviço especial, onde você pode assistir a um filme de graça. E se você assisti-lo todo, você será recompensado com %d moedas de ouro!</string>
-    <string name="WndMovieTheatre_Instruction_2">Você assistiu a %1$d de %2$d vezes. Você terá mais oportunidade de assistir a um filme a cada vez que o nível herói subir.</string>
+    <string name="WndMovieTheatre_Instruction_2">Você assistiu a {0} de {1:#Nlg_Times}. Você terá mais oportunidade de assistir a um filme a cada vez que o nível herói subir.</string>
     <string name="WndMovieTheatre_No">sair</string>
     <string name="WndMovieTheatre_Ok">Você assistiu o vídeo de \&quot;recompensa\&quot; com sucesso!</string>
     <string name="WndMovieTheatre_Sorry">Algo deu errado, não conseguimos obter a sua recompensa do vídeo...</string>
@@ -2875,8 +2874,6 @@ remix.31.1\n
     <string name="WndTradeItem_SellAll">Venda tudo por %dg</string>
     <string name="WndTradeItem_SellN">Vender %1$d por %2$dg</string>
     <string name="WndTradeItem_Sold">Você vendeu seu %1$s por %2$dg</string>
-    <string name="WndTranslationLoad_Download">Baixar %s</string>
-    <string name="WndTranslationLoad_Use">Usar %s</string>
     <string name="WndWandmaker_Battle">Varinha de Batalha</string>
     <string name="WndWandmaker_Farawell">Boa sorte em sua busca, %s!</string>
     <string name="WndWandmaker_Message">Oh, eu vejo que você conseguiu! Eu espero que não tenha incomodado muito. Como eu prometi, você pode escolher uma das minhas varinhas de alta qualidade.</string>
@@ -3494,11 +3491,10 @@ remix.31.1\n
 
 
 
-
-
-
-
-
-
-
+    <string name="Nlg_Points_one">{0} ponto</string>
+    <string name="Nlg_Points_other">{0} pontos</string>
+    <string name="Nlg_StrPoints_one">{0} ponto de força</string>
+    <string name="Nlg_StrPoints_other">{0} pontos de força</string>
+    <string name="Nlg_Times_one">{0} vez</string>
+    <string name="Nlg_Times_other">{0} vezes</string>
 </resources>

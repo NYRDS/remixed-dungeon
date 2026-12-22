@@ -10,6 +10,10 @@ import com.nyrds.pixeldungeon.game.GamePreferences;
  * <ul>
  *   <li>{@code {0}} - argument as is</li>
  *   <li>{@code {1:obj}} - argument in a grammatical role (obj, gen, dat, abl, ...)</li>
+ *   <li>{@code {0:#Nlg_Points}} - a count: the argument is rendered with the
+ *       plural category it has in this language, by the template family
+ *       {@code Nlg_Points_<category>} (one, few, many, other...), which
+ *       itself addresses the number as {@code {0}}</li>
  * </ul>
  * Templates without slots go through the legacy printf path unchanged.
  *
@@ -157,6 +161,11 @@ public final class Nlg {
 
     /** Plural message: variant {@code baseKey_<category>} (other, one, few, many, zero, two). */
     public static String plural(String baseKey, long n, Object... args) {
+        return format(pluralTemplate(baseKey, n), args);
+    }
+
+    /** The variant of a plural family for n: its category, else "other", else the bare key. Empty when none. */
+    public static String pluralTemplate(String baseKey, long n) {
         String tpl = StringsManager.getVar(baseKey + "_" + CATS[pluralCategory(n)]);
         if (tpl.isEmpty()) {
             tpl = StringsManager.getVar(baseKey + "_other");
@@ -164,13 +173,13 @@ public final class Nlg {
         if (tpl.isEmpty()) {
             tpl = StringsManager.getVar(baseKey);
         }
-        return format(tpl, args);
+        return tpl;
     }
 
     /** Role of each numbered slot of a template, "" for a bare slot; short when a slot is unused. */
     public static String[] rolesOf(String tpl) {
         java.util.Map<Integer, String> roles = new java.util.TreeMap<>();
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\{(\\d+)(?::([a-z]+))?\\}").matcher(tpl);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\{(\\d+)(?::(#?[a-z_A-Z0-9]+))?\\}").matcher(tpl);
         while (m.find()) {
             roles.put(Integer.parseInt(m.group(1)), m.group(2) == null ? "" : m.group(2));
         }
@@ -218,7 +227,26 @@ public final class Nlg {
         if (idx < 0 || idx >= args.length) {
             return null;
         }
+        if (role != null && role.startsWith("#")) {
+            return count(role.substring(1), args[idx]);
+        }
         return inRole(args[idx], role);
+    }
+
+    /**
+     * A count rendered by a plural family: {@code <family>_<category>} of the
+     * active language, with the number as the only argument.  Integer only;
+     * anything else is left as it is (the family is not consulted).
+     */
+    public static String count(String family, Object value) {
+        long n;
+        try {
+            n = Long.parseLong(String.valueOf(value));
+        } catch (NumberFormatException e) {
+            return String.valueOf(value);
+        }
+        String tpl = pluralTemplate(family, n);
+        return tpl.isEmpty() ? String.valueOf(value) : render(tpl, new Object[]{n});
     }
 
     /** The value in a grammatical role; {@code null} role leaves it as is. */

@@ -43,6 +43,12 @@ public final class NlgSweep {
             {"ScrollOfTeleportation_NoTeleport2", "0"},
             {"ScrollOfTeleportation_Teleport2", "0"},
     };
+    // sentences with a count slot, rendered for a spread of numbers
+    private static final String[] COUNT_KEYS = {
+            "MeleeWeapon_Info2a", "MeleeWeapon_Info2b", "MissileWeapon_Info1", "Wand_Damage",
+            "Armor_Info4", "ShieldStrTemplate", "Combo_Combo", "WndMovieTheatre_Instruction_2",
+    };
+    private static final long[] COUNTS = {0, 1, 2, 3, 5, 11, 21, 22, 25, 100, 101};
     private static final int SAMPLE_KINDS = 8;
 
     private static final class Named implements Nlg.Formed {
@@ -157,6 +163,32 @@ public final class NlgSweep {
                     }
                 }
             }
+            // counts: every count slot of the language must render to a non-empty text
+            JSONArray countSamples = new JSONArray();
+            int countRendered = 0;
+            for (String key : COUNT_KEYS) {
+                String tpl = StringsManager.getVar(key);
+                if (tpl.indexOf("#") < 0) {
+                    continue;
+                }
+                String one = null, many = null;
+                for (long n : COUNTS) {
+                    String text = Nlg.format(tpl, n, n, "Item", "Item");
+                    countRendered++;
+                    if (text.isEmpty() || text.indexOf('{') >= 0 || text.indexOf('%') >= 0
+                            || text.indexOf("#") >= 0) {
+                        issue(failures, lang, key, String.valueOf(n), "leftover_slot", "hard");
+                    }
+                    if (n == 1) {
+                        one = text;
+                    } else if (n == 5) {
+                        many = text;
+                    }
+                }
+                countSamples.put(key + " | 1: " + one + " | 5: " + many);
+            }
+            report.put("countRendered", countRendered);
+            report.put("countSamples", countSamples);
             report.put("kinds", kinds.size());
             report.put("checked", checked);
             report.put("failures", failures);

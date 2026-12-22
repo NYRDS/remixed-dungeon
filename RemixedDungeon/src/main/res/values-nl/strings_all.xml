@@ -82,7 +82,7 @@
     <string name="Armor_Info1">Deze %1$s biedt schade-absorptie tot \&quot;%2$d\&quot; punten per aanval.</string>
     <string name="Armor_Info2">\n\nDoor onvoldoende kracht zijn je bewegingssnelheid en verdedigingsvaardigheid verminderd.</string>
     <string name="Armor_Info3">\n\nOmdat je kracht ontoereikend is, zal het dragen van deze pantser je beweegsnelheid en verdedigingsvaardigheid verminderen.</string>
-    <string name="Armor_Info4">\n\nTypische %1$s biedt schadeabsorptie tot %2$d punten per aanval en vereist %3$d punten aan kracht.</string>
+    <string name="Armor_Info4">\n\nTypische {0} biedt schadeabsorptie tot {1:#Nlg_Points} per aanval en vereist {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Dit pantser is waarschijnlijk te zwaar voor je.</string>
     <string name="Armor_Info6">Het is gegraveerd.</string>
     <string name="Armor_Info7a">\n\nJe draagt de %1$s%2$s.</string>
@@ -1464,7 +1464,7 @@
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">spiegelbeeld</string>
     <string name="MirrorImage_Name_Objective">spiegelbeeld</string>
-    <string name="MissileWeapon_Info1">\n\nDe gemiddelde schade van dit wapen is %d punten per slag.</string>
+    <string name="MissileWeapon_Info1">\n\nDe gemiddelde schade van dit wapen is {0:#Nlg_Points} per slag.</string>
     <string name="MissileWeapon_Info2">Vanwege je onvoldoende kracht zijn de nauwkeurigheid en snelheid van je aanval met deze %s verminderd.</string>
     <string name="MissileWeapon_Info3">Vanwege uw overdaadige kracht is de schade van uw aanval met deze %s verhoogd.</string>
     <string name="MissileWeapon_Info4">\n\nJe houdt de %s klaar.</string>
@@ -1687,11 +1687,9 @@
     <string name="PlayerId_copy">Kopieer code</string>
     <string name="PlayerId_desc">Speler ID koppelt je supporter-status aan dit apparaat. Stuur deze code in een bericht naar de auteur, tik daarna op Controleren.</string>
     <string name="PlayerId_done">Gereed! Reclame is uitgeschakeld tot %s.</string>
-    <string name="PlayerId_donePermanent">Klaar! Reclames zijn permanent uitgeschakeld.</string>
     <string name="PlayerId_failed">Kon de code niet controleren. Controleer je internetverbinding en probeer opnieuw.</string>
     <string name="PlayerId_idle">Stuur de code in een bericht naar de auteur op de site waar je je abonneerde, tik daarna op Controleren.</string>
     <string name="PlayerId_linked">Reclames zijn uitgeschakeld en voorvoeten zijn actief tot %s.</string>
-    <string name="PlayerId_linkedPermanent">Reclames zijn uitgeschakeld en voordelen zijn permanent actief.</string>
     <string name="PlayerId_noBinding">Nog geen actieve status is gekoppeld aan deze code. Als je hem zojuist hebt verstuurd, wacht even en controleer opnieuw.</string>
     <string name="PlayerId_noConnection">Kan de verificatie-service niet bereiken. Controleer je internetverbinding en probeer opnieuw.</string>
     <string name="PlayerId_row">Speler ID</string>
@@ -2123,7 +2121,7 @@
     <string name="ShieldBuffReady_Info">Je schild is klaar om de volgende aanval te blokkeren.</string>
     <string name="ShieldBuffReady_Name">Schild is gereed</string>
     <string name="ShieldInfoTemplate">Dit schild blokkeert tot %1$d inkomende schade. Met %2$d %% kans. Het duurt %3$3.1f seconden om te herstellen na een succesvolle blokkering.</string>
-    <string name="ShieldStrTemplate">De drager van het schild moet minimaal %1$d krachtspunten hebben om het goed te kunnen gebruiken.</string>
+    <string name="ShieldStrTemplate">De drager van het schild moet minimaal {0:#Nlg_StrPoints} hebben om het goed te kunnen gebruiken.</string>
     <string name="ShieldWeaponInfo">Wanneer gebruikt als wapen zal dit schild gemiddeld %1$d schade toebrengen.</string>
     <string name="Shielded_Defense">geblokkeerd</string>
     <string name="Shielded_Desc">Bruten zijn de grootste, sterkste en taaiste van alle gnolls. Bij ernstige verwonding worden ze razend en richten ze nog meer schade aan. Deze brute draagt een gigantisch schild!</string>
@@ -2511,7 +2509,7 @@
     <string name="WandOfTeleportation_Info2">er is niets gebeurd</string>
     <string name="WandOfTeleportation_Name">Toverstaf der Teleportatie</string>
     <string name="Wand_ACZap">ZAP</string>
-    <string name="Wand_Damage">Wanneer deze toverstok als slagwapen wordt gebruikt, is de gemiddelde schade %d punten per slag.</string>
+    <string name="Wand_Damage">Wanneer deze toverstok als slagwapen wordt gebruikt, is de gemiddelde schade {0:#Nlg_Points} per slag.</string>
     <string name="Wand_Fizzles">je toverstaf knettert; de ladingen zijn waarschijnlijk op</string>
     <string name="Wand_Name">%s toverstaf</string>
     <string name="Wand_Prompt">Kies een richting om te zappen</string>
@@ -2760,7 +2758,7 @@
     <string name="WndModsDisclaimer_title">Mods</string>
     <string name="WndMovieTheatre_Bye">Kom gerust terug, we zien je altijd graag!</string>
     <string name="WndMovieTheatre_Instruction">Groetjes en welkom in onze bioscoop! Wij bieden een speciale dienst aan, waarbij je gratis een speciale film kunt kijken genaamd \'reclame\'. En als je die helemaal kijkt, krijg je %d goudmunten als beloning!</string>
-    <string name="WndMovieTheatre_Instruction_2">Je hebt %1$d van de %2$d keer gekeken. Je krijgt een extra kans om een film te kijken voor elk nieuw heldenniveau dat je bereikt.</string>
+    <string name="WndMovieTheatre_Instruction_2">Je hebt {0} van de {1:#Nlg_Times} gekeken. Je krijgt een extra kans om een film te kijken voor elk nieuw heldenniveau dat je bereikt.</string>
     <string name="WndMovieTheatre_No">Weggaan</string>
     <string name="WndMovieTheatre_Ok">U heeft met succes een \&quot;beloningsvideo\&quot; bekeken!</string>
     <string name="WndMovieTheatre_Sorry">Er is iets misgegaan en we konden uw beloning niet bezorgen...</string>
@@ -3216,7 +3214,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
-
-
-
+    <string name="Nlg_Points_one">{0} punt</string>
+    <string name="Nlg_Points_other">{0} punten</string>
+    <string name="Nlg_StrPoints_one">{0} krachtspunt</string>
+    <string name="Nlg_StrPoints_other">{0} krachtspunten</string>
+    <string name="Nlg_Times_one">{0} keer</string>
+    <string name="Nlg_Times_other">{0} keer</string>
 </resources>

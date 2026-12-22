@@ -90,7 +90,7 @@
     <string name="Armor_Info1">This %1$s provides damage absorption up to \&quot;%2$d\&quot;  points per attack.</string>
     <string name="Armor_Info2">\n\nBecause of your inadequate strength your movement speed and defense skill is decreased. </string>
     <string name="Armor_Info3">\n\nBecause of your inadequate strength wearing this armor will decrease your movement speed and defense skill.</string>
-    <string name="Armor_Info4">\n\nTypical %1$s provides damage absorption up to %2$d points per attack and requires %3$d points of strength.</string>
+    <string name="Armor_Info4">\n\nTypical {0} provides damage absorption up to {1:#Nlg_Points} per attack and requires {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">This armor probably is too heavy for you.</string>
     <string name="Armor_Info6">It is inscribed.</string>
     <string name="Armor_Info7a">\n\nYou are wearing the %1$s%2$s.</string>
@@ -1446,8 +1446,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MeleeWeapon_Info1b">a</string>
     <string name="MeleeWeapon_Info1c">a upgraded</string>
     <string name="MeleeWeapon_Info1d">an degraded</string>
-    <string name="MeleeWeapon_Info2a">Its average damage is %d points per hit.</string>
-    <string name="MeleeWeapon_Info2b">Its typical average damage is %1$d points per hit and usually it requires %2$d points of strength.</string>
+    <string name="MeleeWeapon_Info2a">Its average damage is {0:#Nlg_Points} per hit.</string>
+    <string name="MeleeWeapon_Info2b">Its typical average damage is {0:#Nlg_Points} per hit and usually it requires {1:#Nlg_StrPoints}.</string>
     <string name="MeleeWeapon_Info2c">This weapon is probably too heavy for you.</string>
     <string name="MeleeWeapon_Info3a">This is a rather %s weapon.</string>
     <string name="MeleeWeapon_Info3b">fast</string>
@@ -1488,7 +1488,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">mirror image</string>
     <string name="MirrorImage_Name_Objective">mirror image</string>
-    <string name="MissileWeapon_Info1">\n\nAverage damage of this weapon equals to %d points per hit.</string>
+    <string name="MissileWeapon_Info1">\n\nAverage damage of this weapon equals to {0:#Nlg_Points} per hit.</string>
     <string name="MissileWeapon_Info2">Because of your inadequate strength the accuracy and speed of your attack with this %s is decreased.</string>
     <string name="MissileWeapon_Info3">Because of your excess strength the damage of your attack with this %s is increased.</string>
     <string name="MissileWeapon_Info4">\n\nYou hold the %s at the ready.</string>
@@ -2139,7 +2139,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ShieldBuffReady_Info">Your shield is ready to block the next attack.</string>
     <string name="ShieldBuffReady_Name">Shield is ready</string>
     <string name="ShieldInfoTemplate">This shield will block up to %1$d of incoming damage.  With %2$d %% chance. It will take %3$3.1f seconds to recover after successful block.</string>
-    <string name="ShieldStrTemplate">Wearer of the shield should have at least %1$d points of Strength to use it properly.</string>
+    <string name="ShieldStrTemplate">Wearer of the shield should have at least {0:#Nlg_StrPoints} to use it properly.</string>
     <string name="ShieldWeaponInfo">When used as a weapon this shield will inflict %1$d damage on average.</string>
     <string name="Shielded_Defense">blocked</string>
     <string name="Shielded_Desc">Brutes are the largest, strongest and toughest of all gnolls. When severely wounded, they go berserk, inflicting even more damage to their enemies. This brute is wearing a gigantic shield!</string>
@@ -2550,7 +2550,7 @@ Your opinion matters!</string>
     <string name="WandOfTeleportation_Info2">nothing happened</string>
     <string name="WandOfTeleportation_Name">Wand of Teleportation</string>
     <string name="Wand_ACZap">ZAP</string>
-    <string name="Wand_Damage">When this wand is used as a melee weapon, its average damage is %d points per hit.</string>
+    <string name="Wand_Damage">When this wand is used as a melee weapon, its average damage is {0:#Nlg_Points} per hit.</string>
     <string name="Wand_Fizzles">your wand fizzles; it must be out of charges for now</string>
     <string name="Wand_Name">%s wand</string>
     <string name="Wand_Prompt">Choose direction to zap</string>
@@ -2833,7 +2833,7 @@ Your opinion matters!</string>
     <string name="WndModsDisclaimer_title">Mods</string>
     <string name="WndMovieTheatre_Bye">Come back any time, we are always happy to see you!</string>
     <string name="WndMovieTheatre_Instruction">Greetings and welcome to our movie theater! We provide a special service, where you can watch a special movie called ad for free. And if you watch through all of it, you will be rewarded with %d gold coins!</string>
-    <string name="WndMovieTheatre_Instruction_2">You watched %1$d out of %2$d times. You will get an additional opportunity to watch a movie for every new hero level reached.</string>
+    <string name="WndMovieTheatre_Instruction_2">You watched {0} out of {1:#Nlg_Times}. You will get an additional opportunity to watch a movie for every new hero level reached.</string>
     <string name="WndMovieTheatre_No">leave</string>
     <string name="WndMovieTheatre_Ok">You has successfully watched a \&quot;reward\&quot; video!</string>
     <string name="WndMovieTheatre_Sorry">Something went wrong and we couldn\'t get your reward delivered...</string>
@@ -3284,4 +3284,10 @@ Your opinion matters!</string>
     <string name="town_table_fortune_desc">This table is covered with a silk cloth. You can see various tarot cards laid out in a peculiar order.</string>
     <string name="town_table_fortune_name">Table</string>
 
+    <string name="Nlg_Points_one">{0} point</string>
+    <string name="Nlg_Points_other">{0} points</string>
+    <string name="Nlg_StrPoints_one">{0} point of strength</string>
+    <string name="Nlg_StrPoints_other">{0} points of strength</string>
+    <string name="Nlg_Times_one">{0} time</string>
+    <string name="Nlg_Times_other">{0} times</string>
 </resources>

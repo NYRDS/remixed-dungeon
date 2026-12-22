@@ -96,9 +96,7 @@
     <string name="Armor_Info3">
 
 Через вашу недостатньо велику силу, при одягнені цієї броні зменшаться швидкість переміщення та навички захисту. </string>
-    <string name="Armor_Info4">
-
-Типова %1$s забезпечує поглинання шкоди до %2$d очок за атаку та вимагає %3$d очок сили.</string>
+    <string name="Armor_Info4">\n\nТипова {0} забезпечує поглинання шкоди до {1:#Nlg_Points} за атаку та вимагає {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Скоріше за всього, ця броня занадто тяжка для тебе.</string>
     <string name="Armor_Info6">Вона зачарована.</string>
     <string name="Armor_Info7a">\n\nНа тобі зараз %1$s%2$s.</string>
@@ -1542,7 +1540,7 @@
     <string name="MeleeWeapon_Info1b"> </string>
     <string name="MeleeWeapon_Info1c">покращена</string>
     <string name="MeleeWeapon_Info1d">послаблена</string>
-    <string name="MeleeWeapon_Info2a">Середня шкода становить %d одиниць за удар.</string>
+    <string name="MeleeWeapon_Info2a">Середня шкода становить {0:#Nlg_Points} за удар.</string>
     <string name="MeleeWeapon_Info2b">Типова середня шкода становить %1$d одиниць за удар і, зазвичай, потребує %2$d одиниць сили.</string>
     <string name="MeleeWeapon_Info2c">Судячи зі всього, ця зброя заважка для тебе.</string>
     <string name="MeleeWeapon_Info3a">Це досить %s зброя.</string>
@@ -1589,9 +1587,7 @@
     <string name="MirrorImage_Name">двійник</string>
     <string name="MirrorImage_Name_Gen">двійника</string>
     <string name="MirrorImage_Name_Objective">двійника</string>
-    <string name="MissileWeapon_Info1">
-
-Середня шкода від даної зброї складає %d одиниць за удар.</string>
+    <string name="MissileWeapon_Info1">\n\nСередня шкода від даної зброї складає {0:#Nlg_Points} за удар.</string>
     <string name="MissileWeapon_Info2">Через брак твоєї сили, швидкість та точність атаки зброєю %s знижено.</string>
     <string name="MissileWeapon_Info3">За рахунок більш ніж достатньої сили, кількість шкоди, від зброї %s, збільшено.</string>
     <string name="MissileWeapon_Info4">
@@ -2297,7 +2293,7 @@
     <string name="ShieldBuffReady_Info">Твій щит готовий заблокувати наступну атаку.</string>
     <string name="ShieldBuffReady_Name">Щит готовий</string>
     <string name="ShieldInfoTemplate">Цей щит блокує до %1$d заданої шкоди. Із %2$d %% шансом. Потребує %3$3.1fсекунд на відновлення після успішного блокування.</string>
-    <string name="ShieldStrTemplate">Для правильного використання щита його власникові потрібно щонайменше %1$d очок Сили.</string>
+    <string name="ShieldStrTemplate">Для правильного використання щита його власникові потрібно щонайменше {0:#Nlg_StrPoints}.</string>
     <string name="ShieldWeaponInfo">Коли використовується як зброя, цей щит завдасть в середньому %1$d шкоди.</string>
     <string name="Shielded_Defense">прикрився</string>
     <string name="Shielded_Desc">Громили - найбільші, найсильніші та найвитриваліші з усіх гноллів. Маючи значні пошкодження, вони здатні впадати в лють, завдаючи значної шкоди супротивнику. Цей громила прикрився гігантським щитом!</string>
@@ -2736,7 +2732,7 @@
     <string name="WandOfTeleportation_Info2">нічого не трапилося</string>
     <string name="WandOfTeleportation_Name">Паличка перенесення</string>
     <string name="Wand_ACZap">ВИСТРЕЛИТИ</string>
-    <string name="Wand_Damage">Під час ближнього бою ця паличка нанесе %d одиниць шкоди.</string>
+    <string name="Wand_Damage">Під час ближнього бою ця паличка нанесе {0:#Nlg_Points} за удар.</string>
     <string name="Wand_Fizzles">твоя паличка потріскує; схоже закінчився магічний заряд</string>
     <string name="Wand_Name">паличку %s</string>
     <string name="Wand_Prompt">Обери напрям для пострілу</string>
@@ -2950,7 +2946,7 @@
     <string name="WndModsDisclaimer_title">Модифікації</string>
     <string name="WndMovieTheatre_Bye">Повертайся будь-коли, ми завжди раді вас бачити!</string>
     <string name="WndMovieTheatre_Instruction">Вітаємо і ласкаво просимо до нашого кінотеатру! Ми надаємо особливу послугу, де ви можете безкоштовно переглянути спеціальний фільм під назвою реклама. І якщо ви переглянете його до кінця, ви отримаєте винагороду у розмірі %d золотих монет!</string>
-    <string name="WndMovieTheatre_Instruction_2">Ви переглянули %1$d разів з %2$d. Ви отримаєте ще один квиток на сеанс за кожен рівень героя.</string>
+    <string name="WndMovieTheatre_Instruction_2">Ви переглянули {0} разів з {1:#Nlg_Times}. Ви отримаєте ще один квиток на сеанс за кожен рівень героя.</string>
     <string name="WndMovieTheatre_No">піти</string>
     <string name="WndMovieTheatre_Ok">Ви успішно переглянули фільм за \&quot;винагороду\&quot;!</string>
     <string name="WndMovieTheatre_Sorry">Щось пішло не так, ми не змогли отримати вашу винагороду за відео...</string>
@@ -3782,8 +3778,13 @@
 
 
 
-
-
-
-
+    <string name="Nlg_Points_one">{0} одиниця</string>
+    <string name="Nlg_Points_few">{0} одиниці</string>
+    <string name="Nlg_Points_many">{0} одиниць</string>
+    <string name="Nlg_StrPoints_one">{0} очко сили</string>
+    <string name="Nlg_StrPoints_few">{0} очка сили</string>
+    <string name="Nlg_StrPoints_many">{0} очок сили</string>
+    <string name="Nlg_Times_one">{0} раз</string>
+    <string name="Nlg_Times_few">{0} рази</string>
+    <string name="Nlg_Times_many">{0} разів</string>
 </resources>

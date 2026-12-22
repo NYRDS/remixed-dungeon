@@ -75,7 +75,6 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Amulet_Name">Amulet Yendora</string>
     <string name="Anathema_Info">Słowo ekskomunikacji. Oznaczony wróg otrzymuje o połowę więcej obrażeń z każdego źródła — nieumarli i demony pozostają oznaczeni dłużej.</string>
     <string name="Anathema_Name">Anatema</string>
-    <string name="AncientSpellBook_Info">Ciężka, podróżami zużyta książka. Oprawa jest robotą gnolli, strony nie — kto to napisał, znał litery, których plemiona nigdy nie poznały.</string>
     <string name="AncientSpellBook_Story">Ostrożnie otwierasz skradzioną książkę. Strony są zatłoczone kątowitymi runami, których nie rozpoznajesz - kolumny z nich, i diagramy ognia rozprzestrzeniającego się pod kamieniem.\nJakimkolwiek by to językiem było, jest stary, zdyscyplinowany i wojenny. Jedno słowo powtarza się na każdej stronie, ostre jak dłuto: nazwa, może, miejsca, skąd ten cały ogień przyszedł.\nKtoś oprawił tę książkę w skórę gnolla, by ukryć, co to jest. Bibliotekarz poznaje to na pierwszy rzut oka.</string>
     <string name="AnesthesiaBuff_Info">Nie odczuwa bólu i nie obudzi się od ataków, ale nadal otrzymuje obrażenia.</string>
     <string name="AnesthesiaBuff_Name">Anestezja</string>
@@ -99,7 +98,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
 \n\nPonieważ twoja siła jest niewystarczająca, twoja szybkość i zdolności obronne są obniżone. </string>
     <string name="Armor_Info3">
 \n\nPonieważ nie masz wystarczającej Siły, ta zbroja obniży twoją prędkość i zdolności obronne.</string>
-    <string name="Armor_Info4">\n\nTypowa %1$s wchłania do %2$d punktów obrażeń i wymaga %3$d punktów siły.</string>
+    <string name="Armor_Info4">\n\nTypowa {0} wchłania do {1:#Nlg_PointsGen} obrażeń i wymaga {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Prawdopodobnie ta zbroja jest za ciężka dla Ciebie.</string>
     <string name="Armor_Info6">To zostało zaklęte.</string>
     <string name="Armor_Info7a">
@@ -654,7 +653,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="ColdSpirit_Name_Objective">ducha zimna</string>
     <string name="ComboBuff_Info">Następny atak będzie kombinacją ciosów.</string>
     <string name="ComboBuff_Name">Kombinacja Ciosów</string>
-    <string name="Combo_Combo">Udało ci się wykonać kombinację %d ciosów!</string>
+    <string name="Combo_Combo">Udało ci się wykonać kombinację {0:#Nlg_ComboHits}!</string>
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">Zwykła drewniana strzała z żelaznym grotem</string>
     <string name="CommonArrow_Name">strzała</string>
@@ -1543,8 +1542,8 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="MeleeWeapon_Info1b"> </string>
     <string name="MeleeWeapon_Info1c">ulepszony</string>
     <string name="MeleeWeapon_Info1d">zdegradowany</string>
-    <string name="MeleeWeapon_Info2a">Zadaje średnie obrażenia o wartości %d punktów na uderzenie.</string>
-    <string name="MeleeWeapon_Info2b">Jego średnie obrażenia zazwyczaj wynoszą %1$d punktów na uderzenie i wymaga on%2$d punktów Siły.</string>
+    <string name="MeleeWeapon_Info2a">Zadaje średnie obrażenia o wartości {0:#Nlg_Points} na uderzenie.</string>
+    <string name="MeleeWeapon_Info2b">Jego średnie obrażenia zazwyczaj wynoszą {0:#Nlg_Points} na uderzenie i wymaga on {1:#Nlg_StrPoints}.</string>
     <string name="MeleeWeapon_Info2c">Prawdopodobnie ta broń jest dla ciebie za ciężka.</string>
     <string name="MeleeWeapon_Info3a">To raczej %s broń.</string>
     <string name="MeleeWeapon_Info3b">szybka</string>
@@ -2283,7 +2282,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ShieldBuffReady_Info">Twa tarcza jest gotowa by sparować następny atak.</string>
     <string name="ShieldBuffReady_Name">Tarcza gotowa do użytku</string>
     <string name="ShieldInfoTemplate">Ta tarcza zablokuje atak o sile %1$d z %2$d%% szansą.  Podniesienie gardy zajmie %3$3.1f sekund po udanym bloku.</string>
-    <string name="ShieldStrTemplate">Osoba nosząca tarczę powinna mieć co najmniej %1$d punktów Siły, aby prawidłowo z niej korzystać.</string>
+    <string name="ShieldStrTemplate">Osoba nosząca tarczę powinna mieć co najmniej {0:#Nlg_StrPoints}, aby prawidłowo z niej korzystać.</string>
     <string name="ShieldWeaponInfo">Gdy tarcza ta używana jest jako broń, zada ona  %1$d średnich obrażeń.</string>
     <string name="Shielded_Defense">blok</string>
     <string name="Shielded_Desc">Okrutnicy to najwięksi, najsilniejsi i najwytrzymalsi spośród wszystkich gnolli. Kiedy są ciężko ranni przechodzą w stan berserka, zadając jeszcze więcej obrażeń swym wrogom. Ten okrutnik dzierży gigantyczną tarczę!</string>
@@ -2948,7 +2947,6 @@ remix.32.1\n
     <string name="WndKeys_Action_PageUp">Strona w górę</string>
     <string name="WndKeys_Action_Rest">Odpoczynek</string>
     <string name="WndKeys_Action_Target">Celuj w wroga</string>
-    <string name="WndKeys_PressKey">naciśnij nowy klawisz, Esc anuluje - dla:</string>
     <string name="WndKeys_Reset">Przywróć domyślne</string>
     <string name="WndKeys_Title">Klawiatura</string>
     <string name="WndLibrary_Catalogue_Empty">Katalog jest pusty</string>
@@ -3107,7 +3105,6 @@ remix.32.1\n
     <string name="WndTradeItem_SellAll">Sprzedaj wszystko za %dzłota</string>
     <string name="WndTradeItem_SellN">Sprzedaj %1$d za %2$dzłota</string>
     <string name="WndTradeItem_Sold">Sprzedałes %1$s za %2$dzłota</string>
-    <string name="WndTranslationLoad_Title">Tłumaczenie</string>
     <string name="WndWandmaker_Battle">Bojowy kostur</string>
     <string name="WndWandmaker_Farawell">Powodzenia w twej misji, %s!</string>
     <string name="WndWandmaker_Message">Och, widzę, że ci się udało! Mam nadzieję, że zdobycie tego nie przysporzyło ci wielu kłopotów. Jak obiecałem, możesz wybrać jeden z moich wysokiej jakości kosturów.</string>
@@ -3652,11 +3649,16 @@ remix.32.1\n
 
 
 
-
-
-
-
-
-
-
+    <string name="Nlg_Points_one">{0} punkt</string>
+    <string name="Nlg_Points_few">{0} punkty</string>
+    <string name="Nlg_Points_many">{0} punktów</string>
+    <string name="Nlg_StrPoints_one">{0} punkt Siły</string>
+    <string name="Nlg_StrPoints_few">{0} punkty Siły</string>
+    <string name="Nlg_StrPoints_many">{0} punktów Siły</string>
+    <string name="Nlg_ComboHits_one">{0} ciosu</string>
+    <string name="Nlg_ComboHits_few">{0} ciosów</string>
+    <string name="Nlg_ComboHits_many">{0} ciosów</string>
+    <string name="Nlg_PointsGen_one">{0} punktu</string>
+    <string name="Nlg_PointsGen_few">{0} punktów</string>
+    <string name="Nlg_PointsGen_many">{0} punktów</string>
 </resources>

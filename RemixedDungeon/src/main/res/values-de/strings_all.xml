@@ -89,8 +89,7 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
 \n\nDeine Stärke ist zu gering. Deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit sind verringert, solange du diese Rüstung trägst.</string>
     <string name="Armor_Info3">
 \n\nDa deine Stärke zu gering ist, wird das Tragen dieser Rüstung deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit verringern.</string>
-    <string name="Armor_Info4">
-\n\nEine typische %1$s absorbiert bis zu %2$d Schadenspunkte pro Angriff und benötigt %3$d Stärkepunkte.</string>
+    <string name="Armor_Info4">\n\n\nEine typische {0} absorbiert bis zu {1:#Nlg_Points} pro Angriff und benötigt {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Diese Rüstung ist wahrscheinlich zu schwer für dich.</string>
     <string name="Armor_Info6">Sie hat eine Gravur.</string>
     <string name="Armor_Info7a">
@@ -353,7 +352,6 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BoneSaw_Name">Knochensäge</string>
     <string name="BoneShard_Info">Ein scharfer Knochensplitter, der von einem besiegten Gegner geerntet wurde. Diese Splitter sind überraschend langlebig und nützlich beim Handwerk.</string>
     <string name="BoneShard_Name">Knochensplitter</string>
-    <string name="BookOfTheRitual_Info">Ein dünner Band, eingebunden in gebrannten Ton. Die Zwergenrunen brennen, wenn du versuchst, sie zu kopieren, und die Ränder sind voll von Namen – jeder durchgestrichen. Die letzte Seite ist leer. Dein Name würde dort gut passen.</string>
     <string name="BookOfTheRitual_Name">Buch des Rituals</string>
     <string name="BookOfTheRitual_RatKing">Die Krone trinkt das Ritual - und du hörst auf, der zu sein, der sie trägt. Der Boden erfährt, was ein Rattenkönig ist.</string>
     <string name="BookOfTheRitual_Survived">Die Worte versuchen, dich zu vernichten - und scheitern. Du kniest an einem hellen Ort, dein Körper hält kaum zusammen... aber er hält.</string>
@@ -1236,7 +1234,6 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Journal_Garden">Garten</string>
     <string name="Journal_Ghost">Trauriger Geist</string>
     <string name="Journal_Imp">Ehrgeiziger Kobold</string>
-    <string name="Journal_Librarian">Alte Kodizes</string>
     <string name="Journal_Librarian3">Das gestohlene Zauberbuch</string>
     <string name="Journal_PlagueDoctorNPC">Virendoktor</string>
     <string name="Journal_ScarecrowNPC">Vogelscheuche</string>
@@ -1264,9 +1261,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="King_Name">Zwergenkönig</string>
     <string name="King_Name_Objective">Zwergenkönig</string>
     <string name="King_SpareAsk">Der alte König kniet, schwer atmend. Sein Leben liegt in deinen Händen - was wirst du damit tun?</string>
-    <string name="King_Spare_No">Erledige ihn</string>
     <string name="King_Spare_Yes">Verschone den König</string>
-    <string name="King_Spared">Der Zwergenkönig senkt seine Axt.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Ein Stück Eisen mit Löchern für deine Finger.</string>
     <string name="Knuckles_Name">Schlagring</string>
@@ -1373,12 +1368,10 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="LibrarianQuest_1_Epilogue">*Die Seiten lösen sich, eine nach der anderen, und das Regal atmet einen Jahrhundert alten, muffigen Hauch aus.*\nPrächtig. Hier - zwei leere Pergamente aus meinem Vorrat und der Griffel: beschreibe das Leere damit, und das Arkanum entscheidet über den Zauber. Papier ist billig, Wissen nicht. Komm zurück, wenn sich der Staub gelegt hat... ich werde mehr Arbeit für dich haben.</string>
     <string name="LibrarianQuest_1_InProgress">Das erste Regal widersteht noch. _Drei Tränke der Reinheit_, denk daran - die Dungeon-Läden führen sie manchmal. Und sei vorsichtig dort unten: die Reinheit klärt auch die Luft um dich herum, also verschwende sie nicht alles auf eine einzige Gaswolke.</string>
     <string name="LibrarianQuest_1_Prologue">Oh! Ein Besucher... Verzeihen Sie das Durcheinander. Ich bin der Hüter dieser Bibliothek, und die Bibliothek ist... unwohl.\nDie Hälfte der alten Kodizes sind verschweißt: vor langer Zeit behandelte ein Alchimist diese Regale wie ein Reagenzienregal, und die Dämpfe klebten die Seiten zusammen. _Tränke der Reinheit_ lösen diese Kruste — drei sollten für das erste Regal reichen.\nUnd ein Warnwort: verschütten Sie keine _Schwebetränke_, egal was die Farbe sagt — der Staub wird schweben, nicht reinigen. Bringen Sie mir die Reinheit, und ich zahle in leeren Pergamenten, passend für den arkanen Griffel.</string>
-    <string name="LibrarianQuest_2_Epilogue">*Der Bibliothekar blättert durch die Kodizes und nickt bei jeder Seite.*\nJa... ja! Sie haben überlebt. Und du hast dies verdient: mein eigenes Monokel, poliert bis zum Glänzen. Damit gibt ein Regal mehr her als Kodizes - auch Schriftrollen, hinter den Büchern versteckt. Behalte es nah bei dir, halte es sauber. Und lies weiter.</string>
     <string name="LibrarianQuest_2_InProgress">Die Kodexe, vergiss nicht - _drei Stück_. Trage das Monokel, finde ein Bücherregal tief unten und untersuche es; was die Linse findet, gibt das Regal her. Monokel verloren? Nimm ein anderes, ich habe eine Schublade voll davon. Nur... bring meine Kodexe nach Hause.</string>
     <string name="LibrarianQuest_2_Prologue">Du willst mehr? Ha! Gut – ich wusste, dass du mir gefällst. Die Bücher, die der Dampfvergiftung entgingen, wurden fortgeschafft: Gelehrte ließen sie in den Tiefen unter den Abwasserkanälen fallen, und die Regale dort verschlangen sie ganz.\nHier – nimm mein altes Monokel. Trage es, halt es an jedes Regal dort unten... die Linse sieht, was hinter den Büchern verborgen ist, und ein untersuchtes Regal gibt manchmal einen Kodex preis. Bring mir _drei Kodizes_ und ich zeige dir, wie eine echte Linse aussieht.</string>
     <string name="LibrarianQuest_3_Epilogue">*Die Bibliothekarin öffnet das Zauberbuch und sagt lange Zeit gar nichts.*\nZwergenrunen... also DORT ist es hingekommen. Das ist zwergische Kampfmagie, die Art, die unter den Bergen brannte – gefährliche Gesellschaft, aber genau das, was meiner Forschung fehlte.\nNimm den Wälzer des Wissens – die oberen Regale stehen dir jetzt offen. Das Portal in der Leshalle führt hinauf; geh, sieh, was eine Bibliothek sein kann.</string>
     <string name="LibrarianQuest_3_Prologue">Meine Forschungen sind ins Stocken geraten. Jede Spur endet an der gleichen Lücke: die Magie der alten Schlachten, und keine einzige erhaltene Seite darüber.\nAußer einer. Die Gnoll-Schamanen der Höhlen haben ein _Zauberbuch_ von einem toten Abenteurer gestohlen - ich habe die Funken gesehen, die sie stammeln, dieses Buch ist ECHT. Hol es für mich zurück. Als Gegenleistung: mein _Buch des Wissens_... und der Weg nach oben, den ich persönlich für dich öffnen werde.</string>
-    <string name="LibrarianQuest_4_Epilogue">*Er wickelt das Buch in drei Tücher, verschließt es in einer eisernen Kiste und atmet erst dann aus.*\nGeschafft. Du hast keine Ahnung, was du getragen hast — und ich beabsichtige, dass das so bleibt. Hier: eine Schriftrolle für deine Waffe und mein Foliant. Den Rest meiner Forschung... werde ich allein machen.\nUnd Held — solltest du jemals ein weiteres lehmgebundenes Buch finden: gib es niemandem. Verbrenne es.</string>
     <string name="LibrarianQuest_4_Failed">*Der Bibliothekar schaut dich an, dann auf deine leeren Hände, und schüttelt langsam den Kopf.*\nAlso hat das Buch dich doch geholt. Es holt jeden anders - einen Verstand, eine Seele, einen Namen. Geh nach Hause, Held. Meine Forschung geht ohne ihre letzte Seite weiter.</string>
     <string name="LibrarianQuest_4_InProgress">Das Buch liegt im Privatarchiv des Königs - in den Palastgemächern, hinter seinem Thron. Ich werde dir nicht sagen, es einfach zu NEHMEN: das Ritual mag es nicht, ausgeliehen zu werden. Du trägst eine Krone deiner eigenen Art... du wirst verstehen, wenn du es öffnest.\nUnd hör zu - wenn der König noch atmet, sei... höflich. Er schuldet mir auch einen Gefallen.</string>
     <string name="LibrarianQuest_4_Prologue">Es ist Zeit. Meine Forschung hat die letzte Wand erreicht: Alles über die Ritualmagie der Zwerge stand in EINEM Buch, und der alte König schloss es in seinem persönlichen Archiv hinter dem Thron ein. Er schuldet mir einen Gefallen seit dem Jahr, als die Stadt überflutet wurde.\nSeine Wache wird es dir nicht öffnen - aber man hört, du hast ein Händchen für Kronen. Besiege den König - und triff dann eine Wahl, zu der ich zu alt war: sein Leben für seine Bibliothek. Bring mir das Buch des Rituals, und mein Regal vollendeter Arbeit gehört dir.</string>
@@ -1445,8 +1438,8 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="MeleeWeapon_Info1b">eine</string>
     <string name="MeleeWeapon_Info1c">eine verbesserte</string>
     <string name="MeleeWeapon_Info1d">eine verschlechterte</string>
-    <string name="MeleeWeapon_Info2a">Der typische Schaden dieser Waffe sind %d Punkte pro Treffer.</string>
-    <string name="MeleeWeapon_Info2b">Der typische Schaden dieser Waffe sind %1$d punkte pro Treffer, normalerweise benötigt ein Angriff %2$d Stärkepunkte.</string>
+    <string name="MeleeWeapon_Info2a">Der typische Schaden dieser Waffe sind {0:#Nlg_Points} pro Treffer.</string>
+    <string name="MeleeWeapon_Info2b">Der typische Schaden dieser Waffe sind {0:#Nlg_Points} pro Treffer, normalerweise benötigt ein Angriff {1:#Nlg_StrPoints}.</string>
     <string name="MeleeWeapon_Info2c">Diese Waffe ist vermutlich zu schwer für dich.</string>
     <string name="MeleeWeapon_Info3a">Dies ist eine eher %s Waffe.</string>
     <string name="MeleeWeapon_Info3b">schnelle</string>
@@ -1487,7 +1480,7 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">Spiegelbild</string>
     <string name="MirrorImage_Name_Objective">Spiegelbild</string>
-    <string name="MissileWeapon_Info1">\n\nDer durchschnittliche Schaden dieser Waffe ist %d punkte pro Treffer.</string>
+    <string name="MissileWeapon_Info1">\n\nDer durchschnittliche Schaden dieser Waffe ist {0:#Nlg_Points} pro Treffer.</string>
     <string name="MissileWeapon_Info2">Aufgrund deiner unzulänglichen Stärke sind die Angriffsgenauigkeit und -geschwindigkeit des %s verringert.</string>
     <string name="MissileWeapon_Info3">Aufgrund deiner übermäßigen Stärke sind die Angriffsgenauigkeit und -geschwindigkeit des %s erhöht.</string>
     <string name="MissileWeapon_Info4">\n\nDu hast dein %s ausgerüstet.</string>
@@ -1717,7 +1710,6 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlayerId_done">Fertig! Werbung ist deaktiviert bis %s.</string>
     <string name="PlayerId_failed">Code konnte nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
     <string name="PlayerId_idle">Senden Sie den Code in einer Nachricht an den Autor auf der Plattform, auf der Sie abonniert haben, und tippen Sie dann auf Prüfen.</string>
-    <string name="PlayerId_linked">Werbung ist deaktiviert und Vorteile sind aktiv bis %s.</string>
     <string name="PlayerId_noBinding">Diesem Code ist noch kein aktiver Status zugeordnet. Falls Sie ihn gerade erst gesendet haben, warten Sie einen Moment und prüfen Sie erneut.</string>
     <string name="PlayerId_noConnection">Der Verifikationsdienst ist nicht erreichbar. Überprüfe deine Internetverbindung und versuche es erneut.</string>
     <string name="PlayerId_row">Spieler-ID</string>
@@ -1730,7 +1722,6 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Poison_Name_0">Giftiger %s</string>
     <string name="Poison_Name_1">Giftiger %s</string>
     <string name="Poison_Name_2">Giftiger %s</string>
-    <string name="PolishedMonocle_Name">poliertes Monokel</string>
     <string name="PortalExit_Desc">Das Portal wird dich zum ersten Level des %s bringen.</string>
     <string name="PortalExit_Desc_IceCaves">Eis Höhle</string>
     <string name="PortalExit_Desc_Necropolis">Nekropole</string>
@@ -2149,7 +2140,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ShieldBuffReady_Info">Dein Schild ist bereit, den nächsten Angriff zu blocken.</string>
     <string name="ShieldBuffReady_Name">Schild ist bereit</string>
     <string name="ShieldInfoTemplate">Dieser Schild blockiert bis zu %1$d des eingehenden Schadens. Mit einer Chance von %2$d %% . Es wird %3$3.1f Sekunden dauern, um sich nach erfolgreicher Blockade zu erholen.</string>
-    <string name="ShieldStrTemplate">Die Trägerin oder der Träger des Schilds sollte mindestens %1$d Punkte Stärke besitzen, um ihn richtig benutzen zu können.</string>
+    <string name="ShieldStrTemplate">Die Trägerin oder der Träger des Schilds sollte mindestens {0:#Nlg_StrPoints} besitzen, um ihn richtig benutzen zu können.</string>
     <string name="ShieldWeaponInfo">Bei Verwendung als Waffe verursacht dieser Schild durchschnittlich %1$dSchaden.</string>
     <string name="Shielded_Defense">abgeblockt</string>
     <string name="Shielded_Desc">Schläger sind die größten, stärksten und zähesten unter den Gnollen. Wenn sie ernsthaft verletzt sind, fallen sie in einen Berserkerzustand und fügen ihren Feinden sogar noch mehr Schaden zu. Dieser Schläger trägt einen riesigen Schild bei sich!</string>
@@ -2542,7 +2533,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WandOfTeleportation_Info2">nichts ist geschehen</string>
     <string name="WandOfTeleportation_Name">Zauberstab der Teleportation</string>
     <string name="Wand_ACZap">ZAPP</string>
-    <string name="Wand_Damage">Wenn dieser Zauberstab im Nahkampf benutzt wird, beträgt der durchschnittliche Schaden %d Punkte pro Treffer.</string>
+    <string name="Wand_Damage">Wenn dieser Zauberstab im Nahkampf benutzt wird, beträgt der durchschnittliche Schaden {0:#Nlg_Points} pro Treffer.</string>
     <string name="Wand_Fizzles">Dein Zauberstab funkelt nur, seine Ladungen sind wohl verbraucht.</string>
     <string name="Wand_Name">%s Zauberstab</string>
     <string name="Wand_Prompt">Entscheide wohin du schießen möchtest</string>
@@ -2720,7 +2711,6 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndJournal_Title">Logbuch</string>
     <string name="WndKeys_Action_Bind">Schnellzugriff belegen</string>
     <string name="WndKeys_Action_Examine">Untersuchen</string>
-    <string name="WndKeys_Action_Help">Tastatur-Hilfe</string>
     <string name="WndKeys_Action_Hero">Held</string>
     <string name="WndKeys_Action_Inventory">Inventar</string>
     <string name="WndKeys_Action_MoveDown">Nach unten bewegen</string>
@@ -2764,7 +2754,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndModsDisclaimer_title">Mods</string>
     <string name="WndMovieTheatre_Bye">Komm jederzeit zurück, wir freuen uns auf dich!</string>
     <string name="WndMovieTheatre_Instruction">Hallo und willkommen in unserem Kino! Wir bieten einen besonderen Service, bei dem Sie sich kostenlos einen speziellen Film namens Werbung ansehen können. Und wenn Sie ihn komplett durchschauen, erhalten Sie als Belohnung %d Goldmünzen!</string>
-    <string name="WndMovieTheatre_Instruction_2">Du hast %1$d von %2$d mal geguckt. Du wirst zusätzliche Gelegenheiten um Filme zu gucken erhalten, für jeden neuen Level.</string>
+    <string name="WndMovieTheatre_Instruction_2">Du hast {0} von {1:#Nlg_Times} geguckt. Du wirst zusätzliche Gelegenheiten um Filme zu gucken erhalten, für jeden neuen Level.</string>
     <string name="WndMovieTheatre_No">Verlassen</string>
     <string name="WndMovieTheatre_Ok">Du hast erfolgreich ein \&quot;Belohnungs\&quot; Video angeschaut!</string>
     <string name="WndMovieTheatre_Sorry">Irgendwas ist schiefgelaufen, deshalb können wir dir nicht die Belohnung vom Video geben...</string>
@@ -2899,9 +2889,6 @@ Irgendwann nisteten sich Spinnen ein. Aber selbst diese gefährlichen Kreaturen,
     <string name="WndTradeItem_SellN">Verkaufe%1$d für %2$d g</string>
     <string name="WndTradeItem_Sold">Du hast %1$s für %2$dg verkauft</string>
     <string name="WndTranslationLoad_Download">Herunterladen %s</string>
-    <string name="WndTranslationLoad_Hint">Übersetzungspakete stammen aus dem Mod-Katalog (Mods-Schaltfläche auf dem Titelscreen) oder können in den Mods-Ordner kopiert werden.</string>
-    <string name="WndTranslationLoad_Title">Übersetzung</string>
-    <string name="WndTranslationLoad_Use">%s verwenden</string>
     <string name="WndWandmaker_Battle">Kampf-Zauberstab</string>
     <string name="WndWandmaker_Farawell">Viel Glück bei deiner Quest, %s!</string>
     <string name="WndWandmaker_Message">Oh, wie ich sehe, warst du erfolgreich! Ich hoffe doch, dass dir das nicht viel Ärger gebracht hat. Aber ich halte mein versprechen: Du kannst einen meiner hoch qualitativen Zauberstäbe haben.</string>
@@ -3515,29 +3502,10 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <string name="Nlg_Points_one">{0} Punkt</string>
+    <string name="Nlg_Points_other">{0} Punkte</string>
+    <string name="Nlg_StrPoints_one">{0} Stärkepunkt</string>
+    <string name="Nlg_StrPoints_other">{0} Stärkepunkte</string>
+    <string name="Nlg_Times_one">{0} Mal</string>
+    <string name="Nlg_Times_other">{0} Mal</string>
 </resources>

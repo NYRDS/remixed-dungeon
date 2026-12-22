@@ -1330,8 +1330,6 @@
     <string name="LibrarianNPC_Message_Not_Ready">Λ... λυπάμαι, η... η βιβλιοθήκη δεν έχει ανοίξει... ακόμα.</string>
     <string name="LibrarianNPC_Name">βιβλιοθηκονόμος</string>
     <string name="LibrarianNPC_Name_Objective">βιβλιοθηκονόμος</string>
-    <string name="LibrarianQuest_2_Prologue">Θέλεις άλλο; Χα! Καλά - ήξερα ότι θα μου αρέσεις. Τα βιβλία που ξεπέρασαν την δηλητηρίαση από τους ατμούς μεταφέρθηκαν: οι γνώστες τα έριξαν στα βάθη κάτω από τις χάρακες, και οι ράφες εκεί τα κατέπιαν ολόκληρα.\nΕδώ - πάρτε το παλιό μου μονοκλ. Φοράτε το, κρατήστε το μπροστά σε οποιαδήποτε ράφη βιβλίων εκεί κάτω... ο φακός βλέπει τι κρύβεται πίσω από τα βιβλία, και μια εξετασμένη ράφη μερικές φορές δίνει έναν κώδικα. Φέρτε μου _τρία κωδίκια_ και θα σας δείξω πώς φαίνεται ένας πραγματικός φακός.</string>
-    <string name="LibrarianQuest_3_Epilogue">*Ο βιβλιοθηκάριος ανοίγει το βιβλίο των μαγιών και για πολύ χρόνο δεν λέει τίποτα.*\nΡούνες νάνων... άρα εδώ ήταν. Είναι νάνα μαγεία μάχης, εκείνη που καίγετα κάτω από τα βουνά — επικίνδυνα μεταιχμίο, αλλά ακριβώς αυτό που έλειπε στην έρευνά μου.\nΠάρτε το Τόμο της Γνώσης — οι ανώτερες ράφια είναι τώρα ανοιχτές για εσάς. Η πύλη στην αίθουσα ανάγνωσης οδηγεί πάνω: πάτε, δείτε τι μπορεί να είναι μια βιβλιοθήκη.</string>
     <string name="LibrarianQuest_4_Prologue">Έρχτηκε η ώρα. Η έρευνά μου χτύπησε τον τελευταίο τοίχωμα: τα πάντα για τη ριτοϊκή μαγιά των νάνων ήταν σε ΜΙΑ βιβλίο, και ο γέρος βασιλιάς την έκλεισε στο προσωπικό του αρχείο πίσω από τον θρόνο. Μου οφείλει μια χάρη από τον χρόνο που η πόλη πλημμύρισε.\nΗ φρουρά του δεν θα το ανοίξει για εσένα - αλλά ακούω ότι ξέρεις πώς να ασχολείσαι με στέφανοι. Νικήστε τον βασιλιά - και μετά κάντε μια επιλογή που ήμουν πολύ γέρος για να κάνω: η ζωή του για τη βιβλιοθήκη του. Φέρτε μου το Βιβλίο του Ριτούαλ, και η ράφη μου με τη ολοκληρωμένη δουλειά είναι δική σας.</string>
     <string name="Librarian_Upstairs_Sealed">Ο δρόμος προς τα πάνω είναι σφραγισμένος – ο γέρος βιβλιοφύλακας κρατάει το κλειδί, και η τιμή του είναι μια χάρη.</string>
     <string name="LibraryBook_Description">Αυτός ο τόμος είναι τεράστιος. Κατέχει όλη τη γνώση που έχουν αποκομίσει οι εξερευνητές από την κατακόμβη.</string>
@@ -1390,7 +1388,7 @@
     <string name="MeleeWeapon_Info1b">ένα</string>
     <string name="MeleeWeapon_Info1c">ένα αναβαθμισμένο</string>
     <string name="MeleeWeapon_Info1d">ένα υποβαθμισμένο</string>
-    <string name="MeleeWeapon_Info2a">Η μέση του ζημιά είναι %d πόντοι ανά χτύπημα.</string>
+    <string name="MeleeWeapon_Info2a">Η μέση του ζημιά είναι {0:#Nlg_Points} ανά χτύπημα.</string>
     <string name="MeleeWeapon_Info2b">Η τυπική μέση ζημιά του όπλου είναι %1$d πόντοι ανά χτύπημα και συνήθως απαιτεί %2$d δύναμη.</string>
     <string name="MeleeWeapon_Info2c">Αυτό το όπλο μάλλον είναι πολύ βαρύ για σένα.</string>
     <string name="MeleeWeapon_Info3a">Αυτό είναι ένα αρκετά %s όπλο.</string>
@@ -1432,7 +1430,7 @@
     <string name="MirrorImage_Gender">feminine</string>
     <string name="MirrorImage_Name">κατοπτρική εικόνα</string>
     <string name="MirrorImage_Name_Objective">κατοπτρική εικόνα</string>
-    <string name="MissileWeapon_Info1">\n\nΗ μέση ζημιά αυτού του όπλου ισοδυναμεί με %d πόντους ανά χτύπημα.</string>
+    <string name="MissileWeapon_Info1">\n\nΗ μέση ζημιά αυτού του όπλου ισοδυναμεί με {0:#Nlg_Points} ανά χτύπημα.</string>
     <string name="MissileWeapon_Info2">Εξ αιτίας της ανεπαρκούς σου δύναμης, η ακρίβεια και η ταχύτητα επίθεσης με αυτό το όπλο (%s) μειώνονται.</string>
     <string name="MissileWeapon_Info3">Χάρη στην υπερβολική σου δύναμη, οι επιθέσεις σου με αυτό το όπλο (%s) είναι ισχυρότερες.</string>
     <string name="MissileWeapon_Info4">\n\nΈχεις το όπλο (%s) σε ετοιμότητα.</string>
@@ -2461,7 +2459,7 @@
     <string name="WandOfTeleportation_Info2">Δεν συνέβη κάτι.</string>
     <string name="WandOfTeleportation_Name">ραβδί τηλεμεταφοράς</string>
     <string name="Wand_ACZap">ΕΞΑΠΟΛΥΣΕ</string>
-    <string name="Wand_Damage">Όταν αυτό το ραβδί χρησιμοποιείται ως όπλο μάχης σώμα-με-σώμα, η μέση του ζημιά είναι %d πόντοι ανά χτύπημα.</string>
+    <string name="Wand_Damage">Όταν αυτό το ραβδί χρησιμοποιείται ως όπλο μάχης σώμα-με-σώμα, η μέση του ζημιά είναι {0:#Nlg_Points} ανά χτύπημα.</string>
     <string name="Wand_Fizzles">Το ραβδί σου σφυρίζει· πρέπει να έχει ξεμείνει από φορτίο.</string>
     <string name="Wand_Name">ραβδί %s</string>
     <string name="Wand_Prompt">Διάλεξε κατεύθυνση να εξαπολύσεις το ξόρκι</string>
@@ -2714,7 +2712,7 @@ remix.32\n
     <string name="WndModsDisclaimer_title">Τροποποιήσεις</string>
     <string name="WndMovieTheatre_Bye">Έλα πάλι όποτε θες. Χαιρόμαστε που σε βλέπουμε!</string>
     <string name="WndMovieTheatre_Instruction">Γεια σου και καλωσόρισες στον κινηματογράφο μας! Παρέχουμε μια ειδική υπηρεσία με την οποία μπορείς να δεις δωρεάν μία ταινία που λέγεται Ad (διαφημιστικό). Κι αν την παρακολουθήσεις ολόκληρη, θα ανταμειφθείς με %d χρυσά νομίσματα!</string>
-    <string name="WndMovieTheatre_Instruction_2">Έχεις παρακολουθήσει %1$d/%2$d φορές. Με κάθε νέο επίπεδο ήρωα, θα αποκτάς τη δυνατότητα να παρακολουθήσεις ακόμα μία ταινία.</string>
+    <string name="WndMovieTheatre_Instruction_2">Έχεις παρακολουθήσει {0}/{1:#Nlg_Times}. Με κάθε νέο επίπεδο ήρωα, θα αποκτάς τη δυνατότητα να παρακολουθήσεις ακόμα μία ταινία.</string>
     <string name="WndMovieTheatre_No">Αποχώρηση</string>
     <string name="WndMovieTheatre_Ok">Παρακολούθησες επιτυχώς ένα βίντεο «ανταμοιβής»!</string>
     <string name="WndMovieTheatre_Sorry">Κάτι πήγε στραβά, και δεν μπορέσαμε να ετοιμάσουμε την ανταμοιβή σου...</string>
@@ -3305,10 +3303,8 @@ remix.32\n
 
 
 
-
-
-
-
-
-
+    <string name="Nlg_Points_one">{0} πόντο</string>
+    <string name="Nlg_Points_other">{0} πόντοι</string>
+    <string name="Nlg_Times_one">{0} φορά</string>
+    <string name="Nlg_Times_other">{0} φορές</string>
 </resources>

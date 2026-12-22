@@ -126,6 +126,8 @@ def main():
                 if key not in seen:
                     seen.add(key)
                     print("        hard: %s %s %s" % (f["message"], f["what"], f["kind"]))
+            for line in rep.get("countSamples", [])[:3]:
+                print("        count:", line.replace("\n", " ")[:150])
             soft = {}
             for f in rep["failures"]:
                 if f["severity"] == "soft":
