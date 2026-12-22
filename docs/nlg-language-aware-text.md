@@ -23,8 +23,14 @@ printf exactly as before. Every existing call site is therefore compatible.
 | `{0:#Nlg_Points}` | a count with the right plural form | `… is {0:#Nlg_Points} per hit.` |
 
 Roles in use: `obj` (direct object), `gen` ("of"), `dat`, `abl` ("from"), `loc`;
-Korean adds `subj` and `topic` (particles). A role on a plain string is ignored
-except for the rule languages below.
+Korean adds `subj` and `topic` (particles, glued to the word - the template
+carries the space after the slot). A role on a plain string is ignored except
+for the rule languages below.
+
+A language may render a pronoun slot as a full noun phrase: `es` stores the
+hero object as `al héroe`, `fr` as `le héros`, `it` as `l'eroe`, `el` as
+`τον ήρωα`, `ar` as `إياك` (object pronoun) - the template word order stays
+intact and the sentence stays grammatical.
 
 Entry points:
 
@@ -77,23 +83,34 @@ locale in full, `RPD_L10N_DIR` redirects their output — used by the sweep.
 
 - `/debug/nlg_sweep?kinds=A,B,…` renders every converted message with every
   kind in the **live** language: leftover slots, missing forms, and every count
-  slot for 0, 1, 2, 3, 5, 11, 21, 22, 25, 100, 101.
+  slot for 0, 1, 2, 3, 5, 11, 21, 22, 25, 100, 101 (all-integer arguments).
+  `obj` findings of the stored-form languages are **not** raised at runtime:
+  their accusatives are stored only where they differ from the nominative, and
+  `nlg_forms.py --check` verifies that table statically; the runtime cannot
+  tell "accusative == nominative" from "form forgotten". Other roles
+  (gen/dat/abl/loc) are hard there, everything elsewhere is soft visibility.
 - `tests/http_api/test_nlg.py` switches the headless build through the 22
   languages and runs the sweep, then checks the Lua side. Fails on any hard
-  finding; hard means a role a language promises to store (ru/uk/pl) is missing.
-  In CI (`python-tests.yml`).
+  finding; hard means a role a language promises to store (ru/uk/pl, `obj`
+  excluded) is missing. In CI (`python-tests.yml`).
 
 ```
 RPD_HEADLESS_JAR=$PWD/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar \
   python3 tests/http_api/test_nlg.py --port 11007 [--langs en,ru,pl]
 ```
 
-## Covered, and what is not
+## Covered, and not
 
 Converted to templates in all 22 locales: `Char_Hit`, `Char_Defeat`, `Char_Kill`,
 `Char_Stole`, `Mob_Attacking`, `WandOfTeleportation_Info1`,
 `ScrollOfTeleportation_NoTeleport2`, `ScrollOfTeleportation_Teleport2`; count
-sentences (weapon and armor info, combo, movie theatre) in 13 languages.
+sentences (weapon and armor info, combo, movie theatre) in 13 languages. The
+2026-12-22 pass fixed the template-level defects the sweep exposed in all 22
+locales (Turkish SOV order, Japanese particle spacing, the Greek article on the
+hero, the German preposition/case slips, embedded newlines) and completed the
+ar/he data: all mob/NPC names, the seven message keys each was missing, and the
+plural families their count sentences need. Every locale renders grammatical
+non-static text; the sweep is hard-green for all 22.
 
 Item and character **descriptions** are static strings per kind; the info panel
 joins whole sentences, which is safe. Item names are now passed as entities into
@@ -101,10 +118,36 @@ those sentences, so a language can request a case form there.
 
 Not done:
 
-- Italian and Spanish object pronouns precede the verb ("ti colpisce"); a slot
-  template cannot reorder. The Spanish hero is handled through `al héroe`.
-- Some Arabic and Greek mob names are untranslated in the source files.
+- Verb agreement with the hero as subject: `fr/it/de` conjugate by person, and
+  the hero is a second-person pronoun (`tu`/`vous`/`du`) while the templates
+  carry a third-person verb - "vous frappe le rat". Pre-existing (printf era),
+  needs person-aware variants or conjugation, not worth a slot template.
 - Generated names (enchanted items, affixes) have no forms.
 - Gender variants are still indexed 0/1/2 (neuter/masculine/feminine); languages
   with another inventory copy one form, which is correct for them today.
-- Only ru/uk/pl item names decline; the Polish generator covers beings, not items.
+- Only ru/uk/pl item names decline; the Polish generator covers beings and
+  items, ru/uk store item accusatives only where they differ.
+
+## Why not Grammatical Framework
+
+[GF](https://www.grammaticalframework.org/) (abstract grammar + per-language
+concrete syntax, RGL for ~40 languages, PGF runtime in C/Java/JS) was evaluated
+2026-12-22 as a generation/verification backend. Not adopted:
+
+- **Generation**: our text is game copy authored per string, not derived
+  sentences - GF would turn every translation into grammar engineering the
+  translation tooling cannot express. RGL coverage does not overlap the shipped
+  locale set (tr is a fragment; ja/zh/he/vi/ms/in partial to absent), and the
+  PGF Java runtime is JNI to the C library - dead on TeaVM, heavy on Android.
+  The slot layer covers the actual failure modes (case, plural category,
+  particles) with no dependencies.
+- **Verification**: GF round-trips *its* grammar, not our promises; our
+  generators already check the stored tables (`pymorphy3` for ru/uk, hand
+  tables for pl) and the sweep checks the live rendering in all 22 locales.
+  Nothing GF verifies maps onto a defect class we still have.
+- **Mod developers**: mods get stored forms (`<Kind>_Name_<Role>`) and
+  `RPD.format` - the simple path. Requiring GF concrete-syntax authoring from
+  mod authors would be the opposite of accessible.
+
+Revisit only if the game ever needs free-form sentence synthesis (it does not
+today).
