@@ -113,6 +113,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="AzuterronNPC_Quest_End">Bagus sekali. Silahkan ambil ramuan ini, pasti, Anda akan menemukannya berguna.</string>
     <string name="AzuterronNPC_Quest_Reminder">Tolong saya dan saya akan membantumu.</string>
     <string name="AzuterronNPC_Quest_Start">Huh, kenapa... oh, kau melihatku, bukan? Itu berarti Anda bukan salah satu dari \&quot;mereka\&quot;. Saya melihat Anda tidak menyukai semua monster ini juga. Katakan apa, jika Anda akan membantu saya dengan sedikit masalah, maka saya akan menawarkan bantuan saya. Di suatu tempat di tingkat ini Anda akan menemukan binatang kegelapan, _Roh Pengkhianat_. Bunuh, ambil _hati_-nya dan kembali padaku. Dan satu hal lagi, jika Anda tertarik untuk membeli perlengkapan saya, jangan ragu untuk bertanya</string>
+    <string name="Backpack_Name">Tas punggung</string>
     <string name="Backstab_Aware">Korban seharusnya tidak menyadari Anda untuk tusuk belakang yang baik.</string>
     <string name="Backstab_Info">Pukulan diam di belakang. Kerusakan backstab yang tidak jujur, tetapi sangat efektif, akan bertambah seiring dengan tingkat keterampilan pemain.\n\nBackstab yang berhasil akan sepenuhnya mengabaikan armor korban atau kemampuan pertahanan khusus.</string>
     <string name="Backstab_Name">tusukan belakang</string>
@@ -242,7 +243,6 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BellaNPC_Yes_End_Game">Tentu (Akhiri permainan)</string>
     <string name="Belongings_CantWearBoth">Anda tidak dapat melengkapi %1$s dan %2$s secara bersamaan!</string>
     <string name="Belongings_Name">Tas punggung</string>
-    <string name="Backpack_Name">Tas punggung</string>
     <string name="BishopNPC_Desc">Menteri Gereja Suci Santa the Depth Lord</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">Uskup</string>
@@ -1324,6 +1324,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="LibrarianNPC_Message_Not_Ready">Aku... Maaf, perpustakaanku belum buka... belum.</string>
     <string name="LibrarianNPC_Name">pustakawan</string>
     <string name="LibrarianNPC_Name_Objective">pustakawan</string>
+    <string name="LibrarianQuest_2_Prologue">Mau lagi? Ha! Bagus - aku tau aku suka sama kamu. Buku-buku yang selamat dari racun uap dibawa pergi: para cendekiawan menjatuhkannya ke kedalaman di bawah saluran air, dan rak-rak di sana menelan mereka utuh.\nIni - ambil monokel lamaku. Kenakan, pegang ke rak buku mana pun di sana... lensa melihat apa yang tersembunyi di balik buku-buku, dan rak yang diperiksa kadang memberikan kodeks. Bawakan aku _tiga kodeks_ dan aku akan tunjukkan seperti apa lensa asli.</string>
     <string name="LibrarianQuest_4_Epilogue">*Dia membungkus buku itu dengan tiga kain, menutupnya dalam kotak besi, dan baru kemudian dia menghela napas.*\nSelesai. Kamu tidak tahu apa yang kau bawa - dan aku berniat mempertahankannya begitu. Ini: gulungan untuk senjatamu dan Tomoku. Sisa penelitianku... aku akan lakukan sendirian.\nDan pahlawan - jika kau pernah menemukan buku terikat tanah liat lain: bawalah ke siapa pun. Bakar itu.</string>
     <string name="LibraryBook_Description">Buku ini sangat besar. Ini memiliki semua pengetahuan, yang petualang telah temukan di dalam dungeon.</string>
     <string name="LibraryBook_Name">Buku perpustakaan</string>
@@ -3143,6 +3144,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

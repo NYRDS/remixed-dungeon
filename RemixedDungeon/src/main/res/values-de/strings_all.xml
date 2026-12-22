@@ -2814,6 +2814,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndSadGhost_Rat">Ja! Diese scheußliche Kreatur ist tot und nun kann ich endlich ruhen... Bitte nehme zum Dank einen dieser Gegenstände, vielleicht werden sie dir später von nutzen sein...</string>
     <string name="WndSadGhost_Rose">Ja! Ja!!! Das ist es! Bitte gebe es mir! Und du kannst einen dieser beiden Gegenstände nehmen, vielleicht werden sie dir noch von nutzen sein...</string>
     <string name="WndSadGhost_Wepon">Waffe des Geists</string>
+    <string name="WndSaveSlotSelect_Broken">Beschädigter Speicherstand</string>
     <string name="WndSaveSlotSelect_Delete_No">Nein</string>
     <string name="WndSaveSlotSelect_Delete_Title">Bist du sicher, dass du diesen gespeicherten Wert löschen möchtest?</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Ja, lösche es!</string>
@@ -3195,6 +3196,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

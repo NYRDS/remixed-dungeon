@@ -1341,6 +1341,7 @@
     <string name="LibrarianNPC_Name_Objective">図書館司書</string>
     <string name="LibrarianQuest_2_InProgress">コデックスのことを忘れないで — _3冊_ です。モノクルをかけて、深層の本棚を見つけ、調べてください。レンズが発見したものは、本棚が差し出します。モノクルをなくしましたか？ また取ってきてください、引き出しにたくさんありますから。とにかく、私のコデックスを持ち帰ってください。</string>
     <string name="LibrarianQuest_2_Prologue">もっと欲しいって？ハハ！いい度胸だね、気に入ったよ。蒸気の毒を生き延びた本たちは運び去られた：学者たちが下水道のさらに深淵に落とし、そこでは本棚がそれらを丸ごと飲み込んでしまった。\nほら、私の古い単眼鏡をやるよ。これをかけて、あそこらの本棚にかざしてみろ…レンズが本の裏に隠されたものを見抜き、本棚を調べれば時々コデックスが出てくる。_3冊のコデックス_を持ってきてくれれば、本物のレンズを見せてやろう。</string>
+    <string name="LibrarianQuest_3_Prologue">私の研究は行き詰まっています。あらゆる手がかりが同じ空白で終わるのです: 古の戦いの魔法について、生き残ったページが一枚もありません。\n例外が一つだけあります。洞窟のノールシャーマンが、死んだ冒険者から_呪文の本_を盗んだのです - 彼らが詠唱する火花を見ました、あの本は本物です。取り返してきてください。交換条件として: 私の_知識の書_...そして上層への道を、私が直接あなたのために開放しましょう。</string>
     <string name="LibraryBook_Description">この書物は実に巨大だ。冒険者たちが発見し、ダンジョンから持ち帰ったすべての知識が収められている。</string>
     <string name="LibraryBook_Name">図書館の本</string>
     <string name="Lich_Desc">ネクロマンサーはネクロポリスの深淵で死を迎え、次第に彼の体に流れ込んだ邪悪な力が彼をリッチに変えていった。死の魔術師、意志を持たない操り人形、悪意ある力に支配された…</string>
@@ -1659,6 +1660,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="PlateArmor_Desc">巨大な金属板をつなぎ合わせた鎧は、その驚異的な重量に耐えられるだけの強さを持つ冒険者に、比類なき防御力を提供する。</string>
     <string name="PlateArmor_Name">プレートアーマー</string>
     <string name="PlayerId_bindCap">このステータスにはすでに3台のデバイスがリンクされています。「unbind」という言葉を作者にメッセージで送信し、再度確認してください。</string>
+    <string name="PlayerId_linked">広告が非表示になり、特典が%sまで有効です。</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">この矢じりには猛毒の雫が光っている。</string>
     <string name="PoisonArrow_Name">毒の矢</string>
@@ -3170,6 +3172,8 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
+
 
 
 

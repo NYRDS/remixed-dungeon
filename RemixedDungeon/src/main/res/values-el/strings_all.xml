@@ -2690,6 +2690,7 @@ remix.32\n
     <string name="WndLibrary_Catalogue_Instruction">Επίλεξε μία από τις παρακάτω κατηγορίες.</string>
     <string name="WndLibrary_Catalogue_Title">Βιβλιοθήκη</string>
     <string name="WndLibrary_Codex_Btn">Ιστορίες</string>
+    <string name="WndLibrary_Group_Other">Άλλα</string>
     <string name="WndLibrary_Group_Potions">Φίλτρα</string>
     <string name="WndLibrary_Group_Scrolls">Κυλίδες</string>
     <string name="WndLibrary_Items_Btn">Αντικείμενα</string>
@@ -3156,6 +3157,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

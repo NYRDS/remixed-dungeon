@@ -645,6 +645,7 @@
     <string name="Larva_Name_Objective">לרבת אלוהים</string>
     <string name="LastLevel_TileGrass">טחב גחלים</string>
     <string name="LastLevel_TileHighGrass">פטריות גחלת</string>
+    <string name="LastRites_Info">טקס הלוויה הנערך מעל מקום. כל המתים-חיים ברדיוס של שני תאים ממנו נשרפים ונחלשים.</string>
     <string name="LastShopLevel_TileDescEmptySP">שטיח עבה מכסה את הרצפה.</string>
     <string name="LastShopLevel_TileDescExit">מדרון מוביל מטה אל התופת.</string>
     <string name="Leech_Name_2">ערפדי %s</string>
@@ -1868,6 +1869,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

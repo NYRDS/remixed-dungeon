@@ -337,6 +337,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BoneSaw_Name">Csontfűrész</string>
     <string name="BoneShard_Info">Egy éles csontszilánk, amit egy legyőzött ellenségből nyertek. Ezek a szilánkok meglepően tartósak és hasznosak bármilyen barkácsolásban.</string>
     <string name="BoneShard_Name">Csontszilánk</string>
+    <string name="BookOfTheRitual_Story">A ritus egyszerű. A margókban lévő nevek az ára. Most már érted, miért nem ég el az agyag kötés: már egyszer elégett, és emlékszik.\nA szöveg többi részét nem mered hangosan elolvasni.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Ellenség felé hajítás után ez a meghajlított fából készült dobófegyver visszatér a gazdájához.</string>
     <string name="Boomerang_Name">boomeráng</string>
@@ -3133,6 +3134,7 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

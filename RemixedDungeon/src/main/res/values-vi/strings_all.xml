@@ -735,6 +735,7 @@ by drazool from reddit</string>
     <string name="Drunkard_Phrase_4">Zzzzzz...</string>
     <string name="Dungeon_DeadEnd">Bạn đang làm gì ở đây?!</string>
     <string name="Dungeon_NoTips">Chữ viết không thể đọc được...</string>
+    <string name="Dungeon_Tips_0">Đừng quá tin vào sức mạnh của mình, hãy dùng vũ khí và giáp mà bạn có thể kiểm soát.</string>
     <string name="Dungeon_Tips_1">Không phải tất cả các cánh cửa trong hầm ngục đều có thể nhìn thấy ngay từ đầu. Nếu bạn bị kẹt, hãy tìm các cánh cửa ẩn.</string>
     <string name="Dungeon_Tips_10">Pixel-Mart. Tiêu tiền. Sống lâu hơn.</string>
     <string name="Dungeon_Tips_11">Khi bạn bị nhiều quái vật tấn công cùng lúc, hãy cố rút lui sau một cánh cửa.</string>
@@ -3191,6 +3192,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 </resources>

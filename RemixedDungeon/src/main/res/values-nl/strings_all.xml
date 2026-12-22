@@ -2722,6 +2722,7 @@
     <string name="WndKeys_Action_PageUp">Pagina omhoog</string>
     <string name="WndKeys_Action_Rest">Rusten</string>
     <string name="WndKeys_Action_Search">Zoeken</string>
+    <string name="WndKeys_Action_Spells">Spreuken</string>
     <string name="WndKeys_Action_Target">Vijand aanwijzen</string>
     <string name="WndKeys_PressKey">Druk een toets, Esc annuleert - voor:</string>
     <string name="WndKeys_Reset">Standaardwaarden herstellen</string>
@@ -3213,4 +3214,5 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
 </resources>

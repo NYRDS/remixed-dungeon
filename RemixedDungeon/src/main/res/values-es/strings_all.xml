@@ -2727,6 +2727,7 @@ otro lugar del nivel.</string>
     <string name="WndKeys_PressKey">presione una tecla nueva, Esc cancela - para:</string>
     <string name="WndKeys_Reset">Restablecer a valores predeterminados</string>
     <string name="WndKeys_Title">Teclado</string>
+    <string name="WndLibrary_Catalogue_Empty">Aún no se ha descubierto nada...</string>
     <string name="WndLibrary_Catalogue_Instruction">Por favor escoge una de las categorías siguientes.</string>
     <string name="WndLibrary_Catalogue_Title">Biblioteca</string>
     <string name="WndLibrary_Codex_Btn">Historias</string>
@@ -3196,6 +3197,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 
