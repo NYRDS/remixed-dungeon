@@ -95,6 +95,10 @@ locale in full, `RPD_L10N_DIR` redirects their output — used by the sweep.
   A slot value that runs into the next word of the template without a space
   (`{0:obj}za` -> "szczuraza") is `glued_slot`, hard outside ja/zh/ko, whose
   particles are glued by design.
+  A sample of the kinds (the first ones the mob and item factories can build)
+  renders through the production `Char.nameForm` / `Item.nameForm` rather than
+  the sweep's own entityForm path, so the glue defects are caught where they
+  are produced.
   A named being without a `<Kind>_Gender` string reports neuter and is
   `no_gender` - hard for ru/uk/pl (the verb is wrong over that being), soft
   elsewhere.  The static counterpart is `nlg_forms.py --check`, which also

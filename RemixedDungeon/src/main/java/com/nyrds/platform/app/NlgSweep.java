@@ -1,6 +1,11 @@
 package com.nyrds.platform.app;
 
 import com.nyrds.platform.util.StringsManager;
+import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.nyrds.pixeldungeon.mobs.common.MobFactory;
+import com.watabou.pixeldungeon.actors.Char;
+import com.watabou.pixeldungeon.actors.mobs.Mob;
+import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 
@@ -26,7 +31,11 @@ import fi.iki.elonen.NanoHTTPD;
  * </ul>
  * The kinds are read by the harness from the strings (there is no runtime
  * enumeration of string keys) and posted here; the sweep then runs in the
- * LIVE locale, so the harness switches languages first.
+ * LIVE locale, so the harness switches languages first.  A sample of the
+ * kinds (the first ones the factories can build) renders through the
+ * production {@code Char.nameForm} / {@code Item.nameForm} instead of the
+ * sweep's own entityForm path, so glued or missing whitespace around slots
+ * is caught where it is produced.
  */
 public final class NlgSweep {
 
@@ -56,22 +65,42 @@ public final class NlgSweep {
     private static final class Named implements Nlg.Formed {
         final String kind, nom;
         final int gender;
+        final Nlg.Formed real;   // the production entity behind a sampled kind
 
         Named(String kind) {
+            this(kind, null);
+        }
+
+        /** Wraps a real Char / Item: nameForm goes through the production
+         * implementation, not {@link Nlg#entityForm}. */
+        Named(String kind, Nlg.Formed real) {
             this.kind = kind;
             this.nom = StringsManager.getVar(kind + "_Name");
-            this.gender = Utils.genderFromString(StringsManager.getVar(kind + "_Gender"));
+            this.gender = real instanceof Char
+                    ? ((Char) real).getGender()
+                    : Utils.genderFromString(StringsManager.getVar(kind + "_Gender"));
+            this.real = real;
         }
 
         Named(String nom, int gender) {
             this.kind = "";
             this.nom = nom;
             this.gender = gender;
+            this.real = null;
         }
 
         @Override
         public String nameForm(String role) {
+            if (real != null) {
+                return real.nameForm(role);
+            }
             return Nlg.entityForm(kind, nom, role);
+        }
+
+        /** The production entity resolved the role itself (a stored form, a
+         * class def "name_role" or a language rule): no uninflected finding. */
+        boolean provides(String role) {
+            return real != null && !nameForm(role).equals(nameForm(null));
         }
     }
 
@@ -102,11 +131,31 @@ public final class NlgSweep {
             report.put("lang", lang);
 
             List<Named> kinds = new ArrayList<>();
+            int realMobs = 0, realItems = 0;
             for (String kind : param(session, "kinds").split(",")) {
                 kind = kind.trim();
-                if (!kind.isEmpty() && !StringsManager.getVar(kind + "_Name").isEmpty()) {
-                    kinds.add(new Named(kind));
+                if (kind.isEmpty() || StringsManager.getVar(kind + "_Name").isEmpty()) {
+                    continue;
                 }
+                // a sample of kinds renders through the production Formed
+                // implementations (Char.nameForm, Item.nameForm) instead of
+                // the sweep's own entityForm path
+                Nlg.Formed real = null;
+                if (realMobs < SAMPLE_KINDS) {
+                    Mob mob = MobFactory.tryByName(kind);
+                    if (mob != null) {
+                        real = mob;
+                        realMobs++;
+                    }
+                }
+                if (real == null && realItems < SAMPLE_KINDS) {
+                    Item item = ItemFactory.tryByName(kind);
+                    if (item != null) {
+                        real = item;
+                        realItems++;
+                    }
+                }
+                kinds.add(new Named(kind, real));
             }
             // a kind without a <Kind>_Gender string reports neuter: the Slavic
             // verb is then wrong over every being of it (Hero is exempt - its
@@ -119,7 +168,8 @@ public final class NlgSweep {
             }
             Named hero = new Named("Hero");
             // a real item kind: items carry a stored objective only when it differs from the name
-            Named item = new Named("ShortSword");
+            Item realItem = ItemFactory.tryByName("ShortSword");
+            Named item = realItem != null ? new Named("ShortSword", realItem) : new Named("ShortSword");
             if (item.nom.isEmpty()) {
                 item = new Named("x", Utils.MASCULINE);
             }
@@ -161,7 +211,8 @@ public final class NlgSweep {
                             if (role.isEmpty()) {
                                 continue;
                             }
-                            boolean stored = !Nlg.storedForm(args[i].kind, role).isEmpty();
+                            boolean stored = !Nlg.storedForm(args[i].kind, role).isEmpty()
+                                    || args[i].provides(role);
                             if (!stored && !Nlg.ruled(lang, role)) {
                                 // obj of a stored-form language is checked statically by
                                 // nlg_forms.py --check: an accusative equal to the
