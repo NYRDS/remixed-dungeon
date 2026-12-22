@@ -169,6 +169,13 @@ ru, uk, pl, en, ja, ko, zh, vi, in, ms for person (the past-tense verb does not
 change, or the language has no agreement). ar and he mark the gender of a
 second-person subject with diacritics or vowels only, so `_p2` alone is enough.
 
+The gender of a subject is a property of its **name in that language** (rat
+is feminine in ru, masculine in de), so it belongs with the stored forms:
+`<Kind>_Gender` per locale, before the class-def `gender` field. Today only
+`HUNTRESS.json` and three mob definitions set a gender; everything else
+reports neuter, and ru/uk/pl show the neuter verb for the hero's own attacks
+("Ты ударило крысу") - bd 5uli.
+
 The legacy `_0/_1/_2` arrays (`_0` neuter, `_1` masculine, `_2` feminine) are
 read when they are present; they are the only form for the other 35 gendered
 arrays. Outside ru/uk/pl their variants differ by translation drift only
