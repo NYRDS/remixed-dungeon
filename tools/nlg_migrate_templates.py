@@ -34,10 +34,66 @@ ROLES = {
     "Char_Defeat": ["", "obj"],
     "Char_Kill": [""],
     "Char_Stole": ["", "obj", None],          # third: per language
+    "Char_YouMissed": ["", None],             # the defense verb is already conjugated
+    "Char_SmbMissed": ["", None, ""],         # third: per language (MISSED_VICTIM)
+    "Eye_Kill": [""],
+    "Monk_Disarm": ["", "obj"],
+    "Burning_Burns": [""],
+    "Frost_Shatter": [""],
+    "Mob_PetDied": [""],
+    "Mob_Cannot_Be_Pet": [""],
+    "Mob_ReadyForOrder": [""],
+    "Stylus_Inscribed": ["obj", "obj"],       # second: per language (STYLUS_ARMOR)
+    "ChaosCrystal_ScrollFused": [""],
+    "ShortSword_Reforged": ["obj"],
+    "WandOfMagicMissile_Desinchanted": ["obj"],
+    "WndTradeItem_Sale": ["", None],          # the price is a plain number
+    "WndTradeItem_Bought": ["obj", None],
+    "WndTradeItem_Sold": ["obj", None],
+    "PetInventory_GaveItem": ["obj", ""],     # second: per language (GAVE_TO)
+    "PetInventory_TookItem": ["obj", ""],     # second: per language (TOOK_FROM)
+    "Belongings_CantWearBoth": ["obj", "obj"],
+    "Using_Failed_Because_Magic": ["obj"],
+    "Item_PackFull": [""],
+    "Ring_Info2": [""],
+    "Ring_Info3a": [None, "", None],          # the desc and the suffix are verbatim
+    "Ring_Info4": [None, ""],
+    "Accuracy_Decreased": [""],
+    "AttackDelay_Increased": ["obj"],
+    "Armor_EquipCursed": [""],
+    "KindOfWeapon_EquipCursed": ["obj"],
+    "EquipableItem_Unequip": ["obj"],
+    "Weapon_Identify": ["obj", None],         # the identified level is verbatim
+    "Armor_Identify": ["obj", None],
+    "ResultDescriptions_Mob": ["", None],     # the depth is a plain number
+    "ResultDescriptions_Boss": ["", None],
+    "ResultDescriptions_Glyph": ["", None],
+    "ResultDescriptions_Wand": ["obj", None],
+    "ResultDescriptions_Trap": ["", None],
     "WandOfTeleportation_Info1": ["", "obj"],
     "Mob_Attacking": ["obj"],
     "ScrollOfTeleportation_NoTeleport2": ["obj"],
     "ScrollOfTeleportation_Teleport2": ["obj"],
+}
+# per-locale role lists that override ROLES where the language shapes the
+# sentence differently
+ROLES_LOCALE = {
+    # the third argument stands after "ataku/атаки/ataku" - a genitive in the
+    # slavic locales; tr keeps the bare slot there and in the pet lines: its
+    # suffix ('nın / 'den / 'ye) is part of the template text already, a ruled
+    # role would double it
+    **{("values-" + loc, "Char_SmbMissed"): ["", None, "gen"]
+       for loc in ("ru", "uk", "pl")},
+    ("values-tr", "Char_SmbMissed"): ["", None, ""],
+    ("values-tr", "PetInventory_GaveItem"): ["obj", ""],
+    ("values-tr", "PetInventory_TookItem"): ["obj", ""],
+    # ru/uk "у %2$s" takes the genitive (a stored form of every named being)
+    ("values-ru", "PetInventory_TookItem"): ["obj", "gen"],
+    ("values-uk", "PetInventory_TookItem"): ["obj", "gen"],
+    # pl "wpisałeś %1$s w %2$s" - the armor is a direct object there; ru/uk
+    # keep the name as an apposition after "предмете/предмет" (nominative)
+    ("values-ru", "Stylus_Inscribed"): ["obj", ""],
+    ("values-uk", "Stylus_Inscribed"): ["obj", ""],
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
 # third argument of Char_Stole ("stole an item from <victim>")
@@ -81,23 +137,15 @@ OVERRIDES = {
 }
 
 # variants a locale is missing altogether: value taken from the masculine form
-# unless an explicit text is given (key -> text), feminine / neuter by language
+# unless an explicit text is given (key -> text), feminine / neuter by language.
+# The combat messages are NOT here: since bd y0gd they are collapsed to the
+# base key plus suffix variants, and a legacy _0/_1/_2 inserted back would
+# fight that (the rebase resolution of the bot commits removed them).
 NEW_VARIANTS = {
     "values-ar": {
-        "Char_Hit_0": "%1$s ضرب %2$s",
-        "Char_Defeat_1": "هزم %1$s الـ%2$s", "Char_Defeat_2": "هزم %1$s الـ%2$s",
-        "Char_Kill_0": "%s قتلك...", "Char_Kill_2": "%s قتلتك...",
-        "Char_Stole_0": "%1$s سرق %2$s من %3$s!",
         "Char_StaDodged_0": "تجنبت",
     },
     "values-he": {
-        "Char_Hit_0": "%1$s הכה את %2$s", "Char_Hit_1": "%1$s הכה את %2$s",
-        "Char_Hit_2": "%1$s הכתה את %2$s",
-        "Char_Defeat_0": "%1$s הביס את %2$s", "Char_Defeat_1": "%1$s הביס את %2$s",
-        "Char_Defeat_2": "%1$s הביסה את %2$s",
-        "Char_Kill_0": "%s הרג אותך...",
-        "Char_Stole_0": "%1$s גנב את %2$s של %3$s!", "Char_Stole_1": "%1$s גנב את %2$s של %3$s!",
-        "Char_Stole_2": "%1$s גנבה את %2$s של %3$s!",
         "Char_StaDodged_0": "התחמק", "Char_StaDodged_2": "התחמקה",
     },
 }
@@ -267,7 +315,7 @@ def convert(locale, key, text):
     if (locale, key) in OVERRIDES:
         return OVERRIDES[(locale, key)]
     base = re.sub(r"_\d$", "", key)
-    roles = list(ROLES[base])
+    roles = list(ROLES_LOCALE.get((locale, base)) or ROLES[base])
     if base == "Char_Stole":
         roles[2] = STOLE_VICTIM[locale]
     if locale == "values-ko":
@@ -281,6 +329,10 @@ def convert(locale, key, text):
     for pos in range(min(3, len(roles))):
         spec = "%" + str(pos + 1) + "$s"
         text = text.replace(spec, slot(pos, roles[pos]))
+    # the depth / price positions are plain numbers: no role, the number as is
+    for pos in range(min(4, len(roles))):
+        spec = "%" + str(pos + 1) + "$d"
+        text = text.replace(spec, "{%d}" % pos)
     text = text.replace("%s", slot(0, roles[0]))
     if locale == "values-hu":
         # the accusative -t now comes from the name form itself
@@ -318,9 +370,12 @@ def migrate_file(path, locale):
                 raw = raw.replace("</resources>", lines + "</resources>")
             added += len(lines.splitlines())
 
-    pattern = re.compile(r'(<string name=")((?:Char_Hit|Char_Defeat|Char_Kill|Char_Stole)_\d|'
-                         r'WandOfTeleportation_Info1|Mob_Attacking|'
-                         r'ScrollOfTeleportation_NoTeleport2|ScrollOfTeleportation_Teleport2|'
+    # the legacy _0/_1/_2 arrays exist only for the ARRAY keys; every other
+    # converted id is a single string
+    array_alt = "|".join(re.escape(k) for k in sorted(ARRAYS))
+    keys_alt = "|".join(re.escape(k) for k in sorted(ROLES))
+    pattern = re.compile(r'(<string name=")((?:' + array_alt + r')_\d|'
+                         + keys_alt + r'|'
                          + "|".join(re.escape(k) for k in COUNT_KEYS.get(locale, {})) + r')'
                          r'(")(>)([^<]*)(</string>)')
     counters = [0]

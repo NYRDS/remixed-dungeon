@@ -20,7 +20,7 @@
     <string name="AboutScene_Translation">Yerelleştirme:</string>
     <string name="AboutScene_Translation_Names">Topluluk</string>
     <string name="AboutScene_Txt_Intro">NYRDS yapımı olan Remixed Dungeon, Watabou\'nun Pixel Dungeon adlı yapımını esas almıştır.</string>
-    <string name="Accuracy_Decreased">Neden %1$s kullanabileceğimi düşünmüştüm? Yanlış araç, yanlış el!</string>
+    <string name="Accuracy_Decreased">Neden {0} kullanabileceğimi düşünmüştüm? Yanlış araç, yanlış el!</string>
     <string name="Accuracy_DecreasedDoctor">Bu %s\'ın her sallanışında kusur yayılıyor. Kemik Testeresim tedavi eder… bunu bulaştırıyor.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Çıplak eller tekniğimi mahvediyor. Testere\'nin temiz kesimi olmadan, nişanım kaosa doğru çürüyor.</string>
     <string name="Acidic_Desc">Bu devasa eklembacaklı-gibi şeytani yaratıklar ne olusa olsun yakın dövüşten sakınıp uzun menzilden sakatlayan tırtıklı dikenler fırlatırlar.</string>
@@ -79,9 +79,9 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="ArmorKit_Name">zırh kiti</string>
     <string name="ArmorKit_SelectArmor">Yükseltmek için bir zırh seçin</string>
     <string name="ArmorKit_Upgraded">%s\'ini yükseltmek için zırh kitini uyguladınız</string>
-    <string name="Armor_EquipCursed">%sın acı bir şekilde vücudunu sıkıştırıyor</string>
+    <string name="Armor_EquipCursed">{0}ın acı bir şekilde vücudunu sıkıştırıyor</string>
     <string name="Armor_Glyph">kabartma</string>
-    <string name="Armor_Identify">Artık %1$s\'nı tanımlayabilecek kadar aşinasınız. Bu %2$s.</string>
+    <string name="Armor_Identify">Artık {0:obj}\'nı tanımlayabilecek kadar aşinasınız. Bu {1}.</string>
     <string name="Armor_Incompatible">Farklı büyü tipleri ile etkileşimin zırhtaki kabartmayı sildi!</string>
     <string name="Armor_Info1">Bu %1$s aldığın her hasarın \&quot;%2$d\&quot; puanını emiyor.</string>
     <string name="Armor_Info2">
@@ -102,7 +102,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="ArmoredStatue_Name">canlandırılmış heykel</string>
     <string name="ArmoredStatue_Name_Objective">canlandırılmış heykel</string>
     <string name="Artifact_Limit">Tek seferde sadece 2 eser giyebilirsiniz.</string>
-    <string name="AttackDelay_Increased">Böyle %s kullanamıyorum. Yavaş sallantılar, ağır nefesler...</string>
+    <string name="AttackDelay_Increased">Böyle {0:obj} kullanamıyorum. Yavaş sallantılar, ağır nefesler...</string>
     <string name="Attack_Cooldown">Saldırı bekleme süresi</string>
     <string name="Attack_Range">Saldırı menzili</string>
     <string name="AwarenessBuff_Info">Duyular keskinleşti ve çevre hakkında daha fazla farkındalık sağladı.</string>
@@ -242,7 +242,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BellaNPC_Name_Objective">Bella</string>
     <string name="BellaNPC_No">Hayır, seninle değil.</string>
     <string name="BellaNPC_Yes_End_Game">Elbette (Oyunun sonu)</string>
-    <string name="Belongings_CantWearBoth">%1$s ve %2$s öğelerini aynı anda kuşanamazsın!</string>
+    <string name="Belongings_CantWearBoth">{0:obj} ve {1:obj} öğelerini aynı anda kuşanamazsın!</string>
     <string name="Belongings_Name">sırt çantası</string>
     <string name="BishopNPC_Desc">Kutsal Santa Kilisesi Piskoposu Derinlik Lordu</string>
     <string name="BishopNPC_Gender">masculine</string>
@@ -373,7 +373,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BurningFist_Gender">masculine</string>
     <string name="BurningFist_Name">yanan yumruk</string>
     <string name="BurningFist_Name_Objective">yanan yumruk</string>
-    <string name="Burning_Burns">%s yanıyor</string>
+    <string name="Burning_Burns">{0} yanıyor</string>
     <string name="Burning_Death">yanarak öldün...</string>
     <string name="CagedKobold_Desc">Kafeslenmiş, bir cüce.</string>
     <string name="CagedKobold_Gender">masculine</string>
@@ -465,7 +465,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="ChaosCrystal_Name_1">Kaotik Kristal</string>
     <string name="ChaosCrystal_Name_2">Kaos kristali</string>
     <string name="ChaosCrystal_Prompt">Kaos işaretini koyacağın yeri seç</string>
-    <string name="ChaosCrystal_ScrollFused">Kristal , rün tarafından emilerek parşömen üzerinde bir yazı oluşturdu. Parşömen artık %s</string>
+    <string name="ChaosCrystal_ScrollFused">Kristal , rün tarafından emilerek parşömen üzerinde bir yazı oluşturdu. Parşömen artık {0}</string>
     <string name="ChaosCrystal_SelectForFuse">Kaos kristali ile eriteceğin nesneyi seç</string>
     <string name="ChaosCrystal_ShieldFused">Zırhınızla kristal birleşti ve kaos formunu aldı.</string>
     <string name="ChaosCrystal_StaffFused">Kristal sihir değneğini özümsedi ve birlikte bir asa oluşturdu</string>
@@ -501,7 +501,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Char_Name">canavar</string>
     <string name="Char_Name_Objective">canavar</string>
     <string name="Char_OutParalysis">Ağrı %s\'yı felçten uyandırdı</string>
-    <string name="Char_SmbMissed">%1$s %2$s %3$s\'nın saldırısı</string>
+    <string name="Char_SmbMissed">{0} {1} {2}\'nın saldırısı</string>
     <string name="Char_StaAmok">cinnet</string>
     <string name="Char_StaBleeding">kanama</string>
     <string name="Char_StaCrippled">sakat</string>
@@ -520,7 +520,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Char_StaVision">görüş</string>
     <string name="Char_Stole">{0} {2:abl} {1:obj} çaldı!</string>
     <string name="Char_Stole_p2">{0} {2:abl} {1:obj} çaldın!</string>
-    <string name="Char_YouMissed">%1$s %2$s saldırın</string>
+    <string name="Char_YouMissed">{0} {1} saldırın</string>
     <string name="ChargrilledMeat_Info">Ortalama bir biftek gibi görünüyor.</string>
     <string name="ChargrilledMeat_Name">kebap</string>
     <string name="CharmBuff_Info">Zihin ve beden büyülendi!</string>
@@ -799,7 +799,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Entanglement_Txt">dolaşıklığın %s\'ı</string>
     <string name="EquipableItem_ACEquip">KUŞAN</string>
     <string name="EquipableItem_ACUnequip">ÇIKART</string>
-    <string name="EquipableItem_Unequip">Lanetli %s öğesini çıkartamıyorsun!</string>
+    <string name="EquipableItem_Unequip">Lanetli {0:obj} öğesini çıkartamıyorsun!</string>
     <string name="Exhumation_Info">Lahdi açmak başlı başına meşum bir hareket olsa da birinin Ölüm\'e hizmet etmesi için yeterli değildir. Bu Yasak Ayin\'i gerçekleştiren kişi, çok yüksek bir ihtimalle (gerçekleştirenin ustalığına bağlı olarak artar), yerde yatan zavallı ruhu boyunduruk altına alacaktır.</string>
     <string name="Exhumation_Name">Mezar Yağmacılığı</string>
     <string name="Exhumation_NoGrave">Mezar Yağmacılığı gerçekleştirebileceğin bir mezar yok.</string>
@@ -812,7 +812,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="ExplodingSkull_Name_Objective">patlayan kurukafa</string>
     <string name="Eye_Desc">Bu iblisin diğer isimlerinden biri de \&quot;nefret küresi \&quot;dir, çünkü bir düşman gördüğünde ölüm bakışını pervasızca kullanır, genellikle müttefiklerini görmezden gelir ve onları yaralar.</string>
     <string name="Eye_Gender">neuter</string>
-    <string name="Eye_Kill">%s ölümcül bakış ile seni öldürdü...</string>
+    <string name="Eye_Kill">{0} ölümcül bakış ile seni öldürdü...</string>
     <string name="Eye_Name">şeytani göz</string>
     <string name="Eye_Name_Objective">şeytani göz</string>
     <string name="Facilitations_Descriptions_0">Mutantlara her zaman aşağılama ve korku ile yaklaşılmıştır, ancak açlığın yokluğu size bir kez daha üstünlük sağlayacak, bu sefer zindanın derinliklerini fethetmede.</string>
@@ -866,7 +866,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="FrostAuraBuff_Name">Donmuş Buhar</string>
     <string name="FrostBuff_Info">Donmuş katı, herhangi bir işlem yapılmasını engelliyor.</string>
     <string name="FrostBuff_Name">Donmuş</string>
-    <string name="Frost_Shatter">Soğuk, %s\'in/un parçalanmasına neden olur!</string>
+    <string name="Frost_Shatter">Soğuk, {0}\'in/un parçalanmasına neden olur!</string>
     <string name="Froth_ArrowInKnee">Ben de senin gibi bir maceracıydım.\nAma sonra dizime bir ok yedim...</string>
     <string name="FrozenCarpaccio_Info">Donmuş et parçası. Yemenin tek yolu ince kesmek. Gurme değilim ama tadı enfes.</string>
     <string name="FrozenCarpaccio_Info1">Ellerinin görünmez olduğunu görüyorsun! Ya da göremiyorsun =D.</string>
@@ -1214,7 +1214,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Item_Info">smth</string>
     <string name="Item_Info2">bir şey</string>
     <string name="Item_Name">smth</string>
-    <string name="Item_PackFull">%s için çantan dolu</string>
+    <string name="Item_PackFull">{0} için çantan dolu</string>
     <string name="JarOfSouls_Desc">Bu eski kavanozda tasvir edilen kafatasının parlayan gözleri ve yaydığı garip enerji seni rahatsız ediyor.</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">ruhlar kavanozu</string>
@@ -1241,7 +1241,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Keyring_Name">Anahtarlık</string>
     <string name="KindOfBow_ChooseArrows">OK SEÇ</string>
     <string name="KindOfBow_SelectArrowKind">Hangi okları kullanmalıyım? </string>
-    <string name="KindOfWeapon_EquipCursed">Kavrayışınız istemsizce %s\'inizin etrafında sıkılaşırken irkilirsiniz</string>
+    <string name="KindOfWeapon_EquipCursed">Kavrayışınız istemsizce {0:obj}\'inizin etrafında sıkılaşırken irkilirsiniz</string>
     <string name="KingArchive_Description">İnce bir perde arkasında ağır bir kitaplık. Kitap sırtları hepsi cüce yapımında - ve bakmadığınız anda bir tanesi bız bız ötüyor.</string>
     <string name="KingArchive_Emptied">Sadece cüce soyları ve vergi defterleri kaldı.</string>
     <string name="KingArchive_Looted">Cüce yazılı ciltlerin ardında Ritüel Kitabı\'nı bulursunuz.</string>
@@ -1475,7 +1475,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="MissileWeapon_Yes">Evet, ne yaptığımı biliyorum</string>
     <string name="MobAi_status">Bu %1$s, %2$s</string>
     <string name="Mob_Attacking">Bu {0:obj} karakterini öldü say!</string>
-    <string name="Mob_Cannot_Be_Pet">\&quot;%s\&quot; iradesinin kontrol edilmesi için çok güçlü!</string>
+    <string name="Mob_Cannot_Be_Pet">\&quot;{0}\&quot; iradesinin kontrol edilmesi için çok güçlü!</string>
     <string name="Mob_CantDoIt">Yapamam. Küçük pençelerim var.</string>
     <string name="Mob_Desc">Gerçek açıklama yakında gelecek!</string>
     <string name="Mob_Died">Uzakta birşeyin öldüğünü duydun</string>
@@ -1483,8 +1483,8 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Mob_GoingTo">Zaten gidiyor!</string>
     <string name="Mob_Guarding">Bu yeri koruyorum!</string>
     <string name="Mob_ItemUse">%1$s %2$s kullanır</string>
-    <string name="Mob_PetDied">Evcil hayvanın öldü: %s</string>
-    <string name="Mob_ReadyForOrder">%s siparişiniz için hazır.</string>
+    <string name="Mob_PetDied">Evcil hayvanın öldü: {0}</string>
+    <string name="Mob_ReadyForOrder">{0} siparişiniz için hazır.</string>
     <string name="Mob_StaAmokStatus">Bu %1$s, delidana gibi koşuyor.</string>
     <string name="Mob_StaControlledStatus">Bu %s kutsal olmayan bir şekilde ele geçirilmiş.</string>
     <string name="Mob_StaFleeingStatus">%s kaçıyor</string>
@@ -1511,7 +1511,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="Mods_RestartRequired">Yeniden başlatma gerekiyor</string>
     <string name="Monk_Defense">savuşturdu</string>
     <string name="Monk_Desc">Bu keşişler kendilerini şehirlerini korumaya adamış fanatiklerdir.Yakın dövüş yeteneklerine güvenir ve hiç bir zırh veya silah kullanmazlar.</string>
-    <string name="Monk_Disarm">%1$s, %2$s eşyasını elinden aldı!</string>
+    <string name="Monk_Disarm">{0}, {1:obj} eşyasını elinden aldı!</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">cüce keşiş</string>
     <string name="Monk_Name_Objective">cüce keşiş</string>
@@ -1605,7 +1605,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="PetInventory_ACGiveToPet">EVÇİL HAYVANA VER</string>
     <string name="PetInventory_ACTakeFromPet">EVÇİL HAYVANDAN AL</string>
     <string name="PetInventory_CantGiveEquipped">Ekipmanlı öğe verilemez</string>
-    <string name="PetInventory_GaveItem">%1$s, %2$s\'ye verildi</string>
+    <string name="PetInventory_GaveItem">{0:obj}, {1}\'ye verildi</string>
     <string name="PetInventory_GiveAll">Hepsini ver</string>
     <string name="PetInventory_GiveN">Ver %d</string>
     <string name="PetInventory_GiveToPet">Evcil hayvana ver</string>
@@ -1616,7 +1616,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="PetInventory_TakeN">Al %d</string>
     <string name="PetInventory_Title">Evcil hayvan envanteri</string>
     <string name="PetInventory_TooFar">Evcil hayvandan çok uzak</string>
-    <string name="PetInventory_TookItem">%1$s, %2$s\'den alındı</string>
+    <string name="PetInventory_TookItem">{0:obj}, {1}\'den alındı</string>
     <string name="PetInventory_ViewManage">Yönet</string>
     <string name="Pickaxe_ACMine">KAZ</string>
     <string name="Pickaxe_Gender">feminine</string>
@@ -1853,21 +1853,21 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="RegenerationBuff_Name">Doğal Rejenerasyon</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Oyun hatayla karşılaştı..\n Üzgünüz.\nHata raporunu göndererek düzeltmemize yardımcı olabilirsiniz.</string>
     <string name="ResultDescriptions_Bleeding">%d. seviyede kan kaybından öldü.</string>
-    <string name="ResultDescriptions_Boss">%2$d. Seviyede %1$s tarafından öldürüldün</string>
+    <string name="ResultDescriptions_Boss">{1}. Seviyede {0} tarafından öldürüldün</string>
     <string name="ResultDescriptions_Burning">%d. seviyede ölümüne yandın</string>
     <string name="ResultDescriptions_Fall">%d. seviyede ölümüne düştün</string>
     <string name="ResultDescriptions_Gas">%d. seviyede zehirli gazdan öldün</string>
-    <string name="ResultDescriptions_Glyph">%2$d. seviyede %1$s tarafından öldürüldün</string>
+    <string name="ResultDescriptions_Glyph">{1}. seviyede {0} tarafından öldürüldün</string>
     <string name="ResultDescriptions_Hunger">%d. seviyede açlıktan öldün</string>
     <string name="ResultDescriptions_Immured">%d. seviyede taşa sıkıştın</string>
-    <string name="ResultDescriptions_Mob">%2$d. Seviyede %1$s tarafından öldürüldün</string>
+    <string name="ResultDescriptions_Mob">{1}. Seviyede {0} tarafından öldürüldün</string>
     <string name="ResultDescriptions_Necromancy">Can düzeyinde ölü cesedi canlandırma girişiminde bulunurken yaşam gücü tükendi</string>
     <string name="ResultDescriptions_Necrotism">%d. seviyede Nekrotizm yüzünden öldün</string>
     <string name="ResultDescriptions_Ooze">%d. seviyede kostik sızıntıdan öldürüldün</string>
     <string name="ResultDescriptions_Poison">%d. seviyede zehirden öldün</string>
-    <string name="ResultDescriptions_Trap">%2$d. seviyede %1$s deşarj olması ile öldün</string>
+    <string name="ResultDescriptions_Trap">{1}. seviyede {0} deşarj olması ile öldün</string>
     <string name="ResultDescriptions_Unknown">%d seviyede, gizemli koşullar altında öldü. </string>
-    <string name="ResultDescriptions_Wand">%2$d. Seviyede kendi %1$s ile öldün</string>
+    <string name="ResultDescriptions_Wand">{1}. Seviyede kendi {0:obj} ile öldün</string>
     <string name="ResultDescriptions_Win">Yendor\'un Tılsımı edindin</string>
     <string name="RingOfAccuracy_Info">Bu yüzük rakibe vurma şansını arttırır.</string>
     <string name="RingOfAccuracy_Name">İsabet Yüzüğü</string>
@@ -1914,10 +1914,10 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="Ring_Identify">Artık %1$s\'nü tanımlayabilecek kadar aşinasınız. Bu %2$s.</string>
     <string name="Ring_Info">Metal halka üzerinde karanlıkta parlayan kocaman bir %s mücevheri duruyor. Kim bilir acaba giydiğinde ne etkileri olacak?</string>
     <string name="Ring_Info1">Tek seferde yalnızca 2 yüzük giyebilirsin</string>
-    <string name="Ring_Info2">%s parmağınızı acıyla sıkıyor.</string>
-    <string name="Ring_Info3a">%1$s\n\n %2$s parmağında%3$s</string>
+    <string name="Ring_Info2">{0} parmağınızı acıyla sıkıyor.</string>
+    <string name="Ring_Info3a">{0}\n\n {1} parmağında{2}</string>
     <string name="Ring_Info3b">ve lanetli olduğu için onu ortadan kaldıracak gücün yok.</string>
-    <string name="Ring_Info4">%1$s\n\n%2$s üzerinde gizlenmiş kötü büyüyü hissediyorsun.</string>
+    <string name="Ring_Info4">{0}\n\n{1} üzerinde gizlenmiş kötü büyüyü hissediyorsun.</string>
     <string name="Ring_Name">%s yüzük</string>
     <string name="Roar_Info">Bu kükreme düşmana korku dosta güven vericek.</string>
     <string name="Roar_Name">Kükreme</string>
@@ -2136,7 +2136,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="ShortSword_Info">Gerçekten kısa, bir hançerden birkaç santim daha uzundur herhalde.</string>
     <string name="ShortSword_Name">kısa kılıç</string>
     <string name="ShortSword_NotBoomerang">Bumerang\'ı bu şekilde yükseltemezsin</string>
-    <string name="ShortSword_Reforged">kısa kılıcı döverek ,%s nesnesini yükseltin</string>
+    <string name="ShortSword_Reforged">kısa kılıcı döverek ,{0:obj} nesnesini yükseltin</string>
     <string name="ShortSword_Select">Geliştirmek için silah seç</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Jilet gibi keskin bıçaklara sahip yıldız şeklindeki metal parçaları hedeflerine önemli hasar verir. Çok yüksek hızda fırlatılabilirler.</string>
@@ -2290,7 +2290,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="StunBuff_Name">Sersemlemiş</string>
     <string name="Stylus_ACInscribe">KAZI</string>
     <string name="Stylus_Info">Bu gizemli kalem karanlık bir taştan yapılmış.Bu kalem ile bir rün veya kabartma çizebilirsin ama ne olacağını seçmeye gücün yetmez.</string>
-    <string name="Stylus_Inscribed">%2$s üzerine %1$s kazıdın</string>
+    <string name="Stylus_Inscribed">{1:obj} üzerine {0:obj} kazıdın</string>
     <string name="Stylus_Name">gizemli kalem</string>
     <string name="Stylus_SelectArmor">Üzerine kazıyacağın nesneyi seç</string>
     <string name="Succubus_Desc">Succubi(Dişi şeytanlar ) baştan çıkarıcı (biraz gotik bir şekilde) kızlara benzeyen iblislerdir. Succubus, büyüsünü kullanarak bir kahramanı etkileyebilir ve kahraman, büyüsü geçene kadar hiçbir şeye saldıramaz hale gelir.</string>
@@ -2419,7 +2419,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="Ushanka_Info">Şık kırmızı bir yıldızla süslenmiş sıcak ve rahat Rus kalpağı. Kötü ve soğuk zindana karşı savaşan bir yoldaş için mükemmel bir arkadaş.</string>
     <string name="Ushanka_Name">Rus kalpağı</string>
     <string name="Using_Failed_Because_Blind">Körken \&quot;%s\&quot; kullanamazsın.</string>
-    <string name="Using_Failed_Because_Magic">Güçlü bir büyü, seni \&quot;%s\&quot; kullanmaktan alıkoyuyor.</string>
+    <string name="Using_Failed_Because_Magic">Güçlü bir büyü, seni \&quot;{0:obj}\&quot; kullanmaktan alıkoyuyor.</string>
     <string name="VampireSkull_Info">Bu maske 100% doğal vampir kafatasından yapılmış. Her ne kadar vampir de olsa... Pek koca kafalıymış. Acayip.</string>
     <string name="VampireSkull_Name">vampir kurukafa</string>
     <string name="VertigoBuff_Info">Baş dönmesi hissi düz yürümeyi zorlaştırıyor!</string>
@@ -2483,7 +2483,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="WandOfLightning_Info1">Kendi yıldırım asanla kendini vurdun.</string>
     <string name="WandOfLightning_Name">Yıldırım Asası</string>
     <string name="WandOfMagicMissile_ACDisenchant">BÜYÜYÜ BOZ</string>
-    <string name="WandOfMagicMissile_Desinchanted">Büyülü Füze Asasının büyüsünü bozdun ve özünü kendi %s eşyanı yükseltmek için kullandın</string>
+    <string name="WandOfMagicMissile_Desinchanted">Büyülü Füze Asasının büyüsünü bozdun ve özünü kendi {0:obj} eşyanı yükseltmek için kullandın</string>
     <string name="WandOfMagicMissile_Info">Bu asa saf büyü enerjisinden oklar fırlatır. Bu oklar orta seviye hasar verir.</string>
     <string name="WandOfMagicMissile_Info1">Kendi Sihirli Füze Asanla kendini öldürdün.</string>
     <string name="WandOfMagicMissile_Name">Sihirli Füze Asası</string>
@@ -2551,7 +2551,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="WaterOfTransmutation_Info">Kuyudan Sanş ışıltıları yayılıyor , Kuyuya bir nesne at ve başka bir şeye dönüşsün.</string>
     <string name="WeaknessBuff_Info">Zayıflık bedeni sarar, bu da kişiyi daha kolay bir hedef haline getirir.</string>
     <string name="WeaknessBuff_Name">Zayıf</string>
-    <string name="Weapon_Identify">Artık %1$s\'inizi tanımlayabilecek kadar aşinasınız. Bu %2$s.</string>
+    <string name="Weapon_Identify">Artık {0:obj}\'inizi tanımlayabilecek kadar aşinasınız. Bu {1}.</string>
     <string name="Weapon_Incompatible">Farklı sihirler ile yaptığı etkileşimler bu silahın efsununu bozdu!</string>
     <string name="Web_Info">Buradaki her şey kalın bir ağ tabakası ile kaplı.</string>
     <string name="Weightstone_ACApply">UYGULA</string>
@@ -2874,17 +2874,17 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="WndTilesKind_NewLook">Yeni Görünüm</string>
     <string name="WndTilesKind_Title">Bir şey daha var:</string>
     <string name="WndTilesKind_text">Çarpık büyü tarafından ele geçirilmiş bir zindana girmek üzeresiniz, ancak şimdi onu nasıl göreceğinizi seçeceksiniz:\nModern pseudo 3d veya klasik düz görünümde olmasını ister misiniz?\nBunu daha sonra oyun seçenekleri menüsünde değiştirebileceksiniz.</string>
-    <string name="WndTradeItem_Bought">%2$da ile %1$s aldınız</string>
+    <string name="WndTradeItem_Bought">{1}a ile {0:obj} aldınız</string>
     <string name="WndTradeItem_Buy">%da ile al</string>
     <string name="WndTradeItem_BuyAll">Hepsini %da ile satın al</string>
     <string name="WndTradeItem_BuyN">%2$da ile %1$d satın al</string>
     <string name="WndTradeItem_Cancel">Boş ver</string>
-    <string name="WndTradeItem_Sale">SATILIK: %1$s - %2$dg</string>
+    <string name="WndTradeItem_Sale">SATILIK: {0} - {1}g</string>
     <string name="WndTradeItem_Sell">%da karşılığında sat</string>
     <string name="WndTradeItem_Sell1">Tekini %da karşılığında sat</string>
     <string name="WndTradeItem_SellAll">Tümünü %dg karşılığında sat</string>
     <string name="WndTradeItem_SellN">%2$dg\'a %1$d sat</string>
-    <string name="WndTradeItem_Sold">%2$da karşılığında %1$s eşyanızı sattınız</string>
+    <string name="WndTradeItem_Sold">{1}a karşılığında {0:obj} eşyanızı sattınız</string>
     <string name="WndWandmaker_Battle">Savaş asası</string>
     <string name="WndWandmaker_Farawell">Maceranda başarılar, %s!</string>
     <string name="WndWandmaker_Message">Oo, görüyorum ki başarılı olmuşsun! Umarım çok sıkıntılı geçmemiştir. Söz verdiğim gibi, yüksek kaliteli asalarımdan birini seçebilirsin.</string>

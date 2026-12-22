@@ -24,7 +24,7 @@ Leszy z Bieszczad
 Lufix
 (oraz inni)</string>
     <string name="AboutScene_Txt_Intro">Remixed Pixel Dungeon stworzony przez NYRDS, bazuje na kodzie źródłowym Pixel Dungeon, napisanym przez Watabou.</string>
-    <string name="Accuracy_Decreased">Dlaczego uważasz ze mogę używać %s? Nieodpowiednie narzędzie w nieodpowiednich rękach!!</string>
+    <string name="Accuracy_Decreased">Dlaczego uważasz ze mogę używać {0}? Nieodpowiednie narzędzie w nieodpowiednich rękach!!</string>
     <string name="Accuracy_DecreasedDoctor">Każdy cios z %s rozsiewa ułomność.. Piła chirurgiczna.. Leczy ta ułomność </string>
     <string name="Accuracy_DecreasedDoctorBareHands">Gołe ręce nie są w moim stylu. Bez piły mam cela jak baba z wesela.</string>
     <string name="Acidic_Desc">Te ogromne pająkopodobne demoniczne kreatury unikają walki w zwarciu, by strzelając z oddali w swą ofiarę, kaleczyć ją ząbkowanymi kolcami.</string>
@@ -89,9 +89,9 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ArmorKit_Name">zestaw narzędzi płatnerskich</string>
     <string name="ArmorKit_SelectArmor">Wybierz pancerz do ulepszenia</string>
     <string name="ArmorKit_Upgraded">%s została ulepszona dzięki zestawowi narzędzi</string>
-    <string name="Armor_EquipCursed">twój %s zaciska się boleśnie wokół ciebie</string>
+    <string name="Armor_EquipCursed">twój {0} zaciska się boleśnie wokół ciebie</string>
     <string name="Armor_Glyph">glif</string>
-    <string name="Armor_Identify">zaznajomiłeś się już wystarczająco z %1$s, aby go zidentyfikować. Jest to %2$s.</string>
+    <string name="Armor_Identify">zaznajomiłeś się już wystarczająco z {0:obj}, aby go zidentyfikować. Jest to {1}.</string>
     <string name="Armor_Identify_f">zaznajomiłaś się już wystarczająco z %1$s, aby go zidentyfikować. Jest to %2$s.</string>
     <string name="Armor_Incompatible">Interakcja różnych typów magii usunęła glif z tej zbroi!</string>
     <string name="Armor_Info1">Ta %1$s wchłania \&quot;%2$d\&quot;  obrażeń.</string>
@@ -113,7 +113,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ArmoredStatue_Name_Gen">ożywionego posągu</string>
     <string name="ArmoredStatue_Name_Objective">ożywiony posąg</string>
     <string name="Artifact_Limit">Możesz założyć jednocześnie jedynie 2 artefakty.</string>
-    <string name="AttackDelay_Increased">Nie mogę używać %s.  Ciężkie i powolne to...</string>
+    <string name="AttackDelay_Increased">Nie mogę używać {0:obj}.  Ciężkie i powolne to...</string>
     <string name="Attack_Cooldown">Przerwa miedzy atakami</string>
     <string name="Attack_Range">Zasięg ataku</string>
     <string name="AwarenessBuff_Info">Zmysły wyostrzają się, dając ci szerszy pogląd sytuacyjny.</string>
@@ -261,7 +261,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="BellaNPC_Name_Objective">Bellę</string>
     <string name="BellaNPC_No">Nie, nie z tobą.</string>
     <string name="BellaNPC_Yes_End_Game">Oczywiście (Zakończ grę)</string>
-    <string name="Belongings_CantWearBoth">Nie możesz założyć %1$s i %2$s jednocześnie!</string>
+    <string name="Belongings_CantWearBoth">Nie możesz założyć {0:obj} i {1:obj} jednocześnie!</string>
     <string name="Belongings_Name">plecak</string>
     <string name="BishopNPC_Desc">Biskup Najświętszego Kościoła pod wezwaniem Santy, Władcy Otchłani</string>
     <string name="BishopNPC_Gender">masculine</string>
@@ -404,7 +404,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="BurningFist_Name">płonąca pięść</string>
     <string name="BurningFist_Name_Gen">płonącej pięści</string>
     <string name="BurningFist_Name_Objective">płonącą pięść</string>
-    <string name="Burning_Burns">%s spala się!</string>
+    <string name="Burning_Burns">{0} spala się!</string>
     <string name="Burning_Death">Spłonąłeś na śmierć...</string>
     <string name="CagedKobold_Desc">Kobold zamknięty w klatce.</string>
     <string name="CagedKobold_Gender">masculine</string>
@@ -503,7 +503,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ChaosCrystal_Name_1">Chaotyczny Kryształ</string>
     <string name="ChaosCrystal_Name_2">Kryształ Chaosu</string>
     <string name="ChaosCrystal_Prompt">Wybierz miejsce aby ustawić Znacznik Chaosu</string>
-    <string name="ChaosCrystal_ScrollFused">Kryształ został wchłonięty przez runy zapisane na tym zwoju, i stał się teraz %s</string>
+    <string name="ChaosCrystal_ScrollFused">Kryształ został wchłonięty przez runy zapisane na tym zwoju, i stał się teraz {0}</string>
     <string name="ChaosCrystal_SelectForFuse">Wybierz przedmiot z którym chcesz połączyć Kryształ Chaosu</string>
     <string name="ChaosCrystal_ShieldFused">Kryształ złączył się z twoją tarczą, przyjmując chaotyczną formę.</string>
     <string name="ChaosCrystal_StaffFused">Kryształ został wchłonięty przez twój kostur i przyjął formę Różdżki</string>
@@ -548,7 +548,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Char_Name_Gen">potwora</string>
     <string name="Char_Name_Objective">potwora</string>
     <string name="Char_OutParalysis">Ból sprawił, że %s został wyrwany z paraliżu</string>
-    <string name="Char_SmbMissed">%1$s %2$s atak %3$s</string>
+    <string name="Char_SmbMissed">{0} {1} atak {2:gen}</string>
     <string name="Char_StaAmok">amok</string>
     <string name="Char_StaBleeding">krwawienie</string>
     <string name="Char_StaCrippled">sponiewierany</string>
@@ -577,7 +577,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Char_Stole">{0} ukradł {1:obj} od {2:gen}</string>
     <string name="Char_Stole_n">{0} ukradło {1:obj} od {2:gen}</string>
     <string name="Char_Stole_f">{0} ukradła {1:obj} od {2:gen}</string>
-    <string name="Char_YouMissed">%1$s %2$s twój atak</string>
+    <string name="Char_YouMissed">{0} {1} twój atak</string>
     <string name="ChargrilledMeat_Info">przyzwoicie wyglądający stek.</string>
     <string name="ChargrilledMeat_Name">grillowane mięso</string>
     <string name="CharmBuff_Info">Twój umysł i ciało zostały zauroczone!</string>
@@ -882,7 +882,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Entanglement_Txt">%s oplątania</string>
     <string name="EquipableItem_ACEquip">ZAŁÓŻ</string>
     <string name="EquipableItem_ACUnequip">ZDEJMIJ</string>
-    <string name="EquipableItem_Unequip">%s to przeklęty przedmiot i nie możesz go zostawić!</string>
+    <string name="EquipableItem_Unequip">{0:obj} to przeklęty przedmiot i nie możesz go zostawić!</string>
     <string name="Exhumation_Info">Otwarcie grobowca jest zbrodnią samą w sobie, jednak nie dość okropną dla kogoś kto służy samej Śmierci. Wykonawca tego Mrocznego Rytuału ma ogromną szansę (oraz zwiększy to poziom jego mistrzostwa) aby zawładnąć duszą jednego z tu żyjących.  </string>
     <string name="Exhumation_Name">Wygrzebanie zwłok.</string>
     <string name="Exhumation_NoGrave">Nie ma tu żadnego grobu z którego można by wygrzebać zwłoki.</string>
@@ -896,7 +896,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="ExplodingSkull_Name_Objective">wybuchającą czaszkę</string>
     <string name="Eye_Desc">Jedno z imion tego demona brzmi \&quot;kula nienawiści\&quot;, ponieważ gdy tylko dostrzega wroga, bezmyślnie używa swego zabójczego wzroku, częstokroć ignorując swych przeciwników raniąc ich dotkliwie.</string>
     <string name="Eye_Gender">neuter</string>
-    <string name="Eye_Kill">%s zabiło cię swym zabójczym wzrokiem</string>
+    <string name="Eye_Kill">{0} zabiło cię swym zabójczym wzrokiem</string>
     <string name="Eye_Name">złe oko</string>
     <string name="Eye_Name_Gen">złego oka</string>
     <string name="Eye_Name_Objective">złe oko</string>
@@ -958,7 +958,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="FrostAuraBuff_Name">Lodowa Poświata</string>
     <string name="FrostBuff_Info">Bryła lodu uniemożliwia podjęcie żadnej akcji.</string>
     <string name="FrostBuff_Name">Zamrożony </string>
-    <string name="Frost_Shatter">Mróz sprawia, że %s roztrzaskuje się!</string>
+    <string name="Frost_Shatter">Mróz sprawia, że {0} roztrzaskuje się!</string>
     <string name="Froth_ArrowInKnee">Byłem kiedyś podróżnikiem jak ty,\nAle wtedy dostałem strzałą w kolano</string>
     <string name="FrozenCarpaccio_Info">Kawałek zamrożonego, surowego mięsiwa. Jedyny sposób na jego spożycie to pocięcie go na cieniutkie plasterki. Tak przyrządzone okazuje się nadwyraz dobre.</string>
     <string name="FrozenCarpaccio_Info1">Widzisz, że twe dłonie znikają!</string>
@@ -1340,7 +1340,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Item_Info">smth</string>
     <string name="Item_Info2">coś</string>
     <string name="Item_Name">smth</string>
-    <string name="Item_PackFull">Nie masz dość miejsca w plecaku by wziąć %s</string>
+    <string name="Item_PackFull">Nie masz dość miejsca w plecaku by wziąć {0}</string>
     <string name="JarOfSouls_Desc">Świecące oczy czaszki umieszczonej w tym starym słoju, podobnie zresztą jak i dziwna energia wyzwalająca się z przedmiotu, sprawiają że czujesz się nieswojo.</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">słój dusz</string>
@@ -1371,7 +1371,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Keyring_Name">breloczek na klucze</string>
     <string name="KindOfBow_ChooseArrows">WYBIERZ STRZAŁY</string>
     <string name="KindOfBow_SelectArrowKind">Ile strzał  użyć?</string>
-    <string name="KindOfWeapon_EquipCursed">stękasz z bólu kiedy twój chwyt mimowolnie zaciska się wokół %s</string>
+    <string name="KindOfWeapon_EquipCursed">stękasz z bólu kiedy twój chwyt mimowolnie zaciska się wokół {0:obj}</string>
     <string name="KingArchive_Description">Ciężka półka za cienką kurtyną. Kregosłupy to wszystko krasnoludzkie - a jeden z nich delikatnie dudni, gdy odwracasz wzrok.</string>
     <string name="KingArchive_Looted">Za tomami napisanymi przez krasnoludy znajdujesz Księgę Rytuału.</string>
     <string name="King_Defense">sparowano</string>
@@ -1622,7 +1622,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="MissileWeapon_Yes">Tak, wiem co robię</string>
     <string name="MobAi_status">%1$sto %2$s</string>
     <string name="Mob_Attacking">Uznaj {0:obj} za trupa</string>
-    <string name="Mob_Cannot_Be_Pet">Wola  \&quot;%s\&quot;  jest zbyt silna by mogła być kontrolowana</string>
+    <string name="Mob_Cannot_Be_Pet">Wola  \&quot;{0}\&quot;  jest zbyt silna by mogła być kontrolowana</string>
     <string name="Mob_CantDoIt">Nie mogę tego zrobić. Mam drobne łapy.</string>
     <string name="Mob_Desc">Prawdziwe opisy pojawią się wkrótce!</string>
     <string name="Mob_Died">Usłyszałeś jak coś gdzieś umarło.</string>
@@ -1630,8 +1630,8 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Mob_GoingTo">Nadchodzi!</string>
     <string name="Mob_Guarding">Strzegę tego miejsca!</string>
     <string name="Mob_ItemUse">%1$s używa %2$s</string>
-    <string name="Mob_PetDied">Twój zwierzak zginął: %s</string>
-    <string name="Mob_ReadyForOrder">%s gotowy na twoje rozkazy</string>
+    <string name="Mob_PetDied">Twój zwierzak zginął: {0}</string>
+    <string name="Mob_ReadyForOrder">{0} gotowy na twoje rozkazy</string>
     <string name="Mob_StaAmokStatus">%1$s biegnie w szale</string>
     <string name="Mob_StaControlledStatus"> %s jest objęty władaniem siły nieczystej</string>
     <string name="Mob_StaFleeingStatus">%s ucieka w popłochu</string>
@@ -1658,7 +1658,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Mods_RestartRequired">Wymagany jest restart</string>
     <string name="Monk_Defense">sparowano</string>
     <string name="Monk_Desc">Ci mnisi to fanatycy którzy zobowiązali się chronić sekrety ich miasta przed wszystkimi obcymi z zewnątrz. Nie używają żadnego pancerza ani broni, polegając wyłącznie na sztuce tradycyjnej walki wręcz.</string>
-    <string name="Monk_Disarm">%1$s wytrącił %2$s z twoich dłoni!</string>
+    <string name="Monk_Disarm">{0} wytrącił {1:obj} z twoich dłoni!</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">krasnolud mnich</string>
     <string name="Monk_Name_Gen">krasnoluda mnicha</string>
@@ -1757,7 +1757,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="PetInventory_ACGiveToPet">DAJ KOMPANOWI</string>
     <string name="PetInventory_ACTakeFromPet">WEŹ OD KOMPANA</string>
     <string name="PetInventory_CantGiveEquipped">Nie możesz dać wyposażonego przedmiotu</string>
-    <string name="PetInventory_GaveItem">Dałeś %1$s towarzyszowi %2$s</string>
+    <string name="PetInventory_GaveItem">Dałeś {0:obj} towarzyszowi {1}</string>
     <string name="PetInventory_GiveAll">Oddaj wszystko</string>
     <string name="PetInventory_GiveN">Daj %d</string>
     <string name="PetInventory_GiveToPet">Daj towarzyszowi</string>
@@ -1768,7 +1768,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="PetInventory_TakeN">Weź %d</string>
     <string name="PetInventory_Title">Ekwipunek towarzysza</string>
     <string name="PetInventory_TooFar">Zbyt daleko od towarzysza</string>
-    <string name="PetInventory_TookItem">Wziąłeś %1$s od %2$s</string>
+    <string name="PetInventory_TookItem">Wziąłeś {0:obj} od {1}</string>
     <string name="PetInventory_ViewManage">Zarządzaj</string>
     <string name="Pickaxe_ACMine">KOPALNIA</string>
     <string name="Pickaxe_Gender">masculine</string>
@@ -2026,21 +2026,21 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="RegenerationBuff_Name">Naturalna Regeneracja</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Gra przestała działać... \n Przepraszamy.\n Proszę, prześlij nam raport z błędu, dzięki czemu będziemy mogli go naprawić.</string>
     <string name="ResultDescriptions_Bleeding">Wykrwawił się na śmierć na poziomie %d</string>
-    <string name="ResultDescriptions_Boss">Zabity przez %1$s na poziomie %2$d</string>
+    <string name="ResultDescriptions_Boss">Zabity przez {0} na poziomie {1}</string>
     <string name="ResultDescriptions_Burning">Spalony żywcem na poziomie %d</string>
     <string name="ResultDescriptions_Fall">Śmierć przez upadek na poziomie %d</string>
     <string name="ResultDescriptions_Gas">Śmiertelnie uduszony toksycznymi oparami na poziomie %d</string>
-    <string name="ResultDescriptions_Glyph">Zabity przez %1$s na poziomie %2$d</string>
+    <string name="ResultDescriptions_Glyph">Zabity przez {0} na poziomie {1}</string>
     <string name="ResultDescriptions_Hunger">Zagłodzony na śmierć na poziomie %d</string>
     <string name="ResultDescriptions_Immured">Śmierć przez zamurowanie %d</string>
-    <string name="ResultDescriptions_Mob">Zabity przez %1$s na poziomie %2$d</string>
+    <string name="ResultDescriptions_Mob">Zabity przez {0} na poziomie {1}</string>
     <string name="ResultDescriptions_Necromancy">Wyczerpano siły witalne w trakcje próby ożywienia zwłok na poziomie %d</string>
     <string name="ResultDescriptions_Necrotism">Umarłeś na wskutek nekrozy na poziomie %d</string>
     <string name="ResultDescriptions_Ooze">Zabity przez żrący śluz na poziomie %d</string>
     <string name="ResultDescriptions_Poison">Śmiertelnie otruty na poziomie %d</string>
-    <string name="ResultDescriptions_Trap">Zabity przez porażenie %1$s na poziomie %2$d</string>
+    <string name="ResultDescriptions_Trap">Zabity przez porażenie {0} na poziomie {1}</string>
     <string name="ResultDescriptions_Unknown">Zginął w niewyjaśnionych okolicznościach na poziomie  %d</string>
-    <string name="ResultDescriptions_Wand">Zabity przez samego siebie %1$s na poziomie %2$d</string>
+    <string name="ResultDescriptions_Wand">Zabity przez samego siebie {0:obj} na poziomie {1}</string>
     <string name="ResultDescriptions_Win">Zdobyto Amulet Yendoru</string>
     <string name="RingOfAccuracy_Info">Ten pierścień zwiększa szansę na trafienie wroga.</string>
     <string name="RingOfAccuracy_Name">Pierścień Celności</string>
@@ -2087,10 +2087,10 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Ring_Identify">%1$s i jego działanie są teraz dla ciebie zrozumiałe. To %2$s.</string>
     <string name="Ring_Info">Ten metalowy pierścień przyozdobiony jest ogromnym kryształem %s, który mieni się w ciemnościach. Któż wie jakie da właściwości po założeniu?</string>
     <string name="Ring_Info1">Możesz nosić tylko 2 pierścienie jednocześnie</string>
-    <string name="Ring_Info2">Czujesz jak %s zaciska się boleśnie wokół twego palca</string>
-    <string name="Ring_Info3a">%1$s\n\n%2$s spoczywa na twym palcu%3$s</string>
+    <string name="Ring_Info2">Czujesz jak {0} zaciska się boleśnie wokół twego palca</string>
+    <string name="Ring_Info3a">{0}\n\n{1} spoczywa na twym palcu{2}</string>
     <string name="Ring_Info3b">i ponieważ jest przeklęty, jesteś bezsilny w próbie jego usunięcia.</string>
-    <string name="Ring_Info4">%1$s\n\%2$s emanuje mroczną magią.</string>
+    <string name="Ring_Info4">{0}\n\{1} emanuje mroczną magią.</string>
     <string name="Ring_Name">%s pierścień </string>
     <string name="Roar_Info">Ten donośny ryk wzbudza grozę wsród twych przeciwników jednocześnie inspirując kompanów.</string>
     <string name="Roar_Name">Ryk</string>
@@ -2333,7 +2333,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ShortSword_Name_Gen">miecza krótkiego</string>
     <string name="ShortSword_Name_Objective">miecz krótki</string>
     <string name="ShortSword_NotBoomerang">Nie możesz ulepszyć bumerangu w ten sposób </string>
-    <string name="ShortSword_Reforged">Przekułeś krótki miecz by wzmocnić %s</string>
+    <string name="ShortSword_Reforged">Przekułeś krótki miecz by wzmocnić {0:obj}</string>
     <string name="ShortSword_Select">wybierz broń do ulepszenia</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Te ostre jak brzytwa kawałki metalu w kształcie gwiazdek zadają niczego sobie obrażenia kiedy uderzą cel. Mogą być rzucane z dużą szybkością.</string>
@@ -2507,7 +2507,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="StunBuff_Name">Ogłuszony</string>
     <string name="Stylus_ACInscribe">NAPISZ</string>
     <string name="Stylus_Info">Ten magiczny rysik został wykonany z jakiegoś ciemnego, bardzo twardego kamienia. Możesz użyć go by napisać glif na pancerzu lub runę na pustym zwoju, ale nie masz wpływu na to, jaki glif lub runa zostanie wybrany. Rysik zdecyduje za ciebie.</string>
-    <string name="Stylus_Inscribed">wpisałeś %1$s w %2$s</string>
+    <string name="Stylus_Inscribed">wpisałeś {0:obj} w {1:obj}</string>
     <string name="Stylus_Name">magiczny rysik</string>
     <string name="Stylus_SelectArmor">Wybierz przedmiot, na którym chcesz coś napisać</string>
     <string name="Succubus_Desc">Sukkuby to demony, które wyglądają jak pociągające (w nieco gockim tego słowa znaczeniu) dziewczęta. Używając piekielnej magii, mogą oczarować bohatera, który nie może zaatakować niczego dopóki urok się nie ulotni. </string>
@@ -2653,7 +2653,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Ushanka_Info">Ciepłe zimowe nakrycie głowy, udekorowane wielką czerwoną gwiazdą. Idealna dla każdego towarzysza przemierzającego te zimne i złowrogie lochy.</string>
     <string name="Ushanka_Name">Uszanka</string>
     <string name="Using_Failed_Because_Blind">Nie możesz użyć  \&quot;%s\&quot;  kiedy jesteś oślepiony.</string>
-    <string name="Using_Failed_Because_Magic">Potężna magia uniemożliwia ci użycie  \&quot;%s\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Potężna magia uniemożliwia ci użycie  \&quot;{0:obj}\&quot;.</string>
     <string name="VampireSkull_Info">Maska ta jest stworzona w pełni z naturalnych wampirzych czaszek. W sumie to wampirza czaszka... czaszka wielkogłowego wampira.  Straszne.</string>
     <string name="VampireSkull_Name">Czaszka wampira</string>
     <string name="VertigoBuff_Info">Zawroty głowy sprawiają trudności z objęciem prostej trajektorii chodu!</string>
@@ -2719,7 +2719,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="WandOfLightning_Info1">Postrzeliłeś się własnym Kosturem Błyskawicy...</string>
     <string name="WandOfLightning_Name">Kostur Błyskawicy</string>
     <string name="WandOfMagicMissile_ACDisenchant">WYŁADUJ</string>
-    <string name="WandOfMagicMissile_Desinchanted">Wyładowałeś Kostur Magicznego Pocisku i użyłeś jego esencji by %s stał się znacznie silniejszy.</string>
+    <string name="WandOfMagicMissile_Desinchanted">Wyładowałeś Kostur Magicznego Pocisku i użyłeś jego esencji by {0:obj} stał się znacznie silniejszy.</string>
     <string name="WandOfMagicMissile_Info">Ten kostur wystrzeliwuje pociski czystej energii magicznej, zadając przyzwoite obrażenia celowi w który uderzy.</string>
     <string name="WandOfMagicMissile_Info1">Zabiłeś się własnym Kosturem Magicznego Pocisku...</string>
     <string name="WandOfMagicMissile_Name">Kostur Magicznego Pocisku</string>
@@ -2790,7 +2790,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="WaterOfTransmutation_Info">Potęga zmiany emanuje z wody tej studni. Wrzuć przedmiot do studni by zmienić go w coś innego.</string>
     <string name="WeaknessBuff_Info">Osłabienie obezwładnia twe ciało czyniąc je łatwiejszym celem dla wrogów.</string>
     <string name="WeaknessBuff_Name">Osłabiony</string>
-    <string name="Weapon_Identify">Zapoznałeś się już wystarczająco dobrze z %1$s by móc to zidentyfikować. Jest to %2$s.</string>
+    <string name="Weapon_Identify">Zapoznałeś się już wystarczająco dobrze z {0:obj} by móc to zidentyfikować. Jest to {1}.</string>
     <string name="Weapon_Identify_f">Zapoznałaś się już wystarczająco dobrze z %1$s by móc to zidentyfikować. Jest to %2$s.</string>
     <string name="Weapon_Incompatible">Interakcja różnych typów magii usunęła zaklęcie z tej broni!</string>
     <string name="Web_Info">Wszystko tutaj jest spowite grubą siecią.</string>
@@ -3127,17 +3127,17 @@ remix.32.1\n
     <string name="WndTilesKind_NewLook">Nowy wygląd</string>
     <string name="WndTilesKind_Title">Jeszcze jedna rzecz:</string>
     <string name="WndTilesKind_text">Zamierzasz wejść do Lochu opętanego przez pokręconą magię, ale teraz możesz wybrać, jak chcesz to zobaczyć:\n Czy wolisz nowoczesny pseudo-3D czy klasyczny płaski widok?\nPóźniej będziesz mógł to zmienić w menu opcji gry.</string>
-    <string name="WndTradeItem_Bought">Kupiłeś %1$s za %2$dzłota</string>
+    <string name="WndTradeItem_Bought">Kupiłeś {0:obj} za {1}złota</string>
     <string name="WndTradeItem_Buy">Kup za %dzłota</string>
     <string name="WndTradeItem_BuyAll">Kup wszystko za %dzłota</string>
     <string name="WndTradeItem_BuyN">Kup %1$d za %2$dzłota</string>
     <string name="WndTradeItem_Cancel">Nieważne</string>
-    <string name="WndTradeItem_Sale">WYPRZEDAŻ: %1$s - %2$dzłota</string>
+    <string name="WndTradeItem_Sale">WYPRZEDAŻ: {0} - {1}złota</string>
     <string name="WndTradeItem_Sell">Sprzedaj za %dzłota</string>
     <string name="WndTradeItem_Sell1">Sprzedaj 1 za %dzłota</string>
     <string name="WndTradeItem_SellAll">Sprzedaj wszystko za %dzłota</string>
     <string name="WndTradeItem_SellN">Sprzedaj %1$d za %2$dzłota</string>
-    <string name="WndTradeItem_Sold">Sprzedałes %1$s za %2$dzłota</string>
+    <string name="WndTradeItem_Sold">Sprzedałes {0:obj} za {1}złota</string>
     <string name="WndWandmaker_Battle">Bojowy kostur</string>
     <string name="WndWandmaker_Farawell">Powodzenia w twej misji, %s!</string>
     <string name="WndWandmaker_Message">Och, widzę, że ci się udało! Mam nadzieję, że zdobycie tego nie przysporzyło ci wielu kłopotów. Jak obiecałem, możesz wybrać jeden z moich wysokiej jakości kosturów.</string>

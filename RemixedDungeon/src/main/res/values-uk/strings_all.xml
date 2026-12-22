@@ -21,7 +21,7 @@
     <string name="AboutScene_Translation_Names">Ukrainian transifex team\n
 (місце для тих, хто зможе це все вичитати та перевірити :) )</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon від NYRDS основана на Pixel Dungeon Source від Watabou.</string>
-    <string name="Accuracy_Decreased">Чому я подумав, що зможу використати %s? Неправильний інструмент, неправильні руки!</string>
+    <string name="Accuracy_Decreased">Чому я подумав, що зможу використати {0}? Неправильний інструмент, неправильні руки!</string>
     <string name="Accuracy_DecreasedDoctor">Кожен замах цим %s поширює недосконалість. Моя Косторіз лікує… це заражає.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Порожні руки заражають мою техніку. Без чіткого різу Пилки моя ціль перетворюється на хаос.</string>
     <string name="Acidic_Desc">Ці величезні членистоногі намагаються уникати ближнього бою, стріляючи отруйними голками з великої відстані.</string>
@@ -86,9 +86,9 @@
     <string name="ArmorKit_Name">інструменти</string>
     <string name="ArmorKit_SelectArmor">Оберіть броню для покращення</string>
     <string name="ArmorKit_Upgraded">Ти застосував набір інструментів для покращення свого предмета %s</string>
-    <string name="Armor_EquipCursed">%s боляче впивається в твою шкіру</string>
+    <string name="Armor_EquipCursed">{0} боляче впивається в твою шкіру</string>
     <string name="Armor_Glyph">гліф</string>
-    <string name="Armor_Identify">Ти доволі знайомий з %1$s, щоб ідентифікувати її. Це %2$s.</string>
+    <string name="Armor_Identify">Ти доволі знайомий з {0:obj}, щоб ідентифікувати її. Це {1}.</string>
     <string name="Armor_Identify_f">Ти доволі знайома з %1$s, щоб ідентифікувати її. Це %2$s.</string>
     <string name="Armor_Incompatible">Взаємодія різних видів магії затерла зачарування на цій броні!</string>
     <string name="Armor_Info1">Ця %1$s забезпечує поглинання шкоди до %2$d очок за атаку.</string>
@@ -112,7 +112,7 @@
     <string name="ArmoredStatue_Name_Gen">живої статуї</string>
     <string name="ArmoredStatue_Name_Objective">живу статую</string>
     <string name="Artifact_Limit">Ти можеш носити тільки 2 артефакти водночас.</string>
-    <string name="AttackDelay_Increased">Не вдається використовувати %s як слід. Повільні замахи, важке дихання…</string>
+    <string name="AttackDelay_Increased">Не вдається використовувати {0:obj} як слід. Повільні замахи, важке дихання…</string>
     <string name="Attack_Cooldown">Перезарядка атаки</string>
     <string name="Attack_Range">Дальність атаки</string>
     <string name="AwarenessBuff_Info">Чуття загострилися, що дозволяє краще усвідомлювати оточення.</string>
@@ -265,7 +265,7 @@
     <string name="BellaNPC_Name_Objective">Беллу</string>
     <string name="BellaNPC_No">Ні, не з тобою</string>
     <string name="BellaNPC_Yes_End_Game">Так (Кінець гри)</string>
-    <string name="Belongings_CantWearBoth">Ви не можете одягти %1$s та %2$s одночасно!</string>
+    <string name="Belongings_CantWearBoth">Ви не можете одягти {0:obj} та {1:obj} одночасно!</string>
     <string name="Belongings_Name">рюкзак</string>
     <string name="BishopNPC_Desc">Єпископ святої церкви Санти - Лорда Глибин</string>
     <string name="BishopNPC_Gender">masculine</string>
@@ -408,7 +408,7 @@
     <string name="BurningFist_Name">вогняний кулак</string>
     <string name="BurningFist_Name_Gen">вогняного кулака</string>
     <string name="BurningFist_Name_Objective">вогняного кулака</string>
-    <string name="Burning_Burns">%s горить!</string>
+    <string name="Burning_Burns">{0} горить!</string>
     <string name="Burning_Death">Ти згорів заживо...</string>
     <string name="CagedKobold_Desc">Кобольт, заточений в клітці.</string>
     <string name="CagedKobold_Gender">masculine</string>
@@ -504,7 +504,7 @@
     <string name="ChaosCrystal_Name_1">Хаотичний кристал</string>
     <string name="ChaosCrystal_Name_2">Кристал хаосу</string>
     <string name="ChaosCrystal_Prompt">Обери місце для мітки Хаосу</string>
-    <string name="ChaosCrystal_ScrollFused">Накарбована на сувої руна поглинула кристал, і тепер це %s</string>
+    <string name="ChaosCrystal_ScrollFused">Накарбована на сувої руна поглинула кристал, і тепер це {0}</string>
     <string name="ChaosCrystal_SelectForFuse">Обери предмет, аби об\'єднати його з кристалом</string>
     <string name="ChaosCrystal_ShieldFused">Кристал луснувся з вашим щитом, і він прийняв форму хаосу.</string>
     <string name="ChaosCrystal_StaffFused">Кристал об\'єднався з твоєю паличкою і прийняв форму посоха</string>
@@ -546,7 +546,7 @@
     <string name="Char_Name">монстр</string>
     <string name="Char_Name_Objective">монстра</string>
     <string name="Char_OutParalysis">Біль звільняє %s від паралічу</string>
-    <string name="Char_SmbMissed">%1$s %2$s від атаки монстра %3$s</string>
+    <string name="Char_SmbMissed">{0} {1} від атаки монстра {2:gen}</string>
     <string name="Char_StaAmok">буяє</string>
     <string name="Char_StaBleeding">кровотеча</string>
     <string name="Char_StaCrippled">травмований</string>
@@ -574,7 +574,7 @@
     <string name="Char_Stole">{0} вкрав {1:obj} у {2:gen}!</string>
     <string name="Char_Stole_n">{0} вкрало {1:obj} у {2:gen}!</string>
     <string name="Char_Stole_f">{0} викрав(-ла) {1:obj} у {2:gen}!</string>
-    <string name="Char_YouMissed">%1$s %2$s від твоєї атаки</string>
+    <string name="Char_YouMissed">{0} {1} від твоєї атаки</string>
     <string name="ChargrilledMeat_Info">Виглядає як пристойний біфштекс.</string>
     <string name="ChargrilledMeat_Name">смажене м\'ясо</string>
     <string name="CharmBuff_Info">Розум і тіло зачаровані!</string>
@@ -887,7 +887,7 @@
     <string name="Entanglement_Txt">%s сплутування</string>
     <string name="EquipableItem_ACEquip">ОДЯГТИ</string>
     <string name="EquipableItem_ACUnequip">ЗНЯТИ</string>
-    <string name="EquipableItem_Unequip">Ти не можеш зняти проклятий предмет %s!</string>
+    <string name="EquipableItem_Unequip">Ти не можеш зняти проклятий предмет {0:obj}!</string>
     <string name="Exhumation_Info">Відкриття могил і так зловісна справа, проте для слуг самої Смерті цього замало. Виконавець даного Темного ритуалу має чудовий шанс (який росте із майстерністю) приборкати душу бідолаги, що тут спочиває.</string>
     <string name="Exhumation_Name">Ексгумація</string>
     <string name="Exhumation_Name_Objective">Ексгумацію</string>
@@ -902,7 +902,7 @@
     <string name="ExplodingSkull_Name_Objective">череп-камікадзе</string>
     <string name="Eye_Desc">Одне з імен цього демона: шар ненависті, оскільки при потраплянні ворога в полі зору, той звертає на нього свій погляд смерті, не беручі до уваги, що може завдати шкоди союзникам.</string>
     <string name="Eye_Gender">neuter</string>
-    <string name="Eye_Kill">%s вбиває тебе поглядом смерті...</string>
+    <string name="Eye_Kill">{0} вбиває тебе поглядом смерті...</string>
     <string name="Eye_Name">зле око</string>
     <string name="Eye_Name_Gen">злого ока</string>
     <string name="Eye_Name_Objective">зле око</string>
@@ -964,7 +964,7 @@
     <string name="FrostAuraBuff_Name_Objective">Морозну ауру</string>
     <string name="FrostBuff_Info">Лід скував тіло, не дозволяючи робити жодних дій взагалі.</string>
     <string name="FrostBuff_Name">Заморожений</string>
-    <string name="Frost_Shatter">%s тріскається від холоду!</string>
+    <string name="Frost_Shatter">{0} тріскається від холоду!</string>
     <string name="Froth_ArrowInKnee">Я теж був авантюристом, як і ти,\nАле потім мені стріла в т knee...</string>
     <string name="FrozenCarpaccio_Info">Це шматок замороженого сирого м\'яса. Єдиний спосіб з\'їсти карпачо - нарізати тонких скибочок з нього. І це, як не дивно, доволі смакує.</string>
     <string name="FrozenCarpaccio_Info1">Ти побачив, як твої руки зникли!</string>
@@ -1341,7 +1341,7 @@
     <string name="Item_Info">опис предмета</string>
     <string name="Item_Info2">дещо</string>
     <string name="Item_Name">предмет</string>
-    <string name="Item_PackFull">Тобі бракує місця для предмета: %s</string>
+    <string name="Item_PackFull">Тобі бракує місця для предмета: {0}</string>
     <string name="JarOfSouls_Desc">Сяйво очей зображеного на глечику черепа, та дивна магічна енергія, яку він випромінює, викликає у тебе занепокоєння.</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">глечик душ</string>
@@ -1370,7 +1370,7 @@
     <string name="Keyring_Name_Objective">зв\'язку для ключів</string>
     <string name="KindOfBow_ChooseArrows">ОБРАТИ СТРІЛИ</string>
     <string name="KindOfBow_SelectArrowKind">Які стріли використовувати?</string>
-    <string name="KindOfWeapon_EquipCursed">Ти ладен розтиснути пальці, які охопили %s</string>
+    <string name="KindOfWeapon_EquipCursed">Ти ладен розтиснути пальці, які охопили {0:obj}</string>
     <string name="KingArchive_Looted">Позаду томів, написаних гномами, ви знаходите Книгу Ритуалу.</string>
     <string name="King_Defense">відбився</string>
     <string name="King_Desc">Останній король дворфів мав глибокі пізнання в областях життя та смерті. Він переконав придворну свиту взяти участь в ритуалі, який обіцяв вічну молодість. В результаті її отримав лише сам король, отримавши армію нежиті в якості бонусу.</string>
@@ -1622,7 +1622,7 @@
     <string name="MissileWeapon_Yes">Так, я знаю що роблю.</string>
     <string name="MobAi_status">Цей %1$s %2$s</string>
     <string name="Mob_Attacking">Вважайте цього {0:obj} мертвим!</string>
-    <string name="Mob_Cannot_Be_Pet">\&quot;%s\&quot; занадто сильний, аби контролювати його!</string>
+    <string name="Mob_Cannot_Be_Pet">\&quot;{0}\&quot; занадто сильний, аби контролювати його!</string>
     <string name="Mob_CantDoIt">Не можу цього зробити. У мене маленькі лапки.</string>
     <string name="Mob_Desc">Справжній опис буде пізніше!</string>
     <string name="Mob_Died">Ти чуєш, що щось померло в далечі</string>
@@ -1630,8 +1630,8 @@
     <string name="Mob_GoingTo">Вже біжу!</string>
     <string name="Mob_Guarding">Охороню це місце!</string>
     <string name="Mob_ItemUse">%1$s використовує %2$s</string>
-    <string name="Mob_PetDied">Ваш улюбленець загинув: %s</string>
-    <string name="Mob_ReadyForOrder">%s готовий до ваших наказів.</string>
+    <string name="Mob_PetDied">Ваш улюбленець загинув: {0}</string>
+    <string name="Mob_ReadyForOrder">{0} готовий до ваших наказів.</string>
     <string name="Mob_StaAmokStatus">%1$s поводиться несамовито</string>
     <string name="Mob_StaControlledStatus">Цей %s під нечестивим контролем</string>
     <string name="Mob_StaFleeingStatus">%s рятується</string>
@@ -1657,7 +1657,7 @@
     <string name="Mods_RestartRequired">Потрібне перезавантаження</string>
     <string name="Monk_Defense">відбився</string>
     <string name="Monk_Desc">Монахи - це фанатики, які присвятили себе захисту секретів свого народу від чужинців. Вони не покладаються на броню чи зброю, надаючи перевагу битися вручну.</string>
-    <string name="Monk_Disarm">%1$s вибив %2$s з твоїх рук!</string>
+    <string name="Monk_Disarm">{0} вибив {1:obj} з твоїх рук!</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">дворф-монах</string>
     <string name="Monk_Name_Gen">дворф-монаха</string>
@@ -1758,7 +1758,7 @@
     <string name="PetInventory_ACGiveToPet">ДАТИ УЛЮБЛЕНЦЮ</string>
     <string name="PetInventory_ACTakeFromPet">ЗАБРАТИ В УЛЮБЛЕНЦЯ</string>
     <string name="PetInventory_CantGiveEquipped">Не можна дати одягнений предмет</string>
-    <string name="PetInventory_GaveItem">Дав %1$s улюбленцю %2$s</string>
+    <string name="PetInventory_GaveItem">Дав {0:obj} улюбленцю {1}</string>
     <string name="PetInventory_GiveAll">Віддати все</string>
     <string name="PetInventory_GiveN">Дати %d</string>
     <string name="PetInventory_GiveToPet">Дати улюбленцю</string>
@@ -1769,7 +1769,7 @@
     <string name="PetInventory_TakeN">Забрати %d</string>
     <string name="PetInventory_Title">Інвентар улюбленця</string>
     <string name="PetInventory_TooFar">Задалеко від улюбленця</string>
-    <string name="PetInventory_TookItem">Взяв %1$s у %2$s</string>
+    <string name="PetInventory_TookItem">Взяв {0:obj} у {1:gen}</string>
     <string name="PetInventory_ViewManage">Керувати</string>
     <string name="Pickaxe_ACMine">ДОБУТИ</string>
     <string name="Pickaxe_Gender">feminine</string>
@@ -2027,21 +2027,21 @@
     <string name="RegenerationBuff_Name_Objective">Природну регенерацію</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Наша гра перервалася...\n Вибачте.\nБудь ласка, надішліть звіт, аби допомогти виправити це.</string>
     <string name="ResultDescriptions_Bleeding">Стік кров\'ю на рівні %d</string>
-    <string name="ResultDescriptions_Boss">Вбитий босом \&quot;%1$s\&quot; на %2$d рівні</string>
+    <string name="ResultDescriptions_Boss">Вбитий босом \&quot;{0}\&quot; на {1} рівні</string>
     <string name="ResultDescriptions_Burning">Згорів заживо на рівні %d</string>
     <string name="ResultDescriptions_Fall">Розбився на рівні %d</string>
     <string name="ResultDescriptions_Gas">Загинув від токсичного газу на рівні %d</string>
-    <string name="ResultDescriptions_Glyph">Вбитий \&quot;%1$s\&quot; на %2$d рівні</string>
+    <string name="ResultDescriptions_Glyph">Вбитий \&quot;{0}\&quot; на {1} рівні</string>
     <string name="ResultDescriptions_Hunger">Заморився голодом на рівні %d</string>
     <string name="ResultDescriptions_Immured">Замуровано в камені на рівні %d</string>
-    <string name="ResultDescriptions_Mob">Вбитий монстром \&quot;%1$s\&quot; на %2$d рівні</string>
+    <string name="ResultDescriptions_Mob">Вбитий монстром \&quot;{0}\&quot; на {1} рівні</string>
     <string name="ResultDescriptions_Necromancy">Виснажив життєву силу, намагаючись підняти нежить на рівні %d</string>
     <string name="ResultDescriptions_Necrotism">Помер від некротизму на рівні %d</string>
     <string name="ResultDescriptions_Ooze">Вбитий їдким слизом на рівні %d </string>
     <string name="ResultDescriptions_Poison">Отруївся на рівні %d</string>
-    <string name="ResultDescriptions_Trap">Вбитий пасткою \&quot;%1$s\&quot; на рівні %2$d</string>
+    <string name="ResultDescriptions_Trap">Вбитий пасткою \&quot;{0}\&quot; на рівні {1}</string>
     <string name="ResultDescriptions_Unknown">Загинув за містичних обставин на рівні %d</string>
-    <string name="ResultDescriptions_Wand">Вбитий своєю ж паличкою \&quot;%1$s\&quot; на %2$d рівні</string>
+    <string name="ResultDescriptions_Wand">Вбитий своєю ж паличкою \&quot;{0:obj}\&quot; на {1} рівні</string>
     <string name="ResultDescriptions_Win">Отримав амулет Ендора</string>
     <string name="RingOfAccuracy_Info">Цей перстень покращить твій шанс попасти по ворогу.</string>
     <string name="RingOfAccuracy_Name">Перстень влучності</string>
@@ -2088,10 +2088,10 @@
     <string name="Ring_Identify">%1$s достатньо добре тобі відомий, аби ідентифікувати його. Це %2$s.</string>
     <string name="Ring_Info">Цей металічний перстень прикрашено %s, що переливається на світлі. Хто знає, який ефект він може проявити, якщо одягти його?</string>
     <string name="Ring_Info1">Ти можеш носити тільки 2 персні водночас</string>
-    <string name="Ring_Info2">Проклятий %s не зняти. Боляче.</string>
-    <string name="Ring_Info3a">%1$s\n\n%2$s на твоєму пальці%3$s</string>
+    <string name="Ring_Info2">Проклятий {0} не зняти. Боляче.</string>
+    <string name="Ring_Info3a">{0}\n\n{1} на твоєму пальці{2}</string>
     <string name="Ring_Info3b"> проклято, ти не в змозі зняти його.</string>
-    <string name="Ring_Info4">%1$s\n\nТи відчуваєш зловісну магію, що прокралась в %2$s.</string>
+    <string name="Ring_Info4">{0}\n\nТи відчуваєш зловісну магію, що прокралась в {1}.</string>
     <string name="Ring_Name">перстень з %s</string>
     <string name="Roar_Info">Цей могутній рик без сумніву наведе жах на ваших ворогів та надихне союзників.</string>
     <string name="Roar_Name">Roar</string>
@@ -2343,7 +2343,7 @@
     <string name="ShortSword_Name">короткий меч</string>
     <string name="ShortSword_Name_Gen">короткого меча</string>
     <string name="ShortSword_NotBoomerang">ти не можеш покращити бумеранг в цей спосіб</string>
-    <string name="ShortSword_Reforged">ти перекував короткий меч для покращення %s</string>
+    <string name="ShortSword_Reforged">ти перекував короткий меч для покращення {0:obj}</string>
     <string name="ShortSword_Select">Обери зброю для покращення</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Гострі як бритва металеві зірки завдають суттєвої шкоди своїм цілям. Їх можна кидати з великою швидкістю.</string>
@@ -2515,7 +2515,7 @@
     <string name="StunBuff_Name">Оглушено</string>
     <string name="Stylus_ACInscribe">ВПИСАТИ</string>
     <string name="Stylus_Info">Це магічне перо виготовлено з чорного, твердого каменю. За допомогою нього ти можеш вписати гліф чи руну, але ти не знаєш, що саме, перо це обере за тебе.</string>
-    <string name="Stylus_Inscribed">ти вписав %1$s на предмет %2$s</string>
+    <string name="Stylus_Inscribed">ти вписав {0:obj} на предмет {1}</string>
     <string name="Stylus_Name">містичне перо</string>
     <string name="Stylus_SelectArmor">Обери предмет, аби вписати</string>
     <string name="Succubus_Desc">Сукуби - демони, які набувають подоби гарних (зазвичай в готичному стилі) дівчат. Використовуючи магію, сукуби причаровують героя, позбавляючи його здатності атакувати, доки чари не розвіються.</string>
@@ -2661,7 +2661,7 @@
     <string name="Ushanka_Name">Вушанка</string>
     <string name="Ushanka_Name_Objective">Вушанку</string>
     <string name="Using_Failed_Because_Blind">Ти не можеш використати \&quot;%s\&quot;, поки осліплений.</string>
-    <string name="Using_Failed_Because_Magic">Могутня магія не дозволяє використовувати \&quot;%s\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Могутня магія не дозволяє використовувати \&quot;{0:obj}\&quot;.</string>
     <string name="VampireSkull_Info">Цю маску виготовлено з повністю натурального черепа вампіра. Фактично це і є череп вампіра... череп вампіра з великою головою. Який жах.</string>
     <string name="VampireSkull_Name">Щелепа вампіра</string>
     <string name="VampireSkull_Name_Objective">Щелепу вампіра</string>
@@ -2735,7 +2735,7 @@
     <string name="WandOfLightning_Name">Паличка блискавки</string>
     <string name="WandOfLightning_Name_Objective">Паличку блискавки</string>
     <string name="WandOfMagicMissile_ACDisenchant">РОЗЧАРУВАТИ</string>
-    <string name="WandOfMagicMissile_Desinchanted">ти розчарував паличку магічних снарядів та використав для оновлення предмету %s</string>
+    <string name="WandOfMagicMissile_Desinchanted">ти розчарував паличку магічних снарядів та використав для оновлення предмету {0:obj}</string>
     <string name="WandOfMagicMissile_Info">Паличка випускає розряд магічної енергії, що наносить середню шкоду.</string>
     <string name="WandOfMagicMissile_Info1">Ти вбив сам себе своєю паличкою магічних снарядів...</string>
     <string name="WandOfMagicMissile_Name">Паличка магічних снарядів</string>
@@ -2810,7 +2810,7 @@
     <string name="WaterOfTransmutation_Info">Вода цього колодязя випромінює силу змін. Кинь в нього предмет, аби змінити його на дещо інше.</string>
     <string name="WeaknessBuff_Info">Слабкість охоплює тіло, роблячи ціль легкою здобичею.</string>
     <string name="WeaknessBuff_Name">Послаблений</string>
-    <string name="Weapon_Identify">Ти достатньо ознайомився з предметом: %1$s, аби ідентифікувати. Це %2$s.</string>
+    <string name="Weapon_Identify">Ти достатньо ознайомився з предметом: {0:obj}, аби ідентифікувати. Це {1}.</string>
     <string name="Weapon_Identify_f">Ти достатньо ознайомилась з предметом: %1$s, аби ідентифікувати. Це %2$s.</string>
     <string name="Weapon_Incompatible">Взаємодія несумісних типів магії зняло зачарування з зброї!</string>
     <string name="Web_Info">Все навкруги покрито павутинням.</string>
@@ -3103,17 +3103,17 @@
     <string name="WndTilesKind_NewLook">Новий вигляд</string>
     <string name="WndTilesKind_Title">Ще одна річ:</string>
     <string name="WndTilesKind_text">Ви збираєтеся увійти в Підземелля, охоплене викривленою магією, але ви можете обрати, як ви бачитимете його:\nВи віддаєте перевагу сучасному псевдо 3d чи класичному плоскому вигляду?\nВи завжди зможете змінити це пізніше в ігрових налаштуваннях.</string>
-    <string name="WndTradeItem_Bought">Ти придбав %1$s за %2$dз</string>
+    <string name="WndTradeItem_Bought">Ти придбав {0:obj} за {1}з</string>
     <string name="WndTradeItem_Buy">Придбати за %dз</string>
     <string name="WndTradeItem_BuyAll">Купити все за %dз</string>
     <string name="WndTradeItem_BuyN">Придбати %1$d за %2$dз</string>
     <string name="WndTradeItem_Cancel">Забудь про це</string>
-    <string name="WndTradeItem_Sale">НА ПРОДАЖ: %1$s - %2$dз</string>
+    <string name="WndTradeItem_Sale">НА ПРОДАЖ: {0} - {1}з</string>
     <string name="WndTradeItem_Sell">Продати за %dз</string>
     <string name="WndTradeItem_Sell1">Продати 1 за %dз</string>
     <string name="WndTradeItem_SellAll">Продати все за %dз</string>
     <string name="WndTradeItem_SellN">Продати %1$d за %2$dз</string>
-    <string name="WndTradeItem_Sold">Ти продав %1$s за %2$dз</string>
+    <string name="WndTradeItem_Sold">Ти продав {0:obj} за {1}з</string>
     <string name="WndWandmaker_Battle">Бойова паличка</string>
     <string name="WndWandmaker_Farawell">Щасти тобі в твоїх пригодах, %s!</string>
     <string name="WndWandmaker_Message">О, я бачу, ти впорався! Сподіваюся це не завдало тобі особливих клопотів Як і обіцяв, ти можеш обрати одну з моїх найкращих паличок.</string>

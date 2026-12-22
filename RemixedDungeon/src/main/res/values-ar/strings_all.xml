@@ -17,7 +17,7 @@
     <string name="AboutScene_SourceCode">الحصول على كود مصدر Remixed Dungeon:</string>
     <string name="AboutScene_Thanks">شكر خاص لـ:</string>
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
-    <string name="Accuracy_Decreased">لماذا ظننت أنني أستطيع استخدام %s؟ أداة خاطئة، أيدي خاطئة!</string>
+    <string name="Accuracy_Decreased">لماذا ظننت أنني أستطيع استخدام {0}؟ أداة خاطئة، أيدي خاطئة!</string>
     <string name="Accuracy_DecreasedDoctor">كل ضربة من هذا %s تنشر العيوب. منشار عظامي يشفي... هذا يصيب بعدوى.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">يداي العاريتان تفسدان تقنيتي. بدون قطع المنشار النظيف، تتحول دقتي إلى فوضى.</string>
     <string name="Acidic_Gender">masculine</string>
@@ -63,7 +63,7 @@
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">تمثال متحرك</string>
     <string name="ArmoredStatue_Name_Objective">تمثال متحرك</string>
-    <string name="AttackDelay_Increased">لا يمكنك استخدام %s بهذه الطريقة. تأرجحات بطيئة، وأنفاس ثقيلة…</string>
+    <string name="AttackDelay_Increased">لا يمكنك استخدام {0:obj} بهذه الطريقة. تأرجحات بطيئة، وأنفاس ثقيلة…</string>
     <string name="Attack_Cooldown">فترة إعادة الهجوم</string>
     <string name="Attack_Range">مدى الهجوم</string>
     <string name="AwarenessBuff_Info">لقد حدّت الحواس، مما يمنح وعياً أكبر بالمحيط.</string>
@@ -145,7 +145,7 @@
     <string name="BellaNPC_Name">بيلا</string>
     <string name="BellaNPC_Name_Objective">بيلا</string>
     <string name="BellaNPC_No">لا، ليس معك</string>
-    <string name="Belongings_CantWearBoth">لا يمكنك تجهيز %1$s و %2$s في نفس الوقت!</string>
+    <string name="Belongings_CantWearBoth">لا يمكنك تجهيز {0:obj} و {1:obj} في نفس الوقت!</string>
     <string name="Belongings_Name">حقيبة ظهر</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">الأسقف</string>
@@ -452,7 +452,7 @@
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">روح مستعبدة</string>
     <string name="EquipableItem_ACUnequip">خلع المعدات</string>
-    <string name="EquipableItem_Unequip">لا يمكنك إزالة %s الملعون!</string>
+    <string name="EquipableItem_Unequip">لا يمكنك إزالة {0:obj} الملعون!</string>
     <string name="Exhumation_Info">فتح القبر عملٌ شائنٌ بحدّ ذاته، لكنّه لا يكفي لمن يخدم الموتَ نفسَه. لمن يُجري هذا الطقسَ الداكنَ فرصةٌ عظيمةٌ (وتزداد مع إتقانه) لأن يخضعَ روحاً مسكينةً لأحدِ الراقدين ههنا.</string>
     <string name="Exhumation_Name">نبش القبر</string>
     <string name="ExplodingSkull_Desc">يبدو هذا الجمجمة الطافية المحترقة هشة للغاية، ويبدو أنها ستنفجر إلى قطع في أي لحظة.</string>
@@ -460,7 +460,7 @@
     <string name="ExplodingSkull_Name">جمجمة متفجرة</string>
     <string name="ExplodingSkull_Name_Objective">جمجمة متفجرة</string>
     <string name="Eye_Gender">neuter</string>
-    <string name="Eye_Kill">نظر الموت من %s قتلك...</string>
+    <string name="Eye_Kill">نظر الموت من {0} قتلك...</string>
     <string name="Eye_Name">العين الشريرة</string>
     <string name="Facilitations_Descriptions_0">عومل المتحورون دائماً بازدراء وخوف، لكن انعدام الجوع سيمنحك مرة أخرى التفوق، هذه المرة في غزو أعماق الزنزانة.</string>
     <string name="Facilitations_Descriptions_2">دراسة عميقة وشاملة للطبيعة كمصدر للطاقة ستسمح لك بإعادة ملء احتياطياتك السحرية أثناء الرحلة.</string>
@@ -492,7 +492,7 @@
     <string name="FrostAuraBuff_Info">يحيط الصقيع بالجسد، مما يبطئ كل ما يقترب منه.</string>
     <string name="FrostAuraBuff_Name">هالة الصقيع</string>
     <string name="FrostBuff_Name">مجمد</string>
-    <string name="Frost_Shatter">البرد يتسبب في تحطم %s!</string>
+    <string name="Frost_Shatter">البرد يتسبب في تحطم {0}!</string>
     <string name="FrozenCarpaccio_Info1">ترى يديك تصبحان غير مرئيتين!</string>
     <string name="FrozenCarpaccio_Info3">منعش!</string>
     <string name="FrozenCarpaccio_Info4">تشعر بتحسن!</string>
@@ -675,7 +675,7 @@
     <string name="Item_DirThrow">اختر اتجاه الرمي</string>
     <string name="Item_Info">شيء</string>
     <string name="Item_Name">شيء ما</string>
-    <string name="Item_PackFull">حقيبتك ممتلئة جدًا لـ %s</string>
+    <string name="Item_PackFull">حقيبتك ممتلئة جدًا لـ {0}</string>
     <string name="JarOfSouls_Desc">عينا الجمجمة المضيئة المرسومة على هذا الجرّة القديمة، بالإضافة إلى الطاقة الغريبة التي تنبعث منها، تجعلك تشعر بعدم الارتياح.</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">جرة الأرواح</string>
@@ -690,7 +690,7 @@
     <string name="Journal_PlagueDoctorNPC">طبيب الطاعون</string>
     <string name="Journal_WellHealt">بئر الصحة</string>
     <string name="Keyring_Name">حلقة المفاتيح</string>
-    <string name="KindOfWeapon_EquipCursed">تتقلص عيناك بينما تشتد قبضتك اللاإرادية على %s</string>
+    <string name="KindOfWeapon_EquipCursed">تتقلص عيناك بينما تشتد قبضتك اللاإرادية على {0:obj}</string>
     <string name="King_Defense">صدّ</string>
     <string name="King_Desc">كان آخر ملوك الأقزام معروفاً بفهمه العميق لعمليات الحياة والموت. لقد أقنع أعضاء بلاطه بالمشاركة في طقس كان من المفترض أن يمنحهم الشباب الأبدي. في النهاية كان هو الوحيد الذي حصل عليه - وجيش من الموتى الأحياء كمكافأة إضافية.</string>
     <string name="King_Gender">masculine</string>
@@ -825,7 +825,7 @@
     <string name="Mob_Died">تسمع صوت شيء مات في البعيد</string>
     <string name="Mob_GoingTo">سائرة بالفعل!</string>
     <string name="Mob_ItemUse">%1$s يستخدم %2$s</string>
-    <string name="Mob_PetDied">مات حيوانك الأليف: %s</string>
+    <string name="Mob_PetDied">مات حيوانك الأليف: {0}</string>
     <string name="Mob_StaAmokStatus">هذا %1$s في حالة هياج</string>
     <string name="Mob_StaFleeingStatus">هذا %s يهرب</string>
     <string name="Mob_StaFleeingStatus2">هذا %1$s يهرب من %2$s</string>
@@ -879,7 +879,7 @@
     <string name="Paralysis_Name_0">مشلل %s</string>
     <string name="PetInventory_ACGiveToPet">أَعْطِ لِلْحَيَوَانِ الأَلِيفِ</string>
     <string name="PetInventory_ACTakeFromPet">خذ من الحيوان الأليف</string>
-    <string name="PetInventory_GaveItem">أعطيت %1$s لـ %2$s</string>
+    <string name="PetInventory_GaveItem">أعطيت {0:obj} لـ {1}</string>
     <string name="PetInventory_GiveN">أعط %d</string>
     <string name="PetInventory_PetBackpackFull">حقيبة الحيوان الأليف ممتلئة</string>
     <string name="PetInventory_TakeFromPet">خذ من الحيوان الأليف</string>
@@ -1010,9 +1010,9 @@
     <string name="ResultDescriptions_Immured">تم دفنك حيًا في الحجر على المستوى %d</string>
     <string name="ResultDescriptions_Necromancy">نضبت قواه الحيوية أثناء محاولة تحريك جثة في المستوى %d</string>
     <string name="ResultDescriptions_Poison">مات بسبب السم في المستوى %d</string>
-    <string name="ResultDescriptions_Trap">قتل بتفريغ %1$s في المستوى %2$d</string>
+    <string name="ResultDescriptions_Trap">قتل بتفريغ {0} في المستوى {1}</string>
     <string name="ResultDescriptions_Unknown">مات في ظروف غامضة في المستوى %d</string>
-    <string name="ResultDescriptions_Wand">قُتل بعصاك %1$s في المستوى %2$d</string>
+    <string name="ResultDescriptions_Wand">قُتل بعصاك {0:obj} في المستوى {1}</string>
     <string name="RingOfDetection_Info">ارتداء هذه الخاتم سيمكنك من ملاحظة الأسرار المخفية - الفخاخ والأبواب السرية - دون الحاجة لأخذ وقت للبحث. الخواتم المتدهورة من الكشف ستبلد حواسك، مما يجعل ملاحظة الأسرار أصعب حتى عند البحث عنها بفعالية.</string>
     <string name="RingOfDetection_Name">حلقة الاكتشاف</string>
     <string name="RingOfElements_Info">يوفر هذا الخاتم مقاومة للعناصر المختلفة مثل النار والكهرباء والغازات وغيرها. كما أنه يقلل من مدة الآثار السلبية.</string>
@@ -1035,7 +1035,7 @@
     <string name="Ring_Gems_11">العقيق</string>
     <string name="Ring_Info">هذا السوار المعدني مزين بجوهرة %s كبيرة تتلألأ في الظلام. من يدري ما هو تأثيرها عند ارتدائها؟</string>
     <string name="Ring_Info1">يمكنك ارتداء 2 خواتم فقط في وقت واحد</string>
-    <string name="Ring_Info2">خاتمك %1$s يضيق حول إصبعك بشكل مؤلم</string>
+    <string name="Ring_Info2">خاتمك {0} يضيق حول إصبعك بشكل مؤلم</string>
     <string name="Ring_Info3b">، ولأنه ملعون، لا تملك أي قوة لإزالته.</string>
     <string name="Roar_Name">زئير</string>
     <string name="RogueArmor_ACSpecial">قنبلة دخان</string>
@@ -1321,7 +1321,7 @@
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name">قزم غير ميت</string>
     <string name="Undead_Name_Objective">قزم ميت حي</string>
-    <string name="Using_Failed_Because_Magic">سحر قوي يمنعك من استخدام \&quot;%s\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">سحر قوي يمنعك من استخدام \&quot;{0:obj}\&quot;.</string>
     <string name="VertigoBuff_Info">الشعور بالدوار يجعل المشي في خط مستقيم أكثر صعوبة!</string>
     <string name="VertigoBuff_Name">دوار</string>
     <string name="VileEssence_Info">جوهر مركز من الفساد تم حصاده من عدو مهزوم. ينبض هذا الجوهر المظلم بطاقة خبيثة ويُقدّر كثيرًا في العمليات الكيميائية.</string>
@@ -1345,7 +1345,7 @@
     <string name="WandOfFlock_SheepBaa_2">باع.</string>
     <string name="WandOfFlock_SheepBaa_4">نحلة...</string>
     <string name="WandOfLightning_Name">عصا البرق</string>
-    <string name="WandOfMagicMissile_Desinchanted">لقد أزلت السحر من عصا الصواريخ السحرية واستخدمت جوهرها لترقية %s الخاص بك.</string>
+    <string name="WandOfMagicMissile_Desinchanted">لقد أزلت السحر من عصا الصواريخ السحرية واستخدمت جوهرها لترقية {0:obj} الخاص بك.</string>
     <string name="WandOfMagicMissile_Info">هذه العصا تطلق صواريخ من الطاقة السحرية النقية، مما يلحق ضرراً متوسطاً بالهدف.</string>
     <string name="WandOfPoison_Info1">لم يحدث شيء</string>
     <string name="WandOfRegrowth_Info">عندما تنتهي حياة ما، تبدأ حياة جديدة بالنمو... الدورة الأبدية لا تنتهي!</string>
@@ -1505,7 +1505,7 @@
     <string name="WndStory_Sewers">يقع الزنزانة مباشرة تحت المدينة، حيث تشكل مستوياته العليا نظام الصرف الصحي للمدينة. وباعتبارها اسمياً جزءاً من المدينة، فإن هذه المستويات ليست خطرة جداً. لن يسميها أحد مكاناً آمناً، لكنك على الأقل لن تضطر للتعامل مع الكثير من السحر الشرير هنا.</string>
     <string name="WndStory_Spiders">منذ سنوات عديدة مضت كان هناك منجم غني مليء بالحجارة السحرية. لكن عندما جفت عروق المعادن غادر عمال المناجم تاركين خلفهم شبكة واسعة من الأنفاق. في نهاية المطاف سكن هذا المكان العناكب. لكن حتى هذه المخلوقات الخطيرة الكامنة في الظلام لم تكن كافية لإخافة الشجعان والمجانين الذين يتوقون للكنوز التي قد توجد في المناجم. فمدى الخطر يتناسب دائماً مع كمية الشائعات التي تتحدث عن القطع الأثرية السحرية. ذات مرة تجولت ساحرة شريرة في الأنفاق محاولاً الهروب من الملاحقين. لكن الناس المتشائمون لم يجرؤوا على دخول الظلام. لذا قرروا الانتظار. لكنها لم تظهر أبداً. ربما وجدت الساحرة مخرجاً آخر، أو ربما تمكنت من التسلل بجانب الحراس... أو أنها هلكت محاطة بحفيف مخلوقات الظلام.</string>
     <string name="WndTilesKind_ClassicLook">مظهر كلاسيكي</string>
-    <string name="WndTradeItem_Bought">لقد اشتريت %1$s مقابل %2$d ذهبية</string>
+    <string name="WndTradeItem_Bought">لقد اشتريت {0:obj} مقابل {1} ذهبية</string>
     <string name="WndTradeItem_Buy">شراء بـ %dغ</string>
     <string name="WndTradeItem_SellAll">بيع الكل مقابل %dg</string>
     <string name="WndTradeItem_SellN">بيع %1$d مقابل %2$dغ</string>

@@ -19,7 +19,7 @@
     <string name="AboutScene_Translation">Fordította:</string>
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
     <string name="AboutScene_Txt_Intro">A NYRDS által készített Remixed Dungeon a Watabou eredeti, Pixel Dungeon nevű játéka alapján készült.</string>
-    <string name="Accuracy_Decreased">Miért gondoltam, hogy használhatok egy %s? Rossz eszköz, rossz kezek!</string>
+    <string name="Accuracy_Decreased">Miért gondoltam, hogy használhatok egy {0}? Rossz eszköz, rossz kezek!</string>
     <string name="Accuracy_DecreasedDoctor">Minden mozgás ezzel a(z) %s-sel az imperfekció elterjedését hozza létre. A Csonth saw-csal gyógyítom… ez fertőz.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">A csupasz kezek megfertőzik a technikámat. A Fűrész tiszta vágása nélkül a célzásom káoszba fullad.</string>
     <string name="Acidic_Desc">Ez a hatalmas pókszerű démoni teremtmény mindenképpen kerüli a közelharcot, messziről bénító fogazott tüskéket lő.</string>
@@ -75,9 +75,9 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="ArmorKit_Name">páncéljavító készlet</string>
     <string name="ArmorKit_SelectArmor">Válassz ki egy páncélt a fejlesztéshez</string>
     <string name="ArmorKit_Upgraded">Felhasználtad a páncéljavitó készletet hogy fejleszd a(z) %s-t</string>
-    <string name="Armor_EquipCursed">a(z) %s fájdalmasan összeszorít</string>
+    <string name="Armor_EquipCursed">a(z) {0} fájdalmasan összeszorít</string>
     <string name="Armor_Glyph">mágiajel</string>
-    <string name="Armor_Identify">már kitapasztaltad a(z) %1$s tárgyat, és sikerült beazonosítanod. Ez egy %2$s.</string>
+    <string name="Armor_Identify">már kitapasztaltad a(z) {0:obj} tárgyat, és sikerült beazonosítanod. Ez egy {1}.</string>
     <string name="Armor_Incompatible">A különböző mágiák találkozása eltávolított a mágiajelet erről a páncélról.</string>
     <string name="Armor_Info1">Ez a(z) %1$s sebzés elnyelést biztosít támadásonként \&quot;%2$d\&quot; pontig.</string>
     <string name="Armor_Info2">\n\nA nem megfelelő erőd miatt csökken a mozgási sebességed és a védelmi képességed.</string>
@@ -94,7 +94,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="ArmoredStatue_Name">élő szobrot</string>
     <string name="ArmoredStatue_Name_Objective">Élő szobrot</string>
     <string name="Artifact_Limit">Csak 2 relikviát viselhetsz egyszerre.</string>
-    <string name="AttackDelay_Increased">Nem tudom így használni: %s. Lassú csapások, nehéz lélegzet...</string>
+    <string name="AttackDelay_Increased">Nem tudom így használni: {0:obj}. Lassú csapások, nehéz lélegzet...</string>
     <string name="Attack_Cooldown">Támadási késleltetés</string>
     <string name="Attack_Range">Támadási távolság</string>
     <string name="AwarenessBuff_Info">Az érzékek hegyeződtek, így nagyobb tudatosságot adva a környezetről.</string>
@@ -234,7 +234,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BellaNPC_Name_Objective">Bella</string>
     <string name="BellaNPC_No">Nem, nem veled.</string>
     <string name="BellaNPC_Yes_End_Game">Simán! (játék vége)</string>
-    <string name="Belongings_CantWearBoth">Nem tudod egyszerre %1$s és %2$s felszerelni!</string>
+    <string name="Belongings_CantWearBoth">Nem tudod egyszerre {0:obj} és {1:obj} felszerelni!</string>
     <string name="Belongings_Name">hátizsák</string>
     <string name="BishopNPC_Desc">A Szent Templom Püspöke, a Mélység Mikulása</string>
     <string name="BishopNPC_Gender">masculine</string>
@@ -359,7 +359,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BurningFist_Gender">masculine</string>
     <string name="BurningFist_Name">lángoló ököl</string>
     <string name="BurningFist_Name_Objective">lángoló ököl</string>
-    <string name="Burning_Burns">%s elégett!</string>
+    <string name="Burning_Burns">{0} elégett!</string>
     <string name="Burning_Death">Halálra égtél...</string>
     <string name="CagedKobold_Desc">Egy kobold, ketrecben.</string>
     <string name="CagedKobold_Gender">masculine</string>
@@ -451,7 +451,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="ChaosCrystal_Name_1">Kaotikus Kristály</string>
     <string name="ChaosCrystal_Name_2">Káosz kristály</string>
     <string name="ChaosCrystal_Prompt">Válassz helyet a Káosz Jelének</string>
-    <string name="ChaosCrystal_ScrollFused">A kristályt elnyelte a rúna ami a tekercsen volt, és egy %s lett belőle.</string>
+    <string name="ChaosCrystal_ScrollFused">A kristályt elnyelte a rúna ami a tekercsen volt, és egy {0} lett belőle.</string>
     <string name="ChaosCrystal_SelectForFuse">Válassz tárgyat a Káosz Kristály behelyezéséhez</string>
     <string name="ChaosCrystal_ShieldFused">A kristály egyesült a pajzsoddal, és felvette a káosz formáját.</string>
     <string name="ChaosCrystal_StaffFused">A kristály elnyelte a pálcád és egy Varázsbot alakját vette át</string>
@@ -488,7 +488,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Char_Name">szörny</string>
     <string name="Char_Name_Objective">szörny</string>
     <string name="Char_OutParalysis">A fájdalom kizökkentette %s-t a bénulásból</string>
-    <string name="Char_SmbMissed">%1$s %2$s %3$s támadását.</string>
+    <string name="Char_SmbMissed">{0} {1} {2} támadását.</string>
     <string name="Char_StaAmok">tombol</string>
     <string name="Char_StaBleeding">vérzés</string>
     <string name="Char_StaCrippled">megnyomorítva</string>
@@ -507,7 +507,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Char_StaVision">látomás</string>
     <string name="Char_Stole">{0} ellopta: {1:obj} innen: {2:abl}!</string>
     <string name="Char_Stole_p2">{0} elloptál: {1:obj} innen: egy {2:abl}!</string>
-    <string name="Char_YouMissed">%1$s %2$s a támadásodat.</string>
+    <string name="Char_YouMissed">{0} {1} a támadásodat.</string>
     <string name="ChargrilledMeat_Info">Úgy néz ki mint egy jó steak.</string>
     <string name="ChargrilledMeat_Name">Rostonsült hús</string>
     <string name="CharmBuff_Info">Elbájolta az elmét és a testet!</string>
@@ -786,7 +786,7 @@ Micsoda Maszk! Mennyi Álca! Wow!</string>
     <string name="Entanglement_Txt">Lekötő %s</string>
     <string name="EquipableItem_ACEquip">FELVESZ</string>
     <string name="EquipableItem_ACUnequip">LEVESZ</string>
-    <string name="EquipableItem_Unequip">Nem tudsz megszabadulni az elátkozott %s-tól/-től!</string>
+    <string name="EquipableItem_Unequip">Nem tudsz megszabadulni az elátkozott {0:obj}-tól/-től!</string>
     <string name="Exhumation_Info">Egy sír felnyitása általában baljós művelet, de nem nagy ügy annak, aki maga a Halál szolgája. Sötét Rituálé elvégzésekor nagy az esélye (és ez az esély a nő a végrehajtó gyakorlatával), hogy uralma alá hajtsa a az itt elhunyt lelket.</string>
     <string name="Exhumation_Name">Sírfelbontás</string>
     <string name="Exhumation_NoGrave">Itt nincs sír hogy elvégezd a Sírfelbontást.</string>
@@ -799,7 +799,7 @@ Micsoda Maszk! Mennyi Álca! Wow!</string>
     <string name="ExplodingSkull_Name_Objective">robbanó koponya</string>
     <string name="Eye_Desc">Ezt a démont úgy is ismerik mint a \&quot;gyűlölet gömbje\&quot;, mivel amikor megpillant egy ellenséget, azonnal halálsugarat bocsájt ki rá, attól függetlenül, hogy a közelben van e szövetségese vagy sem, így ilyenkor gyakran azokat is megsebzi.</string>
     <string name="Eye_Gender">neuter</string>
-    <string name="Eye_Kill">%s halálsugara megölt téged...</string>
+    <string name="Eye_Kill">{0} halálsugara megölt téged...</string>
     <string name="Eye_Name">gonosz szem</string>
     <string name="Eye_Name_Objective">gonosz szem</string>
     <string name="Facilitations_Descriptions_0">A mutánsok mindig is megvetéssel és félelemmel vannak kezelve, de az éhség hiánya újra megadja a felső windőt, most a pincék mélyeinek legyőzésében.</string>
@@ -853,7 +853,7 @@ Ez a maszk azonban csak dekoratív célt szolgál.</string>
     <string name="FrostAuraBuff_Name">Fagyos Aura</string>
     <string name="FrostBuff_Info">Lemeszett állapotban, nem tud semmilyen cselekvést tenni.</string>
     <string name="FrostBuff_Name">Fagyott</string>
-    <string name="Frost_Shatter">A hideg miatt a(z) %s összetörött!</string>
+    <string name="Frost_Shatter">A hideg miatt a(z) {0} összetörött!</string>
     <string name="Froth_ArrowInKnee">Én is kalandor voltam, mint te,\nDe aztán eltalált egy nyíl a térdem...</string>
     <string name="FrozenCarpaccio_Info">Ez darab fagyott nyers hús. Az egyetlen hogy megedd az hogy vékony szeleteket vágsz belőle és ez meglepően jó.</string>
     <string name="FrozenCarpaccio_Info1">Látod hogy a kezed láthatatlanná válik!</string>
@@ -1199,7 +1199,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Item_Info">kovácsolt</string>
     <string name="Item_Info2">valami</string>
     <string name="Item_Name">kovácsolt</string>
-    <string name="Item_PackFull">A táskád tele van %s-t nem tudod eltenni</string>
+    <string name="Item_PackFull">A táskád tele van {0} nem tudod eltenni</string>
     <string name="JarOfSouls_Desc">A ragyogó szemei a koponyának amelyet az öreg palackra festettek, valamint a furcsa energia amit magából áraszt, teljesen kikészít.</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">Lelkekkel teli üveg</string>
@@ -1225,7 +1225,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="Keyring_Name">kulcskarika</string>
     <string name="KindOfBow_ChooseArrows">NYILAK KIVÁLASZTÁSA</string>
     <string name="KindOfBow_SelectArrowKind">Milyen nyilvakat használjak?</string>
-    <string name="KindOfWeapon_EquipCursed">Megrezzensz amikor a markod akaratlanul kezdi el szóritani a(z) %s-t</string>
+    <string name="KindOfWeapon_EquipCursed">Megrezzensz amikor a markod akaratlanul kezdi el szóritani a(z) {0:obj}</string>
     <string name="King_Defense">kivédve</string>
     <string name="King_Desc">Az utolső törp király az élet és a halál működéséről szerzett alapos tudásáról volt ismert. Meggyőzte a hűséges követőit hogy vegyenek részt egy szertartáson, ami által örök fiatalságot fognak kapni. A szertartás végeztével a király volt az egyetlen aki megkapta ezt - egy sereg élőhalott csontvázzal egyetemben.</string>
     <string name="King_Gender">masculine</string>
@@ -1448,7 +1448,7 @@ Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="MissileWeapon_Yes">Igen, tudom mit csinálok</string>
     <string name="MobAi_status">Ez a(z) %1$s %2$s</string>
     <string name="Mob_Attacking">Számold ezt a {0:obj} halottnak!</string>
-    <string name="Mob_Cannot_Be_Pet">Túl erős a(z) \&quot;%s\&quot; akarata hogy irányítsd!</string>
+    <string name="Mob_Cannot_Be_Pet">Túl erős a(z) \&quot;{0}\&quot; akarata hogy irányítsd!</string>
     <string name="Mob_CantDoIt">Nem tudom megtenni. Apró mancsaim vannak.</string>
     <string name="Mob_Desc">Hamarosan valódi leírás kerül ide!</string>
     <string name="Mob_Died">Hallod hogy valami meghalt a távolban </string>
@@ -1456,8 +1456,8 @@ Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="Mob_GoingTo">Már megy!</string>
     <string name="Mob_Guarding">Ezt a helyet őrzöm!</string>
     <string name="Mob_ItemUse">%1$s használja %2$s</string>
-    <string name="Mob_PetDied">A háziállatod meghalt: %s</string>
-    <string name="Mob_ReadyForOrder">%skészen áll a parancsodra.</string>
+    <string name="Mob_PetDied">A háziállatod meghalt: {0}</string>
+    <string name="Mob_ReadyForOrder">{0}készen áll a parancsodra.</string>
     <string name="Mob_StaAmokStatus">Ez a(z) %1$s ámokfutásba kezdett.</string>
     <string name="Mob_StaControlledStatus"> %s - átkozott megszállás alatt</string>
     <string name="Mob_StaFleeingStatus">Ez a %s menekül</string>
@@ -1483,7 +1483,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Mods_RestartRequired">Újraindítás szükséges</string>
     <string name="Monk_Defense">hárított</string>
     <string name="Monk_Desc">Ezek a szerzetesek fanatikusok, akik arra szentelték az életüket hogy a városuk titkait védjék minden idegentől. Nem használnak semmilyen fegyvert vagy páncélt, kizárolag a pusztakezes harcra támaszkodnak.</string>
-    <string name="Monk_Disarm">%1$s kiütötte a %2$st a kezedből!</string>
+    <string name="Monk_Disarm">{0} kiütötte a {1:obj}t a kezedből!</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">törp szerzetes</string>
     <string name="Monk_Name_Objective">törp szerzetes</string>
@@ -1577,7 +1577,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="PetInventory_ACGiveToPet">ADÁS KISÁLLATNAK</string>
     <string name="PetInventory_ACTakeFromPet">ELVÉTEL KISÁLLATTÓL</string>
     <string name="PetInventory_CantGiveEquipped">Nem adható fel szerelt tárgy</string>
-    <string name="PetInventory_GaveItem">%1$s átadva %2$s-nek</string>
+    <string name="PetInventory_GaveItem">{0:obj} átadva {1}-nek</string>
     <string name="PetInventory_GiveAll">Mindet odaad</string>
     <string name="PetInventory_GiveN">Adás %d</string>
     <string name="PetInventory_GiveToPet">Adás kisállatnak</string>
@@ -1588,7 +1588,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="PetInventory_TakeN">Elvétel %d</string>
     <string name="PetInventory_Title">Kisállat raktára</string>
     <string name="PetInventory_TooFar">Túl messze a kisállattól</string>
-    <string name="PetInventory_TookItem">%1$s elvéve %2$s-tól</string>
+    <string name="PetInventory_TookItem">{0:obj} elvéve {1}-tól</string>
     <string name="PetInventory_ViewManage">Kezelés</string>
     <string name="Pickaxe_ACMine">BÁNYÁSZÁS</string>
     <string name="Pickaxe_Gender">feminine</string>
@@ -1824,22 +1824,22 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="RegenerationBuff_Name">Természetes regeneráció</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Összeomlott a játék...\n Sajnáljuk.\nKérlek küldd el részünkre a jelentést!</string>
     <string name="ResultDescriptions_Bleeding">A(z) %d. szinten kivéreztél.</string>
-    <string name="ResultDescriptions_Boss">A(z) %1$s végzett veled a(z) %2$d szinten.</string>
+    <string name="ResultDescriptions_Boss">A(z) {0} végzett veled a(z) {1} szinten.</string>
     <string name="ResultDescriptions_Burning">A(z) %d. szinten halálra égtél.</string>
     <string name="ResultDescriptions_Fall">A halálba zuhantál a %d. szinten</string>
     <string name="ResultDescriptions_Gas">A(z) %d. szinten mérgező gáz végzett veled.</string>
-    <string name="ResultDescriptions_Glyph">A(z) %1$s végzett veled a(z) %2$d szinten.</string>
+    <string name="ResultDescriptions_Glyph">A(z) {0} végzett veled a(z) {1} szinten.</string>
     <string name="ResultDescriptions_Hunger">A(z) %d. szinten éhen haltál.</string>
     <string name="ResultDescriptions_Immured">Maguk alá temettek a kövek a %d. szinten</string>
-    <string name="ResultDescriptions_Mob">%1$s végzett veled a(z) %2$d szinten.</string>
+    <string name="ResultDescriptions_Mob">{0} végzett veled a(z) {1} szinten.</string>
     <string name="ResultDescriptions_Necromancy">Kiégett az életenergia a %d szinten próbálva összetettekkel élni</string>
     <string name="ResultDescriptions_Necrotism">
 %d. szinten elhunyt Nekrotizmus által</string>
     <string name="ResultDescriptions_Ooze">Egy maró massza ölt meg a %d. szinten</string>
     <string name="ResultDescriptions_Poison">A(z) %d. szinten méreg végzett veled.</string>
-    <string name="ResultDescriptions_Trap">A(z) %1$s kisülése végzett veled a(z) %2$d. szinten.</string>
+    <string name="ResultDescriptions_Trap">A(z) {0} kisülése végzett veled a(z) {1}. szinten.</string>
     <string name="ResultDescriptions_Unknown">Titokzatos körülmények közt meghalt a %d szinten</string>
-    <string name="ResultDescriptions_Wand">A(z) %1$s végzett veled a(z) %2$d. szinten.</string>
+    <string name="ResultDescriptions_Wand">A(z) {0:obj} végzett veled a(z) {1}. szinten.</string>
     <string name="ResultDescriptions_Win">Megszerezted Yendor Amulettjét</string>
     <string name="RingOfAccuracy_Info">Ez a gyűrű növeli az esélyét annak hogy eltaláld az ellenfeled.</string>
     <string name="RingOfAccuracy_Name">Pontosság Gyűrűje</string>
@@ -1886,10 +1886,10 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Ring_Identify">Most már eléggé kiismerted a %1$s-t amit hordasz hogy azonosítani tudd. Ez egy %2$s.</string>
     <string name="Ring_Info">A fém gyűrűt egy hatalmas %s ékkő ékesíti ami káprázatosan ragyog a sötétben. Ki tudja hogy mi történik ha felveszed?</string>
     <string name="Ring_Info1">Egyszerre 2 gyűrűt tudsz hordani.</string>
-    <string name="Ring_Info2">A %s amit hordani kezdtél fájdalmasan szorult rá az ujjadra.</string>
-    <string name="Ring_Info3a">%1$s\n\nA(z) %2$s ami az ujjadon van %3$s</string>
+    <string name="Ring_Info2">A {0} amit hordani kezdtél fájdalmasan szorult rá az ujjadra.</string>
+    <string name="Ring_Info3a">{0}\n\nA(z) {1} ami az ujjadon van {2}</string>
     <string name="Ring_Info3b">és mivel átkozott, nem áll módodban levenni azt.</string>
-    <string name="Ring_Info4">%1$s \n\nÚgy érzed valami féle rosszindulatú varázslat lakozik a(z) %2$sban/ben.</string>
+    <string name="Ring_Info4">{0} \n\nÚgy érzed valami féle rosszindulatú varázslat lakozik a(z) {1}ban/ben.</string>
     <string name="Ring_Name">%s gyűrű</string>
     <string name="Roar_Info">A hatalmas üvítés biztosan meginti az ellenségeidet és bátorítja az szövetségeseket.</string>
     <string name="Roar_Name">Üvöltés</string>
@@ -2116,7 +2116,7 @@ egy másik helyre a szinten. </string>
     <string name="ShortSword_Info">Ez valóban egész rövid, csak néhány centivel hosszabb mint egy tőr.</string>
     <string name="ShortSword_Name">rövidkard</string>
     <string name="ShortSword_NotBoomerang">nem tudsz így fejleszteni boomerangot</string>
-    <string name="ShortSword_Reforged">belekovácsoltad a rövidkardot és így feljavítottad ezt: %s</string>
+    <string name="ShortSword_Reforged">belekovácsoltad a rövidkardot és így feljavítottad ezt: {0:obj}</string>
     <string name="ShortSword_Select">Válassz ki a fegyvert a fejlesztéshez</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Csillag formájú fém darabok borotva éles pengékkel amelyek szignifikáns sérülést tudnak okozni a célpontnak. Nagyon gyorsan lehet egymás után dobálni őket.</string>
@@ -2269,7 +2269,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="StunBuff_Name">Kábult</string>
     <string name="Stylus_ACInscribe">RÁÍR</string>
     <string name="Stylus_Info">Ez a misztikus toll valami féle sötét, rendkívül kemény kőből készült. Használatával különféle írásjeleket és rúnákat tudsz írni, de nincs hatalmad eldönteni hogy mit írj, a toll dönti el neked.</string>
-    <string name="Stylus_Inscribed">%1$s-t írtál a(z) %2$s-ra/re</string>
+    <string name="Stylus_Inscribed">{0:obj} írtál a(z) {1:obj}-ra/re</string>
     <string name="Stylus_Name">misztikus toll</string>
     <string name="Stylus_SelectArmor">Válassz ki egy tárgyat amire írni fogsz</string>
     <string name="Succubus_Desc">A szukkubuszok démonok amik csábító női alakban jelennek meg (enyhén gót beütéső cicababaként). A varázserejét használva, a szukkubusz bármilyen hőst el tud csábítani, aki ezáltal képtelen lesz támadni ameddig a hatás aktív.</string>
@@ -2398,7 +2398,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="Ushanka_Info">Egy meleg és kényelmes ushanka sapka, amit egy előkelő piros csillaggal díszítettek. A tökéletes társa a gonosz és a hideg kazamata ellen harcoló bajtársnak.</string>
     <string name="Ushanka_Name">Usanka</string>
     <string name="Using_Failed_Because_Blind">Nem használhatod a \&quot;%s\&quot; -t miközben nem látsz</string>
-    <string name="Using_Failed_Because_Magic">Egy erős mágia meggátol hogy használd a(z) %s-t.</string>
+    <string name="Using_Failed_Because_Magic">Egy erős mágia meggátol hogy használd a(z) {0:obj}.</string>
     <string name="VampireSkull_Info">Ez a maszk egy igaz vámpír koponyájából készült. Sőt, ez maga egy vámpír koponya...egy nagyfejű vámpíré. Ijesztő.</string>
     <string name="VampireSkull_Name">Vámpír koponya</string>
     <string name="VertigoBuff_Info">A szédüléstől nehezebb egyenesen járni!</string>
@@ -2459,7 +2459,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="WandOfLightning_Info1">Megölted magad a saját Villámlás Pálcájával...</string>
     <string name="WandOfLightning_Name">A Villámlás Pálcája</string>
     <string name="WandOfMagicMissile_ACDisenchant">VARÁZSTALANÍTÁS</string>
-    <string name="WandOfMagicMissile_Desinchanted">varázstalanítottad a Mágikus Lövedék Pálcát, és esszenciájával fejlesztetted ezt:  %s</string>
+    <string name="WandOfMagicMissile_Desinchanted">varázstalanítottad a Mágikus Lövedék Pálcát, és esszenciájával fejlesztetted ezt:  {0:obj}</string>
     <string name="WandOfMagicMissile_Info">Ez a pálca tiszta mágikus energiából álló lövedéket lő ki magábol, amely mérsékelt sebzést okoz a célpont teremtmények.</string>
     <string name="WandOfMagicMissile_Info1">Megölted magad a saját Mágikus Lövedék Pálcájával...</string>
     <string name="WandOfMagicMissile_Name">A Mágikus Lövedék Pálcája</string>
@@ -2526,7 +2526,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="WaterOfTransmutation_Info">A kút vizéből sugárzik a változás ereje. Dobj bele egy tárgyat és a kút átváltoztatja azt valami mássá.</string>
     <string name="WeaknessBuff_Info">Gyengeség vonja meg a testet, így könnyebb célponttá válik.</string>
     <string name="WeaknessBuff_Name">Legyengült</string>
-    <string name="Weapon_Identify">Eléggé megismerted a %1$s-ed. Ez egy %2$s.</string>
+    <string name="Weapon_Identify">Eléggé megismerted a {0:obj}-ed. Ez egy {1}.</string>
     <string name="Weapon_Incompatible">A különféle mágiák ellenhatása törölte a varázst erről a fegyverről!</string>
     <string name="Web_Info">Itt mindent vastag pókháló takar.</string>
     <string name="Weightstone_ACApply">ELFOGAD</string>
@@ -2808,17 +2808,17 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;%1$s\&quot; \n\&
     <string name="WndTilesKind_NewLook">Új kinézet</string>
     <string name="WndTilesKind_Title">Még csak egy dolog:</string>
     <string name="WndTilesKind_text">Készen állsz belépni egy elvarázsolt Barlangba, de most te döntesz, hogyan nézed meg:\n Szeretnéd modern pseudo 3d-ben vagy klasszikus lapos nézetben?\nKésőbb a játék beállításai menüjében megváltoztathatod.</string>
-    <string name="WndTradeItem_Bought">Vettél egy %1$s-t %2$daranyért</string>
+    <string name="WndTradeItem_Bought">Vettél egy {0:obj} {1}aranyért</string>
     <string name="WndTradeItem_Buy">Vedd meg %daranyért</string>
     <string name="WndTradeItem_BuyAll">Összes megvétele %d g- ért</string>
     <string name="WndTradeItem_BuyN">Vegyél egy %1$d-t %2$daranyért</string>
     <string name="WndTradeItem_Cancel">Hagyjuk</string>
-    <string name="WndTradeItem_Sale">Eladó: %1$s-%2$darany</string>
+    <string name="WndTradeItem_Sale">Eladó: {0}-{1}arany</string>
     <string name="WndTradeItem_Sell">Add el %daranyért</string>
     <string name="WndTradeItem_Sell1">Addj el 1-et %daranyért</string>
     <string name="WndTradeItem_SellAll">Add el mind %daranyért</string>
     <string name="WndTradeItem_SellN">Eladod %1$d %2$d g-ért?</string>
-    <string name="WndTradeItem_Sold">Eladtál egy %1$s-t %2$daranyért</string>
+    <string name="WndTradeItem_Sold">Eladtál egy {0:obj} {1}aranyért</string>
     <string name="WndWandmaker_Battle">Csata pálca</string>
     <string name="WndWandmaker_Farawell">Sok sikert a kalandjaid során, %s!</string>
     <string name="WndWandmaker_Message">Oh, látom sikerrel jártál! Remélem nem okozott túl nagy gondot. Ahogy ígértem, választhatsz egyet a kiváló minőségű pálcáim közül.</string>

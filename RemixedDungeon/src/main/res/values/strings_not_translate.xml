@@ -25,7 +25,7 @@
     <string name = "Mod_Link" translatable="false"></string>
 
 
-    <string name="Mob_Yell" translatable="false">%1$s: \"%2$s\"</string>
+    <string name="Mob_Yell" translatable="false">{0}: \"{1}\"</string>
 
     <string name="AboutScene_Code_Names" translatable="false">Watabou &amp; NYRDS</string>
     <string name="AboutScene_Graphics_Names" translatable="false">Watabou  &amp; NYRDS &amp; ThEnigma314 &amp; Pavel Provotorov</string>

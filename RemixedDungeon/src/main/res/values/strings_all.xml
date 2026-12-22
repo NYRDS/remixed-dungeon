@@ -21,7 +21,7 @@
     <string name="AboutScene_Translation">Localization by:</string>
     <string name="AboutScene_Translation_Names">NYRDS &amp;amp; Omen267901</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon by NYRDS based on Pixel Dungeon Source by Watabou.</string>
-    <string name="Accuracy_Decreased">Why\'d I think I could use a %s? Wrong tool, wrong hands!</string>
+    <string name="Accuracy_Decreased">Why\'d I think I could use a {0}? Wrong tool, wrong hands!</string>
     <string name="Accuracy_DecreasedDoctor">Every swing of this %s spreads imperfection. My Bone Saw cures… this infects.</string>
     <string name="Accuracy_DecreasedDoctorBareHands">Bare hands infect my technique. Without the Saw\'s clean cut, my aim festers into chaos.</string>
 
@@ -83,9 +83,9 @@
     <string name="ArmorKit_Name">armor kit</string>
     <string name="ArmorKit_SelectArmor">Select an armor to upgrade</string>
     <string name="ArmorKit_Upgraded">You applied the armor kit to upgrade your %s</string>
-    <string name="Armor_EquipCursed">your %s constricts around you painfully</string>
+    <string name="Armor_EquipCursed">your {0} constricts around you painfully</string>
     <string name="Armor_Glyph">glyph</string>
-    <string name="Armor_Identify">you are now familiar enough with your %1$s to identify it. It is %2$s.</string>
+    <string name="Armor_Identify">you are now familiar enough with your {0:obj} to identify it. It is {1}.</string>
     <string name="Armor_Incompatible">Interaction of different types of magic has erased the glyph on this armor!</string>
     <string name="Armor_Info1">This %1$s provides damage absorption up to \&quot;%2$d\&quot;  points per attack.</string>
     <string name="Armor_Info2">\n\nBecause of your inadequate strength your movement speed and defense skill is decreased. </string>
@@ -102,7 +102,7 @@
     <string name="ArmoredStatue_Name">animated statue</string>
     <string name="ArmoredStatue_Name_Objective">animated statue</string>
     <string name="Artifact_Limit">You can only wear 2 artifacts at a time.</string>
-    <string name="AttackDelay_Increased">Can’t wield the %s like this. Slow swings, heavy breaths…</string>
+    <string name="AttackDelay_Increased">Can’t wield the {0:obj} like this. Slow swings, heavy breaths…</string>
     <string name="Attack_Cooldown">Attack cooldown</string>
     <string name="Attack_Range">Attack range</string>
     <string name="AwarenessBuff_Info">The senses have sharpen, giving more awareness of the surroundings.</string>
@@ -241,7 +241,7 @@
     <string name="BellaNPC_Name_Objective">Bella</string>
     <string name="BellaNPC_No">No, not with you</string>
     <string name="BellaNPC_Yes_End_Game">Sure (End game)</string>
-    <string name="Belongings_CantWearBoth">You can\'t equip %1$s and %2$s at same time!</string>
+    <string name="Belongings_CantWearBoth">You can\'t equip {0:obj} and {1:obj} at same time!</string>
     <string name="Belongings_Name">backpack</string>
     <string name="Backpack_Name">backpack</string>
     <string name="BishopNPC_Desc">Bishop of the Holy Church of Santa the Depth Lord</string>
@@ -380,7 +380,7 @@
     <string name="BurningFist_Gender">masculine</string>
     <string name="BurningFist_Name">burning fist</string>
     <string name="BurningFist_Name_Objective">burning fist</string>
-    <string name="Burning_Burns">%s burns up!</string>
+    <string name="Burning_Burns">{0} burns up!</string>
     <string name="Burning_Death">You burned to death...</string>
     <string name="CagedKobold_Desc">A kobold, in a cage.</string>
     <string name="CagedKobold_Gender">masculine</string>
@@ -472,7 +472,7 @@
     <string name="ChaosCrystal_Name_1">Chaotic Crystal</string>
     <string name="ChaosCrystal_Name_2">Chaos Crystal</string>
     <string name="ChaosCrystal_Prompt">Choose place to set Chaos Mark</string>
-    <string name="ChaosCrystal_ScrollFused">Crystal absorbed by rune inscribed on scroll, and now it is a %s</string>
+    <string name="ChaosCrystal_ScrollFused">Crystal absorbed by rune inscribed on scroll, and now it is a {0}</string>
     <string name="ChaosCrystal_SelectForFuse">Choose item to fuse Chaos Crystal in</string>
     <string name="ChaosCrystal_ShieldFused">The crystal fused with your shield, and it took the chaos form.</string>
     <string name="ChaosCrystal_StaffFused">Crystal absorbs your wand, and took the form of a Staff</string>
@@ -524,7 +524,7 @@
     <string name="Char_Name">mob</string>
     <string name="Char_Name_Objective">mob</string>
     <string name="Char_OutParalysis">The pain snapped %s out of paralysis</string>
-    <string name="Char_SmbMissed">%1$s %2$s %3$s\'s attack</string>
+    <string name="Char_SmbMissed">{0} {1} {2}\'s attack</string>
     <string name="Char_StaAmok">amok</string>
     <string name="Char_StaBleeding">bleeding</string>
     <string name="Char_StaCrippled">crippled</string>
@@ -548,7 +548,7 @@
     <string name="Char_Stole_m">@string/Char_Stole</string>
     <string name="Char_Stole_f">@string/Char_Stole</string>
     <string name="Char_Stole_n">@string/Char_Stole</string>
-    <string name="Char_YouMissed">%1$s %2$s your attack</string>
+    <string name="Char_YouMissed">{0} {1} your attack</string>
     <string name="ChargrilledMeat_Info">It looks like a decent steak.</string>
     <string name="ChargrilledMeat_Name">chargrilled meat</string>
     <string name="CharmBuff_Info">The mind and body was charmed!</string>
@@ -826,7 +826,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Entanglement_Txt">%s of entanglement</string>
     <string name="EquipableItem_ACEquip">EQUIP</string>
     <string name="EquipableItem_ACUnequip">UNEQUIP</string>
-    <string name="EquipableItem_Unequip">You can\'t remove cursed %s!</string>
+    <string name="EquipableItem_Unequip">You can\'t remove cursed {0:obj}!</string>
     <string name="Exhumation_Info">Opening the tomb is a sinister act on it own, but not enough for someone serving Death itself. Performer of this Dark Ritual has a great chance (and it will grow with the performer\'s mastery) to subdue a poor soul of one lying here.</string>
     <string name="Exhumation_Name">Exhumation</string>
     <string name="Exhumation_NoGrave">There is no grave here to perform an Exhumation.</string>
@@ -839,7 +839,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ExplodingSkull_Name_Objective">exploding skull</string>
     <string name="Eye_Desc">One of this demon\'s other names is \&quot;orb of hatred\&quot;, because when it sees an enemy, it uses its deathgaze recklessly, often ignoring its allies and wounding them.</string>
     <string name="Eye_Gender">neuter</string>
-    <string name="Eye_Kill">%s\'s deathgaze killed you...</string>
+    <string name="Eye_Kill">{0}\'s deathgaze killed you...</string>
     <string name="Eye_Name">evil eye</string>
     <string name="Eye_Name_Objective">evil eye</string>
     <string name="Facilitations_Descriptions_0">Mutants have always been treated with contempt and fear, but the absence of hunger will once again give you superiority, this time in conquering the depths of the dungeon.</string>
@@ -893,7 +893,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="FrostAuraBuff_Name">Frost Aura</string>
     <string name="FrostBuff_Info">Frozen solid preventing from making any actions at all.</string>
     <string name="FrostBuff_Name">Frozen</string>
-    <string name="Frost_Shatter">The cold causes %s to shatter!</string>
+    <string name="Frost_Shatter">The cold causes {0} to shatter!</string>
     <string name="Froth_ArrowInKnee">I used to be an adventurer like you,\nBut then i took an arrow in the knee...</string>
     <string name="FrozenCarpaccio_Info">It\'s a piece of frozen raw meat. The only way to eat it is by cutting thin slices of it. And this way it\'s surprisingly good.</string>
     <string name="FrozenCarpaccio_Info1">You see your hands turn invisible!</string>
@@ -1242,7 +1242,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Item_Info">smth</string>
     <string name="Item_Info2">something</string>
     <string name="Item_Name">smth</string>
-    <string name="Item_PackFull">Your pack is too full for the %s</string>
+    <string name="Item_PackFull">Your pack is too full for the {0}</string>
     <string name="JarOfSouls_Desc">The glowing eyes of a skull depicted on this old jar, as well as the strange energy it emits, makes you feel uneasy.</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">jar of souls</string>
@@ -1272,7 +1272,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Keyring_Name">key ring</string>
     <string name="KindOfBow_ChooseArrows">CHOOSE ARROWS</string>
     <string name="KindOfBow_SelectArrowKind">Which arrows should I use?</string>
-    <string name="KindOfWeapon_EquipCursed">you wince as your grip involuntarily tightens around your %s</string>
+    <string name="KindOfWeapon_EquipCursed">you wince as your grip involuntarily tightens around your {0:obj}</string>
     <string name="King_Defense">parried</string>
     <string name="King_Desc">The last king of dwarves was known for his deep understanding of the processes of life and death. He had persuaded members of his court to participate in a ritual, that should have granted them eternal youthfulness. In the end he was the only one who got it - and an army of undead as a bonus.</string>
     <string name="King_Gender">masculine</string>
@@ -1519,7 +1519,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MissileWeapon_Yes">Yes, I know what I\'m doing</string>
     <string name="MobAi_status">This %1$s is %2$s</string>
     <string name="Mob_Attacking">Count this {0:obj} as dead!</string>
-    <string name="Mob_Cannot_Be_Pet">The will of a \&quot;%s\&quot; is to strong to control!</string>
+    <string name="Mob_Cannot_Be_Pet">The will of a \&quot;{0}\&quot; is to strong to control!</string>
     <string name="Mob_CantDoIt">I can\'t do it. I have little paws.</string>
     <string name="Mob_Desc">Real description is coming soon!</string>
     <string name="Mob_Died">You hear something died in the distance</string>
@@ -1527,8 +1527,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mob_GoingTo">Already going!</string>
     <string name="Mob_Guarding">Guarding this place!</string>
     <string name="Mob_ItemUse">%1$s uses %2$s</string>
-    <string name="Mob_PetDied">Your pet died: %s</string>
-    <string name="Mob_ReadyForOrder">%s ready for your order.</string>
+    <string name="Mob_PetDied">Your pet died: {0}</string>
+    <string name="Mob_ReadyForOrder">{0} ready for your order.</string>
     <string name="Mob_StaAmokStatus">This %1$s is running amok</string>
     <string name="Mob_StaControlledStatus">This %s is under unholy possession</string>
     <string name="Mob_StaFleeingStatus">This %s is fleeing</string>
@@ -1555,7 +1555,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mods_RestartRequired">Restart required</string>
     <string name="Monk_Defense">parried</string>
     <string name="Monk_Desc">These monks are fanatics, who devoted themselves to protecting their city\'s secrets from all aliens. They don\'t use any armor or weapons, relying solely on the art of hand-to-hand combat.</string>
-    <string name="Monk_Disarm">%1$s has knocked the %2$s from your hands!</string>
+    <string name="Monk_Disarm">{0} has knocked the {1:obj} from your hands!</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">dwarf monk</string>
     <string name="Monk_Name_Objective">dwarf monk</string>
@@ -1651,7 +1651,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PetInventory_ACGiveToPet">GIVE TO PET</string>
     <string name="PetInventory_ACTakeFromPet">TAKE FROM PET</string>
     <string name="PetInventory_CantGiveEquipped">Cannot give equipped item</string>
-    <string name="PetInventory_GaveItem">Gave %1$s to %2$s</string>
+    <string name="PetInventory_GaveItem">Gave {0:obj} to {1}</string>
     <string name="PetInventory_GiveAll">Give all</string>
     <string name="PetInventory_GiveN">Give %d</string>
 
@@ -1663,7 +1663,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PetInventory_TakeN">Take %d</string>
     <string name="PetInventory_Title">Pet Inventory</string>
     <string name="PetInventory_TooFar">Too far from pet</string>
-    <string name="PetInventory_TookItem">Took %1$s from %2$s</string>
+    <string name="PetInventory_TookItem">Took {0:obj} from {1}</string>
     <string name="PetInventory_ViewManage">Manage</string>
     <string name="Pickaxe_ACMine">MINE</string>
     <string name="Pickaxe_Gender">feminine</string>
@@ -1898,21 +1898,21 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RegenerationBuff_Name">Natural Regeneration</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Our game crashed...\n Sorry.\nPlease sent crash report to help us fix it.</string>
     <string name="ResultDescriptions_Bleeding">Bled to death on level %d</string>
-    <string name="ResultDescriptions_Boss">Killed by the %1$s on level %2$d</string>
+    <string name="ResultDescriptions_Boss">Killed by the {0} on level {1}</string>
     <string name="ResultDescriptions_Burning">Burned to death on level %d</string>
     <string name="ResultDescriptions_Fall">Fell to death on level %d</string>
     <string name="ResultDescriptions_Gas">Died from toxic gas on level %d</string>
-    <string name="ResultDescriptions_Glyph">Killed by the %1$s on level %2$d</string>
+    <string name="ResultDescriptions_Glyph">Killed by the {0} on level {1}</string>
     <string name="ResultDescriptions_Hunger">Starved to death on level %d</string>
     <string name="ResultDescriptions_Immured">Immured in stone on level %d</string>
-    <string name="ResultDescriptions_Mob">Killed by %1$s on level %2$d</string>
+    <string name="ResultDescriptions_Mob">Killed by {0} on level {1}</string>
     <string name="ResultDescriptions_Necromancy">Depleted of life force while trying to animate corpse on level %d</string>
     <string name="ResultDescriptions_Necrotism">Died from Necrotism on level %d</string>
     <string name="ResultDescriptions_Ooze">Killed by a caustic ooze on level %d</string>
     <string name="ResultDescriptions_Poison">Died from poison on level %d</string>
-    <string name="ResultDescriptions_Trap">Killed by discharge of %1$s on level %2$d</string>
+    <string name="ResultDescriptions_Trap">Killed by discharge of {0} on level {1}</string>
     <string name="ResultDescriptions_Unknown">Died under mysterious circumstances on level %d</string>
-    <string name="ResultDescriptions_Wand">Killed by your own %1$s on level %2$d</string>
+    <string name="ResultDescriptions_Wand">Killed by your own {0:obj} on level {1}</string>
     <string name="ResultDescriptions_Win">Obtained the Amulet of Yendor</string>
     <string name="RingOfAccuracy_Info">This ring increases your chance to hit the enemy.</string>
     <string name="RingOfAccuracy_Name">Ring of Accuracy</string>
@@ -1959,10 +1959,10 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Ring_Identify">you are now familiar enough with your %1$s to identify it. It is %2$s.</string>
     <string name="Ring_Info">This metal band is adorned with a large %s gem that glitters in the darkness. Who knows what effect it has when worn?</string>
     <string name="Ring_Info1">You can only wear 2 rings at a time</string>
-    <string name="Ring_Info2">Your %s tightens around your finger painfully</string>
-    <string name="Ring_Info3a">%1$s\n\nThe %2$s is on your finger%3$s</string>
+    <string name="Ring_Info2">Your {0} tightens around your finger painfully</string>
+    <string name="Ring_Info3a">{0}\n\nThe {1} is on your finger{2}</string>
     <string name="Ring_Info3b">, and because it is cursed, you are powerless to remove it.</string>
-    <string name="Ring_Info4">%1$s\n\nYou can feel a malevolent magic lurking within the %2$s.</string>
+    <string name="Ring_Info4">{0}\n\nYou can feel a malevolent magic lurking within the {1}.</string>
     <string name="Ring_Name">%s ring</string>
     <string name="Roar_Info">The mighty roar will surely terrify your enemies and inspire allies.</string>
     <string name="Roar_Name">Roar</string>
@@ -2183,7 +2183,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ShortSword_Info">It is indeed quite short, just a few inches longer, than a dagger.</string>
     <string name="ShortSword_Name">short sword</string>
     <string name="ShortSword_NotBoomerang">you can\'t upgrade a boomerang this way</string>
-    <string name="ShortSword_Reforged">you reforged the short sword to upgrade your %s</string>
+    <string name="ShortSword_Reforged">you reforged the short sword to upgrade your {0:obj}</string>
     <string name="ShortSword_Select">Select a weapon to upgrade</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Star-shaped pieces of metal with razor-sharp blades do significant damage to their targets. They can be thrown at a very high rate.</string>
@@ -2339,7 +2339,7 @@ Your opinion matters!</string>
     <string name="StunBuff_Name">Stunned</string>
     <string name="Stylus_ACInscribe">INSCRIBE</string>
     <string name="Stylus_Info">This arcane stylus is made of some dark, very hard stone. Using it you can inscribe a glyph or a rune, but you have no power over choosing what it will be, the stylus will decide it for you.</string>
-    <string name="Stylus_Inscribed">you inscribed the %1$s on your %2$s</string>
+    <string name="Stylus_Inscribed">you inscribed the {0:obj} on your {1:obj}</string>
     <string name="Stylus_Name">arcane stylus</string>
     <string name="Stylus_SelectArmor">Select an item to inscribe on</string>
     <string name="Succubus_Desc">The succubi are demons that look like seductive (in a slightly gothic way) girls. Using its magic, the succubus can charm a hero, who will become unable to attack anything until the charm wears off.</string>
@@ -2468,7 +2468,7 @@ Your opinion matters!</string>
     <string name="Ushanka_Info">Warm and cosy ushanka hat, decorated with a classy red star. A perfect companion for a comrade fighting against the evil and cold dungeon.</string>
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">You cannot use \&quot;%s\&quot; while blinded.</string>
-    <string name="Using_Failed_Because_Magic">A powerful magic prevents you from using \&quot;%s\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">A powerful magic prevents you from using \&quot;{0:obj}\&quot;.</string>
     <string name="VampireSkull_Info">This mask is made out of an all natural vampire skull. In fact it is a vampire skull... skull of a big-headed vampire. Creepy.</string>
     <string name="VampireSkull_Name">Vampire skull</string>
     <string name="VertigoBuff_Info">The lightheaded feeling makes it harder to walk straight!</string>
@@ -2550,7 +2550,7 @@ Your opinion matters!</string>
     <string name="WandOfLightning_Info1">You zapped yourself with your own Wand of Lightning...</string>
     <string name="WandOfLightning_Name">Wand of Lightning</string>
     <string name="WandOfMagicMissile_ACDisenchant">DISENCHANT</string>
-    <string name="WandOfMagicMissile_Desinchanted">you disenchanted the Wand of Magic Missile and used its essence to upgrade your %s</string>
+    <string name="WandOfMagicMissile_Desinchanted">you disenchanted the Wand of Magic Missile and used its essence to upgrade your {0:obj}</string>
     <string name="WandOfMagicMissile_Info">This wand launches missiles of pure magical energy, dealing moderate damage to a target.</string>
     <string name="WandOfMagicMissile_Info1">You killed yourself with your own Wand of Magic Missile...</string>
     <string name="WandOfMagicMissile_Name">Wand of Magic Missile</string>
@@ -2617,7 +2617,7 @@ Your opinion matters!</string>
     <string name="WaterOfTransmutation_Info">Power of change radiates from the water of this well. Throw an item into the well to turn it into something else.</string>
     <string name="WeaknessBuff_Info">Weakness envelopes the body, which makes one an easier target.</string>
     <string name="WeaknessBuff_Name">Weakened</string>
-    <string name="Weapon_Identify">You are now familiar enough with your %1$s to identify it. It is %2$s.</string>
+    <string name="Weapon_Identify">You are now familiar enough with your {0:obj} to identify it. It is {1}.</string>
     <string name="Weapon_Incompatible">Interaction of different types of magic has negated the enchantment on this weapon!</string>
     <string name="Web_Info">Everything is covered with a thick web here.</string>
     <string name="Weightstone_ACApply">APPLY</string>
@@ -2979,17 +2979,17 @@ Your opinion matters!</string>
     <string name="WndTilesKind_NewLook">New Look</string>
     <string name="WndTilesKind_Title">Just one more thing:</string>
     <string name="WndTilesKind_text">You\'re about to enter a Dungeon possessed by twisted magic, yet you now would choose how do you see it:\n Do you like it to be in modern pseudo 3d or classic flat view?\nYou will be able to change it later in game options menu.</string>
-    <string name="WndTradeItem_Bought">You\'ve bought %1$s for %2$dg</string>
+    <string name="WndTradeItem_Bought">You\'ve bought {0:obj} for {1}g</string>
     <string name="WndTradeItem_Buy">Buy for %dg</string>
     <string name="WndTradeItem_BuyAll">Buy all for %dg</string>
     <string name="WndTradeItem_BuyN">Buy %1$d for %2$dg</string>
     <string name="WndTradeItem_Cancel">Never mind</string>
-    <string name="WndTradeItem_Sale">FOR SALE: %1$s - %2$dg</string>
+    <string name="WndTradeItem_Sale">FOR SALE: {0} - {1}g</string>
     <string name="WndTradeItem_Sell">Sell for %dg</string>
     <string name="WndTradeItem_Sell1">Sell 1 for %dg</string>
     <string name="WndTradeItem_SellAll">Sell all for %dg</string>
     <string name="WndTradeItem_SellN">Sell %1$d for %2$dg</string>
-    <string name="WndTradeItem_Sold">You\'ve sold your %1$s for %2$dg</string>
+    <string name="WndTradeItem_Sold">You\'ve sold your {0:obj} for {1}g</string>
     <string name="WndWandmaker_Battle">Battle wand</string>
     <string name="WndWandmaker_Farawell">Good luck in your quest, %s!</string>
     <string name="WndWandmaker_Message">Oh, I see you have succeeded! I do hope it hasn\'t troubled you too much. As I promised, you can choose one of my high quality wands.</string>

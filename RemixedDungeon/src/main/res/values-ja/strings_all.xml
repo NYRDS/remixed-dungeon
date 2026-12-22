@@ -19,7 +19,7 @@
     <string name="AboutScene_Translation">Localization by:</string>
     <string name="AboutScene_Translation_Names">SamuraiF</string>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon by NYRDS based on Pixel Dungeon Source by Watabou.</string>
-    <string name="Accuracy_Decreased">どうして%sで良いと思ったんだ？道具も手も間違っている！</string>
+    <string name="Accuracy_Decreased">どうして{0}で良いと思ったんだ？道具も手も間違っている！</string>
     <string name="Accuracy_DecreasedDoctor">%sの一振りごとに不完全さが広がる。私の解剖のこぎりは治療し…感染させる。</string>
     <string name="Accuracy_DecreasedDoctorBareHands">素手は私の技術を蝕む。ノコギリの切れ味がなければ、狙いは狂い、混沌としてしまうだろう。</string>
     <string name="Acidic_Desc">この巨大なクモのような悪魔のような生き物は、あらゆる手段を使って接近戦を避け、遠距離から致命的な鋸歯状のトゲを放つ。</string>
@@ -78,9 +78,9 @@
     <string name="ArmorKit_Name">アーマーキット</string>
     <string name="ArmorKit_SelectArmor">強化する鎧を選択</string>
     <string name="ArmorKit_Upgraded">あなたは、アーマーキットで %s を強化した</string>
-    <string name="Armor_EquipCursed"> %s があなたを痛いくらい締め付けた</string>
+    <string name="Armor_EquipCursed"> {0} があなたを痛いくらい締め付けた</string>
     <string name="Armor_Glyph">刻印</string>
-    <string name="Armor_Identify">あなたは今 %1$s を識別するために十分精通している。これは %2$s だ。</string>
+    <string name="Armor_Identify">あなたは今 {0:obj} を識別するために十分精通している。これは {1} だ。</string>
     <string name="Armor_Incompatible">異なる種類の魔法の相互作用によって、この鎧の刻印は消されてしまった！</string>
     <string name="Armor_Info1">この %1$s は攻撃ごとに \&quot;%2$d\&quot; のダメージを防ぐ。</string>
     <string name="Armor_Info2">あなたの力が不足しているため、移動速度と防御スキルが低下する。</string>
@@ -97,7 +97,7 @@
     <string name="ArmoredStatue_Name">生ける彫像</string>
     <string name="ArmoredStatue_Name_Objective">生ける彫像</string>
     <string name="Artifact_Limit">一度に着用できるアーティファクトは2つまで。</string>
-    <string name="AttackDelay_Increased">これでは%sを振り回すことはできない。スイングは遅く、 呼吸は重い...</string>
+    <string name="AttackDelay_Increased">これでは{0:obj}を振り回すことはできない。スイングは遅く、 呼吸は重い...</string>
     <string name="Attack_Cooldown">攻撃間隔</string>
     <string name="Attack_Range">攻撃範囲</string>
     <string name="AwarenessBuff_Info">五感が研ぎ澄まされ、周囲をより意識するようになる。</string>
@@ -237,7 +237,7 @@
     <string name="BellaNPC_Name_Objective">ベラ</string>
     <string name="BellaNPC_No">いいえ、あなたとは</string>
     <string name="BellaNPC_Yes_End_Game">もちろん（最終戦）</string>
-    <string name="Belongings_CantWearBoth">%1$sと%2$sを同時に装備することはできない！</string>
+    <string name="Belongings_CantWearBoth">{0:obj}と{1:obj}を同時に装備することはできない！</string>
     <string name="Belongings_Name">バックパック</string>
     <string name="BishopNPC_Desc">サンタ・デプス・ロード教会司教</string>
     <string name="BishopNPC_Gender">masculine</string>
@@ -357,7 +357,7 @@
     <string name="BurningFist_Gender">masculine</string>
     <string name="BurningFist_Name">燃える拳</string>
     <string name="BurningFist_Name_Objective">燃える拳</string>
-    <string name="Burning_Burns">%s は燃え上がった！</string>
+    <string name="Burning_Burns">{0} は燃え上がった！</string>
     <string name="Burning_Death">あなたは炎上死した...</string>
     <string name="CagedKobold_Desc">檻の中のコボルド</string>
     <string name="CagedKobold_Gender">masculine</string>
@@ -450,7 +450,7 @@
     <string name="ChaosCrystal_Name_1">混沌としたクリスタル</string>
     <string name="ChaosCrystal_Name_2">混沌のクリスタル</string>
     <string name="ChaosCrystal_Prompt">混沌の印をセットする場所を選ぶ</string>
-    <string name="ChaosCrystal_ScrollFused">スクロールに刻まれたルーンにクリスタルが吸収され、 %s になった。</string>
+    <string name="ChaosCrystal_ScrollFused">スクロールに刻まれたルーンにクリスタルが吸収され、 {0} になった。</string>
     <string name="ChaosCrystal_SelectForFuse">混沌のクリスタルを融合するアイテムを選ぶ</string>
     <string name="ChaosCrystal_ShieldFused">クリスタルはあなたの盾と融合し、混沌とした形に変化させた。</string>
     <string name="ChaosCrystal_StaffFused">クリスタルはあなたの杖を吸収し、杖の姿になった</string>
@@ -484,7 +484,7 @@
     <string name="Char_Name">敵</string>
     <string name="Char_Name_Objective">敵</string>
     <string name="Char_OutParalysis">痛みが%sを麻痺から解き放った</string>
-    <string name="Char_SmbMissed">%1$s %2$s %3$s の攻撃</string>
+    <string name="Char_SmbMissed">{0} {1} {2} の攻撃</string>
     <string name="Char_StaAmok">逆上</string>
     <string name="Char_StaBleeding">出血</string>
     <string name="Char_StaCrippled">鈍化</string>
@@ -502,7 +502,7 @@
     <string name="Char_StaStunned">びっくり</string>
     <string name="Char_StaVision">透視</string>
     <string name="Char_Stole">{0}は{2}から{1:obj}を奪った！</string>
-    <string name="Char_YouMissed">%1$s %2$sあなたの攻撃</string>
+    <string name="Char_YouMissed">{0} {1}あなたの攻撃</string>
     <string name="ChargrilledMeat_Info">まともなステーキに見える。</string>
     <string name="ChargrilledMeat_Name">炭火焼肉</string>
     <string name="CharmBuff_Info">心も体も魅了された！</string>
@@ -784,7 +784,7 @@
     <string name="Entanglement_Txt">根付く %s</string>
     <string name="EquipableItem_ACEquip">装備する</string>
     <string name="EquipableItem_ACUnequip">装備解除</string>
-    <string name="EquipableItem_Unequip">呪われた %s は外すことが出来ない！</string>
+    <string name="EquipableItem_Unequip">呪われた {0:obj} は外すことが出来ない！</string>
     <string name="Exhumation_Info">墓を開けることはそれだけでも不吉な行為だが、死そのものに仕える者にとっては十分ではない。この闇の儀式の実行者は、ここに横たわる哀れな魂を服従させる大きなチャンスを持っている（そしてそれは実行者の熟練度とともに大きくなる）。</string>
     <string name="Exhumation_Name">エクスヒュメーション</string>
     <string name="Exhumation_NoGrave">ここに墓はない。</string>
@@ -797,7 +797,7 @@
     <string name="ExplodingSkull_Name_Objective">爆発する頭蓋骨</string>
     <string name="Eye_Desc">この悪魔の別名に \&quot;憎悪のオーブ \&quot;があるが、これは敵を見つけるとデスゲイズを無謀に使い、しばしば味方を無視して負傷させるからである。</string>
     <string name="Eye_Gender">neuter</string>
-    <string name="Eye_Kill">%s のデスゲイズがあなたを殺した...</string>
+    <string name="Eye_Kill">{0} のデスゲイズがあなたを殺した...</string>
     <string name="Eye_Name">イビルアイ</string>
     <string name="Eye_Name_Objective">イビルアイ</string>
     <string name="Facilitations_Descriptions_0">ミュータントは常に侮蔑と恐怖の対象として扱われてきたが、飢えがないことで、今度はダンジョンの奥深くを征服する際に、再び優位に立つことができる。</string>
@@ -851,7 +851,7 @@
     <string name="FrostAuraBuff_Name">霜の結界</string>
     <string name="FrostBuff_Info">凍りついたように固まり、一切の行動ができない。</string>
     <string name="FrostBuff_Name">凍結</string>
-    <string name="Frost_Shatter">冷気が原因で %s は砕け散った！</string>
+    <string name="Frost_Shatter">冷気が原因で {0} は砕け散った！</string>
     <string name="Froth_ArrowInKnee">私も昔はあなたのような冒険家だった。でも、膝に矢を受けて...</string>
     <string name="FrozenCarpaccio_Info">冷凍の生肉だ。薄く切って食べるしかない。そしてこの食べ方が意外にうまい。</string>
     <string name="FrozenCarpaccio_Info1">あなたはあなたの手が透明になるのを見た！</string>
@@ -1200,7 +1200,7 @@
     <string name="Item_Info">何か</string>
     <string name="Item_Info2">何か</string>
     <string name="Item_Name">何か</string>
-    <string name="Item_PackFull">あなたの荷物は一杯で%sは入らない。</string>
+    <string name="Item_PackFull">あなたの荷物は一杯で{0}は入らない。</string>
     <string name="JarOfSouls_Desc">この古い壺に描かれたドクロの光る目、そしてそれが発する奇妙なエネルギーは、あなたを不安にさせる。</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">魂の壺</string>
@@ -1226,7 +1226,7 @@
     <string name="Keyring_Name">キーホルダー</string>
     <string name="KindOfBow_ChooseArrows">矢を選択する</string>
     <string name="KindOfBow_SelectArrowKind">どの矢を使うべきだろう？</string>
-    <string name="KindOfWeapon_EquipCursed">思わず %sのグリップを握り締め、身震いした。</string>
+    <string name="KindOfWeapon_EquipCursed">思わず {0:obj}のグリップを握り締め、身震いした。</string>
     <string name="King_Defense">受け流し</string>
     <string name="King_Desc">ドワーフの最後の王は、生と死のプロセスを深く理解していることで知られていた。彼は宮廷の人々に永遠の若さを与える儀式に参加するよう説得したが、結局、彼だけがそれを手に入れた。アンデッドの軍勢とともに。</string>
     <string name="King_Gender">masculine</string>
@@ -1449,7 +1449,7 @@
     <string name="MissileWeapon_Yes">ああ、自分が何をしているかは分かっている</string>
     <string name="MobAi_status">この%1$sは%2$sである</string>
     <string name="Mob_Attacking">{0:obj}は死んだことにしてくれ！</string>
-    <string name="Mob_Cannot_Be_Pet">\&quot;%s\&quot; の意志は制御できないほど強い！</string>
+    <string name="Mob_Cannot_Be_Pet">\&quot;{0}\&quot; の意志は制御できないほど強い！</string>
     <string name="Mob_CantDoIt">僕にはできないよ。前足が小さいから。</string>
     <string name="Mob_Desc">本当の説明は近日公開！</string>
     <string name="Mob_Died">あなたは何かが死ぬ音を聞いた</string>
@@ -1457,8 +1457,8 @@
     <string name="Mob_GoingTo">もう行っている!</string>
     <string name="Mob_Guarding">この場所を守っている！</string>
     <string name="Mob_ItemUse">%1$sが%2$sを使用</string>
-    <string name="Mob_PetDied">ペットが死亡しました：%s</string>
-    <string name="Mob_ReadyForOrder">%sは命令を待っている。</string>
+    <string name="Mob_PetDied">ペットが死亡しました：{0}</string>
+    <string name="Mob_ReadyForOrder">{0}は命令を待っている。</string>
     <string name="Mob_StaAmokStatus">%1$sが暴走している</string>
     <string name="Mob_StaControlledStatus">この%sは既に不浄なものに精神を支配されている</string>
     <string name="Mob_StaFleeingStatus">%s は逃げている</string>
@@ -1484,7 +1484,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Mods_RestartRequired">再起動が必要</string>
     <string name="Monk_Defense">受け流し</string>
     <string name="Monk_Desc">このモンクたちは狂信的で、あらゆる侵略者から自分たちの街の秘密を守ることに専念している。彼らは鎧や武器を一切使わず、手刀による戦闘術のみに頼っている。</string>
-    <string name="Monk_Disarm">%1$s はあなたの手から %2$s を叩き落とした！</string>
+    <string name="Monk_Disarm">{0} はあなたの手から {1:obj} を叩き落とした！</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">ドワーフモンク</string>
     <string name="Monk_Name_Objective">ドワーフモンク</string>
@@ -1578,7 +1578,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="PetInventory_ACGiveToPet">ペットに渡す</string>
     <string name="PetInventory_ACTakeFromPet">ペットから受け取る</string>
     <string name="PetInventory_CantGiveEquipped">装備中のアイテムは渡せません</string>
-    <string name="PetInventory_GaveItem">%1$sを%2$sに渡しました</string>
+    <string name="PetInventory_GaveItem">{0:obj}を{1}に渡しました</string>
     <string name="PetInventory_GiveAll">すべて渡す</string>
     <string name="PetInventory_GiveN">渡す %d</string>
     <string name="PetInventory_GiveToPet">ペットに渡す</string>
@@ -1589,7 +1589,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="PetInventory_TakeN">受け取る %d</string>
     <string name="PetInventory_Title">ペットのインベントリ</string>
     <string name="PetInventory_TooFar">ペットから遠すぎます</string>
-    <string name="PetInventory_TookItem">%2$sから%1$sを受け取りました</string>
+    <string name="PetInventory_TookItem">{1}から{0:obj}を受け取りました</string>
     <string name="PetInventory_ViewManage">管理</string>
     <string name="Pickaxe_ACMine">掘る</string>
     <string name="Pickaxe_Gender">feminine</string>
@@ -1823,21 +1823,21 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="RegenerationBuff_Name">自然再生</string>
     <string name="RemixedPixelDungeonApp_sendCrash">ゲームがクラッシュしました... 申し訳ありません。原因調査と修正のためにクラッシュレポートを送ってください。</string>
     <string name="ResultDescriptions_Bleeding">%d 階層で出血死した</string>
-    <string name="ResultDescriptions_Boss">%2$d 階層で %1$s に殺された</string>
+    <string name="ResultDescriptions_Boss">{1} 階層で {0} に殺された</string>
     <string name="ResultDescriptions_Burning">%d 階層で焼死した</string>
     <string name="ResultDescriptions_Fall">%d 階層で落下死した</string>
     <string name="ResultDescriptions_Gas">%d 階層で毒ガスで死亡した</string>
-    <string name="ResultDescriptions_Glyph">%2$d 階層で %1$s に殺された</string>
+    <string name="ResultDescriptions_Glyph">{1} 階層で {0} に殺された</string>
     <string name="ResultDescriptions_Hunger">%d 階層で餓死した</string>
     <string name="ResultDescriptions_Immured">%d 階層で石に閉じ込められた</string>
-    <string name="ResultDescriptions_Mob">%2$d 階層で %1$s に殺された</string>
+    <string name="ResultDescriptions_Mob">{1} 階層で {0} に殺された</string>
     <string name="ResultDescriptions_Necromancy">階層%dで死体を生き返らせようとして生命力が枯渇した。</string>
     <string name="ResultDescriptions_Necrotism">%d階層で壊死症により死亡した</string>
     <string name="ResultDescriptions_Ooze">%d 階層で苛性粘液で死亡した</string>
     <string name="ResultDescriptions_Poison">%d 階層で毒で死亡した</string>
-    <string name="ResultDescriptions_Trap">%2$d 階層で、%1$s によって殺された</string>
+    <string name="ResultDescriptions_Trap">{1} 階層で、{0} によって殺された</string>
     <string name="ResultDescriptions_Unknown">%d階層で謎の死を遂げた</string>
-    <string name="ResultDescriptions_Wand">%2$d 階層で、あなたの %1$s に殺された</string>
+    <string name="ResultDescriptions_Wand">{1} 階層で、あなたの {0:obj} に殺された</string>
     <string name="ResultDescriptions_Win">イェンダーの魔除けを手に入れた</string>
     <string name="RingOfAccuracy_Info">このリングは、あなたの攻撃の命中率を増加させる。</string>
     <string name="RingOfAccuracy_Name">命中のリング</string>
@@ -1884,12 +1884,12 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Ring_Identify">あなたは今 %1$s を識別するために十分に精通した。これは %2$s だ。</string>
     <string name="Ring_Info">この金属の環は暗闇で輝く大きな %s の宝石で飾られている。身につけるとどんな効果があるのかは、誰にもわからない。</string>
     <string name="Ring_Info1">あなたは一度に2つのリングを身につけることが出来る。</string>
-    <string name="Ring_Info2">%s があなたの指を痛いくらい締め付けた</string>
-    <string name="Ring_Info3a">%1$s
+    <string name="Ring_Info2">{0} があなたの指を痛いくらい締め付けた</string>
+    <string name="Ring_Info3a">{0}
 
-あなたの指に%3$s %2$s がある。</string>
+あなたの指に{2} {1} がある。</string>
     <string name="Ring_Info3b">それは呪われているため、取り除くことが出来ない</string>
-    <string name="Ring_Info4">%1$sあなたは %2$s の中に潜む邪悪な魔力を感じることが出来る。</string>
+    <string name="Ring_Info4">{0}あなたは {1} の中に潜む邪悪な魔力を感じることが出来る。</string>
     <string name="Ring_Name">%s リング</string>
     <string name="Roar_Info">強大な咆哮は敵を恐怖に陥れ、味方を鼓舞すること間違いない。</string>
     <string name="Roar_Name">ロアー</string>
@@ -2109,7 +2109,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="ShortSword_Info">ダガーより数センチ長いだけで、かなり短い剣。</string>
     <string name="ShortSword_Name">ショートソード</string>
     <string name="ShortSword_NotBoomerang">この方法ではブーメランを強化できない</string>
-    <string name="ShortSword_Reforged">%s を強化するため、ショートソードを鍛え直した</string>
+    <string name="ShortSword_Reforged">{0:obj} を強化するため、ショートソードを鍛え直した</string>
     <string name="ShortSword_Select">強化する武器を選択</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">カミソリのような鋭い刃を持つ星形の金属片で、標的に大きなダメージを与える。非常に高い速度で投げることができる。</string>
@@ -2261,7 +2261,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="StunBuff_Name">唖然</string>
     <string name="Stylus_ACInscribe">刻み込む</string>
     <string name="Stylus_Info">この不可解な鉄筆は、黒くて非常に硬い石でできている。この鉄筆を使って刻印やルーンを刻むことができるが、何を刻むかは鉄筆の意思に委ねられ、あなたには決められない。</string>
-    <string name="Stylus_Inscribed">あなたは %2$s に %1$s を刻み込んだ</string>
+    <string name="Stylus_Inscribed">あなたは {1:obj} に {0:obj} を刻み込んだ</string>
     <string name="Stylus_Name">不可解な鉄筆</string>
     <string name="Stylus_SelectArmor">刻み込むアイテムを選択</string>
     <string name="Succubus_Desc">サキュバスは魅惑的な（少しゴシック風の）少女のような姿をした悪魔である。サキュバスは魔法を使ってヒーローを魅了することができ、魅了が切れるまでヒーローは相手を攻撃できなくなる。</string>
@@ -2391,7 +2391,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Ushanka_Info">上品な赤い星があしらわれた、暖かく肌触りの良いウシャンカ帽。邪悪で寒いダンジョンと戦うあなたにぴったりのお供。</string>
     <string name="Ushanka_Name">ウシャンカ帽</string>
     <string name="Using_Failed_Because_Blind">あなたは盲目なため、\&quot;%s\&quot;を読むことが出来ない。</string>
-    <string name="Using_Failed_Because_Magic">強力な魔法により、\&quot;%s\&quot;を使用できません。</string>
+    <string name="Using_Failed_Because_Magic">強力な魔法により、\&quot;{0:obj}\&quot;を使用できません。</string>
     <string name="VampireSkull_Info">このマスクは天然の吸血鬼の頭蓋骨から作られている。そう、吸血鬼の頭蓋骨...大きな頭の吸血鬼の頭蓋骨…不気味。</string>
     <string name="VampireSkull_Name">吸血鬼の頭蓋骨</string>
     <string name="VertigoBuff_Info">クラクラして、まっすぐ歩くのが難しくなる！</string>
@@ -2452,7 +2452,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WandOfLightning_Info1">あなたは、あなたの稲妻の杖に殺された...</string>
     <string name="WandOfLightning_Name">稲妻の杖</string>
     <string name="WandOfMagicMissile_ACDisenchant">魔法を解く</string>
-    <string name="WandOfMagicMissile_Desinchanted">あなたは魔弾の杖の魔法を解き、そのエッセンスを使って%s を強化した。</string>
+    <string name="WandOfMagicMissile_Desinchanted">あなたは魔弾の杖の魔法を解き、そのエッセンスを使って{0:obj} を強化した。</string>
     <string name="WandOfMagicMissile_Info">この杖は純粋な魔法のエネルギー弾を発射し、標的に中程度のダメージを与える。</string>
     <string name="WandOfMagicMissile_Info1">あなたは、あなたの魔弾の杖に殺された...</string>
     <string name="WandOfMagicMissile_Name">魔弾の杖</string>
@@ -2519,7 +2519,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WaterOfTransmutation_Info">この井戸の水からは変化の力が放たれている。アイテムを井戸に投げ入れると、別のものに変わるだろう。</string>
     <string name="WeaknessBuff_Info">弱さは身体を包み込み、人を標的にしやすくする。</string>
     <string name="WeaknessBuff_Name">弱体化</string>
-    <string name="Weapon_Identify">あなたは今 %1$s を識別するために十分精通している。これは %2$s だ。</string>
+    <string name="Weapon_Identify">あなたは今 {0:obj} を識別するために十分精通している。これは {1} だ。</string>
     <string name="Weapon_Incompatible">異なる種類の魔法の相互作用によって、この武器のエンチャントは無効化された！</string>
     <string name="Web_Info">ここではすべてが分厚い蜘蛛の巣で覆われている。</string>
     <string name="Weightstone_ACApply">適応する</string>
@@ -2848,17 +2848,17 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WndTilesKind_NewLook">モダンな方</string>
     <string name="WndTilesKind_Title">もうひとつだけ：</string>
     <string name="WndTilesKind_text">あなたは今、歪んだ魔法に取り憑かれたダンジョンに入ろうとしています： モダンな擬似3Dにしますか？クラシックなフラットビューにしますか？後でゲームオプションメニューで変更できます。</string>
-    <string name="WndTradeItem_Bought">あなたは %2$dg で %1$s を買った</string>
+    <string name="WndTradeItem_Bought">あなたは {1}g で {0:obj} を買った</string>
     <string name="WndTradeItem_Buy">%dg で買う</string>
     <string name="WndTradeItem_BuyAll">すべて %dgで買う</string>
     <string name="WndTradeItem_BuyN">%1$dを%2$dgで買う</string>
     <string name="WndTradeItem_Cancel">何もしない</string>
-    <string name="WndTradeItem_Sale">売り物: %1$s - %2$dg</string>
+    <string name="WndTradeItem_Sale">売り物: {0} - {1}g</string>
     <string name="WndTradeItem_Sell">%dg で売る</string>
     <string name="WndTradeItem_Sell1">%dg で1つ売る</string>
     <string name="WndTradeItem_SellAll">%dg ですべて売る</string>
     <string name="WndTradeItem_SellN">%1$dを%2$dgで売る</string>
-    <string name="WndTradeItem_Sold">あなたは %2$dg で %1$s を売った</string>
+    <string name="WndTradeItem_Sold">あなたは {1}g で {0:obj} を売った</string>
     <string name="WndWandmaker_Battle">戦闘用の杖</string>
     <string name="WndWandmaker_Farawell">あなたの探索に幸運を、%s！</string>
     <string name="WndWandmaker_Message">ああ、成功したんだな！安心したよ、ありがとう！約束通り、私の高品質な作品を１本差し上げようじゃないか。さぁ、選んでくれ。</string>
