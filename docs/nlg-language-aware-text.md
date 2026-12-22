@@ -156,8 +156,6 @@ Not done:
 - Korean shows `을/를` for a name that does not end in a Hangul syllable
   (generated names), as `Armor_Info4` does with `은/는`.
 - Generated names (enchanted items, affixes) have no forms.
-- Gender variants are still indexed 0/1/2 (neuter/masculine/feminine); languages
-  with another inventory copy one form, which is correct for them today.
 - Only ru/uk/pl item names decline; the Polish generator covers beings and
   items, ru/uk store item accusatives only where they differ.
 
@@ -193,9 +191,19 @@ reports neuter, and ru/uk/pl show the neuter verb for the hero's own attacks
 
 The legacy `_0/_1/_2` arrays (`_0` neuter, `_1` masculine, `_2` feminine) are
 read when they are present; they are the only form for the other 35 gendered
-arrays. Outside ru/uk/pl their variants differ by translation drift only
-(vi, zh, nl, ms carry two or three wordings of one sentence), so they collapse
-to the base.
+arrays.  The combat messages (`Char_Hit`, `Char_Defeat`, `Char_Kill`,
+`Char_Stole`) were collapsed 2026-12-22 (bd y0gd): every locale carries the
+plain base, ru/uk/pl add `_n`/`_f` (a language whose masculine form is the
+base gets its `_m` from the default-strings alias, see below), ar/he add `_f`
+for the variants that are genuinely feminine, and everywhere else the variants
+differed by translation drift only (vi, zh, nl, ms carry two or three wordings
+of one sentence) and collapsed into the base.  The default strings keep the
+`_0/_1/_2` (mods reference these ids by name) and an alias
+`<string name="X_m">@string/X</string>` per suffix: on Android the alias
+resolves in the caller's locale (verified on an emulator, API 33 - a fr user
+gets the fr base through it, and a locale defining a real variant wins over
+it), and `make_json.py` expands the aliases per locale the same way for the
+desktop, headless and translation-pack builds.
 
 ## Other properties, and whether they are needed
 

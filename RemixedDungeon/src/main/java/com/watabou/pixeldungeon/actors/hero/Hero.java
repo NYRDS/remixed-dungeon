@@ -54,6 +54,7 @@ import com.watabou.pixeldungeon.sprites.HeroSpriteDef;
 import com.watabou.pixeldungeon.ui.AttackIndicator;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.windows.ResurrectHelper;
 import com.watabou.pixeldungeon.windows.WndSaveSlotSelect;
 import com.watabou.utils.Bundle;
@@ -69,7 +70,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 
-public class Hero extends Char {
+public class Hero extends Char implements Nlg.SecondPersonSubject {
     private static final String TXT_EXP = "%+dEXP";
 
     private static final int STARTING_STR = 10;

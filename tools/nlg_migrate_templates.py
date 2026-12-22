@@ -40,7 +40,6 @@ ROLES = {
     "ScrollOfTeleportation_Teleport2": ["obj"],
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
-
 # third argument of Char_Stole ("stole an item from <victim>")
 STOLE_VICTIM = {
     "values": "", "values-ar": "", "values-es": "", "values-fr": "", "values-in": "",
@@ -364,6 +363,16 @@ def main():
                 for family in set(re.findall(r":#([A-Za-z0-9_]+)\}", text)):
                     if not any(k.startswith(family + "_") for k in strings_keys):
                         pending.append((locale, key, "no plural family " + family))
+            # the collapsed combat messages (bd y0gd): the base key carries the
+            # text, gender/person variants are suffixes (_n _m _f _p2) - the
+            # legacy _0/_1/_2 belong to values/ only (mods reference them there)
+            for base_key in sorted(ARRAYS):
+                if not any(k == base_key for k in strings_keys):
+                    pending.append((locale, base_key, "no base string"))
+                if locale != "values":
+                    for k in strings_keys:
+                        if re.fullmatch(re.escape(base_key) + r"_\d", k):
+                            pending.append((locale, k, "legacy variant outside values/"))
             continue
         changed, added = migrate_file(path, locale)
         print("%-14s converted %2d, added %d" % (locale, changed, added))

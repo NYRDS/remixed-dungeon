@@ -12,6 +12,7 @@ import com.watabou.pixeldungeon.actors.hero.Doom;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.KindEnchantment;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -69,6 +70,6 @@ public class Glyph extends KindEnchantment implements Doom {
 	public void onHeroDeath() {
 		Badges.validateDeathFromGlyph();
 		Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.GLYPH),name(), Dungeon.depth));
-		GLog.n(StringsManager.getVars(R.array.Char_Kill)[Utils.MASCULINE], name());
+		GLog.n(Nlg.msg("Char_Kill", Utils.MASCULINE, name()));
 	}
 }

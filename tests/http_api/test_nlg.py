@@ -144,7 +144,7 @@ def main():
         # in Lua take their forms, counts pluralize, printf strings still work
         lua_cases = {
             "return RPD.format(\"{0} x {1}\", \"a\", \"b\")": "a x b",
-            "return RPD.format(\"Char_Stole_1\", RPD.Dungeon.hero, "
+            "return RPD.format(\"Char_Stole\", RPD.Dungeon.hero, "
             "RPD.ItemFactory:itemByName(\"WandOfMagicMissile\"), RPD.MobFactory:mobByName(\"Rat\"))":
                 "украл предмет Палочку Волшебных Зарядов у сумчатой крысы!",
             "return RPD.format(\"MeleeWeapon_Info2a\", 3)": "Средний урон 3 единицы за удар.",

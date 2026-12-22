@@ -105,7 +105,25 @@ for root, dirs, files in os.walk(values_dir):
     jsonData.close()
 
 
+REF_PREFIX = "@string/"
+
+def resolve_ref(locale_code, value):
+    """An alias entry (@string/X) is resolved to the referenced string of this
+    locale (en fallback) - statically what Android resolves at runtime in the
+    caller's configuration (device-verified 2026-12-22, bd y0gd)."""
+    if value.startswith(REF_PREFIX):
+        ref = value[len(REF_PREFIX):]
+        return d_strings[locale_code].get(ref) or d_strings["en"].get(ref) or value
+    return value
+
+
 for locale in locales:
+    # a locale that carries no variant of its own inherits the alias of the
+    # default strings, resolved against its own referenced string
+    for key, value in d_strings["en"].items():
+        if value.startswith(REF_PREFIX) and key not in d_strings[locale]:
+            d_strings[locale][key] = resolve_ref(locale, value)
+
     jsonData = open(f"{L10N_DIR}/strings_{locale}.json", "w", encoding='utf8')
 
     for key, jsonStr in d_strings[locale].items():
@@ -113,7 +131,7 @@ for locale in locales:
         # the rest arrives via loadable translation packs
         if min_locale.is_minimal_locale(locale) and not min_locale.keep_key(key):
             continue
-        jsonData.write(unescape(json.dumps([key, jsonStr], ensure_ascii=False)))
+        jsonData.write(unescape(json.dumps([key, resolve_ref(locale, jsonStr)], ensure_ascii=False)))
         jsonData.write("\n")
 
     for key, array in d_arrays.items():

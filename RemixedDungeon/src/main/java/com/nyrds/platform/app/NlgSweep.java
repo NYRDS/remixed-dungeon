@@ -271,8 +271,7 @@ public final class NlgSweep {
     }
 
     private static String template(String baseKey, int gender) {
-        String[] vars = StringsManager.getVars(baseKey);
-        return gender < vars.length ? vars[gender] : "";
+        return Nlg.template(baseKey, gender, false);
     }
 
     /**

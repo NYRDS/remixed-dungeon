@@ -39,6 +39,12 @@ public final class Nlg {
         String nameForm(String role);
     }
 
+    /** Implemented by the one Char that speaks in second person: the player
+     * hero.  A mirror image or a summoned clone of the hero is not it - its
+     * combat log stays third person. */
+    public interface SecondPersonSubject extends Formed {
+    }
+
     public static final int OTHER = 0, ZERO = 1, ONE = 2, TWO = 3, FEW = 4, MANY = 5;
     private static final String[] CATS = {"other", "zero", "one", "two", "few", "many"};
 
@@ -155,16 +161,58 @@ public final class Nlg {
         return render(template, args);
     }
 
-    /** Gender indexed message: variant {@code baseKey_<gender>} of the current locale. */
+    /** Letter of a subject gender in the opt-in agreement suffixes
+     * ({@code _n _m _f}, the agreement inventory of docs/nlg-language-aware-text.md). */
+    private static String genderSuffix(int gender) {
+        switch (gender) {
+            case Utils.NEUTER: return "n";
+            case Utils.MASCULINE: return "m";
+            case Utils.FEMININE: return "f";
+            default: return "";   // no letter: the gendered lookups are skipped
+        }
+    }
+
+    /**
+     * The template of a gender indexed message in the live locale: the closest
+     * variant it provides - {@code base_p2_gender} (second person verb, subject
+     * of this gender), {@code base_p2}, {@code base_gender}, the plain
+     * {@code base}, and finally the legacy {@code base_0/1/2} array, which the
+     * other gendered arrays still ship their data as. Empty when the locale has
+     * none of these.
+     */
+    public static String template(String baseKey, int gender, boolean secondPerson) {
+        String suffix = genderSuffix(gender);
+        String tpl = "";
+        if (secondPerson) {
+            if (!suffix.isEmpty()) {
+                tpl = StringsManager.getVar(baseKey + "_p2_" + suffix);
+            }
+            if (tpl.isEmpty()) {
+                tpl = StringsManager.getVar(baseKey + "_p2");
+            }
+        }
+        if (tpl.isEmpty() && !suffix.isEmpty()) {
+            tpl = StringsManager.getVar(baseKey + "_" + suffix);
+        }
+        if (tpl.isEmpty()) {
+            tpl = StringsManager.getVar(baseKey);
+        }
+        if (tpl.isEmpty()) {
+            String[] vars = StringsManager.getVars(baseKey);
+            if (vars.length > 0) {
+                tpl = vars[gender < 0 || gender >= vars.length ? vars.length - 1 : gender];
+            }
+        }
+        return tpl;
+    }
+
+    /** Gender indexed message: the closest variant of the current locale. The
+     * hero as the first argument (a {@link SecondPersonSubject}) picks the
+     * {@code base_p2...} variants - languages conjugating by person store
+     * their second person verb there. */
     public static String msg(String baseKey, int gender, Object... args) {
-        String[] vars = StringsManager.getVars(baseKey);
-        if (vars.length == 0) {
-            return "";
-        }
-        if (gender < 0 || gender >= vars.length) {
-            gender = vars.length - 1;
-        }
-        return format(vars[gender], args);
+        boolean secondPerson = args.length > 0 && args[0] instanceof SecondPersonSubject;
+        return format(template(baseKey, gender, secondPerson), args);
     }
 
     /** Plural message: variant {@code baseKey_<category>} (other, one, few, many, zero, two). */

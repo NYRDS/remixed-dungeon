@@ -1,14 +1,53 @@
 package com.watabou.pixeldungeon.utils;
 
+import com.nyrds.platform.util.StringsManager;
 import org.junit.Test;
+
+import java.lang.reflect.Field;
+import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
 
 /**
  * Pure part of the language aware layer: plural categories, slot templates
- * and the regular name rules. Runs without a game instance.
+ * and the regular name rules. Runs without a game instance; the string table
+ * it needs for the agreement-suffix lookups is injected directly.
  */
 public class NlgTest {
+
+    static {
+        try {
+            Field strings = StringsManager.class.getDeclaredField("sStringMap");
+            strings.setAccessible(true);
+            TEST_STRINGS = (Map<String, String>) strings.get(null);
+            Field arrays = StringsManager.class.getDeclaredField("sStringsMap");
+            arrays.setAccessible(true);
+            TEST_ARRAYS = (Map<String, String[]>) arrays.get(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static final Map<String, String> TEST_STRINGS;
+    private static final Map<String, String[]> TEST_ARRAYS;
+
+    private static void putString(String key, String value) {
+        TEST_STRINGS.put(key, value);
+    }
+
+    private static void putArray(String key, String... values) {
+        TEST_ARRAYS.put(key, values);
+    }
+
+    private static void clearTable() {
+        TEST_STRINGS.clear();
+        TEST_ARRAYS.clear();
+    }
+
+    @org.junit.After
+    public void wipeInjectedStrings() {
+        clearTable();
+    }
 
     private static final int
             OTHER = Nlg.OTHER, ZERO = Nlg.ZERO, ONE = Nlg.ONE, TWO = Nlg.TWO, FEW = Nlg.FEW, MANY = Nlg.MANY;
@@ -135,6 +174,67 @@ public class NlgTest {
         assertEquals("3", Nlg.count("Nlg_NoSuchFamily", 3));
         assertEquals("x", Nlg.count("Nlg_NoSuchFamily", "x"));
         assertEquals("3", Nlg.format("{0:#Nlg_NoSuchFamily}", 3));
+    }
+
+    @Test
+    public void theHeroSubjectPicksTheSecondPerson() {
+        clearTable();
+        putString("TestMsg_p2_m", "p2-m");
+        putString("TestMsg_m", "m");
+        Nlg.SecondPersonSubject hero = role -> "ты";
+        assertEquals("p2-m", Nlg.msg("TestMsg", Utils.MASCULINE, hero, "rat"));
+        assertEquals("m", Nlg.msg("TestMsg", Utils.MASCULINE, (Object) "mob", "rat"));
+    }
+
+    @Test
+    public void agreementSuffixLookupOrder() {
+        clearTable();
+        putString("TestMsg_p2_m", "p2-m");
+        putString("TestMsg_p2", "p2");
+        putString("TestMsg_m", "m");
+        putString("TestMsg", "base");
+
+        assertEquals("p2-m", Nlg.template("TestMsg", Utils.MASCULINE, true));
+        assertEquals("p2", Nlg.template("TestMsg", Utils.FEMININE, true));    // no _p2_f
+        assertEquals("m", Nlg.template("TestMsg", Utils.MASCULINE, false));
+        assertEquals("base", Nlg.template("TestMsg", Utils.FEMININE, false)); // no _f
+        assertEquals("base", Nlg.template("TestMsg", Utils.NEUTER, false));   // no _n
+        assertEquals("base", Nlg.template("TestMsg", 7, false));              // no letter
+        assertEquals("m", Nlg.msg("TestMsg", Utils.MASCULINE, "x", "y"));     // a plain arg stays third person
+    }
+
+    @Test
+    public void agreementSuffixPrefersTheCombinedVariant() {
+        clearTable();
+        putString("TestMsg_p2", "p2");
+        putString("TestMsg_p2_f", "p2-f");
+        putString("TestMsg", "base");
+
+        assertEquals("p2-f", Nlg.template("TestMsg", Utils.FEMININE, true));
+        assertEquals("p2", Nlg.template("TestMsg", Utils.MASCULINE, true));
+    }
+
+    @Test
+    public void legacyArrayIsTheLastResort() {
+        clearTable();
+        putArray("TestArr", "neuter", "masc", "fem");
+
+        assertEquals("masc", Nlg.template("TestArr", Utils.MASCULINE, false));
+        assertEquals("neuter", Nlg.template("TestArr", Utils.NEUTER, false));
+        assertEquals("fem", Nlg.template("TestArr", Utils.FEMININE, false));
+        assertEquals("fem", Nlg.template("TestArr", 9, false));              // clamped to the last entry
+        assertEquals("masc", Nlg.template("TestArr", Utils.MASCULINE, true)); // no p2 data: the array still answers
+        assertEquals("", Nlg.template("TestArr_NeverDefined", 1, false));
+    }
+
+    @Test
+    public void suffixWinsOverTheLegacyArray() {
+        clearTable();
+        putArray("TestMix", "neuter", "masc", "fem");
+        putString("TestMix_m", "suffixed");
+
+        assertEquals("suffixed", Nlg.template("TestMix", Utils.MASCULINE, false));
+        assertEquals("fem", Nlg.template("TestMix", Utils.FEMININE, false)); // _f not defined: array
     }
 
     @Test
