@@ -74,6 +74,12 @@ Gotchas that caused real player crashes (beta.23, 2026-11-30) — do not reintro
   reject (`Not an object: []`). An empty lua table as a mob/item descriptor must
   fall back to a dummy object; use `entityDesc()` in `scripts/lib/commonClasses.lua`
   (RPD.spawnMob / RPD.carcass / RPD.createItem already route through it).
+- **Assembled text is language aware** (`utils/Nlg.java`, see
+  `docs/nlg-language-aware-text.md`): pass the entity (`Char`/`Item`), not
+  `getName()`, into `Utils.format` / `Nlg.msg` / `RPD.format`; templates address
+  slots as `{0}`, `{1:obj}` (name in a grammatical role) and `{0:#Nlg_Points}`
+  (count with the plural form). Never build a sentence by concatenating a
+  translated fragment with a name or a number.
 - Linter: `python3 tools/lint_lua_format.py` — CI runs it in `python-tests.yml`
   (E-rules fail the build). `--report-positionals` lists every `%n$` string id
   and where scripts reference it.
