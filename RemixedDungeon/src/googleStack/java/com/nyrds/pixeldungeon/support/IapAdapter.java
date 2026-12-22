@@ -80,6 +80,13 @@ public class IapAdapter implements PurchasesUpdatedListener {
 	private final Set<String> mOwnedSkus = ConcurrentHashMap.newKeySet();
 	private volatile boolean mIsServiceConnected = false;
 	private final boolean mRuStorePrimary;
+	/**
+	 * RuStore billing is active in this build at all. The ruStore flavor: always.
+	 * The googlePlay flavor: ONLY when the device locale is Russian (Mike's
+	 * ruling) - elsewhere the Play SDK path is untouched and no RuStore traffic
+	 * happens at all.
+	 */
+	private final boolean mRuStoreActive;
 
 	// --- Google Play side (restore everywhere; primary purchase flow on googlePlay) ---
 	private final BillingClient mPlayClient;
@@ -91,10 +98,12 @@ public class IapAdapter implements PurchasesUpdatedListener {
 
 	public IapAdapter(Activity context, Iap iap) {
 		mIap = iap;
+		boolean ruStoreBuild = BuildConfig.FLAVOR.contains("RuStore");
 		// ruStore flavor: RuStore primary even on GMS devices. googlePlay flavor:
 		// Play primary when Play services work, RuStore fallback (RU devices)
-		mRuStorePrimary = BuildConfig.FLAVOR.contains("RuStore")
-				|| !GooglePlayServices.googlePlayServicesUsable(context);
+		mRuStoreActive = ruStoreBuild || Locale.getDefault().getLanguage().startsWith("ru");
+		mRuStorePrimary = ruStoreBuild
+				|| (mRuStoreActive && !GooglePlayServices.googlePlayServicesUsable(context));
 
 		if (GooglePlayServices.googlePlayServicesUsable(context)) {
 			mPlayClient = BillingClient.newBuilder(context)
@@ -113,27 +122,29 @@ public class IapAdapter implements PurchasesUpdatedListener {
 	}
 
 	public void querySkuList(final List<String> skuList) {
-		GameLoop.runOnMainThread(() -> {
-			try {
-				List<ProductId> ids = new ArrayList<>();
-				for (String sku : skuList) {
-					Accessory accessory = Accessory.getByName(sku);
-					if (accessory != null && accessory.nonIap()) {
-						// quest hats are never sold: don't even ask the console for them
-						continue;
+		if (mRuStoreActive) {
+			GameLoop.runOnMainThread(() -> {
+				try {
+					List<ProductId> ids = new ArrayList<>();
+					for (String sku : skuList) {
+						Accessory accessory = Accessory.getByName(sku);
+						if (accessory != null && accessory.nonIap()) {
+							// quest hats are never sold: don't even ask the console for them
+							continue;
+						}
+						ids.add(new ProductId(sku));
 					}
-					ids.add(new ProductId(sku));
+					// products missing from a store's console are simply absent from the
+					// result - prices fall back to the other store, buys route there too
+					client().getProductInteractor().getProducts(ids)
+							.addOnSuccessListener(this::onProductsLoaded)
+							.addOnFailureListener(e -> logFailure("products query failed", e));
+				} catch (Throwable t) {
+					EventCollector.logException(t, "Iap.querySkuList");
+					GLog.w("RuStore products query error: %s", t.getMessage());
 				}
-				// products missing from a store's console are simply absent from the
-				// result - prices fall back to the other store, buys route there too
-				client().getProductInteractor().getProducts(ids)
-						.addOnSuccessListener(this::onProductsLoaded)
-						.addOnFailureListener(e -> logFailure("products query failed", e));
-			} catch (Throwable t) {
-				EventCollector.logException(t, "Iap.querySkuList");
-				GLog.w("RuStore products query error: %s", t.getMessage());
-			}
-		});
+			});
+		}
 		if (mPlayClient != null) {
 			queryPlaySkuList(skuList);
 		}
@@ -168,6 +179,10 @@ public class IapAdapter implements PurchasesUpdatedListener {
 							mPlayProducts.put(productDetails.getProductId().toLowerCase(Locale.ROOT), productDetails);
 						}
 					}
+					// the Play path alone can make the facade "ready" (donate UI),
+					// e.g. non-RU locales in the googlePlay build where RuStore
+					// billing is not active at all
+					mIsServiceConnected = true;
 				} else {
 					GLog.w("Play products query: %d %s", billingResult.getResponseCode(), billingResult.getDebugMessage());
 				}
@@ -176,21 +191,23 @@ public class IapAdapter implements PurchasesUpdatedListener {
 	}
 
 	public void queryPurchases() {
-		GameLoop.runOnMainThread(() -> {
-			try {
-				// null filters (all optional in Kotlin): every purchase of this app
-				// NOTE: the Kotlin $default bridges are synthetic - Java callers use
-				// the full public methods; nullability verified in bytecode
-				@SuppressWarnings("unchecked")
-				Task<List<Purchase>> task = (Task<List<Purchase>>) (Task<?>) client().getPurchaseInteractor()
-						.getPurchases(null, null, null);
-				task.addOnSuccessListener(this::onPurchasesLoaded)
-						.addOnFailureListener(e -> logFailure("purchases query failed", e));
-			} catch (Throwable t) {
-				EventCollector.logException(t, "Iap.queryPurchases");
-				GLog.w("RuStore purchases query error: %s", t.getMessage());
-			}
-		});
+		if (mRuStoreActive) {
+			GameLoop.runOnMainThread(() -> {
+				try {
+					// null filters (all optional in Kotlin): every purchase of this app
+					// NOTE: the Kotlin $default bridges are synthetic - Java callers use
+					// the full public methods; nullability verified in bytecode
+					@SuppressWarnings("unchecked")
+					Task<List<Purchase>> task = (Task<List<Purchase>>) (Task<?>) client().getPurchaseInteractor()
+							.getPurchases(null, null, null);
+					task.addOnSuccessListener(this::onPurchasesLoaded)
+							.addOnFailureListener(e -> logFailure("purchases query failed", e));
+				} catch (Throwable t) {
+					EventCollector.logException(t, "Iap.queryPurchases");
+					GLog.w("RuStore purchases query error: %s", t.getMessage());
+				}
+			});
+		}
 		if (mPlayClient != null) {
 			queryPlayPurchases();
 		}
@@ -384,19 +401,14 @@ public class IapAdapter implements PurchasesUpdatedListener {
 
 	public String getSkuPrice(String sku) {
 		String key = sku.toLowerCase(Locale.ROOT);
-		if (mRuStorePrimary) {
+		if (mRuStoreActive) {
 			Product product = mProducts.get(key);
 			if (product != null) {
 				return product.getAmountLabel().getValue();
 			}
 			return playPrice(key);
 		}
-		String price = playPrice(key);
-		if (!price.isEmpty()) {
-			return price;
-		}
-		Product product = mProducts.get(key);
-		return product != null ? product.getAmountLabel().getValue() : Utils.EMPTY_STRING;
+		return playPrice(key);
 	}
 
 	private String playPrice(String key) {
@@ -414,7 +426,7 @@ public class IapAdapter implements PurchasesUpdatedListener {
 
 	public void doPurchase(final String productId) {
 		boolean playHasIt = playHasProduct(productId);
-		if (mRuStorePrimary) {
+		if (mRuStoreActive) {
 			if (mProducts.containsKey(productId.toLowerCase(Locale.ROOT))) {
 				doRuStorePurchase(productId);
 			} else if (playHasIt) {
@@ -423,16 +435,11 @@ public class IapAdapter implements PurchasesUpdatedListener {
 			} else {
 				EventCollector.logException("No sku: |" + productId + "|");
 			}
+		} else if (playHasIt) {
+			// non-RU locale in the googlePlay build: Play billing only
+			doPlayPurchase(productId);
 		} else {
-			if (playHasIt) {
-				doPlayPurchase(productId);
-			} else if (mProducts.containsKey(productId.toLowerCase(Locale.ROOT))) {
-				// Play primary but the sku lives only in RuStore console, or Play
-				// unusable on this device (RU): charge via RuStore
-				doRuStorePurchase(productId);
-			} else {
-				EventCollector.logException("No sku: |" + productId + "|");
-			}
+			EventCollector.logException("No sku: |" + productId + "|");
 		}
 	}
 
@@ -539,6 +546,9 @@ public class IapAdapter implements PurchasesUpdatedListener {
 	}
 
 	public void onNewIntent(Intent intent) {
+		if (!mRuStoreActive) {
+			return;
+		}
 		try {
 			// restores the payment sheet when returning from banking apps / SBP;
 			// sdkTheme is non-null-typed, LIGHT = the SDK Kotlin default
