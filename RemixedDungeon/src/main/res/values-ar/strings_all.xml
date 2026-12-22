@@ -399,6 +399,7 @@
     <string name="Drunkard_Phrase_2">من يحتاج للماء والبيرة موجودة</string>
     <string name="Drunkard_Phrase_3">هذا الجعة طعمها زي التراب</string>
     <string name="Drunkard_Phrase_4">زززززز...</string>
+    <string name="Dungeon_DeadEnd">ماذا تفعل هنا؟! </string>
     <string name="Dungeon_Tips_1">ليست كل الأبواب في الزنزانة مرئية من النظرة الأولى. إذا علقت، ابحث عن الأبواب المخفية.</string>
     <string name="Dungeon_Tips_14">خطر! الآلات الثقيلة يمكن أن تسبب الإصابة، بتر الأطراف أو الموت!</string>
     <string name="Dungeon_Tips_15">بيكسل مارت. حياة أكثر أماناً في الزنزانة.</string>
@@ -813,6 +814,7 @@
     <string name="NeutralKing_Hostile">الملك ينقلب عليك!</string>
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">كابوس</string>
+    <string name="No_Valid_Cell">لا توجد خلية مناسبة قريبة.</string>
     <string name="OozeBuff_Info">الطين الكاوي يأكل اللحم!</string>
     <string name="OozeBuff_Name">طين كاوي</string>
     <string name="Ooze_Death">%s يبتلعك...</string>
@@ -969,6 +971,7 @@
     <string name="RingOfEvasion_Info">هذا الخاتم يزيد من فرصتك في تفادي هجمات الأعداء.</string>
     <string name="RingOfFrost_Name">خاتم الصقيع</string>
     <string name="RingOfHaggler_Info">في الواقع، هذا الخاتم لا يوفر أي تأثير سحري، لكنه يُظهر للتجار والبائعين أن مالك الخاتم عضو في نقابة اللصوص. عادةً ما يسعدون بتقديم خصم مقابل ضمان حصانة مؤقتة. ترقية هذا الخاتم لن تمنح أي مكافآت إضافية.</string>
+    <string name="RingOfHaste_Name">خاتم العجلة</string>
     <string name="RingOfHerbalism_Info">يزيد هذا الخاتم من فرصك في جمع الندى والبذور من العشب المفرود.</string>
     <string name="RingOfHerbalism_Name">خاتم الأعشاب</string>
     <string name="RingOfMending_Info">هذا الخاتم يزيد من خصائص التجدد الجسدي، مما يسمح للشخص باستعادة الصحة المفقودة بمعدل متسارع. الخواتم المتدهورة ستقلل أو حتى توقف التجدد الطبيعي.</string>
@@ -1243,6 +1246,7 @@
     <string name="VertigoBuff_Info">الشعور بالدوار يجعل المشي في خط مستقيم أكثر صعوبة!</string>
     <string name="VertigoBuff_Name">دوار</string>
     <string name="VileEssence_Info">جوهر مركز من الفساد تم حصاده من عدو مهزوم. ينبض هذا الجوهر المظلم بطاقة خبيثة ويُقدّر كثيرًا في العمليات الكيميائية.</string>
+    <string name="Viscosity_Status">مؤجل %d</string>
     <string name="Viscosity_Txt">%s من اللزوجة</string>
     <string name="VkPlayLink_row">VK Play: ربط التطبيق المحمول</string>
     <string name="WandHolster_Info">حامل رفيع هذا مصنوع من جلد حيوان غريب. يسمح بحمل ما يصل إلى %d عصا بشكل مضغوط.</string>
@@ -1281,6 +1285,7 @@
     <string name="Wand_Wood_Types_2">أبنوس</string>
     <string name="Wand_Wood_Types_3">كرز</string>
     <string name="Wand_Wood_Types_4">ساج</string>
+    <string name="Wand_Wood_Types_6">صفصاف</string>
     <string name="Wand_Wood_Types_7">ماهوغاني</string>
     <string name="Wand_Wood_Types_9">خشب القلب الأرجواني</string>
     <string name="WarHammer_Gender">masculine</string>
@@ -1572,6 +1577,11 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
 
 
 

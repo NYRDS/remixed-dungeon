@@ -1650,6 +1650,7 @@
     <string name="Plant_Seed">σπόρος από %s</string>
     <string name="PlateArmor_Desc">Η πανοπλία αποτελείται από τεράστιες μεταλλικές πλάκες ενωμένες μεταξύ τους. Προσφέρει απαράμιλλη προστασία σε κάθε δυνατό εξερευνητή που θα αντέξει το τεράστιο βάρος της.</string>
     <string name="PlateArmor_Name">μεταλλική πανοπλία</string>
+    <string name="PlayerId_done">Ολοκληρώθηκε! Οι διαφημίσεις είναι απενεργοποιημένες μέχρι %s.</string>
     <string name="PoisonArrow_Gender">neuter</string>
     <string name="PoisonArrow_Info">Μια σταλιά θανατηφόρου δηλητηρίου λάμπει στην κεφαλή του βέλους.</string>
     <string name="PoisonArrow_Name">δηλητηριώδες βέλος</string>
@@ -3158,6 +3159,7 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

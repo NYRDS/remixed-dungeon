@@ -64,6 +64,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Amulet_Name">Jimat Yendor</string>
     <string name="Anathema_Info">Kata pengutamaan. Musuh yang ditandai menerima 1,5 kali lipat kerusakan dari setiap sumber — tak bertubuh dan iblis tetap tertanda lebih lama.</string>
     <string name="Anathema_Name">Anatema</string>
+    <string name="AncientSpellBook_Story">Anda dengan hati-hati membuka buku yang dicuri. Halaman-halamannya penuh dengan rune sudut yang tidak Anda kenali - kolom-kolomnya, dan diagram api menyebar di bawah batu.\nApapun bahasanya, itu kuno, terdisiplin, dan bermartabat. Satu kata berulang di setiap halaman, tajam seperti pahat: mungkin nama tempat asal semua api ini.\nSeseorang mengikat buku ini dengan kulit gnoll untuk menyembunyikan apa adanya. Seorang pustakawan akan mengetahuinya sekilas.</string>
     <string name="AnesthesiaBuff_Info">Tidak merasakan sakit dan tidak akan bangun dari serangan, tetapi tetap menerima kerusakan.</string>
     <string name="AnesthesiaBuff_Name">Anestesi</string>
     <string name="Anesthesia_Cast">%s jatuh ke dalam tidur yang dalam dan tanpa mimpi.</string>
@@ -3144,6 +3145,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

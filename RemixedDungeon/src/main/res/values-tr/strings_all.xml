@@ -1227,6 +1227,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Journal_Garden">Bahçe</string>
     <string name="Journal_Ghost">Üzgün Hayalet</string>
     <string name="Journal_Imp">Hırslı imp</string>
+    <string name="Journal_Librarian2">Kodeks avı</string>
     <string name="Journal_PlagueDoctorNPC">veba doktoru</string>
     <string name="Journal_ScarecrowNPC">korkuluk</string>
     <string name="Journal_Statue">Canlı Heykel</string>
@@ -3198,6 +3199,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

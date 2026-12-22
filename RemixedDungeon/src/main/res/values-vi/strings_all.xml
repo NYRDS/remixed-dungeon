@@ -132,6 +132,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Badges_DeathGas">Chết do khí độc</string>
     <string name="Badges_DeathGlyph">Chết vì glyph</string>
     <string name="Badges_DeathHunger">Chết vì đói</string>
+    <string name="Badges_DeathNecrotism">Chết vì hoại tử</string>
     <string name="Badges_DeathPoison">Chết do độc</string>
     <string name="Badges_FoodEaten1">Đã ăn 10 miếng thức ăn</string>
     <string name="Badges_FoodEaten2">Đã ăn 20 phần thức ăn</string>
@@ -3203,6 +3204,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

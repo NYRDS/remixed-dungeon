@@ -1670,6 +1670,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Poison_Name_0">猛毒の %s</string>
     <string name="Poison_Name_1">猛毒の %s</string>
     <string name="Poison_Name_2">猛毒の %s</string>
+    <string name="PolishedMonocle_Info">入念に磨かれたレンズ、司書の誇り。本棚にかざすと、コーデックスだけでなく、ページの間に挟まれた巻物も明らかにする——ただし、最強のものは決して見つからない。</string>
     <string name="PortalExit_Desc">このポータルから%sの最初の階層に行くことができる。</string>
     <string name="PortalExit_Desc_IceCaves">氷の洞窟</string>
     <string name="PortalExit_Desc_Necropolis">ネクロポリス</string>
@@ -3173,6 +3174,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="town_table_fortune_ball_name">水晶玉</string>
     <string name="town_table_fortune_desc">このテーブルにはシルクの布がかけられている。様々なタロットカードが独特の順序で並べられているのが見える。</string>
     <string name="town_table_fortune_name">テーブル</string>
+
 
 
 

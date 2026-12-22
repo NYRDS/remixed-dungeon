@@ -1364,6 +1364,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="LibrarianNPC_Name">bibliotekarz</string>
     <string name="LibrarianNPC_Name_Objective">bibliotekarz</string>
     <string name="LibrarianQuest_2_Epilogue">*Bibliotekarz przełatuje kodesami, przyklikając do każdej strony.*\nTak... tak! Przeżyły. I zasłużyłeś na to: mój własny monokul, wypolerzony do połysku. Dzięki niemu półka odda więcej niż kodesy — zwijki też, zasunięte za książkami. Trzymaj go blisko, trzymaj czysto. I czytaj dalej.</string>
+    <string name="LibrarianQuest_2_InProgress">Kodeksy, pamiętaj - _trzy z nich_. Zaopatrz w monokl, znajdź półkę z książkami w głębinach i zbadaj ją; to, co znajdzie soczewka, odda półka. Zgubiłeś monokl? Weź inny, mam szufladę pełną nich. Po prostu... przynieś mi moje kodeksy do domu.</string>
     <string name="LibrarianQuest_2_Prologue">Chcesz więcej? Ha! Dobrze – wiedziałem, że spodobasz mi się. Książki, które przeżyły otrucie parami, zabrali uczeni: upuścili je w głębinach pod kanalizacją, a półki tam połykały je całe.\nOto – weź moje stare monokl. Załóż je, podnieś do jakiejkolwiek półki z książkami tam na dole... soczewka widzi, co chowa się za książkami, a zbadana półka czasem wydobywa kodeks. Przynieś mi _trzy kodeksy_ i pokażę ci, jak wygląda prawdziwa soczewka.</string>
     <string name="LibrarianQuest_3_Epilogue">*Bibliotekarz otwiera księgę zaklęć, i przez długi czas nie mówi nic.\nRuny krasnoludzkie... więc TO jest to miejsce. To krasnoludzka magia bitewna, ta, co paliła pod górami - niebezpieczne towarzystwo, ale to dokładnie brakuwało moim badaniom.\nWeź Księgę Wiedzy - górne półki są teraz otwarte dla ciebie. Portal w hali czytelni prowadzi do góry; idź, zobacz, jaką może być biblioteka.</string>
     <string name="LibrarianQuest_3_InProgress">Wciąż nie masz książki? _Szemrane_ gnolli w jaskiniach ją noszą — ten, co zaszepcze iskry przy rzucaniu zaklęć, to on. Zabierz ją im, przynieś mi... i staraj się nie czytać w drodze. Niektóre z tych stron wciąż gryzą.</string>
@@ -3217,6 +3218,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 
