@@ -146,6 +146,47 @@ Not done:
 - Only ru/uk/pl item names decline; the Polish generator covers beings and
   items, ru/uk store item accusatives only where they differ.
 
+## Agreement inventory (the suffixes)
+
+Agreement variants are opt-in per language. A message has a base key
+(`Char_Hit`) and may add suffixes; `Nlg.msg` takes the closest one present in
+the live locale, in this order:
+
+```
+<base>_<person>_<gender>   Char_Hit_p2_m
+<base>_<person>            Char_Hit_p2
+<base>_<gender>            Char_Hit_f
+<base>                     Char_Hit
+```
+
+| Suffix | Property | Languages that need it |
+|---|---|---|
+| `_m` `_f` `_n` | gender of the subject | ru, uk, pl (all three: uderzył / uderzyła / uderzyło); ar, he (`_m` `_f` only: قتلك / قتلتك, הביס / הביסה) |
+| `_p2` | second person: the hero is the subject | ar, he, fr, it, es, pt-rBR, nl, de, el, tr, hu ("vous frappez", "sen vurdun", "eltaláltad") |
+
+Not needed: en, tr, hu, ja, ko, vi, in, ms, zh-rCN, zh-rTW for gender;
+ru, uk, pl, en, ja, ko, zh, vi, in, ms for person (the past-tense verb does not
+change, or the language has no agreement). ar and he mark the gender of a
+second-person subject with diacritics or vowels only, so `_p2` alone is enough.
+
+The legacy `_0/_1/_2` arrays (`_0` neuter, `_1` masculine, `_2` feminine) are
+read when they are present; they are the only form for the other 35 gendered
+arrays. Outside ru/uk/pl their variants differ by translation drift only
+(vi, zh, nl, ms carry two or three wordings of one sentence), so they collapse
+to the base.
+
+## Other properties, and whether they are needed
+
+| Property | Where it exists in the locale set | Needed? |
+|---|---|---|
+| Animacy | ru, uk: accusative of an animate masculine is the genitive; pl: plural masculine splits into personal and non-personal | Not as a flag. ru/uk are baked into each stored `<Kind>_Name_Objective`; pl would need it only for a plural subject, which no template has |
+| Noun class of a kind (the article of a name) | de and nl (der/die/das, de/het), el (ο/η/το), es, fr, it, pt-rBR (un/una, le/la, il/lo/la, o/a) | Not yet. Item sentences hard-code one form ("a/az %s" in hu, "Eine typische {0}" in de, "Typowa {0}" in pl) and are wrong for kinds of another class. The fix is a stored article or adjective form per kind (`<Kind>_Name_Indef`), not a suffix |
+| Number of the subject | every language that agrees: plural verb forms, ar and he also dual | Not yet: no template names several beings. It would be `_pl` in the same lookup |
+| Gender of the hero as a second-person subject | ar, he | No: differs only in unwritten marks |
+| Register | ko and ja use one polite form; vi picks a pronoun (bạn / ngươi) | No: fixed per template |
+| Definiteness of the object | hu selects the definite or indefinite conjugation | No: the templates always name a definite object |
+| Pronoun for a kind | en "it" vs "he/she" | Not yet; it would be a role on the entity (`{0:pron}`), not a suffix |
+
 ## Why not Grammatical Framework
 
 [GF](https://www.grammaticalframework.org/) (abstract grammar + per-language
