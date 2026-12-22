@@ -48,6 +48,7 @@ import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.pixeldungeon.sprites.MissileSprite;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.windows.WndBag;
 import com.watabou.pixeldungeon.windows.WndOptions;
@@ -788,7 +789,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		if (!isIdentified() && --ticksToKnow <= 0) {
 			String gemName = name();
 			identify();
-			GLog.w(StringsManager.getVar(R.string.Ring_Identify), gemName, trueName());
+			GLog.w(Nlg.msg("Ring_Identify", Dungeon.hero.getGender(), gemName, trueName()));
 			Badges.validateItemLevelAcquired(this);
 		}
 	}
@@ -1033,7 +1034,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 		if (!isLevelKnown() && --hitsToKnow <= 0) {
 			setLevelKnown(true);
-			GLog.i(StringsManager.getVar(R.string.Weapon_Identify), name(), toString());
+			GLog.i(Nlg.msg("Weapon_Identify", Dungeon.hero.getGender(), name(), toString()));
 			Badges.validateItemLevelAcquired(this);
 		}
 	}
@@ -3017,7 +3018,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			if (!isLevelKnown()) {
 				if (--hitsToKnow <= 0) {
 					setLevelKnown(true);
-					GLog.w(StringsManager.getVar(R.string.Armor_Identify), name(), toString());
+					GLog.w(Nlg.msg("Armor_Identify", Dungeon.hero.getGender(), name(), toString()));
 					Badges.validateItemLevelAcquired(this);
 				}
 			}

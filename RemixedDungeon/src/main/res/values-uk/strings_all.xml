@@ -89,6 +89,7 @@
     <string name="Armor_EquipCursed">%s боляче впивається в твою шкіру</string>
     <string name="Armor_Glyph">гліф</string>
     <string name="Armor_Identify">Ти доволі знайомий з %1$s, щоб ідентифікувати її. Це %2$s.</string>
+    <string name="Armor_Identify_f">Ти доволі знайома з %1$s, щоб ідентифікувати її. Це %2$s.</string>
     <string name="Armor_Incompatible">Взаємодія різних видів магії затерла зачарування на цій броні!</string>
     <string name="Armor_Info1">Ця %1$s забезпечує поглинання шкоди до %2$d очок за атаку.</string>
     <string name="Armor_Info2">
@@ -2802,6 +2803,7 @@
     <string name="WeaknessBuff_Info">Слабкість охоплює тіло, роблячи ціль легкою здобичею.</string>
     <string name="WeaknessBuff_Name">Послаблений</string>
     <string name="Weapon_Identify">Ти достатньо ознайомився з предметом: %1$s, аби ідентифікувати. Це %2$s.</string>
+    <string name="Weapon_Identify_f">Ти достатньо ознайомилась з предметом: %1$s, аби ідентифікувати. Це %2$s.</string>
     <string name="Weapon_Incompatible">Взаємодія несумісних типів магії зняло зачарування з зброї!</string>
     <string name="Web_Info">Все навкруги покрито павутинням.</string>
     <string name="Weightstone_ACApply">ЗАСТОСУВАТИ</string>

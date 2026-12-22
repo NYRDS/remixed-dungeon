@@ -88,7 +88,8 @@
     <string name="ArmorKit_Upgraded">ты применил инструменты для улучшения предмета %s</string>
     <string name="Armor_EquipCursed">%s болезненно впивается в твою кожу</string>
     <string name="Armor_Glyph">глиф</string>
-    <string name="Armor_Identify">ты достаточно хорошо знаком с предметом %1$s, чтобы его опознать. Это %2$s.</string>
+    <string name="Armor_Identify">Ты достаточно хорошо знаком с предметом %1$s, чтобы его опознать. Это %2$s.</string>
+    <string name="Armor_Identify_f">Ты достаточно хорошо знакома с предметом %1$s, чтобы его опознать. Это %2$s.</string>
     <string name="Armor_Incompatible">Взаимодействие несовместимых типов магии стёрло глиф с этой брони!</string>
     <string name="Armor_Info1">%1$s обеспечивает поглощение урона вплоть до %2$d очков за удар.</string>
     <string name="Armor_Info2">\n\nИз-за недостаточной силы твоя скорость передвижения и навык защиты понизились. </string>
@@ -2076,7 +2077,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Ring_Gems_7">турмалином</string>
     <string name="Ring_Gems_8">изумрудом</string>
     <string name="Ring_Gems_9">сапфиром</string>
-    <string name="Ring_Identify">ты достаточно хорошо знаком с предметом %1$s, чтобы его опознать. Это %2$s.</string>
+    <string name="Ring_Identify">Ты достаточно хорошо знаком с предметом %1$s, чтобы его опознать. Это %2$s.</string>
+    <string name="Ring_Identify_f">Ты достаточно хорошо знакома с предметом %1$s, чтобы его опознать. Это %2$s.</string>
     <string name="Ring_Info">Это металлическое колечко украшено переливающимся на свету %s. Кто знает, какой эффект оно может оказать при надевании?</string>
     <string name="Ring_Info1">Ты можешь носить максимум 2 кольца</string>
     <string name="Ring_Info2">Проклятое %s не снять. Боль.</string>
@@ -2808,6 +2810,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WeaknessBuff_Info">Слабость охватывает тело, делая цель легкой добычей.</string>
     <string name="WeaknessBuff_Name">Ослаблен</string>
     <string name="Weapon_Identify">Ты достаточно хорошо знаком с предметом %1$s, чтобы его опознать. Это %2$s.</string>
+    <string name="Weapon_Identify_f">Ты достаточно хорошо знакома с предметом %1$s, чтобы его опознать. Это %2$s.</string>
     <string name="Weapon_Incompatible">Взаимодействие несовместимых типов магии разрушило чары, наложенные на это оружие!</string>
     <string name="Web_Info">Здесь всё покрыто паутиной.</string>
     <string name="Weightstone_ACApply">ПРИМЕНИТЬ</string>

@@ -86,6 +86,7 @@
     <string name="Armor_EquipCursed">Votre %s vous enserre douloureusement</string>
     <string name="Armor_Glyph">glyphe</string>
     <string name="Armor_Identify">Vous vous êtes assez familiarisé avec votre %1$s pour l\'identifier. C\'est %2$s.</string>
+    <string name="Armor_Identify_f">Vous vous êtes assez familiarisée avec votre %1$s pour l\'identifier. C\'est %2$s.</string>
     <string name="Armor_Incompatible">L\'interaction entre les différents types de magie a effacé le glyphe de cette armure !</string>
     <string name="Armor_Info1">Cette %1$s procure jusqu\'à \&quot;%2$d\&quot; points d\'absorption de dégâts par attaque.</string>
     <string name="Armor_Info2">\n\nVotre force est inadéquate, vous êtes ralenti et votre défense est diminuée.</string>
@@ -1985,6 +1986,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Ring_Gems_8">émeraude</string>
     <string name="Ring_Gems_9">saphir</string>
     <string name="Ring_Identify">Vous vous êtes assez familiarisé avec votre %1$s pour l\'identifier. C\'est %2$s.</string>
+    <string name="Ring_Identify_f">Vous vous êtes assez familiarisée avec votre %1$s pour l\'identifier. C\'est %2$s.</string>
     <string name="Ring_Info">Ce cercle de métal est orné d\'une grosse gemme %s qui scintille dans les ténèbres. Qui sait quels effets cela peut avoir mis au doigt ?</string>
     <string name="Ring_Info1">Vous ne pouvez porter que 2 anneaux à la fois</string>
     <string name="Ring_Info2">Votre %s se resserre douloureusement autour de votre doigt</string>
@@ -2667,6 +2669,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WeaknessBuff_Info">La faiblesse enveloppe le corps, faisant devenir une cible facile.</string>
     <string name="WeaknessBuff_Name">Affaibli</string>
     <string name="Weapon_Identify">Vous vous êtes assez familiarisé avec votre %1$s pour l\'identifier. C\'est %2$s.</string>
+    <string name="Weapon_Identify_f">Vous vous êtes assez familiarisée avec votre %1$s pour l\'identifier. C\'est %2$s.</string>
     <string name="Weapon_Incompatible">L\'interaction entre les différents types de magie a annulé l\'enchantement de cette arme !</string>
     <string name="Web_Info">Tout est couvert d\'une toile épaisse ici</string>
     <string name="Weightstone_ACApply">APPLIQUER</string>

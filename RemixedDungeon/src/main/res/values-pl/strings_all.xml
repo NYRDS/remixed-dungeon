@@ -92,6 +92,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Armor_EquipCursed">twój %s zaciska się boleśnie wokół ciebie</string>
     <string name="Armor_Glyph">glif</string>
     <string name="Armor_Identify">zaznajomiłeś się już wystarczająco z %1$s, aby go zidentyfikować. Jest to %2$s.</string>
+    <string name="Armor_Identify_f">zaznajomiłaś się już wystarczająco z %1$s, aby go zidentyfikować. Jest to %2$s.</string>
     <string name="Armor_Incompatible">Interakcja różnych typów magii usunęła glif z tej zbroi!</string>
     <string name="Armor_Info1">Ta %1$s wchłania \&quot;%2$d\&quot;  obrażeń.</string>
     <string name="Armor_Info2">
@@ -1629,7 +1630,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Mob_StaGuardStatus">Ten %s pilnuje</string>
     <string name="Mob_StaHeroPartyStatus">Ten %1$s podąża za grupą</string>
     <string name="Mob_StaHuntingStatus">%s poluje</string>
-    <string name="Mob_StaHuntingStatus2"> %1$s poluje na%2$s</string>
+    <string name="Mob_StaHuntingStatus2"> %1$s poluje na %2$s</string>
     <string name="Mob_StaPassiveStatus">%s jest przyjazny</string>
     <string name="Mob_StaSleepingStatus">%s śpi</string>
     <string name="Mob_StaTerrorStatus">%1$s jest przerażony!</string>
@@ -2780,7 +2781,8 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="WaterOfTransmutation_Info">Potęga zmiany emanuje z wody tej studni. Wrzuć przedmiot do studni by zmienić go w coś innego.</string>
     <string name="WeaknessBuff_Info">Osłabienie obezwładnia twe ciało czyniąc je łatwiejszym celem dla wrogów.</string>
     <string name="WeaknessBuff_Name">Osłabiony</string>
-    <string name="Weapon_Identify">Zapoznałeś się już wystarczająco dobrze z %1$s by móc to zidentyfikować. Jest to%2$s.</string>
+    <string name="Weapon_Identify">Zapoznałeś się już wystarczająco dobrze z %1$s by móc to zidentyfikować. Jest to %2$s.</string>
+    <string name="Weapon_Identify_f">Zapoznałaś się już wystarczająco dobrze z %1$s by móc to zidentyfikować. Jest to %2$s.</string>
     <string name="Weapon_Incompatible">Interakcja różnych typów magii usunęła zaklęcie z tej broni!</string>
     <string name="Web_Info">Wszystko tutaj jest spowite grubą siecią.</string>
     <string name="Weightstone_ACApply">UŻYJ</string>
