@@ -55,5 +55,26 @@
             android:name="firebase_performance_collection_deactivated"
             android:value="${performanceCollectionDeactivated}" />
 
+        <!-- RuStore Pay SDK: purchases stay Play-primary; the SDK serves the RU
+             fallback + cross-store restore (bd 1631, Mike approved embedding) -->
+        <meta-data
+            android:name="console_app_id_value"
+            android:value="${rustoreAppId}" />
+        <meta-data
+            android:name="sdk_pay_scheme_value"
+            android:value="${rustoreScheme}" />
+
+        <!-- payment-sheet return deeplink for RuStore fallback purchases -->
+        <activity
+            android:name="com.nyrds.platform.game.RemixedDungeon"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${rustoreScheme}" />
+            </intent-filter>
+        </activity>
+
         </application>
 </manifest>

@@ -7,10 +7,11 @@ import androidx.annotation.Nullable;
 import com.android.billingclient.api.AcknowledgePurchaseParams;
 import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.BillingClientStateListener;
+import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.PendingPurchasesParams;
 import com.android.billingclient.api.ProductDetails;
-import com.android.billingclient.api.PurchasesResponseListener;
+import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.android.billingclient.api.QueryPurchasesParams;
 // com.android.billingclient.api.Purchase clashes with the RuStore Purchase below -
@@ -19,6 +20,7 @@ import com.nyrds.market.GoogleIapCheck;
 import com.nyrds.market.GooglePlayServices;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.items.accessories.Accessory;
+import com.nyrds.pixeldungeon.ml.BuildConfig;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.Game;
@@ -52,26 +54,34 @@ import ru.rustore.sdk.pay.model.PurchaseId;
 import ru.rustore.sdk.pay.model.SdkTheme;
 
 /**
- * Composite billing adapter for the ruStore flavor: purchases happen ONLY via
- * the RuStore Pay SDK (billingclient is deprecated, payments stop with it;
- * auto-init from console_app_id_value / sdk_pay_scheme_value manifest
- * meta-data), but ownership ALSO inherits Google Play purchases read-only via
- * Play Billing (bd 5dn3) - a player switching stores on the same device keeps
- * hats and supporter tiers bought on Google Play. Play is never charged here.
+ * Dual-store billing adapter shared by the googlePlay and ruStore flavors
+ * (bd 5dn3 + bd 1631). Purchases charge via the PRIMARY store for the build:
+ * the ruStore flavor always charges RuStore; the googlePlay flavor charges
+ * Play Billing when Play services are usable and falls back to RuStore
+ * otherwise (Google Play billing has been dead for new purchases for the RU
+ * audience - RuStore is the working path there, Mike's ruling). The OTHER
+ * store is always queried read-only, so purchases inherit across stores on
+ * the same device in both directions.
+ *
+ * The RuStore Pay client auto-initializes from manifest meta-data
+ * (console_app_id_value / sdk_pay_scheme_value). All RuStore SDK entry points
+ * are Throwable-guarded: on a device without RuStore services everything
+ * degrades to a log line, never a crash, never a grant.
  *
  * Facade contract (Iap): sku strings arrive in arbitrary case and must be
  * lowercased here. onPurchasesUpdated() may fire ONLY on a successful purchase
  * state change - never on query failure or user cancel (it regrants cached
  * ownership state and fires the pending hat purchase callback).
  */
-public class IapAdapter {
+public class IapAdapter implements PurchasesUpdatedListener {
 
 	private final Iap mIap;
 	private final Map<String, Product> mProducts = new ConcurrentHashMap<>();
 	private final Set<String> mOwnedSkus = ConcurrentHashMap.newKeySet();
 	private volatile boolean mIsServiceConnected = false;
+	private final boolean mRuStorePrimary;
 
-	// --- Google Play restore-only side (bd 5dn3) ---
+	// --- Google Play side (restore everywhere; primary purchase flow on googlePlay) ---
 	private final BillingClient mPlayClient;
 	private final Map<String, ProductDetails> mPlayProducts = new HashMap<>();
 	private final Set<String> mPlayOwnedSkus = ConcurrentHashMap.newKeySet();
@@ -81,13 +91,17 @@ public class IapAdapter {
 
 	public IapAdapter(Activity context, Iap iap) {
 		mIap = iap;
-		BillingClient.Builder builder = BillingClient.newBuilder(context)
-				.enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build());
+		// ruStore flavor: RuStore primary even on GMS devices. googlePlay flavor:
+		// Play primary when Play services work, RuStore fallback (RU devices)
+		mRuStorePrimary = BuildConfig.FLAVOR.contains("RuStore")
+				|| !GooglePlayServices.googlePlayServicesUsable(context);
+
 		if (GooglePlayServices.googlePlayServicesUsable(context)) {
-			// no PurchasesUpdatedListener: this client only reads and acknowledges,
-			// it never launches a purchase flow
-			builder.enableAutoServiceReconnection();
-			mPlayClient = builder.build();
+			mPlayClient = BillingClient.newBuilder(context)
+					.enableAutoServiceReconnection()
+					.enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
+					.setListener(this)
+					.build();
 		} else {
 			// no GMS on the device - Play inheritance silently unavailable
 			mPlayClient = null;
@@ -110,13 +124,13 @@ public class IapAdapter {
 					}
 					ids.add(new ProductId(sku));
 				}
-				// products missing from RuStore Console are simply absent from the
-				// result - their prices stay empty and the buy buttons disabled
+				// products missing from a store's console are simply absent from the
+				// result - prices fall back to the other store, buys route there too
 				client().getProductInteractor().getProducts(ids)
 						.addOnSuccessListener(this::onProductsLoaded)
 						.addOnFailureListener(e -> logFailure("products query failed", e));
 			} catch (Throwable t) {
-				EventCollector.logException(t, "RuStoreIap.querySkuList");
+				EventCollector.logException(t, "Iap.querySkuList");
 				GLog.w("RuStore products query error: %s", t.getMessage());
 			}
 		});
@@ -132,7 +146,7 @@ public class IapAdapter {
 		mIsServiceConnected = true;
 	}
 
-	// ==================== Google Play restore-only ====================
+	// ==================== Google Play side ====================
 
 	private void queryPlaySkuList(final List<String> skuList) {
 		executePlayRequest(() -> {
@@ -173,7 +187,7 @@ public class IapAdapter {
 				task.addOnSuccessListener(this::onPurchasesLoaded)
 						.addOnFailureListener(e -> logFailure("purchases query failed", e));
 			} catch (Throwable t) {
-				EventCollector.logException(t, "RuStoreIap.queryPurchases");
+				EventCollector.logException(t, "Iap.queryPurchases");
 				GLog.w("RuStore purchases query error: %s", t.getMessage());
 			}
 		});
@@ -194,52 +208,18 @@ public class IapAdapter {
 					GLog.w("Play purchases query: %d %s", billingResult.getResponseCode(), billingResult.getDebugMessage());
 					return;
 				}
-				Set<String> fresh = ConcurrentHashMap.newKeySet();
+				boolean changed = false;
 				for (com.android.billingclient.api.Purchase purchase : purchases) {
-					// bare Purchase = the RuStore one above; Play constants stay FQN
-					if (purchase.getPurchaseState() != com.android.billingclient.api.Purchase.PurchaseState.PURCHASED) {
-						continue;
-					}
-					if (!verifyPlaySignature(purchase.getOriginalJson(), purchase.getSignature())) {
-						EventCollector.logException("bad play signature");
-						continue;
-					}
-					if (!purchase.isAcknowledged()) {
-						mPlayClient.acknowledgePurchase(
-								AcknowledgePurchaseParams.newBuilder()
-										.setPurchaseToken(purchase.getPurchaseToken())
-										.build(),
-								ackResult -> GLog.i("Play ack: %d %s", ackResult.getResponseCode(), ackResult.getDebugMessage()));
-					}
-					for (String product : purchase.getProducts()) {
-						String sku = product.toLowerCase(Locale.ROOT);
-						fresh.add(sku);
-						String orderId = purchase.getOrderId();
-						if (!orderId.isEmpty() && !Preferences.INSTANCE.getBoolean(orderId, false)) {
-							String purchaseData = orderId + "," + purchase.getPackageName() + ","
-									+ sku + "," + purchase.getPurchaseToken();
-							EventCollector.logEvent("iap_data", purchaseData);
-							Preferences.INSTANCE.put(orderId, true);
-						}
+					if (handlePlayPurchase(purchase)) {
+						changed = true;
 					}
 				}
-				if (!fresh.equals(mPlayOwnedSkus)) {
-					mPlayOwnedSkus.clear();
-					mPlayOwnedSkus.addAll(fresh);
-					// Google grants arrived (or went away): regrant ownership state
+				if (changed) {
+					// Google grants arrived: regrant ownership state
 					mIap.onPurchasesUpdated();
 				}
 			});
 		});
-	}
-
-	private boolean verifyPlaySignature(String signedData, String signature) {
-		try {
-			return GoogleIapCheck.verifyPurchase(StringsManager.getVar(R.string.iapKey), signedData, signature);
-		} catch (IOException e) {
-			EventCollector.logException(e, "RuStoreIap.verifyPlaySignature");
-			return false;
-		}
 	}
 
 	private void startPlayConnection() {
@@ -252,6 +232,7 @@ public class IapAdapter {
 			public void onBillingSetupFinished(@NonNull BillingResult billingResult) {
 				if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
 					mPlayServiceConnected = true;
+					// drain: a replayed request would re-fire launchBillingFlow
 					for (Runnable runnable = mPlayRequests.poll(); runnable != null; runnable = mPlayRequests.poll()) {
 						getPlayExecutor().execute(runnable);
 					}
@@ -284,7 +265,53 @@ public class IapAdapter {
 		return Game.instance().serviceExecutor;
 	}
 
-	// ==================== RuStore side (unchanged) ====================
+	/**
+	 * Verifies, acknowledges and records one Play purchase. Returns true if it
+	 * added ownership the set did not have before.
+	 */
+	private boolean handlePlayPurchase(com.android.billingclient.api.Purchase purchase) {
+		// bare Purchase = the RuStore one above; Play constants stay FQN
+		if (purchase.getPurchaseState() != com.android.billingclient.api.Purchase.PurchaseState.PURCHASED) {
+			return false;
+		}
+		if (!verifyPlaySignature(purchase.getOriginalJson(), purchase.getSignature())) {
+			EventCollector.logException("bad play signature");
+			return false;
+		}
+		if (!purchase.isAcknowledged()) {
+			mPlayClient.acknowledgePurchase(
+					AcknowledgePurchaseParams.newBuilder()
+							.setPurchaseToken(purchase.getPurchaseToken())
+							.build(),
+					ackResult -> GLog.i("Play ack: %d %s", ackResult.getResponseCode(), ackResult.getDebugMessage()));
+		}
+		boolean changed = false;
+		for (String product : purchase.getProducts()) {
+			String sku = product.toLowerCase(Locale.ROOT);
+			if (mPlayOwnedSkus.add(sku)) {
+				changed = true;
+			}
+			String orderId = purchase.getOrderId();
+			if (!orderId.isEmpty() && !Preferences.INSTANCE.getBoolean(orderId, false)) {
+				String purchaseData = orderId + "," + purchase.getPackageName() + ","
+						+ sku + "," + purchase.getPurchaseToken();
+				EventCollector.logEvent("iap_data", purchaseData);
+				Preferences.INSTANCE.put(orderId, true);
+			}
+		}
+		return changed;
+	}
+
+	private boolean verifyPlaySignature(String signedData, String signature) {
+		try {
+			return GoogleIapCheck.verifyPurchase(StringsManager.getVar(R.string.iapKey), signedData, signature);
+		} catch (IOException e) {
+			EventCollector.logException(e, "Iap.verifyPlaySignature");
+			return false;
+		}
+	}
+
+	// ==================== RuStore side ====================
 
 	private void onPurchasesLoaded(List<Purchase> purchases) {
 		Set<String> fresh = ConcurrentHashMap.newKeySet();
@@ -322,7 +349,7 @@ public class IapAdapter {
 					.addOnSuccessListener(u -> GLog.i("RuStore purchase %s confirmed", purchaseId.getValue()))
 					.addOnFailureListener(e -> logFailure("confirm failed for " + purchaseId.getValue(), e));
 		} catch (Throwable t) {
-			EventCollector.logException(t, "RuStoreIap.confirmPurchase");
+			EventCollector.logException(t, "Iap.confirmPurchase");
 		}
 	}
 
@@ -332,7 +359,7 @@ public class IapAdapter {
 					.addOnSuccessListener(state -> GLog.i("RuStore purchase %s acknowledged: %s", purchaseId.getValue(), state))
 					.addOnFailureListener(e -> logFailure("ack failed for " + purchaseId.getValue(), e));
 		} catch (Throwable t) {
-			EventCollector.logException(t, "RuStoreIap.acknowledgePurchase");
+			EventCollector.logException(t, "Iap.acknowledgePurchase");
 		}
 	}
 
@@ -357,11 +384,22 @@ public class IapAdapter {
 
 	public String getSkuPrice(String sku) {
 		String key = sku.toLowerCase(Locale.ROOT);
-		Product product = mProducts.get(key);
-		if (product != null) {
-			return product.getAmountLabel().getValue();
+		if (mRuStorePrimary) {
+			Product product = mProducts.get(key);
+			if (product != null) {
+				return product.getAmountLabel().getValue();
+			}
+			return playPrice(key);
 		}
-		// fallback: show the Google Play price for a sku RuStore doesn't carry yet
+		String price = playPrice(key);
+		if (!price.isEmpty()) {
+			return price;
+		}
+		Product product = mProducts.get(key);
+		return product != null ? product.getAmountLabel().getValue() : Utils.EMPTY_STRING;
+	}
+
+	private String playPrice(String key) {
 		synchronized (mPlayProducts) {
 			ProductDetails details = mPlayProducts.get(key);
 			if (details != null) {
@@ -375,6 +413,36 @@ public class IapAdapter {
 	}
 
 	public void doPurchase(final String productId) {
+		boolean playHasIt = playHasProduct(productId);
+		if (mRuStorePrimary) {
+			if (mProducts.containsKey(productId.toLowerCase(Locale.ROOT))) {
+				doRuStorePurchase(productId);
+			} else if (playHasIt) {
+				// sku only exists on Play (or RuStore console entry missing)
+				doPlayPurchase(productId);
+			} else {
+				EventCollector.logException("No sku: |" + productId + "|");
+			}
+		} else {
+			if (playHasIt) {
+				doPlayPurchase(productId);
+			} else if (mProducts.containsKey(productId.toLowerCase(Locale.ROOT))) {
+				// Play primary but the sku lives only in RuStore console, or Play
+				// unusable on this device (RU): charge via RuStore
+				doRuStorePurchase(productId);
+			} else {
+				EventCollector.logException("No sku: |" + productId + "|");
+			}
+		}
+	}
+
+	private boolean playHasProduct(String productId) {
+		synchronized (mPlayProducts) {
+			return mPlayProducts.containsKey(productId.toLowerCase(Locale.ROOT));
+		}
+	}
+
+	private void doRuStorePurchase(final String productId) {
 		GameLoop.runOnMainThread(() -> {
 			try {
 				String sku = productId.toLowerCase(Locale.ROOT);
@@ -398,7 +466,7 @@ public class IapAdapter {
 							logFailure("purchase of " + sku + " failed", e);
 						});
 			} catch (Throwable t) {
-				EventCollector.logException(t, "RuStoreIap.doPurchase");
+				EventCollector.logException(t, "Iap.doRuStorePurchase");
 				GLog.w("RuStore purchase error: %s", t.getMessage());
 			}
 		});
@@ -414,6 +482,58 @@ public class IapAdapter {
 		mIap.onPurchasesUpdated();
 	}
 
+	@Override
+	public void onPurchasesUpdated(@NonNull BillingResult billingResult, @Nullable List<com.android.billingclient.api.Purchase> list) {
+		// fires only for the launchBillingFlow path (user purchases); the restore
+		// path goes through queryPurchasesAsync in queryPlayPurchases
+		if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && list != null) {
+			boolean changed = false;
+			for (com.android.billingclient.api.Purchase purchase : list) {
+				if (handlePlayPurchase(purchase)) {
+					changed = true;
+				}
+			}
+			if (changed) {
+				mIap.onPurchasesUpdated();
+			}
+		}
+		// USER_CANCELED and other codes: nothing - the pending hat callback must
+		// not fire without a purchase
+	}
+
+	private void doPlayPurchase(final String productId) {
+		String sku = productId.toLowerCase(Locale.ROOT);
+		ProductDetails productDetails;
+		synchronized (mPlayProducts) {
+			productDetails = mPlayProducts.get(sku);
+		}
+		if (productDetails == null) {
+			EventCollector.logException("No sku: |" + productId + "|");
+			return;
+		}
+		String offerToken = "";
+		List<ProductDetails.OneTimePurchaseOfferDetails> offers = productDetails.getOneTimePurchaseOfferDetailsList();
+		if (offers != null && !offers.isEmpty()) {
+			offerToken = offers.get(0).getOfferToken();
+		}
+		final String finalOfferToken = offerToken;
+		GameLoop.runOnMainThread(() -> {
+			try {
+				List<BillingFlowParams.ProductDetailsParams> productDetailsParamsList = new ArrayList<>();
+				productDetailsParamsList.add(BillingFlowParams.ProductDetailsParams.newBuilder()
+						.setProductDetails(productDetails)
+						.setOfferToken(finalOfferToken)
+						.build());
+				BillingFlowParams purchaseParams = BillingFlowParams.newBuilder()
+						.setProductDetailsParamsList(productDetailsParamsList)
+						.build();
+				mPlayClient.launchBillingFlow(Game.instance(), purchaseParams);
+			} catch (Throwable e) {
+				EventCollector.logException(e, "Iap.doPlayPurchase");
+			}
+		});
+	}
+
 	public boolean isServiceConnected() {
 		return mIsServiceConnected;
 	}
@@ -424,12 +544,12 @@ public class IapAdapter {
 			// sdkTheme is non-null-typed, LIGHT = the SDK Kotlin default
 			client().getIntentInteractor().proceedIntent(intent, SdkTheme.LIGHT);
 		} catch (Throwable t) {
-			EventCollector.logException(t, "RuStoreIap.onNewIntent");
+			EventCollector.logException(t, "Iap.onNewIntent");
 		}
 	}
 
 	private void logFailure(String what, Throwable e) {
-		EventCollector.logException(e, "RuStoreIap." + what);
+		EventCollector.logException(e, "Iap." + what);
 		GLog.w("RuStore %s: %s", what, e.getMessage());
 	}
 }

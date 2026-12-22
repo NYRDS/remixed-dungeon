@@ -240,6 +240,12 @@ dependencies {
     googlePlayImplementation 'com.google.firebase:firebase-perf'
     googlePlayImplementation 'com.google.firebase:firebase-config'
 
+    // RuStore billing rides the googlePlay flavor too (bd 1631): purchases
+    // stay Play-primary, RuStore is the RU fallback + both stores restore.
+    googlePlayImplementation platform('ru.rustore.sdk:bom:2026.10.01')
+    googlePlayImplementation 'ru.rustore.sdk:pay'
+    googlePlayImplementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+
     // ruStore flavor carries the Google stack for cross-store purchase
     // inheritance + Firebase telemetry + Play Games saves (bd 5dn3). Restore
     // only - doPurchase stays on the RuStore Pay SDK. No play-services-ads
