@@ -2,10 +2,11 @@
 """Generate RuStore in-app product assets (icons + description manifest) from game resources.
 
 Console constraints (verified 2026-12-22):
-- description: per-locale (ru/en/zh tabs), max 200 chars, NO newlines (multiline silently
-  breaks Save), Android escapes (\\', \\", \\n) must be unescaped before upload;
+- description: ONE string per product (the ru/en/zh tabs in the edit form are cosmetic -
+  the backend stores a single description, Accept-Language is ignored). Max 200 chars,
+  NO newlines (multiline silently breaks Save). Set the RU text with the ru tab active;
 - icon: PNG/JPG, max 1 MB, 256x256 px, shown in the RuStore Pay payment sheet;
-- name: single field (max 55), shared across locales.
+- name: single field (max 55).
 
 Sources: hat names/descriptions = <Kind>_Name / <Kind>_Info strings (values-ru + values/),
 hat icons = frame 0 of hero_modern/accessories/<Kind>.png (1024x32 strip, 32x32 RGBA frames),
