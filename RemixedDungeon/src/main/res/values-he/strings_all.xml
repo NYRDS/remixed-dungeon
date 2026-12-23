@@ -151,6 +151,7 @@
     <string name="Blacksmith_Txt3">עופרת זהב כהה. 15 חתיכות. ברצינות, זה כזה קשה?</string>
     <string name="Blacksmith_Txt4">אמרתי שאני צריך דם עטלף על המעדר. זוז, זוז!</string>
     <string name="Blacksmith_Verify1">בחר 2 פריטים שונים, לא את אותו פריט פעמיים!</string>
+    <string name="Blacksmith_Verify2">בחר 2 פריטים מאותו סוג!</string>
     <string name="Blacksmith_Verify4">אני לא עובד עם פריטים מקוללים!</string>
     <string name="Blacksmith_Verify6">אני לא יכול לשחזר את הפריטים האלה!</string>
     <string name="BlankScroll_Info">סתר לוח ריק. אולי משהו יכול לכתוב עליו?</string>
@@ -1880,6 +1881,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
