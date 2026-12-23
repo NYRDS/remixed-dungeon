@@ -28,9 +28,20 @@ poller runs every ~30min over GET /v1/dialog/ (owner token too; only the
 last message of each dialog is scanned - if a code got buried under replies,
 the player re-sends it as a fresh message).
 
-Boosty sessions die silently: access tokens live ~1 month and the refresh
-token ROTATES on every refresh, so the current pair is persisted to a state
-file after each refresh (the env pair is only the bootstrap).
+Permanent tier (Mike ruling 2026-12-23): two full months of subscription
+without a refund make the supporter level permanent. Boosty exposes no
+payment history, so the primary counts COMPLETED paid periods off the
+subscriber snapshot (table `tenure`): a period is banked when the next
+charge goes through (the sub is still active and nextPayTime moved past it)
+or when the sub is first seen inactive at or after the end of the period it
+paid for. A sub that disappears BEFORE that end (refund or mid-period pull)
+never gets that period. Banked months travel to the peer inside the signed
+snapshot, and a permanent token carries a `|p` marker in its signed payload,
+so it survives the subscription going away.
+
+The subscriber read side is shape-tolerant and was only ever probed with an
+empty list: the first real entry is logged once so the field names and the
+status vocabulary can be checked against this code.
 """
 
 import base64
@@ -76,6 +87,17 @@ LEVEL_MAP = {
 }
 
 BIND_CAP = 3
+
+# two completed, non-refunded monthly periods -> the level is permanent
+FULL_MONTHS_FOR_PERMANENT = 2
+MONTH_S = 30 * 24 * 3600  # only to split a nextPayTime jump into months
+PERMANENT_TOKEN_S = 10 * 365 * 24 * 3600
+# Non-active statuses that still describe a paid, not yet ended period (the
+# subscriber switched off renewal but keeps access until nextPayTime). The
+# real vocabulary is unverified - leave empty until the first logged entry
+# shows what Boosty answers for that case; an unknown status is treated as
+# "left now", which never banks an unfinished period.
+PAID_THROUGH_STATUSES = set()
 
 CODE_RE = re.compile(r"RPD[ -]?([A-Z0-9]{5})[ -]?([A-Z0-9]{5})")
 
@@ -207,11 +229,113 @@ def snapshot_update():
             "status": entry.get("status") or "",
             "next_pay": _parse_time(entry.get("nextPayTime")),
         }
+    if subs and not _sub_shape_logged[0]:
+        _sub_shape_logged[0] = True
+        sys.stderr.write("poller: subscriber shape, sample: %s\n"
+                         % json.dumps(subs[0], default=str)[:800])
     with _subs_lock:
         _subs.clear()
         _subs.update(fresh)
+    update_tenure(fresh, int(time.time()))
     sys.stderr.write("poller: snapshot updated, %d subscriber(s)\n" % len(fresh))
     return len(fresh)
+
+
+# --- subscription tenure (completed paid months -> permanent tier) ----------
+
+_sub_shape_logged = [False]
+TENURE_COLUMNS = "sub_id, level, paid, next_pay, left_at, permanent"
+
+
+def update_tenure(fresh, now):
+    """Primary only: fold one snapshot into the `tenure` table. Every sub
+    ever seen is re-evaluated, including ones that dropped out of the list -
+    their last open period counts once it is observed over."""
+    with _db_lock:
+        rows = tenure_rows()
+        for sub_id in set(rows) | set(fresh):
+            entry = fresh.get(sub_id)
+            listed = entry is not None
+            active = listed and entry["status"] == "active"
+            row = rows.get(sub_id)
+            if row is None:
+                if not listed:
+                    continue
+                row = {"level": entry["level"], "paid": 0, "next_pay": 0,
+                       "left_at": 0, "permanent": 0}
+            paid = row["paid"]
+            next_pay = row["next_pay"]
+            left_at = row["left_at"]
+            level = entry["level"] if listed else row["level"]
+
+            if active:
+                charge = entry["next_pay"]
+                if next_pay and not left_at and charge > next_pay:
+                    # the next charge went through: the period(s) it closed
+                    # are paid and were not refunded (a returning subscriber
+                    # starts a fresh count - the gap was not paid)
+                    months = max(1, int(round((charge - next_pay) / float(MONTH_S))))
+                    paid += months
+                left_at = 0
+                if charge:
+                    next_pay = charge
+            elif listed and entry["status"] in PAID_THROUGH_STATUSES and next_pay and now < next_pay:
+                pass  # switched off renewal, access runs to next_pay: wait
+            else:
+                if next_pay and not left_at:
+                    left_at = now  # first time seen away from the subscription
+                if next_pay and left_at >= next_pay:
+                    # the period it paid for ran its full course
+                    paid += 1
+                    next_pay = 0
+
+            permanent = 1 if row["permanent"] or paid >= FULL_MONTHS_FOR_PERMANENT else 0
+            if permanent and not row["permanent"]:
+                sys.stderr.write("tenure: sub %s earned a permanent tier "
+                                 "(%d paid month(s), level %d)\n" % (sub_id, paid, level))
+            db().execute(
+                "INSERT OR REPLACE INTO tenure (%s) VALUES (?, ?, ?, ?, ?, ?)"
+                % TENURE_COLUMNS,
+                (sub_id, level, paid, next_pay, left_at, permanent),
+            )
+        db().commit()
+
+
+def tenure_rows():
+    """{sub_id: row} under the db lock - caller must hold it."""
+    cur = db().execute("SELECT %s FROM tenure" % TENURE_COLUMNS)
+    cur.row_factory = sqlite3.Row
+    return {row["sub_id"]: dict(row) for row in cur.fetchall()}
+
+
+def permanent_levels():
+    """{sub_id: level} of every permanent tier - rides the snapshot to the
+    peer, which has no Boosty tokens and so never runs update_tenure."""
+    with _db_lock:
+        rows = db().execute(
+            "SELECT sub_id, level FROM tenure WHERE permanent = 1"
+        ).fetchall()
+    return {sub_id: level for sub_id, level in rows}
+
+
+def entitlement_for(sub_id):
+    """(level, permanent, exp) for a subscriber, or None when nothing is
+    owed: an active subscription always owes its level until its next
+    charge; a permanent tier is owed whatever the subscription does."""
+    with _subs_lock:
+        entry = _subs.get(sub_id)
+    active = entry is not None and entry["status"] == "active"
+    with _db_lock:
+        row = db().execute(
+            "SELECT level, permanent FROM tenure WHERE sub_id = ?", (sub_id,)
+        ).fetchone()
+    if row is not None and row[1]:
+        if active:
+            return entry["level"], True, entry["next_pay"]
+        return row[0], True, 0
+    if not active:
+        return None
+    return entry["level"], False, entry["next_pay"]
 
 
 def _parse_time(value):
@@ -254,6 +378,12 @@ def db():
         _db.execute(
             "CREATE TABLE IF NOT EXISTS handled_messages ("
             "dkey TEXT PRIMARY KEY, handled_at INTEGER NOT NULL)"
+        )
+        _db.execute(
+            "CREATE TABLE IF NOT EXISTS tenure ("
+            "sub_id TEXT PRIMARY KEY, level INTEGER NOT NULL, paid INTEGER NOT NULL,"
+            "next_pay INTEGER NOT NULL, left_at INTEGER NOT NULL,"
+            "permanent INTEGER NOT NULL DEFAULT 0)"
         )
         _db.commit()
     return _db
@@ -526,8 +656,10 @@ def inbox_poller():
 
 # --- codes and tokens --------------------------------------------------------
 
-def mint_token(sub_id: str, exp: int) -> str:
-    payload = f"v1.b{sub_id}|{exp}"
+def mint_token(sub_id: str, exp: int, permanent: bool = False) -> str:
+    # the permanent marker is INSIDE the signed payload: a time-boxed token
+    # can never be upgraded into a permanent one
+    payload = f"v1.b{sub_id}|{exp}" + ("|p" if permanent else "")
     sig = base64.urlsafe_b64encode(
         hmac.new(TOKEN_SECRET.encode("utf-8"), payload.encode("utf-8"), hashlib.sha256).digest()
     ).rstrip(b"=").decode("ascii")
@@ -535,9 +667,10 @@ def mint_token(sub_id: str, exp: int) -> str:
 
 
 def check_token(token: str):
-    """Returns (sub_id, exp, level_from_snapshot) or None. parts[1] keeps the
+    """Returns (sub_id, exp, level, permanent) or None. parts[1] keeps the
     b-prefix so a VK Play token can never pass this check (and vice versa:
-    their parser requires an all-digit id)."""
+    their parser requires an all-digit id). A permanent token is honoured
+    only while the subscription is still entitled to a permanent tier."""
     parts = token.split(".")
     if len(parts) != 4 or parts[0] != "v1":
         return None
@@ -552,33 +685,38 @@ def check_token(token: str):
     if exp < int(time.time()):
         return None
     sub_id = sub[1:]
-    payload = f"v1.b{sub_id}|{exp}"
-    expect = base64.urlsafe_b64encode(
-        hmac.new(TOKEN_SECRET.encode("utf-8"), payload.encode("utf-8"), hashlib.sha256).digest()
-    ).rstrip(b"=").decode("ascii")
-    if not hmac.compare_digest(sig, expect):
+    for permanent in (False, True):
+        payload = f"v1.b{sub_id}|{exp}" + ("|p" if permanent else "")
+        expect = base64.urlsafe_b64encode(
+            hmac.new(TOKEN_SECRET.encode("utf-8"), payload.encode("utf-8"), hashlib.sha256).digest()
+        ).rstrip(b"=").decode("ascii")
+        if hmac.compare_digest(sig, expect):
+            break
+    else:
         return None
-    entry = active_sub(sub_id)
-    if entry is None:
+    entitled = entitlement_for(sub_id)
+    if entitled is None or entitled[1] != permanent:
         return None
-    return sub_id, exp, entry["level"]
+    return sub_id, exp, entitled[0], permanent
 
 
 def binding_for(code: str):
-    """(sub_id, entry) for a bound code with an active subscriber, or
-    ('cap', None) if the code was seen but rejected by the binding cap."""
+    """(sub_id, level, permanent, exp) for a bound code whose subscriber is
+    still owed a tier, or ('cap', None, False, 0) if the code was seen but
+    rejected by the binding cap."""
     code = normalize_code(code)
     with _db_lock:
         row = db().execute("SELECT sub_id FROM bindings WHERE code = ?", (code,)).fetchone()
     if row is not None:
-        entry = active_sub(row[0])
-        if entry is not None:
-            return row[0], entry
+        entitled = entitlement_for(row[0])
+        if entitled is not None:
+            level, permanent, exp = entitled
+            return row[0], level, permanent, exp
     with _db_lock:
         row = db().execute("SELECT sub_id FROM cap_rejected WHERE code = ?", (code,)).fetchone()
     if row is not None:
-        return "cap", None
-    return None, None
+        return "cap", None, False, 0
+    return None, None, False, 0
 
 
 # --- peer snapshot propagation ----------------------------------------------
@@ -631,12 +769,24 @@ def pull_peer_snapshot():
                         "INSERT OR IGNORE INTO bindings (sub_id, code, added_at) VALUES (?, ?, ?)",
                         (str(sub_id), str(code), int(time.time())),
                     )
+                apply_peer_permanence(data.get("perm") or {})
                 db().commit()
             sys.stderr.write("poller: snapshot pulled from %s (%d subscriber(s))\n" % (peer, len(fresh)))
             return True
         except Exception as exc:
             sys.stderr.write("poller: peer %s failed: %r\n" % (peer, exc))
     return False
+
+
+def apply_peer_permanence(perm):
+    """Peer side of permanent_levels(): the primary's verdicts are the only
+    tenure the peer keeps. Caller holds the db lock and commits."""
+    for sub_id, level in perm.items():
+        db().execute(
+            "INSERT OR REPLACE INTO tenure (sub_id, level, paid, next_pay, left_at, permanent) "
+            "VALUES (?, ?, ?, 0, 0, 1)",
+            (str(sub_id), int(level), FULL_MONTHS_FOR_PERMANENT),
+        )
 
 
 def poller():
@@ -688,7 +838,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(403, {"ok": False, "error": "bad_sig"})
                 return
             self._json(200, {"ok": True, "ts": int(time.time()),
-                             "subs": snapshot_dict(), "binds": bindings_dict()})
+                             "subs": snapshot_dict(), "binds": bindings_dict(),
+                             "perm": permanent_levels()})
             return
         self._json(404, {"ok": False, "error": "not_found"})
 
@@ -716,23 +867,25 @@ class Handler(BaseHTTPRequestHandler):
         if not code.startswith("RPD") or len(code) != 13:
             self._json(400, {"ok": False, "error": "bad_params"})
             return
-        sub_id, entry = binding_for(code)
+        sub_id, level, permanent, exp = binding_for(code)
         if sub_id == "cap":
             self._json(403, {"ok": False, "error": "bind_cap"})
             return
         if sub_id is None:
             self._json(403, {"ok": False, "error": "no_binding"})
             return
-        exp = entry["next_pay"]
-        if exp <= int(time.time()):
+        if permanent:
+            exp = int(time.time()) + PERMANENT_TOKEN_S
+        elif exp <= int(time.time()):
             # active flag and charge date disagree - do not mint a past token
             self._json(403, {"ok": False, "error": "not_active"})
             return
         self._json(200, {
             "ok": True,
-            "token": mint_token(sub_id, exp),
-            "level": entry["level"],
+            "token": mint_token(sub_id, exp, permanent),
+            "level": level,
             "exp": exp,
+            "permanent": permanent,
         })
 
     def _handle_verify(self, token: str):
@@ -743,8 +896,9 @@ class Handler(BaseHTTPRequestHandler):
         if checked is None:
             self._json(403, {"ok": False, "error": "bad_token"})
             return
-        sub_id, exp, level = checked
-        self._json(200, {"ok": True, "sub": sub_id, "exp": exp, "level": level})
+        sub_id, exp, level, permanent = checked
+        self._json(200, {"ok": True, "sub": sub_id, "exp": exp, "level": level,
+                         "permanent": permanent})
 
 
 def main():

@@ -90,6 +90,20 @@ verification step. No account system exists in the game.
 the Boosty subscription is active** (expires at `nextPayTime`, everything reverts on lapse;
 ruling recorded in docs/gameplay_design_decisions.md).
 
+**AMENDED 2026-12-23 (Mike): two full months of subscription without a refund make the
+level permanent.** The service counts completed paid periods off the subscriber snapshot
+(`tenure` table, `FULL_MONTHS_FOR_PERMANENT = 2`): a period is banked when the next charge
+goes through, or when the subscriber is first seen gone at or after the end of the period
+they paid for. A subscriber who leaves before that end (refund, mid-period pull) never gets
+that period; one who leaves early and comes back does not get the gap. A permanent token
+carries a `|p` marker inside its signed payload and is honoured without an active
+subscription; the verdict travels to the peer host in the signed snapshot (`perm`). The
+client stores `playerid_permanent` and shows a "permanent" status line instead of a date.
+Unknowns, logged for the first real subscriber: the subscriber entry field names, and the
+status Boosty answers for "renewal off, access until nextPayTime" (`PAID_THROUGH_STATUSES`
+is empty until then - such a subscriber is treated as gone now). Battery:
+`python3 tools/server/test_playerid_service.py`.
+
 Concrete design (rides the VK Play entitlement stack, bd remixed-dungeon-c90q):
 
 1. **Server** `tools/server/rpd_boosty_service.py` (deploy like `rpd-vkplay.service`, secrets in env):
