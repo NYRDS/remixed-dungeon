@@ -217,11 +217,13 @@ those sentences, so a language can request a case form there.
 
 Not done:
 
-- Articles: the Romance and Germanic locales use bare nominatives ("golpea
-  rata"); grammatical text needs "al rata"/"le rat". The v2 `indef`/`def`
-  roles derive the article from the kind's gender where the language rules
-  (bd 15a5); what is missing is the per-kind gender per locale (bd un1x)
-  and the templates switched to the roles (bd tppc/lvxv) - the sweep's
+- Articles: the Romance and Germanic locales use bare nominatives where a
+  kind's gender is unknown ("golpea rata"); grammatical text needs "al
+  rata"/"le rat". The v2 `indef`/`def` roles derive the article from the
+  kind's gender where the language rules (bd 15a5), and the sites that ask
+  for an article are switched (the kill descriptions, the crystal chest,
+  the ring-known line - bd lvxv); what is missing is the per-kind gender
+  per locale (bd un1x) and the item-kind data (bd tppc/cpoj) - the sweep's
   open-role probes report the gap per locale.
 - The gender variants `_0/_1/_2` are three identical strings in 15 of the 22
   locales. They cannot simply be dropped: the array lives in one
