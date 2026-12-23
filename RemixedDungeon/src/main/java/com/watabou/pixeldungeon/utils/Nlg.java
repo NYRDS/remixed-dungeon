@@ -227,6 +227,19 @@ public final class Nlg {
     }
 
     /**
+     * The suffix grid of the agreement lookup, most specific first - person
+     * before number before gender (person wins ties). A row is only consulted
+     * when its dimension is in play: {@code _p2} needs a second-person
+     * subject, {@code _pl} a plural one, the gender letter a gendered one.
+     * A locale declares a dimension by carrying any variant of it, so a
+     * message with only {@code _f} data keeps resolving exactly as before.
+     */
+    private static final boolean[][] SUFFIX_GRID = {
+            {true, true, true}, {true, true, false}, {true, false, true}, {true, false, false},
+            {false, true, true}, {false, true, false}, {false, false, true}, {false, false, false},
+    };
+
+    /**
      * The template of a gender indexed message in the live locale: the closest
      * variant it provides - {@code base_p2_gender} (second person verb, subject
      * of this gender), {@code base_p2}, {@code base_gender}, the plain
@@ -235,38 +248,71 @@ public final class Nlg {
      * none of these.
      */
     public static String template(String baseKey, int gender, boolean secondPerson) {
-        String suffix = genderSuffix(gender);
-        String tpl = "";
-        if (secondPerson) {
-            if (!suffix.isEmpty()) {
-                tpl = StringsManager.getVar(baseKey + "_p2_" + suffix);
+        return template(baseKey, new Features(gender, false, false), secondPerson);
+    }
+
+    /** Same, with the full features of the governing (first) argument: the
+     * {@code _pl} variants join the chain - person, number, gender, most
+     * specific first. The legacy array remains the last resort and stays
+     * gender-indexed. */
+    public static String template(String baseKey, Features subject, boolean secondPerson) {
+        String g = genderSuffix(subject.gender);
+        for (boolean[] row : SUFFIX_GRID) {
+            if (row[0] && !secondPerson) {
+                continue;
             }
-            if (tpl.isEmpty()) {
-                tpl = StringsManager.getVar(baseKey + "_p2");
+            if (row[1] && !subject.plural) {
+                continue;
+            }
+            if (row[2] && g.isEmpty()) {
+                continue;
+            }
+            String tpl = StringsManager.getVar(baseKey
+                    + (row[0] ? "_p2" : "")
+                    + (row[1] ? "_pl" : "")
+                    + (row[2] ? "_" + g : ""));
+            if (!tpl.isEmpty()) {
+                return tpl;
             }
         }
-        if (tpl.isEmpty() && !suffix.isEmpty()) {
-            tpl = StringsManager.getVar(baseKey + "_" + suffix);
+        String[] vars = StringsManager.getVars(baseKey);
+        if (vars.length > 0) {
+            return vars[subject.gender < 0 || subject.gender >= vars.length ? vars.length - 1 : subject.gender];
         }
-        if (tpl.isEmpty()) {
-            tpl = StringsManager.getVar(baseKey);
-        }
-        if (tpl.isEmpty()) {
-            String[] vars = StringsManager.getVars(baseKey);
-            if (vars.length > 0) {
-                tpl = vars[gender < 0 || gender >= vars.length ? vars.length - 1 : gender];
-            }
-        }
-        return tpl;
+        return "";
     }
 
     /** Gender indexed message: the closest variant of the current locale. The
-     * hero as the first argument (a {@link SecondPersonSubject}) picks the
-     * {@code base_p2...} variants - languages conjugating by person store
-     * their second person verb there. */
-    public static String msg(String baseKey, int gender, Object... args) {
-        boolean secondPerson = args.length > 0 && args[0] instanceof SecondPersonSubject;
-        return format(template(baseKey, gender, secondPerson), args);
+     * first argument governs the agreement:
+     * <ul>
+     *   <li>a boxed {@code Integer} is the legacy explicit gender - the
+     *       call sites that have no formed subject keep passing it;</li>
+     *   <li>a {@link Formed} subject supplies its {@link Features} (gender,
+     *       number) and, as a {@link SecondPersonSubject}, the person - so
+     *       {@code msg("Char_Hit", this, enemy)} needs no gender by hand;</li>
+     *   <li>anything else renders the plain base.</li>
+     * </ul>
+     * The hero as the first argument picks the {@code base_p2...} variants -
+     * languages conjugating by person store their second person verb there. */
+    public static String msg(String baseKey, Object... args) {
+        if (args.length > 0 && args[0] instanceof Integer) {
+            int gender = (Integer) args[0];
+            boolean secondPerson = args.length > 1 && args[1] instanceof SecondPersonSubject;
+            return format(template(baseKey, gender, secondPerson), shift(args));
+        }
+        if (args.length > 0 && args[0] instanceof Formed) {
+            Formed subject = (Formed) args[0];
+            return format(template(baseKey, subject.features(), subject instanceof SecondPersonSubject), args);
+        }
+        return format(template(baseKey, Utils.NEUTER, false), args);
+    }
+
+    /** The arguments without their head: the legacy {@code (base, gender,
+     * args...)} shape renders {@code (base, args...)} of the same call. */
+    private static Object[] shift(Object[] args) {
+        Object[] out = new Object[args.length - 1];
+        System.arraycopy(args, 1, out, 0, out.length);
+        return out;
     }
 
     /** The floating status label of a char: the closest variant of its gender

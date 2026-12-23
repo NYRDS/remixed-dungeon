@@ -526,7 +526,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         if (CharUtils.hit(this, enemy, false)) {
 
             if (visibleFight) {
-                GLog.i(Nlg.msg("Char_Hit", getGender(), this, enemy));
+                GLog.i(Nlg.msg("Char_Hit", this, enemy));
             }
 
             int dmg = damageRoll();
@@ -572,7 +572,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                 enemySprite.flash();
 
                 if (!enemy.isAlive() && !Dungeon.isPlayerHero(enemy)) {
-                    GLog.i(Nlg.msg("Char_Defeat", getGender(), this, enemy));
+                    GLog.i(Nlg.msg("Char_Defeat", this, enemy));
                 }
             }
 
@@ -2709,7 +2709,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                     Utils.indefinite(getName()), Dungeon.depth));
         }
 
-        GLog.n(Nlg.msg("Char_Kill", getGender(), this));
+        GLog.n(Nlg.msg("Char_Kill", this));
     }
 
     public WndBag.Mode sellMode(Char chr) {

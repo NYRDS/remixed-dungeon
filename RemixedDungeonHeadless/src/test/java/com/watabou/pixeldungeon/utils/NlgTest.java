@@ -290,6 +290,100 @@ public class NlgTest {
         assertEquals("gnoll", Nlg.entityForm("Gnoll", "gnoll", "gen", fem));
     }
 
+    // ---- model v2 C: agreement declaration = the suffix set, closest-first (bd 15a5) ----
+
+    private static class TestFormed implements Nlg.Formed {
+        final String name;
+        final Nlg.Features features;
+
+        TestFormed(String name, Nlg.Features features) {
+            this.name = name;
+            this.features = features;
+        }
+
+        @Override
+        public String nameForm(String role) {
+            return name;
+        }
+
+        @Override
+        public Nlg.Features features() {
+            return features;
+        }
+    }
+
+    /** the hero double: the one formed thing that speaks in second person */
+    private static final class TestHero extends TestFormed implements Nlg.SecondPersonSubject {
+        TestHero(String name, Nlg.Features features) {
+            super(name, features);
+        }
+    }
+
+    @Test
+    public void pluralJoinsTheAgreementChain() {
+        clearTable();
+        putString("TMsg_pl_f", "pl-f");
+        putString("TMsg_f", "f");
+        putString("TMsg", "base");
+
+        Nlg.Features fem = new Nlg.Features(Utils.FEMININE, false, false);
+        Nlg.Features femPl = new Nlg.Features(Utils.FEMININE, true, false);
+        assertEquals("f", Nlg.template("TMsg", fem, false));
+        assertEquals("pl-f", Nlg.template("TMsg", femPl, false));
+        // a singular subject never asks for _pl
+        putString("TMsg_pl", "pl");
+        assertEquals("base", Nlg.template("TMsg", new Nlg.Features(Utils.NEUTER, false, false), false));
+        assertEquals("pl", Nlg.template("TMsg", new Nlg.Features(Utils.NEUTER, true, false), false));
+    }
+
+    @Test
+    public void personBeforeNumberBeforeGender() {
+        clearTable();
+        putString("TMsg_f", "f");
+        putString("TMsg_pl", "pl");
+        putString("TMsg_pl_f", "pl-f");
+        putString("TMsg_p2_pl", "p2-pl");
+        putString("TMsg_p2", "p2");
+        putString("TMsg", "base");
+
+        Nlg.Features femPl = new Nlg.Features(Utils.FEMININE, true, false);
+        // third person: the full gender x number grid, more dimensions first
+        assertEquals("pl-f", Nlg.template("TMsg", femPl, false));
+        // second person: the person levels come first, gender last
+        assertEquals("p2-pl", Nlg.template("TMsg", femPl, true));
+        putString("TMsg_p2_pl_f", "p2-pl-f");
+        assertEquals("p2-pl-f", Nlg.template("TMsg", femPl, true));
+    }
+
+    @Test
+    public void featureDrivenMsgReadsTheSubject() {
+        clearTable();
+        putString("TMsg_pl_f", "pl-f");
+        putString("TMsg", "base");
+        Nlg.Features femPl = new Nlg.Features(Utils.FEMININE, true, false);
+        TestFormed ratPack = new TestFormed("крысы", femPl);
+        assertEquals("pl-f", Nlg.msg("TMsg", ratPack, "x"));
+        // the old gender overload is untouched
+        putString("TMsg_f", "f");
+        assertEquals("f", Nlg.msg("TMsg", Utils.FEMININE, "x"));
+        // a non-formed first argument keeps the plain base
+        assertEquals("base", Nlg.msg("TMsg", "mob", "x"));
+        // a second-person subject picks the _p2 level of its features
+        clearTable();
+        putString("TMsg_p2_m", "p2-m");
+        putString("TMsg", "base");
+        Nlg.Formed hero = new TestHero("ты", new Nlg.Features(Utils.MASCULINE, false, false));
+        assertEquals("p2-m", Nlg.msg("TMsg", hero, "rat"));
+    }
+
+    @Test
+    public void legacyArrayStillAnswersLast() {
+        clearTable();
+        putArray("TArr", "neuter", "masc", "fem");
+        assertEquals("masc", Nlg.template("TArr", new Nlg.Features(Utils.MASCULINE, true, false), false));
+        assertEquals("neuter", Nlg.template("TArr", new Nlg.Features(Utils.NEUTER, false, false), false));
+    }
+
     // ---- a String argument is already-formed text (bd qhje) ----
 
     @Test
