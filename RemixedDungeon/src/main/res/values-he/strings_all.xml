@@ -1411,6 +1411,7 @@
     <string name="WndTradeItem_Sell1">למכור 1 עבור %dg</string>
     <string name="WndTradeItem_SellAll">מכור הכל עבור %dg</string>
     <string name="WndTradeItem_Sold">מכרת את ה-%1$s תמורת %2$d</string>
+    <string name="WndTranslationLoad_Download">הורד %s</string>
     <string name="WndWandmaker_Battle">שרביט קרב</string>
     <string name="Wnd_Button_Back">חזרה</string>
     <string name="Wnd_Button_Cancel">ביטול</string>
@@ -1878,6 +1879,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

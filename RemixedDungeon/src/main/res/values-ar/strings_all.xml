@@ -1502,6 +1502,7 @@
     <string name="town_deco_crate_bottles_name">صندوق بيرة</string>
     <string name="town_deco_crate_scrolls_desc">هذا الصندوق ممتلئ حتى الحافة بالمعرفة السرية.</string>
     <string name="town_deco_cross_desc">صليب فضي صلب، رمز للدين المحلي - \&quot;شهود سانتا سيد الأعماق\&quot;.</string>
+    <string name="town_deco_cross_name">صليب</string>
     <string name="town_deco_crossroad_desc">عمود خشبي بسيط عليه لوائح على شكل سهم، وقد باهت النص عليها منذ زمن طويل، ربما بسبب قسوة الطقس.</string>
     <string name="town_deco_door_name">باب</string>
     <string name="town_deco_dungeon_door_desc">مدخل إلى الزنزانة.</string>
@@ -1578,6 +1579,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

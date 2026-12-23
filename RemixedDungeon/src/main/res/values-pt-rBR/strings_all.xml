@@ -346,6 +346,7 @@
     <string name="BoneSaw_Name">Serra de Ossos</string>
     <string name="BoneShard_Info">Um fragmento de osso afiado colhido de um inimigo derrotado. Estes fragmentos são surpreendentemente duráveis e úteis na fabricação.</string>
     <string name="BoneShard_Name">Fragmento de osso</string>
+    <string name="BookOfTheRitual_Info">Um volume fino encadernado em argila queimada. As runas anãs queimam quando você tenta copiá-las, e as margens estão cheias de nomes — cada um riscado. A última página está em branco. Seu nome se encaixaria perfeitamente ali.</string>
     <string name="BookOfTheRitual_Story">O ritual é simples. Os nomes na margem são o seu preço. Você entende agora por que a encadernação de argila não queima: ela já queimou uma vez, e lembra.\nO resto do texto você se recusa a ler em voz alta.</string>
     <string name="Bookshelf_Found">Atrás dos livros você descobre %1$s!</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -3191,6 +3192,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

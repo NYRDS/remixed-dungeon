@@ -1687,9 +1687,11 @@
     <string name="PlayerId_copy">Kopieer code</string>
     <string name="PlayerId_desc">Speler ID koppelt je supporter-status aan dit apparaat. Stuur deze code in een bericht naar de auteur, tik daarna op Controleren.</string>
     <string name="PlayerId_done">Gereed! Reclame is uitgeschakeld tot %s.</string>
+    <string name="PlayerId_donePermanent">Klaar! Reclames zijn permanent uitgeschakeld.</string>
     <string name="PlayerId_failed">Kon de code niet controleren. Controleer je internetverbinding en probeer opnieuw.</string>
     <string name="PlayerId_idle">Stuur de code in een bericht naar de auteur op de site waar je je abonneerde, tik daarna op Controleren.</string>
     <string name="PlayerId_linked">Reclames zijn uitgeschakeld en voorvoeten zijn actief tot %s.</string>
+    <string name="PlayerId_linkedPermanent">Reclames zijn uitgeschakeld en voordelen zijn permanent actief.</string>
     <string name="PlayerId_noBinding">Nog geen actieve status is gekoppeld aan deze code. Als je hem zojuist hebt verstuurd, wacht even en controleer opnieuw.</string>
     <string name="PlayerId_noConnection">Kan de verificatie-service niet bereiken. Controleer je internetverbinding en probeer opnieuw.</string>
     <string name="PlayerId_row">Speler ID</string>
@@ -3214,5 +3216,7 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
 
 </resources>
