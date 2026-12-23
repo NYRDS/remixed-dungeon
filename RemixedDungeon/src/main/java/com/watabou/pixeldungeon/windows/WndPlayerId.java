@@ -1,5 +1,6 @@
 package com.watabou.pixeldungeon.windows;
 
+import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.support.PlayerIdEntitlements;
 import com.nyrds.platform.EventCollector;
@@ -32,7 +33,9 @@ public class WndPlayerId extends WndTitledMessage implements PlayerIdEntitlement
 				StringsManager.getVar(R.string.PlayerId_desc));
 
 		if (PlayerIdEntitlements.hasEntitlement()) {
-			setText(String.format(StringsManager.getVar(R.string.PlayerId_linked),
+			setText(GamePreferences.playerIdPermanent()
+					? StringsManager.getVar(R.string.PlayerId_linkedPermanent)
+					: String.format(StringsManager.getVar(R.string.PlayerId_linked),
 					PlayerIdEntitlements.expiryDate()));
 			return;
 		}

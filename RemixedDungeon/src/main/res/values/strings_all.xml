@@ -2414,6 +2414,8 @@ Your opinion matters!</string>
     <string name="PlayerId_check">Check</string>
     <string name="PlayerId_linked">Ads are disabled and perks are active until %s.</string>
     <string name="PlayerId_done">Done! Ads are disabled until %s.</string>
+    <string name="PlayerId_linkedPermanent">Ads are disabled and perks are active permanently.</string>
+    <string name="PlayerId_donePermanent">Done! Ads are disabled permanently.</string>
     <string name="PlayerId_noBinding">No active status is linked to this code yet. If you just sent it, give it a moment and check again.</string>
     <string name="PlayerId_bindCap">Three devices are already linked to this status. Send the word \'unbind\' in a message to the author, then check again.</string>
     <string name="PlayerId_noConnection">Cannot reach the verification service. Check your internet connection and try again.</string>

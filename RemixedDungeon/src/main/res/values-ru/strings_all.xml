@@ -2423,6 +2423,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlayerId_check">Проверить</string>
     <string name="PlayerId_linked">Реклама отключена, бонусы активны до %s.</string>
     <string name="PlayerId_done">Готово! Реклама отключена до %s.</string>
+    <string name="PlayerId_linkedPermanent">Реклама отключена, бонусы активны бессрочно.</string>
+    <string name="PlayerId_donePermanent">Готово! Реклама отключена бессрочно.</string>
     <string name="PlayerId_noBinding">Активный статус для этого кода пока не найден. Если вы только что отправили код, немного подождите и проверьте снова.</string>
     <string name="PlayerId_bindCap">К этому статусу уже привязаны три устройства. Отправьте автору сообщение со словом «unbind», затем проверьте снова.</string>
     <string name="PlayerId_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>

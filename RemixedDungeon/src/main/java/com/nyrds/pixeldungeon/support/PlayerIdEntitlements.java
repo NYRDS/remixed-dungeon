@@ -32,8 +32,10 @@ import org.json.JSONObject;
  * DM-inbound binding flow (tools/server/rpd_playerid_service.py): the player
  * shows the code below, sends it in a message to the author on the platform
  * they subscribed on; the service reads its inbox, binds the code to the
- * active subscriber and mints a token that expires at the subscription charge
- * date. Every startup revalidates the token and silently re-checks the code,
+	 * active subscriber and mints a token that expires at the subscription charge
+	 * date. After two full paid months without a refund the service flags the
+	 * level as permanent: the token then outlives the subscription. Every
+	 * startup revalidates the token and silently re-checks the code,
  * so a renewal (or a first binding) picks itself up without any player action.
  */
 public class PlayerIdEntitlements {
@@ -122,16 +124,17 @@ public class PlayerIdEntitlements {
 		return null;
 	}
 
-	private static void apply(String token, int level) {
+	private static void apply(String token, int level, boolean permanent) {
 		GamePreferences.playerIdToken(token);
 		GamePreferences.playerIdLevel(level);
+		GamePreferences.playerIdPermanent(permanent);
 		GameLoop.pushUiTask(Game::syncAdsState);
 	}
 
 	/**
 	 * Ask the service whether this device's code has been bound by an inbound
 	 * message from an active subscriber. Minted token expires at the
-	 * subscription charge date.
+	 * subscription charge date, unless the service reports the level permanent.
 	 */
 	public static synchronized void check(final StatusListener listener) {
 		if (checking) {
@@ -163,8 +166,11 @@ public class PlayerIdEntitlements {
 					return;
 				}
 
-				apply(token, level);
-				notify(listener, String.format(StringsManager.getVar(R.string.PlayerId_done),
+				boolean permanent = resp.optBoolean("permanent", false);
+				apply(token, level, permanent);
+				notify(listener, permanent
+						? StringsManager.getVar(R.string.PlayerId_donePermanent)
+						: String.format(StringsManager.getVar(R.string.PlayerId_done),
 						expiryDate()));
 			} catch (Exception e) {
 				EventCollector.logException(e, "PlayerIdEntitlements.check");
@@ -198,12 +204,15 @@ public class PlayerIdEntitlements {
 				}
 				if (verify.optBoolean("ok")) {
 					int level = verify.optInt("level", GamePreferences.playerIdLevel());
-					if (level != GamePreferences.playerIdLevel()) {
-						apply(token, level);
+					boolean permanent = verify.optBoolean("permanent", false);
+					if (level != GamePreferences.playerIdLevel()
+							|| permanent != GamePreferences.playerIdPermanent()) {
+						apply(token, level, permanent);
 					}
 				} else {
 					GamePreferences.playerIdToken("");
 					GamePreferences.playerIdLevel(0);
+					GamePreferences.playerIdPermanent(false);
 					GameLoop.pushUiTask(Game::syncAdsState);
 					silentCheck();
 				}
@@ -223,7 +232,7 @@ public class PlayerIdEntitlements {
 					String token = resp.optString("token");
 					int level = resp.optInt("level", 0);
 					if (!token.isEmpty() && level > 0) {
-						apply(token, level);
+						apply(token, level, resp.optBoolean("permanent", false));
 					}
 				}
 			} catch (Exception ignored) {
