@@ -88,6 +88,16 @@ public class Texture {
 	// at the next bind() - a missed delete costs one frame, not forever.
 	private static final java.util.Queue<Integer> orphanedIds = new java.util.concurrent.ConcurrentLinkedQueue<>();
 
+	// the thread that owns the GL context, captured at the first bind(). lwjgl3
+	// aborts the whole JVM on a glDeleteTextures with no current context, so a
+	// delete() from any other thread (window.hide() driven by the update
+	// thread: keyboard close, a scripted click) must go through the queue
+	private static volatile Thread glThread = null;
+
+	private static boolean onGlThread() {
+		return glThread == null || Thread.currentThread() == glThread;
+	}
+
 	@Override
 	protected void finalize() throws Throwable {
 		if (id != -1) {
@@ -305,6 +315,9 @@ public class Texture {
 	}
 
 	public void bind() {
+		if (glThread == null) {
+			glThread = Thread.currentThread();
+		}
 		drainOrphanedIds();
 		bindEpoch = cacheClears;
 		if (id != -1 && everBound && !Gdx.gl20.glIsTexture(id)) {
@@ -477,11 +490,19 @@ public class Texture {
 
 	public void delete() {
 		if (id != -1) {
-			Gdx.gl20.glDeleteTexture(id);
-			liveIds.remove(id);
-			owners.remove(id);
+			if (onGlThread()) {
+				Gdx.gl20.glDeleteTexture(id);
+				liveIds.remove(id);
+				owners.remove(id);
+				delCount++;
+			} else {
+				// off the GL thread: the name is released by drainOrphanedIds()
+				// at the next bind() (which also counts it). This texture is
+				// detached from the id right away, so it never re-binds the
+				// stale name and its finalize() cannot queue the id twice
+				orphanedIds.add(id);
+			}
 			id = -1;
-			delCount++;
 			dataDirty = true; // Mark data as dirty to regenerate on next bind()
 		}
 	}
