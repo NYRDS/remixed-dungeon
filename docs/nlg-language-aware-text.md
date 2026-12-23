@@ -198,12 +198,6 @@ those sentences, so a language can request a case form there.
 
 Not done:
 
-- Verb agreement with the hero as subject: `fr/it/de/es/pt/nl` conjugate by
-  person, and the hero is a second-person pronoun (`tu`/`vous`/`du`) while the
-  templates carry a third-person verb - "vous frappe le rat"; `tr` and `hu`
-  have the same gap ("sen ... vurdu", "eltalálta"). Pre-existing (printf era).
-  The fix is a person variant of the lines where the hero is the attacker
-  (`Char_Hit`, `Char_Defeat`, `Char_Stole`), see bd.
 - Articles: the Romance and Germanic locales use bare nominatives ("golpea
   rata"); grammatical text needs "al rata"/"le rat". The v2 `indef`/`def`
   roles derive the article from the kind's gender where the language rules
@@ -246,10 +240,9 @@ second-person subject with diacritics or vowels only, so `_p2` alone is enough.
 
 The gender of a subject is a property of its **name in that language** (rat
 is feminine in ru, masculine in de), so it belongs with the stored forms:
-`<Kind>_Gender` per locale, before the class-def `gender` field. Today only
-`HUNTRESS.json` and three mob definitions set a gender; everything else
-reports neuter, and ru/uk/pl show the neuter verb for the hero's own attacks
-("Ты ударило крысу") - bd 5uli.
+`<Kind>_Gender` per locale, before the class-def `gender` field. The hero's
+own gender is a property of the hero class definition (bd 5uli - it defaulted
+to masculine and was briefly wrong over a feminine hero).
 
 The legacy `_0/_1/_2` arrays (`_0` neuter, `_1` masculine, `_2` feminine) are
 read when they are present; they are the only form for the other 35 gendered
@@ -543,7 +536,159 @@ points for scripts and mods: `RPD.Nlg:formed(name, "f"|"m"|"n",
 "sg"|"pl", proper)`, the extra roles in templates, and `Nlg.msg(base,
 subject, ...)` on the java side.
 
-## Why not Grammatical Framework
+## Model v2.1 - the finishing round (bd lvxv, refined 2026-12-24)
+
+The finishing round re-ran the census (java and lua, 2026-12-24) and settled
+the two composite-text families model v2 left undecided. Mechanisms only -
+the data that fills them is the translation task's (bd eotv), and data
+completeness is not a merge condition.
+
+### The census, re-checked
+
+Java (every `Utils.format` / `GLog.*` / `String.format` / `Nlg.msg` in
+`RemixedDungeon/src/main/java`, production): 177 `Utils.format`, 464 `GLog`
+(186 of them `GLog.debug`), 176 `String.format` (146 DebugEndpoints), 9
+production `Nlg.msg`. Zero player-facing `+` concatenation of a name with
+sentence text. The composite-text defects of the census are exactly two java
+sites plus the ones the first census already fixed:
+
+- `Char.onHeroDeath` (`Char.java:2709`) and `CharUtils.checkDeathReport`
+  (`:126`) pass `Utils.indefinite(getName())` - the English a/an welded on in
+  java - into `{0}` of `ResultDescriptions_Mob`; every locale receives the
+  English article ("Tué par a rat", "Убит монстром (a giant rat)").
+- `Glyph.onHeroDeath` (`Glyph.java:90`) passes the plain `name()` into
+  `ResultDescriptions_Glyph` although `Glyph` implements `Formed`; the
+  compound cannot take a case in any locale.
+- The audit's known blind spots hold: `Hero.java:455` (color-wrapped
+  `YouNowHave` text - must stay verbatim) and `KindRingBuff.java:70`
+  (`Ring_BuffKnown`, the article lives in the template).
+
+Lua (`scripts/`, 692 files): ~89 `RPD.format` lines, 20 `JavaUtils:format`
+(18 death reports), 137+24+48+23 glog wrapper calls (18 around `RPD.format`,
+63 around `textById`), 8 `Nlg:luaMsg1`, 27 `string.format` of which the only
+name-bearing one is the `SpellBook.lua:64` `"%s (%s)"` label. **Zero**
+sentence-by-concatenation sites; the surviving name-`..` chains are recipe
+keys, id building and markup. The printf-era sites that remain (all with the
+name in subject position or a quoted apposition, correct today): the 17
+`Mob_Sta*` AI status lines, the 10 `Carcass.lua` sites (one `srcName()`
+helper), `Skeleton.lua:65` / `infoItem.lua:68` (`Utils.indefinite` wrapped
+names), `King.lua:152` / `Tengu.lua:122` / `Imp.lua` hero-class titles,
+`SummonDeathling.lua:45` and `SpellBook.lua:72` spell names in bare slots,
+`Ooze.lua:24` buff name in a bare slot, the `Encumbrance.lua` /
+`UnsuitableItem.lua` info/yell lines. `Nlg.formed` still has zero callers -
+`Seed.java` becomes the first (a plant name is a noun phrase, not an entity).
+
+### F - buffs and spells as formed entities (bd aksl)
+
+`Buff` implements `Nlg.Formed`: `nameForm(role)` =
+`Nlg.entityForm(getEntityKind(), name(), role, features())`, features from
+`<Kind>_Gender` (the seam bd un1x repoints later), name from the existing
+`name()` (script hook included). `Spell` does not: its three sentence sites
+(`Spells_NotTooFast/NotInOwnBody/NotEnoughSP`) are bare `{0}`/printf slots
+that need no form; it joins when a template asks for a role. The call-site
+rule is unchanged - the entity goes into the slot, never `name()`:
+
+- `Glyph.onHeroDeath` passes `this` (the compound, see G).
+- `KindRingBuff` passes the ring entity; en's `Ring_BuffKnown` becomes
+  `{0:indef}` (the en derivation renders the same "a/an" the template used to
+  bake); the locales with the article baked into their translation keep their
+  shape until item gender data lands (bd tppc/cpoj).
+- The lua buff death reports (`Ooze.lua`, `DeferedDamage_Killed_Txt`,
+  `Encumbrance.lua`, `UnsuitableItem.lua`) pass the buff / glyph compound /
+  armor entity through `RPD.format` slot templates; `DeferedDamage`'s
+  `JavaUtils:format` printf composition is retired.
+- `Encumbrance.lua` yells passed the armor **entity** into a printf `%s` -
+  which rendered `Item.toString()` (level decoration included) into a
+  spoken sentence; the phrases become `{0}` slot templates and render the
+  plain name.
+
+### G - compound names (bd j65i)
+
+A glyph name is two nouns - `<Kind>_Txt` builds it over the carrier armor
+("leather armor of viscosity"), and a sentence may ask the compound for a
+case ("Zabity przez <zbroję cierpienia>"). The mechanism is a **compound
+`Formed`**, not a wider slot shape:
+
+- `Nlg.compound(Formed carrier, String kind)` returns a `Formed` whose
+  `nameForm(role)` first checks the stored `<Kind>_Name_<Role>` (a mod or a
+  language may store the whole compound), then renders the `<Kind>_Txt`
+  template with `carrier.nameForm(role)` in the `{0}` slot - the case goes to
+  the head noun, the tail is the per-locale template's business. The
+  compound's features are the carrier's (head noun).
+- `Glyph.nameForm` switches from the generic last-word `entityForm` path to
+  the compound resolution (last-word inflection answers the tail, but the
+  head governs).
+- The `<Kind>_Txt` strings become slot templates (`{0}` at minimum) - the
+  locales that need a case on the carrier write the role into their template
+  (`{0:gen}` for tr's "kalkanın ayırıcılığı"), and the fr/tr tail defects
+  (fr's agreeing adjective always feminine, tr's glued possessor suffix
+  ignoring vowel harmony) become template-shape fixes for the translation
+  task, not guesswork in code.
+- **Which gender do the enchantment 3-forms express?** The carrier's. The ru
+  data proves it: `Fire_Name_0/1/2` are "Искрящее/Искрящий/Искрящая" -
+  neuter/masculine/feminine forms of an adjective agreeing with the weapon
+  word; the enchantment itself has no gender. The compound enchantment name
+  inherits the weapon's features, and `Enchantment` gains the same compound
+  `Formed` (its `txtName[gender]` array is the template, the weapon the
+  carrier) the day a sentence asks an enchantment for a case - its only live
+  sites are name builders today.
+
+### The kill descriptions lose `Utils.indefinite` (bd lvxv scope 1)
+
+The death-cause lines pass the killer **entity**; each locale's
+`ResultDescriptions_Mob` template carries the role its grammar wants:
+`{0:indef}` where the article languages store being indef forms
+(en derives "a/an" at run time - the render is byte-identical to today),
+`{0:obj}` in pl ("przez" + the stored accusative) and tr/hu/ko (the regular
+suffix rules), the bare `{0}` in ru/uk (a parenthetical apposition) and
+everywhere else. `Char.java`, `CharUtils.java` and the lua
+`Skeleton.lua`/`infoItem.lua` sites stop building "a/an" strings in code;
+`Utils.indefinite` keeps only the mod-facing definition. `Seed.java`
+(`Plant_Info`) becomes the first `Nlg.formed` call site - the plant name is
+not an entity, but it is a noun phrase and en asks it for `indef`.
+
+### The boundary (what stays out, and what reopens it)
+
+- **Generated names** (enchanted item names, affixes): a generated name is a
+  plain string inside `Item.nameForm`, which inflects it verbatim. Reopen
+  when a locale needs a case over a *part* of a generated name (two-noun
+  affix compounds) - then affixes become `<Affix>_Txt`-shaped data over the
+  item entity, the same shape as G.
+- **Labels, `toString`, STR/level badges, HUD strings** (`Dagger +1`,
+  `x3`, `%s HP: %d/%d`): identifiers, not sentences. Reopen never.
+- **Debug, JSON endpoints, server logs**: not player-facing. Reopen never.
+- **Player-typed text** (mod names, save-slot names, file names): verbatim
+  slots are the contract. Reopen never.
+- **Level names** (`PortalExit_Desc` takes a pre-localized level-title
+  string): a bare slot today; reopens the day a template asks a level name
+  for a case - the wrapper is `Nlg.formed(name, gender)` with the level
+  title's gender, no code change.
+- **Hero class titles** (`King_Info1`, `TomeOfMastery_Choose "way of the
+  %s"`): the article sits in the template; it moves to `{0:indef}` when the
+  per-language gender files cover hero classes (bd un1x scope note).
+
+### The agreement model, re-checked against the data
+
+The closest-first chain (`_p2_pl_f` → `_p2_pl` → `_p2_f` → `_p2` → `_pl_f` →
+`_pl` → `_f` → base → legacy array) is confirmed right for the messages that
+exist, and the `_pl` rungs matter even with no plural data shipped: a locale
+that stores gender variants MUST also store a plural variant (or accept that
+a plural subject falls through to a gendered singular verb - ru "крысы
+атаковала"). No live template names several beings, so no locale carries the
+data - the sweep reports a `_pl` row the day one lands. The ru/uk/pl `_n`
+variants and the ar/he `_f` variants match the real paradigms (past tense
+agrees in gender in all three Slavic locales; ar/he mark it in the verb).
+Cross-checked externally: Polish instrumental (`władać bronią` - the `ins`
+role is stored-only, no rule needed, Wiktionary declension tables);
+Turkish genitive/accusative buffer consonants in `Nlg.tr` (arabayı /
+arabanın shapes, verified against the Wiktionary Turkish declension table);
+Hungarian accusative linking vowels (holloped vowels lengthen: `a → á`,
+verified); Korean particle allomorphs by batchim presence (verified).
+The remaining assumed claims are the article grids (fr/it/es/pt/nl/de), each
+backed by the stored `Indef` data the `nlg_forms.py --check` gate verifies
+per being.
+
+
 
 [GF](https://www.grammaticalframework.org/) (abstract grammar + per-language
 concrete syntax, RGL for ~40 languages, PGF runtime in C/Java/JS) was evaluated
