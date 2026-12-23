@@ -52,13 +52,14 @@ public class YandexInterstitialProvider implements AdsUtilsCommon.IInterstitialP
                 public void onAdLoaded(@NotNull final InterstitialAd interstitialAd) {
                     mInterstitialAd = interstitialAd;
                     // The ad was loaded successfully. You can now show the ad.
+                    EventCollector.logEvent("yandex_interstitial_loaded");
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NotNull final AdRequestError adRequestError) {
                     // Ad failed to load with AdRequestError.
                     // Attempting to load a new ad from the onAdFailedToLoad() method is strongly discouraged.
-                    EventCollector.logEvent("Interstitial failed", adRequestError.toString());
+                    EventCollector.logEvent("yandex_interstitial_failed", adRequestError.toString());
                 }
             });
         }
@@ -74,11 +75,13 @@ public class YandexInterstitialProvider implements AdsUtilsCommon.IInterstitialP
             mInterstitialAd.setAdEventListener(new InterstitialAdEventListener() {
                 @Override
                 public void onAdShown() {
+                    EventCollector.logEvent("yandex_interstitial_shown");
                     // Called when ad is shown.
                 }
 
                 @Override
                 public void onAdFailedToShow(@NotNull final AdError adError) {
+                    EventCollector.logEvent("yandex_interstitial_failed", adError.toString());
                     // Called when an InterstitialAd failed to show.
                 }
 
