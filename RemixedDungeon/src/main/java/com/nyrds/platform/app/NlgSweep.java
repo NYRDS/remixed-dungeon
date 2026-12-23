@@ -170,7 +170,7 @@ public final class NlgSweep {
             if (real != null) {
                 return real.nameForm(role);
             }
-            return Nlg.entityForm(kind, nom, role);
+            return Nlg.entityForm(kind, nom, role, new Nlg.Features(gender, false, false));
         }
 
         /** The production entity resolved the role itself (a stored form, a

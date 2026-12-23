@@ -180,6 +180,44 @@ public final class Nlg {
             case "ko":
                 return "obj".equals(role) || "subj".equals(role) || "topic".equals(role) || "dat".equals(role);
             default:
+                return derives(lang.split("-")[0], role);
+        }
+    }
+
+    /** The open roles of model v2 that a language derives at run time from
+     * the features (articles from the gender, pronouns from the gender, the
+     * regular plural). Languages not listed here take the nominative and the
+     * sweep reports the gap as soft. */
+    private static boolean derives(String base, String role) {
+        switch (role) {
+            case "indef":
+            case "def":
+                return base.equals("en") || base.equals("fr") || base.equals("it")
+                        || base.equals("es") || base.equals("pt") || base.equals("nl")
+                        || base.equals("de");
+            case "pron":
+            case "poss":
+            case "refl":
+                return base.equals("en") || base.equals("ru");
+            case "pl":
+                return base.equals("en");
+            default:
+                return false;
+        }
+    }
+
+    /** The roles that carry no language case rule: they are derived from the
+     * features or stored - never inflected by the tr/hu/ko machinery. */
+    private static boolean derivable(String role) {
+        switch (role) {
+            case "indef":
+            case "def":
+            case "pron":
+            case "poss":
+            case "refl":
+            case "pl":
+                return true;
+            default:
                 return false;
         }
     }
@@ -489,11 +527,14 @@ public final class Nlg {
 
     /**
      * Explicit form stored for an entity: {@code <Kind>_Name_<Role>}, empty when absent.
-     * {@code obj} is the legacy {@code <Kind>_Name_Objective}.
+     * {@code obj} is the legacy {@code <Kind>_Name_Objective}, {@code pl} the
+     * {@code <Kind>_Name_Plural} of the open roles.
      */
     public static String storedForm(String kind, String role) {
         String key = "obj".equals(role)
                 ? kind + "_Name_Objective"
+                : "pl".equals(role)
+                ? kind + "_Name_Plural"
                 : kind + "_Name_" + Character.toUpperCase(role.charAt(0)) + role.substring(1);
         return StringsManager.getVar(key);
     }
@@ -519,7 +560,211 @@ public final class Nlg {
         if (!stored.isEmpty() && !stored.equals(nom)) {
             return stored;
         }
+        if (derivable(role)) {
+            return derive(language(), role, nom, f);
+        }
         return inflect(nom, role);
+    }
+
+    // ---- the open roles of model v2: derivations from the features ----
+
+    /**
+     * A determiner, pronominal or plural form of a name in a language that
+     * derives it (see {@link #ruled}): the article or pronoun its features
+     * select, prefixed to the nominative. Unknown gender and languages
+     * without a derivation leave the name bare - the sweep reports the gap.
+     */
+    public static String derive(String lang, String role, String nom, Features f) {
+        if (lang == null || nom == null || nom.isEmpty() || role == null) {
+            return nom;
+        }
+        String base = lang.split("-")[0];
+        // the gender is known: stated, or the language has a real neuter
+        // (en it / de das / nl het / ru оно) - in the article-only languages
+        // a neuter token means "unknown" and the name stays bare
+        boolean known = f != null && (f.gender != Utils.NEUTER || neuterIsGender(base));
+        switch (role) {
+            case "indef":
+                if (f != null && f.proper) {
+                    return nom;   // proper names take no article
+                }
+                if (f != null && f.plural) {
+                    return pluralIndef(base, f.gender) + nom;
+                }
+                return known ? indefArticle(base, f.gender, nom) + nom : nom;
+            case "def":
+                return known ? defArticle(base, f.gender, nom, f != null && f.plural) + nom : nom;
+            case "pron":
+                return derives(base, role) && known ? pronoun(base, f.gender) : nom;
+            case "poss":
+                return derives(base, role) && known ? possessive(base, f.gender) : nom;
+            case "refl":
+                return derives(base, role) && known ? reflexive(base, f.gender) : nom;
+            case "pl":
+                return f != null && f.plural ? nom : pluralEn(base, nom);
+            default:
+                return nom;
+        }
+    }
+
+    /** Languages where the neuter token is a real gender (not "unknown"). */
+    private static boolean neuterIsGender(String base) {
+        return base.equals("en") || base.equals("de") || base.equals("nl") || base.equals("ru");
+    }
+
+    /** The indefinite article of a language for a noun of this gender
+     * (lowercase, trailing space; the "a/an" of en from the initial vowel). */
+    private static String indefArticle(String base, int gender, String nom) {
+        switch (base) {
+            case "en":
+                return "aeiou".indexOf(Character.toLowerCase(nom.charAt(0))) >= 0 ? "an " : "a ";
+            case "fr":
+                return gender == Utils.FEMININE ? "une " : "un ";
+            case "it":
+                if (gender == Utils.FEMININE) {
+                    return "aeiouàèéìòù".indexOf(Character.toLowerCase(nom.charAt(0))) >= 0 ? "un'" : "una ";
+                }
+                return unoTrigger(nom) ? "uno " : "un ";
+            case "es":
+                return gender == Utils.FEMININE ? "una " : "un ";
+            case "pt":
+                return gender == Utils.FEMININE ? "uma " : "um ";
+            case "nl":
+                return "een ";
+            case "de":
+                return gender == Utils.FEMININE ? "eine " : "ein ";
+            default:
+                return "";
+        }
+    }
+
+    /** The indefinite plural article (fr des, it dei/delle, es unos, pt uns);
+     * en, de and nl take the bare plural. */
+    private static String pluralIndef(String base, int gender) {
+        switch (base) {
+            case "fr":
+                return "des ";
+            case "it":
+                return gender == Utils.FEMININE ? "delle " : "dei ";
+            case "es":
+                return gender == Utils.FEMININE ? "unas " : "unos ";
+            case "pt":
+                return gender == Utils.FEMININE ? "umas " : "uns ";
+            default:
+                return "";
+        }
+    }
+
+    /** Italian un/uno and il/lo share the trigger clusters: uno/lo before
+     * s+consonant, z, gn, ps, x, y. */
+    private static boolean unoTrigger(String nom) {
+        return nom.toLowerCase(Locale.ROOT).matches("^(s[^aeiouàèéìòù]|z|gn|ps|x|y).*");
+    }
+
+    /** The definite article (nominative, lowercase, trailing space); de in
+     * the nominative grid, nl het-words over the neuter token, it lo before
+     * the uno trigger clusters. */
+    private static String defArticle(String base, int gender, String nom, boolean plural) {
+        boolean fem = gender == Utils.FEMININE;
+        switch (base) {
+            case "en":
+                return "the ";
+            case "fr":
+                return plural ? "les " : fem ? "la " : "le ";
+            case "it":
+                if (plural) {
+                    return fem ? "le " : unoTrigger(nom) ? "gli " : "i ";
+                }
+                if (fem) {
+                    return "la ";
+                }
+                return unoTrigger(nom) ? "lo " : "il ";
+            case "es":
+                return plural ? (fem ? "las " : "los ") : fem ? "la " : "el ";
+            case "pt":
+                return plural ? (fem ? "as " : "os ") : fem ? "a " : "o ";
+            case "nl":
+                return gender == Utils.NEUTER ? "het " : "de ";
+            case "de":
+                return plural || fem ? "die " : gender == Utils.NEUTER ? "das " : "der ";
+            default:
+                return "";
+        }
+    }
+
+    /** The pronoun standing for a being of this gender. */
+    private static String pronoun(String base, int gender) {
+        switch (base) {
+            case "en":
+                switch (gender) {
+                    case Utils.MASCULINE: return "he";
+                    case Utils.FEMININE: return "she";
+                    default: return "it";
+                }
+            case "ru":
+                switch (gender) {
+                    case Utils.MASCULINE: return "он";
+                    case Utils.FEMININE: return "она";
+                    default: return "оно";
+                }
+            default:
+                return "";
+        }
+    }
+
+    /** The possessive determiner of a being of this gender. */
+    private static String possessive(String base, int gender) {
+        switch (base) {
+            case "en":
+                switch (gender) {
+                    case Utils.MASCULINE: return "his";
+                    case Utils.FEMININE: return "her";
+                    default: return "its";
+                }
+            case "ru":
+                switch (gender) {
+                    case Utils.FEMININE: return "её";
+                    default: return "его";
+                }
+            default:
+                return "";
+        }
+    }
+
+    /** The reflexive of a being of this gender. */
+    private static String reflexive(String base, int gender) {
+        switch (base) {
+            case "en":
+                switch (gender) {
+                    case Utils.MASCULINE: return "himself";
+                    case Utils.FEMININE: return "herself";
+                    default: return "itself";
+                }
+            case "ru":
+                return "себя";
+            default:
+                return "";
+        }
+    }
+
+    /** The regular English plural of a name: -ies after a consonant+y,
+     * -es after a sibilant, -s otherwise. */
+    private static String pluralEn(String base, String nom) {
+        if (!base.equals("en")) {
+            return nom;
+        }
+        String low = nom.toLowerCase(Locale.ROOT);
+        if (low.isEmpty()) {
+            return nom;
+        }
+        char last = low.charAt(low.length() - 1);
+        if (last == 'y' && low.length() > 1 && "aeiou".indexOf(low.charAt(low.length() - 2)) < 0) {
+            return nom.substring(0, nom.length() - 1) + "ies";
+        }
+        if ("sxz".indexOf(last) >= 0 || low.endsWith("ch") || low.endsWith("sh")) {
+            return nom + "es";
+        }
+        return nom + "s";
     }
 
     /**

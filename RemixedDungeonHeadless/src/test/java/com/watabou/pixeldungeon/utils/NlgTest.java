@@ -384,6 +384,116 @@ public class NlgTest {
         assertEquals("neuter", Nlg.template("TArr", new Nlg.Features(Utils.NEUTER, false, false), false));
     }
 
+    // ---- model v2 B: the open roles derive from the features (bd 15a5) ----
+
+    private static Nlg.Features of(int gender) {
+        return new Nlg.Features(gender, false, false);
+    }
+
+    @Test
+    public void englishIndefAndDefDeriveFromTheNameAndGender() {
+        assertEquals("a rat", Nlg.derive("en", "indef", "rat", of(Utils.NEUTER)));
+        assertEquals("an eye", Nlg.derive("en", "indef", "eye", of(Utils.NEUTER)));
+        assertEquals("the rat", Nlg.derive("en", "def", "rat", of(Utils.NEUTER)));
+    }
+
+    @Test
+    public void articleLanguagesDeriveFromTheGender() {
+        Nlg.Features fem = of(Utils.FEMININE);
+        Nlg.Features masc = of(Utils.MASCULINE);
+        assertEquals("una rata", Nlg.derive("es", "indef", "rata", fem));
+        assertEquals("un gnoll", Nlg.derive("es", "indef", "gnoll", masc));
+        assertEquals("un rat", Nlg.derive("fr", "indef", "rat", masc));
+        assertEquals("uma rata", Nlg.derive("pt-rBR", "indef", "rata", fem));
+        assertEquals("uno scheletro", Nlg.derive("it", "indef", "scheletro", masc));
+        assertEquals("un gatto", Nlg.derive("it", "indef", "gatto", masc));
+        assertEquals("un'ombra", Nlg.derive("it", "indef", "ombra", fem));
+        assertEquals("eine Ratte", Nlg.derive("de", "indef", "Ratte", fem));
+        assertEquals("ein Gnoll", Nlg.derive("de", "indef", "Gnoll", masc));
+        assertEquals("een rat", Nlg.derive("nl", "indef", "rat", masc));
+        // an unknown gender in the article-only languages: the bare name
+        assertEquals("rata", Nlg.derive("es", "indef", "rata", of(Utils.NEUTER)));
+        // in the neuter languages the neuter is a real gender
+        assertEquals("ein Tier", Nlg.derive("de", "indef", "Tier", of(Utils.NEUTER)));
+        // plural articles: the noun itself arrives in its plural form
+        // (a plural-named kind, or a formed wrapper over one)
+        assertEquals("des dents", Nlg.derive("fr", "indef", "dents", new Nlg.Features(Utils.MASCULINE, true, false)));
+        assertEquals("unos gatos", Nlg.derive("es", "indef", "gatos", new Nlg.Features(Utils.MASCULINE, true, false)));
+        // a proper name takes no article
+        assertEquals("Yog-Dzewa", Nlg.derive("fr", "indef", "Yog-Dzewa", new Nlg.Features(Utils.MASCULINE, false, true)));
+    }
+
+    @Test
+    public void definiteArticles() {
+        assertEquals("le rat", Nlg.derive("fr", "def", "rat", of(Utils.MASCULINE)));
+        assertEquals("la rata", Nlg.derive("fr", "def", "rata", of(Utils.FEMININE)));
+        assertEquals("il gatto", Nlg.derive("it", "def", "gatto", of(Utils.MASCULINE)));
+        assertEquals("lo zombie", Nlg.derive("it", "def", "zombie", of(Utils.MASCULINE)));
+        assertEquals("lo gnoll", Nlg.derive("it", "def", "gnoll", of(Utils.MASCULINE)));
+        assertEquals("il kobold", Nlg.derive("it", "def", "kobold", of(Utils.MASCULINE)));
+        assertEquals("der Gnoll", Nlg.derive("de", "def", "Gnoll", of(Utils.MASCULINE)));
+        assertEquals("die Ratte", Nlg.derive("de", "def", "Ratte", of(Utils.FEMININE)));
+        assertEquals("das Tier", Nlg.derive("de", "def", "Tier", of(Utils.NEUTER)));
+        assertEquals("de rat", Nlg.derive("nl", "def", "rat", of(Utils.MASCULINE)));
+        assertEquals("het dier", Nlg.derive("nl", "def", "dier", of(Utils.NEUTER)));
+        assertEquals("the rat", Nlg.derive("en", "def", "rat", of(Utils.NEUTER)));
+    }
+
+    @Test
+    public void pronominalRoles() {
+        assertEquals("he", Nlg.derive("en", "pron", "gnoll", of(Utils.MASCULINE)));
+        assertEquals("she", Nlg.derive("en", "pron", "rata", of(Utils.FEMININE)));
+        assertEquals("it", Nlg.derive("en", "pron", "rat", of(Utils.NEUTER)));
+        assertEquals("он", Nlg.derive("ru", "pron", "гнолл", of(Utils.MASCULINE)));
+        assertEquals("она", Nlg.derive("ru", "pron", "крыса", of(Utils.FEMININE)));
+        assertEquals("оно", Nlg.derive("ru", "pron", "существо", of(Utils.NEUTER)));
+        assertEquals("its", Nlg.derive("en", "poss", "rat", of(Utils.NEUTER)));
+        assertEquals("его", Nlg.derive("ru", "poss", "гнолл", of(Utils.MASCULINE)));
+        assertEquals("её", Nlg.derive("ru", "poss", "крыса", of(Utils.FEMININE)));
+        assertEquals("itself", Nlg.derive("en", "refl", "rat", of(Utils.NEUTER)));
+        assertEquals("себя", Nlg.derive("ru", "refl", "крыса", of(Utils.FEMININE)));
+        // languages without the derivation: the name stands
+        assertEquals("rata", Nlg.derive("es", "pron", "rata", of(Utils.FEMININE)));
+        assertEquals("rat", Nlg.derive("fr", "poss", "rat", of(Utils.MASCULINE)));
+    }
+
+    @Test
+    public void englishPluralRule() {
+        assertEquals("rats", Nlg.derive("en", "pl", "rat", of(Utils.NEUTER)));
+        assertEquals("boxes", Nlg.derive("en", "pl", "box", of(Utils.NEUTER)));
+        assertEquals("gnolls", Nlg.derive("en", "pl", "gnoll", of(Utils.NEUTER)));
+        assertEquals("flies", Nlg.derive("en", "pl", "fly", of(Utils.NEUTER)));
+        // an irregular plural is stored data (<Kind>_Name_Plural), not a rule
+        // languages without the rule keep the name
+        assertEquals("крыса", Nlg.derive("ru", "pl", "крыса", of(Utils.FEMININE)));
+        // a plural feature itself is not re-pluralized
+        assertEquals("rats", Nlg.derive("en", "pl", "rats", new Nlg.Features(Utils.MASCULINE, true, false)));
+    }
+
+    @Test
+    public void storedFormsWinOverTheDerivations() {
+        clearTable();
+        putString("Rat_Name", "rat");
+        putString("Rat_Name_Indef", "a giant rat");
+        putString("Rat_Name_Plural", "a plague of rats");
+        assertEquals("a giant rat", Nlg.entityForm("Rat", "rat", "indef", of(Utils.NEUTER)));
+        assertEquals("a plague of rats", Nlg.entityForm("Rat", "rat", "pl", of(Utils.NEUTER)));
+        // a stored form equal to the name is "not provided"; the rule that
+        // then answers runs in the live language - the sweep covers that path
+    }
+
+    @Test
+    public void ruledTracksTheDerivableRoles() {
+        assertTrue(Nlg.ruled("en", "indef"));
+        assertTrue(Nlg.ruled("en", "pl"));
+        assertTrue(Nlg.ruled("fr", "def"));
+        assertTrue(Nlg.ruled("pt-rBR", "indef"));
+        assertTrue(Nlg.ruled("ru", "pron"));
+        assertFalse(Nlg.ruled("ru", "indef"));
+        assertFalse(Nlg.ruled("ja", "def"));
+        assertFalse(Nlg.ruled("tr", "indef"));
+    }
+
     // ---- a String argument is already-formed text (bd qhje) ----
 
     @Test
