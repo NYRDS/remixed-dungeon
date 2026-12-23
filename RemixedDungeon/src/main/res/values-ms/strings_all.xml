@@ -27,7 +27,7 @@
     <string name="Acidic_Name">jengking berasid</string>
     <string name="Acidic_Name_Objective">jengking berasid</string>
     <string name="Actions_Speed">Tahap laju tindakan</string>
-    <string name="Affection_Txt">%s penyisihan</string>
+    <string name="Affection_Txt">{0} penyisihan</string>
     <string name="AirElemental_Desc">Keunsuran udara merupakan makhluk sihir terbang yang diperbuat dari udara hidup.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">keunsuran udara</string>
@@ -71,7 +71,7 @@
     <string name="Anesthesia_Name">Anestesia</string>
     <string name="Ankh_Info">Simbol purba keabadian yang dapat mengembalikan nyawa selepas kematian. Jika dibangkitkan semula semua item yang dimiliki akan hilang kecuali yang masih dipakai.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s anti-entropi</string>
+    <string name="AntiEntropy_Txt">{0} anti-entropi</string>
     <string name="ArmorKit_ACAplly">GUNA</string>
     <string name="ArmorKit_Info">Dengan bantuan kit alatan dan material kecil ini sesiapa sahaja dapat mengubah apa jua perisai menjadi \&quot;perisai epik\&quot;, sekaligus dapat mengekalkan semua sifat perisal asalnya. Selain itu, ia juga memberikan keupayaan istimewa tetapi bergantung pada jenis kelasnya. Tidak perlu kemahiran menjahit, kemahiran mengendalikan kulit atau kemahiran menempa diperlukan.</string>
     <string name="ArmorKit_Name">kit perisai</string>
@@ -335,7 +335,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Setelah dilontar kepada pihak musuh, misil kayu rata yang berlekuk ini akan kembali semula kepada pelontarnya.</string>
     <string name="Boomerang_Name">boomerang</string>
-    <string name="Bounce_Txt">%s lantunan</string>
+    <string name="Bounce_Txt">{0} lantunan</string>
     <string name="Bow_Info1">Merupakan senjata jarak jauh. Ia tidak berguna melainkan kepada bunian pada jarak sangat dekat. Dengan dilengkapi dengan busur anda dapat menembak anak panah.\n\n</string>
     <string name="Bowknot_Info">Reben warna merah jambu berkilauan yang dikat simpul dan dilekat dengan pin rambut.</string>
     <string name="Bowknot_Name">Simpulan Tali Leher</string>
@@ -666,7 +666,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="DeepSnail_Name_Objective">siput gua</string>
     <string name="DeferedDamageBuff_Info">Rasa sakit telah bertukar menjadi sakit yang perlahan, mengurangkan kerosakan yang diterima sekaligus.\nKerosakan yang tinggal untuk diterima %d</string>
     <string name="DeferedDamageBuff_Name">Kerosakan yang ditangguhkan (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s telah membunuh anda...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} telah membunuh anda...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Baham</string>
     <string name="DewVial_ACDRINK">MINUM</string>
@@ -682,7 +682,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="DieHardBuff_Name">Sukar Mati</string>
     <string name="DieHardSpell_Info">Akan meningkatkan kadar penjanaan semula buat sementara yang menyebabkan anda Sukar Mati.</string>
     <string name="DieHardSpell_Name">Sukar Mati</string>
-    <string name="Displacement_Txt">%s sesaran</string>
+    <string name="Displacement_Txt">{0} sesaran</string>
     <string name="DoctorArmor_Info">Zack Armour Plague Doctor ini membenarkan penggunaan kebolehan \&quot;Miasma Cloud\&quot;, yang mengeluarkan gas beracun yang meracuni, melemahkan, dan memusingkan musuh. Doktor, yang dilindungi oleh topengnya, imun terhadap kesan-kesan ini.</string>
     <string name="DoctorArmor_Name">Jubah Doktor</string>
     <string name="DoctorArmor_NotDoctor">Hanya doktor wabah yang boleh menggunakan zirah ini!</string>
@@ -761,18 +761,18 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Senjata ini diperbuat dari aloi logam istimewa, menjadikannya lebih ringan berbanding pisau biasa.</string>
     <string name="ElvenDagger_Name">pisau bunian</string>
-    <string name="EncumbranceBuff_CharAct_1">Saya tidak cukup kuat untuk menggunakan %s dengan betul.</string>
-    <string name="EncumbranceBuff_CharAct_2">Ini %s terlalu berat untuk saya gunakan dengan efektif.</string>
-    <string name="EncumbranceBuff_CharAct_3">Saya perlu meningkatkan kekuatan saya sebelum boleh menggunakan %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Saya kekurangan kekuatan untuk menggunakan %s secara sepenuhnya.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s terlalu berat untuk saya tangani sekarang.</string>
-    <string name="EncumbranceBuff_Info">Tiada kekuatan yang cukup untuk menggunakan %s secara efektif.</string>
+    <string name="EncumbranceBuff_CharAct_1">Saya tidak cukup kuat untuk menggunakan {0} dengan betul.</string>
+    <string name="EncumbranceBuff_CharAct_2">Ini {0} terlalu berat untuk saya gunakan dengan efektif.</string>
+    <string name="EncumbranceBuff_CharAct_3">Saya perlu meningkatkan kekuatan saya sebelum boleh menggunakan {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Saya kekurangan kekuatan untuk menggunakan {0} secara sepenuhnya.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} terlalu berat untuk saya tangani sekarang.</string>
+    <string name="EncumbranceBuff_Info">Tiada kekuatan yang cukup untuk menggunakan {0} secara efektif.</string>
     <string name="EncumbranceBuff_Name">Bebanan</string>
     <string name="EnslavedSoul_Desc">Anda dapat melihat penjelmaan hantu ini. Kadangkala seakan-akan tengkorak, kemudian muncul wajah tetapi rupa sengsara dan terseksa.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">roh hamba</string>
     <string name="EnslavedSoul_Name_Objective">roh hamba</string>
-    <string name="Entanglement_Txt">%s keterlibatan</string>
+    <string name="Entanglement_Txt">{0} keterlibatan</string>
     <string name="EquipableItem_ACEquip">PAKAI</string>
     <string name="EquipableItem_ACUnequip">TANGGAL</string>
     <string name="EquipableItem_Unequip">Anda tidak boleh buang sumpahan {0:obj}!</string>
@@ -1401,7 +1401,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">askar upahan</string>
     <string name="MercenaryNPC_Name_Objective">askar upahan</string>
-    <string name="Metabolism_Txt">%s metabolisma</string>
+    <string name="Metabolism_Txt">{0} metabolisma</string>
     <string name="MiasmaGas_Info">Miasma yang bermasalah yang meracuni, melemahkan dan memusingkan mereka yang menghidu.</string>
     <string name="MimicAmulet_Desc">Detik paling gemilang dalam kerjaya pengembaraan anda telah menjadi satu perangkap maut.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1476,7 +1476,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Moongrace_Desc">Tumbuhan ini tumbuh dalam kumpulan kecil dan dikenali sebagai sumber sihir semula jadi.</string>
     <string name="Moongrace_Name">Moongrace</string>
     <string name="Movement_Speed">Kelajuan pergerakan</string>
-    <string name="Multiplicity_Txt">%s penggandaan</string>
+    <string name="Multiplicity_Txt">{0} penggandaan</string>
     <string name="Mushroom_Eat_Message">Cendawan ini rasanya pelik!</string>
     <string name="MysteryMeat_Info">Makanlah tetapi tanggung risiko sendiri!</string>
     <string name="MysteryMeat_Info1">Alamak panasnya!</string>
@@ -1635,7 +1635,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="PlagueDoctor_Name">doktor wabak</string>
     <string name="PlagueDoctor_Name_Objective">doktor wabak</string>
     <string name="Plant_ACPlant">TUMBUHAN</string>
-    <string name="Plant_Info">Lempar benih ini ke tempat yang mahu tanam %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Lempar benih ini ke tempat yang mahu tanam {0}.\n\n{1}</string>
     <string name="Plant_Seed">benih %s</string>
     <string name="PlateArmor_Desc">Plat logam bersaiz besar digabungkan bersama-sama menjadi satu suit perlindungan terbaik tetapi pemakainya perlu kuat dan dapat tahan beratnya.</string>
     <string name="PlateArmor_Name">perisai plat</string>
@@ -1665,7 +1665,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Possess_Name">Rasuk</string>
     <string name="Possess_Possessed">{0} menunggu perintah anda</string>
     <string name="Possess_PossessionFailed">Semangat  {0} terlalu kuat</string>
-    <string name="Potential_Txt">%s potensi</string>
+    <string name="Potential_Txt">{0} potensi</string>
     <string name="PotionBelt_Info">Tali pinggang kulit yang tebal ini dapat menyimpan semua posyen anda serta melindunginya dari pecah kerana faktor kesejukan.</string>
     <string name="PotionBelt_Name">tali pinggang posyen</string>
     <string name="PotionOfExperience_Info">Pengalaman banyak pertempuran dioleh menjadi bentuk cecair, draf ini akan tingkatkan tahap pengalaman anda serta-merta.</string>
@@ -1849,7 +1849,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="RingOfStoneWalking_Name">Cincin Darah Batu</string>
     <string name="RingOfThorns_Info">Sebenarnya cincin ini tidak mengeluarkan duri, tetapi sebahagian serangan pihak musuh akan dikembalikan kepada dirinya. Menyahtatar cincin ini tidak memberikan apa-apa bonus tambahan.</string>
     <string name="RingOfThorns_Name">Cincin Berduri</string>
-    <string name="Ring_BuffKnown">Ini ialah %s</string>
+    <string name="Ring_BuffKnown">Ini ialah {0}</string>
     <string name="Ring_Gems_0">berlian</string>
     <string name="Ring_Gems_1">baiduri</string>
     <string name="Ring_Gems_10">kuarza</string>
@@ -2227,7 +2227,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">patung hidup</string>
     <string name="Statue_Name_Objective">patung hidup</string>
-    <string name="Stench_Txt">%s berbau busuk</string>
+    <string name="Stench_Txt">{0} berbau busuk</string>
     <string name="StoneBloodBuff_Info">Darah berubah menjadi batu yang menyatu dengan dinding di sekitarnya dan memudahkan pergerakan melaluinya, tetapi dengan harga apa.</string>
     <string name="StoneBloodBuff_Name">Darah batu</string>
     <string name="Str_lose">-1 ktn</string>
@@ -2375,7 +2375,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="VileEssence_Info">Satu essensi korupsi pekat yang dituai daripada musuh yang dikalahkan. Bahan gelap ini berdenyut dengan tenaga jahat dan sangat dihargai dalam proses alkimia.</string>
     <string name="VileEssence_Name">Esensi Keji</string>
     <string name="Viscosity_Status">ditangguh %d</string>
-    <string name="Viscosity_Txt">%s kelikatan</string>
+    <string name="Viscosity_Txt">{0} kelikatan</string>
     <string name="VkPlayLink_doneDesktop">Selesai! Akaun dipautkan. Log masuk dengan VK ID yang sama dalam versi mudah alih untuk menyahaktifkan iklan di sana.</string>
     <string name="VkPlayLink_failed">Tidak dapat mengesahkan pembelian. Semak sambungan internet dan cuba lagi.</string>
     <string name="VkPlayLink_linked">Iklan dinyahaktifkan hingga %s.</string>

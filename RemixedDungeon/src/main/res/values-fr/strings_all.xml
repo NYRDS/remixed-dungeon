@@ -29,7 +29,7 @@
     <string name="Acidic_Name_Indef">un scorpion acide</string>
     <string name="Acidic_Name_Objective">scorpion acide</string>
     <string name="Actions_Speed">Niveau de rapidité</string>
-    <string name="Affection_Txt">%s d\'affection</string>
+    <string name="Affection_Txt">{0} d\'affection</string>
     <string name="AirElemental_Desc">Les élémentaires d\'air sont faits d\'air vivant.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">élémentaire d\'air</string>
@@ -77,7 +77,7 @@
     <string name="Anesthesia_Name">Anesthésie</string>
     <string name="Ankh_Info">Cet ancien symbole d\'immortalité offre la vie après la mort. La résurrection implique cependant la perte de tous les objets non-équipés.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s d\'anti-entropie</string>
+    <string name="AntiEntropy_Txt">{0} d\'anti-entropie</string>
     <string name="ArmorKit_ACAplly">APPLIQUER</string>
     <string name="ArmorKit_Info">Utiliser cet ensemble de petits outils et matériaux permet à quiconque de transformer n\'importe quelle armure en \&quot;armure épique\&quot; qui gardera les propriétés de l\'armure originale, mais offrira  à son porteur une capacité spéciale en fonction de sa classe. Aucune compétence de couture, de travail du cuir, ou de forge n\'est requise.</string>
     <string name="ArmorKit_Name">kit pour armure</string>
@@ -363,7 +363,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Cette arme de jet plate et incurvée retournera dans les mains de son propriétaire après avoir été lancée sur un ennemi.</string>
     <string name="Boomerang_Name">boomerang</string>
-    <string name="Bounce_Txt">%s de rebond</string>
+    <string name="Bounce_Txt">{0} de rebond</string>
     <string name="Bow_Info1">C\'est une arme à distance. À distance rapprochée, elle est inutile pour tout le monde sauf pour les elfes . Etre équipé d\'un arc vous permet de tirer des flèches.\n\n</string>
     <string name="Bowknot_Info">Un joli ruban rose brillant noué et attaché à une épingle à cheveux.</string>
     <string name="Bowknot_Name">Noeud papillon</string>
@@ -706,7 +706,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="DeepSnail_Name_Objective">escargot des profondeurs</string>
     <string name="DeferedDamageBuff_Info">La douleur a été changée en douleur sourde, atténuant les dégâts reçus en une fois.\n%d dégâts restants à recevoir</string>
     <string name="DeferedDamageBuff_Name">Dégâts différés (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s vous a tué...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} vous a tué...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Dévorer</string>
     <string name="DewVial_ACDRINK">BOIRE</string>
@@ -722,7 +722,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="DieHardBuff_Name">Die Hard</string>
     <string name="DieHardSpell_Info">Augmentera temporairement votre régénération, faisant de vous un véritable dur à cuire.</string>
     <string name="DieHardSpell_Name">Die Hard</string>
-    <string name="Displacement_Txt">%s de déplacement</string>
+    <string name="Displacement_Txt">{0} de déplacement</string>
     <string name="DoctorArmor_Info">Cette armure de médecin pestiféré permet d\'utiliser la capacité « Nuage de miasme », qui libère un gaz nocif empoisonnant, affaiblissant et désorientant les ennemis. Le médecin, protégé par son masque, est immunisé contre ces effets.</string>
     <string name="DoctorArmor_Name">Tenue de médecin</string>
     <string name="DoctorArmor_NotDoctor">Seuls les médecins de la peste peuvent utiliser cette armure !</string>
@@ -804,19 +804,19 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="ElvenDagger_Gender">feminine</string>
     <string name="ElvenDagger_Info">Cette arme est faite d\'un alliage spécial, la rendant plus légère qu\'une dague classique.</string>
     <string name="ElvenDagger_Name">Dague Elfique</string>
-    <string name="EncumbranceBuff_CharAct_1">Je ne suis pas assez fort pour manier %s correctement.</string>
-    <string name="EncumbranceBuff_CharAct_2">Cet objet %s est trop lourd pour que je l\'utilise efficacement.</string>
-    <string name="EncumbranceBuff_CharAct_3">Je dois travailler ma force avant de pouvoir utiliser %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Je manque de force pour utiliser %s à plein potentiel.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s est trop lourd pour moi en ce moment.</string>
-    <string name="EncumbranceBuff_Info">Pas assez de force pour utiliser efficacement : %s.</string>
+    <string name="EncumbranceBuff_CharAct_1">Je ne suis pas assez fort pour manier {0} correctement.</string>
+    <string name="EncumbranceBuff_CharAct_2">Cet objet {0} est trop lourd pour que je l\'utilise efficacement.</string>
+    <string name="EncumbranceBuff_CharAct_3">Je dois travailler ma force avant de pouvoir utiliser {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Je manque de force pour utiliser {0} à plein potentiel.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} est trop lourd pour moi en ce moment.</string>
+    <string name="EncumbranceBuff_Info">Pas assez de force pour utiliser efficacement : {0}.</string>
     <string name="EncumbranceBuff_Name">Fardeau</string>
     <string name="EnslavedSoul_Desc">Vous pouvez quasiment voir à travers cette apparition fantomatique. Bien que cela ressemble à un crâne, parfois, pendant une fraction de seconde, un visage apparaît à la place : un visage tourmenté rempli de souffrance.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">âme enchaînée</string>
     <string name="EnslavedSoul_Name_Indef">une âme enchaînée</string>
     <string name="EnslavedSoul_Name_Objective">âme enchaînée</string>
-    <string name="Entanglement_Txt">%s enchevêtrée</string>
+    <string name="Entanglement_Txt">{0} enchevêtrée</string>
     <string name="EquipableItem_ACEquip">EQUIPER</string>
     <string name="EquipableItem_ACUnequip">ENLEVER</string>
     <string name="EquipableItem_Unequip">Vous ne pouvez pas enlever la {0:obj} maudite !</string>
@@ -1495,7 +1495,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="MercenaryNPC_Name">mercenaire</string>
     <string name="MercenaryNPC_Name_Indef">un mercenaire</string>
     <string name="MercenaryNPC_Name_Objective">mercenaire</string>
-    <string name="Metabolism_Txt">%s de métabolisme</string>
+    <string name="Metabolism_Txt">{0} de métabolisme</string>
     <string name="MiasmaGas_Info">Un miasme nocif qui empoisonne, affaiblit et désoriente ceux qui le respirent.</string>
     <string name="MimicAmulet_Desc">Le moment le plus glorieux de votre carrière d\'aventurier se révèle être un piège.</string>
     <string name="MimicAmulet_Gender">feminine</string>
@@ -1578,7 +1578,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Moongrace_Desc">Ces plantes grandissent par petit nombre, et sont connues pour être une source naturel de magie.</string>
     <string name="Moongrace_Name">Grâcelune</string>
     <string name="Movement_Speed">Vitesse de déplacement</string>
-    <string name="Multiplicity_Txt">%s de multiplicité</string>
+    <string name="Multiplicity_Txt">{0} de multiplicité</string>
     <string name="Mushroom_Eat_Message">Quel goût insolite, ce champignon !</string>
     <string name="MysteryMeat_Info">Mangez à vos risques et périls !</string>
     <string name="MysteryMeat_Info1">Oulà c\'est chaud !</string>
@@ -1746,8 +1746,8 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PlagueDoctor_Name_Indef">un médecin de la peste</string>
     <string name="PlagueDoctor_Name_Objective">médecin de la peste</string>
     <string name="Plant_ACPlant">PLANTER</string>
-    <string name="Plant_Info">Lancez cette graine à l\'endroit voulu pour faire pousser un %1$s.
-%2$s</string>
+    <string name="Plant_Info">Lancez cette graine à l\'endroit voulu pour faire pousser un {0}.
+{1}</string>
     <string name="Plant_Seed">graine de %s</string>
     <string name="PlateArmor_Desc">D\'énormes plaques de métal forment une tenue qui offre une protection sans égal pour tout aventurier assez fort pour supporter son poids colossal.</string>
     <string name="PlateArmor_Name">armure de plates</string>
@@ -1783,7 +1783,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Possess_Name">Possession</string>
     <string name="Possess_Possessed">{0} attend vos ordres</string>
     <string name="Possess_PossessionFailed">{0} a une volonté trop forte</string>
-    <string name="Potential_Txt">%s de potentiel</string>
+    <string name="Potential_Txt">{0} de potentiel</string>
     <string name="PotionBelt_Info">Cette ceinture de cuir robuste est capable de stocker toutes vos potions en les protégeant du gel qui pourrait faire éclater les fioles.</string>
     <string name="PotionBelt_Name">Ceinture à potions</string>
     <string name="PotionOfExperience_Info">Les récits d\'une multitude de bataille réduits sous forme liquide. Ce breuvage augmentera instantanément votre niveau d\'expérience.</string>
@@ -1934,7 +1934,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ResultDescriptions_Glyph">Tué par le {0} à l\'étage {1}</string>
     <string name="ResultDescriptions_Hunger">Mort de faim à l\'étage %d</string>
     <string name="ResultDescriptions_Immured">Emmuré à l\'étage %d</string>
-    <string name="ResultDescriptions_Mob">Tué par {0} à l\'étage {1}</string>
+    <string name="ResultDescriptions_Mob">Tué par {0:indef} à l\'étage {1}</string>
     <string name="ResultDescriptions_Necromancy">Витрачено все жизненные силы при попытке оживить мертвецов на уровне %d</string>
     <string name="ResultDescriptions_Necrotism">Mort de Nécrotisme à l\'étage %d</string>
     <string name="ResultDescriptions_Ooze">Tué par la boue toxique à l\'étage %d</string>
@@ -1972,7 +1972,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="RingOfStoneWalking_Name">Anneau du sang de la pierre</string>
     <string name="RingOfThorns_Info">Bien que cet anneau de donne pas de vraies épines, un ennemi qui vous attaque sera lui même blessé par une partie des dommages qu\'il vous a infligés. Améliorer cet anneau ne donne aucun bonus supplémentaire.</string>
     <string name="RingOfThorns_Name">Anneau d\'épines</string>
-    <string name="Ring_BuffKnown">C\'est un %s</string>
+    <string name="Ring_BuffKnown">C\'est un {0}</string>
     <string name="Ring_Gems_0">diamant</string>
     <string name="Ring_Gems_1">opale</string>
     <string name="Ring_Gems_10">quartz</string>
@@ -2382,7 +2382,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Statue_Name">statue animée</string>
     <string name="Statue_Name_Indef">une statue animée</string>
     <string name="Statue_Name_Objective">statue animée</string>
-    <string name="Stench_Txt">%s fétide</string>
+    <string name="Stench_Txt">{0} fétide</string>
     <string name="StoneBloodBuff_Info">Le sang se transforme en pierre qui fusionne avec les murs voisins et permet de les traverser beaucoup plus facilement, mais à quel prix.</string>
     <string name="StoneBloodBuff_Name">Pierre de sang</string>
     <string name="Str_lose">-1 str</string>
@@ -2543,7 +2543,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="VileEssence_Info">Une essence concentrée de corruption récoltée sur un ennemi vaincu. Cette substance sombre palpite d\'énergie malveillante et est très prisée dans les processus alchimiques.</string>
     <string name="VileEssence_Name">Essence Vile</string>
     <string name="Viscosity_Status">%d différée</string>
-    <string name="Viscosity_Txt">%s visqueuse</string>
+    <string name="Viscosity_Txt">{0} visqueuse</string>
     <string name="VkPlayLink_desc">Acheté Remixed Pixel Dungeon sur PC via VK Play ? Connectez-vous avec le même identifiant VK et la publicité dans cette version mobile sera désactivée.</string>
     <string name="VkPlayLink_done">Terminé ! Les publicités sont désactivées jusqu\'au %s.</string>
     <string name="VkPlayLink_doneDesktop">Terminé ! Compte lié. Connectez-vous avec le même VK ID sur la version mobile pour désactiver les publicités là-bas.</string>

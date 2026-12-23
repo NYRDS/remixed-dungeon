@@ -27,7 +27,7 @@
     <string name="Acidic_Name">savas skorpió</string>
     <string name="Acidic_Name_Objective">savas skorpiót</string>
     <string name="Actions_Speed">A cselekvések sebessége</string>
-    <string name="Affection_Txt">Csábító %s</string>
+    <string name="Affection_Txt">Csábító {0}</string>
     <string name="AirElemental_Desc">A Levegő-elementálok repülő mágikus lények, élő levegőből.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">lég elementál</string>
@@ -69,7 +69,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Anesthesia_Name">Érzéstelenítés</string>
     <string name="Ankh_Info">A halhatatlanság ősi szimbóluma képessé tesz rá hogy visszatérj a halálból. Feléledéskor minden a táskádban levő tárgyat elveszíted.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">Ellen-entrópia %s</string>
+    <string name="AntiEntropy_Txt">Ellen-entrópia {0}</string>
     <string name="ArmorKit_ACAplly">ELFOGAD</string>
     <string name="ArmorKit_Info">Ezzel a kis készlet szerszámmal és különféle anyaggal bárki átalakíthatja a felszerelését egy epikus páncélzattá ami megtartja az addigi tulajdonságait, de ezen felül kap még egy különleges képességet a viselője kasztjának megfelelően. Varrásban, bőrművességben vagy kovácsolásban való jártasság NEM szükséges.</string>
     <string name="ArmorKit_Name">páncéljavító készlet</string>
@@ -342,7 +342,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Ellenség felé hajítás után ez a meghajlított fából készült dobófegyver visszatér a gazdájához.</string>
     <string name="Boomerang_Name">boomeráng</string>
-    <string name="Bounce_Txt">Pattanó %s</string>
+    <string name="Bounce_Txt">Pattanó {0}</string>
     <string name="Bow_Info1">Ez egy távolsági fegyver. Ez használhatatlan közelharcban a tündéken kívül. A kezedben lévő íjal lőhetsz nyilakat.\n\n</string>
     <string name="Bowknot_Info">Egy szép, rózsaszínű, ragyogó szalag csomóra kötve és egy hajcsatra erősítve.</string>
     <string name="Bowknot_Name">Íjcsomó</string>
@@ -676,7 +676,7 @@ Nem... nincs számára hely a fényben... nincs többé. Elfordult a gyenge fén
     <string name="DeepSnail_Name_Objective">mély csigát</string>
     <string name="DeferedDamageBuff_Info">A fájdalom lassító fájdalommá változott, csökkentve az egyszerre vett sebzést.\nHátralévő sebzés: %d</string>
     <string name="DeferedDamageBuff_Name">Elhárített kámasz(%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s megölt téged...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} megölt téged...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Felfalás</string>
     <string name="DewVial_ACDRINK">IDD MEG</string>
@@ -692,7 +692,7 @@ Nem... nincs számára hely a fényben... nincs többé. Elfordult a gyenge fén
     <string name="DieHardBuff_Name">Kemény halál</string>
     <string name="DieHardSpell_Info">Ideiglenesen megnöveli a regenerációs képességedet, igazán kemény fickót csinál belőled.</string>
     <string name="DieHardSpell_Name">Kemény halál</string>
-    <string name="Displacement_Txt">Áthelyező %s</string>
+    <string name="Displacement_Txt">Áthelyező {0}</string>
     <string name="DoctorArmor_Info">Ez a morbusorvos páncélja lehetővé teszi a \&quot;Miasma-felhő\&quot; képesség használatát, amely mérgező gázt bocsát ki, ami megmérgezi, gyengíti és deszorientezi az ellenségeket. Az orvos, aki a maszkja által védett, immunis ezekre az hatásokra.</string>
     <string name="DoctorArmor_Name">Doktor Ruházat</string>
     <string name="DoctorArmor_NotDoctor">Csak a pestisdoktorok használhatják ezt az páncélt!</string>
@@ -772,18 +772,18 @@ Micsoda Maszk! Mennyi Álca! Wow!</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Ez a fegyver valami nagyszerű ötvözetből készült, sokkal könnyebb mint a hasonló tőrök.</string>
     <string name="ElvenDagger_Name">elf tőr</string>
-    <string name="EncumbranceBuff_CharAct_1">Nincs elég erőm ahhoz, hogy helyesen használjam %s-t.</string>
-    <string name="EncumbranceBuff_CharAct_2">Ez a(z) %s túl nehéz ahhoz, hogy hatékonyan használhassam.</string>
-    <string name="EncumbranceBuff_CharAct_3">Erősödnöm kell, mielőtt használhatnám a %s-t.</string>
-    <string name="EncumbranceBuff_CharAct_4">Nincs elég erőm, hogy %s teljes potenciálját kihasználjam.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s jelenleg túl sok, hogy kezelni tudjam.</string>
-    <string name="EncumbranceBuff_Info">Nincs elég erő a %s hatékony használatához.</string>
+    <string name="EncumbranceBuff_CharAct_1">Nincs elég erőm ahhoz, hogy helyesen használjam {0}.</string>
+    <string name="EncumbranceBuff_CharAct_2">Ez a(z) {0} túl nehéz ahhoz, hogy hatékonyan használhassam.</string>
+    <string name="EncumbranceBuff_CharAct_3">Erősödnöm kell, mielőtt használhatnám a {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Nincs elég erőm, hogy {0} teljes potenciálját kihasználjam.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} jelenleg túl sok, hogy kezelni tudjam.</string>
+    <string name="EncumbranceBuff_Info">Nincs elég erő a {0} hatékony használatához.</string>
     <string name="EncumbranceBuff_Name">Teher</string>
     <string name="EnslavedSoul_Desc">Majdhogynem át tudsz látni ezen a szellemszerű jelenségen. Bár egy koponyának látszik, néha, egy pillanatra mintha egy arc jelenne meg, megtelve fájdalommal és szenvedéssel.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">Rabszolga lélek</string>
     <string name="EnslavedSoul_Name_Objective">Rabszolga lélek</string>
-    <string name="Entanglement_Txt">Lekötő %s</string>
+    <string name="Entanglement_Txt">Lekötő {0}</string>
     <string name="EquipableItem_ACEquip">FELVESZ</string>
     <string name="EquipableItem_ACUnequip">LEVESZ</string>
     <string name="EquipableItem_Unequip">Nem tudsz megszabadulni az elátkozott {0:obj}-tól/-től!</string>
@@ -1418,7 +1418,7 @@ Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">zsoldos</string>
     <string name="MercenaryNPC_Name_Objective">zsolddost</string>
-    <string name="Metabolism_Txt">Anyagcserélő %s</string>
+    <string name="Metabolism_Txt">Anyagcserélő {0}</string>
     <string name="MiasmaGas_Info">Egy mérgező lélek, amely megmérgez, gyengít és félreorientálja azokat, akik belélegzik.</string>
     <string name="MimicAmulet_Desc">A kalandozó karriered legfényesebb pontja kiderült, hogy csak egy csapda.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1492,7 +1492,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Moongrace_Desc">Ezeket a növényeket kis számokban lehet látni, természetes varázslatként ismertek.</string>
     <string name="Moongrace_Name">Holdszépség</string>
     <string name="Movement_Speed">Mozgási sebesség</string>
-    <string name="Multiplicity_Txt">Többszöröző %s</string>
+    <string name="Multiplicity_Txt">Többszöröző {0}</string>
     <string name="Mushroom_Eat_Message">Ez a gomba elég furcsa ízű...</string>
     <string name="MysteryMeat_Info">A saját felelősségedre edd meg! </string>
     <string name="MysteryMeat_Info1">Ó, ez forró!</string>
@@ -1654,7 +1654,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="PlagueDoctor_Name">pestis doktor</string>
     <string name="PlagueDoctor_Name_Objective">pestis doktor</string>
     <string name="Plant_ACPlant">ELÜLTETÉS</string>
-    <string name="Plant_Info">Dobd ezt a magot arra a helyre ahol növeszteni akarod %1$s.\n\n %2$s</string>
+    <string name="Plant_Info">Dobd ezt a magot arra a helyre ahol növeszteni akarod {0}.\n\n {1}</string>
     <string name="Plant_Seed">%s magja</string>
     <string name="PlateArmor_Desc">Hatalmas fémlemezek kapcsolódnak egymáshoz a kivételes védelemért, feltéve ha a kalandor elbírja a hatalmas súlyát.</string>
     <string name="PlateArmor_Name">lemez páncél</string>
@@ -1683,7 +1683,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Possess_Name">Birtok</string>
     <string name="Possess_Possessed">{0} a parancsodra vár</string>
     <string name="Possess_PossessionFailed">{0} akarata túl erős</string>
-    <string name="Potential_Txt">Potenciális %s</string>
+    <string name="Potential_Txt">Potenciális {0}</string>
     <string name="PotionBelt_Info">Ez a masszív bőr öv képes tárolni az összes főzetedet és bájitalodat, míg védi azokat nehogy összetörjenek a hidegtől.</string>
     <string name="PotionBelt_Name">Főzettartó öv</string>
     <string name="PotionOfExperience_Info">A harcok nagy mennyiségű legendás tapasztalatai lecsökkent folyadék formájaba, ez a korty azonnal megnöveli a tapasztalati szintedet.</string>
@@ -1870,7 +1870,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="RingOfStoneWalking_Name">A Kő Vér Gyűrűje</string>
     <string name="RingOfThorns_Info">Ez a gyűrű nem ad fizikai tüskéket, azonban az ellenség a sebzése kis részét visszakapja és sérülésként szenvedi el. Fejleszteni ezt a gyűrűt nem érdemes, mert nem ad semmilyen bónuszt.</string>
     <string name="RingOfThorns_Name">A Tüske Gyűrűje</string>
-    <string name="Ring_BuffKnown">Ez egy %s</string>
+    <string name="Ring_BuffKnown">Ez egy {0}</string>
     <string name="Ring_Gems_0">gyémánt</string>
     <string name="Ring_Gems_1">opál</string>
     <string name="Ring_Gems_10">kvarc</string>
@@ -2259,7 +2259,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;{0}\&quot; \n\&q
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">eleven szobor</string>
     <string name="Statue_Name_Objective">Élő szobrot</string>
-    <string name="Stench_Txt">Bűzös %s</string>
+    <string name="Stench_Txt">Bűzös {0}</string>
     <string name="StoneBloodBuff_Info">A vér kővé válik, amely egyesül a közeli falakkal, és sokkal könnyebbé teszi az áthaladást rajtuk - de milyen áron.</string>
     <string name="StoneBloodBuff_Name">Kő vér</string>
     <string name="Str_lose">-1 erő</string>
@@ -2407,7 +2407,7 @@ Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;{0}\&quot; \n\&q
     <string name="VileEssence_Info">Egy összetömörített romlottság esszenciája, amit egy legyőzött ellenségből nyertek. Ez a sötét anyag rosszindulatú energiával pulzál, és nagy áron becsülik az alkímiai folyamatokban.</string>
     <string name="VileEssence_Name">Elkártevő esszencia</string>
     <string name="Viscosity_Status">%d sebzést késleltetett</string>
-    <string name="Viscosity_Txt">Nyúlós %s</string>
+    <string name="Viscosity_Txt">Nyúlós {0}</string>
     <string name="VkPlayLink_desc">Vásárolta a Remixed Pixel Dungeon PC-t a VK Play-en? Jelentkezzen be ugyanazzal a VK ID-vel, és a reklámok letiltásra kerülnek a mobil verzióban.</string>
     <string name="VkPlayLink_done">Kész! A reklámok letiltva %s-ig.</string>
     <string name="VkPlayLink_idle">Jelentkezzen be a VK azonosítójával a vásárlás összekapcsolásához és a reklámok letiltásához.</string>

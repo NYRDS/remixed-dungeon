@@ -33,7 +33,7 @@ Lufix
     <string name="Acidic_Name_Gen">jadowitego skorpiona</string>
     <string name="Acidic_Name_Objective">jadowitego skorpiona</string>
     <string name="Actions_Speed">Poziom pośpiechu</string>
-    <string name="Affection_Txt">%s uroku</string>
+    <string name="Affection_Txt">{0} uroku</string>
     <string name="AirElemental_Desc">Żywiołaki powietrza to magiczne istoty powstające z ożywionego powietrza</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">żywiołak powietrza</string>
@@ -83,7 +83,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Anesthesia_Name">Anestezja</string>
     <string name="Ankh_Info">Starożytny symbol nieśmiertelności daje możliwość zmartwychwstania po zgonie. Po wskrzeszeniu, wszystkie przedmioty, które nie są wyposażone zostaną utracone.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s chaotycznej magii</string>
+    <string name="AntiEntropy_Txt">{0} chaotycznej magii</string>
     <string name="ArmorKit_ACAplly">ULEPSZ</string>
     <string name="ArmorKit_Info">Używając tego zestawu małych narzędzi i materiałów, każdy może przemienić jakąkolwiek zbroję w \&quot;epicką zbroję\&quot;, która zachowa właściwości oryginalnego pancerza, ale też zapewni specjalną zdolność zależną od klasy postaci. Żadne umiejętności krawiectwa, garbowania skóry lub kowalstwa nie są wymagane.</string>
     <string name="ArmorKit_Name">zestaw narzędzi płatnerskich</string>
@@ -385,7 +385,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Boomerang_Name">bumerang</string>
     <string name="Boomerang_Name_Gen">bumerangu</string>
     <string name="Boomerang_Name_Objective">bumerang</string>
-    <string name="Bounce_Txt">%s odbicia</string>
+    <string name="Bounce_Txt">{0} odbicia</string>
     <string name="Bow_Info1">Jest to broń dystansowa. Jako broń krótkodystansowa zupełnie bezużyteczna, za wyjątkiem że jesteś elfem. Posiadanie założonego łuku umożliwia ci szycie strzałami.\n\n</string>
     <string name="Bowknot_Info">Piękna, różowa połyskująca wstążka zawiązana w kokardę i umieszczona na spince do włosów.</string>
     <string name="Bowknot_Name">Kokarda</string>
@@ -771,7 +771,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="DeepSnail_Name_Objective">slimaka rogatego</string>
     <string name="DeferedDamageBuff_Info">Ból został zamieniony w spowolniony ból, zmniejszając otrzymywane obrażenia. \nDamage wobec %d.</string>
     <string name="DeferedDamageBuff_Name">Opóźnione Obrażenia (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s zabił cię...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} zabił cię...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Pożerać ?</string>
     <string name="DewVial_ACDRINK">WYPIJ</string>
@@ -787,7 +787,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="DieHardBuff_Name">Niezabijalność</string>
     <string name="DieHardSpell_Info">Tymczasowo zwiększysz swoją regenerację, co sprawi, że będziesz naprawdę nie do zajebania.</string>
     <string name="DieHardSpell_Name">Niezabijalność</string>
-    <string name="Displacement_Txt">%s niestabilności</string>
+    <string name="Displacement_Txt">{0} niestabilności</string>
     <string name="DoctorArmor_Info">Ta zbroja plagowego lekarza pozwala na uzycie umiejetnosci \&quot;Ziarna Me̊dzytorza\&quot;, ktora uwalnia toksyczny gaz. Zatruwa, oslabia i dezorientuje przeciwnikow. Lekarz, chroniony przez swoja maske, jest odporny na te efekty.</string>
     <string name="DoctorArmor_Name">Szata Doktora</string>
     <string name="DoctorArmor_NotDoctor">Tylko lekarze chorób zakaźnych mogą użyć tej zbroi!</string>
@@ -873,19 +873,19 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="ElvenDagger_Name">elficki sztylet</string>
     <string name="ElvenDagger_Name_Gen">elfickiego sztyletu</string>
     <string name="ElvenDagger_Name_Objective">elficki sztylet</string>
-    <string name="EncumbranceBuff_CharAct_1">Nie mam tyle siły by prawidłowo władać %s .</string>
-    <string name="EncumbranceBuff_CharAct_2">%s jest zbyt ciężkie dla mnie.</string>
-    <string name="EncumbranceBuff_CharAct_3">Musze popracować nad siłą zanim zacznę używać %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Mój brak siły nie pozwala mi wykorzystać pełnego potencjału %s </string>
-    <string name="EncumbranceBuff_CharAct_5">%sto dla mnie za dużo, żeby sobie teraz poradzić.</string>
-    <string name="EncumbranceBuff_Info">Zbyt mało siły by efektywnie użyć %s.</string>
+    <string name="EncumbranceBuff_CharAct_1">Nie mam tyle siły by prawidłowo władać {0} .</string>
+    <string name="EncumbranceBuff_CharAct_2">{0} jest zbyt ciężkie dla mnie.</string>
+    <string name="EncumbranceBuff_CharAct_3">Musze popracować nad siłą zanim zacznę używać {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Mój brak siły nie pozwala mi wykorzystać pełnego potencjału {0} </string>
+    <string name="EncumbranceBuff_CharAct_5">{0} to dla mnie za dużo, żeby sobie teraz poradzić.</string>
+    <string name="EncumbranceBuff_Info">Zbyt mało siły by efektywnie użyć {0}.</string>
     <string name="EncumbranceBuff_Name">Obciążenie</string>
     <string name="EnslavedSoul_Desc">Możesz niemalże zobaczyć co znajduje się za tą widmową postacią. Mimo tego że zazwyczaj wygląda jak czaszka, czasami możesz dojrzeć przebłyski wypełnionej bólem i cierpieniem twarzy.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">zniewolona dusza</string>
     <string name="EnslavedSoul_Name_Gen">zniewolonej duszy</string>
     <string name="EnslavedSoul_Name_Objective">zniewoloną duszę</string>
-    <string name="Entanglement_Txt">%s oplątania</string>
+    <string name="Entanglement_Txt">{0} oplątania</string>
     <string name="EquipableItem_ACEquip">ZAŁÓŻ</string>
     <string name="EquipableItem_ACUnequip">ZDEJMIJ</string>
     <string name="EquipableItem_Unequip">{0:obj} to przeklęty przedmiot i nie możesz go zostawić!</string>
@@ -1596,7 +1596,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="MercenaryNPC_Name">najemnik</string>
     <string name="MercenaryNPC_Name_Gen">najemnika</string>
     <string name="MercenaryNPC_Name_Objective">najemnika</string>
-    <string name="Metabolism_Txt">%s metabolizmu</string>
+    <string name="Metabolism_Txt">{0} metabolizmu</string>
     <string name="MiasmaGas_Info">Cuchnąca mgła, która zatruwa, osłabia i dezorientuje tych, którzy nią oddychają.</string>
     <string name="MimicAmulet_Desc">Najbardziej chwalebny moment twej kariery podróżnika właśnie okazał się być pułapką.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1676,7 +1676,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Moongrace_Desc">Te nadzwyczaj rzadkie rośliny są wykorzystywane jako źródło naturalnej magii.</string>
     <string name="Moongrace_Name">Księżycowy Wdzięk</string>
     <string name="Movement_Speed">Szybkość poruszania</string>
-    <string name="Multiplicity_Txt">%s duplikacji</string>
+    <string name="Multiplicity_Txt">{0} duplikacji</string>
     <string name="Mushroom_Eat_Message">Ten grzyb smakuje dziwnie!</string>
     <string name="MysteryMeat_Info">Jesz na własne ryzyko!</string>
     <string name="MysteryMeat_Info1">Oh, to jest gorące!</string>
@@ -1849,7 +1849,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="PlagueDoctor_Name_Gen">lekarza plagi</string>
     <string name="PlagueDoctor_Name_Objective">lekarza plagi</string>
     <string name="Plant_ACPlant">ZASADŹ</string>
-    <string name="Plant_Info">Rzuć nasionem w miejsce, gdzie chcesz żeby wyrosła roślina %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Rzuć nasionem w miejsce, gdzie chcesz żeby wyrosła roślina {0}.\n\n{1}</string>
     <string name="Plant_Seed">nasiono %s</string>
     <string name="PlateArmor_Desc">Ogromne płytki metalu są złączone ze sobą w pancerz, który zapewnia niezrównaną ochronę każdemu poszukiwaczowi przygód, silnemu na tyle, by móc udźwignąć jego przytłaczającą wagę.</string>
     <string name="PlateArmor_Name">zbroja płytowa</string>
@@ -1886,7 +1886,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Possess_Name">Opętanie</string>
     <string name="Possess_Possessed">{0} czeka na twoje rozkazy</string>
     <string name="Possess_PossessionFailed">Wola {0:gen} jest zbyt silna</string>
-    <string name="Potential_Txt">%s porażenia</string>
+    <string name="Potential_Txt">{0} porażenia</string>
     <string name="PotionBelt_Info">Ten porządny skórzany pas jest w stanie przechowywać twe eliksiry, Chroniąc je przed popękaniem w wyniku zimna.</string>
     <string name="PotionBelt_Name">pas na eliksiry</string>
     <string name="PotionOfExperience_Info">Bitewne doświadczenie skompresowane do postaci ciekłej. Ten wywar sprawi że twój poziom doświadczenia natychmiast wzrośnie.</string>
@@ -2041,7 +2041,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ResultDescriptions_Glyph">Zabity przez {0} na poziomie {1}</string>
     <string name="ResultDescriptions_Hunger">Zagłodzony na śmierć na poziomie %d</string>
     <string name="ResultDescriptions_Immured">Śmierć przez zamurowanie %d</string>
-    <string name="ResultDescriptions_Mob">Zabity przez {0} na poziomie {1}</string>
+    <string name="ResultDescriptions_Mob">Zabity przez {0:obj} na poziomie {1}</string>
     <string name="ResultDescriptions_Necromancy">Wyczerpano siły witalne w trakcje próby ożywienia zwłok na poziomie %d</string>
     <string name="ResultDescriptions_Necrotism">Umarłeś na wskutek nekrozy na poziomie %d</string>
     <string name="ResultDescriptions_Ooze">Zabity przez żrący śluz na poziomie %d</string>
@@ -2079,7 +2079,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="RingOfStoneWalking_Name">Pierścień Kamiennej Krwi</string>
     <string name="RingOfThorns_Info">Mimo iż ten pierścień nie daje prawdziwych kolców pokrywających twe ciało, wróg, który ciebie zaatakuje zostanie zraniony pewną częścią obrażeń, które zadał tobie. Ulepszanie tego pierścienia nie zwiększy jego mocy.</string>
     <string name="RingOfThorns_Name">Pierścień Cierni</string>
-    <string name="Ring_BuffKnown">To jest %s</string>
+    <string name="Ring_BuffKnown">To jest {0}</string>
     <string name="Ring_Gems_0">diamentowy</string>
     <string name="Ring_Gems_1">opalizującą</string>
     <string name="Ring_Gems_10">kwarcowy</string>
@@ -2505,7 +2505,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Statue_Name">żywy posąg</string>
     <string name="Statue_Name_Gen">żywego posągu</string>
     <string name="Statue_Name_Objective">żywy posąg</string>
-    <string name="Stench_Txt">%s smrodu</string>
+    <string name="Stench_Txt">{0} smrodu</string>
     <string name="StoneBloodBuff_Info">Twa krew przemienia się w kamień umożliwiając łatwiejsze przenikanie przez sąsiadujące ściany, co niestety pociąga za sobą konsekwencje.</string>
     <string name="StoneBloodBuff_Name">Kamienna Krew</string>
     <string name="Str_lose">-1 siły</string>
@@ -2670,7 +2670,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="VileEssence_Info">Skoncentrowana esencja zepsucia pozyskana z pokonanego wroga. Ta mroczna substancja pulsuje złowrogą energią i jest wysoko ceniona w procesach alchemicznych.</string>
     <string name="VileEssence_Name">Podła Esencja</string>
     <string name="Viscosity_Status">rozłożone %d</string>
-    <string name="Viscosity_Txt">%s cierpienia</string>
+    <string name="Viscosity_Txt">{0} cierpienia</string>
     <string name="VkPlayLink_desc">Kupiłeś Remixed Pixel Dungeon na PC przez VK Play? Zaloguj się tym samym VK ID, a reklamy w tej wersji mobilnej zostaną wyłączone.</string>
     <string name="VkPlayLink_done">Gotowe! Reklamy są wyłączone do %s.</string>
     <string name="VkPlayLink_doneDesktop">Gotowe! Konto połączone. Zaloguj się tym samym VK ID w wersji mobilnej, aby wyłączyć tam reklamy.</string>

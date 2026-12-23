@@ -28,7 +28,7 @@
     <string name="Acidic_Name">산성 전갈</string>
     <string name="Acidic_Name_Objective">산성 전갈</string>
     <string name="Actions_Speed">Kelajuan tindakan</string>
-    <string name="Affection_Txt">매혹의 %s </string>
+    <string name="Affection_Txt">매혹의 {0} </string>
     <string name="AirElemental_Desc">바람 정령은 살아있는 공기로 만들어진 나는 마법 생물이다.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">공기 정령</string>
@@ -66,7 +66,7 @@
     <string name="Anesthesia_Name">마취</string>
     <string name="Ankh_Info">영생을 상징하는 고대의 물건으로 소유자의 생명을 되살릴 수 있는 능력이 있습니다. 부활할 시 장착하지 않은 모든 아이템은 손실됩니다.</string>
     <string name="Ankh_Name">앙크</string>
-    <string name="AntiEntropy_Txt">반 엔트로피의 %s</string>
+    <string name="AntiEntropy_Txt">반 엔트로피의 {0}</string>
     <string name="ArmorKit_ACAplly">적용</string>
     <string name="ArmorKit_Info">이 키트를 사용하면 기존 방어구의 모든 속성을 유지한 상태로 \&quot;에픽 방어구\&quot;로 변환할 수 있습니다. 이 키트를 사용하면 자신의 직업에 따른 특별한 기능을 제공하며,  여기에 재봉술이나 무두질 또는 대장장이 기술 같은 능력은 필요하지 않습니다.</string>
     <string name="ArmorKit_Name">방어구 키트</string>
@@ -339,7 +339,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">곡선의 나무 미사일 - 부메랑 - 을 적에게 던지면, 던진사람에게 다시 돌아옵니다.</string>
     <string name="Boomerang_Name">부메랑</string>
-    <string name="Bounce_Txt">탄력의 %s</string>
+    <string name="Bounce_Txt">탄력의 {0}</string>
     <string name="Bow_Info1">이 활은 원거리 무기로써, 엘프가 아니라면 가까운 거리에서는 쓸모가 없다. 활을 장착한다면 화살을 쏠 수 있다.\n\n</string>
     <string name="Bowknot_Info">귀여운 분홍색 반짝이 리본이 머리핀에 달려 있다.</string>
     <string name="Bowknot_Name">리본 머리핀</string>
@@ -670,7 +670,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DeepSnail_Name_Objective">Keong dalam</string>
     <string name="DeferedDamageBuff_Info">Darah mengering.</string>
     <string name="DeferedDamageBuff_Name">Penderitaan tertunda</string>
-    <string name="DeferedDamage_Killed_Txt">%s 이/가 당신을 죽였습니다...</string>
+    <string name="DeferedDamage_Killed_Txt">{0:subj} 당신을 죽였습니다...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">포식</string>
     <string name="DewVial_ACDRINK">마시기</string>
@@ -686,7 +686,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DieHardBuff_Name">죽을 때까지</string>
     <string name="DieHardSpell_Info">일시적으로 재생을 증가시켜 진정한 다이 하드로 만들어 줍니다.</string>
     <string name="DieHardSpell_Name">다이 하드</string>
-    <string name="Displacement_Txt">이동의 %s</string>
+    <string name="Displacement_Txt">이동의 {0}</string>
     <string name="DoctorArmor_Info">Perlindungan dokter.</string>
     <string name="DoctorArmor_Name">Armor Dokter</string>
     <string name="DoctorArmor_NotDoctor">Bukan dokter.</string>
@@ -765,18 +765,18 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">이 무기는 특수한 합금으로 만들어졌기 때문에 통상의 단검보다 훨씬 가볍다.</string>
     <string name="ElvenDagger_Name">엘프제 단검</string>
-    <string name="EncumbranceBuff_CharAct_1">이 %s를 제대로 다루기에는 힘이 부족합니다.</string>
-    <string name="EncumbranceBuff_CharAct_2">이 %s이 너무 무거워서 제대로 사용할 수 없습니다.</string>
+    <string name="EncumbranceBuff_CharAct_1">이 {0:obj} 제대로 다루기에는 힘이 부족합니다.</string>
+    <string name="EncumbranceBuff_CharAct_2">이 {0}이 너무 무거워서 제대로 사용할 수 없습니다.</string>
     <string name="EncumbranceBuff_CharAct_3">이것을 사용하려면 먼저 힘을 길러야 해.</string>
-    <string name="EncumbranceBuff_CharAct_4">나는 %s의 잠재력을 최대한 발휘할 힘이 부족하다.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s은(는) 지금 내가 감당하기엔 너무 벅차요.</string>
-    <string name="EncumbranceBuff_Info">%s를 효과적으로 사용하기에 힘이 부족합니다.</string>
+    <string name="EncumbranceBuff_CharAct_4">나는 {0}의 잠재력을 최대한 발휘할 힘이 부족하다.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0}은(는) 지금 내가 감당하기엔 너무 벅차요.</string>
+    <string name="EncumbranceBuff_Info">{0:obj} 효과적으로 사용하기에 힘이 부족합니다.</string>
     <string name="EncumbranceBuff_Name">과부하</string>
     <string name="EnslavedSoul_Desc">당신은 이 유령의 속을 꿰뚫어 볼 수 있습니다. 해골같은 모습을 하고 있으나 가끔씩 순간적으로 해골 대신 고통과 괴로움으로 가득찬 얼굴이 나타납니다.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">노예화된 영혼</string>
     <string name="EnslavedSoul_Name_Objective">노예화된 영혼</string>
-    <string name="Entanglement_Txt">속박 %s</string>
+    <string name="Entanglement_Txt">속박 {0}</string>
     <string name="EquipableItem_ACEquip">장착</string>
     <string name="EquipableItem_ACUnequip">해제</string>
     <string name="EquipableItem_Unequip">{0:topic} 저주로 인해 해제할 수 없습니다!</string>
@@ -1407,7 +1407,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">용병</string>
     <string name="MercenaryNPC_Name_Objective">Pemercenary</string>
-    <string name="Metabolism_Txt">신진대사의 %s</string>
+    <string name="Metabolism_Txt">신진대사의 {0}</string>
     <string name="MiasmaGas_Info">Asap beracun.</string>
     <string name="MimicAmulet_Desc">당신이 한 모험의 가장 영광스러운 순간은 그저 함정이었을 뿐이었다.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1484,7 +1484,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Moongrace_Desc">희귀하게 자라는 이 식물은 자연 마법의 원천으로 알려져 있습니다.</string>
     <string name="Moongrace_Name">월광초</string>
     <string name="Movement_Speed">이동 속도</string>
-    <string name="Multiplicity_Txt">다중성의 %s</string>
+    <string name="Multiplicity_Txt">다중성의 {0}</string>
     <string name="Mushroom_Eat_Message">버섯의 맛은 이상했습니다!</string>
     <string name="MysteryMeat_Info">상했을 수 있습니다</string>
     <string name="MysteryMeat_Info1">으, 뜨거워!</string>
@@ -1648,7 +1648,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctor_Name">역병 의사</string>
     <string name="PlagueDoctor_Name_Objective">역병 의사</string>
     <string name="Plant_ACPlant">심기</string>
-    <string name="Plant_Info"> %1$s를 심고 싶은 곳에 이 씨앗을 던지십시오.\n\n%2$s</string>
+    <string name="Plant_Info"> {0}를 심고 싶은 곳에 이 씨앗을 던지십시오.\n\n{1}</string>
     <string name="Plant_Seed">%s 의 씨앗</string>
     <string name="PlateArmor_Desc">많은 철판들을 서로 연결해 한 벌로 만들어, 이 엄청난 무게를 견딜 수 있는 모험자들에게 어마어마한 방어력을 제공한다.</string>
     <string name="PlateArmor_Name">판금 갑옷</string>
@@ -1677,7 +1677,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Possess_Name">정신 지배</string>
     <string name="Possess_Possessed">{0}는 당신의 명령을 기다리고 있습니다.</string>
     <string name="Possess_PossessionFailed">{0}의 의지는 조종당하기엔 너무 강했습니다!</string>
-    <string name="Potential_Txt">전격의 %s</string>
+    <string name="Potential_Txt">전격의 {0}</string>
     <string name="PotionBelt_Info">이 튼튼한 가죽 벨트는 깨지기 쉬운 여러 물약들이 동파하는 것을 방지하며 보관할 수 있습니다.</string>
     <string name="PotionBelt_Name">물약 벨트</string>
     <string name="PotionOfExperience_Info">이야기속에 나오는 수많은 전투 경험들이 액체 형태로 축약된  물건으로,이 물약은  당신의 경험치 레벨을  즉시 올려줄 것입니다.</string>
@@ -1863,7 +1863,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RingOfStoneWalking_Name">혈석의 반지</string>
     <string name="RingOfThorns_Info">이 반지는 실제로 가시를 돋아나게 하지는 않습니다. 그러나 적이 공격하는 피해의 일부분을 다시 적에게 되돌려줍니다. 이 반지는 강화해도 추가 보너스를 제공하지 않습니다.</string>
     <string name="RingOfThorns_Name">가시의 반지</string>
-    <string name="Ring_BuffKnown">이것은 %s 입니다.</string>
+    <string name="Ring_BuffKnown">이것은 {0} 입니다.</string>
     <string name="Ring_Gems_0">다이아몬드</string>
     <string name="Ring_Gems_1">오팔</string>
     <string name="Ring_Gems_10">석영</string>
@@ -2241,7 +2241,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Statue_Gender">masculine</string>
     <string name="Statue_Name">살아있는 조각상</string>
     <string name="Statue_Name_Objective">살아있는 조각상</string>
-    <string name="Stench_Txt">악취의 %s</string>
+    <string name="Stench_Txt">악취의 {0}</string>
     <string name="StoneBloodBuff_Info">피가 돌로 변하여 주변 벽과 융합되어 지나가기 쉽게 만들지만, 과연 어떤 대가를 치러야 할까.</string>
     <string name="StoneBloodBuff_Name">혈석</string>
     <string name="Str_lose">-1 힘</string>
@@ -2389,7 +2389,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="VileEssence_Info">패배한 적으로부터 수확한 부패의 정수입니다. 이 어두운 물질은 악의적인 에너지로 울렁거리며 연금술 과정에서 높은 가치를 지니고 있습니다.</string>
     <string name="VileEssence_Name">비열한 정수</string>
     <string name="Viscosity_Status">지속적으로 %d</string>
-    <string name="Viscosity_Txt">점성의의 %s</string>
+    <string name="Viscosity_Txt">점성의의 {0}</string>
     <string name="VkPlayLink_desc">VK Play에서 PC용 Remixed Pixel Dungeon을 구매하셨나요? 같은 VK ID로 로그인하면 이 모바일 버전의 광고가 비활성화됩니다.</string>
     <string name="VkPlayLink_done">완료! 광고가 %s까지 비활성화됩니다.</string>
     <string name="VkPlayLink_doneDesktop">완료! 계정이 연결되었습니다. 모바일 버전에서 동일한 VK ID로 로그인하면 거기서도 광고가 비활성화됩니다.</string>

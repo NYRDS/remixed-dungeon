@@ -122,8 +122,10 @@ public class CharUtils {
 
     public static void checkDeathReport(Char attacker, @NotNull Char victim, String desc) {
         if (!victim.isAlive() && Dungeon.isPlayerHero(victim)) {
+            // the attacker entity: the {0:indef}/{0:obj} role of the locale
+            // template asks the stored forms and the language rules
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB),
-                    Utils.indefinite(attacker.getName()), Dungeon.depth));
+                    attacker, Dungeon.depth));
             GLog.n(Nlg.msg(StringsManager.maybeId(desc), attacker.getGender(), attacker));
         }
     }

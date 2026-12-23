@@ -31,7 +31,7 @@
     <string name="Acidic_Name_Indef">uno scorpione acido</string>
     <string name="Acidic_Name_Objective">scorpione acido</string>
     <string name="Actions_Speed">Livello di velocità</string>
-    <string name="Affection_Txt">%s dell\'affetto</string>
+    <string name="Affection_Txt">{0} dell\'affetto</string>
     <string name="AirElemental_Desc">Gli elementali dell\'acqua sono esseri magici volanti fatti di aria viva. </string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">elementare dell\'aria</string>
@@ -77,7 +77,7 @@
     <string name="Anesthesia_Name">Anestesia</string>
     <string name="Ankh_Info">Questo antico simbolo di immortalità garantisce una capacità di tornare in vita dopo la morte. Al momento della risurrezione tutti gli oggetti non equipaggiati andranno persi.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s dell\'anti-entropia</string>
+    <string name="AntiEntropy_Txt">{0} dell\'anti-entropia</string>
     <string name="ArmorKit_ACAplly">APPLICA</string>
     <string name="ArmorKit_Info">Utilizzando questo kit di piccoli attrezzi e materiali chiunque può trasformare una qualunque armatura in un\' \"armatura epica\", che manterrà tutte le proprietà dell\'armatura originale, ma inoltre fornirà al suo indossatore un\'abilità speciale a seconda della classe. Non sono richieste abilità in sartoria, conciatura o metallurgia.</string>
     <string name="ArmorKit_Name">Kit per armature</string>
@@ -240,7 +240,7 @@
     <string name="Bee_Desc">Nonostante le loro piccole dimensioni, le api tendono a proteggere ferocemente il loro alveare. Tuttavia, non vivono a lungo.</string>
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">ape</string>
-    <string name="Bee_Name_Indef">un'ape</string>
+    <string name="Bee_Name_Indef">un\'ape</string>
     <string name="Bee_Name_Objective">ape</string>
     <string name="BellaNPC_Amulet_F">Ciao, caro tesoro, cosa hai là? Ah, un amuleto così bellissimo! E tu... splendi molto più di chiunque altro. Cosa ne dici se facciamo una passeggiata e ne parliamo del nostro futuro?</string>
     <string name="BellaNPC_Amulet_M">Ehi ciao bello, cosa hai lì. Ah, che amuleto squisito! E tu... sei ben al di sopra di quelle plebi. Che ne dici di fare una passeggiata e discutere del nostro futuro comune?</string>
@@ -365,7 +365,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Quando lanciato ai nemici questo sottile, curvo, missile di legno tornerà nelle mani del lanciatore. </string>
     <string name="Boomerang_Name">bumerang</string>
-    <string name="Bounce_Txt">%s del rimbalzo</string>
+    <string name="Bounce_Txt">{0} del rimbalzo</string>
     <string name="Bow_Info1">Questa è un\'arma a distanza. È inutile per tutti tranne che per gli elfi a distanza molto ravvicinata. Avere un arco equipaggiato ti permette di tirare frecce.\n\n</string>
     <string name="Bowknot_Info">Un bel fiocco dal colore rosa vivace, attaccato su una forcina per capelli.</string>
     <string name="Bowknot_Name">Nodo a fiocco</string>
@@ -708,7 +708,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="DeepSnail_Name_Objective">lumaca delle profondità</string>
     <string name="DeferedDamageBuff_Info">Il dolore è stato trasformato in un dolore rallentato, riducendo il danno subito in una volta.\nDanno rimanente: %d</string>
     <string name="DeferedDamageBuff_Name">Danno Differito (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s ti ha ucciso...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} ti ha ucciso...</string>
     <string name="DevourBuff_Info" />
     <string name="DevourBuff_Name">Divorare</string>
     <string name="DewVial_ACDRINK">BEVI</string>
@@ -724,7 +724,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="DieHardBuff_Name">Duro a morire</string>
     <string name="DieHardSpell_Info">Aumenterà temporaneamente la tua rigenerazione rendendoti un vero Duracissimo.</string>
     <string name="DieHardSpell_Name">Duro a morire</string>
-    <string name="Displacement_Txt">%s del dislocamento</string>
+    <string name="Displacement_Txt">{0} del dislocamento</string>
     <string name="DoctorArmor_Info">Quest\'armatura del dottore della peste permette di usare l\'abilità \"Nuvola di Miasma\", che rilascia un gas nocivo che avvelena, indebolisce e disorienta i nemici. Il dottore, protetto dalla sua maschera, è immune a questi effetti.</string>
     <string name="DoctorArmor_Name">Abbigliamento del Dottore</string>
     <string name="DoctorArmor_NotDoctor">Solo il Dottore della Peste può usare quest\'armatura!</string>
@@ -806,19 +806,19 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Questa arma è fatta di una speciale lega metallica, rendendola molto più leggera rispetto a un pugnale normale.</string>
     <string name="ElvenDagger_Name">pugnale elfico</string>
-    <string name="EncumbranceBuff_CharAct_1">Non sono abbastanza forte per impugnare %s correttamente.</string>
-    <string name="EncumbranceBuff_CharAct_2">Questo %s è troppo pesante per me per usarlo efficacemente.</string>
-    <string name="EncumbranceBuff_CharAct_3">Devo lavorare sulla mia forza prima di poter usare %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Non ho la forza per utilizzare %s al massimo del suo potenziale.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s è troppo per me da gestire in questo momento.</string>
-    <string name="EncumbranceBuff_Info">Non ho abbastanza forza per usare %s efficacemente.</string>
+    <string name="EncumbranceBuff_CharAct_1">Non sono abbastanza forte per impugnare {0} correttamente.</string>
+    <string name="EncumbranceBuff_CharAct_2">Questo {0} è troppo pesante per me per usarlo efficacemente.</string>
+    <string name="EncumbranceBuff_CharAct_3">Devo lavorare sulla mia forza prima di poter usare {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Non ho la forza per utilizzare {0} al massimo del suo potenziale.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} è troppo per me da gestire in questo momento.</string>
+    <string name="EncumbranceBuff_Info">Non ho abbastanza forza per usare {0} efficacemente.</string>
     <string name="EncumbranceBuff_Name">Pesantezza</string>
     <string name="EnslavedSoul_Desc">Puoi quasi vedere attraverso questa apparizione spiritica. Nonostante sembri uno scheletro, a volte, per mezzo secondo, compare un volto invece... un volto colmo di sofferenza e tormento.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">anima incatenata</string>
-    <string name="EnslavedSoul_Name_Indef">un'anima incatenata</string>
+    <string name="EnslavedSoul_Name_Indef">un\'anima incatenata</string>
     <string name="EnslavedSoul_Name_Objective">anima incatenata</string>
-    <string name="Entanglement_Txt">%s dell\'aggrovigliamento</string>
+    <string name="Entanglement_Txt">{0} dell\'aggrovigliamento</string>
     <string name="EquipableItem_ACEquip">EQUIPAGGIA</string>
     <string name="EquipableItem_ACUnequip">DISEQUIPPAGIA</string>
     <string name="EquipableItem_Unequip">Non puoi rimuovere {0:obj} maledetto/a!</string>
@@ -1491,7 +1491,7 @@ Potrebbe bruciare?</string>
     <string name="MercenaryNPC_Name">mercenario</string>
     <string name="MercenaryNPC_Name_Indef">un mercenario</string>
     <string name="MercenaryNPC_Name_Objective">mercenario</string>
-    <string name="Metabolism_Txt">%s del metabolismo</string>
+    <string name="Metabolism_Txt">{0} del metabolismo</string>
     <string name="MiasmaGas_Info">Una nube miasmatica nociva che avvelena, indebolisce e disorienta chi la respira.</string>
     <string name="MimicAmulet_Desc">il momento più glorioso della sua carriera  d\'avventure è stato appena si è rivelato ad essere una trappola.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1513,7 +1513,7 @@ Potrebbe bruciare?</string>
     <string name="MirrorImage_Desc">Questa illusione ha una stretta somiglianza con te, ma è più pallida e si deforma un po\'.</string>
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">Immagine Riflessa </string>
-    <string name="MirrorImage_Name_Indef">un'Immagine Riflessa</string>
+    <string name="MirrorImage_Name_Indef">un\'Immagine Riflessa</string>
     <string name="MirrorImage_Name_Objective">Immagine Riflessa </string>
     <string name="MissileWeapon_Info1">\n\n\nIl danno medio di quest\'arma equivale a {0:#Nlg_Points} per colpo. </string>
     <string name="MissileWeapon_Info2">A causa della tua forza inadeguata, la precisione e velocità del tuo attacco con questa %s i diminuita.</string>
@@ -1567,7 +1567,7 @@ Potrebbe bruciare?</string>
     <string name="Moongrace_Desc">Queste piante crescono in piccoli numeri e sono note come fonte di magia naturale.</string>
     <string name="Moongrace_Name">Lunagrazia</string>
     <string name="Movement_Speed">Velocità di movimento</string>
-    <string name="Multiplicity_Txt">%s della molteplicità</string>
+    <string name="Multiplicity_Txt">{0} della molteplicità</string>
     <string name="Mushroom_Eat_Message">Quel fungo sapeva di strano!</string>
     <string name="MysteryMeat_Info">mangialo a tuo rischio!</string>
     <string name="MysteryMeat_Info1">Oh è caldo!</string>
@@ -1733,7 +1733,7 @@ Potrebbe bruciare?</string>
     <string name="PlagueDoctor_Name_Indef">un Dottore della peste</string>
     <string name="PlagueDoctor_Name_Objective">Dottore della peste</string>
     <string name="Plant_ACPlant">PIANTA</string>
-    <string name="Plant_Info">Gettare questo seme nel il luogo in cui si vuol far crescere %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Gettare questo seme nel il luogo in cui si vuol far crescere {0}.\n\n{1}</string>
     <string name="Plant_Seed">Seme di %s</string>
     <string name="PlateArmor_Desc">Enormi piastre di metallo sono unite insieme in un\'armatura che fornisce una protezione impareggiabile a qualsiasi avventuriero forte abbastanza da sostenere il suo peso schiacciante.</string>
     <string name="PlateArmor_Name">armatura a piastre</string>
@@ -1766,7 +1766,7 @@ Potrebbe bruciare?</string>
     <string name="Possess_Name">Possessione</string>
     <string name="Possess_Possessed">{0} sta attendendo i tuoi comandi</string>
     <string name="Possess_PossessionFailed">La volontà di {0} è troppo forte</string>
-    <string name="Potential_Txt">%s del potenziale</string>
+    <string name="Potential_Txt">{0} del potenziale</string>
     <string name="PotionBelt_Info">Questo resistente cinturone di pelle è capace di conservare tutte le tue pozioni proteggendole dall\'infrangersi a causa del gelo.</string>
     <string name="PotionBelt_Name">cintura delle pozioni</string>
     <string name="PotionOfExperience_Info">L\'esperienza accumulata di moltitudini di battaglie ridotta in forma liquida. Questa pozione aumenterà istantaneamente la tua esperienza. </string>
@@ -1917,7 +1917,7 @@ Potrebbe bruciare?</string>
     <string name="ResultDescriptions_Glyph">Uccido da {0} nel livello {1}</string>
     <string name="ResultDescriptions_Hunger">sei morto di fame nel livello %d</string>
     <string name="ResultDescriptions_Immured">Murato con la pietra nel livello %d</string>
-    <string name="ResultDescriptions_Mob">Ucciso da {0} nel livello {1}</string>
+    <string name="ResultDescriptions_Mob">Ucciso da {0:indef} nel livello {1}</string>
     <string name="ResultDescriptions_Necromancy">Esaurita la forza vitale nel tentativo di animare il cadavere al livello %d</string>
     <string name="ResultDescriptions_Necrotism">Morto di Necrotismo al livello %d</string>
     <string name="ResultDescriptions_Ooze">Ucciso da un liquido caustico nel livello %d</string>
@@ -1955,7 +1955,7 @@ Potrebbe bruciare?</string>
     <string name="RingOfStoneWalking_Name">Anello della Pietra di Sangue</string>
     <string name="RingOfThorns_Info">Anche se questo anello non fornisce spine reali, un nemico che ti attacca sarà a sua volta ferito da una frazione del danno che infligge. Aggiornamento di questo anello non darà alcun bonus aggiuntivi.</string>
     <string name="RingOfThorns_Name">Anello di Spine</string>
-    <string name="Ring_BuffKnown">Questo è un %s</string>
+    <string name="Ring_BuffKnown">Questo è un {0}</string>
     <string name="Ring_Gems_0">diamante</string>
     <string name="Ring_Gems_1">opale</string>
     <string name="Ring_Gems_10">quarzo</string>
@@ -2156,7 +2156,7 @@ Potrebbe bruciare?</string>
     <string name="Shadow_Desc">Le Ombre vagano silenziosamente per le rovine dell\'antica prigione, mostrandosi solo occasionalmente agli avventurieri, solitamente nella loro ultima avventura.</string>
     <string name="Shadow_Gender">feminine</string>
     <string name="Shadow_Name">Ombra</string>
-    <string name="Shadow_Name_Indef">un'Ombra</string>
+    <string name="Shadow_Name_Indef">un\'Ombra</string>
     <string name="Shadow_Name_Objective">Ombra</string>
     <string name="ShadowsBuff_Info">È più difficile individuare qualcosa tra le ombre.</string>
     <string name="ShadowsBuff_Name">Fuso con l\'ombra</string>
@@ -2363,7 +2363,7 @@ Potrebbe bruciare?</string>
     <string name="Statue_Name">Statua Animata</string>
     <string name="Statue_Name_Indef">una Statua Animata</string>
     <string name="Statue_Name_Objective">Statua Animata</string>
-    <string name="Stench_Txt">%s del fetore</string>
+    <string name="Stench_Txt">{0} del fetore</string>
     <string name="StoneBloodBuff_Info">Kan batu menjadi yang melebur dengan dinding terdekat dan membuat melintasinya jauh lebih mudah, tetapi dengan apa harga?</string>
     <string name="StoneBloodBuff_Name">Sangue di pietra</string>
     <string name="Str_lose">-1 str</string>
@@ -2523,7 +2523,7 @@ Potrebbe bruciare?</string>
     <string name="VileEssence_Info">Un\'essenza concentrata di corruzione raccolta da un nemico sconfitto. Questa sostanza oscura pulsa di energia malevola ed è molto apprezzata nei processi alchemici.</string>
     <string name="VileEssence_Name">Vile Essence</string>
     <string name="Viscosity_Status">differito %d</string>
-    <string name="Viscosity_Txt">%s della viscosità</string>
+    <string name="Viscosity_Txt">{0} della viscosità</string>
     <string name="VkPlayLink_desc">Hai comprato Remixed Pixel Dungeon per PC su VK Play? Accedi con lo stesso VK ID e la pubblicità in questa versione mobile sarà disattivata.</string>
     <string name="VkPlayLink_done">Fatto! La pubblicità è disabilitata fino al %s.</string>
     <string name="VkPlayLink_doneDesktop">Fatto! Account collegato. Accedi con lo stesso VK ID nella versione mobile per disattivare gli annunci lì.</string>

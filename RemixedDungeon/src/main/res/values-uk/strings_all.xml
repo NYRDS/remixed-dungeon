@@ -30,7 +30,7 @@
     <string name="Acidic_Name_Gen">кислотного скорпіона</string>
     <string name="Acidic_Name_Objective">кислотного скорпіона</string>
     <string name="Actions_Speed">Рівень поспішності</string>
-    <string name="Affection_Txt">%s пристрасті</string>
+    <string name="Affection_Txt">{0} пристрасті</string>
     <string name="AirElemental_Desc">Повітряні елементалі - магічні істоти з ожилого повітря що літають.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">повітряний елементаль</string>
@@ -80,7 +80,7 @@
     <string name="Anesthesia_Name_Objective">Анестезію</string>
     <string name="Ankh_Info">Древній символ безсмертя, який дарує можливість повернення після смерті. При воскресінні всі одягнуті речі губляться.</string>
     <string name="Ankh_Name">Анкх</string>
-    <string name="AntiEntropy_Txt">%s анти-ентропії</string>
+    <string name="AntiEntropy_Txt">{0} анти-ентропії</string>
     <string name="ArmorKit_ACAplly">ЗАСТОСУВАТИ</string>
     <string name="ArmorKit_Info">Використовуючи цей набір матеріалів та інструментів, будь-хто може переробити свою броню в \&quot;епічну\&quot;, зберігаючи попередні властивості, ще й додаючи особливу здібність, яка залежить від класу героя. Жодних навичок шиття, коваля чи кожум\'яки не потребується.</string>
     <string name="ArmorKit_Name">інструменти</string>
@@ -389,7 +389,7 @@
     <string name="Boomerang_Info">Ця дерев\'яна вигнута зброя, кинута у ворога, повертається до руки власника.</string>
     <string name="Boomerang_Name">бумеранг</string>
     <string name="Boomerang_Name_Gen">бумеранга</string>
-    <string name="Bounce_Txt">%s пружності</string>
+    <string name="Bounce_Txt">{0} пружності</string>
     <string name="Bow_Info1">Це зброя дальнього бою, в близькому бою з нього буде мізерна користь, для всіх окрім ельфа. За допомогою лука ти можеш стріляти стрілами.\n\n</string>
     <string name="Bowknot_Info">Рожева прикраса, блискуча стрічка зав\'язана у вузол з кріпленням до волосся.</string>
     <string name="Bowknot_Name">Бант</string>
@@ -776,7 +776,7 @@
     <string name="DeepSnail_Name_Objective">глибокий равлик</string>
     <string name="DeferedDamageBuff_Info">Біль був перетворений на вповільнювальний біль, зменшуючи шкоду, що отримується одразу.\nШкоди залишилося отримати %d</string>
     <string name="DeferedDamageBuff_Name">Відкладений урон (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s вбив тебе...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} вбив тебе...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Поглинання</string>
     <string name="DewVial_ACDRINK">ВИПИТИ</string>
@@ -793,7 +793,7 @@
     <string name="DieHardBuff_Name">Міцний горішок</string>
     <string name="DieHardSpell_Info">Тимчасово прискорює регенерацію і робить з тебе справжнього Міцного Горішка.</string>
     <string name="DieHardSpell_Name">Міцний горішок</string>
-    <string name="Displacement_Txt">%s переміщення</string>
+    <string name="Displacement_Txt">{0} переміщення</string>
     <string name="DoctorArmor_Info">Ця броня чумного доктора дозволяє використовувати здібність «Хмара миазми», яка випускає отруйний газ, що отруює, послаблює та дезорієнтує ворогів. Доктор, захищений своєю маскою, несприйнятливий до цих ефектів.</string>
     <string name="DoctorArmor_Name">Одяг лікаря</string>
     <string name="DoctorArmor_NotDoctor">Тільки лікарі чуми можуть використовувати цю обладунку!</string>
@@ -878,19 +878,19 @@
     <string name="ElvenDagger_Info">Цю зброю виготовлено з особливого сплаву, що робить його легшим за звичайний кинджал.</string>
     <string name="ElvenDagger_Name">ельфійський кинджал</string>
     <string name="ElvenDagger_Name_Gen">ельфійського кинджала</string>
-    <string name="EncumbranceBuff_CharAct_1">Я недостатньо сильний, щоб належно володіти %s.</string>
-    <string name="EncumbranceBuff_CharAct_2">Цей %s занадто важкий для мене, щоб ефективно його використовувати.</string>
-    <string name="EncumbranceBuff_CharAct_3">Я маю працювати над силою, перш ніж зможу використовувати %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Мені бракує сили, щоб використовувати %s на повну.</string>
-    <string name="EncumbranceBuff_CharAct_5">Предмет %s зараз занадто важкий для мене.</string>
-    <string name="EncumbranceBuff_Info">Недостатньо сили, щоб ефективно використовувати %s.</string>
+    <string name="EncumbranceBuff_CharAct_1">Я недостатньо сильний, щоб належно володіти {0}.</string>
+    <string name="EncumbranceBuff_CharAct_2">Цей {0} занадто важкий для мене, щоб ефективно його використовувати.</string>
+    <string name="EncumbranceBuff_CharAct_3">Я маю працювати над силою, перш ніж зможу використовувати {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Мені бракує сили, щоб використовувати {0} на повну.</string>
+    <string name="EncumbranceBuff_CharAct_5">Предмет {0} зараз занадто важкий для мене.</string>
+    <string name="EncumbranceBuff_Info">Недостатньо сили, щоб ефективно використовувати {0}.</string>
     <string name="EncumbranceBuff_Name">Тягар</string>
     <string name="EnslavedSoul_Desc">Це примарне створіння практично прозоре. Хоча воно і виглядає як череп, лиш на мить з\'являється обличчя, обличчя сповнене болі та муки.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">поневолена душа</string>
     <string name="EnslavedSoul_Name_Gen">поневоленої душі</string>
     <string name="EnslavedSoul_Name_Objective">поневолену душу</string>
-    <string name="Entanglement_Txt">%s сплутування</string>
+    <string name="Entanglement_Txt">{0} сплутування</string>
     <string name="EquipableItem_ACEquip">ОДЯГТИ</string>
     <string name="EquipableItem_ACUnequip">ЗНЯТИ</string>
     <string name="EquipableItem_Unequip">Ти не можеш зняти проклятий предмет {0:obj}!</string>
@@ -1594,7 +1594,7 @@
     <string name="MercenaryNPC_Name">найманець</string>
     <string name="MercenaryNPC_Name_Gen">найманця</string>
     <string name="MercenaryNPC_Name_Objective">наймача</string>
-    <string name="Metabolism_Txt">%s метаболізму</string>
+    <string name="Metabolism_Txt">{0} метаболізму</string>
     <string name="MiasmaGas_Info">Дихати цим отруйним туманом отруйно, слабить і збиває з орієнтиру тих, хто ним дихає.</string>
     <string name="MimicAmulet_Desc">Найславетніший момент твоєї пригоди щойно обернувся пасткою.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1675,7 +1675,7 @@
     <string name="Moongrace_Desc">Ці рослини ростуть невеликими кількостями і є джерелом природної магії.</string>
     <string name="Moongrace_Name">Мунгрейс</string>
     <string name="Movement_Speed">Швидкість руху</string>
-    <string name="Multiplicity_Txt">%s помноження</string>
+    <string name="Multiplicity_Txt">{0} помноження</string>
     <string name="Mushroom_Eat_Message">Цей гриб має дивний присмак!</string>
     <string name="MysteryMeat_Info">Скуштуй на свій острах!</string>
     <string name="MysteryMeat_Info1">Ох, воно гаряче!</string>
@@ -1852,7 +1852,7 @@
     <string name="PlagueDoctor_Name_Gen">чумного лікаря</string>
     <string name="PlagueDoctor_Name_Objective">чумний лікар</string>
     <string name="Plant_ACPlant">ПОСАДИТИ</string>
-    <string name="Plant_Info">Кинь насінину туди, де хочеш виростити %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Кинь насінину туди, де хочеш виростити {0}.\n\n{1}</string>
     <string name="Plant_Seed">насінину рослини %s</string>
     <string name="PlateArmor_Desc">Величезні металеві плити з\'єднуються разом в костюмі, який забезпечує неперевершений захист будь-якого шукача пригод, що зможе підняти гігантську вагу цих лат.</string>
     <string name="PlateArmor_Name">лати</string>
@@ -1885,7 +1885,7 @@
     <string name="Possess_Name">Одержимість</string>
     <string name="Possess_Possessed">{0} очікує ваших наказів</string>
     <string name="Possess_PossessionFailed">{0:gen} має досить сильну волю</string>
-    <string name="Potential_Txt">%s потенціалу</string>
+    <string name="Potential_Txt">{0} потенціалу</string>
     <string name="PotionBelt_Info">На цей міцний шкіряний пояс можна почепити всі твої склянки з зіллям, захищаючи їх від морозу.</string>
     <string name="PotionBelt_Name">пояс для зілля</string>
     <string name="PotionOfExperience_Info">Історичний досвід битв безлічі людей зводиться до рідкої форми, це негайно підійме твій рівень досвіду.</string>
@@ -2080,7 +2080,7 @@
     <string name="RingOfStoneWalking_Name">Перстень кам\'яної крові</string>
     <string name="RingOfThorns_Info">Самий перстень не вкрито шипами, але кожен хто торкнеться його власника відчує на власній шкурі частину нанесеної тобі шкоди. Покращення персні не додасть додаткової користі.</string>
     <string name="RingOfThorns_Name">Перстень шипів</string>
-    <string name="Ring_BuffKnown">Це %s</string>
+    <string name="Ring_BuffKnown">Це {0}</string>
     <string name="Ring_Gems_0">діамантом</string>
     <string name="Ring_Gems_1">опалом</string>
     <string name="Ring_Gems_10">кварцом</string>
@@ -2513,7 +2513,7 @@
     <string name="Statue_Name">жива статуя</string>
     <string name="Statue_Name_Gen">живої статуї</string>
     <string name="Statue_Name_Objective">живу статую</string>
-    <string name="Stench_Txt">%s смороду</string>
+    <string name="Stench_Txt">{0} смороду</string>
     <string name="StoneBloodBuff_Info">Кров перетворюється на камінь, який зливається зі стінами поблизу і значно полегшує пересування через них, але якою ціною.</string>
     <string name="StoneBloodBuff_Name">Кам\'яна кров</string>
     <string name="Str_lose">-1 сили</string>
@@ -2679,7 +2679,7 @@
     <string name="VileEssence_Info">Концентрована сутність скверни, видобута з переможеного ворога. Ця темна субстанція пульсує ворожою енергією і високо цінується в алхімічних процесах.</string>
     <string name="VileEssence_Name">Підла сутність</string>
     <string name="Viscosity_Status">відкладено %d</string>
-    <string name="Viscosity_Txt">%s в\'язкості</string>
+    <string name="Viscosity_Txt">{0} в\'язкості</string>
     <string name="VkPlayLink_desc">Купили Remixed Pixel Dungeon для ПК у VK Play? Увійдіть через той самий VK ID — і реклама у мобільній версії вимкнеться.</string>
     <string name="VkPlayLink_done">Готово! Реклама вимкнена до %s.</string>
     <string name="VkPlayLink_doneDesktop">Готово! Акаунт пов\'язаний. Увійдіть тим самим VK ID у мобільній версії, щоб вимкнути рекламу там.</string>

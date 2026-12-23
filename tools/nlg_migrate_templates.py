@@ -109,7 +109,34 @@ ROLES = {
     "Mob_Attacking": ["obj"],
     "ScrollOfTeleportation_NoTeleport2": ["obj"],
     "ScrollOfTeleportation_Teleport2": ["obj"],
+    # ---- the compound glyph names (bd j65i): <Kind>_Txt over the carrier
+    # word; the case of the compound is answered by stored <Kind>_Name_<Role>
+    # forms and the language rules (Glyph.nameForm), the template only composes
+    "Affection_Txt": [""],
+    "AntiEntropy_Txt": [""],
+    "Bounce_Txt": [""],
+    "DeferedDamage_Killed_Txt": [""],
+    "Displacement_Txt": [""],
+    "Entanglement_Txt": [""],
+    "Metabolism_Txt": [""],
+    "Multiplicity_Txt": [""],
+    "Potential_Txt": [""],
+    "Stench_Txt": [""],
+    "Viscosity_Txt": [""],
+    # ---- the encumbrance lines (bd aksl): the armor entity in {0}.
+    # CharAct_1..5 are one ROLES row - the ids carry the phrase number
+    "EncumbranceBuff_CharAct": [""],
+    "EncumbranceBuff_Info": [""],
+    # the ring-known line (bd aksl): the ring entity in {0}; en asks the
+    # derivation for its a/an, the other locales keep their article in the
+    # template until item gender data lands (bd tppc/cpoj)
+    "Ring_BuffKnown": [""],
+    # the plant info line (bd lvxv): the plant name is not an entity, the
+    # call site wraps it with Nlg.formed; en asks it for the indefinite
+    "Plant_Info": ["", None],
 }
+# ROLES base keys whose string ids carry a phrase-number suffix (_1.._5)
+NUMBERED_KEYS = {"EncumbranceBuff_CharAct"}
 # per-locale role lists that override ROLES where the language shapes the
 # sentence differently
 ROLES_LOCALE = {
@@ -139,6 +166,11 @@ ROLES_LOCALE = {
     ("values-uk", "Possess_PossessionFailed"): ["gen"],
     ("values-pl", "Possess_PossessionFailed"): ["gen"],
     ("values-tr", "Possess_PossessionFailed"): ["gen"],
+    # the wielded armor takes the accusative suffix from the name form itself
+    # (bd aksl) - the hardcoded 'i/'yi after the slot goes away with the role
+    ("values-tr", "EncumbranceBuff_CharAct_1"): ["obj"],
+    ("values-tr", "EncumbranceBuff_CharAct_4"): ["obj"],
+    ("values-tr", "EncumbranceBuff_Info"): ["obj"],
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
 # third argument of Char_Stole ("stole an item from <victim>")
@@ -213,6 +245,28 @@ OVERRIDES = {
     ("values-hu", "Char_Stole_0"): "{0} ellopta: {1:obj} innen: {2:abl}!",
     ("values-hu", "Char_Stole_1"): "{0} ellopta: {1:obj} innen: {2:abl}!",
     ("values-hu", "Char_Stole_2"): "{0} ellopta: {1:obj} innen: {2:abl}!",
+    # the en article moves out of the template into the derivation (bd aksl):
+    # {0:indef} over the ring renders the same "a/an" the template baked
+    ("values", "Ring_BuffKnown"): "This is {0:indef}",
+
+    # ---- the kill descriptions drop the code-side "a/an" (bd lvxv): the
+    # killer entity goes into the slot, en and the stored-Indef article
+    # languages ask for {0:indef}, pl the stored accusative; ru/uk keep the
+    # bare parenthetical apposition, the rest the bare name they show today
+    ("values", "ResultDescriptions_Mob"): "Killed by {0:indef} on level {1}",
+    ("values-fr", "ResultDescriptions_Mob"): "Tué par {0:indef} à l\\'étage {1}",
+    ("values-it", "ResultDescriptions_Mob"): "Ucciso da {0:indef} nel livello {1}",
+    ("values-es", "ResultDescriptions_Mob"): "Asesinado por {0:indef} en el nivel {1}",
+    ("values-pt-rBR", "ResultDescriptions_Mob"): "Morto por {0:indef} no nível {1}",
+    ("values-nl", "ResultDescriptions_Mob"): "Gedood door {0:indef} op niveau {1}",
+    ("values-de", "ResultDescriptions_Mob"): "Ist durch {0:indef} auf Ebene {1} gestorben",
+    ("values-pl", "ResultDescriptions_Mob"): "Zabity przez {0:obj} na poziomie {1}",
+    # the crystal chest: en derives its a/an, the other locales keep the bare
+    # name (they received the English article through the code wrapper before)
+    ("values", "WndInfoItem_Inside"):
+        "You can see {0:indef} inside, but to open the chest you need a golden key.",
+    ("values", "Plant_Info"):
+        "Throw this seed to the place where you want to grow {0:indef}.\\n\\n{1}",
 }
 
 # gender suffix variants a locale is missing over an agreement-bearing
@@ -402,7 +456,9 @@ def convert(locale, key, text):
     if (locale, key) in OVERRIDES:
         return OVERRIDES[(locale, key)]
     base = re.sub(r"_\d$", "", key)
-    roles = list(ROLES_LOCALE.get((locale, base)) or ROLES[base])
+    # the numbered phrase keys may override per number (tr: the accusative
+    # lines), the rest override per base
+    roles = list(ROLES_LOCALE.get((locale, key)) or ROLES_LOCALE.get((locale, base)) or ROLES[base])
     if base == "Char_Stole":
         roles[2] = STOLE_VICTIM[locale]
     if locale == "values-ko":
@@ -424,6 +480,10 @@ def convert(locale, key, text):
     if locale == "values-hu":
         # the accusative -t now comes from the name form itself
         text = re.sub(r"\s*-t\b", "", text)
+    if locale == "values-tr":
+        # same for the accusative name suffixes (\'i, \'yi) on the keys this
+        # pass converts - only texts still carrying %s reach here
+        text = re.sub(r"\\?'(?:yi|yı|yu|yü|[ıiuü])\b", "", text)
     return text
 
 
@@ -474,9 +534,10 @@ def migrate_file(path, locale):
     # converted id is a single string
     array_alt = "|".join(re.escape(k) for k in sorted(ARRAYS))
     keys_alt = "|".join(re.escape(k) for k in sorted(ROLES))
-    pattern = re.compile(r'(<string name=")((?:' + array_alt + r')_\d|'
+    numbered_alt = "|".join(re.escape(k) for k in sorted(NUMBERED_KEYS))
+    pattern = re.compile(r'(<string name=")((?:' + array_alt + r'|' + numbered_alt + r')_\d|'
                          + keys_alt + r'|'
-                         + "|".join(re.escape(k) for k in COUNT_KEYS.get(locale, {})) + r')'
+                         + "|".join(re.escape(k) for k in sorted(COUNT_KEYS.get(locale, {}))) + r')'
                          r'(")(>)([^<]*)(</string>)')
     counters = [0]
 

@@ -30,7 +30,7 @@
     <string name="Acidic_Name">acidic scorpio</string>
     <string name="Acidic_Name_Objective">acidic scorpio</string>
     <string name="Actions_Speed">Haste level</string>
-    <string name="Affection_Txt">%s of affection</string>
+    <string name="Affection_Txt">{0} of affection</string>
     <string name="AirElemental_Desc">Air elementals are flying magic beings made of living air.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">air elemental</string>
@@ -77,7 +77,7 @@
     <string name="Anesthesia_Name">Anesthesia</string>
     <string name="Ankh_Info">This ancient symbol of immortality grants an ability to return to life after death. Upon resurrection all non-equipped items are lost.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s of anti-entropy</string>
+    <string name="AntiEntropy_Txt">{0} of anti-entropy</string>
     <string name="ArmorKit_ACAplly">APPLY</string>
     <string name="ArmorKit_Info">Using this kit of small tools and materials anybody can transform any armor into an \&quot;epic armor\&quot;, which will keep all properties of the original armor, but will also provide its wearer a special ability depending on his class. No skills in tailoring, leather-working or blacksmithing are required.</string>
     <string name="ArmorKit_Name">armor kit</string>
@@ -357,7 +357,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">When thrown at the enemy this flat, curved, wooden missile will return to the hands of its thrower.</string>
     <string name="Boomerang_Name">boomerang</string>
-    <string name="Bounce_Txt">%s of bounce</string>
+    <string name="Bounce_Txt">{0} of bounce</string>
     <string name="Bow_Info1">This is a ranged weapon. It is useless for everybody but elves at very close range. Having a bow equipped allows you to fire arrows.\n\n</string>
     <string name="BookOfTheRitual_Info">A slim volume bound in fired clay. The dwarven runes burn when you try to copy them, and the margins are full of names - each crossed out. The last page is blank. Your name would fit there nicely.</string>
     <string name="BookOfTheRitual_Name">Book of the Ritual</string>
@@ -719,7 +719,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DeepSnail_Name_Objective">deep snail</string>
     <string name="DeferedDamageBuff_Info">The pain has been turned into a slowing pain, lessening the damage taken at once.\nDamage left to receive %d</string>
     <string name="DeferedDamageBuff_Name">Deferred Damage (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s killed you...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} killed you...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Devour</string>
     <string name="DewVial_ACDRINK">DRINK</string>
@@ -735,7 +735,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DieHardBuff_Name">Die Hard</string>
     <string name="DieHardSpell_Info">Will temporarily increase your regeneration making you a real Die Hard.</string>
     <string name="DieHardSpell_Name">Die Hard</string>
-    <string name="Displacement_Txt">%s of displacement</string>
+    <string name="Displacement_Txt">{0} of displacement</string>
     <string name="DoctorArmor_Info">This plague doctor\'s armor allows the use of the \&quot;Miasma Cloud\&quot; ability, which releases a noxious gas that poisons, weakens, and disorients enemies. The doctor, protected by their mask, is immune to these effects.</string>
     <string name="DoctorArmor_Name">Doctor\'s Garb</string>
     <string name="DoctorArmor_NotDoctor">Only plague doctors can use this armor!</string>
@@ -814,18 +814,18 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">This weapon is made out of a special metal alloy, making it a lot lighter compared to a regular dagger.</string>
     <string name="ElvenDagger_Name">elven dagger</string>
-    <string name="EncumbranceBuff_CharAct_1">I\'m not strong enough to wield %s properly.</string>
-    <string name="EncumbranceBuff_CharAct_2">This %s is too heavy for me to use effectively.</string>
-    <string name="EncumbranceBuff_CharAct_3">I need to work on my strength before I can use %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">I lack the strength to use %s to its full potential.\&quot;</string>
-    <string name="EncumbranceBuff_CharAct_5">%s is too much for me to handle right now.</string>
-    <string name="EncumbranceBuff_Info">Not enough strength to use %s effectively.</string>
+    <string name="EncumbranceBuff_CharAct_1">I\'m not strong enough to wield {0} properly.</string>
+    <string name="EncumbranceBuff_CharAct_2">This {0} is too heavy for me to use effectively.</string>
+    <string name="EncumbranceBuff_CharAct_3">I need to work on my strength before I can use {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">I lack the strength to use {0} to its full potential.\&quot;</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} is too much for me to handle right now.</string>
+    <string name="EncumbranceBuff_Info">Not enough strength to use {0} effectively.</string>
     <string name="EncumbranceBuff_Name">Burden</string>
     <string name="EnslavedSoul_Desc">You can almost see through this ghostly apparition. And although it looks like a skull, sometimes for a split second a face appears, filled with pain and suffering.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">enslaved soul</string>
     <string name="EnslavedSoul_Name_Objective">enslaved soul</string>
-    <string name="Entanglement_Txt">%s of entanglement</string>
+    <string name="Entanglement_Txt">{0} of entanglement</string>
     <string name="EquipableItem_ACEquip">EQUIP</string>
     <string name="EquipableItem_ACUnequip">UNEQUIP</string>
     <string name="EquipableItem_Unequip">You can\'t remove cursed {0:obj}!</string>
@@ -1491,7 +1491,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">mercenary</string>
     <string name="MercenaryNPC_Name_Objective">mercenary</string>
-    <string name="Metabolism_Txt">%s of metabolism</string>
+    <string name="Metabolism_Txt">{0} of metabolism</string>
     <string name="MiasmaGas_Info">A noxious miasma that poisons, weakens, and disorients those who breathe it.</string>
     <string name="MimicAmulet_Desc">The most glorious moment of your adventuring career just turned out to be a trap.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1568,7 +1568,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Moongrace_Desc">These plants grow in small numbers and are known as a source of natural magic.</string>
     <string name="Moongrace_Name">Moongrace</string>
     <string name="Movement_Speed">Movement speed</string>
-    <string name="Multiplicity_Txt">%s of multiplicity</string>
+    <string name="Multiplicity_Txt">{0} of multiplicity</string>
     <string name="Mushroom_Eat_Message">That mushroom tastes weird!</string>
     <string name="MysteryMeat_Info">Eat at your own risk!</string>
     <string name="MysteryMeat_Info1">Oh it\'s hot!</string>
@@ -1730,7 +1730,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctor_Name">plague doctor</string>
     <string name="PlagueDoctor_Name_Objective">plague doctor</string>
     <string name="Plant_ACPlant">PLANT</string>
-    <string name="Plant_Info">Throw this seed to the place where you want to grow %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Throw this seed to the place where you want to grow {0:indef}.\n\n{1}</string>
     <string name="Plant_Seed">seed of %s</string>
     <string name="PlateArmor_Desc">Enormous plates of metal are joined together into a suit that provides unmatched protection to any adventurer strong enough to bear its staggering weight.</string>
     <string name="PlateArmor_Name">plate armor</string>
@@ -1757,7 +1757,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Possess_Name">Possession</string>
     <string name="Possess_Possessed">{0} is awaiting for your commands</string>
     <string name="Possess_PossessionFailed">Will of {0} is too strong</string>
-    <string name="Potential_Txt">%s of potential</string>
+    <string name="Potential_Txt">{0} of potential</string>
     <string name="PolishedMonocle_Info">A meticulously polished lens, the pride of a librarian. Held up to a bookshelf it reveals not only codices, but also scrolls slipped between the pages, though never the mightiest ones.</string>
     <string name="PolishedMonocle_Name">polished monocle</string>
     <string name="PotionBelt_Info">This strong leather belt is capable of storing all your potions while protecting them from shattering due to frost.</string>
@@ -1907,7 +1907,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ResultDescriptions_Glyph">Killed by the {0} on level {1}</string>
     <string name="ResultDescriptions_Hunger">Starved to death on level %d</string>
     <string name="ResultDescriptions_Immured">Immured in stone on level %d</string>
-    <string name="ResultDescriptions_Mob">Killed by {0} on level {1}</string>
+    <string name="ResultDescriptions_Mob">Killed by {0:indef} on level {1}</string>
     <string name="ResultDescriptions_Necromancy">Depleted of life force while trying to animate corpse on level %d</string>
     <string name="ResultDescriptions_Necrotism">Died from Necrotism on level %d</string>
     <string name="ResultDescriptions_Ooze">Killed by a caustic ooze on level %d</string>
@@ -1946,7 +1946,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RingOfStoneWalking_Name">Ring of Stone Blood</string>
     <string name="RingOfThorns_Info">Though this ring doesn\'t provide real thorns, an enemy that attacks you will itself be wounded by a fraction of the damage that it inflicts. Upgrading this ring won\'t give any additional bonuses.</string>
     <string name="RingOfThorns_Name">Ring of Thorns</string>
-    <string name="Ring_BuffKnown">This is a %s</string>
+    <string name="Ring_BuffKnown">This is {0:indef}</string>
     <string name="Ring_Gems_0">diamond</string>
     <string name="Ring_Gems_1">opal</string>
     <string name="Ring_Gems_10">quartz</string>
@@ -2332,7 +2332,7 @@ Your opinion matters!</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">animated statue</string>
     <string name="Statue_Name_Objective">animated statue</string>
-    <string name="Stench_Txt">%s of stench</string>
+    <string name="Stench_Txt">{0} of stench</string>
     <string name="StoneBloodBuff_Info">The blood turns stone which merges with the walls nearby and makes traversing them much easier, but at what cost.</string>
     <string name="StoneBloodBuff_Name">Stone blood</string>
     <string name="Str_lose">-1 str</string>
@@ -2480,7 +2480,7 @@ Your opinion matters!</string>
     <string name="VileEssence_Info">A concentrated essence of corruption harvested from a defeated enemy. This dark substance pulses with malevolent energy and is highly valued in alchemical processes.</string>
     <string name="VileEssence_Name">Vile Essence</string>
     <string name="Viscosity_Status">deferred %d</string>
-    <string name="Viscosity_Txt">%s of viscosity</string>
+    <string name="Viscosity_Txt">{0} of viscosity</string>
     <string name="VkPlayLink_desc">Bought Remixed Pixel Dungeon for PC on VK Play? Sign in with the same VK ID and ads in this mobile version will be disabled.</string>
     <string name="VkPlayLink_done">Done! Ads are disabled until %s.</string>
     <string name="VkPlayLink_doneDesktop">Done! Account linked. Sign in with the same VK ID in the mobile version to disable ads there.</string>
@@ -2785,7 +2785,7 @@ Your opinion matters!</string>
     <string name="WndInfoCell_Nothing">There is nothing here.</string>
     <string name="WndInfoItem_Chest">Chest</string>
     <string name="WndInfoItem_CrystalChest">Crystal chest</string>
-    <string name="WndInfoItem_Inside">You can see {0} inside, but to open the chest you need a golden key.</string>
+    <string name="WndInfoItem_Inside">You can see {0:indef} inside, but to open the chest you need a golden key.</string>
     <string name="WndInfoItem_LockedChest">Locked chest</string>
     <string name="WndInfoItem_NeedKey"> But to open it you need a golden key.</string>
     <string name="WndInfoItem_Owner">This ancient tomb may contain something useful, but its owner will most certainly object to checking.</string>

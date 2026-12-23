@@ -29,7 +29,7 @@
     <string name="Acidic_Name_Indef">un escorpión ácido</string>
     <string name="Acidic_Name_Objective">escorpión ácido</string>
     <string name="Actions_Speed">Nivel de prisa</string>
-    <string name="Affection_Txt">%s de afecto</string>
+    <string name="Affection_Txt">{0} de afecto</string>
     <string name="AirElemental_Desc">Los elementales de aire son seres mágicos voladores hechos de aire. </string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">elemental de aire</string>
@@ -77,7 +77,7 @@
     <string name="Anesthesia_Name">Anestesia</string>
     <string name="Ankh_Info">El antiguo símbolo de inmortalidad concede la habilidad de volver después de la muerte. Cuando resucitas pierdes todos los artículos que no tenías equipados.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s de anti-entropía</string>
+    <string name="AntiEntropy_Txt">{0} de anti-entropía</string>
     <string name="ArmorKit_ACAplly">APLICAR</string>
     <string name="ArmorKit_Info">Usando este kit de pequeñas herramientas y materiales cualquiera puede transformar una armadura en una \&quot;armadura épica\&quot;, que mantendrá las propiedades de la original pero también tendrá una habilidad especial que dependerá de la clase del héroe.  Para usar este objeto no necesitas habilidad en sastrería, peletería o herrería.</string>
     <string name="ArmorKit_Name">Kit para armadura</string>
@@ -370,7 +370,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Al ser lanzado contra un enemigo, esta arma curva de madera volverá a su lanzador.</string>
     <string name="Boomerang_Name">boomerang</string>
-    <string name="Bounce_Txt">%s de rebote</string>
+    <string name="Bounce_Txt">{0} de rebote</string>
     <string name="Bow_Info1">Es un arma a distancia. Inútil para todos a corto alcance, excepto para los elfos. Tener un arco equipado permite disparar flechas.\n\n</string>
     <string name="Bowknot_Info">Una bonita cinta rosada brillante hecha un nudo y puesta en un pin para cabello.</string>
     <string name="Bowknot_Name">Moño</string>
@@ -713,7 +713,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="DeepSnail_Name_Objective">caracol de profundidad</string>
     <string name="DeferedDamageBuff_Info">El dolor se ha convertido en un dolor ralentizado, disminuyendo el daño recibido de una vez.\nEl daño que queda por recibir es %d</string>
     <string name="DeferedDamageBuff_Name">Daño Diferido (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s te ha matado...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} te ha matado...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Devorar</string>
     <string name="DewVial_ACDRINK">BEBER</string>
@@ -729,7 +729,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="DieHardBuff_Name">Duro de matar</string>
     <string name="DieHardSpell_Info">Temporalmente incrementará tu regeneración haciéndote un verdadero Duro de Matar.</string>
     <string name="DieHardSpell_Name">Duro de matar</string>
-    <string name="Displacement_Txt">%s de desplazamiento</string>
+    <string name="Displacement_Txt">{0} de desplazamiento</string>
     <string name="DoctorArmor_Info">Esta armadura de médico de la peste permite usar la habilidad «Nube de miasma», que libera un gas nocivo que envenena, debilita y desorienta a los enemigos. El médico, protegido por su máscara, es inmune a estos efectos.</string>
     <string name="DoctorArmor_Name">Armadura del Doctor</string>
     <string name="DoctorArmor_NotDoctor">¡Solo los médicos de la peste pueden usar esta armadura!</string>
@@ -811,19 +811,19 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Esta daga esta hecha con una aleación especial, por lo que es más ligera que una daga normal.</string>
     <string name="ElvenDagger_Name">daga élfica</string>
-    <string name="EncumbranceBuff_CharAct_1">No tengo fuerza suficiente para usar %s correctamente.</string>
-    <string name="EncumbranceBuff_CharAct_2">El/la %s es muy pesado, no puedo usarlo con efectividad.</string>
-    <string name="EncumbranceBuff_CharAct_3">Necesito mejorar mi fuerza antes de usar %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Me falta fuerza para usar %s con todo su potencial.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s es demasiado para mi en este momento.</string>
-    <string name="EncumbranceBuff_Info">No hay suficiente fuerza para usar %s efectivamente.</string>
+    <string name="EncumbranceBuff_CharAct_1">No tengo fuerza suficiente para usar {0} correctamente.</string>
+    <string name="EncumbranceBuff_CharAct_2">El/la {0} es muy pesado, no puedo usarlo con efectividad.</string>
+    <string name="EncumbranceBuff_CharAct_3">Necesito mejorar mi fuerza antes de usar {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Me falta fuerza para usar {0} con todo su potencial.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} es demasiado para mi en este momento.</string>
+    <string name="EncumbranceBuff_Info">No hay suficiente fuerza para usar {0} efectivamente.</string>
     <string name="EncumbranceBuff_Name">Carga</string>
     <string name="EnslavedSoul_Desc">Casi puedes ver a través de esta aparición fantasmal. Aunque parece un cráneo, por momentos vez un rostros en su lugar, un rostro lleno de sufrimiento y dolor.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">alma esclavizada</string>
     <string name="EnslavedSoul_Name_Indef">un alma esclavizada</string>
     <string name="EnslavedSoul_Name_Objective">alma esclavizada</string>
-    <string name="Entanglement_Txt">%s de enredo</string>
+    <string name="Entanglement_Txt">{0} de enredo</string>
     <string name="EquipableItem_ACEquip">EQUIPAR</string>
     <string name="EquipableItem_ACUnequip">DESEQUIPAR</string>
     <string name="EquipableItem_Unequip">¡No puedes quitarte {0:obj} maldito!</string>
@@ -1500,7 +1500,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="MercenaryNPC_Name">mercenario</string>
     <string name="MercenaryNPC_Name_Indef">un mercenario</string>
     <string name="MercenaryNPC_Name_Objective">mercenario</string>
-    <string name="Metabolism_Txt">%s de metabolismo</string>
+    <string name="Metabolism_Txt">{0} de metabolismo</string>
     <string name="MiasmaGas_Info">Una miasma nociva que envenena, debilita y desorienta a quienes la respiran.</string>
     <string name="MimicAmulet_Desc">El momento más glorioso de tu carrera como aventurero resultó ser una trampa.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1583,7 +1583,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Moongrace_Desc">Estas plantas crecen en pequeñas cantidades y son conocidas como una fuente de magia natural.</string>
     <string name="Moongrace_Name">Lucirón</string>
     <string name="Movement_Speed">Velocidad de movimiento</string>
-    <string name="Multiplicity_Txt">%s de multiplicación</string>
+    <string name="Multiplicity_Txt">{0} de multiplicación</string>
     <string name="Mushroom_Eat_Message">¡Ese hongo sabe extraño!</string>
     <string name="MysteryMeat_Info">¡Cómelo bajo tu propia responsabilidad!</string>
     <string name="MysteryMeat_Info1">¡Está caliente!</string>
@@ -1750,7 +1750,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="PlagueDoctor_Name_Indef">un doctor de la plaga</string>
     <string name="PlagueDoctor_Name_Objective">doctor de la plaga</string>
     <string name="Plant_ACPlant">PLANTAR</string>
-    <string name="Plant_Info">Tira esta semilla en el lugar dónde quieres que creza %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Tira esta semilla en el lugar dónde quieres que creza {0}.\n\n{1}</string>
     <string name="Plant_Seed">semilla de %s</string>
     <string name="PlateArmor_Desc">Esta armadura, compuesta de enormes placas de metal, ofrece una protección inigualable, pero sólo a aquellos con la fuerza suficiente para cargar con su asombroso peso.</string>
     <string name="PlateArmor_Name">armadura de placas</string>
@@ -1789,7 +1789,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Possess_Name">Posesión</string>
     <string name="Possess_Possessed">{0} espera tus órdenes.</string>
     <string name="Possess_PossessionFailed">La voluntad de {0} es muy fuerte.</string>
-    <string name="Potential_Txt">%s de potencial</string>
+    <string name="Potential_Txt">{0} de potencial</string>
     <string name="PotionBelt_Info">Este fuerte cinturón de cuero es capaz de guardar todas tus pociones mientras las protege de que no se rompan debido al frío.</string>
     <string name="PotionBelt_Name">Cinturón de pociones</string>
     <string name="PotionOfExperience_Info">Las experiencias guardadas de múltiples batallas reducidas a forma liquida. Esta poción subirá tu nivel de experiencia instantáneamente.</string>
@@ -1940,7 +1940,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="ResultDescriptions_Glyph">Asesinado por el {0} en el nivel {1}</string>
     <string name="ResultDescriptions_Hunger">Muerto de hambre en el nivel %d</string>
     <string name="ResultDescriptions_Immured">Encerrado en piedra en el nivel %d</string>
-    <string name="ResultDescriptions_Mob">Asesinado por {0} en el nivel {1}</string>
+    <string name="ResultDescriptions_Mob">Asesinado por {0:indef} en el nivel {1}</string>
     <string name="ResultDescriptions_Necromancy">Murió por nigromancia en el nivel %d</string>
     <string name="ResultDescriptions_Necrotism">Muerto por necrosis en el nivel %d</string>
     <string name="ResultDescriptions_Ooze">Asesinado por el cieno caústico en el nivel %d</string>
@@ -1978,7 +1978,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="RingOfStoneWalking_Name">Anillo de Sangre de Piedra</string>
     <string name="RingOfThorns_Info">Aunque este anillo no provee de espinas reales, el enemigo que te ataque será herido con una fracción del daño que inflige. Mejorar este anillo no dará ventajas adicionales.</string>
     <string name="RingOfThorns_Name">Anillo de Espinas</string>
-    <string name="Ring_BuffKnown">Esto es un %s</string>
+    <string name="Ring_BuffKnown">Esto es un {0}</string>
     <string name="Ring_Gems_0">de diamante</string>
     <string name="Ring_Gems_1">de ópalo</string>
     <string name="Ring_Gems_10">de cuarzo</string>
@@ -2390,7 +2390,7 @@ otro lugar del nivel.</string>
     <string name="Statue_Name">estatua con vida</string>
     <string name="Statue_Name_Indef">una estatua con vida</string>
     <string name="Statue_Name_Objective">estatua con vida</string>
-    <string name="Stench_Txt">%s de fetidez </string>
+    <string name="Stench_Txt">{0} de fetidez </string>
     <string name="StoneBloodBuff_Info">La sangre se convierte en piedra que se funde con las paredes cercanas y hace que atravesarlas sea mucho más fácil, pero a qué precio.</string>
     <string name="StoneBloodBuff_Name">Piedra Sangrienta</string>
     <string name="Str_lose">-1 frz</string>
@@ -2551,7 +2551,7 @@ otro lugar del nivel.</string>
     <string name="VileEssence_Info">Una esencia concentrada de corrupción obtenida de un enemigo derrotado. Esta sustancia oscura pulsa con energía malévola y es muy valorada en los procesos alquímicos.</string>
     <string name="VileEssence_Name">Esencia Vil</string>
     <string name="Viscosity_Status">%d diferido</string>
-    <string name="Viscosity_Txt">%s de viscosidad</string>
+    <string name="Viscosity_Txt">{0} de viscosidad</string>
     <string name="VkPlayLink_desc">¿Compraste Remixed Pixel Dungeon para PC en VK Play? Inicia sesión con el mismo VK ID y los anuncios en esta versión móvil se desactivarán.</string>
     <string name="VkPlayLink_done">¡Hecho! Los anuncios están deshabilitados hasta %s.</string>
     <string name="VkPlayLink_doneDesktop">¡Hecho! Cuenta vinculada. Inicia sesión con el mismo VK ID en la versión móvil para desactivar los anuncios allí.</string>

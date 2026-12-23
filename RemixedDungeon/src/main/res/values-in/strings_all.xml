@@ -28,7 +28,7 @@
     <string name="Acidic_Name">skorpio beracun</string>
     <string name="Acidic_Name_Objective">skorpio beracun</string>
     <string name="Actions_Speed">Level kemasukan</string>
-    <string name="Affection_Txt">%s ketertarikan</string>
+    <string name="Affection_Txt">{0} ketertarikan</string>
     <string name="AirElemental_Desc">Elemental angin adalah sihir terbang yang terbuat dari angin hidup.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">elemental angin</string>
@@ -72,7 +72,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Anesthesia_Name">Anestesia</string>
     <string name="Ankh_Info">Simbol kuno tentang hidup abadi memberikan kehebatan untuk hidup kembali setelah mati. Saat pembangkitan semua item yang tidak dipakai hilang.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%santi-entropi</string>
+    <string name="AntiEntropy_Txt">{0}anti-entropi</string>
     <string name="ArmorKit_ACAplly">TERAPKAN</string>
     <string name="ArmorKit_Info">Menggunakan kit alat dan bahan kecil ini, siapa pun dapat mengubah baju besi apa pun menjadi \&quot;baju besi epik\&quot;, yang akan menyimpan semua properti dari baju besi asli, tetapi juga akan memberikan pemakainya kemampuan khusus tergantung pada kelasnya. Tidak diperlukan keahlian menjahit, pengerjaan kulit, atau pandai besi.</string>
     <string name="ArmorKit_Name">Perlengkapan zirah</string>
@@ -342,7 +342,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Saat dilempar ke arah musuh senjata jarak jauh kayu gepeng, melengkung, ini akan kembali ke tangan pelemparnya.</string>
     <string name="Boomerang_Name">bumerang</string>
-    <string name="Bounce_Txt">%s pemantulan</string>
+    <string name="Bounce_Txt">{0} pemantulan</string>
     <string name="Bow_Info1">Ini adalah senjata jarak jauh. Senjata ini tidak berguna pada jarak dekat bagi siapapun kecuali elf. Memiliki busur di tangan memperbolehkan Anda untuk menembak panah api.\n\n</string>
     <string name="Bowknot_Info">Sebuah pita cantik merah muda, berkilau terikat pada sebuah simpul dan tersambung ke sebuah pin rambut.</string>
     <string name="Bowknot_Name">Ikatan simpul</string>
@@ -663,7 +663,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="DeepSnail_Name_Objective">siput dalam</string>
     <string name="DeferedDamageBuff_Info">Rasa sakit telah berubah menjadi rasa sakit yang melambat, mengurangi kerusakan yang diterima sekaligus.\nKerusakan tersisa untuk menerima %d</string>
     <string name="DeferedDamageBuff_Name">Kerusakan Ditangguhkan (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s membunuh anda...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} membunuh anda...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Melahap</string>
     <string name="DewVial_ACDRINK">MINUM</string>
@@ -679,7 +679,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="DieHardBuff_Name">mati dengan susah payah</string>
     <string name="DieHardSpell_Info">Akan meningkatkan regenerasi Anda untuk sementara membuat Anda menjadi Susah Mati yang nyata.</string>
     <string name="DieHardSpell_Name">mati dengan susah payah</string>
-    <string name="Displacement_Txt">%s pemindahan</string>
+    <string name="Displacement_Txt">{0} pemindahan</string>
     <string name="DoctorArmor_Info">Baju zirah dokter wabah ini memungkinkan penggunaan kemampuan \&quot;Awan Miasma\&quot;, yang melepaskan gas racun yang membunuh, melemahkan, dan membingungkan musuh. Dokter, yang dilindungi oleh topengnya, kebal terhadap efek ini.</string>
     <string name="DoctorArmor_Name">Jas Dokter</string>
     <string name="DoctorArmor_NotDoctor">Hanya dokter wabah yang bisa menggunakan baju besi ini!</string>
@@ -758,18 +758,18 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Senjata ini dibuat dari campuran logam spesial, yang membuatnya lebih ringan dibandingkan pisau biasa.</string>
     <string name="ElvenDagger_Name">pisau elf</string>
-    <string name="EncumbranceBuff_CharAct_1">Saya tidak cukup kuat untuk menggunakkan %s dengan benar.</string>
-    <string name="EncumbranceBuff_CharAct_2">Benda %s ini terlalu berat bagi saya untuk digunakan secara efektif.</string>
-    <string name="EncumbranceBuff_CharAct_3">Saya perlu bekerja pada kekuatan saya sebelum saya bisa menggunakan %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Aku tidak punya kekuatan untuk menggunakan %s secara maksimal.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s saat ini terlalu banyak untuk saya tangani.</string>
-    <string name="EncumbranceBuff_Info">Tidak cukup kekuatan untuk menggunakan %s secara efektif.</string>
+    <string name="EncumbranceBuff_CharAct_1">Saya tidak cukup kuat untuk menggunakkan {0} dengan benar.</string>
+    <string name="EncumbranceBuff_CharAct_2">Benda {0} ini terlalu berat bagi saya untuk digunakan secara efektif.</string>
+    <string name="EncumbranceBuff_CharAct_3">Saya perlu bekerja pada kekuatan saya sebelum saya bisa menggunakan {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Aku tidak punya kekuatan untuk menggunakan {0} secara maksimal.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} saat ini terlalu banyak untuk saya tangani.</string>
+    <string name="EncumbranceBuff_Info">Tidak cukup kekuatan untuk menggunakan {0} secara efektif.</string>
     <string name="EncumbranceBuff_Name">Beban</string>
     <string name="EnslavedSoul_Desc">Anda hampir dapat melihat melalui penampakan hantu ini. Dan meskipun terlihat seperti tengkorak, terkadang untuk sepersekian detik sebuah wajah muncul, penuh dengan rasa sakit dan penderitaan.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">jiwa yang diperbudak</string>
     <string name="EnslavedSoul_Name_Objective">jiwa yang diperbudak</string>
-    <string name="Entanglement_Txt">%s ketersangkutan</string>
+    <string name="Entanglement_Txt">{0} ketersangkutan</string>
     <string name="EquipableItem_ACEquip">GUNAKAN</string>
     <string name="EquipableItem_ACUnequip">SIMPAN</string>
     <string name="EquipableItem_Unequip">Anda tidak dapat melepaskan {0:obj} terkutuk!</string>
@@ -1403,7 +1403,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">mata duitan</string>
     <string name="MercenaryNPC_Name_Objective">mata duitan</string>
-    <string name="Metabolism_Txt">%s metabolisme</string>
+    <string name="Metabolism_Txt">{0} metabolisme</string>
     <string name="MiasmaGas_Info">Miasma beracun yang meracuni, melemahkan, dan memusingkan mereka yang menghirupnya.</string>
     <string name="MimicAmulet_Desc">Saat yang paling hebat dalam petualangan Anda berubah menjadi sebuah jebakan.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1478,7 +1478,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Moongrace_Desc">Tumbuhan ini tumbuh dalam jumlah kecil dan dikenal sebagai sumber keajaiban alam.</string>
     <string name="Moongrace_Name">Moongrace</string>
     <string name="Movement_Speed">Kecepatan gerak</string>
-    <string name="Multiplicity_Txt">%s penggandaan</string>
+    <string name="Multiplicity_Txt">{0} penggandaan</string>
     <string name="Mushroom_Eat_Message">Jamur itu terasa aneh!</string>
     <string name="MysteryMeat_Info">Makan dan tanggung risiko anda sendiri!</string>
     <string name="MysteryMeat_Info1">Oh ini panas!</string>
@@ -1640,7 +1640,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="PlagueDoctor_Name">dokter wabah</string>
     <string name="PlagueDoctor_Name_Objective">dokter wabah</string>
     <string name="Plant_ACPlant">TANAM</string>
-    <string name="Plant_Info">Lempar biji ini ke tempat dimana Anda ingin menanamnya %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Lempar biji ini ke tempat dimana Anda ingin menanamnya {0}.\n\n{1}</string>
     <string name="Plant_Seed">biji dari %s</string>
     <string name="PlateArmor_Desc">Lempeng-lempeng logam yang besar digabungkan menjadi sebuah terusan yang memberikan pertahanan tak tertandingi untuk semua petualang yang cukup kuat menanggung beratnya.</string>
     <string name="PlateArmor_Name">Lempeng zirah</string>
@@ -1668,7 +1668,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Possess_Name">Merasuki</string>
     <string name="Possess_Possessed">{0} menunggu perintah anda</string>
     <string name="Possess_PossessionFailed">Keinginan {0} terlalu kuat</string>
-    <string name="Potential_Txt">%sledakan</string>
+    <string name="Potential_Txt">{0}ledakan</string>
     <string name="PotionBelt_Info">Sabuk kulit yang kuat ini mampu menyimpan semua ramuan Anda sekaligus melindunginya dari pecah karena embun beku.</string>
     <string name="PotionBelt_Name">sabuk ramuan</string>
     <string name="PotionOfExperience_Info">Pengalaman panjang dari berbagai perang dibentuk menjadi bentuk cair, tegukan ramuan ini akan meningkatkan tingkat pengalaman Anda secara instan.</string>
@@ -1854,7 +1854,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="RingOfStoneWalking_Name">Cincin Batu Berdarah</string>
     <string name="RingOfThorns_Info">Meski tidak punya duri sungguhan, musuh yang akan terkena sebagian dampak serangan mereka. Mengembangkan cincin ini tidak memberi bonus tambahan.</string>
     <string name="RingOfThorns_Name">Cincin Berduri</string>
-    <string name="Ring_BuffKnown">Ini adalah %s</string>
+    <string name="Ring_BuffKnown">Ini adalah {0}</string>
     <string name="Ring_Gems_0">berlian</string>
     <string name="Ring_Gems_1">opal</string>
     <string name="Ring_Gems_10">kuarsa</string>
@@ -2235,7 +2235,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">patung tersihir</string>
     <string name="Statue_Name_Objective">patung tersihir</string>
-    <string name="Stench_Txt">%s kebusukan</string>
+    <string name="Stench_Txt">{0} kebusukan</string>
     <string name="StoneBloodBuff_Info">Darah berubah menjadi batu yang menyatu dengan dinding di dekatnya dan membuat perjalanan lebih mudah, tetapi berapa biayanya.</string>
     <string name="StoneBloodBuff_Name">darah batu</string>
     <string name="Str_lose">-1 kekuatan</string>
@@ -2384,7 +2384,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="VileEssence_Info">Esensi terkonsentrasi dari korupsi yang dipanen dari musuh yang dikalahkan. Zat gelap ini berdenyut dengan energi jahat dan sangat dihargai dalam proses alkimia.</string>
     <string name="VileEssence_Name">Esensi Jahat</string>
     <string name="Viscosity_Status">penundaan %d</string>
-    <string name="Viscosity_Txt">%s kelekatan</string>
+    <string name="Viscosity_Txt">{0} kelekatan</string>
     <string name="VkPlayLink_desc">Membeli Remixed Pixel Dungeon untuk PC di VK Play? Masuk dengan ID VK yang sama dan iklan di versi mobile ini akan dinonaktifkan.</string>
     <string name="VkPlayLink_done">Selesai! Iklan dinonaktifkan hingga %s.</string>
     <string name="VkPlayLink_doneDesktop">Selesai! Akun tertaut. Masuk dengan VK ID yang sama di versi mobile untuk menonaktifkan iklan di sana.</string>

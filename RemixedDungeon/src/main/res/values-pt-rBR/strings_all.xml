@@ -29,7 +29,7 @@
     <string name="Acidic_Name_Indef">um escorpião ácido</string>
     <string name="Acidic_Name_Objective">escorpião ácido</string>
     <string name="Actions_Speed">Velocidade de ação</string>
-    <string name="Affection_Txt">%s de afeição</string>
+    <string name="Affection_Txt">{0} de afeição</string>
     <string name="AirElemental_Desc">Elementais de ar são seres mágicos feitos de ar vivo.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">elemental de ar</string>
@@ -77,7 +77,7 @@
     <string name="Anesthesia_Name">Anestesia</string>
     <string name="Ankh_Info">O antigo símbolo da imortalidade concede uma capacidade de voltar à vida após a morte. Após a ressurreição todos os itens não equipados são perdidos.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s de anti-entropia</string>
+    <string name="AntiEntropy_Txt">{0} de anti-entropia</string>
     <string name="ArmorKit_ACAplly">APLICAR</string>
     <string name="ArmorKit_Info">Usando este kit de pequenas ferramentas e materiais qualquer um pode transformar qualquer armadura em uma \&quot;Armadura Épica\&quot;, que irá manter todas as propriedades da armadura original e também irá fornecer seu portador uma habilidade especial conforme sua classe. Nenhuma habilidade em costura, trabalho do couro ou de ferreiro são necessárias.</string>
     <string name="ArmorKit_Name">kit armadura</string>
@@ -364,7 +364,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Lançada para o inimigo esse míssil liso de madeira curvada voltará para as mãos de seu lançador.</string>
     <string name="Boomerang_Name">bumerangue</string>
-    <string name="Bounce_Txt">%s de salto</string>
+    <string name="Bounce_Txt">{0} de salto</string>
     <string name="Bow_Info1">Este arco é uma arma a distância. É inútil para todos exceto elfos a uma distância curta. Ter um arco lhe permite atirar flecha.\n\n</string>
     <string name="Bowknot_Info">Uma fita cor de rosa bonita brilhante, amarrada em um nó e ligada a um cabelo.</string>
     <string name="Bowknot_Name">Pica-pau</string>
@@ -707,7 +707,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="DeepSnail_Name_Objective">caracol profundo</string>
     <string name="DeferedDamageBuff_Info">A dor foi transformada em uma dor lenta, diminuindo o dano recebido imediatamente.\nDano restante a receber %d</string>
     <string name="DeferedDamageBuff_Name">Danos Diferidos (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s te matou...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} te matou...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Devorar</string>
     <string name="DewVial_ACDRINK">TOMAR</string>
@@ -723,7 +723,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="DieHardBuff_Name">Duro de Matar</string>
     <string name="DieHardSpell_Info">Aumentará temporariamente a regeneração fazendo você realmente seja Duro de Matar</string>
     <string name="DieHardSpell_Name">Duro de Matar</string>
-    <string name="Displacement_Txt">%s de deslocamento</string>
+    <string name="Displacement_Txt">{0} de deslocamento</string>
     <string name="DoctorArmor_Info">Esta armadura do médico de peste permite o uso da habilidade \&quot;Nuvem de Miasma\&quot;, que libera um gás nocivo que envenena, enfraquece e desorienta os inimigos. O médico, protegido por sua máscara, é imune a esses efeitos.</string>
     <string name="DoctorArmor_Name">Vestuário do Médico</string>
     <string name="DoctorArmor_NotDoctor">Apenas médicos das pragas podem usar esta armadura!</string>
@@ -805,19 +805,19 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Esta arma é feita de liga de metálica especial, tornando-a muito mais leve em comparação a uma adaga comum.</string>
     <string name="ElvenDagger_Name">adaga élfica </string>
-    <string name="EncumbranceBuff_CharAct_1">Não tenho força suficiente para manejar %s corretamente.</string>
-    <string name="EncumbranceBuff_CharAct_2">Este %s é muito pesado para eu usar com eficácia.</string>
-    <string name="EncumbranceBuff_CharAct_3">Preciso trabalhar na minha força antes de poder usar %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Eu não tenho força suficiente para usar %s ao seu pleno potencial.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s é demais para eu lidar agora.</string>
-    <string name="EncumbranceBuff_Info">Não há força suficiente para usar %s de forma eficaz.</string>
+    <string name="EncumbranceBuff_CharAct_1">Não tenho força suficiente para manejar {0} corretamente.</string>
+    <string name="EncumbranceBuff_CharAct_2">Este {0} é muito pesado para eu usar com eficácia.</string>
+    <string name="EncumbranceBuff_CharAct_3">Preciso trabalhar na minha força antes de poder usar {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Eu não tenho força suficiente para usar {0} ao seu pleno potencial.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} é demais para eu lidar agora.</string>
+    <string name="EncumbranceBuff_Info">Não há força suficiente para usar {0} de forma eficaz.</string>
     <string name="EncumbranceBuff_Name">Fardo</string>
     <string name="EnslavedSoul_Desc">Você quase consegue ver através desta aparição fantasmagórica. E embora pareça um crânio, às vezes por uma fração de segundo um rosto aparece, cheio de dor e sofrimento.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">Alma escravizada</string>
     <string name="EnslavedSoul_Name_Indef">uma Alma escravizada</string>
     <string name="EnslavedSoul_Name_Objective">Alma escravizada</string>
-    <string name="Entanglement_Txt">%s de emaranhamento</string>
+    <string name="Entanglement_Txt">{0} de emaranhamento</string>
     <string name="EquipableItem_ACEquip">EQUIPAR</string>
     <string name="EquipableItem_ACUnequip">DESEQUIPAR</string>
     <string name="EquipableItem_Unequip">Você não pode remover {0:obj} amaldiçoado!</string>
@@ -1489,7 +1489,7 @@ Parede
     <string name="MercenaryNPC_Name">mercenário</string>
     <string name="MercenaryNPC_Name_Indef">um mercenário</string>
     <string name="MercenaryNPC_Name_Objective">mercenário</string>
-    <string name="Metabolism_Txt">%s de metabolismo</string>
+    <string name="Metabolism_Txt">{0} de metabolismo</string>
     <string name="MiasmaGas_Info">Uma névoa nociva que envenena, enfraquece e desorienta aqueles que a respiram.</string>
     <string name="MimicAmulet_Desc">O momento mais glorioso da sua carreira de aventureiro acabou por se tornar uma armadilha.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1569,7 +1569,7 @@ Parede
     <string name="Moongrace_Desc">Essas plantas crescem em pequeno número e são conhecidas como uma fonte de magia natural.</string>
     <string name="Moongrace_Name">Graça da Lua</string>
     <string name="Movement_Speed">Velocidade de movimento</string>
-    <string name="Multiplicity_Txt">%s de multiplicidade</string>
+    <string name="Multiplicity_Txt">{0} de multiplicidade</string>
     <string name="Mushroom_Eat_Message">Esse cogumelo tem um gosto estranho! </string>
     <string name="MysteryMeat_Info">Coma sob seu próprio risco!</string>
     <string name="MysteryMeat_Info1">Oh está quente!</string>
@@ -1736,7 +1736,7 @@ Parede
     <string name="PlagueDoctor_Name_Indef">um médico da praga</string>
     <string name="PlagueDoctor_Name_Objective">médico da peste</string>
     <string name="Plant_ACPlant">PLANTAR</string>
-    <string name="Plant_Info">Jogue a semente de %1$s no lugar que você deseja planta-la.\n\n%2$s</string>
+    <string name="Plant_Info">Jogue a semente de {0} no lugar que você deseja planta-la.\n\n{1}</string>
     <string name="Plant_Seed">Semente de %s</string>
     <string name="PlateArmor_Desc">Placas enormes de metal são unidas em uma armadura que oferece proteção inigualável para qualquer aventureiro forte o suficiente para suportar seu peso impressionante.</string>
     <string name="PlateArmor_Name">armadura de placa</string>
@@ -1766,7 +1766,7 @@ Parede
     <string name="Possess_Name">Possessão </string>
     <string name="Possess_Possessed">{0} aguarda duas ordens</string>
     <string name="Possess_PossessionFailed">{0} possui uma vontade muito forte</string>
-    <string name="Potential_Txt">%s de potencial</string>
+    <string name="Potential_Txt">{0} de potencial</string>
     <string name="PotionBelt_Info">Este resistente cinto de couro é capaz de guardar todos os frascos de suas poções e protegê-los de se quebrarem devido ao intenso frio.</string>
     <string name="PotionBelt_Name">cinto de poções </string>
     <string name="PotionOfExperience_Info">As experiências célebres de multidões em batalha reduzidos à forma líquida, este gole vai aumentar instantaneamente o seu nível de experiência.</string>
@@ -1917,7 +1917,7 @@ Parede
     <string name="ResultDescriptions_Glyph">Morto Pelo {0} no nível {1}</string>
     <string name="ResultDescriptions_Hunger">Passou fome até a morte no nível %d</string>
     <string name="ResultDescriptions_Immured">Emparedado em pedra no nível %d</string>
-    <string name="ResultDescriptions_Mob">Morto por {0} no nível {1}</string>
+    <string name="ResultDescriptions_Mob">Morto por {0:indef} no nível {1}</string>
     <string name="ResultDescriptions_Necromancy">Esgotou a força vital tentando animar um cadáver no nível %d</string>
     <string name="ResultDescriptions_Necrotism">Morto Pelo Necrotismo No Level %d</string>
     <string name="ResultDescriptions_Ooze">Morreu com lodo tóxico no nível %d</string>
@@ -1955,7 +1955,7 @@ Parede
     <string name="RingOfStoneWalking_Name">Anel da Pedra Sangrenta</string>
     <string name="RingOfThorns_Info">Embora este anel não conjure espinhos reais, um inimigo que atacar você vai se ser ferido por uma fração do dano que ele infligiu. Atualizar este anel não vai dar nenhum bônus adicional.</string>
     <string name="RingOfThorns_Name">Anel de Espinhos</string>
-    <string name="Ring_BuffKnown">Isto é um(a) %s</string>
+    <string name="Ring_BuffKnown">Isto é um(a) {0}</string>
     <string name="Ring_Gems_0">diamante</string>
     <string name="Ring_Gems_1">opala</string>
     <string name="Ring_Gems_10">quartzo</string>
@@ -2364,7 +2364,7 @@ outro local do nível.</string>
     <string name="Statue_Name">estátua animada</string>
     <string name="Statue_Name_Indef">uma estátua animada</string>
     <string name="Statue_Name_Objective">estátua animada</string>
-    <string name="Stench_Txt">%s de mau cheiro</string>
+    <string name="Stench_Txt">{0} de mau cheiro</string>
     <string name="StoneBloodBuff_Info">O sangue vira pedra que se funde com as paredes próximas e facilita muito a sua travessia, mas a que custo.</string>
     <string name="StoneBloodBuff_Name">Sangue de pedra</string>
     <string name="Str_lose">-1 força</string>
@@ -2524,7 +2524,7 @@ outro local do nível.</string>
     <string name="VileEssence_Info">Uma essência concentrada de corrupção colhida de um inimigo derrotado. Esta substância escura pulsa com energia malévola e é altamente valorizada em processos alquímicos.</string>
     <string name="VileEssence_Name">Essência Vil</string>
     <string name="Viscosity_Status">deferido %d</string>
-    <string name="Viscosity_Txt">%s de viscosidade</string>
+    <string name="Viscosity_Txt">{0} de viscosidade</string>
     <string name="VkPlayLink_desc">Comprou Remixed Pixel Dungeon para PC no VK Play? Entre com o mesmo VK ID e os anúncios nesta versão móvel serão desativados.</string>
     <string name="VkPlayLink_done">Pronto! Anúncios desativados até %s.</string>
     <string name="VkPlayLink_doneDesktop">Pronto! Conta vinculada. Entre com o mesmo VK ID na versão móvel para desativar os anúncios lá.</string>

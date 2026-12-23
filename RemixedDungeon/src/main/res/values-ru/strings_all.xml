@@ -29,7 +29,7 @@
     <string name="Acidic_Name_Gen">кислотного скорпиона</string>
     <string name="Acidic_Name_Objective">кислотного скорпиона</string>
     <string name="Actions_Speed">Скорость действий</string>
-    <string name="Affection_Txt">%s влечения</string>
+    <string name="Affection_Txt">{0} влечения</string>
     <string name="AirElemental_Desc">Воздушные элементали - это летающие магические существа из ожившего воздуха.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">воздушный элементаль</string>
@@ -80,7 +80,7 @@
     <string name="Anesthesia_Name_Objective">Анестезию</string>
     <string name="Ankh_Info">Древний символ бессмертия, дарующий возможность вернуться к жизни после смерти. При воскрешении все ненадетые вещи теряются.</string>
     <string name="Ankh_Name">Анх</string>
-    <string name="AntiEntropy_Txt">%s антиэнтропии</string>
+    <string name="AntiEntropy_Txt">{0} антиэнтропии</string>
     <string name="ArmorKit_ACAplly">ПРИМЕНИТЬ</string>
     <string name="ArmorKit_Info">Используя этот набор маленьких инструментов и материалов, любой способен превратить броню в \&quot;эпическую броню\&quot;, сохраняя свойства прежней брони, но при этом давая носителю особую способность, в зависимости от класса персонажа. Не требует навыков вышивания, кожевника или кузнеца.</string>
     <string name="ArmorKit_Name">инструменты</string>
@@ -381,7 +381,7 @@
     <string name="Boomerang_Info">Брошенное во врага, это изогнутое деревянное оружие вернётся в руку владельца.</string>
     <string name="Boomerang_Name">бумеранг</string>
     <string name="Boomerang_Name_Gen">бумеранга</string>
-    <string name="Bounce_Txt">%s упругости</string>
+    <string name="Bounce_Txt">{0} упругости</string>
     <string name="Bow_Info1">Это оружие дальнего боя. Для всех кроме эльфов в ближнем бою почти бесполезно. Обладая луком вы можете стрелять стрелами.\n\n</string>
     <string name="Bowknot_Info">Заколка с милой розовой ленточкой завязанной в узел бантиком.</string>
     <string name="Bowknot_Name">Бант</string>
@@ -761,7 +761,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DeepSnail_Name_Objective">пещерную улитку</string>
     <string name="DeferedDamageBuff_Info">Боль заметно растянулась, что значительно уменьшило одновременно получаемый урон. \nУрона осталось получить %d</string>
     <string name="DeferedDamageBuff_Name">Отложенный урон (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s убивает тебя...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} убивает тебя...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Пожирание</string>
     <string name="DewVial_ACDRINK">ВЫПИТЬ</string>
@@ -778,7 +778,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DieHardBuff_Name">Крепкий Орешек</string>
     <string name="DieHardSpell_Info">Временно повышает регенерацию делая тебя настоящим Крепким Орешком.</string>
     <string name="DieHardSpell_Name">Крепкий Орешек</string>
-    <string name="Displacement_Txt">%s смещения</string>
+    <string name="Displacement_Txt">{0} смещения</string>
     <string name="DoctorArmor_Info">Эта броня чумного доктора позволяет использовать способность «Облако миазмы», которая выпускает ядовитый газ, отравляющий, ослабляющий и дезориентирующий врагов. Доктор, защищённый своей маской, невосприимчив к этим эффектам.</string>
     <string name="DoctorArmor_Name">Одеяние доктора</string>
     <string name="DoctorArmor_NotDoctor">Только чумные доктора могут использовать эту броню!</string>
@@ -864,19 +864,19 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ElvenDagger_Info">Это оружие выполнено из особого металлического сплава, что делает его легче по сравнению с обычным кинжалом.</string>
     <string name="ElvenDagger_Name">эльфийский кинжал</string>
     <string name="ElvenDagger_Name_Gen">эльфийского кинжала</string>
-    <string name="EncumbranceBuff_CharAct_1">У меня недостаточно сил, чтобы правильно использовать %s.</string>
-    <string name="EncumbranceBuff_CharAct_2">Этот предмет, %s, слишком тяжел для меня, чтобы использовать его эффективно.</string>
-    <string name="EncumbranceBuff_CharAct_3">Мне нужно поработать над своей силой, прежде чем я смогу использовать %s.</string>
-    <string name="EncumbranceBuff_CharAct_4">Мне не хватает силы, чтобы использовать %s как следует.</string>
-    <string name="EncumbranceBuff_CharAct_5">Предмет %s слишком тяжелый для меня.</string>
-    <string name="EncumbranceBuff_Info">Недостаточно силы чтобы использовать предмет %s эффективно.</string>
+    <string name="EncumbranceBuff_CharAct_1">У меня недостаточно сил, чтобы правильно использовать {0}.</string>
+    <string name="EncumbranceBuff_CharAct_2">Этот предмет, {0}, слишком тяжел для меня, чтобы использовать его эффективно.</string>
+    <string name="EncumbranceBuff_CharAct_3">Мне нужно поработать над своей силой, прежде чем я смогу использовать {0}.</string>
+    <string name="EncumbranceBuff_CharAct_4">Мне не хватает силы, чтобы использовать {0} как следует.</string>
+    <string name="EncumbranceBuff_CharAct_5">Предмет {0} слишком тяжелый для меня.</string>
+    <string name="EncumbranceBuff_Info">Недостаточно силы чтобы использовать предмет {0} эффективно.</string>
     <string name="EncumbranceBuff_Name">Тяжесть</string>
     <string name="EnslavedSoul_Desc">Это призрачное создание почти прозрачно. И хотя оно выглядит как череп, иногда на долю секунды проявляется лицо, лицо полное боли и страданий.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">порабощенная душа</string>
     <string name="EnslavedSoul_Name_Gen">порабощённой души</string>
     <string name="EnslavedSoul_Name_Objective">порабощенную душу</string>
-    <string name="Entanglement_Txt">%s пут</string>
+    <string name="Entanglement_Txt">{0} пут</string>
     <string name="EquipableItem_ACEquip">НАДЕТЬ</string>
     <string name="EquipableItem_ACUnequip">СНЯТЬ</string>
     <string name="EquipableItem_Unequip">Ты не можешь снять проклятый предмет {0:obj}!</string>
@@ -1589,7 +1589,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MercenaryNPC_Name">наёмник</string>
     <string name="MercenaryNPC_Name_Gen">наёмника</string>
     <string name="MercenaryNPC_Name_Objective">наёмника</string>
-    <string name="Metabolism_Txt">%s метаболизма</string>
+    <string name="Metabolism_Txt">{0} метаболизма</string>
     <string name="MiasmaGas_Info">Ядовитая миазма, которая отравляет, ослабляет и дезориентирует тех, кто её вдыхает.</string>
     <string name="MimicAmulet_Desc">Самый знаменательный момент в твоей приключенческой карьере только что обернулся очередной ловушкой.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1669,7 +1669,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Moongrace_Desc">Эти растения встречаются весьма редко, но весьма ценятся как природный источник волшебства.</string>
     <string name="Moongrace_Name">Благолунка</string>
     <string name="Movement_Speed">Скорость передвижения</string>
-    <string name="Multiplicity_Txt">%s умножения</string>
+    <string name="Multiplicity_Txt">{0} умножения</string>
     <string name="Mushroom_Eat_Message">У этого гриба странный вкус!</string>
     <string name="MysteryMeat_Info">Съешь на свой страх и риск!</string>
     <string name="MysteryMeat_Info1">Оу, остренько!</string>
@@ -1842,7 +1842,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctor_Name_Gen">Чумного доктора</string>
     <string name="PlagueDoctor_Name_Objective">Чумной доктор</string>
     <string name="Plant_ACPlant">ПОСАДИТЬ</string>
-    <string name="Plant_Info">Посади эти семена в то место, где ты хочешь вырастить растение %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Посади эти семена в то место, где ты хочешь вырастить растение {0}.\n\n{1}</string>
     <string name="Plant_Seed">семена растения %s</string>
     <string name="PlateArmor_Desc">Массивные металлические пластины обеспечивают непревзойдённую защиту, доступную лишь героям, способным осилить эту тяжкую ношу.</string>
     <string name="PlateArmor_Name">латный доспех</string>
@@ -1885,7 +1885,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Possess_Name">Одержимость</string>
     <string name="Possess_Possessed">{0} ожидает твоих приказов</string>
     <string name="Possess_PossessionFailed">Воля {0:gen} слишком сильна</string>
-    <string name="Potential_Txt">%s потенциала</string>
+    <string name="Potential_Txt">{0} потенциала</string>
     <string name="PotionBelt_Info">На этот крепкий кожаный пояс можно закрепить все твои зелья, также он не даст склянке лопнуть на морозе.</string>
     <string name="PotionBelt_Name">пояс для зелий</string>
     <string name="PotionOfExperience_Info">Опыт, накопленный в неисчислимых битвах, преобразован в форму зелья; такой напиток моментально повысит твой уровень опыта.</string>
@@ -2081,7 +2081,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RingOfStoneWalking_Name">Кольцо Каменной Крови</string>
     <string name="RingOfThorns_Info">Хотя само кольцо и не покрыто шипами, всякий атакующий враг ощутит на своей шкуре часть нанесённого тебе урона. Улучшение этого кольца не принесёт дополнительных бонусов.</string>
     <string name="RingOfThorns_Name">Кольцо Шипов</string>
-    <string name="Ring_BuffKnown">Это %s</string>
+    <string name="Ring_BuffKnown">Это {0}</string>
     <string name="Ring_Gems_0">бриллиантом</string>
     <string name="Ring_Gems_1">опалом</string>
     <string name="Ring_Gems_10">кварцем</string>
@@ -2517,7 +2517,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Statue_Name">ожившая статуя</string>
     <string name="Statue_Name_Gen">ожившей статуи</string>
     <string name="Statue_Name_Objective">ожившую статую</string>
-    <string name="Stench_Txt">%s зловония</string>
+    <string name="Stench_Txt">{0} зловония</string>
     <string name="StoneBloodBuff_Info">Кровь превращается в камень, вязкость которой подстраивается под близлежащие стены и значительно облегчает прохождение через них, но какой ценой.</string>
     <string name="StoneBloodBuff_Name">Каменная Кровь</string>
     <string name="Str_lose">-1 сила</string>
@@ -2682,7 +2682,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="VileEssence_Name">Презренная субстанция</string>
     <string name="VileEssence_Name_Objective">Презренную субстанцию</string>
     <string name="Viscosity_Status">отложено %d</string>
-    <string name="Viscosity_Txt">%s вязкости</string>
+    <string name="Viscosity_Txt">{0} вязкости</string>
     <string name="VkPlayLink_desc">Купили Remixed Pixel Dungeon для ПК в VK Play? Войдите через тот же VK ID — и реклама в мобильной версии отключится.</string>
     <string name="VkPlayLink_done">Готово! Реклама отключена до %s.</string>
     <string name="VkPlayLink_doneDesktop">Готово! Аккаунт привязан. Войдите через тот же VK ID в мобильной версии — реклама там отключится.</string>

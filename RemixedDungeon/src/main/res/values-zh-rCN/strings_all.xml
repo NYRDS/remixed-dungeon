@@ -28,7 +28,7 @@
     <string name="Acidic_Name">酸蚀蝎子</string>
     <string name="Acidic_Name_Objective">酸蚀蝎子</string>
     <string name="Actions_Speed">行动速度等级</string>
-    <string name="Affection_Txt">魅惑%s</string>
+    <string name="Affection_Txt">魅惑{0}</string>
     <string name="AirElemental_Desc">风元素是由有生命的气体构成的飞行元素生物。</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">风元素</string>
@@ -71,7 +71,7 @@
     <string name="Anesthesia_Name">麻醉</string>
     <string name="Ankh_Info">这个古老的不朽的象征可以让你从死亡中复活，只不过所有未装备的物品都会丢失。</string>
     <string name="Ankh_Name">十字架</string>
-    <string name="AntiEntropy_Txt">反熵 %s</string>
+    <string name="AntiEntropy_Txt">反熵 {0}</string>
     <string name="ArmorKit_ACAplly">添上</string>
     <string name="ArmorKit_Info">用这包工具和材料，任何人都能将任何防具升级成“史诗护甲”，它会继承原护甲的所有属性，并根据职业给穿戴者一项特殊能力。完全不需要裁剪、制皮或者锻造。</string>
     <string name="ArmorKit_Name">护甲改造包</string>
@@ -344,7 +344,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">扔出，命中，回手，就是这么简单。</string>
     <string name="Boomerang_Name"> 回力镖</string>
-    <string name="Bounce_Txt">反弹 %s</string>
+    <string name="Bounce_Txt">反弹 {0}</string>
     <string name="Bow_Info1">这是一件远程武器。除了精灵，其他人无法在近距离正常使用。装备好弓后，你便能够发射箭矢。\n\n</string>
     <string name="Bowknot_Info">一条美丽闪亮的粉色丝带打成了个结，系在发夹上。</string>
     <string name="Bowknot_Name">蝴蝶结</string>
@@ -674,7 +674,7 @@
     <string name="DeepSnail_Name_Objective">深色大蜗牛</string>
     <string name="DeferedDamageBuff_Info">疼痛已经变成了一种缓慢的疼痛，减少即将受到的伤害。\n待承受的伤害 %d 点</string>
     <string name="DeferedDamageBuff_Name">延时伤害 (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s杀死了你</string>
+    <string name="DeferedDamage_Killed_Txt">{0}杀死了你</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">吞噬</string>
     <string name="DewVial_ACDRINK">饮用</string>
@@ -690,7 +690,7 @@
     <string name="DieHardBuff_Name">顽固</string>
     <string name="DieHardSpell_Info">会暂时增加你的回复速度，让你成为真正的死神。</string>
     <string name="DieHardSpell_Name">顽固</string>
-    <string name="Displacement_Txt">位移%s</string>
+    <string name="Displacement_Txt">位移{0}</string>
     <string name="DoctorArmor_Info">这套瘟疫医生的盔甲允许使用\&quot;毒雾云\&quot;能力，释放有毒气体使敌人中毒、虚弱和迷失方向。医生受到面具保护，对这些效果免疫。</string>
     <string name="DoctorArmor_Name">医生的服装</string>
     <string name="DoctorArmor_NotDoctor">Only plague doctors can use this armor!</string>
@@ -769,18 +769,18 @@
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">此武器以特制合金制造，故它比一般匕首更轻。</string>
     <string name="ElvenDagger_Name">矮人匕首</string>
-    <string name="EncumbranceBuff_CharAct_1">我不够强壮去正确的使用%s。</string>
-    <string name="EncumbranceBuff_CharAct_2">这个%s对我来说太重了，无法正确使用。</string>
-    <string name="EncumbranceBuff_CharAct_3">在我使用%s之前，我需要锻炼我的力量。</string>
-    <string name="EncumbranceBuff_CharAct_4">我缺乏足够的力量使用%s以发挥它的全部潜能。</string>
-    <string name="EncumbranceBuff_CharAct_5">%s现在处理起来对我来说太难了。</string>
-    <string name="EncumbranceBuff_Info">力量不足以有效使用 %s 。</string>
+    <string name="EncumbranceBuff_CharAct_1">我不够强壮去正确的使用{0}。</string>
+    <string name="EncumbranceBuff_CharAct_2">这个{0}对我来说太重了，无法正确使用。</string>
+    <string name="EncumbranceBuff_CharAct_3">在我使用{0}之前，我需要锻炼我的力量。</string>
+    <string name="EncumbranceBuff_CharAct_4">我缺乏足够的力量使用{0}以发挥它的全部潜能。</string>
+    <string name="EncumbranceBuff_CharAct_5">{0}现在处理起来对我来说太难了。</string>
+    <string name="EncumbranceBuff_Info">力量不足以有效使用 {0} 。</string>
     <string name="EncumbranceBuff_Name">负重</string>
     <string name="EnslavedSoul_Desc">这只幽灵几乎是透明的。即使它看起来就是一块头骨，但有那么几个瞬间，你能看到上边浮现出一副充满痛苦与折磨的面孔。</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">被奴役的灵魂</string>
     <string name="EnslavedSoul_Name_Objective">被奴役的灵魂</string>
-    <string name="Entanglement_Txt">缠绕之%s</string>
+    <string name="Entanglement_Txt">缠绕之{0}</string>
     <string name="EquipableItem_ACEquip">装备</string>
     <string name="EquipableItem_ACUnequip">取下</string>
     <string name="EquipableItem_Unequip">你不能取下被诅咒的{0:obj}！</string>
@@ -1420,7 +1420,7 @@
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">雇佣兵</string>
     <string name="MercenaryNPC_Name_Objective">雇佣兵</string>
-    <string name="Metabolism_Txt">代谢%s</string>
+    <string name="Metabolism_Txt">代谢{0}</string>
     <string name="MiasmaGas_Info">一种有毒的瘴气，会毒害、削弱并迷惑吸入它的生物。</string>
     <string name="MimicAmulet_Desc">你冒险旅程中最光荣的时刻原来是个陷阱。</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1495,7 +1495,7 @@
     <string name="Moongrace_Desc">这些植物数量很少，被认为是自然魔力的来源。</string>
     <string name="Moongrace_Name">月的恩典</string>
     <string name="Movement_Speed">移动速度</string>
-    <string name="Multiplicity_Txt">分身%s</string>
+    <string name="Multiplicity_Txt">分身{0}</string>
     <string name="Mushroom_Eat_Message">那朵蘑菇吃起来很怪！</string>
     <string name="MysteryMeat_Info">食用有风险！</string>
     <string name="MysteryMeat_Info1">嗷嗷嗷！好烫啊！！！</string>
@@ -1657,7 +1657,7 @@
     <string name="PlagueDoctor_Name">瘟疫巫医</string>
     <string name="PlagueDoctor_Name_Objective">瘟疫巫医</string>
     <string name="Plant_ACPlant">种植</string>
-    <string name="Plant_Info">将这个种子扔到你想种植%1$s的地方。\n\n%2$s</string>
+    <string name="Plant_Info">将这个种子扔到你想种植{0}的地方。\n\n{1}</string>
     <string name="Plant_Seed">%s种子</string>
     <string name="PlateArmor_Desc">巨大的金属板接合成的装甲，给予那些强壮到足够负担它惊人重量的冒险家以无可匹敌的防护。</string>
     <string name="PlateArmor_Name">板甲</string>
@@ -1692,7 +1692,7 @@
     <string name="Possess_Name">灵魂控制</string>
     <string name="Possess_Possessed">{0}正在等待你的命令</string>
     <string name="Possess_PossessionFailed">{0}的意志过于强大</string>
-    <string name="Potential_Txt">电势之%s</string>
+    <string name="Potential_Txt">电势之{0}</string>
     <string name="PotionBelt_Info">这条坚韧的挎带可以装进你所有的药水，并且保护它们不被冻碎。</string>
     <string name="PotionBelt_Name">药水背带</string>
     <string name="PotionOfExperience_Info">无数传奇战斗的经历被凝缩为液态，这种药水能够瞬间提升你的等级。</string>
@@ -1877,7 +1877,7 @@
     <string name="RingOfStoneWalking_Name">血石戒指</string>
     <string name="RingOfThorns_Info">这枚戒指不会提供真正的荆棘，但它会把你受到的伤害的一小部分反馈给攻击方，升级这枚戒指不会给予任何额外加成。</string>
     <string name="RingOfThorns_Name">荆棘戒指</string>
-    <string name="Ring_BuffKnown">这一枚%s</string>
+    <string name="Ring_BuffKnown">这一枚{0}</string>
     <string name="Ring_Gems_0">钻石</string>
     <string name="Ring_Gems_1">蛋白石</string>
     <string name="Ring_Gems_10">石英</string>
@@ -2256,7 +2256,7 @@
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">活化石像</string>
     <string name="Statue_Name_Objective">活化石像</string>
-    <string name="Stench_Txt">恶臭%s</string>
+    <string name="Stench_Txt">恶臭{0}</string>
     <string name="StoneBloodBuff_Info">你的血液能够和墙壁融合在一起，使你能够穿过墙壁，但这要付出一些代价</string>
     <string name="StoneBloodBuff_Name">石中血</string>
     <string name="Str_lose">-1力量</string>
@@ -2404,7 +2404,7 @@
     <string name="VileEssence_Info">从被击败的敌人身上提取的浓缩腐化精华。这种黑暗物质充满了恶意能量，在炼金术中极具价值。</string>
     <string name="VileEssence_Name">邪恶精华</string>
     <string name="Viscosity_Status">延缓 %d 点伤害</string>
-    <string name="Viscosity_Txt">粘稠之%s</string>
+    <string name="Viscosity_Txt">粘稠之{0}</string>
     <string name="VkPlayLink_desc">在 VK Play 上购买了 Remixed Pixel Dungeon PC 版？使用相同的 VK ID 登录，即可在手机版中禁用广告。</string>
     <string name="VkPlayLink_done">完成！广告已禁用，直到 %s。</string>
     <string name="VkPlayLink_doneDesktop">完成！账号已关联。在移动版中使用相同的 VK ID 登录即可禁用广告。</string>

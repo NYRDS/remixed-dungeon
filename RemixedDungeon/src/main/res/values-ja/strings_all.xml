@@ -27,7 +27,7 @@
     <string name="Acidic_Name">酸サソリ</string>
     <string name="Acidic_Name_Objective">酸サソリ</string>
     <string name="Actions_Speed">加速倍率</string>
-    <string name="Affection_Txt">愛情の%s</string>
+    <string name="Affection_Txt">愛情の{0}</string>
     <string name="AirElemental_Desc">風のエレメンタルは生きた空気でできた空飛ぶ魔法の存在だ。</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">風のエレメンタル</string>
@@ -72,7 +72,7 @@
     <string name="Anesthesia_Name">麻酔</string>
     <string name="Ankh_Info">この古代の不死のシンボルは、死後に蘇る能力を与える。復活すると、装備していないアイテムはすべて失われる。</string>
     <string name="Ankh_Name">アンク</string>
-    <string name="AntiEntropy_Txt">反エントロピーの%s</string>
+    <string name="AntiEntropy_Txt">反エントロピーの{0}</string>
     <string name="ArmorKit_ACAplly">適応する</string>
     <string name="ArmorKit_Info">この小さなツールと材料キットを使えば、誰でもどんな鎧でも \&quot;エピック・アーマー \&quot;に作り変えることができる。\&quot;エピック・アーマー \&quot;は元の鎧の特性はそのままに、着用者のクラスに応じて特別な能力を発揮する。仕立てや革細工、鍛冶の技術は必要ない。</string>
     <string name="ArmorKit_Name">アーマーキット</string>
@@ -340,7 +340,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">この平たく曲がった木製の投擲武器を敵に投げると、投げた人の手に戻る。</string>
     <string name="Boomerang_Name">ブーメラン</string>
-    <string name="Bounce_Txt">弾性の %s</string>
+    <string name="Bounce_Txt">弾性の {0}</string>
     <string name="Bow_Info1">これは射撃武器だ。至近距離ではエルフ以外には役に立たない。弓を装備すると矢を射ることができる。</string>
     <string name="Bowknot_Info">かわいらしいピンクのキラキラしたリボンを結び、ヘアピンにつけたもの。</string>
     <string name="Bowknot_Name">蝶結び</string>
@@ -675,7 +675,7 @@
     <string name="DeepSnail_Name_Objective">深層カタツムリ</string>
     <string name="DeferedDamageBuff_Info">痛みが鈍り、一度に受けるダメージが減った。残されたダメージ%d</string>
     <string name="DeferedDamageBuff_Name">遅延ダメージ（%d）</string>
-    <string name="DeferedDamage_Killed_Txt">%s はあなたを殺した...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} はあなたを殺した...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">ディバウアー</string>
     <string name="DewVial_ACDRINK">飲む</string>
@@ -691,7 +691,7 @@
     <string name="DieHardBuff_Name">ダイハード</string>
     <string name="DieHardSpell_Info">一時的に再生力が高まり、本物のダイハードになれる。</string>
     <string name="DieHardSpell_Name">ダイハード</string>
-    <string name="Displacement_Txt">追放の %s</string>
+    <string name="Displacement_Txt">追放の {0}</string>
     <string name="DoctorArmor_Info">この瘟疫の医者の鎧は「ミアズマの雲」能力を使用できるようにし、敵を毒害し、弱体化させ、混乱させる有毒ガスを放出する。マスクで保護された医者は、これらの効果に対して免疫を持つ。</string>
     <string name="DoctorArmor_Name">医者の衣装</string>
     <string name="DoctorArmor_NotDoctor">この鎧は瘟医生だけが使えます！</string>
@@ -770,18 +770,18 @@
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">この武器は特殊な金属合金でできており、通常の短剣に比べてかなり軽い。</string>
     <string name="ElvenDagger_Name">エルフの短剣</string>
-    <string name="EncumbranceBuff_CharAct_1">%sをまともに振り回すには力が足りない。</string>
-    <string name="EncumbranceBuff_CharAct_2">この %sは重すぎて効果的に使えない。</string>
-    <string name="EncumbranceBuff_CharAct_3">%sを使えるようになるには、もっと力をつけないといけない。</string>
-    <string name="EncumbranceBuff_CharAct_4">%sを完全に使いこなすだけの力はない。</string>
-    <string name="EncumbranceBuff_CharAct_5">%sは今の自分には手に余るようだ。</string>
-    <string name="EncumbranceBuff_Info">%sを効果的に使うには力が足りない。</string>
+    <string name="EncumbranceBuff_CharAct_1">{0}をまともに振り回すには力が足りない。</string>
+    <string name="EncumbranceBuff_CharAct_2">この {0}は重すぎて効果的に使えない。</string>
+    <string name="EncumbranceBuff_CharAct_3">{0}を使えるようになるには、もっと力をつけないといけない。</string>
+    <string name="EncumbranceBuff_CharAct_4">{0}を完全に使いこなすだけの力はない。</string>
+    <string name="EncumbranceBuff_CharAct_5">{0}は今の自分には手に余るようだ。</string>
+    <string name="EncumbranceBuff_Info">{0}を効果的に使うには力が足りない。</string>
     <string name="EncumbranceBuff_Name">重荷</string>
     <string name="EnslavedSoul_Desc">この幽霊のような幻影は、ほとんど透けて見える。頭蓋骨のように見えるが、ときどき一瞬、苦痛と苦しみに満ちた顔が現れる。</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">奴隷の魂</string>
     <string name="EnslavedSoul_Name_Objective">奴隷の魂</string>
-    <string name="Entanglement_Txt">根付く %s</string>
+    <string name="Entanglement_Txt">根付く {0}</string>
     <string name="EquipableItem_ACEquip">装備する</string>
     <string name="EquipableItem_ACUnequip">装備解除</string>
     <string name="EquipableItem_Unequip">呪われた {0:obj} は外すことが出来ない！</string>
@@ -1419,7 +1419,7 @@
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">傭兵</string>
     <string name="MercenaryNPC_Name_Objective">傭兵</string>
-    <string name="Metabolism_Txt">代謝の %s</string>
+    <string name="Metabolism_Txt">代謝の {0}</string>
     <string name="MiasmaGas_Info">吸うと毒し、弱め、方向を狂わせる有害な瘴気。</string>
     <string name="MimicAmulet_Desc">冒険者人生で最も輝かしい瞬間が、罠だったことが判明したのだ。</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1493,7 +1493,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Moongrace_Desc">これらの植物は少数で生育しており、天然の魔法の源として知られている。</string>
     <string name="Moongrace_Name">ムーングレース</string>
     <string name="Movement_Speed">移動速度</string>
-    <string name="Multiplicity_Txt">多重の %s</string>
+    <string name="Multiplicity_Txt">多重の {0}</string>
     <string name="Mushroom_Eat_Message">変な味がする！</string>
     <string name="MysteryMeat_Info">食べるのは自己責任で！</string>
     <string name="MysteryMeat_Info1">熱い！</string>
@@ -1654,7 +1654,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="PlagueDoctor_Name">ペストドクター</string>
     <string name="PlagueDoctor_Name_Objective">ペストドクター</string>
     <string name="Plant_ACPlant">植える</string>
-    <string name="Plant_Info">この種を%1$sを育てたい場所に投げる。%2$s</string>
+    <string name="Plant_Info">この種を{0}を育てたい場所に投げる。{1}</string>
     <string name="Plant_Seed">%s の種</string>
     <string name="PlateArmor_Desc">巨大な金属板をつなぎ合わせた鎧は、その驚異的な重量に耐えられるだけの強さを持つ冒険者に、比類なき防御力を提供する。</string>
     <string name="PlateArmor_Name">プレートアーマー</string>
@@ -1684,7 +1684,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Possess_Name">憑依</string>
     <string name="Possess_Possessed">{0}はあなたの命令を待っている</string>
     <string name="Possess_PossessionFailed">{0}の意志は強すぎる</string>
-    <string name="Potential_Txt">感電の %s</string>
+    <string name="Potential_Txt">感電の {0}</string>
     <string name="PotionBelt_Info">この丈夫な革製のベルトは、霜による粉砕からポーションを守りながら、すべてのポーションを収納することができる。</string>
     <string name="PotionBelt_Name">ポーションベルト</string>
     <string name="PotionOfExperience_Info">幾多の戦いの経験を液体にしたこの飲み物は、あなたの経験値を一気に引き上げてくれるだろう。</string>
@@ -1868,7 +1868,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="RingOfStoneWalking_Name">石血のリング</string>
     <string name="RingOfThorns_Info">このリングには本物の棘はないが、攻撃してきた敵へダメージの何割かを返すことが出来る。このリングをアップグレードしても、追加のボーナスは得られない。</string>
     <string name="RingOfThorns_Name">いばらのリング</string>
-    <string name="Ring_BuffKnown">これは %s だ</string>
+    <string name="Ring_BuffKnown">これは {0} だ</string>
     <string name="Ring_Gems_0">ダイアモンド</string>
     <string name="Ring_Gems_1">オパール</string>
     <string name="Ring_Gems_10">クォーツ</string>
@@ -2251,7 +2251,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">生ける彫像</string>
     <string name="Statue_Name_Objective">生ける彫像</string>
-    <string name="Stench_Txt">悪臭の %s</string>
+    <string name="Stench_Txt">悪臭の {0}</string>
     <string name="StoneBloodBuff_Info">血は石に変わり、近くの壁と融合して壁の通過がはるかに容易になるが、その代償は大きい。</string>
     <string name="StoneBloodBuff_Name">石血</string>
     <string name="Str_lose">力 -1</string>
@@ -2400,7 +2400,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="VileEssence_Info">敗れた敵から収穫された腐敗の濃縮エッセンス。この闇の物質は凶悪なエネルギーを脈動させ、錬金術の過程で高く評価される。</string>
     <string name="VileEssence_Name">邪悪なエッセンス</string>
     <string name="Viscosity_Status">遅延%d</string>
-    <string name="Viscosity_Txt">遅延の %s</string>
+    <string name="Viscosity_Txt">遅延の {0}</string>
     <string name="VkPlayLink_desc">VK PlayでPC版Remixed Pixel Dungeonを購入しましたか？同じVK IDでサインインすると、このモバイル版の広告が無効になります。</string>
     <string name="VkPlayLink_done">完了！%sまで広告が無効になります。</string>
     <string name="VkPlayLink_doneDesktop">完了！アカウントがリンクされました。モバイル版で同じVK IDでサインインすると、そちらの広告が無効になります。</string>

@@ -19,8 +19,6 @@
 # debug endpoints / JSON API - out of scope per ticket
 # debug endpoints / JSON API - out of scope per ticket
 # debug endpoints / JSON API - out of scope per ticket
-RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/Char.java::Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB), Utils.indefinite(getName()), Dungeon.depth)
-RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/CharUtils.java::Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB), Utils.indefinite(attacker.getName()), Dungeon.depth)
 RemixedDungeon/src/main/java/com/watabou/pixeldungeon/actors/mobs/Mob.java::String.format( "actor %s really confused! states=%s enemy=%s enemyValid=%s humanoid=%s items=%d wands=%d speed=%.3f buffs=[%s]", getEntityKind(), tags, enemy == null ? "null" : enemy.getEntityKind(), enemy == null ? "null" : enemy.valid(), isHumanoid(), getBelongings().itemCount(), getBelongings().wandCount(), (double) speed(), buffNames.toString())
 RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java::Nlg.msg("Weapon_Identify", Dungeon.hero.getGender(), this, toString())
 RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/EquipableItem.java::Utils.format("%s: \"%d\"", super.toString(), STR)
@@ -30,8 +28,6 @@ RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.for
 RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.format(TXT_TO_STRING_LVL, name(), level())
 RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.format(TXT_TO_STRING_X, name(), quantity())
 RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/Item.java::Utils.format(TXT_TO_STRING, name())
-RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java::Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.GLYPH),name(), Dungeon.depth)
-RemixedDungeon/src/main/java/com/watabou/pixeldungeon/items/armor/Glyph.java::Nlg.msg("Char_Kill", gender, name())
 RemixedDungeon/src/main/java/com/watabou/pixeldungeon/scenes/InterlevelScene.java::GLog.w("LevelChanger error: %s", e.toString())
 RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/windows/ScriptedWindow.java::GLog.w("Window layout overflow: %s", sb.toString().trim())
 RemixedDungeon/src/main/java/com/nyrds/pixeldungeon/game/GameLoop.java::GLog.w("UI task failed: %s", t.toString())

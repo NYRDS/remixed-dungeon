@@ -87,10 +87,10 @@ public class Glyph extends KindEnchantment implements Doom, Nlg.Formed {
 	@Override
 	public void onHeroDeath() {
 		Badges.validateDeathFromGlyph();
-		Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.GLYPH),name(), Dungeon.depth));
-		// the glyph has a name, not a Char gender: the kind may still carry a
-		// <Kind>_Gender, the neuter verb is the fallback over a compound name
-		int gender = Utils.genderFromString(StringsManager.getVar(getEntityKind() + "_Gender"));
-		GLog.n(Nlg.msg("Char_Kill", gender, name()));
+		// the glyph entity goes into the slots: the compound name renders
+		// through nameForm, and Char_Kill reads its gender from features()
+		// (the <Kind>_Gender of the kind, neuter fallback)
+		Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.GLYPH),this, Dungeon.depth));
+		GLog.n(Nlg.msg("Char_Kill", this));
 	}
 }

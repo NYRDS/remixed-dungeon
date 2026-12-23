@@ -65,7 +65,9 @@ function infoItem.showHeap(heap)
         info  = RPD.textById("WndInfoItem_Remains")
     elseif t == RPD.Heap.Type.CRYSTAL_CHEST then
         title = RPD.textById("WndInfoItem_CrystalChest")
-        info  = RPD.format("WndInfoItem_Inside", RPD.JavaUtils:indefinite(heap:peek():name()))
+        -- the item entity: en asks {0:indef} for its a/an, the other locales
+        -- render the plain name
+        info  = RPD.format("WndInfoItem_Inside", heap:peek())
     else
         title = RPD.textById("WndInfoItem_LockedChest")
         info  = RPD.textById("WndInfoItem_WontKnow") .. " " .. RPD.textById("WndInfoItem_NeedKey")

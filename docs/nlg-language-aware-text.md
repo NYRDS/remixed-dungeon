@@ -581,57 +581,69 @@ names), `King.lua:152` / `Tengu.lua:122` / `Imp.lua` hero-class titles,
 ### F - buffs and spells as formed entities (bd aksl)
 
 `Buff` implements `Nlg.Formed`: `nameForm(role)` =
-`Nlg.entityForm(getEntityKind(), name(), role, features())`, features from
-`<Kind>_Gender` (the seam bd un1x repoints later), name from the existing
-`name()` (script hook included). `Spell` does not: its three sentence sites
+`Nlg.entityForm(getEntityKind() + "Buff", name(), role, features())` - the
+`Buff` suffix matches the name id convention (`OozeBuff_Name`) and keeps a
+buff kind from colliding with a being kind; features from `<Kind>_Gender`
+(the seam bd un1x repoints later), name from the existing `name()` (script
+hook included). `Spell` does not: its three sentence sites
 (`Spells_NotTooFast/NotInOwnBody/NotEnoughSP`) are bare `{0}`/printf slots
 that need no form; it joins when a template asks for a role. The call-site
 rule is unchanged - the entity goes into the slot, never `name()`:
 
-- `Glyph.onHeroDeath` passes `this` (the compound, see G).
 - `KindRingBuff` passes the ring entity; en's `Ring_BuffKnown` becomes
   `{0:indef}` (the en derivation renders the same "a/an" the template used to
   bake); the locales with the article baked into their translation keep their
   shape until item gender data lands (bd tppc/cpoj).
-- The lua buff death reports (`Ooze.lua`, `DeferedDamage_Killed_Txt`,
-  `Encumbrance.lua`, `UnsuitableItem.lua`) pass the buff / glyph compound /
-  armor entity through `RPD.format` slot templates; `DeferedDamage`'s
-  `JavaUtils:format` printf composition is retired.
-- `Encumbrance.lua` yells passed the armor **entity** into a printf `%s` -
-  which rendered `Item.toString()` (level decoration included) into a
-  spoken sentence; the phrases become `{0}` slot templates and render the
-  plain name.
+- `Ooze.lua` renders its death line through `RPD.format("Ooze_Death", buff)`
+  - the buff entity, not `buff:name()`.
+- The `Encumbrance.lua` lines are slot templates: the yells had passed the
+  armor **entity** into a printf `%s` - which rendered `Item.toString()`
+  (level decoration included) into a spoken sentence; the phrases are `{0}`
+  templates and render the plain name, and tr's three accusative lines
+  dropped their hardcoded `\'i` suffix for the `{0:obj}` rule (the rule
+  harmonizes the vowel, the hardcoded suffix could not). pl's
+  "władać {0}" stays a bare slot until pl stores instrumentals for armor
+  (bd 3hr2), and `EncumbranceBuff_CharAct_5` gained its missing space
+  ("{0}to" -> "{0} to" - the glue defect the sweep exposed once the line was
+  swept). `UnsuitableItem.lua` needs nothing: its `UnsuitableItemBuff_Info`
+  id exists in no locale (dead id, bd cpoj note).
+- `DeferedDamage_Killed_Txt` is a `{0}` template (was printf); the compound
+  glyph name string flows through the bare slot as before.
 
 ### G - compound names (bd j65i)
 
-A glyph name is two nouns - `<Kind>_Txt` builds it over the carrier armor
-("leather armor of viscosity"), and a sentence may ask the compound for a
-case ("Zabity przez <zbroję cierpienia>"). The mechanism is a **compound
-`Formed`**, not a wider slot shape:
+A glyph name is two nouns - `<Kind>_Txt` builds it over the carrier word
+("glyph of viscosity"), and a sentence may ask the compound for a case
+("Zabity przez <glif cierpienia>"). The research found the mechanism already
+in place: `Glyph` implements `Formed`, and `Nlg.entityForm` - stored
+`<Kind>_Name_<Role>` first, then the language rules over the last word -
+**is** the compound resolution: the synthetic languages (ru/uk/pl) store the
+whole compound per role, the suffixing languages (tr/hu/ko) build their
+templates carrier-last, so the last-word rule answers the head, and the
+analytic ones need no case. What was missing and shipped:
 
-- `Nlg.compound(Formed carrier, String kind)` returns a `Formed` whose
-  `nameForm(role)` first checks the stored `<Kind>_Name_<Role>` (a mod or a
-  language may store the whole compound), then renders the `<Kind>_Txt`
-  template with `carrier.nameForm(role)` in the `{0}` slot - the case goes to
-  the head noun, the tail is the per-locale template's business. The
-  compound's features are the carrier's (head noun).
-- `Glyph.nameForm` switches from the generic last-word `entityForm` path to
-  the compound resolution (last-word inflection answers the tail, but the
-  head governs).
-- The `<Kind>_Txt` strings become slot templates (`{0}` at minimum) - the
-  locales that need a case on the carrier write the role into their template
-  (`{0:gen}` for tr's "kalkanın ayırıcılığı"), and the fr/tr tail defects
-  (fr's agreeing adjective always feminine, tr's glued possessor suffix
-  ignoring vowel harmony) become template-shape fixes for the translation
-  task, not guesswork in code.
+- The `<Kind>_Txt` strings are slot templates now (`{0}` at minimum, all 22
+  locales) - a printf template can never carry a slot, so the conversion is
+  what makes a compound localizable; render is byte-identical (the bare
+  `{0}` takes the carrier word as before).
+- `Glyph.onHeroDeath` passes the glyph entity into `ResultDescriptions_Glyph`
+  and `Char_Kill` - the compound renders through `nameForm` (stored forms
+  and rules apply), and `Char_Kill` reads the agreement gender from
+  `features()` instead of a hand-read `<Kind>_Gender`.
+- The fr/tr tail defects (fr's agreeing adjective always feminine
+  "visqueuse", tr's glued possessor suffix `Ayırıcılığın {0}ı` ignoring
+  vowel harmony) are data shapes, not code gaps - the translation task
+  rewrites those templates when it fills the compound forms (bd 3hr2). tr's
+  shape is correct for every shipped armor name (all consonant-final); the
+  reopen trigger is a vowel-final armor name, and then tr asks for a
+  `{0:poss}`-style rule (noun + 3rd-person possessive suffix).
 - **Which gender do the enchantment 3-forms express?** The carrier's. The ru
   data proves it: `Fire_Name_0/1/2` are "Искрящее/Искрящий/Искрящая" -
   neuter/masculine/feminine forms of an adjective agreeing with the weapon
   word; the enchantment itself has no gender. The compound enchantment name
-  inherits the weapon's features, and `Enchantment` gains the same compound
-  `Formed` (its `txtName[gender]` array is the template, the weapon the
-  carrier) the day a sentence asks an enchantment for a case - its only live
-  sites are name builders today.
+  inherits the weapon's features; `Enchantment` keeps only its name builders
+  today (no sentence site passes an enchantment entity), and gains the
+  `Glyph`-shaped `nameForm` the day one appears.
 
 ### The kill descriptions lose `Utils.indefinite` (bd lvxv scope 1)
 
@@ -639,13 +651,17 @@ The death-cause lines pass the killer **entity**; each locale's
 `ResultDescriptions_Mob` template carries the role its grammar wants:
 `{0:indef}` where the article languages store being indef forms
 (en derives "a/an" at run time - the render is byte-identical to today),
-`{0:obj}` in pl ("przez" + the stored accusative) and tr/hu/ko (the regular
-suffix rules), the bare `{0}` in ru/uk (a parenthetical apposition) and
-everywhere else. `Char.java`, `CharUtils.java` and the lua
-`Skeleton.lua`/`infoItem.lua` sites stop building "a/an" strings in code;
-`Utils.indefinite` keeps only the mod-facing definition. `Seed.java`
-(`Plant_Info`) becomes the first `Nlg.formed` call site - the plant name is
-not an entity, but it is a noun phrase and en asks it for `indef`.
+`{0:obj}` in pl ("przez" + the stored accusative), the bare `{0}` in ru/uk
+(a parenthetical apposition) and everywhere else (tr's "tarafından" needs no
+case, ko carries its particle, el keeps its colon list). `Utils.indefinite`
+was active in EVERY locale - no `Utils_IsIndefinte` gate is set to 0 - so
+every locale received the English "a/an" ("Tué par a rat",
+"Убит монстром (a giant rat)"); the entity switch is a strict improvement
+everywhere. The same shape lands on `Skeleton.lua`, `infoItem.lua`
+(`WndInfoItem_Inside`, en `{0:indef}`) and `Seed.java` (`Plant_Info`, en
+`{0:indef}` - the first `Nlg.formed` call site: the plant name is not an
+entity, but it is a noun phrase). `Utils.indefinite` keeps only the
+mod-facing definition.
 
 ### The boundary (what stays out, and what reopens it)
 
@@ -687,6 +703,17 @@ verified); Korean particle allomorphs by batchim presence (verified).
 The remaining assumed claims are the article grids (fr/it/es/pt/nl/de), each
 backed by the stored `Indef` data the `nlg_forms.py --check` gate verifies
 per being.
+
+### Shipped (bd lvxv round, 2026-12-24)
+
+F, G and the kill-description switch landed on `nlg-language-aware` with the
+sweep hard-green 22/22; the sweep grew the `DeferedDamage_Killed_Txt`,
+`EncumbranceBuff_*` and `Ring_BuffKnown` rows. One extra data fix rode with
+the sweep: the tr `Char_OutParalysis` lost its leftover `\'yı` - the
+{0:obj} rule renders the accusative ("seni") and the hardcoded suffix
+doubled it ("seni'yı"). The `nlg_java_audit` allowlist shrank by four sites
+(Char, CharUtils, both Glyph death slots, KindRingBuff); `Utils.indefinite`
+has no player-facing caller left.
 
 
 

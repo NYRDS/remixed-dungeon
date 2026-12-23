@@ -2705,8 +2705,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         if (isBoss()) {
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.BOSS), this, Dungeon.depth));
         } else {
+            // the killer entity: the {0:indef}/{0:obj} role of the locale
+            // template asks the stored forms and the language rules, no
+            // "a/an" is welded on in code
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB),
-                    Utils.indefinite(getName()), Dungeon.depth));
+                    this, Dungeon.depth));
         }
 
         GLog.n(Nlg.msg("Char_Kill", this));

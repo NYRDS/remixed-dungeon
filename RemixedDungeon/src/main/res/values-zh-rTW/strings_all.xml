@@ -27,7 +27,7 @@
     <string name="Acidic_Name">酸蝕蠍子</string>
     <string name="Acidic_Name_Objective">酸蝕蠍子</string>
     <string name="Actions_Speed">加速等級</string>
-    <string name="Affection_Txt">魅惑 %s</string>
+    <string name="Affection_Txt">魅惑 {0}</string>
     <string name="AirElemental_Desc">風元素是由有生命的氣體構成的飛行元素生物。</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">風元素</string>
@@ -70,7 +70,7 @@
     <string name="Anesthesia_Name">麻醉</string>
     <string name="Ankh_Info">此古老的不朽的象徵可以使您從死亡中復活。但會使您丟失所有未裝備的道具。</string>
     <string name="Ankh_Name">十字架</string>
-    <string name="AntiEntropy_Txt">反熵 %s</string>
+    <string name="AntiEntropy_Txt">反熵 {0}</string>
     <string name="ArmorKit_ACAplly">添上</string>
     <string name="ArmorKit_Info">使用這配件包裡的工具和材料，任何人都能將任意防具打造成 \&quot;史詩護甲\&quot;，它會繼承原護甲的所有屬性，並依據職業為穿戴者提供一個特殊能力。完全無需裁縫、製皮或打鐵。</string>
     <string name="ArmorKit_Name">護甲改造包</string>
@@ -343,7 +343,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">扔出，命中，回手，就是這麼簡單。</string>
     <string name="Boomerang_Name"> 回力鏢</string>
-    <string name="Bounce_Txt">反彈 %s</string>
+    <string name="Bounce_Txt">反彈 {0}</string>
     <string name="Bow_Info1">這是一件遠程武器。除了精靈，其他人無法在近距離正常使用。裝備好弓後，你便能夠發射箭矢。\n\n</string>
     <string name="Bowknot_Info">一個美麗閃亮的粉色絲帶打成了一個結，系在了一個發夾上。</string>
     <string name="Bowknot_Name">蝴蝶結</string>
@@ -682,7 +682,7 @@
     <string name="DeepSnail_Name_Objective">深淵蝸牛</string>
     <string name="DeferedDamageBuff_Info">疼痛已被轉化為緩慢的痛楚，減少了同時受到的傷害。\n剩餘待承受傷害 %d</string>
     <string name="DeferedDamageBuff_Name">Deferred Damage (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s 殺了您……</string>
+    <string name="DeferedDamage_Killed_Txt">{0} 殺了您……</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">吞噬</string>
     <string name="DewVial_ACDRINK">飲下</string>
@@ -698,7 +698,7 @@
     <string name="DieHardBuff_Name">頑固</string>
     <string name="DieHardSpell_Info">會暫時增加你的回復速度，讓你成為真正的死神。</string>
     <string name="DieHardSpell_Name">再起</string>
-    <string name="Displacement_Txt">位移 %s</string>
+    <string name="Displacement_Txt">位移 {0}</string>
     <string name="DoctorArmor_Info">這套瘟疫醫生的盔甲允許使用「毒霧雲」能力，釋放有毒氣體使敵人中毒、虛弱和迷失方向。醫生受到面具保護，對這些效果免疫。</string>
     <string name="DoctorArmor_Name">醫生袍</string>
     <string name="DoctorArmor_NotDoctor">只有瘟疫医生才能使用這套盔甲！</string>
@@ -777,18 +777,18 @@
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">此武器以特製合金製造，故它比一般匕首更輕。</string>
     <string name="ElvenDagger_Name">矮人匕首</string>
-    <string name="EncumbranceBuff_CharAct_1">我沒有足夠的力量來正確使用%s。</string>
-    <string name="EncumbranceBuff_CharAct_2">這個%s太重了，我無法有效地使用它。</string>
-    <string name="EncumbranceBuff_CharAct_3">在我使用%s之前，我需要鍛鍊我的力量。</string>
-    <string name="EncumbranceBuff_CharAct_4">我缺乏力量，無法充分發揮 %s 的潛力。</string>
-    <string name="EncumbranceBuff_CharAct_5">我現在無法承受%s的重量。</string>
-    <string name="EncumbranceBuff_Info">沒有足夠的力量來有效地使用 %s。</string>
+    <string name="EncumbranceBuff_CharAct_1">我沒有足夠的力量來正確使用{0}。</string>
+    <string name="EncumbranceBuff_CharAct_2">這個{0}太重了，我無法有效地使用它。</string>
+    <string name="EncumbranceBuff_CharAct_3">在我使用{0}之前，我需要鍛鍊我的力量。</string>
+    <string name="EncumbranceBuff_CharAct_4">我缺乏力量，無法充分發揮 {0} 的潛力。</string>
+    <string name="EncumbranceBuff_CharAct_5">我現在無法承受{0}的重量。</string>
+    <string name="EncumbranceBuff_Info">沒有足夠的力量來有效地使用 {0}。</string>
     <string name="EncumbranceBuff_Name">負擔</string>
     <string name="EnslavedSoul_Desc">這個幽靈幾乎是透明的。即使它看起來就是一個頭骨，但有那麼幾個瞬間，你能看到上邊浮現出一幅充滿痛苦與折磨的面孔。</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">被奴役的靈魂</string>
     <string name="EnslavedSoul_Name_Objective">被奴役的靈魂</string>
-    <string name="Entanglement_Txt">纏繞 %s</string>
+    <string name="Entanglement_Txt">纏繞 {0}</string>
     <string name="EquipableItem_ACEquip">裝備</string>
     <string name="EquipableItem_ACUnequip">取下</string>
     <string name="EquipableItem_Unequip">您不能取下被詛咒的{0:obj}！</string>
@@ -1428,7 +1428,7 @@
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">僱傭兵</string>
     <string name="MercenaryNPC_Name_Objective">僱傭兵</string>
-    <string name="Metabolism_Txt">代謝 %s</string>
+    <string name="Metabolism_Txt">代謝 {0}</string>
     <string name="MiasmaGas_Info">Una nefa tossica che avvelena, indebolisce e disorienta chi la respira.</string>
     <string name="MimicAmulet_Desc">你冒險旅程中最光榮的時刻原來是個陷阱。</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1502,7 +1502,7 @@
     <string name="Moongrace_Desc">這些植物少量生長，被視為天然魔法的來源。</string>
     <string name="Moongrace_Name">月光草</string>
     <string name="Movement_Speed">移動速度</string>
-    <string name="Multiplicity_Txt">分身 %s</string>
+    <string name="Multiplicity_Txt">分身 {0}</string>
     <string name="Mushroom_Eat_Message"> 那菇味道怪詭異的！</string>
     <string name="MysteryMeat_Info">食用有風險！</string>
     <string name="MysteryMeat_Info1">嗷嗷嗷！好燙啊！！！</string>
@@ -1666,7 +1666,7 @@
     <string name="PlagueDoctor_Name">瘟疫巫醫</string>
     <string name="PlagueDoctor_Name_Objective">瘟疫巫醫</string>
     <string name="Plant_ACPlant">種植</string>
-    <string name="Plant_Info">將這個%1$s種子扔到你想種植的地方。\n\n%2$s</string>
+    <string name="Plant_Info">將這個{0}種子扔到你想種植的地方。\n\n{1}</string>
     <string name="Plant_Seed">%s種子</string>
     <string name="PlateArmor_Desc">這件裝備是由巨大厚重的金屬板焊接而成，讓能夠承受板甲驚人重量的冒險者提供無與倫比的防護。</string>
     <string name="PlateArmor_Name">板甲</string>
@@ -1694,7 +1694,7 @@
     <string name="Possess_Name">靈魂控制</string>
     <string name="Possess_Possessed">{0}正在等待您的命令</string>
     <string name="Possess_PossessionFailed">{0}的自我意識太過強烈</string>
-    <string name="Potential_Txt">電勢 %s</string>
+    <string name="Potential_Txt">電勢 {0}</string>
     <string name="PotionBelt_Info">您可以把許多藥水瓶放在帶邊，以免凍鋒令瓶身碎裂。</string>
     <string name="PotionBelt_Name">藥水腰帶</string>
     <string name="PotionOfExperience_Info">無數傳奇戰鬥的經歷被凝縮為液態，這種藥水能夠瞬間提升你的等級。</string>
@@ -1879,7 +1879,7 @@
     <string name="RingOfStoneWalking_Name">血石戒指</string>
     <string name="RingOfThorns_Info">雖然這枚戒指並沒有真正的荊棘，但當敵人攻擊你時，他們所造成傷害的一小部分會反饋回他們身上。升級這枚戒指不會給予任何額外加成。</string>
     <string name="RingOfThorns_Name">荊棘之戒</string>
-    <string name="Ring_BuffKnown">這是一枚%s</string>
+    <string name="Ring_BuffKnown">這是一枚{0}</string>
     <string name="Ring_Gems_0">鑽石</string>
     <string name="Ring_Gems_1">蛋白石</string>
     <string name="Ring_Gems_10">石英</string>
@@ -2260,7 +2260,7 @@
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">活化石像</string>
     <string name="Statue_Name_Objective">活化石像</string>
-    <string name="Stench_Txt">惡臭 %s</string>
+    <string name="Stench_Txt">惡臭 {0}</string>
     <string name="StoneBloodBuff_Info">血液变成石头，与附近的墙壁融为一体，使穿越它们变得容易得多，但代价是什么。</string>
     <string name="StoneBloodBuff_Name">石中血</string>
     <string name="Str_lose">-1力量</string>
@@ -2409,7 +2409,7 @@
     <string name="VileEssence_Info">從被擊敗的敵人身上的腐敗精華。這種黑暗物質散發著惡意能量，在煉金過程中具有極高的價值。</string>
     <string name="VileEssence_Name">邪惡精華</string>
     <string name="Viscosity_Status">延緩 %d 點傷害</string>
-    <string name="Viscosity_Txt">粘稠 %s</string>
+    <string name="Viscosity_Txt">粘稠 {0}</string>
     <string name="VkPlayLink_desc">在 VK Play 購買了 Remixed Pixel Dungeon PC 版嗎？使用相同的 VK ID 登入，這個手機版的廣告將會被停用。</string>
     <string name="VkPlayLink_done">完成！廣告已停用，直至 %s。</string>
     <string name="VkPlayLink_idle">使用您的 VK ID 登入以連結購買並停用廣告。</string>

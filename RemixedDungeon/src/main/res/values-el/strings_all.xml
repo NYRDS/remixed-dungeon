@@ -28,7 +28,7 @@
     <string name="Acidic_Name">όξινος σκορπιός</string>
     <string name="Acidic_Name_Objective">όξινος σκορπιός</string>
     <string name="Actions_Speed">Επίπεδο φούριας</string>
-    <string name="Affection_Txt">%s σαγήνης</string>
+    <string name="Affection_Txt">{0} σαγήνης</string>
     <string name="AirElemental_Desc">Τα στοιχεία του αέρα είναι ιπτάμενα μαγικά πλάσματα, φτιαγμένα από ζωντανό αέρα.</string>
     <string name="AirElemental_Gender">neuter</string>
     <string name="AirElemental_Name">στοιχείο του αέρα</string>
@@ -71,7 +71,7 @@
     <string name="Anesthesia_Name">Αναισθησία</string>
     <string name="Ankh_Info">Αυτό το αρχαίο σύμβολο αθανασίας σού επιτρέπει να επιστρέψεις στη ζωή μετά τον θάνατο. Με την ανάσταση, όλα τα μη εξοπλισμένα αντικείμενα χάνονται.</string>
     <string name="Ankh_Name">ανκχ</string>
-    <string name="AntiEntropy_Txt">%s αντι-εντροπίας</string>
+    <string name="AntiEntropy_Txt">{0} αντι-εντροπίας</string>
     <string name="ArmorKit_ACAplly">ΕΦΑΡΜΟΓΗ</string>
     <string name="ArmorKit_Info">Με αυτή τη συλλογή εργαλείων και υλικών, οποιοσδήποτε μπορεί να μετατρέψει μια κοινή πανοπλία σε επική. Αυτή θα διατηρήσει όλες τις ιδιότητες της αυθεντικής, αλλά θα προσφέρει και μια ειδική ικανότητα στον χρήστη που διαφέρει ανάλογα με την κλάση του. Δεν απαιτούνται γνώσεις ραπτικής, βυρσοδεψίας ή σιδηρουργικής.</string>
     <string name="ArmorKit_Name">εργαλειοθήκη πανοπλίας</string>
@@ -339,7 +339,7 @@
     <string name="Boomerang_Gender">neuter</string>
     <string name="Boomerang_Info">Αφού ριχθεί στον εχθρό, αυτό το κυρτό ξύλινο όπλο ρίψης θα επιστρέψει στα χέρια του χρήστη.</string>
     <string name="Boomerang_Name">μπούμερανγκ</string>
-    <string name="Bounce_Txt">%s εκτροπής</string>
+    <string name="Bounce_Txt">{0} εκτροπής</string>
     <string name="Bow_Info1">Αυτό είναι ένα όπλο απόστασης. Σε απόσταση επαφής, είναι άχρηστο για τον οποιονδήποτε εκτός από τα Ξωτικά. Μπορείς να εξαπολύεις βέλη με αυτό εφόσον το έχεις εξοπλισμένο.\n\n</string>
     <string name="Bowknot_Info">Μια όμορφη, ροζ, φανταχτερή κορδέλα, δεμένη σε κόμπο και τοποθετημένη σε μια καρφίτσα για τα μαλλιά.</string>
     <string name="Bowknot_Name">Κορδέλα</string>
@@ -673,7 +673,7 @@
     <string name="DeepSnail_Name_Objective">θαλάσσιο σαλιγκάρι</string>
     <string name="DeferedDamageBuff_Info">Ο πόνος έχει γίνει σταδιακός και η ζημιά δεν λαμβάνεται όλη απευθείας.\nΖημιά που απομένει να ληφθεί: %d</string>
     <string name="DeferedDamageBuff_Name">Αναβεβλημένη ζημιά (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">Η %s σε εξόντωσε...</string>
+    <string name="DeferedDamage_Killed_Txt">Η {0} σε εξόντωσε...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Καταβρόχθιση</string>
     <string name="DewVial_ACDRINK">ΠΙΕΣ</string>
@@ -689,7 +689,7 @@
     <string name="DieHardBuff_Name">Σκληρός για να πεθάνει</string>
     <string name="DieHardSpell_Info">Θα αυξήσει προσωρινά την αναζωογόνησή σου και θα σε κάνει πολύ σκληρό για να πεθάνεις.</string>
     <string name="DieHardSpell_Name">Σκληρός για να πεθάνει</string>
-    <string name="Displacement_Txt">%s εκτοπισμού</string>
+    <string name="Displacement_Txt">{0} εκτοπισμού</string>
     <string name="DoctorArmor_Info">Αυτή η πανοπλία του γιατρού της πανούκλας επιτρέπει τη χρήση της ικανότητας \&quot;Σύννεφο Μιάσματος\&quot;, το οποίο απελευθερώνει ένα τοξικό αέριο που δηλητηριάζει, αποδυναμώνει και αποπροσανατολίζει τους εχθρούς. Ο γιατρός, προστατευμένος από τη μάσκα του, είναι άνοσος σε αυτές τις επιδράσεις.</string>
     <string name="DoctorArmor_Name">Ενδυμασία Γιατρού</string>
     <string name="DoctorArmor_NotDoctor">Μόνο οι γιατροί της πανούκλας μπορούν να χρησιμοποιήσουν αυτή την πανοπλία!</string>
@@ -768,18 +768,18 @@
     <string name="ElvenDagger_Gender">neuter</string>
     <string name="ElvenDagger_Info">Αυτό το όπλο είναι φτιαγμένο από ένα ειδικό κράμα μετάλλων, κάτι που το κάνει πολύ ελαφρύτερο από ένα κανονικό στιλέτο.</string>
     <string name="ElvenDagger_Name">στιλέτο ξωτικών</string>
-    <string name="EncumbranceBuff_CharAct_1">Δεν έχω αρκετή δύναμη για να κρατήσω καλά το εφόδιο (%s).</string>
-    <string name="EncumbranceBuff_CharAct_2">Αυτό το εφόδιο (%s) μού είναι πολύ βαρύ για να το χρησιμοποιήσω αποτελεσματικά.</string>
-    <string name="EncumbranceBuff_CharAct_3">Πρέπει να δουλέψω με τη δύναμή μου για να χρησιμοποιήσω το εφόδιο (%s).</string>
-    <string name="EncumbranceBuff_CharAct_4">Μου λείπει η δύναμη για να αξιοποιήσω το εφόδιο (%s) πλήρως.</string>
-    <string name="EncumbranceBuff_CharAct_5">Το εφόδιο (%s) είναι πολύ βαρύ για να το αντέξω.</string>
-    <string name="EncumbranceBuff_Info">Μη επαρκής δύναμη για την αποτελεσματική χρήση του εφοδίου «%s».</string>
+    <string name="EncumbranceBuff_CharAct_1">Δεν έχω αρκετή δύναμη για να κρατήσω καλά το εφόδιο ({0}).</string>
+    <string name="EncumbranceBuff_CharAct_2">Αυτό το εφόδιο ({0}) μού είναι πολύ βαρύ για να το χρησιμοποιήσω αποτελεσματικά.</string>
+    <string name="EncumbranceBuff_CharAct_3">Πρέπει να δουλέψω με τη δύναμή μου για να χρησιμοποιήσω το εφόδιο ({0}).</string>
+    <string name="EncumbranceBuff_CharAct_4">Μου λείπει η δύναμη για να αξιοποιήσω το εφόδιο ({0}) πλήρως.</string>
+    <string name="EncumbranceBuff_CharAct_5">Το εφόδιο ({0}) είναι πολύ βαρύ για να το αντέξω.</string>
+    <string name="EncumbranceBuff_Info">Μη επαρκής δύναμη για την αποτελεσματική χρήση του εφοδίου «{0}».</string>
     <string name="EncumbranceBuff_Name">Επιβάρυνση</string>
     <string name="EnslavedSoul_Desc">Σχεδόν βλέπεις διαμέσω αυτής της φασματικής παρουσίας. Αν και μοιάζει με κρανίο, ενίοτε εμφανίζεται για μισό δευτερόλεπτο ένα πρόσωπο γεμάτο οδύνη και βάσανα.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">υποδουλωμένη ψυχή</string>
     <string name="EnslavedSoul_Name_Objective">υποδουλωμένη ψυχή</string>
-    <string name="Entanglement_Txt">%s περιτύλιξης</string>
+    <string name="Entanglement_Txt">{0} περιτύλιξης</string>
     <string name="EquipableItem_ACEquip">ΕΞΟΠΛΙΣΕ</string>
     <string name="EquipableItem_ACUnequip">ΑΦΟΠΛΙΣΕ</string>
     <string name="EquipableItem_Unequip">Δεν μπορείς να αφαιρέσεις το καταραμένο εφόδιο ({0:obj})!</string>
@@ -1410,7 +1410,7 @@
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">μισθοφόρος</string>
     <string name="MercenaryNPC_Name_Objective">μισθοφόρος</string>
-    <string name="Metabolism_Txt">%s μεταβολισμού</string>
+    <string name="Metabolism_Txt">{0} μεταβολισμού</string>
     <string name="MiasmaGas_Info">Ένα τοξικό σφάλμα που δηλητηριάζει, αποweakens και μπερδεύει αυτούς που το αναπνέουν.</string>
     <string name="MimicAmulet_Desc">Η πιο ένδοξη στιγμή της περιπέτειάς σου δεν ήταν παρά μια ύπουλη παγίδα.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1485,7 +1485,7 @@
     <string name="Moongrace_Desc">Αυτά τα φυτά μεγαλώνουν σε μικρούς αριθμούς και είναι γνωστά ως πηγές φυσικής μαγείας.</string>
     <string name="Moongrace_Name">σεληνόχρισμα</string>
     <string name="Movement_Speed">Ταχύτητα κίνησης</string>
-    <string name="Multiplicity_Txt">%s πολλαπλασιασμού</string>
+    <string name="Multiplicity_Txt">{0} πολλαπλασιασμού</string>
     <string name="Mushroom_Eat_Message">Το μανιτάρι είχε παράξενη γεύση!</string>
     <string name="MysteryMeat_Info">Φά\' το με δική σου ευθύνη!</string>
     <string name="MysteryMeat_Info1">Αχ, καίει!</string>
@@ -1646,7 +1646,7 @@
     <string name="PlagueDoctor_Name">γιατρός της πανούκλας</string>
     <string name="PlagueDoctor_Name_Objective">γιατρός της πανούκλας</string>
     <string name="Plant_ACPlant">ΦΥΤΕΨΕ</string>
-    <string name="Plant_Info">Πέτα τον σπόρο στο σημείο που θέλεις να φυτρώσει %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Πέτα τον σπόρο στο σημείο που θέλεις να φυτρώσει {0}.\n\n{1}</string>
     <string name="Plant_Seed">σπόρος από %s</string>
     <string name="PlateArmor_Desc">Η πανοπλία αποτελείται από τεράστιες μεταλλικές πλάκες ενωμένες μεταξύ τους. Προσφέρει απαράμιλλη προστασία σε κάθε δυνατό εξερευνητή που θα αντέξει το τεράστιο βάρος της.</string>
     <string name="PlateArmor_Name">μεταλλική πανοπλία</string>
@@ -1674,7 +1674,7 @@
     <string name="Possess_Name">Κατοχή</string>
     <string name="Possess_Possessed">- {0} σε αναμονή για τις διαταγές σου</string>
     <string name="Possess_PossessionFailed">Η θέληση του στόχου ({0}) είναι πολύ ισχυρή.</string>
-    <string name="Potential_Txt">%s δυναμικού</string>
+    <string name="Potential_Txt">{0} δυναμικού</string>
     <string name="PotionBelt_Info">Αυτή η στιβαρή δερμάτινη ζώνη αποθηκεύει όλα σου τα φίλτρα. Αποτρέπει το σπάσιμο των φίλτρων εξ αιτίας του κρύου.</string>
     <string name="PotionBelt_Name">ζώνη φίλτρων</string>
     <string name="PotionOfExperience_Info">Εξιστορημένες εμπειρίες από πληθώρα μαχών, συμπυκνωμένες σε υγρή μορφή. Αυτό το ποτό θα αυξήσει άμεσα το επίπεδο εμπειρίας σου.</string>
@@ -1860,7 +1860,7 @@
     <string name="RingOfStoneWalking_Name">δαχτυλίδι πετρώδους αίματος</string>
     <string name="RingOfThorns_Info">Αν και το δαχτυλίδι δεν έχει πραγματικά αγκάθια, ο εχθρός που σου επιτίθεται τραυματίζεται με ένα ποσοστό της προκληθείσας ζημιάς. Η αναβάθμιση του δαχτυλιδιού δεν παρέχει κάποιο όφελος.</string>
     <string name="RingOfThorns_Name">δαχτυλίδι των αγκαθιών</string>
-    <string name="Ring_BuffKnown">Αυτό είναι ένα %s</string>
+    <string name="Ring_BuffKnown">Αυτό είναι ένα {0}</string>
     <string name="Ring_Gems_0">διαμαντιού</string>
     <string name="Ring_Gems_1">οπάλιου</string>
     <string name="Ring_Gems_10">χαλαζία</string>
@@ -2240,7 +2240,7 @@
     <string name="Statue_Gender">neuter</string>
     <string name="Statue_Name">κινούμενο άγαλμα</string>
     <string name="Statue_Name_Objective">κινούμενο άγαλμα</string>
-    <string name="Stench_Txt">%s μπόχας</string>
+    <string name="Stench_Txt">{0} μπόχας</string>
     <string name="StoneBloodBuff_Info">Το αίμα γίνεται πετρώδες και συγχωνεύεται με τους γύρω τοίχους. Αυτό κάνει ευκολότερη τη διάσχιση των τοίχων... αλλά με τι τίμημα;</string>
     <string name="StoneBloodBuff_Name">Πετρώδες αίμα</string>
     <string name="Str_lose">-1 δύναμη</string>
@@ -2388,7 +2388,7 @@
     <string name="VileEssence_Info">Ένα συγκεντρωμένο άκρο κακοήθειας που συλλέγεται από έναν νικημένο εχθρό. Η μαύρη αυτή ουσία δονείται με κακόβουλη ενέργεια και χρησιμοποιείται ευρέως σε αλχημικές διαδικασίες.</string>
     <string name="VileEssence_Name">Ασθενές Ουσία</string>
     <string name="Viscosity_Status">Αναβεβλημένη %d</string>
-    <string name="Viscosity_Txt">%s αναβλητικότητας</string>
+    <string name="Viscosity_Txt">{0} αναβλητικότητας</string>
     <string name="VkPlayLink_desc">Αγοράσατε το Remixed Pixel Dungeon για PC στο VK Play; Συνδεθείτε με το ίδιο VK ID και οι διαφημίσεις σε αυτή την κινητή έκδοση θα απενεργοποιηθούν.</string>
     <string name="VkPlayLink_doneDesktop">Ολοκληρώθηκε! Ο λογαριασμός συνδέθηκε. Συνδεθείτε με το ίδιο VK ID στη κινητή έκδοση για να απενεργοποιήσετε τις διαφημίσεις εκεί.</string>
     <string name="VkPlayLink_failed">Δεν ήταν δυνατή η επιβεβαίωση της αγοράς. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά.</string>

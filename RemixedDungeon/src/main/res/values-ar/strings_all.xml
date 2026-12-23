@@ -198,7 +198,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">عند رميها على العدو، سيعود هذا القذيفة الخشبية المسطحة والمقوسة إلى يد راميها.</string>
     <string name="Boomerang_Name">مرجلة</string>
-    <string name="Bounce_Txt">%s من الارتداد</string>
+    <string name="Bounce_Txt">{0} من الارتداد</string>
     <string name="Bow_Info1">هذا سلاح بعيد المدى. لا يفيد أحدًا إلا الجنّيات في المدى القريب جدًا. امتلاك قوس مسلّح يتيح لك إطلاق السهام.\n\n</string>
     <string name="Bowknot_Info">شريط وردي لامع جميل مربوط بعقدة ومثبت بدبوس شعر.</string>
     <string name="Bowknot_Name">عقدة قوس</string>
@@ -401,7 +401,7 @@
     <string name="DieHardBuff_Name">الموت الصعب</string>
     <string name="DieHardSpell_Info">سيزيد مؤقتاً من تجديدك مما يجعلك قوياً حقاً.</string>
     <string name="DieHardSpell_Name">موت صعب</string>
-    <string name="Displacement_Txt">%s الإزاحة</string>
+    <string name="Displacement_Txt">{0} الإزاحة</string>
     <string name="DoctorArmor_Info">تسمح هذه الدروع الخاصة بطبيب الطاعون باستخدام قدرة \&quot;سحابة الميزما\&quot;، التي تطلق غازاً ساماً يسمم ويضعف ويشوش الأعداء. الطبيب، المحمي بقناعه، منيع ضد هذه التأثيرات.</string>
     <string name="DoctorArmor_Name">ثوب الطبيب</string>
     <string name="DoctorSpecial">سحابة الميسما</string>
@@ -445,9 +445,9 @@
     <string name="ElvenBow_Name">قوس الجان</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Name">خنجر الجان</string>
-    <string name="EncumbranceBuff_CharAct_2">هذا %s ثقيل جداً بحيث لا يمكنني استخدامه بفعالية.</string>
-    <string name="EncumbranceBuff_CharAct_5">العنصر %s ثقيل جداً بالنسبة لي الآن.</string>
-    <string name="EncumbranceBuff_Info">قوة غير كافية لاستخدام %s بفعالية.</string>
+    <string name="EncumbranceBuff_CharAct_2">هذا {0} ثقيل جداً بحيث لا يمكنني استخدامه بفعالية.</string>
+    <string name="EncumbranceBuff_CharAct_5">العنصر {0} ثقيل جداً بالنسبة لي الآن.</string>
+    <string name="EncumbranceBuff_Info">قوة غير كافية لاستخدام {0} بفعالية.</string>
     <string name="EncumbranceBuff_Name">العبء</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">روح مستعبدة</string>
@@ -921,7 +921,7 @@
     <string name="PlagueDoctor_Name">طبيب الطاعون</string>
     <string name="PlagueDoctor_Name_Objective">طبيب الطاعون</string>
     <string name="Plant_ACPlant">ازرع</string>
-    <string name="Plant_Info">ارمِ هذه البذرة في المكان الذي تريد أن تنمو فيه %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">ارمِ هذه البذرة في المكان الذي تريد أن تنمو فيه {0}.\n\n{1}</string>
     <string name="Plant_Seed">بذرة %s</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Name">سهم سام</string>
@@ -1030,7 +1030,7 @@
     <string name="RingOfStoneWalking_Info">هذا الخاتم الغريب مصنوع من حجر متين. ما ظننته في البداية ياقوتة هو في الحقيقة دم سائل يُحتفظ به في مكانه! بالداخل سهم يشير إلى ما يبدو كجدار، إلى جانب قلب مكسور... ماذا قد يفعل؟</string>
     <string name="RingOfStoneWalking_Name">خاتم الدم الحجري</string>
     <string name="RingOfThorns_Info">على الرغم من أن هذا الخاتم لا يوفر أشواكاً حقيقية، فإن أي عدو يهاجمك سيُجرح بجزء من الضرر الذي يلحقه بك. تحسين هذا الخاتم لن يمنح أي مكافآت إضافية.</string>
-    <string name="Ring_BuffKnown">هذا %s</string>
+    <string name="Ring_BuffKnown">هذا {0}</string>
     <string name="Ring_Gems_1">الأوبال</string>
     <string name="Ring_Gems_11">العقيق</string>
     <string name="Ring_Info">هذا السوار المعدني مزين بجوهرة %s كبيرة تتلألأ في الظلام. من يدري ما هو تأثيرها عند ارتدائها؟</string>
@@ -1242,7 +1242,7 @@
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">تمثال متحرك</string>
     <string name="Statue_Name_Objective">تمثال متحرك</string>
-    <string name="Stench_Txt">%s نتن</string>
+    <string name="Stench_Txt">{0} نتن</string>
     <string name="Stylus_ACInscribe">نَقْش</string>
     <string name="Stylus_Info">هذا القلم السحري مصنوع من حجر داكن وصلب جداً. يمكنك به نقش رمز أو رونه، لكن القلم هو من يختار ما سينقش، ليس أنت.</string>
     <string name="Succubus_Desc">الشياطين المارقة هي شياطين تبدو كفتاة غواية (بطريقة قوطية قليلاً). باستخدام سحرها، تستطيع الساحرة أن تسحر البطل، الذي يصبح غير قادر على مهاجمة أي شيء حتى يزول تأثير السحر.</string>
@@ -1326,7 +1326,7 @@
     <string name="VertigoBuff_Name">دوار</string>
     <string name="VileEssence_Info">جوهر مركز من الفساد تم حصاده من عدو مهزوم. ينبض هذا الجوهر المظلم بطاقة خبيثة ويُقدّر كثيرًا في العمليات الكيميائية.</string>
     <string name="Viscosity_Status">مؤجل %d</string>
-    <string name="Viscosity_Txt">%s من اللزوجة</string>
+    <string name="Viscosity_Txt">{0} من اللزوجة</string>
     <string name="VkPlayLink_row">VK Play: ربط التطبيق المحمول</string>
     <string name="WandHolster_Info">حامل رفيع هذا مصنوع من جلد حيوان غريب. يسمح بحمل ما يصل إلى %d عصا بشكل مضغوط.</string>
     <string name="WandHolster_Name">حافظة العصي</string>

@@ -29,7 +29,7 @@
     <string name="Acidic_Name_Indef">een zure schorpioen</string>
     <string name="Acidic_Name_Objective">zure schorpioen</string>
     <string name="Actions_Speed">Haastniveau</string>
-    <string name="Affection_Txt">%s van genegenheid</string>
+    <string name="Affection_Txt">{0} van genegenheid</string>
     <string name="AirElemental_Desc">Luchtelementalen zijn vliegende magische wezens gemaakt van levende lucht.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">luchtelementaal</string>
@@ -72,7 +72,7 @@
     <string name="Anesthesia_Name">Anesthesie</string>
     <string name="Ankh_Info">Dit oude symbool van onsterfelijkheid geeft de mogelijkheid om na de dood tot leven terug te keren. Bij de opstanding gaan alle niet-uitgeruste voorwerpen verloren.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s van anti-entropie</string>
+    <string name="AntiEntropy_Txt">{0} van anti-entropie</string>
     <string name="ArmorKit_ACAplly">TOEPASSSEN</string>
     <string name="ArmorKit_Info">Met deze set gereedschappen en materialen kan iedereen elk harnas veranderen in een \&quot;episch harnas\&quot;, dat alle eigenschappen van het originele harnas behoudt, maar de drager ook een speciale vaardigheid biedt afhankelijk van zijn klasse. Geen vaardigheden in kleermakerij, leerbewerking of smederij vereist.</string>
     <string name="ArmorKit_Name">rustingset</string>
@@ -366,7 +366,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Wanneer gegooid naar de vijand, zal deze platte, gebogen, houten projectile terugkeren naar de handen van de werper.</string>
     <string name="Boomerang_Name">boemerang</string>
-    <string name="Bounce_Txt">%s van stuiteren</string>
+    <string name="Bounce_Txt">{0} van stuiteren</string>
     <string name="Bow_Info1">Dit is een afstandswapen. Het is nutteloos voor iedereen behalve elfen op zeer korte afstand. Met een boog uitgerust kun je pijlen afschieten.\n\n</string>
     <string name="Bowknot_Info">Een mooie, roze, glinsterende strik vastgemaakt in een knoop aan een haarspeld.</string>
     <string name="Bowknot_Name">Lintknoop</string>
@@ -698,7 +698,7 @@
     <string name="DeepSnail_Name_Objective">diepe slak</string>
     <string name="DeferedDamageBuff_Info">De pijn is omgezet in vertraagde pijn, wat de schade die op een keer wordt opgelopen vermindert.\nOvergebleven schade om te ontvangen %d</string>
     <string name="DeferedDamageBuff_Name">Uitgestelde schade (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s heeft je gedood...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} heeft je gedood...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Verslinden</string>
     <string name="DewVial_ACDRINK">DRINK</string>
@@ -714,7 +714,7 @@
     <string name="DieHardBuff_Name">Die Hard</string>
     <string name="DieHardSpell_Info">Zal tijdelijk je regeneratie verhogen, waardoor je een echte Die Hard wordt.</string>
     <string name="DieHardSpell_Name">Doodzeker</string>
-    <string name="Displacement_Txt">%s van verplaatsing</string>
+    <string name="Displacement_Txt">{0} van verplaatsing</string>
     <string name="DoctorArmor_Info">Deze pantser van de pestdokter maakt gebruik mogelijk van de \&quot;Miasma Wolk\&quot; vaardigheid, die een giftige gas vrijlaat dat vijanden vergiftigt, verzwakt en desorienteert. De dokter, beschermd door hun masker, is immuun voor deze effecten.</string>
     <string name="DoctorArmor_Name">Doktersgewaad</string>
     <string name="DoctorArmor_NotDoctor">Alleen pestdokters kunnen dit harnas dragen!</string>
@@ -796,19 +796,19 @@
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Dit wapen is gemaakt van een speciaal metalen legering, wat het veel lichter maakt in vergelijking met een gewone dolk.</string>
     <string name="ElvenDagger_Name">elfen dolk</string>
-    <string name="EncumbranceBuff_CharAct_1">Ik ben niet sterk genoeg om %s goed te hanteren.</string>
-    <string name="EncumbranceBuff_CharAct_2">Deze %s is te zwaar voor mij om effectief te gebruiken.</string>
-    <string name="EncumbranceBuff_CharAct_3">Ik moet aan mijn kracht werken voordat ik %s kan gebruiken.</string>
-    <string name="EncumbranceBuff_CharAct_4">Mij ontbreekt de kracht om %s optimaal te benutten.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s is te zwaar voor mij om nu aan te kunnen.</string>
-    <string name="EncumbranceBuff_Info">Niet genoeg kracht om %s effectief te gebruiken.</string>
+    <string name="EncumbranceBuff_CharAct_1">Ik ben niet sterk genoeg om {0} goed te hanteren.</string>
+    <string name="EncumbranceBuff_CharAct_2">Deze {0} is te zwaar voor mij om effectief te gebruiken.</string>
+    <string name="EncumbranceBuff_CharAct_3">Ik moet aan mijn kracht werken voordat ik {0} kan gebruiken.</string>
+    <string name="EncumbranceBuff_CharAct_4">Mij ontbreekt de kracht om {0} optimaal te benutten.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} is te zwaar voor mij om nu aan te kunnen.</string>
+    <string name="EncumbranceBuff_Info">Niet genoeg kracht om {0} effectief te gebruiken.</string>
     <string name="EncumbranceBuff_Name">Last</string>
     <string name="EnslavedSoul_Desc">Je kunt bijna door deze spookachtige verschijning heen kijken. En hoewel het op een schedel lijkt, verschijnt er soms voor een fractie van een seconde een gezicht, vol pijn en lijden.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">geslavernijde ziel</string>
     <string name="EnslavedSoul_Name_Indef">een geslavernijde ziel</string>
     <string name="EnslavedSoul_Name_Objective">geënslaafde ziel</string>
-    <string name="Entanglement_Txt">%s van verstrengeling</string>
+    <string name="Entanglement_Txt">{0} van verstrengeling</string>
     <string name="EquipableItem_ACEquip">UITRUSTEN</string>
     <string name="EquipableItem_ACUnequip">UITRUSTEN</string>
     <string name="EquipableItem_Unequip">Je kunt de vervloekte {0:obj} niet verwijderen!</string>
@@ -1496,7 +1496,7 @@
     <string name="MercenaryNPC_Name">huurling</string>
     <string name="MercenaryNPC_Name_Indef">een huurling</string>
     <string name="MercenaryNPC_Name_Objective">huurling</string>
-    <string name="Metabolism_Txt">%s van metabolisme</string>
+    <string name="Metabolism_Txt">{0} van metabolisme</string>
     <string name="MiasmaGas_Info">Een giftige miasma die vergiftigt, verzwakt en verward wie hem inademt.</string>
     <string name="MimicAmulet_Desc">Het meest glorieuze moment van je avonturierscarrière bleek een val te zijn.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1573,7 +1573,7 @@
     <string name="Moongrace_Desc">Deze planten groeien in kleine aantallen en worden gekend als een bron van natuurlijke magie.</string>
     <string name="Moongrace_Name">Maangras</string>
     <string name="Movement_Speed">Bewegingssnelheid</string>
-    <string name="Multiplicity_Txt">%s van veelvoudigheid</string>
+    <string name="Multiplicity_Txt">{0} van veelvoudigheid</string>
     <string name="Mushroom_Eat_Message">Die paddenstoel smaakt raar!</string>
     <string name="MysteryMeat_Info">Eet op eigen risico!</string>
     <string name="MysteryMeat_Info1">Het is heet!</string>
@@ -1739,7 +1739,7 @@
     <string name="PlagueDoctor_Name_Indef">een pestdokter</string>
     <string name="PlagueDoctor_Name_Objective">pestdokter</string>
     <string name="Plant_ACPlant">PLANT</string>
-    <string name="Plant_Info">Worp deze zaad naar de plaats waar je %1$s wilt laten groeien.\n\n%2$s</string>
+    <string name="Plant_Info">Worp deze zaad naar de plaats waar je {0} wilt laten groeien.\n\n{1}</string>
     <string name="Plant_Seed">zaadje van %s</string>
     <string name="PlateArmor_Desc">Grote metalen platen zijn samengevoegd tot een pak dat ongekende bescherming biedt aan elke avonturier die sterk genoeg is om het zware gewicht te dragen.</string>
     <string name="PlateArmor_Name">platenharnas</string>
@@ -1781,7 +1781,7 @@
     <string name="Possess_Name">Bezetting</string>
     <string name="Possess_Possessed">{0} wacht op jouw bevelen</string>
     <string name="Possess_PossessionFailed">Wil van {0} is te sterk</string>
-    <string name="Potential_Txt">%s potentieel</string>
+    <string name="Potential_Txt">{0} potentieel</string>
     <string name="PotionBelt_Info">Deze sterke leren riem kan al je drankjes bevatten en beschermt ze tegen het breken door vorst.</string>
     <string name="PotionBelt_Name">drankgordel</string>
     <string name="PotionOfExperience_Info">De belevenissen van talloze veldslagen, herleid tot vloeibare vorm; deze drank verhoogt onmiddellijk je ervaringsniveau.</string>
@@ -1933,7 +1933,7 @@
     <string name="ResultDescriptions_Glyph">Gedood door de {0} op niveau {1}</string>
     <string name="ResultDescriptions_Hunger">Verhongerd op niveau %d</string>
     <string name="ResultDescriptions_Immured">Ingemureerd in steen op niveau %d</string>
-    <string name="ResultDescriptions_Mob">Gedood door {0} op niveau {1}</string>
+    <string name="ResultDescriptions_Mob">Gedood door {0:indef} op niveau {1}</string>
     <string name="ResultDescriptions_Necromancy">Uitgeput van levenskracht tijdens het proberen een lijk te animeren op niveau %d</string>
     <string name="ResultDescriptions_Necrotism">Gestorven door Necrotisme op niveau %d</string>
     <string name="ResultDescriptions_Ooze">Gedood door een bijtende slime op niveau %d</string>
@@ -1971,7 +1971,7 @@
     <string name="RingOfStoneWalking_Name">Ring van Steenbloed</string>
     <string name="RingOfThorns_Info">Hoewel deze ring geen echte doornen biedt, wordt een vijand die je aanvalt zelf gewond door een fractie van de schade die hij toebrengt. Het upgraden van deze ring geeft geen extra bonussen.</string>
     <string name="RingOfThorns_Name">Ring der Doornen</string>
-    <string name="Ring_BuffKnown">Dit is een %1$s</string>
+    <string name="Ring_BuffKnown">Dit is een {0}</string>
     <string name="Ring_Gems_0">diamant</string>
     <string name="Ring_Gems_1">opaal</string>
     <string name="Ring_Gems_10">kwarts</string>
@@ -2378,7 +2378,7 @@
     <string name="Statue_Name">levend standbeeld</string>
     <string name="Statue_Name_Indef">een levend standbeeld</string>
     <string name="Statue_Name_Objective">bewegend standbeeld</string>
-    <string name="Stench_Txt">%s van stank</string>
+    <string name="Stench_Txt">{0} van stank</string>
     <string name="StoneBloodBuff_Info">Het bloed verandert in steen die samensmelt met de nabije muren en het doorlopen ervan veel makkelijker maakt, maar tegen welke prijs.</string>
     <string name="StoneBloodBuff_Name">Stenen bloed</string>
     <string name="Str_lose">-1 kracht</string>
@@ -2538,7 +2538,7 @@
     <string name="VileEssence_Info">Een geconcentreerde essentie van corruptie, geoogst van een verslagen vijand. Deze donkere substantie pulseert met kwaadaardige energie en wordt zeer gewaardeerd in alchemistische processen.</string>
     <string name="VileEssence_Name">Verachtelijke Essentie</string>
     <string name="Viscosity_Status">uitgesteld %d</string>
-    <string name="Viscosity_Txt">%s van viscositeit</string>
+    <string name="Viscosity_Txt">{0} van viscositeit</string>
     <string name="VkPlayLink_desc">Remixed Pixel Dungeon voor PC gekocht op VK Play? Meld je aan met dezelfde VK ID en advertenties in deze mobiele versie worden uitgeschakeld.</string>
     <string name="VkPlayLink_done">Klaar! Reclames zijn uitgeschakeld tot %s.</string>
     <string name="VkPlayLink_doneDesktop">Gedaan! Account gekoppeld. Meld je aan met dezelfde VK ID in de mobiele versie om advertenties daar uit te schakelen.</string>

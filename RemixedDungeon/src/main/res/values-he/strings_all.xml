@@ -171,7 +171,7 @@
     <string name="BoneSaw_Name">מסור עצמות</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Name">בומרנג</string>
-    <string name="Bounce_Txt">%s של הקפצה</string>
+    <string name="Bounce_Txt">{0} של הקפצה</string>
     <string name="Bow_Info1">זהו נשק טווח. הוא חסר תועלת לכולם מלבד אלפים בטווח קרוב מאוד. כשקשת מצוידת אפשר לירות חצים.\n\n</string>
     <string name="Bowknot_Name">קשר פרפר</string>
     <string name="Brute_Desc">ברוטים הם הגדולים, החזקים והקשוחים ביותר מכל הגנולים. כשהם נפצעים קשה, הם משתוללים וגורמים נזק רב עוד יותר לאויביהם.</string>
@@ -376,13 +376,13 @@
     <string name="DeepSnail_Gender">masculine</string>
     <string name="DeepSnail_Name">חילזון המעמקים</string>
     <string name="DeferedDamageBuff_Info">הכאב הפך לכאב מושהה, המפחית את הנזק המתקבל בבת אחת.\nנזק שנותר לקבל %d</string>
-    <string name="DeferedDamage_Killed_Txt">%s הרג אותך...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} הרג אותך...</string>
     <string name="DevourBuff_Name">טריפה</string>
     <string name="DewVial_Empty">קנקן הטל שלך ריק!</string>
     <string name="DewVial_Full">בקבוק הטל שלך מלא!</string>
     <string name="DewVial_Info">ניתן לאחסן טל מיותר בבקבוקון קטנטן זה כדי לשתות אותו מאוחר יותר. אם הבקבוק מלא, ברגע של סכנת מוות הטל ייצרך אוטומטית.</string>
     <string name="DieHardSpell_Name">למות קשה</string>
-    <string name="Displacement_Txt">%s של היעתקות</string>
+    <string name="Displacement_Txt">{0} של היעתקות</string>
     <string name="DoctorArmor_Name">גלימת רופא</string>
     <string name="DogeMask_Info">אי פעם רציתם להתחפש לדוג\'י המפורסם? עכשיו זו ההזדמנות שלכם!\nמסכה כזאת! הרבה הסוואה! ואו!</string>
     <string name="DonateButton_thanks">תודה על תמיכתך!</string>
@@ -427,7 +427,7 @@
     <string name="ElvenBow_Name">קשת אלפים</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Name">פגיון אלפים</string>
-    <string name="EncumbranceBuff_CharAct_4">חסר לי הכוח להשתמש ב-%s במלוא הפוטנציאל שלו.</string>
+    <string name="EncumbranceBuff_CharAct_4">חסר לי הכוח להשתמש ב-{0} במלוא הפוטנציאל שלו.</string>
     <string name="EncumbranceBuff_Name">עול</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">נשמה משועבדת</string>
@@ -765,7 +765,7 @@
     <string name="MeleeWeapon_Info6a">בגלל הכוח הלא מספק שלך, הדיוק והמהירות של ההתקפה שלך עם %s מופחתים.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">שכיר חרב</string>
-    <string name="Metabolism_Txt">%s a metabolizmus</string>
+    <string name="Metabolism_Txt">{0} a metabolizmus</string>
     <string name="MimicAmulet_Gender">masculine</string>
     <string name="MimicAmulet_Name">מימיק</string>
     <string name="MimicPie_Desc">מימיקים הם יצורים קסומים שיכולים לקבל כל צורה שירצו. זה נראה כמו מאפה גדול וטעים</string>
@@ -800,7 +800,7 @@
     <string name="MoongraceBuff_Info">האוויר מסביב נעשה רווי יותר, מה שמאפשר ריכוז טוב יותר ושיקום עתודות קסם.</string>
     <string name="MoongraceBuff_Name">מָן שָׁמַיִם</string>
     <string name="Moongrace_Name">ברכת הירח</string>
-    <string name="Multiplicity_Txt">%s של ריבוי</string>
+    <string name="Multiplicity_Txt">{0} של ריבוי</string>
     <string name="Mushroom_Eat_Message">הפטרייה הזו בטעם מוזר!</string>
     <string name="MysteryMeat_Info">אכול על אחריותך בלבד!</string>
     <string name="MysteryMeat_Info2">אתה לא מרגיש את הרגליים שלך!</string>
@@ -904,7 +904,7 @@
     <string name="PortalGate_Used">נגעת בשער ו... שום דבר לא קרה.</string>
     <string name="Possess_Info">האומנות האפלה של שליטה במוח מאפשרת למטיל הכישוף לכופף את רצונן של רוב היצורים.</string>
     <string name="Possess_Name">השתלטות</string>
-    <string name="Potential_Txt">%s של פוטנציאל</string>
+    <string name="Potential_Txt">{0} של פוטנציאל</string>
     <string name="PotionOfExperience_Name">שיקוי ניסיון</string>
     <string name="PotionOfFrost_Info">בחשיפה לאוויר הפתוח, הכימיקל הזה יתאדה לענן מקפיא, שיגרום לכל יצור שבא איתו במגע לקפוא במקום, בלי יכולת לפעול או לזוז.</string>
     <string name="PotionOfFrost_Name">שיקוי כפור</string>
@@ -1217,7 +1217,7 @@
     <string name="StartScene_WinGame">כדי לפתוח \&quot;אתגרים\&quot;, נצח את המשחק עם כל סוג דמות.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">פסל מונפש</string>
-    <string name="Stench_Txt">%s של סירחון</string>
+    <string name="Stench_Txt">{0} של סירחון</string>
     <string name="StrongShield_desc">המגן המלבני הזה מצופה בלוחות ברזל ומקושט בבד צבעוני. הוא כבד משמעותית, אך מסוגל לחסום נזק רב יותר.</string>
     <string name="StunBuff_Name">הלום</string>
     <string name="Stylus_ACInscribe">חָרֹת</string>

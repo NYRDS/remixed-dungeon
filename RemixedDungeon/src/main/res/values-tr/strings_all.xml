@@ -28,7 +28,7 @@
     <string name="Acidic_Name">asidik akrep</string>
     <string name="Acidic_Name_Objective">asidik akrep</string>
     <string name="Actions_Speed">Acele seviyesi</string>
-    <string name="Affection_Txt">Çekiciliğin %sı</string>
+    <string name="Affection_Txt">Çekiciliğin {0}ı</string>
     <string name="AirElemental_Desc">Hava elementi , canlı havadan yaratılmış sihirli oluşumlardır.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">hava elementi</string>
@@ -73,7 +73,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Anesthesia_Name">Anestezi</string>
     <string name="Ankh_Info">Bu antik ölümsüzlük sembolü , taşıyana ölümden geri dönme gücü verir. Dirildiğinde kuşandığın ekipmanlar dışındaki tüm nesnelerin kaybolur.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">Anti-entropik %sı</string>
+    <string name="AntiEntropy_Txt">Anti-entropik {0}ı</string>
     <string name="ArmorKit_ACAplly">UYGULA</string>
     <string name="ArmorKit_Info">Bu küçük alet ve malzeme setini kullanarak herkes herhangi bir zırhı, orijinal zırhın tüm özelliklerini koruyacak, ancak aynı zamanda kullanıcısına sınıfına bağlı olarak özel bir yetenek sağlayacak bir \&quot;destansı zırha\&quot; dönüştürebilir. Terzilik, deri işleme veya demircilik becerisi gerekmez.</string>
     <string name="ArmorKit_Name">zırh kiti</string>
@@ -356,7 +356,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Bu ağaçtan yapılmış bumerang düşmana attıktan sonra ellerine geri dönecek</string>
     <string name="Boomerang_Name">bumerang</string>
-    <string name="Bounce_Txt">Sıçratan %sı</string>
+    <string name="Bounce_Txt">Sıçratan {0}ı</string>
     <string name="Bow_Info1">Bu menzilli bir silahtır. Yakın mesafede elf haricinde hiç kimse düzgün kullanamaz. Yay kuşanmak okları ateşleyebilmenizi sağlar.\n\n</string>
     <string name="Bowknot_Info">Saç iğnesine tutturulmuş, hoş pembe kurdela</string>
     <string name="Bowknot_Name">Fiyonk</string>
@@ -500,7 +500,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Char_Kill">{0} seni öldürdü...</string>
     <string name="Char_Name">canavar</string>
     <string name="Char_Name_Objective">canavar</string>
-    <string name="Char_OutParalysis">Ağrı {0:obj}\'yı felçten uyandırdı</string>
+    <string name="Char_OutParalysis">Ağrı {0:obj} felçten uyandırdı</string>
     <string name="Char_SmbMissed">{0} {1} {2}\'nın saldırısı</string>
     <string name="Char_StaAmok">cinnet</string>
     <string name="Char_StaBleeding">kanama</string>
@@ -689,7 +689,7 @@ Aşırı hızlılardır ve kalın dış iskeletleri ağır vuruşlara dayanabili
     <string name="DeepSnail_Name_Objective">Derin Sümüklüböcek</string>
     <string name="DeferedDamageBuff_Info">Acı, yavaşlayan bir acıya dönüştürüldü, bir kerede alınan hasar azaldı. Alınacak hasar %d kaldı</string>
     <string name="DeferedDamageBuff_Name">Ertelenmiş Hasar (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s seni öldürdü...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} seni öldürdü...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Obur</string>
     <string name="DewVial_ACDRINK">İÇ</string>
@@ -705,7 +705,7 @@ Aşırı hızlılardır ve kalın dış iskeletleri ağır vuruşlara dayanabili
     <string name="DieHardBuff_Name">Ölümü Zor</string>
     <string name="DieHardSpell_Info">Geçici olarak yenilenme hızını arttıracak ve seni zor ölen birisi yapacak.</string>
     <string name="DieHardSpell_Name">Ölümü Zor</string>
-    <string name="Displacement_Txt">yer değiştirme %s</string>
+    <string name="Displacement_Txt">yer değiştirme {0}</string>
     <string name="DoctorArmor_Info">Bu veba doktorunun zırhı, düşmanları zehirleyen, zayıflatan ve kandırarak etkisiz hale getiren zararlı bir gaz salan \&quot;Miasma Bulutu\&quot; yeteneğinin kullanılmasını sağlar. Doktor, maskesi sayesinde bu etkilerden bağışıklıktadır.</string>
     <string name="DoctorArmor_Name">Doktor\'un Giysisi</string>
     <string name="DoctorArmor_NotDoctor">Yalnızca salgın doktorları bu zırhı kullanabilir!</string>
@@ -785,18 +785,18 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Bu silah özel bir metal alaşımdan yapılmıştır ve normal hançerlerle karşılaştırıldığında çok daha hafiftir.</string>
     <string name="ElvenDagger_Name">elf hançeri</string>
-    <string name="EncumbranceBuff_CharAct_1">%s\'i düzgün kullanacak kadar güçlü değilim.</string>
-    <string name="EncumbranceBuff_CharAct_2">Bu %s etkili bir şekilde kullanmam için çok ağır.</string>
-    <string name="EncumbranceBuff_CharAct_3">%s kullanmadan önce gücüm üzerinde çalışmam gerekiyor .</string>
-    <string name="EncumbranceBuff_CharAct_4">%s\'i tam potansiyeliyle kullanacak güçten yoksunum.\&quot;</string>
-    <string name="EncumbranceBuff_CharAct_5">%s şu anda benim için çok fazla.</string>
-    <string name="EncumbranceBuff_Info">%s\'yi etkili bir şekilde kullanmak için yeterli güç yok.</string>
+    <string name="EncumbranceBuff_CharAct_1">{0:obj} düzgün kullanacak kadar güçlü değilim.</string>
+    <string name="EncumbranceBuff_CharAct_2">Bu {0} etkili bir şekilde kullanmam için çok ağır.</string>
+    <string name="EncumbranceBuff_CharAct_3">{0} kullanmadan önce gücüm üzerinde çalışmam gerekiyor .</string>
+    <string name="EncumbranceBuff_CharAct_4">{0:obj} tam potansiyeliyle kullanacak güçten yoksunum.\&quot;</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} şu anda benim için çok fazla.</string>
+    <string name="EncumbranceBuff_Info">{0:obj} etkili bir şekilde kullanmak için yeterli güç yok.</string>
     <string name="EncumbranceBuff_Name">Yük</string>
     <string name="EnslavedSoul_Desc">Neredeyse bu hayalet görüntünün içini görebiliyorsunuz. Ve bir kafatası gibi görünmesine rağmen, bazen bir anlığına acı ve ıstırap dolu bir yüz beliriyor.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">köleleştirilmiş ruh</string>
     <string name="EnslavedSoul_Name_Objective">esir ruh</string>
-    <string name="Entanglement_Txt">dolaşıklığın %s\'ı</string>
+    <string name="Entanglement_Txt">dolaşıklığın {0}\</string>
     <string name="EquipableItem_ACEquip">KUŞAN</string>
     <string name="EquipableItem_ACUnequip">ÇIKART</string>
     <string name="EquipableItem_Unequip">Lanetli {0:obj} öğesini çıkartamıyorsun!</string>
@@ -1445,7 +1445,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">paralı asker</string>
     <string name="MercenaryNPC_Name_Objective">paralı asker</string>
-    <string name="Metabolism_Txt">Metabolizmanın %sı</string>
+    <string name="Metabolism_Txt">Metabolizmanın {0}ı</string>
     <string name="MiasmaGas_Info">İçilenleri zehirleyen, zayıflatan ve yönlendirmeyi bozan zehirli bir miasma.</string>
     <string name="MimicAmulet_Desc">Macera kariyerindeki en heyacanlı an bir tuzağa dönüyor.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1520,7 +1520,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="Moongrace_Desc">Bu bitkiler az sayıda büyür ve doğal büyü kaynağı olarak bilinir.</string>
     <string name="Moongrace_Name">Ay lütfu</string>
     <string name="Movement_Speed">Hareket hızı</string>
-    <string name="Multiplicity_Txt">Çoğulculuğun %sı</string>
+    <string name="Multiplicity_Txt">Çoğulculuğun {0}ı</string>
     <string name="Mushroom_Eat_Message">Bu mantarın tadı bi garip!</string>
     <string name="MysteryMeat_Info">Yemek ya da yememek, hepsi sana bağlı!</string>
     <string name="MysteryMeat_Info1">Sıcakmış lan!</string>
@@ -1684,7 +1684,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="PlagueDoctor_Name">veba doktoru</string>
     <string name="PlagueDoctor_Name_Objective">veba doktoru</string>
     <string name="Plant_ACPlant">DİK</string>
-    <string name="Plant_Info">%1$s ekmek istediğin yere bu tohumu fırlat.\n\n%2$s</string>
+    <string name="Plant_Info">{0} ekmek istediğin yere bu tohumu fırlat.\n\n{1}</string>
     <string name="Plant_Seed">%s tohumu</string>
     <string name="PlateArmor_Desc">Devasa metal parçaları biraraya gelerek ağırlığının taşıyabilen delikanlılara hakkını veren eşşiz bir zırh ortaya çıkarmış.</string>
     <string name="PlateArmor_Name">plaka zırh</string>
@@ -1712,7 +1712,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="Possess_Name">Sahiplik</string>
     <string name="Possess_Possessed">{0} emirlerinizi bekliyor</string>
     <string name="Possess_PossessionFailed">{0:gen} iradesi çok güçlü</string>
-    <string name="Potential_Txt">Potansiyel %s</string>
+    <string name="Potential_Txt">Potansiyel {0}</string>
     <string name="PotionBelt_Info">Bu dayanıklı deri kemer ile iksirlerini saklayabilir ve onları donmaktan koruyabilirsin.</string>
     <string name="PotionBelt_Name">iksir kemeri</string>
     <string name="PotionOfExperience_Info">Efsanevi savaşların deneyiminin sıvı formu, bu iksir deneyim puanını anında arttıracaktır.</string>
@@ -1898,7 +1898,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="RingOfStoneWalking_Name">Taş Kanı Yüzüğü</string>
     <string name="RingOfThorns_Info">Bu yüzüğü taktığında sana saldıran düşman kendiside zarar görecektir. Bu yüzüğü yükseltmek ek bir getiri sağlamaz.</string>
     <string name="RingOfThorns_Name">Diken Yüzüğü</string>
-    <string name="Ring_BuffKnown">Bu bir %s</string>
+    <string name="Ring_BuffKnown">Bu bir {0}</string>
     <string name="Ring_Gems_0">elmas</string>
     <string name="Ring_Gems_1">opal</string>
     <string name="Ring_Gems_10">kuvars</string>
@@ -2280,7 +2280,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">canlı heykel</string>
     <string name="Statue_Name_Objective">canlı heykel</string>
-    <string name="Stench_Txt">Kokuşmuş %s</string>
+    <string name="Stench_Txt">Kokuşmuş {0}</string>
     <string name="StoneBloodBuff_Info">Kan, yakındaki duvarlarla birleşen ve onları geçmeyi çok daha kolay hale getiren taşa dönüşür, ama ne pahasına olursa olsun.</string>
     <string name="StoneBloodBuff_Name">Taş Kemiği</string>
     <string name="Str_lose">-1 güç</string>
@@ -2428,7 +2428,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="VileEssence_Info">Düşman yenilgisinden hasat edilmiş yozlaşmanın yoğun bir özü. Bu karanlık madde kötü niyetli enerji ile atar ve simyasal işlemlerde yüksek değerdedir.</string>
     <string name="VileEssence_Name">İğrenç Öz</string>
     <string name="Viscosity_Status">%d gecikmeli</string>
-    <string name="Viscosity_Txt">Ayırıcılığın %sı</string>
+    <string name="Viscosity_Txt">Ayırıcılığın {0}ı</string>
     <string name="VkPlayLink_desc">VK Play\'de PC için Remixed Pixel Dungeon satın aldınız mı? Aynı VK ID ile giriş yapın ve bu mobil sürümdeki reklamlar devre dışı bırakılacaktır.</string>
     <string name="VkPlayLink_done">Bitti! Reklamlar %s\'e kadar devre dışı.</string>
     <string name="VkPlayLink_doneDesktop">Bitti! Hesap bağlandı. Mobil sürümde aynı VK ID ile giriş yaparak reklamları devre dışı bırakın.</string>

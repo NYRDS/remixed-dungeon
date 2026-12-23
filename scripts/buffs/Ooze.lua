@@ -21,7 +21,9 @@ return buff.init{
             if not target:isAlive() and target == RPD.Dungeon.hero then
                 RPD.Dungeon:fail(RPD.JavaUtils:format(
                     RPD.ResultDescriptions:getDescription(RPD.ResultReason.OOZE), { RPD.Dungeon.depth }))
-                RPD.GLog:n(RPD.JavaUtils:format(RPD.textById("Ooze_Death"), { buff:name() }), {})
+                -- the buff entity goes into the slot: stored buff forms and
+                -- the language rules apply the day a locale asks for a case
+                RPD.glogn(RPD.format("Ooze_Death", buff))
             end
             buff:spend(1) -- Actor.TICK
         end

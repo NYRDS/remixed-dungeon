@@ -59,10 +59,12 @@ return mob.init{
 
         if heroKilled then
             -- java Skeleton.die set the death report explicitly (on top of the
-            -- generic Doom path, which composes the same MOB wording)
+            -- generic Doom path, which composes the same MOB wording); the
+            -- skeleton entity goes into the slot, the locale template asks
+            -- it for its indef/obj phrase
             RPD.Dungeon:fail(RPD.JavaUtils:format(
                     RPD.ResultDescriptions:getDescription(RPD.ResultReason.MOB),
-                    { RPD.JavaUtils:indefinite(self:getName()), RPD.Dungeon.depth }))
+                    { self, RPD.Dungeon.depth }))
             RPD.glogn(RPD.textById("Skeleton_Killed"))
         end
     end

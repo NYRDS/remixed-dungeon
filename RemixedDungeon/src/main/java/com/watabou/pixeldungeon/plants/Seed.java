@@ -16,6 +16,7 @@ import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.TerrainFlags;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import java.util.ArrayList;
 import org.jetbrains.annotations.NotNull;
@@ -214,7 +215,9 @@ public class Seed extends Item {
 
 	@Override
 	public String info() {
-		return Utils.format(R.string.Plant_Info, Utils.indefinite(plantName), desc());
+		// the plant name is not an entity - a formed wrapper declares it a
+		// noun phrase, and en asks {0:indef} for its a/an
+		return Utils.format(R.string.Plant_Info, Nlg.formed(plantName), desc());
 	}
 
 	@Override

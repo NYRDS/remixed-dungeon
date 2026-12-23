@@ -67,7 +67,9 @@ public class KindRingBuff extends ArtifactBuff implements Doom {
         EquipableItem ring = ring();
         if (target.getHeroClass() == HeroClass.ROGUE && ring != null && !ring.isKnown()) {
             ring.setKnown();
-            GLog.i(StringsManager.getVar(R.string.Ring_BuffKnown), ring.trueName());
+            // the ring entity: en asks {0:indef} for its a/an, the other
+            // locales render the plain (now known) name
+            GLog.i(StringsManager.getVar(R.string.Ring_BuffKnown), ring);
             Badges.validateItemLevelAcquired(ring);
         }
 

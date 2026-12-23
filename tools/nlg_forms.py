@@ -687,7 +687,8 @@ def indef_article(lang, gender, name, plural):
         if plural:
             return "dei " if gender == "m" else "delle "
         if gender == "f":
-            return "un'" if low in "aeiouàèéìòù" else "una "
+            # the apostrophe is XML-escaped in the resource file
+            return "un\\'" if low in "aeiouàèéìòù" else "una "
         return "uno " if _it_uno_trigger(name) else "un "
     raise AssertionError(lang)
 

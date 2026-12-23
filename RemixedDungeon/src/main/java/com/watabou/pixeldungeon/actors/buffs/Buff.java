@@ -33,6 +33,7 @@ import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.bags.Bag;
 import com.watabou.pixeldungeon.sprites.CharSprite;
 import com.watabou.pixeldungeon.utils.GLog;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
 import java.util.HashSet;
@@ -49,7 +50,7 @@ import org.luaj.vm2.LuaTable;
  * (scripts/buffs/&lt;Kind&gt;.lua - the former CustomBuff, folded in here:
  * every desc kind has no java class left).
  */
-public class Buff extends Actor implements NamedEntityKind, CharModifier, Doom {
+public class Buff extends Actor implements NamedEntityKind, CharModifier, Doom, Nlg.Formed {
 
     protected final Set<String> EMPTY_STRING_SET = new HashSet<>();
     public Char target = CharsList.DUMMY;
@@ -395,6 +396,25 @@ public class Buff extends Actor implements NamedEntityKind, CharModifier, Doom {
             return StringsManager.maybeId(id);
         }
         return StringsManager.maybeId(script.runOptional("name",name));
+    }
+
+    /** The buff name in a grammatical role, see {@link Nlg.Formed}: a stored
+     * {@code <Kind>Buff_Name_<Role>} wins (the same Buff suffix the name id
+     * uses - a buff kind must not collide with the being kinds), then the
+     * regular rules of the language. A buff goes into a sentence slot as the
+     * entity, never as {@link #name()}. */
+    @Override
+    public String nameForm(String role) {
+        return Nlg.entityForm(getEntityKind() + "Buff", name(), role, features());
+    }
+
+    /** The grammatical features words agree with, see {@link Nlg.Formed}: the
+     * {@code <Kind>_Gender} of the buff kind - most buffs carry none and
+     * report neuter. */
+    @Override
+    public Nlg.Features features() {
+        return new Nlg.Features(
+                Utils.genderFromString(StringsManager.getVar(getEntityKind() + "_Gender")), false, false);
     }
 
     @Override

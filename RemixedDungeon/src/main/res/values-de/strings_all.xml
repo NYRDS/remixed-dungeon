@@ -30,7 +30,7 @@
     <string name="Acidic_Name_Indef">einen Giftigen Skorpion</string>
     <string name="Acidic_Name_Objective">Giftiger Skorpion</string>
     <string name="Actions_Speed">Tempo der Aktionen</string>
-    <string name="Affection_Txt">%s der Zuneigung</string>
+    <string name="Affection_Txt">{0} der Zuneigung</string>
     <string name="AirElemental_Desc">Luftgeister sind fliegende, magische Wesen, die aus lebendiger Luft bestehen.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">Luftgeist</string>
@@ -80,7 +80,7 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
     <string name="Anesthesia_Name">Anästhesie</string>
     <string name="Ankh_Info">Dieses antike Symbol der Unsterblichkeit gewährt dir die Fähigkeit, dich nach deinem Tod wiederzubeleben. Beim Wiederauferstehen gehen jedoch alle nicht-ausgestatteten Gegenstände verloren.</string>
     <string name="Ankh_Name">Ankh</string>
-    <string name="AntiEntropy_Txt">%s der negativen Entropie</string>
+    <string name="AntiEntropy_Txt">{0} der negativen Entropie</string>
     <string name="ArmorKit_ACAplly">ANWENDEN</string>
     <string name="ArmorKit_Info">Das Kit besteht aus kleinen Werkzeugen und Materialien. Jeder kann dieses verwenden um eine beliebige Rüstung in eine epische Rüstung aufzuwerten. Diese Rüstung behält ihre ursprünglichen Eigenschaften, ermöglicht aber ihrem Träger das Ausüben einer speziellen Klassentechnik. Es werden keine Fähigkeiten in Schneiderei, Lederverarbeitung und Schmiedekunst benötigt.</string>
     <string name="ArmorKit_Name">Rüstungsset</string>
@@ -384,7 +384,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Auf den Gegner geworfen findet dieses hölzerne Wurfgeschoss wieder zurück in die Hand des Angreifes.</string>
     <string name="Boomerang_Name">Boomerang</string>
-    <string name="Bounce_Txt">%s des Rückstoßes</string>
+    <string name="Bounce_Txt">{0} des Rückstoßes</string>
     <string name="Bow_Info1">Dies ist eine Distanzwaffe. Sie ist nutzlos für alle außer Elfen im Nahkampf. Mit einem Bogen ausgestattet kannst du Pfeile abfeuern.
 </string>
     <string name="Bowknot_Info">Eine glitzernde, rosa Schleife, die an eine Haarnadel geheftet ist.</string>
@@ -739,7 +739,7 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="DeepSnail_Name_Objective">Tiefenschnecke</string>
     <string name="DeferedDamageBuff_Info">Schadensverzögerung</string>
     <string name="DeferedDamageBuff_Name">Verzögerter Schaden (%d)</string>
-    <string name="DeferedDamage_Killed_Txt">%s hat dich getötet...</string>
+    <string name="DeferedDamage_Killed_Txt">{0} hat dich getötet...</string>
     <string name="DevourBuff_Info"/>
     <string name="DevourBuff_Name">Verschlingen</string>
     <string name="DewVial_ACDRINK">TRINKEN</string>
@@ -755,7 +755,7 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="DieHardBuff_Name">Stirb Hart</string>
     <string name="DieHardSpell_Info">Wird temporär deine Regeration erhöhen um dich sehr widerstandsfähig zu machen.</string>
     <string name="DieHardSpell_Name">Hartnäckig</string>
-    <string name="Displacement_Txt">%s des Verdrängens</string>
+    <string name="Displacement_Txt">{0} des Verdrängens</string>
     <string name="DoctorArmor_Info">Die Plague Doctor Rüstung. Sie schützt den Träger vor Krankheiten und Gift.</string>
     <string name="DoctorArmor_Name">Doktorgewand</string>
     <string name="DoctorArmor_NotDoctor">Nur Pestärzte können diese Rüstung verwenden!</string>
@@ -840,12 +840,12 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Diese Waffe ist aus einer speziellen Metalllegierung, die es viel leichter als einen normalen Dolch macht.</string>
     <string name="ElvenDagger_Name">Elfendolch</string>
-    <string name="EncumbranceBuff_CharAct_1">Ich bin nicht stark genug, um %s richtig zu führen.</string>
-    <string name="EncumbranceBuff_CharAct_2">Diese %s ist zu schwer für mich, um sie effektiv zu benutzen.</string>
-    <string name="EncumbranceBuff_CharAct_3">Ich muss an meiner Stärke arbeiten, bevor ich %s benutzen kann.</string>
-    <string name="EncumbranceBuff_CharAct_4">Mir fehlt die Kraft, um %s voll auszuschöpfen.</string>
-    <string name="EncumbranceBuff_CharAct_5">%s ist zu viel für mich, um es jetzt zu handhaben.</string>
-    <string name="EncumbranceBuff_Info">Nicht genug Stärke, um %s effektiv zu benutzen.</string>
+    <string name="EncumbranceBuff_CharAct_1">Ich bin nicht stark genug, um {0} richtig zu führen.</string>
+    <string name="EncumbranceBuff_CharAct_2">Diese {0} ist zu schwer für mich, um sie effektiv zu benutzen.</string>
+    <string name="EncumbranceBuff_CharAct_3">Ich muss an meiner Stärke arbeiten, bevor ich {0} benutzen kann.</string>
+    <string name="EncumbranceBuff_CharAct_4">Mir fehlt die Kraft, um {0} voll auszuschöpfen.</string>
+    <string name="EncumbranceBuff_CharAct_5">{0} ist zu viel für mich, um es jetzt zu handhaben.</string>
+    <string name="EncumbranceBuff_Info">Nicht genug Stärke, um {0} effektiv zu benutzen.</string>
     <string name="EncumbranceBuff_Name">Belastung</string>
     <string name="EnslavedSoul_Desc">Sie können diese geisterhafte Erscheinung fast sehen. Obwohl es für einen Bruchteil einer Sekunde wie ein Schädel aussieht, erscheint ein Gesicht voller Leiden und Qualen für einen Bruchteil einer Sekunde.
 Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schädel aussieht, erscheint manchmal für den Bruchteil einer Sekunde ein Gesicht voller Schmerzen und Folter.</string>
@@ -854,7 +854,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="EnslavedSoul_Name_Dat">einer Versklavten Seele</string>
     <string name="EnslavedSoul_Name_Indef">eine Versklavte Seele</string>
     <string name="EnslavedSoul_Name_Objective">Versklavte Seele</string>
-    <string name="Entanglement_Txt">%s der Verschränkung</string>
+    <string name="Entanglement_Txt">{0} der Verschränkung</string>
     <string name="EquipableItem_ACEquip">AUSRÜSTEN</string>
     <string name="EquipableItem_ACUnequip">AUSZIEHEN</string>
     <string name="EquipableItem_Unequip">Du kannst die verfluchte {0:obj} nicht entfernen!</string>
@@ -1564,7 +1564,7 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="MercenaryNPC_Name_Dat">einem Söldner</string>
     <string name="MercenaryNPC_Name_Indef">einen Söldner</string>
     <string name="MercenaryNPC_Name_Objective">Söldner</string>
-    <string name="Metabolism_Txt">%s des Metabolismus</string>
+    <string name="Metabolism_Txt">{0} des Metabolismus</string>
     <string name="MiasmaGas_Info">Giftiges Gas, das schwächt und desorientiert.</string>
     <string name="MimicAmulet_Desc">Der glorreichste Moment deiner Karriere als Abenteurer erwies sich gerade als eine Falle.</string>
     <string name="MimicAmulet_Gender">masculine</string>
@@ -1650,7 +1650,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Moongrace_Desc">Diese Pflanzen wachsen in geringer Zahl und sind als Quelle natürlicher Magie bekannt.</string>
     <string name="Moongrace_Name">Moongrace</string>
     <string name="Movement_Speed">Bewegungsgeschwindigkeit</string>
-    <string name="Multiplicity_Txt">%s der Vervielfältigung</string>
+    <string name="Multiplicity_Txt">{0} der Vervielfältigung</string>
     <string name="Mushroom_Eat_Message">Dieser Pilz hat komisch geschmeckt!</string>
     <string name="MysteryMeat_Info">Essen auf eigene Gefahr!</string>
     <string name="MysteryMeat_Info1">Au, das ist heiß!</string>
@@ -1824,7 +1824,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlagueDoctor_Name_Indef">einen Virendoktor</string>
     <string name="PlagueDoctor_Name_Objective">Virendoktor</string>
     <string name="Plant_ACPlant">PFLANZEN</string>
-    <string name="Plant_Info">Wirf diesen Samen an den Ort, wo du dies wachsen lassen willst: %1$s.\n\n%2$s</string>
+    <string name="Plant_Info">Wirf diesen Samen an den Ort, wo du dies wachsen lassen willst: {0}.\n\n{1}</string>
     <string name="Plant_Seed">Ein Samen von %s</string>
     <string name="PlateArmor_Desc">Wuchtige Metallplatten wurden zu einem Anzug verbunden der unvergleichlichen Schutz für jeden Abenteurer bietet, der stark genug ist sein erdrückendes Gewicht zu ertragen.</string>
     <string name="PlateArmor_Name">Plattenrüstung</string>
@@ -1860,7 +1860,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Possess_Name">Besitzergreifung</string>
     <string name="Possess_Possessed">{0} wartet auf deine Anweisungen.</string>
     <string name="Possess_PossessionFailed">Der Wille von {0} ist zu stark.</string>
-    <string name="Potential_Txt">%s der Macht</string>
+    <string name="Potential_Txt">{0} der Macht</string>
     <string name="PotionBelt_Info">Dieser starke Ledergürtel ist fähig alle deine Tränke zu halten, während es sie vor Schütteln und Frost schützt.</string>
     <string name="PotionBelt_Name">Trankgürtel</string>
     <string name="PotionOfExperience_Info">Die Geschichten unzähliger Schlachten in flüssiger Form - dieser Trank wird deine Erfahrung auf die nächste Stufe erhöhen.</string>
@@ -2015,7 +2015,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ResultDescriptions_Glyph">Ist von dem {0} auf Ebene {1} getötet worden</string>
     <string name="ResultDescriptions_Hunger">Ist auf Ebene %d verhungert</string>
     <string name="ResultDescriptions_Immured">Eingemauert in Stein auf Ebene %d</string>
-    <string name="ResultDescriptions_Mob">Ist durch {0} auf Ebene {1} gestorben</string>
+    <string name="ResultDescriptions_Mob">Ist durch {0:indef} auf Ebene {1} gestorben</string>
     <string name="ResultDescriptions_Necromancy">Starb an Nekromantie auf Ebene %d</string>
     <string name="ResultDescriptions_Necrotism">Ist auf Ebene %d an Nekrose gestorben</string>
     <string name="ResultDescriptions_Ooze">Ist auf Ebene %d durch Säure gestorben</string>
@@ -2053,7 +2053,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="RingOfStoneWalking_Name">Ring des Stein-Bluts</string>
     <string name="RingOfThorns_Info">Obwohl dieser Ring keine echten Dornen aufweist, wird ein Gegner, der dich angreift, um einen Bruchteil des verursachten Schadens verwundet. Eine Aufwertung dieses Rings bringt keine weiteren Vorteile.</string>
     <string name="RingOfThorns_Name">Rind der Dornen</string>
-    <string name="Ring_BuffKnown">Dies ist ein %s</string>
+    <string name="Ring_BuffKnown">Dies ist ein {0}</string>
     <string name="Ring_Gems_0">Diamant</string>
     <string name="Ring_Gems_1">Opal</string>
     <string name="Ring_Gems_10">Quarz</string>
@@ -2490,7 +2490,7 @@ Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="Statue_Name_Dat">einer Lebenden Statue</string>
     <string name="Statue_Name_Indef">eine Lebende Statue</string>
     <string name="Statue_Name_Objective">Lebende Statue</string>
-    <string name="Stench_Txt">%s des fauligen Gestankes</string>
+    <string name="Stench_Txt">{0} des fauligen Gestankes</string>
     <string name="StoneBloodBuff_Info">Das Blut verwandelt sich in Stein, der mit den umliegenden Wänden verschmilzt und das Durchqueren dieser Wände wesentlich erleichtert, aber zu welchem Preis.</string>
     <string name="StoneBloodBuff_Name">Steinblut</string>
     <string name="Str_lose">-1 Stä</string>
@@ -2663,7 +2663,7 @@ Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="VileEssence_Info">Eine konzentrierte Essenz der Korruption, die von einem besiegten Feind geerntet wurde. Diese dunkle Substanz pulsiert mit bösartiger Energie und wird in alchemistischen Prozessen sehr geschätzt.</string>
     <string name="VileEssence_Name">Abscheuliche Essenz</string>
     <string name="Viscosity_Status">%d verzögert</string>
-    <string name="Viscosity_Txt">%s der Zähigkeit</string>
+    <string name="Viscosity_Txt">{0} der Zähigkeit</string>
     <string name="VkPlayLink_desc">Hast du Remixed Pixel Dungeon für PC auf VK Play gekauft? Melde dich mit derselben VK ID an, und die Werbung in dieser mobilen Version wird deaktiviert.</string>
     <string name="VkPlayLink_done">Fertig! Werbung ist deaktiviert bis %s.</string>
     <string name="VkPlayLink_doneDesktop">Fertig! Konto verknüpft. Melden Sie sich in der mobilen Version mit derselben VK ID an, um dort Werbung zu deaktivieren.</string>

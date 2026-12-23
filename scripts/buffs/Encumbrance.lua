@@ -46,8 +46,7 @@ return buff.init{
                     "EncumbranceBuff_Info",
                     buff.target:
                     getBelongings():
-                    encumbranceCheck():
-                    name())
+                    encumbranceCheck())
     end,
 
 }

@@ -125,6 +125,14 @@ public final class NlgSweep {
             {"Spells_SummonLimitReached", "1", "1"},
             {"CurseItem_Cursed", "2"},
             {"WndPetSelect_PetLabel", "0", "1", "1"},
+            // bd aksl/j65i: the buff, ring-known and glyph-compound lines the
+            // call sites render with an entity (or the compound over the
+            // carrier word) - the templates are slot templates now
+            {"DeferedDamage_Killed_Txt", "0"},
+            {"EncumbranceBuff_CharAct_1", "2"},
+            {"EncumbranceBuff_CharAct_5", "2"},
+            {"EncumbranceBuff_Info", "2"},
+            {"Ring_BuffKnown", "2"},
     };
     // sentences with a count slot, rendered for a spread of numbers
     private static final String[] COUNT_KEYS = {
