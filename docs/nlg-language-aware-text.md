@@ -146,9 +146,28 @@ Two call-site guards back it statically, both in CI (`python-tests.yml`):
   `String.format` / `Nlg.msg` call whose arguments mention a plain
   `getName()`/`name()`/`toString()` must appear, one line per site, in
   `tools/nlg_java_audit_allowlist.txt` (the remaining deliberate shapes:
-  labels, debug logs, the indefinite-article kill descriptions). A new site
-  fails the build; the list can only shrink (`--update` rewrites it, keeping
-  the reason comments).
+  labels, debug logs). A new site fails the build; the list can only shrink
+  (`--update` rewrites it, keeping the reason comments).
+- The **translation task is NLG-aware** (bd eotv): `tools/nlg_keys.py` is
+  the shared id classifier (template, plural family, agreement variant,
+  legacy array, stored form, gender token) behind the l10n tools.
+  `check_missing_strings.py` / `select_random_missing_string.py` report and
+  select by family - generated keys (plural families, gender tokens, legacy
+  arrays) and shapes a locale's grammar cannot carry are never offered as
+  work. `insert_translated_string.py` refuses a template translation that
+  changes the slot arity, count families or unknown roles, refuses
+  printf<->template conversion, and gates stored forms / agreement variants
+  behind `--nlg-forms` / `--nlg-agreement` guided paths (the kind's
+  localized name, its gender, the role's meaning, same-locale examples; a
+  form equal to the nominative is refused). `validate_translations.py`
+  checks slot arity, roles, plural categories and stored-form no-ops
+  repo-wide. `tests/test_nlg_l10n_tools.py` runs the accept/refuse matrix in
+  CI (`python-tests.yml`), and the hermes/translation_iteration prompts
+  carry the NLG rules plus the four pre-push gates.
+- CI's `make_json` step generates **full locales** (`RPD_FULL_LOCALES=1`):
+  the sweep switches through every language, and a slim bundle would fall
+  back to the en templates while the language is uk/pl - their stored-form
+  promise would then read en's `{0:indef}` slots as hard findings.
 
 ## Covered, and not
 

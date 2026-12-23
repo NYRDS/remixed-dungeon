@@ -90,7 +90,13 @@ jobs:
         run: ./gradlew :RemixedDungeonHeadless:headlessShadowJar --console=plain
 
       - name: Generate l10n json
+        # full locales: the NLG sweep switches the game through every
+        # language and evaluates its strings - a slim (menu-only) bundle
+        # would fall back to the en templates while the language is uk/pl
+        # and their stored-form promise would read en's {0:indef} slots
         run: python3 make_json.py
+        env:
+          RPD_FULL_LOCALES: "1"
         working-directory: RemixedDungeonDesktop
 
       - name: Prepare throwaway game dir
