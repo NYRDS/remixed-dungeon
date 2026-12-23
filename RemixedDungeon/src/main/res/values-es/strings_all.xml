@@ -276,6 +276,7 @@
     <string name="BishopQuest_5_1_Prologue">Queda una prueba, la más dura de todas. El Infierno ha notado tu labor, hijo mío, y ha enviado a sus hijas. _Súcubos_ caminan por los salones profundos, y sus susurros son dulce veneno. Destierra a _dos súcubos_, y te transmitiré los misterios del sacerdocio.</string>
     <string name="BishopQuest_AllDone">Has recorrido el largo camino, hijo mío, y la iglesia no lo olvida. Mi puerta siempre está abierta para ti.</string>
     <string name="Bishop_QuestCompleted">Clase Sacerdote desbloqueada</string>
+    <string name="Bishop_Ritual_Ask">Lo que llevas bajo el brazo zumba con un hambre que conozco demasiado bien. Dámelo, héroe - he quemado peores libros por gente mejor.</string>
     <string name="Bishop_Ritual_No">Quédatelo</string>
     <string name="Bishop_Ritual_Yes">Entrega el libro</string>
     <string name="Bishop_bye">Rezaré por ti mi hijo.</string>
@@ -1371,6 +1372,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="LibrarianQuest_4_Waiting">Todavía no, todavía no... mi investigación necesita madurar, y tu reputación también. Vuelve cuando las montañas dejen de temblar - la fama del destructor de gólems llega hasta aquí.</string>
     <string name="LibrarianTimer_Info">La última petición del viejo bibliotecario está tomando forma en algún lugar de la biblioteca - y tu fama sigue extendiéndose. Dale tiempo.</string>
     <string name="LibrarianTimer_Name">Investigación en maduración</string>
+    <string name="Librarian_Upstairs_Sealed">El camino arriba está sellado - el viejo bibliotecario guarda la llave, y su precio es un favor.</string>
     <string name="LibraryBook_Description">Este tomo es enorme. Tiene todo el conocimiento que los aventureros han descubierto de la mazmorra.</string>
     <string name="LibraryBook_Name">Libro de la biblioteca</string>
     <string name="Lich_Desc">El nigromante ha encontrado la muerta en las profundidades de la Necrópolis, toda la energía malvada de este lugar se unió con su cuerpo, por lo que se termino convirtiendo en el Lich. Un mago no-muerto, sin voluntad y controlado por poderes malvados.</string>
@@ -1702,6 +1704,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="PlayerId_failed">No se pudo verificar el código. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
     <string name="PlayerId_linked">Los anuncios están desactivados y las ventajas están activas hasta %s.</string>
     <string name="PlayerId_noBinding">Aún no hay ningún estado activo vinculado a este código. Si acaba de enviarlo, espere un momento y vuelva a comprobar.</string>
+    <string name="PlayerId_noConnection">No se puede alcanzar el servicio de verificación. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
     <string name="PlayerId_row">ID de jugador</string>
     <string name="PlayerId_title">ID de jugador</string>
     <string name="PoisonArrow_Gender">feminine</string>
@@ -2731,6 +2734,7 @@ otro lugar del nivel.</string>
     <string name="WndKeys_Action_PageDown">Avanzar página</string>
     <string name="WndKeys_Action_PageUp">Subir página</string>
     <string name="WndKeys_Action_Rest">Descansar</string>
+    <string name="WndKeys_Action_Spells">Hechizos</string>
     <string name="WndKeys_PressKey">presione una tecla nueva, Esc cancela - para:</string>
     <string name="WndKeys_Reset">Restablecer a valores predeterminados</string>
     <string name="WndKeys_Title">Teclado</string>
@@ -2749,6 +2753,7 @@ otro lugar del nivel.</string>
     <string name="WndModInstall_Version">versión</string>
     <string name="WndModSelect_AreYouSure">Borrar mod: %s, estas seguro?</string>
     <string name="WndModSelect_ReallyDelete">borrar de verdad?</string>
+    <string name="WndModStack_AddMod">Añadir mod…</string>
     <string name="WndModStack_BaseLayer">Remixed (juego base, siempre activo)</string>
     <string name="WndModStack_EmptyHint">No hay mods apilados. Agrega uno abajo: la entrada superior gana cuando los mods sobrescriben el mismo archivo.</string>
     <string name="WndModsDisclaimer_install">Instalar mod local</string>
@@ -3208,6 +3213,11 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
+
+
+
 
 
 

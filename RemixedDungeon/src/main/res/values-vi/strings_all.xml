@@ -263,6 +263,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopQuest_4_2_Epilogue">Khi kẻ cuối cùng được an táng, chuông nhà thờ tự động vang lên — dấu hiệu tốt lành, con ạ. Hãy nhận bình thuốc sức mạnh này; thử thách cuối cùng sẽ đòi hỏi rất nhiều từ con.</string>
     <string name="BishopQuest_4_2_InProgress">Bạn đã giải phóng %1$d trong %2$d linh hồn bị nô lệ. Đừng để chúng phục vụ nữa.</string>
     <string name="BishopQuest_4_2_Prologue">Có những kẻ chết bị trói cũng như xương khô đi lại, con ạ. _Hồn bị nô dịch_ — những hồn đau khổ bị gài vào sự nô lệ vĩnh viễn, ghét những người sống vì tự do họ đã mất. Nỗi đau khổ của họ là một vũ khí. Hãy giải phóng _bốn hồn bị nô dịch_ khỏi nó.</string>
+    <string name="BishopQuest_5_1_Epilogue">Công việc của Chúa đã hoàn thành! Từ ngày này bạn có thể bước trên con đường của một linh mục. Nhận lấy phước lành và những hành khiếu này, con ơi — bạn đã xứng đáng với chúng.</string>
     <string name="BishopQuest_5_1_InProgress">Trừ _hai nữ yêu_ đi, con ơi — đã trừ %1$d trên %2$d. Gìn giữ tâm hồn; lời thì thầm của chúng là nốt độc ngọt ngào.</string>
     <string name="BishopQuest_5_1_Prologue">Một thử thách còn lại, khó khăn nhất trong tất cả. Địa ngục đã để ý đến công việc của con, con yêu, và nó đã phái những con gái của nó. _Succubi_ lang thang ở các sảnh sâu, và tiếng thì thầm của chúng là nốt độc ngọt ngào. Trừ _hai succubi_, và ta sẽ truyền cho con những huyền bí của chức linh mục.</string>
     <string name="BishopQuest_AllDone">Con đã đi hết con đường dài, con ơi, và nhà thờ không bao giờ quên. Cánh cửa của ta luôn mở cho con.</string>
@@ -345,6 +346,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BoneShard_Info">Mảnh xương sắc nhọn thu hoạch từ kẻ thù bị đánh bại. Những mảnh này bền một cách bất ngờ và hữu ích trong chế tạo.</string>
     <string name="BoneShard_Name">Mảnh Xương</string>
     <string name="BookOfTheRitual_Info">Một cuốn sách mỏng đóng bằng đất nung. Các ký hiệu rune của người lùn nóng rát khi bạn cố sao chép chúng, và các lề trang đầy tên - mỗi tên đều bị gạch chéo. Trang cuối để trống. Tên của bạn sẽ khớp hoàn hảo.</string>
+    <string name="BookOfTheRitual_Lich">Những lời ngữ huyền bí lướt qua bạn như nước chảy qua một cái xác. Ở đâu đó trong sâu thẳm, thầy cũ của bạn mỉm cười và ngày càng mạnh lên.</string>
     <string name="BookOfTheRitual_Name">Sách nghi thức</string>
     <string name="BookOfTheRitual_RatKing">Chiếc vương miện hút trọn nghi lễ - và ngươi không còn là người đội nó. Sàn nhà trải nghiệm ra Vua Chuột là gì.</string>
     <string name="BookOfTheRitual_Story">Nghi thức rất đơn giản. Những cái tên ở lề trang chính là cái giá của nó. Bây giờ bạn hiểu tại sao bìa đất nung không bị cháy: nó đã bị thiêu một lần rồi, và nó nhớ.\nPhần còn lại của văn bản bạn từ chối đọc to.</string>
@@ -437,6 +439,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Challenges_Names_9">Mất trí nhớ</string>
     <string name="ChampionOfAirBuff_Info">Đặc tính này ban tặng cho sinh vật bản chất của gió, nâng cao sự nhanh nhẹn và khả năng chiến đấu. Võ sĩ Bậc Thầy Khí trở thành đối thủ đáng gờm, có thể tung ra những đòn tấn công nhanh chóng và tàn phá có thể thay đổi nhanh chóng cục diện trận chiến.</string>
     <string name="ChampionOfAirBuff_Name">Vô Địch Của Khí</string>
+    <string name="ChampionOfEarthBuff_Info">Vị Campeones của Đất thể hiện sức mạnh kiên cường, vì đặc tính này tăng cường khả năng chống chịu sát thương của sinh vật và tăng sinh lực tối đa của nó. Sự biến đổi này biến nó thành một đối thủ đáng sợ trong những hẻm lối đầy rủi ro, có khả năng né tránh các cuộc tấn công một cách dễ dàng và chịu đựng những trận chiến kéo dài với nghị lực không lay chuyển.</string>
     <string name="ChampionOfEarthBuff_Name">Nhà vô địch Đất</string>
     <string name="ChampionOfFireBuff_Info">\&quot;Được thâu nhục bởi cơn giận của ngọn lửa, đặc tính này khuếch đại sự dữ dằn và khả năng chiến đấu của sinh vật. Võ sĩ Lửa nổi lên như một đối thủ đáng sợ, tung ra những đòn tấn công tàn khốc có thể bao quanh kẻ thù trong ngọn lửa thiêu rực, khiến tất cả những kẻ dám chống đối đều run rợn.\&quot;</string>
     <string name="ChampionOfFireBuff_Name">Nhà Vô Địch Lửa</string>
@@ -497,6 +500,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_Hit_2">%1$s đánh trúng %2$s</string>
     <string name="Char_Kill_0">%s đã giết bạn...</string>
     <string name="Char_Kill_1">%s đã giết ngươi...</string>
+    <string name="Char_Kill_2">%s đã giết bạn...</string>
     <string name="Char_Name">quái vật</string>
     <string name="Char_Name_Objective">quái vật</string>
     <string name="Char_OutParalysis">Nỗi đau khiến %s thoát khỏi tê liệt</string>
@@ -1223,6 +1227,7 @@ by drazool from reddit</string>
     <string name="Journal_Imp">Kẻ quỷ tham lam</string>
     <string name="Journal_Librarian">Các cuốn sách cổ</string>
     <string name="Journal_Librarian2">Săn tìm Codex</string>
+    <string name="Journal_Librarian3">Cuốn sách phép thuật bị đánh cắp</string>
     <string name="Journal_Librarian4">Sách Lễ Hội</string>
     <string name="Journal_PlagueDoctorNPC">Bác sĩ dịch hạch</string>
     <string name="Journal_ScarecrowNPC">Người gác điền</string>
@@ -1238,6 +1243,7 @@ by drazool from reddit</string>
     <string name="KindOfBow_SelectArrowKind">Tôi nên dùng loại tên nào?</string>
     <string name="KindOfWeapon_EquipCursed">bạn nhăn mặt khi nắm chặt vô thức %s của mình</string>
     <string name="KingArchive_Description">Một cái giá sách nặng nề sau một tấm màn mỏng. Các cuốn sách đều là của người lùn - và một trong chúng rung lên khẽ khi bạn quay đi.</string>
+    <string name="KingArchive_Emptied">Không còn gì ngoài các gia phả lùn và sổ sách thuế.</string>
     <string name="KingArchive_Looted">Phía sau những quyển sách do lùn viết, bạn tìm thấy Sách Lễ Nghi.</string>
     <string name="KingArchive_Name">kho lưu trữ của nhà vua</string>
     <string name="King_Defense">chặn</string>
@@ -1357,6 +1363,7 @@ by drazool from reddit</string>
     <string name="LibrarianNPC_Name">thủ thư</string>
     <string name="LibrarianNPC_Name_Objective">thủ thư</string>
     <string name="LibrarianQuest_1_Epilogue">*Các trang sách nứt vỡ, từng trang một, và kệ sách thở ra một trăm năm khói bụi cũ kỹ.*\nTuyệt vời. Đây - hai cuộn thư trắng từ kho của ta, và chiếc bút mồi: hãy khắc lên trang trắng, và huyền bí sẽ quyết định phép thuật cho ngươi. Giấy rẻ, tri thức thì không. Hãy quay lại khi bụi bặm lắng xuống... ta sẽ có thêm việc cho ngươi.</string>
+    <string name="LibrarianQuest_1_InProgress">Ngăn đầu tiên vẫn còn cưỡng lại. _Ba Chai Nước Thanh Khiết_, hãy nhớ - các cửa hàng trong ngục đôi khi bán chúng. Và hãy cẩn thận ở dưới đó: sự thanh khiết cũng làm sạch không khí quanh bạn, vậy nên đừng lãng phí tất cả chỉ cho một đám mây khí độc.</string>
     <string name="LibrarianQuest_1_Prologue">Ôi! Một khách... Xin thứ cho sự lộn xộn. Ta là người gìn giữ thư viện này, và thư viện... không khỏe.\nNửa số quyển sách cổ bị dính chặt: một nhà thuật thuật nào đó đã dùng các kệ sách như giá đỡ bình thuốc, và hơi độc làm dính các trang lại. _Thuốc Tinh Khiết_ tan chảy lớp vỏ đó - ba bình đủ cho kệ đầu tiên.\nVà một lời cảnh báo: đừng rắc _Thuốc Bay_ lung tung, bất kể màu sắc nó nói gì - bụi sẽ lơ lửng, chứ không làm sạch. Mang cho ta sự tinh khiết, và ta sẽ trả bằng cuộn giấy trắng, thích hợp cho bút huyền bí.</string>
     <string name="LibrarianQuest_2_Epilogue">*Thủ thư lướt qua các bản mã, gật gù ở mỗi trang.*\nVâng... vâng! Chúng đã tồn tại. Và bạn đã xứng đáng nhận phần thưởng này: chiếc đơn kính của chính tôi, được mài giũa đến mức lấp lánh. Với nó, một kệ sách cho ra không chỉ các bản mã - còn cả các cuốn thư cuốn, trôi lững lờ sau những cuốn sách. Giữ nó bên cạnh, giữ nó sạch sẽ. Và hãy tiếp tục đọc.</string>
     <string name="LibrarianQuest_2_InProgress">Những quyển pháp bản, nhớ kỹ - _ba quyển_. Đeo kính đơn, tìm một cái kệ sách sâu trong lòng hang, và xem xét nó; những gì lăng kính tìm thấy, kệ sách sẽ cho. Mất kính đơn? Lấy cái khác, tôi có một ngăn kéo đầy. Chỉ cần... mang pháp bản của tôi về nhà.</string>
@@ -1371,6 +1378,7 @@ by drazool from reddit</string>
     <string name="LibrarianQuest_4_Retired">*Thư viện yên tĩnh hơn bây giờ. Cái bàn quen thuộc đã được dọn sạch; những ngọn đèn ở tầng trên đã tắt.*\nGiám mục giờ giữ những gì từng thuộc về ta. Hãy đọc trong sự bình yên, anh hùng - một số câu chuyện kết thúc tốt đẹp hơn so với cách chúng bắt đầu.</string>
     <string name="LibrarianQuest_4_Waiting">Chưa, chưa... nghiên cứu của ta cần thời gian để chín muồi, và danh tiếng của ngươi cũng vậy. Hãy quay lại khi núi ngừng rung chuyển - danh tiếng của kẻ đập vỡ thỏi đất đã lan đến tận đây.</string>
     <string name="LibrarianTimer_Info">Yêu cầu mới nhất của thư ký già đang hình thành ở đâu đó trong thư viện - và danh tiếng của bạn vẫn đang lan tỏa. Hãy kiên nhẫn chờ đợi.</string>
+    <string name="LibrarianTimer_Name">Nghiên Cứu Đang Chín</string>
     <string name="Librarian_Upstairs_Sealed">Đường lên bị phong ấn - thư ký già giữ chìa khóa, và giá của ông ấy là một ơn huệ.</string>
     <string name="LibraryBook_Description">Cuốn sách này thực sự khổng lồ. Nó chứa đựng tất cả kiến thức mà các phiêu lưu gia đã khám phá và mang về từ ngục tối.</string>
     <string name="LibraryBook_Name">Sách thư viện</string>
@@ -1483,6 +1491,7 @@ by drazool from reddit</string>
     <string name="Mob_Attacking">Hãy coi %s này như đã chết!</string>
     <string name="Mob_Cannot_Be_Pet">Ý chí của \&quot;%s\&quot; quá mạnh để kiểm soát!</string>
     <string name="Mob_CantDoIt">Tôi không thể làm được. Tôi chỉ có đôi bàn chân nhỏ.</string>
+    <string name="Mob_Desc">Mô tả thật sẽ sớm xuất hiện!</string>
     <string name="Mob_Died">Bạn nghe thấy thứ gì đó đã chết ở phía xa</string>
     <string name="Mob_FollowMe">Đi theo bạn!</string>
     <string name="Mob_GoingTo">Đang đi rồi!</string>
@@ -1640,6 +1649,7 @@ by drazool from reddit</string>
     <string name="PlagueDoctorMaskHood_Name">Mặt nạ Bác Sĩ Chúm với mũ che đầu</string>
     <string name="PlagueDoctorMask_Info">Đây... đây không phải là một chiếc mặt nạ bình thường. Nó là... một lá chắn. Khiên chống lại các thế lực của sự phân hủy mà Bác sĩ Dịch hằng ngày kiên trì chiến đấu. Được chế tác từ gỗ ebony tốt nhất, được chạm khắc công phu thành hình một cái sọ tham ăn. Những hốc mắt rỗng được lấp đầy bởi những viên đá quý tím amethyst lấp lánh, nhẹ nhàng đập động như những than hồng sắp tắt của đống lửa. Mỗi hơi thở, mỗi lời nói của bạn đều đi qua một mạng lưới ống dẫn và bộ lọc như mê cung. Hỗn hợp các loại thảo mộc mạnh và gia vị kỳ lạ thấm vào không khí bên trong, che giấu mùi tử khí bám vào bạn như một tấm vải liệm.</string>
     <string name="PlagueDoctorMask_Name">Mặt nạ Bác sĩ dịch hạch</string>
+    <string name="PlagueDoctorNPC_After_Quest">Tôi sẽ cho chúng thấy, tôi sẽ cho tất cả chúng thấy!</string>
     <string name="PlagueDoctorNPC_After_Quest_2">Bạn vẫn còn ở đây à? Đây, hãy lấy đi!</string>
     <string name="PlagueDoctorNPC_Desc">Toàn bộ cơ thể của kẻ lưng gù này bị che lấp dưới bộ đồ da. Từ hắn bốc mùi thuốc và... tỏi?</string>
     <string name="PlagueDoctorNPC_Gender">masculine</string>
@@ -1687,7 +1697,9 @@ by drazool from reddit</string>
     <string name="PlateArmor_Desc">Những tấm kim loại khổng lồ được ghép lại thành một bộ giáp cung cấp sự bảo vệ tuyệt đối cho bất kỳ phiêu lưu gia nào đủ mạnh để gánh chịu trọng lượng khủng khiếp của nó.</string>
     <string name="PlateArmor_Name">áo giáp tấm</string>
     <string name="PlayerId_bindCap">Ba thiết bị đã được liên kết với trạng thái này. Gửi từ \&quot;unbind\&quot; trong tin nhắn cho tác giả, sau đó kiểm tra lại.</string>
+    <string name="PlayerId_check">Kiểm tra</string>
     <string name="PlayerId_copied">Đã sao chép mã.</string>
+    <string name="PlayerId_copy">Sao chép mã</string>
     <string name="PlayerId_desc">ID người chơi liên kết trạng thái người ủng hộ của bạn với thiết bị này. Gửi mã này trong tin nhắn cho tác giả, sau đó nhấn Kiểm tra.</string>
     <string name="PlayerId_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
     <string name="PlayerId_failed">Không thể kiểm tra mã. Vui lòng kiểm tra kết nối internet và thử lại.</string>
@@ -1696,6 +1708,7 @@ by drazool from reddit</string>
     <string name="PlayerId_noBinding">Chưa có trạng thái hoạt động nào được liên kết với mã này. Nếu bạn vừa gửi mã, hãy đợi một chút và kiểm tra lại.</string>
     <string name="PlayerId_noConnection">Không thể kết nối đến dịch vụ xác minh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
     <string name="PlayerId_row">ID Người Chơi</string>
+    <string name="PlayerId_title">ID Người Chơi</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Một giọt chất độc chết người lấp lánh trên đầu mũi tên này.</string>
     <string name="PoisonArrow_Name">mũi tên độc</string>
@@ -1705,6 +1718,8 @@ by drazool from reddit</string>
     <string name="Poison_Name_0">Độc %s</string>
     <string name="Poison_Name_1">%s Độc</string>
     <string name="Poison_Name_2">Độc %s</string>
+    <string name="PolishedMonocle_Info">Một chiếc kính được mài tỉ mỉ, niềm tự hào của một thư viện viên. Khi cầm trước một giá sách, nó không chỉ 드러 các mãn thư, mà còn cả những cuộn sách bị kẹt giữa các trang, dù không bao giờ là những cuộn mạnh nhất.</string>
+    <string name="PolishedMonocle_Name">kính đơn mài</string>
     <string name="PortalExit_Desc">Cổng dịch chuyển này sẽ đưa bạn đến tầng đầu tiên của %s.</string>
     <string name="PortalExit_Desc_IceCaves">Hang băng</string>
     <string name="PortalExit_Desc_Necropolis">Nghĩa địa</string>
@@ -2676,6 +2691,7 @@ by drazool from reddit</string>
     <string name="WndHero_Health">Sức khỏe</string>
     <string name="WndHero_Info">Thông tin</string>
     <string name="WndHero_Satiety">Độ no</string>
+    <string name="WndHero_SkillLevel">Cấp độ kỹ năng</string>
     <string name="WndHero_StaCatalogus">Danh mục</string>
     <string name="WndHero_StaJournal">Nhật ký</string>
     <string name="WndHero_StaTitle">Cấp %1$d %2$s</string>
@@ -2720,6 +2736,7 @@ by drazool from reddit</string>
     <string name="WndKeys_Action_PageUp">Trang lên</string>
     <string name="WndKeys_Action_Rest">Nghỉ ngơi</string>
     <string name="WndKeys_Action_Search">Tìm kiếm</string>
+    <string name="WndKeys_Action_Spells">Phép thuật</string>
     <string name="WndKeys_Action_Target">Mục tiêu kẻ địch</string>
     <string name="WndKeys_PressKey">Nhấn phím mới, Esc hủy - cho:</string>
     <string name="WndKeys_Reset">Khôi phục mặc định</string>
@@ -2731,6 +2748,7 @@ by drazool from reddit</string>
     <string name="WndLibrary_Group_Food">Thức ăn</string>
     <string name="WndLibrary_Group_Other">Khác</string>
     <string name="WndLibrary_Group_Potions">Thuốc</string>
+    <string name="WndLibrary_Group_Scrolls">Cuộn</string>
     <string name="WndLibrary_Items_Btn">Vật phẩm</string>
     <string name="WndLibrary_Levels_Btn">Hầm ngục</string>
     <string name="WndLibrary_Mobs_Btn">Quái vật</string>
@@ -2742,7 +2760,9 @@ by drazool from reddit</string>
     <string name="WndModInstall_Version">phiên bản</string>
     <string name="WndModSelect_AreYouSure">Đang xóa mod: %s, bạn có chắc không?</string>
     <string name="WndModSelect_ReallyDelete">Thực sự xóa?</string>
+    <string name="WndModStack_AddMod">Thêm mod…</string>
     <string name="WndModStack_Apply">Áp dụng và khởi động lại</string>
+    <string name="WndModStack_BaseLayer">Remixed (trò chơi gốc, luôn hoạt động)</string>
     <string name="WndModStack_EmptyHint">Không có mod nào được xếp chồng. Thêm một bên dưới - mục trên cùng ưu tiên khi mod ghi đè cùng một tệp.</string>
     <string name="WndModStack_GetMore">Tải thêm mod…</string>
     <string name="WndModStack_NoMoreMods">Không có mod nào khác được cài đặt.</string>
@@ -2843,6 +2863,7 @@ by drazool from reddit</string>
     <string name="WndSettings_Handedness">Ưu tiên tay</string>
     <string name="WndSettings_Immersive">Chế độ đắm chìm</string>
     <string name="WndSettings_InGameUiSettings">Cài đặt giao diện</string>
+    <string name="WndSettings_KeyHints">Gợi ý bàn phím trên nút bấm</string>
     <string name="WndSettings_Music">Nhạc</string>
     <string name="WndSettings_Quickslots">Khe truy cập nhanh</string>
     <string name="WndSettings_RecordVideo">Quay video</string>
@@ -2886,6 +2907,7 @@ by drazool from reddit</string>
     <string name="WndTradeItem_Sold">Bạn đã bán %1$s của mình với giá %2$d</string>
     <string name="WndTranslationLoad_Body">Bản dịch %s chưa được cài đặt. Trò chơi sẽ sử dụng tiếng Anh cho đến khi gói bản dịch được tải.</string>
     <string name="WndTranslationLoad_Download">Tải xuống %s</string>
+    <string name="WndTranslationLoad_Hint">Gói dịch thuật đến từ danh mục mod (nút Mods trên màn hình tiêu đề) hoặc có thể sao chép vào thư mục mods.</string>
     <string name="WndTranslationLoad_Title">Bản dịch</string>
     <string name="WndTranslationLoad_Use">Sử dụng %s</string>
     <string name="WndWandmaker_Battle">Gậy chiến đấu</string>
@@ -3115,6 +3137,7 @@ by drazool from reddit</string>
     <string name="town_deco_screen_name">Màn hình</string>
     <string name="town_deco_scrolls_desc">Kệ sách bụi này chứa đầy các loại cuộn sách và quyển sách.</string>
     <string name="town_deco_scrolls_name">Cuộn</string>
+    <string name="town_deco_shelf_desc">Các giá sách trống.</string>
     <string name="town_deco_shelf_full_desc">Nhiều đồ trang trí nhỏ được đặt trên kệ này.</string>
     <string name="town_deco_shelf_full_name">Kệ sách</string>
     <string name="town_deco_shelf_name">Các kệ sách</string>
@@ -3205,6 +3228,29 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

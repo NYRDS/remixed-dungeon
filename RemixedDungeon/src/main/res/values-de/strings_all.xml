@@ -353,6 +353,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BoneSaw_Name">Knochensäge</string>
     <string name="BoneShard_Info">Ein scharfer Knochensplitter, der von einem besiegten Gegner geerntet wurde. Diese Splitter sind überraschend langlebig und nützlich beim Handwerk.</string>
     <string name="BoneShard_Name">Knochensplitter</string>
+    <string name="BookOfTheRitual_Info">Ein dünner Band, eingebunden in gebrannten Ton. Die Zwergenrunen brennen, wenn du versuchst, sie zu kopieren, und die Ränder sind voll von Namen – jeder durchgestrichen. Die letzte Seite ist leer. Dein Name würde dort gut passen.</string>
     <string name="BookOfTheRitual_Name">Buch des Rituals</string>
     <string name="BookOfTheRitual_RatKing">Die Krone trinkt das Ritual - und du hörst auf, der zu sein, der sie trägt. Der Boden erfährt, was ein Rattenkönig ist.</string>
     <string name="BookOfTheRitual_Survived">Die Worte versuchen, dich zu vernichten - und scheitern. Du kniest an einem hellen Ort, dein Körper hält kaum zusammen... aber er hält.</string>
@@ -1262,7 +1263,9 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="King_Name">Zwergenkönig</string>
     <string name="King_Name_Objective">Zwergenkönig</string>
     <string name="King_SpareAsk">Der alte König kniet, schwer atmend. Sein Leben liegt in deinen Händen - was wirst du damit tun?</string>
+    <string name="King_Spare_No">Erledige ihn</string>
     <string name="King_Spare_Yes">Verschone den König</string>
+    <string name="King_Spared">Der Zwergenkönig senkt seine Axt.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Ein Stück Eisen mit Löchern für deine Finger.</string>
     <string name="Knuckles_Name">Schlagring</string>
@@ -1711,6 +1714,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlayerId_done">Fertig! Werbung ist deaktiviert bis %s.</string>
     <string name="PlayerId_failed">Code konnte nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
     <string name="PlayerId_idle">Senden Sie den Code in einer Nachricht an den Autor auf der Plattform, auf der Sie abonniert haben, und tippen Sie dann auf Prüfen.</string>
+    <string name="PlayerId_linked">Werbung ist deaktiviert und Vorteile sind aktiv bis %s.</string>
     <string name="PlayerId_noBinding">Diesem Code ist noch kein aktiver Status zugeordnet. Falls Sie ihn gerade erst gesendet haben, warten Sie einen Moment und prüfen Sie erneut.</string>
     <string name="PlayerId_noConnection">Der Verifikationsdienst ist nicht erreichbar. Überprüfe deine Internetverbindung und versuche es erneut.</string>
     <string name="PlayerId_row">Spieler-ID</string>
@@ -2712,6 +2716,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndJournal_Title">Logbuch</string>
     <string name="WndKeys_Action_Bind">Schnellzugriff belegen</string>
     <string name="WndKeys_Action_Examine">Untersuchen</string>
+    <string name="WndKeys_Action_Help">Tastatur-Hilfe</string>
     <string name="WndKeys_Action_Hero">Held</string>
     <string name="WndKeys_Action_Inventory">Inventar</string>
     <string name="WndKeys_Action_MoveDown">Nach unten bewegen</string>
@@ -2890,6 +2895,8 @@ Irgendwann nisteten sich Spinnen ein. Aber selbst diese gefährlichen Kreaturen,
     <string name="WndTradeItem_SellN">Verkaufe%1$d für %2$d g</string>
     <string name="WndTradeItem_Sold">Du hast %1$s für %2$dg verkauft</string>
     <string name="WndTranslationLoad_Download">Herunterladen %s</string>
+    <string name="WndTranslationLoad_Hint">Übersetzungspakete stammen aus dem Mod-Katalog (Mods-Schaltfläche auf dem Titelscreen) oder können in den Mods-Ordner kopiert werden.</string>
+    <string name="WndTranslationLoad_Use">%s verwenden</string>
     <string name="WndWandmaker_Battle">Kampf-Zauberstab</string>
     <string name="WndWandmaker_Farawell">Viel Glück bei deiner Quest, %s!</string>
     <string name="WndWandmaker_Message">Oh, wie ich sehe, warst du erfolgreich! Ich hoffe doch, dass dir das nicht viel Ärger gebracht hat. Aber ich halte mein versprechen: Du kannst einen meiner hoch qualitativen Zauberstäbe haben.</string>
@@ -3208,6 +3215,13 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
+
+
+
+
+
 
 
 
