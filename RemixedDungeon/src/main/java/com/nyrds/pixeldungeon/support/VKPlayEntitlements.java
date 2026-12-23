@@ -180,7 +180,7 @@ public class VKPlayEntitlements {
 		}
 		linking = true;
 
-		GameLoop.execute(() -> {
+		runOnLinkThread(() -> {
 			try {
 				String host = pickHost();
 				if (host == null) {
@@ -257,7 +257,7 @@ public class VKPlayEntitlements {
 		}
 		linking = true;
 
-		GameLoop.execute(() -> {
+		runOnLinkThread(() -> {
 			try {
 				String host = pickHost();
 				if (host == null) {
@@ -345,6 +345,14 @@ public class VKPlayEntitlements {
 		GameLoop.pushUiTask(Game::syncAdsState);
 	}
 
+	// The flows poll for minutes. They must not sit on GameLoop's executor:
+	// mod install / download / unzip and the entitlement revalidate share it.
+	private static void runOnLinkThread(Runnable flow) {
+		Thread thread = new Thread(flow, "vkplay-link");
+		thread.setDaemon(true);
+		thread.start();
+	}
+	
 	private static void notify(final StatusListener listener, final String message) {
 		if (listener == null) {
 			return;
