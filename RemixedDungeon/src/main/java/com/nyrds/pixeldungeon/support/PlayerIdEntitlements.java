@@ -169,6 +169,9 @@ public class PlayerIdEntitlements {
 	/** Applies what the service last said about this device (SupporterEntitlements). */
 	static void apply(String token, int level, boolean permanent) {
 		boolean firstSupport = GamePreferences.supporterLevel() == 0 && level > 0;
+		
+				// fires at every launch for an entitled device: the active-supporter count
+				EventCollector.logEvent("supporter_grant", "player_id", "level=" + level + (permanent ? " permanent" : ""));
 		GamePreferences.playerIdToken(token);
 		GamePreferences.playerIdLevel(level);
 		GamePreferences.playerIdPermanent(permanent);
@@ -191,6 +194,7 @@ public class PlayerIdEntitlements {
 		GamePreferences.playerIdToken("");
 		GamePreferences.playerIdLevel(0);
 		GamePreferences.playerIdPermanent(false);
+		EventCollector.logEvent("supporter_revoke", "player_id", "revalidate");
 		GameLoop.pushUiTask(Game::syncAdsState);
 	}
 

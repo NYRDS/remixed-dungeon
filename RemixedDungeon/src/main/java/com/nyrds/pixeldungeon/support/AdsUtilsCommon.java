@@ -101,6 +101,23 @@ public class AdsUtilsCommon {
         }
     }
 
+    // one completion per show; every outcome is reported as ads_show / <type> / <result>
+	static private class TrackedShow implements InterstitialPoint {
+		private final InterstitialPoint target;
+		private final String type;
+
+		TrackedShow(InterstitialPoint target, String type) {
+			this.target = target;
+			this.type = type;
+		}
+
+		@Override
+		public void returnToWork(boolean result) {
+			EventCollector.logEvent("ads_show", type, result ? "completed" : "aborted");
+			target.returnToWork(result);
+		}
+	}
+
     public static void displayTopBanner() {
         if(GamePreferences.vkPlayNoAds() || GamePreferences.playerIdNoAds()) {
             return;

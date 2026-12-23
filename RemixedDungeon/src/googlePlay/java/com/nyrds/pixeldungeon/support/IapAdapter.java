@@ -85,6 +85,7 @@ public class IapAdapter implements PurchasesUpdatedListener, ConsumeResponseList
     public void doPurchase(final String skuId) {
         if (!mSkuDetails.containsKey(skuId.toLowerCase(Locale.ROOT))) {
             EventCollector.logException("GoogleIap.noSku " + skuId);
+            EventCollector.logEvent("iap_failed", "no_sku", skuId);
             mPurchasesUpdatedListener.onPurchaseFailed();
             return;
         }
@@ -263,11 +264,13 @@ public class IapAdapter implements PurchasesUpdatedListener, ConsumeResponseList
             mPurchasesUpdatedListener.onPurchasesUpdated();
         } else if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.USER_CANCELED) {
             // the caller is waiting on its callback
+            EventCollector.logEvent("iap_failed", "cancelled", String.valueOf(billingResult.getDebugMessage()));
             mPurchasesUpdatedListener.onPurchaseFailed();
         } else {
             // any other outcome
             EventCollector.logException("GoogleIap.purchaseFailed " + billingResult.getResponseCode()
                     + " " + billingResult.getDebugMessage());
+                    EventCollector.logEvent("iap_failed", "billing_" + billingResult.getResponseCode(), String.valueOf(billingResult.getDebugMessage()));
             mPurchasesUpdatedListener.onPurchaseFailed();
         }
     }
