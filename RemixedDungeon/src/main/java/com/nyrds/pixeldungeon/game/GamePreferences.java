@@ -146,10 +146,15 @@ public class GamePreferences {
         return device;
     }
 
-    // the effective supporter ladder: one-time IAP and time-boxed external
-    // subscription compose (docs/gameplay_design_decisions.md 2026-11-22)
+    // VK Play PC owners stand as Ruby Pixel supporters (Mike ruling 2026-12-23)
+    public static final int VK_PLAY_LEVEL = 3;
+
+    // the effective supporter ladder: one-time IAP, time-boxed external
+    // subscription and the VK Play entitlement compose
+    // (docs/gameplay_design_decisions.md 2026-11-22)
     public static int supporterLevel() {
-        return Math.max(donated(), playerIdLevel());
+        int vkPlay = vkPlayNoAds() ? VK_PLAY_LEVEL : 0;
+        return Math.max(Math.max(donated(), playerIdLevel()), vkPlay);
     }
 
     public static void lastClass(int value) {
