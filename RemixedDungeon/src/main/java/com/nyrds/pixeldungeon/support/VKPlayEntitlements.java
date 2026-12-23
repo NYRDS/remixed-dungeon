@@ -334,31 +334,15 @@ public class VKPlayEntitlements {
 		});
 	}
 
-	/**
-	 * Startup re-validation: keeps the entitlement only if the token is still
-	 * valid and the purchase is still there (refunds). Network errors keep
-	 * the current state.
-	 */
-	public static void revalidate() {
-		if (!hasEntitlement()) {
+	/** Revoked: a refund, or an entitlement that has no token to verify.
+	 * Startup re-validation itself is SupporterEntitlements.revalidate(). */
+	static void clear() {
+		if (!GamePreferences.vkPlayNoAds()) {
 			return;
 		}
-		final String token = GamePreferences.vkPlayToken();
-		if (token.isEmpty()) {
-			GamePreferences.vkPlayNoAds(false);
-			return;
-		}
-		GameLoop.execute(() -> {
-			try {
-				JSONObject verify = verifyToken(token);
-				if (verify == null || !verify.optBoolean("ok")) {
-					GamePreferences.vkPlayToken("");
-					GamePreferences.vkPlayNoAds(false);
-					GameLoop.pushUiTask(Game::syncAdsState);
-				}
-			} catch (Exception ignored) {
-			}
-		});
+		GamePreferences.vkPlayToken("");
+		GamePreferences.vkPlayNoAds(false);
+		GameLoop.pushUiTask(Game::syncAdsState);
 	}
 
 	private static void notify(final StatusListener listener, final String message) {

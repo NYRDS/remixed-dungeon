@@ -106,7 +106,7 @@ public class GamePreferences {
     // supporter perks bound to a Player ID live while the external
     // subscription is active (or permanently once playerIdPermanent()) -
     // playerIdLevel() is re-derived from a server token at startup
-    // (PlayerIdEntitlements.revalidate).
+    // (SupporterEntitlements.revalidate).
     public static int playerIdLevel() {
         return Preferences.INSTANCE.getInt(CommonPrefs.KEY_PLAYERID_LEVEL, 0);
     }
@@ -116,7 +116,7 @@ public class GamePreferences {
     }
 
     // the service grants this after two full paid months without a refund:
-    // the level then survives a lapse (PlayerIdEntitlements.revalidate)
+    // the level then survives a lapse (SupporterEntitlements.revalidate)
     public static boolean playerIdPermanent() {
         return Preferences.INSTANCE.getBoolean(CommonPrefs.KEY_PLAYERID_PERMANENT, false);
     }
