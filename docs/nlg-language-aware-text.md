@@ -276,6 +276,235 @@ desktop, headless and translation-pack builds.
 | Definiteness of the object | hu selects the definite or indefinite conjugation | No: the templates always name a definite object |
 | Pronoun for a kind | en "it" vs "he/she" | Not yet; it would be a role on the entity (`{0:pron}`), not a suffix |
 
+## Model v2 (bd 15a5, refined 2026-12-23)
+
+The shipped model renders an entity in a **case role** and a **count**, and
+agrees a whole message variant with the **gender and person of its subject**.
+The 2026-12-23 review (bd 15a5 findings + the call-site census below) found
+four classes of composite text it cannot express, and this section is the
+refined design that covers them. Mechanisms only - the data that fills the new
+shapes is separate work (bd un1x gender files, bd tppc article data, bd lvxv
+remaining call sites and merge).
+
+### The census (what assembles text today)
+
+Lua side (`scripts/`, 692 files, lint baseline 0 errors): ~92 `RPD.format`
+call lines, of which every entity-bearing one passes the entity (bd qhje);
+8 `Nlg:luaMsg1` gender-keyed lines; ~60 glog wrappers around `RPD.format`;
+19 `Mob_Sta*` ai status lines in printf form with `me:getName()` (subject
+position, nominative - correct); 21 `JavaUtils:format` death-report lines;
+8 scripts passing a bare `:name()` where the template only has a bare `{0}`
+slot (correct today, form-needing the day a locale adds an article); and
+exactly one live defect of the new-model class:
+
+- `scripts/lib/wand.lua:58` passes `item:name()` into the **`{0:obj}` role
+  slot** of `ResultDescriptions_Wand` - the entity is in hand; tr/hu/ko
+  (and the stored-form languages) render the nominative where they need the
+  accusative. The E9 lint missed it because the message id comes from
+  `ResultDescriptions:getDescription(...)` instead of a quoted literal.
+
+Java side (census of every `Utils.format` / `GLog.*` / `String.format` /
+`Nlg.msg` in `RemixedDungeon/src/main/java`): 177 `Utils.format` sites, 176
+`String.format` (146 of them the DebugEndpoints JSON API), 294 `GLog` game-log
+sites (all routed through `Utils.format` → `Nlg.format`, so slots work
+everywhere), 9 production `Nlg.msg`. 56 role slots are shipped in the default
+strings, every one `obj`; 7 count slots. The player-facing composites are
+slot templates over entities; the remaining 29 plain-name sites are the
+audit allowlist (labels, debug, the `Utils.indefinite` kill descriptions).
+Non-entity names that reach a sentence today: glyph and enchantment names
+(their own compound builders - gender-indexed `<Kind>_Name` arrays,
+`<Kind>_Txt` over the armor/weapon name), buff names (`Ooze.lua`), spell
+names (`SummonDeathling.lua`, `SpellBook.lua`, the mod-supplied `Spell.name`
+of the cast-failure lines), generated/enchanted item names (`Item.nameForm`
+detects the override and inflects verbatim), hero class and subclass titles
+(`King.lua`, `Tengu.lua`, `Imp.lua`, `MasteryItem`, the hero stats title),
+potion colors / wand woods / ring gems (enum-part printf labels), and the
+level name of the portal-exit report.
+
+Two live defects of exactly the composite-text class the census surfaced,
+both fixed in this ticket:
+
+- `ItemUtils.java:170` passes the raw `Glyph` object into the `{0:obj}`
+  slot of `Stylus_Inscribed` - `Glyph` is not `Formed` and has no
+  `toString`, so every stylus use logged
+  `com.watabou...Glyph@1f2a3b` instead of the glyph name.
+- `InterlevelScene.java:364` puts `Dungeon.heroClass.name()` (the raw
+  `MAGE` enum constant) into `Interlevel_BackupSaveError`; the localized
+  `title()` is what the sentence needs.
+
+Known audit blind spots, left as they are (variable indirection defeats a
+syntactic audit): `Hero.java:455` and `KindRingBuff.java:70` extract
+`name()`/`trueName()` into a local before formatting - both render bare
+slots, correct today.
+
+### Shape inventory, mapped
+
+| Shape (both sides) | Examples | Covered before | Covered now |
+|---|---|---|---|
+| entity in a bare slot | `Char_Kill`, `Item_PackFull`, Mob_Yell | yes | unchanged |
+| entity in a case role | `{0} hit {1:obj}` (56 slots, all `obj`) | yes | unchanged |
+| entity in a determiner / pronominal role | fr `{1:indef}` of the `_p2` lines; `WndInfoItem_Inside` wants an article | stored `indef` only | `indef` derivable (A+B), `def`/`pron`/`poss`/`refl`/`pl` added |
+| count | `{0:#Nlg_Points}` (7 slots) | yes | unchanged |
+| count inside a role, name pluralized by count | ru 2 дротика / 5 дротиков | no | **out of scope** (no live template; needs a count in the slot) |
+| agreement with subject gender/person | `_p2`, `_m/_f/_n`, legacy arrays | yes | unchanged; `_pl` (number) joins the same closest-first chain (C) |
+| non-entity name in a sentence (buff, spell, glyph, level, generated name) | Ooze, SummonDeathling, SpellBook, Glyph, PortalExit_Desc | verbatim only | `Nlg.formed` wrappers (D); live wand.lua `{0:obj}` site migrated |
+| non-entity name in a role slot, entity in hand | `wand.lua` → `{0:obj}`, `ItemUtils` raw Glyph | broken (nominative / `Glyph@hash`) | pass the formed value (D) |
+| a verb agreeing with a non-subject slot | the object controls the verb | no case (no template) | **out of scope** (declared, revisit with a case) |
+| player-typed text | mod names, file names in dialogs | verbatim slots | unchanged (verbatim is the contract) |
+| labels, toString, STR/level badges | `Dagger +1`, `x3` | out of scope | unchanged |
+| debug logs, JSON endpoints | DebugEndpoints ×146, GLog.debug | out of scope | unchanged |
+| whole-sentence joins (info panels, descriptions) | `description += "\n\n" + …` | safe by ruling | unchanged |
+
+### What the model cannot express (the four classes)
+
+1. A word agreeing with an entity's **features** rather than its case:
+   articles (a rat / una rata / eine Ratte), pronouns (it / он / er),
+   possessives, reflexives, the plural of a name. `indef` is the only one
+   shipped, and only as a stored phrase.
+2. Text that is not an entity but needs a form: buffs, spells, glyphs,
+   generated and enchanted names. A plain string renders verbatim in every
+   role by design (bd qhje) - so E9 cannot ask a bare name to inflect.
+3. Agreement on features beyond subject gender/person: **number** (the rats
+   attack, крысы атаковали).
+4. A name in a role the case set does not cover - e.g. Polish instrumental
+   (`Nie mam tyle siły by prawidłowo władać %s` - the Encumbrance lines need
+   `władać <ins>`), which the stored-form machinery anticipated
+   (`nlg_forms.py` reserves the `Ins` suffix) but the vocabulary did not.
+
+### The refined model
+
+**A. Features on everything formed.** `Nlg.Formed` gains
+`features()` returning `{gender m/f/n, number sg/pl, proper}`, defaulting to
+common-noun neuter singular. Sources: `Char.getGender()` (class-def field or
+`<Kind>_Gender`) and a class-def `"number": "pl"` field (YogsTeeth - the one
+plural-named being); `Item` reads `<Kind>_Gender` (170 kinds carry it,
+including item kinds) and `EquipableItem` its parsed `gender` field; the
+hero through its class definition; formed wrappers (D) carry them literally.
+Person is **not** a feature of a thing - it stays the `SecondPersonSubject`
+marker on the hero. bd un1x may later repoint the gender source to
+`assets/nlg/genders_<lang>.json`; the accessor is the only seam it touches.
+
+**B. Open role set.** The role vocabulary grows from the case roles
+(obj gen dat abl loc subj topic) and `indef` by:
+
+| Role | Meaning | Resolution after the stored form |
+|---|---|---|
+| `indef` | noun phrase with the indefinite article | a/an for en (initial vowel); un/une/uno/un'/una/unos/um/uma/een/ein(e/en) for fr/it/es/pt-rBR/nl/de from the gender feature; bare nominative when the gender is unknown (soft) |
+| `def` | noun phrase with the definite article | the for en; le/la/les, il/lo (uno trigger)/la/gli, el/la, o/a, der/die/das (nominative), de/het for the article languages; nominative elsewhere and when the gender is unknown |
+| `pron` | the pronoun standing for the entity | en he/she/it, ru он/она/оно by gender; nominative elsewhere |
+| `poss` | the possessive | en its (he's/his follows the pronoun table), ru его/её/его; nominative elsewhere |
+| `refl` | the reflexive | en itself, ru себя; nominative elsewhere |
+| `ins` | instrumental (pl władać) | stored form only |
+| `pl` | the plural of the name | en regular plural (-s/-es/-ies); nominative elsewhere |
+
+Storage follows the existing shape: `<Kind>_Name_Indef` keeps winning where a
+locale stores it, and the same `<Kind>_Name_<Role>` key serves every new role
+(`Plural` spelled out). Resolution stays: stored form → language rule (which
+may read the features) → nominative. The CLDR-category plural of a name
+(2 дротика / 5 дротиков) is **dropped** from v2: it needs a count inside the
+slot signature (`{n:pl}` carries no count), and no template in the game names
+a being by count - the count-word families (`{n:#Family}`) cover every live
+count. It returns as a compound slot shape if a case ever appears.
+
+**C. Agreement declaration = the suffix set, read closest-first.** No new
+data file, no per-message table in the default strings: the declaration of a
+message base is the set of suffix variants the live locale carries, and the
+governing slot is the first argument. `Nlg.msg(baseKey, args...)` (new
+overload) reads the features of `args[0]` (gender, number) and the person
+from the `SecondPersonSubject` marker, then picks the most specific variant
+the locale provides, trying in a fixed static order - person before number
+before gender, more dimensions first:
+
+```
+_p2_pl_f  _p2_pl  _p2_f  _p2  _pl_f  _pl  _f  (base)   -> legacy _0/_1/_2 array
+```
+
+The old `Nlg.msg(baseKey, gender, args...)` signature delegates with the
+given gender and third person, and for a singular subject the `_pl` levels
+simply miss and fall through - so every existing key
+(`_p2`, `_m/_f/_n`, `_p2_m`…) and the legacy arrays resolve exactly as
+before. ru needs exactly this shape for its past tense: крыса атаковала /
+крысы атаковали is `_f` vs `_pl_f`, not one dimension.
+
+**D. Formed wrappers for non-entity names.** `Nlg.formed(name)`,
+`formed(name, gender)`, `formed(name, gender, number)` (gender tokens
+m/f/n/masculine/…; number sg/pl; a fourth boolean marks proper names), and
+the same statics through lua as `RPD.Nlg:formed(...)`. A wrapper is an
+explicit declaration that the text is a noun phrase of these features, so
+the case rules (tr/hu/ko) and the new-role derivations apply to it - the
+deterministic counterpart of "a bare string renders verbatim everywhere".
+`Buff.name()`, `Spell.name()`, glyph names, generated item names and level
+names all flow through it when their sentence needs a form. The live
+migration is the one defect the census found: `wand.lua` passes the `item`
+entity into `{0:obj}` (tr/hu/ko and the stored-form languages gain their
+accusative; en/fr/de render as before). The other bare-name sites
+(Ooze, SummonDeathling, SpellBook, infoItem, Skeleton) sit behind **bare**
+slots or quoted appositions - correct today; they switch to roles and
+wrappers with the locale data that needs them (bd tppc/lvxv), not before:
+e.g. `WndInfoItem_Inside` becomes `{0:indef}` + the entity only when item
+indef forms exist, else fr would trade the English-article defect for a
+bare nominative.
+
+**E. The sweep scales with it.** The sweep renders every message with every
+feature combination the live language actually declares - the gender grid it
+already runs, plus plural-subject rows where the locale carries a `_pl`
+variant, reported per message; and it probes each kind through every role
+the live language promises (a rule for it, or a stored form), soft-severity
+everywhere except where `storesForms` already holds. The harness stand-ins
+gain a number (the `WndTradeItem_*` price slot `{1}g` - the hero-name
+stand-in tripped `glued_slot` on every kind, 510 hard findings per locale at
+the 2026-12-23 baseline); the de `Mob_ReadyForOrder` template gains its
+missing space (`{0}für` rendered "Rattefür") - the only data fix in this
+ticket, one string.
+
+### Refinements over the ticket proposal, and why
+
+- **Person is not a feature** - it stays the `SecondPersonSubject` marker.
+  A person value on a thing (`formed(name, …, person)`) had no case: the
+  only second-person entity of the game is the hero, already marked.
+- **No `<Kind>_Plural_<cat>` CLDR variants** - a plural noun by count needs
+  the count in the slot; no live template has one. One stored
+  `<Kind>_Name_Plural` and the en rule cover the real shape ("the rats
+  attack" is verb agreement, not a noun form).
+- **No `def` for el** yet - the Greek article attaches to the *governed*
+  noun with its own case grid; the el templates carry articles already.
+  Data work, not mechanism.
+- **`ins` added** to the role set - the Polish Encumbrance lines need it
+  and `nlg_forms.py` already reserves the suffix; the ticket's list missed
+  it.
+- **The agreement declaration is not data.** A per-message declaration
+  table in the default strings could not cover mod messages (mods add
+  messages), and every fact it would state ("this base has gender/person
+  variants") is already stated by the variant strings themselves. The
+  static suffix order lives in `Nlg.java`.
+
+### The shipped-lexicon alternative
+
+A compact per-language gender lexicon shipped as an asset, consulted at run
+time for names the game has never seen (mod mobs, generated names) is
+**bd un1x** - `assets/nlg/genders_<lang>.json` under the same loading seam
+mechanism A reads, one-letter facts per kind, GPL data. It is taken, as
+data. What is **not** taken: a full morphological lexicon (declension
+tables) consulted at run time to inflect unseen names. APK size (a ru
+noun-paradigm dictionary is megabytes), TeaVM is fine but Android heap is
+not free, and the win is marginal: a mod author who needs a declined mob
+stores `<Kind>_Name_<Role>` or sets the class-def gender - the stored-form
+path works for arbitrary mods today. The derivable facts (gender of the
+head noun, articles from gender) are one-letter rows; the non-derivable
+ones (paradigms) are exactly the stored forms.
+
+### Mod compatibility
+
+Nothing shipped changes shape: string ids keep their names (the legacy
+`_0/_1/_2` arrays and the `_m`-style aliases stay the last resorts), the
+role vocabulary only grows (an unknown role degrades to the nominative, and
+a bare `{n}` slot keeps taking verbatim text - old templates render byte
+identical), `RPD.format`/`Utils.format` signatures are untouched,
+`Nlg.msg` gains an overload instead of changing, and `Formed` gains a
+default method (implementors keep compiling; lua never implemented the
+interface). `luajava.createProxy` stays retired - a mod passing a formed
+value from lua uses `RPD.Nlg:formed`.
+
 ## Why not Grammatical Framework
 
 [GF](https://www.grammaticalframework.org/) (abstract grammar + per-language
