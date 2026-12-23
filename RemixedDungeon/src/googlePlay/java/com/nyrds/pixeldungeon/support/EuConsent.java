@@ -1,65 +1,115 @@
 package com.nyrds.pixeldungeon.support;
-
+import android.app.Activity;
 import android.content.Context;
-import com.google.ads.consent.ConsentInfoUpdateListener;
-import com.google.ads.consent.ConsentInformation;
-import com.google.ads.consent.ConsentStatus;
-import com.nyrds.pixeldungeon.ml.R;
-import com.nyrds.platform.game.Game;
-import com.nyrds.platform.storage.Preferences;
-import com.nyrds.platform.util.StringsManager;
+import com.google.android.ump.ConsentDebugSettings;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.UserMessagingPlatform;
+import com.nyrds.platform.EventCollector;
+import com.nyrds.util.Util;
+import com.watabou.pixeldungeon.utils.GLog;
 
 /**
- * Created by mike on 21.06.2018.
- * This file is part of Remixed Pixel Dungeon.
+ * GDPR / regulated-states consent through Google's UMP SDK (replaces the
+ * retired consent-library). Runs at every launch, before any AdMob request:
+ * the form shows only where a privacy message is required, and the outcome
+ * gates the direct AdMob stack (AdsUtils.onConsentResolved). Appodeal reads
+ * the same IAB TCF answer its own consent manager, so it does not ask again.
  */
 public class EuConsent {
 
-    public static final int UNKNOWN          = -1;
-    public static final int NON_PERSONALIZED = 0;
-    public static final int PERSONALIZED     = 1;
+    private static ConsentInformation consentInformation;
+    private static Activity activity;
 
-    static public void check(final Context context) {
-        if (getConsentLevel() < NON_PERSONALIZED) {
+    private static long checkStartedAt;
+    private static int statusAfterUpdate;
+    private static String firstError;
 
-            final ConsentInformation consentInformation = ConsentInformation.getInstance(context);
+    static public void check(final Activity activity) {
+        checkStartedAt = System.currentTimeMillis();
+        EuConsent.activity = activity;
+        consentInformation = UserMessagingPlatform.getConsentInformation(activity);
 
-
-            String[] publisherIds = {StringsManager.getVar(R.string.admob_publisher_id)};
-            consentInformation.requestConsentInfoUpdate(publisherIds, new ConsentInfoUpdateListener() {
-                @Override
-                public void onConsentInfoUpdated(ConsentStatus consentStatus) {
-                    if (!ConsentInformation.getInstance(context).isRequestLocationInEeaOrUnknown()) {
-                        setConsentLevel(PERSONALIZED);
-                    }
-                }
-
-                @Override
-                public void onFailedToUpdateConsentInfo(String errorDescription) {
-                    //EventCollector.logException(errorDescription);
-                }
-            });
-        }
-    }
-
-    static public void setConsentLevel(int level) {
-
-        switch (level){
-            case NON_PERSONALIZED:
-                ConsentInformation.getInstance(Game.instance())
-                        .setConsentStatus(ConsentStatus.NON_PERSONALIZED);
-            break;
-            case PERSONALIZED:
-                ConsentInformation.getInstance(Game.instance())
-                        .setConsentStatus(ConsentStatus.PERSONALIZED);
-            break;
+        ConsentRequestParameters.Builder params = new ConsentRequestParameters.Builder();
+        if (Util.isDebug()) {
+            // debug builds: exercise the form path everywhere (emulators are test devices)
+            params.setConsentDebugSettings(new ConsentDebugSettings.Builder(activity)
+                    .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
+                    .build());
         }
 
-        Preferences.INSTANCE.put(Preferences.KEY_EU_CONSENT_LEVEL, level);
+        consentInformation.requestConsentInfoUpdate(activity, params.build(),
+                () -> {
+                    // a status change between here and the form's dismissal = the form was answered
+                    statusAfterUpdate = consentInformation.getConsentStatus();
+                    UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity, formError -> {
+                        if (formError != null) {
+                            firstError = "form:" + formError.getErrorCode();
+                            EventCollector.logEvent("ump_form_error",
+                                    String.valueOf(formError.getErrorCode()), String.valueOf(formError.getMessage()));
+                        }
+                        consentResolved();
+                    });
+                },
+                requestError -> {
+                    // offline: the SDK falls back to the previous session's status
+                    firstError = "info:" + requestError.getErrorCode();
+                    EventCollector.logEvent("ump_info_update_error",
+                            String.valueOf(requestError.getErrorCode()), String.valueOf(requestError.getMessage()));
+                    consentResolved();
+                });
     }
 
-    static public int getConsentLevel() {
-        return Preferences.INSTANCE.getInt(Preferences.KEY_EU_CONSENT_LEVEL, UNKNOWN);
+    static public boolean canRequestAds() {
+        return consentInformation != null && consentInformation.canRequestAds();
     }
 
+    // canRequestAds() is true after a refusal too (the SDK then allows limited ads);
+    // personalized ads additionally need TCF purpose 1. The SDK keeps its answer in
+    // the default SharedPreferences.
+    static public boolean personalizedAllowed() {
+        if (activity == null) {
+            return false;
+        }
+        String purposes = activity.getSharedPreferences(activity.getPackageName() + "_preferences", Context.MODE_PRIVATE)
+                .getString("IABTCF_PurposeConsents", "");
+        return !purposes.isEmpty() && purposes.charAt(0) == '1';
+    }
+
+    private static void consentResolved() {
+        boolean canRequestAds = consentInformation.canRequestAds();
+        // release funnel: status after the flow, whether ads may be requested, are
+        // personalized ads allowed, was a form answered, is the privacy entry point
+        // offered, how long it took, first error
+        EventCollector.logEvent("ads_consent",
+                "status=" + consentInformation.getConsentStatus() + " can=" + (canRequestAds ? 1 : 0),
+                "form=" + (statusAfterUpdate != consentInformation.getConsentStatus() ? 1 : 0)
+                        + " pers=" + (personalizedAllowed() ? 1 : 0)
+                        + " opt=" + (privacyOptionsRequired() ? 1 : 0)
+                        + " ms=" + (System.currentTimeMillis() - checkStartedAt)
+                        + (firstError == null ? "" : " err=" + firstError));
+        GLog.debug("AdsTest: consent status=%d can=%b pers=%b formAnswered=%b err=%s",
+                consentInformation.getConsentStatus(), canRequestAds, personalizedAllowed(),
+                statusAfterUpdate != consentInformation.getConsentStatus(), firstError);
+        AdsUtils.onConsentResolved(canRequestAds);
+    }
+
+    // Google requires a way back to the form wherever a message applied
+    static public boolean privacyOptionsRequired() {
+        return consentInformation != null
+                && consentInformation.getPrivacyOptionsRequirementStatus()
+                == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
+    }
+
+    static public void showPrivacyOptions(final Activity activity) {
+        if (consentInformation == null) {
+            return;
+        }
+        UserMessagingPlatform.showPrivacyOptionsForm(activity, formError -> {
+            if (formError != null) {
+                EventCollector.logEvent("ump_privacy_options_error", String.valueOf(formError.getErrorCode()), String.valueOf(formError.getMessage()));
+            }
+            EventCollector.logEvent("ump_privacy_options", "status", String.valueOf(consentInformation.getConsentStatus()));
+        });
+    }
 }

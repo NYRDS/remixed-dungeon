@@ -3199,6 +3199,7 @@ Your opinion matters!</string>
     <string name="town_table_fortune_name">Table</string>
 
     <string name="VkPlayLink_row">Link mobile app</string>
+        <string name="WndSettings_privacyOptions">Ad privacy settings</string>
     <string name="VkPlayLink_title">VK Play PC version</string>
     <string name="VkPlayLink_desc">Bought Remixed Pixel Dungeon for PC on VK Play? Sign in with the same VK ID and ads in this mobile version will be disabled.</string>
     <string name="VkPlayLink_signIn">Sign in via VK ID</string>

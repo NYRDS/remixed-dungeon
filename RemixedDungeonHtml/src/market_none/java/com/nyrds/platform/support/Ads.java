@@ -19,6 +19,14 @@ public class Ads {
         System.out.println("Reward video not supported in HTML version");
     }
 
+    // ad consent: a way back to the consent form where one was shown (googlePlay)
+    public static boolean privacyOptionsRequired() {
+    	return false;
+    }
+    
+    public static void showPrivacyOptions() {
+    }
+    
     public static void removeEasyModeBanner() {
         // Banner ads are not supported in HTML version
         System.out.println("Banner ads not supported in HTML version");

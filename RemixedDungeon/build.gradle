@@ -180,7 +180,8 @@ dependencies {
     androidImplementation 'androidx.multidex:multidex:2.0.1'
 
 
-    googlePlayImplementation 'com.google.android.ads.consent:consent-library:1.0.8'
+    // UMP: consent for the direct AdMob requests (bd 1ph7), gates AdsUtils.onConsentResolved
+    googlePlayImplementation 'com.google.android.ump:user-messaging-platform:4.0.0'
 
 
     // caveman: appodeal 4.x = core + explicit opt-in adapters, versions track

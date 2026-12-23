@@ -54,7 +54,33 @@ public class AdsUtils {
 
             });
 
-            if (!GamePreferences.uiLanguage().equals("ru")) {
+            bannerFails.put(new YandexBannerProvider(StringsManager.getVar(R.string.banner_yandex)), -2);
+            interstitialFails.put(new YandexInterstitialProvider(StringsManager.getVar(R.string.interstitial_yandex)), -2);
+
+            if (!RemixedDungeonApp.checkOwnSignature()) {
+                bannerFails.put(new AAdsComboProvider(), 0);
+                interstitialFails.put(new AAdsComboProvider(), 0);
+            }
+        } catch (Exception e) {
+            EventCollector.logException(e,"AdsUtils init error");
+        }
+    }
+
+    // the Google stack (AdMob + Appodeal) starts only once consent is resolved
+    // (EuConsent). Without consent AdMob is never requested; Appodeal keeps its
+    // own consent manager, which reads the same answer.
+    static boolean googleStackInitialized = false;
+    static boolean rewardVideoInit = false;
+
+    static void onConsentResolved(boolean canRequestAds) {
+		boolean admob = canRequestAds && !GamePreferences.uiLanguage().equals("ru");
+        if (googleStackInitialized) {
+            return;
+        }
+        googleStackInitialized = true;
+
+        try {
+            if (canRequestAds && !GamePreferences.uiLanguage().equals("ru")) {
                 //AdMob
                 MobileAds.initialize(RemixedDungeonApp.getContext(), initializationStatus -> {
                     AdsUtils.initializationStatus = initializationStatus;
@@ -72,21 +98,33 @@ public class AdsUtils {
                 interstitialFails.put(new AdMobInterstitialProvider(StringsManager.getVar(R.string.saveLoadAdUnitId)), -3);
             }
 
-            bannerFails.put(new YandexBannerProvider(StringsManager.getVar(R.string.banner_yandex)), -2);
-            interstitialFails.put(new YandexInterstitialProvider(StringsManager.getVar(R.string.interstitial_yandex)), -2);
-
-            if (!RemixedDungeonApp.checkOwnSignature()) {
-                bannerFails.put(new AAdsComboProvider(), 0);
-                interstitialFails.put(new AAdsComboProvider(), 0);
-            }
-
             if (AppodealAdapter.usable()) {
                 AppodealAdapter.init();
                 bannerFails.put(AppodealBannerProvider.getInstance(), -1);
                 interstitialFails.put(new AppodealInterstitialProvider(), -1);
             }
+
+            if (rewardVideoInit) {
+                addGoogleRewarded(canRequestAds);
+
+			// release funnel: which ad networks are live for this session
+			EventCollector.logEvent("ads_stack", "can=" + (canRequestAds ? 1 : 0),
+					"admob=" + (admob ? 1 : 0) + " appodeal=" + (Appodeal.isInitialized(Appodeal.BANNER) ? 1 : 0) + " rw=1");
+								GLog.debug("AdsTest: consent resolved, canRequestAds=%b admob=%b appodeal=%b lang=%s",
+										canRequestAds, admob, Appodeal.isInitialized(Appodeal.BANNER), GamePreferences.uiLanguage());
+            }
         } catch (Exception e) {
-            EventCollector.logException(e,"AdsUtils init error");
+            EventCollector.logException(e,"AdsUtils google stack init error");
+        }
+    }
+
+    private static void addGoogleRewarded(boolean canRequestAds) {
+        if (AppodealAdapter.usable()) {
+            rewardVideoFails.put(new AppodealRewardVideoProvider(), -1);
+        }
+
+        if (canRequestAds && !GamePreferences.uiLanguage().equals("ru")) {
+            rewardVideoFails.put(new GoogleRewardVideoAds(StringsManager.getVar(R.string.cinemaRewardAdUnitId)), -20);
         }
     }
 
@@ -113,17 +151,15 @@ public class AdsUtils {
 
     public static void initRewardVideo() {
         try {
-            if (!rewardVideoFails.isEmpty()) {
+            if (rewardVideoInit) {
                 return;
             }
-            if (AppodealAdapter.usable()) {
-                rewardVideoFails.put(new AppodealRewardVideoProvider(), -1);
-            }
+            rewardVideoInit = true;
 
             rewardVideoFails.put(new YandexRewardVideoAds(StringsManager.getVar(R.string.rewarded_yandex)), -2);
 
-            if (!GamePreferences.uiLanguage().equals("ru")) {
-                rewardVideoFails.put(new GoogleRewardVideoAds(StringsManager.getVar(R.string.cinemaRewardAdUnitId)), -20);
+            if (googleStackInitialized) {
+                addGoogleRewarded(EuConsent.canRequestAds());
             }
 
         } catch (Exception e) {

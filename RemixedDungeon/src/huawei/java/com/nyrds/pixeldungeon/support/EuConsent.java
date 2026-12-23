@@ -19,6 +19,14 @@ public class EuConsent {
     public static final int NON_PERSONALIZED = 0;
     public static final int PERSONALIZED     = 1;
 
+        // googlePlay only (UMP): no consent form in this flavor
+        static public boolean privacyOptionsRequired() {
+            return false;
+        }
+    
+        static public void showPrivacyOptions(android.app.Activity activity) {
+        }
+    
     static public void check(final Context context) {
         if (getConsentLevel() < NON_PERSONALIZED) {
 

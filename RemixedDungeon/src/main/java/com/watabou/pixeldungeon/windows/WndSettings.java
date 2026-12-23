@@ -9,6 +9,7 @@ import com.nyrds.pixeldungeon.windows.WndGameplaySettings;
 import com.nyrds.pixeldungeon.windows.WndUiSettings;
 import com.nyrds.pixeldungeon.windows.WndVkPlayLink;
 import com.watabou.pixeldungeon.windows.WndPlayerId;
+import com.nyrds.platform.support.Ads;
 import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.utils.Utils;
 
@@ -70,6 +71,17 @@ public class WndSettings extends WndMenuCommon {
             });
         }
 
+                // required wherever a consent message was shown (googlePlay, UMP)
+                if (Ads.privacyOptionsRequired()) {
+                    menuItems.add(new MenuButton(R.string.WndSettings_privacyOptions) {
+                        @Override
+                        protected void onClick() {
+                            super.onClick();
+                            Ads.showPrivacyOptions();
+                        }
+                    });
+                }
+        
         final String selectLanguage = StringsManager.getVar(R.string.WndSettings_SelectLanguage);
 
 		menuItems.add(new MenuButton(selectLanguage) {
