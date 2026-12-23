@@ -222,7 +222,7 @@ public class WndSaveSlotSelect extends WndTabbed implements InterstitialPoint {
             bottomRow.add(autoLoadButton);
         }
 
-        if (GamePreferences.donated() == 0 && RemixedDungeon.canDonate()) {
+        if (GamePreferences.supporterLevel() == 0 && RemixedDungeon.canDonate()) {
             DonateButton btn = new DonateButton(this);
             bottomRow.add(btn);
         }
@@ -285,7 +285,7 @@ public class WndSaveSlotSelect extends WndTabbed implements InterstitialPoint {
     }
 
     private static String windowText() {
-        if (GamePreferences.donated() == 0 && RemixedDungeon.canDonate()) {
+        if (GamePreferences.supporterLevel() == 0 && RemixedDungeon.canDonate()) {
             return StringsManager.getVar(R.string.WndSaveSlotSelect_dontLike);
         }
         return Utils.EMPTY_STRING;
@@ -352,7 +352,7 @@ public class WndSaveSlotSelect extends WndTabbed implements InterstitialPoint {
             if (!saving) {
                 SaveUtils.loadGame(slot, Dungeon.heroClass);
             } else {
-                if (GamePreferences.donated() == 0 && RemixedDungeon.canDonate()) {
+                if (GamePreferences.supporterLevel() == 0 && RemixedDungeon.canDonate()) {
                     /*
                     if (Math.random() < 0.1) {
                         GameLoop.pushUiTask(() -> {

@@ -25,7 +25,7 @@ public class DonateButton extends ImageButton {
 			remove(image);
 		}
 		
-		switch (GamePreferences.donated()) {
+		switch (GamePreferences.supporterLevel()) {
 		default:
 		case 0:
 			image = Icons.SUPPORT.get();
@@ -49,7 +49,7 @@ public class DonateButton extends ImageButton {
 	}
 
 	public String getText() {
-		switch (GamePreferences.donated()) {
+		switch (GamePreferences.supporterLevel()) {
 		case 1:
 		case 2:
 		case 3:

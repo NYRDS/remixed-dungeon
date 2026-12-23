@@ -46,7 +46,7 @@ public class WndSettings extends WndMenuCommon {
         boolean vkPlayDesktop = BuildConfig.FLAVOR_platform.equals("desktop")
                 && BuildConfig.FLAVOR_market.equals("vkplay");
         if ((adsFlavor || vkPlayDesktop) && GamePreferences.donated() == 0
-                && !GamePreferences.playerIdNoAds()
+                && !GamePreferences.vkPlayNoAds() && !GamePreferences.playerIdNoAds()
                 && "ru".equals(GamePreferences.uiLanguage())) {
             menuItems.add(new MenuButton(R.string.VkPlayLink_row) {
                 @Override

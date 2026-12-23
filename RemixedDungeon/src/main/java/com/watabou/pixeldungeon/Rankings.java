@@ -69,7 +69,7 @@ public enum Rankings {
 		resDesc.put("version",   GameLoop.version);
 		resDesc.put("mod",       ModdingBase.activeMod());
 		resDesc.put("modVersion",Integer.toString(ModdingBase.activeModVersion()));
-		resDesc.put("donation",  Integer.toString(GamePreferences.donated()));
+		resDesc.put("donation",  Integer.toString(GamePreferences.supporterLevel()));
 		resDesc.put("challenges", Integer.toString(Dungeon.getChallenges()));
 		resDesc.put("facilitations", Integer.toString(Dungeon.getFacilitations()));
 

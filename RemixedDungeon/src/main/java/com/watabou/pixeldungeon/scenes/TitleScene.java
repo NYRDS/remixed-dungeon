@@ -158,7 +158,7 @@ public class TitleScene extends PixelScene {
         VBox leftGroup = new VBox();
 
         leftGroup.add(new PrefsButton());
-        if (GamePreferences.donated() > 0) {
+        if (GamePreferences.supporterLevel() > 0) {
             leftGroup.add(new PremiumPrefsButton());
         }
 

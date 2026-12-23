@@ -52,7 +52,7 @@ public class GameControl {
         resDesc.put("difficulty",  String.valueOf(difficulty));
 
         resDesc.put("version", GameLoop.version);
-        resDesc.put("donation",Integer.toString(GamePreferences.donated()));
+        resDesc.put("donation",Integer.toString(GamePreferences.supporterLevel()));
 
         EventCollector.logEvent("game", resDesc);
 
