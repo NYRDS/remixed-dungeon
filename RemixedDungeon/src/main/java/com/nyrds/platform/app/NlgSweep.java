@@ -77,9 +77,9 @@ public final class NlgSweep {
             {"ChaosCrystal_ScrollFused", "2"},
             {"ShortSword_Reforged", "2"},
             {"WandOfMagicMissile_Desinchanted", "2"},
-            {"WndTradeItem_Sale", "2", "1"},
-            {"WndTradeItem_Bought", "2", "1"},
-            {"WndTradeItem_Sold", "2", "1"},
+            {"WndTradeItem_Sale", "2", "3"},
+            {"WndTradeItem_Bought", "2", "3"},
+            {"WndTradeItem_Sold", "2", "3"},
             {"PetInventory_GaveItem", "2", "0"},
             {"PetInventory_TookItem", "2", "0"},
             {"Belongings_CantWearBoth", "2", "2"},
@@ -249,6 +249,10 @@ public final class NlgSweep {
             if (item.nom.isEmpty()) {
                 item = new Named("x", Utils.MASCULINE);
             }
+            // the price stand-in of the trade windows: a number, as the live
+            // callers pass - a hero-name stand-in tripped glued_slot over the
+            // "{1}g" currency suffix on every kind (the 2026-12-23 baseline)
+            Named price = new Named("30", Utils.NEUTER);
             Named[] genders = {
                     new Named("x", Utils.NEUTER), new Named("x", Utils.MASCULINE), new Named("x", Utils.FEMININE)};
 
@@ -272,14 +276,14 @@ public final class NlgSweep {
                     }
                     String[] roles = Nlg.rolesOf(tpl);   // the roles come from the template itself
                     for (Named kind : kinds) {
-                        Named[] who = {kind, hero, item};
+                        Named[] who = {kind, hero, item, price};
                         Named attacker = heroFirst ? hero : (gender == kind.gender ? kind : genders[gender]);
                         int argc = message.length - 1;
                         Named[] args = new Named[argc];
                         for (int i = 0; i < argc; i++) {
                             args[i] = who[Integer.parseInt(message[1 + i])];
                             String role = i < roles.length ? roles[i] : "";
-                            if (role.isEmpty()) {
+                            if (role.isEmpty() && !message[1 + i].equals("3")) {
                                 args[i] = attacker;   // a bare slot is the acting side
                             }
                         }
@@ -333,6 +337,96 @@ public final class NlgSweep {
                     issue(failures, lang, key, "", "no_gender", "hard");
                 }
             }
+            // model v2 E: the agreement matrix - every suffix variant the live
+            // locale actually declares, rendered over a sample of kinds with a
+            // subject whose features pick it (a locale declares a dimension by
+            // carrying any variant of it; ru/uk/pl declare gender, ar/he/fr/...
+            // declare person, nobody declares _pl yet - the report grows the
+            // day the data lands)
+            JSONArray agreement = new JSONArray();
+            for (String[] message : MESSAGES) {
+                String base = message[0];
+                List<Nlg.AgreementVariant> variants = Nlg.declaredVariants(base);
+                JSONArray rows = new JSONArray();
+                for (Nlg.AgreementVariant v : variants) {
+                    if (v.suffix().isEmpty()) {
+                        continue;   // the bare base is what the loop above renders
+                    }
+                    String tpl = StringsManager.getVar(base + v.suffix());
+                    // the subject whose features pick this variant: the hero
+                    // for a second-person verb, a gendered stand-in otherwise
+                    Named subject = v.secondPerson()
+                            ? (v.gendered ? new Named("you", v.gender) : hero)
+                            : new Named("x", v.gendered ? v.gender : Utils.NEUTER);
+                    if (!v.plural && !v.secondPerson() && !v.gendered) {
+                        continue;   // no distinctive subject: the base already covers it
+                    }
+                    if (v.plural) {
+                        subject = new Named("you", v.gendered ? v.gender : Utils.MASCULINE);
+                    }
+                    boolean rendered = false;
+                    for (int k = 0; k < kinds.size() && k < SAMPLE_KINDS; k++) {
+                        Named kind = kinds.get(k);
+                        Named[] who = {subject, hero, item, price};
+                        String[] roles = Nlg.rolesOf(tpl);
+                        Named[] args = new Named[message.length - 1];
+                        for (int i = 0; i < args.length; i++) {
+                            args[i] = who[Integer.parseInt(message[1 + i])];
+                            String role = i < roles.length ? roles[i] : "";
+                            if (role.isEmpty()) {
+                                args[i] = subject;   // a bare slot is the acting side
+                            }
+                        }
+                        String text = Nlg.format(tpl, (Object[]) args);
+                        rendered = true;
+                        checked++;
+                        if (text.indexOf('{') >= 0 || text.indexOf('%') >= 0) {
+                            issue(failures, lang, base + v.suffix(), "", "leftover_slot", "hard");
+                        }
+                        if (gluedSlot(tpl, args)) {
+                            issue(failures, lang, base + v.suffix(), "", "glued_slot", "hard");
+                        }
+                    }
+                    if (rendered) {
+                        rows.put(v.suffix());
+                    }
+                }
+                if (rows.length() > 0) {
+                    agreement.put(base + ": " + rows.join(","));
+                }
+            }
+            report.put("agreement", agreement);
+
+            // model v2 E: the open roles - probe every kind through each role
+            // the live language derives (articles from the gender, pronouns,
+            // the plural). A derived form differs from the nominative; a
+            // language that promises a role (a rule) but stays bare over a
+            // kind of unknown gender is a soft finding - the gap the gender
+            // data (bd un1x) closes
+            JSONArray roleProbes = new JSONArray();
+            int uninflectedRoles = 0;
+            String[] OPEN_ROLES = {"indef", "def", "pron", "poss", "refl", "pl"};
+            for (String role : OPEN_ROLES) {
+                int missing = 0;
+                if (Nlg.ruled(lang, role)) {
+                    for (Named kind : kinds) {
+                        String nom = kind.nameForm(null);
+                        if (kind.nameForm(role).equals(nom)) {
+                            missing++;
+                        }
+                    }
+                }
+                if (missing > 0) {
+                    roleProbes.put(role + " x" + missing);
+                    uninflectedRoles += missing;
+                }
+            }
+            report.put("roleProbes", roleProbes);
+            report.put("roleProbed", kinds.size() * OPEN_ROLES.length);
+            if (uninflectedRoles > 0) {
+                issue(failures, lang, "open_roles", "", "uninflected_role", "soft");
+            }
+
             // counts: every count slot of the language must render to a non-empty text
             JSONArray countSamples = new JSONArray();
             int countRendered = 0;
@@ -379,11 +473,12 @@ public final class NlgSweep {
     /**
      * A slot whose rendered value ends in a letter and is followed by a letter
      * of the template ("{0:obj}za" -> "szczuraza"). Skipped for the scripts
-     * that glue their particles to the word.
+     * that glue their particles to the word - and for Greek, whose articles
+     * (Ο {0} πέταξε) glue to the name by design.
      */
     private static boolean gluedSlot(String tpl, Named[] args) {
         String base = Nlg.language().split("-")[0];
-        if ("ja".equals(base) || "zh".equals(base) || "ko".equals(base)) {
+        if ("ja".equals(base) || "zh".equals(base) || "ko".equals(base) || "el".equals(base)) {
             return false;
         }
         int from = 0;

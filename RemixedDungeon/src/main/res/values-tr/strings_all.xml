@@ -79,7 +79,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="ArmorKit_Name">zırh kiti</string>
     <string name="ArmorKit_SelectArmor">Yükseltmek için bir zırh seçin</string>
     <string name="ArmorKit_Upgraded">{0}\'ini yükseltmek için zırh kitini uyguladınız</string>
-    <string name="Armor_EquipCursed">{0}ın acı bir şekilde vücudunu sıkıştırıyor</string>
+    <string name="Armor_EquipCursed">{0:gen} acı bir şekilde vücudunu sıkıştırıyor</string>
     <string name="Armor_Glyph">kabartma</string>
     <string name="Armor_Identify">Artık {0:obj}\'nı tanımlayabilecek kadar aşinasınız. Bu {1}.</string>
     <string name="Armor_Incompatible">Farklı büyü tipleri ile etkileşimin zırhtaki kabartmayı sildi!</string>

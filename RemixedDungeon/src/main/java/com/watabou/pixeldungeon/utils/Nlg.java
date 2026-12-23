@@ -318,6 +318,61 @@ public final class Nlg {
                 new Features(genderToken(gender), pluralToken(number), proper));
     }
 
+    /** One agreement variant a locale declares for a message base: the
+     * suffix dimensions it carries ({@code _p2}, {@code _pl}, a gender
+     * letter n/m/f). The bare base is the variant with all three off. */
+    public static final class AgreementVariant {
+        public final boolean p2;
+        public final boolean plural;
+        public final boolean gendered;
+        public final int gender;   // meaningful only when gendered
+
+        AgreementVariant(boolean p2, boolean plural, boolean gendered, int gender) {
+            this.p2 = p2;
+            this.plural = plural;
+            this.gendered = gendered;
+            this.gender = gender;
+        }
+
+        /** The key suffix of this variant: "_p2_pl_f" shape, "" for the base. */
+        public String suffix() {
+            return (p2 ? "_p2" : "") + (plural ? "_pl" : "")
+                    + (gendered ? "_" + genderSuffix(gender) : "");
+        }
+
+        /** The {@link Features} a subject needs to pick this variant. */
+        public Features features() {
+            return new Features(gendered ? gender : Utils.NEUTER, plural, false);
+        }
+
+        /** The person dimension: a second-person verb form. */
+        public boolean secondPerson() {
+            return p2;
+        }
+    }
+
+    /**
+     * The agreement variants a locale actually declares for a message base -
+     * every suffix combination of the grid that resolves to a string. This
+     * is the declaration the lookup reads; a message declares a dimension by
+     * carrying any variant of it. Empty when the base is unknown.
+     */
+    public static java.util.List<AgreementVariant> declaredVariants(String baseKey) {
+        java.util.List<AgreementVariant> out = new java.util.ArrayList<>();
+        for (boolean p2 : new boolean[]{false, true}) {
+            for (boolean pl : new boolean[]{false, true}) {
+                for (int[] g : new int[][]{{Utils.NEUTER, 0}, {Utils.MASCULINE, 1},
+                        {Utils.FEMININE, 1}}) {
+                    AgreementVariant v = new AgreementVariant(p2, pl, g[1] == 1, g[0]);
+                    if (!StringsManager.getVar(baseKey + v.suffix()).isEmpty()) {
+                        out.add(v);
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
     // ---- rendering ----
 
     /**

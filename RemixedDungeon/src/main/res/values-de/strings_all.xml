@@ -1611,7 +1611,7 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="Mob_Guarding">Ich bewache diesen Ort!</string>
     <string name="Mob_ItemUse">{0} benutzt {1:obj}</string>
     <string name="Mob_PetDied">Dein Haustier ist gestorben: {0}</string>
-    <string name="Mob_ReadyForOrder">{0}für deine Bestellung bereit.</string>
+    <string name="Mob_ReadyForOrder">{0} ist für deine Bestellung bereit.</string>
     <string name="Mob_StaAmokStatus">Dieser %1$s läuft Amok</string>
     <string name="Mob_StaControlledStatus">Diese/r/s %s ist in unheiligem Besitz</string>
     <string name="Mob_StaFleeingStatus">Dieser %s flüchtet</string>

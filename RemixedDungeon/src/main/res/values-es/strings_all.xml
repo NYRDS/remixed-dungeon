@@ -1544,7 +1544,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Mob_Guarding">¡Guardando este lugar!</string>
     <string name="Mob_ItemUse">{0} usa {1:obj}</string>
     <string name="Mob_PetDied">Tu mascota murió: {0}</string>
-    <string name="Mob_ReadyForOrder">{0}listo para usarse.</string>
+    <string name="Mob_ReadyForOrder">{0} listo para usarse.</string>
     <string name="Mob_StaAmokStatus">%1$sestá corriendo sin control</string>
     <string name="Mob_StaControlledStatus">Este %s esta bajo posesión impía.</string>
     <string name="Mob_StaFleeingStatus">%s está huyendo</string>

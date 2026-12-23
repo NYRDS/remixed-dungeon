@@ -140,9 +140,14 @@ def main():
                     soft[f["what"]] = soft.get(f["what"], 0) + 1
             if soft:
                 print("        soft:", ", ".join("%s x%d" % kv for kv in sorted(soft.items())))
+            if rep.get("agreement"):
+                print("        agree:", "; ".join(str(x)[:110] for x in rep["agreement"][:2]))
+            if rep.get("roleProbes"):
+                print("        roles:", ", ".join(str(x) for x in rep["roleProbes"]))
         # the script side must render through the same layer: entities created
         # in Lua take their forms, counts pluralize, printf strings still work
         lua_cases = {
+            "return RPD.format(\"{0} x {1}\", RPD.Nlg:formed(\"гядрослизь\", \"f\"), \"b\")": "гядрослизь x b",
             "return RPD.format(\"{0} x {1}\", \"a\", \"b\")": "a x b",
             "return RPD.format(\"Char_Stole\", RPD.Dungeon.hero, "
             "RPD.ItemFactory:itemByName(\"WandOfMagicMissile\"), RPD.MobFactory:mobByName(\"Rat\"))":
