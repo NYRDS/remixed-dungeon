@@ -545,33 +545,6 @@ public class ScriptedWindow extends Window {
         return v.isnil() ? "" : v.tojstring();
     }
 
-    private static List<String> stringList(LuaValue table) {
-        List<String> out = new ArrayList<>();
-        if (table.istable()) {
-            for (int i = 1; i <= table.length(); i++) {
-                out.add(str(table.get(i)));
-            }
-        }
-        return out;
-    }
-
-    // the alchemy FX (java WndAlchemy): a procedural TransmutationCircle
-    // seeded with the recipe, ghosted, floating behind the window content.
-    // spec = { inputs = {name...}, outputs = {name...} } (kind names)
-    @LuaInterface
-    public void setCircle(LuaTable spec) {
-        TransmutationCircle circle = new TransmutationCircle();
-        circle.setRecipe(stringList(spec.get("inputs")), stringList(spec.get("outputs")));
-        circle.alpha(0.3f);
-        circle.setScale(0.4f);
-        // the texture upload is deferred to the first GL bind - width reads 0
-        // here, so center on the fixed base size instead of circle.width()
-        // (the old math parked the FX at the window's bottom-right corner)
-        float drawn = TransmutationCircle.BASE_SIZE * 0.4f;
-        circle.setPos((width - drawn) / 2f, (height - drawn) / 2f);
-        addAfter(circle, chrome);
-    }
-
     // icon-row title color: item level tint (ItemSlot.UPGRADED / DEGRADED).
     // 0 = "no tint" (TradeHelper:titleColor's plain-case sentinel) - it must
     // not reach hardlight(0), which paints the label black: the java WndItem

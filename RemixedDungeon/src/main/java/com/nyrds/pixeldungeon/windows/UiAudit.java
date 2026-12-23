@@ -289,11 +289,9 @@ public class UiAudit {
 				continue;
 			}
 			String cls = g.getClass().getSimpleName();
-			boolean decorative = cls.equals("Speck") || cls.contains("HeroSprite")
-					|| cls.equals("TransmutationCircle");
+			boolean decorative = cls.equals("Speck") || cls.contains("HeroSprite");
 			if (decorative) {
-				// shimmer particles / the chrome-corner avatar / the alchemy
-				// FX: a background layer that overlaps the content and pokes
+				// shimmer particles / the chrome-corner avatar: a background layer that overlaps the content and pokes
 				// past the frame by design (the window camera clips it)
 				continue;
 			}
@@ -463,9 +461,8 @@ public class UiAudit {
 				continue;
 			}
 			String ocls = g.getClass().getSimpleName();
-			if (ocls.equals("Speck") || ocls.contains("HeroSprite")
-					|| ocls.equals("TransmutationCircle")) {
-				continue; // shimmer particles / the chrome-corner avatar / the alchemy FX
+			if (ocls.equals("Speck") || ocls.contains("HeroSprite")) {
+				continue; // shimmer particles / the chrome-corner avatar
 			}
 			members.add(g);
 		}

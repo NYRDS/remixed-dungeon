@@ -2,8 +2,8 @@
 -- This file is part of Remixed Pixel Dungeon.
 --
 -- The alchemy codex (was the java WndAlchemy): every known recipe in a
--- scrollable sprite list over the procedural transmutation-circle FX.
--- Selecting a recipe tints its row bright and seeds the circle; Execute
+-- scrollable sprite list.
+-- Selecting a recipe tints its row bright; Execute
 -- brews it (the java Execute button was a TODO stub - this one works, the
 -- machinery lives in scripts/lib/alchemy.lua). Java side: the in-game menu
 -- (WndInGameMenu) triggers ScriptedWindow.show("wndAlchemy").
@@ -39,7 +39,7 @@ local function spriteRow(recipe, inv, selected)
 end
 
 -- selection re-shows the window (the tradeItem pattern): the rebuilt spec
--- carries the new selection highlight and the circle reseeds itself
+-- carries the new selection highlight
 function wndAlchemy.show(chr, selectedIdx)
 	selectedIdx = selectedIdx or 0
 
@@ -100,19 +100,6 @@ function wndAlchemy.show(chr, selectedIdx)
 			{ v = rows },
 		},
 	}
-
-	-- the FX behind the list (java: a TransmutationCircle at alpha .3,
-	-- scale .4, centered, seeded with the selected recipe)
-	local inputs, outputs = {}, {}
-	if selected then
-		for _, item in ipairs(selected.input) do
-			inputs[#inputs + 1] = item.name
-		end
-		for _, item in ipairs(selected.outputs) do
-			outputs[#outputs + 1] = item.name
-		end
-	end
-	wnd:setCircle{ inputs = inputs, outputs = outputs }
 
 	return wnd
 end
