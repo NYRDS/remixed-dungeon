@@ -45,7 +45,19 @@ EOF
 
 cat > "$PROMPT_DIR/translation.txt" <<EOF
 For tool usage in this task: shell commands run through the \`terminal\` tool (there is no \`bash\` tool); file edits via \`patch\` always require the explicit \`path\` argument.
-Read @docs/TRANSLATION_TASK.md, pull repo master, identify a few random missing strings in random languages (use tools/select_random_missing_string.py — note that nl and vi currently have large gaps), find their context using tools/find_string_usage.py, translate them properly based on the English reference and code context, add translations to the appropriate strings_all.xml files using tools/insert_translated_string.py, verify consistency with existing translations, run tools/validate_translations.py --auto-fix before committing, also select a few random strings and ensure consistency among all languages. Commit your changes and push. Focus on maintaining consistency with existing translations, proper grammar, cultural appropriateness for target languages, and proper string formatting following Android XML standards.
+Read @docs/TRANSLATION_TASK.md, pull repo master, identify a few random missing strings in random languages (use tools/select_random_missing_string.py — it only offers work the locale's grammar can carry), find their context using tools/find_string_usage.py, translate them properly based on the English reference and code context, add translations to the appropriate strings_all.xml files using tools/insert_translated_string.py, verify consistency with existing translations, also select a few random strings and ensure consistency among all languages.
+Language aware text (NLG) rules — read the "Slot Templates and NLG Keys" section of TRANSLATION_TASK.md before writing anything:
+- a translation of a slot template ({0}, {1:obj}, {0:#Nlg_Points}) keeps exactly the same slot indices and plural-family names; never convert a template to printf %n$ or back; slot order is free, roles are grammar and are never reworded;
+- never hand-write generated keys: Nlg_<Family>_<category> plural families (python3 tools/nlg_migrate_templates.py . generates them), <Kind>_Gender tokens, legacy <base>_0/_1/_2 arrays;
+- <Kind>_Name_<Role> stored forms and <base>_p2/_m/_f/_n agreement variants are written only through the guided paths (insert_translated_string.py --nlg-forms / --nlg-agreement) — never machine-translate the English name into a stored form;
+- the tool prints the instruction for the key family it selected — follow it.
+Before committing, run these gates in order and DO NOT push if any fails:
+  python3 tools/lint_lua_format.py
+  python3 tools/nlg_migrate_templates.py . --check
+  python3 tools/nlg_forms.py --check
+  python3 tools/validate_translations.py . (run --auto-fix first if it reports escape issues)
+  tools/l10n_smoke/L10nSmoke (javac -d /tmp/l10n_smoke_cls tools/l10n_smoke/L10nSmoke.java && java -cp /tmp/l10n_smoke_cls L10nSmoke RemixedDungeon/src/main/res) if a JDK is present
+Commit your changes and push. Focus on maintaining consistency with existing translations, proper grammar, cultural appropriateness for target languages, and proper string formatting following Android XML standards.
 EOF
 
 cat > "$PROMPT_DIR/learn.txt" <<EOF

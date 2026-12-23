@@ -14,6 +14,9 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nlg_keys
+
 
 def auto_fix_trivial_issues(file_path):
     """
@@ -252,10 +255,16 @@ def validate_special_characters(file_path):
                 all_valid = False
 
             # Check for unescaped @ symbols (these need to be escaped in Android XML as \@)
-            unescaped_at = re.findall(r'(?<!\\)@', value)
-            if unescaped_at:
-                print(f"Error: Unescaped @ symbol found in string '{name}' in {file_path}: '{value}'. Use \\@ instead.")
-                all_valid = False
+            # except a whole-value resource reference: the alias strings of the
+            # collapsed gender arrays (@string/Char_Hit_m -> Char_Hit, bd y0gd)
+            # are resolved by aapt from the literal @ and must not be escaped
+            if re.fullmatch(r'@(?:string|array)/[A-Za-z0-9_.]+', value):
+                pass
+            else:
+                unescaped_at = re.findall(r'(?<!\\)@', value)
+                if unescaped_at:
+                    print(f"Error: Unescaped @ symbol found in string '{name}' in {file_path}: '{value}'. Use \\@ instead.")
+                    all_valid = False
 
             # Check for unescaped ? symbols at the beginning of a string (these need to be escaped in Android XML as \?)
             if value.startswith('?'):
@@ -394,6 +403,66 @@ def validate_string_formatting(file_path):
         return False
 
 
+def validate_nlg_structure(file_path, lang, en_values):
+    """The language aware key families (bd eotv): a translated template keeps
+    its slots, plural families only carry categories the locale selects,
+    stored forms differ from the nominative, agreement variants are live
+    shapes. Returns True if valid, False otherwise."""
+    try:
+        tree = ET.parse(file_path)
+        root = tree.getroot()
+    except ET.ParseError as e:
+        print(f"XML Parse Error in {file_path} during NLG validation: {e}")
+        return False
+
+    all_valid = True
+    categories = nlg_keys.locale_categories(lang)
+
+    for string_elem in root.findall('string'):
+        name = string_elem.get('name')
+        value = string_elem.text or ""
+        if not name:
+            continue
+        family = nlg_keys.classify(name, en_values)
+
+        if family == "template":
+            # both sides template: the arity and the roles must survive.
+            # A locale still carrying the printf-era sentence is accepted -
+            # the conversion is nlg_migrate_templates.py's job. A locale may
+            # name a different plural family than en (pl asks
+            # Nlg_PointsGen where en keeps Nlg_Points) - the family's
+            # presence in the locale is nlg_migrate --check's business.
+            if nlg_keys.is_template(value) and name in en_values:
+                source = en_values[name]
+                if nlg_keys.slot_indices(value) != nlg_keys.slot_indices(source):
+                    print(f"Error: template slot arity mismatch in '{name}' ({lang}): "
+                          f"en has {nlg_keys.slot_indices(source)}, this locale "
+                          f"{nlg_keys.slot_indices(value)}")
+                    all_valid = False
+                unknown = nlg_keys.slot_roles(value)
+                if unknown:
+                    print(f"Error: unknown slot role(s) {unknown} in '{name}' ({lang})")
+                    all_valid = False
+
+        elif family == "plural_family":
+            cat = name.rsplit("_", 1)[1]
+            if cat not in categories:
+                print(f"Error: plural family '{name}' carries the '{cat}' "
+                      f"category which {lang} never selects "
+                      f"({', '.join(sorted(categories))}) - dead data")
+                all_valid = False
+
+        elif family == "stored_form":
+            kind = nlg_keys.STORED_FORM.match(name).group('kind')
+            nominative = en_values.get(kind + "_Name") or ""
+            if value == nominative:
+                print(f"Warning: stored form '{name}' ({lang}) equals the "
+                      f"nominative - a no-op (the runtime treats equal as "
+                      f"absent); it can be removed")
+
+    return all_valid
+
+
 def validate_all_localization_files(base_path, auto_fix=False):
     """
     Validate all localization files in the project.
@@ -409,6 +478,7 @@ def validate_all_localization_files(base_path, auto_fix=False):
     # First, get the English strings as reference
     english_file = os.path.join(values_dir, "values", "strings_all.xml")
     english_strings = set()
+    english_values = {}
 
     if os.path.exists(english_file):
         try:
@@ -418,6 +488,7 @@ def validate_all_localization_files(base_path, auto_fix=False):
                 name = string_elem.get('name')
                 if name:
                     english_strings.add(name)
+                    english_values[name] = string_elem.text or ""
         except ET.ParseError:
             print(f"Warning: Could not parse English strings file {english_file}")
     else:
@@ -440,6 +511,9 @@ def validate_all_localization_files(base_path, auto_fix=False):
                     if auto_fix:
                         auto_fix_trivial_issues(strings_file)
 
+                    # language code for the NLG family checks
+                    nlg_lang = "en" if dir_name == "values" else dir_name.replace("values-", "")
+
                     # Run all validation checks
                     xml_valid = validate_xml_format(strings_file)
                     gender_valid = validate_gender_values(strings_file)
@@ -447,8 +521,11 @@ def validate_all_localization_files(base_path, auto_fix=False):
                     format_valid = validate_string_formatting(strings_file)
                     android_valid = validate_android_specific_formatting(strings_file)
                     duplicate_valid = validate_duplicate_strings(strings_file)
+                    nlg_valid = validate_nlg_structure(strings_file, nlg_lang, english_values)
 
-                    file_all_valid = xml_valid and gender_valid and char_valid and format_valid and android_valid and duplicate_valid
+                    file_all_valid = (xml_valid and gender_valid and char_valid
+                                      and format_valid and android_valid
+                                      and duplicate_valid and nlg_valid)
 
                     # Calculate completion stats for this language
                     try:

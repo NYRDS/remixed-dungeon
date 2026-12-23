@@ -67,6 +67,11 @@ jobs:
       - name: NLG name forms
         run: python3 tools/nlg_forms.py --check
 
+      # bd eotv: the l10n tools' NLG behaviour - slot-structure validation,
+      # family gates, the guided write paths (no server needed)
+      - name: NLG l10n tools behaviour
+        run: python3 tests/test_nlg_l10n_tools.py
+
       - name: L10n printf smoke test (all locales)
         run: |
           mkdir /tmp/l10n_smoke_cls
