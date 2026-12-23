@@ -3466,10 +3466,10 @@ public class DebugEndpoints {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.SERVICE_UNAVAILABLE, "application/json",
                 "{\"error\":\"game loop not draining uiTasks - resume not applied\"}");
         }
-        JSONObject resp = new JSONObject();
-        resp.put("success", true);
-        resp.put("wasPaused", wasPaused);
-        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
+        // string-built: android org.json declares put() with a checked JSONException
+        String resp = "{\"success\":true,\"wasPaused\":" + wasPaused + "}";
+
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp);
     }
 
     // /debug/window_list - the open_window registry as JSON. The sweep
@@ -3480,10 +3480,10 @@ public class DebugEndpoints {
         for (String wnd : OPEN_WINDOW_REGISTRY) {
             arr.put(wnd);
         }
-        JSONObject resp = new JSONObject();
-        resp.put("success", true);
-        resp.put("windows", arr);
-        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
+        // string-built: android org.json declares put() with a checked JSONException
+        String resp = "{\"success\":true,\"windows\":" + arr.toString() + "}";
+        
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp);
     }
 
     // /debug/window_tap?x=&y=[&screen=1] - a synthetic tap through the REAL

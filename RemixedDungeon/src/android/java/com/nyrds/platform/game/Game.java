@@ -254,6 +254,15 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
         pause();
     }
 
+    /**
+     * Desktop-style un-pause (/debug/resume_game). The android loop is owned
+     * by the activity lifecycle, so this only drops the flag the draw loop
+     * waits on; a backgrounded activity renders nothing either way.
+     */
+    public void resume() {
+        paused = false;
+    }
+
     @Override
     public void onDestroy() {
         super.onDestroy();
