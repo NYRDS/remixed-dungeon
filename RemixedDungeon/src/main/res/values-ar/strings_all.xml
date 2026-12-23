@@ -580,6 +580,7 @@
     <string name="Hero_StaRoots">لا يمكنك التحرك!</string>
     <string name="Hero_StaVertigo">كل شيء يدور حولك!</string>
     <string name="Hero_Wait">انتظار...</string>
+    <string name="Hero_YouNowHave">لديك الآن %s</string>
     <string name="HideInGrassSpell_NeedGrassToHide">حتى أنا لا أستطيع الاختباء في العراء</string>
     <string name="Horror_Name_1">%s مخيف</string>
     <string name="Horror_Name_2">غامض %s</string>
@@ -790,6 +791,7 @@
     <string name="Mob_StaHuntingStatus">هذا %s يصطاد</string>
     <string name="Mob_StaSleepingStatus">هذا %s نائم</string>
     <string name="Mods_AuthorEmail">بريد المؤلف الإلكتروني:</string>
+    <string name="Mods_CreatedBy">تم الإنشاء بواسطة:</string>
     <string name="Mods_Disclaimer">يتم إنشاء المودات من قبل اللاعبين للاعبين.\n\nقد تغير المودات طريقة اللعب بطرق غير متوقعة أو غريبة، لقد تم تحذيرك!\n\nفريق NYRDS غير مسؤول بأي شكل من الأشكال عن محتوى المودات أو جودتها أو استقرارها.\n\nقم بتحميلها على مسؤوليتك الخاصة واستمتع!</string>
     <string name="Mods_RestartRequired">مطلوب إعادة تشغيل</string>
     <string name="Monk_Gender">masculine</string>
@@ -1579,6 +1581,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 

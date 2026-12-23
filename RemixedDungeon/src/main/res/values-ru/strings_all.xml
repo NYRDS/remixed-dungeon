@@ -1364,6 +1364,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LibrarianNPC_Message_Not_Ready">Я... я прошу п-прощения. Библиотека пока не открыта...</string>
     <string name="LibrarianNPC_Name">библиотекарь</string>
     <string name="LibrarianNPC_Name_Objective">библиотекаря</string>
+    <string name="LibrarianQuest_1_Epilogue">*Страницы трещат одна за другой, и полка выдыхает век застарелой смради.*\nВеликолепно. Вот — два чистых свитка из моего запаса, и стилус: напиши на чистом им, и тайна сама решит заклинание за тебя. Бумага дешева, знание — нет. Возвращайся, когда осядет пыль... у меня будет для тебя работа.</string>
     <string name="LibrarianQuest_1_InProgress">Первая полка всё ещё сопротивляется. Три зелья чистоты, помни — в лавках подземелья иногда их встречают. И будь осторожен там внизу: чистота также очищает воздух вокруг тебя, так что не трать всё на одно газовое облако.</string>
     <string name="LibrarianQuest_2_Epilogue">*Библиотекарь пролистывает кодексы, кивая на каждой странице.*\nДа... да! Они выжили. И ты заработал это: мой собственный монокль, отполированный до блеска. С ним полка отдает не только кодексы — свитки тоже, засунутые за книги. Храни его близко, храни чистым. И продолжай читать.</string>
     <string name="LibrarianQuest_2_InProgress">Кодексы, помнишь — _три штуки_. Надень монокль, найди книжную полку в глубине и исследуй её; что найдёт линза, то полка и отдаст. Монокль потерял? Возьми другой, у меня целый ящик. Просто... принеси мои кодексы домой.</string>
@@ -3283,6 +3284,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

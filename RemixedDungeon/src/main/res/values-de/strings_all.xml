@@ -2899,6 +2899,7 @@ Irgendwann nisteten sich Spinnen ein. Aber selbst diese gefährlichen Kreaturen,
     <string name="WndTradeItem_Sold">Du hast %1$s für %2$dg verkauft</string>
     <string name="WndTranslationLoad_Download">Herunterladen %s</string>
     <string name="WndTranslationLoad_Hint">Übersetzungspakete stammen aus dem Mod-Katalog (Mods-Schaltfläche auf dem Titelscreen) oder können in den Mods-Ordner kopiert werden.</string>
+    <string name="WndTranslationLoad_Title">Übersetzung</string>
     <string name="WndTranslationLoad_Use">%s verwenden</string>
     <string name="WndWandmaker_Battle">Kampf-Zauberstab</string>
     <string name="WndWandmaker_Farawell">Viel Glück bei deiner Quest, %s!</string>
@@ -3218,6 +3219,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

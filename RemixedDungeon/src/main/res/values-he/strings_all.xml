@@ -1215,6 +1215,7 @@
     <string name="Undead_Defense">נבלם</string>
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name_Objective">גמד מת-חי</string>
+    <string name="Ushanka_Info">כובע אושאנקה חמים ונעים, מעוטר בכוכב אדום קלאסי. בן לוויה מושלם לחבר הנלחם נגד הצינוק המרושע והקר.</string>
     <string name="Using_Failed_Because_Magic">קסם רב עוצמה מונע ממך להשתמש ב\&quot;%s\&quot;.</string>
     <string name="VampireSkull_Info">המסכה הזו עשויה מגולגולת של ערפד טבעית לחלוטין. למעשה זהו גולגולת... גולגולת של ערפד בעל ראש גדול. מצמרר.</string>
     <string name="VertigoBuff_Info">תחושת הסחרחורת מקשה על הליכה ישרה!</string>
@@ -1879,6 +1880,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

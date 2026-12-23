@@ -1248,6 +1248,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="King_Info1">Tu ne peux pas me tuer, %s... Je suis... immortel...</string>
     <string name="King_Info2">Levez-vous, esclaves !</string>
     <string name="King_Info3">Comment osez-vous !</string>
+    <string name="King_Info4">Tu... m\'épargnes ? Alors tu auras ce que le palais cache : mes archives, héros. Lis, et fais attention à ce que tu lis.</string>
     <string name="King_Name">Roi des nains</string>
     <string name="King_Name_Objective">Roi des nains</string>
     <string name="King_Spare_No">Achevez-le</string>
@@ -3219,6 +3220,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 
