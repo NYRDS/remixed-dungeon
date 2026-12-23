@@ -27,6 +27,7 @@ public class CommonPrefs {
     public static final String KEY_VKPLAY_TOKEN = "vkplay_token";
     public static final String KEY_PLAYERID_TOKEN = "playerid_token";
     public static final String KEY_PLAYERID_LEVEL = "playerid_level";
+    public static final String KEY_PLAYERID_PERMANENT = "playerid_permanent";
     public static final String KEY_PLAYERID_DEVICE = "playerid_device";
     public static final String KEY_UI_ZOOM = "ui_zoom";
     public static final String KEY_VERSION_STRING = "version_string";

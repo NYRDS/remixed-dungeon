@@ -32,10 +32,13 @@ import org.json.JSONObject;
  * DM-inbound binding flow (tools/server/rpd_playerid_service.py): the player
  * shows the code below, sends it in a message to the author on the platform
  * they subscribed on; the service reads its inbox, binds the code to the
- * active subscriber and mints a token that expires at the subscription charge
- * date. Every startup revalidates the token and silently re-checks the code,
- * so a renewal (or a first binding) picks itself up without any player action.
- */
+	 * active subscriber and mints a token that expires at the subscription charge
+	 * date. After two full paid months without a refund the service flags the
+	 * level as permanent: the token then outlives the subscription. Every
+	 * startup asks the service about both grants in one call
+	 * (SupporterEntitlements), so a renewal (or a first binding) picks itself
+	 * up without any player action.
+	 */
 public class PlayerIdEntitlements {
 
 	private static final String[] HOSTS = {
@@ -108,30 +111,10 @@ public class PlayerIdEntitlements {
 		}
 	}
 
-	@Nullable
-	private static JSONObject postToAnyHost(String path, JSONObject body) throws Exception {
-		for (String host : HOSTS) {
-			try {
-				JSONObject resp = httpPostJson(host + path, body);
-				if (resp != null) {
-					return resp;
-				}
-			} catch (Exception ignored) {
-			}
-		}
-		return null;
-	}
-
-	private static void apply(String token, int level) {
-		GamePreferences.playerIdToken(token);
-		GamePreferences.playerIdLevel(level);
-		GameLoop.pushUiTask(Game::syncAdsState);
-	}
-
 	/**
 	 * Ask the service whether this device's code has been bound by an inbound
 	 * message from an active subscriber. Minted token expires at the
-	 * subscription charge date.
+	 * subscription charge date, unless the service reports the level permanent.
 	 */
 	public static synchronized void check(final StatusListener listener) {
 		if (checking) {
@@ -163,8 +146,11 @@ public class PlayerIdEntitlements {
 					return;
 				}
 
-				apply(token, level);
-				notify(listener, String.format(StringsManager.getVar(R.string.PlayerId_done),
+				boolean permanent = resp.optBoolean("permanent", false);
+				apply(token, level, permanent);
+				notify(listener, permanent
+						? StringsManager.getVar(R.string.PlayerId_donePermanent)
+						: String.format(StringsManager.getVar(R.string.PlayerId_done),
 						expiryDate()));
 			} catch (Exception e) {
 				EventCollector.logException(e, "PlayerIdEntitlements.check");
@@ -175,60 +161,37 @@ public class PlayerIdEntitlements {
 		});
 	}
 
-	/**
-	 * Startup re-validation: keeps the perks only if the token is still valid
-	 * and the subscription is still active in the server snapshot (lapse,
-	 * tier change). An expired token falls back to a silent code re-check, so
-	 * a renewed subscription re-mints without any player action. Unreachable
-	 * service keeps the current state - no false punishment for being offline.
-	 */
-	public static void revalidate() {
-		final String token = GamePreferences.playerIdToken();
-		if (token.isEmpty()) {
-			GamePreferences.playerIdLevel(0);
-			silentCheck();
-			return;
-		}
-		GameLoop.execute(() -> {
-			try {
-				JSONObject verify = postToAnyHost("/rpd/playerid/verify",
-						new JSONObject().put("token", token));
-				if (verify == null) {
-					return;
-				}
-				if (verify.optBoolean("ok")) {
-					int level = verify.optInt("level", GamePreferences.playerIdLevel());
-					if (level != GamePreferences.playerIdLevel()) {
-						apply(token, level);
-					}
-				} else {
-					GamePreferences.playerIdToken("");
-					GamePreferences.playerIdLevel(0);
-					GameLoop.pushUiTask(Game::syncAdsState);
-					silentCheck();
-				}
-			} catch (Exception ignored) {
-			}
-		});
+	/** Applies what the service last said about this device (SupporterEntitlements). */
+	static void apply(String token, int level, boolean permanent) {
+		GamePreferences.playerIdToken(token);
+		GamePreferences.playerIdLevel(level);
+		GamePreferences.playerIdPermanent(permanent);
+		GameLoop.pushUiTask(Game::syncAdsState);
 	}
 
-	/** No dialog, no state change on failure - the window's Check button
-	 * is the loud path; this one only recovers renewals and first bindings. */
-	private static void silentCheck() {
-		GameLoop.execute(() -> {
+	/** The service owes this device nothing: a lapsed or revoked binding. */
+	static void clear() {
+		if (GamePreferences.playerIdLevel() == 0 && !GamePreferences.playerIdPermanent()) {
+			return;
+		}
+		GamePreferences.playerIdToken("");
+		GamePreferences.playerIdLevel(0);
+		GamePreferences.playerIdPermanent(false);
+		GameLoop.pushUiTask(Game::syncAdsState);
+	}
+
+	/** One POST to the first host that answers; null when none does. */
+	static JSONObject postToAnyHost(String path, JSONObject body) throws Exception {
+		for (String host : HOSTS) {
 			try {
-				JSONObject resp = postToAnyHost("/rpd/playerid/check",
-						new JSONObject().put("id", deviceCode()));
-				if (resp != null && resp.optBoolean("ok")) {
-					String token = resp.optString("token");
-					int level = resp.optInt("level", 0);
-					if (!token.isEmpty() && level > 0) {
-						apply(token, level);
-					}
+				JSONObject resp = httpPostJson(host + path, body);
+				if (resp != null) {
+					return resp;
 				}
 			} catch (Exception ignored) {
 			}
-		});
+		}
+		return null;
 	}
 
 	private static void notify(final StatusListener listener, final String message) {

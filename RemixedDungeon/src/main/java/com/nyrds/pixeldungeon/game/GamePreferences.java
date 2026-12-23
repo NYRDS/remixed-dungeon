@@ -108,15 +108,26 @@ public class GamePreferences {
         Preferences.INSTANCE.put(CommonPrefs.KEY_VKPLAY_TOKEN, value);
     }
 
-    // supporter perks bound to a Player ID live only while the external
-    // subscription is active - playerIdLevel() is re-derived from a server
-    // token at startup (PlayerIdEntitlements.revalidate).
+    // supporter perks bound to a Player ID live while the external
+    // subscription is active (or permanently once playerIdPermanent()) -
+    // playerIdLevel() is re-derived from a server token at startup
+    // (SupporterEntitlements.revalidate).
     public static int playerIdLevel() {
         return Preferences.INSTANCE.getInt(CommonPrefs.KEY_PLAYERID_LEVEL, 0);
     }
 
     public static void playerIdLevel(int value) {
         Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_LEVEL, value);
+    }
+
+    // the service grants this after two full paid months without a refund:
+    // the level then survives a lapse (SupporterEntitlements.revalidate)
+    public static boolean playerIdPermanent() {
+        return Preferences.INSTANCE.getBoolean(CommonPrefs.KEY_PLAYERID_PERMANENT, false);
+    }
+
+    public static void playerIdPermanent(boolean value) {
+        Preferences.INSTANCE.put(CommonPrefs.KEY_PLAYERID_PERMANENT, value);
     }
 
     public static boolean playerIdNoAds() {

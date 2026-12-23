@@ -1,13 +1,15 @@
 [Unit]
-Description=Remixed Dungeon Player ID entitlement service (boosty backend)
+Description=Remixed Dungeon supporter entitlement service (Player ID + VK Play)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
 User=nyrds
+# both secret files of the services this one replaces stay where they are
 EnvironmentFile=/etc/default/rpd-playerid
-ExecStart=/usr/bin/python3 /opt/rpd-playerid/rpd_playerid_service.py
+EnvironmentFile=/etc/default/rpd-vkplay
+ExecStart=/usr/bin/python3 /opt/rpd-playerid/rpd_entitlements_service.py
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=yes

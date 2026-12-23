@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Battery for rpd_playerid_service.py: token shapes, bindings, and the
-paid-months tenure rule that turns a supporter tier permanent.
+"""Battery for rpd_entitlements_service.py: token shapes, bindings, the
+paid-months tenure rule that turns a supporter tier permanent, the VK Play
+half, and the combined startup call over real HTTP.
 
-Runs the service as a module against a scratch db (no network, no pollers):
-    python3 tools/server/test_playerid_service.py
+Runs the service as a module against a scratch db (no network, no pollers;
+the VK Play ownership check is stubbed):
+    python3 tools/server/test_entitlements_service.py
 """
 
 import importlib.util
+import json
+import urllib.request
+from http.server import ThreadingHTTPServer
 import os
 import tempfile
 import time
@@ -20,9 +25,10 @@ _tmp = tempfile.mkdtemp(prefix="rpd-playerid-test-")
 os.environ["RPD_PLAYERID_TOKEN_SECRET"] = "test-secret"
 os.environ["RPD_PLAYERID_DB"] = os.path.join(_tmp, "test.db")
 os.environ["RPD_PLAYERID_STATE"] = os.path.join(_tmp, "state.json")
+os.environ["RPD_VKPLAY_TOKEN_SECRET"] = "vk-test-secret"
 
 _spec = importlib.util.spec_from_file_location(
-    "rpd_playerid_service", os.path.join(os.path.dirname(os.path.abspath(__file__)), "rpd_playerid_service.py"))
+    "rpd_entitlements_service", os.path.join(os.path.dirname(os.path.abspath(__file__)), "rpd_entitlements_service.py"))
 svc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(svc)
 
@@ -65,6 +71,7 @@ def reset():
     svc.db().execute("DELETE FROM tenure")
     svc.db().execute("DELETE FROM bindings")
     svc.db().execute("DELETE FROM cap_rejected")
+    svc.db().execute("DELETE FROM vk_bindings")
     svc.db().commit()
     with svc._subs_lock:
         svc._subs.clear()
@@ -159,5 +166,83 @@ svc.apply_peer_permanence({"777": 2})
 with svc._subs_lock:
     svc._subs.clear()
 expect(svc.entitlement_for("777") == (2, True, 0), "peer honours a permanent level pulled from the primary")
+
+# --- VK Play half: tokens, binding, refund re-check -------------------------
+
+reset()
+VK = "1234567890"
+vtoken = svc.vk_mint_token(VK, T0 + 3650 * DAY)
+expect(vtoken.split(".")[:3] == ["v1", VK, str(T0 + 3650 * DAY)], "vk token keeps the v1.{vk_id}.{exp}.{sig} shape")
+expect(svc.vk_check_token(vtoken) == VK, "vk token verifies")
+expect(svc.vk_check_token("v1.1234567890." + str(T0 + 3650 * DAY) + ".x") is None, "vk bad signature refused")
+expect(svc.vk_check_token(perm_token) is None, "a Player ID token never passes the vk check")
+expect(svc.check_token(vtoken) is None, "a vk token never passes the Player ID check")
+
+_owned = [True]
+def stub_owns(gc_uid):
+    return _owned[0] and gc_uid == "777"
+svc.owns_game = stub_owns
+
+expect(svc.vkplay_revalidate(vtoken) == {"ok": False, "error": "not_linked"}, "vk: no binding -> not_linked")
+svc.bind_page(VK, "777")
+expect(svc.vkplay_revalidate(vtoken) == {"ok": True, "exp": T0 + 3650 * DAY}, "vk: bound + owned -> ok")
+_owned[0] = False
+expect(svc.vkplay_revalidate(vtoken) == {"ok": False, "error": "not_owned"}, "vk: refund -> not_owned")
+def unreachable(gc_uid):
+    raise OSError("down")
+svc.owns_game = unreachable
+expect(svc.vkplay_revalidate(vtoken) == {"ok": False, "error": "vkplay_unreachable"},
+       "vk: VK Play down -> unreachable (the game must keep its state)")
+svc.owns_game = stub_owns
+expect(svc.get_binding(VK) == "777", "vk binding persisted in the shared db")
+
+# --- combined startup answer -----------------------------------------------
+
+reset()
+_owned[0] = True
+svc.bind_page(VK, "777")  # reset() wiped the vk binding the answer below relies on
+observe(T0, {SUB: sub(2, "active", T0 + MONTH)})
+expect(svc.playerid_revalidate("", "") == {"ok": False}, "combined: no token, no binding -> nothing")
+svc.bind_code(SUB, CODE)
+fresh = svc.playerid_revalidate(CODE, "")
+expect(fresh["ok"] and fresh["level"] == 2 and not fresh["permanent"] and fresh["token"].startswith("v1.b" + SUB),
+       "combined: a binding that landed mints a token (old silentCheck)")
+kept = svc.playerid_revalidate(CODE, fresh["token"])
+expect(kept == {"ok": True, "level": 2, "permanent": False, "exp": T0 + MONTH}, "combined: valid token keeps its level")
+observe(T0 + MONTH, {SUB: sub(2, "active", T0 + 2 * MONTH)})
+observe(T0 + 2 * MONTH + 3600, {})
+perm = svc.playerid_revalidate(CODE, fresh["token"])
+expect(perm["ok"] and perm["permanent"] and "token" in perm, "combined: lapsed token upgrades to a permanent one")
+svc.bind_code(SUB, "RPD-ZZZZZ-ZZZZZ"); svc.bind_code(SUB, "RPD-YYYYY-YYYYY")
+expect(svc.playerid_revalidate("RPD-XXXXX-XXXXX", "") == {"ok": False}, "combined: cap-rejected code -> nothing")
+
+# --- over real HTTP: both legacy endpoint families from one handler -------
+
+srv = ThreadingHTTPServer(("127.0.0.1", 0), svc.Handler)
+import threading
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = "http://127.0.0.1:%d" % srv.server_address[1]
+def call(path, body=None):
+    if body is None:
+        req = base + path
+    else:
+        req = urllib.request.Request(base + path, data=json.dumps(body).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status, json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read().decode("utf-8"))
+
+expect(call("/rpd/playerid/ping")[1]["ok"], "http: /rpd/playerid/ping")
+expect(call("/rpd/vkplay/ping")[1]["ok"], "http: /rpd/vkplay/ping answered by the merged process")
+expect(call("/rpd/entitlements/ping")[1] == {"ok": True, "vk_configured": True}, "http: /rpd/entitlements/ping")
+st, r = call("/rpd/entitlements/revalidate", {"code": CODE, "playerid": perm["token"], "vkplay": vtoken})
+expect(st == 200 and r["playerid"]["permanent"] and r["vkplay"]["ok"], "http: one call answers both grants")
+expect(call("/rpd/vkplay/verify?token=" + vtoken)[1]["ok"], "http: legacy GET /rpd/vkplay/verify still works")
+expect(call("/rpd/playerid/verify", {"token": perm["token"]})[1]["permanent"], "http: legacy POST /rpd/playerid/verify still works")
+expect(call("/rpd/vkplay/poll?nonce=AAAA")[1] == {"ok": False}, "http: /rpd/vkplay/poll without a grant")
+expect(call("/rpd/nowhere")[0] == 404, "http: unknown path -> 404")
+srv.shutdown()
 
 print("\n%d checks passed" % _checks)

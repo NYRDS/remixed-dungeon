@@ -29,9 +29,8 @@ import androidx.core.content.PermissionChecker;
 import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
-import com.nyrds.pixeldungeon.support.PlayerIdEntitlements;
 import com.nyrds.pixeldungeon.support.PlayGamesAdapter;
-import com.nyrds.pixeldungeon.support.VKPlayEntitlements;
+import com.nyrds.pixeldungeon.support.SupporterEntitlements;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.app.RemixedDungeonApp;
 import com.nyrds.platform.audio.MusicManager;
@@ -166,10 +165,9 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
             iap.onNewIntent(getIntent());
         }
 
-        // entitlement lapse/revoke re-check: Player ID binding lapse and
-        // VK Play refund both return the ads (no-op when nothing is active)
-        VKPlayEntitlements.revalidate();
-        PlayerIdEntitlements.revalidate();
+        // one call for both entitlements: a Player ID lapse and a VK Play
+        // refund both return the ads here (no-op when nothing is active)
+        SupporterEntitlements.revalidate();
 
         try {
             GameLoop.version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;

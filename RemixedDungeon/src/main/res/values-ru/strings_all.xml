@@ -1704,6 +1704,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlayerId_copy">Копировать код</string>
     <string name="PlayerId_desc">Player ID привязывает статус поддержки к этому устройству. Отправьте этот код сообщением автору, затем нажмите «Проверить».</string>
     <string name="PlayerId_done">Готово! Реклама отключена до %s.</string>
+    <string name="PlayerId_linkedPermanent">Реклама отключена, бонусы активны бессрочно.</string>
+    <string name="PlayerId_donePermanent">Готово! Реклама отключена бессрочно.</string>
     <string name="PlayerId_failed">Не удалось проверить код. Проверьте интернет и попробуйте снова.</string>
     <string name="PlayerId_idle">Отправьте код сообщением автору на площадке, где вы оформили подписку, затем нажмите «Проверить».</string>
     <string name="PlayerId_linked">Реклама отключена, бонусы активны до %s.</string>
