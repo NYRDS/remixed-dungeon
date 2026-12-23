@@ -460,7 +460,11 @@ public final class NlgSweep {
             report.put("hard", count(failures, "hard"));
             report.put("soft", count(failures, "soft"));
         } catch (Exception e) {
-            report.put("error", String.valueOf(e));
+            // a literal error body: android's org.json declares the checked
+            // JSONException on every put/toString, so no JSONObject may be
+            // built outside the guarded region
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
+                "{\"error\":\"sweep failed: " + String.valueOf(e).replace('"', '\'') + "\"}");
         }
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
                 report.toString());
@@ -513,8 +517,13 @@ public final class NlgSweep {
     }
 
     private static void issue(JSONArray into, String lang, String message, String kind, String what, String severity) {
-        into.put(new JSONObject().put("lang", lang).put("message", message).put("kind", kind)
-                .put("what", what).put("severity", severity));
+        // android's org.json throws the checked JSONException on every put -
+        // a report row is diagnostic, never worth failing the sweep over
+        try {
+            into.put(new JSONObject().put("lang", lang).put("message", message).put("kind", kind)
+                    .put("what", what).put("severity", severity));
+        } catch (Exception ignored) {
+        }
     }
 
     private static int count(JSONArray failures, String severity) {

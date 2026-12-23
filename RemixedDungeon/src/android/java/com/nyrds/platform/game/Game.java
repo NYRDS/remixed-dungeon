@@ -245,6 +245,20 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
         Script.reset();
     }
 
+    /** Un-pause from the debug endpoints (the vision audit round pauses
+     * through pause(); the GL lifecycle un-pauses through onSurfaceCreated).
+     * The desktop Game.resume() is a libgdx lifecycle override - this is the
+     * android counterpart without the lifecycle part. */
+    public void resume() {
+        paused = false;
+
+        synchronized (GameLoop.stepLock) {
+            if (gameLoop.scene != null) {
+                gameLoop.scene.resume();
+            }
+        }
+    }
+
     @Override
     public void onPause() {
         super.onPause();
