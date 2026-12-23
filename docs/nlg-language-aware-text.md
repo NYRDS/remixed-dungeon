@@ -205,8 +205,11 @@ Not done:
   The fix is a person variant of the lines where the hero is the attacker
   (`Char_Hit`, `Char_Defeat`, `Char_Stole`), see bd.
 - Articles: the Romance and Germanic locales use bare nominatives ("golpea
-  rata"); grammatical text needs "al rata"/"le rat", i.e. an article per kind
-  per language.
+  rata"); grammatical text needs "al rata"/"le rat". The v2 `indef`/`def`
+  roles derive the article from the kind's gender where the language rules
+  (bd 15a5); what is missing is the per-kind gender per locale (bd un1x)
+  and the templates switched to the roles (bd tppc/lvxv) - the sweep's
+  open-role probes report the gap per locale.
 - The gender variants `_0/_1/_2` are three identical strings in 15 of the 22
   locales. They cannot simply be dropped: the array lives in one
   `string_arrays.xml` pointing at `@string/X_0..2`, so a locale without `_1`
@@ -270,7 +273,7 @@ desktop, headless and translation-pack builds.
 |---|---|---|
 | Animacy | ru, uk: accusative of an animate masculine is the genitive; pl: plural masculine splits into personal and non-personal | Not as a flag. ru/uk are baked into each stored `<Kind>_Name_Objective`; pl would need it only for a plural subject, which no template has |
 | Noun class of a kind (the article of a name) | de and nl (der/die/das, de/het), el (ο/η/το), es, fr, it, pt-rBR (un/una, le/la, il/lo/la, o/a) | The mob object of the hero-as-attacker lines is stored per kind (`<Kind>_Name_Indef`, `{1:indef}`) in fr, it, es, pt-rBR, nl and de - `nlg_forms.py --lang indef` generates it from the head-noun gender table, de also stores the dative for the theft victim.  Still open: the definite article (mob-vs-mob lines, `Mob_Attacking`), the item articles (the stolen object), the el articles, and the item sentences that hard-code one form ("a/az %s" in hu, "Eine typische {0}" in de, "Typowa {0}" in pl) |
-| Number of the subject | every language that agrees: plural verb forms, ar and he also dual | Not yet: no template names several beings. It would be `_pl` in the same lookup |
+| Number of the subject | every language that agrees: plural verb forms, ar and he also dual | Shipped as a dimension of the v2 agreement grid (`_pl` in the same closest-first lookup, bd 15a5); no template names several beings yet, so no locale carries the variants - the sweep reports a `_pl` variant the day one lands |
 | Gender of the hero as a second-person subject | ar, he | No: differs only in unwritten marks |
 | Register | ko and ja use one polite form; vi picks a pronoun (bạn / ngươi) | No: fixed per template |
 | Definiteness of the object | hu selects the definite or indefinite conjugation | No: the templates always name a definite object |
@@ -504,6 +507,41 @@ identical), `RPD.format`/`Utils.format` signatures are untouched,
 default method (implementors keep compiling; lua never implemented the
 interface). `luajava.createProxy` stays retired - a mod passing a formed
 value from lua uses `RPD.Nlg:formed`.
+
+### Shipped (bd 15a5, 2026-12-23)
+
+Mechanisms A-E landed one commit each on `nlg-language-aware`, every
+intermediate state green:
+
+- **A - features** (`177ed6d18`): `Nlg.Formed.features()` with the sources
+  above; `Glyph` implements `Formed` (the stylus log bug), the rescue
+  error shows the localized class title.
+- **C - agreement** (`211aeee96`): the suffix grid lookup (person before
+  number before gender), `_pl` joins, `Nlg.msg` unified (first argument
+  governs: a boxed Integer is the legacy gender, a `Formed` subject its
+  features); the three subject-first `Char` call sites dropped their
+  `getGender()`.
+- **B - open roles** (`95667f647`): `indef` (derivable now), `def`,
+  `pron`, `poss`, `refl`, `pl`, `ins` (stored only); the derivation
+  tables en + the six article languages, pronouns for en/ru;
+  `<Kind>_Name_Plural` storage.
+- **D - formed wrappers** (`4cb9e4b5b`): `Nlg.formed(name[, gender[,
+  number[, proper]]])` = `RPD.Nlg:formed(...)`; the `wand.lua` self-kill
+  report passes the item entity into its `{0:obj}` slot.
+- **E - the sweep** (`9c3affa47`): the declared-agreement matrix and the
+  open-role probes in `/debug/nlg_sweep`; the trade-price stand-in; the
+  five genuine template defects fixed (tr `Armor_EquipCursed` now
+  `{0:gen}` over the entity, hu `Monk_Disarm` lost its doubled
+  accusative, hu/es/de `Mob_ReadyForOrder` gained their space; el joins
+  ja/zh/ko in the glue exemption - its articles glue by design).
+
+Sweep hard-green 22/22 after the fixes (510 hard findings per locale at
+the phase-0 baseline, all of them the harness price-slot artifact plus
+these five strings). Role probes report the fr/it/es/pt `indef`/`def`
+gaps over kinds of unknown gender - the data bd un1x closes. New entry
+points for scripts and mods: `RPD.Nlg:formed(name, "f"|"m"|"n",
+"sg"|"pl", proper)`, the extra roles in templates, and `Nlg.msg(base,
+subject, ...)` on the java side.
 
 ## Why not Grammatical Framework
 
