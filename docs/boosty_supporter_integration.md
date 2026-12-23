@@ -102,7 +102,14 @@ client stores `playerid_permanent` and shows a "permanent" status line instead o
 Unknowns, logged for the first real subscriber: the subscriber entry field names, and the
 status Boosty answers for "renewal off, access until nextPayTime" (`PAID_THROUGH_STATUSES`
 is empty until then - such a subscriber is treated as gone now). Battery:
-`python3 tools/server/test_playerid_service.py`.
+`python3 tools/server/test_entitlements_service.py`.
+
+**2026-12-23 later: the Player ID and VK Play services are merged** into
+`tools/server/rpd_entitlements_service.py` (unit `rpd-entitlements.service`, install dir
+still `/opt/rpd-playerid/`). One process answers `/rpd/playerid/*`, `/rpd/vkplay/*` and
+`/rpd/entitlements/*` on both legacy loopback ports (8022, 8021), so nginx is unchanged;
+VK Play bindings live in table `vk_bindings`. The game makes one startup request,
+`POST /rpd/entitlements/revalidate {code, playerid, vkplay}`, and gets both grants back.
 
 Concrete design (rides the VK Play entitlement stack, bd remixed-dungeon-c90q):
 
