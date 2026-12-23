@@ -27,6 +27,7 @@ public class SupporterEntitlements {
 	private static volatile boolean checking;
 
 	public static synchronized void revalidate() {
+	final long startedAt = System.currentTimeMillis();
 		if (checking) {
 			return;
 		}
@@ -48,14 +49,17 @@ public class SupporterEntitlements {
 						.put("vkplay", askVk ? GamePreferences.vkPlayToken() : "");
 				JSONObject resp = PlayerIdEntitlements.postToAnyHost("/rpd/entitlements/revalidate", body);
 				if (resp == null || !resp.optBoolean("ok")) {
+					EventCollector.logEvent("supporter_revalidate", "no_answer", resp == null ? "null" : resp.optString("error"));
 					return;
 				}
+					EventCollector.logEvent("supporter_revalidate", "ok", "vk=" + (askVk ? 1 : 0) + " ms=" + (System.currentTimeMillis() - startedAt));
 				applyPlayerId(resp.optJSONObject("playerid"));
 				if (askVk) {
 					applyVkPlay(resp.optJSONObject("vkplay"));
 				}
 			} catch (Exception e) {
 				EventCollector.logException(e, "SupporterEntitlements.revalidate");
+					EventCollector.logEvent("supporter_revalidate", "exception", e.getClass().getSimpleName());
 			} finally {
 				checking = false;
 			}

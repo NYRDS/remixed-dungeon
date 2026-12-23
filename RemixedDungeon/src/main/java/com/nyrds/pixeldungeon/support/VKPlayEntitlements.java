@@ -3,6 +3,7 @@ package com.nyrds.pixeldungeon.support;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.network.HttpConnectionFactory;
@@ -326,6 +327,7 @@ public class VKPlayEntitlements {
 				GamePreferences.vkPlayToken(token);
 				boolean firstSupport = GamePreferences.supporterLevel() == 0;
 				GamePreferences.vkPlayNoAds(true);
+				EventCollector.logEvent("supporter_grant", "vk_play", "mobile_link");
 				GameLoop.pushUiTask(Game::syncAdsState);
 				validateSupporterOnFirstGrant(firstSupport);
 
@@ -417,6 +419,7 @@ public class VKPlayEntitlements {
 				GamePreferences.vkPlayToken(token);
 				boolean firstSupport = GamePreferences.supporterLevel() == 0;
 				GamePreferences.vkPlayNoAds(true);
+				EventCollector.logEvent("supporter_grant", "vk_play", "desktop_link");
 				validateSupporterOnFirstGrant(firstSupport);
 
 				notify(listener, StringsManager.getVar(R.string.VkPlayLink_doneDesktop));
@@ -448,6 +451,7 @@ public class VKPlayEntitlements {
 		}
 		GamePreferences.vkPlayToken("");
 		GamePreferences.vkPlayNoAds(false);
+		EventCollector.logEvent("supporter_revoke", "vk_play", "refund_or_unreachable");
 		GameLoop.pushUiTask(Game::syncAdsState);
 	}
 
