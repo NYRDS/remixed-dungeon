@@ -68,6 +68,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Amulet_Name">Amulet Yendora</string>
     <string name="Anathema_Info">Słowo ekskomunikacji. Oznaczony wróg otrzymuje o połowę więcej obrażeń z każdego źródła — nieumarli i demony pozostają oznaczeni dłużej.</string>
     <string name="Anathema_Name">Anatema</string>
+    <string name="AncientSpellBook_Info">Ciężka, podróżami zużyta książka. Oprawa jest robotą gnolli, strony nie — kto to napisał, znał litery, których plemiona nigdy nie poznały.</string>
     <string name="AncientSpellBook_Story">Ostrożnie otwierasz skradzioną książkę. Strony są zatłoczone kątowitymi runami, których nie rozpoznajesz - kolumny z nich, i diagramy ognia rozprzestrzeniającego się pod kamieniem.\nJakimkolwiek by to językiem było, jest stary, zdyscyplinowany i wojenny. Jedno słowo powtarza się na każdej stronie, ostre jak dłuto: nazwa, może, miejsca, skąd ten cały ogień przyszedł.\nKtoś oprawił tę książkę w skórę gnolla, by ukryć, co to jest. Bibliotekarz poznaje to na pierwszy rzut oka.</string>
     <string name="AnesthesiaBuff_Info">Nie odczuwa bólu i nie obudzi się od ataków, ale nadal otrzymuje obrażenia.</string>
     <string name="AnesthesiaBuff_Name">Anestezja</string>
@@ -3221,6 +3222,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 

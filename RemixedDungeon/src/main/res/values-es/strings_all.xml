@@ -355,6 +355,7 @@
     <string name="BookOfTheRitual_Lich">Las palabras te atraviesan como agua a través de un cadáver. En algún lugar en las profundidades, tu viejo maestro sonríe y se vuelve más fuerte.</string>
     <string name="BookOfTheRitual_RatKing">La corona bebe el ritual - y dejas de ser quien la porta. El suelo aprende lo que es un Rey Rata.</string>
     <string name="BookOfTheRitual_Story">El ritual es simple. Los nombres en el margen son su precio. Ahora comprendes por qué el encuadernado de arcilla no arde: ya ardió una vez, y lo recuerda.\nEl resto del texto te niegas a leerlo en voz alta.</string>
+    <string name="BookOfTheRitual_Survived">Las palabras intentan deshacerte — y fallan. Estás de rodillas en un lugar brillante, tu cuerpo apenas se mantiene unido... pero se mantiene.</string>
     <string name="Bookshelf_Found">¡Detrás de los libros descubres %1!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Al ser lanzado contra un enemigo, esta arma curva de madera volverá a su lanzador.</string>
@@ -3216,6 +3217,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

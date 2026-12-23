@@ -1249,6 +1249,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="KindOfWeapon_EquipCursed">ты не в силах разжать пальцы, охватившие %s</string>
     <string name="KingArchive_Emptied">Не осталось ничего, кроме генеалогий гномов и налоговых книг.</string>
     <string name="KingArchive_Looted">За томами, написанными дворфами, вы находите Книгу Ритуала.</string>
+    <string name="KingArchive_Name">архив короля</string>
     <string name="King_Defense">отбился</string>
     <string name="King_Desc">Последний из дворфийских царей известен своими выдающимися познаниями о природе жизни и смерти. Он убедил придворную свиту принять участие в ритуале, обещавшим вечную молодость. В итоге её обрёл лишь он сам, заполучив армию нежити в качестве бонуса.</string>
     <string name="King_Gender">masculine</string>
@@ -3284,6 +3285,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 
