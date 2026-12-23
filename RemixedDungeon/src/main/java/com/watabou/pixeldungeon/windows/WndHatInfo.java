@@ -3,6 +3,7 @@ package com.watabou.pixeldungeon.windows;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.items.accessories.Accessory;
 import com.nyrds.pixeldungeon.ml.R;
+import com.nyrds.market.MarketOptions;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.game.RemixedDungeon;
@@ -68,8 +69,10 @@ public class WndHatInfo extends Window {
 		add(info);
 
 		//Button
+		// purchases off (GoogleIapEnabled kill-switch): owned hats stay visible
+		boolean purchasable = !price.isEmpty() && MarketOptions.haveHats();
         String buttonText = StringsManager.getVar(R.string.WndHats_BuyButton);
-		if(item.haveIt() || price.isEmpty()) {
+		if(item.haveIt() || !purchasable) {
             buttonText = StringsManager.getVar(R.string.WndHats_BackButton);
 		}
 
@@ -78,7 +81,7 @@ public class WndHatInfo extends Window {
 			protected void onClick() {
 				super.onClick();
 
-				if(item.haveIt()||price.isEmpty()) {
+				if(item.haveIt() || !purchasable) {
 					onBackPressed();
 					return;
 				}
