@@ -61,7 +61,8 @@ function wndSettings.show()
         and (BuildConfig.FLAVOR_market == "googlePlay" or BuildConfig.FLAVOR_market == "ruStore")
     local vkPlayDesktop = BuildConfig.FLAVOR_platform == "desktop"
         and BuildConfig.FLAVOR_market == "vkplay"
-    if (adsFlavor or vkPlayDesktop) and GamePreferences:donated() == 0 then
+    if (adsFlavor or vkPlayDesktop) and GamePreferences:donated() == 0
+        and not GamePreferences:vkPlayNoAds() and not GamePreferences:playerIdNoAds() then
         rows[#rows + 1] = { button = { label = t("VkPlayLink_row"), sticky = true, onClick = function()
             GameScene:show(luajava.newInstance(WndVkPlayLink))
         end } }
@@ -70,7 +71,7 @@ function wndSettings.show()
     -- Player ID: every android flavor (fdroid has no IAP, this is its only
     -- supporter path); hidden once any entitlement already hides ads.
     -- Neutral name/strings on purpose - no platform brand may appear in the APK.
-    if Utils:isAndroid() and GamePreferences:donated() == 0 and not GamePreferences:playerIdNoAds() then
+    if Utils:isAndroid() and GamePreferences:supporterLevel() == 0 then
         rows[#rows + 1] = { button = { label = t("PlayerId_row"), sticky = true, onClick = function()
             GameScene:show(luajava.newInstance(WndPlayerId))
         end } }

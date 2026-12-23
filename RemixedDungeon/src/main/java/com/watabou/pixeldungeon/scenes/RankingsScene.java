@@ -165,7 +165,7 @@ public class RankingsScene extends PixelScene {
                     startFrom -= recordsPerPage;
                 }
 
-                switch (GamePreferences.donated()) {
+                switch (GamePreferences.supporterLevel()) {
                     case 0:
                         if (startFrom > 10) {
                             startFrom = 10;

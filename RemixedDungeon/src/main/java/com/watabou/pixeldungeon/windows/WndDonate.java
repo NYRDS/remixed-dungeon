@@ -74,7 +74,7 @@ public class WndDonate extends WndTabbed {
 
 			pos += GAP;
 
-			if (GamePreferences.donated() < level) {
+			if (GamePreferences.supporterLevel() < level) {
 				String price = RemixedDungeon.instance().iap.getDonationPriceString(level);
 				String btnText;
 				if( !price.isEmpty() ) {

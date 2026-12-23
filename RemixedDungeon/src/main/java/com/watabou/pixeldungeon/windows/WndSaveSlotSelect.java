@@ -155,7 +155,7 @@ public class WndSaveSlotSelect implements InterstitialPoint {
 
 	@LuaInterface
 	public static boolean canDonate() {
-		return GamePreferences.donated() == 0 && RemixedDungeon.canDonate();
+		return GamePreferences.supporterLevel() == 0 && RemixedDungeon.canDonate();
 	}
 
 	// the ready donate button for the lua bottom row (payment UI stays java).
@@ -217,7 +217,7 @@ public class WndSaveSlotSelect implements InterstitialPoint {
 		pendingSlot = slotName;
 		Game.softPaused = true;
 
-		if (GamePreferences.donated() < 1 && !GamePreferences.vkPlayNoAds() && !GamePreferences.playerIdNoAds()) {
+		if (GamePreferences.supporterLevel() < 1 && !GamePreferences.vkPlayNoAds()) {
 			Ads.displaySaveAndLoadAd(new ReturnOnlyOnce(new WndSaveSlotSelect()));
 		} else {
 			new WndSaveSlotSelect().returnToWork(true);

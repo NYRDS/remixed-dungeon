@@ -4,6 +4,7 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.EventCollector;
+import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.network.HttpConnectionFactory;
 import com.nyrds.platform.util.StringsManager;
@@ -20,6 +21,8 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
+import com.watabou.pixeldungeon.Assets;
+import com.watabou.pixeldungeon.Badges;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
@@ -116,9 +119,10 @@ public class PlayerIdEntitlements {
 	 * message from an active subscriber. Minted token expires at the
 	 * subscription charge date, unless the service reports the level permanent.
 	 */
-	public static synchronized void check(final StatusListener listener) {
+	// false: a check is already running, the caller keeps its button
+	public static synchronized boolean check(final StatusListener listener) {
 		if (checking) {
-			return;
+			return false;
 		}
 		checking = true;
 
@@ -159,14 +163,24 @@ public class PlayerIdEntitlements {
 				checking = false;
 			}
 		});
+		return true;
 	}
 
 	/** Applies what the service last said about this device (SupporterEntitlements). */
 	static void apply(String token, int level, boolean permanent) {
+		boolean firstSupport = GamePreferences.supporterLevel() == 0 && level > 0;
 		GamePreferences.playerIdToken(token);
 		GamePreferences.playerIdLevel(level);
 		GamePreferences.playerIdPermanent(permanent);
 		GameLoop.pushUiTask(Game::syncAdsState);
+
+		// same perks as a store supporter: the SUPPORTER badge
+		if (firstSupport) {
+			GameLoop.pushUiTask(() -> {
+				Sample.INSTANCE.play(Assets.SND_GOLD);
+				Badges.validateSupporter();
+			});
+		}
 	}
 
 	/** The service owes this device nothing: a lapsed or revoked binding. */

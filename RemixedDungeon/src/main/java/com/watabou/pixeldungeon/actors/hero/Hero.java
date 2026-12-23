@@ -686,7 +686,7 @@ public class Hero extends Char implements Nlg.SecondPersonSubject {
         deathDesc.put("mod", ModdingBase.activeMod());
         deathDesc.put("modVersion", Integer.toString(ModdingBase.activeModVersion()));
 
-        deathDesc.put("donation", Integer.toString(GamePreferences.donated()));
+        deathDesc.put("donation", Integer.toString(GamePreferences.supporterLevel()));
         deathDesc.put("heroLevel", Integer.toString(lvl()));
         deathDesc.put("gameId", Dungeon.gameId);
 

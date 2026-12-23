@@ -67,8 +67,8 @@ public class WndPlayerId extends WndTitledMessage implements PlayerIdEntitlement
 		checkButton = new SystemRedButton(StringsManager.getVar(R.string.PlayerId_check)) {
 			@Override
 			protected void onClick() {
-				enable(false);
-				PlayerIdEntitlements.check(WndPlayerId.this);
+				// a check already in flight reports to the other window, not this one
+				enable(PlayerIdEntitlements.check(WndPlayerId.this));
 			}
 		};
 		checkButton.setRect(halfWidth + GAP, pos, halfWidth, BUTTON_HEIGHT);
