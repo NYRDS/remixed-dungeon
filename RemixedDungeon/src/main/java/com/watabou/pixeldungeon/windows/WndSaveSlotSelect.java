@@ -217,7 +217,7 @@ public class WndSaveSlotSelect implements InterstitialPoint {
 		pendingSlot = slotName;
 		Game.softPaused = true;
 
-		if (GamePreferences.supporterLevel() < 1 && !GamePreferences.vkPlayNoAds()) {
+		if (GamePreferences.supporterLevel() < 1) {
 			Ads.displaySaveAndLoadAd(new ReturnOnlyOnce(new WndSaveSlotSelect()));
 		} else {
 			new WndSaveSlotSelect().returnToWork(true);

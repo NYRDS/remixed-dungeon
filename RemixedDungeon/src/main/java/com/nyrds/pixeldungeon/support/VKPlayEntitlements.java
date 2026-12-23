@@ -4,8 +4,11 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.game.Game;
+import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.network.HttpConnectionFactory;
 import com.nyrds.platform.util.StringsManager;
+import com.watabou.pixeldungeon.Assets;
+import com.watabou.pixeldungeon.Badges;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -321,8 +324,10 @@ public class VKPlayEntitlements {
 				}
 
 				GamePreferences.vkPlayToken(token);
+				boolean firstSupport = GamePreferences.supporterLevel() == 0;
 				GamePreferences.vkPlayNoAds(true);
 				GameLoop.pushUiTask(Game::syncAdsState);
+				validateSupporterOnFirstGrant(firstSupport);
 
 				notify(listener, StringsManager.getVar(R.string.VkPlayLink_done));
 			} catch (InterruptedException e) {
@@ -410,7 +415,9 @@ public class VKPlayEntitlements {
 				}
 
 				GamePreferences.vkPlayToken(token);
+				boolean firstSupport = GamePreferences.supporterLevel() == 0;
 				GamePreferences.vkPlayNoAds(true);
+				validateSupporterOnFirstGrant(firstSupport);
 
 				notify(listener, StringsManager.getVar(R.string.VkPlayLink_doneDesktop));
 			} catch (InterruptedException e) {
@@ -421,6 +428,16 @@ public class VKPlayEntitlements {
 				linking = false;
 			}
 		});
+	}
+
+	// same perks as a store supporter: the SUPPORTER badge on the first grant
+	private static void validateSupporterOnFirstGrant(boolean firstSupport) {
+		if (firstSupport) {
+			GameLoop.pushUiTask(() -> {
+				Sample.INSTANCE.play(Assets.SND_GOLD);
+				Badges.validateSupporter();
+			});
+		}
 	}
 
 	/** Revoked: a refund, or an entitlement that has no token to verify.

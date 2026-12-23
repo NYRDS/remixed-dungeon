@@ -49,7 +49,7 @@ public class MovieRewardTask implements Runnable {
                     GLog.n(StringsManager.getVar(R.string.WndMovieTheatre_Sorry));
                 }
 
-				if (GamePreferences.supporterLevel() == 0 && !GamePreferences.vkPlayNoAds()) {
+				if (GamePreferences.supporterLevel() == 0) {
                     if (GameLoop.getDifficulty() == 0) {
                         Ads.displayEasyModeBanner();
                     }
