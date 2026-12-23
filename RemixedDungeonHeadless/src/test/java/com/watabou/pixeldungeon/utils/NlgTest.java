@@ -494,6 +494,24 @@ public class NlgTest {
         assertFalse(Nlg.ruled("tr", "indef"));
     }
 
+    // ---- model v2 D: formed wrappers for non-entity names (bd 15a5) ----
+
+    @Test
+    public void formedWrappersExposeTheirNameAndFeatures() {
+        Nlg.Formed ooze = Nlg.formed("Ooze", "f");
+        assertEquals("Ooze", Nlg.format("{0}", ooze));
+        assertEquals("Ooze", ooze.nameForm(null));
+        assertEquals(Utils.FEMININE, ooze.features().gender);
+        assertEquals(false, ooze.features().plural);
+        assertTrue(Nlg.formed("rats", null, "pl").features().plural);
+        assertFalse(Nlg.formed("rats", "m", "sg").features().plural);
+        assertTrue(Nlg.formed("Yog-Dzewa", "m", "sg", true).features().proper);
+        assertFalse(Nlg.formed("Yog-Dzewa", "m").features().proper);
+        assertEquals(Utils.MASCULINE, Nlg.formed("gnoll", "masculine").features().gender);
+        // a wrapper is a Formed: it names itself in a bare slot, not its identity
+        assertEquals("Ooze x 1", Nlg.format("{0} x {1}", ooze, 1));
+    }
+
     // ---- a String argument is already-formed text (bd qhje) ----
 
     @Test

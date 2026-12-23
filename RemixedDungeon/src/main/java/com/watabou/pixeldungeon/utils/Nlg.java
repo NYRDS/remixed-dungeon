@@ -234,6 +234,90 @@ public final class Nlg {
         return "ru".equals(base) || "uk".equals(base) || "pl".equals(base);
     }
 
+    // ---- model v2 D: formed wrappers for non-entity names ----
+
+    /** A noun phrase that is not an entity - a buff, spell, glyph, level,
+     * hero class or generated name - declared with its features. Unlike a
+     * bare String (which renders verbatim in every role by design), a formed
+     * value declares "this is a noun of these features": the case rules of
+     * tr/hu/ko and the derivations of the open roles apply to it.
+     * Scripts and mods build one with {@code RPD.Nlg:formed(...)}. */
+    private static final class NamedForm implements Formed {
+        final String name;
+        final Features features;
+
+        NamedForm(String name, Features features) {
+            this.name = name;
+            this.features = features;
+        }
+
+        @Override
+        public String nameForm(String role) {
+            // kind "": a wrapper has no kind, so no stored forms - the
+            // rules of the language answer directly
+            return entityForm("", name, role, features);
+        }
+
+        @Override
+        public Features features() {
+            return features;
+        }
+
+        @Override
+        public String toString() {
+            return name;
+        }
+    }
+
+    /** The gender tokens of the formed wrappers: m/f/n and their long forms. */
+    private static int genderToken(String token) {
+        if (token == null) {
+            return Utils.NEUTER;
+        }
+        switch (token.toLowerCase(Locale.ROOT)) {
+            case "m":
+            case "masculine":
+                return Utils.MASCULINE;
+            case "f":
+            case "feminine":
+                return Utils.FEMININE;
+            default:
+                return Utils.NEUTER;
+        }
+    }
+
+    private static boolean pluralToken(String token) {
+        return token != null && ("pl".equals(token.toLowerCase(Locale.ROOT))
+                || "plural".equals(token.toLowerCase(Locale.ROOT)));
+    }
+
+    /** A formed name: neuter, singular, a common noun. */
+    @LuaInterface
+    public static Formed formed(String name) {
+        return new NamedForm(name == null ? "" : name, Features.NEUTER_SINGULAR);
+    }
+
+    /** A formed name of this gender: {@code RPD.Nlg:formed("Кurtulmak", "f")}. */
+    @LuaInterface
+    public static Formed formed(String name, String gender) {
+        return new NamedForm(name == null ? "" : name,
+                new Features(genderToken(gender), false, false));
+    }
+
+    /** A formed name of this gender and number ("sg"/"pl"). */
+    @LuaInterface
+    public static Formed formed(String name, String gender, String number) {
+        return new NamedForm(name == null ? "" : name,
+                new Features(genderToken(gender), pluralToken(number), false));
+    }
+
+    /** A formed name that is a proper name (takes no article). */
+    @LuaInterface
+    public static Formed formed(String name, String gender, String number, boolean proper) {
+        return new NamedForm(name == null ? "" : name,
+                new Features(genderToken(gender), pluralToken(number), proper));
+    }
+
     // ---- rendering ----
 
     /**

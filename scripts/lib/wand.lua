@@ -57,7 +57,7 @@ function wand.selfKillReport(self, item, infoId)
     if owner ~= nil and owner:getEntityKind() == "Hero" and not owner:isAlive() then
         RPD.Dungeon:fail(RPD.JavaUtils:format(
             RPD.ResultDescriptions:getDescription(RPD.ResultReason.WAND),
-            item:name(), RPD.Dungeon.depth))
+            item, RPD.Dungeon.depth))
         RPD.GLog:n(RPD.textById(infoId or "WandOfAvalanche_Info1"))
     end
 end
