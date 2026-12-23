@@ -2,6 +2,7 @@ package com.nyrds.pixeldungeon.support;
 
 
 
+import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
@@ -60,6 +61,16 @@ public class AdMobInterstitialProvider implements AdsUtilsCommon.IInterstitialPr
                 @Override
                 public void onAdDismissedFullScreenContent() {
                     EventCollector.logEvent("admob_interstitial_shown");
+                    mInterstitialAd = null;
+                    requestNewInterstitial();
+                    ret.returnToWork(true);
+                }
+
+                @Override
+                public void onAdFailedToShowFullScreenContent(@NotNull AdError adError) {
+                    // The caller is paused until it hears back, so a show failure has to
+                    // complete like a dismiss would.
+                    EventCollector.logEvent("admob_interstitial_show_failed", adError.toString());
                     mInterstitialAd = null;
                     requestNewInterstitial();
                     ret.returnToWork(true);

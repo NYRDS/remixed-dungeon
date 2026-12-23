@@ -82,7 +82,14 @@ public class YandexInterstitialProvider implements AdsUtilsCommon.IInterstitialP
                 @Override
                 public void onAdFailedToShow(@NotNull final AdError adError) {
                     EventCollector.logEvent("yandex_interstitial_failed", adError.toString());
-                    // Called when an InterstitialAd failed to show.
+                    // Called when an InterstitialAd failed to show. The caller is paused until
+                    // it hears back, so a show failure has to complete like a dismiss would.
+                    if (mInterstitialAd != null) {
+                        mInterstitialAd.setAdEventListener(null);
+                        mInterstitialAd = null;
+                    }
+                    requestNewInterstitial();
+                    ret.returnToWork(true);
                 }
 
                 @Override

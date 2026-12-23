@@ -61,7 +61,9 @@ class AppodealRewardVideoProvider implements AdsUtilsCommon.IRewardVideoProvider
 
                 @Override
                 public void onRewardedVideoClicked() {
-                    returnTo.returnToWork(true);
+                    // a click is not a completed view: only onRewardedVideoFinished / Closed(finished) pay
+                    // (rewarding clicks = incentivized clicks, prohibited by Appodeal / AdMob)
+                    EventCollector.logEvent("appodeal_reward_clicked");
                 }
             });
         });
@@ -76,6 +78,9 @@ class AppodealRewardVideoProvider implements AdsUtilsCommon.IRewardVideoProvider
     @Override
     public void showRewardVideo(InterstitialPoint ret) {
         returnTo = ret;
-        Appodeal.show(RemixedDungeon.instance(), Appodeal.REWARDED_VIDEO);
+        if(!Appodeal.show(RemixedDungeon.instance(), Appodeal.REWARDED_VIDEO)) {
+            EventCollector.logEvent("appodeal_reward_show_rejected");
+            returnTo.returnToWork(false);
+        }
     }
 }

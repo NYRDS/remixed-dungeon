@@ -3,6 +3,7 @@ package com.nyrds.pixeldungeon.support;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.platform.EventCollector;
+import com.watabou.noosa.ReturnOnlyOnce;
 import com.watabou.noosa.InterstitialPoint;
 import java.util.Map;
 import org.jetbrains.annotations.Nullable;
@@ -115,12 +116,14 @@ public class AdsUtilsCommon {
             return;
         }
         interstitialAttempts = 3;
-        tryNextInterstitial(retTo);
+        // one completion per show: providers may report a failure and then a dismiss,
+        // or (rewarded) a finish and then a close
+        tryNextInterstitial(new ReturnOnlyOnce(retTo));
     }
 
 
     public static void showRewardVideo(InterstitialPoint retTo) {
-        tryNextRewardVideo(retTo);
+        tryNextRewardVideo(new ReturnOnlyOnce(retTo));
     }
 
 

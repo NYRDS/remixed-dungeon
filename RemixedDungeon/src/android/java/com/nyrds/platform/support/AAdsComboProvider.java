@@ -79,8 +79,9 @@ public class AAdsComboProvider implements AdsUtilsCommon.IBannerProvider, AdsUti
             @Override
             public void onReceivedError(WebView view, int errorCode,
                                         String description, String failingUrl) {
-                AdsUtilsCommon.bannerFailed(AAdsComboProvider.this);
+                // nobody shows a dialog, so the caller has to hear back here
                 EventCollector.logException("aads_no_interstitial" + description);
+                ret.returnToWork(true);
             }
 
             @Override
