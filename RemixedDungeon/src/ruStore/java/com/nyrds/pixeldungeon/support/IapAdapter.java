@@ -359,6 +359,7 @@ public class IapAdapter {
 				String sku = productId.toLowerCase(Locale.ROOT);
 				if (!mProducts.containsKey(sku)) {
 					EventCollector.logException("No sku: |" + productId + "|");
+					mIap.onPurchaseFailed();
 					return;
 				}
 				// quantity/orderId/developerPayload/appUserId/appUserEmail are
@@ -375,10 +376,12 @@ public class IapAdapter {
 							// cancel or failure: never call onPurchasesUpdated here, the
 							// pending hat callback would grant the item without a purchase
 							logFailure("purchase of " + sku + " failed", e);
+							mIap.onPurchaseFailed();
 						});
 			} catch (Throwable t) {
 				EventCollector.logException(t, "Iap.doRuStorePurchase");
 				GLog.w("RuStore purchase error: %s", t.getMessage());
+				mIap.onPurchaseFailed();
 			}
 		});
 	}

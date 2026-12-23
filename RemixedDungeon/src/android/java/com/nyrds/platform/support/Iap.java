@@ -128,6 +128,20 @@ public class Iap implements IPurchasesUpdated {
         }
     }
 
+    // A cancelled or failed flow must not leave the callback behind: the next
+    // successful purchase of anything else would run it and grant that item.
+    @Override
+    public void onPurchaseFailed() {
+        if(mIapCallback!=null) {
+            GameLoop.pushUiTask(() -> {
+                if(mIapCallback!=null) {
+                    mIapCallback.onPurchaseFail();
+                    mIapCallback = null;
+                }
+            });
+        }
+    }
+
     public String getSkuPrice(String item) {
         return mIap.getSkuPrice(item);
     }

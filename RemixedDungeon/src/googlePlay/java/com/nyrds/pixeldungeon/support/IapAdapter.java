@@ -83,6 +83,11 @@ public class IapAdapter implements PurchasesUpdatedListener, ConsumeResponseList
     }
 
     public void doPurchase(final String skuId) {
+        if (!mSkuDetails.containsKey(skuId.toLowerCase(Locale.ROOT))) {
+            EventCollector.logException("GoogleIap.noSku " + skuId);
+            mPurchasesUpdatedListener.onPurchaseFailed();
+            return;
+        }
         if (mSkuDetails.containsKey(skuId.toLowerCase(Locale.ROOT))) {
             ProductDetails productDetails = mSkuDetails.get(skuId.toLowerCase(Locale.ROOT));
             String offerToken = "";
@@ -106,6 +111,7 @@ public class IapAdapter implements PurchasesUpdatedListener, ConsumeResponseList
                     mBillingClient.launchBillingFlow(Game.instance(), purchaseParams);
                 } catch (Throwable e) { // for backward compatibility
                     EventCollector.logException(e, "GoogleIap.doPurchase");
+                    mPurchasesUpdatedListener.onPurchaseFailed();
                 }
             };
 
@@ -256,9 +262,13 @@ public class IapAdapter implements PurchasesUpdatedListener, ConsumeResponseList
             }
             mPurchasesUpdatedListener.onPurchasesUpdated();
         } else if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.USER_CANCELED) {
-            // Handle an error caused by a user cancelling the purchase flow.
+            // the caller is waiting on its callback
+            mPurchasesUpdatedListener.onPurchaseFailed();
         } else {
-            // Handle any other error codes.
+            // any other outcome
+            EventCollector.logException("GoogleIap.purchaseFailed " + billingResult.getResponseCode()
+                    + " " + billingResult.getDebugMessage());
+            mPurchasesUpdatedListener.onPurchaseFailed();
         }
     }
 
