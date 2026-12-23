@@ -2553,6 +2553,14 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return Utils.genderFromString(StringsManager.maybeId(getClassDef().optString("gender", getEntityKind() + "_Gender")));
     }
 
+    /** The grammatical features words agree with (see Nlg.Formed): the gender
+     * above, the class-def "number" field ("pl" - YogsTeeth is the one
+     * plural-named being), never a proper name. */
+    @Override
+    public Nlg.Features features() {
+        return new Nlg.Features(getGender(), "pl".equals(getClassDef().optString("number")), false);
+    }
+
     public LuaScript getScript() {
         if (script == null) {
             script = new LuaScript("scripts/mobs/" + getEntityKind(), DEFAULT_MOB_SCRIPT, this);

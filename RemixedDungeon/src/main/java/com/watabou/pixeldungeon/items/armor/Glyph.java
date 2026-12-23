@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
  * machinery lives on KindEnchantment since 12-18.
  */
 @LuaInterface
-public class Glyph extends KindEnchantment implements Doom {
+public class Glyph extends KindEnchantment implements Doom, Nlg.Formed {
 
 	private static final String SCRIPT_DIR = "scripts/glyphs";
 
@@ -64,6 +64,24 @@ public class Glyph extends KindEnchantment implements Doom {
 	public String name(String armorName) {
 		return kindScript().runOptional("name",
 				Utils.format(StringsManager.maybeId(getEntityKind() + "_Txt"), armorName), armorName);
+	}
+
+	/** The glyph name in a grammatical role, see {@link Nlg.Formed}: the
+	 * compound name is the nominative, stored {@code <Kind>_Name_<Role>}
+	 * forms win, otherwise the regular rules of the language apply. */
+	@Override
+	public String nameForm(String role) {
+		return Nlg.entityForm(getEntityKind(), name(), role, features());
+	}
+
+	/** The glyph has a name, not a Char gender: the kind may still carry a
+	 * {@code <Kind>_Gender}, the neuter verb is the fallback over a compound
+	 * name. */
+	@NotNull
+	@Override
+	public Nlg.Features features() {
+		return new Nlg.Features(
+				Utils.genderFromString(StringsManager.getVar(getEntityKind() + "_Gender")), false, false);
 	}
 
 	@Override

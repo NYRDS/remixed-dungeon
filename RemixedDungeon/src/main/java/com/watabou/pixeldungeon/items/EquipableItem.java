@@ -138,6 +138,14 @@ public class EquipableItem extends Item implements UnknownItem {
 
 	protected int gender;
 
+	/** The parsed kind gender (initWeapon/initShield), singular, a common
+	 * noun - see {@link Nlg.Formed}. */
+	@NotNull
+	@Override
+	public Nlg.Features features() {
+		return new Nlg.Features(gender, false, false);
+	}
+
 	@NotNull
 	protected Belongings.Slot equipedTo = Belongings.Slot.NONE;
 

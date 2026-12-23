@@ -35,9 +35,67 @@ public final class Nlg {
 
     private Nlg() {}
 
+    /** The grammatical features of a thing: what words agree with besides its
+     * case - its gender, its number, and whether it is a proper name
+     * (proper names take no article). The default of everything formed is a
+     * common-noun neuter singular. */
+    public static final class Features {
+        public final int gender;      // Utils.NEUTER / MASCULINE / FEMININE
+        public final boolean plural;
+        public final boolean proper;
+
+        public static final Features NEUTER_SINGULAR = new Features(Utils.NEUTER, false, false);
+
+        public Features(int gender, boolean plural, boolean proper) {
+            this.gender = gender;
+            this.plural = plural;
+            this.proper = proper;
+        }
+
+        public Features ofGender(int gender) {
+            return gender == this.gender ? this : new Features(gender, plural, proper);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof Features)) {
+                return false;
+            }
+            Features f = (Features) o;
+            return gender == f.gender && plural == f.plural && proper == f.proper;
+        }
+
+        @Override
+        public int hashCode() {
+            return gender * 4 + (plural ? 2 : 0) + (proper ? 1 : 0);
+        }
+
+        @Override
+        public String toString() {
+            return (plural ? "pl" : "sg") + "/" + genderLetter(gender) + (proper ? "/proper" : "");
+        }
+    }
+
+    /** Letter of a gender in the opt-in agreement suffixes
+     * ({@code _n _m _f}) and the feature tokens of the formed wrappers. */
+    static String genderLetter(int gender) {
+        switch (gender) {
+            case Utils.NEUTER: return "n";
+            case Utils.MASCULINE: return "m";
+            case Utils.FEMININE: return "f";
+            default: return "";   // no letter: the gendered lookups are skipped
+        }
+    }
+
     /** Implemented by anything that can name itself in a grammatical role. */
     public interface Formed {
         String nameForm(String role);
+
+        /** The grammatical features the words agreeing with this thing read:
+         * the default is a common-noun neuter singular. */
+        default Features features() {
+            return Features.NEUTER_SINGULAR;
+        }
     }
 
     /** Implemented by the one Char that speaks in second person: the player
@@ -165,12 +223,7 @@ public final class Nlg {
     /** Letter of a subject gender in the opt-in agreement suffixes
      * ({@code _n _m _f}, the agreement inventory of docs/nlg-language-aware-text.md). */
     private static String genderSuffix(int gender) {
-        switch (gender) {
-            case Utils.NEUTER: return "n";
-            case Utils.MASCULINE: return "m";
-            case Utils.FEMININE: return "f";
-            default: return "";   // no letter: the gendered lookups are skipped
-        }
+        return genderLetter(gender);
     }
 
     /**
@@ -406,6 +459,13 @@ public final class Nlg {
      * the regular rules of the current language apply.
      */
     public static String entityForm(String kind, String nom, String role) {
+        return entityForm(kind, nom, role, Features.NEUTER_SINGULAR);
+    }
+
+    /** Same, for an entity whose {@link Features} are known: the rules that
+     * need them (articles, pronouns - the open roles of model v2) read them
+     * from here; the case rules do not. */
+    public static String entityForm(String kind, String nom, String role, Features f) {
         if (role == null || role.isEmpty() || "nom".equals(role) || nom == null) {
             return nom == null ? "" : nom;
         }

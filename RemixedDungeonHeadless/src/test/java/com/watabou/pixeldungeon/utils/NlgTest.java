@@ -7,6 +7,8 @@ import java.lang.reflect.Field;
 import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 /**
  * Pure part of the language aware layer: plural categories, slot templates
@@ -253,6 +255,39 @@ public class NlgTest {
             assertEquals("sample name", Nlg.inflect(l, "sample name", "obj"));
             assertEquals("sample name", Nlg.inflect(l, "sample name", "abl"));
         }
+    }
+
+    // ---- model v2 A: features on everything formed (bd 15a5) ----
+
+    @Test
+    public void featuresDefaultToCommonNeuterSingular() {
+        Nlg.Formed formed = role -> "x";   // a lambda implements nameForm only
+        assertEquals(Nlg.Features.NEUTER_SINGULAR, formed.features());
+    }
+
+    @Test
+    public void featuresOfGenderRebuildsOnlyTheGender() {
+        Nlg.Features f = new Nlg.Features(Utils.MASCULINE, false, false);
+        assertEquals(Utils.FEMININE, f.ofGender(Utils.FEMININE).gender);
+        assertEquals(false, f.ofGender(Utils.FEMININE).plural);
+        assertEquals(true, f.ofGender(Utils.MASCULINE) == f);   // unchanged: the same instance
+        assertTrue(new Nlg.Features(Utils.NEUTER, true, true)
+                .equals(new Nlg.Features(Utils.NEUTER, true, true)));
+        assertFalse(new Nlg.Features(Utils.NEUTER, true, false)
+                .equals(new Nlg.Features(Utils.NEUTER, true, true)));
+    }
+
+    @Test
+    public void entityFormWithFeaturesKeepsTheStoredFormPath() {
+        clearTable();
+        putString("Rat_Name", "крыса");
+        putString("Rat_Name_Gen", "крысы");
+        Nlg.Features fem = new Nlg.Features(Utils.FEMININE, false, false);
+        // the stored form wins regardless of the features (they feed the v2 derivations)
+        assertEquals("крысы", Nlg.entityForm("Rat", "крыса", "gen", fem));
+        // no stored form: the case rules stay the plain-name path of the language
+        putString("Gnoll_Name", "gnoll");
+        assertEquals("gnoll", Nlg.entityForm("Gnoll", "gnoll", "gen", fem));
     }
 
     // ---- a String argument is already-formed text (bd qhje) ----

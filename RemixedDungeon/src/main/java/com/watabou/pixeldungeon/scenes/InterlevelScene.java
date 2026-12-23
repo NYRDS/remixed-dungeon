@@ -361,7 +361,8 @@ public class InterlevelScene extends PixelScene {
             return;
         }
         EventCollector.logException(cause,"rescue failed");
-        error = Utils.format(R.string.Interlevel_BackupSaveError, Dungeon.heroClass.name());
+        // the localized class title: name() is the raw enum constant
+        error = Utils.format(R.string.Interlevel_BackupSaveError, Dungeon.heroClass.title());
     }
 
     private boolean tryLoadFromSlot(String slot) {

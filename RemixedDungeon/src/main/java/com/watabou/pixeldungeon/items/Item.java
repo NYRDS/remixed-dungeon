@@ -1784,7 +1784,16 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
         // the stored forms are inflections of <Kind>_Name: a name that shows
         // something else (an unknown or generated name) is inflected as it is
         boolean plainName = plain.equals(StringsManager.getVar(getEntityKind() + "_Name"));
-        return plainName ? Nlg.entityForm(getEntityKind(), plain, role) : Nlg.inflect(plain, role);
+        return plainName ? Nlg.entityForm(getEntityKind(), plain, role, features())
+                : Nlg.inflect(plain, role);
+    }
+
+    /** The grammatical features words agree with (see Nlg.Formed): the
+     * {@code <Kind>_Gender} string of the kind, singular, a common noun. */
+    @Override
+    public Nlg.Features features() {
+        return new Nlg.Features(
+                Utils.genderFromString(StringsManager.getVar(getEntityKind() + "_Gender")), false, false);
     }
 
     public String name() {
