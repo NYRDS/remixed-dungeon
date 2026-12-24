@@ -197,4 +197,42 @@ specials.blinkTo = function(item, user, cell)
 	user:spend(RPD.Actor.TICK)
 end
 
+--- The warrior-line leaping armors (Warrior/Berserk/Gladiator) share the
+--- whole kind script except for the sprite index and the gate class;
+--- Berserk/Gladiator additionally wear a helmet. Returns the table that
+--- armor.classInit consumes.
+specials.leapArmor = function(image, gateClass, helmet)
+	local desc = {
+		tier          = 6,
+		image         = image,
+		upgradable    = false,
+		identified    = true,
+		price         = 0,
+		specialAction = "WarriorArmor_ACSpecial",
+		gateClass     = gateClass,
+		name          = "WarriorArmor_Name",
+	}
+	if helmet then
+		desc.hasHelmet = true
+		desc.coverHair = true
+	end
+	return {
+		desc = function()
+			return desc
+		end,
+		doSpecial = function(self, item, user)
+			specials.leap(item, user)
+		end,
+		cellSelected = function(self, item, user, action, cell)
+			if cell == nil then
+				return
+			end
+			specials.leapTo(item, user, cell)
+		end,
+		leapLanded = function(self, item, user, dest, origin)
+			specials.leapShock(user, origin)
+		end,
+	}
+end
+
 return specials

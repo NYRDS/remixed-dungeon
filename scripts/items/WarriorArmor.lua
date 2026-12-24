@@ -5,28 +5,4 @@
 local armor  = require "scripts/lib/armor"
 local classArmorSpecials = require "scripts/lib/classArmorSpecials"
 
-return armor.classInit{
-    desc = function()
-        return {
-            tier      = 6,
-            image     = 5,
-            upgradable = false,
-            identified = true,
-            price     = 0,
-            specialAction = "WarriorArmor_ACSpecial",
-            gateClass = "WARRIOR",
-        }
-    end,
-    doSpecial = function(self, item, user)
-        classArmorSpecials.leap(item, user)
-    end,
-    cellSelected = function(self, item, user, action, cell)
-        if cell == nil then
-            return
-        end
-        classArmorSpecials.leapTo(item, user, cell)
-    end,
-    leapLanded = function(self, item, user, dest, origin)
-        classArmorSpecials.leapShock(user, origin)
-    end,
-}
+return armor.classInit(classArmorSpecials.leapArmor(5, "WARRIOR", false))
