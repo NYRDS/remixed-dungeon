@@ -15,6 +15,17 @@ local phrases = {
     "EncumbranceBuff_CharAct_5"
 }
 
+-- the sentence needs the over-heavy item by name; encumbranceCheck() hands
+-- back a nameless placeholder when nothing is too heavy (the startup buff
+-- preload attaches every buff), and that yelled a dummy "item" (bd lk55)
+local function phraseFor(target)
+    local item = target:getBelongings():encumbranceCheck()
+    if item == nil or not item:valid() then
+        return nil
+    end
+    return RPD.format(RPD.oneOf(phrases), item)
+end
+
 return buff.init{
 
     icon = function(self, buff)
@@ -31,22 +42,25 @@ return buff.init{
         end
 
         if math.random() < 0.05 then
-            local target = buff.target
-            target:yell(RPD.format(RPD.oneOf(phrases), target:getBelongings():encumbranceCheck()))
+            local phrase = phraseFor(buff.target)
+            if phrase then
+                buff.target:yell(phrase)
+            end
         end
     end,
 
     attachTo = function(self, buff, target)
-        target:yell(RPD.format(RPD.oneOf(phrases), target:getBelongings():encumbranceCheck()))
+        local phrase = phraseFor(target)
+        if phrase then
+            target:yell(phrase)
+        end
         return true
     end,
 
     info = function(self, buff)
         return  RPD.format(
                     "EncumbranceBuff_Info",
-                    buff.target:
-                    getBelongings():
-                    encumbranceCheck())
+                    buff.target:getBelongings():encumbranceCheck())
     end,
 
 }

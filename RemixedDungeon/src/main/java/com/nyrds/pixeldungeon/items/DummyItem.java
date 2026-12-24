@@ -1,5 +1,7 @@
 package com.nyrds.pixeldungeon.items;
 
+import com.nyrds.LuaInterface;
+
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Belongings;
 import com.watabou.pixeldungeon.items.EquipableItem;
@@ -53,6 +55,7 @@ public class DummyItem extends EquipableItem {
     }
 
     @Override
+    @LuaInterface
     public boolean valid() {
         return false;
     }

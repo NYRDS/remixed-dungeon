@@ -865,10 +865,10 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ElvenDagger_Name">эльфийский кинжал</string>
     <string name="ElvenDagger_Name_Gen">эльфийского кинжала</string>
     <string name="EncumbranceBuff_CharAct_1">У меня недостаточно сил, чтобы правильно использовать {0}.</string>
-    <string name="EncumbranceBuff_CharAct_2">Этот предмет, {0}, слишком тяжел для меня, чтобы использовать его эффективно.</string>
+    <string name="EncumbranceBuff_CharAct_2">Мне не хватает сил, чтобы эффективно использовать {0:obj}.</string>
     <string name="EncumbranceBuff_CharAct_3">Мне нужно поработать над своей силой, прежде чем я смогу использовать {0}.</string>
     <string name="EncumbranceBuff_CharAct_4">Мне не хватает силы, чтобы использовать {0} как следует.</string>
-    <string name="EncumbranceBuff_CharAct_5">Предмет {0} слишком тяжелый для меня.</string>
+    <string name="EncumbranceBuff_CharAct_5">Мне пока не под силу {0}.</string>
     <string name="EncumbranceBuff_Info">Недостаточно силы чтобы использовать предмет {0} эффективно.</string>
     <string name="EncumbranceBuff_Name">Тяжесть</string>
     <string name="EnslavedSoul_Desc">Это призрачное создание почти прозрачно. И хотя оно выглядит как череп, иногда на долю секунды проявляется лицо, лицо полное боли и страданий.</string>

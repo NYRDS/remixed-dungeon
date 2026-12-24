@@ -769,7 +769,7 @@
     <string name="ElvenDagger_Info">Αυτό το όπλο είναι φτιαγμένο από ένα ειδικό κράμα μετάλλων, κάτι που το κάνει πολύ ελαφρύτερο από ένα κανονικό στιλέτο.</string>
     <string name="ElvenDagger_Name">στιλέτο ξωτικών</string>
     <string name="EncumbranceBuff_CharAct_1">Δεν έχω αρκετή δύναμη για να κρατήσω καλά το εφόδιο ({0}).</string>
-    <string name="EncumbranceBuff_CharAct_2">Αυτό το εφόδιο ({0}) μού είναι πολύ βαρύ για να το χρησιμοποιήσω αποτελεσματικά.</string>
+    <string name="EncumbranceBuff_CharAct_2">Μου είναι δύσκολο να χρησιμοποιήσω αποτελεσματικά το {0}.</string>
     <string name="EncumbranceBuff_CharAct_3">Πρέπει να δουλέψω με τη δύναμή μου για να χρησιμοποιήσω το εφόδιο ({0}).</string>
     <string name="EncumbranceBuff_CharAct_4">Μου λείπει η δύναμη για να αξιοποιήσω το εφόδιο ({0}) πλήρως.</string>
     <string name="EncumbranceBuff_CharAct_5">Το εφόδιο ({0}) είναι πολύ βαρύ για να το αντέξω.</string>

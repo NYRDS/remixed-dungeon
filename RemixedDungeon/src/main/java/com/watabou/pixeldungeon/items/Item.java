@@ -2313,6 +2313,8 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
     public void charAct() {
     }
 
+    // false for the nameless placeholder handles (ItemsList.DUMMY)
+    @LuaInterface
     public boolean valid() {
         return quantity() > 0;
     }

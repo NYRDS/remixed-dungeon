@@ -759,7 +759,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="ElvenDagger_Info">Senjata ini dibuat dari campuran logam spesial, yang membuatnya lebih ringan dibandingkan pisau biasa.</string>
     <string name="ElvenDagger_Name">pisau elf</string>
     <string name="EncumbranceBuff_CharAct_1">Saya tidak cukup kuat untuk menggunakkan {0} dengan benar.</string>
-    <string name="EncumbranceBuff_CharAct_2">Benda {0} ini terlalu berat bagi saya untuk digunakan secara efektif.</string>
+    <string name="EncumbranceBuff_CharAct_2">{0} terlalu berat bagi saya untuk digunakan secara efektif.</string>
     <string name="EncumbranceBuff_CharAct_3">Saya perlu bekerja pada kekuatan saya sebelum saya bisa menggunakan {0}.</string>
     <string name="EncumbranceBuff_CharAct_4">Aku tidak punya kekuatan untuk menggunakan {0} secara maksimal.</string>
     <string name="EncumbranceBuff_CharAct_5">{0} saat ini terlalu banyak untuk saya tangani.</string>

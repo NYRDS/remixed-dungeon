@@ -805,7 +805,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="ElvenDagger_Info">Cette arme est faite d\'un alliage spécial, la rendant plus légère qu\'une dague classique.</string>
     <string name="ElvenDagger_Name">Dague Elfique</string>
     <string name="EncumbranceBuff_CharAct_1">Je ne suis pas assez fort pour manier {0} correctement.</string>
-    <string name="EncumbranceBuff_CharAct_2">Cet objet {0} est trop lourd pour que je l\'utilise efficacement.</string>
+    <string name="EncumbranceBuff_CharAct_2">Je n\'ai pas assez de force pour utiliser {0} efficacement.</string>
     <string name="EncumbranceBuff_CharAct_3">Je dois travailler ma force avant de pouvoir utiliser {0}.</string>
     <string name="EncumbranceBuff_CharAct_4">Je manque de force pour utiliser {0} à plein potentiel.</string>
     <string name="EncumbranceBuff_CharAct_5">{0} est trop lourd pour moi en ce moment.</string>

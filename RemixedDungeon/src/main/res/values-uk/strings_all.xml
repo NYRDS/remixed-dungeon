@@ -882,7 +882,7 @@
     <string name="EncumbranceBuff_CharAct_2">Цей {0} занадто важкий для мене, щоб ефективно його використовувати.</string>
     <string name="EncumbranceBuff_CharAct_3">Я маю працювати над силою, перш ніж зможу використовувати {0}.</string>
     <string name="EncumbranceBuff_CharAct_4">Мені бракує сили, щоб використовувати {0} на повну.</string>
-    <string name="EncumbranceBuff_CharAct_5">Предмет {0} зараз занадто важкий для мене.</string>
+    <string name="EncumbranceBuff_CharAct_5">Мені зараз не під силу {0}.</string>
     <string name="EncumbranceBuff_Info">Недостатньо сили, щоб ефективно використовувати {0}.</string>
     <string name="EncumbranceBuff_Name">Тягар</string>
     <string name="EnslavedSoul_Desc">Це примарне створіння практично прозоре. Хоча воно і виглядає як череп, лиш на мить з\'являється обличчя, обличчя сповнене болі та муки.</string>
