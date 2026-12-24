@@ -1364,6 +1364,12 @@ public class GameScene extends PixelScene {
         return false;
     }
 
+    // the live cell selector's listener (diagnostics), "none" when the default one is up
+    public static String selectorListener() {
+        return cellSelector == null || cellSelector.listener == null || cellSelector.defaultListener()
+                ? "none" : cellSelector.listener.getClass().getName();
+    }
+
     public static boolean cancelCellSelector() {
         if (cellSelector != null) {
             cellSelector.cancel();

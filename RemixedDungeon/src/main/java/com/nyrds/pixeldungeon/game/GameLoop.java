@@ -22,7 +22,10 @@ import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Scene;
+import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
+import com.watabou.pixeldungeon.actors.hero.Hero;
+import com.watabou.pixeldungeon.scenes.GameScene;
 import com.watabou.pixeldungeon.scenes.InterlevelScene;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
@@ -344,6 +347,77 @@ public class GameLoop {
     private static volatile long updateStartAt = 0L;
     private static volatile boolean watchdogStarted = false;
 
+    // The mid-run "half the controls are dead" reports (bd xi8): the hero looks
+    // busy forever while the world stands still. Nothing hangs, so the step
+    // watchdog above never fires - this records WHICH gate holds the hero
+    // (a forced cell selector, the hero out of the actor queue, an action that
+    // never completes), once per episode. Diagnosis only: it changes nothing.
+    private float stuckHeroTime = -1f;
+    private int stuckHeroTicks = 0;
+    private boolean stuckHeroReported = false;
+
+    private void watchHeroStuck() {
+        try {
+            Scene scene = this.scene;
+            boolean inRun = scene instanceof GameScene
+                    && !Game.isPaused() && Dungeon.level != null && !Dungeon.isLoading();
+            if (!inRun || Dungeon.realtime()) {
+                stuckHeroTicks = 0;
+                stuckHeroReported = false;
+                return;
+            }
+
+            Hero hero = Dungeon.hero();
+            String gate = heroStuckGate(hero);
+            if (gate == null) {
+                stuckHeroTicks = 0;
+                stuckHeroReported = false;
+                return;
+            }
+
+            float time = hero.actorTime();
+            if (time != stuckHeroTime) {
+                stuckHeroTime = time;
+                stuckHeroTicks = 0;
+                stuckHeroReported = false;
+                return;
+            }
+            if (++stuckHeroTicks < 4 || stuckHeroReported) {   // 4 ticks = 20 s of no world time
+                return;
+            }
+            stuckHeroReported = true;
+
+            String state = "hero held by " + gate
+                    + " for 20 s without world time: action=" + hero.getCurAction()
+                    + " heroTime=" + hero.actorTime()
+                    + " spriteMoving=" + (hero.hasSprite() && hero.getSprite().isMoving)
+                    + " selector=" + GameScene.selectorListener()
+                    + " depth=" + Dungeon.depth + " pos=" + hero.getPos()
+                    + " actorQueue=" + Actor.queueState();
+            GLog.toFile("WATCHDOG: %s", state);
+            EventCollector.logException(new IllegalStateException(state));
+        } catch (Throwable t) {
+            GLog.toFile("WATCHDOG: hero stuck check failed: %s", t);
+        }
+    }
+
+    // why the hero is not free to act, or null when nothing holds it
+    private static String heroStuckGate(Hero hero) {
+        if (hero == null || !hero.valid() || !hero.isAlive()) {
+            return null;
+        }
+        if (GameScene.busy()) {
+            return "a forced cell selector";
+        }
+        if (!Actor.inQueue(hero)) {
+            return "the hero missing from the actor queue";
+        }
+        if (hero.getCurAction() != null) {
+            return "an action that never completes";
+        }
+        return hero.isReady() ? null : "a not-ready hero";
+    }
+
     private void startUpdateWatchdog() {
         if (watchdogStarted) {
             return;
@@ -358,6 +432,8 @@ public class GameLoop {
                 } catch (InterruptedException e) {
                     return;
                 }
+                watchHeroStuck();
+
                 long started = updateStartAt;
                 if (started == 0) {
                     dumps = 0; // caveman: no step in flight - any stuck episode is over, budget resets
