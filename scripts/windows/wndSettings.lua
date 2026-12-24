@@ -64,16 +64,18 @@ function wndSettings.show()
     if (adsFlavor or vkPlayDesktop) and GamePreferences:donated() == 0
         and not GamePreferences:vkPlayNoAds() and not GamePreferences:playerIdNoAds() then
         rows[#rows + 1] = { button = { label = t("VkPlayLink_row"), sticky = true, onClick = function()
-            GameScene:show(luajava.newInstance(WndVkPlayLink))
+            RPD.GameLoop:addToScene(luajava.newInstance(WndVkPlayLink))
         end } }
     end
 
     -- Player ID: every android flavor (fdroid has no IAP, this is its only
     -- supporter path); hidden once any entitlement already hides ads.
     -- Neutral name/strings on purpose - no platform brand may appear in the APK.
+    -- Both rows open outside a dungeon run, where GameScene:show drops the
+    -- window (they did nothing on the title screen) - the live scene takes it.
     if Utils:isAndroid() and GamePreferences:supporterLevel() == 0 then
         rows[#rows + 1] = { button = { label = t("PlayerId_row"), sticky = true, onClick = function()
-            GameScene:show(luajava.newInstance(WndPlayerId))
+            RPD.GameLoop:addToScene(luajava.newInstance(WndPlayerId))
         end } }
     end
 
