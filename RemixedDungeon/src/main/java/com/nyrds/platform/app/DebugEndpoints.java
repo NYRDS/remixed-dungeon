@@ -120,6 +120,35 @@ public class DebugEndpoints {
         return new JSONObject(response);
     }
 
+    /**
+     * caveman: the shared x=/y= query parse behind the coordinate-taking
+     * handlers. NanoHTTPD has already decoded the query params (the old
+     * hand-rolled parsers double-decoded them) - BaseWebServer.queryParam
+     * is the canonical accessor. Missing or non-numeric coords yield -1,
+     * like the old parsers did.
+     */
+    private static int[] parseXY(NanoHTTPD.IHTTPSession session) {
+        int x = -1, y = -1;
+        try {
+            x = Integer.parseInt(BaseWebServer.queryParam(session, "x"));
+        } catch (NumberFormatException ignored) {
+        }
+        try {
+            y = Integer.parseInt(BaseWebServer.queryParam(session, "y"));
+        } catch (NumberFormatException ignored) {
+        }
+        return new int[]{x, y};
+    }
+
+    /**
+     * The shared 500-tail of the endpoint handlers: log + json error body.
+     */
+    private static NanoHTTPD.Response internalError(String handler, Exception e) {
+        GLog.w("Error in " + handler + ": " + e.getMessage());
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
+            String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+    }
+
     public static NanoHTTPD.Response handleDebugChangeLevel(NanoHTTPD.IHTTPSession session) {
         try {
             String query = session.getQueryParameterString();
@@ -190,9 +219,7 @@ public class DebugEndpoints {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
                 String.format("{\"success\":true,\"message\":\"Changed to level %d\",\"level\":%d}", level, level));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugChangeLevel: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugChangeLevel", e);
         }
     }
 
@@ -297,9 +324,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Created mob '%s' at (%d,%d)\",\"mobType\":\"%s\",\"x\":%d,\"y\":%d,\"owned\":%b,\"id\":%d}",
                     mobType, x, y, mobType, x, y, owned, mobId[0]));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugCreateMob: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugCreateMob", e);
         }
     }
 
@@ -376,9 +401,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Created item '%s' at (%d,%d)\",\"itemType\":\"%s\",\"x\":%d,\"y\":%d}",
                     itemType, x, y, itemType, x, y));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugCreateItem: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugCreateItem", e);
         }
     }
 
@@ -481,9 +504,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Changed map to type '%s'\",\"mapType\":\"%s\"}",
                     mapType, mapType));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugChangeMap: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugChangeMap", e);
         }
     }
 
@@ -554,9 +575,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Gave item '%s' to hero\",\"itemType\":\"%s\"}",
                     itemType, itemType));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGiveItem: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGiveItem", e);
         }
     }
 
@@ -654,9 +673,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Spawned item '%s' at (%d,%d)\",\"entityType\":\"%s\",\"entityValue\":\"%s\",\"x\":%d,\"y\":%d}",
                     entityValue, x, y, entityType, entityValue, x, y));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugSpawnAt: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugSpawnAt", e);
         }
     }
 
@@ -711,9 +728,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Continued game as %s\",\"heroClass\":\"%s\",\"depth\":%d}",
                     heroClass, heroClass, Dungeon.depth));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugContinueGame: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugContinueGame", e);
         }
     }
 
@@ -791,9 +806,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Started new game with %s\",\"heroClass\":\"%s\",\"difficulty\":%d}",
                     heroClass, heroClass, difficulty));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugStartGame: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugStartGame", e);
         }
     }
 
@@ -878,9 +891,7 @@ public class DebugEndpoints {
 
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetGameState: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetGameState", e);
         }
     }
 
@@ -915,9 +926,7 @@ public class DebugEndpoints {
             
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetHeroInfo: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetHeroInfo", e);
         }
     }
 
@@ -940,9 +949,7 @@ public class DebugEndpoints {
             
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetLevelInfo: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetLevelInfo", e);
         }
     }
 
@@ -984,9 +991,7 @@ public class DebugEndpoints {
             
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetMobs: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetMobs", e);
         }
     }
 
@@ -1030,9 +1035,7 @@ public class DebugEndpoints {
             
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetItems: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetItems", e);
         }
     }
 
@@ -1092,9 +1095,7 @@ public class DebugEndpoints {
             
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetInventory: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetInventory", e);
         }
     }
 
@@ -1164,9 +1165,7 @@ public class DebugEndpoints {
             //    String.format("{\"success\":true,\"message\":\"Set %s to %d\",\"stat\":\"%s\",\"value\":%d}",
             //        stat, value, stat, value));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugSetHeroStat: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugSetHeroStat", e);
         }
     }
 
@@ -1265,35 +1264,14 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Killed mob with id=%d\",\"id\":%d}",
                     killedId[0], killedId[0]));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugKillMob: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugKillMob", e);
         }
     }
 
     public static NanoHTTPD.Response handleDebugRemoveItem(NanoHTTPD.IHTTPSession session) {
         try {
-            String query = session.getQueryParameterString();
-            int x = -1, y = -1;
-
-            if (query != null && !query.isEmpty()) {
-                String[] params = query.split("&");
-                for (String param : params) {
-                    if (param.startsWith("x=")) {
-                        try {
-                            x = Integer.parseInt(URLDecoder.decode(param.substring(2), "UTF-8")); // Remove "x=" prefix
-                        } catch (NumberFormatException e) {
-                            // Ignore invalid coordinate
-                        }
-                    } else if (param.startsWith("y=")) {
-                        try {
-                            y = Integer.parseInt(URLDecoder.decode(param.substring(2), "UTF-8")); // Remove "y=" prefix
-                        } catch (NumberFormatException e) {
-                            // Ignore invalid coordinate
-                        }
-                    }
-                }
-            }
+            int[] xy = parseXY(session);
+            int x = xy[0], y = xy[1];
 
             if (x < 0 || y < 0) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
@@ -1348,9 +1326,7 @@ public class DebugEndpoints {
                 String.format("{\"success\":true,\"message\":\"Removed item at (%d,%d)\",\"x\":%d,\"y\":%d}",
                     x, y, x, y));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugRemoveItem: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugRemoveItem", e);
         }
     }
 
@@ -1398,9 +1374,7 @@ public class DebugEndpoints {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
                 String.format("{\"success\":true,\"message\":\"Reset level %d\",\"level\":%d}", currentDepth, currentDepth));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugResetLevel: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugResetLevel", e);
         }
     }
 
@@ -1420,9 +1394,7 @@ public class DebugEndpoints {
                 String.format("{\"seed\":%d,\"state\":%d,\"outOfScopeDraws\":%d}",
                     Dungeon.getRngSeed(), Dungeon.getRngState(), Random.getOutOfScopeDraws()));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetDungeonSeed: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetDungeonSeed", e);
         }
     }
 
@@ -1516,35 +1488,14 @@ public class DebugEndpoints {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
                 String.format("{\"success\":true,\"seed\":%d}", seed));
         } catch (Exception e) {
-            GLog.w("Error in handleDebugSetDungeonSeed: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugSetDungeonSeed", e);
         }
     }
 
     public static NanoHTTPD.Response handleDebugGetTileInfo(NanoHTTPD.IHTTPSession session) {
         try {
-            String query = session.getQueryParameterString();
-            int x = -1, y = -1;
-
-            if (query != null && !query.isEmpty()) {
-                String[] params = query.split("&");
-                for (String param : params) {
-                    if (param.startsWith("x=")) {
-                        try {
-                            x = Integer.parseInt(URLDecoder.decode(param.substring(2), "UTF-8")); // Remove "x=" prefix
-                        } catch (NumberFormatException e) {
-                            // Ignore invalid coordinate
-                        }
-                    } else if (param.startsWith("y=")) {
-                        try {
-                            y = Integer.parseInt(URLDecoder.decode(param.substring(2), "UTF-8")); // Remove "y=" prefix
-                        } catch (NumberFormatException e) {
-                            // Ignore invalid coordinate
-                        }
-                    }
-                }
-            }
+            int[] xy = parseXY(session);
+            int x = xy[0], y = xy[1];
 
             if (x < 0 || y < 0) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
@@ -1621,35 +1572,14 @@ public class DebugEndpoints {
 
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
-            GLog.w("Error in handleDebugGetTileInfo: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugGetTileInfo", e);
         }
     }
 
     public static NanoHTTPD.Response handleDebugHandleCell(NanoHTTPD.IHTTPSession session) {
         try {
-            String query = session.getQueryParameterString();
-            int x = -1, y = -1;
-
-            if (query != null && !query.isEmpty()) {
-                String[] params = query.split("&");
-                for (String param : params) {
-                    if (param.startsWith("x=")) {
-                        try {
-                            x = Integer.parseInt(URLDecoder.decode(param.substring(2), "UTF-8")); // Remove "x=" prefix
-                        } catch (NumberFormatException e) {
-                            // Ignore invalid coordinate
-                        }
-                    } else if (param.startsWith("y=")) {
-                        try {
-                            y = Integer.parseInt(URLDecoder.decode(param.substring(2), "UTF-8")); // Remove "y=" prefix
-                        } catch (NumberFormatException e) {
-                            // Ignore invalid coordinate
-                        }
-                    }
-                }
-            }
+            int[] xy = parseXY(session);
+            int x = xy[0], y = xy[1];
 
             if (x < 0 || y < 0) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
@@ -1736,9 +1666,7 @@ public class DebugEndpoints {
 
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", response.toString());
         } catch (Exception e) {
-            GLog.w("Error in handleDebugHandleCell: " + e.getMessage());
-            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
-                String.format("{\"error\":\"Internal error: %s\"}", e.getMessage()));
+            return internalError("handleDebugHandleCell", e);
         }
     }
 
