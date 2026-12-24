@@ -110,6 +110,16 @@ run_target() {
   mkdir -p "$rundir/saves"
   [ "$name" != "base" ] && ln -sfn "$root" "$rundir/mods/$name"
 
+  # the copied strings_*.json are hand-dropped and go stale: a repo rundir
+  # held 12-05 %s templates while the scripts already passed entities to
+  # RPD.format (bd poi7, 64 false 'string expected, got userdata'). Overlay
+  # the l10ns the headless build generates from the live strings_all.xml.
+  if [ -d "$REPO/RemixedDungeonDesktop/src/desktop/l10ns" ]; then
+    cp -f "$REPO/RemixedDungeonDesktop/src/desktop/l10ns/"strings_*.json "$rundir/"
+  else
+    echo "WARN: no RemixedDungeonDesktop/src/desktop/l10ns - testing the stale rundir strings" >&2
+  fi
+
   local port=$((PORT + RANDOM % 500))
   ( cd "$rundir" && exec java --add-opens java.base/java.util=ALL-UNNAMED \
       -jar "$JAR" --webserver=$port $mod_args --fps=60 ) > "$WORK/$slug.out" 2>&1 &
