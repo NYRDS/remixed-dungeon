@@ -5,7 +5,6 @@ import com.nyrds.LuaInterface;
 import com.nyrds.pixeldungeon.items.common.ItemFactory;
 import com.nyrds.pixeldungeon.items.common.MasteryItem;
 import com.nyrds.pixeldungeon.items.common.UnknownItem;
-import com.nyrds.pixeldungeon.mechanics.LuaScript;
 import com.nyrds.pixeldungeon.mechanics.NamedEntityKind;
 import com.nyrds.pixeldungeon.mechanics.spells.Spell;
 import com.nyrds.pixeldungeon.mechanics.spells.SpellFactory;
@@ -16,17 +15,11 @@ import com.nyrds.util.ModError;
 import com.nyrds.util.ModdingBase;
 import com.nyrds.util.ModdingMode;
 import com.nyrds.util.Util;
-import com.watabou.noosa.Image;
-import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.Facilitations;
 import com.watabou.pixeldungeon.actors.Char;
-import com.watabou.pixeldungeon.actors.buffs.CharModifier;
-import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.Item;
-import com.watabou.pixeldungeon.sprites.CharSprite;
-import com.watabou.pixeldungeon.ui.BuffIndicator;
 import com.watabou.pixeldungeon.ui.QuickSlot;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.utils.Bundle;
@@ -53,7 +46,7 @@ import org.json.JSONObject;
  * initHeroes.json loadout section. Old saves restore by name via valueOf.
  * NONE has no json - it marks "no active game".
  */
-public class HeroClass implements CharModifier, NamedEntityKind {
+public class HeroClass extends HeroKind implements NamedEntityKind {
 
     private static final String FORBIDDEN_ACTIONS = "forbiddenActions";
     private static final String FRIENDLY_MOBS = "friendlyMobs";
@@ -119,10 +112,8 @@ public class HeroClass implements CharModifier, NamedEntityKind {
         valuesCache = ordered.toArray(new HeroClass[0]);
     }
 
-    private final String kind;
     private final String titleId;      // string id, nullable
     private final String perksId;      // string-array id, nullable (classes only)
-    private final String armorKind;
     private final String masteryBadgeName; // Badges.Badge enum name, nullable
     // the enum era defaulted every class but the Huntress to masculine; the
     // registry must keep that, or ru/uk/pl show the neuter verb for the hero
@@ -135,14 +126,10 @@ public class HeroClass implements CharModifier, NamedEntityKind {
 
     private final Set<String> forbiddenActions = new HashSet<>();
     private final Set<String> friendlyMobs = new HashSet<>();
-    private final Set<String> immunities = new HashSet<>();
-    private final Set<String> resistances = new HashSet<>();
 
     private String magicAffinity = Utils.EMPTY_STRING;
 
     private int index;
-    private LuaScript script;
-    private boolean scriptTried;
 
     // the vanilla constants, resolved from the registry - identity comparison
     // (== HeroClass.WARRIOR) keeps working everywhere it did before
@@ -158,10 +145,9 @@ public class HeroClass implements CharModifier, NamedEntityKind {
     public static final HeroClass DOCTOR = byName("DOCTOR");
 
     private HeroClass(@NotNull String kind, @Nullable String titleId, @Nullable String perksId, @NotNull String armorKind, @Nullable String masteryBadgeName) {
-        this.kind = kind;
+        super(kind, armorKind);
         this.titleId = titleId;
         this.perksId = perksId;
-        this.armorKind = armorKind;
         this.masteryBadgeName = masteryBadgeName;
         this.gender = Utils.MASCULINE;
         this.tag = kind.toLowerCase();
@@ -362,6 +348,10 @@ public class HeroClass implements CharModifier, NamedEntityKind {
         return gender;
     }
 
+    public int classIndex() {
+        return index - 1;
+    }
+
     // subclasses whose subClassOf names this kind, registry order
     @LuaInterface
     public List<String> getSubClasses() {
@@ -412,11 +402,6 @@ public class HeroClass implements CharModifier, NamedEntityKind {
         return ret;
     }
 
-    @SneakyThrows
-    public EquipableItem classArmor() {
-        return (EquipableItem) com.nyrds.pixeldungeon.items.common.ItemFactory.itemByName(armorKind);
-    }
-
     @LuaInterface
     public boolean forbidden(String action) {
         return forbiddenActions.contains(action);
@@ -426,190 +411,14 @@ public class HeroClass implements CharModifier, NamedEntityKind {
         return friendlyMobs.contains(mobClass);
     }
 
-    private LuaScript script() {
-        if (!scriptTried) {
-            scriptTried = true;
-            if (ModdingMode.isResourceExists("scripts/heroes/" + kind + ".lua")) {
-                script = new LuaScript("scripts/heroes/" + kind, this);
-            }
-        }
-        return script;
-    }
-
-    @Override
-    public int drBonus(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("drBonus", 0, chr);
-    }
-
-    @Override
-    public int stealthBonus(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("stealthBonus", 0, chr);
-    }
-
-    @Override
-    public float speedMultiplier(Char chr) {
-        if (script() == null) {
-            return 1;
-        }
-        return script().runOptional("speedMultiplier", 1.f, chr);
-    }
-
-    @Override
-    public int defenceProc(Char defender, Char enemy, int damage) {
-        if (script() == null) {
-            return damage;
-        }
-        return script().runOptional("defenceProc", damage, defender, enemy, damage);
-    }
-
-    @Override
-    public int attackProc(Char attacker, Char defender, int damage) {
-        if (script() == null) {
-            return damage;
-        }
-        return script().runOptional("attackProc", damage, attacker, defender, damage);
-    }
-
-    @Override
-    public int charGotDamage(int damage, NamedEntityKind src, Char target) {
-        if (script() == null) {
-            return damage;
-        }
-        return script().runOptional("damage", damage, damage, src, target);
-    }
-
-    @Override
-    public void afterDamage(int damage, NamedEntityKind src, Char target) {
-        if (script() != null) {
-            script().runOptionalNoRet("afterDamage", damage, src, target);
-        }
-    }
-
-    @Override
-    public int regenerationBonus(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("regenerationBonus", 0, chr);
-    }
-
-    @Override
-    public int manaRegenerationBonus(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("manaRegenerationBonus", 0, chr);
-    }
-
-    @Override
-    public void charAct(Char chr) {
-        if (script() != null) {
-            script().runOptionalNoRet("charAct", chr);
-        }
-    }
-
-    @Override
-    public void spellCasted(Char caster, Spell spell) {
-        if (script() != null) {
-            script().runOptionalNoRet("spellCasted", caster, spell);
-        }
-    }
-
-    @Override
-    public int dewBonus(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("dewBonus", 0, chr);
-    }
-
-    @Override
-    public Set<String> resistances(Char chr) {
-        return resistances;
-    }
-
-    @Override
-    public Set<String> immunities(Char chr) {
-        return immunities;
-    }
-
-    @Override
-    public CharSprite.State charSpriteStatus() {
-        return CharSprite.State.NONE;
-    }
-
-    @Override
-    public int attackSkillBonus(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("attackSkillBonus", 0, chr);
-    }
-
-    @Override
-    public int defenceSkillBonus(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("defenceSkillBonus", 0, chr);
-    }
-
-    @Override
-    public int icon() {
-        return BuffIndicator.NONE;
-    }
-
-    @Override
-    public String name() {
-        return kind;
-    }
-
     @Override
     public String desc() {
         return name();
     }
 
-    public int classIndex() {
-        return index - 1;
-    }
-
-    @Override
-    public String textureSmall() {
-        return Assets.BUFFS_SMALL;
-    }
-
-    @Override
-    public String textureLarge() {
-        return Assets.BUFFS_LARGE;
-    }
-
-    @Override
-    public Image smallIcon() {
-        return null;
-    }
-
-    @Override
-    public float hasteLevel(Char chr) {
-        if (script() == null) {
-            return 0;
-        }
-        return script().runOptional("hasteLevel", 0.f, chr);
-    }
-
     @Override
     @LuaInterface
     public String getEntityKind() {
-        return name();
-    }
-
-    @Override
-    public String toString() {
         return name();
     }
 }
