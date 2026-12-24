@@ -68,7 +68,9 @@ public class StateHash {
 	 * everywhere beats MessageDigest-here/custom-there drift (diagnostic path,
 	 * not a hot loop, so the plain-Java speed is fine).
 	 */
-	private static byte[] sha256(byte[] message) {
+	// public: VKPlayEntitlements' PKCE S256 challenge shares this implementation
+	// (same TeaVM no-java.security constraint); see also sha256Hex below
+	public static byte[] sha256(byte[] message) {
 		int msgLen = message.length;
 		int totalLen = ((msgLen + 9 + 63) / 64) * 64;
 		byte[] padded = new byte[totalLen];
