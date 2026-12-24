@@ -23,16 +23,7 @@ public class LaboratoryPainter extends Painter {
 		
 		Room.Door entrance = room.entrance();
 		
-		Point pot = null;
-		if (entrance.x == room.left) {
-			pot = new Point( room.right-1, Random.Int( 2 ) == 0 ? room.top + 1 : room.bottom - 1 );
-		} else if (entrance.x == room.right) {
-			pot = new Point( room.left+1, Random.Int( 2 ) == 0 ? room.top + 1 : room.bottom - 1 );
-		} else if (entrance.y == room.top) {
-			pot = new Point( Random.Int( 2 ) == 0 ? room.left + 1 : room.right - 1, room.bottom-1 );
-		} else if (entrance.y == room.bottom) {
-			pot = new Point( Random.Int( 2 ) == 0 ? room.left + 1 : room.right - 1, room.top+1 );
-		}
+		Point pot = innerPointOppositeEntrance( room );
 		set( level, pot, Terrain.ALCHEMY );
 
 		Blob alchemy = BlobFactory.byKind("Alchemy");
@@ -50,19 +41,10 @@ public class LaboratoryPainter extends Painter {
 			level.drop( prize( level ), pos, Heap.Type.HEAP );
 		}
 		
-		entrance.set( Room.Door.Type.LOCKED );
-		level.addItemToSpawn( ItemFactory.itemByName("IronKey") );
+		lockAndAddIronKey( level, entrance );
 	}
 	
 	private static Item prize( Level level ) {
-		
-		Item prize = level.itemToSpanAsPrize();
-		if (prize.isPotionFamily()) {
-			return prize;
-		} else if (prize != ItemsList.DUMMY) {
-			level.addItemToSpawn( prize );
-		}
-		
-		return Treasury.getLevelTreasury().random( Treasury.Category.POTION );
+		return familyPrize( level, Item::isPotionFamily, Treasury.Category.POTION );
 	}
 }

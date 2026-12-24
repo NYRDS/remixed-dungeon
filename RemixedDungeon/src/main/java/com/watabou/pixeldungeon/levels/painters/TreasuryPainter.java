@@ -45,7 +45,6 @@ public class TreasuryPainter extends Painter {
 			}
 		}
 		
-		room.entrance().set( Room.Door.Type.LOCKED );
-		level.addItemToSpawn( ItemFactory.itemByName("IronKey") );
+		lockAndAddIronKey( level, room.entrance() );
 	}
 }

@@ -75,19 +75,10 @@ public class LibraryPainter extends Painter {
 			}
 		}
 
-		entrance.set(Room.Door.Type.LOCKED);
-		level.addItemToSpawn(ItemFactory.itemByName("IronKey"));
+		lockAndAddIronKey(level, entrance);
 	}
 
 	private static Item prize(Level level) {
-
-		Item prize = level.itemToSpanAsPrize();
-		if (prize.isScrollFamily()) {
-			return prize;
-		} else if (prize != ItemsList.DUMMY) {
-			level.addItemToSpawn(prize);
-		}
-
-		return Treasury.getLevelTreasury().random(Treasury.Category.SCROLL);
+		return familyPrize(level, Item::isScrollFamily, Treasury.Category.SCROLL);
 	}
 }

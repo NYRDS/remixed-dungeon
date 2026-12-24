@@ -2,12 +2,18 @@
 package com.watabou.pixeldungeon.levels.painters;
 
 import com.nyrds.LuaInterface;
+import com.nyrds.pixeldungeon.items.common.ItemFactory;
+import com.watabou.pixeldungeon.items.Item;
+import com.nyrds.pixeldungeon.utils.ItemsList;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.levels.Room;
 import com.watabou.pixeldungeon.levels.Terrain;
+import com.nyrds.pixeldungeon.items.Treasury;
 import com.watabou.utils.Point;
+import com.watabou.utils.Random;
 import com.watabou.utils.Rect;
 import java.util.Arrays;
+import java.util.function.Predicate;
 
 @LuaInterface
 public class Painter {
@@ -125,5 +131,41 @@ public class Painter {
 			return new Point(room.left + 1, room.bottom - 1 - (p - (pasWidth * 2 + pasHeight)));
 
 		}
+	}
+
+	// the inner feature point on the wall opposite the entrance; exactly one
+	// Random.Int(2) call per invocation (Pit/Laboratory/Armory painters)
+	public static Point innerPointOppositeEntrance(Room room) {
+		Room.Door entrance = room.entrance();
+		if (entrance.x == room.left) {
+			return new Point( room.right-1, Random.Int( 2 ) == 0 ? room.top + 1 : room.bottom - 1 );
+		} else if (entrance.x == room.right) {
+			return new Point( room.left+1, Random.Int( 2 ) == 0 ? room.top + 1 : room.bottom - 1 );
+		} else if (entrance.y == room.top) {
+			return new Point( Random.Int( 2 ) == 0 ? room.left + 1 : room.right - 1, room.bottom-1 );
+		} else if (entrance.y == room.bottom) {
+			return new Point( Random.Int( 2 ) == 0 ? room.left + 1 : room.right - 1, room.top+1 );
+		}
+		return null;
+	}
+
+	// prize() shared by Library/Laboratory: keep the rolled prize when it
+	// matches the family, spawn-and-continue on a real other-item, else the
+	// treasury category fallback
+	public static Item familyPrize(Level level, Predicate<Item> family, Treasury.Category category) {
+		Item prize = level.itemToSpanAsPrize();
+		if (family.test(prize)) {
+			return prize;
+		} else if (prize != ItemsList.DUMMY) {
+			level.addItemToSpawn(prize);
+		}
+		return Treasury.getLevelTreasury().random(category);
+	}
+
+	// the locked-entrance + IronKey tail (Library/Treasury/Armory/Laboratory/
+	// Crypt; Pit locks too but drops the key into its skeleton heap instead)
+	public static void lockAndAddIronKey(Level level, Room.Door entrance) {
+		entrance.set( Room.Door.Type.LOCKED );
+		level.addItemToSpawn(ItemFactory.itemByName("IronKey"));
 	}
 }

@@ -24,8 +24,7 @@ public class CryptPainter extends Painter {
 		
 		Room.Door entrance = room.entrance();
 		
-		entrance.set( Room.Door.Type.LOCKED );
-		level.addItemToSpawn( ItemFactory.itemByName("IronKey") );
+		lockAndAddIronKey( level, entrance );
 		
 		if (entrance.x == room.left) {
 			level.putLevelObject(LevelObjectsFactory.STATUE, level.cell(room.right-1, room.top+1 ));

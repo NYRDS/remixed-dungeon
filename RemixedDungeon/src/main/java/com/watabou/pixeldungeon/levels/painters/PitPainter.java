@@ -22,16 +22,7 @@ public class PitPainter extends Painter {
 		Room.Door entrance = room.entrance();
 		entrance.set( Room.Door.Type.LOCKED );
 		
-		Point well = null;
-		if (entrance.x == room.left) {
-			well = new Point( room.right-1, Random.Int( 2 ) == 0 ? room.top + 1 : room.bottom - 1 );
-		} else if (entrance.x == room.right) {
-			well = new Point( room.left+1, Random.Int( 2 ) == 0 ? room.top + 1 : room.bottom - 1 );
-		} else if (entrance.y == room.top) {
-			well = new Point( Random.Int( 2 ) == 0 ? room.left + 1 : room.right - 1, room.bottom-1 );
-		} else if (entrance.y == room.bottom) {
-			well = new Point( Random.Int( 2 ) == 0 ? room.left + 1 : room.right - 1, room.top+1 );
-		}
+		Point well = innerPointOppositeEntrance( room );
 		set( level, well, Terrain.EMPTY_WELL );
 		
 		int remains = room.random(level);
