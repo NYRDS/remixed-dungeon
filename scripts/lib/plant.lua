@@ -13,6 +13,14 @@ local plant = {}
 
 plant.__index = plant
 
+-- shared per-kind data quartet + desc overlay (scripts/lib/kindMixin.lua)
+local kindMixin = require "scripts/lib/kindMixin"
+
+plant.saveData = kindMixin.saveData
+plant.loadData = kindMixin.loadData
+plant.storeData = kindMixin.storeData
+plant.restoreData = kindMixin.restoreData
+
 -- pos: plant cell, presser: what pressed the plant (Char, seed item, heap...),
 -- activator: the char that caused the presser (nil when presser is not a char)
 function plant.effect(self, plantObject, pos, presser, activator)
@@ -22,22 +30,6 @@ end
 -- java fallback (<Kind>_Name / <Kind>_Desc string ids). Only override
 -- name/info in the plant module when it must NOT use the defaults.
 
-function plant.saveData(self)
-    return RPD.saveEncode(self.data or {})
-end
-
-function plant.loadData(self, _, str)
-    local data = RPD.saveDecode(str)
-    self.data = data or {}
-end
-
-function plant.storeData(self, data)
-    self.data = data or {}
-end
-
-function plant.restoreData(self)
-    return self.data or {}
-end
 
 plant.init = function(desc)
     setmetatable(desc, plant)

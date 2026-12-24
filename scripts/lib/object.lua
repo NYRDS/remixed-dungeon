@@ -12,6 +12,14 @@ local object = {}
 
 object.__index = object
 
+-- shared per-kind data quartet + desc overlay (scripts/lib/kindMixin.lua)
+local kindMixin = require "scripts/lib/kindMixin"
+
+object.saveData = kindMixin.saveData
+object.loadData = kindMixin.loadData
+object.storeData = kindMixin.storeData
+object.restoreData = kindMixin.restoreData
+
 function object.actions(self, object, hero)
     return {}
 end
@@ -28,22 +36,6 @@ function object.interact(self, object, char)
     return object
 end
 
-function object.saveData(self)
-    return RPD.saveEncode(self.data or {})
-end
-
-function object.loadData(self, _, str)
-    local data = RPD.saveDecode(str)
-    self.data = data or {}
-end
-
-function object.storeData(self, data)
-    self.data = data or {}
-end
-
-function object.restoreData(self)
-    return self.data or {}
-end
 
 function object.defaultDesc()
     return {
@@ -55,20 +47,7 @@ function object.defaultDesc()
 end
 
 function object.objectDesc(self,thisobject)
-    local ret = object.defaultDesc(thisobject)
-    local own = self:desc(thisobject)
-
-    if own.isArtifact then
-        own.equipable = "artifact"
-    end
-
-    self.data = own.data or {}
-
-    for k,v in pairs(own) do
-        ret[k] = v
-    end
-
-    return ret
+    return kindMixin.mergeDesc(self, object.defaultDesc(thisobject), self:desc(thisobject))
 end
 
 function object.desc(self, object)

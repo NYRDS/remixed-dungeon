@@ -11,6 +11,14 @@ local buff = {}
 
 buff.__index = buff
 
+-- shared per-kind data quartet (scripts/lib/kindMixin.lua)
+local kindMixin = require "scripts/lib/kindMixin"
+
+buff.saveData = kindMixin.saveData
+buff.loadData = kindMixin.loadData
+buff.storeData = kindMixin.storeData
+buff.restoreData = kindMixin.restoreData
+
 function buff.attachTo(self, buff, target)
     return true
 end
@@ -24,22 +32,6 @@ function buff.act(self, buff)
     return true
 end
 
-function buff.saveData(self)
-    return RPD.saveEncode(self.data or {})
-end
-
-function buff.loadData(self, _, str)
-    local data = RPD.saveDecode(str)
-    self.data = data or {}
-end
-
-function buff.storeData(self, data)
-    self.data = data or {}
-end
-
-function buff.restoreData(self)
-    return self.data or {}
-end
 
 function buff.setProperty(self, key, value)
     self.data[key] = value
