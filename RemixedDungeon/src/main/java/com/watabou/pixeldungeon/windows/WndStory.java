@@ -73,10 +73,19 @@ public class WndStory extends Window {
 		
 		content.setSize(tf.width(), tf.height()+ MARGIN);
 		
-		ScrollPane list = new ScrollPane(content);
+		ScrollPane list = new ScrollPane(content) {
+			@Override
+			public void onClick(float x, float y) {
+				onStoryTap();
+			}
+		};
 		add(list);
 
 		list.setRect(0, 0, w, h + MARGIN);
+	}
+
+	// a tap on the story text (a drag still scrolls); the plain story ignores it
+	protected void onStoryTap() {
 	}
 
 	public static void showCustomStory( @NotNull String text ) {
