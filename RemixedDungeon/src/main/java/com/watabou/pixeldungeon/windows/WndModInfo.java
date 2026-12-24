@@ -1,18 +1,15 @@
 package com.watabou.pixeldungeon.windows;
 
 import com.nyrds.pixeldungeon.game.GameLoop;
+import com.nyrds.platform.game.Game;
 import com.nyrds.pixeldungeon.game.GamePreferences;
 import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.pixeldungeon.utils.ModDesc;
 import com.nyrds.pixeldungeon.windows.VBox;
-import com.nyrds.platform.game.Game;
-import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.platform.storage.AndroidSAF;
 import com.nyrds.platform.storage.FileSystem;
 import com.nyrds.platform.util.StringsManager;
-import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Text;
-import com.watabou.noosa.TouchArea;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.Window;
@@ -33,95 +30,32 @@ public class WndModInfo extends Window {
 
         VBox mainLayout = new VBox();
 
-        // Use the mod's data if it's installed, otherwise use the provided description
+        // the installed branch reads localized strings from the mod context
+        // (set below), the remote branch uses the catalog description
+        final String name, modDescription, author, siteUrl;
         if (desc.installed) {
             // Set the mod context to get localized strings from the mod itself
             GamePreferences.activeMod(desc.installDir);
-
-            Text modInfo = PixelScene.createMultiline(GuiProperties.titleFontSize());
-            modInfo.maxWidth(width);
-            modInfo.hardlight(Window.TITLE_COLOR);
-            modInfo.text(StringsManager.getVar(R.string.Mod_Name)+"\n\n");
-            mainLayout.add(modInfo);
-
-            Text description = PixelScene.createMultiline(GuiProperties.titleFontSize());
-            description.maxWidth(width);
-            description.text(StringsManager.getVar(R.string.Mod_Description) + "\n\n");
-            mainLayout.add(description);
-
-            Text author = PixelScene.createMultiline(GuiProperties.titleFontSize());
-            author.maxWidth(width);
-            author.text(StringsManager.getVar(R.string.Mods_CreatedBy) + "\n" +  StringsManager.getVar(R.string.Mod_Author) + "\n\n");
-
-            mainLayout.add(author);
-
-            final String siteUrl = StringsManager.getVar(R.string.Mod_Link);
-
-            if (!siteUrl.isEmpty()) {
-                Text siteTitle = PixelScene.createMultiline(GuiProperties.titleFontSize());
-                siteTitle.maxWidth(width);
-                siteTitle.text(StringsManager.getVar(R.string.Mods_AuthorSite) + "\n");
-
-                mainLayout.add(siteTitle);
-
-                Text site = PixelScene.createMultiline();
-                site.maxWidth(width);
-                site.text( siteUrl + "\n\n");
-
-                site.hardlight(Window.TITLE_COLOR);
-                mainLayout.add(site);
-
-                TouchArea siteTouch = new TouchArea(site) {
-                    @Override
-                    protected void onClick(Touchscreen.Touch touch) {
-                        Game.openUrl(StringsManager.getVar(R.string.Mods_AuthorSite), siteUrl);
-                    }
-                };
-                add(siteTouch);
-            }
+            name = StringsManager.getVar(R.string.Mod_Name);
+            modDescription = StringsManager.getVar(R.string.Mod_Description);
+            author = StringsManager.getVar(R.string.Mod_Author);
+            siteUrl = StringsManager.getVar(R.string.Mod_Link);
         } else {
             // Use the old method for non-installed mods
-            Text modInfo = PixelScene.createMultiline(GuiProperties.titleFontSize());
-            modInfo.maxWidth(width);
-            modInfo.hardlight(Window.TITLE_COLOR);
-            modInfo.text(desc.name+"\n\n");
-            mainLayout.add(modInfo);
+            name = desc.name;
+            modDescription = desc.description;
+            author = desc.author;
+            siteUrl = desc.url;
+        }
 
-            Text description = PixelScene.createMultiline(GuiProperties.titleFontSize());
-            description.maxWidth(width);
-            description.text(desc.description + "\n\n");
-            mainLayout.add(description);
+        Text modInfo = ModWindowLayout.multiline(mainLayout, width, name + "\n\n", true);
+        modInfo.hardlight(Window.TITLE_COLOR);
 
-            Text author = PixelScene.createMultiline(GuiProperties.titleFontSize());
-            author.maxWidth(width);
-            author.text(StringsManager.getVar(R.string.Mods_CreatedBy) + "\n" +  desc.author + "\n\n");
+        ModWindowLayout.multiline(mainLayout, width, modDescription + "\n\n", true);
+        ModWindowLayout.multiline(mainLayout, width, StringsManager.getVar(R.string.Mods_CreatedBy) + "\n" + author + "\n\n", true);
 
-            mainLayout.add(author);
-
-            final String siteUrl = desc.url;
-
-            if (!siteUrl.isEmpty()) {
-                Text siteTitle = PixelScene.createMultiline(GuiProperties.titleFontSize());
-                siteTitle.maxWidth(width);
-                siteTitle.text(StringsManager.getVar(R.string.Mods_AuthorSite) + "\n");
-
-                mainLayout.add(siteTitle);
-
-                Text site = PixelScene.createMultiline();
-                site.maxWidth(width);
-                site.text( siteUrl + "\n\n");
-
-                site.hardlight(Window.TITLE_COLOR);
-                mainLayout.add(site);
-
-                TouchArea siteTouch = new TouchArea(site) {
-                    @Override
-                    protected void onClick(Touchscreen.Touch touch) {
-                        Game.openUrl(StringsManager.getVar(R.string.Mods_AuthorSite), siteUrl);
-                    }
-                };
-                add(siteTouch);
-            }
+        if (!siteUrl.isEmpty()) {
+            ModWindowLayout.siteLink(this, mainLayout, width, siteUrl, true);
         }
 
         if(desc.installed && Utils.isAndroid()) {

@@ -5,11 +5,9 @@ import com.nyrds.pixeldungeon.utils.ModDesc;
 import com.nyrds.pixeldungeon.windows.HBox;
 import com.nyrds.pixeldungeon.windows.VBox;
 import com.nyrds.platform.game.Game;
-import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.platform.util.StringsManager;
 import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Text;
-import com.watabou.noosa.TouchArea;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.Window;
@@ -24,51 +22,17 @@ public class WndModInstall extends Window {
 
         VBox mainLayout = new VBox();
 
-        Text title = PixelScene.createMultiline(GuiProperties.titleFontSize());
-        title.maxWidth(width);
-        title.text(StringsManager.getVar(R.string.WndModInstall_InstallingMod) +"\n\n");
+        Text title = ModWindowLayout.multiline(mainLayout, width, StringsManager.getVar(R.string.WndModInstall_InstallingMod) + "\n\n", true);
         title.hardlight(Window.TITLE_COLOR);
-        mainLayout.add(title);
 
-        Text modInfo = PixelScene.createMultiline(GuiProperties.titleFontSize());
-        modInfo.maxWidth(width);
-        modInfo.text("\""+desc.name + "\" " + StringsManager.getVar(R.string.WndModInstall_Version) + " " + desc.hrVersion +  "\n\n");
-        mainLayout.add(modInfo);
-
-        Text description = PixelScene.createMultiline();
-        description.maxWidth(width);
-        description.text(desc.description + "\n\n");
-        mainLayout.add(description);
-
-        Text author = PixelScene.createMultiline();
-        author.maxWidth(width);
-        author.text(StringsManager.getVar(R.string.Mods_CreatedBy) + "\n" +  desc.author + "\n\n");
-
-        mainLayout.add(author);
+        ModWindowLayout.multiline(mainLayout, width, "\"" + desc.name + "\" " + StringsManager.getVar(R.string.WndModInstall_Version) + " " + desc.hrVersion + "\n\n", true);
+        ModWindowLayout.multiline(mainLayout, width, desc.description + "\n\n", false);
+        ModWindowLayout.multiline(mainLayout, width, StringsManager.getVar(R.string.Mods_CreatedBy) + "\n" + desc.author + "\n\n", false);
 
         final String siteUrl = desc.url;
 
         if (!siteUrl.isEmpty()) {
-            Text siteTitle = PixelScene.createMultiline();
-            siteTitle.maxWidth(width);
-            siteTitle.text(StringsManager.getVar(R.string.Mods_AuthorSite) + "\n");
-
-            mainLayout.add(siteTitle);
-
-            Text site = PixelScene.createMultiline();
-            site.maxWidth(width);
-            site.text( siteUrl + "\n\n");
-
-            site.hardlight(Window.TITLE_COLOR);
-            mainLayout.add(site);
-
-            TouchArea siteTouch = new TouchArea(site) {
-                @Override
-                protected void onClick(Touchscreen.Touch touch) {
-                    Game.openUrl(StringsManager.getVar(R.string.Mods_AuthorSite), siteUrl);
-                }
-            };
-            add(siteTouch);
+            ModWindowLayout.siteLink(this, mainLayout, width, siteUrl, false);
         }
 
         HBox buttons = new HBox(width);
