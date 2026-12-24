@@ -276,48 +276,11 @@ public class ScriptBlob extends Blob implements Doom {
             }
             case MODE_DIFFUSION:
             default: {
-                // the 4-neighbor diffusion pass, then the batched
-                // per-covered-cell mechanics, then the optional cross-blob
-                // cancel pair (the original gas order: poison, then cancel)
-                boolean[] notBlocking = BArray.not(level.solid, null);
-
-                for (int i = 1; i < getHeight() - 1; i++) {
-
-                    int from = i * getWidth() + 1;
-                    int to = from + getWidth() - 2;
-
-                    for (int pos = from; pos < to; pos++) {
-                        if (notBlocking[pos]) {
-
-                            int count = 1;
-                            int sum = cur[pos];
-
-                            if (notBlocking[pos - 1]) {
-                                sum += cur[pos - 1];
-                                count++;
-                            }
-                            if (notBlocking[pos + 1]) {
-                                sum += cur[pos + 1];
-                                count++;
-                            }
-                            if (notBlocking[pos - getWidth()]) {
-                                sum += cur[pos - getWidth()];
-                                count++;
-                            }
-                            if (notBlocking[pos + getWidth()]) {
-                                sum += cur[pos + getWidth()];
-                                count++;
-                            }
-
-                            int value = sum >= count ? (sum / count) - 1 : 0;
-                            off[pos] = value;
-
-                            setVolume(getVolume() + value);
-                        } else {
-                            off[pos] = 0;
-                        }
-                    }
-                }
+                // the 4-neighbor diffusion pass (shared Blob helper), then the
+                // batched per-covered-cell mechanics, then the optional
+                // cross-blob cancel pair (the original gas order: poison, then
+                // cancel)
+                diffusionPass(BArray.not(level.solid, null));
 
                 dispatchAffect();
 

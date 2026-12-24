@@ -128,9 +128,12 @@ public class Blob extends Actor implements NamedEntityKind {
 	}
 
 	protected void evolve() {
+		diffusionPass(BArray.not(Dungeon.level.solid, null));
+	}
 
-		boolean[] notBlocking = BArray.not(Dungeon.level.solid, null);
-
+	// the 4-neighbor diffusion pass: reads cur[], writes off[] and accumulates
+	// volume from off[]; shared by the java blobs and ScriptBlob(MODE_DIFFUSION)
+	protected void diffusionPass(boolean[] notBlocking) {
 		for (int i = 1; i < getHeight() - 1; i++) {
 
 			int from = i * getWidth() + 1;
