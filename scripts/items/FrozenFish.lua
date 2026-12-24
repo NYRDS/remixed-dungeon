@@ -1,26 +1,14 @@
 --
--- User: mike
--- Date: 26.05.2018
--- Time: 21:32
 -- This file is part of Remixed Pixel Dungeon.
 --
 
 local RPD = require "scripts/lib/commonClasses"
+local fish = require "scripts/lib/fish"
 
-local item = require "scripts/lib/item"
-
-
-return item.init{
-    desc  = function ()
-        return {
-            image     = 14,
-            imageFile = "items/food.png",
-            name      = "FrozenFish_Name",
-            info      = "FrozenFish_Info",
-            stackable = true,
-            price     = 15
-        }
-    end,
+return fish.kind{
+    id    = "FrozenFish",
+    image = 14,
+    price = 15,
     onThrow = function(self, item, cell, thrower)
         local level = RPD.Dungeon.level
 
