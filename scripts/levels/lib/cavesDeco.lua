@@ -18,6 +18,17 @@ local function isType(room, name)
     return tostring(room.type) == name
 end
 
+-- paints a room corner cell WALL if both of its border tiles are walls
+-- (rolls its own 9+ square check, java-identical)
+local function cornerWall(level, width, room, cx, cy, dx, dy)
+    if RPD.Random:Int(room:square()) > 8 then
+        local corner = cx + cy * width
+        if level:getTile(corner + dx) == Terrain.WALL and level:getTile(corner + dy) == Terrain.WALL then
+            level:set(corner, Terrain.WALL)
+        end
+    end
+end
+
 -- corner walls + door deco + wall-count EMPTY_DECO (java-identical loop set)
 function M.core(level)
     local width = level:getWidth()
@@ -31,35 +42,10 @@ function M.core(level)
         elseif room:width() <= 3 or room:height() <= 3 then
             -- java: continue
         else
-            local s = room:square()
-
-            if RPD.Random:Int(s) > 8 then
-                local corner = (room.left + 1) + (room.top + 1) * width
-                if level:getTile(corner - 1) == Terrain.WALL and level:getTile(corner - width) == Terrain.WALL then
-                    level:set(corner, Terrain.WALL)
-                end
-            end
-
-            if RPD.Random:Int(s) > 8 then
-                local corner = (room.right - 1) + (room.top + 1) * width
-                if level:getTile(corner + 1) == Terrain.WALL and level:getTile(corner - width) == Terrain.WALL then
-                    level:set(corner, Terrain.WALL)
-                end
-            end
-
-            if RPD.Random:Int(s) > 8 then
-                local corner = (room.left + 1) + (room.bottom - 1) * width
-                if level:getTile(corner - 1) == Terrain.WALL and level:getTile(corner + width) == Terrain.WALL then
-                    level:set(corner, Terrain.WALL)
-                end
-            end
-
-            if RPD.Random:Int(s) > 8 then
-                local corner = (room.right - 1) + (room.bottom - 1) * width
-                if level:getTile(corner + 1) == Terrain.WALL and level:getTile(corner + width) == Terrain.WALL then
-                    level:set(corner, Terrain.WALL)
-                end
-            end
+            cornerWall(level, width, room, room.left + 1, room.top + 1, -1, -width)
+            cornerWall(level, width, room, room.right - 1, room.top + 1, 1, -width)
+            cornerWall(level, width, room, room.left + 1, room.bottom - 1, -1, width)
+            cornerWall(level, width, room, room.right - 1, room.bottom - 1, 1, width)
 
             local connected = room.connected:keySet():toArray()
             for j = 1, connected.length do

@@ -6,6 +6,7 @@
 --
 local RPD = require "scripts/lib/commonClasses"
 local tiles = require "scripts/levels/lib/tiles"
+local deco = require "scripts/levels/lib/deco"
 
 local desc = {
     tiles            = "tiles0.png",
@@ -38,22 +39,7 @@ function module.onDecorate(level)
     local width = level:getWidth()
     local length = level:getLength()
 
-    for i = 0, width - 1 do
-        if level:getTile(i) == Terrain.WALL
-                and level:getTile(i + width) == Terrain.WATER
-                and RPD.Random:Int(4) == 0 then
-            level:set(i, Terrain.WALL_DECO)
-        end
-    end
-
-    for i = width, length - width - 1 do
-        if level:getTile(i) == Terrain.WALL
-                and level:getTile(i - width) == Terrain.WALL
-                and level:getTile(i + width) == Terrain.WATER
-                and RPD.Random:Int(2) == 0 then
-            level:set(i, Terrain.WALL_DECO)
-        end
-    end
+    deco.moss(level)
 
     for i = width + 1, length - width - 2 do
         if level:getTile(i) == Terrain.EMPTY then

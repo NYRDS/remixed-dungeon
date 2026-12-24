@@ -6,6 +6,7 @@
 --
 local RPD = require "scripts/lib/commonClasses"
 local tiles = require "scripts/levels/lib/tiles"
+local deco = require "scripts/levels/lib/deco"
 
 local desc = {
     tiles            = "tiles_guts_x.png",
@@ -33,12 +34,7 @@ end
 
 -- was HallsBossLevel.decorate
 function module.onDecorate(level)
-    local length = level:getLength()
-    for i = 0, length - 1 do
-        if level:getTile(i) == Terrain.EMPTY and RPD.Random:Int(10) == 0 then
-            level:set(i, Terrain.EMPTY_DECO)
-        end
-    end
+    deco.sprinkle(level)
 end
 
 module.tileName = tiles.lookup {
