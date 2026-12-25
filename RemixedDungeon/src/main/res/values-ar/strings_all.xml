@@ -1461,6 +1461,7 @@
     <string name="WndHero_Awareness">اليقظة</string>
     <string name="WndHero_Depth">أقصى عمق</string>
     <string name="WndHero_StaJournal">اليوميات</string>
+    <string name="WndHero_Stealth">التخفي</string>
     <string name="WndHero_Str">قوة</string>
     <string name="WndImp_Reward">خذ الخاتم</string>
     <string name="WndInfoItem_Chest">صندوق</string>
@@ -1702,6 +1703,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 

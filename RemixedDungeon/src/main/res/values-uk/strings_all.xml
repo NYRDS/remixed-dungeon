@@ -3069,6 +3069,7 @@
     <string name="WndSadGhost_Rat">Так! Бридке створення загинуло, і я можу спочити з миром... Будь ласка, візьми будь яку з цих речей, вони можуть тобі знадобитися...</string>
     <string name="WndSadGhost_Rose">Так! Так!!! Те, що треба! Будь ласка, віддай її мені! І можеш узяти одну з цих речей, вони можуть тобі знадобитися...</string>
     <string name="WndSadGhost_Wepon">Зброя привида</string>
+    <string name="WndSaveSlotSelect_Broken">Пошкоджене збереження</string>
     <string name="WndSaveSlotSelect_Delete_No">Ні</string>
     <string name="WndSaveSlotSelect_Delete_Title">Ти дійсно бажаєш видалити цей слот?</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Так, видалити його!</string>
@@ -3461,6 +3462,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 
