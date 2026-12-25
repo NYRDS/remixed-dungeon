@@ -1,6 +1,6 @@
 # The l10n collaboration site - design
 
-Status: design, 2026-12-25. Tracking: bd 3w6j (children 3w6j.1 - 3w6j.8).
+Status: design, 2026-12-25. Tracking: bd 3w6j (children 3w6j.1 - 3w6j.9).
 Nothing here is implemented. The runtime the site serves is described in
 `docs/nlg-language-aware-text.md`; the authoring rules it enforces are in
 `docs/TRANSLATION_TASK.md`.
@@ -131,6 +131,50 @@ nightly sweep catches what only a running game can show (a glued slot, a
 missing form that only a live sentence exposes). A variant the sweep fails is
 demoted automatically (accepted -> proposed, reason kept) and its author is
 notified through the activity feed.
+
+## Showing how a string is used in the game
+
+Mike's requirement (2026-12-25): the site shows how strings are actually
+used in the game. A translator should never meet a key with nothing but an
+English sentence next to it. Three layers, each built on something the
+codebase already has (bd 3w6j.9):
+
+| Layer | What the translator sees | Built from | Phase |
+|---|---|---|---|
+| 1. **Where it is used** | the java and lua call sites with a few lines of context; what is passed in (which entity, in which slot, in what order); the key family; the UI surface; which locales carry the key | `tools/find_string_usage.py` logic, exposed as data through the check API (bd 3w6j.4) and the context metadata (bd 3w6j.2) | 1 |
+| 2. **What it renders as** | the sentence **rendered by the real game runtime** with sample arguments - the entity names, the case forms, the plural forms, the articles - in English and in the working locale | the NLG sweep (`NlgSweep`, `/debug/nlg_sweep`) in the headless build, which already renders every message with sample kinds and counts in every language | 1 |
+| 3. **Where it appears** | a picture of the window or surface with this text in it, the text element outlined, and the overflow verdict | a desktop build driven through the existing debug endpoints (`/debug/open_window`, `/debug/ui_tree`) and `UiAudit` | 2-3 |
+
+Details:
+
+- **Layer 1** is a static index, rebuilt on every source sync. For a slot
+  template it shows the slot meaning next to each argument
+  (`{1:obj}` <- the target mob), so a translator knows what a slot is
+  allowed to move or inflect.
+- **Layer 2** is what makes NLG data checkable without running the game:
+  `GET /api/render?key=Char_Hit&lang=de` returns the rendered sample
+  sentences for the accepted text and for every suggestion - each with a
+  small set of stand-ins (a masculine, a feminine and a neuter being, the
+  hero, counts 1 / 2 / 5 / 21) plus the sweep's findings (a leftover slot, a
+  `glued_slot`, a missing form). The unit page shows them in a column per
+  variant, so the choice between variants is made on rendered text, not on
+  templates. A printf string renders with typed sample values; a plain
+  string has no samples and shows as it is.
+- **Layer 3** is the honest width check: the picture is taken with the
+  **working locale's** text in the real window and the real font, so what
+  the translator sees is what a player sees, and the `UiAudit` verdict
+  (text outgrowing its button, a sibling overlap) is the budget finding of
+  the Character budget section. Log lines (the game log pane) and item
+  info panels are captured in their own surfaces, not in a window.
+- **Previewing a candidate**: the render worker accepts a one-off string
+  override, so `dry_run` can return the rendered sentences and, in layer 3,
+  the picture for a text that does not exist yet. An agent gets the same
+  answer through the API as a human sees on the page.
+- **Cost**: layers 1 and 2 are cheap (an index; one call into the headless
+  jar per key and language, cached by content hash - text that did not
+  change is never rendered twice). Layer 3 needs a desktop build with a GL
+  context as a small render worker next to the site, one capture per (key,
+  variant hash), cached the same way.
 
 ## Character budget
 
@@ -308,6 +352,9 @@ GET /api/propose?key&lang&text&parent&note&request_id[&dry_run=1]
 GET /api/vote?key&lang&variant&dir=up|down&request_id
 GET /api/comment?key&lang&text&request_id
 GET /api/history?key&lang
+GET /api/render?key&lang[&variant]        the sentence rendered by the game
+                                          runtime with sample arguments, plus
+                                          the sweep findings
 GET /api/terminology?lang=de              the glossary
 GET /api/export?lang=de&format=android-xml|json
 GET /api/activity?since=<id>              what changed, for review loops
@@ -327,8 +374,9 @@ length meter and inline filtering. Pages:
 - **Work queue** - filters by status, family, surface, "over budget",
   "needs a native speaker", sorted by visibility (a button label before a
   long description);
-- **Unit page** - the source text and its history, the usage site and a
-  screenshot of the surface (bd 3w6j.2), the budget meter, the editor with
+- **Unit page** - the source text and its history, the usage view (call
+  sites, rendered sample sentences, the picture of the surface - the
+  section above), the budget meter, the editor with
   the guided forms for the NLG families, the variants with votes, the
   discussion thread, the history graph, and the same key in a few reference
   locales side by side;
@@ -389,9 +437,10 @@ importable; the nightly sweep runs in the headless build.
 
 | Phase | Content | Issues |
 |---|---|---|
-| 1 - read and propose | importer (state + history), check API, font-metrics service and budgets, unit pages, propose + `dry_run`, reports | 3w6j.1, 3w6j.4, 3w6j.6 |
+| 1 - read and propose | importer (state + history), check API, font-metrics service and budgets, usage view layers 1-2, unit pages, propose + `dry_run`, reports | 3w6j.1, 3w6j.2, 3w6j.4, 3w6j.6, 3w6j.9 |
 | 2 - decide | votes, karma, acceptance rules, identities, exporter (dry run, then live), bots switched to the API | 3w6j.5, 3w6j.7 |
-| 3 - polish | the measured limits of the UI audit, context metadata and glossary, stale tracking, MCP door, leaderboards | 3w6j.1, 3w6j.2, 3w6j.3 |
+| 2-3 - pictures | the render worker: in-surface screenshots and the measured budgets | 3w6j.1, 3w6j.9 |
+| 3 - polish | glossary, stale tracking, MCP door, leaderboards | 3w6j.2, 3w6j.3 |
 | 4 - later | mod strings and translation packs | 3w6j.8 |
 
 The width metric moves the font-metrics service into phase 1 (no budget
