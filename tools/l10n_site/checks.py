@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""The one entry point of the submit-tier checks (bd 3w6j.4).
+
+The site runs check_candidate() on every propose and every dry_run; the
+rules are the rules the repo tools already enforce (insert_translated_string.py,
+validate_translations.py, fix_wrong_language_strings.py), ported once so the
+site never reimplements a rule. A report is a list of findings:
+
+    {"check": "structure", "severity": "error"|"warning"|"info", "message": str}
+
+severity decides the outcome (docs/l10n-site-design.md, Validation):
+  error   - the variant is refused (the report is returned, nothing stored)
+  warning - stored as proposed; acceptance needs a maintainer's override
+  info    - shown, blocks nothing
+
+Everything here is pure: no git, no files, no network. The caller supplies
+the context (en_values, the locale's current texts, the width function).
+The spell check (LanguageTool) is NOT part of this module - it is a network
+service, the site queues it (see spellcheck_worker.py).
+"""
+
+import re
+import sys
+import unicodedata
+
+# nlg_keys.py sits two levels up from this file in the pinned tools snapshot
+# (tools/l10n_site/checks.py -> tools/nlg_keys.py)
+sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/..")
+import nlg_keys  # noqa: E402
+
+SEV_ERROR, SEV_WARNING, SEV_INFO = "error", "warning", "info"
+
+# ---------------------------------------------------------------- script test
+# From fix_wrong_language_strings.py: which script a locale's text must carry.
+SCRIPT_TESTS = {
+    "ko": re.compile("[가-힣]"),
+    "ja": re.compile("[ぁ-ゟ゠-ヿ一-鿿]"),
+    "zh-rCN": re.compile("[一-鿿]"),
+    "zh-rTW": re.compile("[一-鿿]"),
+    "ru": re.compile("[Ѐ-ӿ]"),
+    "uk": re.compile("[Ѐ-ӿ]"),
+    "el": re.compile("Ͱ-Ͽ"),
+    "he": re.compile("[֐-׿]"),
+    "ar": re.compile("[؀-ۿ]"),
+}
+# Latin-script locales: contamination = an Indonesian-looking value
+LATIN_LOCALES = ["de", "es", "fr", "hu", "it", "nl", "pl", "pt-rBR", "tr", "vi"]
+SKIP_LOCALES = ["ms", "in"]  # the Indonesian family itself
+
+INDO_WORDS = re.compile(
+    r"\b(yang|dengan|untuk|adalah|akan|tidak|bisa|dari|pada|saat|jika|oleh|lebih|"
+    r"sangat|menjadi|memberikan|Kirim|Selamat|harus|Tanpa|dapat|Mereka|permainan|"
+    r"kerusakan|serangan|musuh|Petualang|Pembedahan|Meleset|Dukung|Kaustik)\b")
+
+NEUTRAL_TOKEN = re.compile(r"^[A-Z]{1,4}$")
+HAS_LETTER = re.compile(r"[^\W\d_]", re.UNICODE)
+WHITELIST_RE = re.compile(r"^(AboutScene_Translation_Names|Welcome_Text_\w+|.*_Gender)$")
+# whole-value alias/reference strings are literal, not translatable prose
+ALIAS_VALUE_RE = re.compile(r"^(?:@(?:string|array)/[A-Za-z0-9_.]+)$")
+
+
+# ---------------------------------------------------------------- surfaces
+# Derived surfaces by key name; a declared budget overrides these (the site's
+# keys.budget_* columns). Limits are px of the 1x UI bitmap font (the metric
+# is rendered width, Mike's ruling 2026-12-25). A hard surface clips
+# (overflow = error); a soft surface wraps or scrolls (overflow = warning);
+# limit None means a ratio of the EN source width (free-flowing surfaces).
+SURFACE_RULES = [
+    (re.compile(r"(Btn|Button)_|^AC_|^M\._?TXT_.*_Btn"), "button", 110, True),
+    (re.compile(r"(^|_)(Tab\w*|WndTab)"), "tab", 60, True),
+    (re.compile(r"(Title|Caption)$|Wnd_\w+_Title|Scene_\w+_Title"), "title", 150, True),
+    (re.compile(r"^TXT_|_Label$|_Label_\d+$|_Stat$"), "label", 130, True),
+    (re.compile(r"^Log|_Msg$|_Message$|_Killed$|_LastHit$"), "log", None, False),
+    (re.compile(r"_Desc$|_Info$|_Hint$|_About$|_Help$|_Text$|_Description$"), "description", None, False),
+]
+# free-flowing surfaces: a translation may run this much longer than the source
+RATIO_LIMIT = 1.6
+# no budget data at all for anything the rules do not name -> None
+
+GENDER_VALUES = {"feminine", "masculine", "neuter"}
+
+
+def surface_of(key, en_value):
+    for rx, surface, limit, hard in SURFACE_RULES:
+        if rx.search(key):
+            return surface
+    if en_value and len(en_value) > 60:
+        return "description"
+    return "label"
+
+
+def budget_for(key, en_value, declared=None):
+    """(surface, limit_px or None, hard, origin). `declared` is a
+    (limit, hard) pair from the site's DB when a maintainer set one."""
+    surface = surface_of(key, en_value)
+    for rx, s, limit, hard in SURFACE_RULES:
+        if s == surface:
+            if declared is not None:
+                return surface, declared[0], declared[1], "declared"
+            return surface, limit, hard, "derived"
+    if declared is not None:
+        return surface, declared[0], declared[1], "declared"
+    return surface, None, False, "derived"
+
+
+# ---------------------------------------------------------------- report
+class Report:
+    def __init__(self):
+        self.findings = []
+
+    def add(self, check, severity, message):
+        self.findings.append({"check": check, "severity": severity, "message": message})
+
+    def error(self, check, message):
+        self.add(check, SEV_ERROR, message)
+
+    def warning(self, check, message):
+        self.add(check, SEV_WARNING, message)
+
+    def info(self, check, message):
+        self.add(check, SEV_INFO, message)
+
+    @property
+    def errors(self):
+        return [f for f in self.findings if f["severity"] == SEV_ERROR]
+
+    @property
+    def warnings(self):
+        return [f for f in self.findings if f["severity"] == SEV_WARNING]
+
+    @property
+    def verdict(self):
+        return "refused" if self.errors else \
+               ("proposed_with_warnings" if self.warnings else "clean")
+
+    def to_json(self):
+        return {"findings": self.findings, "errors": len(self.errors),
+                "warnings": len(self.warnings),
+                "verdict": self.verdict}
+
+
+# ---------------------------------------------------------------- xml values
+_AMP_RE = re.compile(r"&(?![a-zA-Z]+;|#[0-9]+;|#x[0-9a-fA-F]+;)")
+
+
+def xml_value_checks(rep, key, value):
+    """Android XML string-content rules (validate_special_characters +
+    validate_android_specific_formatting + validate_string_formatting)."""
+    if "\n" in value or "\r" in value:
+        rep.error("xml_escape", "literal newline in the value - Android "
+                  "collapses it; an entry is one line (use \\n)")
+    if value.startswith('"') and value.endswith('"') and len(value) >= 2:
+        rep.error("xml_escape", "the whole value is wrapped in quotes - "
+                  "Android strips them; escape inner quotes with \\\" instead")
+    if re.search(r'(?<!\\)"', value):
+        rep.error("xml_escape", "unescaped quote - use \\\" instead")
+    if re.search(r"(?<!\\)'", value):
+        rep.error("xml_escape", "unescaped apostrophe - use \\' instead")
+    if "&quot;" in value:
+        rep.error("xml_escape", "escaped quote as &quot; - use \\\" instead")
+    if _AMP_RE.search(value):
+        rep.error("xml_escape", "unescaped ampersand - use &amp; instead")
+    if not ALIAS_VALUE_RE.match(value) and re.search(r"(?<!\\)@", value):
+        rep.error("xml_escape", "unescaped @ - use \\@ instead (a whole-value "
+                  "@string/... alias is the one exception)")
+    if value.startswith("?"):
+        rep.error("xml_escape", "unescaped leading ? - use \\? instead")
+    if "\\u" in value:
+        for m in re.finditer(r"\\u([0-9A-Fa-f]{0,3})(?![0-9A-Fa-f])", value):
+            rep.error("xml_escape", "improper \\u escape - use \\uXXXX")
+            break
+    # HTML-ish tags must be balanced (the game renders a small html subset)
+    opened = []
+    for m in re.finditer(r"<(/?)(\w+)[^>]*>", value):
+        tag = m.group(2).lower()
+        if m.group(1):
+            if opened and opened[-1] == tag:
+                opened.pop()
+            else:
+                rep.error("html_tags", f"unbalanced closing tag </{tag}>")
+                break
+        elif tag not in ("br", "img"):
+            opened.append(tag)
+    else:
+        if opened:
+            rep.error("html_tags", f"unclosed tag(s) {opened}")
+
+
+_PRINTF_SIMPLE = re.compile(r"%(?!\d|%)[sdf]")
+_PRINTF_ANY = re.compile(r"%(?:\d+\$)?[@sdfegxX]")
+
+
+def printf_checks(rep, key, value, en_value):
+    """Positional printf rules: >1 non-positional spec is a build break;
+    a positional set must be dense from 1 (a bot poisoning %2$s without
+    %1$s once crashed players)."""
+    if "%" not in value:
+        return
+    simple = _PRINTF_SIMPLE.findall(value)
+    if len(simple) > 1:
+        rep.error("printf_positional",
+                  f"multiple non-positional placeholders {simple} - Android "
+                  f"requires positional specs (%1$s, %2$s) for multi-arg strings")
+    positional = re.findall(r"%(\d+)\$[@sdf]", value)
+    if positional:
+        idx = sorted({int(p) for p in positional})
+        if idx != list(range(1, len(idx) + 1)):
+            rep.error("printf_positional",
+                      f"positional specs {idx} are not dense from 1 - the "
+                      f"game's String.format drops or mismatches arguments")
+    en_positional = re.findall(r"%(\d+)\$[@sdf]", en_value or "")
+    if en_positional and not positional:
+        rep.error("printf_positional",
+                  f"the source carries positional specs {sorted({int(p) for p in en_positional})} "
+                  f"but the value has none - keep %n$ indices")
+    if "{str}" in value:
+        rep.error("printf_positional", "invalid '{str}' sequence")
+
+
+# ---------------------------------------------------------------- family rules
+def family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreement):
+    """The accept/refuse matrix of insert_translated_string.py."""
+    family = nlg_keys.classify(key, en_values)
+
+    if family == "plural_family":
+        m = re.match(r"^Nlg_[A-Za-z0-9]+_([a-z]+)$", key)
+        if m and m.group(1) not in nlg_keys.locale_categories(lang):
+            rep.error("family_rules",
+                      f"the '{m.group(1)}' category is never selected in {lang} "
+                      f"(categories: {', '.join(sorted(nlg_keys.locale_categories(lang)))})")
+        rep.error("family_rules",
+                  "plural families are GENERATED keys - run "
+                  "`python3 tools/nlg_migrate_templates.py .`; the site "
+                  "lists them read-only")
+
+    elif family == "legacy_array":
+        rep.error("family_rules",
+                  "legacy gender array members (_0/_1/_2) ship in the default "
+                  "strings only; localized variants are <base>_m/_f/_n "
+                  "(the agreement path)")
+
+    elif family == "gender_token":
+        if lang != "en":
+            rep.error("family_rules",
+                      "gender tokens are language-neutral (feminine/masculine/"
+                      "neuter, identical in every locale) - never translated")
+        if value.strip() not in GENDER_VALUES:
+            rep.error("family_rules",
+                      f"invalid gender value - allowed: feminine, masculine, "
+                      f"neuter (lowercase only)")
+
+    elif family == "stored_form" and not guided_forms:
+        rep.error("family_rules",
+                  "a stored grammatical form is never machine-translated - "
+                  "submit through the site's guided stored-form editor "
+                  "(mode=stored_form), which shows the kind's name, gender "
+                  "and role")
+
+    elif family == "agreement_variant" and not guided_agreement:
+        rep.error("family_rules",
+                  "an agreement variant is a different sentence for another "
+                  "person/gender - submit through the guided agreement editor "
+                  "(mode=agreement), keeping the base's slots")
+    elif family == "alias":
+        rep.error("family_rules",
+                  "aliases (@string/...) resolve at build time - read-only")
+    return family
+
+
+def structure_checks(rep, key, value, en_value):
+    """Slot structure (validate_structure + validate_nlg_structure)."""
+    if en_value is None:
+        return
+    src_tpl, new_tpl = nlg_keys.is_template(en_value), nlg_keys.is_template(value)
+    if src_tpl and not new_tpl:
+        rep.error("structure",
+                  f"'{key}' is a slot template in the source; the value has no "
+                  f"slots. Keep the template slots {nlg_keys.slot_signature(en_value)} "
+                  f"(slot ORDER is free, roles are not translated)")
+    elif new_tpl and not src_tpl:
+        rep.error("structure",
+                  f"'{key}' is plain text (or printf) in the source - do not "
+                  f"convert it into a slot template; templates are a mechanism "
+                  f"decision, not a translation choice")
+    elif src_tpl and new_tpl:
+        if nlg_keys.slot_indices(value) != nlg_keys.slot_indices(en_value):
+            rep.error("structure",
+                      f"slot arity mismatch: source has slots "
+                      f"{nlg_keys.slot_indices(en_value)}, the value has "
+                      f"{nlg_keys.slot_indices(value)}")
+        if nlg_keys.slot_families(value) != nlg_keys.slot_families(en_value):
+            rep.error("structure",
+                      f"plural family mismatch: source has "
+                      f"{nlg_keys.slot_families(en_value)}, the value has "
+                      f"{nlg_keys.slot_families(value)} - a count slot keeps "
+                      f"its family name verbatim")
+        unknown = nlg_keys.slot_roles(value)
+        if unknown:
+            rep.error("structure",
+                      f"unknown slot role(s) {unknown} - known roles: "
+                      f"{', '.join(sorted(nlg_keys.KNOWN_ROLES))}")
+
+
+def stored_form_checks(rep, lang, key, value, en_values, texts):
+    m = nlg_keys.STORED_FORM.match(key)
+    if not m:
+        return
+    kind, role = m.group("kind"), m.group("role")
+    name = texts.get(kind + "_Name") or en_values.get(kind + "_Name") or ""
+    if value.strip() == name.strip() and name:
+        rep.error("stored_form_noop",
+                  f"the {role} form equals the nominative name - a stored form "
+                  f"equal to the name is a no-op (the runtime treats it as "
+                  f"absent); omit the key or store the real inflected shape")
+
+
+def agreement_checks(rep, lang, key, value, en_values, texts):
+    base = nlg_keys.agreement_base(key)
+    suffix = nlg_keys.agreement_suffix(key)
+    base_value = texts.get(base) or en_values.get(base) or ""
+    if not nlg_keys.applicable(lang, key):
+        rep.error("agreement_applicability",
+                  f"this locale's grammar does not carry the {'/'.join(suffix)} "
+                  f"shape - the runtime lookup would never pick it")
+    base_src = en_values.get(base) or ""
+    if nlg_keys.slot_families(value) != (nlg_keys.slot_families(base_value)
+                                         if base_value else nlg_keys.slot_families(base_src)):
+        rep.error("agreement_slots",
+                  "the variant must keep the base's count slots")
+    unknown = nlg_keys.slot_roles(value)
+    if unknown:
+        rep.error("agreement_slots",
+                  f"unknown slot role(s) {unknown} - known roles: "
+                  f"{', '.join(sorted(nlg_keys.KNOWN_ROLES))}")
+    if value.strip() == base_value.strip() and base_value:
+        rep.error("agreement_copy",
+                  "the variant equals the base - collapse it into the base "
+                  "instead (wording-drift-only variants are rejected)")
+
+
+# ---------------------------------------------------------------- language
+def script_test(rep, lang, key, value, en_value):
+    """Wrong-language script test (fix_wrong_language_strings.py): a ko/ru/...
+    value with no Hangul/Cyrillic/... is the bot-poison family; a Latin value
+    full of Indonesian function words is the ko/zh-fill family."""
+    if lang in SKIP_LOCALES or WHITELIST_RE.match(key) or ALIAS_VALUE_RE.match(value):
+        return
+    if not HAS_LETTER.search(_strip_markup(value)):
+        return  # format-only / neutral tokens carry no language
+    script = SCRIPT_TESTS.get(lang)
+    if script is not None:
+        plain = _strip_markup(value)
+        if plain and not script.search(plain):
+            rep.error("script_test",
+                      f"the value carries no {lang} script - a wrong-language "
+                      f"fill (check you are writing {lang})")
+            return
+        # CJK locales also reject text that is pure kana-only / wrong Han style
+        # is not detectable here - skip
+    elif lang in LATIN_LOCALES:
+        m = INDO_WORDS.search(value)
+        if m and en_value and value.strip() != (en_value or "").strip():
+            rep.warning("script_test",
+                        f"Indonesian function word '{m.group(1)}' in a {lang} "
+                        f"value - the ko/zh contamination family was exactly "
+                        f"this shape; check the language")
+
+
+def cross_locale_identical(rep, lang, key, value, en_value):
+    """A value identical to the EN source is usually an untranslated copy."""
+    if lang == "en" or en_value is None:
+        return
+    if WHITELIST_RE.match(key) or ALIAS_VALUE_RE.match(value):
+        return
+    v, e = value.strip(), en_value.strip()
+    if not v or not e:
+        return
+    if v == e:
+        if nlg_keys.classify(key, {key: e}) == "gender_token" or NEUTRAL_TOKEN.match(v) \
+                or not HAS_LETTER.search(_strip_markup(v)) or FORMAT_ONLY_FULL.match(v):
+            rep.info("cross_locale_identical",
+                     "identical to the source - fine for a neutral token")
+        else:
+            rep.warning("cross_locale_identical",
+                        "identical to the EN source - an untranslated copy? "
+                        "(a real loanword is fine; say so in the note)")
+
+
+_MARKUP_RE = re.compile(r"<[^>]+>|\{[^}]*\}|%[\w$.\d]*")
+
+
+def _strip_markup(value):
+    return _MARKUP_RE.sub("", value).replace("\\n", " ")
+
+
+FORMAT_ONLY_FULL = re.compile(r"[%\s\d\$\.,:;/()+'\-A-Za-z{}#_\\]*")
+
+
+# ---------------------------------------------------------------- budget
+def budget_check(rep, key, value, en_value, width_fn, declared=None):
+    """Width vs the budget of the key's surface. width_fn(text) -> px."""
+    if width_fn is None:
+        return
+    surface, limit, hard, origin = budget_for(key, en_value or "", declared)
+    w = width_fn(value)
+    en_w = width_fn(en_value) if en_value else 0
+    info = f"width {w}px vs limit {limit}px ({surface}, {origin})"
+    if limit is None:
+        if en_w and w > en_w * RATIO_LIMIT:
+            sev = SEV_WARNING if not hard else SEV_ERROR
+            rep.warning("budget", f"{w}px is over {RATIO_LIMIT:.1f}x the source "
+                        f"width ({en_w}px) on a free-flowing {surface}")
+        else:
+            rep.info("budget", f"width {w}px (source {en_w}px, {surface}, "
+                     f"{origin}, ratio limit {RATIO_LIMIT}x)")
+        return
+    if w > limit:
+        if hard:
+            rep.error("budget", f"{info} - a {surface} clips its text")
+        else:
+            rep.warning("budget", f"{info} - a {surface} wraps or scrolls")
+    else:
+        rep.info("budget", info)
+
+
+# ---------------------------------------------------------------- entry point
+def check_candidate(lang, key, value, en_values, texts, width_fn=None,
+                    declared_budget=None, mode=None, accepted_value=None):
+    """The submit-tier report for one candidate value.
+
+    lang          target locale ("de"), or "en" for an EN suggestion
+    en_values     the EN snapshot {key: value}
+    texts         the target locale's current accepted state {key: value}
+    width_fn      None or callable(text)->px (the font-metrics table)
+    declared_budget None or (limit_px, hard) - a maintainer-set budget
+    mode          None|"stored_form"|"agreement" - the guided editors
+    accepted_value the unit's current accepted text, when there is one
+    """
+    rep = Report()
+    value = value.strip()
+    if not value:
+        rep.error("empty", "empty value")
+        return rep
+    if len(value) > 4000:
+        rep.error("size", "over 4000 chars - not a game string")
+
+    en_value = en_values.get(key)
+    guided_forms = mode == "stored_form"
+    guided_agreement = mode == "agreement"
+
+    family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreement)
+    xml_value_checks(rep, key, value)
+    printf_checks(rep, key, value, en_value)
+    structure_checks(rep, key, value, en_value)
+    if guided_forms:
+        stored_form_checks(rep, lang, key, value, en_values, texts)
+    if guided_agreement:
+        agreement_checks(rep, lang, key, value, en_values, texts)
+    script_test(rep, lang, key, value, en_value)
+    cross_locale_identical(rep, lang, key, value, en_value)
+    budget_check(rep, key, value, en_value, width_fn, declared_budget)
+
+    if accepted_value is not None and value == accepted_value.strip():
+        rep.info("no_op", "identical to the accepted text - a no-op proposal")
+
+    if lang == "en":
+        rep.info("en_suggestion",
+                 "English takes suggestions only - a maintainer accepts "
+                 "(Mike's ruling 2026-12-25)")
+
+    family = nlg_keys.classify(key, en_values or {})
+    rep.family = family
+    rep.surface, _, rep.hard, rep.origin = budget_for(key, en_value or "", declared_budget)
+    return rep

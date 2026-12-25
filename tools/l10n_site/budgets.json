@@ -1,0 +1,4 @@
+{
+  "_comment": "Declared budgets override the derived per-surface limits. key -> [limit_px, hard]. Measured budgets arrive with the UI audit (bd 3w6j.1 phase 3); a maintainer edits this file and re-imports, or sets them in the DB directly.",
+  "budgets": {}
+}

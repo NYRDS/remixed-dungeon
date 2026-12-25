@@ -1,0 +1,10 @@
+{
+  "maintainers": ["mike"],
+  "identities": {
+    "mike": {"standing": "vetted", "note": "maintainer",
+             "token_hash": "<sha256 hex of Mike's token - minted with: site.py --db ... --mint mike --mint-note maintainer>"},
+    "hermes": {"standing": "vetted", "note": "Mike's l10n agent loop", "token_hash": ""},
+    "cmd": {"standing": "vetted", "note": "Mike's agent loop", "token_hash": ""},
+    "grok": {"standing": "vetted", "note": "Mike's agent loop", "token_hash": ""}
+  }
+}
