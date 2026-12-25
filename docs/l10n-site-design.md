@@ -76,8 +76,8 @@ Rules that follow from the model:
   event, not an overwrite, so rollback to any earlier variant is one call.
 - **The EN value is a unit too** (locale `en`), owned by the developers.
   On the site English takes **suggestions only**; every other language takes
-  **editing** (Mike's ruling, 2026-12-25, table in Voting). EN revisions
-  made in git are `Source` rows.
+  **editing and suggestions** (Mike's ruling, 2026-12-25, table in Voting).
+  EN revisions made in git are `Source` rows.
 
 Unit states: `missing` - `proposed` - `accepted` - `stale` (accepted, but the
 EN source changed since) - `contested` (accepted variant has a net-negative
@@ -183,20 +183,32 @@ English and the other languages do not work the same way (Mike's ruling,
 
 | | English (`en`) | Every other language |
 |---|---|---|
-| What a submission is | a **suggestion** | an **edit** |
-| Becomes accepted | when a maintainer accepts it | on save, by a `vetted` identity, when the report has no `error` |
-| Needs a vote | no - the maintainer's call | only to settle a disagreement (below) |
-| Author karma | +1 when accepted, -1 when rejected | +gain when accepted |
+| Kinds of submission | **suggestion** only | **edit** and **suggestion** |
+| A suggestion | an alternative variant, listed next to the others, never accepted by its author | the same |
+| An edit becomes accepted | n/a | on save, by a `vetted` identity, when the report has no `error` |
+| A suggestion becomes accepted | when a maintainer accepts it | when it wins a vote (below) |
+| Author karma | +1 accepted, -1 rejected | +gain accepted |
 
-- **Editing a translation** works like a wiki edit: a `vetted` identity
-  saves a new text, it becomes the accepted variant at once, and the
-  previous text stays in the history as its parent. Nothing waits for a
-  vote; the waiting period below applies only to disputes.
+Two kinds of submission, in every language:
+
+- A **suggestion** is an alternative variant. It is listed on the unit page
+  next to the accepted text and the other suggestions, with the source, the
+  budget meter and the validation report side by side, so a translator can
+  view and compare several variants of the same string before choosing.
+  Whoever makes it, it is never accepted by its own author: in English a
+  maintainer accepts it, in another language it is accepted by an edit or
+  by a vote.
+- An **edit** (other languages only) works like a wiki edit: a `vetted`
+  identity saves a new text, it becomes the accepted variant at once, and
+  the previous text stays in the history as its parent. An edit may adopt
+  an existing suggestion word for word, which credits the suggestion's
+  author. Nothing waits for a vote; the waiting period below applies only
+  to disputes.
 - **A `warning` in the report** (a budget overflow on a wrapping surface, a
   spell-check hit) still stores the edit as proposed and asks a maintainer
   to accept it.
-- **Disputes are what votes are for.** Anyone may add a challenger variant
-  to a unit or downvote the accepted one:
+- **Votes choose between variants.** Anyone may suggest a challenger
+  variant for a unit or downvote the accepted one:
   - a downvote makes the unit `contested` - the page shows the accepted text
     and the leading challenger side by side;
   - a challenger replaces the accepted text when score >= +2 from two
@@ -391,14 +403,18 @@ last because the site is useful without them and not useful without phases
 |---|---|
 | Identity | Meritocracy: self-declared identities, every user's contributions checked periodically by a maintainer; no external sign-in at first |
 | Budget metric | **Rendered width** in the game's bitmap font for the locale - so the font-metrics service is part of phase 1, not a later refinement (bd 3w6j.1) |
-| EN edits | English takes **suggestions only**, accepted by a maintainer; every other language takes **editing** |
+| EN edits | English takes **suggestions only**, accepted by a maintainer; every other language takes **editing and suggestions** |
 | Maintainers | Mike and his agents; other people and agents are added later |
 
 A later clarification the same day: for **English only suggestions are
 allowed, for other languages editing** - the table in Voting.
 
+Two clarifications the same day: for **English only suggestions are
+allowed**; **suggestions exist for the other languages too**, so
+translators can view several variants of the same string.
+
 My reading of "editing", to be confirmed: a vetted identity's edit is
-accepted on save with no vote, votes settle disagreements only, and an
+accepted on save with no vote, votes choose between variants, and an
 unvetted identity's edit waits in the moderation queue.
 
 Still open:
