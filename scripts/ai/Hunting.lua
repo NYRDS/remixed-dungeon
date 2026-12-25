@@ -49,7 +49,7 @@ return ai.init({
 
     status = function(self, ai, me)
         if me:getEnemy():valid() then
-            return RPD.format("Mob_StaHuntingStatus2", me:getName(), me:getEnemy():getName_objective())
+            return RPD.format("Mob_StaHuntingStatus2", me, me:getEnemy())
         end
         return RPD.format("Mob_StaHuntingStatus", me:getName())
     end,

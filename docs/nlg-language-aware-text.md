@@ -736,6 +736,54 @@ doubled it ("seni'yı"). The `nlg_java_audit` allowlist shrank by four sites
 (Char, CharUtils, both Glyph death slots, KindRingBuff); `Utils.indefinite`
 has no player-facing caller left.
 
+## The AI status lines (bd bd9t, 2026-12-25)
+
+The 13 `Mob_Sta*` AI status keys - the floating labels over a mob - are slot
+templates in all 22 locales, swept in `NlgSweep.MESSAGES` (10 subject-only
+rows, 3 two-slot rows over two kinds). The five `*Status2` call sites
+(Hunting, KillOrder, Fleeing, ThiefFleeing, Horrified) pass the **entities**
+(`me`, `enemy`/`src`) - `getName_objective()` is gone from scripts and banned
+by a lint rule (E9); `ControlledAi` passes the entity too, its ru template
+asks `{0:gen}` ("Воля существа {0:gen} сломлена одержимостью").
+
+The conversion fixed the defect families the census had tolerated in the
+printf shapes: agreeing demonstratives dropped (de Dieser/Dieses, nl Deze,
+fr Ce, it Questo, es/pt Este, ru Этот, uk Цей, pl Ten, el ο/η, hu Ez a - the
+a/az allomorph alone already broke it), masculine participles over a feminine
+subject reworded gender-free (es/fr/it/pt horrorizado/terrifié/inorridito ->
+avoir peur / avere paura / estar com medo, pl przestraszył się -> boi się,
+uk налякав -> у жаху), the ar/he verb families (every finite verb is
+gendered there) replaced by nominal shapes (ar "في حالة ...", he "במצב ..."),
+glued printf defects (de "Dieser%1$sflieht vor%2$s", es "%1$sestá", pt
+"por%2$s", tr "%2$savlıyor"), typos (de "jagd", es "horrizado"/"masupial",
+es "esta"->"está", ko "쫒"->"쫓", tr "gruba takip ediyor" word order),
+and the ar/he/zh locales that never carried ten of the keys at all (empty
+floating labels) received fills. Per-language case of the second slot:
+gen in ru/uk/pl ("от/від/od" + the fear source, "boi się" + gen), dat in de
+("vor einem Gnollspäher"), abl in tr/hu, bare in tr's "tarafından" passive.
+
+The stored `<Kind>_Name_Objective` data behind `obj` got the same pass: tr
+`Gnoll` carried the words in the wrong order ("gnoll izci"), ko carried six
+Indonesian strings leaked from the in locale and one English ("ghost"), hu
+three dropped-adjective/mismatched forms, es `Rat` was "masupial". They are
+restored as correctly inflected forms. **Lesson: deleting a stored objective
+is not a fix** - `StringsManager.maybeId` falls back across locales, so a
+locale without the key silently receives the en value, which then passes the
+"stored" check in `Char.nameForm` and renders the English nominative into the
+role. A stored form is only ever replaced, never removed.
+
+The spell sites (`SpellBook.lua`, `SummonDeathling.lua`) stay bare slots by the
+bd aksl ruling: the templates address them as `{0}`/printf labels, no role
+is asked, and `Spell` gains `Formed` the day one is (the sweep already
+renders both lines).
+
+The Korean topic particle (은/는) joined the migration's KO pattern set as
+`{0:topic}` (the ruled `topic` role existed, the data path did not).
+`nlg_migrate_templates.py` also strips leading/trailing whitespace from every
+text it converts, and accepts the repo root positionally (running it with no
+argument used to silently treat its own script path as the root and do
+nothing).
+
 
 
 [GF](https://www.grammaticalframework.org/) (abstract grammar + per-language

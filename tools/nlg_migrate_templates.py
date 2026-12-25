@@ -134,6 +134,22 @@ ROLES = {
     # the plant info line (bd lvxv): the plant name is not an entity, the
     # call site wraps it with Nlg.formed; en asks it for the indefinite
     "Plant_Info": ["", None],
+    # ---- the AI status lines (bd bd9t): the mob itself in {0}, the enemy /
+    # fear source in {1:obj} of the Status2 pair.  The Status1 lines stay
+    # subject-only (nominative everywhere).
+    "Mob_StaSleepingStatus": [""],
+    "Mob_StaWanderingStatus": [""],
+    "Mob_StaHuntingStatus": [""],
+    "Mob_StaFleeingStatus": [""],
+    "Mob_StaTerrorStatus": [""],
+    "Mob_StaPassiveStatus": [""],
+    "Mob_StaGuardStatus": [""],
+    "Mob_StaHeroPartyStatus": [""],
+    "Mob_StaAmokStatus": [""],
+    "Mob_StaControlledStatus": [""],
+    "Mob_StaHuntingStatus2": ["", "obj"],
+    "Mob_StaFleeingStatus2": ["", "obj"],
+    "Mob_StaTerrorStatus2": ["", "obj"],
 }
 # ROLES base keys whose string ids carry a phrase-number suffix (_1.._5)
 NUMBERED_KEYS = {"EncumbranceBuff_CharAct"}
@@ -171,6 +187,21 @@ ROLES_LOCALE = {
     ("values-tr", "EncumbranceBuff_CharAct_1"): ["obj"],
     ("values-tr", "EncumbranceBuff_CharAct_4"): ["obj"],
     ("values-tr", "EncumbranceBuff_Info"): ["obj"],
+    # the AI status pairs (bd bd9t): the case the second slot takes per
+    # language - "от/від/od/boi się" + genitive in the slavic locales, "vor"
+    # + dative in de, the tr/hu suffix roles, "tarafından" carries no case
+    ("values-ru", "Mob_StaFleeingStatus2"): ["", "gen"],
+    ("values-uk", "Mob_StaFleeingStatus2"): ["", "gen"],
+    ("values-pl", "Mob_StaFleeingStatus2"): ["", "gen"],
+    ("values-ru", "Mob_StaTerrorStatus2"): ["", "gen"],
+    ("values-uk", "Mob_StaTerrorStatus2"): ["", "gen"],
+    ("values-pl", "Mob_StaTerrorStatus2"): ["", "gen"],
+    ("values-de", "Mob_StaFleeingStatus2"): ["", "dat"],
+    ("values-de", "Mob_StaTerrorStatus2"): ["", "dat"],
+    ("values-tr", "Mob_StaFleeingStatus2"): ["", "abl"],
+    ("values-tr", "Mob_StaTerrorStatus2"): ["", ""],
+    ("values-hu", "Mob_StaFleeingStatus2"): ["", "abl"],
+    ("values-hu", "Mob_StaTerrorStatus2"): ["", "abl"],
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
 # third argument of Char_Stole ("stole an item from <victim>")
@@ -191,9 +222,37 @@ STOLE_VICTIM = {
 NEW_VARIANTS = {
     "values-ar": {
         "Char_StaDodged_0": "تجنبت",
+        # the AI status lines the locale never carried (bd bd9t - the floating
+        # labels were empty over ar). Nominal "في حالة" shapes: the finite ar
+        # verb agrees in gender and these labels render without the agreement
+        # machinery, so the verb family is avoided on purpose
+        "Mob_StaWanderingStatus": "{0} في حالة تجوال",
+        "Mob_StaHuntingStatus2": "{0} في مطاردة {1:obj}",
+        "Mob_StaTerrorStatus": "{0} في حالة ذعر",
+        "Mob_StaTerrorStatus2": "{0} في حالة ذعر من {1:obj}",
+        "Mob_StaPassiveStatus": "{0} في حالة خمول",
+        "Mob_StaGuardStatus": "{0} على الحراسة",
+        "Mob_StaHeroPartyStatus": "{0} في صف المجموعة",
+        "Mob_StaControlledStatus": "{0} تحت سيطرة قوى شريرة",
     },
     "values-he": {
         "Char_StaDodged_0": "התחמק", "Char_StaDodged_2": "התחמקה",
+        # the same fills for he: the he present tense is a gendered
+        # participle, so these labels use nominal / prepositional shapes
+        "Mob_StaWanderingStatus": "{0} במצב שיטוט",
+        "Mob_StaTerrorStatus": "{0} במצב בהלה",
+        "Mob_StaTerrorStatus2": "{0} במצב בהלה מפני {1:obj}",
+        "Mob_StaPassiveStatus": "{0} במצב רדום",
+        "Mob_StaGuardStatus": "{0} על המשמר",
+        "Mob_StaHeroPartyStatus": "{0} בעקבות הקבוצה",
+        "Mob_StaAmokStatus": "{0} במצב השתוללות",
+        "Mob_StaControlledStatus": "{0} תחת שליטה מרושעת",
+    },
+    "values-zh-rCN": {
+        "Mob_StaHeroPartyStatus": "这个{0}正在跟随队伍",
+    },
+    "values-zh-rTW": {
+        "Mob_StaHeroPartyStatus": "這個 {0} 正在跟隊伍",
     },
 }
 
@@ -267,6 +326,184 @@ OVERRIDES = {
         "You can see {0:indef} inside, but to open the chest you need a golden key.",
     ("values", "Plant_Info"):
         "Throw this seed to the place where you want to grow {0:indef}.\\n\\n{1}",
+
+    # ---- the AI status lines (bd bd9t) ----
+    # Demonstratives that agree with the name's gender drop (de Dieser/Diese,
+    # nl Deze, fr Ce/Cette, it Questo/Questa, es/pt Este/Esta, ru Этот, uk Цей,
+    # pl Ten, el ο/η): the status label must render over any mob kind.
+    # Masculine participles over a feminine subject (es/it/fr/pt horrorizado /
+    # inorridito / terrifié, pl przestraszył/przerażony/objęty, uk налякав /
+    # наляканий) become gender-free shapes.  Glued printf defects (de
+    # "Dieser%1$sflieht", es "%1$sestá", pt "por%2$s", pl leading space) fixed.
+    # ar keeps its nominal "في حالة" family; he its nominal "במצב" family.
+
+    # -- default (en)
+    ("values", "Mob_StaHuntingStatus2"): "This {0} is hunting {1:obj}",
+    ("values", "Mob_StaFleeingStatus2"): "This {0} is fleeing from {1:obj}",
+    ("values", "Mob_StaTerrorStatus2"): "This {0} is horrified by {1:obj}",
+
+    # -- de (also: "%s jagd" -> jagt; "Dieser%1$sist" glue; wegen->vor + dat)
+    ("values-de", "Mob_StaSleepingStatus"): "{0} schläft",
+    ("values-de", "Mob_StaWanderingStatus"): "{0} läuft herum",
+    ("values-de", "Mob_StaHuntingStatus"): "{0} jagt",
+    ("values-de", "Mob_StaFleeingStatus"): "{0} flüchtet",
+    ("values-de", "Mob_StaTerrorStatus"): "{0} ist entsetzt.",
+    ("values-de", "Mob_StaPassiveStatus"): "{0} wartet ab",
+    ("values-de", "Mob_StaGuardStatus"): "{0} bewacht",
+    ("values-de", "Mob_StaHeroPartyStatus"): "{0} folgt der Gruppe",
+    ("values-de", "Mob_StaAmokStatus"): "{0} läuft Amok",
+    ("values-de", "Mob_StaControlledStatus"): "{0} ist in unheiligem Besitz",
+    ("values-de", "Mob_StaHuntingStatus2"): "{0} jagt {1:obj}",
+    ("values-de", "Mob_StaFleeingStatus2"): "{0} flieht vor {1:dat}",
+    ("values-de", "Mob_StaTerrorStatus2"): "{0} ist entsetzt vor {1:dat}",
+
+    # -- es (glues "%1$sestá"; horrizado typo + participle; pasivo; drop Este)
+    ("values-es", "Mob_StaTerrorStatus"): "{0} tiene miedo.",
+    ("values-es", "Mob_StaPassiveStatus"): "{0} no hace nada",
+    ("values-es", "Mob_StaGuardStatus"): "{0} está de guardia",
+    ("values-es", "Mob_StaHeroPartyStatus"): "{0} sigue al grupo",
+    ("values-es", "Mob_StaAmokStatus"): "{0} está corriendo sin control",
+    ("values-es", "Mob_StaControlledStatus"): "{0} está bajo posesión impía.",
+    ("values-es", "Mob_StaHuntingStatus2"): "{0} está buscando {1:obj}",
+    ("values-es", "Mob_StaFleeingStatus2"): "{0} está escapando de {1:obj}",
+    ("values-es", "Mob_StaTerrorStatus2"): "{0} tiene miedo de {1:obj}",
+
+    # -- fr (drop Ce; terrifié participle -> avoir peur; passif -> ne bouge pas)
+    ("values-fr", "Mob_StaSleepingStatus"): "{0} dort",
+    ("values-fr", "Mob_StaWanderingStatus"): "{0} vagabonde",
+    ("values-fr", "Mob_StaHuntingStatus"): "{0} chasse",
+    ("values-fr", "Mob_StaFleeingStatus"): "{0} prend la fuite",
+    ("values-fr", "Mob_StaTerrorStatus"): "{0} a peur.",
+    ("values-fr", "Mob_StaPassiveStatus"): "{0} ne bouge pas",
+    ("values-fr", "Mob_StaGuardStatus"): "{0} monte la garde",
+    ("values-fr", "Mob_StaHeroPartyStatus"): "{0} suit le groupe",
+    ("values-fr", "Mob_StaAmokStatus"): "{0} pète un plomb",
+    ("values-fr", "Mob_StaHuntingStatus2"): "{0} chasse {1:obj}",
+    ("values-fr", "Mob_StaFleeingStatus2"): "{0} fuit {1:obj}",
+    ("values-fr", "Mob_StaTerrorStatus2"): "{0} a peur de {1:obj}",
+
+    # -- he (בורח/צד masculine participles -> the nominal במצב family)
+    ("values-he", "Mob_StaSleepingStatus"): "{0} במצב שינה",
+    ("values-he", "Mob_StaHuntingStatus"): "{0} במצב ציד",
+    ("values-he", "Mob_StaHuntingStatus2"): "{0} במצב ציד של {1:obj}",
+    ("values-he", "Mob_StaFleeingStatus"): "{0} במצב מנוסה",
+    ("values-he", "Mob_StaFleeingStatus2"): "{0} במצב מנוסה מ-{1:obj}",
+
+    # -- it (drop Questo; inorridito/impazzito participles; passivo)
+    ("values-it", "Mob_StaSleepingStatus"): "{0} sta dormendo.",
+    ("values-it", "Mob_StaWanderingStatus"): "{0} sta girovagando.",
+    ("values-it", "Mob_StaHuntingStatus"): "{0} sta cacciando.",
+    ("values-it", "Mob_StaFleeingStatus"): "{0} sta fuggendo.",
+    ("values-it", "Mob_StaTerrorStatus"): "{0} ha paura.",
+    ("values-it", "Mob_StaPassiveStatus"): "{0} non fa nulla.",
+    ("values-it", "Mob_StaGuardStatus"): "{0} sta facendo la guardia",
+    ("values-it", "Mob_StaHeroPartyStatus"): "{0} sta seguendo il gruppo",
+    ("values-it", "Mob_StaAmokStatus"): "{0} sta impazzendo",
+    ("values-it", "Mob_StaControlledStatus"): "{0} è sotto una possessione maledetta",
+    ("values-it", "Mob_StaHuntingStatus2"): "{0} sta cacciando {1:obj}",
+    ("values-it", "Mob_StaFleeingStatus2"): "{0} fugge da {1:obj}",
+    ("values-it", "Mob_StaTerrorStatus2"): "{0} ha paura di {1:obj}",
+
+    # -- pt-rBR (drop Este; horrorizado participle -> com medo; "por%2$s" glue)
+    ("values-pt-rBR", "Mob_StaTerrorStatus"): "{0} está com medo",
+    ("values-pt-rBR", "Mob_StaPassiveStatus"): "{0} não faz nada",
+    ("values-pt-rBR", "Mob_StaGuardStatus"): "{0} está guardando",
+    ("values-pt-rBR", "Mob_StaHeroPartyStatus"): "{0} está seguindo o grupo",
+    ("values-pt-rBR", "Mob_StaControlledStatus"): "{0} está sob possessão maligna",
+    ("values-pt-rBR", "Mob_StaTerrorStatus2"): "{0} está com medo de {1:obj}",
+
+    # -- nl (drop Deze)
+    ("values-nl", "Mob_StaSleepingStatus"): "{0} slaapt",
+    ("values-nl", "Mob_StaWanderingStatus"): "{0} dwaalt rond.",
+    ("values-nl", "Mob_StaHuntingStatus"): "{0} jaagt",
+    ("values-nl", "Mob_StaFleeingStatus"): "{0} vlucht",
+    ("values-nl", "Mob_StaTerrorStatus"): "{0} is verschrikt",
+    ("values-nl", "Mob_StaPassiveStatus"): "{0} is passief",
+    ("values-nl", "Mob_StaGuardStatus"): "{0} bewaakt",
+    ("values-nl", "Mob_StaHeroPartyStatus"): "{0} volgt de groep",
+    ("values-nl", "Mob_StaControlledStatus"): "{0} is onder onheilige bezetenheid",
+    ("values-nl", "Mob_StaHuntingStatus2"): "{0} jaagt op {1:obj}",
+    ("values-nl", "Mob_StaFleeingStatus2"): "{0} vlucht voor {1:obj}",
+    ("values-nl", "Mob_StaTerrorStatus2"): "{0} is in vrees voor {1:obj}",
+
+    # -- ru (drop Этот; the possession line takes the genitive of the being)
+    ("values-ru", "Mob_StaHeroPartyStatus"): "{0} следует за группой",
+    ("values-ru", "Mob_StaControlledStatus"): "Воля существа {0:gen} сломлена одержимостью",
+
+    # -- uk (drop Цей; налякав/наляканий masculine -> у жаху)
+    ("values-uk", "Mob_StaHuntingStatus2"): "{0} полює на {1:obj}",
+    ("values-uk", "Mob_StaFleeingStatus2"): "{0} рятується від {1:gen}",
+    ("values-uk", "Mob_StaTerrorStatus2"): "{0} у жаху від {1:gen}",
+    ("values-uk", "Mob_StaTerrorStatus"): "{0} у жаху",
+    ("values-uk", "Mob_StaGuardStatus"): "{0} на варті",
+    ("values-uk", "Mob_StaHeroPartyStatus"): "{0} слідує за групою",
+    ("values-uk", "Mob_StaControlledStatus"): "{0} під нечестивим контролем",
+
+    # -- pl (drop Ten; leading space; przestraszył się / przerażony /
+    #    przyjazny masculine; przed + instrumental -> od + genitive)
+    ("values-pl", "Mob_StaHuntingStatus2"): "{0} poluje na {1:obj}",
+    ("values-pl", "Mob_StaFleeingStatus2"): "{0} ucieka od {1:gen}",
+    ("values-pl", "Mob_StaTerrorStatus2"): "{0} boi się {1:gen}",
+    ("values-pl", "Mob_StaTerrorStatus"): "{0} boi się!",
+    ("values-pl", "Mob_StaPassiveStatus"): "{0} próżnuje",
+    ("values-pl", "Mob_StaGuardStatus"): "{0} pilnuje",
+    ("values-pl", "Mob_StaHeroPartyStatus"): "{0} podąża za grupą",
+    ("values-pl", "Mob_StaControlledStatus"): "{0} jest pod władaniem siły nieczystej",
+
+    # -- hu (ettől: / általa: shapes -> the ruled ablative; vadászik needs a
+    #    sublative the rule set does not carry -> üldözi + accusative;
+    #    leading space of the possession line)
+    ("values-hu", "Mob_StaHuntingStatus2"): "{0} üldözi {1:obj}",
+    ("values-hu", "Mob_StaFleeingStatus2"): "{0} menekül {1:abl}.",
+    ("values-hu", "Mob_StaTerrorStatus2"): "{0} megriadt {1:abl}.",
+    ("values-hu", "Mob_StaControlledStatus"): "{0} - átkozott megszállás alatt",
+
+    # -- tr (the glued "avlıyor" and the hardcoded 'den/dan suffix - the ruled
+    #    ablative renders it; gruba takip ediyor word order)
+    ("values-tr", "Mob_StaHuntingStatus2"): "Bu {0}, {1:obj} avlıyor.",
+    ("values-tr", "Mob_StaFleeingStatus2"): "Bu {0}, {1:abl} kaçıyor.",
+    ("values-tr", "Mob_StaHeroPartyStatus"): "Bu {0}, grubu takip ediyor.",
+
+    # -- ar (the masculine verbs -> the nominal family; the missing
+    #    Status2 pair is filled by NEW_VARIANTS)
+    ("values-ar", "Mob_StaSleepingStatus"): "{0} في حالة نوم",
+    ("values-ar", "Mob_StaHuntingStatus"): "{0} في حالة مطاردة",
+    ("values-ar", "Mob_StaFleeingStatus"): "{0} في حالة هروب",
+    ("values-ar", "Mob_StaFleeingStatus2"): "{0} في حالة هروب من {1:obj}",
+
+    # -- el (the masculine article of the guard / party lines drops - the
+    #    colon-label style carries no article)
+    ("values-el", "Mob_StaGuardStatus"): "{0} φυλάει",
+    ("values-el", "Mob_StaHeroPartyStatus"): "{0} ακολουθεί την παρέα",
+
+    # -- ja (the particle space before は)
+    ("values-ja", "Mob_StaSleepingStatus"): "{0}は眠っている",
+    ("values-ja", "Mob_StaWanderingStatus"): "{0}は彷徨っている",
+    ("values-ja", "Mob_StaHuntingStatus"): "{0}は狩りをしている",
+    ("values-ja", "Mob_StaFleeingStatus"): "{0}は逃げている",
+    ("values-ja", "Mob_StaGuardStatus"): "{0}は警戒中",
+
+    # -- ko (쫒고 -> 쫓고; "(으)로부터" is baked text, the slot stays bare)
+    ("values-ko", "Mob_StaHuntingStatus2"): "이 {0:topic} {1:obj} 쫓고 있습니다",
+    ("values-ko", "Mob_StaFleeingStatus2"): "이 {0:topic} {1}으로부터 달아나고 있습니다",
+
+    # -- vi (Đây / the object classifier Chiếc -> Con)
+    ("values-vi", "Mob_StaHuntingStatus"): "{0} này đang săn bắn",
+    ("values-vi", "Mob_StaHeroPartyStatus"): "Con {0} này đang theo đoàn",
+    ("values-vi", "Mob_StaFleeingStatus2"): "Con {0} này đang chạy trốn khỏi {1:obj}",
+
+    # -- hu (the "Ez a" demonstrative cannot pick the a/az article allomorph
+    #    over a name - the plain name serves; the Amok/Terror shapes already
+    #    carry the (z) linking form)
+    ("values-hu", "Mob_StaSleepingStatus"): "{0} alszik",
+    ("values-hu", "Mob_StaWanderingStatus"): "{0} kóborol",
+    ("values-hu", "Mob_StaHuntingStatus"): "{0} vadászik",
+    ("values-hu", "Mob_StaFleeingStatus"): "{0} menekül",
+    ("values-hu", "Mob_StaPassiveStatus"): "{0} békés",
+    ("values-hu", "Mob_StaHeroPartyStatus"): "{0} követi a párt",
+
+    # -- ms (the "limp and powerless" reading -> is being passive)
+    ("values-ms", "Mob_StaPassiveStatus"): "{0} ini sedang pasif",
 }
 
 # gender suffix variants a locale is missing over an agreement-bearing
@@ -298,6 +535,11 @@ KO = [
     (re.compile(r"%2\$s ?을/를"), "{1:obj}"), (re.compile(r"%2\$s을\(를\)"), "{1:obj}"),
     (re.compile(r"%2\$s를"), "{1:obj}"), (re.compile(r"%2\$s을"), "{1:obj}"),
     (re.compile(r"%1\$s가"), "{0:subj}"), (re.compile(r"%s를"), "{0:obj}"), (re.compile(r"%s을"), "{0:obj}"),
+    # the topic particle (bd bd9t: the AI status lines are topic constructions)
+    (re.compile(r"%1\$s ?은/는"), "{0:topic}"), (re.compile(r"%1\$s은\(는\)"), "{0:topic}"),
+    (re.compile(r"%1\$s는"), "{0:topic}"),
+    (re.compile(r"%s ?은/는"), "{0:topic}"), (re.compile(r"%s은\(는\)"), "{0:topic}"),
+    (re.compile(r"%s는"), "{0:topic}"),
 ]
 
 
@@ -455,6 +697,7 @@ COUNT_KEYS = {
 def convert(locale, key, text):
     if (locale, key) in OVERRIDES:
         return OVERRIDES[(locale, key)]
+    text = text.strip()   # a leading/trailing space around a name is never wanted
     base = re.sub(r"_\d$", "", key)
     # the numbered phrase keys may override per number (tr: the accusative
     # lines), the rest override per base
@@ -558,7 +801,11 @@ def migrate_file(path, locale):
 
 def main():
     check = "--check" in sys.argv
-    root = Path(sys.argv[-1]) if not sys.argv[-1].startswith("-") else Path(".")
+    root = Path(".")
+    for arg in sys.argv[1:]:
+        if not arg.startswith("-"):
+            root = Path(arg)
+            break
     res = root / "RemixedDungeon/src/main/res"
     pending = []
     for locale in LOCALES:

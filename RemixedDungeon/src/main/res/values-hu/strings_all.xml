@@ -276,7 +276,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="BlackCat_Desc">Ez egy fekete macska</string>
     <string name="BlackCat_Gender">feminine</string>
     <string name="BlackCat_Name">Fekete macska</string>
-    <string name="BlackCat_Name_Objective">Macska</string>
+    <string name="BlackCat_Name_Objective">Fekete macskát</string>
     <string name="BlackCat_Phrases_0">Prrrrrrr</string>
     <string name="BlackCat_Phrases_1">Meow...</string>
     <string name="BlackCat_Phrases_2">Mijáúúú!</string>
@@ -1133,7 +1133,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="IceGuardianCore_DieInfo">It is so cold here, I better go back to level 14 and try to find a way to a warmer place.</string>
     <string name="IceGuardianCore_Gender">masculine</string>
     <string name="IceGuardianCore_Name">Jég védelmező</string>
-    <string name="IceGuardianCore_Name_Objective">Jég őr</string>
+    <string name="IceGuardianCore_Name_Objective">Jég védelmezőt</string>
     <string name="IceGuardian_Desc">A Jégőröket ősi koboldok gyártották, hogy a barlangjaikat védje. Amíg az Őr magjában van elég energia, újra tudja építeni magát akár csata közben.</string>
     <string name="IceGuardian_Gender">masculine</string>
     <string name="IceGuardian_Name">Jég őr</string>
@@ -1164,7 +1164,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="InnKeeperNPC_Desc">A fogadós büszke magára.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
     <string name="InnKeeperNPC_Name">fogadós</string>
-    <string name="InnKeeperNPC_Name_Objective">lakber</string>
+    <string name="InnKeeperNPC_Name_Objective">fogadóst</string>
     <string name="InnServant_Phrase_1">Jaj, még mindig annyi a tennivaló!</string>
     <string name="InnServant_Phrase_2">Ez a részeg az őrületbe kerget!</string>
     <string name="InnServant_Phrase_3">Nekem tisztának tűnik</string>
@@ -1458,19 +1458,19 @@ Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="Mob_ItemUse">{0} használja {1:obj}</string>
     <string name="Mob_PetDied">A háziállatod meghalt: {0}</string>
     <string name="Mob_ReadyForOrder">{0} készen áll a parancsodra.</string>
-    <string name="Mob_StaAmokStatus">Ez a(z) %1$s ámokfutásba kezdett.</string>
-    <string name="Mob_StaControlledStatus"> %s - átkozott megszállás alatt</string>
-    <string name="Mob_StaFleeingStatus">Ez a %s menekül</string>
-    <string name="Mob_StaFleeingStatus2">%1$s menekül ettől: %2$s</string>
-    <string name="Mob_StaGuardStatus">%s őrt áll</string>
-    <string name="Mob_StaHeroPartyStatus">Ez a %s követi a párt</string>
-    <string name="Mob_StaHuntingStatus">Ez a %s vadászik</string>
-    <string name="Mob_StaHuntingStatus2">%1$s erre vadászik: %2$s</string>
-    <string name="Mob_StaPassiveStatus">Ez a %s békés</string>
-    <string name="Mob_StaSleepingStatus">Ez a %s alszik</string>
-    <string name="Mob_StaTerrorStatus">A(z) %1$s rémült!</string>
-    <string name="Mob_StaTerrorStatus2"> %1$s megrémült általa: %2$s</string>
-    <string name="Mob_StaWanderingStatus">Ez a %s kóborol</string>
+    <string name="Mob_StaAmokStatus">Ez a(z) {0} ámokfutásba kezdett.</string>
+    <string name="Mob_StaControlledStatus">{0} - átkozott megszállás alatt</string>
+    <string name="Mob_StaFleeingStatus">{0} menekül</string>
+    <string name="Mob_StaFleeingStatus2">{0} menekül {1:abl}.</string>
+    <string name="Mob_StaGuardStatus">{0} őrt áll</string>
+    <string name="Mob_StaHeroPartyStatus">{0} követi a párt</string>
+    <string name="Mob_StaHuntingStatus">{0} vadászik</string>
+    <string name="Mob_StaHuntingStatus2">{0} üldözi {1:obj}</string>
+    <string name="Mob_StaPassiveStatus">{0} békés</string>
+    <string name="Mob_StaSleepingStatus">{0} alszik</string>
+    <string name="Mob_StaTerrorStatus">A(z) {0} rémült!</string>
+    <string name="Mob_StaTerrorStatus2">{0} megriadt {1:abl}.</string>
+    <string name="Mob_StaWanderingStatus">{0} kóborol</string>
     <string name="ModsButton_SelectMod">Mod választása</string>
     <string name="Mods_AuthorEmail">Készítő e-mailje:</string>
     <string name="Mods_AuthorSite">Készítő weboldala:</string>
@@ -2004,7 +2004,7 @@ Van valami érdekességem a számodra!
     <string name="ScrollOfTeleportation_NoTeleport2">Az itteni erős mágikus aura megakadályozza, hogy {0} teleportáljon</string>
     <string name="ScrollOfTeleportation_Teleport">Egy szempillantás alatt elteleportáltál egy másik helyre a szinten.</string>
     <string name="ScrollOfTeleportation_Teleport2">Egy szempillantás alatt {0:obj} elteleportált
-egy másik helyre a szinten. </string>
+egy másik helyre a szinten.</string>
     <string name="ScrollOfTerror_Info">Egy vörös villanás a körülötted levő összes teremtményt halálra rémíti, aminek hatására az összes fejvesztve menekülni kezd. Ha maegtámadod a menekülő lényeket a hatás azonnal szertefoszlik.</string>
     <string name="ScrollOfTerror_Info1">A tekercs egy ragyogó vöröss villanást bocsájt ki magából</string>
     <string name="ScrollOfTerror_Info2">A tekercs egy ragyogó vöröss villanást bocsájt ki magából aminek hatására a/az {0} fejvesztve menekülni kezd!</string>
@@ -2165,8 +2165,7 @@ egy másik helyre a szinten. </string>
     <string name="SpeedBuff_Info">Élénység és energia sugárzik a testből, és a mozgások szokásosnál gyorsabbnak tűnnek.</string>
     <string name="SpeedBuff_Name">Sebesség</string>
     <string name="SpellBook_Info">Úgy néz ki inkább mint néhány összegyűjtött lap amit összevartak, minthogy egy tényleges könyv. Talán kihozhatsz belőle még valamit, ha elég figyelmet fordítasz rá.</string>
-    <string name="SpellBook_Info_Identified">
-Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;{0}\&quot; \n\&quot; {1} \&quot;</string>
+    <string name="SpellBook_Info_Identified">Ezen lapok közt egy teljes varázsszövegre bukkantál: \&quot;{0}\&quot; \n\&quot; {1} \&quot;</string>
     <string name="SpellBook_Name">Varázskönyv</string>
     <string name="Spell_SelectACell">Válassz ki egy mezőt.</string>
     <string name="Spell_SelectAChar">Válassz egy célt</string>

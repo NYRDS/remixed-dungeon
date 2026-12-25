@@ -1468,18 +1468,18 @@
     <string name="Mob_ItemUse">{0} 使用 {1:obj}</string>
     <string name="Mob_PetDied">你的寵物死了：{0}</string>
     <string name="Mob_ReadyForOrder">{0}準備好接受你的命令了。</string>
-    <string name="Mob_StaAmokStatus">這個 %1$s 正在發狂</string>
-    <string name="Mob_StaControlledStatus">這個%s被邪惡的力量所控制</string>
-    <string name="Mob_StaFleeingStatus">這個%s正在逃跑</string>
-    <string name="Mob_StaFleeingStatus2">這個 %1$s 正在逃離 %2$s</string>
-    <string name="Mob_StaGuardStatus">此 %s 正在守衛</string>
-    <string name="Mob_StaHuntingStatus">這個%s正在追獵</string>
-    <string name="Mob_StaHuntingStatus2">這個 %1$s 正在搜索 %2$s</string>
-    <string name="Mob_StaPassiveStatus">這個%s是和平的</string>
-    <string name="Mob_StaSleepingStatus">這個%s正在睡覺</string>
-    <string name="Mob_StaTerrorStatus">這個 %1$s 嚇壞了</string>
-    <string name="Mob_StaTerrorStatus2">這個 %1$s 被 %2$s 嚇壞了</string>
-    <string name="Mob_StaWanderingStatus">這個%s正在遊蕩</string>
+    <string name="Mob_StaAmokStatus">這個 {0} 正在發狂</string>
+    <string name="Mob_StaControlledStatus">這個{0}被邪惡的力量所控制</string>
+    <string name="Mob_StaFleeingStatus">這個{0}正在逃跑</string>
+    <string name="Mob_StaFleeingStatus2">這個 {0} 正在逃離 {1:obj}</string>
+    <string name="Mob_StaGuardStatus">此 {0} 正在守衛</string>
+    <string name="Mob_StaHuntingStatus">這個{0}正在追獵</string>
+    <string name="Mob_StaHuntingStatus2">這個 {0} 正在搜索 {1:obj}</string>
+    <string name="Mob_StaPassiveStatus">這個{0}是和平的</string>
+    <string name="Mob_StaSleepingStatus">這個{0}正在睡覺</string>
+    <string name="Mob_StaTerrorStatus">這個 {0} 嚇壞了</string>
+    <string name="Mob_StaTerrorStatus2">這個 {0} 被 {1:obj} 嚇壞了</string>
+    <string name="Mob_StaWanderingStatus">這個{0}正在遊蕩</string>
     <string name="ModsButton_SelectMod">選擇mod</string>
     <string name="Mods_AuthorEmail">創建者電郵地址：</string>
     <string name="Mods_AuthorSite">創建網頁：</string>
@@ -3263,4 +3263,5 @@
 
 
 
+    <string name="Mob_StaHeroPartyStatus">這個 {0} 正在跟隊伍</string>
 </resources>

@@ -70,6 +70,6 @@ return ai.init({
     end,
 
     status = function(self, ai, me)
-        return RPD.format("Mob_StaControlledStatus", me:name())
+        return RPD.format("Mob_StaControlledStatus", me)
     end,
 })

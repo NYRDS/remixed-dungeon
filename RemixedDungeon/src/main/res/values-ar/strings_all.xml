@@ -826,11 +826,11 @@
     <string name="Mob_GoingTo">سائرة بالفعل!</string>
     <string name="Mob_ItemUse">{0} يستخدم {1:obj}</string>
     <string name="Mob_PetDied">مات حيوانك الأليف: {0}</string>
-    <string name="Mob_StaAmokStatus">هذا %1$s في حالة هياج</string>
-    <string name="Mob_StaFleeingStatus">هذا %s يهرب</string>
-    <string name="Mob_StaFleeingStatus2">هذا %1$s يهرب من %2$s</string>
-    <string name="Mob_StaHuntingStatus">هذا %s يصطاد</string>
-    <string name="Mob_StaSleepingStatus">هذا %s نائم</string>
+    <string name="Mob_StaAmokStatus">هذا {0} في حالة هياج</string>
+    <string name="Mob_StaFleeingStatus">{0} في حالة هروب</string>
+    <string name="Mob_StaFleeingStatus2">{0} في حالة هروب من {1:obj}</string>
+    <string name="Mob_StaHuntingStatus">{0} في حالة مطاردة</string>
+    <string name="Mob_StaSleepingStatus">{0} في حالة نوم</string>
     <string name="Mods_AuthorEmail">بريد المؤلف الإلكتروني:</string>
     <string name="Mods_Disclaimer">يتم إنشاء المودات من قبل اللاعبين للاعبين.\n\nقد تغير المودات طريقة اللعب بطرق غير متوقعة أو غريبة، لقد تم تحذيرك!\n\nفريق NYRDS غير مسؤول بأي شكل من الأشكال عن محتوى المودات أو جودتها أو استقرارها.\n\nقم بتحميلها على مسؤوليتك الخاصة واستمتع!</string>
     <string name="Mods_RestartRequired">مطلوب إعادة تشغيل</string>
@@ -1756,4 +1756,12 @@
     <string name="Nlg_Times_other">{0} مرة</string>
     <string name="Nlg_Times_two">{0} مرتان</string>
     <string name="Nlg_Times_zero">{0} مرة</string>
+    <string name="Mob_StaWanderingStatus">{0} في حالة تجوال</string>
+    <string name="Mob_StaTerrorStatus">{0} في حالة ذعر</string>
+    <string name="Mob_StaPassiveStatus">{0} في حالة خمول</string>
+    <string name="Mob_StaGuardStatus">{0} على الحراسة</string>
+    <string name="Mob_StaHeroPartyStatus">{0} في صف المجموعة</string>
+    <string name="Mob_StaControlledStatus">{0} تحت سيطرة قوى شريرة</string>
+    <string name="Mob_StaHuntingStatus2">{0} في مطاردة {1:obj}</string>
+    <string name="Mob_StaTerrorStatus2">{0} في حالة ذعر من {1:obj}</string>
 </resources>

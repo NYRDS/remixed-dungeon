@@ -787,11 +787,11 @@
     <string name="Mob_Attacking">חשב את {0:obj} כמת!</string>
     <string name="Mob_GoingTo">כבר בדרך!</string>
     <string name="Mob_ItemUse">{0} משתמש ב-{1:obj}</string>
-    <string name="Mob_StaFleeingStatus">זה %s בורח</string>
-    <string name="Mob_StaFleeingStatus2">זה %1$s בורח מ-%2$s</string>
-    <string name="Mob_StaHuntingStatus">זה %s צד</string>
-    <string name="Mob_StaHuntingStatus2">זה %1$s צד את %2$s</string>
-    <string name="Mob_StaSleepingStatus">זה %s ישן</string>
+    <string name="Mob_StaFleeingStatus">{0} במצב מנוסה</string>
+    <string name="Mob_StaFleeingStatus2">{0} במצב מנוסה מ-{1:obj}</string>
+    <string name="Mob_StaHuntingStatus">{0} במצב ציד</string>
+    <string name="Mob_StaHuntingStatus2">{0} במצב ציד של {1:obj}</string>
+    <string name="Mob_StaSleepingStatus">{0} במצב שינה</string>
     <string name="Mods_RestartRequired">נדרש הפעלה מחדש</string>
     <string name="Monk_Defense">הדף</string>
     <string name="Monk_Gender">masculine</string>
@@ -2054,4 +2054,12 @@
     <string name="Nlg_StrPoints_other">{0} נקודות כוח</string>
     <string name="Nlg_StrPoints_two">{0} נקודות כוח</string>
     <string name="Nlg_Times_other">{0} פעמים</string>
+    <string name="Mob_StaWanderingStatus">{0} במצב שיטוט</string>
+    <string name="Mob_StaTerrorStatus">{0} במצב בהלה</string>
+    <string name="Mob_StaPassiveStatus">{0} במצב רדום</string>
+    <string name="Mob_StaGuardStatus">{0} על המשמר</string>
+    <string name="Mob_StaHeroPartyStatus">{0} בעקבות הקבוצה</string>
+    <string name="Mob_StaAmokStatus">{0} במצב השתוללות</string>
+    <string name="Mob_StaControlledStatus">{0} תחת שליטה מרושעת</string>
+    <string name="Mob_StaTerrorStatus2">{0} במצב בהלה מפני {1:obj}</string>
 </resources>

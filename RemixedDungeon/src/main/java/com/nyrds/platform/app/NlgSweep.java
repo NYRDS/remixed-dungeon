@@ -133,6 +133,22 @@ public final class NlgSweep {
             {"EncumbranceBuff_CharAct_5", "2"},
             {"EncumbranceBuff_Info", "2"},
             {"Ring_BuffKnown", "2"},
+            // bd bd9t: the AI status lines - the mob hunts / flees from /
+            // fears another kind (both slots are kinds; a bare first slot is
+            // fine in every locale, the second is a role)
+            {"Mob_StaSleepingStatus", "0"},
+            {"Mob_StaWanderingStatus", "0"},
+            {"Mob_StaHuntingStatus", "0"},
+            {"Mob_StaFleeingStatus", "0"},
+            {"Mob_StaTerrorStatus", "0"},
+            {"Mob_StaPassiveStatus", "0"},
+            {"Mob_StaGuardStatus", "0"},
+            {"Mob_StaHeroPartyStatus", "0"},
+            {"Mob_StaAmokStatus", "0"},
+            {"Mob_StaControlledStatus", "0"},
+            {"Mob_StaHuntingStatus2", "0", "0"},
+            {"Mob_StaFleeingStatus2", "0", "0"},
+            {"Mob_StaTerrorStatus2", "0", "0"},
     };
     // sentences with a count slot, rendered for a spread of numbers
     private static final String[] COUNT_KEYS = {

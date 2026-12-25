@@ -322,6 +322,15 @@ def lint_file(path, slot_ids=frozenset()):
                            'E2 string.format over a text lookup result (use RPD.format): '
                            + src[m.start():m.start() + 60]))
 
+    # E9: getName_objective bypasses the NLG case rules (bd bd9t) - it returns
+    # the stored <Kind>_Name_Objective verbatim and never reaches Nlg.inflect,
+    # so tr/hu/ko render the nominative in an object position. Pass the
+    # entity into a role slot: RPD.format("X", me, enemy).
+    for m in re.finditer(r'getName_objective\s*\(', re.sub(r'--.*$', '', src, flags=re.M)):
+        errors.append((line_of(src, m.start()), path,
+                       'E9 getName_objective bypasses the NLG case rules - pass the entity '
+                       'into a role slot (RPD.format("Id", me, enemy))'))
+
     # W1: :format( on a non-literal receiver
     for m in re.finditer(r':\s*format\s*\(', src):
         i = m.start()

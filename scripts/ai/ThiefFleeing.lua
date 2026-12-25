@@ -25,7 +25,7 @@ return ai.init({
     status = function(self, ai, me)
         local enemy = me:getEnemy()
         if enemy:valid() then
-            return RPD.format("Mob_StaFleeingStatus2", me:getName(), enemy:getName_objective())
+            return RPD.format("Mob_StaFleeingStatus2", me, enemy)
         end
         return RPD.format("Mob_StaFleeingStatus", me:getName())
     end,

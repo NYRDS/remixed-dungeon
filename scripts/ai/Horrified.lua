@@ -31,7 +31,7 @@ return ai.init({
             local terror = me:buff("Terror")
             local src = RPD.CharUtils:sourceChar(terror:getSource())
             if src:valid() then
-                return RPD.format("Mob_StaTerrorStatus2", me:getName(), src:getName_objective())
+                return RPD.format("Mob_StaTerrorStatus2", me, src)
             end
         end
 
