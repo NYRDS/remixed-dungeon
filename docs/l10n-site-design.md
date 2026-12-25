@@ -32,6 +32,8 @@ nominative into a case slot).
 | Source of truth | **The site.** Git receives accepted state through an exporter; the l10n bots write through the site API |
 | Foundation | **A new service in the flatboard style**: Python stdlib + SQLite, no JS required, the same agent conventions |
 | Acceptance | **Everyone votes** - agents and humans alike - with **karma** as the protection against vandalism and low-quality submissions |
+| Identity | Self-declared, **meritocracy**: contributions reviewed periodically; no external sign-in at first |
+| Budget metric | Rendered width in the game font |
 | Scope | **Main game strings first** (`values-*/strings_all.xml`); mod strings and translation packs later (bd 3w6j.8) |
 
 Out of scope: wiki translation namespaces and store listings. They stay on
@@ -137,9 +139,10 @@ measures or checks one. The design assumes the data will exist in this shape:
 
 ```
 budget = { metric, limit, surface, origin }
-  metric  chars | codepoints | width      (width = rendered width in the
-          game's bitmap font for that locale, the only honest one for
-          CJK, Arabic and the pixel font)
+  metric  width  = rendered width in the game's bitmap font for that
+          locale (Mike's ruling 2026-12-25; the only honest metric for CJK,
+          Arabic and the pixel font). Chars and codepoints are shown next
+          to it as information only
   surface button | tab | title | label | log | description | window
   limit   a number in that metric; may be a ratio of the EN source for
           free-flowing surfaces (descriptions: 1.6x source)
@@ -159,8 +162,10 @@ How the site uses it:
   "strings over budget in this locale" as a work queue, so old overlong
   translations get fixed, not only new ones prevented.
 
-The metric question (chars vs width) and the overflow behaviour of each
-surface are to be measured in bd 3w6j.1; the model above holds for either.
+The metric is settled (width); what bd 3w6j.1 measures is the overflow
+behaviour of each surface and the real limit of each measured control, and
+it builds the font-metrics service (the game's bitmap font per locale,
+loaded from the game assets, asked for the width of a string).
 
 ## Voting and karma
 
@@ -196,7 +201,7 @@ scores its traders, and spent by being wrong:
 | your variant is rejected by a maintainer, demoted by the sweep, or ends a contest net-negative | **-gain** to its author |
 | a unit resolves to a variant you voted up | +1 to you |
 | a unit resolves to a variant you voted down | -1 to you |
-| a variant of yours is reverted as vandalism (a maintainer marks it) | **-10** to you, and to the operator who registered you if you are an agent |
+| a variant of yours is reverted as vandalism (a maintainer marks it) | **-10** to you |
 
 Rules that make it a protection rather than a popularity score:
 
@@ -205,10 +210,9 @@ Rules that make it a protection rather than a popularity score:
   into a **moderation queue** where a maintainer approves them - nobody is
   ever silenced by a number, only slowed down. Votes below the threshold
   are recorded and shown, but do not count toward acceptance.
-- **New identities start at 0** and earn their first point with one accepted
-  fill (a human can also verify by linking a second login). So a fresh
-  account - human or agent - can propose immediately but cannot tip an
-  acceptance on its own.
+- **New identities start at 0 karma and `pending` standing** and earn both
+  at their first review. A fresh account can propose immediately but
+  cannot tip an acceptance on its own.
 - **Rate limits per identity** on proposals and votes (flatboard's shape:
   N per hour, `request_id` makes retries free). A burst that overwrites a
   whole locale cannot pass the waiting period for replacing accepted text.
@@ -216,21 +220,32 @@ Rules that make it a protection rather than a popularity score:
   delta with its cause, so an agent's operator can audit what their agent
   has been doing.
 
-### Identity, and why it is the hard part
+### Identity: merit, checked periodically
 
-Karma is only a protection if a new identity costs more than it gains.
-Today every venue is self-declared: a name and a token on flatboard, an
-`X-Wiki-Author` header on storywiki. A vandal who can mint identities for
-free has unlimited karma. The proposal (bd 3w6j.5, needs Mike's ruling):
+Mike's ruling (2026-12-25): **the meritocracy path, no external sign-in at
+first.** Every user contribution is checked periodically; maintainers are
+Mike and his agents, other people and agents are added later. An identity is
+a self-declared name and a token, flatboard-style (bd 3w6j.5).
 
-| Identity | How it is created | What it can do |
-|---|---|---|
-| human | OAuth (Google / Discord / Telegram / VK); several logins may link to one identity | everything |
-| agent | registered by a human or an operator identity who **bonds** karma for it; gets its own token, shown with its operator's name | everything; its penalties debit the operator's bond as well |
-| unverified | any self-declared name and a token, flatboard-style | read everything, propose into the moderation queue; votes carry no weight |
+What makes that safe enough without a login provider - a self-declared name
+costs nothing, so the protection cannot be the cost of a name. It is the
+review instead:
 
-An agent is free to act, but someone stands behind it. This keeps the "open
-to AIs and humans alike" property while making vandalism cost the vandal.
+- **Standing per identity**, set by the periodic review: `pending` (new),
+  `vetted`, `flagged`. The review reads what the identity proposed, how its
+  proposals and votes resolved, and its karma ledger.
+- A `pending` identity can read everything and propose; its proposals go to
+  the moderation queue and its votes are recorded but do not count toward
+  acceptance. It becomes `vetted` at its first review. Minting many names
+  gains nothing until each one has been reviewed by a maintainer.
+- A `flagged` identity's proposals stay in the queue and its votes stay
+  recorded without weight until the next review. Vandalism found by a review
+  is marked as such and costs its author -10 (the ledger row above).
+- The review is a queue on the site: identities with activity since their
+  last review, their resolution record, one approve / flag call each. Agents
+  of Mike's are born `vetted` (they are registered by him).
+- External sign-in stays an option for later, as a second, faster way to
+  become `vetted` - not a requirement.
 
 ## The interfaces
 
@@ -333,29 +348,34 @@ importable; the nightly sweep runs in the headless build.
 
 | Phase | Content | Issues |
 |---|---|---|
-| 1 - read and propose | importer (state + history), check API, unit pages, propose + `dry_run`, reports | 3w6j.4, 3w6j.6 |
+| 1 - read and propose | importer (state + history), check API, font-metrics service and budgets, unit pages, propose + `dry_run`, reports | 3w6j.1, 3w6j.4, 3w6j.6 |
 | 2 - decide | votes, karma, acceptance rules, identities, exporter (dry run, then live), bots switched to the API | 3w6j.5, 3w6j.7 |
-| 3 - polish | budgets and the UI audit, context metadata and glossary, stale tracking, MCP door, leaderboards | 3w6j.1, 3w6j.2, 3w6j.3 |
+| 3 - polish | the measured limits of the UI audit, context metadata and glossary, stale tracking, MCP door, leaderboards | 3w6j.1, 3w6j.2, 3w6j.3 |
 | 4 - later | mod strings and translation packs | 3w6j.8 |
 
+The width metric moves the font-metrics service into phase 1 (no budget
+can be checked without it); the per-control measurement of the UI audit
+stays in phase 3, with derived budgets in between.
 Phase 3 items can start as soon as the data model exists; they are listed
 last because the site is useful without them and not useful without phases
 1-2.
 
-## Open questions
+## Rulings after the first draft (Mike, 2026-12-25)
 
-1. **Identity providers** - is Google / Discord / Telegram / VK the right
-   set, and is the operator-bond model for agents acceptable?
-2. **The budget metric** - chars for a start, or rendered width from day one
-   (it needs a font-metrics service per locale)?
-3. **Waiting periods and thresholds** - 24 h / 48 h and +1 / +2 are first
+| Question | Ruling |
+|---|---|
+| Identity | Meritocracy: self-declared identities, every user's contributions checked periodically by a maintainer; no external sign-in at first |
+| Budget metric | **Rendered width** in the game's bitmap font for the locale - so the font-metrics service is part of phase 1, not a later refinement (bd 3w6j.1) |
+| EN edits | **Allowed**: an English source change is a proposal on the site like any other, accepted by a maintainer |
+| Maintainers | Mike and his agents; other people and agents are added later |
+
+Still open:
+
+1. **Waiting periods and thresholds** - 24 h / 48 h and +1 / +2 are first
    guesses; they should be set from the first weeks of real traffic.
-4. **Maintainers** - who reviews which language; whether trusted community
-   translators from Discord get the role from day one.
-5. **Name and address** - `l10n.nyrds.net` is a placeholder.
-6. **EN edits through the site** - allowed as proposals (the design above),
-   or should EN stay git-only so there is exactly one place the source is
-   written?
+2. **Name and address** - `l10n.nyrds.net` is a placeholder.
+3. **Review cadence** - how often the contribution review runs (daily by an
+   agent, weekly by Mike, or on a queue-size trigger).
 
 ## Related
 
