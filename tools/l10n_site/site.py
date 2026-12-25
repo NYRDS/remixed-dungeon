@@ -37,15 +37,15 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # the pinned tools snapshot sits beside this file: <dir>/tools/nlg_keys.py
+# and <dir>/tools/l10n_site/checks.py (a repo checkout has the same shape
+# with <repo>/tools/ in place of <dir>/tools/)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _TOOLS = os.path.join(_HERE, "tools")
-if os.path.isdir(_TOOLS):
-    sys.path.insert(0, _TOOLS)
-else:  # running inside a repo checkout
-    sys.path.insert(0, os.path.dirname(_HERE))
+if not os.path.isdir(_TOOLS):  # running inside a repo checkout
     _TOOLS = os.path.dirname(_HERE)
 sys.path.insert(0, _HERE)
 sys.path.insert(0, _TOOLS)
+sys.path.insert(0, os.path.join(_TOOLS, "l10n_site"))
 
 import nlg_keys  # noqa: E402
 import checks    # noqa: E402
@@ -1249,10 +1249,11 @@ def do_activity(store, params):
     return {"events": [dict(r) for r in rows]}
 
 
-def do_export_state(store, params):
+def do_export_state(store, params, ident):
     """GET /api/export_state?token= (the exporter) - accepted state that
     changed since the last export, as android-xml-shaped data."""
-    ident = require_identity(store, params, {})
+    if ident is None:
+        ident = require_identity(store, params, {})
     if not is_maintainer(store, ident):
         raise ApiError(403, "not_maintainer", "exporter action")
     langs = params.get("langs", "")
@@ -2194,7 +2195,7 @@ object; token goes in <code>params.token</code>. Example:</p>
                 return 200, "application/xml; charset=utf-8", data
             return j(data)
         if ep == "export_state":
-            return j(do_export_state(store, params))
+            return j(do_export_state(store, params, ident))
         if ep == "review":
             if not is_maintainer(store, ident):
                 raise ApiError(403, "not_maintainer", "review is a maintainer view")
@@ -2454,6 +2455,9 @@ def mcp_call(store, method, params, ident, handler):
         return do_activity(store, params)
     if method == "terminology":
         return do_terminology(store, params)
+    if method == "source_sync":
+        return with_idempotency(store, params, ident,
+                                lambda: do_source_sync(store, params, ident))
     raise ApiError(404, "no_method", f"unknown mcp method {method}")
 
 

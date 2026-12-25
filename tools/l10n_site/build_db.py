@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS units(
   key TEXT, lang TEXT, accepted TEXT, status TEXT,
   stale_since INT, en_source TEXT, state_ts INT, PRIMARY KEY(key, lang));
 CREATE INDEX IF NOT EXISTS units_status ON units(lang, status);
+CREATE INDEX IF NOT EXISTS units_accepted ON units(accepted);
 CREATE TABLE IF NOT EXISTS votes(
   unit_key TEXT, unit_lang TEXT, variant TEXT, identity TEXT, dir INT, ts INT,
   PRIMARY KEY(identity, variant));
