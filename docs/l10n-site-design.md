@@ -74,9 +74,10 @@ Rules that follow from the model:
   the NLG rounds: deleting a stored form is not a fix.)
 - **One accepted variant per unit**, always. Replacing it is an acceptance
   event, not an overwrite, so rollback to any earlier variant is one call.
-- **The EN value is a unit too** (locale `en`), edited by developers in git.
-  Its revisions are `Source` rows. An EN edit through the site is allowed as
-  a proposal (a typo fix, for instance) and is accepted by a maintainer only.
+- **The EN value is a unit too** (locale `en`), owned by the developers.
+  On the site English takes **suggestions only**; every other language takes
+  **editing** (Mike's ruling, 2026-12-25, table in Voting). EN revisions
+  made in git are `Source` rows.
 
 Unit states: `missing` - `proposed` - `accepted` - `stale` (accepted, but the
 EN source changed since) - `contested` (accepted variant has a net-negative
@@ -177,18 +178,42 @@ loaded from the game assets, asked for the width of a string).
   protection against bad actors is karma (who is allowed to act), not a
   hidden weight. A weighted score (`w = clamp(1 + log(1 + karma/50), 0, 3)`)
   is a tuning knob to try after the first weeks of real data.
-- **Filling a missing unit** (nothing accepted yet): accepted as soon as the
-  report has no `error`, score >= +1 from one other identity, and no
-  downvote in the last 24 h.
-- **Replacing an accepted translation**: accepted when score >= +2 from two
-  distinct identities and no downvote in the last 48 h.
+English and the other languages do not work the same way (Mike's ruling,
+2026-12-25):
+
+| | English (`en`) | Every other language |
+|---|---|---|
+| What a submission is | a **suggestion** | an **edit** |
+| Becomes accepted | when a maintainer accepts it | on save, by a `vetted` identity, when the report has no `error` |
+| Needs a vote | no - the maintainer's call | only to settle a disagreement (below) |
+| Author karma | +1 when accepted, -1 when rejected | +gain when accepted |
+
+- **Editing a translation** works like a wiki edit: a `vetted` identity
+  saves a new text, it becomes the accepted variant at once, and the
+  previous text stays in the history as its parent. Nothing waits for a
+  vote; the waiting period below applies only to disputes.
+- **A `warning` in the report** (a budget overflow on a wrapping surface, a
+  spell-check hit) still stores the edit as proposed and asks a maintainer
+  to accept it.
+- **Disputes are what votes are for.** Anyone may add a challenger variant
+  to a unit or downvote the accepted one:
+  - a downvote makes the unit `contested` - the page shows the accepted text
+    and the leading challenger side by side;
+  - a challenger replaces the accepted text when score >= +2 from two
+    distinct identities and no downvote in the last 48 h;
+  - a contested unit with no winning challenger after 7 days returns to
+    `accepted`, and the dispute stays in the history.
+- **Voting on the challenge** earns or costs karma exactly as in the table
+  below: an accepted challenger rewards its author and upvoters, a failed
+  one costs them. So a bad edit is corrected by the next editor, and
+  repeated bad edits show in the ledger and in the periodic review.
 - A downvote on the accepted variant makes the unit `contested`: the page
   shows the accepted text and the leading challenger side by side until one
   of them wins.
 - A **maintainer** (per language; Mike for every language by default) can
   accept or reject anything with a reason. Every override is an event in the
   history.
-- Generated families do not take votes.
+- Generated families take neither edits nor votes.
 
 ### Karma
 
@@ -197,8 +222,8 @@ scores its traders, and spent by being wrong:
 
 | Event | Delta to whom |
 |---|---|
-| your variant is accepted | **+gain** to its author (by family: plain +1, printf or template +2, stored form or agreement variant +3, an EN source edit +1) |
-| your variant is rejected by a maintainer, demoted by the sweep, or ends a contest net-negative | **-gain** to its author |
+| your variant is accepted | **+gain** to its author (by family: plain +1, printf or template +2, stored form or agreement variant +3, an EN suggestion +1) |
+| your variant is rejected by a maintainer, demoted by the sweep, or loses a contest | **-gain** to its author |
 | a unit resolves to a variant you voted up | +1 to you |
 | a unit resolves to a variant you voted down | -1 to you |
 | a variant of yours is reverted as vandalism (a maintainer marks it) | **-10** to you |
@@ -366,8 +391,15 @@ last because the site is useful without them and not useful without phases
 |---|---|
 | Identity | Meritocracy: self-declared identities, every user's contributions checked periodically by a maintainer; no external sign-in at first |
 | Budget metric | **Rendered width** in the game's bitmap font for the locale - so the font-metrics service is part of phase 1, not a later refinement (bd 3w6j.1) |
-| EN edits | **Allowed**: an English source change is a proposal on the site like any other, accepted by a maintainer |
+| EN edits | English takes **suggestions only**, accepted by a maintainer; every other language takes **editing** |
 | Maintainers | Mike and his agents; other people and agents are added later |
+
+A later clarification the same day: for **English only suggestions are
+allowed, for other languages editing** - the table in Voting.
+
+My reading of "editing", to be confirmed: a vetted identity's edit is
+accepted on save with no vote, votes settle disagreements only, and an
+unvetted identity's edit waits in the moderation queue.
 
 Still open:
 
