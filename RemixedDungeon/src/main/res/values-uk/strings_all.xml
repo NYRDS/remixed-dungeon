@@ -330,21 +330,21 @@
     <string name="BlackSkull_Info">Маленький обсидіановий череп. Він був джерелом сили Некрополісу, але, після поразки ліча, втратив їх. Однак коли ти тримаєш його в руках, тебе навідує чужа думка: \&quot;він жадає\&quot;.</string>
     <string name="BlackSkull_Info_Awakened">Череп дихає силою, видно як вона ллється крізь його порожні зіниці. Тримаючи його в руках ти чуєш жахливий голос: \&quot;Смерть крокує\&quot;.</string>
     <string name="BlackSkull_Name">чорний череп</string>
-    <string name="BlackSkull_Name_Gen">чорного черепа</string>
     <string name="BlackSkull_Name_Awakened">пробуджений чорний череп</string>
+    <string name="BlackSkull_Name_Gen">чорного черепа</string>
     <string name="BlackSkull_Ressurrect">Чорний череп відродив вмерлого монстра тобі в прислугу!</string>
     <string name="Blacksmith_Blood1">Агов, людинка! Хочеш бути чимось корисним, га?  Візьми цю кірку, та зарубай нею _кажана_, аби вістря було у її крові. Скільки заплачу? Ти гляди який жадібний...
 Добре, добре, немає у мене грошей, але я можу запропонувати тобі свою майстерність. Вважай, що ти щасливчик, знайшов єдиного коваля в цій місцині.</string>
     <string name="Blacksmith_Completed">Ти гляди, повернувся... Краще пізно, ніж ніколи.</string>
     <string name="Blacksmith_Desc">Цей коваль-троль нічим не відрізняється від інших тролів: високий, сутулий, шкіра наче каміння за кольором і текстурою. Коваль користується не пропорційно маленькими інструментами.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Я зайнятий. Зникни!</string>
     <string name="Blacksmith_Gold1">Агов, людинка! Хочеш бути чимось корисним, га?  Візьми цю кірку, та наколупай мені _самородків чорного золота_, _штук 15_ буде досить. Скільки заплачу? Ти гляди який жадібний...
 Добре, добре, немає у мене грошей, але я можу запропонувати тобі свою майстерність. Вважай, що ти щасливчик, знайшов єдиного коваля в цій місцині.</string>
     <string name="Blacksmith_LooksBetter">твій {0} тепер виглядає краще</string>
     <string name="Blacksmith_Name">Троль-коваль</string>
-    <string name="Blacksmith_Name_Objective">Троля-коваля</string>
     <string name="Blacksmith_Name_Gen">Троля-коваля</string>
-    <string name="Blacksmith_Gender">masculine</string>
+    <string name="Blacksmith_Name_Objective">Троля-коваля</string>
     <string name="Blacksmith_Txt2">Ти що, знущаєшся з мене? Де моя кірка?!</string>
     <string name="Blacksmith_Txt3">Чорна золота руда. 15 шматків. Ну серйозно, невже це так важко?</string>
     <string name="Blacksmith_Txt4">Я сказав, що вістря має бути у крові кажана. Йди, йди!</string>
@@ -537,14 +537,14 @@
     <string name="CharAction_Taunt">дратувати</string>
     <string name="CharInfo_Level">Це істота: {1} рівня {0}.</string>
     <string name="Char_Defeat">{0} здолав {1:obj}</string>
-    <string name="Char_Defeat_n">{0} здолало {1:obj}</string>
     <string name="Char_Defeat_f">{0} здолала {1:obj}</string>
+    <string name="Char_Defeat_n">{0} здолало {1:obj}</string>
     <string name="Char_Hit">{0} вдарив {1:obj}</string>
-    <string name="Char_Hit_n">{0} вдарило {1:obj}</string>
     <string name="Char_Hit_f">{0} вдарила {1:obj}</string>
+    <string name="Char_Hit_n">{0} вдарило {1:obj}</string>
     <string name="Char_Kill">{0} вбив тебе</string>
-    <string name="Char_Kill_n">{0} вбило тебе</string>
     <string name="Char_Kill_f">{0} вбила тебе </string>
+    <string name="Char_Kill_n">{0} вбило тебе</string>
     <string name="Char_Name">монстр</string>
     <string name="Char_Name_Objective">монстра</string>
     <string name="Char_OutParalysis">Біль звільняє {0:obj} від паралічу</string>
@@ -574,18 +574,16 @@
     <string name="Char_StaStunned_f">приголомшена</string>
     <string name="Char_StaVision">бачення</string>
     <string name="Char_Stole">{0} вкрав {1:obj} у {2:gen}!</string>
-    <string name="Char_Stole_n">{0} вкрало {1:obj} у {2:gen}!</string>
     <string name="Char_Stole_f">{0} викрав(-ла) {1:obj} у {2:gen}!</string>
+    <string name="Char_Stole_n">{0} вкрало {1:obj} у {2:gen}!</string>
     <string name="Char_YouMissed">{0} {1} від твоєї атаки</string>
     <string name="ChargrilledMeat_Info">Виглядає як пристойний біфштекс.</string>
     <string name="ChargrilledMeat_Name">смажене м\'ясо</string>
     <string name="CharmBuff_Info">Розум і тіло зачаровані!</string>
     <string name="CharmBuff_Name">Зачарований</string>
-    <string name="CurseItem_AlreadyCursed">Цей предмет вже проклятий!</string>
-    <string name="CurseItem_Cursed">Ти прокляв свій предмет {0:obj}!</string>
     <string name="CharmSpell_Cast">{0} закохнений.</string>
-    <string name="CharmSpell_Cast_n">{0} закохнене.</string>
     <string name="CharmSpell_Cast_f">{0} закохнена.</string>
+    <string name="CharmSpell_Cast_n">{0} закохнене.</string>
     <string name="CharmSpell_Info">Кожен заслуговує на трішку кохання, чи не так?</string>
     <string name="CharmSpell_Name">Чар</string>
     <string name="Chasm_Chasm">Провалля</string>
@@ -722,6 +720,8 @@
     <string name="CurareDart_Info">Ці маленькі зловісні дротики не здатні завдати значної шкоди, проте можуть тимчасово паралізувати ворога.</string>
     <string name="CurareDart_Name">дротик з кураре</string>
     <string name="CurareDart_Name_Gen">дротика з кураре</string>
+    <string name="CurseItem_AlreadyCursed">Цей предмет вже проклятий!</string>
+    <string name="CurseItem_Cursed">Ти прокляв свій предмет {0:obj}!</string>
     <string name="DM300_Desc">Цю машину створено дворфами багато століть тому. Згодом вони почали замінювати машини големами, елементалями й навіть демонами. Що й призвело до загибелі їхньої цивілізації. Машини, на кшталт DM-300, призначені для будівельних та шахтарських функцій, проте, в разі необхідності, могли захищати місто.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">DM-300 ремонтує сам себе!</string>
@@ -996,9 +996,9 @@
     <string name="GasImmuneBuff_Name">Імунітет до газу</string>
     <string name="Ghost_Defense">ухилився</string>
     <string name="Ghost_Desc">Ти ледь можеш розгледіти привида. Він більше схожий на димку з сумним обличчям.</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name">Сумний привид</string>
     <string name="Ghost_Name_Gen">Сумного привида</string>
-    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">привидіння</string>
     <string name="Ghost_Rat1">Привіт, мандрівнику... Колись я був таким же як і ти - сильним та впевненим... Тепер я мертвий... Але не можу покинути це місце... Доки я не завершу свою помсту... Вбий за мене _огидного щура_, який позбавила мене життя...</string>
     <string name="Ghost_Rat2">Прошу... Допоможи мені... Здолай цю тварюку...</string>
@@ -1081,8 +1081,8 @@
     <string name="Haste_Info">Поспіх дозволяє рухатися з надзвичайною швидкістю, через що все навколо здається нерухомим. Такий поспіх споживає багато енергії, тому використовувати його можна лише короткий проміжок часу.\n\nДосвідчені майстри здатні залишатися в стані поспіху довше.</string>
     <string name="Haste_Name">Неймоверний поспіх</string>
     <string name="Heal_Cast">{0} загоєно.</string>
-    <string name="Heal_Cast_n">{0} загоєно.</string>
     <string name="Heal_Cast_f">{0} загоєна.</string>
+    <string name="Heal_Cast_n">{0} загоєно.</string>
     <string name="Heal_Info">Досить корисне закляття у Підземеллі, правда?</string>
     <string name="Heal_Name">Зцілення</string>
     <string name="HealerNPC_Desc">Цей старий схожий на того, хто міг би займатись виробництвом чарівних паличок.</string>
@@ -1109,15 +1109,15 @@
     <string name="HeartOfDarkness_Name">Серце темряви</string>
     <string name="HeartOfDarkness_Name_Gen">Серця темряви</string>
     <string name="Hedgehog_Desc">Їжак стурбовано озирається по сторонах.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Я запізнююсь, Я жахливо запізнююсь...</string>
     <string name="Hedgehog_Info1">Ти також шукаєш ведмедика?</string>
     <string name="Hedgehog_Info2">Як там конячка в тумані?</string>
     <string name="Hedgehog_Info3">А ти полюбляєш чай з малиновим варенням?</string>
     <string name="Hedgehog_Info4">Візьми цей пиріжок</string>
     <string name="Hedgehog_Name">їжак</string>
-    <string name="Hedgehog_Name_Objective">їжака</string>
     <string name="Hedgehog_Name_Gen">їжака</string>
-    <string name="Hedgehog_Gender">masculine</string>
+    <string name="Hedgehog_Name_Objective">їжака</string>
     <string name="HeroClass_Doctor">Чумний Доктор</string>
     <string name="HeroClass_Elf">ельф</string>
     <string name="HeroClass_ElfPerks_0">Ельфи починаються з 15 пунктами здоров\'я та 9 пунктами сили.</string>
@@ -1287,14 +1287,15 @@
     <string name="Ignite_Info">Запалює обрану клітинку. Використовується для підпалу трави, персонажів та об\'єктів.</string>
     <string name="Ignite_Name">Запалювання</string>
     <string name="ImpShopkeeper_Desc">Біси - нижчі демони. Вони не славляться своєю силою чи магічною могутністю, але достатньо розумні та охочі до спілкування. Багато хто бісів надають перевагу жити та вести бізнес не з демонами.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Привіт, друже!</string>
     <string name="ImpShopkeeper_Name">амбітний біс</string>
-    <string name="ImpShopkeeper_Name_Objective">амбітного біса</string>
     <string name="ImpShopkeeper_Name_Gen">амбітного біса</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
+    <string name="ImpShopkeeper_Name_Objective">амбітного біса</string>
     <string name="Imp_Cya">Побачимося, %s!</string>
     <string name="Imp_Defense">ухилився</string>
     <string name="Imp_Desc">Біси - нижчі демони. Вони не славляться своєю силою чи магічною могутністю, але достатньо розумні та охочі до спілкування. Багато хто бісів надають перевагу жити не з демонами.</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Ти мандрівник? Обожнюю мандрівників! На них завжди можна покластися, якщо треба що-небудь вбити. Чи не так, га? За винагороду, звісно ж ;)
 В нашому випадку _големи_ дуже потребують свого вбивства. Дивись в чому справа, я хотів розпочати тут одну справу, але ці дурні големи заплутали всі карти! Ходячі шматки граніту не дуже товариські, такі справи! Тому прошу, прибий... скажімо, _6 големів_, і я в боргу не залишуся.</string>
     <string name="Imp_Golems2">Як триває твоє сафарі на големів?</string>
@@ -1303,9 +1304,8 @@
 В нашому випадку _монахи_ дуже потребують свого вбивства. Дивись в чому справа, я хотів розпочати тут одну справу, але ці фанатики самі нічого не купляють, ще й інших покупців лякають. Тому прошу, прибий... скажімо, _8 монахів_, і я в боргу не залишуся.</string>
     <string name="Imp_Monks2">О, ти гляди, не помер! Я знав, що твоє кунг-фу сильніше ;) Тільки не забудь зібрати з цих монахів жетони.</string>
     <string name="Imp_Name">амбітний біс</string>
-    <string name="Imp_Name_Objective">амбітного біса</string>
     <string name="Imp_Name_Gen">амбітного біса</string>
-    <string name="Imp_Gender">masculine</string>
+    <string name="Imp_Name_Objective">амбітного біса</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Кінчик дротика розрахований на те, аби надійно впитися в ціль, в той час як суміш, якою він змащений, охопить жертву полум\'ям.</string>
     <string name="IncendiaryDart_Name">вогняний дротик</string>
@@ -1411,7 +1411,7 @@
     <string name="Kusarigama_Gender">feminine</string>
     <string name="Kusarigama_Info">Ця зброя складається із серпа та грузила, пов\'язані між собою цепом.</string>
     <string name="Kusarigama_Name">касурігама</string>
-    <string name="Kusarigama_Name_Gen">касурігама</string>
+    <string name="Kusarigama_Name_Gen">касурігами</string>
     <string name="Kusarigama_Pull">ТЯГТИ</string>
     <string name="Larva_Desc">Личинка старого бога</string>
     <string name="Larva_Gender">feminine</string>
@@ -1730,6 +1730,16 @@
     <string name="Nightmare_Name">сонна мара</string>
     <string name="Nightmare_Name_Gen">сонної мари</string>
     <string name="Nightmare_Name_Objective">сонна мара</string>
+    <string name="Nlg_Points_few">{0} одиниці</string>
+    <string name="Nlg_Points_many">{0} одиниць</string>
+    <string name="Nlg_Points_one">{0} одиниця</string>
+    <string name="Nlg_StrPoints_few">{0} очка сили</string>
+    <string name="Nlg_StrPoints_many">{0} очок сили</string>
+    <string name="Nlg_StrPoints_one">{0} очко сили</string>
+    <string name="Nlg_Times_few">{0} рази</string>
+    <string name="Nlg_Times_many">{0} разів</string>
+
+    <string name="Nlg_Times_one">{0} раз</string>
     <string name="No_Valid_Cell">Поблизу немає необхідної клітинки.</string>
     <string name="OozeBuff_Info">Каустичний слиз роз\'їдає плотину!</string>
     <string name="OozeBuff_Name">Каустична Смола</string>
@@ -2337,10 +2347,10 @@
     <string name="Shopkeeper_Buy">Оберіть товар для придбання</string>
     <string name="Shopkeeper_BuyPrompt">Подивимося ваш інвентар</string>
     <string name="Shopkeeper_Desc">Цей трохи пухлий індивідуум більше підходить для торгівлі десь в міському кварталі, а ніж в підземеллі. Хоча, судячи по цінах, йому і тут непогано.</string>
-    <string name="Shopkeeper_Name">торговець</string>
-    <string name="Shopkeeper_Name_Objective">торговця</string>
-    <string name="Shopkeeper_Name_Gen">торговця</string>
     <string name="Shopkeeper_Gender">masculine</string>
+    <string name="Shopkeeper_Name">торговець</string>
+    <string name="Shopkeeper_Name_Gen">торговця</string>
+    <string name="Shopkeeper_Name_Objective">торговця</string>
     <string name="Shopkeeper_Sell">Обери предмет для продажу</string>
     <string name="Shopkeeper_SellPrompt">Я маю дещо на продаж</string>
     <string name="Shopkeeper_text">Ласкаво просимо до місцевого філіалу ПіксельМарт.\nЧим можу допомогти?</string>
@@ -2618,10 +2628,10 @@
     <string name="TownPortal_Name">Міський портал</string>
     <string name="TownScript_NeedWeapon">Я не піду до підземелля з голими рукам!\nМоже варто відвідати міський магазин, спершу?</string>
     <string name="TownShopkeeper_Desc">Цей чоловік - типовий крамар. Можеш не сумніватися, він вже знає тобі ціну.</string>
-    <string name="TownShopkeeper_Name">крамар</string>
-    <string name="TownShopkeeper_Name_Objective">крамаря</string>
-    <string name="TownShopkeeper_Name_Gen">крамаря</string>
     <string name="TownShopkeeper_Gender">masculine</string>
+    <string name="TownShopkeeper_Name">крамар</string>
+    <string name="TownShopkeeper_Name_Gen">крамаря</string>
+    <string name="TownShopkeeper_Name_Objective">крамаря</string>
     <string name="TownShopkeeper_Objective">крамар</string>
     <string name="TownsfolkMovieNPC_Desc">Один із місцевих. Попри те, що це явно простолюдин, його одяг виглядає досить коштовно</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2701,10 +2711,10 @@
     <string name="WandMaker_Desc">Цей старий, але міцний на вигляд чолов\'яга виглядає трохи стурбованим. Його оточує силовий щит.</string>
     <string name="WandMaker_Dust1">О, який приємний сюрприз, зустріти гідну людину в такій місцині! Я прийшов сюди в пошуках рідкісного інгредієнту, _трупного пилу_. Її можна зібрати з залишків кісток, яких тут вистачає. Як людина, яка знається на магії, я непогано даю ради місцевим монстрам, але заблукати для мене - раз плюнути, от сором, чесне слово. Чи не допоможеш старій людині? Я готовий оплатити твій час однією зі своїх чарівних паличок.</string>
     <string name="WandMaker_Dust2">Як наші пильні справи, %s? Я б в першу чергу оглянув купи кісток.</string>
-    <string name="WandMaker_Name">старий майстер</string>
-    <string name="WandMaker_Name_Objective">старого майстера</string>
-    <string name="WandMaker_Name_Gen">старого майстера</string>
     <string name="WandMaker_Gender">masculine</string>
+    <string name="WandMaker_Name">старий майстер</string>
+    <string name="WandMaker_Name_Gen">старого майстера</string>
+    <string name="WandMaker_Name_Objective">старого майстера</string>
     <string name="WandMaker_RotberryDesc">Ягоди з цього куща мають солодкуватий присмак, присмак смерті.</string>
     <string name="WandMaker_RotberryInfo">Насіння випускає рев, який луною несеться по підземеллю!</string>
     <string name="WandMaker_RotberryName">Гнилівка</string>
@@ -2994,8 +3004,8 @@
     <string name="WndMovieTheatre_Thank_You">Дякуємо за участь!</string>
     <string name="WndMovieTheatre_Title">Кінотеатр</string>
     <string name="WndMovieTheatre_Watch">Переглянути рекламу</string>
-    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_Title">Виберіть улюбленця</string>
     <string name="WndPlayGames_BackupProgress">Зберегти ігровий поступ</string>
     <string name="WndPlayGames_Connecting">Підключення до Google Play Ігри, будь ласка, зачекайте</string>
@@ -3820,13 +3830,4 @@
 
 
 
-    <string name="Nlg_Points_one">{0} одиниця</string>
-    <string name="Nlg_Points_few">{0} одиниці</string>
-    <string name="Nlg_Points_many">{0} одиниць</string>
-    <string name="Nlg_StrPoints_one">{0} очко сили</string>
-    <string name="Nlg_StrPoints_few">{0} очка сили</string>
-    <string name="Nlg_StrPoints_many">{0} очок сили</string>
-    <string name="Nlg_Times_one">{0} раз</string>
-    <string name="Nlg_Times_few">{0} рази</string>
-    <string name="Nlg_Times_many">{0} разів</string>
 </resources>

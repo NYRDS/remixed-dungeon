@@ -49,11 +49,13 @@
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">De oplossing op de punt van deze pijl zal iedereen veranderen in een gedachtenloze, genadeloze berzerker.</string>
     <string name="AmokArrow_Name">Amok-pijl</string>
+    <string name="AmokArrow_Name_Indef">een Amok-pijl</string>
     <string name="AmokBuff_Info">Voel de amok, die het leven neemt van de ongelukkigen.</string>
     <string name="AmokBuff_Name">Amok</string>
     <string name="AmokDart_Gender">masculine</string>
     <string name="AmokDart_Info">De oplossing op de punt van deze dart zal iedereen veranderen in een gedachtenloze, genadeloze berzerker.</string>
     <string name="AmokDart_Name">Amok-dart</string>
+    <string name="AmokDart_Name_Indef">een Amok-dart</string>
     <string name="AmuletScene_Exit">Mijn taak hier is voltooid</string>
     <string name="AmuletScene_Stay">Ik ben er nog niet klaar mee</string>
     <string name="AmuletScene_Txt">Eindelijk houd je het in je handen, het Amulet van Yendor. Met zijn kracht kun je de wereld veroveren of vrede en voorspoed brengen of wat dan ook. In ieder geval zal je leven voor altijd veranderen en dit spel eindigt hier. Of je kunt nog even een gewone sterfelijke blijven.</string>
@@ -228,6 +230,7 @@
     <string name="BattleAxe_Gender">masculine</string>
     <string name="BattleAxe_Info">Het enorme staande hoofd van deze strijdbijl geeft een aanzienlijk gewicht achter elke slag.</string>
     <string name="BattleAxe_Name">slagbijl</string>
+    <string name="BattleAxe_Name_Indef">een slagbijl</string>
     <string name="Bee_Desc">Ondanks hun kleine grootte beschermen bijen hun bijenkorst heftig. Ze leven echter niet lang.</string>
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">bij</string>
@@ -315,12 +318,12 @@
     <string name="Blacksmith_Blood1">Hey mens! Wil je nuttig zijn, he? Neem dezen hak en _dood een vleermuis_ mee, ik heb zijn bloed op de kop nodig. Wat bedoel je, hoe ik ga betalen? Je gierigaard...\nOk, ok, ik heb geen geld om te betalen, maar ik kan wat smeden voor je. Reken je gelukkig, ik ben de enigste smid in de buurt.</string>
     <string name="Blacksmith_Completed">Oh, je bent terug... Beter laat dan nooit.</string>
     <string name="Blacksmith_Desc">Deze trol-smeder lijkt op alle andere trollen: hij is lang en slank, en zijn huid lijkt op steen qua kleur en textuur. De trol-smeder werkt met onevenredig kleine gereedschappen.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Ik heb het druk. Wegwezen!</string>
     <string name="Blacksmith_Gold1">Hey mens! Wil je nuttig zijn, hé? Pak die houweel en ontgin voor me wat _donker gouderts_, _15 stukken_ zou genoeg moeten zijn. Wat bedoel je, hoe ga ik betalen? Je gierige...\nOké, oké, ik heb geen geld om te betalen, maar ik kan wat smeden voor je. Reken je gelukkig, ik ben de enige smid in de buurt.</string>
     <string name="Blacksmith_LooksBetter">je {0} ziet er nu zeker beter uit</string>
     <string name="Blacksmith_Name">trol-smid</string>
     <string name="Blacksmith_Name_Indef">een trol-smid</string>
-    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Maak je me voor gek? Waar is mijn pikhouweel?!</string>
     <string name="Blacksmith_Txt3">Donker gouderts. 15 stukken. Echt nu, is dat zo moeilijk?</string>
     <string name="Blacksmith_Txt4">Ik zei dat ik vleermuisbloed op de houweel nodig heb. Chop chop!</string>
@@ -366,6 +369,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Wanneer gegooid naar de vijand, zal deze platte, gebogen, houten projectile terugkeren naar de handen van de werper.</string>
     <string name="Boomerang_Name">boemerang</string>
+    <string name="Boomerang_Name_Indef">een boemerang</string>
     <string name="Bounce_Txt">{0} van stuiteren</string>
     <string name="Bow_Info1">Dit is een afstandswapen. Het is nutteloos voor iedereen behalve elfen op zeer korte afstand. Met een boog uitgerust kun je pijlen afschieten.\n\n</string>
     <string name="Bowknot_Info">Een mooie, roze, glinsterende strik vastgemaakt in een knoop aan een haarspeld.</string>
@@ -463,9 +467,11 @@
     <string name="ChaosBlade_Gender">masculine</string>
     <string name="ChaosBlade_Info">Een eenhandig zwaard van pure chaos. Het groeit met gevechten zoals zijn tweehandige broer, maar langzamer en tot een lager potentieel — waardoor je linkerhand vrij blijft voor een schild.</string>
     <string name="ChaosBlade_Name">chaoszwaard</string>
+    <string name="ChaosBlade_Name_Indef">een chaoszwaard</string>
     <string name="ChaosBow_Gender">masculine</string>
     <string name="ChaosBow_Info">Een vreselijke boog gevuld met de kracht van Chaos. Elke pijl die hij afschiet, draagt een stukje chaotische energie in zich. Maar als je mist...</string>
     <string name="ChaosBow_Name">chaosboog</string>
+    <string name="ChaosBow_Name_Indef">een chaosboog</string>
     <string name="ChaosCrystal_ArmorFused">De kristal smolt met jouw pantser en nam de chaosvorm aan.</string>
     <string name="ChaosCrystal_BladeFused">Het kristal absorber je wapen, en nam de vorm van een zwaard aan</string>
     <string name="ChaosCrystal_BowFused">De kristal absorbeert je boog en neemt de vorm van een Boog aan</string>
@@ -490,9 +496,11 @@
     <string name="ChaosStaff_Gender">masculine</string>
     <string name="ChaosStaff_Info">Een staf doordrenkt met de Kracht van de Chaos! Waar kan een magiër nog van dromen — of bang voor zijn?</string>
     <string name="ChaosStaff_Name">chaosstaf</string>
+    <string name="ChaosStaff_Name_Indef">een chaosstaf</string>
     <string name="ChaosSword_Gender">masculine</string>
     <string name="ChaosSword_Info">De kling van dit zwaard is gemaakt van puur chaos en vibreert soms licht. De grote krachten, die in dit wapen verborgen liggen, kunnen bijna alles in twee snijden. Echter, grote vaardigheid is nodig om de machtige kracht van het wapen te beheersen.</string>
     <string name="ChaosSword_Name">chaoszwaard</string>
+    <string name="ChaosSword_Name_Indef">een chaoszwaard</string>
     <string name="CharAction_Charm">betoveren</string>
     <string name="CharAction_Expel">uitdrijven</string>
     <string name="CharAction_Give">geven</string>
@@ -567,6 +575,7 @@
     <string name="Claymore_Gender">masculine</string>
     <string name="Claymore_Info">Dit massieve zwaard zou in staat moeten zijn om door alles heen te snijden.</string>
     <string name="Claymore_Name">Claymore</string>
+    <string name="Claymore_Name_Indef">een Claymore</string>
     <string name="CloakBuff_Info">Een donkere mantel verhult je in de schaduw, waardoor je minder zichtbaar bent voor vijanden.</string>
     <string name="CloakBuff_Name">Verguld</string>
     <string name="CloakSpell_EnemiesNearby">Je kunt niet in de schaduwen stappen terwijl er vijanden in de buurt zijn.</string>
@@ -615,12 +624,15 @@
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">Gewone houten pijl met een ijzeren punt.</string>
     <string name="CommonArrow_Name">pijl</string>
+    <string name="CommonArrow_Name_Indef">een pijl</string>
     <string name="CompositeCrossbow_Gender">masculine</string>
     <string name="CompositeCrossbow_Info">Deze versterkte handboog bewijst een efficiënter instrument te zijn dan zijn houten tegenhanger.</string>
     <string name="CompositeCrossbow_Name">Samengestelde kruisboog</string>
+    <string name="CompositeCrossbow_Name_Indef">een Samengestelde kruisboog</string>
     <string name="CompoundBow_Gender">masculine</string>
     <string name="CompoundBow_Info">Pijlen afgevuurd met deze samengestelde boog richten enorme schade aan en hebben een betere nauwkeurigheid dan een houten boog, ten koste van wat snelheid.</string>
     <string name="CompoundBow_Name">compogite boog</string>
+    <string name="CompoundBow_Name_Indef">een compogite boog</string>
     <string name="ConcreteBlock_Description">Het lijkt erop dat voor het duwen van dit blok %d punten kracht nodig zijn.</string>
     <string name="ConcreteBlock_Name">Zwaar betonnen blok</string>
     <string name="ConfusionGas_Info">Hier zweeft een wolk verwarrend gas.</string>
@@ -648,6 +660,7 @@
     <string name="CurareDart_Gender">masculine</string>
     <string name="CurareDart_Info">Deze kwaadaardige kleine dartpijlen doen niet veel schade, maar kunnen het doelwit verlammen, waardoor het voor enige tijd hulpeloos en onbeweeglijk blijft.</string>
     <string name="CurareDart_Name">curare pijl</string>
+    <string name="CurareDart_Name_Indef">een curare pijl</string>
     <string name="DM300_Desc">Deze machine werd enkele eeuwen geleden door de Dwergen gemaakt. Later begonnen de Dwergen machines te vervangen door golems, elementalen en zelfs demonen. Uiteindelijk leidde dit tot het verval van hun beschaving. De DM-300 en vergelijkbare machines werden doorgaans gebruikt voor bouw en mijnbouw, en in sommige gevallen voor stadsverdediging.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">DM-300 herstelt zichzelf!</string>
@@ -659,6 +672,7 @@
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Info">Een eenvoudige ijzeren dolk met een goed versleten houten handvat.</string>
     <string name="Dagger_Name">dolk</string>
+    <string name="Dagger_Name_Indef">een dolk</string>
     <string name="Damage_Reduction">Schadevermindering</string>
     <string name="DarkGold_Info">Dit metaal heet donker niet vanwege zijn kleur (het verschilt niet van normaal goud), maar omdat het smelt in het daglicht, waardoor het op de oppervlakte nutteloos is.</string>
     <string name="DarkGold_Name">donker gouderts</string>
@@ -674,6 +688,7 @@
     <string name="Dart_Gender">masculine</string>
     <string name="Dart_Info">Deze eenvoudige metalen spikes zijn perfect gewogen om hun prooi nauwkeurig te doorboren.</string>
     <string name="Dart_Name">dart</string>
+    <string name="Dart_Name_Indef">een dart</string>
     <string name="DashSpell_Info">Das naar een aangewezen richting terwijl je met vijanden botst, schade toebrengend en verstommeling veroorzakend.</string>
     <string name="DashSpell_Name">Das</string>
     <string name="DashSpell_OnSelf">Ik kan niet ter plekke een sprint maken.</string>
@@ -793,9 +808,11 @@
     <string name="ElvenBow_Gender">masculine</string>
     <string name="ElvenBow_Info">Een uitzonderlijk voorbeeld van elvenvakmanschap. Het is duidelijk effectiever en nauwkeuriger dan een gewone houten boog.</string>
     <string name="ElvenBow_Name">elfenboog</string>
+    <string name="ElvenBow_Name_Indef">een elfenboog</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Dit wapen is gemaakt van een speciaal metalen legering, wat het veel lichter maakt in vergelijking met een gewone dolk.</string>
     <string name="ElvenDagger_Name">elfen dolk</string>
+    <string name="ElvenDagger_Name_Indef">een elfen dolk</string>
     <string name="EncumbranceBuff_CharAct_1">Ik ben niet sterk genoeg om {0} goed te hanteren.</string>
     <string name="EncumbranceBuff_CharAct_2">Deze {0} is te zwaar voor mij om effectief te gebruiken.</string>
     <string name="EncumbranceBuff_CharAct_3">Ik moet aan mijn kracht werken voordat ik {0} kan gebruiken.</string>
@@ -851,6 +868,7 @@
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Deze pijl lijkt op een gewone, behalve dat het uiteinde een warm rood licht straalt.</string>
     <string name="FireArrow_Name">vuurpijl</string>
+    <string name="FireArrow_Name_Indef">een vuurpijl</string>
     <string name="FireElemental_Desc">Wandelende vuurelementalen zijn een bijproduct van het oproepen van grotere entiteiten. Van nature zijn ze te chaotisch om te worden beheerst, zelfs niet door de machtigste demonoloog.</string>
     <string name="FireElemental_Gender">masculine</string>
     <string name="FireElemental_Name">vuurelementair</string>
@@ -878,6 +896,7 @@
     <string name="FrostArrow_Gender">feminine</string>
     <string name="FrostArrow_Info">Je voelt een ijskoude aura uit de pijlpunt komen.</string>
     <string name="FrostArrow_Name">vorstpijl</string>
+    <string name="FrostArrow_Name_Indef">een vorstpijl</string>
     <string name="FrostAuraBuff_Info">Vorst omringt het lichaam, wat alles in de buurt vertraagt.</string>
     <string name="FrostAuraBuff_Name">Vroren Aura</string>
     <string name="FrostBuff_Info">Vastbevroren, waardoor geen enkele actie mogelijk is.</string>
@@ -907,9 +926,9 @@
     <string name="GasImmuneBuff_Name">Gasimmuniteit</string>
     <string name="Ghost_Defense">ontweek</string>
     <string name="Ghost_Desc">De geest is nauwelijks zichtbaar. Het lijkt op een vormloze vlek van zwak licht met een droevig gezicht.</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name">droevige geest</string>
     <string name="Ghost_Name_Indef">een droevige geest</string>
-    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">geest</string>
     <string name="Ghost_Rat1">Hallo avonturier... Ik was ooit als jij - sterk en vol vertrouwen... En nu ben ik dood... Maar ik kan deze plek niet verlaten... Niet voordat ik mijn wraak heb... Dood de _stinkende rat_, die mijn leven heeft genomen...</string>
     <string name="Ghost_Rat2">Alsjeblieft... Help me... Dood het onheil...</string>
@@ -918,6 +937,7 @@
     <string name="Glaive_Gender">feminine</string>
     <string name="Glaive_Info">Een polearm bestaande uit een zwaardblad aan het uiteinde van een paal.</string>
     <string name="Glaive_Name">gleve</string>
+    <string name="Glaive_Name_Indef">een gleve</string>
     <string name="GnollArmor_ACSpecial">DOMINEREN</string>
     <string name="GnollArmor_Info">Draagsters van het Gnome-Luitenant-kostuum zijn bekend om hun vermogen om zelfs de woestste monsters te overtuigen tot loyale dienaren van de Kroon.</string>
     <string name="GnollArmor_Name">gnol-luitenantpak</string>
@@ -927,6 +947,7 @@
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="GnollTamahawk_Info">Een traditionele Tomahawk gemaakt door Gnoll-meesters, waarbij elk clan zijn eigen unieke ontwerp heeft. Deze Tomahawk is iets lichter dan zijn tegenhangers.</string>
     <string name="GnollTamahawk_Name">gnoll tomahawk</string>
+    <string name="GnollTamahawk_Name_Indef">een gnoll tomahawk</string>
     <string name="Gnoll_BecomeGuardianDesc">Word een Wachter</string>
     <string name="Gnoll_BecomeWitchdoctorDesc">Word een Heksenmeester</string>
     <string name="Gnoll_Desc">Gnollen zijn hyena-achtige humanoïden. Ze wonen in riolen en kerkers, en trekken soms op naar het oppervlak om te plunderen. Gnol-verkenners zijn gewone leden van hun roedel, ze zijn niet zo sterk als bruten en niet zo intelligent als sjamanen.</string>
@@ -950,6 +971,7 @@
     <string name="GoldenSword_Gender">masculine</string>
     <string name="GoldenSword_Info">Normaal worden wapens gemaakt van zacht metaal zoals goud niet meer dan decoratie beschouwd. Toch lijkt dit zwaard prima in staat om door dingen heen te snijden.</string>
     <string name="GoldenSword_Name">gouden zwaard</string>
+    <string name="GoldenSword_Name_Indef">een gouden zwaard</string>
     <string name="Golem_Defense">geblokkeerd</string>
     <string name="Golem_Desc">De Dwergen probeerden hun kennis van mechanismen te combineren met hun nieuw gevonden kracht van elementaire binding. Ze gebruikten aardgeesten als de \&quot;ziel\&quot; voor de mechanische lichamen van golems, waarvan werd aangenomen dat ze het meest controleerbaar waren. Ondanks dit kon de kleinste fout in het ritueel een uitbraak veroorzaken.</string>
     <string name="Golem_Gender">masculine</string>
@@ -977,6 +999,7 @@
     <string name="Halberd_Gender">feminine</string>
     <string name="Halberd_Info">Een stokwapen met een bijl aan het uiteinde van de stok.</string>
     <string name="Halberd_Name">Helbaard</string>
+    <string name="Halberd_Name_Indef">een Helbaard</string>
     <string name="Halls_TileDescBookshelf">Boeken in oude talen smoren in het boekenkast.</string>
     <string name="Halls_TileDescStatue">De paal is gemaakt van echte menselijke schedels. Geweldig.</string>
     <string name="Halls_TileDescWater">Het ziet eruit als lava, maar het is koud en waarschijnlijk veilig om aan te raken.</string>
@@ -1002,14 +1025,17 @@
     <string name="HealthArrow_Gender">feminine</string>
     <string name="HealthArrow_Info">De punt van deze pijl is bedekt met een genezende drank.</string>
     <string name="HealthArrow_Name">Genezende pijl</string>
+    <string name="HealthArrow_Name_Indef">een Genezende pijl</string>
     <string name="HealthDart_Gender">masculine</string>
     <string name="HealthDart_Info">De punt van deze dart is bedekt met een genezende drank.</string>
     <string name="HealthDart_Name">Genezing dart</string>
+    <string name="HealthDart_Name_Indef">een Genezing dart</string>
     <string name="Heap_Mimic">Dit is een mimic!</string>
     <string name="HeartOfDarkness_Gender">neuter</string>
     <string name="HeartOfDarkness_Info">Het zwart pulserende hart van de Bedrieglijke Geest.</string>
     <string name="HeartOfDarkness_Name">Hart van de duisternis</string>
     <string name="Hedgehog_Desc">Die egel lijkt nerveus.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Ik ben laat, ik ben vreselijk laat...</string>
     <string name="Hedgehog_Info1">Zoek jij ook naar Beer?</string>
     <string name="Hedgehog_Info2">Hoe gaat het met Paard, daar, in de mist?</string>
@@ -1017,7 +1043,6 @@
     <string name="Hedgehog_Info4">Neem deze taart</string>
     <string name="Hedgehog_Name">egel</string>
     <string name="Hedgehog_Name_Indef">een egel</string>
-    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Pestdokter</string>
     <string name="HeroClass_Elf">elf</string>
     <string name="HeroClass_ElfPerks_0">Elven beginnen met 15 levenspunten en 9 krachtpunten.</string>
@@ -1185,13 +1210,14 @@
     <string name="Ignite_Info">Steekt de geselecteerde cel in brand. Kan worden gebruikt om gras, personages en objecten te verbranden.</string>
     <string name="Ignite_Name">Ontbranden</string>
     <string name="ImpShopkeeper_Desc">Imps zijn mindere demonen. Zij zijn niet bijzonder door hun kracht noch hun magisch talent. Maar ze zijn redelijk slim en sociaal, en veel imps prefereren om te leven en zaken te doen onder niet-demonen.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Hallo, vriend!</string>
     <string name="ImpShopkeeper_Name">ambitieze duiveltje</string>
     <string name="ImpShopkeeper_Name_Indef">een ambitieze duiveltje</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Tot ziens, %s!</string>
     <string name="Imp_Defense">ontweek</string>
     <string name="Imp_Desc">Imps zijn mindere demonen. Ze zijn niet bekend om hun kracht of hun magisch talent, maar ze zijn behoorlijk slim en gezellig. Veel imps wonen liever tussen niet-demonen.</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Ben jij een avonturier? Ik hou van avonturiers! Je kunt altijd op hen rekenen als iets gedood moet worden. Heb ik gelijk? Voor een beloning natuurlijk ;)\nIn mijn geval zijn het _golems_ die gedood moeten worden. Zie je, ik ga hier een klein zaakje beginnen, maar deze stomme golems zijn slecht voor zaken! Het is erg moeilijk om met wandelende granieten klompen te onderhandelen, vervloekt ze! Dus alsjeblieft, dood... laten we zeggen _6 van hen_ en de beloning is van jou.</string>
     <string name="Imp_Golems2">Hoe gaat het met je golem-safari?</string>
     <string name="Imp_Hey">Psst, %1$s!</string>
@@ -1199,10 +1225,10 @@
     <string name="Imp_Monks2">Oh, je leeft nog! Ik wist dat jouw kung-fu sterker is ;) Vergeet alleen niet om deze monnikentekens te pakken.</string>
     <string name="Imp_Name">ambitieus duiveltje</string>
     <string name="Imp_Name_Indef">een ambitieus duiveltje</string>
-    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">De punt van elke van deze darten is ontworpen om zich in het doel te boeren, terwijl de onstabiele stoffen aan de zijkant in heldere vlammen ontbranden.</string>
     <string name="IncendiaryDart_Name">brandpijl</string>
+    <string name="IncendiaryDart_Name_Indef">een brandpijl</string>
     <string name="InnKeeperNPC_Desc">De herbergier is trots op zichzelf.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
     <string name="InnKeeperNPC_Name">herbergier</string>
@@ -1251,6 +1277,7 @@
     <string name="Javelin_Gender">neuter</string>
     <string name="Javelin_Info">Deze metaalstaaf is uitgebalanceerd om de punt voorop te houden terwijl hij door de lucht vliegt naar zijn slachtoffer</string>
     <string name="Javelin_Name">javelin</string>
+    <string name="Javelin_Name_Indef">een javelin</string>
     <string name="Journal_Alchemy">Alchemieketel</string>
     <string name="Journal_Azuterron">Onbekende</string>
     <string name="Journal_Caged_Kobold">Kobold in een kooi</string>
@@ -1295,6 +1322,7 @@
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Een stuk ijzer gevormd om om de knokkels te passen.</string>
     <string name="Knuckles_Name">boksbeugel</string>
+    <string name="Knuckles_Name_Indef">een boksbeugel</string>
     <string name="KoboldIcemancer_Desc">Kobold IJsbezweerders waren de elite van de samenleving. Vooraanstaande krijgers, tovenaars en bovenal wetenschappers. Oude ijsmesters grepen de kunst van het bevelen over ijs, en creëerden complexe mechanismen versterkt met speciale spreuken.</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">%s\' ijskogel heeft je gedood...</string>
@@ -1313,6 +1341,7 @@
     <string name="Kusarigama_Gender">feminine</string>
     <string name="Kusarigama_Info">Dit wapen bestaat uit een zeis aan een metalen ketting met een zwaar ijzeren gewicht aan het andere uiteinde.</string>
     <string name="Kusarigama_Name">kusarigama</string>
+    <string name="Kusarigama_Name_Indef">een kusarigama</string>
     <string name="Kusarigama_Pull">TREKKEN</string>
     <string name="Larva_Desc">Larve van de Oude God</string>
     <string name="Larva_Gender">feminine</string>
@@ -1442,12 +1471,14 @@
     <string name="Longsword_Gender">masculine</string>
     <string name="Longsword_Info">Dit massieve zwaard brengt zware schade toe door bij elke slag zijn gewicht in te zetten.</string>
     <string name="Longsword_Name">langzwaard</string>
+    <string name="Longsword_Name_Indef">een langzwaard</string>
     <string name="Luck_Name_0">Gelukkig %s</string>
     <string name="Luck_Name_1">Gelukkig %s</string>
     <string name="Luck_Name_2">Gelukkig %s</string>
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">De ijzeren kop van dit wapen richt aanzienlijke schade aan.</string>
     <string name="Mace_Name">knots</string>
+    <string name="Mace_Name_Indef">een knots</string>
     <string name="MageArmor_ACSpecial">GESMOLTEN AARDE</string>
     <string name="MageArmor_Desc">Als een magi\u00ebr deze prachtige robe draagt, kan hij de spreuk \u0027Gemolten Aarde\u0027 spreken: alle vijanden in zijn zichtveld worden in brand gestoken en onbewegelijk gemaakt.</string>
     <string name="MageArmor_Name">magiër\'s robe</string>
@@ -1626,6 +1657,13 @@
     <string name="Nightmare_Name">nachtmerrie</string>
     <string name="Nightmare_Name_Indef">een nachtmerrie</string>
     <string name="Nightmare_Name_Objective">nachtmerrie</string>
+    <string name="Nlg_Points_one">{0} punt</string>
+    <string name="Nlg_Points_other">{0} punten</string>
+    <string name="Nlg_StrPoints_one">{0} krachtspunt</string>
+    <string name="Nlg_StrPoints_other">{0} krachtspunten</string>
+    <string name="Nlg_Times_one">{0} keer</string>
+    <string name="Nlg_Times_other">{0} keer</string>
+
     <string name="No_Valid_Cell">Er is geen geschikte cel in de buurt.</string>
     <string name="OozeBuff_Info">Bijtende slijm vreet het vlees weg!</string>
     <string name="OozeBuff_Name">Bijtend Slijk</string>
@@ -1649,6 +1687,7 @@
     <string name="ParalysisArrow_Gender">feminine</string>
     <string name="ParalysisArrow_Info">Deze pijl is bestreken met curare.</string>
     <string name="ParalysisArrow_Name">verlamende pijl</string>
+    <string name="ParalysisArrow_Name_Indef">een verlamende pijl</string>
     <string name="ParalysisBuff_Info">Volledig verlamd!</string>
     <string name="ParalysisBuff_Name">Verlamd</string>
     <string name="Paralysis_Name_0">Verdovende %s</string>
@@ -1678,6 +1717,7 @@
     <string name="Pickaxe_Info">Dit is een groot en stevig gereedschap om rotsen te breken. Het kan waarschijnlijk ook als wapen worden gebruikt.</string>
     <string name="Pickaxe_InsufficientStr">Niet genoeg kracht om te delven!</string>
     <string name="Pickaxe_Name">houweel</string>
+    <string name="Pickaxe_Name_Indef">een houweel</string>
     <string name="Pickaxe_NoVein">Er is geen donkergoudader in de buurt om te delven</string>
     <string name="Pickaxe_NothingToMine">Hier is niets om te delven!</string>
     <string name="Piercing_Name_0">Doorborend %s</string>
@@ -1759,6 +1799,7 @@
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Een druppel dodelijke gif schittert op de punt van deze pijl.</string>
     <string name="PoisonArrow_Name">giftige pijl</string>
+    <string name="PoisonArrow_Name_Indef">een giftige pijl</string>
     <string name="PoisonBuff_Info">Het lichaam wordt langzaam gedood door het gif!</string>
     <string name="PoisonBuff_Name">Vergiftigd</string>
     <string name="Poison_Death">Je stierf door vergif...</string>
@@ -1874,12 +1915,14 @@
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Een staf van hardhout, waarvan de uiteinden met ijzer beslagen zijn.</string>
     <string name="Quarterstaff_Name">vechtstaf</string>
+    <string name="Quarterstaff_Name_Indef">een vechtstaf</string>
     <string name="Quest_DarkGoldOre_full_name">donker gouderts</string>
     <string name="QuickSlot_SelectSlot">Selecteer een snelslot ervoor</string>
     <string name="QuickSlot_SelectedItem">Selecteer een item voor de quickslot</string>
     <string name="Quiver_Gender">masculine</string>
     <string name="Quiver_Info">Leren kogelhouder geschikt voor elke hoeveelheid pijlen</string>
     <string name="Quiver_Name">pijlhouder</string>
+    <string name="Quiver_Name_Indef">een pijlhouder</string>
     <string name="RabbitEars_Info">Er bestaat een bijgeloof dat konijnen geluk geboren worden en dat iemand die een deel van het dier verkrijgt, vergezeld zal worden door het geluk van het beest. Bij nader inzien klinkt het niet echt als geluk: gedood worden om je oren, waar versieringen van gemaakt zullen worden.</string>
     <string name="RabbitEars_Name">Konijnenoren</string>
     <string name="RaiseDead_Info">Poging om het laatst gedode wezen op te wekken (het ritueel vereist vrij vers materiaal). Bij het gebruik van deze duistere kunst, onthoud: bijna elk wezen kan worden opgewekt, maar niet ieders wil is gemakkelijk te buigen.</string>
@@ -2028,9 +2071,11 @@
     <string name="RubyBow_Gender">masculine</string>
     <string name="RubyBow_Info">Alleen de grootste bogenschutters kunnen deze robijnboog gebruiken. Bijna elke pijl doorboort de vijand, een groot gat in zijn lichaam achterlatend, maar extreme kracht is nodig om de boogteef te spannen.</string>
     <string name="RubyBow_Name">robijnboog</string>
+    <string name="RubyBow_Name_Indef">een robijnboog</string>
     <string name="RubyCrossbow_Gender">masculine</string>
     <string name="RubyCrossbow_Info">Dit dodelijke wapen is werkelijk een meesterwerk van dwergentechniek.</string>
     <string name="RubyCrossbow_Name">Robijnen kruisboog</string>
+    <string name="RubyCrossbow_Name_Indef">een Robijnen kruisboog</string>
     <string name="Rudolph_Info">Wat is er feestelijker dan een gloeiende rode neus? Samen met een gewei, natuurlijk.</string>
     <string name="Rudolph_Name">Rode neus en gewei</string>
     <string name="RunicSkull_Desc">Voor iets kunstmatig gemaakts lijkt deze schedel te veel op een echte. Je ziet ook een zwakke gloed om het heen.</string>
@@ -2041,6 +2086,7 @@
     <string name="SacrificialSword_Gender">masculine</string>
     <string name="SacrificialSword_Info">Op het eerste gezicht ziet deze verouderde bronsen zwaard, bedekt met patinavlekken, volledig nutteloos uit. Maar er sluimert een soort oude, archaïsche kracht in. Die kracht kan bijna elk wezen omtoveren tot een wil-loze slaaf. Men moet alleen de juiste manier vinden om ze te wekken...</string>
     <string name="SacrificialSword_Name">offerover zwaard</string>
+    <string name="SacrificialSword_Name_Indef">een offerover zwaard</string>
     <string name="SantaHat_Info">Niets zet je zo in de \&quot;Dungeoning\&quot; stemming als de rode zijden hoed van Santa, Heer van de Diepten.</string>
     <string name="SantaHat_Name">Hoed van Santa</string>
     <string name="ScaleArmor_Desc">De metalen schubben op een leren vest zorgen voor een flexibel, maar beschermend pantser.</string>
@@ -2211,9 +2257,9 @@
     <string name="Shopkeeper_Buy">Selecteer item om te kopen</string>
     <string name="Shopkeeper_BuyPrompt">Laat me je inventaris zien</string>
     <string name="Shopkeeper_Desc">Deze gevestigde man past beter in een handelswijk van een grote stad dan in een kerker. Zijn prijzen verklaren waarom hij er zo graag zakendoet.</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Name">winkelier</string>
     <string name="Shopkeeper_Name_Indef">een winkelier</string>
-    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Selecteer een item om te verkopen</string>
     <string name="Shopkeeper_SellPrompt">Ik heb spullen te verkopen</string>
     <string name="Shopkeeper_text">Welkom bij de lokale Pixel-Mart-filiaal.\nHoe kan ik u helpen?</string>
@@ -2222,12 +2268,14 @@
     <string name="ShortSword_Gender">masculine</string>
     <string name="ShortSword_Info">Dit zwaard is inderdaad vrij kort, slechts enkele centimeters langer dan een dolk.</string>
     <string name="ShortSword_Name">kort zwaard</string>
+    <string name="ShortSword_Name_Indef">een kort zwaard</string>
     <string name="ShortSword_NotBoomerang">je kunt een boemerang niet op deze manier upgraden</string>
     <string name="ShortSword_Reforged">je hebt de korte zwaard hersmeed om je {0:obj} te upgraden</string>
     <string name="ShortSword_Select">Selecteer een wapen om te verbeteren</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Stervormige metalen stukken met vlijmscherpe messen richten veel schade aan hun doelen aan. Ze kunnen met een zeer hoge snelheid worden geworpen.</string>
     <string name="Shuriken_Name">shuriken</string>
+    <string name="Shuriken_Name_Indef">een shuriken</string>
     <string name="Sign_CantRead">Je kunt het niet lezen.</string>
     <string name="SkeletonKey_Info">Deze sleutel ziet er serieus uit: het kopje is vormgegeven als een schedel. Waarschijnlijk kan hij een serieuze deur openen.</string>
     <string name="SkeletonKey_Name">skeletsleutel</string>
@@ -2262,15 +2310,18 @@
     <string name="SociologistNPC_Hi">Hallo!\nWil je deelnemen aan onze enquête?(Internettoegang is vereist)\nJouw mening telt!</string>
     <string name="SociologistNPC_InternetRequired">Sorry, maar zonder internettoegang kun je onze enquête niet invullen</string>
     <string name="SociologistNPC_Name">Socioloog</string>
+    <string name="SociologistNPC_Name_Indef">een Socioloog</string>
     <string name="SociologistNPC_Name_Objective">Socioloog</string>
     <string name="Sorrowmoss_Desc">Een Treurmospriem is een bloem (geen mos) met scheermesscherpe blaadjes, bedekt met een dodelijke gif.</string>
     <string name="Sorrowmoss_Name">Treurmos</string>
     <string name="SoulShard_Gender">masculine</string>
     <string name="SoulShard_Info">Het is een schervel afkomstig uit de resten van de Pot der Zielen. Het schittert met een mysterieuze kracht, misschien is er iemand die geïnteresseerd zou zijn in zoiets.</string>
     <string name="SoulShard_Name">zielenscherf</string>
+    <string name="SoulShard_Name_Indef">een zielenscherf</string>
     <string name="Spear_Gender">neuter</string>
     <string name="Spear_Info">Een slank houten stafje met een gescherpt ijzeren punt.</string>
     <string name="Spear_Name">speer</string>
+    <string name="Spear_Name_Indef">een speer</string>
     <string name="SpeedBuff_Info">Levenskracht en energie straalt uit het lichaam, en bewegingen voelen sneller dan normaal.</string>
     <string name="SpeedBuff_Name">Snelheid</string>
     <string name="SpellBook_Info">Het lijkt meer op een verzameling van verschillende pagina\'s die aan elkaar zijn genaaid, dan op een echt boek. Je zou er misschien iets van kunnen maken als je er genoeg aandacht aan besteedt.</string>
@@ -2285,6 +2336,7 @@
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Deze pantser is gemaakt van oude spinnep chitine en een soort kleding. Wat verrassend is, lijkt het nog steeds werkende spinnepklieren te bevatten. Als je de platen hard genoeg indrukt, schieten ze web uit. En getande zolen laten je vrij bewegen op dergelijke web.</string>
     <string name="SpiderArmor_Name">spinnenpantser</string>
+    <string name="SpiderArmor_Name_Indef">een spinnenpantser</string>
     <string name="SpiderCharm_Info">Deze exotische snuisterij is gehuld in een aura van mysterie. Wie weet wat er gebeurt met degene die hem draagt?</string>
     <string name="SpiderCharm_Name">Spinnenamuleet</string>
     <string name="SpiderCharm_Use">GEBRUIKEN</string>
@@ -2424,9 +2476,11 @@
     <string name="Sword_Gender">masculine</string>
     <string name="Sword_Info">Het vlijmscherpe stalen lemmet glanst op een geruststellende manier.</string>
     <string name="Sword_Name">zwaard</string>
+    <string name="Sword_Name_Indef">een zwaard</string>
     <string name="Tamahawk_Gender">masculine</string>
     <string name="Tamahawk_Info">Hoewel deze werpbijl niet zo zwaar is, vereist hij toch behoorlijk wat kracht om effectief te kunnen gebruiken.</string>
     <string name="Tamahawk_Name">tomahawk</string>
+    <string name="Tamahawk_Name_Indef">een tomahawk</string>
     <string name="TenguLiver_Info">Deze lever behoort aan een machtige vijand. Alleen door ernaar te kijken, nemen je instincten de overhand, en voel je de drang om het te consumeren.</string>
     <string name="TenguLiver_Name">Tengu Lever</string>
     <string name="Tengu_Desc">Tengu zijn leden van de oude moordenaarsclan, die ook Tengu heet. Deze moordenaars zijn bekend om hun uitgebreide gebruik van shurikens en vallen.</string>
@@ -2481,9 +2535,9 @@
     <string name="TownPortal_Name">Stadsportaal</string>
     <string name="TownScript_NeedWeapon">Ik ga niet wapenloos de dungeon in!\nMisschien is het de moeite waard om eerst de stads winkel te bezoeken?</string>
     <string name="TownShopkeeper_Desc">Deze kerel is een typische winkelier. Je ziet meteen dat hij je prijs al kent.</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Name">winkelier</string>
     <string name="TownShopkeeper_Name_Indef">een winkelier</string>
-    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">winkelier</string>
     <string name="TownsfolkMovieNPC_Desc">Een van de plaatselijke bewoners. Hoewel dit duidelijk een gewone burger is, zien die kleren er duur uit.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2560,9 +2614,9 @@
     <string name="WandMaker_Desc">Deze oude maar kerngezonde heer draagt een lichtelijk verwarde uitdrukking. Hij wordt beschermd door een magisch schild.</string>
     <string name="WandMaker_Dust1">Oh, wat een aangename verrassing om een fatsoenlijk mens te ontmoeten in zo\'n plaats! Ik ben hier gekomen voor een zeldzame ingrediënt - _lijkenstof_. Die kan verzameld worden van skeletten en er is er overvloed in de kerker. Als tovenaar kan ik me redelijk verweeren tegen de lokale monsters, maar ik loop me in geen tijd verdwaald, het is heel embarrassant. Zou je me kunnen helpen? Ik betaal je graag met een van mijn beste staven.</string>
     <string name="WandMaker_Dust2">Enig geluk met lijkstof, %s? Botstapels zijn de meest voor de hand liggende plekken om te doorzoeken.</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_Name">oude toverstafmaker</string>
     <string name="WandMaker_Name_Indef">een oude toverstafmaker</string>
-    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">De bessen van deze struik smaken naar een zoete, zoete dood.</string>
     <string name="WandMaker_RotberryInfo">Het zaad stoot een brul uit die door het hele kerker weerklinkt!</string>
     <string name="WandMaker_RotberryName">Rotbes</string>
@@ -2640,6 +2694,7 @@
     <string name="WarHammer_Gender">masculine</string>
     <string name="WarHammer_Info">Weinig wezens kunnen de verpletterende klap van deze torenhoge massa lood en staal weerstaan, maar alleen de sterkste avonturiers kunnen het effectief gebruiken.</string>
     <string name="WarHammer_Name">oorlogshamer</string>
+    <string name="WarHammer_Name_Indef">een oorlogshamer</string>
     <string name="Warlock_Desc">Toen de interesses van de dwergen van techniek naar de magische kunsten verschoven, namen tovenaars de macht over in de stad. Ze begonnen met elementaire magie, maar schakelden al snel over op necromantie en demonologie.</string>
     <string name="Warlock_Gender">masculine</string>
     <string name="Warlock_Killed">%s\'s schaduwbliksem heeft je gedood...</string>
@@ -3020,9 +3075,11 @@
     <string name="WoodenBow_Gender">masculine</string>
     <string name="WoodenBow_Info">Deze eenvoudige houten boog kan nuttig blijken, zodra je pijlen vindt.</string>
     <string name="WoodenBow_Name">houten boog</string>
+    <string name="WoodenBow_Name_Indef">een houten boog</string>
     <string name="WoodenCrossbow_Gender">masculine</string>
     <string name="WoodenCrossbow_Info">Een eenvoudige houten kruisboog, lijkt ontworpen om pijlen mee af te schieten.</string>
     <string name="WoodenCrossbow_Name">Houten kruisboog</string>
+    <string name="WoodenCrossbow_Name_Indef">een Houten kruisboog</string>
     <string name="WoodenShield_desc">Een grof gemaakt houten schild is het eenvoudigste schild dat verkrijgbaar is. Het is rond en kan af en toe een deel van de schade blokkeren.</string>
     <string name="WoodenShield_name">Houten schild</string>
     <string name="Worm_Desc">Er is geen manier om te weten hoe groot deze wurm is. Deels ontkomend uit de vloer, is het lichaam van dat wezen bedekt met klodders rotten vlees en slijm. Reuzentanden geven je een helder beeld van hoe dat monster zijn weg baant door de oppervlakte.</string>
@@ -3333,10 +3390,53 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
-    <string name="Nlg_Points_one">{0} punt</string>
-    <string name="Nlg_Points_other">{0} punten</string>
-    <string name="Nlg_StrPoints_one">{0} krachtspunt</string>
-    <string name="Nlg_StrPoints_other">{0} krachtspunten</string>
-    <string name="Nlg_Times_one">{0} keer</string>
-    <string name="Nlg_Times_other">{0} keer</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </resources>

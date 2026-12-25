@@ -57,11 +57,15 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">Die Lösung auf der Spitze dieses Pfeils wird jeden in einen geistlosen und gnadenlosen Berserker verwandeln.</string>
     <string name="AmokArrow_Name">Amok Pfeil</string>
+    <string name="AmokArrow_Name_Dat">einem Amok Pfeil</string>
+    <string name="AmokArrow_Name_Indef">ein Amok Pfeil</string>
     <string name="AmokBuff_Info">Spüre die blinde Wut, die den Unglücklichen das Leben nimmt.</string>
     <string name="AmokBuff_Name">Amok</string>
     <string name="AmokDart_Gender">masculine</string>
     <string name="AmokDart_Info">Die Lösung auf der Spitze dieses Dartes wird jeden in einen geistlosen und gnadenlosen Berserker verwandeln.</string>
     <string name="AmokDart_Name">Amok Dart</string>
+    <string name="AmokDart_Name_Dat">einem Amok Dart</string>
+    <string name="AmokDart_Name_Indef">ein Amok Dart</string>
     <string name="AmuletScene_Exit">Lassen wir es gut sein</string>
     <string name="AmuletScene_Stay">Ich bin noch nicht fertig</string>
     <string name="AmuletScene_Txt">Endlich hältst du es in deinen Händen, das Amulett von Yendor. Mit seiner Macht kannst du die Welt erobern oder allen Frieden und Reichtum bringen oder was auch immer. Jedenfalls wird sich dein Leben für immer verändern und dieses Spiel endet hier. Oder du kannst noch ein bisschen länger ein gewöhnlicher Sterblicher bleiben.</string>
@@ -246,6 +250,8 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BattleAxe_Gender">masculine</string>
     <string name="BattleAxe_Info">Der enorme stählerne Kopf dieser Axt bringt eine beachtliche Kraft in jeden deiner Schläge.</string>
     <string name="BattleAxe_Name">Streitaxt</string>
+    <string name="BattleAxe_Name_Dat">einer Streitaxt</string>
+    <string name="BattleAxe_Name_Indef">eine Streitaxt</string>
     <string name="Bee_Desc">Trotz ihrer geringen Größe verteidigen Bienen ihren Stock erbittert. Sie leben jedoch nicht lange.</string>
     <string name="Bee_Gender">feminine</string>
     <string name="Bee_Name">Biene</string>
@@ -335,13 +341,13 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Blacksmith_Blood1">Hey Mensch! Willst du dich nützlich machen? Nimm diese Spitzhacke und _töte eine Fledermaus_ damit, ich brauche ihr Blut an der Spitze.  Was willst du? Wie ich dich bezahle? Du gieriger...\nOkay, okay, ich habe kein Geld um dich zu bezahlen, aber ich kann etwas für dich schmieden. Du kannst dich glücklich schätzen, ich bin der einzige Schmied in der Gegend.</string>
     <string name="Blacksmith_Completed">Oh, du bist zurückgekommen... Besser spät als nie.</string>
     <string name="Blacksmith_Desc">Dieser Trollschmied sieht so aus wie alle Trolle auch: Er ist groß und dürr, und seine Haut gleicht Stein, in beidem: Farbe und Beschaffenheit. Der Trollschmied arbeitet mit unproportional kleinen Werkzeugen.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Ich bin beschäftigt. Verschwinde!</string>
     <string name="Blacksmith_Gold1">Hey Mensch! Willst du dich nützlich machen? Nimm diese Spitzhacke und baue etwas _dunkles Golderz_ für mich ab, _15 Stück_ sollten genügen. Was willst du? Wie ich dich bezahle? Du gieriger...\nOkay, okay, ich habe kein Geld um dich zu bezahlen, aber ich kann etwas für dich schmieden. Du kannst dich glücklich schätzen, ich bin der einzige Schmied in der Gegend.</string>
     <string name="Blacksmith_LooksBetter">Dein/e {0} schaut nun besser aus</string>
     <string name="Blacksmith_Name">Trollschmied</string>
     <string name="Blacksmith_Name_Dat">einem Trollschmied</string>
     <string name="Blacksmith_Name_Indef">einen Trollschmied</string>
-    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Willst du mich verarschen? Wo ist meine Spitzhacke?!</string>
     <string name="Blacksmith_Txt3">Dunkles Golderz. 15 Stück. Ernsthaft, ist das so schwer?</string>
     <string name="Blacksmith_Txt4">Ich sagte ich brauche Fledermausblut auf der Spitzhacke. Hopp, hopp!</string>
@@ -384,6 +390,8 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Auf den Gegner geworfen findet dieses hölzerne Wurfgeschoss wieder zurück in die Hand des Angreifes.</string>
     <string name="Boomerang_Name">Boomerang</string>
+    <string name="Boomerang_Name_Dat">einem Boomerang</string>
+    <string name="Boomerang_Name_Indef">ein Boomerang</string>
     <string name="Bounce_Txt">{0} des Rückstoßes</string>
     <string name="Bow_Info1">Dies ist eine Distanzwaffe. Sie ist nutzlos für alle außer Elfen im Nahkampf. Mit einem Bogen ausgestattet kannst du Pfeile abfeuern.
 </string>
@@ -486,9 +494,13 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="ChaosBlade_Gender">masculine</string>
     <string name="ChaosBlade_Info">Eine einhändige Klinge aus purem Chaos. Sie wächst im Kampf wie ihr zweihändiger Verwandter, aber langsamer und mit geringerem Potenzial — lässt deine Nebenhand frei für einen Schild.</string>
     <string name="ChaosBlade_Name">Chaosklinge</string>
+    <string name="ChaosBlade_Name_Dat">einer Chaosklinge</string>
+    <string name="ChaosBlade_Name_Indef">eine Chaosklinge</string>
     <string name="ChaosBow_Gender">masculine</string>
     <string name="ChaosBow_Info">Ein fürchterlicher Bogen, gefüllt mit der Kraft des Chaos. Ein Teil des Chaos wird mit jedem abgefeuerten Pfeil zu seinem Opfer getragen. Wenn man jedoch verfehlt...</string>
     <string name="ChaosBow_Name">Chaosbogen</string>
+    <string name="ChaosBow_Name_Dat">einem Chaosbogen</string>
+    <string name="ChaosBow_Name_Indef">ein Chaosbogen</string>
     <string name="ChaosCrystal_ArmorFused">Der Kristall hat sich mit deiner Rüstung verschmolzen und die Form des Chaos angenommen.</string>
     <string name="ChaosCrystal_BladeFused">Der Kristall absorbiert deine Waffe und nimmt die Form einer Klinge an</string>
     <string name="ChaosCrystal_BowFused">Der Kristall absorbiert deinen Bogen und nimmt die Form eines Bogens an</string>
@@ -514,9 +526,13 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="ChaosStaff_Gender">masculine</string>
     <string name="ChaosStaff_Info">Ein mit der Kraft des Chaos getränkter Stab! Worüber sonst können Magier Träumen oder sich Fürchten?</string>
     <string name="ChaosStaff_Name">Chaosstab</string>
+    <string name="ChaosStaff_Name_Dat">einem Chaosstab</string>
+    <string name="ChaosStaff_Name_Indef">ein Chaosstab</string>
     <string name="ChaosSword_Gender">masculine</string>
     <string name="ChaosSword_Info">Die Klinge des Schwertes wurde aus purem Chaos geschmiedet und vibriert sachte von Zeit zu Zeit. Große Macht ist in dieser Waffe eingeschlossen, die fast alles zerteilen kann. Jedoch sind außerordentliche Fähigkeiten von Nöten, um diese gewaltige Kraft zu meistern.</string>
     <string name="ChaosSword_Name">Chaosschwert</string>
+    <string name="ChaosSword_Name_Dat">einem Chaosschwert</string>
+    <string name="ChaosSword_Name_Indef">ein Chaosschwert</string>
     <string name="CharAction_Charm">bezaubern</string>
     <string name="CharAction_Expel">Vertreiben</string>
     <string name="CharAction_Give">geben</string>
@@ -591,6 +607,8 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="Claymore_Gender">masculine</string>
     <string name="Claymore_Info">Dieses massive Schwert dürfte in der Lage sein, durch alles zu schneiden.</string>
     <string name="Claymore_Name">Claymore</string>
+    <string name="Claymore_Name_Dat">einem Claymore</string>
+    <string name="Claymore_Name_Indef">ein Claymore</string>
     <string name="CloakBuff_Info">Ein dunkler Umhang verbirgt dich in den Schatten und macht dich für Feinde weniger sichtbar.</string>
     <string name="CloakBuff_Name">Verhüllt.</string>
     <string name="CloakSpell_EnemiesNearby">Du kannst nicht in die Schatten treten, während Gegner anwesend sind.</string>
@@ -650,12 +668,18 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">Gewöhnlicher Holzpfeil mit Eisenspitze.</string>
     <string name="CommonArrow_Name">Pfeil</string>
+    <string name="CommonArrow_Name_Dat">einem Pfeil</string>
+    <string name="CommonArrow_Name_Indef">ein Pfeil</string>
     <string name="CompositeCrossbow_Gender">masculine</string>
     <string name="CompositeCrossbow_Info">Diese verstärkte Armbrust verspricht eine effizientere Waffe zu sein, als sein hölzernes Pendant.</string>
     <string name="CompositeCrossbow_Name">Verstärkte Armbrust</string>
+    <string name="CompositeCrossbow_Name_Dat">einer verstärkten Armbrust</string>
+    <string name="CompositeCrossbow_Name_Indef">eine Verstärkte Armbrust</string>
     <string name="CompoundBow_Gender">masculine</string>
     <string name="CompoundBow_Info">Pfeile, die mit einem Compoundbogen abgeschossen werden, verursachen mehr Schaden und sind auf Kosten der Geschwindigkeit treffsicherer.</string>
     <string name="CompoundBow_Name">Compoundbogen</string>
+    <string name="CompoundBow_Name_Dat">einem Compoundbogen</string>
+    <string name="CompoundBow_Name_Indef">ein Compoundbogen</string>
     <string name="ConcreteBlock_Description">Sieht so aus, als ob dieser Block %d Stärkepunkte benötigt um ihn zu schieben.</string>
     <string name="ConcreteBlock_Name">Schwerer handfester Block</string>
     <string name="ConfusionGas_Info">Eine Wolke benebelndes Gas wirbelt hier. </string>
@@ -685,6 +709,8 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="CurareDart_Gender">masculine</string>
     <string name="CurareDart_Info">Diese kleinen Pfeile machen nicht viel Schaden, dafür aber können sie den Gegner lähmen.</string>
     <string name="CurareDart_Name">Lähmender Pfeil</string>
+    <string name="CurareDart_Name_Dat">einem Lähmenden Pfeil</string>
+    <string name="CurareDart_Name_Indef">ein Lähmender Pfeil</string>
     <string name="DM300_Desc">Diese Maschine wurde vor vielen Jahrhunderten von den Zwergen erschaffen. Die Zwerge begannen damit, ihre Maschinen durch Golems, Elementare und sogar Dämonen zu ersetzen. Dies führte möglicherweise zum Niedergang ihrer Zivilisation. Die DM-300 und andere Maschinen wurden üblicherweise für Bau- und Minenarbeiten genutzt, manchmal auch zur Stadtverteidigung.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">Der DM-300 repariert sich selbst!</string>
@@ -697,6 +723,8 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Info">Ein einfacher eisener Dolch mit einem stark abgenutzten Holzgriff.</string>
     <string name="Dagger_Name">Dolch</string>
+    <string name="Dagger_Name_Dat">einem Dolch</string>
+    <string name="Dagger_Name_Indef">ein Dolch</string>
     <string name="Damage_Reduction">Schadensreduzierung</string>
     <string name="DarkGold_Info">Dieses Metall wird nicht wegen seiner Farbe dunkel genannt (Es unterscheidet sich nicht von normalem Gold), sondern weil es bei Tageslicht schmilzt, was es unnütz auf der Oberfläche macht.</string>
     <string name="DarkGold_Name">Dunkles Golderz</string>
@@ -712,6 +740,8 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="Dart_Gender">masculine</string>
     <string name="Dart_Info">Diese kleinen Metallspitzen sind für eine stabile Flugbahn gefertigt und piksen den Gegner gewaltig.</string>
     <string name="Dart_Name">Pfeil</string>
+    <string name="Dart_Name_Dat">einem Dart</string>
+    <string name="Dart_Name_Indef">ein Dart</string>
     <string name="DashSpell_Info">Laufe in eine bestimmte Richtung, bei Kontakt mit Gegnern wird ihnen Schaden zugefügt und es wird sie verstümmeln.</string>
     <string name="DashSpell_Name">Rennen</string>
     <string name="DashSpell_OnSelf">Ich kann nicht zu dieser Stelle rennen.</string>
@@ -837,9 +867,13 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="ElvenBow_Gender">masculine</string>
     <string name="ElvenBow_Info">Ein außergewöhnliches Beispiel der elfischen Handwerkskunst. Es ist eindeutig effektiver und genauer als normale Holzbögen.</string>
     <string name="ElvenBow_Name">Elfenbogen</string>
+    <string name="ElvenBow_Name_Dat">einem Elfenbogen</string>
+    <string name="ElvenBow_Name_Indef">ein Elfenbogen</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Diese Waffe ist aus einer speziellen Metalllegierung, die es viel leichter als einen normalen Dolch macht.</string>
     <string name="ElvenDagger_Name">Elfendolch</string>
+    <string name="ElvenDagger_Name_Dat">einem Elfendolch</string>
+    <string name="ElvenDagger_Name_Indef">ein Elfendolch</string>
     <string name="EncumbranceBuff_CharAct_1">Ich bin nicht stark genug, um {0} richtig zu führen.</string>
     <string name="EncumbranceBuff_CharAct_2">Diese {0} ist zu schwer für mich, um sie effektiv zu benutzen.</string>
     <string name="EncumbranceBuff_CharAct_3">Ich muss an meiner Stärke arbeiten, bevor ich {0} benutzen kann.</string>
@@ -901,6 +935,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Dieser Pfeil sieht, bis auf das warme, rote Licht, das seine Spitze ausstrahlt, normal aus.</string>
     <string name="FireArrow_Name">Feuerpfeil</string>
+    <string name="FireArrow_Name_Dat">einem Feuerpfeil</string>
+    <string name="FireArrow_Name_Indef">ein Feuerpfeil</string>
     <string name="FireElemental_Desc">Umherziehende Feuergeister sind ein Nebenprodukt von mächtigeren Beschwörungen. Ihre chaotische Natur macht es selbst den mächtigsten Dämonologen nahezu unmöglich, sie zu kontrollieren. </string>
     <string name="FireElemental_Gender">masculine</string>
     <string name="FireElemental_Name">Feuergeist</string>
@@ -930,6 +966,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="FrostArrow_Gender">feminine</string>
     <string name="FrostArrow_Info">Du fühlst eine eiskalte Aura, welche von der Pfeilspitze ausgeht.</string>
     <string name="FrostArrow_Name">Frostpfeil</string>
+    <string name="FrostArrow_Name_Dat">einem Frostpfeil</string>
+    <string name="FrostArrow_Name_Indef">ein Frostpfeil</string>
     <string name="FrostAuraBuff_Info">Frost umgibt den Körper und verlangsamt alles, was sich in der Nähe befindet.</string>
     <string name="FrostAuraBuff_Name">Frostaura</string>
     <string name="FrostBuff_Info">Festgefroren, keinerlei Aktionen möglich.</string>
@@ -960,10 +998,10 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="GasImmuneBuff_Name">Gas-Immunität</string>
     <string name="Ghost_Defense">ausgewichen</string>
     <string name="Ghost_Desc">Der Geist ist kaum sichtbar. Er sieht wie ein formloses, schwaches Licht mit einem traurigen Gesicht aus.</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name">trauriger Geist</string>
     <string name="Ghost_Name_Dat">einem traurigen Geist</string>
     <string name="Ghost_Name_Indef">einen traurigen Geist</string>
-    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">Geist</string>
     <string name="Ghost_Rat1">Hallo Abenteurer... Einst war ich wie du - stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Platz nicht verlassen... Nicht bevor ich mich gerächt habe... Erlege die _stinkende Ratte_, die mir das Leben genommen hat...</string>
     <string name="Ghost_Rat2">Bitte... Hilf mir... Erschlage die Abschäulichkeit...</string>
@@ -972,6 +1010,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Glaive_Gender">feminine</string>
     <string name="Glaive_Info">Eine Waffe aus einer Schwertklinge, die am Ende einer Stange befestigt ist.</string>
     <string name="Glaive_Name">Gleve</string>
+    <string name="Glaive_Name_Dat">einer Gleve</string>
+    <string name="Glaive_Name_Indef">eine Gleve</string>
     <string name="GnollArmor_ACSpecial">BEHERSCHEN</string>
     <string name="GnollArmor_Info">Träger des Gnoll-Lieutenant Anzuges sind für ihre Fähigkeit bekannt, sogar extrem wütende Monster zu Überreden loyale Diener der Krone zu werden.</string>
     <string name="GnollArmor_Name">Gnoll-Leutnant Anzug</string>
@@ -981,6 +1021,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="GnollTamahawk_Info">Traditionelles Tomahawk von Gnoll-Handwerkern gefertigt, jeder Klan hat sein eigenes einzigartiges Design. Dieses Tomahawk ist deutlich leichter als das Gegenstück, das von Menschen ist.</string>
     <string name="GnollTamahawk_Name">Gnoll Tomahawk</string>
+    <string name="GnollTamahawk_Name_Dat">einem Gnoll Tomahawk</string>
+    <string name="GnollTamahawk_Name_Indef">ein Gnoll Tomahawk</string>
     <string name="Gnoll_BecomeGuardianDesc">Werde ein Wächter</string>
     <string name="Gnoll_BecomeWitchdoctorDesc">Werde ein Hexendoktor</string>
     <string name="Gnoll_Desc">Gnolle sind menschliche Wesen, die Hyänen ähneln. Sie leben in Abwässerkanälen und Höhlen, von wo sie von Zeit zu Zeit zu Raubzügen an die Oberfläche ziehen. Gnollspäher sind anerkannte Mitglieder ihres Rudels, aber nicht so stark wie Schläger und nicht so intelligent wie Schamanen.</string>
@@ -1006,6 +1048,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="GoldenSword_Gender">masculine</string>
     <string name="GoldenSword_Info">Normalerweise werden Waffen aus solch einem weichen Metall wie Gold nicht für mehr, außer als Dekoration, bedacht. Jedoch scheint es dieser Klinge möglich zu sein, ziemlich gut durch Dinge zu schneiden.</string>
     <string name="GoldenSword_Name">goldenes Schwert</string>
+    <string name="GoldenSword_Name_Dat">einem goldenen Schwert</string>
+    <string name="GoldenSword_Name_Indef">ein goldenes Schwert</string>
     <string name="Golem_Defense">abgeblockt</string>
     <string name="Golem_Desc">Die Zwerge versuchten, ihr technisches Wissen mit ihrer neu gewonnen Kraft der elementaren Beschwörung zu kombinieren. Sie nutzen Erdelementare, um ihre mechanischen Golemkörper zu \&quot;beseelen\&quot; welche als besonders einfach zu kontrollieren galten. Allerdings konnte schon der kleinste Fehler im Bindungsritual eine Katastrophe herbeiführen.</string>
     <string name="Golem_Gender">masculine</string>
@@ -1035,6 +1079,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Halberd_Gender">feminine</string>
     <string name="Halberd_Info">Ein Stab, der eine Axt an einem Ende besitzt</string>
     <string name="Halberd_Name">Hellebarde</string>
+    <string name="Halberd_Name_Dat">einer Hellebarde</string>
+    <string name="Halberd_Name_Indef">eine Hellebarde</string>
     <string name="Halls_TileDescBookshelf">Bücher in verschiedenen Sprachen vermodern im Bücherregal.</string>
     <string name="Halls_TileDescStatue">Diese Säule ist aus echten Menschenschädeln gemacht. Beeindruckend.</string>
     <string name="Halls_TileDescWater">Es schaut nach Lava aus, aber sie ist kalt und wahrscheinlich kann man sie gefahrlos berühren.</string>
@@ -1061,14 +1107,19 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="HealthArrow_Gender">feminine</string>
     <string name="HealthArrow_Info">Die Spitze dieses Pfeils ist mit einem Heilungstrank versehen.</string>
     <string name="HealthArrow_Name">Heilungs Pfeil</string>
+    <string name="HealthArrow_Name_Dat">einem Heilungs Pfeil</string>
+    <string name="HealthArrow_Name_Indef">ein Heilungs Pfeil</string>
     <string name="HealthDart_Gender">masculine</string>
     <string name="HealthDart_Info">Die Spitze dieses Dartes ist mit einem Heilungstrank versehen.</string>
     <string name="HealthDart_Name">Heilungs Dart</string>
+    <string name="HealthDart_Name_Dat">einem Heilungs Dart</string>
+    <string name="HealthDart_Name_Indef">ein Heilungs Dart</string>
     <string name="Heap_Mimic">Das ist ein Mimic!</string>
     <string name="HeartOfDarkness_Gender">neuter</string>
     <string name="HeartOfDarkness_Info">Das schwarz pulsierende Herz des heimtückischen Geistes.</string>
     <string name="HeartOfDarkness_Name">Herz der Dunkelheit</string>
     <string name="Hedgehog_Desc">Dieser Igel scheint nervös zu sein.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Ich bin spät dran, ich bin verdammt spät dran ...</string>
     <string name="Hedgehog_Info1">Suchst du auch nach Bär?</string>
     <string name="Hedgehog_Info2">Wie geht es Pferd im Dunst?</string>
@@ -1077,7 +1128,6 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Hedgehog_Name">Igel</string>
     <string name="Hedgehog_Name_Dat">einem Igel</string>
     <string name="Hedgehog_Name_Indef">einen Igel</string>
-    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Pestarzt</string>
     <string name="HeroClass_Elf">Elf</string>
     <string name="HeroClass_ElfPerks_0">Elfen beginnen mit 15 Gesundheitspunkten und 9 Stärkepunkten.</string>
@@ -1248,14 +1298,15 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Ignite_Info">Entzündet das ausgewählte Feld. Dies kann genutzt werden, um Gras, Charaktere und Objekte zu verbrennen.</string>
     <string name="Ignite_Name">Entzünden</string>
     <string name="ImpShopkeeper_Desc">Kobolde sind niedere Dämonen. Sie sind weder bekannt wegen ihrer Stärke, noch wegen ihres magischen Talents. Dennoch sind sie recht intelligent und gesellig. Viele Kobolde bevorzugen es unter Nicht-Dämonen zu leben und mit ihnen Geschäfte zu machen.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Hallo, Freund!</string>
     <string name="ImpShopkeeper_Name">Ehrgeiziger Kobold</string>
     <string name="ImpShopkeeper_Name_Dat">einem Ehrgeizigen Kobold</string>
     <string name="ImpShopkeeper_Name_Indef">einen Ehrgeizigen Kobold</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Aufwiedersehen  %s!</string>
     <string name="Imp_Defense">ausgewichen</string>
     <string name="Imp_Desc">Kobolde sind niedrige Dämonen. Sie sind weder bekannt wegen ihrer Stärke oder ihrem magischen Talent, aber sie sind recht intelligent und gesellig. Viele Kobolde bevorzugen es unter Nicht-Dämonen zu leben.</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Bist du ein Abenteurer ? Ich mag Abenteurer. Du kannst dich immer auf sie verlassen wenn etwas getötet werden muss. Hab ich recht ? Natürlich nur für eine Belohnung ;)\nIn. In meinem Fall sind es _Golems_ die getötet werden müssen. Wie du siehst bau ich mir hier gerade ein kleines Geschäft auf, aber diese Golems sind einfach schlecht für das Geschäft. Es ist wirklich schwer mit einem Haufen Granit zu verhandeln. Also ... könntest du _6 von denen_ töten dann bekommst du eine Belohnung.</string>
     <string name="Imp_Golems2">Wie läuft die Golemjagd ?</string>
     <string name="Imp_Hey">Psst, %s!</string>
@@ -1264,10 +1315,11 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Imp_Name">Ehrgeiziger Kobold</string>
     <string name="Imp_Name_Dat">einem Ehrgeizigen Kobold</string>
     <string name="Imp_Name_Indef">einen Ehrgeizigen Kobold</string>
-    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Jede dieser Pfeilspitzen ist dafür gemacht, solange in einem Gegner zu verweilen, bis dieser in hellen Flammen aufgeht.</string>
     <string name="IncendiaryDart_Name">Feuerpfeil</string>
+    <string name="IncendiaryDart_Name_Dat">einem Feuerpfeil</string>
+    <string name="IncendiaryDart_Name_Indef">ein Feuerpfeil</string>
     <string name="InnKeeperNPC_Desc">Der Tavernenwirt ist stolz aud sich selbst.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
     <string name="InnKeeperNPC_Name">Tavernenwirt</string>
@@ -1318,6 +1370,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Javelin_Gender">neuter</string>
     <string name="Javelin_Info">Dieses Stück Metall ist so gebaut, dass das spitze Ende im Flug immer nach vorne zeigt.</string>
     <string name="Javelin_Name">Wurfspeer</string>
+    <string name="Javelin_Name_Dat">einem Wurfspeer</string>
+    <string name="Javelin_Name_Indef">ein Wurfspeer</string>
     <string name="Journal_Alchemy">Alchemiekessel</string>
     <string name="Journal_Azuterron">Fremder</string>
     <string name="Journal_Caged_Kobold">Eingesperrter Kobold</string>
@@ -1357,6 +1411,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Ein Stück Eisen mit Löchern für deine Finger.</string>
     <string name="Knuckles_Name">Schlagring</string>
+    <string name="Knuckles_Name_Dat">einem Schlagring</string>
+    <string name="Knuckles_Name_Indef">ein Schlagring</string>
     <string name="KoboldIcemancer_Desc">Kobold-Eiszauberer zählten zur Elite in ihrer Gesellschaft. Krieger, Magier und am wichtigstem Wissenschaftler. Antike Eiszauberer haben das Handwerk des Formens und Verzauberns von raffinierten Mechanismen aus Eis gemeistert.</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">%s\'s Eis-Strahl hat dich getötet..</string>
@@ -1377,6 +1433,8 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="Kusarigama_Gender">feminine</string>
     <string name="Kusarigama_Info">Diese Waffe besteht aus einer Sichel an einer Metallkette mit einem schweren Eisengewicht am Ende.</string>
     <string name="Kusarigama_Name">Kusarigama</string>
+    <string name="Kusarigama_Name_Dat">einer Kusarigama</string>
+    <string name="Kusarigama_Name_Indef">eine Kusarigama</string>
     <string name="Kusarigama_Pull">ZIEHEN</string>
     <string name="Larva_Desc">alte Götterlarve</string>
     <string name="Larva_Gender">feminine</string>
@@ -1508,12 +1566,16 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="Longsword_Gender">masculine</string>
     <string name="Longsword_Info">Diese gewaltige Klinge verursacht aufgrund ihres Gewichts mit jedem Schnitt schweren Schaden.</string>
     <string name="Longsword_Name">Langschwert</string>
+    <string name="Longsword_Name_Dat">einem Langschwert</string>
+    <string name="Longsword_Name_Indef">ein Langschwert</string>
     <string name="Luck_Name_0">Glückbringender %s</string>
     <string name="Luck_Name_1">Glückbringender %s</string>
     <string name="Luck_Name_2">Glückbringender %s</string>
     <string name="Mace_Gender">masculine</string>
     <string name="Mace_Info">Der eiserne Kopf dieser Waffe verursacht erheblichen Schaden.</string>
     <string name="Mace_Name">Morgenstern</string>
+    <string name="Mace_Name_Dat">einem Morgenstern</string>
+    <string name="Mace_Name_Indef">ein Morgenstern</string>
     <string name="MageArmor_ACSpecial">GESCHMOLZENE ERDE</string>
     <string name="MageArmor_Desc">Ein Magier kann den Zauber \&quot;geschmolzene Erde\&quot; wirken während er diese prächtige Rüstung trägt. Alle Feinde in seinem Sichtfeld werden in Flammen aufgehen und können sich gleichzeitig nicht mehr bewegen.</string>
     <string name="MageArmor_Name">Magierrobe</string>
@@ -1705,6 +1767,13 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Nightmare_Name_Dat">einem Nachtmahr</string>
     <string name="Nightmare_Name_Indef">einen Nachtmahr</string>
     <string name="Nightmare_Name_Objective">Nachtmahr</string>
+    <string name="Nlg_Points_one">{0} Punkt</string>
+    <string name="Nlg_Points_other">{0} Punkte</string>
+    <string name="Nlg_StrPoints_one">{0} Stärkepunkt</string>
+    <string name="Nlg_StrPoints_other">{0} Stärkepunkte</string>
+    <string name="Nlg_Times_one">{0} Mal</string>
+    <string name="Nlg_Times_other">{0} Mal</string>
+
     <string name="No_Valid_Cell">Hier ist kein passendes Feld in der nähe.</string>
     <string name="OozeBuff_Info">Ätzender Schlamm löst das Fleisch auf.</string>
     <string name="OozeBuff_Name">Ätzender Schlamm</string>
@@ -1728,6 +1797,8 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ParalysisArrow_Gender">feminine</string>
     <string name="ParalysisArrow_Info">Dieser Pfeil ist mit Curare beschichtet.</string>
     <string name="ParalysisArrow_Name">Lähmender Pfeil</string>
+    <string name="ParalysisArrow_Name_Dat">einem Lähmenden Pfeil</string>
+    <string name="ParalysisArrow_Name_Indef">ein Lähmender Pfeil</string>
     <string name="ParalysisBuff_Info">Komplett gelähmt!</string>
     <string name="ParalysisBuff_Name">Gelähmt</string>
     <string name="Paralysis_Name_0">Lähmender %s</string>
@@ -1757,6 +1828,8 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Pickaxe_Info">Dies ist ein großes und stabiles Werkzeug, um Steine zu zerbrechen. Es kann auch als Waffe genutzt werden.</string>
     <string name="Pickaxe_InsufficientStr">Nicht genug Kraft zum Abbauen!</string>
     <string name="Pickaxe_Name">Spitzhacke</string>
+    <string name="Pickaxe_Name_Dat">einer Spitzhacke</string>
+    <string name="Pickaxe_Name_Indef">eine Spitzhacke</string>
     <string name="Pickaxe_NoVein">Es gibt keine Goldader in der Nähe.</string>
     <string name="Pickaxe_NothingToMine">Hier gibt es nichts zu schürfen!</string>
     <string name="Piercing_Name_0">Durchdringender %s</string>
@@ -1840,6 +1913,8 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Tödliche Gifttropfen glänzen auf der Pfeilspitze. </string>
     <string name="PoisonArrow_Name">Giftpfeil</string>
+    <string name="PoisonArrow_Name_Dat">einem Giftpfeil</string>
+    <string name="PoisonArrow_Name_Indef">ein Giftpfeil</string>
     <string name="PoisonBuff_Info">Der Körper stirbt langsam durch das Gift!</string>
     <string name="PoisonBuff_Name">Vergiftet </string>
     <string name="Poison_Death">Du bist durch eine Vergiftung gestorben...</string>
@@ -1954,11 +2029,15 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Ein mit Eisen beschlagener Laubholzstab.</string>
     <string name="Quarterstaff_Name">Kampfstab</string>
+    <string name="Quarterstaff_Name_Dat">einem Kampfstab</string>
+    <string name="Quarterstaff_Name_Indef">ein Kampfstab</string>
     <string name="QuickSlot_SelectSlot">Wähle dafür einen Schnellzugriff</string>
     <string name="QuickSlot_SelectedItem">Wähle ein Item für den Schnellzugriff</string>
     <string name="Quiver_Gender">masculine</string>
     <string name="Quiver_Info">Lederköcher, geeignet um beliebig viele Pfeile aufzubewahren</string>
     <string name="Quiver_Name">Köcher</string>
+    <string name="Quiver_Name_Dat">einem Köcher</string>
+    <string name="Quiver_Name_Indef">ein Köcher</string>
     <string name="RabbitEars_Info">Es ist ein allgemein gültiger Glaube, dass Hasen glückliche Wesen sind und ihr Glück auf diejenigen übergeht, die einen Teil ihres Körpers bei sich tragen. Bei genauerer Betrachtung ist das Töten für eine Dekoration aus deren Ohren nicht sehr glückbringend.</string>
     <string name="RabbitEars_Name">Hasenohren</string>
     <string name="RaiseDead_Info">Versuche eine zuletzt (das Ritual benötigt frisches Material) erschlagene Kreatur wieder zum Leben zu erwecken. Wenn du diese dunkle Kunst verwendest, solltest du dich daran erinnern, dass fast jede Kreatur wiederbelebt werden kann, aber nicht jede einfach zu binden ist.</string>
@@ -2111,9 +2190,13 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="RubyBow_Gender">masculine</string>
     <string name="RubyBow_Info">Nur die besten Bogenschützen können den Rubinbogen benutzen. So gut wie jeder Pfeil durchdringt den Feind und hinterlässt dabei ein großes Loch in seinem Körper. Es benötigt viel Kraft um den Bogen zu spannen.</string>
     <string name="RubyBow_Name">Rubinbogen</string>
+    <string name="RubyBow_Name_Dat">einem Rubinbogen</string>
+    <string name="RubyBow_Name_Indef">ein Rubinbogen</string>
     <string name="RubyCrossbow_Gender">masculine</string>
     <string name="RubyCrossbow_Info">Diese tödliche Waffe ist wahrlich ein Meisterwerk des zwergischen Ingenieurwesens.</string>
     <string name="RubyCrossbow_Name">Rubinarmbrust</string>
+    <string name="RubyCrossbow_Name_Dat">einer Rubinarmbrust</string>
+    <string name="RubyCrossbow_Name_Indef">eine Rubinarmbrust</string>
     <string name="Rudolph_Info">Was könnte festlicher sein, als eine rote leuchtende Nase? Ein paar Geweihe natürlich.</string>
     <string name="Rudolph_Name">Rote Nase und Geweih</string>
     <string name="RunicSkull_Desc">Für etwas, das künstlich erstellt wurde, sieht dieser Schädel ein bisschen zu real aus. Du kannst ein schwaches glühen um den Schädel sehen.</string>
@@ -2125,6 +2208,8 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="SacrificialSword_Gender">masculine</string>
     <string name="SacrificialSword_Info">Auf den ersten Blick scheint dieses alte Bronzeschwert, das mit Dreck bedeckt ist, absolut nutzlos zu sein. Doch eine gewisse veraltete Kraft schläft darin. Diese Kraft kann beinahe jede Kreatur in eine willenlose Marionette verwandeln. Man muss nur den richtigen finden, um es aufzuwecken...</string>
     <string name="SacrificialSword_Name">Opfernde Klinge</string>
+    <string name="SacrificialSword_Name_Dat">einer Opfernden Klinge</string>
+    <string name="SacrificialSword_Name_Indef">eine Opfernde Klinge</string>
     <string name="SantaHat_Info">Nichts sagt Weihdungeon mehr, als ein roter seidiger Hut von Santa den Lord der Tiefe.</string>
     <string name="SantaHat_Name">Weihnachtsmann Hut</string>
     <string name="ScaleArmor_Desc">Die Metallplättchen, die auf eine Lederjacke aufgenäht wurden, gewähren eine flexible und doch auch schützende Panzerung.</string>
@@ -2307,10 +2392,10 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Shopkeeper_BuyPrompt">Lass mich dein Inventar sehen.</string>
     <string name="Shopkeeper_Desc">Dieser dicke Typ sieht eher danach aus als würde er in einer großen Stadt handel treiben als in einem Verließ.
 Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Name">Verkäufer</string>
     <string name="Shopkeeper_Name_Dat">einem Verkäufer</string>
     <string name="Shopkeeper_Name_Indef">einen Verkäufer</string>
-    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Wähle einen Gegenstand zum Verkaufen</string>
     <string name="Shopkeeper_SellPrompt">Ich habe etwas zu verkaufen.</string>
     <string name="Shopkeeper_text">Willkommen bei der lokalen Pixel-Mart-Filiale.\nWie kann ich Ihnen helfen?</string>
@@ -2319,12 +2404,16 @@ Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="ShortSword_Gender">neuter</string>
     <string name="ShortSword_Info">Dieses Schwert ist in der Tat sehr kurz. Nur wenige Zentimeter länger als ein Dolch.</string>
     <string name="ShortSword_Name">Kurzschwert</string>
+    <string name="ShortSword_Name_Dat">einem Kurzschwert</string>
+    <string name="ShortSword_Name_Indef">ein Kurzschwert</string>
     <string name="ShortSword_NotBoomerang">Du kannst auf diese Weise keinen Bumerang verbessern.</string>
     <string name="ShortSword_Reforged">Du hast dein Kurzschwert zerlegt um dein {0:obj} zu verbessern.</string>
     <string name="ShortSword_Select">Wähle eine Waffe die du verbessern möchtest</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Sternenförmige Metallstücke mit rasiermesserscharfen Klingen machen erheblichen Schaden, wenn sie einen Gegner treffen. Sie können sehr schnell geworfen werden.</string>
     <string name="Shuriken_Name">Wurfstern</string>
+    <string name="Shuriken_Name_Dat">einem Wurfstern</string>
+    <string name="Shuriken_Name_Indef">ein Wurfstern</string>
     <string name="Sign_CantRead">Du kannst nicht lesen.</string>
     <string name="SkeletonKey_Info">Dieser Schlüssel sieht seriös aus: Der Kopf ist wie ein Schädel geformt. Wahrscheinlich lässt sich damit eine seriöse Tür öffnen.</string>
     <string name="SkeletonKey_Name">Skelettschlüssel</string>
@@ -2361,15 +2450,21 @@ Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="SociologistNPC_Hi">Hallo!\nWillst du an dieser Umfrage teilnehmen?(Internetverbindung ist erforderlich)\nDeine Meinung zählt!</string>
     <string name="SociologistNPC_InternetRequired">Es tut mir leid, aber ohne Internetverbindung kannst du nicht an der Umfrage teilnehmen</string>
     <string name="SociologistNPC_Name">Soziologe</string>
+    <string name="SociologistNPC_Name_Dat">einem Soziologen</string>
+    <string name="SociologistNPC_Name_Indef">ein Soziologe</string>
     <string name="SociologistNPC_Name_Objective">Soziologe</string>
     <string name="Sorrowmoss_Desc">Sorgenmoos ist eine Blume (kein Moos) mit rasiermesserscharfen Blumenblättern, die mit tödlichem Gift überzogen sind.</string>
     <string name="Sorrowmoss_Name">Sorgenmoos</string>
     <string name="SoulShard_Gender">masculine</string>
     <string name="SoulShard_Info">Es ist ein Bruchstück von den Resten vom Gefäß der Seelen. Es glüht mit magischer Energie, vielleicht gibt es ja jemanden der sich dafür interessiert.</string>
     <string name="SoulShard_Name">Seelenscherbe</string>
+    <string name="SoulShard_Name_Dat">einer Seelenscherbe</string>
+    <string name="SoulShard_Name_Indef">eine Seelenscherbe</string>
     <string name="Spear_Gender">masculine</string>
     <string name="Spear_Info">Ein schmaler Stab aus Holz mit einer geschliffenen Eisenspitze.</string>
     <string name="Spear_Name">Speer</string>
+    <string name="Spear_Name_Dat">einem Speer</string>
+    <string name="Spear_Name_Indef">ein Speer</string>
     <string name="SpeedBuff_Info">Der Körper strahlt Lebendigkeit und Energie aus und die Bewegungen fühlen sich schneller an als sonst.</string>
     <string name="SpeedBuff_Name">Geschwindigkeit</string>
     <string name="SpellBook_Info">Es sieht eher wie eine Zusammenstellung von zusammengenähten Seiten aus, als wie ein richtiges Buch. Du kannst vielleicht etwas daraus machen, wenn du dich genug darauf konzentrierst.</string>
@@ -2384,6 +2479,8 @@ Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Diese Rüstung besteht aus alten Spinnenkörpern und einem seltsamen Stoff. Überraschenderweise scheint es noch funktionsfähige Spinndrüsen zu enthalten. Wenn Du genügend Druck auf diese ausübst, verschießen sie Spinnweben. Die stachelige Oberfläche der Schuhsohlen erlaubt es dir, auf diesem Netz frei zu gehen.</string>
     <string name="SpiderArmor_Name">Spinnenrüstung</string>
+    <string name="SpiderArmor_Name_Dat">einer Spinnenrüstung</string>
+    <string name="SpiderArmor_Name_Indef">eine Spinnenrüstung</string>
     <string name="SpiderCharm_Info">Dieses exotische Schmuckstück ist von einer geheimnisvollen Aura umhüllt. Wer weiß, was mit demjenigen passieren könnte, der es trägt?</string>
     <string name="SpiderCharm_Name">Spinnenanhänger</string>
     <string name="SpiderCharm_Use">BENUTZEN</string>
@@ -2539,9 +2636,13 @@ Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="Sword_Gender">masculine</string>
     <string name="Sword_Info">Diese rasiermesserscharfe Stahlklinge glänzt auf beruhigende Weise.</string>
     <string name="Sword_Name">Schwert</string>
+    <string name="Sword_Name_Dat">einem Schwert</string>
+    <string name="Sword_Name_Indef">ein Schwert</string>
     <string name="Tamahawk_Gender">masculine</string>
     <string name="Tamahawk_Info">Diese Wurfaxt ist nicht besonders schwer, aber benötigt dennoch relativ viel Kraft um effizient eingesetzt werden zu können.</string>
     <string name="Tamahawk_Name">Tomahawk</string>
+    <string name="Tamahawk_Name_Dat">einem Tomahawk</string>
+    <string name="Tamahawk_Name_Indef">ein Tomahawk</string>
     <string name="TenguLiver_Info">Diese Leber gehört einem mächtigen Feind. Allein beim Anblick übernehmen Ihre tierischen Instinkte die Kontrolle, und Sie spüren das Verlangen, sie zu verzehren.</string>
     <string name="TenguLiver_Name">Tengu Leber</string>
     <string name="Tengu_Desc">Tengu sind Mitglieder eines uralten Assassinen-Clans. Auch der Clan hört auf den Namen Tengu. Seine Assassinen sind berüchtigt für ihren exzessiven Einsatz von Shuriken sowie das Legen von Fallen.</string>
@@ -2600,10 +2701,10 @@ Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="TownPortal_Name">Stadtportal</string>
     <string name="TownScript_NeedWeapon">Ich gehe nicht in den Dungeon ohne Waffe!\nVielleicht lohnt es sich erst mal im Laden vorbei zu schauen?</string>
     <string name="TownShopkeeper_Desc">Dieser Typ ist ein durchschnittlicher Händler. Man kann sagen, dass er immer weiß, wieviel etwas kostet.</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Name">Händler</string>
     <string name="TownShopkeeper_Name_Dat">einem Händler</string>
     <string name="TownShopkeeper_Name_Indef">einen Händler</string>
-    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">Händler</string>
     <string name="TownsfolkMovieNPC_Desc">Einer der Einheimischen. Obwohl dies eindeutig einer aus der Mittelschicht ist, sehen diese Kleider teuer aus</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2687,10 +2788,10 @@ Ich bin hier weil ich eine seltene Zutat suche: einen _Faulbeerensamen_. Da ich 
     <string name="WandMaker_Dust1">Oh was für eine angenehme Überraschung eine so anständige Person an so einem Ort zu treffen.
 Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Überresten von Skelletten auffindbar von denen es hier eine Menge gibt. Da ich mich der Kunst des Zaubern bediene, kann ich mich zwar gegen die Monster verteidigen, würde mich aber ganz schnell verlaufen. Das ist echt beschämend. Vielleicht könntest du mir ja helfen. Ich würde liebend gerne diesen Dienst mit meinem besten Zauberstab vergüten.</string>
     <string name="WandMaker_Dust2">Hattest du Glück mit dem Leichenstaub, %s? Knochenhaufen sind der offensichtlichste Ort zum Nachschauen.</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_Name">alter Zauberstabmacher</string>
     <string name="WandMaker_Name_Dat">einem alten Zauberstabmacher</string>
     <string name="WandMaker_Name_Indef">einen alten Zauberstabmacher</string>
-    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Die Beeren dieses Strauchs schmecken wie süßer, süßer Tod.</string>
     <string name="WandMaker_RotberryInfo">Der Samen entfesselt ein Brüllen das durch den gesamten Dungeon hallt!</string>
     <string name="WandMaker_RotberryName">Faulbeere</string>
@@ -2768,6 +2869,8 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WarHammer_Gender">masculine</string>
     <string name="WarHammer_Info">Nur wenige Kreaturen können dem zerschmetternden Schlag dieser gewaltigen Masse aus Blei und Stahl standhalten, aber nur die stärksten Abenteurer können sie effizient einsetzen.</string>
     <string name="WarHammer_Name">Kriegshammer</string>
+    <string name="WarHammer_Name_Dat">einem Kriegshammer</string>
+    <string name="WarHammer_Name_Indef">ein Kriegshammer</string>
     <string name="Warlock_Desc">Als sich das Interesse der Zwerge vom Maschinenbau zur obskuren Kunst wandelte, kamen die Hexenmeister an die Macht. Es fing alles mit Elementarzauber an, wurde jedoch schnell zu Dämonologie und Nekromantie.</string>
     <string name="Warlock_Gender">masculine</string>
     <string name="Warlock_Killed">%s\'s Schattenblitz hat dich getötet...</string>
@@ -2978,8 +3081,8 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndMovieTheatre_Thank_You">Danke, dass du teilgenommen hast!</string>
     <string name="WndMovieTheatre_Title">Kino</string>
     <string name="WndMovieTheatre_Watch">Werbung ansehen</string>
-    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_Title">Tier auswählen</string>
     <string name="WndPlayGames_BackupProgress">Sichere Spielfortschritt</string>
     <string name="WndPlayGames_Connecting">Verbinde zu Google Play Spiele...</string>
@@ -3120,9 +3223,13 @@ Irgendwann nisteten sich Spinnen ein. Aber selbst diese gefährlichen Kreaturen,
     <string name="WoodenBow_Gender">masculine</string>
     <string name="WoodenBow_Info">Dieser einfache Holzbogen könnte sich als hilfreich erweisen, wenn du erst mal Pfeile gefunden hast.</string>
     <string name="WoodenBow_Name">Holzbogen</string>
+    <string name="WoodenBow_Name_Dat">einem Holzbogen</string>
+    <string name="WoodenBow_Name_Indef">ein Holzbogen</string>
     <string name="WoodenCrossbow_Gender">masculine</string>
     <string name="WoodenCrossbow_Info">Eine klassische, hölzerne Armbrust. Es sieht so aus, als ob sie dafür entworfen wurde, Pfeile zu verschiessen</string>
     <string name="WoodenCrossbow_Name">Hölzene Armbrust </string>
+    <string name="WoodenCrossbow_Name_Dat">einer hölzernen Armbrust</string>
+    <string name="WoodenCrossbow_Name_Indef">eine Hölzene Armbrust</string>
     <string name="WoodenShield_desc">Ein grob gefertigter Holzschild ist der einfachste verfügbare Schild. Er ist rund und kann von Zeit zu Zeit einige Schäden abwehren.</string>
     <string name="WoodenShield_name">Holzschild</string>
     <string name="Worm_Desc">Es ist unmöglich zu sagen wie groß dieser Wurm ist. Nach und nach in den Raum grabend, ist der Körper der Kreatur mit verrottetem Fleisch und Schleim bedeckt. Seine gigantischen Mundwerkzeuge geben dir eine klare Vorstellung, wie sich dieses Monster durch die Oberfläche bewegt.</string>
@@ -3735,10 +3842,105 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
 
 
 
-    <string name="Nlg_Points_one">{0} Punkt</string>
-    <string name="Nlg_Points_other">{0} Punkte</string>
-    <string name="Nlg_StrPoints_one">{0} Stärkepunkt</string>
-    <string name="Nlg_StrPoints_other">{0} Stärkepunkte</string>
-    <string name="Nlg_Times_one">{0} Mal</string>
-    <string name="Nlg_Times_other">{0} Mal</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </resources>

@@ -26,17 +26,20 @@
     <string name="Acidic_Desc">Αυτά τα τεράστια δαιμονικά αρθρόποδα αποφεύγουν την κοντινή μάχη πάση θυσία. Κρατούν μεγάλες αποστάσεις και εκτοξεύουν οδοντωτά καρφιά που σακατεύουν.</string>
     <string name="Acidic_Gender">masculine</string>
     <string name="Acidic_Name">όξινος σκορπιός</string>
+    <string name="Acidic_Name_Indef">ένας όξινος σκορπιός</string>
     <string name="Acidic_Name_Objective">όξινος σκορπιός</string>
     <string name="Actions_Speed">Επίπεδο φούριας</string>
     <string name="Affection_Txt">{0} σαγήνης</string>
     <string name="AirElemental_Desc">Τα στοιχεία του αέρα είναι ιπτάμενα μαγικά πλάσματα, φτιαγμένα από ζωντανό αέρα.</string>
     <string name="AirElemental_Gender">neuter</string>
     <string name="AirElemental_Name">στοιχείο του αέρα</string>
+    <string name="AirElemental_Name_Indef">ένα στοιχείο του αέρα</string>
     <string name="AirElemental_Name_Objective">στοιχείο του αέρα</string>
     <string name="AlarmTrap_Desc">Η παγίδα εκπέμπει έναν διαπεραστικό ήχο που αντηχεί στην κατακόμβη!</string>
     <string name="Albino_Desc">Οι μαρσιποφόροι αρουραίοι είναι επιθετικοί αλλά σχετικά αδύναμοι κάτοικοι των υπονόμων. Γίνονται επικίνδυνοι μόνο σε μεγάλους αριθμούς. Αυτός ο συγκεκριμένος αρουραίος φαίνεται να είναι αλμπίνο. Έχει και αφύσικα σουβλερά δόντια.</string>
     <string name="Albino_Gender">masculine</string>
     <string name="Albino_Name">αλμπίνο αρουραίος</string>
+    <string name="Albino_Name_Indef">ένας αλμπίνο αρουραίος</string>
     <string name="Albino_Name_Objective">αλμπίνο αρουραίος</string>
     <string name="AlchemyPot_SelectSeed">Διάλεξε έναν σπόρο να πετάξεις</string>
     <string name="AllowStatisticsCollectionScene_Allow">Αποδοχή</string>
@@ -51,11 +54,13 @@
     <string name="AmokArrow_Gender">neuter</string>
     <string name="AmokArrow_Info">Το διάλυμα στην αιχμή του βέλους θα μετατρέψει οποιονδήποτε στόχο σε ένα άμυαλο, ανελέητο θηρίο.</string>
     <string name="AmokArrow_Name">βέλος αμόκ</string>
+    <string name="AmokArrow_Name_Indef">ένα βέλος αμόκ</string>
     <string name="AmokBuff_Info">Νιώσε τη δύναμη του αμόκ, που στερεί τις ζωές των άτυχων.</string>
     <string name="AmokBuff_Name">Αμόκ</string>
     <string name="AmokDart_Gender">neuter</string>
     <string name="AmokDart_Info">Το διάλυμα στην αιχμή από αυτό το βελάκι θα μετατρέψει οποιονδήποτε στόχο σε ένα άμυαλο, ανελέητο θηρίο.</string>
     <string name="AmokDart_Name">βελάκι αμόκ</string>
+    <string name="AmokDart_Name_Indef">ένα βελάκι αμόκ</string>
     <string name="AmuletScene_Exit">Ας σταματήσουμε εδώ</string>
     <string name="AmuletScene_Stay">Δεν τελείωσα ακόμη</string>
     <string name="AmuletScene_Txt">Επιτέλους, το κρατάς στα χέρια σου· το Φυλακτό του Γέντορ! Με τη δύναμη του φυλακτού, μπορείς να κατακτήσεις ολόκληρο τον κόσμο! Ή να φέρεις ειρήνη και ευημερία στον κόσμο. Ή ό,τι άλλο επιθυμείς. Τελοσπάντων, η ζωή σου θα αλλάξει για πάντα και το παιχνίδι τελειώνει εδώ. Εκτός αν θες να μείνεις μια θνητή οντότητα για λίγο ακόμα.</string>
@@ -94,6 +99,7 @@
     <string name="ArmoredStatue_Desc">Κανείς δεν θα σκεφτόταν ότι είναι άλλο ένα από τα κοινά αγάλματα. Όχι μόνο από τα λαμπερά κόκκινα μάτια του, αλλά κι από το γεγονός ότι κανείς δεν θα έβαζε μια _{0:obj}_ σε αυτό το πράγμα.</string>
     <string name="ArmoredStatue_Gender">neuter</string>
     <string name="ArmoredStatue_Name">κινούμενο άγαλμα</string>
+    <string name="ArmoredStatue_Name_Indef">ένα κινούμενο άγαλμα</string>
     <string name="ArmoredStatue_Name_Objective">κινούμενο άγαλμα</string>
     <string name="Artifact_Limit">Μπορείς να φορέσεις μόνο 2 τεχνουργήματα τη φορά.</string>
     <string name="AttackDelay_Increased">Δεν μπορώ να το χρησιμοποιήσω αυτό ({0:obj}) έτσι. Αργά χτυπήματα, βαριές αναπνοές...</string>
@@ -104,6 +110,7 @@
     <string name="AzuterronNPC_Desc">Μια μυστηριώδης φιγούρα καλυμμένη με ένα πέπλο μαύρης ομίχλης.</string>
     <string name="AzuterronNPC_Gender">masculine</string>
     <string name="AzuterronNPC_Name">ξένος</string>
+    <string name="AzuterronNPC_Name_Indef">ένας ξένος</string>
     <string name="AzuterronNPC_Name_Objective">Ξένος</string>
     <string name="AzuterronNPC_Quest_End">Έξοχα. Έλα, πάρε αυτό το φίλτρο. Σίγουρα θα σου φανεί χρήσιμο.</string>
     <string name="AzuterronNPC_Quest_Reminder">Βοήθησέ με, για να σε βοηθήσω.</string>
@@ -202,10 +209,12 @@
     <string name="Bandit_Desc">Τα έγκατα της κατακόμβης ήταν πάντοτε το καταφύγιο κάθε λογής εγκληματιών. Δεν κατάφεραν όλοι να διατηρήσουν σώας τας φρένας, έχοντας μείνει τόσο καιρό μακριά από το φως. Οι τρελοί ληστές και συμμορίτες έχουν ξεχάσει εδώ και πολύ καιρό ποιοι είναι και γιατί κλέβουν. Αυτός ο συμμορίτης φαίνεται να έχει επικαλύψει το μαχαίρι του με κάτι!</string>
     <string name="Bandit_Gender">masculine</string>
     <string name="Bandit_Name">τρελός συμμορίτης</string>
+    <string name="Bandit_Name_Indef">ένας τρελός συμμορίτης</string>
     <string name="Bandit_Name_Objective">τρελός συμμορίτης</string>
     <string name="BardNPC_Desc">Ο βάρδος της πόλης παίζει τη λύρα του.</string>
     <string name="BardNPC_Gender">masculine</string>
     <string name="BardNPC_Name">βάρδος</string>
+    <string name="BardNPC_Name_Indef">ένας βάρδος</string>
     <string name="BardNPC_Name_Objective">βάρδος</string>
     <string name="BardSong_1">Ζούσαμε μονάχοι η γυναίκα μου κι εγώ\nΣε μια μικρή καλύβα, το μικρό μας σπιτικό\nΤο τζιν και το ρούμι μάς κρατούσαν συντροφιά\nΤης αγάπης μας υπήρξε ζεστή η αγκαλιά</string>
     <string name="BarkskinBuff_Info">Το σώμα είναι καλυμμένο από κορμό, που εμποδίζει μια ποσότητα εισερχόμενης ζημιάς.</string>
@@ -218,13 +227,16 @@
     <string name="Bat_Desc">Αυτοί οι ζωηροί και ανυποχώρητοι κάτοικοι των σπηλαίων μπορούν να εξοντώνουν μεγαλύτερους εχθρούς, καθώς αναπληρώνουν τη ζωή τους με κάθε επιτυχημένη επίθεση.</string>
     <string name="Bat_Gender">feminine</string>
     <string name="Bat_Name">νυχτερίδα βαμπίρ</string>
+    <string name="Bat_Name_Indef">μια νυχτερίδα βαμπίρ</string>
     <string name="Bat_Name_Objective">νυχτερίδα βαμπίρ</string>
     <string name="BattleAxe_Gender">neuter</string>
     <string name="BattleAxe_Info">Η τεράστια ατσάλινη κεφαλή του πολεμικού τσεκουριού δίνει βάρος σε κάθε του χτύπημα.</string>
     <string name="BattleAxe_Name">πολεμικό τσεκούρι</string>
+    <string name="BattleAxe_Name_Indef">ένα πολεμικό τσεκούρι</string>
     <string name="Bee_Desc">Παρά το μικρό τους μέγεθος, οι μέλισσες προστατεύουν σθεναρά την κυψέλη τους. Δεν ζουν, όμως, για πολύ.</string>
     <string name="Bee_Gender">feminine</string>
     <string name="Bee_Name">μέλισσα</string>
+    <string name="Bee_Name_Indef">μια μέλισσα</string>
     <string name="Bee_Name_Objective">μέλισσα</string>
     <string name="BellaNPC_Amulet_F">Α, γεια σου γλύκα... τι έχεις εκεί; Ω, μα τι εξαίσιο φυλακτό! Εσύ... έχεις μια λάμψη που σε ξεχωρίζει από τον οποιονδήποτε. Τι θα έλεγες να κάναμε μια βόλτα και να συζητούσαμε το κοινό μας μέλλον;</string>
     <string name="BellaNPC_Amulet_M">Α, γεια σου όμορφε... τι έχεις εκεί; Ω, μα τι εξαίσιο φυλακτό! Εσύ... εσύ είσαι ανώτερος από όλους αυτούς τους πληβείους. Τι θα έλεγες να κάναμε μια βόλτα και να συζητούσαμε το κοινό μας μέλλον;</string>
@@ -241,6 +253,7 @@
     <string name="BishopNPC_Desc">Ο επίσκοπος της ιερής εκκλησίας του Σάντα, του άρχοντα των εγκάτων.</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">επίσκοπος</string>
+    <string name="BishopNPC_Name_Indef">ένας επίσκοπος</string>
     <string name="BishopNPC_Name_Objective">Επίσκοπος</string>
     <string name="BishopQuest_1_1_Epilogue">Ευλογημένος να είσαι, παιδί μου — οι α^thατος νεκροί κοιμούνται ήσυχα απόψε χάρη σε εσένα. Αλλά ο λοιμός της ανθανασίας τρέχει βαθύτερα από τα κoκκαλά. Επέστρεψε όταν είσαι έτοιμος για την επόμενη δοκιμασία, και πάρτε αυτό το φίλτρο για τα τρώματά σας.</string>
     <string name="BishopQuest_1_1_Prologue">Οι νεκροί αρνούνται να βρουν ανάπαυση, παιδί μου. Κόκκαλα περπατούν στους κόλπους της φυλακής, και σηπεδονά έντα βγαίνουν από την νεκρόπολη. Δώστε την αιώνια ανάπαυση σε δέκα άθανατους, και θα μάθω ότι η πίστη σας είναι αληθινή.</string>
@@ -274,6 +287,7 @@
     <string name="BlackCat_Desc">Αυτή είναι μια μαύρη γάτα.</string>
     <string name="BlackCat_Gender">feminine</string>
     <string name="BlackCat_Name">μαύρη γάτα</string>
+    <string name="BlackCat_Name_Indef">μια μαύρη γάτα</string>
     <string name="BlackCat_Name_Objective">γάτα</string>
     <string name="BlackCat_Phrases_0">Πρρρ...</string>
     <string name="BlackCat_Phrases_1">Μιάου...</string>
@@ -296,11 +310,12 @@
     <string name="Blacksmith_Blood1">Ε, άνθρωπε! Θες να κάνεις ένα καλό, ε; Πάρε τούτη την αξίνα και _σκότωσε μια νυχτερίδα_ με δαύτη. Θέλω το αίμα της στην κεφαλή. Τι εννοείς πώς θα σε πληρώσω; Παλιοτσιφούτ...\nΚαλά, καλά. Δεν έχω λεφτά να σου δώσω, αλλά μπορώ να σου κάνω λίγη σιδηρουργική. Να ευχαριστείς την τύχη σου, είμαι ο μόνος σιδεράς εδώ γύρω.</string>
     <string name="Blacksmith_Completed">Α, γύρισες. Κάλλιο αργά παρά ποτέ.</string>
     <string name="Blacksmith_Desc">Ο τρολ σιδηρουργός μοιάζει όπως όλα τα τρολ: είναι ψηλόλιγνος και το δέρμα του παρομοιάζει πέτρα, τόσο σε χρώμα όσο και σε υφή. Ο σιδηρουργός μαστορεύει με δυσανάλογα μικρά εργαλεία.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Έχω δουλειά. Φύγε!</string>
     <string name="Blacksmith_Gold1">Ε, άνθρωπε! Θέλεις να κάνεις ένα καλό, ε; Πάρε τούτη την αξίνα και εξόρυξε λίγο _μετάλλευμα σκοτεινού χρυσού._ _15 κομμάτια_ είναι αρκετά. Τι εννοείς πώς θα σε πληρώσω; Παλιοτσιφούτ...\nΚαλά, καλά. Δεν έχω λεφτά να σου δώσω, αλλά μπορώ να σου κάνω λίγη σιδηρουργική. Να ευχαριστείς την τύχη σου, είμαι ο μόνος σιδεράς εδώ γύρω.</string>
     <string name="Blacksmith_LooksBetter">Το εφόδιο ({0}) δείχνει καλύτερο πλέον.</string>
     <string name="Blacksmith_Name">τρολ σιδηρουργός</string>
-    <string name="Blacksmith_Gender">masculine</string>
+    <string name="Blacksmith_Name_Indef">ένας τρολ σιδηρουργός</string>
     <string name="Blacksmith_Txt2">Με δουλεύεις; Πού είναι η αξίνα μου;!</string>
     <string name="Blacksmith_Txt3">Μετάλλευμα σκοτεινού χρυσού. 15 κομμάτια. Καλά, τόσο δύσκολο είναι;</string>
     <string name="Blacksmith_Txt4">Είπα θέλω αίμα νυχτερίδας στην αξίνα. Άντε, άντε!</string>
@@ -339,6 +354,7 @@
     <string name="Boomerang_Gender">neuter</string>
     <string name="Boomerang_Info">Αφού ριχθεί στον εχθρό, αυτό το κυρτό ξύλινο όπλο ρίψης θα επιστρέψει στα χέρια του χρήστη.</string>
     <string name="Boomerang_Name">μπούμερανγκ</string>
+    <string name="Boomerang_Name_Indef">ένας μπούμερανγκ</string>
     <string name="Bounce_Txt">{0} εκτροπής</string>
     <string name="Bow_Info1">Αυτό είναι ένα όπλο απόστασης. Σε απόσταση επαφής, είναι άχρηστο για τον οποιονδήποτε εκτός από τα Ξωτικά. Μπορείς να εξαπολύεις βέλη με αυτό εφόσον το έχεις εξοπλισμένο.\n\n</string>
     <string name="Bowknot_Info">Μια όμορφη, ροζ, φανταχτερή κορδέλα, δεμένη σε κόμπο και τοποθετημένη σε μια καρφίτσα για τα μαλλιά.</string>
@@ -347,6 +363,7 @@
     <string name="Brute_Enraged">{0}: εξαγριώνεται!</string>
     <string name="Brute_Gender">neuter</string>
     <string name="Brute_Name">κτηνώδες γκνολ</string>
+    <string name="Brute_Name_Indef">ένας κτηνώδες γκνολ</string>
     <string name="Brute_Name_Objective">κτηνώδες γκνολ</string>
     <string name="Brute_StaEnraged">εξαγρίωση</string>
     <string name="BuffParam_Cooldown">Χρόνος αναπλήρωσης: %.2f</string>
@@ -355,6 +372,7 @@
     <string name="BurningFist_Desc">Πύρινη γροθιά του Παλιού Θεού</string>
     <string name="BurningFist_Gender">feminine</string>
     <string name="BurningFist_Name">πύρινη γροθιά</string>
+    <string name="BurningFist_Name_Indef">μια πύρινη γροθιά</string>
     <string name="BurningFist_Name_Objective">πύρινη γροθιά</string>
     <string name="Burning_Burns">Ένα εφόδιο ({0}) καίγεται!</string>
     <string name="Burning_Death">Κατακάηκες μέχρι θανάτου...</string>
@@ -365,6 +383,7 @@
     <string name="CagedKobold_Message2">Πρέπει να με βοηθήσεις</string>
     <string name="CagedKobold_Message3">Μισώ τόσο πολύ αυτό το κλουβί</string>
     <string name="CagedKobold_Name">φυλακισμένος καλικάντζαρος</string>
+    <string name="CagedKobold_Name_Indef">ένας φυλακισμένος καλικάντζαρος</string>
     <string name="CagedKobold_Name_Objective">φυλακισμένος καλικάντζαρος</string>
     <string name="CagedKobold_Quest_End">Ω, σε ευχαριστώ, σε ευχαριστώ πολύ! Πώς κατάφερες να βρεις το κλειδί; Κα... κατέστρεψες το όπλο;! Αυτό είναι απίστευτο! Ξέρεις τι; Είπα ότι θα σε βοηθήσω και ξέρω και τον τρόπο. Θα σε συντροφεύσω στο ταξίδι σου για λίγο. *Ο φυλακισμένος καλικάντζαρος μετατράπηκε σε κερί.</string>
     <string name="Calm_Cast">{0} ηρεμεί.</string>
@@ -435,9 +454,11 @@
     <string name="ChaosBlade_Gender">masculine</string>
     <string name="ChaosBlade_Info">Μια μονοχέρια σπαθί του καθαρού χάους. Μεγαλώνει στον πόλεμο όπως το διχέρι ο άντρας του, αλλά πιο αργά και με μικρότερο δυναμικό — αφήνοντας το χέρι σου ελεύθερο για ασπίδα.</string>
     <string name="ChaosBlade_Name">σπαθί του χάους</string>
+    <string name="ChaosBlade_Name_Indef">ένα σπαθί του χάους</string>
     <string name="ChaosBow_Gender">neuter</string>
     <string name="ChaosBow_Info">Ένα τρομερό τόξο γεμάτο χαοτική ισχύ. Κάθε βέλος του θα μεταφέρει χαοτική ενέργεια μαζί του. Αλλά αν αστοχήσεις...</string>
     <string name="ChaosBow_Name">χαοτικό τόξο</string>
+    <string name="ChaosBow_Name_Indef">ένα χαοτικό τόξο</string>
     <string name="ChaosCrystal_ArmorFused">Ο κρύσταλλος ενώθηκε με την πανοπλία σου και πήρε τη μορφή του χάους.</string>
     <string name="ChaosCrystal_BladeFused">Το κρύσταλλο απορροφά το όπλο σου και παίρνει τη μορφή ενός σπαθιού</string>
     <string name="ChaosCrystal_BowFused">Ο κρύσταλλος απορροφά το τόξο και παίρνει τη μορφή ενός άλλου τόξου.</string>
@@ -462,9 +483,11 @@
     <string name="ChaosStaff_Gender">neuter</string>
     <string name="ChaosStaff_Info">Μία ράβδος εμποτισμένη με τη δύναμη του Χάους! Τι άλλο θα μπορούσε να γοητεύσει ή να τρομοκρατήσει έναν μάγο;</string>
     <string name="ChaosStaff_Name">χαοτική ράβδος</string>
+    <string name="ChaosStaff_Name_Indef">μια χαοτική ράβδος</string>
     <string name="ChaosSword_Gender">neuter</string>
     <string name="ChaosSword_Info">Η λεπίδα αυτού του σπαθιού είναι φτιαγμένη από αμιγές χάος και ανά διαστήματα πάλλεται ελαφρώς. Οι εξωπραγματικές δυνάμεις μες στο όπλο μπορούν να κόψουν στη μέση σχεδόν τα πάντα. Χρειάζεται, όμως, μεγάλη ικανότητα για να κουμαντάρεις την απίστευτη ισχύ του.</string>
     <string name="ChaosSword_Name">χαοτικό σπαθί</string>
+    <string name="ChaosSword_Name_Indef">ένα χαοτικό σπαθί</string>
     <string name="CharAction_Charm">Γητειά</string>
     <string name="CharAction_Expel">απέλαση</string>
     <string name="CharAction_Give">Δώσε</string>
@@ -539,6 +562,7 @@
     <string name="Claymore_Gender">neuter</string>
     <string name="Claymore_Info">Αυτό το γιγάντιο σπαθί θα μπορούσε να κόψει τα πάντα.</string>
     <string name="Claymore_Name">κλέιμορ</string>
+    <string name="Claymore_Name_Indef">ένα κλέιμορ</string>
     <string name="CloakBuff_Info">Ένας σκοτεινός μανδύας σε κρύβει μες στις σκιές. Η ορατότητά σου στους εχθρούς είναι μικρότερη.</string>
     <string name="CloakBuff_Name">Κάλυψη</string>
     <string name="CloakSpell_EnemiesNearby">Δεν μπορείς να αναμειχθείς με τις σκιές όσο υπάρχουν εχθροί τριγύρω.</string>
@@ -589,6 +613,7 @@
     <string name="ColdSpirit_Desc">Το ψυχρό πνεύμα είναι η προσωποποίηση του παγετού στην αγνότερη μορφή του. Ως μια άμυαλη μπάλα μαγικής ενέργειας, απαντά είτε στη θέληση του μάγου που το υλοποίησε είτε στα δικά του βασικά ένστικτα.</string>
     <string name="ColdSpirit_Gender">neuter</string>
     <string name="ColdSpirit_Name">ψυχρό πνεύμα</string>
+    <string name="ColdSpirit_Name_Indef">ένα ψυχρό πνεύμα</string>
     <string name="ColdSpirit_Name_Objective">ψυχρό πνεύμα</string>
     <string name="ComboBuff_Info">Η επόμενη επίθεση θα είναι διαδοχική.</string>
     <string name="ComboBuff_Name">Διαδοχή χτυπημάτων</string>
@@ -596,12 +621,15 @@
     <string name="CommonArrow_Gender">neuter</string>
     <string name="CommonArrow_Info">Ένα απλό ξύλινο βέλος με σιδερένια κεφαλή.</string>
     <string name="CommonArrow_Name">βέλος</string>
+    <string name="CommonArrow_Name_Indef">ένα βέλος</string>
     <string name="CompositeCrossbow_Gender">feminine</string>
     <string name="CompositeCrossbow_Info">Αυτή η ενισχυμένη βαλλίστρα είναι ξεκάθαρα αποτελεσματικότερη σε σύγκριση με την ξύλινη.</string>
     <string name="CompositeCrossbow_Name">σύνθετη βαλλίστρα</string>
+    <string name="CompositeCrossbow_Name_Indef">μια σύνθετη βαλλίστρα</string>
     <string name="CompoundBow_Gender">neuter</string>
     <string name="CompoundBow_Info">Τα βέλη του σύνθετου τόξου προκαλούν μεγάλη ζημιά, κι έχει ανώτερη ευστοχία από ένα ξύλινο τόξο. Υστερεί λιγάκι στην ταχύτητα ρίψης.</string>
     <string name="CompoundBow_Name">σύνθετο τόξο</string>
+    <string name="CompoundBow_Name_Indef">ένα σύνθετο τόξο</string>
     <string name="ConcreteBlock_Description">Φαίνεται πως το εμπόδιο απαιτεί %d δύναμη για να σπρωχτεί.</string>
     <string name="ConcreteBlock_Name">Βαρύ γρανιτένιο εμπόδιο</string>
     <string name="ConfusionGas_Info">Ένα νέφος αερίου σύγχυσης στροβιλίζεται εδώ.</string>
@@ -617,16 +645,19 @@
     <string name="Crab_Desc">Αυτά τα τεράστια καβούρια ανήκουν στην κορυφή της τροφικής αλυσίδας των υπονόμων. Είναι εξαιρετικά γρήγορα και ο παχύς τους εξωσκελετός μπορεί να αντέξει βαριά χτυπήματα.</string>
     <string name="Crab_Gender">masculine</string>
     <string name="Crab_Name">κάβουρας υπονόμων</string>
+    <string name="Crab_Name_Indef">ένας κάβουρας υπονόμων</string>
     <string name="Crab_Name_Objective">κάβουρας υπονόμων</string>
     <string name="CrippleBuff_Info">Το σώμα είναι σακατεμένο, αλλά η μάχη συνεχίζεται.</string>
     <string name="CrippleBuff_Name">Σακάτεμα</string>
     <string name="Crystal_Desc">Ένας μεγάλος λαμπερός κρύσταλλος ίπταται στον αέρα. Πρέπει να είναι γεμάτος με ισχυρή μαγεία.</string>
     <string name="Crystal_Gender">masculine</string>
     <string name="Crystal_Name">επιπλέων κρύσταλλος</string>
+    <string name="Crystal_Name_Indef">ένας επιπλέων κρύσταλλος</string>
     <string name="Crystal_Name_Objective">επιπλέων κρύσταλλος</string>
     <string name="CurareDart_Gender">neuter</string>
     <string name="CurareDart_Info">Αυτά τα μικρά διαβολικά βελάκια δεν προκαλούν μεγάλη ζημιά, αλλά μπορούν να παραλύσουν τον στόχο και να τον αφήσουν αβοήθητο για κάποιο χρονικό διάστημα.</string>
     <string name="CurareDart_Name">παραλυτικό βελάκι</string>
+    <string name="CurareDart_Name_Indef">ένα παραλυτικό βελάκι</string>
     <string name="DM300_Desc">Αυτή η μηχανή κατασκευάστηκε από τους νάνους πριν από αρκετούς αιώνες. Αργότερα, οι νάνοι άρχισαν να αντικαθιστούν τις μηχανές τους με γκόλεμς, με στοιχεία, ακόμα και με δαίμονες. Αυτό οδήγησε σταδιακά στην παρακμή του πολιτισμού τους. Το DM-300 και οι λοιπές μηχανές χρησιμοποιούνταν για κατασκευές, εξορύξεις και, σε ορισμένες περιπτώσεις, την άμυνα των πόλεων.</string>
     <string name="DM300_Gender">neuter</string>
     <string name="DM300_Info1">Το DM-300 επισκευάζεται!</string>
@@ -637,6 +668,7 @@
     <string name="Dagger_Gender">neuter</string>
     <string name="Dagger_Info">Ένα απλό σιδερένιο στιλέτο με φθαρμένη ξύλινη λαβή.</string>
     <string name="Dagger_Name">στιλέτο</string>
+    <string name="Dagger_Name_Indef">ένα στιλέτο</string>
     <string name="Damage_Reduction">Μείωση ζημιάς</string>
     <string name="DarkGold_Info">Αυτό το μέταλλο δεν το αποκαλούν σκοτεινό λόγω του χρώματός του (δεν διαφέρει οπτικά από τον απλό χρυσό), αλλά επειδή λιώνει υπό το φως της ημέρας. Αυτό τον καθιστά άχρηστο στην επιφάνεια.</string>
     <string name="DarkGold_Name">ψήγματα σκοτεινού χρυσού</string>
@@ -652,6 +684,7 @@
     <string name="Dart_Gender">neuter</string>
     <string name="Dart_Info">Αυτά τα απλά μεταλλικά βελάκια είναι ειδικά κατασκευασμένα ώστε να τρυπούν με ακρίβεια τον στόχο.</string>
     <string name="Dart_Name">βελάκι</string>
+    <string name="Dart_Name_Indef">ένα βελάκι</string>
     <string name="DashSpell_Info">Ορμάς προς μια επιλεγμένη κατεύθυνση. Προκαλείς ζημιά και σακατεύεις τους εχθρούς με τους οποίους συγκρούεσαι.</string>
     <string name="DashSpell_Name">Εφόρμηση</string>
     <string name="DashSpell_OnSelf">Δεν μπορείς να ορμήσεις σε εσένα.</string>
@@ -659,6 +692,7 @@
     <string name="DeathKnight_Desc">Με την πρώτη ματιά, δεν είναι παρά ένας δυνατός πολεμιστής με βαριά πανοπλία. Το μόνο που τον προδίδει είναι ο μορφασμός του θανάτου. Ο ιππότης του θανάτου είναι η ενσάρκωση της ψυχής ενός ιππότη που απέτυχε να κρατήσει τους όρκους του. Στην καταραμένη του υπόσταση, περιπλανιέται αιώνια αναζητώντας την κάθαρση μέσω της μάχης. Σκοτώνει τους αθώους, ανήμπορος να θυμηθεί ποιους είχε ορκιστεί να προστατεύει.</string>
     <string name="DeathKnight_Gender">masculine</string>
     <string name="DeathKnight_Name">ιππότης του θανάτου</string>
+    <string name="DeathKnight_Name_Indef">ένας ιππότης του θανάτου</string>
     <string name="DeathKnight_Name_Objective">ιππότης του θανάτου</string>
     <string name="Death_Name_0">%s ολέθρου</string>
     <string name="Death_Name_1">%s ολέθρου</string>
@@ -666,10 +700,12 @@
     <string name="Deathling_Desc">Ο Θανατικός είναι η ψυχή κάποιου έκπτωτου ήρωα, που είχε την ατυχία να επικαλεστεί από έναν εξερευνητή που εντρυφεί στη Νεκρομαντεία.</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">Θανατικός</string>
+    <string name="Deathling_Name_Indef">ένας Θανατικός</string>
     <string name="Deathling_Name_Objective">Θανατικός</string>
     <string name="DeepSnail_Desc">Αυτό το είδος μαλάκιου συνήθως βρίσκεται κοντά σε πηγές νερού και είναι πολύ γρηγορότερο από το κανονικό σαλιγκάρι. Προσοχή με το δάγκωμά του - μπορεί να έχει άσχημες επιδράσεις στο δέρμα σου.</string>
     <string name="DeepSnail_Gender">neuter</string>
     <string name="DeepSnail_Name">θαλάσσιο σαλιγκάρι</string>
+    <string name="DeepSnail_Name_Indef">ένα θαλάσσιο σαλιγκάρι</string>
     <string name="DeepSnail_Name_Objective">θαλάσσιο σαλιγκάρι</string>
     <string name="DeferedDamageBuff_Info">Ο πόνος έχει γίνει σταδιακός και η ζημιά δεν λαμβάνεται όλη απευθείας.\nΖημιά που απομένει να ληφθεί: %d</string>
     <string name="DeferedDamageBuff_Name">Αναβεβλημένη ζημιά (%d)</string>
@@ -701,6 +737,7 @@
     <string name="DreadKnight_Desc">Ο ανεξιλέωτος ιππότης είναι ένας αρχαίος πολεμιστής που δεν είχε επίγνωση του καλού και του δικαίου εν ζωή. Για τα ατοπήματά του, είναι καταδικασμένος να περιπλανιέται αιώνια σε αυτό το κατεστραμμένο νεκρό σώμα. Κάθε στιγμή της καταραμένης του ύπαρξης είναι γεμάτη πόνο και συμφορά· αντίστοιχη με αυτή που βίωσαν τα θύματά του.</string>
     <string name="DreadKnight_Gender">masculine</string>
     <string name="DreadKnight_Name">ανεξιλέωτος ιππότης</string>
+    <string name="DreadKnight_Name_Indef">ένας ανεξιλέωτος ιππότης</string>
     <string name="DreadKnight_Name_Objective">ανεξιλέωτος ιππότης</string>
     <string name="Dreamweed_Desc">Με το άγγιγμα του ονειρόχορτου, εκκρίνεται ένα φωσφοριζόμενο αέριο σύγχυσης.</string>
     <string name="Dreamweed_Name">ονειρόχορτο</string>
@@ -716,6 +753,7 @@
     <string name="DrunkardNPC_Desc">Ένας κοινός πελάτης του πανδοχείου στη φυσιολογική του κατάσταση.</string>
     <string name="DrunkardNPC_Gender">masculine</string>
     <string name="DrunkardNPC_Name">μέθυσος</string>
+    <string name="DrunkardNPC_Name_Indef">ένας μέθυσος</string>
     <string name="DrunkardNPC_Name_Objective">μέθυσος</string>
     <string name="Drunkard_Phrase_1">ΦΕΕΕΡΤΕ Μ\' ΝΑ ΠΧΙΩ!</string>
     <string name="Drunkard_Phrase_2">Τιιιι να το κάν\'ς το νερόο όοταν έχ\'ς μπύρρα...</string>
@@ -753,6 +791,7 @@
     <string name="EarthElemental_Desc">Αυτά τα στοιχεία είναι γήινες μάζες που οδηγούνται από συγκεντρωμένες δυνάμεις της φύσης.</string>
     <string name="EarthElemental_Gender">neuter</string>
     <string name="EarthElemental_Name">στοιχείο της γης</string>
+    <string name="EarthElemental_Name_Indef">ένα στοιχείο της γης</string>
     <string name="EarthElemental_Name_Objective">στοιχείο της γης</string>
     <string name="EarthrootBuff_Info">Ρίζες έχουν ξεπηδήσει από το έδαφος που προσδίδουν μια φυσική πανοπλία.</string>
     <string name="EarthrootBuff_Name">Φυτική πανοπλία</string>
@@ -765,9 +804,11 @@
     <string name="ElvenBow_Gender">neuter</string>
     <string name="ElvenBow_Info">Ένα έξοχο δείγμα της μαεστρίας των ξωτικών. Είναι πολύ πιο αποτελεσματικό και ακριβές από ένα απλό ξύλινο τόξο.</string>
     <string name="ElvenBow_Name">τόξο ξωτικών</string>
+    <string name="ElvenBow_Name_Indef">ένα τόξο ξωτικών</string>
     <string name="ElvenDagger_Gender">neuter</string>
     <string name="ElvenDagger_Info">Αυτό το όπλο είναι φτιαγμένο από ένα ειδικό κράμα μετάλλων, κάτι που το κάνει πολύ ελαφρύτερο από ένα κανονικό στιλέτο.</string>
     <string name="ElvenDagger_Name">στιλέτο ξωτικών</string>
+    <string name="ElvenDagger_Name_Indef">ένα στιλέτο ξωτικών</string>
     <string name="EncumbranceBuff_CharAct_1">Δεν έχω αρκετή δύναμη για να κρατήσω καλά το εφόδιο ({0}).</string>
     <string name="EncumbranceBuff_CharAct_2">Μου είναι δύσκολο να χρησιμοποιήσω αποτελεσματικά το {0}.</string>
     <string name="EncumbranceBuff_CharAct_3">Πρέπει να δουλέψω με τη δύναμή μου για να χρησιμοποιήσω το εφόδιο ({0}).</string>
@@ -778,6 +819,7 @@
     <string name="EnslavedSoul_Desc">Σχεδόν βλέπεις διαμέσω αυτής της φασματικής παρουσίας. Αν και μοιάζει με κρανίο, ενίοτε εμφανίζεται για μισό δευτερόλεπτο ένα πρόσωπο γεμάτο οδύνη και βάσανα.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">υποδουλωμένη ψυχή</string>
+    <string name="EnslavedSoul_Name_Indef">μια υποδουλωμένη ψυχή</string>
     <string name="EnslavedSoul_Name_Objective">υποδουλωμένη ψυχή</string>
     <string name="Entanglement_Txt">{0} περιτύλιξης</string>
     <string name="EquipableItem_ACEquip">ΕΞΟΠΛΙΣΕ</string>
@@ -791,11 +833,13 @@
     <string name="ExplodingSkull_Desc">Αυτό το φλεγόμενο ιπτάμενο κρανίο φαίνεται εξαιρετικά ασταθές. Μοιάζει λες και θα εκραγεί σε χίλια κομμάτια ανά πάσα στιγμή.</string>
     <string name="ExplodingSkull_Gender">neuter</string>
     <string name="ExplodingSkull_Name">εκρηκτικό κρανίο</string>
+    <string name="ExplodingSkull_Name_Indef">ένα εκρηκτικό κρανίο</string>
     <string name="ExplodingSkull_Name_Objective">εκρηκτικό κρανίο</string>
     <string name="Eye_Desc">Μια από τις ονομασίες αυτού του δαίμονα είναι η «σφαίρα του μίσους». Όποτε εντοπίζει κάποιον εχθρό, χρησιμοποιεί ανεξέλεγκτα την ακτίνα θανάτου του. Πολλές φορές αγνοεί ακόμα και τους συμμάχους του, καταλήγοντας να τους τραυματίζει.</string>
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">Το {0} σε εξόντωσε με το θανάσιμο βλέμμα...</string>
     <string name="Eye_Name">διαβολικό μάτι</string>
+    <string name="Eye_Name_Indef">ένα διαβολικό μάτι</string>
     <string name="Eye_Name_Objective">διαβολικό μάτι</string>
     <string name="Facilitations_Descriptions_0">Οι μεταλλαγμένοι πάντοτε αντιμετωπίζονταν με φόβο και καταφρόνηση. Η έλλειψη της πείνας, όμως, σου χαρίζει ξανά την υπεροχή - αυτή τη φορά στο να κατακτήσεις τα έγκατα της κατακόμβης.</string>
     <string name="Facilitations_Descriptions_1">Παραμένει άγνωστο το ποιοι ήταν οι γονείς σου - αλλά η φυσική αναζωογόνηση των τρολ θα βοηθήσει στην επούλωση όλων των τραυμάτων από τις επερχόμενες μάχες.</string>
@@ -810,6 +854,7 @@
     <string name="FetidRat_Desc">Αυτός ο μαρσιποφόρος αρουραίος είναι πολύ μεγαλύτερος από τους κανονικούς. Περικλείεται από ένα απαίσιο δύσοσμο νέφος.</string>
     <string name="FetidRat_Gender">masculine</string>
     <string name="FetidRat_Name">βρομερός αρουραίος</string>
+    <string name="FetidRat_Name_Indef">ένας βρομερός αρουραίος</string>
     <string name="FetidRat_Name_Objective">βρομερός αρουραίος</string>
     <string name="Fez_Info">Ένα καπέλο από κόκκινο ύφασμα σε σχήμα ατελούς κώνου, με έναν θύσανο τοποθετημένο στην κορυφή. Και όχι, δεν κάνει τον κόσμο τρισδιάστατο.</string>
     <string name="Fez_Name">Φέσι</string>
@@ -819,9 +864,11 @@
     <string name="FireArrow_Gender">neuter</string>
     <string name="FireArrow_Info">Αυτό το βέλος μοιάζει με τα κανονικά, αν εξαιρέσεις το θερμό κόκκινο φως που εκπέμπει η κεφαλή του.</string>
     <string name="FireArrow_Name">πύρινο βέλος</string>
+    <string name="FireArrow_Name_Indef">ένα πύρινο βέλος</string>
     <string name="FireElemental_Desc">Τα περιπλανώμενα στοιχεία της φωτιάς είναι υποπροϊόντα επικλήσεων ανώτερων οντοτήτων. Έχουν υπερβολικά χαοτική φύση για να μπορούν να ελεγχθούν ακόμα και από τους ισχυρότερους δαιμονολόγους.</string>
     <string name="FireElemental_Gender">neuter</string>
     <string name="FireElemental_Name">στοιχείο της φωτιάς</string>
+    <string name="FireElemental_Name_Indef">ένα στοιχείο της φωτιάς</string>
     <string name="FireElemental_Name_Objective">στοιχείο της φωτιάς</string>
     <string name="Fire_Info">Μια φωτιά μαίνεται εδώ.</string>
     <string name="Fire_Name_0">%s ανάφλεξης</string>
@@ -835,6 +882,7 @@
     <string name="FortuneTellerNPC_Desc">Αυτή η γυναίκα έχει ντυθεί με έναν μακρύ πολύχρωμο χιτώνα. Δείχνει πολύ νέα για κάποια που έχει εντρυφήσει στην απόκρυφη τέχνη της μαντικής. Πλησιάζοντας, την ακούς να ψελλίζει κοιτώντας την κρυστάλλινη σφαίρα.</string>
     <string name="FortuneTellerNPC_Gender">feminine</string>
     <string name="FortuneTellerNPC_Name">μάντισσα</string>
+    <string name="FortuneTellerNPC_Name_Indef">μια μάντισσα</string>
     <string name="FortuneTellerNPC_Name_Objective">μάντισσα</string>
     <string name="FreezeGlobe_Info">Παγώνει τον επιλεγμένο χαρακτήρα, καθιστώντας τον ανίκανο να κάνει οποιαδήποτε ενέργεια για ένα μικρό χρονικό διάστημα.</string>
     <string name="FreezeGlobe_Name">Πάγωμα</string>
@@ -844,6 +892,7 @@
     <string name="FrostArrow_Gender">neuter</string>
     <string name="FrostArrow_Info">Νιώθεις μια παγωμένη αύρα να εκπέμπεται από την κεφαλή του βέλους.</string>
     <string name="FrostArrow_Name">βέλος πάγου</string>
+    <string name="FrostArrow_Name_Indef">ένα βέλος πάγου</string>
     <string name="FrostAuraBuff_Info">Ο παγετός περικλύει το σώμα κι επιβραδύνει οτιδήποτε βρεθεί κοντά.</string>
     <string name="FrostAuraBuff_Name">Παγωμένη αύρα</string>
     <string name="FrostBuff_Info">Ολοκληρωτικό πάγωμα που αποτρέπει κάθε ενέργεια.</string>
@@ -874,8 +923,9 @@
     <string name="GasImmuneBuff_Name">Ανοσία στο αέριο</string>
     <string name="Ghost_Defense">απέφυγε</string>
     <string name="Ghost_Desc">Το φάντασμα είναι μετά βίας ορατό. Φαίνεται σαν ακαθόριστο σχήμα αχνού φωτός με θλιμμένη όψη.</string>
-    <string name="Ghost_Name">θλιμμένο φάντασμα</string>
     <string name="Ghost_Gender">masculine</string>
+    <string name="Ghost_Name">θλιμμένο φάντασμα</string>
+    <string name="Ghost_Name_Indef">ένα θλιμμένο φάντασμα</string>
     <string name="Ghost_Name_Objective">φάντασμα</string>
     <string name="Ghost_Rat1">Γεια σου... Κάποτε ήμουν σαν κι εσένα... είχα δύναμη και σθένος... μέχρι που σκοτώθηκα... Μα δεν μπορώ να φύγω από εδώ... όχι προτού πάρω την εκδίκησή μου... Εξόντωσε τον _βρομερό αρουραίο_ που μου στέρησε τη ζωή...</string>
     <string name="Ghost_Rat2">Σε παρακαλώ... Βοήθησέ με... Εξόντωσε το έκτρωμα...</string>
@@ -884,6 +934,7 @@
     <string name="Glaive_Gender">feminine</string>
     <string name="Glaive_Info">Ένα τεράστιο κοντάρι με μια λεπίδα ξίφους τοποθετημένη στην άκρη του.</string>
     <string name="Glaive_Name">λόγχη</string>
+    <string name="Glaive_Name_Indef">μια λόγχη</string>
     <string name="GnollArmor_ACSpecial">ΚΥΡΙΑΡΧΙΑ</string>
     <string name="GnollArmor_Info">Οι κάτοχοι της πανοπλίας του Γκνολ υπολοχαγού είναι γνωστοί για την ικανότητά τους να πείθουν τους πάντες, ακόμα και τα πιο ατίθασα πλάσματα, να υπηρετούν πιστά τον Θρόνο.</string>
     <string name="GnollArmor_Name">πανοπλία γκνολ υπολοχαγών</string>
@@ -893,11 +944,13 @@
     <string name="GnollTamahawk_Gender">neuter</string>
     <string name="GnollTamahawk_Info">Ενα παραδοσιακό τόμαχωκ κατασκευασμένο από τους αρχηγούς των γκνολ· κάθε συντεχνία έχει και τον δικό της σχεδιασμό. Αυτό το τόμαχωκ είναι σχετικά ελαφρύτερο από τα υπόλοιπα.</string>
     <string name="GnollTamahawk_Name">τόμαχωκ των γκνολ</string>
+    <string name="GnollTamahawk_Name_Indef">ένα τόμαχωκ των γκνολ</string>
     <string name="Gnoll_BecomeGuardianDesc">Γίνε Φύλακας</string>
     <string name="Gnoll_BecomeWitchdoctorDesc">Γίνε Μαγογιατρός</string>
     <string name="Gnoll_Desc">Τα γκνολ είναι ανθρωποειδή που μοιάζουν με ύαινες. Περιπλανώνται σε υπονόμους και κατακόμβες, ανεβαίνοντας κάπου-κάπου στην επιφάνεια για λεηλασία. Οι γκνολ ανιχνευτές είναι συνήθη μέλη του κοπαδιού: όχι τόσο δυνατά όσο τα κτηνώδη γκνολ και όχι τόσο έξυπνα όσο οι σαμάνοι.</string>
     <string name="Gnoll_Gender">neuter</string>
     <string name="Gnoll_Name">γκνολ ανιχνευτής</string>
+    <string name="Gnoll_Name_Indef">ένας γκνολ ανιχνευτής</string>
     <string name="Gnoll_Name_Objective">γκνολ ανιχνευτής</string>
     <string name="Gold_Collect">Μάζεψε χρυσά νομίσματα για να τα ξοδέψεις αργότερα στο κατάστημα.</string>
     <string name="Gold_Info">Ένας σωρός από %d χρυσά νομίσματα.</string>
@@ -908,14 +961,17 @@
     <string name="GoldenStatue_Desc">Δύσκολο να πιστέψει κανείς ότι αυτό το άγαλμα δεν είναι απλά διακοσμητικό. Πόσο μάλλον ότι έιναι ένα μοχθηρό πλάσμα που καραδοκεί για κάποιον ανύποπτο εξερευνητή. Με την πρώτη ματιά, θα ορκιζόσουν ότι το όπλο του _({0})_ είναι απλά μέρος του χεριού του.</string>
     <string name="GoldenStatue_Gender">neuter</string>
     <string name="GoldenStatue_Name">χρυσό άγαλμα</string>
+    <string name="GoldenStatue_Name_Indef">ένα χρυσό άγαλμα</string>
     <string name="GoldenStatue_Name_Objective">χρυσό άγαλμα</string>
     <string name="GoldenSword_Gender">neuter</string>
     <string name="GoldenSword_Info">Τα όπλα από μαλακά μέταλλα όπως ο χρυσός δεν μπορούν παρά να θεωρούνται διακοσμητικά. Παρόλα αυτά, αυτή η λεπίδα φαίνεται να κόβει αρκετά καλά.</string>
     <string name="GoldenSword_Name">χρυσό σπαθί</string>
+    <string name="GoldenSword_Name_Indef">ένα χρυσό σπαθί</string>
     <string name="Golem_Defense">απέκρουσε</string>
     <string name="Golem_Desc">Οι νάνοι δοκίμασαν να συνδυάσουν τη γνώση τους στη μηχανική με τη νεοανακαλυφθείσα δύναμη της στοιχειακής ενοποίησης. Χρησιμοποίησαν τα πνεύματα της γης ως την «ψυχή» των μηχανικών σωμάτων των γκόλεμ, που θεωρούνταν ως τα πιο ελεγχόμενα. Παρόλα αυτά, το παραμικρό λάθος στην τελετή μπορεί να προκαλέσει διαταραχή.</string>
     <string name="Golem_Gender">neuter</string>
     <string name="Golem_Name">γκόλεμ</string>
+    <string name="Golem_Name_Indef">ένας γκόλεμ</string>
     <string name="Golem_Name_Objective">γκόλεμ</string>
     <string name="Goo_Desc">Ελάχιστα είναι γνωστά για το Γκου. Είναι πιθανό να μην είναι καν ζωντανό πλάσμα, αλλά μια μάζα κακοήθων ουσιών από τους υπονόμους που κάπως απέκτησε βασική νοημοσύνη. Όπως και να έχει, αυτό είναι δουλειά της σκοτεινής μαγείας.</string>
     <string name="Goo_Gender">neuter</string>
@@ -937,6 +993,7 @@
     <string name="Halberd_Gender">feminine</string>
     <string name="Halberd_Info">Ένα μεγάλο κοντάρι με ένα τσεκούρι τοποθετημένο στην άκρη του.</string>
     <string name="Halberd_Name">αλαβάρδα</string>
+    <string name="Halberd_Name_Indef">μια αλαβάρδα</string>
     <string name="Halls_TileDescBookshelf">Βιβλία σε αρχαίες γλώσσες σιγοκαίνε στη βιβλιοθήκη.</string>
     <string name="Halls_TileDescStatue">Αυτός ο στύλος είναι φτιαγμένος από αληθινά κρανία ανθρωποειδών. Υπέροχο.</string>
     <string name="Halls_TileDescWater">Μοιάζει με λάβα, αλλά είναι ψυχρό και λογικά μπορείς να το αγγίξεις άφοβα.</string>
@@ -955,27 +1012,31 @@
     <string name="HealerNPC_Message2">Να ξαναρθείς όποτε σε χτυπήσει πείνα ή ασθένεια!</string>
     <string name="HealerNPC_Message3">Αναρωτιέμαι γιατί δεν μας αφήνει η εκκλησία να φοράμε σκουφιά... κάνει πολύ κρύο εδώ έξω.</string>
     <string name="HealerNPC_Name">ιερέας της πόλης</string>
+    <string name="HealerNPC_Name_Indef">ένας ιερέας της πόλης</string>
     <string name="HealerNPC_Name_Objective">ιερέας της πόλης</string>
     <string name="Healing_Info">Ένα απαραίτητο ξόρκι για κάθε εξερευνητή. Θα αναπληρώσει το 1/3 της μέγιστης ζωής του χρήστη.</string>
     <string name="Healing_Name">Θεραπεία</string>
     <string name="HealthArrow_Gender">neuter</string>
     <string name="HealthArrow_Info">Η αιχμή αυτού του βέλους είναι επικαλυμμένη με φίλτρο της ζωής.</string>
     <string name="HealthArrow_Name">θεραπευτικό βέλος</string>
+    <string name="HealthArrow_Name_Indef">ένα θεραπευτικό βέλος</string>
     <string name="HealthDart_Gender">neuter</string>
     <string name="HealthDart_Info">Η αιχμή σε αυτό το βελάκι είναι καλυμμένη με φίλτρο της ζωής.</string>
     <string name="HealthDart_Name">θεραπευτικό βελάκι</string>
+    <string name="HealthDart_Name_Indef">ένα θεραπευτικό βελάκι</string>
     <string name="Heap_Mimic">Αυτό ήταν μίμος!</string>
     <string name="HeartOfDarkness_Gender">feminine</string>
     <string name="HeartOfDarkness_Info">Η μαύρη καρδιά του δόλιου πνεύματος χτυπά.</string>
     <string name="HeartOfDarkness_Name">καρδιά του σκότους</string>
     <string name="Hedgehog_Desc">Ο σκαντζόχοιρος φαίνεται νευρικός.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Έχω αργήσει, έχω αργήσει πολύ...</string>
     <string name="Hedgehog_Info1">Ψάχνεις κι εσύ για τον Αρκούδο;</string>
     <string name="Hedgehog_Info2">Τι κάνει ο Άλογος εκεί στην ομίχλη;</string>
     <string name="Hedgehog_Info3">Σου αρέσει το τσάι με μαρμελάδα σμέουρου;</string>
     <string name="Hedgehog_Info4">Πάρε την πίτα</string>
     <string name="Hedgehog_Name">σκαντζόχοιρος</string>
-    <string name="Hedgehog_Gender">masculine</string>
+    <string name="Hedgehog_Name_Indef">ένας σκαντζόχοιρος</string>
     <string name="HeroClass_Doctor">Γιατρός Επιδημιών</string>
     <string name="HeroClass_Elf">Ξωτικό</string>
     <string name="HeroClass_ElfPerks_0">Τα Ξωτικά ξεκινούν με 15 ζωή και 9 δύναμη.</string>
@@ -1117,6 +1178,7 @@
     <string name="IceElemental_Desc">Από όλα τα στοιχεία της κατακόμβης, τα στοιχεία του πάγου μετά βίας θεωρούνται ισχυρά. Μπορείς όμως να πεις ότι είναι από τα πιο επικίνδυνα. Η παγωμένη αύρα που εκπέμπουν μπορεί να επιβραδύνει οποιονδήποτε εχθρό.</string>
     <string name="IceElemental_Gender">neuter</string>
     <string name="IceElemental_Name">στοιχείο του πάγου</string>
+    <string name="IceElemental_Name_Indef">ένα στοιχείο του πάγου</string>
     <string name="IceElemental_Name_Objective">στοιχείο του πάγου</string>
     <string name="IceGuardianCoreModule_Info">Μια σύνθετη κατασκευή φτιαγμένη από μαγικό πάγο. Ένας λαμπερός λίθος είναι τοποθετημένος μέσα στη θαυμαστή αυτή εφεύρεση.</string>
     <string name="IceGuardianCoreModule_Name">πυρήνας του φύλακα του πάγου</string>
@@ -1124,10 +1186,12 @@
     <string name="IceGuardianCore_DieInfo">Κάνει τόσο κρύο εδώ... Καλύτερα να επιστρέψω στο επίπεδο #14 και να βρω ένα πιο ζεστό μέρος.</string>
     <string name="IceGuardianCore_Gender">masculine</string>
     <string name="IceGuardianCore_Name">φύλακας του πάγου</string>
+    <string name="IceGuardianCore_Name_Indef">ένας φύλακας του πάγου</string>
     <string name="IceGuardianCore_Name_Objective">φύλακας του πάγου</string>
     <string name="IceGuardian_Desc">Οι φύλακες του πάγου δημιουργήθηκαν από τους αρχαίους καλικάντζαρους για να προστατεύουν τα σπήλαιά τους. Εφόσον ο πυρήνας τους περιέχει αρκετή ενέργεια, μπορούν να αναδημιουργούνται στη μέση της μάχης.</string>
     <string name="IceGuardian_Gender">masculine</string>
     <string name="IceGuardian_Name">φύλακας του πάγου</string>
+    <string name="IceGuardian_Name_Indef">ένας φύλακας του πάγου</string>
     <string name="IceGuardian_Name_Objective">φύλακας του πάγου</string>
     <string name="IceKey_Info">Αυτό το κλειδί μοιάζει να έχει φτιαχτεί από πάγο, αλλά είναι σκληρό σαν ατσάλι.</string>
     <string name="IceKey_Name">κλειδί του πάγου</string>
@@ -1136,25 +1200,29 @@
     <string name="Ignite_Info">Αναφλέγει το επιλεγμένο σημείο. Μπορεί να χρησιμοποιηθεί για να κάψει γρασίδι, πλάσματα και αντικείμενα.</string>
     <string name="Ignite_Name">Ανάφλεξη</string>
     <string name="ImpShopkeeper_Desc">Τα δαιμόνια είναι κατώτεροι δαίμονες. Δεν είναι φημισμένα για τη δύναμη ή το μαγικό τους ταλέντο, αλλά είναι αρκετά έξυπνα και κοινωνικά. Πολλά δαιμόνια προτιμούν να ζουν και να συναλλάσσονται με μη δαίμονες.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Γεια σου!</string>
     <string name="ImpShopkeeper_Name">φιλόδοξο δαιμόνιο</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
+    <string name="ImpShopkeeper_Name_Indef">ένα φιλόδοξο δαιμόνιο</string>
     <string name="Imp_Cya">%s! Τα λέμε!</string>
     <string name="Imp_Defense">απέφυγε</string>
     <string name="Imp_Desc">Τα δαιμόνια είναι κατώτεροι δαίμονες. Δεν είναι φημισμένα για τη δύναμη ή το μαγικό τους ταλέντο, αλλά είναι αρκετά έξυπνα και κοινωνικά. Πολλά δαιμόνια προτιμούν να ζουν ανάμεσα σε μη δαίμονες.</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Είσαι απ\' αυτούς τους εξερευνητές; Λατρεύω τους εξερευνητές! Μπορείς πάντα να βασιστείς πάνω τους όταν θέλεις κάτι να εξοντωθεί. Έχω δίκιο; Έναντι αμοιβής προφανώς. ;-)\nΕγώ έχω κάποια _γκόλεμ_ που θέλω να σκοτωθούν. Θα ξεκινήσω, βλέπεις, μια μικρή επιχείρηση εδώ... Αλλά αυτά τα ηλίθια γκόλεμ μού μπαίνουν εμπόδιο! Πού να συνεννοηθείς με κινούμενα ντουβάρια... Την κατάρα μου να\' χουν! Γι\' αυτό, σκότωσε σε παρακαλώ... ας πούμε _6 απ\' αυτά_ και μια ανταμοιβή θα γίνει δική σου.</string>
     <string name="Imp_Golems2">Πώς πάει το σαφάρι σου στα γκόλεμ;</string>
     <string name="Imp_Hey">%s! Πσιτ!</string>
     <string name="Imp_Monks1">Είσαι απ\' αυτούς τους εξερευνητές; Λατρεύω τους εξερευνητές! Μπορείς πάντα να βασιστείς πάνω τους όταν θέλεις κάτι να εξοντωθεί. Έχω δίκιο; Έναντι αμοιβής προφανώς. ;-)\nΕγώ έχω κάποιους _μοναχούς_ που θέλω να σκοτωθούν. Θα ξεκινήσω, βλέπεις, μια μικρή επιχείρηση εδώ... Αλλά αυτοί οι παλαβοί δεν αγοράζουν τίποτα και θα τρομάξουν και τους πελάτες μου. Γι\' αυτό, σκότωσε σε παρακαλώ... ας πούμε _8 απ\' αυτούς_ και μια ανταμοιβή θα γίνει δική σου.</string>
     <string name="Imp_Monks2">Α, ζεις ακόμα! Το ήξερα ότι το κουνγκ φου σου είναι καλύτερο ;-) Μόνο μη ξεχάσεις να μαζέψεις τα αναγνωριστικά των μοναχών.</string>
     <string name="Imp_Name">φιλόδοξο δαιμόνιο</string>
-    <string name="Imp_Gender">masculine</string>
+    <string name="Imp_Name_Indef">ένα φιλόδοξο δαιμόνιο</string>
     <string name="IncendiaryDart_Gender">neuter</string>
     <string name="IncendiaryDart_Info">Η αιχμές σε αυτά τα βελάκια τα κάνουν να καρφώνονται στον στόχο, και οι ασταθείς χημικές τους ουσίες ξεσπάνε σε λαμπρές φλόγες.</string>
     <string name="IncendiaryDart_Name">εμπρηστικό βελάκι</string>
+    <string name="IncendiaryDart_Name_Indef">ένα εμπρηστικό βελάκι</string>
     <string name="InnKeeperNPC_Desc">Ο πανδοχέας φαίνεται υπερήφανος.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
     <string name="InnKeeperNPC_Name">πανδοχέας</string>
+    <string name="InnKeeperNPC_Name_Indef">ένας πανδοχέας</string>
     <string name="InnKeeperNPC_Name_Objective">πανδοχέας</string>
     <string name="InnServant_Phrase_1">Ουφ, έχω τόσα να κάνω!</string>
     <string name="InnServant_Phrase_2">Αυτός ο μεθύστακας με βγάζει απ\' τα ρούχα μου!</string>
@@ -1194,10 +1262,12 @@
     <string name="JarOfSouls_Desc">Τα λαμπερά μάτια του κρανίου επάνω στο παλιό δοχείο, καθώς και η παράξενη ενέργεια που εκπέμπει, σε κάνουν να νιώθεις άβολα.</string>
     <string name="JarOfSouls_Gender">neuter</string>
     <string name="JarOfSouls_Name">δοχείο ψυχών</string>
+    <string name="JarOfSouls_Name_Indef">ένα δοχείο ψυχών</string>
     <string name="JarOfSouls_Name_Objective">δοχείο ψυχών</string>
     <string name="Javelin_Gender">neuter</string>
     <string name="Javelin_Info">Αυτό το μακρύ μεταλλικό ακόντιο είναι σχεδιασμένο ώστε οι αιχμή του να σκίζει τον αέρα προς τον στόχο.</string>
     <string name="Javelin_Name">ακόντιο</string>
+    <string name="Javelin_Name_Indef">ένα ακόντιο</string>
     <string name="Journal_Alchemy">Χύτρα αλχημείας</string>
     <string name="Journal_Azuterron">Ξένος</string>
     <string name="Journal_Caged_Kobold">Φυλακισμένος καλικάντζαρος</string>
@@ -1225,19 +1295,23 @@
     <string name="King_Info2">Σηκωθείτε, σκλάβοι!</string>
     <string name="King_Info3">Πώς τολμάς!</string>
     <string name="King_Name">βασιλιάς των νάνων</string>
+    <string name="King_Name_Indef">ένας βασιλιάς των νάνων</string>
     <string name="King_Name_Objective">βασιλιάς των νάνων</string>
     <string name="King_Spare_Yes">Ελεήστε τον βασιλιά</string>
     <string name="Knuckles_Gender">feminine</string>
     <string name="Knuckles_Info">Ένα κομμάτι σιδήρου σχηματισμένο να εφαρμόζει στις αρθρώσεις.</string>
     <string name="Knuckles_Name">σιδερογροθιά</string>
+    <string name="Knuckles_Name_Indef">μια σιδερογροθιά</string>
     <string name="KoboldIcemancer_Desc">Οι καλικάντζαροι παγομάντες ήταν πάντα η αφρόκρεμα της κοινωνίας. Άξιοι πολεμιστές, μάγοι και, επί το πλείστον, επιστήμονες. Αυτοί οι αρχαίοι άρχοντες του πάγου τελειοποίησαν την τέχνη της κυριαρχίας επάνω του, δημιουργώντας πολύπλοκους μηχανισμούς ενισχυμένους με περίτεχνα ξόρκια.</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">Ο %s σε εξόντωσε με μια παγωμένη ριπή...</string>
     <string name="KoboldIcemancer_Name">καλικάντζαρος παγομάντης</string>
+    <string name="KoboldIcemancer_Name_Indef">ένας καλικάντζαρος παγομάντης</string>
     <string name="KoboldIcemancer_Name_Objective">καλικάντζαρος παγομάντης</string>
     <string name="Kobold_Desc">Κάποτε πιστευόταν ότι οι καλικάντζαροι δεν είναι παρά ένας θρύλος. Ως απόγονοι των απλών γκνολ, οι καλικάντζαροι περιφέρονταν πάντα στις βαθύτερες και ψυχρότερες σπηλιές. Λέγεται, επίσης, ότι επικράτησαν στη μηχανική και τις μηχανές πολύ πριν το κάνουν οι νάνοι.</string>
     <string name="Kobold_Gender">masculine</string>
     <string name="Kobold_Name">καλικάντζαρος</string>
+    <string name="Kobold_Name_Indef">ένας καλικάντζαρος</string>
     <string name="Kobold_Name_Objective">καλικάντζαρος</string>
     <string name="KrampusHead_Info">Έχεις επιθυμήσει ποτέ να υιοθετήσεις έναν διαβολικό ρόλο στις εξερευνήσεις σου; Με αυτήν τη διαβολική αμφίεση, το μόνο βέβαιο είναι ότι θα σπείρεις τον τρόμο στα μωράκια των αρουραίων.</string>
     <string name="KrampusHead_Name">Κεφαλή του Κράμπους</string>
@@ -1246,10 +1320,12 @@
     <string name="Kusarigama_Gender">neuter</string>
     <string name="Kusarigama_Info">Αυτό το όπλο αποτελείται από ένα δρεπάνι δεμένο σε μεταλλική αλυσίδα, με ένα σιδερένιο βαρίδι στην άλλη άκρη.</string>
     <string name="Kusarigama_Name">κουγκαρισάμα</string>
+    <string name="Kusarigama_Name_Indef">μια κουγκαρισάμα</string>
     <string name="Kusarigama_Pull">ΤΡΑΒΗΞΕ</string>
     <string name="Larva_Desc">κάμπια του Παλιού Θεού</string>
     <string name="Larva_Gender">feminine</string>
     <string name="Larva_Name">κάμπια του θεού</string>
+    <string name="Larva_Name_Indef">μια κάμπια του θεού</string>
     <string name="Larva_Name_Objective">κάμπια του θεού</string>
     <string name="LastLevel_TileDescStatue">Αυτός ο στύλος είναι φτιαγμένος από αληθινά κρανία ανθρωποειδών. Υπέροχο.</string>
     <string name="LastLevel_TileDescWater">Μοιάζει με λάβα, αλλά είναι ψυχρό και λογικά μπορείς να το αγγίξεις άφοβα.</string>
@@ -1329,6 +1405,7 @@
     <string name="LibrarianNPC_Message_Instruction">Γ-γεια... Καλώς ήλθες στη βιβλιοθήκη. Εδώ θα βρεις πληροφορίες πάνω σε οτιδήποτε μπορεί να βρεθεί στην κατακόμβη... Βασικά, μπορούμε να παράσχουμε μόνο ό,τι έχουν αποκομίσει οι εξερευνητές. Είναι... είναι κάπως ντροπιαστικό. Οπότε, κάθε φορά που έρχεσαι, λογικά θα υπάρχουν καινούργια πράγματα να διαβάσεις.</string>
     <string name="LibrarianNPC_Message_Not_Ready">Λ... λυπάμαι, η... η βιβλιοθήκη δεν έχει ανοίξει... ακόμα.</string>
     <string name="LibrarianNPC_Name">βιβλιοθηκονόμος</string>
+    <string name="LibrarianNPC_Name_Indef">ένας βιβλιοθηκονόμος</string>
     <string name="LibrarianNPC_Name_Objective">βιβλιοθηκονόμος</string>
     <string name="LibrarianQuest_4_Prologue">Έρχτηκε η ώρα. Η έρευνά μου χτύπησε τον τελευταίο τοίχωμα: τα πάντα για τη ριτοϊκή μαγιά των νάνων ήταν σε ΜΙΑ βιβλίο, και ο γέρος βασιλιάς την έκλεισε στο προσωπικό του αρχείο πίσω από τον θρόνο. Μου οφείλει μια χάρη από τον χρόνο που η πόλη πλημμύρισε.\nΗ φρουρά του δεν θα το ανοίξει για εσένα - αλλά ακούω ότι ξέρεις πώς να ασχολείσαι με στέφανοι. Νικήστε τον βασιλιά - και μετά κάντε μια επιλογή που ήμουν πολύ γέρος για να κάνω: η ζωή του για τη βιβλιοθήκη του. Φέρτε μου το Βιβλίο του Ριτούαλ, και η ράφη μου με τη ολοκληρωμένη δουλειά είναι δική σας.</string>
     <string name="Librarian_Upstairs_Sealed">Ο δρόμος προς τα πάνω είναι σφραγισμένος – ο γέρος βιβλιοφύλακας κρατάει το κλειδί, και η τιμή του είναι μια χάρη.</string>
@@ -1338,6 +1415,7 @@
     <string name="Lich_DieInfo">Ποτέ δεν συμπάθησα αυτόν τον νεκρομάντη. Ώρα να επιστρέψω στο επίπεδο #7 και να αναζητήσω την επόμενη περιπέτεια.</string>
     <string name="Lich_Gender">masculine</string>
     <string name="Lich_Name">Απέθαντος Επικαλεστής</string>
+    <string name="Lich_Name_Indef">ένας Απέθαντος Επικαλεστής</string>
     <string name="Lich_Name_Objective">Απέθαντος Επικαλεστής</string>
     <string name="LightBuff_Info">Το σώμα εκπέμπει φως που φωτίζει τα πάντα τριγύρω.</string>
     <string name="LightBuff_Name">Φωτισμός</string>
@@ -1356,12 +1434,14 @@
     <string name="Longsword_Gender">neuter</string>
     <string name="Longsword_Info">Αυτό το επιβλητικό σπαθί προκαλεί βαριά ζημιά, επενδύοντας το βάρος του σε κάθε χτύπημα.</string>
     <string name="Longsword_Name">μακρόξιφος</string>
+    <string name="Longsword_Name_Indef">ένας μακρόξιφος</string>
     <string name="Luck_Name_0">%s καλοτυχίας</string>
     <string name="Luck_Name_1">%s καλοτυχίας</string>
     <string name="Luck_Name_2">%s καλοτυχίας</string>
     <string name="Mace_Gender">masculine</string>
     <string name="Mace_Info">Η σιδερένια κεφαλή αυτού του όπλου προκαλεί ουσιώδη ζημιά.</string>
     <string name="Mace_Name">κεφαλοθραύστης</string>
+    <string name="Mace_Name_Indef">ένας κεφαλοθραύστης</string>
     <string name="MageArmor_ACSpecial">ΛΙΩΜΕΝΗ ΓΗ</string>
     <string name="MageArmor_Desc">Με αυτόν τον υπέροχο χιτώνα, ο Μάγος μπορεί να εκτελέσει ένα ξόρκι καμμένης γης: όλοι οι εχθροί στο οπτικό του πεδίο θα αρπάξουν φωτιά και δεν θα μπορούν να κινηθούν.</string>
     <string name="MageArmor_Name">χιτώνας μάγων</string>
@@ -1409,26 +1489,31 @@
     <string name="MercenaryNPC_Desc">Ένας γερός άντρας.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">μισθοφόρος</string>
+    <string name="MercenaryNPC_Name_Indef">ένας μισθοφόρος</string>
     <string name="MercenaryNPC_Name_Objective">μισθοφόρος</string>
     <string name="Metabolism_Txt">{0} μεταβολισμού</string>
     <string name="MiasmaGas_Info">Ένα τοξικό σφάλμα που δηλητηριάζει, αποweakens και μπερδεύει αυτούς που το αναπνέουν.</string>
     <string name="MimicAmulet_Desc">Η πιο ένδοξη στιγμή της περιπέτειάς σου δεν ήταν παρά μια ύπουλη παγίδα.</string>
     <string name="MimicAmulet_Gender">masculine</string>
     <string name="MimicAmulet_Name">μίμος</string>
+    <string name="MimicAmulet_Name_Indef">ένας μίμος</string>
     <string name="MimicAmulet_Name_Objective">μίμος</string>
     <string name="MimicPie_Desc">Οι μίμοι είναι μαγικά πλάσματα που μπορούν να πάρουν όποια μορφή θέλουν. Αυτό εδώ μοιάζει με μεγάλη ζουμερή πίτα.</string>
     <string name="MimicPie_Gender">masculine</string>
     <string name="MimicPie_Name">μίμος</string>
+    <string name="MimicPie_Name_Indef">ένας μίμος</string>
     <string name="MimicPie_Name_Objective">μίμος</string>
     <string name="Mimic_Desc">Οι μίμοι είναι μαγικά πλάσματα που μπορούν να πάρουν όποια μορφή θέλουν. Στις κατακόμβες, διαλέγουν σχεδόν πάντα το σχήμα ενός σεντουκιού. Ξέρουν πώς να προσελκύσουν τους εξερευνητές.</string>
     <string name="Mimic_Gender">masculine</string>
     <string name="Mimic_Name">μίμος</string>
+    <string name="Mimic_Name_Indef">ένας μίμος</string>
     <string name="Mimic_Name_Objective">μίμος</string>
     <string name="MindVisionBuff_Info">Η εσωτερική όραση επιτρέπει τον εντοπισμό των κινήσεων όλων των ορατών πλασμάτων στον όροφο.</string>
     <string name="MindVisionBuff_Name">Ενόραση</string>
     <string name="MirrorImage_Desc">Αυτή η ψευδαίσθηση έχει μεγάλη ομοιότητα με εσένα, αλλά είναι χλωμή και φαίνεται να συσπάται κάπως.</string>
     <string name="MirrorImage_Gender">feminine</string>
     <string name="MirrorImage_Name">κατοπτρική εικόνα</string>
+    <string name="MirrorImage_Name_Indef">μια κατοπτρική εικόνα</string>
     <string name="MirrorImage_Name_Objective">κατοπτρική εικόνα</string>
     <string name="MissileWeapon_Info1">\n\nΗ μέση ζημιά αυτού του όπλου ισοδυναμεί με {0:#Nlg_Points} ανά χτύπημα.</string>
     <string name="MissileWeapon_Info2">Εξ αιτίας της ανεπαρκούς σου δύναμης, η ακρίβεια και η ταχύτητα επίθεσης με αυτό το όπλο (%s) μειώνονται.</string>
@@ -1479,6 +1564,7 @@
     <string name="Monk_Disarm">Ο {0} πέταξε το όπλο ({1:obj}) από τα χέρια σου!</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">νάνος μοναχός</string>
+    <string name="Monk_Name_Indef">ένας νάνος μοναχός</string>
     <string name="Monk_Name_Objective">νάνος μοναχός</string>
     <string name="MoongraceBuff_Info">Ο αέρας αποκτά υγρασία, κάτι που αυξάνει τη συγκέντρωση και την ανάκτηση των μαγικών αποθεμάτων.</string>
     <string name="MoongraceBuff_Name">Επουράνια μαγεία</string>
@@ -1509,6 +1595,7 @@
     <string name="NecromancerNPC_Message3">Ακούω το κάλεσμα των νεκρών.</string>
     <string name="NecromancerNPC_Message4">Κάτι ξεχωριστό κρύβεται μες στη Νεκρόπολη.</string>
     <string name="NecromancerNPC_Name">νεκρομάντης</string>
+    <string name="NecromancerNPC_Name_Indef">ένας νεκρομάντης</string>
     <string name="NecromancerNPC_Name_Objective">νεκρομάντης</string>
     <string name="NecromancerRobe_Info">Αυτός ο χιτώνας επιτρέπει στον Νεκρομάντη να υλοποιεί έναν Θανατικό με κόστος 5 ψυχών. Ο Θανατικός είναι ένας απέθαντος ακόλουθος που ενδυναμώνεται μαζί με τον αφέντη του.</string>
     <string name="NecromancerRobe_Info2">Αυτή η ρόμπα έχει εμποτιστεί με σκοτεινή ενέργεια. Θα επιτρέψει στον Νεκρομάντη να καταναλώνει τις ψυχές των πεθαμένων τεράτων.</string>
@@ -1535,7 +1622,13 @@
     <string name="Nightmare_Desc">Μια αποκρουστική οντότητα που μοιάζει με ένα μάτσο από σαρκώδη πλοκάμια. Οι εφιάλτες είναι η εμψύχωση των διαβολικών σκέψεων του Παλιού Θεού.</string>
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">εφιάλτης</string>
+    <string name="Nightmare_Name_Indef">ένας εφιάλτης</string>
     <string name="Nightmare_Name_Objective">εφιάλτης</string>
+    <string name="Nlg_Points_one">{0} πόντο</string>
+    <string name="Nlg_Points_other">{0} πόντοι</string>
+    <string name="Nlg_Times_one">{0} φορά</string>
+    <string name="Nlg_Times_other">{0} φορές</string>
+
     <string name="No_Valid_Cell">Δεν υπάρχει κατάλληλο διπλανό τετράγωνο.</string>
     <string name="OozeBuff_Info">Μια καυστική γλίτσα κατατρώει τη σάρκα!</string>
     <string name="OozeBuff_Name">Καυστική γλίτσα</string>
@@ -1559,6 +1652,7 @@
     <string name="ParalysisArrow_Gender">neuter</string>
     <string name="ParalysisArrow_Info">Αυτό το βέλος έχει επικαλυφθεί με μυοχαλαρωτικό.</string>
     <string name="ParalysisArrow_Name">παραλυτικό βέλος</string>
+    <string name="ParalysisArrow_Name_Indef">ένα παραλυτικό βέλος</string>
     <string name="ParalysisBuff_Info">Ολοκληρωτική παράλυση!</string>
     <string name="ParalysisBuff_Name">Παράλυση</string>
     <string name="Paralysis_Name_0">%s ακινητοποίησης</string>
@@ -1588,6 +1682,7 @@
     <string name="Pickaxe_Info">Ένα μεγάλο και στιβαρό εργαλείο για σπάσιμο βράχων. Μάλλον μπορεί να χρησιμοποιηθεί και ως όπλο.</string>
     <string name="Pickaxe_InsufficientStr">Ανεπαρκής δύναμη για να εξορύξεις!</string>
     <string name="Pickaxe_Name">αξίνα</string>
+    <string name="Pickaxe_Name_Indef">μια αξίνα</string>
     <string name="Pickaxe_NoVein">Δεν υπάρχει κοντινή φλέβα σκοτεινού χρυσού να εξορύξεις.</string>
     <string name="Pickaxe_NothingToMine">Τίποτα να εξορυχθεί εδώ!</string>
     <string name="Piercing_Name_0">%s διάτρησης</string>
@@ -1596,6 +1691,7 @@
     <string name="Piranha_Desc">Αυτά τα σαρκοβόρα ψάρια δεν είναι οι φυσικοί κάτοικοι των υπογείων λιμνών. Έχουν αναθρεφτεί ειδικά για να προστατεύουν πλημμυρισμένες κρύπτες θησαυρών.</string>
     <string name="Piranha_Gender">neuter</string>
     <string name="Piranha_Name">γιγάντιο πιράνχας</string>
+    <string name="Piranha_Name_Indef">ένας γιγάντιο πιράνχας</string>
     <string name="Piranha_Name_Objective">γιγάντιο πιράνχας</string>
     <string name="PirateSet_Info">Αρρ! Έχεις τα κότσια να γίνεις σαν εμάς;! Ή είσαι κανένα σκουλήκι της στεριάς; Ελπίζω πως όχι, γιατί αυτό το πράγμα είναι μόνο για αληθινούς πειρατές, ε... εννοώ... Αρρ!</string>
     <string name="PirateSet_Name">Πειρατικό σετ</string>
@@ -1608,6 +1704,7 @@
     <string name="PlagueDoctorNPC_Desc">Ολόκληρο το σώμα αυτού του καμπουριαστού ατόμου κρύβεται πίσω από μια δερμάτινη στολή. Αναδίδει μια απαίσια μυρωδιά φαρμάκου και... σκόρδου;</string>
     <string name="PlagueDoctorNPC_Gender">masculine</string>
     <string name="PlagueDoctorNPC_Name">γιατρός της πανούκλας</string>
+    <string name="PlagueDoctorNPC_Name_Indef">ένας γιατρός της πανούκλας</string>
     <string name="PlagueDoctorNPC_Name_Objective">γιατρός της πανούκλας</string>
     <string name="PlagueDoctorNPC_Quest_End">Α, ευχαριστώ! Ελπίζω αυτά τα δείγματα να έχουν ίχνη από την ασθένεια... τα προηγούμενα ήταν τελείως αβλαβή. Ορίστε: σου έφτιαξα αυτό όσο περίμενα για τα νέα δείγματα.</string>
     <string name="PlagueDoctorNPC_Quest_Reminder">Φέρε μου %d δέρματα αρουραίων.</string>
@@ -1644,6 +1741,7 @@
     <string name="PlagueDoctor_Desc">Ολόκληρο το σώμα αυτού του καμπουριαστού ατόμου κρύβεται πίσω από μια δερμάτινη στολή. Αναδίδει μια απαίσια μυρωδιά φαρμάκου και... σκόρδου;</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">γιατρός της πανούκλας</string>
+    <string name="PlagueDoctor_Name_Indef">ένας γιατρός της πανούκλας</string>
     <string name="PlagueDoctor_Name_Objective">γιατρός της πανούκλας</string>
     <string name="Plant_ACPlant">ΦΥΤΕΨΕ</string>
     <string name="Plant_Info">Πέτα τον σπόρο στο σημείο που θέλεις να φυτρώσει {0}.\n\n{1}</string>
@@ -1654,6 +1752,7 @@
     <string name="PoisonArrow_Gender">neuter</string>
     <string name="PoisonArrow_Info">Μια σταλιά θανατηφόρου δηλητηρίου λάμπει στην κεφαλή του βέλους.</string>
     <string name="PoisonArrow_Name">δηλητηριώδες βέλος</string>
+    <string name="PoisonArrow_Name_Indef">ένα δηλητηριώδες βέλος</string>
     <string name="PoisonBuff_Info">Ο οργανισμός καταστρέφεται σταδιακά από το δηλητήριο!</string>
     <string name="PoisonBuff_Name">Δηλητήριο</string>
     <string name="Poison_Death">Πέθανες από το δηλητήριο...</string>
@@ -1758,6 +1857,7 @@
     <string name="PseudoRat_Desc">Ένα φρικτό θηρίο που προέκυψε από το πτώμα ενός αρουραίου. Δεν έχει καμία ομοιότητα με τρωκτικό ή οποιοδήποτε άλλο ζώο που έχεις ξαναδεί. Ένα τεράστιο στόμα, γεμάτο κοφτερά δόντια, καταλαμβάνει το μεγαλύτερο μέρος του σώματός του.</string>
     <string name="PseudoRat_Gender">masculine</string>
     <string name="PseudoRat_Name">ψευδο-αρουραίος</string>
+    <string name="PseudoRat_Name_Indef">ένας ψευδο-αρουραίος</string>
     <string name="PseudoRat_Name_Objective">ψευδο-αρουραίος</string>
     <string name="PumpkinPie_Info">Μια πεντανόστιμη κολοκυθόπιτα, όπως την έκανε κι η μαμά σου.</string>
     <string name="PumpkinPie_Name">κολοκυθόπιτα</string>
@@ -1766,11 +1866,13 @@
     <string name="Quarterstaff_Gender">neuter</string>
     <string name="Quarterstaff_Info">Ένα κοντάρι από σκληρό ξύλο. Οι άκρες του είναι επενδυμένες με σίδερο.</string>
     <string name="Quarterstaff_Name">σιδηροκόνταρο</string>
+    <string name="Quarterstaff_Name_Indef">ένα σιδηροκόνταρο</string>
     <string name="QuickSlot_SelectSlot">Διάλεξε μια ταχεία θέση</string>
     <string name="QuickSlot_SelectedItem">Βάλε αντικείμενο στην ταχεία θέση</string>
     <string name="Quiver_Gender">feminine</string>
     <string name="Quiver_Info">Μια δερμάτινη φαρέτρα, ιδανική στο να κρατά όλα σου τα βέλη.</string>
     <string name="Quiver_Name">φαρέτρα</string>
+    <string name="Quiver_Name_Indef">μια φαρέτρα</string>
     <string name="RabbitEars_Info">Υπάρχει η φήμη ότι τα λαγουδάκια είναι από γεννησιμιού τους τυχερά, και πως όποιος κατέχει ένα τμήμα τους θα συντροφεύεται από την καλοτυχία του ζώου. Αλλά αν το καλοσκεφτείς, το να σε σκοτώνουν για τα αυτιά σου --με τα οποία φτιάχνουν τέτοια διακοσμητικά στοιχεία-- δεν σε κάνει και πολύ τυχερό.</string>
     <string name="RabbitEars_Name">Λαγουδίσια αυτιά</string>
     <string name="RaiseDead_Info">Απόπειρα ανάστασης του τελευταίου πλάσματος που εξοντώθηκε (η τελετή απαιτεί φρέσκο «υλικό»). Όταν χρησιμοποιείς αυτήν τη σκοτεινή μαγεία, να θυμάσαι: σχεδόν κάθε πλάσμα μπορεί να αναστηθεί, αλλά η θέλησή τους δεν λυγίζει το ίδιο εύκολα.</string>
@@ -1796,6 +1898,7 @@
     <string name="RatKing_Info2">Τι θες; Δεν έχω χρόνο για ανοησίες. Το βασίλειό μου δεν θα κυβερνηθεί από μόνο του!</string>
     <string name="RatKing_Info3">Πώς τολμάς, τιποτένιο πλάσμα, να διαταράσσεις την Αυτού Αρουραιότητα;!</string>
     <string name="RatKing_Name">βασιλιάς αρουραίος</string>
+    <string name="RatKing_Name_Indef">ένας βασιλιάς αρουραίος</string>
     <string name="RatKing_Name_Objective">βασιλιάς αρουραίος</string>
     <string name="RatSkullBuff_Info">Η έντονη μπόχα τρομοκρατεί όλα τα τρωκτικά τριγύρω, και τα κάνει να τρέχουν μακριά από τον κάτοχο του κρανίου.</string>
     <string name="RatSkullBuff_Name">Αρωραίος</string>
@@ -1805,6 +1908,7 @@
     <string name="Rat_Desc">Οι μαρσιποφόροι αρουραίοι είναι επιθετικοί αλλά σχετικά αδύναμοι κάτοικοι των υπονόμων. Γίνονται επικίνδυνοι μόνο σε μεγάλους αριθμούς.</string>
     <string name="Rat_Gender">masculine</string>
     <string name="Rat_Name">μαρσιποφόρος αρουραίος</string>
+    <string name="Rat_Name_Indef">ένας μαρσιποφόρος αρουραίος</string>
     <string name="Rat_Name_Objective">μαρσιποφόρος αρουραίος</string>
     <string name="Ration_Info">Τίποτα φαντασμαγορικό. Ξερό κρέας, λίγες γαλέτες... τέτοια πράγματα.</string>
     <string name="Ration_Name">μερίδα φαγητού</string>
@@ -1910,24 +2014,29 @@
     <string name="RottingFist_Desc">Σαπιογροθιά του Παλιού Θεού</string>
     <string name="RottingFist_Gender">feminine</string>
     <string name="RottingFist_Name">σαπιογροθιά</string>
+    <string name="RottingFist_Name_Indef">μια σαπιογροθιά</string>
     <string name="RottingFist_Name_Objective">σαπιογροθιά</string>
     <string name="RoyalShield_desc">Μια αμιγώς μεταλλική ασπίδα. Ναι, είναι βαριά, αλλά σου προσφέρει τη μέγιστη προστασία.</string>
     <string name="RoyalShield_name">βασιλική ασπίδα</string>
     <string name="RubyBow_Gender">neuter</string>
     <string name="RubyBow_Info">Μόνο οι καλύτεροι τοξότες μπορούν να χρησιμοποιήσουν αυτό το ρουμπινένιο τόξο. Σχεδόν κάθε βέλος διαπερνά τον εχθρό, αφήνοντας μια τεράστια τρύπα στο σώμα του. Αλλά χρειάζεται εξαιρετική δύναμη για να τραβήξεις τη χορδή του.</string>
     <string name="RubyBow_Name">ρουμπινένιο τόξο</string>
+    <string name="RubyBow_Name_Indef">ένα ρουμπινένιο τόξο</string>
     <string name="RubyCrossbow_Gender">feminine</string>
     <string name="RubyCrossbow_Info">Αυτό το θανατηφόρο όπλο είναι ένα αριστούργημα της μηχανικής των νάνων.</string>
     <string name="RubyCrossbow_Name">ρουμπινένια βαλλίστρα</string>
+    <string name="RubyCrossbow_Name_Indef">μια ρουμπινένια βαλλίστρα</string>
     <string name="Rudolph_Info">Τι πιο εορταστικό από μια λαμπερή κόκκινη μύτη; Μαζί με ένα ζευγάρι κέρατα, φυσικά.</string>
     <string name="Rudolph_Name">Κέρατα και κόκκινη μύτη</string>
     <string name="RunicSkull_Desc">Για κάτι που είναι τεχνητά κατασκευασμένο, το κρανίο αυτό μοιάζει υπερβολικά αληθινό. Διακρίνεις και μια αχνή λάμψη να το περιβάλλει.</string>
     <string name="RunicSkull_Gender">neuter</string>
     <string name="RunicSkull_Name">ρουνικό κρανίο</string>
+    <string name="RunicSkull_Name_Indef">ένα ρουνικό κρανίο</string>
     <string name="RunicSkull_Name_Objective">ρουνικό κρανίο</string>
     <string name="SacrificialSword_Gender">neuter</string>
     <string name="SacrificialSword_Info">Αυτό το παλιό χάλκινο σπαθί, που είναι γεμάτο σημάδια οξείδωσης, φαίνεται άχρηστο με την πρώτη ματιά. Αλλά κάποιου είδους παλαιές, αρχαϊκές δυνάμεις βρίσκονται μέσα του. Αυτές οι δυνάμεις είναι ικανές να μετατρέψουν σχεδόν κάθε πλάσμα σε άβουλο σκλάβο. Αρκεί να βρεις έναν τρόπο να τις αφυπνίσεις...</string>
     <string name="SacrificialSword_Name">θυσιαστικό σπαθί</string>
+    <string name="SacrificialSword_Name_Indef">ένα θυσιαστικό σπαθί</string>
     <string name="SantaHat_Info">Τίποτα δεν σε βάζει περισσότερο σε «κατακομβική» διάθεση από αυτό. Είναι το κόκκινο μεταξωτό σκουφί του Σάντα, του άρχοντα των εγκάτων.</string>
     <string name="SantaHat_Name">Σκουφί του Σάντα</string>
     <string name="ScaleArmor_Desc">Οι μεταλλικές φολίδες, ραμμένες πάνω σε ένα δερμάτινο γιλέκο, δημιουργούν μια ευέλικτη αλλά και ισχυρή πανοπλία.</string>
@@ -1935,6 +2044,7 @@
     <string name="ScarecrowNPC_Desc">Δεν χωρά αμφιβολία... το σκιάχτρο παρατηρεί την κάθε σου κίνηση. Τα λαμπερά κόκκινα μάτια του μοιάζουν να εισχωρούν μέσα σου. Παραδόξως, όμως, δεν νιώθεις κάποια απειλή.</string>
     <string name="ScarecrowNPC_Gender">neuter</string>
     <string name="ScarecrowNPC_Name">σκιάχτρο</string>
+    <string name="ScarecrowNPC_Name_Indef">ένα σκιάχτρο</string>
     <string name="ScarecrowNPC_Name_Objective">σκιάχτρο</string>
     <string name="ScarecrowNPC_Quest_End">Ω, μα τι μεγάλη μου έδωσες χαρά!\nΠάρε αυτήν την πίτα και σε καλή μεριά!</string>
     <string name="ScarecrowNPC_Quest_Reminder">Πέντε μόνο γλυκά ζητάω να μου βρεις.\nΓλυκιά ανταμοιβή θα λάβεις να χαρείς!</string>
@@ -1943,6 +2053,7 @@
     <string name="Scorpio_Desc">Αυτά τα τεράστια δαιμονικά αρθρόποδα αποφεύγουν την κοντινή μάχη πάση θυσία. Κρατούν μεγάλες αποστάσεις και εκτοξεύουν οδοντωτά καρφιά που σακατεύουν.</string>
     <string name="Scorpio_Gender">masculine</string>
     <string name="Scorpio_Name">σκορπιός</string>
+    <string name="Scorpio_Name_Indef">ένας σκορπιός</string>
     <string name="Scorpio_Name_Objective">σκορπιός</string>
     <string name="ScrollHolder_Info">Μπορείς να τοποθετήσεις όσους παπύρους θες σε αυτήν την κυλινδρική θήκη. Ελευθερώνει χώρο στο σακίδιο και προστατεύει τους παπύρους από τη φωτιά.</string>
     <string name="ScrollHolder_Name">θήκη παπύρων</string>
@@ -2026,16 +2137,19 @@
     <string name="Senior_Desc">Αυτοί είναι φανατικοί μοναχοί που έχουν αφιερωθεί στην προστασία των μυστικών της πόλης από τους ξένους. Δεν χρησιμοποιούν πανοπλίες και όπλα· βασίζονται αποκλειστικά στην τέχνη της μάχης σώμα με σώμα. Μάλιστα, αυτός ο μοναχός έχει εντρυφήσει στην τέχνη του αφοπλισμού των εχθρών του.</string>
     <string name="Senior_Gender">masculine</string>
     <string name="Senior_Name">ανώτερος μοναχός</string>
+    <string name="Senior_Name_Indef">ένας ανώτερος μοναχός</string>
     <string name="Senior_Name_Objective">ανώτερος μοναχός</string>
     <string name="ServantNPC_Desc">Μια πολύ απασχολημένη υπηρέτρια του πανδοχείου.</string>
     <string name="ServantNPC_Gender">feminine</string>
     <string name="ServantNPC_Name">υπηρέτρια πανδοχείου</string>
+    <string name="ServantNPC_Name_Indef">μια υπηρέτρια πανδοχείου</string>
     <string name="ServantNPC_Name_Objective">υπηρέτρια πανδοχείου</string>
     <string name="ServiceManNPC_Desc">Ένας απλός εργάτης των τοπικών εγκαταστάσεων.</string>
     <string name="ServiceManNPC_Gender">masculine</string>
     <string name="ServiceManNPC_Limit">Ζητώ συγγνώμη, αλλά κάθε καινούργιος εξερευνητής μπορεί να δει μέχρι %d ταινίες συνολικά.</string>
     <string name="ServiceManNPC_Limit_Reached">Ζητώ συγγνώμη, αλλά έχεις ήδη φτάσει στο τωρινό όριο. Αλλά θα μπορείς να χρησιμοποιείς ξανά την υπηρεσία μας με κάθε επίπεδο που ανεβαίνεις!</string>
     <string name="ServiceManNPC_Name">υπάλληλος</string>
+    <string name="ServiceManNPC_Name_Indef">ένας υπάλληλος</string>
     <string name="ServiceManNPC_Name_Objective">υπάλληλος</string>
     <string name="ServiceManNPC_NoConnection">Λυπάμαι, μα δεν μπορούμε να σου προσφέρουμε τις υπηρεσίες μας. (Απαιτείται σύνδεση στο Ίντερνετ.)</string>
     <string name="ServiceManNPC_NotReady">Λυπάμαι, η ταινία δεν είναι έτοιμη ακόμα. Δοκίμασε ξανά σε λίγα λεπτά.</string>
@@ -2050,26 +2164,31 @@
     <string name="ShadowLord_Gender">masculine</string>
     <string name="ShadowLord_Intro">Προετοιμάσου!</string>
     <string name="ShadowLord_Name">άρχοντας του σκότους</string>
+    <string name="ShadowLord_Name_Indef">ένας άρχοντας του σκότους</string>
     <string name="ShadowLord_Name_Objective">άρχοντας του σκότους</string>
     <string name="Shadow_Desc">Οι σκιές περιπλανώνται σιωπηλά στα ερείπια της αρχαίας φυλακής. Εμφανίζονται περιστασιακά στους εξερευνητές, συνήθως στην τελευταία τους περιπέτεια.</string>
     <string name="Shadow_Gender">feminine</string>
     <string name="Shadow_Name">σκιά</string>
+    <string name="Shadow_Name_Indef">μια σκιά</string>
     <string name="Shadow_Name_Objective">σκιά</string>
     <string name="ShadowsBuff_Info">Πολύ δύσκολο να εντοπίσεις το οτιδήποτε μες στις σκιές.</string>
     <string name="ShadowsBuff_Name">Ένα με τις σκιές</string>
     <string name="ShamanElder_Desc">Αυτό το γκνολ φαίνεται πολύ γηραιότερο από τους άλλους σαμάνους και σίγουρα θα έχει ανώτερη θέση στη φυλή. Μια παράξενη αύρα σχηματίζεται γύρω του που φαίνεται να εκτοπίζει οτιδήποτε τον αγγίξει.</string>
     <string name="ShamanElder_Gender">masculine</string>
     <string name="ShamanElder_Name">πρεσβύτερος σαμάνος</string>
+    <string name="ShamanElder_Name_Indef">ένας πρεσβύτερος σαμάνος</string>
     <string name="ShamanElder_Name_Objective">πρεσβύτερος σαμάνος</string>
     <string name="Shaman_Desc">Τα γκνολ ανώτερης ευφυΐας εξειδικεύονται στη σαμανική μαγεία. Οι γκνολ σαμάνοι δείχνουν προτίμηση στα ξόρκια μάχης, μιας και υστερούν στη μυϊκή ρώμη. Δεν διστάζουν να τα χρησιμοποιούν σε αυτούς οι οποίοι αμφισβητούν τη θέση τους στη φυλή.</string>
     <string name="Shaman_Gender">masculine</string>
     <string name="Shaman_Killed">Ο %s σε εξόντωσε με μια ριπή αστραπής...</string>
     <string name="Shaman_Name">σαμάνος γκνολ</string>
+    <string name="Shaman_Name_Indef">ένας σαμάνος γκνολ</string>
     <string name="Shaman_Name_Objective">σαμάνος γκνολ</string>
     <string name="Shaman_ZapMiss">*Βρισιές στα Γκνολικά*</string>
     <string name="Sheep_Desc">Αυτό είναι ένα μαγικό πρόβατο. Τι το κάνει τόσο μαγικό; Δεν μπορείς να το σκοτώσεις. Θα μείνει εκεί μέχρι να εξαφανιστεί μαγικά, ενώ μασουλάει και σε κοιτάζει με κενό βλέμμα.</string>
     <string name="Sheep_Gender">neuter</string>
     <string name="Sheep_Name">πρόβατο</string>
+    <string name="Sheep_Name_Indef">ένα πρόβατο</string>
     <string name="Sheep_Name_Objective">πρόβατο</string>
     <string name="ShieldBuffNotReady_Info">Η ασπίδα σου δεν είναι έτοιμη να αποκρούσει την επόμενη επίθεση.</string>
     <string name="ShieldBuffNotReady_Name">Ανέτοιμη ασπίδα</string>
@@ -2082,14 +2201,16 @@
     <string name="Shielded_Desc">Τα κτήνη είναι τα μεγαλύτερα, δυνατότερα και σκληρότερα όλων των γκνολ. Εξαγριώνονται όταν πληγωθούν θανάσιμα, προκαλώντας ακόμα περισσότερη ζημιά στους εχθρούς. Αυτό το κτήνος κρατάει μια γιγάντια ασπίδα!</string>
     <string name="Shielded_Gender">neuter</string>
     <string name="Shielded_Name">πάνοπλο κτήνος</string>
+    <string name="Shielded_Name_Indef">ένα πάνοπλο κτήνος</string>
     <string name="Shielded_Name_Objective">πάνοπλο κτήνος</string>
     <string name="ShootInEye_Info">Κάνε χρήση των απαράμιλλων σκοπευτικών σου ικανοτήτων και χτύπα τον εχθρό στα μάτια. Εφόσον έχει, φυσικά.</string>
     <string name="ShootInEye_Name">Χτύπα στα μάτια</string>
     <string name="Shopkeeper_Buy">Επίλεξε αντικείμενο προς αγορά</string>
     <string name="Shopkeeper_BuyPrompt">Ας δούμε το εμπόρευμά σου</string>
     <string name="Shopkeeper_Desc">Αυτός ο εύσωμος τύπος δείχνει πιο ταιριαστός σε εμπορικό κατάστημα μεγαλούπολης παρά σε κατακόμβη. Οι τιμές του εξηγούν γιατί προτιμά να εμπορεύεται εδώ.</string>
-    <string name="Shopkeeper_Name">καταστηματάρχης</string>
     <string name="Shopkeeper_Gender">masculine</string>
+    <string name="Shopkeeper_Name">καταστηματάρχης</string>
+    <string name="Shopkeeper_Name_Indef">ένας καταστηματάρχης</string>
     <string name="Shopkeeper_Sell">Επίλεξε το αντικείμενο προς πώληση</string>
     <string name="Shopkeeper_SellPrompt">Έχω πράγματα να πουλήσω</string>
     <string name="Shopkeeper_text">Καλωσόρισες στο τοπικό κατάστημα Pixel-Mart.\nΠώς μπορώ να βοηθήσω;</string>
@@ -2098,12 +2219,14 @@
     <string name="ShortSword_Gender">neuter</string>
     <string name="ShortSword_Info">Είναι πράγματι πολύ μικρό· λίγα μόνο εκατοστά μακρύτερο από το στιλέτο.</string>
     <string name="ShortSword_Name">ξίφος</string>
+    <string name="ShortSword_Name_Indef">ένα ξίφος</string>
     <string name="ShortSword_NotBoomerang">Δεν μπορείς να αναβαθμίσεις το μπούμερανγκ έτσι.</string>
     <string name="ShortSword_Reforged">Σφυρηλάτισες το ξίφος σου και αναβάθμισες: {0:obj}</string>
     <string name="ShortSword_Select">Διάλεξε ένα όπλο να το αναβαθμίσεις</string>
     <string name="Shuriken_Gender">neuter</string>
     <string name="Shuriken_Info">Μεταλλικά αστεράκια με κοφτερές λεπίδες που προκαλούν ουσιώδη ζημιά στους στόχους τους. Μπορούν να πεταχτούν με πολύ μεγάλη ταχύτητα.</string>
     <string name="Shuriken_Name">σούρικεν</string>
+    <string name="Shuriken_Name_Indef">ένα σούρικεν</string>
     <string name="Sign_CantRead">Δεν μπορείς να διαβάσεις.</string>
     <string name="SkeletonKey_Info">Αυτό είναι κλειδί, όχι αστεία: το κεφάλι του είναι σχηματισμένο σαν κρανίο. Ίσως να ανοίγει κάποια πολύ σημαντική πόρτα.</string>
     <string name="SkeletonKey_Name">σκελετικό κλειδί</string>
@@ -2112,6 +2235,7 @@
     <string name="Skeleton_Gender">masculine</string>
     <string name="Skeleton_Killed">Σκοτώθηκες από την έκρηξη των οστών...</string>
     <string name="Skeleton_Name">σκελετός</string>
+    <string name="Skeleton_Name_Indef">ένας σκελετός</string>
     <string name="Skeleton_Name_Objective">σκελετός</string>
     <string name="SleepBuff_Info">Στην αγκάλη του ύπνου.</string>
     <string name="SleepBuff_Name">Ύπνος</string>
@@ -2126,6 +2250,7 @@
     <string name="Snail_Desc">Αυτό το μικρό μαλάκιο έχει αυξηθεί πολύ σε μέγεθος με το να τρέφεται από την αποχέτευση. Παραμένει, όμως, ιδιαίτερα αργό, κάτι που το κάνει εύκολο αντίπαλο στη μάχη.</string>
     <string name="Snail_Gender">neuter</string>
     <string name="Snail_Name">σαλιγκάρι</string>
+    <string name="Snail_Name_Indef">ένα σαλιγκάρι</string>
     <string name="Snail_Name_Objective">σαλιγκάρι</string>
     <string name="SnipersMarkBuff_Info">Το σημάδι τοποθετήθηκε από κάποιον σκοπευτή.</string>
     <string name="SnipersMarkBuff_Name">Σημάδι του σκοπευτή</string>
@@ -2136,15 +2261,18 @@
     <string name="SociologistNPC_Hi">Γεια!\nΘα ήθελες να λάβεις μέρος στην έρευνά μας; (Απαιτείται σύνδεση στο Ίντερνετ.)\nΗ γνώμη σου μετράει!</string>
     <string name="SociologistNPC_InternetRequired">Λυπάμαι, αλλά δεν μπορούμε να κάνουμε την έρευνα χωρίς σύνδεση στο Ίντερνετ.</string>
     <string name="SociologistNPC_Name">κοινωνιολόγος</string>
+    <string name="SociologistNPC_Name_Indef">ένας κοινωνιολόγος</string>
     <string name="SociologistNPC_Name_Objective">κοινωνιολόγος</string>
     <string name="Sorrowmoss_Desc">Το οδυνόβρυο είναι ενα λουλούδι (κι όχι βρύο) με πολύ κοφτερά πέταλα. Είναι καλυμμένο με θανατηφόρο δηλητήριο.</string>
     <string name="Sorrowmoss_Name">οδυνόβρυο</string>
     <string name="SoulShard_Gender">neuter</string>
     <string name="SoulShard_Info">Ένα θραύσμα παρμένο από τα απομεινάρια του δοχείου των ψυχών. Λαμπυρίζει με μια μυστηριώδη δύναμη. Ίσως να υπάρχει κάποιος που θα ενδιαφερθεί για κάτι τέτοιο.</string>
     <string name="SoulShard_Name">θραύσμα ψυχής</string>
+    <string name="SoulShard_Name_Indef">ένα θραύσμα ψυχής</string>
     <string name="Spear_Gender">neuter</string>
     <string name="Spear_Info">Ένα λεπτό ξύλινο κοντάρι με ακονισμένη σιδερένια αιχμή.</string>
     <string name="Spear_Name">δόρυ</string>
+    <string name="Spear_Name_Indef">ένα δόρυ</string>
     <string name="SpeedBuff_Info">Ενέργεια και ζωντάνια διαπνέονται στο σώμα. Οι κινήσεις φαίνονται γρηγορότερες από το κανονικό.</string>
     <string name="SpeedBuff_Name">Ταχύτητα</string>
     <string name="SpellBook_Info">Πιο πολύ μοιάζει με συλλογή ανόμοιων συρραμμένων σελίδων παρά με βιβλίο. Ίσως μπορέσεις να μάθεις κάτι από αυτό αν δείξεις προσήλωση.</string>
@@ -2159,36 +2287,44 @@
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Αυτή η πανοπλία είναι φτιαγμένη από εξωσκελετό αράχνης και κάποιου είδους ύφασμα. Φαίνεται, παραδόξως, να έχει λειτουργικούς αδένες αράχνης πάνω της. Αν ασκήσεις αρκετή πίεση στις πλάκες της, θα εξαπολύσει αραχνοϊστό. Οι τραχιές σόλες θα επιτρέπουν την ελεύθερη κίνηση πάνω στον ιστό.</string>
     <string name="SpiderArmor_Name">αραχνένια πανοπλία</string>
+    <string name="SpiderArmor_Name_Indef">μια αραχνένια πανοπλία</string>
     <string name="SpiderCharm_Info">Αυτό το εξωτικό κόσμημα καλύπτεται από ένα πέπλο μυστηρίου. Άραγε, τι μπορεί να συμβεί σε όποιον το φορέσει;</string>
     <string name="SpiderCharm_Name">αραχνοφυλακτό</string>
     <string name="SpiderCharm_Use">ΧΡΗΣΗ</string>
     <string name="SpiderEgg_Desc">Αυτό το εύθραυστο αυγό πάλλεται σιγανά. Μέσα του διακρίνεις κάτι με πολλά πόδια.</string>
     <string name="SpiderEgg_Gender">neuter</string>
     <string name="SpiderEgg_Name">αυγό αράχνης</string>
+    <string name="SpiderEgg_Name_Indef">ένα αυγό αράχνης</string>
     <string name="SpiderEgg_Name_Objective">αυγό αράχνης</string>
     <string name="SpiderElite_Desc">Όπως και οι στρατιώτες, έτσι και οι αραχνοφρουροί έχουν ορκιστεί να προστατεύουν το βασίλειό τους. Το δηλητήριο του ανώτερου αραχνοφρουρού αποπροσανατολίζει τον στόχο.</string>
     <string name="SpiderElite_Gender">masculine</string>
     <string name="SpiderElite_Name">ανώτερος αραχνοφρουρός</string>
+    <string name="SpiderElite_Name_Indef">ένας ανώτερος αραχνοφρουρός</string>
     <string name="SpiderElite_Name_Objective">ανώτερος αραχνοφρουρός</string>
     <string name="SpiderExploding_Desc">Σκληροτράχηλοι εργάτες εν καιρώ ειρήνης. Αυτά τα πλάσματα δεν διστάζουν να ορμούν στους εχθρούς και να γραπώνουν το πρώτο φυτό που θα βρεθεί στο διάβα τους, μετατρέποντας τον εαυτό τους σε ζωντανές βόμβες.</string>
     <string name="SpiderExploding_Gender">feminine</string>
     <string name="SpiderExploding_Name">εργάτρια αράχνη</string>
+    <string name="SpiderExploding_Name_Indef">μια εργάτρια αράχνη</string>
     <string name="SpiderExploding_Name_Objective">εργάτρια αράχνη</string>
     <string name="SpiderGuard_Desc">Όπως οι στρατιώτες, έτσι και οι αραχνοφρουροί έχουν ορκιστεί να προστατεύουν το βασίλειό τους. Το δηλητήριό του προκαλεί παράλυση στον στόχο και τον κάνει εύκολο θήραμα.</string>
     <string name="SpiderGuard_Gender">masculine</string>
     <string name="SpiderGuard_Name">αραχνοφρουρός</string>
+    <string name="SpiderGuard_Name_Indef">ένας αραχνοφρουρός</string>
     <string name="SpiderGuard_Name_Objective">αραχνοφρουρός</string>
     <string name="SpiderMindAmber_Desc">Οι κεχριμπαρένιες αράχνες είναι σπάνια και μυστηριώδη πλάσματα που κατέχουν ψυχικές δυνάμεις παρόμοιες με τις κανονικές ψυχο-αράχνες, αλλά είναι και σωματικά ανθεκτικότερες. Ο χαρακτηρισμός \&quot;κεχριμπαρένια\&quot; αναφέρεται στο χρώμα της γιγάντιας μεμβράνης του εγκεφάλου της, η οποία αποκαλύπτεται στα θύματα όταν η αράχνη επιτίθεται με τις δυνάμεις της.</string>
     <string name="SpiderMindAmber_Gender">feminine</string>
     <string name="SpiderMindAmber_Name">κεχριμπαρένια αράχνη</string>
+    <string name="SpiderMindAmber_Name_Indef">μια κεχριμπαρένια αράχνη</string>
     <string name="SpiderMindAmber_Name_Objective">κεχριμπαρένια αράχνη</string>
     <string name="SpiderMind_Desc">Αυτές οι φαινομενικά εύθραυστες αράχνες κατέχουν μοναδικές πνευματικές ικανότητες, χάρη στις οποίες μπορούν να ελέγχουν ολόκληρη την αποικία. Η ψυχο-αράχνη μπορεί να ελέγχει οποιοδήποτε ζωντανό πλάσμα, αλλά είναι πολύ δειλή.</string>
     <string name="SpiderMind_Gender">feminine</string>
     <string name="SpiderMind_Name">ψυχο-αράχνη</string>
+    <string name="SpiderMind_Name_Indef">μια ψυχο-αράχνη</string>
     <string name="SpiderMind_Name_Objective">ψυχο-αράχνη</string>
     <string name="SpiderNest_Desc">Αυτό το κουκούλι είναι φτιαγμένο από λεπτό μετάξι και περικλείει κάποιο ζωντανό ον.</string>
     <string name="SpiderNest_Gender">neuter</string>
     <string name="SpiderNest_Name">κουκούλι αράχνης</string>
+    <string name="SpiderNest_Name_Indef">ένα κουκούλι αράχνης</string>
     <string name="SpiderNest_Name_Objective">κουκούλι αράχνης</string>
     <string name="SpiderQueenCarapace_Info">Ένα θραύσμα από το καύκαλο της βασίλισσας αράχνης. Μέσα του διακρίνεις ένα τμήμα ενός αδένα της. Δείχνει σχεδόν σαν να είναι ζωντανό.</string>
     <string name="SpiderQueenCarapace_Name">καύκαλο βασίλισσας αράχνης</string>
@@ -2196,18 +2332,22 @@
     <string name="SpiderQueen_DieInfo">Η βασίλισσα αράχνη εξουδετερώθηκε! Τώρα πρέπει να επιστρέψω στο επίπεδο #5 και να συνεχίσω το ταξίδι μου στα βάθη.</string>
     <string name="SpiderQueen_Gender">feminine</string>
     <string name="SpiderQueen_Name">βασίλισσα αράχνη</string>
+    <string name="SpiderQueen_Name_Indef">μια βασίλισσα αράχνη</string>
     <string name="SpiderQueen_Name_Objective">βασίλισσα αράχνη</string>
     <string name="SpiderServant_Desc">Οι στρατιώτες είναι οι πιο πολυπληθείς μονάδες στο λημέρι των αραχνών. Είναι γεννημένοι για να προστατεύουν την περιοχή τους. Τα σαγόνια τους έχουν αναπτύξει αδένες που δηλητηριάζουν τους εχθρούς τους.</string>
     <string name="SpiderServant_Gender">feminine</string>
     <string name="SpiderServant_Name">αράχνη-στρατιώτης</string>
+    <string name="SpiderServant_Name_Indef">μια αράχνη-στρατιώτης</string>
     <string name="SpiderServant_Name_Objective">αράχνη-στρατιώτης</string>
     <string name="Spinner_Desc">Αυτές οι τριχωτές πρασινωπές αράχνες συνήθως αποφεύγουν την απευθείας μάχη. Προτιμούν να περιμένουν σε απόσταση, όσο το θύμα --καθηλωμένο στον ιστό τους-- αργοπεθαίνει από το δηλητηριώδες δάγκωμά τους. </string>
     <string name="Spinner_Gender">feminine</string>
     <string name="Spinner_Name">υφαντουργός σπηλαίων</string>
+    <string name="Spinner_Name_Indef">ένας υφαντουργός σπηλαίων</string>
     <string name="Spinner_Name_Objective">υφαντουργός σπηλαίων</string>
     <string name="SpiritOfPain_Desc">Ένα θραύσμα ζωντανού σκότους.</string>
     <string name="SpiritOfPain_Gender">neuter</string>
     <string name="SpiritOfPain_Name">πνεύμα του πόνου</string>
+    <string name="SpiritOfPain_Name_Indef">ένα πνεύμα του πόνου</string>
     <string name="SpiritOfPain_Name_Objective">πνεύμα του πόνου</string>
     <string name="Sprout_Info">Αφυπνίζει τους αδρανείς σπόρους.\nΠρέπει, όμως, να υπάρχει λίγο πράσινο στο έδαφος για να λειτουργήσει το ξόρκι.</string>
     <string name="Sprout_Name">Αναβλάστηση</string>
@@ -2239,6 +2379,7 @@
     <string name="Statue_Desc">Θα έλεγε κανείς ότι είναι άλλο ένα άσχημο άγαλμα της κατακόμβης· αλλά τα λαμπερά κόκκινα μάτια του το προδίδουν. Ενώ το ίδιο το άγαλμα είναι πέτρινο, το όπλο που κρατά _({0})_ φαίνεται αληθινό.</string>
     <string name="Statue_Gender">neuter</string>
     <string name="Statue_Name">κινούμενο άγαλμα</string>
+    <string name="Statue_Name_Indef">ένα κινούμενο άγαλμα</string>
     <string name="Statue_Name_Objective">κινούμενο άγαλμα</string>
     <string name="Stench_Txt">{0} μπόχας</string>
     <string name="StoneBloodBuff_Info">Το αίμα γίνεται πετρώδες και συγχωνεύεται με τους γύρω τοίχους. Αυτό κάνει ευκολότερη τη διάσχιση των τοίχων... αλλά με τι τίμημα;</string>
@@ -2256,6 +2397,7 @@
     <string name="Succubus_Desc">Οι σούκουμπους είναι δαίμονες που μοιάζουν με γοητευτικές (με έναν γοτθικό τρόπο) κοπέλες. Γοητεύουν τους ήρωες με τη μαγεία τους και τους καθιστούν ανίκανους να επιτεθούν μέχρι να λήξει το ξόρκι.</string>
     <string name="Succubus_Gender">feminine</string>
     <string name="Succubus_Name">σούκουμπους</string>
+    <string name="Succubus_Name_Indef">ένας σούκουμπους</string>
     <string name="Succubus_Name_Objective">σούκουμπους</string>
     <string name="SummonBeast_AtYourCommand">Στις διαταγές σου!</string>
     <string name="SummonBeast_Info">Απόπειρα επίκλησης μιας ορδής ισχυρών θηρίων στο διάταγμά σου.\nΤα τελικά αποτελέσματα ποικίλουν.</string>
@@ -2271,11 +2413,13 @@
     <string name="SuspiciousRat_Gender">masculine</string>
     <string name="SuspiciousRat_Info1">Ο ύποπτος αρουραίος τινάζεται βιαίως.</string>
     <string name="SuspiciousRat_Name">ύποπτος αρουραίος</string>
+    <string name="SuspiciousRat_Name_Indef">ένας ύποπτος αρουραίος</string>
     <string name="SuspiciousRat_Name_Objective">ύποπτος αρουραίος</string>
     <string name="Swarm_Defense">απέφυγε</string>
     <string name="Swarm_Desc">Το θανάσιμο σμήνος μυγών βουίζει από οργή. Κάθε μη μαγική επίθεση θα το χωρίσει σε δύο μικρότερα -αλλά εξίσου επικίνδυνα- σμήνη.</string>
     <string name="Swarm_Gender">neuter</string>
     <string name="Swarm_Name">σμήνος μυγών</string>
+    <string name="Swarm_Name_Indef">ένα σμήνος μυγών</string>
     <string name="Swarm_Name_Objective">σμήνος μυγών</string>
     <string name="Swing_Name_0">%s φρενίτιδας</string>
     <string name="Swing_Name_1">%s φρενίτιδας</string>
@@ -2283,9 +2427,11 @@
     <string name="Sword_Gender">neuter</string>
     <string name="Sword_Info">Η κοφτερή ατσάλινη λεπίδα λάμπει καθησυχαστικά.</string>
     <string name="Sword_Name">σπαθί</string>
+    <string name="Sword_Name_Indef">ένα σπαθί</string>
     <string name="Tamahawk_Gender">neuter</string>
     <string name="Tamahawk_Info">Αν και αυτό το τσεκούρι ρίψης δεν είναι και τόσο βαρύ, απαιτεί μεγάλη δύναμη για να χρησιμοποιηθεί αποτελεσματικά.</string>
     <string name="Tamahawk_Name">τόμαχωκ</string>
+    <string name="Tamahawk_Name_Indef">ένα τόμαχωκ</string>
     <string name="TenguLiver_Info">Αυτό το συκώτι ανήκει σε κάποιον ισχυρό εχθρό. Σου ξυπνούν άγρια ένστικτα και μόνο που το κοιτάς· νιώθεις έντονη την ανάγκη να το καταβροχθίσεις.</string>
     <string name="TenguLiver_Name">συκώτι του Τένγκου</string>
     <string name="Tengu_Desc">Οι Τένγκου είναι μέλη του αρχαίου τάγματος των δολοφόνων, το οποίο αποκαλείται επίσης Τένγκου. Αυτοί οι δολοφόνοι είναι γνωστοί για την εκτενή χρήση παγίδων και σούρικεν.</string>
@@ -2301,6 +2447,7 @@
     <string name="Thief_Desc">Τα έγκατα της κατακόμβης ήταν πάντοτε το καταφύγιο κάθε λογής εγκληματιών. Δεν κατάφεραν όλοι να διατηρήσουν σώας τας φρένας, έχοντας μείνει τόσο καιρό μακριά από το φως. Οι τρελοί ληστές και συμμορίτες έχουν ξεχάσει εδώ και πολύ καιρό ποιοι είναι και γιατί κλέβουν.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name">τρελός ληστής</string>
+    <string name="Thief_Name_Indef">ένας τρελός ληστής</string>
     <string name="Thief_Name_Objective">τρελός ληστής</string>
     <string name="Thief_Stole">Ο %1$s σού έκλεψε: %2$s!</string>
     <string name="TitleScene_About">Σχετικά</string>
@@ -2332,18 +2479,21 @@
     <string name="TownGuardNPC_Message2">Χάρη σε εξερευνητές όπως εσύ, είναι πολύ ειρηνικά εδώ πάνω.</string>
     <string name="TownGuardNPC_Message3">Σου φαίνεται υπερβολικό να έχει τόσους φρουρούς η πόλη; Ίσως επειδή είναι η μόνη πόλη με μια τεράστια κατακόμβη γεμάτη τέρατα. Τι λες κι εσύ;</string>
     <string name="TownGuardNPC_Name">φύλακας πόλης</string>
+    <string name="TownGuardNPC_Name_Indef">ένας φύλακας πόλης</string>
     <string name="TownGuardNPC_Name_Objective">φύλακας πόλης</string>
     <string name="TownPortal_Info">Αυτό το ξόρκι σού επιτρέπει να επιστρέψεις αμέσως στην ασφάλεια της πόλης. Όμως, όταν υπάρχουν κοντά ισχυρές πηγές μαγείας, μπορεί να αποτραπεί η σωστή λειτουργία του.</string>
     <string name="TownPortal_Name">Πύλη της πόλης</string>
     <string name="TownScript_NeedWeapon">Δεν θα μπω στην κατακόμβη με γυμνά χέρια!\nΜήπως πρέπει να επισκευτώ το κατάστημα της πόλης πρώτα;</string>
     <string name="TownShopkeeper_Desc">Αυτός είναι ο κλασικός καταστηματάρχης. Το νιώθεις ότι γνωρίζει ήδη την τιμή σου.</string>
-    <string name="TownShopkeeper_Name">καταστηματάρχης</string>
     <string name="TownShopkeeper_Gender">masculine</string>
+    <string name="TownShopkeeper_Name">καταστηματάρχης</string>
+    <string name="TownShopkeeper_Name_Indef">ένας καταστηματάρχης</string>
     <string name="TownShopkeeper_Objective">καταστηματάρχης</string>
     <string name="TownsfolkMovieNPC_Desc">Ένας από τους ντόπιους. Αν και δεν είναι παρά ένας απλός κάτοικος, αυτά τα ρούχα φαίνονται ακριβά.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
     <string name="TownsfolkMovieNPC_Message">Γνωρίζεις κάτι για την υπηρεσία που παρέχουν στον «κινηματογράφο»; Κρίμα που ζητούν κάποιο εξωτικό αγαθό που το λένε «Ίντερνετ»... δεν έχω ξανακούσει ποτέ κάτι τέτοιο.</string>
     <string name="TownsfolkMovieNPC_Name">κάτοικος</string>
+    <string name="TownsfolkMovieNPC_Name_Indef">ένας κάτοικος</string>
     <string name="TownsfolkMovieNPC_Name_Objective">κάτοικος</string>
     <string name="TownsfolkNPC_Desc">Ένας από τους ντόπιους. Αν και δεν είναι παρά ένας απλός κάτοικος, αυτά τα ρούχα φαίνονται ακριβά.</string>
     <string name="TownsfolkNPC_Gender">masculine</string>
@@ -2352,6 +2502,7 @@
     <string name="TownsfolkNPC_Message3">Τι υπέροχη μέρα.</string>
     <string name="TownsfolkNPC_Message4">Ελπίζω να μην πλημμυρίσουν οι υπόνομοι όταν έρθει η άνοιξη. Δεν μας έφταναν οι προηγούμενες επιδρομές αρουραίων.</string>
     <string name="TownsfolkNPC_Name">κάτοικος</string>
+    <string name="TownsfolkNPC_Name_Indef">ένας κάτοικος</string>
     <string name="TownsfolkNPC_Name_Objective">κάτοικος</string>
     <string name="TownsfolkSilentNPC_Desc">Ένας από τους ντόπιους. Αν και δεν είναι παρά ένας απλός κάτοικος, αυτά τα ρούχα φαίνονται ακριβά.</string>
     <string name="TownsfolkSilentNPC_Gender">masculine</string>
@@ -2359,6 +2510,7 @@
     <string name="TownsfolkSilentNPC_Message2">...</string>
     <string name="TownsfolkSilentNPC_Message3">Χμμ...</string>
     <string name="TownsfolkSilentNPC_Name">κάτοικος</string>
+    <string name="TownsfolkSilentNPC_Name_Indef">ένας κάτοικος</string>
     <string name="TownsfolkSilentNPC_Name_Objective">κάτοικος</string>
     <string name="ToxicGas_Info">Ένα πρασινωπό νέφος τοξικού αερίου στροβιλίζεται εδώ.</string>
     <string name="ToxicGas_Info1">Πέθανες εισπνέοντας τοξικό αέριο...</string>
@@ -2369,12 +2521,14 @@
     <string name="TreacherousSpirit_Desc">Αυτό το φρικαλέο πλάσμα μοιάζει με σύννεφο από ζωντανό σκότος. Το γιγάντιο μάτι του είναι καρφωμένο επάνω σου και πάλλεται με την κάθε σου κίνηση.</string>
     <string name="TreacherousSpirit_Gender">neuter</string>
     <string name="TreacherousSpirit_Name">δόλιο πνεύμα</string>
+    <string name="TreacherousSpirit_Name_Indef">ένα δόλιο πνεύμα</string>
     <string name="TreacherousSpirit_Name_Objective">δόλιο πνεύμα</string>
     <string name="Typical_Damage">Τυπική ζημιά</string>
     <string name="Undead_Defense">απέκρουσε</string>
     <string name="Undead_Desc">Αυτοί οι απέθαντοι νάνοι, αναστημένοι με τη θέληση του βασιλιά των νάνων, ήταν κάποτε τα μέλη της αυλής του. Εμφανίζονται ως σκελετοί με εκπληκτικά μεγάλες γενειάδες.</string>
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name">απέθαντος νάνος</string>
+    <string name="Undead_Name_Indef">ένας απέθαντος νάνος</string>
     <string name="Undead_Name_Objective">απέθαντος νάνος</string>
     <string name="Ushanka_Info">Ένα ζεστό και άνετο καπέλο ουσάνκα, διακοσμημένο με κόκκινο αστέρι. Ο τέλειος σύμμαχος για όποιον ακόμα οραματίζεται περασμένα μεγαλεία ενός ξεπεσμένου καθεστώτος.</string>
     <string name="Ushanka_Name">Ουσάνκα</string>
@@ -2405,8 +2559,9 @@
     <string name="WandMaker_Desc">Αυτός ο γέρικος αλλά υγιής κύριος έχει μια κάπως σαστισμένη έκφραση. Προστατεύεται από μια μαγική ασπίδα.</string>
     <string name="WandMaker_Dust1">Α! Τι ευχάριστη έκπληξη να συναντώ ένα αξιόλογο πρόσωπο σε αυτό το μέρος! Ήρθα για να βρω ένα σπάνιο συστατικό: τη _σκόνη σορού._ Μπορεί να βρεθεί στα σκελετικά απομεινάρια που υπάρχουν σε πληθώρα μες στην κατακόμβη. Όντας χρήστης μαγείας, είμαι πολύ ικανός να αμυνθώ από τα τέρατα. Χάνομαι όμως πολύ εύκολα... ντρέπομαι που το λέω. Μήπως μπορείς να με βοηθήσεις εσύ; Θα χαρώ να πληρώσω για τις υπηρεσίες σου με ένα από τα καλύτερα ραβδιά μου.</string>
     <string name="WandMaker_Dust2">%s! Έχουμε κάποιο νέο για τη σκόνη σορού; Οι σωροί από κόκκαλα είναι το πιο προφανή σημεία για να ψάξεις.</string>
-    <string name="WandMaker_Name">γέρος ραβδοποιός</string>
     <string name="WandMaker_Gender">masculine</string>
+    <string name="WandMaker_Name">γέρος ραβδοποιός</string>
+    <string name="WandMaker_Name_Indef">ένας γέρος ραβδοποιός</string>
     <string name="WandMaker_RotberryDesc">Οι καρποί αυτού του θάμνου έχουν γεύση γλυκού, γλυκού θανάτου.</string>
     <string name="WandMaker_RotberryInfo">Ο σπόρος ελευθερώνει μια κραυγή που αντηχεί στην κατακόμβη!</string>
     <string name="WandMaker_RotberryName">σαπιόμουρο</string>
@@ -2484,10 +2639,12 @@
     <string name="WarHammer_Gender">neuter</string>
     <string name="WarHammer_Info">Μια επιβλητική μάζα από ατσάλι και μόλυβδο. Λίγα πλάσματα μπορούν να αντέξουν το ισοπεδωτικό της χτύπημα. Και μόνο οι ισχυρότεροι των ηρώων μπορούν να τη χρησιμοποιήσουν αποτελεσματικά.</string>
     <string name="WarHammer_Name">πολεμική σφύρα</string>
+    <string name="WarHammer_Name_Indef">μια πολεμική σφύρα</string>
     <string name="Warlock_Desc">Όταν τα ενδιαφέροντα των νάνων στράφηκαν από τη μηχανική στις απόκρυφες τέχνες, οι νεκροτιστές απέκτησαν δύναμη στην πόλη. Ξεκίνησαν με τη στοιχειακή μαγεία και σύντομα μεταστράφηκαν στη δαιμονολογία και τη νεκρομαντεία.</string>
     <string name="Warlock_Gender">masculine</string>
     <string name="Warlock_Killed">Ο %s σε εξόντωσε με μια ριπή σκότους...</string>
     <string name="Warlock_Name">νάνος νεκροτιστής</string>
+    <string name="Warlock_Name_Indef">ένας νάνος νεκροτιστής</string>
     <string name="Warlock_Name_Objective">νάνος νεκροτιστής</string>
     <string name="WarriorArmor_ACSpecial">ΗΡΩΙΚΟ ΑΛΜΑ</string>
     <string name="WarriorArmor_Desc">Παρότι η πανοπλία δείχνει βαριά, επιτρέπει στον Πολεμιστή να κάνει ένα ηρωικό άλμα σε μια τοποθεσία. Θα κοπανήσει το έδαφος και θα ακινητοποιήσει όλους τους διπλανούς εχθρούς.</string>
@@ -2497,6 +2654,7 @@
     <string name="WaterElemental_Desc">Τα στοιχεία του νερού βρίσκονται κοντά σε μεγάλες υδάτινες μάζες. Είναι μαγικά ενοποιημένα κύματα που περιπλανώνται άσκοπα.</string>
     <string name="WaterElemental_Gender">neuter</string>
     <string name="WaterElemental_Name">στοιχείο του νερού</string>
+    <string name="WaterElemental_Name_Indef">ένα στοιχείο του νερού</string>
     <string name="WaterElemental_Name_Objective">στοιχείο του νερού</string>
     <string name="WaterOfAwareness_Info">Η δύναμη της γνώσης ακτινοβολεί από το νερό αυτού του πηγαδιού. Πιες μια γουλιά για να αποκαλύψεις όλα τα μυστικά των εξοπλισμένων αντικειμένων σου.</string>
     <string name="WaterOfAwareness_Procced">Με μια γουλιά, νιώθεις τη γνώση να ξεχύνεται στο μυαλό σου. Τώρα γνωρίζεις τα πάντα για τα εξοπλισμένα σου εφόδια. Αντιλαμβάνεσαι, επίσης, όλα τα αντικείμενα και τα μυστικά του ορόφου.</string>
@@ -2859,19 +3017,23 @@ remix.32\n
     <string name="WoodenBow_Gender">neuter</string>
     <string name="WoodenBow_Info">Αυτό το απλό ξύλινο τόξο μπορεί να φανεί χρήσιμο, αρκεί να βρεις μερικά βέλη.</string>
     <string name="WoodenBow_Name">ξύλινο τόξο</string>
+    <string name="WoodenBow_Name_Indef">ένα ξύλινο τόξο</string>
     <string name="WoodenCrossbow_Gender">feminine</string>
     <string name="WoodenCrossbow_Info">Μια απλή ξύλινη βαλλίστρα. Φαίνεται πως είναι σχεδιασμένη να εξαπολύει κοινά βέλη τόξου.</string>
     <string name="WoodenCrossbow_Name">ξύλινη βαλλίστρα</string>
+    <string name="WoodenCrossbow_Name_Indef">μια ξύλινη βαλλίστρα</string>
     <string name="WoodenShield_desc">Αυτή η προχειροφτιαγμένη ξύλινη ασπίδα είναι η απλούστερη διαθέσιμη λύση. Είναι στρογγυλή και εμποδίζει λίγη ποσότητα ζημιάς κάπου-κάπου.</string>
     <string name="WoodenShield_name">ξύλινη ασπίδα</string>
     <string name="Worm_Desc">Δεν έχεις τρόπο να καταλάβεις πόσο μεγάλο είναι αυτό το σκουλήκι. Το σώμα του ξεπροβάλλει από το έδαφος και είναι καλυμμένο από κύστες σάπιου κρέατος και γλίτσας. Τα γιγάντια σαγόνια του σου δίνουν ξεκάθαρη εικόνα για το πώς αναδύεται στην επιφάνεια.</string>
     <string name="Worm_Gender">neuter</string>
     <string name="Worm_Name">σκουλήκι</string>
+    <string name="Worm_Name_Indef">ένα σκουλήκι</string>
     <string name="Worm_Name_Objective">σκουλήκι</string>
     <string name="Wraith_Defense">απέφυγε</string>
     <string name="Wraith_Desc">Το στοιχειό είναι το εκδικητικό πνεύμα ενός αμαρτωλού, του οποίου ο τάφος βεβηλώθηκε. Όντας αιθέριο, είναι πολύ δύσκολο να χτυπηθεί με κανονικό όπλο.</string>
     <string name="Wraith_Gender">neuter</string>
     <string name="Wraith_Name">στοιχειό</string>
+    <string name="Wraith_Name_Indef">ένα στοιχειό</string>
     <string name="Wraith_Name_Objective">στοιχειό</string>
     <string name="WrnExperimental_hint">Αν δεν θες να βιώσεις αυτές τις περίεργες και διεστραμμένες καταστάσεις, απενεργοποίησε τις ρυθμίσεις εδώ:\nΑρχική οθόνη -&gt; Ρυθμίσεις -&gt; Ρυθμίσεις παιχνιδιού\nΈπειτα, ξεκίνα νέο παιχνίδι ή φόρτωσε μια άλλη αποθήκευση.</string>
     <string name="WrnExperimental_moveTimeout">Ο καταληκτικός χρόνος κίνησης έχει οριστεί στα %dχιλιοστά του δευτερολέπτου. Σκέψου γρήγορα!</string>
@@ -2886,14 +3048,17 @@ remix.32\n
     <string name="YogsBrain_Desc">Ο εγκέφαλος του Yog-Dzewa. Η πηγή κάθε κακού που μαστίζει αυτήν την κατακόμβη.</string>
     <string name="YogsBrain_Gender">masculine</string>
     <string name="YogsBrain_Name">εγκέφαλος του Yog</string>
+    <string name="YogsBrain_Name_Indef">ένας εγκέφαλος του Yog</string>
     <string name="YogsBrain_Name_Objective">εγκέφαλος του Yog</string>
     <string name="YogsEye_Desc">Το μάτι του Παλιού Θεού. Ένα βλέμμα απέραντο, γεμάτο αιώνιο μίσος. Το νιώθεις να κοιτά μες στην ψυχή σου.</string>
     <string name="YogsEye_Gender">neuter</string>
     <string name="YogsEye_Name">μάτι του Yog</string>
+    <string name="YogsEye_Name_Indef">ένα μάτι του Yog</string>
     <string name="YogsEye_Name_Objective">μάτι του Yog</string>
     <string name="YogsHeart_Desc">Για αιώνες πιστευόταν πως μόνο τα άκαρδα πλάσματα είναι ικανά για διαβολικές πράξεις. Αλλά να... η τεράστια καρδιά του Παλιού Θεού χτυπά μπροστά σου.</string>
     <string name="YogsHeart_Gender">feminine</string>
     <string name="YogsHeart_Name">καρδιά του Yog</string>
+    <string name="YogsHeart_Name_Indef">μια καρδιά του Yog</string>
     <string name="YogsHeart_Name_Objective">καρδιά του Yog</string>
     <string name="YogsTeeth_Desc">Το γιγάντιο στόμα του Παλιού Θεού είναι γεμάτο σουβλερά δόντια. Μια υπέροχη αναπαράσταση της μανίας του να εξολοθρεύει και να κατασπαράζει κάθε ζωντανό ον.</string>
     <string name="YogsTeeth_Gender">neuter</string>
@@ -2903,12 +3068,14 @@ remix.32\n
     <string name="ZombieGnoll_Gender">neuter</string>
     <string name="ZombieGnoll_Info">Το γκνολ-ζόμπι αναστήθηκε από τους νεκρούς!</string>
     <string name="ZombieGnoll_Name">γκνολ-ζόμπι</string>
+    <string name="ZombieGnoll_Name_Indef">ένας γκνολ-ζόμπι</string>
     <string name="ZombieGnoll_Name_Objective">γκνολ-ζόμπι</string>
     <string name="ZombieMask_Info">Έχεις ευχηθεί ποτέ να μοιάζεις με απέθαντο ήρωα, που έχει αποτύχει επανειλημμένα στην αποστολή του; Ιδού η ευκαιρία.</string>
     <string name="ZombieMask_Name">Μάσκα ζόμπι</string>
     <string name="Zombie_Desc">Η κατακόμβη ήταν πάντα ένα επικίνδυνο μέρος και πολλοί εξερευνητές είχαν τραγική κατάληξη. Αλλά οι ζωές των πιο άτυχων χάθηκαν εντός της Νεκρόπολης. Είναι πλέον καταδικασμένοι να περιπλανώνται σε αυτές τις αίθουσες με τη μορφή σάπιων πτωμάτων.</string>
     <string name="Zombie_Gender">neuter</string>
     <string name="Zombie_Name">ζόμπι</string>
+    <string name="Zombie_Name_Indef">ένα ζόμπι</string>
     <string name="Zombie_Name_Objective">ζόμπι</string>
     <string name="deco_candle_desc">Μεγάλο κερί</string>
     <string name="deco_candle_name">Κερί</string>
@@ -3306,8 +3473,165 @@ remix.32\n
 
 
 
-    <string name="Nlg_Points_one">{0} πόντο</string>
-    <string name="Nlg_Points_other">{0} πόντοι</string>
-    <string name="Nlg_Times_one">{0} φορά</string>
-    <string name="Nlg_Times_other">{0} φορές</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </resources>

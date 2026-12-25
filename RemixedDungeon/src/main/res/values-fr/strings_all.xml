@@ -55,11 +55,13 @@
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">Le liquide empreignant la pointe de cette flèche transformera tout être vivant en fou furieux sans pitié.</string>
     <string name="AmokArrow_Name">Flèche de folie meutrière </string>
+    <string name="AmokArrow_Name_Indef">une Flèche de folie meutrière</string>
     <string name="AmokBuff_Info">Ressentez l\'amok, en prenant la vie de ces malheureux.</string>
     <string name="AmokBuff_Name">perte de contrôle</string>
     <string name="AmokDart_Gender">feminine</string>
     <string name="AmokDart_Info">Le liquide empreignant la pointe de cette fléchette transformera tout être vivant en fou furieux sans pitié.</string>
     <string name="AmokDart_Name">Fléchette de folie meutrière</string>
+    <string name="AmokDart_Name_Indef">une Fléchette de folie meutrière</string>
     <string name="AmuletScene_Exit">A l\'aventure !</string>
     <string name="AmuletScene_Stay">Je ne suis pas encore prêt</string>
     <string name="AmuletScene_Txt">Vous la tenez enfin dans vos mains, l\'amulette de Yendor. En utilisant ses pouvoirs, vous pourriez gouverner le monde ou y apporter la paix et la prospérité. De toutes façons, votre vie sera changée à jamais et ce jeu prendra fin ici. A moins que vous ne préfériez rester un simple mortel pour quelque temps encore.</string>
@@ -234,6 +236,7 @@
     <string name="BattleAxe_Gender">feminine</string>
     <string name="BattleAxe_Info">Le fer énorme de cette hache de bataille porte un choc meurtrier à l\'adversaire à chaque foi qu\'il s\'abat.</string>
     <string name="BattleAxe_Name">hache de bataille</string>
+    <string name="BattleAxe_Name_Indef">une hache de bataille</string>
     <string name="Bee_Desc">malgré leur petite taille, les abeilles tendent à protéger leur ruche férocement. Elles ne vivent pas longtemps par contre.</string>
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">abeille</string>
@@ -318,12 +321,12 @@
     <string name="Blacksmith_Blood1">Hé l\'humain ! Tu veux être utile, pas vrai ? Prends c\'te pioche et _tue une chauve-souris_ avec : j\'ai besoin de son sang sur l\'outil.  Comment ça, je donne quoi en échange ? Cupide... Ok, ok, j\'ai pas d\'argent, mais je peux forger pour toi. T\'as une sacrée veine, je suis le seul forgeron du coin !</string>
     <string name="Blacksmith_Completed">Ah, tu es revenu... Mieux vaut tard que jamais.</string>
     <string name="Blacksmith_Desc">Ce forgeron troll a l\'air d\'un troll comme un autre : il est grand et maigre, et sa peau ressemble à de la pierre, que ce soit sa couleur ou sa texture. Il est en train de travailer avec des outils trop petits pour lui.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Je suis occupé, là. Débarrassez moi le plancher !</string>
     <string name="Blacksmith_Gold1">Hé l\'humain ! Tu veux te rendre utile, pas vrai ? Prends c\'te pioche et va miner du _minerai d\'or noir_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Radin... Ok, ok, je n\'ai pas d\'argent, mais je peux forger pour toi. T\'as de la chance, je suis le seul forgeron des environs.</string>
     <string name="Blacksmith_LooksBetter">votre {0} a l\'air mieux maintenant</string>
     <string name="Blacksmith_Name">forgeron troll</string>
     <string name="Blacksmith_Name_Indef">un forgeron troll</string>
-    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Tu te fous de moi ? Elle est où ma pioche ?!</string>
     <string name="Blacksmith_Txt3">Du minerai noir. 15 morceaux. Sérieusement, c\'est si dur que ça ?</string>
     <string name="Blacksmith_Txt4">J\'ai dit que j\'avais besoin de sang de chauve-souris sur la pioche. Allez allez !</string>
@@ -363,6 +366,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Cette arme de jet plate et incurvée retournera dans les mains de son propriétaire après avoir été lancée sur un ennemi.</string>
     <string name="Boomerang_Name">boomerang</string>
+    <string name="Boomerang_Name_Indef">un boomerang</string>
     <string name="Bounce_Txt">{0} de rebond</string>
     <string name="Bow_Info1">C\'est une arme à distance. À distance rapprochée, elle est inutile pour tout le monde sauf pour les elfes . Etre équipé d\'un arc vous permet de tirer des flèches.\n\n</string>
     <string name="Bowknot_Info">Un joli ruban rose brillant noué et attaché à une épingle à cheveux.</string>
@@ -462,9 +466,11 @@
     <string name="ChaosBlade_Gender">masculine</string>
     <string name="ChaosBlade_Info">Une lame à une main de pur chaos. Elle grandit au combat comme sa cousine à deux mains, mais plus lentement et avec un potentiel moindre — laissant votre main libre pour un bouclier.</string>
     <string name="ChaosBlade_Name">lame du chaos</string>
+    <string name="ChaosBlade_Name_Indef">une lame du chaos</string>
     <string name="ChaosBow_Gender">masculine</string>
     <string name="ChaosBow_Info">Un arc effrayant rempli du pouvoir du Chaos. Chaque flèche décochée avec cet arc portera un morceau d\'énergie chaotique à la cible. Mais si vous ratez... </string>
     <string name="ChaosBow_Name">arc du chaos</string>
+    <string name="ChaosBow_Name_Indef">un arc du chaos</string>
     <string name="ChaosCrystal_ArmorFused">Le cristal s\'est fondu avec votre armure, et il a pris la forme du chaos.</string>
     <string name="ChaosCrystal_BladeFused">Le cristal absorbe votre arme et prend la forme d\'une lame</string>
     <string name="ChaosCrystal_BowFused">Le cristal a absorbé votre arme, et a pris la forme d\'un arc.</string>
@@ -489,9 +495,11 @@
     <string name="ChaosStaff_Gender">masculine</string>
     <string name="ChaosStaff_Info">Un baton regorgeant du pouvoir du chaos ! Les mages en rèvent-ils ou en ont peur ?</string>
     <string name="ChaosStaff_Name">baton du Chaos</string>
+    <string name="ChaosStaff_Name_Indef">un baton du Chaos</string>
     <string name="ChaosSword_Gender">feminine</string>
     <string name="ChaosSword_Info">La lame de cette épée est faite de chaos pur et parfois vibre légèrement. Un grand pouvoir loge dans cette arme, qui peut couper en deux presque n\'importe quoi. Néanmoins, un habileté importante est requise pour maîtriser l\'énorme puissance de cette arme.</string>
     <string name="ChaosSword_Name">épée du Chaos</string>
+    <string name="ChaosSword_Name_Indef">une épée du Chaos</string>
     <string name="CharAction_Charm">charmer</string>
     <string name="CharAction_Expel">expulser</string>
     <string name="CharAction_Give">donner</string>
@@ -566,6 +574,7 @@
     <string name="Claymore_Gender">feminine</string>
     <string name="Claymore_Info">Cette épée massive devrait être capable de cisailler n\'importe quoi.</string>
     <string name="Claymore_Name">Claymore</string>
+    <string name="Claymore_Name_Indef">une Claymore</string>
     <string name="CloakBuff_Info">Une cape sombre vous scelle dans les ombres, vous rendant moins visible pour les ennemis.</string>
     <string name="CloakBuff_Name">Furtif</string>
     <string name="CloakSpell_EnemiesNearby">Vous ne pouvez pas entrer dans l\'ombre tant que des ennemis sont à proximité.</string>
@@ -623,12 +632,15 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">Flèches en bois communes avec tête en fer.</string>
     <string name="CommonArrow_Name">flèche</string>
+    <string name="CommonArrow_Name_Indef">une flèche</string>
     <string name="CompositeCrossbow_Gender">feminine</string>
     <string name="CompositeCrossbow_Info">Cette arbalète renforcée s\'avère être un outil plus efficace que son homologue en bois.</string>
     <string name="CompositeCrossbow_Name">Arbalète composée</string>
+    <string name="CompositeCrossbow_Name_Indef">une Arbalète composée</string>
     <string name="CompoundBow_Gender">masculine</string>
     <string name="CompoundBow_Info">Les flèches tirées avec un arc à poulies infligent une grande quantité de dégâts et ont une précision améliorée en échange d\'un peu moins de vitesse.</string>
     <string name="CompoundBow_Name">arc à poulies</string>
+    <string name="CompoundBow_Name_Indef">un arc à poulies</string>
     <string name="ConcreteBlock_Description">Il semblerait que ce bloc exige %d points de force pour être poussé.</string>
     <string name="ConcreteBlock_Name">Lourd bloc de béton.</string>
     <string name="ConfusionGas_Info">Un nuage de gaz de confusion flotte par ici.</string>
@@ -656,6 +668,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="CurareDart_Gender">feminine</string>
     <string name="CurareDart_Info">Ces petites fléchettes ne font que peu de dommages mais elles peuvent paralyser leur cible, la laissant immobile et sans défense pour un certain temps.</string>
     <string name="CurareDart_Name">flèchette paralysante</string>
+    <string name="CurareDart_Name_Indef">une flèchette paralysante</string>
     <string name="DM300_Desc">Cette machine fut créée par les nains il y a bien des siècles. Puis les nains ont commencé à remplacer les machines par des golems, des élémentaires et même des démons. Cela a mené à la perte de leur civilisation. Le DM-300 et les autres machines étaient utilisés pour la construction, l\'exploitation des mines, et dans certains cas, à la défense de la ville. </string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">Le DM-300 se répare !</string>
@@ -667,6 +680,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Dagger_Gender">feminine</string>
     <string name="Dagger_Info">Une dague de fer simple avec une poignée de bois bien ancrée.</string>
     <string name="Dagger_Name">dague</string>
+    <string name="Dagger_Name_Indef">une dague</string>
     <string name="Damage_Reduction">Réduction de dégâts</string>
     <string name="DarkGold_Info">Ce métal n\'est pas appelé noir à cause de sa couleur (en fait, on dirait de l\'or), mais parce qu\'il fond à la lumière du jour, le rendant inutile à la surface.</string>
     <string name="DarkGold_Name">minerai d\'or noir</string>
@@ -682,6 +696,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Dart_Gender">masculine</string>
     <string name="Dart_Info">Ces simples pointes de métal sont faites pour voler et transpercer leur cible d\'un simple mouvement du poignet.</string>
     <string name="Dart_Name">flèchette</string>
+    <string name="Dart_Name_Indef">une flèchette</string>
     <string name="DashSpell_Info">Se ruer dans une direction  tout en entrant en collision avec les ennemis, infligeant des dégâts et causant des dommages.</string>
     <string name="DashSpell_Name">Défonceur</string>
     <string name="DashSpell_OnSelf">Je ne peux pas me jeter à cet endroit.</string>
@@ -801,9 +816,11 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="ElvenBow_Gender">masculine</string>
     <string name="ElvenBow_Info">Un exemple exceptionnel de l\'artisanat des elfs. Cet arc est clairement plus efficace et précis qu\'un arc en bois classique.</string>
     <string name="ElvenBow_Name">arc d\'elf</string>
+    <string name="ElvenBow_Name_Indef">un arc d\'elf</string>
     <string name="ElvenDagger_Gender">feminine</string>
     <string name="ElvenDagger_Info">Cette arme est faite d\'un alliage spécial, la rendant plus légère qu\'une dague classique.</string>
     <string name="ElvenDagger_Name">Dague Elfique</string>
+    <string name="ElvenDagger_Name_Indef">une Dague Elfique</string>
     <string name="EncumbranceBuff_CharAct_1">Je ne suis pas assez fort pour manier {0} correctement.</string>
     <string name="EncumbranceBuff_CharAct_2">Je n\'ai pas assez de force pour utiliser {0} efficacement.</string>
     <string name="EncumbranceBuff_CharAct_3">Je dois travailler ma force avant de pouvoir utiliser {0}.</string>
@@ -860,6 +877,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Cette flèche ressemble tout à fait à une flèche normale, excepté la tiède lumière rouge qui émane de sa tête.</string>
     <string name="FireArrow_Name">flèche de feu</string>
+    <string name="FireArrow_Name_Indef">une flèche de feu</string>
     <string name="FireElemental_Desc">Les élémentaires de feu sont les résidus des invocations de plus grandes entités. Leur nature est trop chaotique pour être contrôlée, même par les démonologues les plus puissants.</string>
     <string name="FireElemental_Gender">masculine</string>
     <string name="FireElemental_Name">élémentaire de feu</string>
@@ -887,6 +905,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="FrostArrow_Gender">feminine</string>
     <string name="FrostArrow_Info">Vous pouvez ressentir une aura glaçante émaner de la flèche.</string>
     <string name="FrostArrow_Name">flèche de froid</string>
+    <string name="FrostArrow_Name_Indef">une flèche de froid</string>
     <string name="FrostAuraBuff_Info">Le froid encercle le corps, ralentissant tout ce qui se trouve à portée.</string>
     <string name="FrostAuraBuff_Name">Aura glacée</string>
     <string name="FrostBuff_Info">Le gel complet empêche de faire quoi que ce soit.</string>
@@ -917,9 +936,9 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="GasImmuneBuff_Name">Immunité aux gaz</string>
     <string name="Ghost_Defense">esquivé</string>
     <string name="Ghost_Desc">Le fantôme est à peine visible. On dirait un miasme de lumières défaillantes avec un visage des plus attristés.</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name">fantôme triste</string>
     <string name="Ghost_Name_Indef">un fantôme triste</string>
-    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name_Objective">fantôme</string>
     <string name="Ghost_Rat1">Boujour aventurier... J\'étais comme vous, un jour, fort et confiant... Et maintenant je suis décédé... Mais je ne peux pas quitter cet endroit... Pas tant que je n\'aurai pas pris ma revanche... Tuez le _rat fétide_, celui qui a pris ma vie...</string>
     <string name="Ghost_Rat2">S\'il vous plaît... Aidez-moi... Détruisez cette abomination...</string>
@@ -928,6 +947,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Glaive_Gender">feminine</string>
     <string name="Glaive_Info">Une forte lance munie à son extrémité d\'une longue lame triangulaire.</string>
     <string name="Glaive_Name">pertuisane</string>
+    <string name="Glaive_Name_Indef">une pertuisane</string>
     <string name="GnollArmor_ACSpecial">DOMINER</string>
     <string name="GnollArmor_Info">Les porteurs d\'un uniforme de lieutenant-gnoll sont réputés pour leur capacité de persuasion, grâce à laquelle ils transforment même des hordes en colère en de loyaux serviteurs de la Couronne.</string>
     <string name="GnollArmor_Name">Uniforme de lieutenant-gnoll</string>
@@ -937,6 +957,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="GnollTamahawk_Gender">masculine</string>
     <string name="GnollTamahawk_Info">Tomahawk traditionnel créé par des artisans Gnoll ; chaque clan possède son propre modèle. Celui-ci est légèrement plus léger que ceux fabriqués par les humains.</string>
     <string name="GnollTamahawk_Name">Tomahawk Gnoll</string>
+    <string name="GnollTamahawk_Name_Indef">un Tomahawk Gnoll</string>
     <string name="Gnoll_BecomeGuardianDesc">Devenir Gardien</string>
     <string name="Gnoll_BecomeWitchdoctorDesc">Devenir Sorcier-docteur</string>
     <string name="Gnoll_Desc">Les gnolls sont des hommes-hyènes. Ils errent dans les égouts et les donjons, s\'aventurant à la surface pour mener des raids de temps en temps. Les scouts sont des membres courants de leur meute, ils ne sont pas aussi forts que les brutes et pas aussi intelligents que les shamans.</string>
@@ -960,6 +981,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="GoldenSword_Gender">feminine</string>
     <string name="GoldenSword_Info">Normalement les armes faites d\'un tel métal sont considérées comme de la décoration. Cependant cette lame semble être très coupante.</string>
     <string name="GoldenSword_Name">épée en or</string>
+    <string name="GoldenSword_Name_Indef">une épée en or</string>
     <string name="Golem_Defense">bloqué</string>
     <string name="Golem_Desc">Les nains ont essayé de combiner leurs connaissances en mécanique avec leur nouveaux pouvoirs engageant les pouvoirs des élémentaires. Ils utilisèrent les esprits de la terre comme \&quot;âmes\&quot; pour les corps mécaniques des golems, qu\'ils pensaient être les plus dociles de tous. Malgré cela, la plus petite erreur dans le rituel pouvait déclencher un débordement.</string>
     <string name="Golem_Gender">masculine</string>
@@ -987,6 +1009,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Halberd_Gender">feminine</string>
     <string name="Halberd_Info">Une arme constituée d\'un fer de hache au bout d\'un bâton.</string>
     <string name="Halberd_Name">Hallebarde</string>
+    <string name="Halberd_Name_Indef">une Hallebarde</string>
     <string name="Halls_TileDescBookshelf">Des livres écrits dans d\'anciens langages recouvrent la bibliothèque.</string>
     <string name="Halls_TileDescStatue">Le pilier est fait avec de véritables crânes humains. Magnifique.</string>
     <string name="Halls_TileDescWater">Ca ressemble à de la lave, mais c\'est froid et probablement pas dangereux à toucher.</string>
@@ -1012,14 +1035,17 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="HealthArrow_Gender">feminine</string>
     <string name="HealthArrow_Info">La pointe de cette flèche a été trempée dans une potion de guérison.</string>
     <string name="HealthArrow_Name">Flèche de guérison</string>
+    <string name="HealthArrow_Name_Indef">une Flèche de guérison</string>
     <string name="HealthDart_Gender">masculine</string>
     <string name="HealthDart_Info">La pointe de cette fléchette a été trempée dans une potion de guérison.</string>
     <string name="HealthDart_Name">Fléchette de guérison</string>
+    <string name="HealthDart_Name_Indef">une Fléchette de guérison</string>
     <string name="Heap_Mimic">C\'est une ophrys !</string>
     <string name="HeartOfDarkness_Gender">neuter</string>
     <string name="HeartOfDarkness_Info">Le coeur noir et palpitant de l\'Esprit perfide.</string>
     <string name="HeartOfDarkness_Name">Coeur des ténébres</string>
     <string name="Hedgehog_Desc">Ce hérisson a l\'air nerveux.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Je suis en retard, terriblement en retard...</string>
     <string name="Hedgehog_Info1">Toi aussi tu recherches l\'ours ?</string>
     <string name="Hedgehog_Info2">Comment va le cheval dans la brume ?</string>
@@ -1027,7 +1053,6 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Hedgehog_Info4">Prends cette tarte</string>
     <string name="Hedgehog_Name">hérisson</string>
     <string name="Hedgehog_Name_Indef">un hérisson</string>
-    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Médecin de la Peste</string>
     <string name="HeroClass_Elf">elfe</string>
     <string name="HeroClass_ElfPerks_0">Les Elfes commencent avec 15 points de Santé et 9 points de Force.</string>
@@ -1195,13 +1220,14 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Ignite_Info">Enflamme la cellule sélectionnée. Peut être utilisé pour brûler les herbes, personnages et objets.</string>
     <string name="Ignite_Name">Enflammer</string>
     <string name="ImpShopkeeper_Desc">Les diablotins sont des démons mineurs. On ne les remarque pas pour leur force ou leur aptitude à la magie, mais plutôt pour leur intelligence et leur sociabilité. Beaucoup de diablotins préfèrent vivre parmi les non-démons.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Salut, l\'ami !</string>
     <string name="ImpShopkeeper_Name">diablotin ambitieux</string>
     <string name="ImpShopkeeper_Name_Indef">un diablotin ambitieux</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">A plus, %s !</string>
     <string name="Imp_Defense">esquivé</string>
     <string name="Imp_Desc">Les diablotins sont des démons mineurs. On ne les remarque pas pour leur force ou leur aptitude à la magie, mais plutôt pour leur intelligence et leur sociabilité. Beaucoup de diablotins préfèrent vivre parmi les non-démons.</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Etes-vous un aventurier ? J\'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;)\nMoi, j\'aurai besoin qu\'on me débarasse des _golems_. Vous voyez, j\'aimerais commencer ma petite affaire par ici, mais ces golems sont très mauvais pour le business ! C\'est dur de négocier avec des morceaux de granite errants, maudits soient-ils ! Alors, s\'il vous plaît, tuez... disons _6_ d\'entre eux, et la récompense est à vous.</string>
     <string name="Imp_Golems2">Comment se passe votre safari avec les golems ?</string>
     <string name="Imp_Hey">Psst, %s !</string>
@@ -1209,10 +1235,10 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="Imp_Monks2">Oh, vous êtes encore en vie ! Je savais que votre kung-fu était plus fort ;) Au fait, n\'oubliez pas de ramasser les jetons de ces moines.</string>
     <string name="Imp_Name">diablotin ambitieux</string>
     <string name="Imp_Name_Indef">un diablotin ambitieux</string>
-    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">feminine</string>
     <string name="IncendiaryDart_Info">Les pointes de chacune de ces flèchettes sont conçues pour se ficher dans la cible pendant que les composants instables explosent en flammes brillantes.</string>
     <string name="IncendiaryDart_Name">flèchette incendiaire</string>
+    <string name="IncendiaryDart_Name_Indef">une flèchette incendiaire</string>
     <string name="InnKeeperNPC_Desc">L\'aubergiste est fier de lui.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
     <string name="InnKeeperNPC_Name">Aubergiste</string>
@@ -1262,6 +1288,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="Javelin_Gender">masculine</string>
     <string name="Javelin_Info">Cette tige de métal est équilibrée pour garder sa pointe en avant alors qu\'elle file dans le vent.</string>
     <string name="Javelin_Name">javelot</string>
+    <string name="Javelin_Name_Indef">un javelot</string>
     <string name="Journal_Alchemy">Chaudron d\'alchimie</string>
     <string name="Journal_Azuterron">Apparition</string>
     <string name="Journal_Caged_Kobold">Kobold en cage</string>
@@ -1299,6 +1326,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Un morceau de fer forgé s\'adaptant au poing.</string>
     <string name="Knuckles_Name">poing américain</string>
+    <string name="Knuckles_Name_Indef">un poing américain</string>
     <string name="KoboldIcemancer_Desc">Les kobolds glaçomanciers formaient une élite dans leur société, en tant que guerriers, magiciens et avant tout scientifiques. Les anciens kobolds glaçomanciers maîtrisaient l\'art de tailler la glace, créant ainsi des mécanismes avancés à partir de la glace, renforcés magiquement...</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">L\'éclair glacé de %s vous a tué...</string>
@@ -1317,6 +1345,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="Kusarigama_Gender">masculine</string>
     <string name="Kusarigama_Info">Cette arme est constituée d\'une chaîne de métal, avec une faux à une extrémité, et une lourde masse en fer à l\'autre.</string>
     <string name="Kusarigama_Name">kusarigama</string>
+    <string name="Kusarigama_Name_Indef">une kusarigama</string>
     <string name="Kusarigama_Pull">TIRER</string>
     <string name="Larva_Desc">Larve du dieu ancien</string>
     <string name="Larva_Gender">feminine</string>
@@ -1440,12 +1469,14 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="Longsword_Gender">feminine</string>
     <string name="Longsword_Info">Cette lame imposante inflige de lourds dommages en utilisant son poids à son avantage.</string>
     <string name="Longsword_Name">épée longue</string>
+    <string name="Longsword_Name_Indef">une épée longue</string>
     <string name="Luck_Name_0">%s Chanceuse</string>
     <string name="Luck_Name_1">%s Chanceuse</string>
     <string name="Luck_Name_2">%s Chanceuse</string>
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">La tête de fer de cette arme inflige des dommages considérables.</string>
     <string name="Mace_Name">masse</string>
+    <string name="Mace_Name_Indef">une masse</string>
     <string name="MageArmor_ACSpecial">LAVE EN FUSION</string>
     <string name="MageArmor_Desc">En portant cette magnifique robe, un mage peut lancer un sort de lave en fusion : tous les ennemis dans le champ de vision prendront feu et seront incapables de bouger.</string>
     <string name="MageArmor_Name">robe de mage</string>
@@ -1632,6 +1663,13 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Nightmare_Name">cauchemar</string>
     <string name="Nightmare_Name_Indef">un cauchemar</string>
     <string name="Nightmare_Name_Objective">cauchemar</string>
+    <string name="Nlg_Points_one">{0} point</string>
+    <string name="Nlg_Points_other">{0} points</string>
+    <string name="Nlg_StrPoints_one">{0} point de force</string>
+    <string name="Nlg_StrPoints_other">{0} points de force</string>
+    <string name="Nlg_Times_one">{0} fois</string>
+    <string name="Nlg_Times_other">{0} fois</string>
+
     <string name="No_Valid_Cell">Il n\'y a aucune case disponible à proximité. </string>
     <string name="OozeBuff_Info">Le suintement caustique dévore la chair !</string>
     <string name="OozeBuff_Name">Suintement caustique</string>
@@ -1655,6 +1693,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ParalysisArrow_Gender">feminine</string>
     <string name="ParalysisArrow_Info">Cette flèche libère une odeur très faible mais familière de curare.</string>
     <string name="ParalysisArrow_Name">flèche paralysante</string>
+    <string name="ParalysisArrow_Name_Indef">une flèche paralysante</string>
     <string name="ParalysisBuff_Info">Complètement paralysé !</string>
     <string name="ParalysisBuff_Name">Paralysé</string>
     <string name="Paralysis_Name_0">%s Etourdissante</string>
@@ -1684,6 +1723,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Pickaxe_Info">C\'est un outil grand et robuste fait pour casser la pierre. Il pourrait peut-être servir d\'arme.</string>
     <string name="Pickaxe_InsufficientStr">Pas assez de force pour miner !</string>
     <string name="Pickaxe_Name">pioche</string>
+    <string name="Pickaxe_Name_Indef">une pioche</string>
     <string name="Pickaxe_NoVein">Il n\'y a aucune veine de minerai d\'or noir à proximité</string>
     <string name="Pickaxe_NothingToMine">Rien à miner ici !</string>
     <string name="Piercing_Name_0">%s Perçante</string>
@@ -1763,6 +1803,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Des gouttes d\'un poison mortel brillent sur la tête de cette flèche.</string>
     <string name="PoisonArrow_Name">flèche empoisonnée</string>
+    <string name="PoisonArrow_Name_Indef">une flèche empoisonnée</string>
     <string name="PoisonBuff_Info">Le corps meurt lentement du poison !</string>
     <string name="PoisonBuff_Name">Empoisonné</string>
     <string name="Poison_Death">Vous succombez au poison...</string>
@@ -1876,11 +1917,13 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Un bâton de bois dur, ses extrémités sont chaussées avec du fer.</string>
     <string name="Quarterstaff_Name">penn bazh</string>
+    <string name="Quarterstaff_Name_Indef">un penn bazh</string>
     <string name="QuickSlot_SelectSlot">Choisissez un raccourci</string>
     <string name="QuickSlot_SelectedItem">Choisissez un objet à mettre en raccourci</string>
     <string name="Quiver_Gender">neuter</string>
     <string name="Quiver_Info">Carquois en cuir pouvant contenir n\'importe quelle quantité de flèches</string>
     <string name="Quiver_Name">carquois</string>
+    <string name="Quiver_Name_Indef">un carquois</string>
     <string name="RabbitEars_Info">Cette légende est connue : les lapins sont des créatures chanceuses, et leur chance se transférerait à ceux qui obtiennent une partie du corps du lapin. En y repensant être tué pour une décoration faite avec vos oreilles ne vous rend pas particulièrement chanceux.</string>
     <string name="RabbitEars_Name">Oreilles de Lapin</string>
     <string name="RaiseDead_Info">Essayez de faire revenir la dernière créature que vous avez massacrée (ce rituel exige de la chair suffisamment fraîche). Souvenez-vous néanmoins en recourant à cet art macabre que, même si presque toute créature peut être rappelée, elle ne se plie pas toujours facilement à votre volonté.</string>
@@ -2030,9 +2073,11 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="RubyBow_Gender">masculine</string>
     <string name="RubyBow_Info">Seuls les meilleurs archers peuvent utiliser l\'arc de rubis. Presque toutes les flèches transpercent l\'ennemi, laissant un énorme trou dans son corps. Mais une force élevée est requise pour tendre la corde.</string>
     <string name="RubyBow_Name">arc rubis</string>
+    <string name="RubyBow_Name_Indef">un arc rubis</string>
     <string name="RubyCrossbow_Gender">feminine</string>
     <string name="RubyCrossbow_Info">Cette arme mortelle est en fait un chef d\'oeuvre d\'ingénierie naine.</string>
     <string name="RubyCrossbow_Name">Arbalète en rubis</string>
+    <string name="RubyCrossbow_Name_Indef">une Arbalète en rubis</string>
     <string name="Rudolph_Info">Y a-t-il quelque chose de plus festif qu\'un rez rouge brillant ? Et une paire de bois, bien sûr. </string>
     <string name="Rudolph_Name">Nez rouge et bois</string>
     <string name="RunicSkull_Desc">En tant qu\'artefact, ce crâne ressemble un peu trop à un véritable crâne. Vous pouvez voir une lueur pâle l\'entourer. </string>
@@ -2043,6 +2088,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="SacrificialSword_Gender">feminine</string>
     <string name="SacrificialSword_Info">Au premier regard, cette vieille épée en bronze, couverte de taches de patine, semble complètement inutile. Or une sorte de pouvoir ancien, archaïque, dort à l\'intérieur. Ce pouvoir peut transformer presque toute créature en un esclave dénué de volonté. Il faut juste trouver le bon moyen pour les réveiller... </string>
     <string name="SacrificialSword_Name">épée de sacrifice</string>
+    <string name="SacrificialSword_Name_Indef">une épée de sacrifice</string>
     <string name="SantaHat_Info">Rien n\'évoque plus un Donjonoël que ce soyeux chapeau rouge du Santa Dieu des profondeurs.</string>
     <string name="SantaHat_Name">Bonnet de noël</string>
     <string name="ScaleArmor_Desc">Les écailles métalliques cousues sur une veste en cuir créent une armure flexible, mais protectrice. </string>
@@ -2215,9 +2261,9 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Shopkeeper_Buy">Choisissez quelque chose à acheter</string>
     <string name="Shopkeeper_BuyPrompt">Laissez-moi voir votre inventaire</string>
     <string name="Shopkeeper_Desc">Ce mec un peu épais aurait plus sa place dans le quartier marchand d\'une grande ville que dans un donjon. Ses prix expliquent pourquoi il préfère établir son business ici.</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Name">marchand</string>
     <string name="Shopkeeper_Name_Indef">un marchand</string>
-    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Choisissez un objet à vendre</string>
     <string name="Shopkeeper_SellPrompt">J\'ai beaucoup de matériel à vendre</string>
     <string name="Shopkeeper_text">Bienvenue dans votre succursale Pixel-Market.\nQue puis-je faire pour vous ?</string>
@@ -2226,12 +2272,14 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ShortSword_Gender">feminine</string>
     <string name="ShortSword_Info">C\'est plutôt court, en effet, quelques centimètres de plus qu\'une dague.</string>
     <string name="ShortSword_Name">épée courte</string>
+    <string name="ShortSword_Name_Indef">une épée courte</string>
     <string name="ShortSword_NotBoomerang">vous ne pouvez pas améliorer votre boomerang comme ça</string>
     <string name="ShortSword_Reforged">vous reforgez votre épée courte pour améliorer votre {0:obj}</string>
     <string name="ShortSword_Select">Choisissez une arme à améliorer</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Info">Des morceaux de métal en forme d\'étoile avec des lames aiguisées font des dommages considérables quand ils atteignent leur cible. Ils peuvent être lancés à un rythme soutenu.</string>
     <string name="Shuriken_Name">shuriken</string>
+    <string name="Shuriken_Name_Indef">un shuriken</string>
     <string name="Sign_CantRead">Vous ne savez pas lire.</string>
     <string name="SkeletonKey_Info">Cette clé doit être importante : son anneau est taillé en forme de crâne. Elle ouvre sûrement une porte importante.</string>
     <string name="SkeletonKey_Name">Clé squelette</string>
@@ -2266,15 +2314,18 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="SociologistNPC_Hi">Salut!!\n Voulez-vous participer à notre sondage ? (un accès internet est nécessaire)!\n Votre opinion compte !</string>
     <string name="SociologistNPC_InternetRequired">Navré, mais vous ne pouvez pas prendre part au sondage sans un accès Internet.</string>
     <string name="SociologistNPC_Name">Sociologue</string>
+    <string name="SociologistNPC_Name_Indef">un Sociologue</string>
     <string name="SociologistNPC_Name_Objective">Sociologue </string>
     <string name="Sorrowmoss_Desc">La tristemousse est une fleur (et non une mousse ) avec des pétales tranchantes et vénéneuses.</string>
     <string name="Sorrowmoss_Name">Tristemousse</string>
     <string name="SoulShard_Gender">masculine</string>
     <string name="SoulShard_Info">Il s\'agit d\'un éclat ramassé des restes de la Jarre des âmes. Il rayonne d\'une énergie mystique. Peut-être y a-t-il quelqu\'un qui serait intéressé par un tel objet.</string>
     <string name="SoulShard_Name">éclat d\'âme</string>
+    <string name="SoulShard_Name_Indef">un éclat d\'âme</string>
     <string name="Spear_Gender">feminine</string>
     <string name="Spear_Info">Un bâton de bois surmonté d\'une fine pointe de fer.</string>
     <string name="Spear_Name">lance</string>
+    <string name="Spear_Name_Indef">une lance</string>
     <string name="SpeedBuff_Info">Vivacité et énergie émanent du corps, et les mouvement semblent plus rapides que la normale.</string>
     <string name="SpeedBuff_Name">Vitesse</string>
     <string name="SpellBook_Info">On dirait plus une compilation de feuilles qui ont été cousues ensemble qu\'un véritable livre. Vous pourrez éventuellement en tirer quelque chose si vous en prenez le temps. </string>
@@ -2289,6 +2340,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="SpiderArmor_Gender">feminine</string>
     <string name="SpiderArmor_Info">Cette armure est fabriquée avec d\'anciennes carcasses et un tissu étrange. Aussi surprenant soit-il, on dirait qu\'elle contient encore des filières fonctionnelles. En exerçant assez de pression sur une des plaques, celle-ci expulse une toile d\'araignée. Le dessous hérissé des bottes vous permet de marcher sur la toile librement.</string>
     <string name="SpiderArmor_Name">armure araignée</string>
+    <string name="SpiderArmor_Name_Indef">une armure araignée</string>
     <string name="SpiderCharm_Info">Cet objet exotique est entourée d\'une aura mystérieuse. Qui sait ce qui arrivera à qui le portera ?</string>
     <string name="SpiderCharm_Name">Charme de l\'araignée</string>
     <string name="SpiderCharm_Use">UTILISER</string>
@@ -2428,9 +2480,11 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Sword_Gender">feminine</string>
     <string name="Sword_Info">Cette longue lame d\'acier polie aiguisée comme un rasoir vous rassure.</string>
     <string name="Sword_Name">épée</string>
+    <string name="Sword_Name_Indef">une épée</string>
     <string name="Tamahawk_Gender">masculine</string>
     <string name="Tamahawk_Info">Cette hache de jet n\'est pas si lourde, mais la manier efficacement requiert une force importante.</string>
     <string name="Tamahawk_Name">tomahawk</string>
+    <string name="Tamahawk_Name_Indef">un tomahawk</string>
     <string name="TenguLiver_Info">Ce foie appartient à un ennemi puissant. Rien qu\'à le regarder, vos instincts sauvages prennent le dessus et vous ressentez le besoin de le dévorer.</string>
     <string name="TenguLiver_Name">Foie de Tengu</string>
     <string name="Tengu_Desc">Les Tengu sont les membres d\'un ancien clan d\'assassins, qui est aussi appelé Tengu. Ces assassins sont connus pour leur usage excessif de shurikens et de pièges.</string>
@@ -2486,9 +2540,9 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="TownPortal_Name">Portail de Ville</string>
     <string name="TownScript_NeedWeapon">Je n\'irai pas au donjon à main nues !\n Cela vaudrait peut-être la peine de visiter l\'échoppe d\'abord ?</string>
     <string name="TownShopkeeper_Desc">Ce type est un commerçant typique. Vous devinez qu\'il sait déjà quel est votre prix. </string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Name">commerçant</string>
     <string name="TownShopkeeper_Name_Indef">un commerçant</string>
-    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">commerçant</string>
     <string name="TownsfolkMovieNPC_Desc">Un des habitants du coin. Même si ce n\'est qu\'un simple citoyen, les habits qu\'il porte ont l\'air bien chers. </string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2565,9 +2619,9 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WandMaker_Desc">Ce gentleman, vieux mais robuste, a une expression un peu confuse. Il est protégé par un bouclier magique.</string>
     <string name="WandMaker_Dust1">Oh, quelle agréable surprise de rencontrer quelqu\'un à un tel endroit ! Je suis venu ici pour un ingrédient rare, la _poussière de mort_. Elle peut être récoltée sur les restes des squelettes, et il y en a beaucoup dans le coin. Etant un magicien, je peux me défendre contre les monstres d\'ici, mais je me perds très facilement, c\'est très embarrassant. Vous pourriez peut-être m\'aider ? Je serai heureux de payer vos services avec l\'un de mes meilleurs sceptres.</string>
     <string name="WandMaker_Dust2">Vous avez la poussière des morts , %s ? Les piles d\'ossements sont les endroits à vérifier.</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_Name">vieux fabricant de sceptres</string>
     <string name="WandMaker_Name_Indef">un vieux fabricant de sceptres</string>
-    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Les baies de cet arbrisseau ont le goût délicieux de la mort.</string>
     <string name="WandMaker_RotberryInfo">La graine pousse un rugissement qui se répends en écho dans tout le donjon !</string>
     <string name="WandMaker_RotberryName">Rougebaie</string>
@@ -2645,6 +2699,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WarHammer_Gender">masculine</string>
     <string name="WarHammer_Info">Peu de créatures peuvent résister aux coups de cette enorme masse d\'acier et de plomb, mais seuls les aventuriers les plus forts peuvent l\'utiliser efficacement.</string>
     <string name="WarHammer_Name">marteau de guerre</string>
+    <string name="WarHammer_Name_Indef">un marteau de guerre</string>
     <string name="Warlock_Desc">Quand les intérêts des nains sont passés de la mécanique à l\'art des arcanes, les sorciers sont arrivés au pouvoir dans la ville. Ils ont commencé avec la magie élémentaire, mais ont vite préféré la démonologie et la nécromancie.</string>
     <string name="Warlock_Gender">masculine</string>
     <string name="Warlock_Killed">La flèche des ténèbres du %s vous a tué...</string>
@@ -3020,9 +3075,11 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="WoodenBow_Gender">masculine</string>
     <string name="WoodenBow_Info">Ce simple arc en bois pourrait s\'avérer utile dès que vous aurez trouvé quelques flèches .</string>
     <string name="WoodenBow_Name">arc en bois</string>
+    <string name="WoodenBow_Name_Indef">un arc en bois</string>
     <string name="WoodenCrossbow_Gender">feminine</string>
     <string name="WoodenCrossbow_Info">Une simple arbalète en bois, destinée à tirer des flèches.</string>
     <string name="WoodenCrossbow_Name">Arbalète en bois</string>
+    <string name="WoodenCrossbow_Name_Indef">une Arbalète en bois</string>
     <string name="WoodenShield_desc">Un bouclier en bois fabriqué grossièrement est le plus simple des boucliers disponibles. Il est rond et peut bloquer quelques dégâts de temps en temps.</string>
     <string name="WoodenShield_name">Bouclier en bois</string>
     <string name="Worm_Desc">La taille de ce ver est incommensurable. Emergeant partiellement du sol, le corps de cette créature est couverte de morceaux de chair pourrie et de boue. Ses mandibules géantes donnent une idée de la façon dont il est remonté à la surface.</string>
@@ -3524,10 +3581,53 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
 
 
 
-    <string name="Nlg_Points_one">{0} point</string>
-    <string name="Nlg_Points_other">{0} points</string>
-    <string name="Nlg_StrPoints_one">{0} point de force</string>
-    <string name="Nlg_StrPoints_other">{0} points de force</string>
-    <string name="Nlg_Times_one">{0} fois</string>
-    <string name="Nlg_Times_other">{0} fois</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </resources>
