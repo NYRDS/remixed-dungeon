@@ -187,7 +187,7 @@ English and the other languages do not work the same way (Mike's ruling,
 | A suggestion | an alternative variant, listed next to the others, never accepted by its author | the same |
 | An edit becomes accepted | n/a | on save, by a `vetted` identity, when the report has no `error` |
 | A suggestion becomes accepted | when a maintainer accepts it | when it wins a vote (below) |
-| Author karma | +1 accepted, -1 rejected | +gain accepted |
+| Author karma | +1 when accepted, nothing when rejected | +gain when accepted, nothing when rejected |
 
 Two kinds of submission, in every language:
 
@@ -215,10 +215,11 @@ Two kinds of submission, in every language:
     distinct identities and no downvote in the last 48 h;
   - a contested unit with no winning challenger after 7 days returns to
     `accepted`, and the dispute stays in the history.
-- **Voting on the challenge** earns or costs karma exactly as in the table
-  below: an accepted challenger rewards its author and upvoters, a failed
-  one costs them. So a bad edit is corrected by the next editor, and
-  repeated bad edits show in the ledger and in the periodic review.
+- **Voting on the challenge** earns karma as in the table below: an
+  accepted challenger rewards its author and upvoters; a failed one costs
+  nobody anything. A bad edit is corrected by the next editor, and if it
+  was incompetent or vandalism the maintainer marks it as such - that mark,
+  not the loss, is what costs karma and what the periodic review reads.
 - A downvote on the accepted variant makes the unit `contested`: the page
   shows the accepted text and the leading challenger side by side until one
   of them wins.
@@ -229,16 +230,19 @@ Two kinds of submission, in every language:
 
 ### Karma
 
-Karma is earned by being right about outcomes, the way a prediction market
-scores its traders, and spent by being wrong:
+Karma is earned when what you offer is accepted, and lost only for
+**vandalism or incompetency** (Mike's ruling, 2026-12-25). A suggestion that
+is simply not taken, a lost vote, a text replaced by a better one - none of
+these costs anything, so proposing stays free:
 
 | Event | Delta to whom |
 |---|---|
 | your variant is accepted | **+gain** to its author (by family: plain +1, printf or template +2, stored form or agreement variant +3, an EN suggestion +1) |
-| your variant is rejected by a maintainer, demoted by the sweep, or loses a contest | **-gain** to its author |
+| your variant is rejected, loses a contest, or is replaced by a better edit | nothing - being turned down is not a fault |
+| a maintainer marks your variant **incompetent** (wrong meaning, broken grammar, a rule the report had already warned about) | **-gain** to you |
+| a maintainer marks your variant **vandalism** | **-10** to you |
 | a unit resolves to a variant you voted up | +1 to you |
-| a unit resolves to a variant you voted down | -1 to you |
-| a variant of yours is reverted as vandalism (a maintainer marks it) | **-10** to you |
+| a unit resolves to a variant you voted down | nothing |
 
 Rules that make it a protection rather than a popularity score:
 
