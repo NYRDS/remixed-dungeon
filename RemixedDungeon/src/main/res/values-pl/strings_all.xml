@@ -328,20 +328,20 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="BlackSkull_Info">Niewielka, obsydianowa czaszka. Niegdyś była źródłem mocy Nekropolii, lecz po porażce Licza odnosisz wrażenie że utraciła całą swą moc magiczną. Jednakże, gdy trzymasz ją w swych dłoniach, dziwna myśl przechodzi przez twój umysł: \&quot;Głoduje\&quot;.</string>
     <string name="BlackSkull_Info_Awakened">Czaszka pulsuje mocą, która wylewa się z jej pustych oczodołów. Gdy ją trzymasz w ręce, możesz okazjonalnie dosłyszeć mroczny głos mówiący: \&quot;Strzeż się orszaku śmierci\&quot;.</string>
     <string name="BlackSkull_Name">czarna czaszka</string>
+    <string name="BlackSkull_Name_Awakened">przebudzona czarna czaszka</string>
     <string name="BlackSkull_Name_Gen">czarnej czaszki</string>
     <string name="BlackSkull_Name_Objective">czarną czaszkę</string>
-    <string name="BlackSkull_Name_Awakened">przebudzona czarna czaszka</string>
     <string name="BlackSkull_Ressurrect">Czarna Czaszka ożywiła martwe potwory, by mogły ci służyć!</string>
     <string name="Blacksmith_Blood1">Hej człowieku! Chcesz się na coś przydać, hę? Weź ten kilof i  _zatłucz nim nietoperza_ . Potrzebuję jego krwi do ukończenia mojego projektu. Jak mam ci zapłacić? Jesteś chciwy... \nDobrze, dobrze, nie mam złota by ci zapłacić, ale mogę odwalić dla ciebie trochę kowalskiej roboty! Uznaj siebie za szczęściarza, bo jestem jedynym kowalem w okolicy.</string>
     <string name="Blacksmith_Completed">Oh, wróciłeś... Cóż, lepiej późno niż wcale.</string>
     <string name="Blacksmith_Desc">Ten kowal trolli wygląda jak każdy troll: jest wysoki i chudy, jego skóra przypomina kamień z koloru jak i wyglądu. Kowal trolli pracuje z nieproporcjonalnie małymi narzędziami.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Jestem zajęty. Spadaj stąd!</string>
     <string name="Blacksmith_Gold1">Hej, człowieku! Chcesz się na coś przydać, hę? Weź ten kilof i wydobądź mi trochę _Rudy Mrocznego Złota_. Myślę, że _15 kawałków_ powinno wystarczyć. Jak ci mam zapłacić? Jesteś chciwy... \nDobrze, dobrze, nie mam złota by ci zapłacić, ale mogę odwalić dla ciebie trochę kowalskiej roboty! Uznaj siebie za szczęściarza, bo jestem jedynym kowalem w okolicy.</string>
     <string name="Blacksmith_LooksBetter">{0} zdecydowanie wygląda lepiej</string>
     <string name="Blacksmith_Name">kowal trolli</string>
     <string name="Blacksmith_Name_Gen">kowala trolli</string>
     <string name="Blacksmith_Name_Objective">kowala trolli</string>
-    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Żarty se robisz? Gdzie jest mój kilof?!</string>
     <string name="Blacksmith_Txt3">Ruda Mrocznego Złota. 15 kawałków. Naprawdę? To aż takie trudne?</string>
     <string name="Blacksmith_Txt4">Powiedziałem, że potrzebuję krwi nietoperza na tym kilofie! Siek, siek!</string>
@@ -538,14 +538,14 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="CharAction_Taunt">kpina</string>
     <string name="CharInfo_Level">To jest {1} na poziomie {0}.</string>
     <string name="Char_Defeat">{0} pokonał {1:obj}</string>
-    <string name="Char_Defeat_n">{0} pokonało {1:obj}</string>
     <string name="Char_Defeat_f">{0} pokonała {1:obj}</string>
+    <string name="Char_Defeat_n">{0} pokonało {1:obj}</string>
     <string name="Char_Hit">{0} uderzył {1:obj}</string>
-    <string name="Char_Hit_n">{0} uderzyło {1:obj}</string>
     <string name="Char_Hit_f">{0} uderzyła {1:obj}</string>
+    <string name="Char_Hit_n">{0} uderzyło {1:obj}</string>
     <string name="Char_Kill">{0} zabił Cię...</string>
-    <string name="Char_Kill_n">{0} zabiło Cię...</string>
     <string name="Char_Kill_f">{0} zabiła Cię...</string>
+    <string name="Char_Kill_n">{0} zabiło Cię...</string>
     <string name="Char_Name">potwór</string>
     <string name="Char_Name_Gen">potwora</string>
     <string name="Char_Name_Objective">potwora</string>
@@ -577,15 +577,13 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Char_StaStunned_f">ogłuszona</string>
     <string name="Char_StaVision">wizja</string>
     <string name="Char_Stole">{0} ukradł {1:obj} od {2:gen}</string>
-    <string name="Char_Stole_n">{0} ukradło {1:obj} od {2:gen}</string>
     <string name="Char_Stole_f">{0} ukradła {1:obj} od {2:gen}</string>
+    <string name="Char_Stole_n">{0} ukradło {1:obj} od {2:gen}</string>
     <string name="Char_YouMissed">{0} {1} twój atak</string>
     <string name="ChargrilledMeat_Info">przyzwoicie wyglądający stek.</string>
     <string name="ChargrilledMeat_Name">grillowane mięso</string>
     <string name="CharmBuff_Info">Twój umysł i ciało zostały zauroczone!</string>
     <string name="CharmBuff_Name">Zauroczony</string>
-    <string name="CurseItem_AlreadyCursed">Ten przedmiot jest już przeklęty!</string>
-    <string name="CurseItem_Cursed">Przekląłeś swój przedmiot: {0:obj}!</string>
     <string name="CharmSpell_Cast">{0} zostało urokliwe.</string>
     <string name="CharmSpell_Cast_f">{0} została urokliwa.</string>
     <string name="CharmSpell_Cast_m">{0} zostało urokliwy.</string>
@@ -717,6 +715,8 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="CurareDart_Name">trująca rzutka</string>
     <string name="CurareDart_Name_Gen">trującej rzutki</string>
     <string name="CurareDart_Name_Objective">trującą rzutkę</string>
+    <string name="CurseItem_AlreadyCursed">Ten przedmiot jest już przeklęty!</string>
+    <string name="CurseItem_Cursed">Przekląłeś swój przedmiot: {0:obj}!</string>
     <string name="DM300_Desc">Ta maszyna została stworzona przez Krasnoludy kilka wieków temu. Później Krasnoludy zaczęły wymieniać maszyny golemami, żywiołakami a nawet demonami. Jest wielce prawdopodobne że właśnie to doprowadziło ich cywilizację do upadku. DM-300 i podobne mu maszyny były normalnie używane do budowy konstrukcji, górnictwa, a w niektórych przypadkach, także do obrony miasta.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">DM-300 rozpoczął naprawę!</string>
@@ -990,8 +990,8 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="GasImmuneBuff_Name">Odporność na gazy</string>
     <string name="Ghost_Defense">unik</string>
     <string name="Ghost_Desc">Ten duch jest ledwo widoczny. Wygląda jak bezkształtna masa światła z twarzą wypełnioną cierpieniem.</string>
-    <string name="Ghost_Name">smutny duch</string>
     <string name="Ghost_Gender">masculine</string>
+    <string name="Ghost_Name">smutny duch</string>
     <string name="Ghost_Name_Gen">smutnego ducha</string>
     <string name="Ghost_Name_Objective">smutnego ducha</string>
     <string name="Ghost_Rat1">Witaj podróżniku... Kiedyś byłem taki jak ty - silny i pewny siebie... Ale teraz jestem martwy... Ale nie mogę opuścić tego miejsca... Nie dopóki nie dopełni się moja zemsta! Zabij _cuchnącego ściekoszczura_, który pozbawił mnie życia lata temu... Jedyne co pamiętam ze starcia z nim to smród... Otumaniający smród...</string>
@@ -1078,8 +1078,8 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Haste_Info">Pośpiech pozwoli poruszać się z ekstremalną prędkością, wszystko wokół niego będzie się wydawać statyczne. Taki pośpiech zużywa dużo energii, więc jest to możliwe tylko przez krótki okres czasu.\n\n Uzdolniony mistrz jest w stanie działać w pośpiechu przez dłuższy czas.</string>
     <string name="Haste_Name">Ekstremalny Pośpiech</string>
     <string name="Heal_Cast">{0} jest leczony.</string>
-    <string name="Heal_Cast_n">{0} jest leczone.</string>
     <string name="Heal_Cast_f">{0} jest leczona.</string>
+    <string name="Heal_Cast_n">{0} jest leczone.</string>
     <string name="Heal_Info">Bez niego do Podziemi ani rusz, prawda ?</string>
     <string name="Heal_Name">Leczenie</string>
     <string name="HealerNPC_Desc">Starzec, wygląda na kogoś kto mógłby trudnić się wytworem kosturów.</string>
@@ -1109,6 +1109,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="HeartOfDarkness_Name_Gen">Serca ciemności</string>
     <string name="HeartOfDarkness_Name_Objective">Serce ciemności</string>
     <string name="Hedgehog_Desc">Ten jeż wygląda na podenerwowanego.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Jestem spóźniony, okropnie spóźniony...</string>
     <string name="Hedgehog_Info1">Czy ty również poszukujesz Niedźwiedzia?</string>
     <string name="Hedgehog_Info2">Jak tam się miewa Koń we mgle?</string>
@@ -1117,7 +1118,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Hedgehog_Name">jeż</string>
     <string name="Hedgehog_Name_Gen">jeża</string>
     <string name="Hedgehog_Name_Objective">jeża</string>
-    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Lekarz Plagi</string>
     <string name="HeroClass_Elf">elf</string>
     <string name="HeroClass_ElfPerks_0">Elfy zaczynają z 15 punktami życia i 9 punktami siły.</string>
@@ -1286,14 +1286,15 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Ignite_Info">Podpala zaznaczoną komórkę. Może być użyty do podpalania traw, postaci oraz obiektów</string>
     <string name="Ignite_Name">Podpalenie</string>
     <string name="ImpShopkeeper_Desc">Impy to pomniejsze demony. Nie są podziwiane ze względu na ich siłę czy talent magiczny, lecz ich inteligencję i zdolności retoryczne. Wiele impów woli żyć pośród nie-demonów.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Witaj przyjacielu!</string>
     <string name="ImpShopkeeper_Name">ambitny imp</string>
     <string name="ImpShopkeeper_Name_Gen">ambitnego impa</string>
     <string name="ImpShopkeeper_Name_Objective">ambitnego impa</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Do zobaczenia, %s!</string>
     <string name="Imp_Defense">unik</string>
     <string name="Imp_Desc">Impy to pomniejsze demony. Nie są podziwiane ze względu na ich siłę czy talent magiczny, lecz ich inteligencję i zdolności retoryczne. Wiele impów woli żyć pośród nie-demonów.</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Jesteś podróżnikiem? Kocham podróżników! Możesz na nich zawsze polegać jeśli chodzi o zabijanie czegoś. Mam rację? Oczywiście nie bez nagrody ;)\nW moim przypadku to  _Golemy_, które muszą zostać wykończone. Widzisz, zamierzam założyć tutaj mój mały interes, lecz te głupie golemy mu nie służą! Przeciwnie! Wiesz, trudno negocjować z chodzącymi kupami granitu, niech je szlag! Więc proszę, zabij powiedzmy... _6 z nich_, a nagroda będzie twoja!</string>
     <string name="Imp_Golems2">Jak tam idzie twoje safari z golemami?</string>
     <string name="Imp_Hey">Psst, %s!</string>
@@ -1302,7 +1303,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Imp_Name">ambitny imp</string>
     <string name="Imp_Name_Gen">ambitnego impa</string>
     <string name="Imp_Name_Objective">ambitnego impa</string>
-    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">feminine</string>
     <string name="IncendiaryDart_Info">Kolec każdej z tych rzutek pokryty jest łatwopalną substancją, która po trafieniu we wroga natychmiast staje w płomieniach.</string>
     <string name="IncendiaryDart_Name">rzutka zapalająca</string>
@@ -1729,6 +1729,19 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Nightmare_Name">koszmar</string>
     <string name="Nightmare_Name_Gen">koszmaru</string>
     <string name="Nightmare_Name_Objective">koszmaru</string>
+    <string name="Nlg_ComboHits_few">{0} ciosów</string>
+    <string name="Nlg_ComboHits_many">{0} ciosów</string>
+    <string name="Nlg_ComboHits_one">{0} ciosu</string>
+    <string name="Nlg_PointsGen_few">{0} punktów</string>
+    <string name="Nlg_PointsGen_many">{0} punktów</string>
+
+    <string name="Nlg_PointsGen_one">{0} punktu</string>
+    <string name="Nlg_Points_few">{0} punkty</string>
+    <string name="Nlg_Points_many">{0} punktów</string>
+    <string name="Nlg_Points_one">{0} punkt</string>
+    <string name="Nlg_StrPoints_few">{0} punkty Siły</string>
+    <string name="Nlg_StrPoints_many">{0} punktów Siły</string>
+    <string name="Nlg_StrPoints_one">{0} punkt Siły</string>
     <string name="No_Valid_Cell">W pobliżu nie ma odpowiedniej komórki/miejsca.</string>
     <string name="OozeBuff_Info">Toksyczny Szlam pożera ścierwo!</string>
     <string name="OozeBuff_Name">Toksyczny Szlam</string>
@@ -2326,10 +2339,10 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Shopkeeper_Buy">Wybierz przedmiot do kupienia</string>
     <string name="Shopkeeper_BuyPrompt">Pokaż mi swoje towary.</string>
     <string name="Shopkeeper_Desc">Ten starszy jegomość wygląda na kogoś, kto pasowałby bardziej do dystryktu handlowego w dużym mieście niż tej klitki w lochu. Jego ceny wyjaśniają czemu woli prowadzić swój interes w takim miejscu.</string>
+    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Name">handlarz</string>
     <string name="Shopkeeper_Name_Gen">handlarza</string>
     <string name="Shopkeeper_Name_Objective">handlarza</string>
-    <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Wybierz przedmiot do sprzedaży</string>
     <string name="Shopkeeper_SellPrompt">Mam kilka rzeczy na sprzedaż</string>
     <string name="Shopkeeper_text">Witamy w Pixel-Markecie! \nW czym mogę pomóc?</string>
@@ -2612,10 +2625,10 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="TownPortal_Name">Portal miejski</string>
     <string name="TownScript_NeedWeapon">Nie pójdę do lochu z gołymi rękami! \ Może warto najpierw odwiedzić sklep miejski?</string>
     <string name="TownShopkeeper_Desc">Ta osoba to typowy sklepikarz. Z jego oczu można wyczytać że już dokonał twojej wyceny.</string>
+    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Name">handlarz</string>
     <string name="TownShopkeeper_Name_Gen">handlarza</string>
     <string name="TownShopkeeper_Name_Objective">handlarza</string>
-    <string name="TownShopkeeper_Gender">masculine</string>
     <string name="TownShopkeeper_Objective">handlarz</string>
     <string name="TownsfolkMovieNPC_Desc">Jeden z lokalsów. Mimo, że wygląda nadzwyczaj zwyczajnie, przyodziany jest w drogo wyglądające szaty.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2692,10 +2705,10 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="WandMaker_Desc">Ten stary, acz nadal żwawy jegomość jest nieco zdezorientowany. Chroni go magiczna tarcza.</string>
     <string name="WandMaker_Dust1">Och, cóż za miła niespodzianka spotkać tak obyczajnego człowieka w takim miejscu! Przybyłem tutaj po rzadki składnik -_trupi pył_. Może zostać pozyskany z kościanych szczątków, a tych jest tutaj całkiem sporo. Będąc użytkownikiem magii, mogę chronić się przed lokalnymi potworami, lecz zupełnie brakuje mi czasu na takie wyzwania, co jest nieco żenujące. Może mógłbyś mi pomóc? Byłbym szczęśliwy, mogąc ci się odwdzięczyć jednym z mych najlepszych kosturów.</string>
     <string name="WandMaker_Dust2">Jakieś postępy w poszukiwaniu trupiego pyłu, %s? Stosy kości to najbardziej oczywiste miejsca do zbadania.</string>
+    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_Name">stary kosturnik</string>
     <string name="WandMaker_Name_Gen">starego kosturnika</string>
     <string name="WandMaker_Name_Objective">starego kosturnika</string>
-    <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_RotberryDesc">Jagody z tego krzewu smakują jak słodycz, słodycz śmierci.</string>
     <string name="WandMaker_RotberryInfo">Nasiono wyzwala ryk, który rozchodzi się echem po lochu!</string>
     <string name="WandMaker_RotberryName">Pętojagoda</string>
@@ -2987,6 +3000,7 @@ remix.32.1\n
     <string name="WndKeys_Action_MoveUp">W górę</string>
     <string name="WndKeys_Action_PageUp">Strona w górę</string>
     <string name="WndKeys_Action_Rest">Odpoczynek</string>
+    <string name="WndKeys_Action_Spells">Zaklęcia</string>
     <string name="WndKeys_Action_Target">Celuj w wroga</string>
     <string name="WndKeys_Reset">Przywróć domyślne</string>
     <string name="WndKeys_Title">Klawiatura</string>
@@ -3022,8 +3036,8 @@ remix.32.1\n
     <string name="WndMovieTheatre_Thank_You">Dziękujemy za udział!</string>
     <string name="WndMovieTheatre_Title">Kino</string>
     <string name="WndMovieTheatre_Watch">Obejrzyj reklame</string>
-    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_Title">Wybierz towarzysza</string>
     <string name="WndPlayGames_BackupProgress">Stwórz kopię Postępu Gry</string>
     <string name="WndPlayGames_Connecting">Łączenie z Grami Google Play. Proszę czekać.</string>
@@ -3691,16 +3705,4 @@ remix.32.1\n
 
 
 
-    <string name="Nlg_Points_one">{0} punkt</string>
-    <string name="Nlg_Points_few">{0} punkty</string>
-    <string name="Nlg_Points_many">{0} punktów</string>
-    <string name="Nlg_StrPoints_one">{0} punkt Siły</string>
-    <string name="Nlg_StrPoints_few">{0} punkty Siły</string>
-    <string name="Nlg_StrPoints_many">{0} punktów Siły</string>
-    <string name="Nlg_ComboHits_one">{0} ciosu</string>
-    <string name="Nlg_ComboHits_few">{0} ciosów</string>
-    <string name="Nlg_ComboHits_many">{0} ciosów</string>
-    <string name="Nlg_PointsGen_one">{0} punktu</string>
-    <string name="Nlg_PointsGen_few">{0} punktów</string>
-    <string name="Nlg_PointsGen_many">{0} punktów</string>
 </resources>

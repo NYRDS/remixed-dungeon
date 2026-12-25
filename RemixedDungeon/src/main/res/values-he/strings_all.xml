@@ -163,6 +163,7 @@
     <string name="BlankScroll_Info">סתר לוח ריק. אולי משהו יכול לכתוב עליו?</string>
     <string name="BlankScroll_ReallyBlank">המגילה ריקה</string>
     <string name="BleedingBuff_Name">מדמם</string>
+    <string name="Bleeding_Death">דיממת למוות...</string>
     <string name="BlessingSpell_Cast">{0} מתברך.</string>
     <string name="BloodTransfusion_FullHP">הדם שלך כבר במלוא הקיבולת.</string>
     <string name="BloodTransfusion_Info">מנקז כמעט את כל הדם ממטרה כדי לרפא את עצמך. טקס אפל של הקרבה והישרדות.</string>
@@ -939,6 +940,7 @@
     <string name="PotionOfInvisibility_Info">שתיית שיקוי זה תהפוך אותך לבלתי נראה זמנית. בעודך בלתי נראה, אויבים לא יוכלו לראות אותך. תקיפת אויב, כמו גם שימוש במקל או מגילה מול עיניהם, יבטלו את האפקט.</string>
     <string name="PotionOfLiquidFlame_Name">שיקוי להבה נוזלית</string>
     <string name="PotionOfMana_Info">השיקוי הזה ישחזר את האנרגיה הרוחנית שלך.</string>
+    <string name="PotionOfMana_Name">שיקוי מאנה</string>
     <string name="PotionOfMight_Apply">כוח חדש זורם בגופך.</string>
     <string name="PotionOfMight_Name">שיקוי עוצמה</string>
     <string name="PotionOfMight_StaApply">+1 כוח, +5 בריאות</string>
@@ -1005,6 +1007,7 @@
     <string name="RawFish_Info">דג נא, אכול על אחריותך</string>
     <string name="RawFish_Taste">דגיגי!</string>
     <string name="RegenerationBuff_Info">הפונקציה לריפוי טבעי ממומשת בצורת באף כדי להקל על הדברים.</string>
+    <string name="RegenerationBuff_Name">התחדשות טבעית</string>
     <string name="RemixedPixelDungeonApp_sendCrash">המשחק שלנו קרס...\n סליחה.\nאנא שלחו לנו דוח קריסה כדי לעזור לנו לתקן זאת.</string>
     <string name="ResultDescriptions_Boss">הובס על ידי ה-{0} ברמה {1}</string>
     <string name="ResultDescriptions_Gas">מת מגז רעיל בשלב %d</string>
@@ -1035,6 +1038,7 @@
     <string name="Ring_Info2">ה-{0} שלך מתהדק סביב האצבע שלך בכאב</string>
     <string name="Roar_Name">שאגה</string>
     <string name="RogueArmor_ACSpecial">פצצת עשן</string>
+    <string name="RogueArmor_Name">בגדי שודד</string>
     <string name="RogueArmor_NotRogue">רק נוכלים יכולים להשתמש בשריון זה!</string>
     <string name="RogueArmor_Prompt">בחר מיקום לקפוץ אליו</string>
     <string name="RootSpell_Info">משריש את הדמות הנבחרת, ומונע ממנה לזוז לפרק זמן קצר.</string>
@@ -1992,6 +1996,10 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
 
 
 

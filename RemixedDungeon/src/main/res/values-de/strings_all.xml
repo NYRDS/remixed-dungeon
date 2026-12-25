@@ -1921,6 +1921,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Poison_Name_0">Giftiger %s</string>
     <string name="Poison_Name_1">Giftiger %s</string>
     <string name="Poison_Name_2">Giftiger %s</string>
+    <string name="PolishedMonocle_Info">Eine sorgfältig polierte Linse, der Stolz eines Bibliothekars. Gegen ein Bücherregal gehalten, offenbart sie nicht nur Kodizes, sondern auch zwischen die Seiten geschobene Schriftrollen, allerdings niemals die mächtigsten.</string>
     <string name="PortalExit_Desc">Das Portal wird dich zum ersten Level des %s bringen.</string>
     <string name="PortalExit_Desc_IceCaves">Eis Höhle</string>
     <string name="PortalExit_Desc_Necropolis">Nekropole</string>
@@ -3547,6 +3548,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="AC_Devour">Devour</string>
     <string name="AC_Dissect">Dissect</string>
@@ -66,7 +67,7 @@
     <string name="AncientSpellBook_Info">A heavy, travel-worn book. The binding is gnoll made, the pages are not - whoever wrote this knew letters the tribes never learned.</string>
     <string name="AncientSpellBook_Name">ancient spell book</string>
     <string name="AncientSpellBook_Story">You carefully open the stolen book. The pages are cramped with angular runes you do not recognize - columns of them, and diagrams of fire spreading under stone.\nWhatever tongue this is, it is old, disciplined and warlike. One word repeats on every page, sharp as a chisel: a name, perhaps, of the place all this fire came from.\nSomeone bound this book in gnoll leather to hide what it is. A librarian would know at a glance.</string>
-    <string name="Amulet_Info">The Amulet of Yendor is the most powerful known artifact of unknown origin. It is said that the amulet is able to fulfill any wish if its owner\'s will-power is strong enough to \&quot;persuade\&quot; it to do it.</string>
+    <string name="Amulet_Info">The Amulet of Yendor is the most powerful known artifact of unknown origin. It is said that the amulet is able to fulfill any wish if its owner\'s will-power is strong enough to \"persuade\" it to do it.</string>
     <string name="Amulet_Name">Amulet of Yendor</string>
     <string name="Anathema_Info">A word of excommunication. The marked foe takes half again as much damage from every source — the undead and demons stay marked longer.</string>
     <string name="Anathema_Name">Anathema</string>
@@ -79,7 +80,7 @@
     <string name="Ankh_Name">Ankh</string>
     <string name="AntiEntropy_Txt">{0} of anti-entropy</string>
     <string name="ArmorKit_ACAplly">APPLY</string>
-    <string name="ArmorKit_Info">Using this kit of small tools and materials anybody can transform any armor into an \&quot;epic armor\&quot;, which will keep all properties of the original armor, but will also provide its wearer a special ability depending on his class. No skills in tailoring, leather-working or blacksmithing are required.</string>
+    <string name="ArmorKit_Info">Using this kit of small tools and materials anybody can transform any armor into an \"epic armor\", which will keep all properties of the original armor, but will also provide its wearer a special ability depending on his class. No skills in tailoring, leather-working or blacksmithing are required.</string>
     <string name="ArmorKit_Name">armor kit</string>
     <string name="ArmorKit_SelectArmor">Select an armor to upgrade</string>
     <string name="ArmorKit_Upgraded">You applied the armor kit to upgrade your {0}</string>
@@ -87,7 +88,7 @@
     <string name="Armor_Glyph">glyph</string>
     <string name="Armor_Identify">you are now familiar enough with your {0:obj} to identify it. It is {1}.</string>
     <string name="Armor_Incompatible">Interaction of different types of magic has erased the glyph on this armor!</string>
-    <string name="Armor_Info1">This %1$s provides damage absorption up to \&quot;%2$d\&quot;  points per attack.</string>
+    <string name="Armor_Info1">This %1$s provides damage absorption up to \"%2$d\"  points per attack.</string>
     <string name="Armor_Info2">\n\nBecause of your inadequate strength your movement speed and defense skill is decreased. </string>
     <string name="Armor_Info3">\n\nBecause of your inadequate strength wearing this armor will decrease your movement speed and defense skill.</string>
     <string name="Armor_Info4">\n\nTypical {0} provides damage absorption up to {1:#Nlg_Points} per attack and requires {2:#Nlg_StrPoints}.</string>
@@ -113,7 +114,7 @@
     <string name="AzuterronNPC_Name_Objective">Stranger</string>
     <string name="AzuterronNPC_Quest_End">Excellent. Here take this potion, surely, you will find it beneficial.</string>
     <string name="AzuterronNPC_Quest_Reminder">Help me and I\'ll help you.</string>
-    <string name="AzuterronNPC_Quest_Start">Huh, why... oh, you see me, don\'t you? That means you\'re not one of \&quot;them\&quot;. I see you\'re not fond of all these monsters as well. Tell you what, if you\'ll help me out with a little problem, then I will offer you my assistance. Somewhere on this level you will find a beast of darkness, a _Treacherous Spirit_. Slay it, take it\'s _heart_ and come back to me. And one more thing, if you are interested in purchasing my supplies, don\'t hesitate to ask</string>
+    <string name="AzuterronNPC_Quest_Start">Huh, why... oh, you see me, don\'t you? That means you\'re not one of \"them\". I see you\'re not fond of all these monsters as well. Tell you what, if you\'ll help me out with a little problem, then I will offer you my assistance. Somewhere on this level you will find a beast of darkness, a _Treacherous Spirit_. Slay it, take it\'s _heart_ and come back to me. And one more thing, if you are interested in purchasing my supplies, don\'t hesitate to ask</string>
     <string name="Backstab_Aware">Victim shouldn\'t be aware of you for a good backstab.</string>
     <string name="Backstab_Info">Silent hit in the back. Dishonest, but extremely effective, backstab damage will grow with performer skill level.\n\nSuccessful backstab will completely ignore victim armor or special defense abilities.</string>
     <string name="Backstab_Name">Backstab</string>
@@ -234,7 +235,7 @@
     <string name="BellaNPC_Amulet_F">Why hello there cutie pie, why do you have over there. Ah, such an exquisite amulet! And you... you shine so much brighter compared to anyone. What if we take a walk and discuss our mutual future?</string>
     <string name="BellaNPC_Amulet_M">Why hello there handsome, what do you have over there. Ah, such an exquisite amulet! And you... you stand above those plebs. What if we take a walk and discuss our mutual future?</string>
     <string name="BellaNPC_Angry">How dare you... you pleb!</string>
-    <string name="BellaNPC_Desc">A very posh looking girl. Her whole appearance tells you \&quot;I am to good for everyone.\&quot;</string>
+    <string name="BellaNPC_Desc">A very posh looking girl. Her whole appearance tells you \"I am to good for everyone.\"</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">I bear no interest in such plebs as yourself!</string>
     <string name="BellaNPC_Name">Bella</string>
@@ -305,8 +306,8 @@
     <string name="BlackSkull_Activated">The Black Skull has been awakened!</string>
     <string name="BlackSkull_Deactivated">The Black Skull is dormant, once more...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">A small obsidian skull. It was the source of the Necropolis powers, but after the Lich\'s defet it seems to have lost all it\'s powers. However, when you hold it in your hands a strange thought crosses your mind: \&quot; It hungers \&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">The skull pulsates with power, and you can see how it pours from it\'s empty eye sockets. And while holding it in your hands you hear a terrifying voice: \&quot; Behold the march of death \&quot;.</string>
+    <string name="BlackSkull_Info">A small obsidian skull. It was the source of the Necropolis powers, but after the Lich\'s defet it seems to have lost all it\'s powers. However, when you hold it in your hands a strange thought crosses your mind: \" It hungers \".</string>
+    <string name="BlackSkull_Info_Awakened">The skull pulsates with power, and you can see how it pours from it\'s empty eye sockets. And while holding it in your hands you hear a terrifying voice: \" Behold the march of death \".</string>
     <string name="BlackSkull_Name">black skull</string>
     <string name="BlackSkull_Name_Awakened">awakened black skull</string>
     <string name="BlackSkull_Ressurrect">The Black Skull has raised the dead monster to serve you!</string>
@@ -402,9 +403,9 @@
     <string name="Candy_Name">candy</string>
     <string name="Candy_Warning_1">You shouldn\'t have eaten that candy. You promised to give it to someone else. It doesn\'t seem to affected you in any way though, your hunger wont go away, it\'s just candy after all.</string>
     <string name="Candy_Warning_2">Now you really had to much. Your tummy hurts because you ate to much candy.</string>
-    <string name="Capotain_Info">A tall-crowned, narrow-brimmed hat. It\'s usually associated with Puritans, but you don\'t have to be religious to wear it. For some reason it has a label, that says \&quot;Solomon\&quot; on it.</string>
+    <string name="Capotain_Info">A tall-crowned, narrow-brimmed hat. It\'s usually associated with Puritans, but you don\'t have to be religious to wear it. For some reason it has a label, that says \"Solomon\" on it.</string>
     <string name="Capotain_Name">Capotain</string>
-    <string name="Carcass_Devoured">\&quot;You have devoured corpse of %s!\&quot;</string>
+    <string name="Carcass_Devoured">\"You have devoured corpse of %s!\"</string>
     <string name="Carcass_DissectFailed">You dissect the %s but find nothing of value.</string>
     <string name="Carcass_DissectMessage">You dissect the carcass and obtain a %s.</string>
     <string name="Carcass_DissectResult_Many">From the %1$s you obtain %2$d items.</string>
@@ -412,8 +413,8 @@
     <string name="Carcass_Info">remains of totally dead %s.</string>
     <string name="Carcass_Kick">This %s is totally dead, no need to kick it.</string>
     <string name="Carcass_Name">remains of %s</string>
-    <string name="Carcass_Necromancy">\&quot;You have raised corpse of {0}!\&quot;</string>
-    <string name="Carcass_Necromancy_Failed">\&quot;Your attempt to raise corpse of %s failed!\&quot;</string>
+    <string name="Carcass_Necromancy">\"You have raised corpse of {0}!\"</string>
+    <string name="Carcass_Necromancy_Failed">\"Your attempt to raise corpse of %s failed!\"</string>
     <string name="Carcass_SelectItem">Select an item</string>
     <string name="Carcass_TooFarToDissect">You need to be closer to dissect the carcass.</string>
     <string name="Caves_TileDescBookshelf">Who would need a bookshelf in a cave?</string>
@@ -449,7 +450,7 @@
     <string name="ChampionOfAirBuff_Name">Champion of Air</string>
     <string name="ChampionOfEarthBuff_Info">The Champion of Earth embodies unyielding strength, as this trait enhances the creature\'s damage resistance and increases its maximum vitality. This transformation makes it a daunting adversary in the treacherous depths, capable of shrugging off attacks with ease and enduring prolonged battles with unwavering resolve.</string>
     <string name="ChampionOfEarthBuff_Name">Champion of Earth</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;Infused with the fury of the flames, this trait amplifies the creature\'s ferocity and combat prowess. The Champion of Fire emerges as a fearsome adversary, unleashing devastating attacks that can engulf its foes in searing flames, instilling terror in all who dare to oppose it.</string>
+    <string name="ChampionOfFireBuff_Info">\"Infused with the fury of the flames, this trait amplifies the creature\'s ferocity and combat prowess. The Champion of Fire emerges as a fearsome adversary, unleashing devastating attacks that can engulf its foes in searing flames, instilling terror in all who dare to oppose it.</string>
     <string name="ChampionOfFireBuff_Name">Champion of Fire</string>
     <string name="ChampionOfWaterBuff_Info">The Champion of Water embodies the indomitable force of the oceans, enhancing the creature\'s resilience and fortitude. As a result, it becomes a stalwart adversary, capable of enduring a relentless barrage of attacks and standing as an unyielding guardian in the face of adversity.</string>
     <string name="ChampionOfWaterBuff_Name">Champion of Water</string>
@@ -504,23 +505,23 @@
     <string name="Char_Defeat_1">{0} defeated {1:obj}</string>
     <string name="Char_Defeat_2">{0} defeated {1:obj}</string>
     <string name="Char_Defeat">{0} defeated {1:obj}</string>
-    <string name="Char_Defeat_m">@string/Char_Defeat</string>
-    <string name="Char_Defeat_f">@string/Char_Defeat</string>
-    <string name="Char_Defeat_n">@string/Char_Defeat</string>
+    <string name="Char_Defeat_m">\@string/Char_Defeat</string>
+    <string name="Char_Defeat_f">\@string/Char_Defeat</string>
+    <string name="Char_Defeat_n">\@string/Char_Defeat</string>
     <string name="Char_Hit_0">{0} hit {1:obj}</string>
     <string name="Char_Hit_1">{0} hit {1:obj}</string>
     <string name="Char_Hit_2">{0} hit {1:obj}</string>
     <string name="Char_Hit">{0} hit {1:obj}</string>
-    <string name="Char_Hit_m">@string/Char_Hit</string>
-    <string name="Char_Hit_f">@string/Char_Hit</string>
-    <string name="Char_Hit_n">@string/Char_Hit</string>
+    <string name="Char_Hit_m">\@string/Char_Hit</string>
+    <string name="Char_Hit_f">\@string/Char_Hit</string>
+    <string name="Char_Hit_n">\@string/Char_Hit</string>
     <string name="Char_Kill_0">{0} killed you...</string>
     <string name="Char_Kill_1">{0} killed you...</string>
     <string name="Char_Kill_2">{0} killed you...</string>
     <string name="Char_Kill">{0} killed you...</string>
-    <string name="Char_Kill_m">@string/Char_Kill</string>
-    <string name="Char_Kill_f">@string/Char_Kill</string>
-    <string name="Char_Kill_n">@string/Char_Kill</string>
+    <string name="Char_Kill_m">\@string/Char_Kill</string>
+    <string name="Char_Kill_f">\@string/Char_Kill</string>
+    <string name="Char_Kill_n">\@string/Char_Kill</string>
     <string name="Char_Name">mob</string>
     <string name="Char_Name_Objective">mob</string>
     <string name="Char_OutParalysis">The pain snapped {0:obj} out of paralysis</string>
@@ -545,9 +546,9 @@
     <string name="Char_Stole_1">{0} stole {1:obj} from {2}!</string>
     <string name="Char_Stole_2">{0} stole {1:obj} from {2}!</string>
     <string name="Char_Stole">{0} stole {1:obj} from {2}!</string>
-    <string name="Char_Stole_m">@string/Char_Stole</string>
-    <string name="Char_Stole_f">@string/Char_Stole</string>
-    <string name="Char_Stole_n">@string/Char_Stole</string>
+    <string name="Char_Stole_m">\@string/Char_Stole</string>
+    <string name="Char_Stole_f">\@string/Char_Stole</string>
+    <string name="Char_Stole_n">\@string/Char_Stole</string>
     <string name="Char_YouMissed">{0} {1} your attack</string>
     <string name="ChargrilledMeat_Info">It looks like a decent steak.</string>
     <string name="ChargrilledMeat_Name">chargrilled meat</string>
@@ -615,7 +616,7 @@
     <string name="Codex_Story_23">This book is written in dwarf language</string>
     <string name="Codex_Story_24">This book is written in elven language</string>
     <string name="Codex_Story_25">She stopped, frozen, at the heavy oaken door, and eyed the light emerging from the door\'s borders. From some neglected corner of her mind, recognition.\n
-\&quot;Sunlight..\&quot; she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n
+\"Sunlight..\" she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n
 She remembered their voices, their commands, and their warnings, but not their faces, nor their touch.\n
 Pain had trained her. Remember the dangers, always the dangers. Rabid animals, undead, insane brigands, and cunning ninjas had fallen before her. She had cut, burned, stabbed, and poisoned her way through abominations, demons, clockwork abominations, and insane necromancers. Even Gods had fallen before her.\n
 She had tracked Yog through Heaven and Hell, before silencing his corrupting whispers forever. Even then, there was work to be done. Yog was a servant of one even more occult and powerful than himself.\n
@@ -720,7 +721,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DeferedDamageBuff_Info">The pain has been turned into a slowing pain, lessening the damage taken at once.\nDamage left to receive %d</string>
     <string name="DeferedDamageBuff_Name">Deferred Damage (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} killed you...</string>
-    <string name="DevourBuff_Info"/>
+    <string name="DevourBuff_Info" />
     <string name="DevourBuff_Name">Devour</string>
     <string name="DewVial_ACDRINK">DRINK</string>
     <string name="DewVial_AutoDrink">The dew vial was emptied to heal your wounds.</string>
@@ -736,7 +737,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DieHardSpell_Info">Will temporarily increase your regeneration making you a real Die Hard.</string>
     <string name="DieHardSpell_Name">Die Hard</string>
     <string name="Displacement_Txt">{0} of displacement</string>
-    <string name="DoctorArmor_Info">This plague doctor\'s armor allows the use of the \&quot;Miasma Cloud\&quot; ability, which releases a noxious gas that poisons, weakens, and disorients enemies. The doctor, protected by their mask, is immune to these effects.</string>
+    <string name="DoctorArmor_Info">This plague doctor\'s armor allows the use of the \"Miasma Cloud\" ability, which releases a noxious gas that poisons, weakens, and disorients enemies. The doctor, protected by their mask, is immune to these effects.</string>
     <string name="DoctorArmor_Name">Doctor\'s Garb</string>
     <string name="DoctorArmor_NotDoctor">Only plague doctors can use this armor!</string>
     <string name="DoctorSpecial">Miasma Cloud</string>
@@ -817,7 +818,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="EncumbranceBuff_CharAct_1">I\'m not strong enough to wield {0} properly.</string>
     <string name="EncumbranceBuff_CharAct_2">This {0} is too heavy for me to use effectively.</string>
     <string name="EncumbranceBuff_CharAct_3">I need to work on my strength before I can use {0}.</string>
-    <string name="EncumbranceBuff_CharAct_4">I lack the strength to use {0} to its full potential.\&quot;</string>
+    <string name="EncumbranceBuff_CharAct_4">I lack the strength to use {0} to its full potential.\"</string>
     <string name="EncumbranceBuff_CharAct_5">{0} is too much for me to handle right now.</string>
     <string name="EncumbranceBuff_Info">Not enough strength to use {0} effectively.</string>
     <string name="EncumbranceBuff_Name">Burden</string>
@@ -839,7 +840,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">exploding skull</string>
     <string name="ExplodingSkull_Name_Objective">exploding skull</string>
-    <string name="Eye_Desc">One of this demon\'s other names is \&quot;orb of hatred\&quot;, because when it sees an enemy, it uses its deathgaze recklessly, often ignoring its allies and wounding them.</string>
+    <string name="Eye_Desc">One of this demon\'s other names is \"orb of hatred\", because when it sees an enemy, it uses its deathgaze recklessly, often ignoring its allies and wounding them.</string>
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">{0}\'s deathgaze killed you...</string>
     <string name="Eye_Name">evil eye</string>
@@ -962,7 +963,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="GoldenSword_Info">Usually, weapons made out of such soft metal as gold won\'t be considered more than decoration. Despite that, this blade seems to be able to cut through things pretty well.</string>
     <string name="GoldenSword_Name">golden sword</string>
     <string name="Golem_Defense">blocked</string>
-    <string name="Golem_Desc">The Dwarves tried to combine their knowledge of mechanisms with their newfound power of elemental binding. They used spirits of earth as the \&quot;soul\&quot; for the mechanical bodies of golems, which were believed to be most controllable of all. Despite this, the tiniest mistake in the ritual could cause an outbreak.</string>
+    <string name="Golem_Desc">The Dwarves tried to combine their knowledge of mechanisms with their newfound power of elemental binding. They used spirits of earth as the \"soul\" for the mechanical bodies of golems, which were believed to be most controllable of all. Despite this, the tiniest mistake in the ritual could cause an outbreak.</string>
     <string name="Golem_Gender">masculine</string>
     <string name="Golem_Name">golem</string>
     <string name="Golem_Name_Objective">golem</string>
@@ -1046,7 +1047,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroClass_HunPerks_3">Huntresses gain more health from dewdrops.</string>
     <string name="HeroClass_HunPerks_4">Huntresses sense neighbouring monsters even if they are hidden behind obstacles.</string>
     <string name="HeroClass_Mag">mage</string>
-    <string name="HeroClass_MagPerks_0">Mages start with a unique Wand of Magic Missile. This wand can be later \&quot;disenchanted\&quot; to upgrade another wand.</string>
+    <string name="HeroClass_MagPerks_0">Mages start with a unique Wand of Magic Missile. This wand can be later \"disenchanted\" to upgrade another wand.</string>
     <string name="HeroClass_MagPerks_1">Mages recharge their wands faster.</string>
     <string name="HeroClass_MagPerks_2">When eaten, any piece of food restores 1 charge for all wands in the inventory.</string>
     <string name="HeroClass_MagPerks_3">Mages can use wands as a melee weapon.</string>
@@ -1081,7 +1082,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroClass_RogPerks_5">Scrolls of Magic Mapping are identified from the beginning.</string>
     <string name="HeroClass_War">warrior</string>
     <string name="HeroClass_WarPerks_0">Warriors start with 11 points of Strength.</string>
-    <string name="HeroClass_WarPerks_1">Warriors start with a unique short sword. This sword can be later \&quot;reforged\&quot; to upgrade another melee weapon.</string>
+    <string name="HeroClass_WarPerks_1">Warriors start with a unique short sword. This sword can be later \"reforged\" to upgrade another melee weapon.</string>
     <string name="HeroClass_WarPerks_2">Warriors are less proficient with missile weapons.</string>
     <string name="HeroClass_WarPerks_3">Any piece of food restores some health when eaten.</string>
     <string name="HeroClass_WarPerks_4">Potions of Strength are identified from the beginning.</string>
@@ -1091,7 +1092,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroSubClass_DescFreR">The _Freerunner_ can move almost twice faster, than most of the monsters. When he is running, the Freerunner is much harder to hit. For that he must be unencumbered and not starving.</string>
     <string name="HeroSubClass_DescGlad">A successful attack with a melee weapon allows the _Gladiator_ to start a combo, in which every next successful hit inflicts more damage.</string>
     <string name="HeroSubClass_DescGuardian">Skillful defensive knowledge allows the _Guardian_ to counterattack with a shield, making him a formidable foe for those who dare to attack this walking bastion.</string>
-    <string name="HeroSubClass_DescNone"/>
+    <string name="HeroSubClass_DescNone" />
     <string name="HeroSubClass_DescScout">Elven _Scouts_ are masters of stealth. Trampling high grass grants them a temporary invisibility buff. Also they are even faster than regular Elves.</string>
     <string name="HeroSubClass_DescShaman">Elven _Shamans_ can use wands as melee weapons. Successful hits have a chance to activate the wand\'s power on a target without using a charge.</string>
     <string name="HeroSubClass_DescSnip">_Snipers_ are able to detect weak points in an enemy\'s armor, effectively ignoring it when using a missile weapon.</string>
@@ -1521,7 +1522,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MissileWeapon_Yes">Yes, I know what I\'m doing</string>
     <string name="MobAi_status">This %1$s is %2$s</string>
     <string name="Mob_Attacking">Count this {0:obj} as dead!</string>
-    <string name="Mob_Cannot_Be_Pet">The will of a \&quot;{0}\&quot; is to strong to control!</string>
+    <string name="Mob_Cannot_Be_Pet">The will of a \"{0}\" is to strong to control!</string>
     <string name="Mob_CantDoIt">I can\'t do it. I have little paws.</string>
     <string name="Mob_Desc">Real description is coming soon!</string>
     <string name="Mob_Died">You hear something died in the distance</string>
@@ -1580,7 +1581,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="NatureArmorSpell_Info">Elves can be tough as well, especially when protected by Mother Nature itself.</string>
     <string name="NatureArmorSpell_Name">Nature Armor</string>
     <string name="NecromancerArmor_Info">This armor will allow the Necromancer to summon up to two Deathlings at a cost of 5 souls each. These undead servants will follow their master and attack his foes. The Deathlings become stronger with each hero level.</string>
-    <string name="NecromancerArmor_Info2">Wearing this armor allows the necromancer to use the \&quot;Necrotism\&quot; ability, which will spread a magic plague, which may infect any creature in the vicinity, dead or alive.</string>
+    <string name="NecromancerArmor_Info2">Wearing this armor allows the necromancer to use the \"Necrotism\" ability, which will spread a magic plague, which may infect any creature in the vicinity, dead or alive.</string>
     <string name="NecromancerArmor_Name">Bone armor</string>
     <string name="NecromancerArmor_NotNecromancer">Only necromancers can use this armor!</string>
     <string name="NecromancerNPC_Desc">This middle aged man seems to be mildly annoyed and excited at the same time. He wears a composite armor made out of held together bone fragments.</string>
@@ -1600,7 +1601,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Necromancer_ACSpecial">NECROMANCY</string>
     <string name="Necromancy_BecameALich">You became a Lich! Your powers grow and your soul capacity has been doubled! But you lost %1$d points of strength.</string>
     <string name="Necromancy_Death">You depleted all your life force while practising necromancy.</string>
-    <string name="Necromancy_NotEnoughSouls">You do not have enough souls to cast a \&quot;%1$s\&quot; spell.</string>
+    <string name="Necromancy_NotEnoughSouls">You do not have enough souls to cast a \"%1$s\" spell.</string>
     <string name="Necromancy_ReincarnationName">Reincarnation</string>
     <string name="Necromancy_ReincarnationTriggered">Your powers reject death itself! But you lost all your collected souls and possessions.</string>
     <string name="Necromancy_SoulsCountLabel">Souls</string>
@@ -1724,7 +1725,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctorQuest_5_1_Epilogue">*He stares at the two _succubi_, a blissful smile spreading beneath his mask.* Splendid! Magnificent! This will unlock so many… possibilities! *He turns to you, his voice thick with gratitude… and something else.*  Your efforts… they will not be forgotten. I owe you my deepest thanks. *His gaze lingers on the _succubi_ for a moment too long, before he retreats into his laboratory, muttering about unlocking the secrets of seduction.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*His mind wanders as he speaks, his voice growing quieter, barely a whisper.* Bring me two _succubi_… alive. Their… power… it\'s captivating.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*He stammers, his voice cracking like a brittle twig*.  A-ah, _succubi_! Two… yes, two, alive! It\'s… ahem… for my research! You see… their pheromones… it\'s crucial to understanding the delicate balance of… ah… *He trails off, his bony hand reaching up to nervously adjust his mask, his eyes darting towards you with a feverish intensity.*Their… essence… it\'s a puzzle… a beautiful, enigmatic puzzle! *He coughs violently, attempting to regain his composure.* I promise, for bringing me two of these… creatures… you will have my eternal gratitude. Think of it as a… a boon to knowledge! Yes! To knowledge!</string>
-    <string name="PlagueDoctorQuest_AllDone">*He lets out a dry, wheezing laugh.* \&quot;Your deeds, they have unlocked secrets beyond measure! The knowledge gained… it pulses within me, a symphony of discovery. But knowledge,\&quot; he adds, his voice dropping to a conspiratorial whisper, \&quot;knowledge is power. And power… ah… that is a most intoxicating elixir.” He stares intently at you for a moment, his amethyst eyes burning with a feverish intensity. “Perhaps,” he murmurs, “our paths will cross again. For there are still many… mysteries… yet to be unravelled.”</string>
+    <string name="PlagueDoctorQuest_AllDone">*He lets out a dry, wheezing laugh.* \"Your deeds, they have unlocked secrets beyond measure! The knowledge gained… it pulses within me, a symphony of discovery. But knowledge,\" he adds, his voice dropping to a conspiratorial whisper, \"knowledge is power. And power… ah… that is a most intoxicating elixir.” He stares intently at you for a moment, his amethyst eyes burning with a feverish intensity. “Perhaps,” he murmurs, “our paths will cross again. For there are still many… mysteries… yet to be unravelled.”</string>
     <string name="PlagueDoctor_Desc">The whole body of this humpbacked person is hidden under a leather jumpsuit. Also, from him comes a bitter smell of medicine and ... garlic?</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">plague doctor</string>
@@ -1970,7 +1971,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Roar_Info">The mighty roar will surely terrify your enemies and inspire allies.</string>
     <string name="Roar_Name">Roar</string>
     <string name="RogueArmor_ACSpecial">SMOKE BOMB</string>
-    <string name="RogueArmor_Desc">Wearing this dark garb, a rogue can perform a trick called \&quot;smoke bomb\&quot; (though no real explosives are used): he blinds enemies who can see him and jumps aside.</string>
+    <string name="RogueArmor_Desc">Wearing this dark garb, a rogue can perform a trick called \"smoke bomb\" (though no real explosives are used): he blinds enemies who can see him and jumps aside.</string>
     <string name="RogueArmor_Fov">You can only jump to an empty location in your field of view</string>
     <string name="RogueArmor_Name">rogue garb</string>
     <string name="RogueArmor_NotRogue">Only rogues can use this armor!</string>
@@ -2014,7 +2015,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SacrificialSword_Gender">masculine</string>
     <string name="SacrificialSword_Info">At first glance this aged bronze sword, covered with patina stains, looks absolutely useless. But some sort of old, archaic powers sleeps inside. Those powers can turn almost any creature to will-less slave. Just need find a right way to wake them...</string>
     <string name="SacrificialSword_Name">sacrificial sword</string>
-    <string name="SantaHat_Info">Nothing puts you into the \&quot;Dungeoning\&quot; mood as much as the red silk hat of Santa, Lord of the Depths.</string>
+    <string name="SantaHat_Info">Nothing puts you into the \"Dungeoning\" mood as much as the red silk hat of Santa, Lord of the Depths.</string>
     <string name="SantaHat_Name">Santa hat</string>
     <string name="ScaleArmor_Desc">The metal scales sewn onto a leather vest create a flexible, yet protective armor.</string>
     <string name="ScaleArmor_Name">scale armor</string>
@@ -2091,7 +2092,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Scroll_ACRead">READ</string>
     <string name="Scroll_Blinded">You can\'t read a scroll while blinded</string>
     <string name="Scroll_Info">This parchment is covered with indecipherable writing, and bears a title of rune %s. Who knows what it will do when read aloud?</string>
-    <string name="Scroll_Name">scroll \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">scroll \"%s\"</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -2237,11 +2238,11 @@ Your opinion matters!</string>
     <string name="SpeedBuff_Info">Vivacity and energy emanates from the body, and movements feel faster than usual.</string>
     <string name="SpeedBuff_Name">Speed</string>
     <string name="SpellBook_Info">It looks more like a compilation of assorted pages that were sewed together, than an actual book. You might be able to make something out of it if you\'ll pay enough attention.</string>
-    <string name="SpellBook_Info_Identified">Within these pages you\'ve discovered a full text of a \&quot;{0}\&quot; spell.\n\&quot; {1} \&quot;</string>
+    <string name="SpellBook_Info_Identified">Within these pages you\'ve discovered a full text of a \"{0}\" spell.\n\" {1} \"</string>
     <string name="SpellBook_Name">Spell Book</string>
     <string name="Spell_SelectACell">Select a target cell.</string>
     <string name="Spell_SelectAChar">Select a target being.</string>
-    <string name="Spells_NotEnoughSP">You do not have enough mana to cast a \&quot;%1$s\&quot; spell.</string>
+    <string name="Spells_NotEnoughSP">You do not have enough mana to cast a \"%1$s\" spell.</string>
     <string name="Spells_NotInOwnBody">You can\'t perform %s while your soul separated from body.</string>
     <string name="Spells_NotTooFast">%s is not ready for use yet</string>
     <string name="Spells_SummonLimitReached">{0}: summon limit reached (Current max: {1})!</string>
@@ -2267,7 +2268,7 @@ Your opinion matters!</string>
     <string name="SpiderGuard_Gender">masculine</string>
     <string name="SpiderGuard_Name">spider guard</string>
     <string name="SpiderGuard_Name_Objective">spider guard</string>
-    <string name="SpiderMindAmber_Desc">Amber spiders are mysterious and rare creatures that poses psychic powers similar to regular psi-spiders, but are much tougher physically. The name \&quot;amber\&quot; refers to the color of their giant brain-sacks, that are revealed before their victims as Amber Spiders strike using their powers.</string>
+    <string name="SpiderMindAmber_Desc">Amber spiders are mysterious and rare creatures that poses psychic powers similar to regular psi-spiders, but are much tougher physically. The name \"amber\" refers to the color of their giant brain-sacks, that are revealed before their victims as Amber Spiders strike using their powers.</string>
     <string name="SpiderMindAmber_Gender">masculine</string>
     <string name="SpiderMindAmber_Name">amber spider</string>
     <string name="SpiderMindAmber_Name_Objective">amber spider</string>
@@ -2326,7 +2327,7 @@ Your opinion matters!</string>
     <string name="StartScene_UnlockPriest">To unlock Priest - complete the Bishop\'s quest in the Church</string>
 
     <string name="StartScene_Warning">Your current game progress will be erased.</string>
-    <string name="StartScene_WinGame">To unlock \&quot;Challenges\&quot;, win the game with any character class.</string>
+    <string name="StartScene_WinGame">To unlock \"Challenges\", win the game with any character class.</string>
     <string name="StartScene_Yes">Yes, start new game</string>
     <string name="Statue_Desc">You would think that it\'s just another ugly statue of this dungeon, but its red glowing eyes give itself away. While the statue itself is made of stone, the _{0}_, it\'s wielding, looks real.</string>
     <string name="Statue_Gender">feminine</string>
@@ -2434,7 +2435,7 @@ Your opinion matters!</string>
     <string name="TownShopkeeper_Objective">shopkeeper</string>
     <string name="TownsfolkMovieNPC_Desc">One of the locals. Even though this is clearly a commoner, those clothes do look expensive.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
-    <string name="TownsfolkMovieNPC_Message">Do you know about that special service the \&quot;movie theater\&quot; provides? Too bad they ask for some exotic thing called the \&quot;Internet\&quot;, I never even heard about such a thing.</string>
+    <string name="TownsfolkMovieNPC_Message">Do you know about that special service the \"movie theater\" provides? Too bad they ask for some exotic thing called the \"Internet\", I never even heard about such a thing.</string>
     <string name="TownsfolkMovieNPC_Name">townsfolk</string>
     <string name="TownsfolkMovieNPC_Name_Objective">townsfolk</string>
     <string name="TownsfolkNPC_Desc">One of the locals. Even though this is clearly a commoner, those clothes do look expensive.</string>
@@ -2470,8 +2471,8 @@ Your opinion matters!</string>
     <string name="Undead_Name_Objective">undead dwarf</string>
     <string name="Ushanka_Info">Warm and cosy ushanka hat, decorated with a classy red star. A perfect companion for a comrade fighting against the evil and cold dungeon.</string>
     <string name="Ushanka_Name">Ushanka</string>
-    <string name="Using_Failed_Because_Blind">You cannot use \&quot;%s\&quot; while blinded.</string>
-    <string name="Using_Failed_Because_Magic">A powerful magic prevents you from using \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Blind">You cannot use \"%s\" while blinded.</string>
+    <string name="Using_Failed_Because_Magic">A powerful magic prevents you from using \"{0:obj}\".</string>
     <string name="VampireSkull_Info">This mask is made out of an all natural vampire skull. In fact it is a vampire skull... skull of a big-headed vampire. Creepy.</string>
     <string name="VampireSkull_Name">Vampire skull</string>
     <string name="VertigoBuff_Info">The lightheaded feeling makes it harder to walk straight!</string>
@@ -2561,7 +2562,7 @@ Your opinion matters!</string>
     <string name="WandOfPoison_Info">The vile blast from this twisted bit of wood will coats its target with a deadly venom. The poisoned creature will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.</string>
     <string name="WandOfPoison_Info1">nothing happened</string>
     <string name="WandOfPoison_Name">Wand of Poison</string>
-    <string name="WandOfRegrowth_Info">\&quot;When life ceases new life always begins to grow... The eternal cycle always remains!\&quot;</string>
+    <string name="WandOfRegrowth_Info">\"When life ceases new life always begins to grow... The eternal cycle always remains!\"</string>
     <string name="WandOfRegrowth_Info1">nothing happened</string>
     <string name="WandOfRegrowth_Name">Wand of Regrowth</string>
     <string name="WandOfShadowbolt_Info">This wand emits  dark, malicious energy.</string>
@@ -2733,7 +2734,7 @@ Your opinion matters!</string>
     <string name="WndDonate_ruby">ruby</string>
     <string name="WndDonate_rubyDonate">ruby donation</string>
     <string name="WndDonate_rubyDonateText">Your generosity will help us continue to improve Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
+    <string name="WndDonate_rubyDonateText2" />
     <string name="WndDonate_silver">silver</string>
     <string name="WndDonate_silverDonate">silver donation</string>
     <string name="WndDonate_silverDonateText">Any donation will help the development of the project</string>
@@ -2797,7 +2798,7 @@ Your opinion matters!</string>
     <string name="WndInstallingMod_deleting_file">Deleting %s</string>
 
     <string name="WndInstallingMod_please_wait">Installing mod, please wait...</string>
-    <string name="WndInstallingMod_skipping_file">\&quot;Skipping %s\&quot;</string>
+    <string name="WndInstallingMod_skipping_file">\"Skipping %s\"</string>
     <string name="WndItemAlchemy_ExecuteRecipe">Execute Recipe</string>
     <string name="WndItemAlchemy_NoRecipes">No recipes available with this item and your current inventory.</string>
     <string name="WndItemAlchemy_SelectRecipe">Select recipe</string>
@@ -2862,7 +2863,7 @@ Your opinion matters!</string>
     <string name="WndMovieTheatre_Instruction">Greetings and welcome to our movie theater! We provide a special service, where you can watch a special movie called ad for free. And if you watch through all of it, you will be rewarded with %d gold coins!</string>
     <string name="WndMovieTheatre_Instruction_2">You watched {0} out of {1:#Nlg_Times}. You will get an additional opportunity to watch a movie for every new hero level reached.</string>
     <string name="WndMovieTheatre_No">leave</string>
-    <string name="WndMovieTheatre_Ok">You has successfully watched a \&quot;reward\&quot; video!</string>
+    <string name="WndMovieTheatre_Ok">You has successfully watched a \"reward\" video!</string>
     <string name="WndMovieTheatre_Sorry">Something went wrong and we couldn\'t get your reward delivered...</string>
     <string name="WndMovieTheatre_Thank_You">Thank you for your participation!</string>
     <string name="WndMovieTheatre_Title">Movie Theatre</string>
@@ -3061,7 +3062,7 @@ Your opinion matters!</string>
     <string name="deco_candle_desc">Big candle</string>
     <string name="deco_candle_name">Candle</string>
     <string name="gdpr_agree">Yes, I agree</string>
-    <string name="gdpr_choose">\&quot;Please make your choice\&quot;</string>
+    <string name="gdpr_choose">\"Please make your choice\"</string>
     <string name="gdpr_disagree">No, thank you</string>
     <string name="gdpr_text">Remixed Dungeon personalizes your advertising experience using Admob and Appodeal (further Ad providers). Ad providers and their partners may collect and process personal data such as device identifiers, demographic and interest data to provide advertising experience tailored to you. By consenting to this improved ad experience, you`ll see ads that Ad providers and their partners believe are more relevant to you.\n\nBy agreeing, you confirm that you are over the age of 16 and would like a personalized ad experience.\n\n</string>
     <string name="gdpr_title">Personalize Your Ad Experience</string>
@@ -3129,7 +3130,7 @@ Your opinion matters!</string>
     <string name="town_deco_crate_name">Crate</string>
     <string name="town_deco_crate_scrolls_desc">This crate is filled to the brim with secret knowledge.</string>
     <string name="town_deco_crate_scrolls_name">Crate with scrolls</string>
-    <string name="town_deco_cross_desc">A solid silver cross, a symbol of the local religion - \&quot;The Witnesses of Santa the Depth Lord\&quot;.</string>
+    <string name="town_deco_cross_desc">A solid silver cross, a symbol of the local religion - \"The Witnesses of Santa the Depth Lord\".</string>
     <string name="town_deco_cross_name">Cross</string>
     <string name="town_deco_crossroad_desc">Crude wooden pillar with arrow shaped plates text on which was faded long ago probably due to harsh weather conditions.</string>
     <string name="town_deco_crossroad_name">Crossroads sign</string>
@@ -3217,7 +3218,7 @@ Your opinion matters!</string>
     <string name="town_deco_rope_name">Rope</string>
     <string name="town_deco_rug_desc">Designed with a good taste.</string>
     <string name="town_deco_rug_name">Rug</string>
-    <string name="town_deco_screen_desc">This mystery canvas is called a \&quot;screen\&quot; and it can show moving pictures</string>
+    <string name="town_deco_screen_desc">This mystery canvas is called a \"screen\" and it can show moving pictures</string>
     <string name="town_deco_screen_name">Screen</string>
     <string name="town_deco_scrolls_desc">This dusty shelf is full of various kinds of scrolls and books.</string>
     <string name="town_deco_scrolls_name">Scrolls</string>
@@ -3241,7 +3242,7 @@ Your opinion matters!</string>
     <string name="town_deco_snow_name">Snow</string>
     <string name="town_deco_snowdrift_desc">It is a rather big snow pile and apparently no one is going to clean it.</string>
     <string name="town_deco_snowdrift_name">Snowdrift</string>
-    <string name="town_deco_snowman_desc">Snowman is a traditional town decoration for the holiday season, placed in this place especially to celebrate \&quot;Dungeonmas\&quot; a day, when monsters invaded the dungeon.</string>
+    <string name="town_deco_snowman_desc">Snowman is a traditional town decoration for the holiday season, placed in this place especially to celebrate \"Dungeonmas\" a day, when monsters invaded the dungeon.</string>
     <string name="town_deco_snowman_name">Snowman</string>
     <string name="town_deco_snowy_plate_desc">This ancient plate is covered by snow</string>
     <string name="town_deco_snowy_plate_name">Snowy plate</string>

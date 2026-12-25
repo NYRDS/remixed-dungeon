@@ -2886,6 +2886,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="WndTradeItem_SellAll">Tümünü %dg karşılığında sat</string>
     <string name="WndTradeItem_SellN">%2$dg\'a %1$d sat</string>
     <string name="WndTradeItem_Sold">{1}a karşılığında {0:obj} eşyanızı sattınız</string>
+    <string name="WndTranslationLoad_Use">Kullan %s</string>
     <string name="WndWandmaker_Battle">Savaş asası</string>
     <string name="WndWandmaker_Farawell">Maceranda başarılar, %s!</string>
     <string name="WndWandmaker_Message">Oo, görüyorum ki başarılı olmuşsun! Umarım çok sıkıntılı geçmemiştir. Söz verdiğim gibi, yüksek kaliteli asalarımdan birini seçebilirsin.</string>
@@ -3203,6 +3204,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

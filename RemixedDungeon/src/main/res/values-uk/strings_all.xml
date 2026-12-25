@@ -2992,6 +2992,7 @@
     <string name="WndModInstall_Version">версія</string>
     <string name="WndModSelect_AreYouSure">Видалити мод: %s, впевнені?</string>
     <string name="WndModSelect_ReallyDelete">Точно видалити?</string>
+    <string name="WndModStack_GetMore">Завантажити моди…</string>
     <string name="WndModsDisclaimer_install">Встановити локальний мод.</string>
     <string name="WndModsDisclaimer_manage">Manage mods list</string>
     <string name="WndModsDisclaimer_title">Модифікації</string>
@@ -3462,6 +3463,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

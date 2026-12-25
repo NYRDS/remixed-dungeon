@@ -286,6 +286,7 @@
     <string name="BishopQuest_AllDone">Tu as parcouru le long chemin, mon enfant, et l\'église n\'oublie pas. Ma porte t\'est toujours ouverte.</string>
     <string name="Bishop_QuestCompleted">Prêtre débloqué</string>
     <string name="Bishop_Ritual_Accepted">*L\'évêque n\'ouvre pas le livre. Il le tient au-dessus de la bougie jusqu\'à ce que l\'argile se fende, et ce qui en sort n\'est pas de la fumée.*\nC\'est fait. Cette chose n\'a jamais été un livre, héros — c\'était une bouche. Ma bénédiction sur votre maison : la force pour le corps, la connaissance pour le reste. Le vieux bibliothécaire comprendra. Il comprend toujours.</string>
+    <string name="Bishop_Ritual_No">Garder le livre</string>
     <string name="Bishop_bye">Je prierai pour vous, mon enfant.</string>
     <string name="Bishop_great_bless">Grande bénédiction - %d pièces</string>
     <string name="Bishop_lesser_bless">Petite bénédiction - %d pièces</string>
@@ -3389,6 +3390,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 
