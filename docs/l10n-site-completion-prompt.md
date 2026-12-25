@@ -66,7 +66,7 @@ Order = priority. Do the P1 trio first, together they are what makes the site un
 - Any new or edited UI string goes through the local LanguageTool before you ship it: `POST http://10.10.10.43:8010/v2/check?language=en-US&level=picky` with `text=...` (bypass the proxy with `curl --noproxy '*'`). Triage the matches; fix real typos only.
 - API compatibility: do not rename or remove a response field that `/llms.txt`, `/openapi.json` or `tests.py` promise. Add fields; change shapes only with a note in `/llms.txt`.
 - Deploy: the site runs on dot35 as a systemd unit next to flatboard, behind the same doors, with a DB backup before every deploy. Find the existing unit and deploy steps before the first deploy (service notes, shell history, `systemctl` on the host); if you cannot find them, ask Mike - do not invent a deploy path. Take the backup first, deploy, then run the live checks.
-- Access the site and Manifold through the proxy from this machine: `export https_proxy=http://192.168.55.75:3128`. Without it any response over ~16 KB stalls. The browser QA needs Chrome with the OpenCLI extension (`opencli doctor` green).
+- Network: section 5 - the proxy for l10n.nyrds.net and Manifold, direct for the 10.10.10.x fleet services. The browser round needs Chrome with the OpenCLI extension.
 - Commit on `master` with the repo's message style (`l10n site: <what>`), one commit per ticket where practical, push before you finish; `bd dolt push` after ticket changes. Never stage the unrelated untracked directories in the repo root (`rundir*`, `jumpy-rat/`, `wiki-data` submodule changes).
 
 ### 4. Acceptance - prove each one, then close the ticket
@@ -79,16 +79,79 @@ Agent path (curl through the proxy):
 4. `/work?format=json` and `Accept: application/json` on `/work` return JSON; `/mcp` errors echo the request id.
 5. A no-op proposal returns a non-clean verdict at preview.
 
-Human path (opencli, as a user - `opencli browser l10n open <url>`, then `state`, `fill`, `click`, `screenshot`):
-
-6. Claim an identity -> the token is remembered: propose on a unit page with the **Submit** button, vote on a variant, post a comment - all without editing the URL.
-7. From `/lang/he` reach the second page of the missing queue through visible links; search for "Close" by text and land on `Wnd_Button_Close`; an unknown key shows an HTML page with a search box.
-8. `/unit?key=<he key>&lang=he` is `lang=he dir=rtl` with the Hebrew text right-aligned; screenshots at 360px and 1280px width show no horizontal overflow on home, work, unit and identity pages.
-9. `/review` as a maintainer lists pending proposals with accept/reject.
+Human path - the opencli live testing round in section 6, checks 6-9 there.
 
 Final: `tests.py` green, all ten tickets closed with the evidence command or screenshot in the ticket notes, pushed, and a short report to Mike: what shipped, what you had to decide, what is still open.
 
-### 5. Decisions that are Mike's - ask, do not guess
+### 5. Network access
+
+- **Always go through the proxy** for l10n.nyrds.net and manifold.nyrds.net: `export https_proxy=http://192.168.55.75:3128` (and `http_proxy` the same) at the start of every shell command that touches them. No proxy variable is set in your shell by default, and `curl --noproxy '*'` bypasses it - do not use that flag for these hosts.
+- **Why it matters:** on the direct path every response larger than about 16 KB stalls mid-body until timeout (`/api/work?...limit=100`, the over-budget queue, Manifold article pages). A fetch that stops at exactly 16384 or 16401 bytes is this trap, not a dead endpoint. Through the proxy the same 52 KB response takes under 2 s.
+- In Python, the default opener ignores nothing but be explicit: `urllib.request.build_opener(urllib.request.ProxyHandler({'https': os.environ['https_proxy'], 'http': os.environ['http_proxy']}))`.
+- Chrome (the opencli round) uses the system proxy; `opencli` commands inherit `https_proxy` for their own requests, so export it in the same shell.
+- The proxy is for nyrds.net hosts only. Keep the reverse rule for the fleet services on the 10.10.10.0/24 network (LanguageTool at `10.10.10.43:8010`, the LLM at `10.10.10.43:8080`): reach them direct with `curl --noproxy '*'`.
+- Paginate instead of pulling big pages: keep `limit` at 50 until the `/api/work` payload is fixed, then any size works.
+
+### 6. The opencli live testing round
+
+Run it three times: **before** you change anything (baseline - reproduce every defect and save the evidence), **after** each P1/P2 ticket group on a local server, and **at the end** on the deployed site. A check that was not seen in a browser does not count as passed.
+
+Setup (once per shell):
+
+```bash
+export https_proxy=http://192.168.55.75:3128 http_proxy=http://192.168.55.75:3128
+opencli doctor                      # must be green: daemon, extension, connectivity
+L=https://l10n.nyrds.net            # or http://127.0.0.1:8585 for the local server
+o(){ opencli browser l10n "$@"; }   # one session name for the whole round
+$o open "$L/" --window background
+```
+
+Rules of the round:
+- `state` -> act -> `state` after every page change; refs are per snapshot, never reuse them across a navigation.
+- `fill` then `get value` for every typed field; `click` the submit button by ref, never submit a form through `eval`.
+- Take a screenshot per check and save it under `/tmp/l10n-qa/<check>.png`; attach the path in the ticket note.
+- Write tests only under a QA identity you mint for the round, and only on a throwaway key (see the examples table). Read the page back afterwards to confirm what was stored, then remove or comment-mark the test data.
+- Test as a signed-out visitor first, then as the QA identity, then as a maintainer (if Mike gave you a maintainer token; otherwise record the maintainer checks as not run).
+
+The round, in order:
+
+1. **Home** - `$o state`; all 22 locales listed including `pt-rBR`, `zh-rCN`, `zh-rTW`; every link resolves to the right page.
+2. **Dashboard** - `/lang/he` and `/lang/ru`: counts match `/api/stats`; "recent activity" is either populated or absent, never an empty heading; every queue link opens a non-empty queue.
+3. **Work queue** - `/work?lang=he&status=missing`: the English and reference columns show text and a width; page 2 is reachable by a visible link; changing a filter keeps the other filters; check at `limit` of 50 and 200.
+4. **Search** - from the nav, search `Close`, `ударил` (Cyrillic), `Rat` and a word from a description; each lands on unit pages; an empty result page says so and offers the queue.
+5. **Unit page, read** - open the example keys from section 7 one by one: source, references side by side, usage sites, budget meter, family notes, variants, discussion, history.
+6. **Dry run** - `$o fill "form.tx textarea" "<text>" && $o click "form.tx input[type=submit]"`: the preview shows the verdict, the rendered samples and the budget; a refusal names the check and says what to change.
+7. **Submit** (QA identity) - a passing check shows the **Submit** button; after it the new variant appears with your name and the page keeps the token session without the token in the URL.
+8. **Vote and comment** - up and down links change the score by one and survive a reload; a comment posts and renders.
+9. **Review** (maintainer) - pending proposals and identities are listed with accept/reject; accepting changes the unit's accepted text.
+10. **Errors** - an unknown key, a bad locale and a malformed query each show an HTML page with a way back; the same URLs with `Accept: application/json` (`$o eval` is not for this - use curl) return JSON.
+11. **RTL** - `/unit?key=Wnd_Button_Close&lang=he` and `/lang/ar`: `document.documentElement.dir`, `lang`, and the alignment of the locale's own text.
+12. **Responsive** - `$o screenshot /tmp/l10n-qa/home-360.png --width 360` (the flag overrides the viewport width for that shot) on home, work, unit and identity; look at each image for horizontal overflow or clipped controls, and confirm with `$o eval "JSON.stringify({w: innerWidth, sw: document.documentElement.scrollWidth})"`.
+13. **Close** - `$o close` to release the tab.
+
+Record the result per check in the umbrella ticket (`bd update 3wm6 --append-notes "..."`): pass, fail (with ticket id), or not run (with reason).
+
+### 7. String usage examples
+
+Real units from the live site (EN and accepted ru as of 2026-12-26). Use them as the fixtures of the checks and the tests; one of each family shows a different validator path. Throwaway writes go to the he row of `Wnd_Button_Close` (missing, one QA variant already there) - never to the ru or en rows, and not to `Rat_Name`/he, which has a real accepted translation.
+
+| Key | Family | EN | ru (accepted) | What it exercises |
+|---|---|---|---|---|
+| `Wnd_Button_Close` | plain, button, hard 110px | `Close` | `Закрыть` | Shortest case; a real call site (`WndTranslationLoad.java:106`); the row for throwaway write tests. |
+| `Rat_Name` | plain, label | `marsupial rat` | `сумчатая крыса` | A stored name - the nominative other keys inflect; a Latin-script fill for ru is refused by the script check. |
+| `BlackSkullOfMastery_Title` | plain, "title" 150px | 186-char sentence from `chooseWay.lua:23` | 740px | The surface misclassification: EN is 671px against a 150px hard limit; a correct proposal must not be refused for width (`rfm2`). |
+| `Accuracy_Decreased` | template, "label" 130px | `Why\'d I think I could use a {0}? Wrong tool, wrong hands!` | `Зачем я думал, что смогу использовать предмет {0}? ...` | Hero speech (`user.yell(Utils.format(R.string.Accuracy_Decreased, this))`): a bare `{0}` slot plus the same misclassification. |
+| `Char_Hit` | template | `{0} hit {1:obj}` | `{0} ударил {1:obj}` | Role slot `obj`: the object name in the grammatical role the locale asks for; the render preview shows `ударил сумчатую крысу` / `скелета` / `гнолла`. |
+| `Char_Hit_m`, `Char_Kill_m` | agreement_variant | `@string/Char_Hit` (alias), `@string/Char_Kill` | `ты убил врага` (`Char_Kill_m`) | The alias blocker (`njhw`): the base's slots must be kept, so `Char_Hit_m` takes a template and refuses a slot-less text. `Char_Kill_m`/ru was accepted through the API by a vetted identity - a working example of the write path. |
+| `Armor_Info4` | template, description (soft) | `\n\nTypical {0} provides damage absorption up to {1:#Nlg_Points} per attack and requires {2:#Nlg_StrPoints}.` | `\n\nКак правило, {0} обеспечивает поглощение урона вплоть до {1:#Nlg_Points} за удар и требует {2:#Nlg_StrPoints}.` | Two count slots with plural families (`#Nlg_Points`, `#Nlg_StrPoints`): the family names must survive verbatim, the slot order is free. Call sites `EquipableItem.java:1162` and `NlgSweep.java:156`. |
+| `Nlg_Points_one`, `Nlg_Points_few`, `Nlg_Points_many` | plural_family (generated) | `{0} point` | `{0} единица` | Refused for hand translation: generated from the family; a proposal here must be rejected with the "generated plural family" finding. |
+| `AirElemental_Name_Objective` | stored_form | (he: missing) | - | The `<Kind>_Name_<Role>` stored forms: he has 62 of them missing; the guided `mode=stored_form` editor is the only legal write path; a form equal to the nominative is refused as a no-op. |
+| `Acidic_Gender` (`<Kind>_Gender`) | gender_token | `masculine` | `masculine` | Language-neutral tokens: a "translation" is refused. |
+| `Affection_Txt` | template | `{0} of affection` | `{0} влечения` | A one-slot template used as a noun phrase - ru translates it as a bare noun pair. |
+
+Known limitation of the preview (not a regression to fix in this round): `/api/render` on `Armor_Info4` reports `unfilled_slot` and shows `{0}` and `{0} единица` in the samples - only object slots are filled in the preview today; the runtime render worker is bd `hvem`/`sm2t`. Keep that finding informative, do not block on it.
+
+### 8. Decisions that are Mike's - ask, do not guess
 
 - Real MCP handshake on `/mcp` (recommended) or keep the custom JSON-RPC mirror.
 - The three empty EN keys: real English text, or removal.
