@@ -57,7 +57,8 @@ Key           id, family (see below), shape signature (slots / printf specs),
 Source        a revision of the EN value: content hash, text, commit, date
 Unit          (key, locale) - the thing people work on
 Variant       one immutable proposed text of a unit: hash, text, author,
-              parent variant, validation report, created
+              parent variant, ref_lang (the language it was made from),
+              validation report, created
 Vote          (identity, variant, up/down) - one per identity per variant,
               changeable
 Acceptance    event: unit -> variant, by vote threshold or by maintainer,
@@ -175,6 +176,39 @@ Details:
   change is never rendered twice). Layer 3 needs a desktop build with a GL
   context as a small render worker next to the site, one capture per (key,
   variant hash), cached the same way.
+
+## Any language as the reference - not only English
+
+Mike's requirement (2026-12-25): a user may translate **from Russian**, or
+from any other locale, not only from English (bd 3w6j.9).
+
+- **English is the source; the reference is the translator's choice.** The
+  reference language is a selector on the unit page and a saved preference
+  per identity, the same in the API (`ref=ru` on `/api/unit`, `/api/work`
+  and `/api/render`). Russian is a first-class reference: with 3,439 keys it
+  is the fullest locale, and it is the secondary reference the translation
+  task already names.
+- **Everything the usage view shows for English is shown for the reference
+  language too**: its text, its own rendered sample sentences (layer 2 in
+  that language), its glossary, its history. The unit page shows the
+  reference language in the working position and English beside it, so the
+  canonical source is never hidden.
+- **Several references at once.** The page can list any number of locales
+  side by side (Russian, Ukrainian, German...), which also serves
+  translators of a related language.
+- **The work queue can use any pivot**: "missing in my language, present in
+  Russian" is a filter, so a locale is not limited by what English has
+  (English has no stored forms or agreement variants that some languages
+  need; another locale may show the shape).
+- **The honesty of the reference is shown**: when the reference text is
+  itself `stale`, `contested` or `missing`, the page says so next to it. A
+  translator who works from a stale Russian text should know it.
+- **Meaning can drift through a second language.** A translation of a
+  translation inherits the first translator's mistakes. So a variant records
+  the reference language it was made from (`ref_lang`, part of the variant,
+  visible on the page and in the history), and the review can see at a
+  glance which variants came through Russian and spot-check those first.
+  For agents this is a field in `propose`.
 
 ## Character budget
 
@@ -344,10 +378,14 @@ in a header or the query string. Documented in `/llms.txt`, `/AGENTS.md`,
 `/openapi.json`, `/agent-card.json`; the MCP door is the one POST endpoint.
 
 ```
-GET /api/work?lang=de&status=missing&family=plain&limit=50     the work queue
+GET /api/work?lang=de&status=missing&family=plain&limit=50     the work queue;
+                                          ref=ru selects by the pivot: present
+                                          in Russian, missing in German
 GET /api/unit?key=Char_Hit&lang=de        source + history, accepted text,
                                           variants with scores, budget, notes,
-                                          glossary hits, discussion
+                                          glossary hits, discussion;
+                                          ref=ru (or any locale) makes that
+                                          language the reference shown first
 GET /api/propose?key&lang&text&parent&note&request_id[&dry_run=1]
 GET /api/vote?key&lang&variant&dir=up|down&request_id
 GET /api/comment?key&lang&text&request_id
@@ -374,7 +412,8 @@ length meter and inline filtering. Pages:
 - **Work queue** - filters by status, family, surface, "over budget",
   "needs a native speaker", sorted by visibility (a button label before a
   long description);
-- **Unit page** - the source text and its history, the usage view (call
+- **Unit page** - the reference language's text (Russian by default where
+  the reader chose it, English always beside it) and its history, the usage view (call
   sites, rendered sample sentences, the picture of the surface - the
   section above), the budget meter, the editor with
   the guided forms for the NLG families, the variants with votes, the
