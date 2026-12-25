@@ -1,7 +1,7 @@
 # The l10n collaboration site - design
 
-Status: design, 2026-12-25. Tracking: bd 3w6j (children 3w6j.1 - 3w6j.9).
-Nothing here is implemented. The runtime the site serves is described in
+Status: design agreed with Mike, 2026-12-25. Tracking: bd 3w6j (children
+3w6j.1 - 3w6j.9). Nothing here is implemented. The runtime the site serves is described in
 `docs/nlg-language-aware-text.md`; the authoring rules it enforces are in
 `docs/TRANSLATION_TASK.md`.
 
@@ -264,7 +264,7 @@ English and the other languages do not work the same way (Mike's ruling,
 | Kinds of submission | **suggestion** only | **edit** and **suggestion** |
 | A suggestion | an alternative variant, listed next to the others, never accepted by its author | the same |
 | An edit becomes accepted | n/a | on save, by a `vetted` identity, when the report has no `error` |
-| A suggestion becomes accepted | when a maintainer accepts it | when it wins a vote (below) |
+| A suggestion becomes accepted | when a maintainer accepts it | when it wins a vote or an editor adopts it (below) |
 | Author karma | +1 when accepted, nothing when rejected | +gain when accepted, nothing when rejected |
 
 Two kinds of submission, in every language:
@@ -298,10 +298,7 @@ Two kinds of submission, in every language:
   nobody anything. A bad edit is corrected by the next editor, and if it
   was incompetent or vandalism the maintainer marks it as such - that mark,
   not the loss, is what costs karma and what the periodic review reads.
-- A downvote on the accepted variant makes the unit `contested`: the page
-  shows the accepted text and the leading challenger side by side until one
-  of them wins.
-- A **maintainer** (per language; Mike for every language by default) can
+- A **maintainer** (Mike and his agents; other people are added later) can
   accept or reject anything with a reason. Every override is an event in the
   history.
 - Generated families take neither edits nor votes.
@@ -324,20 +321,26 @@ these costs anything, so proposing stays free:
 
 Rules that make it a protection rather than a popularity score:
 
-- **Thresholds gate actions, they do not rank people.** Proposing needs
-  karma >= -5; voting needs karma >= 1. Below that, proposals still go in,
-  into a **moderation queue** where a maintainer approves them - nobody is
-  ever silenced by a number, only slowed down. Votes below the threshold
-  are recorded and shown, but do not count toward acceptance.
-- **New identities start at 0 karma and `pending` standing** and earn both
-  at their first review. A fresh account can propose immediately but
-  cannot tip an acceptance on its own.
-- **Rate limits per identity** on proposals and votes (flatboard's shape:
-  N per hour, `request_id` makes retries free). A burst that overwrites a
-  whole locale cannot pass the waiting period for replacing accepted text.
-- The ledger is append-only and public: `identity -> karma` page lists every
-  delta with its cause, so an agent's operator can audit what their agent
-  has been doing.
+- **Standing gates actions; karma is the record they are judged on.**
+  Who may act is decided by the review (`pending` / `vetted` / `flagged`,
+  next section), not by a score: anyone may propose; a `pending` identity's
+  submissions go to the **moderation queue** and its votes are shown but do
+  not count; a `vetted` identity edits and votes directly. Nobody is ever
+  silenced by a number, only slowed down.
+- **New identities start at 0 karma and `pending` standing.** A fresh
+  account can propose immediately; it edits and votes directly from its
+  first review on.
+- **Karma is the input of that review**: an identity with repeated
+  incompetency or vandalism marks is what the reviewer sees first, and a
+  `flagged` identity's submissions stay in the queue whatever its karma.
+- **Rate limits per identity** on edits, suggestions and votes (flatboard's
+  shape: N per hour, `request_id` makes retries free). Since a vetted edit
+  applies at once, the limit bounds how many units one identity can change
+  per hour, and every change is one call away from rollback through the
+  history.
+- The ledger is append-only and public: the `identity -> karma` page lists
+  every delta with its cause, so anyone can audit what an identity has
+  been doing.
 
 ### Identity: merit, checked periodically
 
@@ -489,33 +492,24 @@ Phase 3 items can start as soon as the data model exists; they are listed
 last because the site is useful without them and not useful without phases
 1-2.
 
-## Rulings after the first draft (Mike, 2026-12-25)
+## Open points
 
-| Question | Ruling |
-|---|---|
-| Identity | Meritocracy: self-declared identities, every user's contributions checked periodically by a maintainer; no external sign-in at first |
-| Budget metric | **Rendered width** in the game's bitmap font for the locale - so the font-metrics service is part of phase 1, not a later refinement (bd 3w6j.1) |
-| EN edits | English takes **suggestions only**, accepted by a maintainer; every other language takes **editing and suggestions** |
-| Maintainers | Mike and his agents; other people and agents are added later |
+Every ruling of 2026-12-25 is in the Decisions table at the top. What is
+left is either a first guess of mine or a choice not made yet:
 
-A later clarification the same day: for **English only suggestions are
-allowed, for other languages editing** - the table in Voting.
-
-Two clarifications the same day: for **English only suggestions are
-allowed**; **suggestions exist for the other languages too**, so
-translators can view several variants of the same string.
-
-My reading of "editing", to be confirmed: a vetted identity's edit is
-accepted on save with no vote, votes choose between variants, and an
-unvetted identity's edit waits in the moderation queue.
-
-Still open:
-
-1. **Waiting periods and thresholds** - 24 h / 48 h and +1 / +2 are first
-   guesses; they should be set from the first weeks of real traffic.
-2. **Name and address** - `l10n.nyrds.net` is a placeholder.
-3. **Review cadence** - how often the contribution review runs (daily by an
-   agent, weekly by Mike, or on a queue-size trigger).
+1. **The numbers are first guesses**: the challenger threshold (+2 from two
+   identities), the dispute window (48 h without a downvote, 7 days to
+   settle), the karma gains (+1 / +2 / +3, -10 for vandalism) and the rate
+   limits. They should be set from the first weeks of real traffic.
+2. **How I read "editing"**: a vetted identity's edit is accepted on save
+   with no vote, votes choose between variants, and a `pending` identity's
+   edit waits in the moderation queue. Mike saw this reading and corrected
+   other points around it, not this one.
+3. **Incompetency is a maintainer's mark** on a variant (wrong meaning,
+   broken grammar), costing the gain the variant would have earned.
+4. **Review cadence** - daily by an agent, weekly by Mike, or on a
+   queue-size trigger.
+5. **Name and address** - `l10n.nyrds.net` is a placeholder.
 
 ## Related
 
