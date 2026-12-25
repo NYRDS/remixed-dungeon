@@ -66,6 +66,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Anathema_Info">Haricen atma sözü. İşaretli düşman her kaynaktan yarım kat daha fazla hasar alır — ölüler ve şeytanlar daha uzun süre işaretli kalır.</string>
     <string name="Anathema_Name">Anatema</string>
     <string name="AncientSpellBook_Info">Ağır, yolculukla yıpranmış bir kitap. Cildi gnoll işçiliği, sayfalar değil - bunu yazan, kabillerin asla öğrenmediği harfleri biliyordu.</string>
+    <string name="AncientSpellBook_Name">Kadim Büyü Kitabı</string>
     <string name="AnesthesiaBuff_Info">Acı hissetmez ve saldırılardan uyanmaz, ancak yine de hasar alır.</string>
     <string name="AnesthesiaBuff_Name">Anestezi</string>
     <string name="Anesthesia_Cast">{0} falls into a deep, dreamless sleep.</string>
@@ -310,11 +311,11 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Blacksmith_Blood1">Hey insan! Yararlı olmak ister misin? Bu kazmayı al ve onunla bir _yarasa_ öldür, kafasındaki kana ihtiyacım var. Ne demek istiyorsun, nasıl ödeyeceğim? Seni açgözlü...\nTamam, tamam, ödeyecek param yok ama senin için biraz demircilik yapabilirim. Kendini şanslı say, etraftaki tek demirci benim.</string>
     <string name="Blacksmith_Completed">Oh, geri döndün... Geç olsun güç olmasın.</string>
     <string name="Blacksmith_Desc">Bu trol demircisi tüm troller gibi görünüyor: uzun boylu ve zayıf, derisi hem renk hem de doku olarak taşı andırıyor. Trol demirci orantısız derecede küçük aletlerle uğraşıyor.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Meşgulüm. Uza!</string>
     <string name="Blacksmith_Gold1">Hey insan! Yararlı olmak ister misin? Kazmanı al ve bana biraz _kara altın cevheri_ çıkar, _15 parça_ yeterli olur. Ne demek istiyorsun, nasıl ödeyeceğim? Seni açgözlü...\nTamam, ödeyecek param yok ama senin için biraz demircilik yapabilirim. Kendini şanslı say, etraftaki tek demirci benim.</string>
     <string name="Blacksmith_LooksBetter">{0} şu anda çok daha iyi görünüyor</string>
     <string name="Blacksmith_Name">trol demirci</string>
-    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Benimle dalga mı geçiyorsun? Kazmam nerede?!</string>
     <string name="Blacksmith_Txt3">Kara altın madeni, 15 parça. Ciddi misin ? Bu bu kadar zor mu?</string>
     <string name="Blacksmith_Txt4">Sana bu kazma üstünde yarasa kanına ihtiyacım var dedim. Vurma sesleri !</string>
@@ -892,9 +893,9 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="GasImmuneBuff_Name">Gaz Bağışıklığı</string>
     <string name="Ghost_Defense">savuşturdu</string>
     <string name="Ghost_Desc">Hayalet zar zor görülebiliyor. Kederli bir yüzü olan şekilsiz, soluk bir ışık lekesine benziyor.</string>
+    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Name">üzgün hayalet</string>
     <string name="Ghost_Name_Objective">üzgün hayaleti</string>
-    <string name="Ghost_Gender">masculine</string>
     <string name="Ghost_Rat1">Merhaba maceracı. Bir zamanlar ben de senin gibiydim - güçlü ve kendinden emin... Ve şimdi öldüm. Ama burayı terk edemem. İntikamımı almadan olmaz. Hayatımı alan o _pis fareyi_ öldürmeden.</string>
     <string name="Ghost_Rat2">Lütfen... Yardım et... Nefret ettiğim sıçanı öldür...</string>
     <string name="Ghost_Rose1">Merhaba maceracı. Bir zamanlar ben de senin gibiydim - güçlü ve kendinden emin... Ve şimdi öldüm. Ama burayı terk edemem. _Kurutulmuş gülümü_ almadan olmaz. O benim için çok önemli. Bir canavar onu bedenimden çaldı.</string>
@@ -989,13 +990,13 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="HeartOfDarkness_Info">Hain ruhun hala atan siyah kalbi.</string>
     <string name="HeartOfDarkness_Name">Karanlığın kalbi</string>
     <string name="Hedgehog_Desc">Bu kirpi gergin görünüyor.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Geciktim..çok geç kaldım...</string>
     <string name="Hedgehog_Info1">sende mi ayıya bakıyorsun ?</string>
     <string name="Hedgehog_Info2">Sisteki at nasıldır?</string>
     <string name="Hedgehog_Info3">Ahududu reçeli ile çay sever misin?</string>
     <string name="Hedgehog_Info4">Bu turtayı al.</string>
     <string name="Hedgehog_Name">kirpi</string>
-    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Veba Doktoru</string>
     <string name="HeroClass_Elf">elf</string>
     <string name="HeroClass_ElfPerks_0">Elfler 15 Sağlık puanı ve 9 Güç puanı ile başlar.</string>
@@ -1160,19 +1161,19 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Ignite_Info">Seçilen hücreyi tutuşturur. Ot, karakter ve objeleri yakmak için kullanılabilir.</string>
     <string name="Ignite_Name">Ateşle</string>
     <string name="ImpShopkeeper_Desc">Güç ve sihirli yetenekleri ile değil , akıllı ve sosyal olmaları ile tanınırlar.Birçokları şeytanlar ile yaşamayı tercih etmez.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Merhaba, arkadaşım!</string>
     <string name="ImpShopkeeper_Name">Hırslı küçük şeytan</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Görüşürüz, %s!</string>
     <string name="Imp_Defense">savuşturdu</string>
     <string name="Imp_Desc">Güç ve sihirli yetenekleri ile değil , akıllı ve sosyal olmaları ile tanınırlar.Birçokları şeytanlar ile yaşamayı tercih etmez</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Sen bir maceracı mısın ? Maceracıları severim ! Eğer birşeyler öldürülmesi gerekiyorsa onlara güvenebilirsin. Haksız mıyım? Bir ödül karşılığında ;)\n Benim durumumda bu öldürülecek olanlar Golemler. Gördün mü , ufak bir iş başlatıyorum burada , ama bu aptal golemler iş için çok kötüler! Bu granit topağı göçebelerle anlaşmak imkansız, lanet olsun onlara ! Lütfen öldür onları... şöyle diyelim 6 tanesini öldür.</string>
     <string name="Imp_Golems2">Golem safarin ne alemde?</string>
     <string name="Imp_Hey">Psst, %s!</string>
     <string name="Imp_Monks1">Sen bir maceracı mısın ? Maceracıları severim ! Eğer birşeyler öldürülmesi gerekiyorsa onlara güvenebilirsin. Haksız mıyım? Bir ödül karşılığında ;)\n Benim durumumda bu öldürülecek olanlar keşişler. Gördün mü , ufak bir iş başlatıyorum burada , ama bu deliler kendilerine bir şey almadıkları gibi müşterileri de korkutuyorlar. lanet olsun onlara ! Lütfen öldür onları... şöyle diyelim 8 tanesini öldür.</string>
     <string name="Imp_Monks2">Ooo, hala hayattasın. Senin Kung-fu\'nun kuvvetli olduğunu biliyordum ;) Keşiş simgelerini toplamayı unutma.</string>
     <string name="Imp_Name">hırslı küçük şeytan</string>
-    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Bu dartların her birinin üzerindeki sivri uç, uzunluğuna bağlı dengesiz bileşikler parlak alevlere dönüşürken onu hedefine sabitlemek için tasarlanmıştır.</string>
     <string name="IncendiaryDart_Name">yakıcı ok</string>
@@ -2125,8 +2126,8 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="Shopkeeper_Buy">Satın almak için ürün seçin</string>
     <string name="Shopkeeper_BuyPrompt">Envanterinizi görelim</string>
     <string name="Shopkeeper_Desc">Bu sağlam adam bu zindan gibi yerler yerine büyük bir şehirde olmaya daha uygun görünüyor. Fiyatları neden burada olmak istediğini açıklıyor.</string>
-    <string name="Shopkeeper_Name">dükkan sahibi</string>
     <string name="Shopkeeper_Gender">masculine</string>
+    <string name="Shopkeeper_Name">dükkan sahibi</string>
     <string name="Shopkeeper_Sell">Satmak için bir eşya seç</string>
     <string name="Shopkeeper_SellPrompt">Satacak şeylerim var</string>
     <string name="Shopkeeper_text">Yerel Piksel-Dükkân şubesine hoş geldiniz.\nSize nasıl yardımcı olabilirim?</string>
@@ -2377,8 +2378,8 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="TownPortal_Name">Kasaba Portalı</string>
     <string name="TownScript_NeedWeapon">Zindana yumuklarımla dalmak istemiyorum!\nKasabadaki dükkana bir uğrasak nasıl olur?</string>
     <string name="TownShopkeeper_Desc">Bu adam normal bir esnaf. Kaç para edeceğini bildiğinden eminsin.</string>
-    <string name="TownShopkeeper_Name">dükkan sahibi</string>
     <string name="TownShopkeeper_Gender">masculine</string>
+    <string name="TownShopkeeper_Name">dükkan sahibi</string>
     <string name="TownShopkeeper_Objective">dükkan sahibi</string>
     <string name="TownsfolkMovieNPC_Desc">Sakinlerden biri. Avamlığı bariz de olsa elbiseleri epey pahalı duruyor.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2450,8 +2451,8 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="WandMaker_Desc">Bu yaşlı ama dinç beyefendi biraz şaşkın bir ifade takınıyor. Sihirli bir kalkan tarafından korunuyor.</string>
     <string name="WandMaker_Dust1">Oo, sizin gibi nazik biri ile bu gibi bir yerde karşılaşmak ne güzel bir sürpriz.Buraya zor bulunan bir malzeme için geldim : _Ceset Tozu_. Bir büyücü olarak buradaki yaratıklara karşı kendimi savunabilirim, fakat zamanım çok kısıtlı. Muhtemelen bana yardım edebilirsin. Sana hizmetinin karşılığını en iyi asalarımdan biri ile ödeyebilirim.</string>
     <string name="WandMaker_Dust2">Ceset tozu araman nasıl gidiyor, %s? Kemik yığınları bakılması gereken en uygun yerler gibi duruyor.</string>
-    <string name="WandMaker_Name">yaşlı asa ustası</string>
     <string name="WandMaker_Gender">masculine</string>
+    <string name="WandMaker_Name">yaşlı asa ustası</string>
     <string name="WandMaker_RotberryDesc">Bu çalının meyvelerinin tadı tatlı, tatlı bir ölüm gibidir.</string>
     <string name="WandMaker_RotberryInfo">Tohum tüm zindan yanklanan bir kükreme yayıyor!</string>
     <string name="WandMaker_RotberryName">çürük dut</string>
@@ -3202,6 +3203,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

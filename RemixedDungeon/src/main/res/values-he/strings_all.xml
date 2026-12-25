@@ -235,6 +235,7 @@
     <string name="ChampionOfFireBuff_Name">אלוף האש</string>
     <string name="ChampionOfWaterBuff_Info">אלוף המים מגלם את כוח האוקיינוסים הבלתי מתפשר, ומשפר את החוסן והעוז של היצור. כתוצאה מכך, הוא הופך ליריב איתן, המסוגל לעמוד במתקפה בלתי פוסקת של התקפות ולעמוד כשומר בלתי מתפשר מול המצוקות.</string>
     <string name="ChaosArmor_Info">שריון זה מורכב מלוחות אדומים כדם התפורים יחד בשרשראות אדומות כהות. הם מקרינים אנרגיה כאוטית כאשר אתה נוגע בהם.</string>
+    <string name="ChaosArmor_Name">שריון הכאוס</string>
     <string name="ChaosBlade_Gender">masculine</string>
     <string name="ChaosBlade_Info">להב חד-ידני של כאוס טהור. הוא גדל עם קרבות כמו בן דודו הדו-ידני, אבל לאט יותר ולפוטנציאל נמוך יותר — ומשאיר את היד השנייה חופשית למגן.</string>
     <string name="ChaosBlade_Name">להב כאוס</string>
@@ -266,12 +267,15 @@
     <string name="CharAction_Steal">לגנוב</string>
     <string name="CharAction_Take">לקחת</string>
     <string name="CharInfo_Level">זהו {1} ברמה {0}.</string>
+    <string name="Char_Defeat">{0} הביס את {1:obj}</string>
+    <string name="Char_Defeat_f">{0} הביסה את {1:obj}</string>
+    <string name="Char_Defeat_p2">{0} הבסת את {1:obj}</string>
     <string name="Char_Hit">{0} היכה את {1:obj}</string>
     <string name="Char_Hit_p2">{0} היכית את {1:obj}</string>
     <string name="Char_Kill">{0} הרג אותך...</string>
+    <string name="Char_StaDodged_0">התחמק</string>
     <string name="Char_StaDodged_1">התחמק</string>
     <string name="Char_StaDodged_2">התחמקה</string>
-    <string name="Char_StaDodged_0">התחמק</string>
     <string name="Char_StaFrightened">מבוהל</string>
     <string name="Char_StaMind">שכל</string>
     <string name="Char_StaParalysed">משותק</string>
@@ -526,6 +530,7 @@
     <string name="Heal_Name">ריפוי</string>
     <string name="HealerNPC_Gender">masculine</string>
     <string name="HealerNPC_Message1">טיפול חינם לכל מטייל!</string>
+    <string name="HealerNPC_Message2">חזור בכל עת שתרגיש פצוע או רעב!</string>
     <string name="HealerNPC_Name">כוהן העיירה</string>
     <string name="HealthArrow_Gender">feminine</string>
     <string name="HealthArrow_Info">קצה החץ הזה מכוסה בשיקוי ריפוי.</string>
@@ -534,11 +539,11 @@
     <string name="HealthDart_Name">חץ מרפא קטן</string>
     <string name="HeartOfDarkness_Gender">neuter</string>
     <string name="HeartOfDarkness_Name">לב החושך</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">אני מאחר, אני נורא מאחר...</string>
     <string name="Hedgehog_Info3">האם אתה אוהב תה עם ריבת פטל?</string>
     <string name="Hedgehog_Info4">קח את הפאי הזה</string>
     <string name="Hedgehog_Name">קיפוד</string>
-    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">רופא הדבר</string>
     <string name="HeroClass_Elf">אלף</string>
     <string name="HeroClass_ElfPerks_2">אלפים מתחילים עם קשת עץ משופרת וחבילת חיצים.</string>
@@ -628,8 +633,8 @@
     <string name="IceKey_Name">מפתח קרח</string>
     <string name="Ignite_Info">מדליק את התא הנבחר. ניתן להשתמש כדי לשרוף עשב, דמויות וחפצים.</string>
     <string name="Ignite_Name">הצתה</string>
-    <string name="ImpShopkeeper_Name">אימפ שאפתן</string>
     <string name="ImpShopkeeper_Gender">masculine</string>
+    <string name="ImpShopkeeper_Name">אימפ שאפתן</string>
     <string name="Imp_Cya">נתראה, %s!</string>
     <string name="Imp_Desc">אימפים הם שדים נחותים. הם אינם ידועים בכוחם או בכישרונם הקסום, אבל הם די חכמים וחברתיים. אימפים רבים מעדיפים לחיות בקרב יצורים שאינם שדים.</string>
     <string name="IncendiaryDart_Gender">masculine</string>
@@ -787,11 +792,20 @@
     <string name="Mob_Attacking">חשב את {0:obj} כמת!</string>
     <string name="Mob_GoingTo">כבר בדרך!</string>
     <string name="Mob_ItemUse">{0} משתמש ב-{1:obj}</string>
+    <string name="Mob_StaAmokStatus">{0} במצב השתוללות</string>
+    <string name="Mob_StaControlledStatus">{0} תחת שליטה מרושעת</string>
     <string name="Mob_StaFleeingStatus">{0} במצב מנוסה</string>
     <string name="Mob_StaFleeingStatus2">{0} במצב מנוסה מ-{1:obj}</string>
+    <string name="Mob_StaGuardStatus">{0} על המשמר</string>
+    <string name="Mob_StaHeroPartyStatus">{0} בעקבות הקבוצה</string>
     <string name="Mob_StaHuntingStatus">{0} במצב ציד</string>
     <string name="Mob_StaHuntingStatus2">{0} במצב ציד של {1:obj}</string>
+    <string name="Mob_StaPassiveStatus">{0} במצב רדום</string>
     <string name="Mob_StaSleepingStatus">{0} במצב שינה</string>
+    <string name="Mob_StaTerrorStatus">{0} במצב בהלה</string>
+    <string name="Mob_StaTerrorStatus2">{0} במצב בהלה מפני {1:obj}</string>
+
+    <string name="Mob_StaWanderingStatus">{0} במצב שיטוט</string>
     <string name="Mods_RestartRequired">נדרש הפעלה מחדש</string>
     <string name="Monk_Defense">הדף</string>
     <string name="Monk_Gender">masculine</string>
@@ -824,6 +838,18 @@
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">סיוט</string>
     <string name="Nightmare_Name_Objective">סיוט</string>
+    <string name="Nlg_ComboHits_one">{0} מכה קומבו!</string>
+    <string name="Nlg_ComboHits_other">{0} מכות קומבו!</string>
+    <string name="Nlg_ComboHits_two">{0} מכות קומבו!</string>
+    <string name="Nlg_Points_one">{0} נקודה</string>
+    <string name="Nlg_Points_other">{0} נקודות</string>
+    <string name="Nlg_Points_two">{0} נקודות</string>
+    <string name="Nlg_StrPoints_one">{0} נקודת כוח</string>
+    <string name="Nlg_StrPoints_other">{0} נקודות כוח</string>
+    <string name="Nlg_StrPoints_two">{0} נקודות כוח</string>
+    <string name="Nlg_Times_one">{0} פעם</string>
+    <string name="Nlg_Times_other">{0} פעמים</string>
+    <string name="Nlg_Times_two">{0} פעמיים</string>
     <string name="Ooze_Death">{0} בולע אותך...</string>
     <string name="Order_Info">בריכוז נכון, הפקודות שלך כמעט בלתי ניתנות לערעור.</string>
     <string name="Order_Name">ציווי</string>
@@ -1128,8 +1154,8 @@
     <string name="ShootInEye_Info">השתמש בכישורי הקליעה יוצאי הדופן שלך כדי לירות באויב ישר בעין, אם יש לו כמובן.</string>
     <string name="ShootInEye_Name">ירי בעין</string>
     <string name="Shopkeeper_Buy">בחר פריט לקנייה</string>
-    <string name="Shopkeeper_Name">סוחר</string>
     <string name="Shopkeeper_Gender">masculine</string>
+    <string name="Shopkeeper_Name">סוחר</string>
     <string name="Shopkeeper_SellPrompt">יש לי דברים למכור</string>
     <string name="ShortSword_ACReforge">לעצב מחדש</string>
     <string name="ShortSword_Gender">feminine</string>
@@ -2039,27 +2065,5 @@
 
 
 
-    <string name="Char_Defeat">{0} הביס את {1:obj}</string>
-    <string name="Char_Defeat_p2">{0} הבסת את {1:obj}</string>
-    <string name="Char_Defeat_f">{0} הביסה את {1:obj}</string>
-    <string name="Nlg_ComboHits_one">{0} מכה קומבו!</string>
-    <string name="Nlg_ComboHits_two">{0} מכות קומבו!</string>
-    <string name="Nlg_ComboHits_other">{0} מכות קומבו!</string>
-    <string name="Nlg_Times_one">{0} פעם</string>
-    <string name="Nlg_Times_two">{0} פעמיים</string>
-    <string name="Nlg_Points_one">{0} נקודה</string>
-    <string name="Nlg_Points_other">{0} נקודות</string>
-    <string name="Nlg_Points_two">{0} נקודות</string>
-    <string name="Nlg_StrPoints_one">{0} נקודת כוח</string>
-    <string name="Nlg_StrPoints_other">{0} נקודות כוח</string>
-    <string name="Nlg_StrPoints_two">{0} נקודות כוח</string>
-    <string name="Nlg_Times_other">{0} פעמים</string>
-    <string name="Mob_StaWanderingStatus">{0} במצב שיטוט</string>
-    <string name="Mob_StaTerrorStatus">{0} במצב בהלה</string>
-    <string name="Mob_StaPassiveStatus">{0} במצב רדום</string>
-    <string name="Mob_StaGuardStatus">{0} על המשמר</string>
-    <string name="Mob_StaHeroPartyStatus">{0} בעקבות הקבוצה</string>
-    <string name="Mob_StaAmokStatus">{0} במצב השתוללות</string>
-    <string name="Mob_StaControlledStatus">{0} תחת שליטה מרושעת</string>
-    <string name="Mob_StaTerrorStatus2">{0} במצב בהלה מפני {1:obj}</string>
+
 </resources>

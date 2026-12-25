@@ -1303,6 +1303,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Journal_Imp">Diablillo ambicioso</string>
     <string name="Journal_Librarian">Viejos códices</string>
     <string name="Journal_Librarian3">El libro de hechizos robado</string>
+    <string name="Journal_Librarian4">El libro del ritual</string>
     <string name="Journal_PlagueDoctorNPC">Doctor de la plaga</string>
     <string name="Journal_ScarecrowNPC">Espantapájaros</string>
     <string name="Journal_Statue">Estatua con vida</string>
@@ -3382,6 +3383,7 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

@@ -155,6 +155,7 @@
     <string name="BishopQuest_2_2_InProgress">أحضر لي _ثلاث بذور من زهور القمر_، يا بني. المذبح في الانتظار.</string>
     <string name="BishopQuest_2_2_Prologue">طقس التنصيب يتطلب بخوراً مباركاً بالقمر، يا بني. أحضر لي ثلاث بذور من نبات النور القمري، يتم جمعها حيث يخلد ضوء القمر في الأعماق.</string>
     <string name="BishopQuest_3_2_Prologue">حتى وحوش الظلام تستحق البركة، يا بني. أحضر لي _خفاشاً_ قمت بترويضه، وسأكرسه للنور.</string>
+    <string name="BishopQuest_AllDone">لقد سلكتَ الطريق الطويل، يا بني، والكنيسة لا تنسى. بابي مفتوح لك دائماً.</string>
     <string name="Bishop_great_bless">البركة العظمى - %d ذهب</string>
     <string name="Bishop_text">أدعو لك ليلًا ونهارًا يا بنتي.</string>
     <string name="BlackCat_AiStatus">هذه القطة تفعل أشياء قطط عادية</string>
@@ -173,10 +174,10 @@
     <string name="BlackSkull_Ressurrect">الجمجمة السوداء أقامت الوحش الميت ليخدمك!</string>
     <string name="Blacksmith_Blood1">يا إنسان! تريد أن تكون مفيدًا، أليس كذلك؟ خذ هذا المعول و_اقتل خفاشاً_ به، أحتاج دمه على رأسه. ماذا تقصد، كيف سأدفع لك؟ أنت جشع...\nحسناً، حسناً، ليس لدي مال لأدفع لك، لكن يمكنني القيام ببعض الحدادة لك. اعتبر نفسك محظوظاً، أنا الحدّاد الوحيد في الجوار.</string>
     <string name="Blacksmith_Desc">يبدو حداد الترول هذا مثل جميع الترول: إنه طويل ونحيل، وجلده يشبه الحجر في اللون والملمس. حداد الترول يعبث بأدوات صغيرة بشكل غير متناسب.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Gold1">يا إنسان! هل تريد أن تكون مفيداً، أليس كذلك؟ خذ هذا المعول واحفر لي بعض _خام الذهب الداكن_، _15 قطعة_ يجب أن تكفي. ماذا تقصد، كيف سأدفع؟ أنت جشع...\nحسناً، حسناً، ليس لدي مال لأدفع، لكن يمكنني القيام ببعض الحدادة لك. اعتبر نفسك محظوظاً، أنا الحدّاد الوحيد في الجوار.</string>
     <string name="Blacksmith_LooksBetter">عنصرك {0} يبدو أفضل الآن</string>
     <string name="Blacksmith_Name">حداد ترول</string>
-    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt3">خام الذهب الداكن. 15 قطعة. بجد، صعب كده؟</string>
     <string name="Blacksmith_Txt4">قلت إنني بحاجة لدم الخفاش على المعول. بسرعة، بسرعة!</string>
     <string name="Blacksmith_Verify3">أحتاج لمعرفة ما أعمل عليه، حددهما أولاً!</string>
@@ -293,8 +294,8 @@
     <string name="Char_StaAmok">هائج</string>
     <string name="Char_StaBleeding">نزيف</string>
     <string name="Char_StaCrippled">معاق</string>
-    <string name="Char_StaDodged_2">تجنبت</string>
     <string name="Char_StaDodged_0">تجنبت</string>
+    <string name="Char_StaDodged_2">تجنبت</string>
     <string name="Char_StaFrightened">مرعوب</string>
     <string name="Char_StaMind">عقل</string>
     <string name="Char_StaParalysed">مشلول</string>
@@ -827,10 +828,19 @@
     <string name="Mob_ItemUse">{0} يستخدم {1:obj}</string>
     <string name="Mob_PetDied">مات حيوانك الأليف: {0}</string>
     <string name="Mob_StaAmokStatus">هذا {0} في حالة هياج</string>
+    <string name="Mob_StaControlledStatus">{0} تحت سيطرة قوى شريرة</string>
     <string name="Mob_StaFleeingStatus">{0} في حالة هروب</string>
     <string name="Mob_StaFleeingStatus2">{0} في حالة هروب من {1:obj}</string>
+    <string name="Mob_StaGuardStatus">{0} على الحراسة</string>
+    <string name="Mob_StaHeroPartyStatus">{0} في صف المجموعة</string>
     <string name="Mob_StaHuntingStatus">{0} في حالة مطاردة</string>
+    <string name="Mob_StaHuntingStatus2">{0} في مطاردة {1:obj}</string>
+    <string name="Mob_StaPassiveStatus">{0} في حالة خمول</string>
     <string name="Mob_StaSleepingStatus">{0} في حالة نوم</string>
+    <string name="Mob_StaTerrorStatus">{0} في حالة ذعر</string>
+    <string name="Mob_StaTerrorStatus2">{0} في حالة ذعر من {1:obj}</string>
+
+    <string name="Mob_StaWanderingStatus">{0} في حالة تجوال</string>
     <string name="Mods_AuthorEmail">بريد المؤلف الإلكتروني:</string>
     <string name="Mods_Disclaimer">يتم إنشاء المودات من قبل اللاعبين للاعبين.\n\nقد تغير المودات طريقة اللعب بطرق غير متوقعة أو غريبة، لقد تم تحذيرك!\n\nفريق NYRDS غير مسؤول بأي شكل من الأشكال عن محتوى المودات أو جودتها أو استقرارها.\n\nقم بتحميلها على مسؤوليتك الخاصة واستمتع!</string>
     <string name="Mods_RestartRequired">مطلوب إعادة تشغيل</string>
@@ -857,6 +867,30 @@
     <string name="NeutralKing_Hostile">الملك ينقلب عليك!</string>
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">كابوس</string>
+    <string name="Nlg_ComboHits_few">ضربات</string>
+    <string name="Nlg_ComboHits_many">ضربة</string>
+    <string name="Nlg_ComboHits_one">ضربة</string>
+    <string name="Nlg_ComboHits_other">ضربة</string>
+    <string name="Nlg_ComboHits_two">ضربتان</string>
+    <string name="Nlg_ComboHits_zero">ضربة</string>
+    <string name="Nlg_Points_few">{0} نقاط</string>
+    <string name="Nlg_Points_many">{0} نقطة</string>
+    <string name="Nlg_Points_one">{0} نقطة</string>
+    <string name="Nlg_Points_other">{0} نقطة</string>
+    <string name="Nlg_Points_two">{0} نقطتان</string>
+    <string name="Nlg_Points_zero">{0} نقطة</string>
+    <string name="Nlg_StrPoints_few">{0} نقاط قوة</string>
+    <string name="Nlg_StrPoints_many">{0} نقطة قوة</string>
+    <string name="Nlg_StrPoints_one">{0} نقطة قوة</string>
+    <string name="Nlg_StrPoints_other">{0} نقطة قوة</string>
+    <string name="Nlg_StrPoints_two">{0} نقطتا قوة</string>
+    <string name="Nlg_StrPoints_zero">{0} نقطة قوة</string>
+    <string name="Nlg_Times_few">{0} مرات</string>
+    <string name="Nlg_Times_many">{0} مرة</string>
+    <string name="Nlg_Times_one">{0} مرة</string>
+    <string name="Nlg_Times_other">{0} مرة</string>
+    <string name="Nlg_Times_two">{0} مرتان</string>
+    <string name="Nlg_Times_zero">{0} مرة</string>
     <string name="No_Valid_Cell">لا توجد خلية مناسبة قريبة.</string>
     <string name="OozeBuff_Info">الطين الكاوي يأكل اللحم!</string>
     <string name="OozeBuff_Name">طين كاوي</string>
@@ -1732,36 +1766,4 @@
 
 
 
-    <string name="Nlg_Points_zero">{0} نقطة</string>
-    <string name="Nlg_Points_one">{0} نقطة</string>
-    <string name="Nlg_Points_two">{0} نقطتان</string>
-    <string name="Nlg_Points_few">{0} نقاط</string>
-    <string name="Nlg_Points_many">{0} نقطة</string>
-    <string name="Nlg_Points_other">{0} نقطة</string>
-    <string name="Nlg_StrPoints_zero">{0} نقطة قوة</string>
-    <string name="Nlg_StrPoints_one">{0} نقطة قوة</string>
-    <string name="Nlg_StrPoints_two">{0} نقطتا قوة</string>
-    <string name="Nlg_StrPoints_few">{0} نقاط قوة</string>
-    <string name="Nlg_StrPoints_many">{0} نقطة قوة</string>
-    <string name="Nlg_StrPoints_other">{0} نقطة قوة</string>
-    <string name="Nlg_ComboHits_zero">ضربة</string>
-    <string name="Nlg_ComboHits_one">ضربة</string>
-    <string name="Nlg_ComboHits_two">ضربتان</string>
-    <string name="Nlg_ComboHits_few">ضربات</string>
-    <string name="Nlg_ComboHits_many">ضربة</string>
-    <string name="Nlg_ComboHits_other">ضربة</string>
-    <string name="Nlg_Times_few">{0} مرات</string>
-    <string name="Nlg_Times_many">{0} مرة</string>
-    <string name="Nlg_Times_one">{0} مرة</string>
-    <string name="Nlg_Times_other">{0} مرة</string>
-    <string name="Nlg_Times_two">{0} مرتان</string>
-    <string name="Nlg_Times_zero">{0} مرة</string>
-    <string name="Mob_StaWanderingStatus">{0} في حالة تجوال</string>
-    <string name="Mob_StaTerrorStatus">{0} في حالة ذعر</string>
-    <string name="Mob_StaPassiveStatus">{0} في حالة خمول</string>
-    <string name="Mob_StaGuardStatus">{0} على الحراسة</string>
-    <string name="Mob_StaHeroPartyStatus">{0} في صف المجموعة</string>
-    <string name="Mob_StaControlledStatus">{0} تحت سيطرة قوى شريرة</string>
-    <string name="Mob_StaHuntingStatus2">{0} في مطاردة {1:obj}</string>
-    <string name="Mob_StaTerrorStatus2">{0} في حالة ذعر من {1:obj}</string>
 </resources>
