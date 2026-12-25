@@ -784,6 +784,38 @@ text it converts, and accepts the repo root positionally (running it with no
 argument used to silently treat its own script path as the root and do
 nothing).
 
+## The gap-fill round (bd yrbo, 2026-12-25)
+
+`tools/nlg_gap_list.py` measured 540 gaps (stored form absent or equal to the
+nominative, per language, per promised role): el Indef x167, it x54, de
+Indef+Dat x52 each, nl x52, es/fr/pt-rBR x51 each, ru/uk Gen x4, pl Gen x2.
+The designed runner (`nlg_gap_iteration.sh`) drives the qwen CLI, which
+started refusing with 403 "Access denied by security policy" (the outage
+family of bd ssf5), so the round ran as a hand-authored pass: every row was
+judged from the LOCALIZED name and inserted through the guided path
+(`insert_translated_string.py --nlg-forms`). 517 fills in 9 locales:
+
+- de: 50 Indef + 50 Dat for the item kinds that never got articles - gender
+  from the German head noun (der Pfeil / eine Streitaxt), weak dative
+  adjective endings ("einer verstärkten Armbrust"), the n-declension
+  ("einem Soziologen");
+- el: 162 Indef - μια/ένα/ένας by the head noun's gender (μια νυχτερίδα
+  βαμπίρ - the head noun is feminine even over the en-masculine token);
+- fr/it/es/pt-rBR/nl: 50-53 Indef each, with the elisions the languages ask
+  (un'ascia, un'ape, un hacha, uno shuriken; nl has one form, een, for
+  de/het alike);
+- ru/uk: the one declinable genitive each (кусаригамы / касурігами).
+
+23 gaps remain by design and are correct as they are: proper names
+(Yog-Dzewa, Tengu, DM-300, Goo), a plural-only name (YogsTeeth) and
+indeclinables whose form would equal the nominative (zombie) - the runtime
+nominative fallback is exactly right there, and the insert tool refuses a
+no-op form. Acceptance held: under 50, all four gates green, sweep
+hard-green 22/22, and the inserted rows spot-checked against the
+pre-existing same-locale conventions. One batch row was mis-addressed (the
+Dutch Boomerang Indef landed in values-de) and was caught and removed in
+the same round.
+
 
 
 [GF](https://www.grammaticalframework.org/) (abstract grammar + per-language
