@@ -430,6 +430,7 @@ public abstract class Level implements Bundlable {
 		return mobsToNextLevel;
 	}
 
+	@LuaInterface
 	public enum Feeling {
 		NONE, CHASM, WATER, GRASS, UNDEFINED
 	}
@@ -445,7 +446,6 @@ public abstract class Level implements Bundlable {
 		return width;
 	}
 
-	@Getter
     protected int width  = 32;
 	@Getter
     protected int height = 32;

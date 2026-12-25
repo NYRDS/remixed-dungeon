@@ -19,6 +19,7 @@ import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.Window;
+import com.nyrds.LuaInterface;
 
 /**
  * Shown when the user picks a language whose translation pack is not
@@ -27,6 +28,7 @@ import com.watabou.pixeldungeon.ui.Window;
  * in English until a pack is applied - the built-in menu still shows the
  * minimal shipped localization.
  */
+@LuaInterface
 public class WndTranslationLoad extends Window implements DownloadStateListener.IDownloadComplete, UnzipStateListener {
 
     private static final int BUTTON_HEIGHT = 18;

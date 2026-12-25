@@ -74,8 +74,9 @@ sourceSets {
     }
 }
 
-// Configure Lombok for val/var support in HTML build
+// Suppress annotation processor warnings (TimeTrackingProcessor version, Lombok options)
 compileJava {
+    options.compilerArgs << '-Xlint:-options'
     options.compilerArgs << '-Alombok.val.allowed=true'
     options.compilerArgs << '-Alombok.var.allowed=true'
 }
@@ -91,6 +92,9 @@ tasks.register('generateBuildConfig') {
         buildConfigFile.text = """
         package com.nyrds.pixeldungeon.ml;
 
+        import com.nyrds.LuaInterface;
+
+        @LuaInterface
         public class BuildConfig {
             public static final boolean DEBUG = ${debug};
             public static final String SAVES_PATH = "./saves/";

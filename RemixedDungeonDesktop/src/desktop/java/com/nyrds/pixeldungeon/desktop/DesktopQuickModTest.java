@@ -10,6 +10,13 @@ import java.nio.file.Paths;
 
 public class DesktopQuickModTest {
     public static void main (String[] arg) {
+        // Initialize BuildConfig with command line arguments
+        com.nyrds.pixeldungeon.ml.BuildConfig.init(arg);
+
+        // Initialize LuaSandbox file logging for Desktop
+        File logDir = new File(System.getProperty("user.dir"));
+        com.nyrds.lua.LuaSandbox.initDesktopFileLogging(logDir);
+
         // Clear the log file on start
         clearLogFile();
         

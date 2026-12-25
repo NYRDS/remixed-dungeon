@@ -1,5 +1,6 @@
 package com.nyrds.platform.storage;
 
+import com.nyrds.LuaInterface;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -10,6 +11,7 @@ import org.hjson.JsonObject;
 import org.hjson.JsonValue;
 import org.hjson.Stringify;
 
+@LuaInterface
 public enum Preferences {
 
 	INSTANCE;

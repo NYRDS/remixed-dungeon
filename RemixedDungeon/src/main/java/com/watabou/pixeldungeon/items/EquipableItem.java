@@ -318,7 +318,6 @@ public class EquipableItem extends Item implements UnknownItem {
 
 	private int hitsToKnow = 20;
 
-	@Getter
 	@Packable
 	public Enchantment enchantment;
 

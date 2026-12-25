@@ -2,6 +2,7 @@ package com.nyrds.pixeldungeon.desktop;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+import java.io.File;
 
 /**
  * Launcher that runs the game with a specific mod for a given number of turns
@@ -9,6 +10,13 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 public class RunModForTurnsLauncher {
 
     public static void main(String[] args) {
+        // Initialize BuildConfig with command line arguments
+        com.nyrds.pixeldungeon.ml.BuildConfig.init(args);
+
+        // Initialize LuaSandbox file logging for Desktop
+        File logDir = new File(System.getProperty("user.dir"));
+        com.nyrds.lua.LuaSandbox.initDesktopFileLogging(logDir);
+
         String modName = "Remixed"; // Default mod
         int maxTurns = 0; // Default: run indefinitely
         String levelClass = null; // Default: use the default level sequence
@@ -43,7 +51,7 @@ public class RunModForTurnsLauncher {
         cfg.setTitle("Remixed Pixel Dungeon - Turn Limited Runner");
         cfg.setBackBufferConfig(8, 8, 8, 8, 16, 0, 0);
         cfg.setForegroundFPS(60);
-        cfg.setWindowedMode(1, 1); // Minimal window size for headless operation
+        cfg.setWindowedMode(800, 600); // GL operations need non-zero dimensions
         cfg.setResizable(false);
         cfg.enableGLDebugOutput(true, System.err);
 

@@ -44,6 +44,7 @@ public class Badges {
 		}
 	}
 
+	@LuaInterface
 	public enum Badge {
 		MONSTERS_SLAIN_1(R.string.Badges_MonsterSlain1, 0),
 		MONSTERS_SLAIN_2(R.string.Badges_MonsterSlain2, 1),

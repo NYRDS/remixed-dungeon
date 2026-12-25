@@ -17,10 +17,9 @@ project.ext {
 }
 
 java {
-    // :processor (lua-interface annotationProcessor) is VERSION_11 since the
-    // html-port merge; a Java 10 consumer cannot resolve it
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    // TeaVM 0.15.x artifacts are Java-17 bytecode; :processor (VERSION_11) is consumable from 17
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 application {
@@ -89,6 +88,9 @@ tasks.register('generateBuildConfig') {
         buildConfigFile.text = """
         package com.nyrds.pixeldungeon.ml;
 
+        import com.nyrds.LuaInterface;
+
+        @LuaInterface
         public class BuildConfig {
             public static boolean DEBUG = ${debug};
             public static final String SAVES_PATH = "./saves/";

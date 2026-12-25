@@ -6,14 +6,14 @@ import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.platform.game.QuickModTest;
 import com.nyrds.platform.storage.SaveIO;
 import com.nyrds.util.ModdingMode;
-import com.watabou.noosa.Scene;
-import com.watabou.pixeldungeon.actors.Actor;
-import com.watabou.pixeldungeon.scenes.TitleScene;
-import com.watabou.pixeldungeon.utils.GLog;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import com.watabou.noosa.Scene;
+import com.watabou.pixeldungeon.actors.Actor;
+import com.watabou.pixeldungeon.scenes.TitleScene;
+import com.watabou.pixeldungeon.utils.GLog;
 
 /**
  * A headless game runner that runs the game for a specified number of turns before terminating
@@ -46,9 +46,15 @@ public class HeadlessTurnLimitedGame extends QuickModTest {
     public void create() {
         super.create();
 
-        // Set scene mode to run levels test and select the mod after LibGDX is initialized
-        Scene.setMode(Scene.LEVELS_TEST);
+        // Initialize LuaSandbox file logging for Desktop
+        File logDir = new File(System.getProperty("user.dir"));
+        com.nyrds.lua.LuaSandbox.initDesktopFileLogging(logDir);
+
+        // Select mod before LibGDX fully initializes (needed for asset loading)
         ModdingMode.selectMod(modName);
+
+        // Scene mode is set in resume() after LibGDX is ready
+        // Scene.setMode(Scene.LEVELS_TEST);
 
         // Wait for the game to be fully initialized before proceeding
         GameLoop.pushUiTask(() -> {
@@ -221,6 +227,9 @@ public class HeadlessTurnLimitedGame extends QuickModTest {
      * Main method to run the headless turn-limited game
      */
     public static void main(String[] args) {
+        // Initialize BuildConfig with command line arguments
+        com.nyrds.pixeldungeon.ml.BuildConfig.init(args);
+
         String modName = "Remixed"; // Default mod
         int maxTurns = 0; // Default: run indefinitely
 
