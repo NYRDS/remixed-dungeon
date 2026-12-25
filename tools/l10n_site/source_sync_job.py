@@ -118,11 +118,22 @@ def main():
             args.site.rstrip("/") + "/mcp", data=body,
             headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=600) as r:
-            out = json.loads(r.read().decode("utf-8")).get("result", {})
+            resp = json.loads(r.read().decode("utf-8"))
+            if resp.get("error"):
+                raise RuntimeError(f"site refused the sync: {resp['error']}")
+            out = resp.get("result", {})
     else:
         req = urllib.request.Request(url)
         with urllib.request.urlopen(req, timeout=300) as r:
             out = json.loads(r.read().decode("utf-8"))
+    if cache_path:
+        # remember what the site has now received: the next run's diff baseline
+        os.makedirs(os.path.dirname(os.path.abspath(cache_path)), exist_ok=True)
+        merged = {lang: dict(values) for lang, values in current.items()}
+        for lang, values in diff.items():
+            merged.setdefault(lang, {}).update(values)
+        with open(cache_path, "w", encoding="utf-8") as f:
+            json.dump(merged, f, ensure_ascii=False)
     print(f"synced at {commit[:10]}: {json.dumps(out, ensure_ascii=False)}")
     return 0
 

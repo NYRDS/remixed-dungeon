@@ -79,7 +79,7 @@ def main():
 
     while True:
         try:
-            q = http_json(args.site, "/api/spell_queue",
+            q = http_json(args.site.rstrip("/") + "/api/spell_queue",
                           {"limit": args.limit, "token": args.token})
             items = q.get("queue", [])
         except Exception as e:  # noqa: BLE001
@@ -102,7 +102,7 @@ def main():
                     findings = [{"check": "spell", "severity": "info",
                                  "message": f"LanguageTool unreachable: {e}"}]
             try:
-                http_json(args.site, "/api/spell_report",
+                http_json(args.site.rstrip("/") + "/api/spell_report",
                           {"variant": variant, "token": args.token,
                            "findings": json.dumps(findings, ensure_ascii=False)})
                 print(f"{lang}/{key} {variant[:10]}: {len(findings)} findings")

@@ -866,7 +866,7 @@ def do_source_sync(store, params, ident):
             if fam_row is None:
                 # a brand-new key: missing units in all other locales
                 fam = classify_fresh(key, text)
-                conn.execute("INSERT INTO keys VALUES(?,?,?,?,?,?,?,?,?)",
+                conn.execute("INSERT INTO keys VALUES(?,?,?,?,?,?,?,?)",
                              (key, fam, checks.surface_of(key, text), None, 0,
                               "derived", None, nlg_keys.FAMILY_HELP.get(fam, "")))
                 new_keys.append(key)
@@ -1061,20 +1061,29 @@ def render_preview(store, key, lang, text=None):
             samples.append({"sample": sentence,
                             "args": f"{HERO} -> {st['name']} ({st['gender'] or '?'})",
                             "finding": ""})
-        for n in STANDIN_COUNTS:
-            def replc(m):
-                idx, role = int(m.group(1)), m.group(2)
-                if role and role.startswith("#"):
-                    pt = plural_text(store, lang, role[1:], n)
-                    if pt is None:
-                        findings.add(f"missing_{role[1:]}_{plural_category(lang, n)}")
-                        return f"{{{idx}}}"
-                    return pt
-                return str(n) if idx else HERO
-            sentence = SLOT_RE.sub(replc, src)
-            if SLOT_RE.search(sentence):
-                findings.add("unfilled_slot")
-            samples.append({"sample": sentence, "args": f"count={n}", "finding": ""})
+        has_count = any(m.group(2) and m.group(2).startswith("#")
+                        for m in SLOT_RE.finditer(src))
+        if has_count:
+            for n in STANDIN_COUNTS:
+                def replc(m, n=n):
+                    idx, role = int(m.group(1)), m.group(2)
+                    if role and role.startswith("#"):
+                        pt = plural_text(store, lang, role[1:], n)
+                        if pt is None:
+                            findings.add(f"missing_{role[1:]}_{plural_category(lang, n)}")
+                            return f"{{{idx}}}"
+                        return pt
+                    if idx == 0:
+                        return HERO
+                    target = kinds[n % len(kinds)]
+                    if role == "gen":
+                        return target["forms"]["Gen"]
+                    return target["name"]
+                sentence = SLOT_RE.sub(replc, src)
+                if SLOT_RE.search(sentence):
+                    findings.add("unfilled_slot")
+                samples.append({"sample": sentence, "args": f"count={n}",
+                                "finding": ""})
         return [{"sample": s["sample"], "args": s["args"],
                  "finding": ", ".join(sorted(findings))} if s["finding"] == "" else s
                 for s in samples]
@@ -1315,7 +1324,7 @@ def fmt_px(w, limit):
     over = " class=over" if w > limit else ""
     color = "" if w <= limit else " class=err"
     return (f"<span class=meter><i{over} style=\"width:{pct}%\"></i></span> "
-            f"<span{color}>{w}px/{limit}px</span>")
+            f"<span{color}>{w}px / limit {limit}px</span>")
 
 
 # ---------------------------------------------------------------- pages
@@ -1584,7 +1593,7 @@ API is <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENT
     body = f"""
 <p><code>{esc(key)}</code> {status_badge}
 <span class=badge>{esc(fam)}</span> <span class=badge>{esc(surface)}</span>
-width: {fmt_px(wf(acc_text or ''), limit) if limit is not None else wf(acc_text or '')}px
+width: {fmt_px(wf(acc_text or ''), limit) if limit is not None else str(wf(acc_text or '')) + 'px'}
 ({esc(origin)})</p>
 {help_html}{stale_note}
 <h2>source and reference</h2>
@@ -2402,8 +2411,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get("Content-Length", 0))
-            if length > 1 << 20:
-                raise ApiError(413, "too_large", "1MB max")
+            if length > 16 << 20:
+                raise ApiError(413, "too_large", "16MB max (a full snapshot "
+                              "of 22 locales gzips to ~2MB)")
             raw = self.rfile.read(length).decode("utf-8")
             req = json.loads(raw)
             method = req.get("method", "")

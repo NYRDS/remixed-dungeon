@@ -77,6 +77,34 @@ def parse_spans(xml_bytes):
     return spans
 
 
+def parse_entries(xml_bytes):
+    """{name: text} with multi-line entries handled (expat, like the site's
+    importer; the line regex only ever saw single-line entries)."""
+    out = {}
+    state = {"name": None, "parts": []}
+
+    def s_start(name, attrs):
+        if name == "string":
+            state["name"] = attrs.get("name")
+            state["parts"] = []
+
+    def s_end(name):
+        if name == "string" and state["name"] is not None:
+            out[state["name"]] = "".join(state["parts"])
+            state["name"] = None
+
+    def s_data(data):
+        if state["name"] is not None:
+            state["parts"].append(data)
+
+    p = xml.parsers.expat.ParserCreate()
+    p.StartElementHandler = s_start
+    p.EndElementHandler = s_end
+    p.CharacterDataHandler = s_data
+    p.Parse(xml_bytes, True)
+    return out
+
+
 def entry_text(name, body, indent="    "):
     body = body.replace("&", "&amp;").replace("<", "&lt;")
     return f'{indent}<string name="{name}">{body}</string>'
@@ -222,11 +250,7 @@ def main():
                 continue
             with open(path, "rb") as f:
                 current = f.read()
-            git_state = {}
-            for ln in current.decode("utf-8").split("\n"):
-                m = ENTRY_RE.match(ln)
-                if m:
-                    git_state[m.group("name")] = xml_unescape(m.group("body"))
+            git_state = parse_entries(current)
             changed = {k: v for k, v in accepted.items() if git_state.get(k) != v}
             if not changed:
                 log(f"{lang}: in sync ({len(accepted)} strings)")
