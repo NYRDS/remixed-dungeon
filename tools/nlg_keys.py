@@ -177,12 +177,15 @@ def agreement_suffix(key):
 
 def applicable(lang, key):
     """Whether this variant key is work the locale's grammar can carry - used
-    by the work selectors, NOT by the validator (a present variant is always
-    reachable through the closest-first lookup; a locale may gender-agree any
-    hero-directed sentence, fr 'ma fille' over a feminine hero). Only two
-    shapes are never work: _pl (nobody declares it yet - the sweep reports
-    the day one lands) and _p2 where the language does not conjugate by
-    person."""
+    by the work selectors, the validator and the missing-strings census.
+    Three shapes are never work: _pl (nobody declares it yet - the sweep
+    reports the day one lands), _p2 where the language does not conjugate by
+    person, and a gender suffix (_m/_f/_n) the language does not mark on a
+    past-tense subject (bd walh.4, Mike ruling 2026-12-26: the 17 genderless
+    locales must not carry phantom agreement units - the base sentence covers
+    them; ar/he mark only the feminine). A variant already PRESENT in a
+    locale's data is never touched by this: the runtime's closest-first
+    lookup reaches whatever the data ships."""
     if lang == "en":
         return True   # the default locale decides what ships everywhere
     suffix = agreement_suffix(key)
@@ -190,6 +193,11 @@ def applicable(lang, key):
         return False
     if "p2" in suffix and lang not in P2_LANGUAGES:
         return False
+    genders = [s for s in suffix if s in ("m", "f", "n")]
+    if genders:
+        marks = GENDERED_LANGUAGES.get(lang)
+        if marks is None or not all(g in marks for g in genders):
+            return False
     return True
 
 

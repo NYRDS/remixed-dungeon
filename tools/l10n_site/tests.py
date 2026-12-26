@@ -76,6 +76,7 @@ def scratch_repo(tmp):
         ("ru", ('<string name="Char_Hit">{0} ударил {1:obj}</string>\n'
                 '<string name="Rat_Name">крыса</string>\n'
                 '<string name="AC_Kick">Пнуть</string>\n')),
+        ("el", '<string name="AC_Kick">Λάκτισμα</string>\n'),
     ):
         d = os.path.join(res, "values-" + lang)
         os.makedirs(d)
@@ -242,7 +243,7 @@ def main():
         # ---- read surfaces ----
         st, hd, body = get(port, "/api/stats")
         stats = json.loads(body)
-        check("stats 3 locales", st == 200 and len(stats["locales"]) == 3)
+        check("stats 4 locales", st == 200 and len(stats["locales"]) == 4)
         ru = next(x for x in stats["locales"] if x["locale"] == "ru")
         check("ru accepted >= 3", ru["accepted"] >= 3, ru)
 
@@ -795,6 +796,226 @@ def main():
         w = json.loads(body)
         check("work key filter", all("Rat_Name_Gen" == x["key"] for x in w["units"]) and
               w["count"] >= 1, json.dumps(w)[:150])
+
+        # ---- round-2 qa fixes (bd walh, rpd-l10n-qa-0.1.0 r3-r7) ----
+        # el script test: Greek is detected (bd walh.1 - the range was a
+        # literal without brackets and EVERY Greek proposal failed)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "el", "text": "Μετάφραση",
+            "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("el script: greek clean", r.get("verdict") == "clean",
+              json.dumps(r.get("report"), ensure_ascii=False)[:600])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "el", "text": "Translation",
+            "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("el script: latin refused", any(
+            f["check"] == "script_test" and f["severity"] == "error"
+            for f in r["report"]["findings"]), body[:300])
+
+        # N1: a dry run does not consume the request_id (bd walh.2)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "ru", "text": "Простой пример.",
+            "dry_run": "1", "request_id": "walh-n1", "token": vetted_token})
+        r = json.loads(body)
+        check("dry run answers, not stored", r.get("dry_run") is True and
+              r.get("stored") is False, body[:200])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "ru", "text": "Простой пример.",
+            "request_id": "walh-n1", "token": vetted_token})
+        r = json.loads(body)
+        check("real submit with the dry id stores", r.get("stored") is True and
+              r.get("replay") is None, body[:200])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "ru", "text": "Простой пример.",
+            "request_id": "walh-n1", "token": vetted_token})
+        r = json.loads(body)
+        check("retry carries replay:true", r.get("replay") is True and
+              r.get("stored") is True, body[:200])
+
+        # T1: profile + covered (bd walh.4, Mike ruling 2026-12-26)
+        st, _, body = get(port, "/api/work", {"lang": "de", "status": "missing",
+                                              "family": "agreement_variant"})
+        w = json.loads(body)
+        check("de agreement queue empty (profile)", w["total"] == 0, w["total"])
+        st, _, body = get(port, "/api/stats")
+        stats2 = json.loads(body)
+        de = next(x for x in stats2["locales"] if x["locale"] == "de")
+        check("de stats count covered", (de.get("covered") or 0) >= 2, de)
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_m", "lang": "de"})
+        u = json.loads(body)
+        check("de Char_Hit_m covered + carried:false",
+              u["status"] == "covered" and u.get("carried") is False,
+              u["status"] + "/" + str(u.get("carried")))
+        st, _, body = get(port, "/api/propose", {
+            "key": "Char_Hit_m", "lang": "ru", "text": "{0} ударил {1:obj}",
+            "mode": "agreement", "kind": "edit", "token": vetted_token})
+        r = json.loads(body)
+        check("ru _m==base stores covered", r.get("covered") is True and
+              r.get("verdict") == "clean", body[:300])
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_m", "lang": "ru"})
+        check("ru Char_Hit_m unit covered",
+              json.loads(body)["status"] == "covered")
+        st, _, body = get(port, "/api/work", {"lang": "ru", "status": "missing",
+                                              "family": "agreement_variant"})
+        w = json.loads(body)
+        check("ru agreement queue only _f left", w["total"] == 1 and
+              w["units"] and w["units"][0]["key"] == "Char_Hit_f",
+              json.dumps(w)[:150])
+
+        # T8: pending markers in the work queue (bd walh.5)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Char_Hit_f", "lang": "ru", "text": "{0} ударила {1:obj}",
+            "mode": "agreement", "token": pending_token,
+            "request_id": "walh-t8"})
+        r = json.loads(body)
+        check("pending identity proposes _f", r.get("stored") is True,
+              body[:200])
+        st, _, body = get(port, "/api/work", {"lang": "ru", "status": "missing"})
+        w = json.loads(body)
+        frow = next((x for x in w["units"] if x["key"] == "Char_Hit_f"), {})
+        check("work queue carries pending count", frow.get("pending") == 1 and
+              w.get("with_pending", 0) >= 1, json.dumps(w)[:300])
+        st, _, body = get(port, "/api/work", {"lang": "ru", "status": "missing",
+                                              "pending": "1"})
+        w = json.loads(body)
+        check("pending=1 filter", any(x["key"] == "Char_Hit_f" for x in w["units"])
+              and all(x["pending"] > 0 for x in w["units"]), json.dumps(w)[:150])
+
+        # T9: proposal events in the activity feed (bd walh.5)
+        st, _, body = get(port, "/api/activity")
+        acts = json.loads(body)["events"]
+        check("activity has proposal events",
+              any(e["kind"] == "proposal" for e in acts))
+        check("activity has covered events",
+              any(e["kind"] == "covered" for e in acts))
+
+        # T5: pending proposals are searchable (bd walh.3)
+        st, _, body = get(port, "/api/search", {"q": "ударила", "lang": "ru"})
+        sr = json.loads(body)
+        pend_hits = [x for x in sr["results"] if x["key"] == "Char_Hit_f"]
+        check("pending proposal searchable", pend_hits and
+              pend_hits[0]["status"] == "pending" and
+              pend_hits[0]["author"] == "newcomer", json.dumps(sr)[:300])
+
+        # N2: zero-match search is fast, % is a literal (bd walh.3)
+        t0 = time.time()
+        st, _, body = get(port, "/api/search", {"q": "zzzzqqq"})
+        dt = time.time() - t0
+        sr = json.loads(body)
+        check("zero-match search fast", sr["count"] == 0 and dt < 5.0,
+              f"{dt:.1f}s")
+        st, _, body = get(port, "/api/search", {"q": "%"})
+        sr = json.loads(body)
+        check("% matches literally only", sr["count"] == 0,
+              json.dumps(sr)[:200])
+
+        # N5: rate visibility + dry runs are free (bd walh.6)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Wnd_Title_Btn", "lang": "ru", "text": "нажми 1",
+            "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        rem_after_dry = (r.get("rate") or {}).get("remaining")
+        st, _, body = get(port, "/api/propose", {
+            "key": "Wnd_Title_Btn", "lang": "ru", "text": "нажми 2",
+            "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("dry runs free: remaining unchanged", rem_after_dry is not None
+              and r.get("rate", {}).get("remaining") == rem_after_dry
+              and rem_after_dry > 0, f"{rem_after_dry} -> {r.get('rate')}")
+        st, _, body = get(port, "/api/propose", {
+            "key": "Wnd_Title_Btn", "lang": "ru", "text": "нажми 3",
+            "token": pending_token})
+        r = json.loads(body)
+        check("real submit carries rate info",
+              isinstance(r.get("rate"), dict) and
+              r["rate"].get("remaining", 0) >= 0 and
+              r["rate"].get("limit", 0) > 0, str(r.get("rate")))
+        # 429 visibility on the identity door (5/h per ip)
+        id_codes = []
+        for i in range(7):
+            st4, hd4, body4 = get(port, "/api/identity", {"name": f"ratetest{i}"})
+            id_codes.append((st4, hd4.get("Retry-After"), body4))
+        last = id_codes[-1]
+        check("identity 429 carries Retry-After", last[0] == 429 and
+              last[1] is not None and '"retry_after"' in last[2],
+              str(last[:2]) + last[2][:120])
+
+        # keys index (bd walh.8): every key reachable, paginated, searchable
+        st, _, body = get(port, "/api/keys", {"limit": "5"})
+        kr = json.loads(body)
+        check("keys index paginates", kr["total"] >= 11 and kr["count"] == 5
+              and kr["has_more"] is True, json.dumps(kr)[:150])
+        st, _, body = get(port, "/api/keys", {"q": "Char_Hit"})
+        kr = json.loads(body)
+        check("keys search by key", kr["total"] >= 3 and
+              all("Char_Hit" in x["key"] for x in kr["keys"]),
+              json.dumps(kr)[:150])
+        st, _, body = get(port, "/api/keys", {"lang": "de", "q": "Char_Hit_m"})
+        kr = json.loads(body)
+        row = kr["keys"][0]
+        check("keys row carries locale status + context",
+              row["status"] == "covered" and row["context"]["summary"],
+              json.dumps(row)[:200])
+        st, _, body = get(port, "/keys", {"q": "Rat"})
+        check("keys page html", st == 200 and "Rat_Name" in body, body[:120])
+        st, _, body = get(port, "/keys", {"format": "json"})
+        check("keys page json", st == 200 and json.loads(body).get("keys"))
+
+        # game context per key (bd walh.9)
+        st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
+        u = json.loads(body)
+        check("unit context: action button", any("action button" in s
+              for s in u["context"]["summary"]), json.dumps(u.get("context")))
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Name", "lang": "ru"})
+        u = json.loads(body)
+        check("unit context: entity kind detected",
+              u["context"]["kind"] == "Rat" and
+              "Rat_" in (u["context"]["kind_link"] or ""),
+              json.dumps(u.get("context")))
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Name_Gen", "lang": "de"})
+        u = json.loads(body)
+        check("stored form base_text localized",
+              u["base"] == "Rat_Name" and u["base_text"] == "rat" and
+              u["base_text_lang"] == "Ratte",
+              json.dumps([u.get("base"), u.get("base_text_lang")]))
+
+        # withdraw (bd walh.7/N6): the author withdraws a pending proposal
+        st, _, body = get(port, "/api/propose", {
+            "key": "Wnd_Title_Btn", "lang": "ru", "text": "нажми 4",
+            "token": pending_token, "request_id": "walh-wd"})
+        var2 = json.loads(body).get("variant")
+        st, _, body = get(port, "/api/withdraw", {
+            "key": "Wnd_Title_Btn", "lang": "ru", "variant": var2,
+            "token": vetted_token})
+        check("withdraw needs the author",
+              json.loads(body).get("error") == "not_author", body[:120])
+        st, _, body = get(port, "/api/withdraw", {
+            "key": "Wnd_Title_Btn", "lang": "ru", "variant": var2,
+            "token": pending_token})
+        check("author withdraws",
+              json.loads(body).get("withdrawn") == var2, body[:150])
+        st, _, body = get(port, "/api/history",
+                          {"key": "Wnd_Title_Btn", "lang": "ru"})
+        h = json.loads(body)
+        check("withdrawn stays in history",
+              any(v["hash"] == var2 and v["status"] == "withdrawn"
+                  for v in h["variants"]))
+
+        # MCP notifications answer 202 with no body (bd walh.6/N7)
+        st2, resp2 = post_json(port, "/mcp", {
+            "jsonrpc": "2.0", "method": "notifications/initialized"})
+        check("mcp notification 202 no body", st2 == 202 and resp2 == {},
+              (st2, resp2))
+        st, _, body = get(port, "/openapi.json")
+        check("version 0.2.0",
+              json.loads(body)["info"]["version"] == "0.2.0")
+
+        # wrong-token sign-in says so (bd walh.7, qa round 7)
+        st, _, body = get(port, "/identity", {"token": "deadbeefdeadbeef"})
+        check("invalid token message", st == 200 and "invalid token" in body,
+              body[:150])
 
         # 404s
         st, _, _ = get(port, "/nope")

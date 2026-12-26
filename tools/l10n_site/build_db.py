@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS spell_queue(
 CREATE TABLE IF NOT EXISTS glossary(
   term TEXT, lang TEXT, definition TEXT, PRIMARY KEY(term, lang));
 CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(
-  unit, lang UNINDEXED, txt, en);
+  unit, lang UNINDEXED, txt, en, status UNINDEXED, author UNINDEXED);
 """
 
 DECLARED_BUDGETS = os.path.join(HERE, "budgets.json")
@@ -288,7 +288,9 @@ def main():
         if family == "agreement_variant":
             base = nlg_keys.agreement_base(key)
         elif family == "stored_form":
-            base = nlg_keys.STORED_FORM.match(key).group("kind")
+            # the base of a stored form is the kind's nominative key, not the
+            # bare kind (bd walh.7: /api/unit resolves base_text through it)
+            base = nlg_keys.STORED_FORM.match(key).group("kind") + "_Name"
         conn.execute("INSERT INTO keys VALUES(?,?,?,?,?,?,?,?)",
                      (key, family, surface, limit, 1 if hard else 0, origin,
                       base, nlg_keys.FAMILY_HELP.get(family, "")))
@@ -351,6 +353,11 @@ def main():
             fam = nlg_keys.classify(key, en_values)
             if lang != "en" and fam in ("gender_token", "legacy_array", "plural_family"):
                 status = "generated"
+            elif lang != "en" and not text and fam == "agreement_variant" \
+                    and not nlg_keys.applicable(lang, key):
+                # the locale's grammar cannot carry the variant shape - the
+                # base covers it; not work (bd walh.4, Mike ruling 2026-12-26)
+                status = "covered"
             else:
                 status = "accepted" if text else "missing"
             h = vid(lang, key, text) if text else None
@@ -380,8 +387,14 @@ def main():
         have = set(values[lang])
         for key in en_values:
             if key not in have:
-                status = "generated" if nlg_keys.classify(key, en_values) in (
-                    "gender_token", "legacy_array", "plural_family") else "missing"
+                fam = nlg_keys.classify(key, en_values)
+                if fam in ("gender_token", "legacy_array", "plural_family"):
+                    status = "generated"
+                elif fam == "agreement_variant" \
+                        and not nlg_keys.applicable(lang, key):
+                    status = "covered"   # bd walh.4: the base covers it
+                else:
+                    status = "missing"
                 conn.execute(
                     "INSERT OR REPLACE INTO units VALUES(?,?,?,?,?,?,?)",
                     (key, lang, None, status, None,
@@ -415,13 +428,16 @@ def main():
         conn.execute("INSERT INTO meta VALUES('maintainers', ?)",
                      (",".join(maintainers),))
 
-    # ---- search index (SQLite FTS over keys, EN text and locale text) ----
+    # ---- search index (SQLite FTS over keys, EN text, locale text and the
+    # pending proposals - bd walh.3/T5: fresh work must be findable) ----
     conn.execute("DELETE FROM search")
     conn.execute("""
-        INSERT INTO search(unit, lang, txt, en)
+        INSERT INTO search(unit, lang, txt, en, status, author)
         SELECT u.key, u.lang,
                COALESCE(tl.body, ''),
-               COALESCE(te.body, '')
+               COALESCE(te.body, ''),
+               'accepted',
+               NULL
         FROM units u
         LEFT JOIN variants vl ON vl.hash=u.accepted
         LEFT JOIN texts tl ON tl.hash=vl.text_hash
@@ -429,6 +445,16 @@ def main():
                                           WHERE x.key=u.key AND x.lang='en')
         LEFT JOIN texts te ON te.hash=ve.text_hash
         WHERE u.lang='en' OR u.accepted IS NOT NULL""")
+    conn.execute("""
+        INSERT INTO search(unit, lang, txt, en, status, author)
+        SELECT v.key, v.lang, COALESCE(t.body, ''),
+               COALESCE((SELECT te.body FROM variants ve
+                         JOIN texts te ON te.hash=ve.text_hash
+                         WHERE ve.hash=(SELECT x.accepted FROM units x
+                                        WHERE x.key=v.key AND x.lang='en')), ''),
+               'pending', v.author
+        FROM variants v JOIN texts t ON t.hash=v.text_hash
+        WHERE v.status='proposed'""")
     q(f"search rows: {conn.execute('SELECT count(*) FROM search').fetchone()[0]}")
 
     # ---- meta ----

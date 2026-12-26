@@ -39,7 +39,10 @@ SCRIPT_TESTS = {
     "zh-rTW": re.compile("[一-鿿]"),
     "ru": re.compile("[Ѐ-ӿ]"),
     "uk": re.compile("[Ѐ-ӿ]"),
-    "el": re.compile("Ͱ-Ͽ"),
+    # Greek and Coptic U+0370-03FF plus Greek Extended U+1F00-1FFF (polytonic;
+    # bd walh.1: the range was once written WITHOUT the brackets, which makes
+    # it a literal 3-char pattern, and every Greek proposal failed script_test)
+    "el": re.compile("[Ͱ-Ͽἀ-῿]"),
     "he": re.compile("[֐-׿]"),
     "ar": re.compile("[؀-ۿ]"),
 }
@@ -357,8 +360,10 @@ def agreement_checks(rep, lang, key, value, en_values, texts):
     base_value = texts.get(base) or en_values.get(base) or ""
     if not nlg_keys.applicable(lang, key):
         rep.error("agreement_applicability",
-                  f"this locale's grammar does not carry the {'/'.join(suffix)} "
-                  f"shape - the runtime lookup would never pick it")
+                  f"{lang}'s grammar does not mark the {'/'.join(suffix)} shape - "
+                  f"the base sentence covers this unit (it is marked covered "
+                  f"and is not work in {lang})")
+        return
     base_src = en_values.get(base) or ""
     if nlg_keys.slot_families(value) != (nlg_keys.slot_families(base_value)
                                          if base_value else nlg_keys.slot_families(base_src)):
@@ -370,9 +375,12 @@ def agreement_checks(rep, lang, key, value, en_values, texts):
                   f"unknown slot role(s) {unknown} - known roles: "
                   f"{', '.join(sorted(nlg_keys.KNOWN_ROLES))}")
     if value.strip() == base_value.strip() and base_value:
-        rep.error("agreement_copy",
-                  "the variant equals the base - collapse it into the base "
-                  "instead (wording-drift-only variants are rejected)")
+        # the collapse mechanism (bd walh.4, qa T1): a form that coincides
+        # with the base is the legitimate resolution, not drift to manufacture
+        rep.info("covered_by_base",
+                 "the natural form equals the base text - it stores as a "
+                 "covered variant (the runtime falls back to the base); no "
+                 "wording drift needed")
 
 
 # ---------------------------------------------------------------- language
