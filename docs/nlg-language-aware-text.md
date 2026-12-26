@@ -61,7 +61,13 @@ Pass the **entity** (`Char`, `Item` — anything implementing `Nlg.Formed`), not
    `<Kind>_Name_Objective`. A class definition may name its own key with
    `"name_<role>"`.
 2. A stored form equal to the plain name counts as "not provided".
-3. The regular rules of the current language, in `Nlg.inflect`:
+3. A stored form the current locale never wrote counts as "not provided" too:
+   `StringsManager.hasLocalString` tells it from the value the English
+   fallback supplies (desktop/html/headless: the ids the locale file itself
+   defined; Android: a value equal to its English text). A language that
+   does not change the name in a role ships no `<Kind>_Name_<Role>` for it
+   (`tools/nlg_keys.py` `ROLE_PROFILE`).
+4. The regular rules of the current language, in `Nlg.inflect`:
    Turkish (vowel harmony, final consonant softening), Hungarian
    (accusative/dative/ablative), Korean (particles by final syllable).
 4. Otherwise the nominative.
@@ -792,11 +798,13 @@ The stored `<Kind>_Name_Objective` data behind `obj` got the same pass: tr
 `Gnoll` carried the words in the wrong order ("gnoll izci"), ko carried six
 Indonesian strings leaked from the in locale and one English ("ghost"), hu
 three dropped-adjective/mismatched forms, es `Rat` was "masupial". They are
-restored as correctly inflected forms. **Lesson: deleting a stored objective
-is not a fix** - `StringsManager.maybeId` falls back across locales, so a
-locale without the key silently receives the en value, which then passes the
-"stored" check in `Char.nameForm` and renders the English nominative into the
-role. A stored form is only ever replaced, never removed.
+restored as correctly inflected forms. The lesson of the time - **deleting a
+stored objective is not a fix**, because `StringsManager.maybeId` falls back
+across locales and the en value passed the "stored" check in
+`Char.nameForm` - no longer holds: since 2026-12-26 the fallback is told from
+a stored form (resolution step 3), and a language that does not change the
+name in a role ships no form for it. A stored form a language really has is
+only ever replaced, never removed.
 
 The spell sites (`SpellBook.lua`, `SummonDeathling.lua`) stay bare slots by the
 bd aksl ruling: the templates address them as `{0}`/printf labels, no role
