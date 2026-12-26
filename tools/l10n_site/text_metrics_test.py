@@ -95,6 +95,36 @@ def main():
     check("over the measured budget -> refused", rep.verdict == "refused", rep.to_json())
     check("origin in the finding", "measured" in rep.findings[-1]["message"], rep.findings[-1])
 
+    # an unmeasured CJK glyph is never 0px: it takes the median of its
+    # script times the scale of the language measured in it (qa round 9 N10)
+    conn.executemany("INSERT INTO char_widths_measured VALUES (?,?,?,?)",
+                     [(0x8F49, "ja", "desktop", 7.3), (0x8A33, "ja", "desktop", 7.5),
+                      (0xD558, "ko", "desktop", 6.8), (0x41, "en", "desktop", 6.0)])
+    conn.execute("INSERT OR REPLACE INTO text_metrics_scale VALUES ('ja','desktop',1.75,10)")
+    conn.execute("INSERT OR REPLACE INTO text_metrics_scale VALUES ('ko','desktop',2.0,10)")
+    mfn = text_metrics.make_width_fn(conn, lambda t: 5.0 * len(t))
+    # a narrow measured Han glyph (another fallback font) does not make
+    # that glyph narrower: the median of {7.3, 7.5, 5.5} is 7.3, x1.75 = 12.8
+    conn.execute("INSERT INTO char_widths_measured VALUES (?,?,?,?)",
+                 (0x4E00, "ja", "desktop", 5.5))
+    mfn2 = text_metrics.make_width_fn(conn, lambda t: 5.0 * len(t))
+    check("a narrow measured Han glyph takes the script median too",
+          mfn2("一", "zh-rCN") == 12.8 and mfn2("踹", "zh-rCN") == 12.8,
+          (mfn2("一", "zh-rCN"), mfn2("踹", "zh-rCN")))
+    conn.execute("DELETE FROM char_widths_measured WHERE cp=?", (0x4E00,))
+    # the Han+kana median of the measured set is 7.5, x1.75 = 13.1 per glyph
+    check("zh: unmeasured Han glyph is full-width, not 0px",
+          mfn("踹", "zh-rCN") == 13.1, mfn("踹", "zh-rCN"))
+    check("zh: mixed measured/unmeasured Han is consistent",
+          mfn("踹译踹", "zh-rCN") == 39.4, mfn("踹译踹", "zh-rCN"))
+    check("ja: Han+kana text", mfn("翻訳", "ja") == 26.2, mfn("翻訳", "ja"))
+    check("ko: unmeasured Hangul takes the script median",
+          mfn("번역", "ko") == 27.2, mfn("번역", "ko"))
+    check("unknown non-CJK glyph falls back to the estimate",
+          mfn("Z", "en") == round(5.0 * text_metrics.scale_of(conn, "en"), 1), mfn("Z", "en"))
+    check("measured non-CJK glyph keeps its width",
+          mfn("A", "en") == round(6.0 * text_metrics.scale_of(conn, "en"), 1), mfn("A", "en"))
+
     # a db without the tables answers "nothing measured" instead of raising
     bare = sqlite3.connect(":memory:")
     check("no tables -> no measured chars", text_metrics.has_measured_chars(bare) is False)

@@ -230,12 +230,52 @@ def scale_of(conn, lang, platform="desktop"):
     return 1.0
 
 
+def is_han(cp):
+    return 0x3400 <= cp <= 0x9FFF or 0xF900 <= cp <= 0xFAFF or 0x20000 <= cp <= 0x3134F
+
+
+def is_kana(cp):
+    return 0x3040 <= cp <= 0x30FF
+
+
+def is_hangul(cp):
+    return 0xAC00 <= cp <= 0xD7AF or 0x1100 <= cp <= 0x11FF
+
+
+def script_profile(conn, measured, platform="desktop"):
+    """(width, scale) per CJK script for the glyph sum: the median measured
+    width of the script's glyphs and the scale of the language that was
+    measured in it (ja for Han and kana, ko for Hangul). Han is shared by
+    ja, zh-rCN and zh-rTW, but only about a third of the glyphs the locales
+    use are in the measured set and the zh locales were never measured on
+    the desktop platform at all - an unmeasured Han glyph used to count as
+    0px, which made every zh budget meaningless (qa round 9, N10, bd opfb).
+    Every glyph of the script takes that median, measured or not: CJK
+    glyphs are one em wide in any CJK font, and the few narrow measured ones
+    (5.5px) are a different fallback font answering, not a real width."""
+    def med(pred):
+        v = sorted(px for cp, px in measured.items() if pred(cp))
+        return v[len(v) // 2] if v else 0.0
+    return {"ja": (med(lambda cp: is_han(cp) or is_kana(cp)),
+                   scale_of(conn, "ja", platform)),
+            "ko": (med(is_hangul), scale_of(conn, "ko", platform))}
+
+
 def make_width_fn(conn, estimate, platform="desktop"):
     """fn(text, lang=None) -> px at the title size: the game's own measurement
     of a text it has seen (the accepted strings), else the per-glyph sum of
     the platform times the language's calibration, else the estimate
-    (the ttf-derived char_widths table)."""
+    (the ttf-derived char_widths table). No glyph is ever 0px wide just
+    because it was not measured: a missing one takes its script's median
+    (CJK) or the estimated width."""
     measured = measured_char_widths(conn, platform)
+    prof = script_profile(conn, measured, platform) if measured else {}
+    est = {}
+
+    def est_char(c):
+        if c not in est:
+            est[c] = estimate(c)
+        return est[c]
 
     def fn(text, lang=None):
         plain = checks_plain(text)
@@ -249,8 +289,21 @@ def make_width_fn(conn, estimate, platform="desktop"):
                 pass
         if not measured:
             return estimate(text)
-        total = sum(measured.get(ord(c), 0.0) for c in plain)
-        return round(total * scale_of(conn, lang, platform), 1)
+        total = 0.0          # already in real px: CJK glyphs carry their script's scale
+        other = 0.0          # the rest, calibrated by the language
+        for c in plain:
+            cp = ord(c)
+            w = measured.get(cp)
+            script = ("ja" if is_han(cp) or is_kana(cp)
+                      else "ko" if is_hangul(cp) else None)
+            if script:
+                med_w, scale = prof[script]
+                total += med_w * (scale or 1.0)
+            elif w is not None:
+                other += w
+            else:
+                other += est_char(c)
+        return round(total + other * scale_of(conn, lang, platform), 1)
 
     return fn
 
