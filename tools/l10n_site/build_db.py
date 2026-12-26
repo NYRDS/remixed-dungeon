@@ -98,6 +98,8 @@ CREATE TABLE IF NOT EXISTS spell_queue(
   variant TEXT PRIMARY KEY, state TEXT, findings TEXT, ts INT);
 CREATE TABLE IF NOT EXISTS glossary(
   term TEXT, lang TEXT, definition TEXT, PRIMARY KEY(term, lang));
+CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(
+  unit, lang UNINDEXED, txt, en);
 """
 
 DECLARED_BUDGETS = os.path.join(HERE, "budgets.json")
@@ -261,6 +263,16 @@ def main():
         with open(DECLARED_BUDGETS, encoding="utf-8") as f:
             declared = json.load(f).get("budgets", {})
 
+    def declared_budget_of(entry):
+        """[limit, hard] (the original shape) or {surface, limit, hard}
+        (bd rfm2: a surface override) -> the triple budget_for accepts."""
+        if entry is None:
+            return None
+        if isinstance(entry, dict):
+            return (entry.get("surface"), entry.get("limit"),
+                    bool(entry.get("hard")))
+        return tuple(entry)
+
     # ---- locales ----
     for lang, d in dirs:
         cats = sorted(nlg_keys.locale_categories(lang))
@@ -271,7 +283,7 @@ def main():
     for key in en_values:
         family = nlg_keys.classify(key, en_values)
         surface, limit, hard, origin = checks.budget_for(
-            key, en_values[key], declared.get(key))
+            key, en_values[key], declared_budget_of(declared.get(key)))
         base = None
         if family == "agreement_variant":
             base = nlg_keys.agreement_base(key)
@@ -402,6 +414,22 @@ def main():
                                  if "maintainer" in s_.get("note", "")])
         conn.execute("INSERT INTO meta VALUES('maintainers', ?)",
                      (",".join(maintainers),))
+
+    # ---- search index (SQLite FTS over keys, EN text and locale text) ----
+    conn.execute("DELETE FROM search")
+    conn.execute("""
+        INSERT INTO search(unit, lang, txt, en)
+        SELECT u.key, u.lang,
+               COALESCE(tl.body, ''),
+               COALESCE(te.body, '')
+        FROM units u
+        LEFT JOIN variants vl ON vl.hash=u.accepted
+        LEFT JOIN texts tl ON tl.hash=vl.text_hash
+        LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x
+                                          WHERE x.key=u.key AND x.lang='en')
+        LEFT JOIN texts te ON te.hash=ve.text_hash
+        WHERE u.lang='en' OR u.accepted IS NOT NULL""")
+    q(f"search rows: {conn.execute('SELECT count(*) FROM search').fetchone()[0]}")
 
     # ---- meta ----
     conn.executemany("INSERT INTO meta VALUES(?,?)", [

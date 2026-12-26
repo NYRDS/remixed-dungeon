@@ -73,6 +73,9 @@ SURFACE_RULES = [
     (re.compile(r"^Log|_Msg$|_Message$|_Killed$|_LastHit$"), "log", None, False),
     (re.compile(r"_Desc$|_Info$|_Hint$|_About$|_Help$|_Text$|_Description$"), "description", None, False),
 ]
+# the limit/hard pair per surface name (the rules are matched by key, the
+# budget properties are looked up by the resulting surface class)
+SURFACE_LIMITS = {s: (limit, hard) for _, s, limit, hard in SURFACE_RULES}
 # free-flowing surfaces: a translation may run this much longer than the source
 RATIO_LIMIT = 1.6
 # no budget data at all for anything the rules do not name -> None
@@ -91,16 +94,37 @@ def surface_of(key, en_value):
 
 def budget_for(key, en_value, declared=None):
     """(surface, limit_px or None, hard, origin). `declared` is a
-    (limit, hard) pair from the site's DB when a maintainer set one."""
+    maintainer-set override from the site's DB: a (limit, hard) pair, or a
+    (surface, limit, hard) triple when the surface class itself is
+    overridden (bd rfm2: a 'Title' key that is really a scene description)."""
     surface = surface_of(key, en_value)
-    for rx, s, limit, hard in SURFACE_RULES:
-        if s == surface:
-            if declared is not None:
-                return surface, declared[0], declared[1], "declared"
-            return surface, limit, hard, "derived"
     if declared is not None:
-        return surface, declared[0], declared[1], "declared"
+        if len(declared) == 3:
+            d_surface, d_limit, d_hard = declared
+            if d_surface:
+                surface = d_surface
+            return surface, d_limit, bool(d_hard), "declared"
+        return surface, declared[0], bool(declared[1]), "declared"
+    if surface in SURFACE_LIMITS:
+        limit, hard = SURFACE_LIMITS[surface]
+        return surface, limit, hard, "derived"
     return surface, None, False, "derived"
+
+
+def resolve_alias(en_value, en_values):
+    """An EN value that is a whole-value alias (`@string/Char_Hit`, the
+    agreement-variant mechanism) resolves to the target's EN text before any
+    structure or budget check (bd njhw): the alias is the mechanism, not the
+    sentence a translator sees."""
+    if not en_value:
+        return en_value
+    m = ALIAS_VALUE_RE.match(en_value.strip())
+    if m and en_values:
+        target = en_value.strip()[len("@string/"):]
+        resolved = en_values.get(target)
+        if resolved is not None:
+            return resolved
+    return en_value
 
 
 # ---------------------------------------------------------------- report
@@ -398,13 +422,18 @@ FORMAT_ONLY_FULL = re.compile(r"[%\s\d\$\.,:;/()+'\-A-Za-z{}#_\\]*")
 
 # ---------------------------------------------------------------- budget
 def budget_check(rep, key, value, en_value, width_fn, declared=None):
-    """Width vs the budget of the key's surface. width_fn(text) -> px."""
+    """Width vs the budget of the key's surface. width_fn(text) -> px.
+    When the English source itself overruns the limit the finding is a
+    warning even on a hard surface (bd rfm2): the translation is not refused
+    for an overflow the original has - the surface budget needs a maintainer
+    override, not a shorter translation."""
     if width_fn is None:
         return
     surface, limit, hard, origin = budget_for(key, en_value or "", declared)
     w = width_fn(value)
     en_w = width_fn(en_value) if en_value else 0
     info = f"width {w}px vs limit {limit}px ({surface}, {origin})"
+    en_over = limit is not None and en_w > limit
     if limit is None:
         if en_w and w > en_w * RATIO_LIMIT:
             sev = SEV_WARNING if not hard else SEV_ERROR
@@ -415,7 +444,12 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None):
                      f"{origin}, ratio limit {RATIO_LIMIT}x)")
         return
     if w > limit:
-        if hard:
+        if en_over:
+            rep.warning("budget", f"{info} - over the limit, but the English "
+                        f"source is over it too ({en_w}px) - the surface "
+                        f"budget needs an override (surface is wrong or the "
+                        f"source is too long), not a shorter translation")
+        elif hard:
             rep.error("budget", f"{info} - a {surface} clips its text")
         else:
             rep.warning("budget", f"{info} - a {surface} wraps or scrolls")
@@ -445,6 +479,9 @@ def check_candidate(lang, key, value, en_values, texts, width_fn=None,
         rep.error("size", "over 4000 chars - not a game string")
 
     en_value = en_values.get(key)
+    # the alias resolves before structure/printf/budget/cross-locale checks
+    # (bd njhw): the base's slots are what an agreement variant must keep
+    en_value = resolve_alias(en_value, en_values)
     guided_forms = mode == "stored_form"
     guided_agreement = mode == "agreement"
 
@@ -461,7 +498,12 @@ def check_candidate(lang, key, value, en_values, texts, width_fn=None,
     budget_check(rep, key, value, en_value, width_fn, declared_budget)
 
     if accepted_value is not None and value == accepted_value.strip():
-        rep.info("no_op", "identical to the accepted text - a no-op proposal")
+        # a warning, not an info (bd bw0k): an agent obeying "submit only
+        # what passes clean" would otherwise submit the identical text;
+        # the site refuses it outright on a real submit
+        rep.warning("no_op", "identical to the accepted text - a no-op "
+                    "proposal: it will be refused (vote on the accepted "
+                    "variant or propose a real change instead)")
 
     if lang == "en":
         rep.info("en_suggestion",

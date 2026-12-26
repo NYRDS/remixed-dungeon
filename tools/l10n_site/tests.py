@@ -53,6 +53,7 @@ def scratch_repo(tmp):
 <resources>
     <string name="AC_Kick">Kick</string>
     <string name="Char_Hit">{0} hit {1:obj}</string>
+    <string name="Char_Hit_m">@string/Char_Hit</string>
     <string name="Rat_Name">rat</string>
     <string name="Rat_Name_Gen">of the rat</string>
     <string name="Rat_Gender">masculine</string>
@@ -72,7 +73,6 @@ def scratch_repo(tmp):
                 '<string name="Wnd_Title_Btn">Drücken</string>\n')),
         ("ru", ('<string name="Char_Hit">{0} ударил {1:obj}</string>\n'
                 '<string name="Rat_Name">крыса</string>\n'
-                '<string name="Rat_Name_Gen">крысы</string>\n'
                 '<string name="AC_Kick">Пнуть</string>\n')),
     ):
         d = os.path.join(res, "values-" + lang)
@@ -88,6 +88,7 @@ def scratch_repo(tmp):
 <resources>
     <string name="AC_Kick">Kick hard</string>
     <string name="Char_Hit">{0} hit {1:obj}</string>
+    <string name="Char_Hit_m">@string/Char_Hit</string>
     <string name="Rat_Name">rat</string>
     <string name="Rat_Name_Gen">of the rat</string>
     <string name="Rat_Gender">masculine</string>
@@ -318,6 +319,89 @@ def main():
             "mode": "stored_form", "token": vetted_token})
         check("stored-form noop refused", json.loads(body).get("verdict") == "refused")
 
+        # agreement variants: the EN alias (@string/Char_Hit) resolves before
+        # the structure and budget checks (bd njhw)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Char_Hit_m", "lang": "ru", "text": "{0} бьёт {1:obj}",
+            "mode": "agreement", "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("agreement alias: slotted proposal clean",
+              r.get("verdict") == "clean", body[:400])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Char_Hit_m", "lang": "ru", "text": "слот потерян",
+            "mode": "agreement", "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("agreement alias: slot-less refused", r.get("verdict") == "refused")
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_m", "lang": "ru"})
+        u = json.loads(body)
+        check("unit exposes base/role/resolved base text",
+              u.get("base") == "Char_Hit" and u.get("role") == "m" and
+              u.get("base_text") == "{0} hit {1:obj}" and
+              u.get("base_text_lang") == "{0} ударил {1:obj}",
+              json.dumps(u.get("base")) + "/" + str(u.get("role")))
+
+        # work queue carries real EN text, widths, total and has_more (bd qpju)
+        st, _, body = get(port, "/api/work", {"lang": "de", "status": "missing",
+                                              "limit": 5})
+        w = json.loads(body)
+        check("work queue en text and width",
+              w["units"] and all(x["en"] and x["en_width"] > 0 for x in w["units"]),
+              json.dumps(w)[:200])
+        st, _, body = get(port, "/api/work", {"lang": "ru", "status": "missing",
+                                              "limit": 1})
+        w = json.loads(body)
+        check("work queue total/has_more", w["total"] > w["count"] and
+              w["has_more"] is True, f"total={w['total']} count={w['count']}")
+        st, _, body = get(port, "/api/work", {"lang": "de", "status": "missing",
+                                              "ref": "ru"})
+        w2 = json.loads(body)
+        check("work queue ref pivot fills ref.ru",
+              all(x["ref"].get("ru") for x in w2["units"]), json.dumps(w2)[:200])
+
+        # budget checks: EN-also-over is a warning; surface overrides (bd rfm2)
+        sys.path.insert(0, HERE)
+        import checks
+        rep = checks.check_candidate(
+            "de", "Fake_Title_Long", "x" * 40, {"Fake_Title_Long": "y" * 40}, {},
+            width_fn=lambda t: 10.0 * len(t))
+        check("budget EN-also-over warning not error", not rep.errors and
+              any(f["check"] == "budget" and f["severity"] == "warning"
+                  for f in rep.findings))
+        rep2 = checks.check_candidate(
+            "de", "Fake_Title_Long", "x" * 40, {"Fake_Title_Long": "y" * 40}, {},
+            width_fn=lambda t: 10.0 * len(t),
+            declared_budget=("description", None, False))
+        check("declared surface override reclasses", rep2.surface == "description" and
+              rep2.origin == "declared" and not rep2.errors)
+        st, _, body = get(port, "/api/budget", {
+            "key": "Wnd_Title_Btn", "surface": "title", "limit": "30",
+            "token": maint_token, "request_id": "b1"})
+        check("budget override set", json.loads(body).get("surface") == "title" and
+              json.loads(body).get("origin") == "declared", body[:200])
+        st, _, body = get(port, "/api/unit", {"key": "Wnd_Title_Btn", "lang": "de"})
+        check("budget override visible in unit",
+              json.loads(body)["budget"]["origin"] == "declared")
+        st, _, body = get(port, "/api/work", {"lang": "de", "status": "accepted",
+                                              "over_budget": "1"})
+        wob = json.loads(body)
+        check("over-budget queue: genuine only, en_over split",
+              all(not u.get("en_over") for u in wob["units"]) and
+              wob.get("en_also_over_count", 0) >= 0, json.dumps(wob)[:200])
+        st, _, body = get(port, "/api/budget", {
+            "key": "Wnd_Title_Btn", "limit": "20", "token": maint_token,
+            "request_id": "b2"})
+        st, _, body = get(port, "/api/work", {"lang": "de", "status": "accepted",
+                                              "over_budget": "1",
+                                              "include": "en_also_over"})
+        wob2 = json.loads(body)
+        check("over-budget include=en_also_over",
+              all(u.get("en_over") for u in wob2["units"]) and
+              wob2["en_also_over_count"] >= 1, json.dumps(wob2)[:200])
+        st, _, body = get(port, "/api/budget", {
+            "key": "Wnd_Title_Btn", "token": pending_token})
+        check("budget override needs maintainer",
+              json.loads(body).get("error") == "not_maintainer")
+
         # en suggestion cannot self-accept; en edit refused outright
         st, _, body = get(port, "/api/propose", {
             "key": "Sample_Plain", "lang": "en", "text": "A plain line.",
@@ -364,12 +448,27 @@ def main():
         st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
         check("de AC_Kick stale", json.loads(body)["status"] == "stale")
 
-        # moderation: maintainer overrides a warning proposal
+        # no-op: identical to the accepted text -> warning at dry_run,
+        # refused on a real submit (bd bw0k)
         st, _, body = get(port, "/api/propose", {
-            "key": "Wnd_Title_Btn", "lang": "de", "text": "Drücken",
+            "key": "Sample_Plain", "lang": "de", "text": "Ein simpler Satz.",
+            "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("no-op dry_run not clean", r.get("verdict") != "clean" and
+              any(f["check"] == "no_op" for f in r["report"]["findings"]), body[:200])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de", "text": "Ein simpler Satz.",
+            "token": vetted_token, "request_id": "noop-1"})
+        r = json.loads(body)
+        check("no-op submit refused", r.get("verdict") == "refused" and
+              r.get("stored") is False, body[:200])
+
+        # moderation: maintainer rejects a stored proposal
+        st, _, body = get(port, "/api/propose", {
+            "key": "Wnd_Title_Btn", "lang": "de", "text": "Klicken",
             "token": pending_token, "request_id": "m1"})
-        # identical to current - warning proposal; maintainer rejects it
         var = json.loads(body).get("variant")
+        check("pending proposal stored for review", var is not None, body[:200])
         st, _, body = get(port, "/api/moderate", {
             "action": "reject", "variant": var, "key": "Wnd_Title_Btn",
             "lang": "de", "token": maint_token})

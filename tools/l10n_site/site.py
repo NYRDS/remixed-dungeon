@@ -278,11 +278,49 @@ def get_en_unit(store, key):
     return get_unit(store, key, "en")
 
 
-def unit_en_text(store, key):
+def unit_en_text(store, key, _depth=0):
+    """The resolved EN text of a key: a whole-value alias (@string/Base) is
+    the mechanism for agreement variants, not a sentence - it resolves to the
+    base's EN text so structure and budget checks, the work queue and the
+    unit pages all show the real sentence (bd njhw)."""
+    u = get_en_unit(store, key)
+    raw = text_of(store, u["accepted"]) if u and u["accepted"] else None
+    return resolve_en_alias(store, raw, _depth)
+
+
+def resolve_en_alias(store, raw, _depth=0):
+    if raw and _depth < 3 and checks.ALIAS_VALUE_RE.match(raw.strip()):
+        target = raw.strip()[len("@string/"):]
+        t = get_en_unit(store, target)
+        resolved = text_of(store, t["accepted"]) if t and t["accepted"] else None
+        if resolved is not None:
+            return resolve_en_alias(store, resolved, _depth + 1)
+    return raw
+
+
+def en_text_raw(store, key):
+    """The EN entry as stored (the alias itself, when the key carries one)."""
     u = get_en_unit(store, key)
     if u and u["accepted"]:
         return text_of(store, u["accepted"])
     return None
+
+
+def alias_en_map(store):
+    """{alias_key: resolved_text} for the keys whose EN entry is an alias -
+    one lookup for the work queue instead of per-row queries."""
+    cached = getattr(store.local, "alias_map", None)
+    if cached is not None and cached[0] == now() // 300:
+        return cached[1]
+    out = {}
+    for r in store.q(
+            "SELECT u.key AS k, t.body AS raw FROM units u"
+            " JOIN variants v ON v.hash=u.accepted"
+            " JOIN texts t ON t.hash=v.text_hash"
+            " WHERE u.lang='en' AND t.body LIKE '@string/%'"):
+        out[r["k"]] = resolve_en_alias(store, r["raw"])
+    store.local.alias_map = (now() // 300, out)
+    return out
 
 
 def text_of(store, variant_hash):
@@ -324,10 +362,48 @@ def width_fn_for(store):
 
 
 def declared_budget(store, key):
+    """The maintainer-set budget override of a key: (surface, limit, hard)
+    or None. A surface override (bd rfm2) reclasses a misinferred key, e.g.
+    a 'Title' key that is really a scene description; limit None keeps the
+    ratio budget of a free-flowing surface."""
     k = get_key_row(store, key)
-    if k and k["budget_origin"] == "declared" and k["budget_limit"] is not None:
-        return (k["budget_limit"], bool(k["budget_hard"]))
+    if k and k["budget_origin"] == "declared":
+        return (k["surface"], k["budget_limit"], bool(k["budget_hard"]))
     return None
+
+
+def do_budget_set(store, params, ident):
+    """GET /api/budget?key&[surface&limit&hard] (maintainer) - a per-key
+    surface/budget override (bd rfm2). Written to the keys row with
+    budget_origin=declared; recorded as an event."""
+    if not is_maintainer(store, ident):
+        raise ApiError(403, "not_maintainer", "budget override is a maintainer action")
+    key = params.get("key", "").strip()
+    k = get_key_row(store, key)
+    if k is None:
+        raise ApiError(404, "no_key", f"unknown key {key}")
+    surface = params.get("surface", "").strip() or None
+    limit = params.get("limit", "").strip()
+    hard = params.get("hard", "").strip()
+    if surface is not None and surface not in \
+            {s for _, s, _, _ in checks.SURFACE_RULES} | {"window"}:
+        raise ApiError(400, "bad_surface",
+                       "surface is one of: " + ", ".join(
+                           sorted({s for _, s, _, _ in checks.SURFACE_RULES} | {"window"})))
+    limit_v = float(limit) if limit else None
+    hard_v = (1 if hard in ("1", "true", "yes") else
+              0 if hard in ("0", "false", "no") else None)
+    with store.write() as conn:
+        conn.execute(
+            "UPDATE keys SET surface=COALESCE(?,surface),"
+            " budget_limit=COALESCE(?,budget_limit),"
+            " budget_hard=COALESCE(?,budget_hard), budget_origin='declared'"
+            " WHERE id=?", (surface, limit_v, hard_v, key))
+        record_event(conn, "budget", key, None, ident["name"],
+                     {"surface": surface, "limit": limit_v, "hard": hard_v})
+    k2 = get_key_row(store, key)
+    return {"key": key, "surface": k2["surface"], "limit": k2["budget_limit"],
+            "hard": bool(k2["budget_hard"]), "origin": "declared"}
 
 
 def variant_score(store, variant_hash):
@@ -428,6 +504,20 @@ def do_propose(store, params, ident, ip):
     fam = k["family"]
     if lang != "en" and fam == "alias":
         raise ApiError(403, "read_only", "aliases are read-only")
+    en_u_row = get_en_unit(store, key)
+    en_raw = en_text_raw(store, key)
+    # EN entries that are build-time aliases (the agreement-variant
+    # mechanism) are read-only (bd njhw)
+    if lang == "en" and en_raw and checks.ALIAS_VALUE_RE.match(en_raw.strip()):
+        raise ApiError(403, "read_only",
+                       "this key's EN entry is an alias (@string/...) - it "
+                       "resolves at build time and is read-only")
+    # an empty EN source blocks the unit (bd bw0k): nothing to translate from
+    if lang != "en" and (en_u_row is None or en_u_row["accepted"] is None or
+                         not (en_text_raw(store, key) or "").strip()):
+        raise ApiError(409, "blocked_by_source",
+                       "the English source of this key is empty - the unit "
+                       "is out of every queue until the source exists")
     mode = params.get("mode") or None
     if mode not in (None, "stored_form", "agreement"):
         raise ApiError(400, "bad_mode", "mode is stored_form|agreement")
@@ -460,6 +550,15 @@ def do_propose(store, params, ident, ip):
     if rep.errors:
         return {"verdict": "refused", "report": rep.to_json(),
                 "stored": False, "dry_run": dry_run}
+    # a no-op proposal (identical to the accepted text) is refused on a real
+    # submit (bd bw0k); the dry_run already carries the warning
+    noop = any(f["check"] == "no_op" for f in rep.findings)
+    if noop and not dry_run:
+        return {"verdict": "refused", "report": rep.to_json(),
+                "stored": False, "dry_run": False,
+                "reason": "no_op: identical to the accepted text - nothing "
+                          "to store (vote on the accepted variant or propose "
+                          "a real change)"}
     if dry_run:
         return {"verdict": rep.verdict, "report": rep.to_json(),
                 "stored": False, "dry_run": True,
@@ -1127,10 +1226,12 @@ def do_render(store, params):
 
 # ---------------------------------------------------------------- work queue
 def do_work(store, params):
-    """GET /api/work?lang&[status&family&surface&over_budget&ref&limit&offset]
+    """GET /api/work?lang&[status&family&surface&over_budget&ref&limit&offset&key]
     The work queue: missing / stale / contested / over-budget units, ordered
     by visibility (button labels before long descriptions). ref=<locale>
-    selects by the pivot: present in <ref>, missing in lang."""
+    selects by the pivot: present in <ref>, missing in lang. limit caps at
+    200; the response carries `total` (the whole queue) and `has_more`
+    (bd qpju: the queue depth must be knowable)."""
     lang = params.get("lang", "")
     if not lang or lang not in locale_list(store):
         raise ApiError(400, "bad_lang", "lang=<locale> is required")
@@ -1139,8 +1240,16 @@ def do_work(store, params):
     surface = params.get("surface", "")
     over_budget = params.get("over_budget") in ("1", "true")
     ref = params.get("ref", "")
+    key_filter = params.get("key", "").strip()
     limit = min(int(params.get("limit", PAGE_SIZE)), 200)
     offset = max(int(params.get("offset", 0)), 0)
+    refq = ref or "ru"
+    # EN is also over its surface limit -> not work (bd rfm2): the finding is
+    # a warning and the queue splits it out (see work_over_budget)
+    if over_budget:
+        return work_over_budget(store, lang, limit, offset,
+                                refq if ref else None,
+                                include=params.get("include", ""))
     where = ["k.id NOT IN (SELECT id FROM keys WHERE family IN "
              "('gender_token','legacy_array','plural_family'))"]
     args = []
@@ -1162,54 +1271,108 @@ def do_work(store, params):
     if surface:
         where.append("k.surface=?")
         args.append(surface)
+    if key_filter:
+        where.append("(u.key LIKE ? OR EXISTS(SELECT 1 FROM texts te"
+                     " JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
+                     "  WHERE x.key=u.key AND x.lang='en')"
+                     " WHERE te.hash=ve.text_hash AND te.body LIKE ?))")
+        args.extend([f"%{key_filter}%", f"%{key_filter}%"])
     order = ("CASE k.surface WHEN 'button' THEN 0 WHEN 'tab' THEN 1 "
              "WHEN 'title' THEN 2 WHEN 'label' THEN 3 WHEN 'log' THEN 4 "
              "ELSE 5 END, k.id")
     sql = ("SELECT u.key, u.status, k.family, k.surface, k.budget_limit,"
-           " t.body AS en_text, ru.body AS ref_text"
+           " ve.text_hash AS en_th, vr.text_hash AS ref_th"
            " FROM units u JOIN keys k ON k.id=u.key"
-           " LEFT JOIN texts t ON t.hash=substr((SELECT accepted FROM units x"
-           "   WHERE x.key=u.key AND x.lang='en'),1,16)"
-           " LEFT JOIN texts ru ON ru.hash=substr((SELECT accepted FROM units x"
-           "   WHERE x.key=u.key AND x.lang=?),1,16)"
+           " LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
+           "   WHERE x.key=u.key AND x.lang='en')"
+           " LEFT JOIN variants vr ON vr.hash=(SELECT r.accepted FROM units r"
+           "   WHERE r.key=u.key AND r.lang=?)"
            f" WHERE {' AND '.join(where)} ORDER BY {order} LIMIT ? OFFSET ?")
-    refq = ref or "ru"
-    if over_budget:
-        return work_over_budget(store, lang, limit, offset)
     rows = store.q(sql, refq, *args, limit, offset)
+    total_row = store.q1(
+        "SELECT count(*) AS n FROM units u JOIN keys k ON k.id=u.key"
+        f" WHERE {' AND '.join(where)}", *args)
+    total = total_row["n"] if total_row else 0
     wf = width_fn_for(store)
+    texts_cache = {}
+    amap = alias_en_map(store)
+
+    def body_of(th):
+        if th is None:
+            return None
+        if th not in texts_cache:
+            row = store.q1("SELECT body FROM texts WHERE hash=?", th)
+            texts_cache[th] = row["body"] if row else None
+        return texts_cache[th]
+
     out = []
     for r in rows:
+        en = body_of(r["en_th"])
+        if r["key"] in amap:
+            en = amap[r["key"]]
+        reft = body_of(r["ref_th"])
         out.append({"key": r["key"], "status": r["status"], "family": r["family"],
-                    "surface": r["surface"], "en": r["en_text"],
-                    "en_width": wf(r["en_text"] or ""),
-                    "ref": {refq: r["ref_text"]} if r["ref_text"] else {}})
+                    "surface": r["surface"], "en": en,
+                    "en_width": wf(en or ""),
+                    "ref": {refq: reft} if reft else {}})
     return {"lang": lang, "status": status, "ref": ref or None,
-            "count": len(out), "units": out}
+            "count": len(out), "total": total,
+            "limit": limit, "offset": offset,
+            "has_more": offset + len(out) < total,
+            "units": out}
 
 
-def work_over_budget(store, lang, limit, offset):
-    """Over budget = the accepted text overruns its surface limit."""
+def work_over_budget(store, lang, limit, offset, ref=None, include=None):
+    """Over budget = the accepted text overruns its surface limit. Split
+    (bd rfm2): units whose English source is itself over the limit are not
+    work - they come back in `en_also_over` (with include=en_also_over they
+    are the main list instead); `units` carries the genuine overflow."""
     wf = width_fn_for(store)
+    amap = alias_en_map(store)
     order = ("CASE k.surface WHEN 'button' THEN 0 WHEN 'tab' THEN 1 "
              "WHEN 'title' THEN 2 WHEN 'label' THEN 3 WHEN 'log' THEN 4 "
              "ELSE 5 END, k.id")
-    ob = []
+    ob, en_over = [], []
     for r2 in store.q(
             "SELECT u.key, u.status, k.family, k.surface, k.budget_limit,"
-            " t.body AS cur"
+            " t.body AS cur, te.body AS en_raw"
             " FROM units u JOIN keys k ON k.id=u.key"
-" LEFT JOIN variants v2 ON v2.hash=u.accepted\n           LEFT JOIN texts t ON t.hash=v2.text_hash"
+            " LEFT JOIN variants v2 ON v2.hash=u.accepted"
+            " LEFT JOIN texts t ON t.hash=v2.text_hash"
+            " LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
+            "   WHERE x.key=u.key AND x.lang='en')"
+            " LEFT JOIN texts te ON te.hash=ve.text_hash"
             " WHERE u.lang=? AND u.accepted IS NOT NULL AND k.budget_limit IS NOT NULL"
             " ORDER BY " + order, lang):
-        w = wf(r2["cur"])
-        if w > (r2["budget_limit"] or 0):
-            ob.append({"key": r2["key"], "status": r2["status"],
-                       "family": r2["family"], "surface": r2["surface"],
-                       "width": w, "limit": r2["budget_limit"], "text": r2["cur"]})
+        cur = r2["cur"]
+        en_disp = amap.get(r2["key"], r2["en_raw"])
+        lim = r2["budget_limit"] or 0
+        w = wf(cur)
+        if w <= lim:
+            continue
+        item = {"key": r2["key"], "status": r2["status"],
+                "family": r2["family"], "surface": r2["surface"],
+                "width": w, "limit": r2["budget_limit"], "text": cur,
+                "en_width": wf(en_disp or "")}
+        if item["en_width"] > lim:
+            item["en_over"] = True
+            en_over.append(item)
+        else:
+            ob.append(item)
     ob.sort(key=lambda d: -(d["width"] - d["limit"]))
-    return {"lang": lang, "status": "over_budget", "ref": None,
-            "count": len(ob[offset:offset + limit]), "units": ob[offset:offset + limit]}
+    en_over.sort(key=lambda d: -(d["width"] - d["limit"]))
+    if include == "en_also_over":
+        main, other = en_over, ob
+    else:
+        main, other = ob, en_over
+    page = main[offset:offset + limit]
+    return {"lang": lang, "status": "over_budget", "ref": ref,
+            "count": len(page), "total": len(main),
+            "limit": limit, "offset": offset,
+            "has_more": offset + len(page) < len(main),
+            "en_also_over_count": len(en_over),
+            "units": page,
+            "other_units_count": len(other)}
 
 
 def do_stats(store, params):
@@ -1389,15 +1552,18 @@ def page_work(store, params):
     lang = params.get("lang", "ru")
     data = do_work(store, dict(params, lang=lang))
     ref = data.get("ref") or (params.get("ref") or "ru")
+    over_budget = params.get("over_budget") in ("1", "true")
     rows = ""
     for u in data["units"]:
-        en = esc(u.get("en") or "")
+        en = esc(u.get("en") or u.get("text") or "")
         rf = esc((u.get("ref") or {}).get(ref) or "")
-        width = f"<span class=rt>{u.get('width')}px/{u.get('limit')}px</span>" if "width" in u else \
-                f"<span class=rt>{u.get('en_width', '')}px</span>"
+        width = f"<span class=rt>{u.get('width')}px / {u.get('limit')}px</span>" \
+            if "width" in u else f"<span class=rt>{u.get('en_width', 0)}px</span>"
+        en_over = ' <span class=warn title="the English source is over the limit too">' \
+            "EN over too</span>" if u.get("en_over") else ""
         rows += (f"<tr><td><a href=/unit?key={quote(u['key'])}&lang={lang}&ref={ref}>"
                  f"<code>{esc(u['key'])}</code></a><br><span class=rt>{esc(u['surface'])} "
-                 f"{esc(u['family'])} {width}</span></td>"
+                 f"{esc(u['family'])} {width}{en_over}</span></td>"
                  f"<td><span class=en>{en}</span></td>"
                  f"<td>{rf}</td>"
                  f"<td><span class=rt>{esc(u['status'])}</span></td></tr>")
@@ -1408,11 +1574,62 @@ def page_work(store, params):
         filters += f"<option value='{s}'{sel}>{s or 'any'}</option>"
     filters += ("</select> ref <input name=ref size=4 value=" + esc(ref) + "> "
                 "family <input name=family size=8 value=" + esc(params.get("family", "")) + "> "
+                "key/text <input name=key size=12 value=" + esc(params.get("key", "")) + "> "
                 "<label><input type=checkbox name=over_budget value=1> over budget</label> "
                 "<input type=submit value=filter></form>")
-    return page("Work queue", filters +
+    total = data.get("total", data["count"])
+    shown = f"{data['count']} of {total}"
+    include_note = ""
+    if over_budget and data.get("en_also_over_count"):
+        other = data["en_also_over_count"]
+        if params.get("include") == "en_also_over":
+            main_q = _qminus(params, "include")
+            include_note = (f" <a class=dim href={main_q}>show only genuine overflow</a>"
+                            f" - the {other} EN-also-over units need a surface "
+                            f"override, not a shorter translation")
+        else:
+            main_q = _qplus(params, {"include": "en_also_over"})
+            include_note = (f" · <a href={main_q}>{other} more where the English "
+                            f"source itself is over the limit</a> (not work - a "
+                            f"surface budget override is the maintainer's fix)")
+    page_nav = pagination(params, data.get("offset", 0), data.get("limit", PAGE_SIZE),
+                          total)
+    return page("Work queue", filters + include_note +
                 f"<table><tr><th>key</th><th>English</th><th>{esc(ref)}</th><th>state</th></tr>{rows}</table>"
-                f"<p class=dim>{data['count']} units - take them one by one through the unit page.</p>")
+                f"<p class=dim>{shown} units{(' - page ' + str(data.get('offset', 0) // max(data.get('limit', 1), 1) + 1)) if total > data['count'] else ''} - take them one by one through the unit page.</p>"
+                + page_nav)
+
+
+def pagination(params, offset, limit, total):
+    """prev/next/first/last links with the total (bd l131)."""
+    if total <= limit:
+        return ""
+    def qpage(n):
+        p = {k: v for k, v in params.items() if k != "offset"}
+        p["offset"] = n
+        return "?" + urllib.parse.urlencode(p)
+    last = max(0, ((total - 1) // limit) * limit)
+    out = ["<p>pages: "]
+    if offset > 0:
+        out.append(f"<a href={qpage(0)}>first</a> "
+                   f"<a href={qpage(max(0, offset - limit))}>prev</a> ")
+    out.append(f"<span class=dim>offset {offset}, {total} total</span> ")
+    if offset + limit < total:
+        out.append(f"<a href={qpage(offset + limit)}>next</a> "
+                   f"<a href={qpage(last)}>last</a>")
+    out.append("</p>")
+    return "".join(out)
+
+
+def _qminus(params, *drop):
+    p = {k: v for k, v in params.items() if k not in drop}
+    return "?" + urllib.parse.urlencode(p) if p else "?"
+
+
+def _qplus(params, add):
+    p = dict(params)
+    p.update(add)
+    return "?" + urllib.parse.urlencode(p)
 
 
 def page_unit(store, params, ident):
@@ -1427,11 +1644,19 @@ def page_unit(store, params, ident):
     k = get_key_row(store, key)
     u = get_unit(store, key, lang)
     en_text = unit_en_text(store, key)
+    en_raw = en_text_raw(store, key)
     en_u = get_en_unit(store, key)
     wf = width_fn_for(store)
     budget = checks.budget_for(key, en_text or "", declared_budget(store, key))
     surface, limit, hard, origin = budget
     acc_text = locale_text(store, lang, key)
+    # the EN entry may be the @string/Base alias of an agreement variant
+    # (bd njhw): show the resolved sentence, keep the mechanism visible
+    alias_note = ""
+    if en_raw and en_text and en_raw != en_text:
+        alias_note = (f" <span class=rt>(the EN entry is the alias "
+                      f"<code>{esc(en_raw)}</code> - it renders as the base's "
+                      f"text below)</span>")
 
     # reference language block (any locale; several at once: ref=ru,de)
     refs = [r for r in (ref or ("ru" if lang != "ru" else "de")).split(",") if r]
@@ -1549,9 +1774,14 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
             f"{esc(f_['check'])}: {esc(f_['message'])}</div>" for f_ in rep.findings)
         renders = render_preview(store, key, lang, cand) or []
         ren = "".join(f"<div class=rt>«{esc(r['sample'])}»</div>" for r in renders[:6])
+        is_noop = any(f_["check"] == "no_op" for f_ in rep.findings)
+        verdict_line = "REFUSED - fix the errors" if rep.errors else \
+            ("identical to the accepted text - a no-op; submitting is refused"
+             if is_noop else
+             f"passes{' with warnings (stored, but a maintainer override is needed to accept)' if rep.warnings else ' clean'} - submit below")
         preview_html = f"""<div class=variant><h3>preview</h3>
 <div>{esc(cand)}</div>{ren}{findings}
-<p class=dim>{'REFUSED - fix the errors' if rep.errors else 'passes - submit below'}</p></div>"""
+<p class=dim>{verdict_line}</p></div>"""
 
     mode_field = ""
     if fam in ("stored_form", "agreement_variant") and lang != "en":
@@ -1589,21 +1819,30 @@ API is <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENT
     stale_note = ""
     if u and u["status"] == "stale" and u["stale_since"]:
         stale_note = f"<p class=warn>stale since {esc(time.strftime('%Y-%m-%d', time.gmtime(u['stale_since'])))} - the English source changed after this translation was accepted; it still ships.</p>"
+    blocked_note = ""
+    if en_u and (en_u["accepted"] is None or not (en_text or "").strip()):
+        blocked_note = ('<p class=warn>the English source of this key is empty '
+                        '- the unit is blocked_by_source and out of every '
+                        'queue until the source exists.</p>')
+    # the accepted-width line only when there is something to measure
+    # (bd rwsc: no stray "width: (derived)" on an empty unit)
+    acc_w = wf(acc_text or "")
+    width_line = (f"width: {fmt_px(acc_w, limit) if limit is not None else str(acc_w) + 'px'}"
+                  f" ({esc(origin)})") if (acc_text or limit is not None) else \
+                 f"<span class=dim>no accepted text yet</span>"
 
     body = f"""
 <p><code>{esc(key)}</code> {status_badge}
 <span class=badge>{esc(fam)}</span> <span class=badge>{esc(surface)}</span>
-width: {fmt_px(wf(acc_text or ''), limit) if limit is not None else str(wf(acc_text or '')) + 'px'}
-({esc(origin)})</p>
-{help_html}{stale_note}
+{width_line}</p>
+{help_html}{stale_note}{blocked_note}
 <h2>source and reference</h2>
 <table>
-<tr><th>en (source)</th><td><span class=en>{esc(en_text or '')}</span></td></tr>
+<tr><th>en (source)</th><td><span class=en>{esc(en_text or '(empty in git - blocked_by_source)')}</span>{alias_note}</td></tr>
 {ref_blocks}
 </table>
 <h2>usage in the game</h2>
 <ul>{usage_html}</ul>
-{guided}
 <h2>variants ({len(variants_of(store, key, lang))})</h2>
 {var_html or '<p class=dim>no variants yet</p>'}
 {preview_html}
@@ -2081,8 +2320,24 @@ def do_unit_api(store, params):
     en_u = get_en_unit(store, key)
     ref = params.get("ref", "ru")
     wf = width_fn_for(store)
-    budget = checks.budget_for(key, unit_en_text(store, key) or "",
-                               declared_budget(store, key))
+    en_text = unit_en_text(store, key)
+    en_raw = en_text_raw(store, key)
+    budget = checks.budget_for(key, en_text or "", declared_budget(store, key))
+    # the base/role of a family variant (bd njhw): the JSON unit exposes what
+    # the HTML guided form shows - the base key, its resolved EN text and the
+    # grammatical role this variant carries
+    base = k["base"]
+    base_text = unit_en_text(store, base) if base else None
+    base_text_lang = locale_text(store, lang, base) if base else None
+    role = None
+    if k["family"] == "agreement_variant":
+        role = "_".join(nlg_keys.agreement_suffix(key))
+    elif k["family"] == "stored_form":
+        m_ = nlg_keys.STORED_FORM.match(key)
+        role = m_.group("role") if m_ else None
+    # an empty EN source blocks the unit (bd bw0k): out of every queue
+    blocked_by_source = bool(en_u and en_u["accepted"] is None) or \
+        (en_text is not None and en_text.strip() == "")
     usage = store.q("SELECT file, line, snippet, kind FROM usage WHERE key=? "
                     "ORDER BY file LIMIT 12", key)
     variants = []
@@ -2102,11 +2357,14 @@ def do_unit_api(store, params):
         "surface": budget[0],
         "budget": {"metric": "width_px", "limit": budget[1], "hard": budget[2],
                    "origin": budget[3],
-                   "en_width": wf(unit_en_text(store, key) or ""),
+                   "en_width": wf(en_text or ""),
                    "accepted_width": wf(locale_text(store, lang, key) or "")},
+        "base": base, "role": role,
+        "base_text": base_text, "base_text_lang": base_text_lang,
+        "blocked_by_source": blocked_by_source,
         "status": u["status"] if u else "missing",
         "stale_since": u["stale_since"] if u else None,
-        "en": {"text": unit_en_text(store, key), "status": en_u["status"] if en_u else None,
+        "en": {"text": en_text, "raw": en_raw, "status": en_u["status"] if en_u else None,
                "history": len(store.q("SELECT hash FROM variants WHERE key=? AND lang='en'", key))},
         "ref": {rl: {"text": locale_text(store, rl, key),
                      "status": (get_unit(store, key, rl) or {"status": "missing"})["status"]}
@@ -2217,6 +2475,9 @@ object; token goes in <code>params.token</code>. Example:</p>
                 return (303, "text/html; charset=utf-8",
                         "redirect", {"Location": f"/unit?key={params.get('key','')}&lang={params.get('lang','en')}&token={params.get('token','')}"})
             return j(out)
+        if ep == "budget":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_budget_set(store, params, ident)))
         if ep == "source_sync":
             return j(with_idempotency(store, params, ident,
                                       lambda: do_source_sync(store, params, ident)))

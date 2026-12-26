@@ -1,4 +1,7 @@
 {
-  "_comment": "Declared budgets override the derived per-surface limits. key -> [limit_px, hard]. Measured budgets arrive with the UI audit (bd 3w6j.1 phase 3); a maintainer edits this file and re-imports, or sets them in the DB directly.",
-  "budgets": {}
+  "_comment": "Declared budgets override the derived per-surface limits. key -> [limit_px, hard], or {surface, limit, hard} when the surface class itself is overridden (bd rfm2). Measured budgets arrive with the UI audit (bd 3w6j.1 phase 3); a maintainer edits this file and re-imports, or sets them in the DB directly (/api/budget - mirror here to survive a re-import).",
+  "budgets": {
+    "BlackSkullOfMastery_Title": {"surface": "description", "limit": null, "hard": false},
+    "Accuracy_Decreased": {"surface": "log", "limit": null, "hard": false}
+  }
 }
