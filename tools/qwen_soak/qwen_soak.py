@@ -679,6 +679,7 @@ def main():
     prev_png = None   # last frame, sent to the model as "before" image
     dead_taps = []    # ((x, y), where) taps the game ignored, per screen
     no_op_streak = 0
+    last_depth = [0]  # last in-game depth (for the death record)
     last_click = [VIEW_W // 2, VIEW_H // 2]
     last_frame_md5 = None
     unique_md5s = set()
@@ -755,6 +756,16 @@ def main():
         if st.get("error"):
             if in_game:
                 left_game += 1
+                # from-title sessions end when the hero dies: no game state
+                # while a non-play scene is up (rankings / game over)
+                death_scene = (ui_state().get("scene") if args.from_title else "")
+                if death_scene and death_scene not in ("GameScene", "InterlevelScene"):
+                    print(f"hero is gone (scene {death_scene}) - ending session")
+                    jlog({"step": step, "event": "hero_dead", "scene": death_scene,
+                          "depth": last_depth[0]})
+                    bundle(session_dir, game, "hero_dead", frames_dir, jsonl_path,
+                           f"depth {last_depth[0]}, scene {death_scene}")
+                    break
                 if left_game >= 3:
                     # menu-escape, not a crash: the agents open the pause menu
                     # and click Main menu/Exit (wndInGameMenu.lua rows) ->
@@ -838,6 +849,8 @@ def main():
             no_op_streak = 0
 
         stats["max_depth"] = max(stats["max_depth"], depth if isinstance(depth, int) else 0)
+        if isinstance(depth, int) and depth >= 0:
+            last_depth[0] = depth
         if isinstance(hp, int) and hp >= 0:
             stats["min_hp"] = min(stats["min_hp"], hp)
             if hp <= 0:
