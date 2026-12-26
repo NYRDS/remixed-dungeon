@@ -364,6 +364,7 @@
     <string name="BoneSaw_Name">Sega d\'Osso</string>
     <string name="BoneShard_Info">Un frammento osseo affilato raccolto da un nemico sconfitto. Questi frammenti sono sorprendentemente duraturi e utili per la creazione.</string>
     <string name="BoneShard_Name">Frammento d\'osso</string>
+    <string name="BookOfTheRitual_Info">Un volume sottile rilegato in argilla cotta. Le rune naniche bruciano quando provi a copiarle, e i margini sono pieni di nomi, ognuno barrato. L\'ultima pagina è vuota. Il tuo nome ci starebbe bene.</string>
     <string name="Bookshelf_Found">Dietro i libri scopri {0}!</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Quando lanciato ai nemici questo sottile, curvo, missile di legno tornerà nelle mani del lanciatore. </string>

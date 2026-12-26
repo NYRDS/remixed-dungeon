@@ -3062,6 +3062,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="WndTradeItem_SellAll">Tout vendre pour %d pièces d\'or</string>
     <string name="WndTradeItem_SellN">Vendre %1$d pour %2$dpo</string>
     <string name="WndTradeItem_Sold">Vous avez vendu votre {0:obj} pour {1} pièces d\'or</string>
+    <string name="WndTranslationLoad_Download">Télécharger %s</string>
     <string name="WndWandmaker_Battle">Sceptre pour le combat</string>
     <string name="WndWandmaker_Farawell">Bonne chance dans votre quête, %s !</string>
     <string name="WndWandmaker_Message">Oh, je vois que vous avez réussi ! J\'espère ne pas vous avoir trop dérangé. Comme promis, vous pouvez prendre l\'un de mes meilleurs sceptres.</string>
@@ -3389,6 +3390,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

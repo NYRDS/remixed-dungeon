@@ -893,6 +893,7 @@
     <string name="Piranha_Gender">feminine</string>
     <string name="Piranha_Name">פיראנה ענקית</string>
     <string name="PirateSet_Info">אַרְרְ! יש לך אומץ להצטרף לחבר\'ה שלנו !? או שאתה סתם עוד עכבר יבשה? אני מקווה שלא, כי הדבר הזה מיועד רק לפיראטים אחרי הכל, אה, אני מתכוון... אַרְרְ!</string>
+    <string name="PirateSet_Name">סט פיראטים</string>
     <string name="PlagueDoctorMaskHood_Name">מסכת רופא מגפה עם ברדס</string>
     <string name="PlagueDoctorMask_Name">מסיכת רופא דבר</string>
     <string name="PlagueDoctorNPC_After_Quest">אני אראה להם, אני אראה לכולם!</string>
@@ -1168,6 +1169,7 @@
     <string name="ShortSword_ACReforge">לעצב מחדש</string>
     <string name="ShortSword_Gender">feminine</string>
     <string name="ShortSword_Name">חרב קצרה</string>
+    <string name="ShortSword_Select">בחר כלי נשק לשדרוג</string>
     <string name="Shuriken_Gender">masculine</string>
     <string name="Shuriken_Name">שוריקן</string>
     <string name="SkeletonKey_Info">המפתח הזה נראה רציני: ראשו בצורת גולגולת. כנראה שהוא יכול לפתוח דלת רצינית כלשהי.</string>
@@ -2001,5 +2003,7 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 </resources>

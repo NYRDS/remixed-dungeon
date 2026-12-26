@@ -1691,6 +1691,7 @@
     <string name="town_deco_wallpaper_desc">حل تزييني ممتاز لمثل هذا المكان.</string>
     <string name="town_deco_wallpaper_name">ورق الجدران</string>
     <string name="town_deco_wardrobe_desc">خزانة خشبية كبيرة.</string>
+    <string name="town_deco_wardrobe_name">خزانة خشبية</string>
     <string name="town_deco_window_name">نافذة</string>
     <string name="town_deco_wood_wall_desc">جدار خشبي قوي المظهر.</string>
     <string name="town_deco_wooden_bench_desc">مقعد، مصنوع من الخشب، يبدو غير مريح للجلوس.</string>
@@ -1703,6 +1704,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
