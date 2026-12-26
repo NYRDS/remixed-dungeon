@@ -688,9 +688,9 @@ def main():
                         + "\n\nTURNS TO DIGEST:\n" + "\n".join(old_tail)}]
                 sum_text = player.raw(sum_msgs, max_tokens=600, temperature=0.3,
                                       content_only=True)
-                lines = [ln.lstrip("- ").strip() for ln in sum_text.splitlines()
+                lines = [ln.strip()[1:].strip() for ln in sum_text.splitlines()
                          if ln.strip().startswith("-")][:14]
-                lines = [ln[1:].strip() for ln in lines if ln[1:].strip()]
+                lines = [ln for ln in lines if ln]
                 if lines:
                     memory_pad[:] = lines[:14]
                     summary_calls += 1
