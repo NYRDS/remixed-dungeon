@@ -1097,7 +1097,11 @@ def do_search(store, params):
         return {"q": qstr, "lang": lang or None, "results": [], "count": 0}
     if lang and lang not in locale_list(store):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
-    # an FTS MATCH query; fall back to LIKE for query syntax that FTS rejects
+    # an FTS MATCH query; fall back to LIKE for query syntax that FTS rejects.
+    # A punctuation-only token ("%", "-") tokenizes away in FTS5 and matches
+    # nothing there - the escaped-LIKE fallback below answers literal
+    # searches (q=% finds the printf strings), and matches nothing for
+    # strings that carry no such character (qa round 7's broad-match bug)
     fts_q = " ".join('"%s"' % t.replace('"', "") for t in qstr.split())
     rows = []
     try:

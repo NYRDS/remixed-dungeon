@@ -908,7 +908,9 @@ def main():
               f"{dt:.1f}s")
         st, _, body = get(port, "/api/search", {"q": "%"})
         sr = json.loads(body)
-        check("% matches literally only", sr["count"] == 0,
+        check("% matches literally only",
+              all("%" in ((x.get("text") or "") + x["key"])
+                  for x in sr["results"]),
               json.dumps(sr)[:200])
 
         # N5: rate visibility + dry runs are free (bd walh.6)
