@@ -36,6 +36,16 @@ nominative into a case slot).
 | Budget metric | Rendered width in the game font |
 | Scope | **Main game strings first** (`values-*/strings_all.xml`); mod strings and translation packs later (bd 3w6j.8) |
 
+### Completion round (Mike, 2026-12-26, bd 3wm6)
+
+| Question | Decision |
+|---|---|
+| The `/mcp` door | **A real MCP endpoint**: `initialize`, `tools/list`, `tools/call`, the JSON-RPC envelope with echoed ids and spec error codes. The GET API stays as it is; standard MCP clients must be able to connect. |
+| Scripts for humans | **A bit of JS for humans is fine** as long as the site stays fully agent-accessible: the agent contract (GET API, `/llms.txt`, `/AGENTS.md`, tokens by header or query) never depends on JS, and the pages stay complete without it. |
+| Human session | A session cookie after a claim or token entry (`HttpOnly; SameSite=Lax; Secure`), read after the header and the query token. Agents keep the token in the header or the URL. |
+| Deploy | The executing agent **deploys itself when `tests.py` is green**: DB backup first, then the service restart, then the live browser round. No per-deploy approval. |
+| Empty EN keys | `HeroSubClass_DescNone` and `WndDonate_rubyDonateText2` are live in code and get English text: "This hero has not chosen a subclass yet." and "Also unlocks all character classes and additional content." `DevourBuff_Info` and `DevourBuff_Name` are removed from every locale **after a rigorous search** confirms no `Devour` kind exists (only the visual effect class shares the name). Units whose EN source is empty are `blocked_by_source` and hidden from the queues. |
+
 Out of scope: wiki translation namespaces and store listings. They stay on
 their current tracks.
 
