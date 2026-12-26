@@ -1461,6 +1461,9 @@ def do_work(store, params):
     if surface:
         where.append("k.surface=?")
         args.append(surface)
+    if params.get("native") in ("1", "true"):
+        # grammar forms a non-speaker should not guess (bd rwsc)
+        where.append("k.family IN ('agreement_variant','stored_form')")
     if key_filter:
         where.append("(u.key LIKE ? OR EXISTS(SELECT 1 FROM texts te"
                      " JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
@@ -1730,8 +1733,8 @@ def page_index(store, params):
             f"truth; git receives the accepted state through the exporter.</p>"
             f"<table><tr><th>locale</th><th>units</th><th>accepted</th>"
             f"<th>missing</th><th>stale</th><th>contested</th><th>done</th></tr>{tr}</table>"
-            f"<p class=dim>Start at your language's dashboard, or take work "
-            f"from <a href=/work?lang=ru&status=missing>a work queue</a>.</p>")
+            f"<p class=dim>Start at your language's dashboard - every "
+            f"dashboard opens its own work queues.</p>")
     return page("Locales", body)
 
 
@@ -1750,6 +1753,20 @@ def page_lang(store, lang, params):
     fam_rows = "".join(
         f"<tr><td>{esc(f)}</td><td><a href=/work?lang={lang}&status=missing&family={quote(f)}>{n} missing</a></td></tr>"
         for f, n in sorted(r["missing_by_family"].items(), key=lambda kv: -kv[1]))
+    activity_html = (f"<h2>recent activity</h2><ul>{acts}</ul>"
+                     if acts.strip() else "")
+    # top contributors (the design promises them on the dashboard, bd rwsc)
+    tops = do_leaderboard(store, {})["leaderboard"][:5]
+    tops_html = ""
+    if tops:
+        rows_ = "".join(f"<li><a href=/ledger?identity={quote(t['identity'])}>{esc(t['identity'])}</a>"
+                        f" <span class=rt>{t['accepted']} accepted, {t['karma']:+d} karma</span></li>"
+                        for t in tops)
+        tops_html = f"<h2>top contributors</h2><ul>{rows_}</ul>"
+    native_html = ('<li><a href=/work?lang=%s&status=missing&native=1>needs a '
+                   'native speaker</a> <span class=dim>(grammar forms a '
+                   'non-speaker should not guess: agreement variants, stored '
+                   'forms)</span></li>' % lang)
     body = f"""
 <p>{esc(cats['name'])} - units {r['total']}, <span class=ok>accepted {r['accepted']}</span>,
 <span class=err>missing {r['missing']}</span>, <span class=warn>stale {r['stale']}</span>,
@@ -1760,9 +1777,10 @@ contested {r['contested']}.</p>
 <li><a href=/work?lang={lang}&status=contested>contested</a></li>
 <li><a href=/work?lang={lang}&status=accepted&over_budget=1>over budget</a>
  <span class=dim>(width overrun - old translations to fix)</span></li>
+{native_html}
 </ul>
 <h2>missing by family</h2><table><tr><th>family</th><th>work</th></tr>{fam_rows}</table>
-<h2>recent activity</h2><ul>{acts}</ul>
+{activity_html}{tops_html}
 <p class=dim>plural categories of this locale:
 {esc(' '.join(sorted(json.loads(cats['plural_categories']))))}</p>"""
     return page(f"{lang} - {cats['name']}", body, lang=lang)
@@ -1902,6 +1920,22 @@ def page_unit(store, params, ident):
                        f"<span class=mono>{esc(us['snippet'])}</span></li>")
     if not usage_html:
         usage_html = "<li class=dim>no static call site (dynamic id?)</li>"
+
+    # glossary hits: shared terminology appearing in this string
+    # (bd rwsc: the glossary must be reachable where translators work)
+    gloss_hits = ""
+    if en_text:
+        low = en_text.lower()
+        seen, hits = set(), []
+        for t in store.q("SELECT term, lang, definition FROM glossary"):
+            tl = t["term"].lower()
+            if len(tl) >= 3 and tl in low and t["term"] not in seen:
+                seen.add(t["term"])
+                hits.append(t)
+        if hits:
+            gloss_hits = "<h2>glossary</h2><ul>" + "".join(
+                f"<li><b>{esc(t['term'])}</b> ({esc(t['lang'])}) - "
+                f"{esc(t['definition'])}</li>" for t in hits[:6]) +                 f'<li class=rt><a href=/glossary>the full glossary</a></li></ul>' 
 
     # family help + guided context
     fam = k["family"]
@@ -2099,8 +2133,8 @@ the Submit button appears below. The API door is
         notes = ('<p class=ok>the proposal was stored - it appears in the '
                  'variants below.</p>')
     elif params.get("submit_refused"):
-        notes = ('<p class=err>the submit was refused - the preview shows the '
-                 'verdict; fix the errors and submit again.</p>')
+        notes = ('<p class=err>the submission was refused - the preview shows '
+                 'the verdict; fix the errors and submit again.</p>')
     if params.get("err"):
         notes += f'<p class=err>{esc(params["err"])}</p>'
 
@@ -2116,6 +2150,7 @@ the Submit button appears below. The API door is
 </table>
 <h2>usage in the game</h2>
 <ul>{usage_html}</ul>
+{gloss_hits}
 <h2>variants ({len(variants_of(store, key, lang))})</h2>
 {var_html or '<p class=dim>no variants yet</p>'}
 {preview_html}
@@ -2325,6 +2360,46 @@ def page_review(store, params, ident):
     return page("Review", body)
 
 
+def event_words(kind, data_json, key=None):
+    """An event's raw JSON payload as a human phrase (bd imwq)."""
+    try:
+        d = json.loads(data_json) if data_json else {}
+    except Exception:
+        return (data_json or "")[:150]
+    if not isinstance(d, dict):
+        return str(d)[:150]
+    if kind == "acceptance":
+        prev = f" (was {str(d.get('prev'))[:10]})" if d.get("prev") else ""
+        return f"accepted {str(d.get('variant', ''))[:10]} by {d.get('rule', '?')}, author {d.get('author', '?')}{prev}"
+    if kind == "demotion":
+        return f"demoted {str(d.get('variant', ''))[:10]}: {d.get('reason', '')}"
+    if kind == "contested":
+        return f"challenger {str(d.get('challenger', ''))[:10]} against {str(d.get('accepted', ''))[:10]}"
+    if kind == "dispute_closed":
+        return "the dispute timed out - accepted text stays"
+    if kind == "moderation":
+        return f"{d.get('action', '?')} {str(d.get('variant', ''))[:10]}{': ' + d.get('reason') if d.get('reason') else ''}"
+    if kind == "review":
+        return f"{d.get('action', '?')} identity {d.get('identity', '?')}{': ' + d.get('reason') if d.get('reason') else ''}"
+    if kind == "source_sync":
+        return (f"git {str(d.get('commit', ''))[:10]}: {d.get('changed_en', 0)} EN changed,"
+                f" {d.get('new', 0)} new, {d.get('removed', 0)} removed,"
+                f" {d.get('stale_marked', 0)} marked stale")
+    if kind == "git_diverge":
+        keys = d.get("diverged_keys") or []
+        n = d.get("diverged_units", len(keys))
+        head = ", ".join(keys[:4])
+        more = f" (+{n - len(keys)} more)" if n > len(keys) and keys else ""
+        return f"{n} unit(s) differ from git: {head}{more}"
+    if kind == "budget":
+        return (f"surface override: surface={d.get('surface')}, "
+                f"limit={d.get('limit')}px, hard={d.get('hard')}")
+    if kind == "review_sweep":
+        return "review marked done"
+    parts = ", ".join(f"{k}: {str(v)[:40]}" for k, v in list(d.items())[:4])
+    return parts[:150]
+
+
 def do_leaderboard(store, params):
     """GET /api/leaderboard - by karma (accepted work earns, vandalism costs)."""
     rows = store.q(
@@ -2357,7 +2432,7 @@ def page_activity(store, params, fmt):
         items = ""
         for e in rows[:50]:
             items += (f"<item><title>{esc(e['kind'])} {esc(e['key'] or '')} [{esc(e['lang'] or '')}]</title>"
-                      f"<description>{esc(e['actor'])} - {esc((e['data'] or '')[:300])}</description>"
+                      f"<description>{esc(e['actor'])} - {esc(event_words(e['kind'], e['data'], e['key']))}</description>"
                       f"<guid>{e['id']}</guid>"
                       f"<pubDate>{time.strftime('%a, %d %b %Y %H:%M:%S GMT', time.gmtime(e['ts']))}</pubDate>"
                       f"</item>")
@@ -2373,7 +2448,7 @@ def page_activity(store, params, fmt):
                f"<td>{esc(e['kind'])}</td>"
                f"<td>{key_link}</td>"
                f"<td>{esc(e['lang'] or '')}</td><td>{esc(e['actor'])}</td>"
-               f"<td class=rt>{esc((e['data'] or '')[:150])}</td></tr>")
+               f"<td class=rt>{esc(event_words(e['kind'], e['data'], e['key']))}</td></tr>")
     since = rows[-1]["id"] if rows else 0
     body = (f"<table><tr><th>when</th><th>what</th><th>key</th><th>lang</th>"
             f"<th>who</th><th>data</th></tr>{tr}</table>"
@@ -2383,12 +2458,30 @@ def page_activity(store, params, fmt):
 
 
 def page_glossary(store, params):
-    rows = store.q("SELECT * FROM glossary ORDER BY term LIMIT 200")
+    rows = store.q("SELECT * FROM glossary ORDER BY term LIMIT 500")
     tr = "".join(f"<tr><td><b>{esc(r['term'])}</b></td><td>{esc(r['lang'])}</td>"
                  f"<td>{esc(r['definition'])}</td></tr>" for r in rows)
-    body = (f"<p>The shared terminology. Maintainers fill it through the API "
-            f"(<code>/api/glossary</code>); translators check it on the unit page.</p>"
-            f"<table><tr><th>term</th><th>lang</th><th>definition</th></tr>{tr or '<tr><td colspan=3 class=dim>empty yet</td></tr>'}</table>")
+    if not rows:
+        tr = '<tr><td colspan=3 class=dim>the glossary is empty yet - add the first term below</td></tr>'
+    err = f'<p class=err>{esc(params["err"])}</p>' if params.get("err") else ""
+    ident_, _ = get_identity(store, params, {})
+    tok_f = f'<label>token <input name=token size=24 type=password value="{esc(params.get("token",""))}"></label>' \
+        if params.get("token") else \
+        '<label>token <input name=token size=24 type=password></label>'
+    form = (f"<h2>add a term</h2>"
+            f"<p class=dim>maintainers curate the glossary; translators meet "
+            f"the terms on the unit pages and in the work queues.</p>"
+            f"<form method=post action=/glossary>"
+            f"<label>term <input name=term size=20></label> "
+            f"<label>lang <input name=lang size=4 placeholder=en></label> "
+            f"<label>definition <input name=definition size=50></label> "
+            f"{tok_f} <input type=submit value=save></form>")
+    body = (f"<p>The shared terminology: how the game's recurring words are "
+            f"rendered in each language (bless, wand, dungeon levels...). "
+            f"Maintainers fill it; translators check it on the unit page.</p>"
+            f"{err}"
+            f"<table><tr><th>term</th><th>lang</th><th>definition</th></tr>{tr}</table>"
+            f"{form}")
     return page("Glossary", body)
 
 
