@@ -1176,10 +1176,10 @@ def do_source_sync(store, params, ident):
                                     (key,)).fetchone()
                 conn.execute(
                     "INSERT OR REPLACE INTO variants(hash,lang,key,author,ts,parent,"
-                    "ref_lang,report,source,git_commit,git_seq,status) "
-                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "ref_lang,report,source,git_commit,git_seq,status,text_hash) "
+                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (h, "en", key, "(git)", t, prev["accepted"] if prev else None,
-                     None, None, "git", commit, 0, "accepted"))
+                     None, None, "git", commit, 0, "accepted", sha16(text)))
                 conn.execute("UPDATE units SET accepted=?, state_ts=? WHERE key=? AND lang='en'",
                              (h, t, key))
                 search_index_update(conn, key, "en", text, text)
