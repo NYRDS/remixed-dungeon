@@ -6,24 +6,13 @@ import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.EventCollector;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.Game;
-import com.nyrds.platform.network.HttpConnectionFactory;
 import com.nyrds.platform.util.StringsManager;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 import java.util.UUID;
 
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
-import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
 /**
@@ -44,14 +33,6 @@ import org.json.JSONObject;
 	 */
 public class PlayerIdEntitlements {
 
-	private static final String[] HOSTS = {
-			"https://ru.nyrds.net",
-			"https://nyrds.net"
-	};
-
-	private static final int CONNECT_TIMEOUT_MS = 5000;
-	private static final int READ_TIMEOUT_MS = 10000;
-
 	private static volatile boolean checking;
 
 	public interface StatusListener {
@@ -64,17 +45,7 @@ public class PlayerIdEntitlements {
 
 	/** Token shape v1.b{sub_id}.{exp}.{sig} - same 4-part parse as VK Play. */
 	public static String expiryDate() {
-		String token = GamePreferences.playerIdToken();
-		String[] parts = token.split("\\.");
-		if (parts.length != 4 || !parts[2].matches("\\d+")) {
-			return "";
-		}
-		try {
-			Date d = new Date(Long.parseLong(parts[2]) * 1000L);
-			return new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(d);
-		} catch (Exception e) {
-			return "";
-		}
+		return EntitlementSupport.tokenExpiry(GamePreferences.playerIdToken());
 	}
 
 	private static final char[] BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".toCharArray();
@@ -128,7 +99,7 @@ public class PlayerIdEntitlements {
 
 		GameLoop.execute(() -> {
 			try {
-				JSONObject resp = postToAnyHost("/rpd/playerid/check",
+				JSONObject resp = EntitlementSupport.postToAnyHost("/rpd/playerid/check",
 						new JSONObject().put("id", deviceCode()));
 				if (resp == null) {
 					notify(listener, StringsManager.getVar(R.string.PlayerId_noConnection));
@@ -198,59 +169,10 @@ public class PlayerIdEntitlements {
 		GameLoop.pushUiTask(Game::syncAdsState);
 	}
 
-	/** One POST to the first host that answers; null when none does. */
-	static JSONObject postToAnyHost(String path, JSONObject body) throws Exception {
-		for (String host : HOSTS) {
-			try {
-				JSONObject resp = httpPostJson(host + path, body);
-				if (resp != null) {
-					return resp;
-				}
-			} catch (Exception ignored) {
-			}
-		}
-		return null;
-	}
-
 	private static void notify(final StatusListener listener, final String message) {
 		if (listener == null) {
 			return;
 		}
 		GameLoop.pushUiTask(() -> listener.onStatus(message));
-	}
-
-	@Nullable
-	private static JSONObject httpPostJson(String url, JSONObject body) throws Exception {
-		HttpURLConnection conn = HttpConnectionFactory.create(new URL(url));
-		conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-		conn.setReadTimeout(READ_TIMEOUT_MS);
-		conn.setRequestMethod("POST");
-		conn.setRequestProperty("Content-Type", "application/json");
-		conn.setDoOutput(true);
-		try {
-			byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
-			conn.setFixedLengthStreamingMode(payload.length);
-			try (OutputStream os = conn.getOutputStream()) {
-				os.write(payload);
-			}
-			// the service answers rejections (403 no_binding / bind_cap) with a
-			// JSON body on the error stream - read it, the code decides the message
-			InputStream in = conn.getResponseCode() < 400
-					? conn.getInputStream() : conn.getErrorStream();
-			return new JSONObject(readAll(in));
-		} finally {
-			conn.disconnect();
-		}
-	}
-
-	private static String readAll(InputStream in) throws Exception {
-		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		byte[] buf = new byte[4096];
-		int n;
-		while ((n = in.read(buf)) > 0) {
-			out.write(buf, 0, n);
-		}
-		in.close();
-		return out.toString("UTF-8");
 	}
 }

@@ -16,14 +16,6 @@ import org.json.JSONObject;
  */
 public class SupporterEntitlements {
 
-	static final String[] HOSTS = {
-			"https://ru.nyrds.net",
-			"https://nyrds.net"
-	};
-
-	private static final int CONNECT_TIMEOUT_MS = 5000;
-	private static final int READ_TIMEOUT_MS = 10000;
-
 	private static volatile boolean checking;
 
 	public static synchronized void revalidate() {
@@ -47,7 +39,7 @@ public class SupporterEntitlements {
 						.put("code", PlayerIdEntitlements.deviceCode())
 						.put("playerid", GamePreferences.playerIdToken())
 						.put("vkplay", askVk ? GamePreferences.vkPlayToken() : "");
-				JSONObject resp = PlayerIdEntitlements.postToAnyHost("/rpd/entitlements/revalidate", body);
+				JSONObject resp = EntitlementSupport.postToAnyHost("/rpd/entitlements/revalidate", body);
 				if (resp == null || !resp.optBoolean("ok")) {
 					EventCollector.logEvent("supporter_revalidate", "no_answer", resp == null ? "null" : resp.optString("error"));
 					return;

@@ -11,17 +11,11 @@ import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.utils.StateHash;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
@@ -41,15 +35,12 @@ public class VKPlayEntitlements {
 	private static final String VK_ID_AUTHORIZE = "https://id.vk.ru/authorize";
 	private static final String VK_ID_CLIENT_ID = "54913942";
 
-	private static final String[] HOSTS = {
-			"https://ru.nyrds.net",
-			"https://nyrds.net"
-	};
+	private static final String[] HOSTS = EntitlementSupport.HOSTS;
 
 	private static final int POLL_INTERVAL_MS = 3000;
 	private static final int POLL_TOTAL_MS = 4 * 60 * 1000;
-	private static final int CONNECT_TIMEOUT_MS = 5000;
-	private static final int READ_TIMEOUT_MS = 10000;
+	private static final int CONNECT_TIMEOUT_MS = EntitlementSupport.CONNECT_TIMEOUT_MS;
+	private static final int READ_TIMEOUT_MS = EntitlementSupport.READ_TIMEOUT_MS;
 
 	private static volatile boolean linking;
 
@@ -96,41 +87,10 @@ public class VKPlayEntitlements {
 		conn.setConnectTimeout(connectTimeout);
 		conn.setReadTimeout(READ_TIMEOUT_MS);
 		try {
-			return new JSONObject(readAll(conn.getInputStream()));
+			return new JSONObject(EntitlementSupport.readAll(conn.getInputStream()));
 		} finally {
 			conn.disconnect();
 		}
-	}
-
-	@Nullable
-	private static JSONObject httpPostJson(String url, JSONObject body) throws Exception {
-		HttpURLConnection conn = HttpConnectionFactory.create(new URL(url));
-		conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-		conn.setReadTimeout(READ_TIMEOUT_MS);
-		conn.setRequestMethod("POST");
-		conn.setRequestProperty("Content-Type", "application/json");
-		conn.setDoOutput(true);
-		try {
-			byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
-			conn.setFixedLengthStreamingMode(payload.length);
-			try (OutputStream os = conn.getOutputStream()) {
-				os.write(payload);
-			}
-			return new JSONObject(readAll(conn.getInputStream()));
-		} finally {
-			conn.disconnect();
-		}
-	}
-
-	private static String readAll(InputStream in) throws Exception {
-		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		byte[] buf = new byte[4096];
-		int n;
-		while ((n = in.read(buf)) > 0) {
-			out.write(buf, 0, n);
-		}
-		in.close();
-		return out.toString("UTF-8");
 	}
 
 	public static boolean hasEntitlement() {
@@ -138,17 +98,7 @@ public class VKPlayEntitlements {
 	}
 
 	public static String expiryDate() {
-		String token = GamePreferences.vkPlayToken();
-		String[] parts = token.split("\\.");
-		if (parts.length != 4 || !parts[2].matches("\\d+")) {
-			return "";
-		}
-		try {
-			Date d = new Date(Long.parseLong(parts[2]) * 1000L);
-			return new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(d);
-		} catch (Exception e) {
-			return "";
-		}
+		return EntitlementSupport.tokenExpiry(GamePreferences.vkPlayToken());
 	}
 
 	private static final String ERR_NOT_LINKED = "not_linked";
@@ -162,7 +112,7 @@ public class VKPlayEntitlements {
 		JSONObject last = null;
 		for (String host : HOSTS) {
 			try {
-				JSONObject verify = httpPostJson(host + "/rpd/vkplay/verify",
+				JSONObject verify = EntitlementSupport.httpPostJson(host + "/rpd/vkplay/verify",
 						new JSONObject().put("token", token));
 				if (verify != null && verify.optBoolean("ok")) {
 					return verify;
@@ -285,7 +235,7 @@ public class VKPlayEntitlements {
 				String nonceB64 = b64url(nonce);
 				String state = b64url(concat(nonce, verifier.getBytes(StandardCharsets.US_ASCII)));
 
-				JSONObject link = httpPostJson(host + "/rpd/vkplay/desktop_link",
+				JSONObject link = EntitlementSupport.httpPostJson(host + "/rpd/vkplay/desktop_link",
 						new JSONObject()
 								.put("uid", gcUid)
 								.put("otp", gcOtp)
