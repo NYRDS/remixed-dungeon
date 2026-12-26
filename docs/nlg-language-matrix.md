@@ -54,7 +54,7 @@ Counts from `values*/strings_all.xml` at generation time. They are a snapshot, n
 
 | Language | Stored forms by role | Agreement variants by suffix | Gender tokens | Plural families |
 |---|---|---|---|---|
-| en | — | `_f` 5, `_m` 5, `_n` 4 | 0 | 3 |
+| en | — | `_f` 1, `_m` 1 | 0 | 3 |
 | ar | `obj` 27 | `_p2` 3, `_f` 4 | 164 | 4 |
 | de | `dat` 165, `indef` 165 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
 | el | `indef` 162 | `_p2` 3, `_f` 1, `_m` 1 | 0 | 2 |
