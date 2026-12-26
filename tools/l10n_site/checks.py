@@ -55,8 +55,10 @@ INDO_WORDS = re.compile(
 NEUTRAL_TOKEN = re.compile(r"^[A-Z]{1,4}$")
 HAS_LETTER = re.compile(r"[^\W\d_]", re.UNICODE)
 WHITELIST_RE = re.compile(r"^(AboutScene_Translation_Names|Welcome_Text_\w+|.*_Gender)$")
-# whole-value alias/reference strings are literal, not translatable prose
-ALIAS_VALUE_RE = re.compile(r"^(?:@(?:string|array)/[A-Za-z0-9_.]+)$")
+# whole-value alias/reference strings are literal, not translatable prose.
+# Both spellings exist in git (bd njhw): a bare `@string/X` (aapt resolves it)
+# and an escaped `\@string/X` (the escaped-at form) - an alias either way.
+ALIAS_VALUE_RE = re.compile(r"^\\?@(?:string|array)/[A-Za-z0-9_.]+$")
 
 
 # ---------------------------------------------------------------- surfaces
@@ -111,16 +113,27 @@ def budget_for(key, en_value, declared=None):
     return surface, None, False, "derived"
 
 
+def alias_target(value):
+    """The key a whole-value alias points at ('\@string/Char_Hit' ->
+    'Char_Hit'), or None."""
+    v = (value or "").strip()
+    if v.startswith("\\"):
+        v = v[1:]
+    m = ALIAS_VALUE_RE.match(v)
+    if m:
+        return v[len("@string/"):]
+    return None
+
+
 def resolve_alias(en_value, en_values):
     """An EN value that is a whole-value alias (`@string/Char_Hit`, the
     agreement-variant mechanism) resolves to the target's EN text before any
     structure or budget check (bd njhw): the alias is the mechanism, not the
     sentence a translator sees."""
-    if not en_value:
+    if not en_value or not en_values:
         return en_value
-    m = ALIAS_VALUE_RE.match(en_value.strip())
-    if m and en_values:
-        target = en_value.strip()[len("@string/"):]
+    target = alias_target(en_value)
+    if target is not None:
         resolved = en_values.get(target)
         if resolved is not None:
             return resolved

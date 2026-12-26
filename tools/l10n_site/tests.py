@@ -55,6 +55,7 @@ def scratch_repo(tmp):
     <string name="AC_Kick">Kick</string>
     <string name="Char_Hit">{0} hit {1:obj}</string>
     <string name="Char_Hit_m">@string/Char_Hit</string>
+    <string name="Char_Hit_f">\@string/Char_Hit</string>
     <string name="Rat_Name">rat</string>
     <string name="Rat_Name_Gen">of the rat</string>
     <string name="Rat_Gender">masculine</string>
@@ -90,6 +91,7 @@ def scratch_repo(tmp):
     <string name="AC_Kick">Kick hard</string>
     <string name="Char_Hit">{0} hit {1:obj}</string>
     <string name="Char_Hit_m">@string/Char_Hit</string>
+    <string name="Char_Hit_f">\@string/Char_Hit</string>
     <string name="Rat_Name">rat</string>
     <string name="Rat_Name_Gen">of the rat</string>
     <string name="Rat_Gender">masculine</string>
@@ -390,6 +392,15 @@ def main():
               u.get("base_text") == "{0} hit {1:obj}" and
               u.get("base_text_lang") == "{0} ударил {1:obj}",
               json.dumps(u.get("base")) + "/" + str(u.get("role")))
+        st, _, body = get(port, "/api/propose", {
+            "key": "Char_Hit_f", "lang": "ru", "text": "{0} бьёт {1:obj}",
+            "mode": "agreement", "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("escaped alias form resolves", r.get("verdict") == "clean",
+              body[:300])
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_f", "lang": "ru"})
+        check("escaped alias unit base_text",
+              json.loads(body)["base_text"] == "{0} hit {1:obj}")
 
         # work queue carries real EN text, widths, total and has_more (bd qpju)
         st, _, body = get(port, "/api/work", {"lang": "de", "status": "missing",
