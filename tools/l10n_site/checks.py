@@ -65,12 +65,6 @@ except (OSError, ValueError, KeyError):
     ZH_SIMP_ONLY = ZH_TRAD_ONLY = frozenset()
     ZH_TO_TRAD = ZH_TO_SIMP = {}
 
-# Languages whose grammar changes a name in the objective: the runtime
-# inflects it (Nlg.inflect: tr, hu, ko) or commits to a stored form for
-# every role (Nlg.storesForms: ru, uk, pl). In every other language the
-# objective IS the nominative - see stored_form_checks.
-OBJECTIVE_CASED = ("ru", "uk", "pl", "tr", "hu", "ko")
-
 LATIN_LOCALES = ["de", "es", "fr", "hu", "it", "nl", "pl", "pt-rBR", "tr", "vi"]
 SKIP_LOCALES = ["ms", "in"]  # the Indonesian family itself
 
@@ -394,17 +388,14 @@ def stored_form_checks(rep, lang, key, value, en_values, texts):
     name = texts.get(kind + "_Name") or en_values.get(kind + "_Name") or ""
     if value.strip() != name.strip() or not name:
         return
-    if role == "Objective" and lang not in OBJECTIVE_CASED:
-        # {lang} does not inflect the objective, so the name IS the form.
-        # Storing it is right, not a no-op: without the key Android's
-        # resource fallback hands the runtime the English name, which then
-        # passes the "stored" test and renders English inside the sentence
-        # (docs/nlg-language-aware-text.md: "deleting a stored objective is
-        # not a fix"). Refusing it deadlocked ar/he (qa round 9, bd mu2f).
-        rep.info("stored_form_copy",
-                 f"{lang} does not inflect the objective, so the name itself "
-                 f"is the correct stored form - it keeps the English fallback "
-                 f"out of the sentence")
+    if not nlg_keys.stores_role(lang, role):
+        # the language's profile (nlg_keys.ROLE_PROFILE, Mike 2026-12-26):
+        # it does not change the name in this role, so the unit is not work
+        # and is not exposed; the copy itself, where the data needs it to
+        # block the cross-locale fallback, is the generator's job (bd mu2f)
+        rep.error("stored_form_not_carried",
+                  f"{lang} does not change the name in the {role} role - the "
+                  f"unit is covered by the name and is not work in {lang}")
         return
     rep.error("stored_form_noop",
               f"the {role} form equals the nominative name - {lang} inflects "

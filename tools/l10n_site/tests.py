@@ -375,28 +375,42 @@ def main():
             "mode": "stored_form", "token": vetted_token})
         check("stored-form noop refused", json.loads(body).get("verdict") == "refused")
 
-        # the objective in a language that does not inflect it IS the name:
-        # the copy is the correct stored form (bd mu2f), in a cased language
-        # it stays a no-op
+        # the role profile (bd mu2f, Mike 2026-12-26): a language that does
+        # not store a distinct form for a role does not expose it - the unit
+        # is covered and the API refuses; a cased language keeps the no-op rule
         st, _, body = get(port, "/api/propose", {
             "key": "Rat_Name_Objective", "lang": "de", "text": "Ratte",
             "mode": "stored_form", "token": vetted_token, "dry_run": 1})
         r = json.loads(body)
-        check("objective copy accepted in a non-cased language", st == 200 and
-              r.get("verdict") == "clean" and
-              any(f_["check"] == "stored_form_copy"
+        check("objective not exposed in a language without the case",
+              st == 200 and r.get("verdict") == "refused" and
+              any(f_["check"] == "stored_form_not_carried"
                   for f_ in r.get("report", {}).get("findings", [])),
               f"st={st} " + body[:300])
         st, _, body = get(port, "/api/propose", {
             "key": "Rat_Name_Objective", "lang": "ru", "text": "крыса",
             "mode": "stored_form", "token": vetted_token, "dry_run": 1})
-        check("objective copy still refused in a cased language",
+        check("objective copy refused in a cased language",
               json.loads(body).get("verdict") == "refused", body[:300])
-        st, _, body = get(port, "/api/propose", {
-            "key": "Rat_Name_Gen", "lang": "de", "text": "Ratte",
-            "mode": "stored_form", "token": vetted_token, "dry_run": 1})
-        check("other roles keep the no-op refusal",
-              json.loads(body).get("verdict") == "refused", body[:300])
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Name_Objective", "lang": "de"})
+        uo = json.loads(body)
+        check("not-carried unit is covered and out of the queues",
+              uo["status"] == "covered", str(uo.get("status")))
+        w = json.loads(get(port, "/api/work", {"lang": "de", "status": "missing",
+                                               "family": "stored_form"})[2])
+        check("work queue hides not-carried forms",
+              not any(x["key"] == "Rat_Name_Objective" for x in w["units"]), w["total"])
+        st, _, body = get(port, "/unit?key=Rat_Name_Objective&lang=de")
+        check("not-carried unit page: no form, says why",
+              st == 200 and "nothing to propose" in body and
+              'name=preview' not in body and "does not change a name" in body)
+        sys.path.insert(0, os.path.dirname(HERE))
+        import nlg_keys as _nk
+        check("nlg_keys role profile", _nk.stores_role("ru", "Objective")
+              and not _nk.stores_role("he", "Objective")
+              and _nk.stores_role("de", "Gen")
+              and _nk.carries_role("de", "Rat_Name_Gen")
+              and not _nk.carries_role("de", "Rat_Name_Objective"))
 
         # Simplified vs Traditional (bd wrgv): the validator, no server needed
         sys.path.insert(0, HERE)

@@ -70,6 +70,35 @@ STORES_FORMS = {"ru", "uk", "pl"}
 # roles of model v2 (Plural spelled out)
 STORED_ROLES = {"Objective", "Gen", "Dat", "Abl", "Ins", "Loc", "Indef", "Def",
                 "Plural", "Pron", "Poss", "Refl"}
+# The roles a language stores as a form DIFFERENT from the name. Every other
+# language does not change the name in that role, so its <Kind>_Name_<Role>
+# units are not work and are not exposed (Mike ruling 2026-12-26: the
+# language carries a flag, the units stay out of sight). The runtime agrees:
+# Nlg.inflect has an objective rule for tr/hu/ko, ru/uk/pl commit to a stored
+# form for every role (STORES_FORMS), Arabic marks the accusative (-اً); the
+# other 15 locales ship the name itself. A role not listed here is exposed
+# everywhere (no profile yet).
+ROLE_PROFILE = {
+    "Objective": {"ru", "uk", "pl", "tr", "hu", "ko", "ar"},
+}
+
+
+def carries_role(lang, key):
+    """Whether `lang` stores a distinct form for the stored-form role of
+    `key` (a <Kind>_Name_<Role> id). en decides what ships; an unlisted
+    role is carried everywhere."""
+    m = STORED_FORM.match(key)
+    if m is None:
+        return True
+    return stores_role(lang, m.group("role"))
+
+
+def stores_role(lang, role):
+    if lang == "en" or role not in ROLE_PROFILE:
+        return True
+    return lang in ROLE_PROFILE[role]
+
+
 STORED_FORM = re.compile(r"^(?P<kind>.+)_Name_(?P<role>" + "|".join(STORED_ROLES) + r")$")
 
 SLOT = re.compile(r"\{(\d+)(?::(#?[A-Za-z_0-9]+))?\}")

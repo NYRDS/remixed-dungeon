@@ -2386,7 +2386,17 @@ def page_unit(store, params, ident):
     fam = k["family"]
     help_html = f"<p class=dim>{esc(k['notes'])}</p>" if k["notes"] else ""
     guided = ""
-    if fam == "stored_form" and lang != "en":
+    # a role the language does not store distinctly is not exposed (Mike
+    # 2026-12-26): no form, the note says why
+    not_carried = fam == "stored_form" and lang != "en" \
+        and not nlg_keys.carries_role(lang, key)
+    if not_carried:
+        role_ = nlg_keys.STORED_FORM.match(key).group("role")
+        guided = (f"<p>{esc(lang)} does not change a name in the {esc(role_)} "
+                  f"role, so this form does not exist in the language: the "
+                  f"name itself is what the game uses. The unit is covered "
+                  f"and is not translation work.</p>")
+    if fam == "stored_form" and lang != "en" and guided == "":
         m = nlg_keys.STORED_FORM.match(key)
         kind, role = m.group("kind"), m.group("role")
         name = locale_text(store, lang, kind + "_Name") or en_text or ""
@@ -2544,11 +2554,13 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 the Submit button appears below. The API door is
 <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENTS.md</a>.
 {('writes need your <a href=/identity>identity token</a> (URL, header or a session cookie - entering it on /identity sets one)' if not ident else '')}</p>"""
-    if no_budget:
+    if no_budget or not_carried:
         # the API refuses these keys - say why instead of offering the box
-        form = (f"<h2>nothing to propose</h2>{guided}"
-                "<p>This key is never shown in the game and never translated, so "
-                "it takes no proposals and has no width limit. "
+        why = ("This key is never shown in the game and never translated, so "
+               "it takes no proposals and has no width limit. "
+               if no_budget else
+               "There is nothing to propose here - the game uses the name. ")
+        form = (f"<h2>nothing to propose</h2>{guided}<p>{why}"
                 f'<a href=/help#family-{esc(fam)}>What is a {esc(fam)}?</a></p>')
         preview_html = submit_html = ""
 
@@ -3094,11 +3106,10 @@ GUIDE_FAMILIES = {
              "out right in every language.",
         do="Start from the name <b>in your language</b>, not from the English "
            "word: in Russian <i>крыса</i> becomes <i>крысу</i> in this case. The "
-           "page shows the name, its gender and what the case means. Only a "
-           "language that changes the name in a case has a different form "
-           "here; elsewhere the name itself is the correct form to store "
-           "(it stops the game from falling back to the English name). This "
-           "is work for a native speaker.",
+           "page shows the name, its gender and what the case means. A "
+           "language that does not change the name in a role has no such "
+           "unit at all - the site offers the form only where the language "
+           "really stores one. This is work for a native speaker.",
         example=("Rat_Name_Objective", "ru")),
     "plural_family": dict(
         title="Plural family (generated)",
@@ -3464,10 +3475,11 @@ source of truth; do not commit string changes to the game repo directly.
    `*_Gender`, legacy arrays `*_0/_1/_2`) - the API refuses them.
 5. Stored forms (`*_Name_<Role>`) and agreement variants (`*_p2/_m/_f/_n`)
    need `mode=stored_form` / `mode=agreement`; read the guided context on the
-   unit page first. A stored form equal to the nominative is refused - except
-   the objective (`*_Name_Objective`) in a language that does not inflect it
-   (everything but ru/uk/pl/tr/hu/ko): there the name IS the form, store it
-   (it keeps the English fallback out of the sentence). zh-rCN / zh-rTW: a
+   unit page first. A stored form equal to the nominative is refused, and a
+   role the language does not store distinctly is not exposed at all
+   (`stored_form_not_carried`; today: `_Name_Objective` is work only in
+   ru/uk/pl/tr/hu/ko/ar, everywhere else the units are `covered`).
+   zh-rCN / zh-rTW: a
    value written in the other Chinese variant is refused (two or more
    other-variant characters) or warned (one, or a mixed text) - finding
    `zh_variant`. An
@@ -4710,6 +4722,35 @@ def mcp_tool(store, name, params, ident, handler):
 
 
 # ---------------------------------------------------------------- main
+def migrate_role_profile(store):
+    """Stored-form units whose role the language does not store distinctly
+    (nlg_keys.ROLE_PROFILE - Mike ruling 2026-12-26: a language that does not
+    change the name in a role does not expose that form at all) are covered
+    by the name, not work. Idempotent: only `missing` units move; units that
+    already carry an accepted text stay as they are (the data ships)."""
+    rows = store.q(
+        "SELECT u.key, u.lang FROM units u JOIN keys k ON k.id=u.key"
+        " WHERE u.status='missing' AND k.family='stored_form'")
+    moved = []
+    with store.write() as conn:
+        for r in rows:
+            if nlg_keys.carries_role(r["lang"], r["key"]):
+                continue
+            m_ = nlg_keys.STORED_FORM.match(r["key"])
+            conn.execute(
+                "UPDATE units SET status='covered', state_ts=? "
+                "WHERE key=? AND lang=? AND status='missing'",
+                (now(), r["key"], r["lang"]))
+            record_event(conn, "covered", r["key"], r["lang"], "profile",
+                         {"reason": f"{r['lang']} does not change the name in "
+                                    f"the {m_.group('role') if m_ else '?'} role "
+                                    f"- the name itself serves"})
+            moved.append(f"{r['lang']}/{r['key']}")
+    if moved:
+        sys.stderr.write(f"role profile: {len(moved)} stored-form units "
+                         f"marked covered (e.g. {', '.join(moved[:5])})\n")
+
+
 def migrate_agreement_profile(store):
     """One-time sweep (bd walh.4, Mike ruling 2026-12-26): agreement-variant
     units whose variant shape the locale's grammar cannot carry are covered
@@ -4777,6 +4818,7 @@ def main():
     Handler.path_prefix = args.path_prefix
     ensure_search_index(store)
     migrate_agreement_profile(store)
+    migrate_role_profile(store)
     # keys imported before the rule carry a derived budget on gender tokens
     with store.write() as mc:
         mc.execute(

@@ -361,6 +361,11 @@ def main():
                 # the locale's grammar cannot carry the variant shape - the
                 # base covers it; not work (bd walh.4, Mike ruling 2026-12-26)
                 status = "covered"
+            elif lang != "en" and not text and fam == "stored_form" \
+                    and not nlg_keys.carries_role(lang, key):
+                # the language does not change the name in this role
+                # (nlg_keys.ROLE_PROFILE) - the name covers it; not work
+                status = "covered"
             else:
                 status = "accepted" if text else "missing"
             h = vid(lang, key, text) if text else None
@@ -396,6 +401,9 @@ def main():
                 elif fam == "agreement_variant" \
                         and not nlg_keys.applicable(lang, key):
                     status = "covered"   # bd walh.4: the base covers it
+                elif fam == "stored_form" \
+                        and not nlg_keys.carries_role(lang, key):
+                    status = "covered"   # the role profile: the name covers it
                 else:
                     status = "missing"
                 conn.execute(
