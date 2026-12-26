@@ -2900,6 +2900,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndModInstall_Version">version</string>
     <string name="WndModSelect_AreYouSure">Effacer le mod: %s, en êtes-vous sûr?</string>
     <string name="WndModSelect_ReallyDelete">Voulez-vous vraiment l\'effacer ?</string>
+    <string name="WndModStack_Apply">Appliquer et redémarrer</string>
     <string name="WndModStack_GetMore">Obtenir plus de mods…</string>
     <string name="WndModStack_NoMoreMods">Aucun autre mod installé.</string>
     <string name="WndModsDisclaimer_install">Install</string>
@@ -3370,6 +3371,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

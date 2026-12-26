@@ -284,6 +284,8 @@
     <string name="BishopQuest_5_1_Prologue">Resta uma prova, a mais difícil de todas. O infernotomou conhecimento do seu trabalho, meu filho, e enviou suas filhas. _Súcubos_ vagam pelos salões profundos, e seus sussurros são um veneno doce. Banha _duas súcubos_, e eu lhe passarei os mistérios do sacerdócio.</string>
     <string name="BishopQuest_AllDone">Você percorreu o longo caminho, meu filho, e a igreja não esquece. Minha porta está sempre aberta para você.</string>
     <string name="Bishop_QuestCompleted">Classe Sacerdote desbloqueada</string>
+    <string name="Bishop_Ritual_Accepted">*O Bispo não abre o livro. Ele o segura sobre a vela até que a argila se parta, e o que sai não é fumaça.*
+Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bênção à sua casa: força para o corpo, conhecimento para o resto. O velho bibliotecário entenderá. Ele sempre entende.</string>
     <string name="Bishop_Ritual_Ask">A coisa debaixo do seu braço zumbi com uma fome que conheço bem demais. Entregue-a a mim, herói — já queimei livros piores por pessoas melhores.</string>
     <string name="Bishop_Ritual_Yes">Entregue o livro</string>
     <string name="Bishop_bye">Eu rezarei por você, meu filho.</string>
@@ -520,7 +522,7 @@
     <string name="Char_Kill">{0} te matou...</string>
     <string name="Char_Name">mob</string>
     <string name="Char_Name_Objective">mob</string>
-    <string name="Char_OutParalysis">A dor de {0:obj} causou paralisia</string>
+    <string name="Char_OutParalysis">A dor libertou {0:obj} da paralisia</string>
     <string name="Char_SmbMissed">{0} {1} o ataque de {2}</string>
     <string name="Char_StaAmok">furia</string>
     <string name="Char_StaBleeding">sangrando</string>
@@ -3348,6 +3350,10 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
+
+
 
 
 

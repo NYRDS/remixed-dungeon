@@ -2910,6 +2910,7 @@
     <string name="WndMovieTheatre_Title">Bioscoop</string>
     <string name="WndMovieTheatre_Watch">een advertentie bekijken</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_Title">Selecteer huisdier</string>
     <string name="WndPlayGames_BackupProgress">Spelvoortgang back-uppen</string>
     <string name="WndPlayGames_Connecting">Verbinden met Google Play Games, even geduld a.u.b.</string>

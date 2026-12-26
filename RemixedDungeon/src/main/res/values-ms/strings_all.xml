@@ -7,6 +7,7 @@
     <string name="Abilities_Default">Kepakaran</string>
     <string name="Abilities_Elemental">Mantera Unsur</string>
     <string name="Abilities_Necromancy">Necromancy</string>
+    <string name="Abilities_Priest">Sihir Ilahi</string>
     <string name="AboutScene_Code">Kod:</string>
     <string name="AboutScene_Email_Us">E-Mel kami:</string>
     <string name="AboutScene_Graphics">Grafik:</string>
@@ -3086,6 +3087,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

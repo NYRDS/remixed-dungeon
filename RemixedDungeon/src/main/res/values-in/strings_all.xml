@@ -2765,6 +2765,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WndSettings_Handedness">Penggunaan tangan</string>
     <string name="WndSettings_Immersive">Mode yang lebih mendalam</string>
     <string name="WndSettings_InGameUiSettings">Pengaturan Tampilan</string>
+    <string name="WndSettings_KeyHints">Petunjuk keyboard pada tombol</string>
     <string name="WndSettings_Music">Musik</string>
     <string name="WndSettings_Quickslots">Kotak cepat</string>
     <string name="WndSettings_RecordVideo">Rekaman video</string>
@@ -3123,6 +3124,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 
