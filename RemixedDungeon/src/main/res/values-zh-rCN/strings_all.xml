@@ -2664,6 +2664,7 @@ remix.31.1\n
     <string name="WndKeys_Action_MoveUp">向上移动</string>
     <string name="WndKeys_Action_PageUp">向上翻页</string>
     <string name="WndKeys_Action_Rest">休息</string>
+    <string name="WndKeys_Action_Search">搜索</string>
     <string name="WndKeys_PressKey">按下新按键，Esc 取消 - 用于：</string>
     <string name="WndLibrary_Catalogue_Instruction">选择下列一项查看。</string>
     <string name="WndLibrary_Catalogue_Title">图书馆</string>
@@ -2761,6 +2762,7 @@ remix.31.1\n
     <string name="WndSaveSlotSelect_Delete_Yes">是的，删除它！</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">加载自动保存</string>
     <string name="WndSaveSlotSelect_SelectSlot">选择空格</string>
+    <string name="WndSaveSlotSelect_UndoLast">撤销上次加载</string>
     <string name="WndSaveSlotSelect_dontLike">不喜欢广告？进行捐献吧！广告会永远的消失。</string>
     <string name="WndSelectLanguage_ImproveTranslation">请帮助混合地牢的多种语言翻译</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">点击此处帮助我们翻译混合地牢</string>
@@ -3135,6 +3137,8 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
+
 
 
 

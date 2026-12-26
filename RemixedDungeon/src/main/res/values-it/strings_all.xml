@@ -2950,6 +2950,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="WndSaveSlotSelect_Delete_Yes">Si, scarta! </string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Carica salvataggio automatico</string>
     <string name="WndSaveSlotSelect_SelectSlot">Seleziona cartuccia</string>
+    <string name="WndSaveSlotSelect_UndoLast">Annulla ultimo caricamento</string>
     <string name="WndSaveSlotSelect_dontLike">Non ti piacciono le ads? Fai una donazione e scompariranno. PER SEMPRE.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Aiuta a migliorare le traduzioni di Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Clicca qui per unirti al team di traduzione di Remixed Dungeon</string>

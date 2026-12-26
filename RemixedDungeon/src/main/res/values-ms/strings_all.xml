@@ -2615,6 +2615,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="WndKeys_Action_MoveRight">Gerak ke kanan</string>
     <string name="WndKeys_Action_PageDown">Halaman bawah</string>
     <string name="WndKeys_Action_PageUp">Muka surat ke atas</string>
+    <string name="WndKeys_Action_Search">Cari</string>
     <string name="WndKeys_Reset">Tetapkan semula ke lalai</string>
     <string name="WndLibrary_Catalogue_Instruction">Sila pilih salah satu kategori di bawah.</string>
     <string name="WndLibrary_Catalogue_Title">Pustaka</string>
@@ -2711,6 +2712,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="WndSaveSlotSelect_Delete_Yes">Ya, padamkannya!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Muat auto-simpan</string>
     <string name="WndSaveSlotSelect_SelectSlot">Pilih slot</string>
+    <string name="WndSaveSlotSelect_UndoLast">Buat asal muat terakhir</string>
     <string name="WndSaveSlotSelect_dontLike">Tidak suka iklan yang mengganggu? Dialu-alukan membuat sumbangan, ia akan dikeluarkan. Buat Selama-lamanya.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Sila bantu menambahbaik terjemahan Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Klik di sini untuk menyertai pasukan terjemahan Remixed Dungeon</string>
@@ -3084,6 +3086,8 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 
 

@@ -2976,6 +2976,7 @@ remix.32.1\n
     <string name="WndKeys_Action_MoveUp">W górę</string>
     <string name="WndKeys_Action_PageUp">Strona w górę</string>
     <string name="WndKeys_Action_Rest">Odpoczynek</string>
+    <string name="WndKeys_Action_Search">Szukaj</string>
     <string name="WndKeys_Action_Spells">Zaklęcia</string>
     <string name="WndKeys_Action_Target">Celuj w wroga</string>
     <string name="WndKeys_Reset">Przywróć domyślne</string>
@@ -3081,6 +3082,7 @@ remix.32.1\n
     <string name="WndSaveSlotSelect_Delete_Yes">Tak, usuń!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Wczytaj auto-zapis</string>
     <string name="WndSaveSlotSelect_SelectSlot">Wybierz slot</string>
+    <string name="WndSaveSlotSelect_UndoLast">Cofnij ostatnie wczytanie</string>
     <string name="WndSaveSlotSelect_dontLike">Nie lubisz reklam? Złóż jakąkolwiek darowiznę i znikną. Na zawsze.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Pomóż proszę udoskonalić tłumaczenia w \&quot;Remixed Dungeon\&quot;</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Kliknij tutaj, by wstąpić w szeregi tłumaczy gry</string>
@@ -3468,6 +3470,8 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
+
 
 
 

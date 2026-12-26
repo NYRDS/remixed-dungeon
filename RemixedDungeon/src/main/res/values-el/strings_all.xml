@@ -2827,6 +2827,7 @@ remix.32\n
     <string name="WndKeys_Action_MoveRight">Δεξιά</string>
     <string name="WndKeys_Action_PageUp">Σελίδα πάνω</string>
     <string name="WndKeys_Action_Rest">Ησυχία</string>
+    <string name="WndKeys_Action_Search">Αναζήτηση</string>
     <string name="WndLibrary_Catalogue_Instruction">Επίλεξε μία από τις παρακάτω κατηγορίες.</string>
     <string name="WndLibrary_Catalogue_Title">Βιβλιοθήκη</string>
     <string name="WndLibrary_Codex_Btn">Ιστορίες</string>
@@ -2924,6 +2925,7 @@ remix.32\n
     <string name="WndSaveSlotSelect_Delete_Yes">Ναι, διάγραψέ το!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Αυτόματη αποθήκευση</string>
     <string name="WndSaveSlotSelect_SelectSlot">Επίλεξε θέση</string>
+    <string name="WndSaveSlotSelect_UndoLast">Αναίρεση τελευταίας φόρτωσης</string>
     <string name="WndSaveSlotSelect_dontLike">Απεχθάνεσαι τα διαφημιστικά; Κάνε μια οποιαδήποτε δωρεά και θα εξαφανιστούν. Δια παντός.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Βοηθήστε στη βελτίωση των μεταφράσεων του Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Κάντε κλικ για να συμμετάσχετε στην ομάδα μετάφρασης του Remixed Dungeon.</string>
@@ -3306,6 +3308,8 @@ remix.32\n
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
+
 
 
 

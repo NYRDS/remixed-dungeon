@@ -2704,6 +2704,7 @@ remix.30.1\n
     <string name="WndKeys_Action_Inventory">Envanter</string>
     <string name="WndKeys_Action_PageDown">Sayfa aşağı</string>
     <string name="WndKeys_Action_Rest">Dinlenme</string>
+    <string name="WndKeys_Action_Search">Ara</string>
     <string name="WndKeys_Action_Target">Hedef düşman</string>
     <string name="WndKeys_PressKey">yeni bir tuşa basın, Esc iptal eder - için:</string>
     <string name="WndKeys_Reset">Varsayılanlara sıfırla</string>
@@ -2807,6 +2808,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="WndSaveSlotSelect_Delete_Yes">Evet, sil!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Oto-kaydı yükle</string>
     <string name="WndSaveSlotSelect_SelectSlot">Yuva seç</string>
+    <string name="WndSaveSlotSelect_UndoLast">Son yüklemeyi geri al</string>
     <string name="WndSaveSlotSelect_dontLike">Reklamları sevmiyor musunuz? Bağış yapın ve sonsuza dek reklamsız oynayın.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Lütfen Remixed Dungeon çevirilerini geliştirmemize yardımcı olun</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Remixed Dungeon çevirine katılmak için buraya tıklayın</string>
@@ -3181,6 +3183,8 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
+
 
 
 

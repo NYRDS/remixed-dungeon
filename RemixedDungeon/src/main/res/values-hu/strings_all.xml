@@ -2645,6 +2645,7 @@ egy másik helyre a szinten.</string>
     <string name="WndKeys_Action_Hero">Hős</string>
     <string name="WndKeys_Action_MoveUp">Fel lépés</string>
     <string name="WndKeys_Action_Rest">Pihenés</string>
+    <string name="WndKeys_Action_Search">Keresés</string>
     <string name="WndKeys_Reset">Visszaállítás az alapértelmezettre</string>
     <string name="WndLibrary_Catalogue_Instruction">Kérlek válassz ki egy kategóriát:</string>
     <string name="WndLibrary_Catalogue_Title">Könyvtár</string>
@@ -2741,6 +2742,7 @@ egy másik helyre a szinten.</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Igen, Töröld ki!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Auto-mentés betöltése</string>
     <string name="WndSaveSlotSelect_SelectSlot">Nyílás választása</string>
+    <string name="WndSaveSlotSelect_UndoLast">Utolsó betöltés visszavonása</string>
     <string name="WndSaveSlotSelect_dontLike">Nem tetszenek a hirdetések? Ha támogatsz, mindörökre eltűnnek.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Kérlek segíts a Remixed Pixel Dungeon lefordításában.</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Kattints ide, hogy csatlakozz a Remixed Pixel Dungeon fordító csapatához</string>
@@ -3115,6 +3117,8 @@ A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a szem
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
+
 
 
 

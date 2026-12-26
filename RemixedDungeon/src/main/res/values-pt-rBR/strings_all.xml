@@ -2861,6 +2861,7 @@ remix.31.1\n
     <string name="WndKeys_Action_MoveLeft">Mover para a esquerda</string>
     <string name="WndKeys_Action_MoveRight">Mover para a direita</string>
     <string name="WndKeys_Action_PageDown">Página abaixo</string>
+    <string name="WndKeys_Action_Search">Procurar</string>
     <string name="WndKeys_PressKey">pressione uma nova tecla, Esc cancela - para:</string>
     <string name="WndKeys_Reset">Restaurar padrões</string>
     <string name="WndKeys_Title">Teclado</string>
@@ -2963,6 +2964,7 @@ remix.31.1\n
     <string name="WndSaveSlotSelect_Delete_Yes">Yes, apague!</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">Carregar Jogo</string>
     <string name="WndSaveSlotSelect_SelectSlot">Seleciona um Slot</string>
+    <string name="WndSaveSlotSelect_UndoLast">Desfazer último carregamento</string>
     <string name="WndSaveSlotSelect_dontLike">Não gosta de propaganda? Faça uma pequena doação e ela desaparecerão. Para sempre.</string>
     <string name="WndSelectLanguage_ImproveTranslation">Por favor, ajude a melhorar as traduções do Remixed Dungeon</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Clique aqui para se juntar equipe de tradução do Remixed Dungeon</string>
@@ -3346,6 +3348,8 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
 
 
 

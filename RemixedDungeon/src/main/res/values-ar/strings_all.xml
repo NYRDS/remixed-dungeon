@@ -375,6 +375,7 @@
     <string name="Damage_Reduction">تقليل الضرر</string>
     <string name="DarkGold_Info">يُسمى هذا المعدن \&quot;المظلم\&quot; ليس بسبب لونه (فهو لا يختلف عن الذهب العادي)، بل لأنه يذوب في ضوء النهار، مما يجعله عديم الفائدة على السطح.</string>
     <string name="DarkGold_Name">خام الذهب الداكن</string>
+    <string name="DarkSacrifice_Hint">اختر خادمك المخلص للتضحية به!</string>
     <string name="DarkSacrifice_Resist">ليس لك سلطة عليّ!</string>
     <string name="DarkVeilBuff_Info">حجاب من الظلام يحيط بالمالك، يستدعي روحًا في كل مرة يُصاب فيها الضرر.</string>
     <string name="Darkness_Info">يبدو وكأنه قطع من الظلام الأبدي تطفو في الهواء</string>
@@ -1478,6 +1479,7 @@
     <string name="WndJournal_Levels">المستويات</string>
     <string name="WndJournal_Title">اليوميات</string>
     <string name="WndKeys_Action_Help">مساعدة لوحة المفاتيح</string>
+    <string name="WndKeys_Action_Search">بحث</string>
     <string name="WndLibrary_Catalogue_Instruction">يرجى اختيار واحدة من الفئات أدناه.</string>
     <string name="WndLibrary_Codex_Btn">قصص</string>
     <string name="WndLibrary_Items_Btn">العناصر</string>
@@ -1519,6 +1521,7 @@
     <string name="WndSadGhost_Wepon">سلاح الشبح</string>
     <string name="WndSaveSlotSelect_Delete_No">لا</string>
     <string name="WndSaveSlotSelect_Delete_Title">هل أنت متأكد أنك تريد حذف هذا الحفظ؟</string>
+    <string name="WndSaveSlotSelect_UndoLast">تراجع عن آخر تحميل</string>
     <string name="WndSettings_ActionButtonSize">حجم أزرار الإجراءات</string>
     <string name="WndSettings_ClassicFont">خط كلاسيكي</string>
     <string name="WndSettings_FpsLimit">حد الإطارات في الثانية</string>
@@ -1710,6 +1713,9 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
 
 
 

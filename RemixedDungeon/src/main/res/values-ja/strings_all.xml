@@ -2780,6 +2780,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WndSaveSlotSelect_Delete_Yes">はい、削除してください！</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">自動保存のロード</string>
     <string name="WndSaveSlotSelect_SelectSlot">スロットを選択</string>
+    <string name="WndSaveSlotSelect_UndoLast">最後のロードを取り消す</string>
     <string name="WndSaveSlotSelect_dontLike">広告が嫌いですか？寄付をすれば広告は消えます。永遠に。</string>
     <string name="WndSelectLanguage_ImproveTranslation">Remixed Dungeon の翻訳の向上にご助力ください</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">Remixed Dungeon の翻訳チームに参加するにはここをクリック</string>

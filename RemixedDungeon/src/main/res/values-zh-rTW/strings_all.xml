@@ -2754,6 +2754,7 @@
     <string name="WndSaveSlotSelect_Delete_Yes">是的，刪除它！</string>
     <string name="WndSaveSlotSelect_LoadAutoSave">加載自動保存</string>
     <string name="WndSaveSlotSelect_SelectSlot">選擇空格</string>
+    <string name="WndSaveSlotSelect_UndoLast">復原上次載入</string>
     <string name="WndSaveSlotSelect_dontLike">不喜歡廣告？進行捐獻吧！廣告會永遠的消失。</string>
     <string name="WndSelectLanguage_ImproveTranslation">請幫助混合地牢的多種語言翻譯。</string>
     <string name="WndSelectLanguage_LinkToTranslationSite">點擊此處幫助我們翻譯混合地牢</string>
