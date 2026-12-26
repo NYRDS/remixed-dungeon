@@ -245,6 +245,42 @@ public class StringsManager {
 		}
 	}
 
+	private static Map<String, String> englishValues;
+
+	/**
+	 * Whether the current locale defines {@code id} itself. The base strings
+	 * come from Resources here, which answers a missing locale entry with the
+	 * default (English) one (bd mu2f): a value equal to its English text is
+	 * that fallback - or an untranslated copy, which is no stored form of
+	 * this language either. A mod string is always its own.
+	 */
+	public static boolean hasLocalString(String id) {
+		if (sStringMap.containsKey(id)) {
+			return true;
+		}
+		Integer key = keyToInt.get(id);
+		if (key == null) {
+			return false;
+		}
+		if (englishValues == null) {
+			Configuration config = new Configuration();
+			config.setLocale(Locale.ENGLISH);
+			android.content.Context ctx = RemixedDungeonApp.getContext().createConfigurationContext(config);
+			Resources english = ctx.getResources();
+			Map<String, String> values = new HashMap<>();
+			for (Map.Entry<String, Integer> e : keyToInt.entrySet()) {
+				try {
+					values.put(e.getKey(), english.getString(e.getValue()));
+				} catch (Resources.NotFoundException ignored) {
+				}
+			}
+			englishValues = values;
+		}
+		String own = getVar(id);
+		String en = englishValues.get(id);
+		return !(own.isEmpty() || own.equals(en));
+	}
+
 	public static String getVar(int id) {
 		if (stringMap.containsKey(id)) {
 			return stringMap.get(id).replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");

@@ -2534,8 +2534,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         }
         if ("obj".equals(role)) {
             String stored = getName_objective();
-            // maybeId returns its argument when the string is absent
-            boolean missing = stored.isEmpty() || stored.equals(getEntityKind() + "_Name_Objective");
+            String key = getClassDef().optString("name_objective", getEntityKind() + "_Name_Objective");
+            // maybeId returns its argument when the string is absent; a value the
+            // locale never wrote is the English fallback, not a stored form
+            boolean missing = stored.isEmpty() || stored.equals(key)
+                    || !StringsManager.hasLocalString(key);
             return missing || stored.equals(getName()) ? Nlg.inflect(getName(), role) : stored;
         }
         String own = getClassDef().optString("name_" + role);

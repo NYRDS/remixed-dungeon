@@ -675,6 +675,9 @@ public final class Nlg {
                 : "pl".equals(role)
                 ? kind + "_Name_Plural"
                 : kind + "_Name_" + Character.toUpperCase(role.charAt(0)) + role.substring(1);
+        if (!StringsManager.hasLocalString(key)) {
+            return "";   // the English fallback, not a form this language stored
+        }
         return StringsManager.getVar(key);
     }
 

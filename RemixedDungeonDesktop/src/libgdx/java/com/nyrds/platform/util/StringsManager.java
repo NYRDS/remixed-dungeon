@@ -31,6 +31,19 @@ public class StringsManager {
     private static final Map<Integer, String[]> stringsMap = new HashMap<>();
 
     private static final Map<String, String> sStringMap = new HashMap<>();
+    // the string ids the CURRENT locale (or a mod) defines itself - not the
+    // ones strings_en.json filled in as a fallback (bd mu2f): a stored form
+    // the locale never wrote must read as absent, not as the English text
+    private static final Set<String> localKeys = new HashSet<>();
+    private static boolean trackLocal;
+
+    /**
+     * Whether the current locale defines {@code id} itself. false means the
+     * value {@link #getVar(String)} returns for it is the English fallback.
+     */
+    public static boolean hasLocalString(String id) {
+        return localKeys.contains(id);
+    }
     private static final Map<String, String[]> sStringsMap = new HashMap<>();
 
     private static final Map<String, Integer> keyToInt = new HashMap<>();
@@ -60,6 +73,7 @@ public class StringsManager {
         stringsMap.clear();
 
         sStringMap.clear();
+        localKeys.clear();
         sStringsMap.clear();
         allChars.clear();
         valueToKey = null;
@@ -122,6 +136,9 @@ public class StringsManager {
                     }
 
                     sStringMap.put(keyString, value);
+            if (trackLocal) {
+                localKeys.add(keyString);
+            }
 
                     for (char c : value.toCharArray()) {
                         allChars.add(c);
@@ -139,6 +156,9 @@ public class StringsManager {
                     }
 
                     sStringsMap.put(keyString, values);
+            if (trackLocal) {
+                localKeys.add(keyString);
+            }
 
                     for (String s : values) {
                         for (char c : s.toCharArray()) {
@@ -182,11 +202,13 @@ public class StringsManager {
         clearModStrings();
 
         if(!lang.equals("en")) {
+            trackLocal = false;
             parseStrings("strings_en.json");
         }
 
         String modStrings = Utils.format("strings_%s.json", lang);
 
+        trackLocal = true;
         parseStrings(modStrings);
     }
 
