@@ -145,6 +145,10 @@ public abstract class Level implements Bundlable {
 		return exitMap.containsValue(pos);
 	}
 
+	public Map<Integer, Integer> getExitMap() {
+		return exitMap;
+	}
+
 	public int exitIndex(int pos) {
 		for (var entry : exitMap.entrySet()) {
 			if (entry.getValue() == pos) {

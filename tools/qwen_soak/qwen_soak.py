@@ -11,6 +11,9 @@ tools/lumine_soak/REPORT-2026-12-16.md).
 Deltas vs the Lumine brain:
 - plain-text action protocol (ACTION: KEY/CLICK/LONGCLICK/WAIT), last line of
   the reply wins; no special-token grammar to serve
+- --effort low for reasoning models whose thinking cannot be switched off
+  (the qwen-flash alias on the fleet box has been a Muse-Glimmer 30B since
+  2026-12-25; action lines are parsed from the visible answer)
 - ruler overlay (yellow ticks every 80 px, labels every 160) + last-click
   crosshair: pixel grounding is a general VLM's weak spot, so the frame
   carries coordinate crutches the trained agent never needed
@@ -68,7 +71,8 @@ MEMO: <durable fact worth remembering: locations, NPC/shop positions, paths that
 Use MEMO for important discoveries (e.g. "shop door at tile (12,14)", "entrance not at (20,8), it is decoy"). The pad also gets auto-summarized from your older turns; keep memos short.
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
-Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). TRAVEL: do NOT key-walk long distances - keys stop at every tree or wall. Instead CLICK the farthest walkable tile you can see in the direction of the compass_target; the hero auto-walks around obstacles; when it arrives, CLICK farther again, and repeat until close. You MUST have a weapon equipped to enter the dungeon gate (the STATE line shows weapon=...). If weapon=none: open the inventory (KEY I), CLICK your weapon item to equip it (huntress: the boomerang counts). If you have no weapon at all, the compass will lead you to the shop - enter it and buy one (you start with gold). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
+Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). TRAVEL: do NOT key-walk long distances - keys stop at every tree or wall. Instead CLICK the farthest walkable tile you can see in the direction of the compass_target; the hero auto-walks around obstacles; when it arrives, CLICK farther again, and repeat until close. You MUST have a weapon equipped to enter the dungeon gate (the STATE line shows weapon=...). If weapon=none: open the inventory (KEY I), CLICK your weapon item to equip it (huntress: the boomerang counts). If you have no weapon at all, the compass will lead you to the shop - enter it and buy one (you start with gold). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). STAIRS: you always ARRIVE on a dungeon level standing on the STAIRS UP - that tile leads back to town. Never click the tile you are standing on, and never click a stair tile right next to your arrival spot. Walk away from it and explore for the stairs down. A stair/gate only triggers when you STEP ONTO it: if you are standing on the target tile and nothing happens, press ONE key to step off it, then CLICK that tile again.
+If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
 
@@ -81,25 +85,35 @@ KEY_ALIAS = {"SPACE": "Space", "ESC": "Esc", "ESCAPE": "Esc", "ENTER": "Enter",
 
 
 class QwenPlayer:
-    def __init__(self, base=DEFAULT_LLM, model="qwen-flash", thinking=False):
+    def __init__(self, base=DEFAULT_LLM, model="qwen-flash", thinking=False,
+                 effort=None):
         self.base = base.rstrip("/")
         self.model = model
-        self.thinking = thinking
+        # reasoning effort passed through the chat template. "off" asks a
+        # hybrid-thinking model to disable thinking (plain qwen); a model whose
+        # reasoning cannot be switched off (Muse) ignores/accepts the rest
+        self.effort = effort or ("medium" if thinking else "off")
         self.proxies = {"http": None, "https": None}
 
-    def raw(self, messages, max_tokens=500, temperature=0.5):
+    def raw(self, messages, max_tokens=1200, temperature=0.5,
+            content_only=False):
         """Plain completion, no action parsing - used by the summarizer."""
         payload = {"model": self.model, "messages": messages,
                    "max_tokens": max_tokens, "temperature": temperature}
-        if not self.thinking:
+        if self.effort == "off":
             payload["chat_template_kwargs"] = {"enable_thinking": False}
+        else:
+            payload["chat_template_kwargs"] = {"reasoning_effort": self.effort}
         r = requests.post(self.base + "/v1/chat/completions", json=payload,
                           timeout=300, proxies=self.proxies)
         r.raise_for_status()
         m = r.json()["choices"][0]["message"]
-        return (m.get("content") or "") + "\n" + (m.get("reasoning_content") or "")
+        content = m.get("content") or ""
+        if content_only:
+            return content
+        return content + "\n" + (m.get("reasoning_content") or "")
 
-    def ask(self, messages, max_tokens=500, temperature=0.5, samples=3):
+    def ask(self, messages, max_tokens=1200, temperature=0.5, samples=3):
         """One action per step; retry only on transport/parse failure (the
         Lumine null-collapse retry-sampling has no counterpart here)."""
         last_exc = None
@@ -208,11 +222,51 @@ def wait_world_live(game, timeout_s=25):
     return False
 
 
+_ARRIVAL = {"depth": None, "pos": None}
+
+
+def _track_arrival(st):
+    """Remember the tile the hero appeared on when the depth last changed -
+    in the dungeon that is the STAIRS UP back to the previous level."""
+    depth, pos = st.get("depth"), (st.get("hero", {}) or {}).get("pos") or {}
+    if depth != _ARRIVAL["depth"]:
+        _ARRIVAL.update(depth=depth, pos=(pos.get("x"), pos.get("y")))
+    return _ARRIVAL["pos"]
+
+
+def on_stairs_up(st):
+    depth = st.get("depth", 0)
+    pos = (st.get("hero", {}) or {}).get("pos") or {}
+    return (isinstance(depth, int) and depth > 0
+            and (pos.get("x"), pos.get("y")) == _track_arrival(st))
+
+
+def guidance_target(st):
+    """(x, y, label) the agent is pointed at, or None. In the town only the
+    game's compass counts (gate / shop) - getExit(0) there is an arbitrary
+    building door (night1g camped it for 21 steps). In the dungeon every exit
+    of the level graph leads DOWN: exit index 0 is the stairs down (depth 1
+    has a single edge), the way up is the entrance and is not an exit."""
+    lv = st.get("level") or {}
+    depth = st.get("depth", -1)
+    if isinstance(depth, int) and depth > 0:
+        for e in sorted(lv.get("exits") or [], key=lambda e: e.get("index", 0)):
+            if e.get("x", -1) >= 0:
+                return e["x"], e["y"], "stairs down"
+        e = lv.get("exit") or {}
+        return (e["x"], e["y"], "stairs down") if e.get("x", -1) >= 0 else None
+    c = lv.get("compass") or {}
+    if c.get("x", -1) >= 0:
+        return c["x"], c["y"], "compass_target"
+    return None
+
+
 def state_line(st):
     """Ground-truth hero/level line for the user message (Mike: hint the
     model with its hero's coords and state each turn)."""
     h = st.get("hero", {})
     lv = st.get("level", {})
+    depth = st.get("depth", 0)
     if not h or st.get("error"):
         return ""
     parts = [f"hero={h.get('class', '?')}", f"lvl={h.get('level')}",
@@ -226,16 +280,20 @@ def state_line(st):
     # when armed, shop when not); getExit(0) is just an arbitrary door, NOT
     # the gate - pointing agents at it wasted whole sessions (night1g camped
     # 21 steps on the locked door (8,9))
-    tgt = lv.get("compass") or {}
-    if tgt.get("x", -1) < 0:
-        tgt = lv.get("exit") or {}
-    if tgt.get("x", -1) >= 0 and pos.get("x", -1) >= 0:
-        dx, dy = tgt["x"] - pos["x"], tgt["y"] - pos["y"]
+    # arrival spot = stairs up (back to town): the most-clicked trap
+    if on_stairs_up(st):
+        parts.append("you are standing on the STAIRS UP (they lead back to "
+                     "town) - walk off them, do NOT click here")
+    tgt = guidance_target(st)
+    if tgt and pos.get("x", -1) >= 0:
+        tx, ty, label = tgt
+        dx, dy = tx - pos["x"], ty - pos["y"]
         dist = abs(dx) + abs(dy)
         comp = []
         if dist == 0:
-            comp.append("AT your tile - identify the stairway/door in the "
-                        "zoom and ZCLICK it")
+            comp.append("UNDER your feet - if the level did not change you "
+                        "are standing on it: step off with one key, then "
+                        "CLICK this tile to step onto it")
         elif dist <= 8:
             # night3f lesson: keys cannot path around fences; the game's
             # click-to-walk auto-pathfinds - so CLOSE range = click, don't walk
@@ -256,7 +314,8 @@ def state_line(st):
                         f"see in this direction (hero auto-walks around "
                         f"obstacles), then repeat after each arrival; keys "
                         f"{keys or 'W'} are for single-step fixes only")
-        parts.append(f"compass_target ~{', '.join(comp)} of you ({dist} tiles)")
+        parts.append(f"{label} (stairs down / way onward) ~{', '.join(comp)} "
+                     f"of you ({dist} tiles)")
     buffs = h.get("buffs") or []
     if buffs:
         parts.append("buffs=" + ",".join(str(b) for b in buffs))
@@ -270,12 +329,10 @@ def draw_entrance_arrow(img, st):
     approximates level direction). Only when hero and exit cells are known."""
     import math
     pos = (st.get("hero", {}) or {}).get("pos") or {}
-    ex = (st.get("level", {}) or {}).get("compass") or {}
-    if ex.get("x", -1) < 0:
-        ex = (st.get("level", {}) or {}).get("exit") or {}
-    if pos.get("x", -1) < 0 or ex.get("x", -1) < 0:
+    tgt = guidance_target(st)
+    if not tgt or pos.get("x", -1) < 0:
         return
-    dx, dy = ex["x"] - pos["x"], ex["y"] - pos["y"]
+    dx, dy = tgt[0] - pos["x"], tgt[1] - pos["y"]
     if dx == 0 and dy == 0:
         return
     ang = math.atan2(dy, dx)  # screen: +x right, +y down = level orientation
@@ -289,7 +346,7 @@ def draw_entrance_arrow(img, st):
     d.line([(sx, sy), (tx, ty)], fill=(60, 180, 255), width=3)
     d.ellipse([tx - 6, ty - 6, tx + 6, ty + 6], fill=(60, 180, 255))
     d.text((min(max(tx + 8, 4), VIEW_W - 90), min(max(ty - 6, 4), VIEW_H - 16)),
-           "ENTRANCE", fill=(60, 180, 255))
+           "GOAL", fill=(60, 180, 255))
 
 
 def draw_last_click(img, x, y):
@@ -311,7 +368,10 @@ def main():
                     help="OpenAI-style base URL of the VLM server")
     ap.add_argument("--model", default="qwen-flash")
     ap.add_argument("--thinking", action="store_true",
-                    help="leave the model's thinking mode on (slower)")
+                    help="reasoning effort medium instead of off (slower)")
+    ap.add_argument("--effort", choices=["off", "low", "medium"],
+                    help="reasoning effort (default off; required for models "
+                         "whose thinking cannot be disabled, e.g. low)")
     ap.add_argument("--hint-exit", action="store_true",
                     help="guided descend: tell the model the primary exit cell "
                          "direction from game state (QA mode - drops pixels-only)")
@@ -365,7 +425,7 @@ def main():
     time.sleep(3)
     wait_world_live(game)
 
-    player = QwenPlayer(args.llama, args.model, args.thinking)
+    player = QwenPlayer(args.llama, args.model, args.thinking, args.effort)
     t_model = 0.0
 
     last_click = [VIEW_W // 2, VIEW_H // 2]
@@ -518,7 +578,7 @@ def main():
         glogs = game.logs().get("logs") or []
         if glogs:
             jlog({"step": step, "event": "glog", "lines": glogs})
-            glog_digest.extend(glogs)
+            glog_digest.extend(g for g in glogs if "isolated rooms" not in g)
 
         rolling = os.path.join(frames_dir, "frame_last.png")
         with open(rolling, "wb") as f:
@@ -554,22 +614,22 @@ def main():
             state_txt += (f" Level size {lw.get('width')}x{lw.get('height')}.")
         exit_txt = ""
         if args.hint_exit:
-            ex = st.get("level", {}).get("compass") or {}
-            if ex.get("x", -1) < 0:
-                ex = st.get("level", {}).get("exit") or {}
-            if ex.get("x", -1) >= 0 and hpos.get("x", -1) >= 0:
-                dx, dy = ex["x"] - hpos["x"], ex["y"] - hpos["y"]
+            tgt = guidance_target(st)
+            if tgt and hpos.get("x", -1) >= 0:
+                dx, dy = tgt[0] - hpos["x"], tgt[1] - hpos["y"]
                 if abs(dx) + abs(dy) <= 1:
-                    exit_txt = (" The dungeon entrance (stairs down) is at/next to your "
-                                "hero's tile - identify it in the zoom and ZCLICK it to enter.")
+                    exit_txt = (f" The way onward ({tgt[2]}) is at/next to your hero's tile."
+                                + (" You are standing on it - step off with one key, then CLICK it again."
+                                   if dx == 0 and dy == 0 else
+                                   " Identify it in the zoom and ZCLICK it."))
                 else:
                     comp = []
                     if dx:
                         comp.append(f"{abs(dx)} tile(s) {'east' if dx > 0 else 'west'}")
                     if dy:
                         comp.append(f"{abs(dy)} tile(s) {'south' if dy > 0 else 'north'}")
-                    exit_txt = (f" The dungeon entrance (stairs down) is about {', '.join(comp)} "
-                                f"of your hero. Walk toward it with WASD until you see it in "
+                    exit_txt = (f" The way onward ({tgt[2]}) is about {', '.join(comp)} "
+                                f"of your hero. Travel toward it until you see it in "
                                 f"the zoom, then ZCLICK it.")
         user_content = [
             img_part(0),
@@ -626,9 +686,11 @@ def main():
                         "CURRENT MEMORY PAD:\n"
                         + ("- " + "\n- ".join(memory_pad) if memory_pad else "(empty)")
                         + "\n\nTURNS TO DIGEST:\n" + "\n".join(old_tail)}]
-                sum_text = player.raw(sum_msgs, max_tokens=400, temperature=0.3)
+                sum_text = player.raw(sum_msgs, max_tokens=600, temperature=0.3,
+                                      content_only=True)
                 lines = [ln.lstrip("- ").strip() for ln in sum_text.splitlines()
-                         if ln.strip() and not ln.strip().startswith("```")]
+                         if ln.strip().startswith("-")][:14]
+                lines = [ln[1:].strip() for ln in lines if ln[1:].strip()]
                 if lines:
                     memory_pad[:] = lines[:14]
                     summary_calls += 1

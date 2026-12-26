@@ -838,6 +838,21 @@ public class DebugEndpoints {
             int exitPos = Dungeon.level.hasExit(0) ? Dungeon.level.getExit(0) : -1;
             int exitX = (exitPos >= 0 && levelW > 0) ? exitPos % levelW : -1;
             int exitY = (exitPos >= 0 && levelW > 0) ? exitPos / levelW : -1;
+            // exit index 0 is the way back up, the others lead down - a
+            // playtest agent hinted only at exit 0 walks back to the entrance
+            StringBuilder exits = new StringBuilder();
+            for (java.util.Map.Entry<Integer, Integer> e :
+                 new java.util.TreeMap<>(Dungeon.level.getExitMap()).entrySet()) {
+                int cell = e.getValue();
+                if (cell < 0 || levelW <= 0) {
+                    continue;
+                }
+                if (exits.length() > 0) {
+                    exits.append(",");
+                }
+                exits.append(String.format(Locale.ROOT, "{\"index\":%d,\"x\":%d,\"y\":%d}",
+                    e.getKey(), cell % levelW, cell / levelW));
+            }
             // a level without a compass set has none to report - not an error
             // (getCompassTarget throws; the UI paths all guard with hasCompassTarget)
             int compassPos = Dungeon.level.hasCompassTarget() ? Dungeon.level.getCompassTarget() : -1;
@@ -868,7 +883,7 @@ public class DebugEndpoints {
 
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
             String jsonString = String.format(Locale.ROOT, 
-                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s],\"weapon\":\"%s\"},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d},\"compass\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
+                "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s],\"weapon\":\"%s\"},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d},\"exits\":[%s],\"compass\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
                 Dungeon.hero().className(),
                 heroLvl,
                 heroHp,
@@ -885,6 +900,7 @@ public class DebugEndpoints {
                 Dungeon.level.getHeight(),
                 exitX,
                 exitY,
+                exits.toString(),
                 compassX,
                 compassY,
                 Dungeon.depth

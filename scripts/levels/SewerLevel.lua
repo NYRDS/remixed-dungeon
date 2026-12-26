@@ -42,6 +42,9 @@ end
 function module.onDecorate(level)
     deco.moss(level)
 
+    local width = level:getWidth()
+    local length = level:getLength()
+
     for i = width + 1, length - width - 2 do
         if level:getTile(i) == Terrain.EMPTY then
             local count =
