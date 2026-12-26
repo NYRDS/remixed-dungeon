@@ -906,6 +906,19 @@ public class DebugEndpoints {
                 Dungeon.depth
             );
 
+            // caveman: where the player is UI-wise - current scene, the open
+            // window (if any) and the level id. The playtest harness keeps
+            // per-level / per-scene self-hints keyed on these.
+            GameLoop uiLoop = GameLoop.instance();
+            Scene uiScene = uiLoop != null ? uiLoop.scene : null;
+            Window uiWindow = uiScene != null ? uiScene.lastOfType(Window.class) : null;
+            String where = String.format(Locale.ROOT,
+                ",\"scene\":\"%s\",\"window\":\"%s\",\"level_id\":\"%s\"",
+                uiScene != null ? uiScene.getClass().getSimpleName() : "",
+                uiWindow != null ? uiWindow.getClass().getSimpleName() : "",
+                Dungeon.level.levelId != null ? Dungeon.level.levelId : "");
+            jsonString = jsonString.substring(0, jsonString.length() - 1) + where + "}";
+
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", jsonString);
         } catch (Exception e) {
             return internalError("handleDebugGetGameState", e);

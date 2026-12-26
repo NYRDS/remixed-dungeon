@@ -53,6 +53,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 from lumine_soak import (Game, boot_game, wait_ready, bundle, KEYMAP,
                          VIEW_W, VIEW_H, SCALE, img_to_data_url)
 from streamer_video import render_realtime, render_video
+from self_hints import HintStore, context_keys, hints_text, key_label, learn
 
 DEFAULT_LLM = "http://10.10.10.43:8080"
 
@@ -79,6 +80,7 @@ Use MEMO for important discoveries (e.g. "shop door at tile (12,14)", "entrance 
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
 Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). TRAVEL: do NOT key-walk long distances - keys stop at every tree or wall. Instead CLICK the farthest walkable tile you can see in the direction of the compass_target; the hero auto-walks around obstacles; when it arrives, CLICK farther again, and repeat until close. You MUST have a weapon equipped to enter the dungeon gate (the STATE line shows weapon=...). If weapon=none: open the inventory (KEY I), CLICK your weapon item to equip it (huntress: the boomerang counts). If you have no weapon at all, the compass will lead you to the shop - enter it and buy one (you start with gold). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). STAIRS: you always ARRIVE on a dungeon level standing on the STAIRS UP - that tile leads back to town. Never click the tile you are standing on, and never click a stair tile right next to your arrival spot. Walk away from it and explore for the stairs down. A stair/gate only triggers when you STEP ONTO it: if you are standing on the target tile and nothing happens, press ONE key to step off it, then CLICK that tile again.
+The user message may list YOUR OWN HINTS for the current level or open window - lessons you wrote for yourself after earlier sessions there. Apply them instead of repeating old mistakes; when you figure out how something works, also write a MEMO about it so it becomes a hint.
 If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 # streamer mode: the model narrates the run for an audience
@@ -413,6 +415,14 @@ def main():
                     help="streamer mode: fps of the game-side real-time capture")
     ap.add_argument("--rt-speed", type=float, default=1.0,
                     help="streamer mode: realtime video playback speed")
+    ap.add_argument("--no-hints", action="store_true",
+                    help="disable the per-level / per-scene self-hint loop")
+    ap.add_argument("--hints-file", default=None,
+                    help="shared hint store (default <work>/self_hints.json)")
+    ap.add_argument("--mine-hints", nargs="*", metavar="SESSION_DIR",
+                    help="no play: analyze the given past sessions' traces "
+                         "(default: every session under --work) into the hint "
+                         "store, then exit")
     ap.add_argument("--no-boot", action="store_true")
     args = ap.parse_args()
 
@@ -436,6 +446,39 @@ def main():
         row["t"] = datetime.now().isoformat(timespec="seconds")
         trace.write(json.dumps(row, ensure_ascii=False) + "\n")
         trace.flush()
+
+    if args.mine_hints is not None:
+        # lessons from past sessions: replay their traces per level
+        dirs = args.mine_hints or sorted(
+            os.path.join(args.work, d) for d in os.listdir(args.work)
+            if os.path.exists(os.path.join(args.work, d, "trace.jsonl")))
+        store = HintStore(args.hints_file or os.path.join(args.work, "self_hints.json"))
+        miner = QwenPlayer(args.llama, args.model, args.thinking, args.effort)
+        for d in dirs:
+            by_level = {}
+            with open(os.path.join(d, "trace.jsonl")) as f:
+                for line in f:
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    if "world_time" not in r or not r.get("applied"):
+                        continue
+                    key = r.get("level_key") or f"level:depth{r.get('depth')}"
+                    by_level.setdefault(key, []).append(
+                        f"step{r['step']} tile({(r.get('hero_tile') or {}).get('x')},"
+                        f"{(r.get('hero_tile') or {}).get('y')}) hp{r.get('hp')} "
+                        f'\"{(r.get("thought") or "")[:110]}\" -> {r["applied"]}')
+            for key, turns in by_level.items():
+                try:
+                    lines = learn(miner, store, key, turns, os.path.basename(d))
+                except Exception as e:
+                    print(f"{d} {key}: failed: {e}")
+                    continue
+                print(f"{os.path.basename(d)} {key} ({len(turns)} turns): "
+                      + ("-" + "\n-".join(lines) if lines else "nothing new"))
+        print(f"hint store: {store.path} ({len(store.data)} contexts)")
+        return
 
     if args.no_boot:
         game = Game(args.port)
@@ -477,6 +520,55 @@ def main():
 
     player = QwenPlayer(args.llama, args.model, args.thinking, args.effort)
     t_model = 0.0
+
+    # --- self-hints: lessons the agent writes for itself per level / window ---
+    hints = None if args.no_hints else HintStore(
+        args.hints_file or os.path.join(args.work, "self_hints.json"))
+    seg = {}          # context key -> the agent's turn lines there
+    analyzed = set()  # keys already handed to the model this session
+    cur_keys = None
+    hints_learned = 0
+    hints_log = open(os.path.join(session_dir, "self_hints.jsonl"), "a")
+
+    def learn_key(key):
+        """Left a context: analyze the agent's own turns there (once per key
+        per session) and merge the lessons into the shared store."""
+        nonlocal hints_learned
+        turns = seg.pop(key, [])
+        if hints is None or key in analyzed:
+            return
+        analyzed.add(key)
+        try:
+            lines = learn(player, hints, key, turns, args.session)
+        except Exception as e:
+            print(f"  [HINT] {key}: analysis failed: {e}")
+            return
+        if lines:
+            hints_learned += 1
+            hints_log.write(json.dumps(
+                {"t": datetime.now().isoformat(timespec="seconds"), "key": key,
+                 "turns": len(turns), "lines": lines}, ensure_ascii=False) + "\n")
+            hints_log.flush()
+            print(f"  [HINT] {key} ({len(turns)} turns):")
+            for ln in lines:
+                print(f"         - {ln}")
+
+    def track_context(st):
+        """-> the 'YOUR OWN HINTS' block for the current level + window."""
+        nonlocal cur_keys
+        if hints is None:
+            return ""
+        keys = () if st.get("error") else context_keys(st)
+        if keys != cur_keys:
+            if cur_keys:
+                if keys and keys[1] != cur_keys[1]:
+                    learn_key(cur_keys[1])
+                if keys and keys[0] != cur_keys[0]:
+                    learn_key(cur_keys[0])
+                elif not keys:
+                    pass  # state error (menu/transition): keep the segments
+            cur_keys = keys or cur_keys
+        return hints_text(hints, cur_keys) if cur_keys else ""
 
     last_click = [VIEW_W // 2, VIEW_H // 2]
     last_frame_md5 = None
@@ -660,6 +752,10 @@ def main():
             im.save(b, format="PNG")
             enc.append(base64.b64encode(b.getvalue()).decode())
 
+        hint_txt = track_context(st)
+        if hint_txt:
+            user_content.insert(1, {"type": "text", "text": hint_txt})
+
         def img_part(i):
             return {"type": "image_url", "image_url":
                     {"url": f"data:image/png;base64,{enc[i]}"}}
@@ -802,6 +898,7 @@ def main():
             print(f"  [NOTE{'=rep' + str(rep) if rep is not None else ''}] {n[:150]}")
 
         applied = None
+        t_act = None
         if err:
             stats["parse_fail"] += 1
         elif action is None:
@@ -841,6 +938,7 @@ def main():
                 game.key(KEYMAP["Space"])
                 stats["waits"] += 1
                 applied = "WAIT"
+            t_act = time.time()
             action_notes.append(applied)
             # episode-log tail: what the model sees of its own past turns
             th = f' "{thought[:80]}"' if thought else ""
@@ -863,6 +961,16 @@ def main():
                 repeat_action_count = 0
             prev_applied = applied
 
+        if hints is not None and applied and cur_keys:
+            # this turn (action + what the game said before it) is experience
+            # for the context it was decided in
+            line = (f"step{step} tile({hpos.get('x')},{hpos.get('y')}) hp{hp} "
+                    f'\"{thought[:110]}\" -> {applied}'
+                    + (" | game said: " + " / ".join(g[:70] for g in glogs[:3])
+                       if glogs else ""))
+            for k in cur_keys:
+                seg.setdefault(k, []).append(line)
+
         # --- trace row ---
         row = {"step": step, "depth": depth, "hp": hp, "world_time": world_time,
                "hero_tile": hpos or None, "gold": st.get("hero", {}).get("gold"),
@@ -870,13 +978,18 @@ def main():
                "frame_md5": md5,
                "identical_run": identical, "applied": applied,
                "samples": samples_used, "notes": len(notes),
-               "llm_s": round(llm_step_s, 1)}
+               "llm_s": round(llm_step_s, 1),
+               # UI context (self-hints are keyed on these)
+               "scene": st.get("scene"), "window": st.get("window"),
+               "level_key": cur_keys[0] if cur_keys else None,
+               "level_id": st.get("level_id")}
         if thought:
             row["thought"] = thought[:300]
         if args.streamer:
             # wall-clock span of the turn: frame shown -> reply logged (the
             # realtime video times comments and HUD to these)
             row["t0"], row["t_end"] = round(t_step0, 3), round(time.time(), 3)
+            row["t_act"] = round(t_act, 3) if t_act else None
             # spoken line (falls back to the thought when the model omitted SAY)
             row["say"] = say_of(text) if text else ""
             # anti-chatter: a reworded repeat of a recent comment is dropped,
@@ -929,6 +1042,10 @@ def main():
         time.sleep(args.settle)
 
     # --- summary ---
+    for k in cur_keys or ():
+        learn_key(k)
+    hints_log.close()
+
     if args.streamer and rt_meta:
         try:  # EOF -> ffmpeg finalizes the file; must precede the game shutdown
             rt_final = game._get("/debug/record?action=stop", timeout=30).json()
@@ -950,6 +1067,7 @@ def main():
     summary["memory_pad_final"] = memory_pad
     summary["model_llm_s"] = round(t_model, 1)
     summary["finished"] = datetime.now().isoformat(timespec="seconds")
+    summary["contexts_learned"] = hints_learned
     summary["realtime_frames"] = rt_meta.get("frames") if rt_meta else 0
     with open(os.path.join(session_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)

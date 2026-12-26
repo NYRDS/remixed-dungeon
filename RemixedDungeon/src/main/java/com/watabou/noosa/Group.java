@@ -9,6 +9,18 @@ import org.jetbrains.annotations.NotNull;
 
 public class Group extends Gizmo {
 
+    // newest direct child of the given type (the playtest harness keys its
+    // self-hints on the open window: scene -> lastOfType(Window.class))
+    public <T extends Gizmo> T lastOfType(Class<T> type) {
+        for (int i = members.size() - 1; i >= 0; i--) {
+            if (type.isInstance(members.get(i))) {
+                return type.cast(members.get(i));
+            }
+        }
+        return null;
+    }
+
+
 	static int totalGizmo;
 	static int nullGizmo;
 

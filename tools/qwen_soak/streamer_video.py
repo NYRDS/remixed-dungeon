@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Streamer-mode video renderer for qwen_soak sessions.
+"""Streamer-mode video renderer for qwen_soak sessions - the game, full frame,
+with touch indicators.
 
-Turns a recorded session (frames/step_NNNN.png + trace.jsonl, written by
-qwen_soak.py --streamer) into an mp4 that looks like a streamer's capture:
-the game frame, the player's spoken commentary as a subtitle band (only on
-the turns the player had something to say), and a side panel with the HUD,
-the game's own narration, QA notes and the action log.
+Per-turn video (<session>/streamer.mp4, from the frames the model analysed):
+one clip per turn, the tap/key of that turn marked on the picture, the
+player's comment as a caption on the turns it spoke.
+
+Real-time video (<session>/streamer_realtime.mp4, from the game's own capture
+rt_clean.mp4 written by /debug/record): wall-clock playback, each tap shown
+as a ripple at the moment it happened, each key as a badge, comments timed to
+the moment the player said them.
 
 Re-render any recorded session:
-  python3 tools/qwen_soak/streamer_video.py /tmp/qwen_soak/<session> [-o out.mp4]
+  python3 tools/qwen_soak/streamer_video.py /tmp/qwen_soak/<session> [--realtime]
 Requires ffmpeg on PATH.
 """
 
 import argparse
 import bisect
-import hashlib
 import io
 import json
 import os
@@ -22,21 +25,15 @@ import subprocess
 
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, FPS = 1920, 808, 10
+FPS = 15
 GAME_W, GAME_H = 800, 480
-GAME_SCALE = 1.6            # game px -> 1280x768
-GAME_SW, GAME_SH = int(GAME_W * GAME_SCALE), int(GAME_H * GAME_SCALE)
-GAME_TOP = 20
-PANEL_X = GAME_SW + 40      # side panel left edge
+SCALE = 1                  # native game resolution, no upscale
+W, H = GAME_W * SCALE, GAME_H * SCALE
 
-BG = (16, 17, 21)
-PANEL = (27, 28, 34)
-TEXT = (236, 236, 240)
-DIM = (150, 152, 162)
-ACCENT = (255, 200, 60)    # player commentary
-EVENT = (130, 220, 140)    # game narration
-NOTE = (255, 140, 90)      # QA notes
-SYS = (110, 180, 255)      # harness events
+TEXT = (245, 245, 248)
+DIM = (200, 202, 210)
+ACCENT = (255, 200, 60)   # caption bar / key badge
+TOUCH = (255, 90, 70)     # tap indicator
 
 FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -64,10 +61,9 @@ def _font(size, bold=False):
 
 class Type:
     def __init__(self):
-        self.h2 = _font(22, True)
-        self.small = _font(19)
-        self.big = _font(52, True)
-        self.say = _font(34)
+        self.say = _font(20)
+        self.badge = _font(13, True)
+        self.tag = _font(10)
 
 
 def wrap(draw, text, font, max_w, max_lines=None):
@@ -112,7 +108,7 @@ def load_session(session_dir):
                 row = json.loads(line)
             except ValueError:
                 continue
-            if "world_time" in row:
+            if "applied" in row:
                 steps.append(row)
                 continue
             ev = row.get("event")
@@ -129,97 +125,146 @@ def frame_path(session_dir, step):
     return os.path.join(session_dir, "frames", f"step_{step:04d}.png")
 
 
-def draw_block(d, x, y, w, label, color, lines, ty, max_lines=2):
-    """Labeled text block in the side panel. -> y below it (unchanged when
-    there are no lines)."""
-    if not lines:
-        return y
-    d.text((x, y), label, font=ty.small, fill=color)
-    y += 24
-    for text in lines[-3:]:
-        for ln in wrap(d, text, ty.small, w, max_lines=max_lines):
-            d.text((x, y), ln, font=ty.small, fill=color)
-            y += 23
-    return y + 10
+def marker_of(row):
+    """What the player did this turn, in game pixels: {kind: tap|longTap|
+    key|wait, x, y, key} or None. Coordinates in the trace are 1280x720 view
+    px (1.6x of the 800x480 framebuffer)."""
+    a = row.get("action")
+    if a and a.get("kind") in ("CLICK", "LONGCLICK"):
+        return {"kind": "tap" if a["kind"] == "CLICK" else "longTap",
+                "x": a["x"] / 1.6, "y": a["y"] / 1.6}
+    if a and a.get("kind") == "KEY":
+        return {"kind": "key", "key": a["key"]}
+    if a:
+        return {"kind": "wait"}
+    return None
 
 
-def compose(canvas, png_bytes, say, row, ev_lines, notes, log_tail, title, ty):
-    """Paint one video frame onto the canvas (RGBA, W x H). `say` is the
-    comment on screen (a fresh one or one lingering from an earlier turn)."""
-    canvas.paste(BG, (0, 0, W, H))
-    game = png_bytes if isinstance(png_bytes, Image.Image) else Image.open(io.BytesIO(png_bytes))
-    game = game.convert("RGB")
-    if game.size != (GAME_W, GAME_H):
-        game = game.resize((GAME_W, GAME_H), Image.LANCZOS)
-    game = game.resize((GAME_SW, GAME_SH), Image.LANCZOS)
-    canvas.paste(game, (0, GAME_TOP))
+def draw_touch(d, m, ty, age=None):
+    """Touch indicator. age = seconds since the input for the animated
+    ripple (real-time video); None = the static ring of the per-turn video."""
+    if m["kind"] in ("key", "wait"):
+        label = m["key"].upper() if m["kind"] == "key" else "WAIT"
+        w = d.textlength(label, font=ty.badge) + 18
+        x, y, h = 12, 12, 25
+        d.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=(0, 0, 0, 150),
+                            outline=ACCENT + (230,), width=2)
+        d.text((x + 9, y + 4), label, font=ty.badge, fill=ACCENT)
+        return
+    cx, cy = m["x"] * SCALE, m["y"] * SCALE
+    rings = [(17, 3)] if m["kind"] == "longTap" else [(13, 3)]
+    if age is None:
+        for r, wd in rings:
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=TOUCH + (235,), width=wd)
+        d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=TOUCH + (235,))
+        return
+    # ripple: the ring grows and fades over ~0.7 s, the dot shows briefly
+    t = age / 0.7
+    if t >= 1:
+        return
+    alpha = int(235 * (1 - t))
+    r = 7 + 35 * t
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=TOUCH + (alpha,), width=3)
+    if t < 0.3:
+        d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=TOUCH + (235,))
+
+
+def compose(canvas, img, say, m, tag, ty, age=None):
+    """Paint one video frame: game full-frame, touch indicator (m), caption
+    while the player speaks (say), small step tag."""
+    canvas.paste(img.convert("RGB").resize((W, H), Image.LANCZOS), (0, 0))
     d = ImageDraw.Draw(canvas, "RGBA")
-
-    # --- subtitle band over the lower game area, only while the player speaks ---
+    if m:
+        draw_touch(d, m, ty, age)
     if say:
-        band_h = 170
-        band_y = GAME_TOP + GAME_SH - band_h
-        d.rectangle([0, band_y, GAME_SW, GAME_TOP + GAME_SH], fill=(0, 0, 0, 165))
-        d.rectangle([0, band_y, 6, GAME_TOP + GAME_SH], fill=ACCENT)
-        d.text((28, band_y + 16), "PLAYER", font=ty.h2, fill=ACCENT)
-        y = band_y + 50
-        for ln in wrap(d, say, ty.say, GAME_SW - 60, max_lines=2):
-            d.text((28, y), ln, font=ty.say, fill=TEXT)
-            y += 42
-
-    # --- side panel ---
-    d.rounded_rectangle([PANEL_X, 20, W - 20, H - 20], radius=14, fill=PANEL)
-    px = PANEL_X + 28
-    pw = W - 20 - px - 28
-    y = 40
-    for ln in wrap(d, title, ty.h2, pw, max_lines=2):
-        d.text((px, y), ln, font=ty.h2, fill=TEXT)
-        y += 30
-    y += 16
-
-    turn = row.get("world_time")
-    turn = str(int(turn)) if isinstance(turn, float) else str(turn)
-    tile = row.get("hero_tile") or {}
-    stats = [("DEPTH", str(row.get("depth", "?"))), ("HP", str(row.get("hp"))),
-             ("TURN", turn), ("GOLD", str(row.get("gold", "?")))]
-    for i, (label, val) in enumerate(stats):  # 2x2 grid
-        x = px + (i % 2) * (pw // 2)
-        if i and i % 2 == 0:
-            y += 86
-        d.text((x, y), label, font=ty.small, fill=DIM)
-        d.text((x, y + 24), val, font=ty.big, fill=TEXT)
-    y += 86 + 60
-    d.text((px, y), f"tile ({tile.get('x')},{tile.get('y')})", font=ty.small, fill=DIM)
-    y += 36
-
-    y = draw_block(d, px, y, pw, "ACTION", SYS,
-                   [row.get("applied") or row.get("error") or "no action"], ty)
-    y = draw_block(d, px, y, pw, "HARNESS", SYS,
-                   [e for e in ev_lines if e.startswith("[")], ty)
-    y = draw_block(d, px, y, pw, "GAME", EVENT,
-                   [e for e in ev_lines if not e.startswith("[")], ty)
-    y = draw_block(d, px, y, pw, "QA NOTE", NOTE, notes, ty)
-
-    d.line([(px, y), (W - 48, y)], fill=(60, 62, 72), width=1)
-    y += 14
-    d.text((px, y), "LOG", font=ty.small, fill=DIM)
-    y += 28
-    for ln in log_tail[-6:]:
-        d.text((px, y), ln, font=ty.small, fill=DIM)
-        y += 23
-
-    d.text((px, H - 48), f"step {row.get('step')}   {row.get('t', '')[11:19]}",
-           font=ty.small, fill=DIM)
+        band_h = 56
+        d.rectangle([0, H - band_h, W, H], fill=(0, 0, 0, 170))
+        d.rectangle([0, H - band_h, 4, H], fill=ACCENT)
+        for i, ln in enumerate(wrap(d, say, ty.say, W - 40, max_lines=2)[:2]):
+            d.text((18, H - band_h + 7 + i * 24), ln, font=ty.say, fill=TEXT)
+    # step tag, bottom-left under the caption band (the game's own counters
+    # and buttons live top-right)
+    tw = d.textlength(tag, font=ty.tag)
+    y = H - 18 - (56 if say else 0)
+    d.rectangle([0, y, tw + 14, y + 18], fill=(0, 0, 0, 120))
+    d.text((7, y + 3), tag, font=ty.tag, fill=DIM)
     return canvas
 
 
-def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25):
+def step_tag(row):
+    return f"step {row.get('step')}  depth {row.get('depth', '?')}  hp {row.get('hp', '?')}"
+
+
+def start_encoder(out, fps):
+    return subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo",
+         "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", out],
+        stdin=subprocess.PIPE)
+
+
+def finish_encoder(ff):
+    ff.stdin.close()
+    rc = ff.wait()
+    if rc != 0:
+        raise SystemExit(f"ffmpeg failed ({rc})")
+
+
+def render_video(session_dir, out=None, clip_s=4.0, quiet_s=1.3, still_s=0.8,
+                 linger=4, fps=FPS, max_steps=None):
+    """Per-turn video -> <out> (default <session_dir>/streamer.mp4). A turn
+    with a fresh comment is held clip_s seconds and the comment stays on
+    screen for `linger` further turns; silent turns get quiet_s (still_s when
+    the frame is identical to the previous turn's). -> output path."""
+    ty = Type()
+    title, steps, events = load_session(session_dir)
+    if not steps:
+        raise SystemExit(f"no step rows in {session_dir}/trace.jsonl")
+    out = out or os.path.join(session_dir, "streamer.mp4")
+    canvas = Image.new("RGBA", (W, H))
+    seen_steps = 0
+    prev_md5 = None
+    shown, left = "", 0  # comment on screen, turns it may linger
+
+    ff = start_encoder(out, fps)
+    try:
+        for row in steps:
+            fp = frame_path(session_dir, row["step"])
+            if not os.path.exists(fp):
+                continue  # restart/reboot turns save no frame
+            with open(fp, "rb") as f:
+                img = Image.open(io.BytesIO(f.read()))
+            if row.get("say"):
+                shown, left = row["say"], linger
+                dur = clip_s
+            else:
+                dur = still_s if row.get("frame_md5") == prev_md5 else quiet_s
+                if left <= 0:
+                    shown = ""
+                left -= 1
+            prev_md5 = row["frame_md5"]
+            compose(canvas, img, shown, marker_of(row), step_tag(row), ty)
+            data = canvas.convert("RGB").tobytes()
+            for _ in range(max(1, int(dur * fps))):
+                ff.stdin.write(data)
+            seen_steps += 1
+            if max_steps and seen_steps >= max_steps:
+                break
+    finally:
+        finish_encoder(ff)
+    print(f"video: {out}  ({seen_steps} turns)")
+    return out
+
+
+def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25,
+                    ripple_s=0.7):
     """Overlay video from the game's own real-time capture (rt.json points at
     the mp4 the GL thread streamed into ffmpeg via /debug/record):
     <session_dir>/streamer_realtime.mp4. Playback follows wall-clock time
-    (divided by `speed`); a comment appears the moment the player said it
-    (the turn's reply time) and stays until the next one or `comment_s`
-    seconds. -> output path or None (no capture)."""
+    (divided by `speed`); each input shows as a ripple / key badge at the
+    moment it happened, a comment appears when the player said it and stays
+    until the next one or `comment_s` seconds. -> output path or None."""
     meta_path = os.path.join(session_dir, "rt.json")
     if not os.path.exists(meta_path):
         return None
@@ -232,12 +277,15 @@ def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25):
     title, steps, events = load_session(session_dir)
     ty = Type()
     t_start = meta["t_start_ms"] / 1000.0
+    # input timeline: (time, marker); comments: (time, text)
+    inputs = sorted((r["t_act"], m) for r in steps if "t_act" in r
+                    for m in [marker_of(r)] if m)
+    t_in = [t for t, _ in inputs]
+    says = sorted((r["t_end"], r["say"]) for r in steps if r.get("say") and "t_end" in r)
+    t_say = [t for t, _ in says]
     rows = [r for r in steps if "t0" in r]
     t_step = [r["t0"] for r in rows]
-    says = [(r["t_end"], r["say"]) for r in steps if r.get("say") and "t_end" in r]
-    t_says = [t for t, _ in says]
-    log_tail, last_row = [], None
-    canvas = Image.new("RGBA", (W, H), BG)
+    canvas = Image.new("RGBA", (W, H))
     sample_fps = fps * speed
     frame_bytes = GAME_W * GAME_H * 3
 
@@ -245,12 +293,7 @@ def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25):
         ["ffmpeg", "-loglevel", "error", "-i", clean, "-r", str(sample_fps),
          "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{GAME_W}x{GAME_H}", "-"],
         stdout=subprocess.PIPE)
-    ff = subprocess.Popen(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo",
-         "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-         "-pix_fmt", "yuv420p", "-movflags", "+faststart", out],
-        stdin=subprocess.PIPE)
+    ff = start_encoder(out, fps)
     n_frames = 0
     try:
         while True:
@@ -261,82 +304,25 @@ def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25):
             img = Image.frombytes("RGB", (GAME_W, GAME_H), buf)
             i = bisect.bisect_right(t_step, T) - 1
             row = rows[i] if i >= 0 else {"step": 0}
-            if row is not last_row:
-                last_row = row
-                act = (row.get("applied") or row.get("error") or "-")[:40]
-                log_tail.append(f"{row.get('step', 0):>4}  {act}")
-            j = bisect.bisect_right(t_says, T) - 1
-            said = says[j][1] if j >= 0 and T - says[j][0] <= comment_s else ""
-            compose(canvas, img, said, row, events.get(row.get("step"), []),
-                    row.get("notes_list") or [], log_tail, title, ty)
+            # the newest input, while its indicator lives
+            m = age = None
+            j = bisect.bisect_right(t_in, T) - 1
+            if j >= 0:
+                dt = (T - inputs[j][0]) * speed
+                life = 0.9 if inputs[j][1]["kind"] in ("key", "wait") else ripple_s
+                if 0 <= dt <= life:
+                    m, age = inputs[j][1], dt
+            k = bisect.bisect_right(t_say, T) - 1
+            said = says[k][1] if k >= 0 and T - says[k][0] <= comment_s else ""
+            compose(canvas, img, said, m, step_tag(row), ty, age)
             ff.stdin.write(canvas.convert("RGB").tobytes())
             n_frames += 1
     finally:
         dec.stdout.close()
-        ff.stdin.close()
         dec.wait()
-        rc = ff.wait()
-    if rc != 0:
-        raise SystemExit(f"ffmpeg failed ({rc})")
+        finish_encoder(ff)
     print(f"realtime video: {out}  ({n_frames / fps:.0f}s at {speed}x from "
           f"{meta.get('frames', '?')} captured frames)")
-    return out
-
-
-def render_video(session_dir, out=None, clip_s=4.0, quiet_s=1.3, still_s=0.8,
-                 linger=4, fps=FPS, max_steps=None):
-    """Compose the session into <out> (default <session_dir>/streamer.mp4).
-    A turn with a fresh comment is held clip_s seconds and the comment stays
-    on screen for `linger` further turns; silent turns get quiet_s (still_s
-    when the frame is identical to the previous turn's). -> output path."""
-    ty = Type()
-    title, steps, events = load_session(session_dir)
-    if not steps:
-        raise SystemExit(f"no step rows in {session_dir}/trace.jsonl")
-    out = out or os.path.join(session_dir, "streamer.mp4")
-    canvas = Image.new("RGBA", (W, H), BG)
-    log_tail, seen_steps = [], 0
-    prev_md5 = None
-    shown, left = "", 0  # comment on screen, turns it may linger
-
-    ff = subprocess.Popen(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo",
-         "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-         "-pix_fmt", "yuv420p", "-movflags", "+faststart", out],
-        stdin=subprocess.PIPE)
-    try:
-        for row in steps:
-            fp = frame_path(session_dir, row["step"])
-            if not os.path.exists(fp):
-                continue  # restart/reboot turns save no frame
-            with open(fp, "rb") as f:
-                png = f.read()
-            if row.get("say"):
-                shown, left = row["say"], linger
-                dur = clip_s
-            else:
-                dur = still_s if row.get("frame_md5") == prev_md5 else quiet_s
-                if left <= 0:
-                    shown = ""
-                left -= 1
-            prev_md5 = row["frame_md5"]
-            compose(canvas, png, shown, row, events.get(row["step"], []),
-                    row.get("notes_list") or [], log_tail, title, ty)
-            data = canvas.convert("RGB").tobytes()
-            for _ in range(max(1, int(dur * fps))):
-                ff.stdin.write(data)
-            act = (row.get("applied") or row.get("error") or "-")[:40]
-            log_tail.append(f"{row['step']:>4}  {act}")
-            seen_steps += 1
-            if max_steps and seen_steps >= max_steps:
-                break
-    finally:
-        ff.stdin.close()
-        rc = ff.wait()
-    if rc != 0:
-        raise SystemExit(f"ffmpeg failed ({rc})")
-    print(f"video: {out}  ({seen_steps} turns)")
     return out
 
 
@@ -344,6 +330,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("session_dir")
     ap.add_argument("-o", "--out")
+    ap.add_argument("--realtime", action="store_true",
+                    help="render the real-time capture instead")
+    ap.add_argument("--speed", type=float, default=1.0,
+                    help="realtime playback speed (2 = twice as fast)")
     ap.add_argument("--clip-seconds", type=float, default=4.0,
                     help="hold for a turn with a fresh comment")
     ap.add_argument("--quiet-seconds", type=float, default=1.3,
@@ -353,14 +343,10 @@ if __name__ == "__main__":
     ap.add_argument("--linger", type=int, default=4,
                     help="silent turns a comment stays on screen")
     ap.add_argument("--fps", type=int, default=FPS)
-    ap.add_argument("--realtime", action="store_true",
-                    help="render the real-time capture instead")
-    ap.add_argument("--speed", type=float, default=1.0,
-                    help="realtime playback speed (2 = twice as fast)")
     a = ap.parse_args()
     if a.realtime:
         if not render_realtime(a.session_dir, a.out, a.speed, a.fps):
-            raise SystemExit("no rt/timeline.jsonl - session was not recorded")
+            raise SystemExit("no rt.json - session was not recorded")
     else:
         render_video(a.session_dir, a.out, a.clip_seconds, a.quiet_seconds,
                      a.still_seconds, a.linger, a.fps)
