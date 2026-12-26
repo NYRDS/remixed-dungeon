@@ -198,15 +198,21 @@ def collect(args, U):
 
 # ---------------------------------------------------------------- import
 
-def do_import(args, U):
+def do_import(args):
+    # no game, no tests/ helpers: works on the site host, where only the
+    # pinned tools snapshot exists
     import sqlite3
     sys.path.insert(0, HERE)
     import text_metrics
     conn = sqlite3.connect(args.db)
-    text_metrics.import_into(conn, data_dir=os.path.dirname(args.out.rstrip("/")) or args.out,
-                             platform=args.platform,
-                             langs=args.langs.split(",") if args.langs else None)
+    data_dir = args.out.rstrip("/")
+    if os.path.basename(data_dir) == args.platform:   # .../<platform> -> its parent
+        data_dir = os.path.dirname(data_dir)
+    counts = text_metrics.import_into(
+        conn, data_dir=data_dir,
+        platform=args.platform, langs=args.langs.split(",") if args.langs else None)
     conn.commit()
+    print(json.dumps(counts))
 
 
 def main():
@@ -227,15 +233,17 @@ def main():
     ap.add_argument("--db", default=None, help="site db for --import")
     args = ap.parse_args()
 
-    U = load_audit_module()
     if args.langs is None:
-        args.langs = ",".join(U.LANGS_DEFAULT)
+        # the 22 swept UI languages (same list as tests/http_api/ui_audit.py)
+        args.langs = ",".join(["en", "ru", "fr", "pl", "es", "ko", "pt_BR", "it", "de",
+                               "zh_CN", "zh_TW", "tr", "uk", "ms", "hu", "in", "el", "ja",
+                               "ar", "he", "nl", "vi"])
     if args.do_import:
         if not args.db:
             raise SystemExit("--import needs --db")
-        do_import(args, U)
+        do_import(args)
     else:
-        collect(args, U)
+        collect(args, load_audit_module())
 
 
 if __name__ == "__main__":
