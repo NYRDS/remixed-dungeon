@@ -9,6 +9,9 @@ Runtime: `com.watabou.pixeldungeon.utils.Nlg`. No dependencies, no reflection,
 works on Android, desktop, headless and TeaVM. Tracking issue: bd nrm6, branch
 `nlg-language-aware`. Design discussion and cross-checks:
 <https://manifold.nyrds.net/a/rpd-nlg-layer>, <https://manifold.nyrds.net/a/rpd-nlg-research>.
+The per-language view - which forms each of the 22 languages needs and ships -
+is [nlg-language-matrix.md](nlg-language-matrix.md), generated from the code
+tables by `tools/nlg_lang_matrix.py`.
 
 ## What a template can do
 
