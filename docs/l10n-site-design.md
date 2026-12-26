@@ -107,7 +107,7 @@ may be proposed and by which path:
 | slot template | `Char_Hit` | same slot indices; roles may differ per locale; printf <-> template conversion refused |
 | plural family | `Nlg_Points_one/_few/_many` | **generated** by `nlg_migrate_templates.py`; shown read-only with the generator named |
 | agreement variant | `Char_Hit_p2`, `Char_StaPoisoned_f` | a different sentence, not a copy of the base; offered only to locales whose grammar carries the suffix; guided form |
-| stored form | `Rat_Name_Gen`, `Rat_Name_Indef` | the EN value is never the source; guided form (localized name, gender, role meaning, same-locale examples); a form equal to the nominative is refused |
+| stored form | `Rat_Name_Gen`, `Rat_Name_Indef` | the EN value is never the source; guided form (localized name, gender, role meaning, same-locale examples); a form equal to the nominative is refused - with one exception (bd mu2f, 2026-12-26): the **objective** in a language that does not inflect it (everything but ru/uk/pl, which store real forms, and tr/hu/ko, which `Nlg.inflect` rules) is the nominative, and the copy is the correct data: without the key Android's resource fallback hands the runtime the English name, which passes the "stored" test in `Char.nameForm`. Refusing the copy had deadlocked 56 ar + 62 he units |
 | gender token | `Rat_Gender` | never translated; leaves the XML for `assets/nlg/genders_<lang>.json` when bd un1x lands - the site treats that file as the same family. **Never rendered, so it has no width budget** (Mike, 2026-12-26, bd 1cr9): `budget_for` answers the surface `token`, limit `null`, origin `not_rendered`, and the unit page offers no proposal form |
 | legacy array | `Char_Hit_0/_1/_2` | default strings only (mods reference the ids); read-only in the other locales |
 | alias | `@string/X_m` | read-only |
@@ -138,7 +138,7 @@ run against the imported source snapshot at a pinned commit:
 
 | Tier | Checks | When |
 |---|---|---|
-| submit | XML escapes, positional printf, slot arity / roles / count families, plural categories of the locale, stored-form no-op, wrong-language script test, cross-locale identical value, key-family rules | synchronously, every propose and every `dry_run` |
+| submit | XML escapes, positional printf, slot arity / roles / count families, plural categories of the locale, stored-form no-op, wrong-language script test (for zh-rCN / zh-rTW also the other Chinese variant: `zh_variant`, an error at two or more other-variant characters, a warning at one or a mixed text; the character sets come from OpenCC, vendored as `zh_variants.json`), cross-locale identical value, key-family rules | synchronously, every propose and every `dry_run` |
 | submit | character budget (next section) | synchronously |
 | submit | spell check (local LanguageTool, picky level) | synchronously, `warning` |
 | export | `lint_lua_format`, `nlg_migrate_templates --check`, `nlg_forms --check`, `validate_translations`, `L10nSmoke` | before every export commit |

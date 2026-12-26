@@ -58,6 +58,7 @@ def scratch_repo(tmp):
     <string name="Char_Hit_f">\@string/Char_Hit</string>
     <string name="Rat_Name">rat</string>
     <string name="Rat_Name_Gen">of the rat</string>
+    <string name="Rat_Name_Objective">the rat</string>
     <string name="Rat_Gender">masculine</string>
     <string name="Wnd_Title_Btn">Press</string>
     <string name="Sample_Plain">A plain sentence.</string>
@@ -95,6 +96,7 @@ def scratch_repo(tmp):
     <string name="Char_Hit_f">\@string/Char_Hit</string>
     <string name="Rat_Name">rat</string>
     <string name="Rat_Name_Gen">of the rat</string>
+    <string name="Rat_Name_Objective">the rat</string>
     <string name="Rat_Gender">masculine</string>
     <string name="Wnd_Title_Btn">Press</string>
     <string name="Sample_Plain">A plain sentence.</string>
@@ -373,6 +375,47 @@ def main():
             "mode": "stored_form", "token": vetted_token})
         check("stored-form noop refused", json.loads(body).get("verdict") == "refused")
 
+        # the objective in a language that does not inflect it IS the name:
+        # the copy is the correct stored form (bd mu2f), in a cased language
+        # it stays a no-op
+        st, _, body = get(port, "/api/propose", {
+            "key": "Rat_Name_Objective", "lang": "de", "text": "Ratte",
+            "mode": "stored_form", "token": vetted_token, "dry_run": 1})
+        r = json.loads(body)
+        check("objective copy accepted in a non-cased language", st == 200 and
+              r.get("verdict") == "clean" and
+              any(f_["check"] == "stored_form_copy"
+                  for f_ in r.get("report", {}).get("findings", [])),
+              f"st={st} " + body[:300])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Rat_Name_Objective", "lang": "ru", "text": "крыса",
+            "mode": "stored_form", "token": vetted_token, "dry_run": 1})
+        check("objective copy still refused in a cased language",
+              json.loads(body).get("verdict") == "refused", body[:300])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Rat_Name_Gen", "lang": "de", "text": "Ratte",
+            "mode": "stored_form", "token": vetted_token, "dry_run": 1})
+        check("other roles keep the no-op refusal",
+              json.loads(body).get("verdict") == "refused", body[:300])
+
+        # Simplified vs Traditional (bd wrgv): the validator, no server needed
+        sys.path.insert(0, HERE)
+        import checks as _checks
+
+        def zh(lang, text):
+            rep_ = _checks.Report()
+            _checks.zh_variant_check(rep_, lang, text)
+            return rep_.verdict, [f_["check"] for f_ in rep_.findings]
+        check("zh-rTW: Simplified sentence refused",
+              zh("zh-rTW", "这是斯巴达")[0] == "refused", zh("zh-rTW", "这是斯巴达"))
+        check("zh-rTW: one Simplified character is a warning",
+              zh("zh-rTW", "翻译")[0] == "proposed_with_warnings")
+        check("zh-rTW: shared Taiwan usage is clean",
+              zh("zh-rTW", "吃掉10份食物") == ("clean", []), zh("zh-rTW", "吃掉10份食物"))
+        check("zh-rCN: Traditional refused",
+              zh("zh-rCN", "瘴氣雲")[0] == "refused", zh("zh-rCN", "瘴氣雲"))
+        check("zh-rCN: Simplified clean", zh("zh-rCN", "为什么") == ("clean", []))
+        check("zh variant table loaded", len(_checks.ZH_SIMP_ONLY) > 2000)
         # agreement variants: the EN alias (@string/Char_Hit) resolves before
         # the structure and budget checks (bd njhw)
         st, _, body = get(port, "/api/propose", {

@@ -3094,9 +3094,11 @@ GUIDE_FAMILIES = {
              "out right in every language.",
         do="Start from the name <b>in your language</b>, not from the English "
            "word: in Russian <i>крыса</i> becomes <i>крысу</i> in this case. The "
-           "page shows the name, its gender and what the case means. Only fill "
-           "a form your language really distinguishes; a form identical to the "
-           "name is refused. This is work for a native speaker.",
+           "page shows the name, its gender and what the case means. Only a "
+           "language that changes the name in a case has a different form "
+           "here; elsewhere the name itself is the correct form to store "
+           "(it stops the game from falling back to the English name). This "
+           "is work for a native speaker.",
         example=("Rat_Name_Objective", "ru")),
     "plural_family": dict(
         title="Plural family (generated)",
@@ -3275,6 +3277,9 @@ GUIDE_SECTIONS = [
         "<li>Use the <b>reference</b> column and the <b>usage</b> list: the same word should "
         "mean the same thing everywhere. The <a href=/glossary>glossary</a> collects the "
         "terms that are decided.</li>",
+        "<li>Write Chinese in the variant of your locale: Simplified for zh-rCN, "
+        "Traditional for zh-rTW. The check names characters of the other variant "
+        "with their correct spelling.</li>",
         "<li>Press <b>check</b> and read the sample sentences under your text - they show "
         "the sentence as the player will see it, with real names and numbers.</li>",
         "<li>Leave a note when your choice needs an explanation, and discuss on the unit "
@@ -3459,7 +3464,13 @@ source of truth; do not commit string changes to the game repo directly.
    `*_Gender`, legacy arrays `*_0/_1/_2`) - the API refuses them.
 5. Stored forms (`*_Name_<Role>`) and agreement variants (`*_p2/_m/_f/_n`)
    need `mode=stored_form` / `mode=agreement`; read the guided context on the
-   unit page first. A stored form equal to the nominative is refused. An
+   unit page first. A stored form equal to the nominative is refused - except
+   the objective (`*_Name_Objective`) in a language that does not inflect it
+   (everything but ru/uk/pl/tr/hu/ko): there the name IS the form, store it
+   (it keeps the English fallback out of the sentence). zh-rCN / zh-rTW: a
+   value written in the other Chinese variant is refused (two or more
+   other-variant characters) or warned (one, or a mixed text) - finding
+   `zh_variant`. An
    agreement variant exists only where the locale's grammar marks the shape
    (_m/_f/_n in ru/uk/pl, _f in ar/he, _p2 in the person-conjugating
    languages); elsewhere the base covers the unit (status `covered`) and a

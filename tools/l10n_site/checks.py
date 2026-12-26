@@ -19,6 +19,8 @@ The spell check (LanguageTool) is NOT part of this module - it is a network
 service, the site queues it (see spellcheck_worker.py).
 """
 
+import json
+import os
 import re
 import sys
 import unicodedata
@@ -47,6 +49,28 @@ SCRIPT_TESTS = {
     "ar": re.compile("[؀-ۿ]"),
 }
 # Latin-script locales: contamination = an Indonesian-looking value
+# Simplified / Traditional Chinese: the characters that exist in one script
+# only (zh_variants.json, built by zh_variants_build.py from OpenCC). The
+# plain script test above accepts Han for both zh locales, so a zh-rTW unit
+# took Simplified text clean and the other way round (qa round 9, bd wrgv).
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "zh_variants.json"), encoding="utf-8") as _zf:
+        _ZHV = json.load(_zf)
+    ZH_SIMP_ONLY = frozenset(_ZHV["simplified_only"])
+    ZH_TRAD_ONLY = frozenset(_ZHV["traditional_only"])
+    ZH_TO_TRAD = _ZHV["to_traditional"]
+    ZH_TO_SIMP = _ZHV["to_simplified"]
+except (OSError, ValueError, KeyError):
+    ZH_SIMP_ONLY = ZH_TRAD_ONLY = frozenset()
+    ZH_TO_TRAD = ZH_TO_SIMP = {}
+
+# Languages whose grammar changes a name in the objective: the runtime
+# inflects it (Nlg.inflect: tr, hu, ko) or commits to a stored form for
+# every role (Nlg.storesForms: ru, uk, pl). In every other language the
+# objective IS the nominative - see stored_form_checks.
+OBJECTIVE_CASED = ("ru", "uk", "pl", "tr", "hu", "ko")
+
 LATIN_LOCALES = ["de", "es", "fr", "hu", "it", "nl", "pl", "pt-rBR", "tr", "vi"]
 SKIP_LOCALES = ["ms", "in"]  # the Indonesian family itself
 
@@ -368,11 +392,24 @@ def stored_form_checks(rep, lang, key, value, en_values, texts):
         return
     kind, role = m.group("kind"), m.group("role")
     name = texts.get(kind + "_Name") or en_values.get(kind + "_Name") or ""
-    if value.strip() == name.strip() and name:
-        rep.error("stored_form_noop",
-                  f"the {role} form equals the nominative name - a stored form "
-                  f"equal to the name is a no-op (the runtime treats it as "
-                  f"absent); omit the key or store the real inflected shape")
+    if value.strip() != name.strip() or not name:
+        return
+    if role == "Objective" and lang not in OBJECTIVE_CASED:
+        # {lang} does not inflect the objective, so the name IS the form.
+        # Storing it is right, not a no-op: without the key Android's
+        # resource fallback hands the runtime the English name, which then
+        # passes the "stored" test and renders English inside the sentence
+        # (docs/nlg-language-aware-text.md: "deleting a stored objective is
+        # not a fix"). Refusing it deadlocked ar/he (qa round 9, bd mu2f).
+        rep.info("stored_form_copy",
+                 f"{lang} does not inflect the objective, so the name itself "
+                 f"is the correct stored form - it keeps the English fallback "
+                 f"out of the sentence")
+        return
+    rep.error("stored_form_noop",
+              f"the {role} form equals the nominative name - {lang} inflects "
+              f"this role, and the runtime treats a stored form equal to the "
+              f"name as absent; store the real inflected shape")
 
 
 def agreement_checks(rep, lang, key, value, en_values, texts):
@@ -421,8 +458,9 @@ def script_test(rep, lang, key, value, en_value):
                       f"the value carries no {lang} script - a wrong-language "
                       f"fill (check you are writing {lang})")
             return
-        # CJK locales also reject text that is pure kana-only / wrong Han style
-        # is not detectable here - skip
+        if lang in ("zh-rCN", "zh-rTW"):
+            zh_variant_check(rep, lang, plain)
+            return
     elif lang in LATIN_LOCALES:
         m = INDO_WORDS.search(value)
         if m and en_value and value.strip() != (en_value or "").strip():
@@ -430,6 +468,33 @@ def script_test(rep, lang, key, value, en_value):
                         f"Indonesian function word '{m.group(1)}' in a {lang} "
                         f"value - the ko/zh contamination family was exactly "
                         f"this shape; check the language")
+
+
+def zh_variant_check(rep, lang, plain):
+    """Simplified vs Traditional: a text with characters of the other script
+    only is the other variant (qa round 9, bd wrgv). Two or more distinct
+    other-script characters refuse it; one, or a text mixing both scripts,
+    is a warning - single shared-looking characters and proper names are
+    not worth a refusal."""
+    trad = lang == "zh-rCN"
+    other = ZH_TRAD_ONLY if trad else ZH_SIMP_ONLY
+    own = ZH_SIMP_ONLY if trad else ZH_TRAD_ONLY
+    conv = ZH_TO_SIMP if trad else ZH_TO_TRAD
+    wrong = list(dict.fromkeys(c for c in plain if c in other))
+    if not wrong:
+        return
+    name = "Traditional" if trad else "Simplified"
+    fixes = ", ".join(f"{c} -> {conv.get(c, '?')}" for c in wrong[:6])
+    if len(wrong) >= 2 and not any(c in own for c in plain):
+        rep.error("zh_variant",
+                  f"a {lang} value written in {name} characters ({name} -> "
+                  f"{lang} spelling: {fixes}) - the text is the other Chinese "
+                  f"variant")
+    else:
+        rep.warning("zh_variant",
+                    f"{name} character(s) in a {lang} value ({fixes}) - check "
+                    f"the variant ({lang} writes "
+                    f"{'Simplified' if trad else 'Traditional'})")
 
 
 def cross_locale_identical(rep, lang, key, value, en_value):
