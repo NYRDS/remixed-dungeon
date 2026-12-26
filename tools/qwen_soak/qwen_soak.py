@@ -53,7 +53,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 from lumine_soak import (Game, boot_game, wait_ready, bundle, KEYMAP,
                          VIEW_W, VIEW_H, SCALE, img_to_data_url)
 from streamer_video import render_realtime, render_video
-from self_hints import HintStore, context_keys, hints_text, key_label, learn
+from self_hints import MIN_TURNS, HintStore, context_keys, hints_text, key_label, learn
 
 DEFAULT_LLM = "http://10.10.10.43:8080"
 
@@ -499,6 +499,7 @@ def main():
     time.sleep(3)
     wait_world_live(game)
 
+    rt_meta = None
     # real-time capture: the game's GL thread streams every frame into
     # ffmpeg itself (/debug/record) - no per-frame HTTP traffic. rt.json
     # keeps the wall-clock origin of video 0:00 for the timed overlays.
@@ -521,7 +522,6 @@ def main():
     player = QwenPlayer(args.llama, args.model, args.thinking, args.effort)
     t_model = 0.0
 
-    rt_meta = None
     # --- self-hints: lessons the agent writes for itself per level / window ---
     hints = None if args.no_hints else HintStore(
         args.hints_file or os.path.join(args.work, "self_hints.json"))
@@ -535,8 +535,11 @@ def main():
         """Left a context: analyze the agent's own turns there (once per key
         per session) and merge the lessons into the shared store."""
         nonlocal hints_learned
-        turns = seg.pop(key, [])
-        if hints is None or key in analyzed:
+        # short visits (a dialog open for 2 turns) are not worth a call on
+        # their own: their turns stay in the segment and the next closing of
+        # the same window (or the end of the session) analyzes the whole
+        turns = seg.get(key, [])
+        if hints is None or key in analyzed or len(turns) < MIN_TURNS:
             return
         analyzed.add(key)
         try:
@@ -1044,7 +1047,7 @@ def main():
         time.sleep(args.settle)
 
     # --- summary ---
-    for k in cur_keys or ():
+    for k in list(seg) + list(cur_keys or ()):  # every context seen
         learn_key(k)
     hints_log.close()
 

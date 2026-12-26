@@ -146,7 +146,7 @@ def draw_touch(d, m, ty, age=None):
     if m["kind"] in ("key", "wait"):
         label = m["key"].upper() if m["kind"] == "key" else "WAIT"
         w = d.textlength(label, font=ty.badge) + 18
-        x, y, h = 12, 12, 25
+        x, y, h = (W - w) // 2, 12, 25  # top-center: clear of portrait and counters
         d.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=(0, 0, 0, 150),
                             outline=ACCENT + (230,), width=2)
         d.text((x + 9, y + 4), label, font=ty.badge, fill=ACCENT)
