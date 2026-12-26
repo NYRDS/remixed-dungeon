@@ -262,6 +262,17 @@ def main():
             with open(path, "wb") as f:
                 f.write(new_xml)
 
+            # an overridden <Kind>_Gender re-inflects the name: the stored
+            # forms of that kind were built for the old gender
+            regendered = sorted(k[:-len("_Gender")] for k, v in changed.items()
+                                if k.endswith("_Gender"))
+            if regendered and not dry:
+                r = subprocess.run(
+                    [sys.executable, "tools/nlg_forms.py", "--refresh-forms",
+                     ",".join(regendered)], cwd=worktree, capture_output=True, text=True)
+                log(f"{lang}: forms re-inflected for {', '.join(regendered)}"
+                    + ("" if r.returncode == 0 else f" (refresh exit {r.returncode})"))
+
             if dry:
                 d = subprocess.run(git + ["-C", worktree, "diff", "--stat"],
                                    capture_output=True, text=True)

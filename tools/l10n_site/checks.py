@@ -297,7 +297,7 @@ def printf_checks(rep, key, value, en_value):
 
 
 # ---------------------------------------------------------------- family rules
-def family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreement):
+def family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreement, texts=None):
     """The accept/refuse matrix of insert_translated_string.py."""
     family = nlg_keys.classify(key, en_values)
 
@@ -319,17 +319,25 @@ def family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreemen
                   "(the agreement path)")
 
     elif family == "gender_token":
-        if lang != "en":
-            rep.error("family_rules",
-                      "a gender token is the gender of the name in this "
-                      "language - it differs per locale and is set by the "
-                      "maintainers' tool, not proposed here (allowed values: "
-                      "feminine/masculine/"
-                      "neuter, lowercase)")
+        # the gender of <Kind>_Name in THIS locale: seeded from the
+        # dictionary by tools/nlg_forms.py, and a translator may override the
+        # seed here (Mike ruling 2026-12-26)
         if value.strip() not in GENDER_VALUES:
             rep.error("family_rules",
                       f"invalid gender value - allowed: feminine, masculine, "
                       f"neuter (lowercase only)")
+        elif lang != "en":
+            kind = key[:-len("_Gender")]
+            local_name = (texts or {}).get(kind + "_Name")
+            if not local_name:
+                rep.error("family_rules",
+                          f"no {kind}_Name in this locale yet - translate "
+                          f"the name first, its gender follows the local word")
+            elif local_name == en_values.get(kind + "_Name") and value != en_value:
+                rep.warning("gender_of_untranslated_name",
+                            f"the name here is still the English "
+                            f"{local_name!r}: this gender is for the "
+                            f"translated word - set it when the name is")
 
     elif family == "stored_form" and not guided_forms:
         rep.error("family_rules",
@@ -647,7 +655,7 @@ def check_candidate(lang, key, value, en_values, texts, width_fn=None,
     guided_forms = mode == "stored_form"
     guided_agreement = mode == "agreement"
 
-    family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreement)
+    family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreement, texts)
     xml_value_checks(rep, key, value)
     printf_checks(rep, key, value, en_value)
     structure_checks(rep, key, value, en_value)

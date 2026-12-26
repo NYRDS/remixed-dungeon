@@ -358,10 +358,19 @@ def main():
         check("contested flagged", r.get("contested") or
               json.loads(get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})[2])["status"] == "contested")
 
-        # generated family refused
+        # a gender token is a dictionary seed a translator may override
+        # (Mike ruling 2026-12-26): the three tokens pass, anything else is refused
         st, _, body = get(port, "/api/propose", {
             "key": "Rat_Gender", "lang": "de", "text": "feminine", "token": vetted_token})
-        check("gender token refused", json.loads(body).get("verdict") == "refused")
+        r = json.loads(body)
+        check("gender token override accepted", r.get("verdict") != "refused", body[:200])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Rat_Gender", "lang": "de", "text": "Female", "token": vetted_token})
+        r = json.loads(body)
+        check("gender token: a non-token refused",
+              r.get("verdict") == "refused" and
+              any(f_["check"] == "family_rules" for f_ in r.get("report", {}).get("findings", [])),
+              body[:200])
 
         # stored form guided flow
         st, _, body = get(port, "/api/propose", {
@@ -1080,8 +1089,8 @@ def main():
         st, _, _ = get(port, "/nope")
         check("404 page", st == 404)
 
-        # a gender token is never rendered: no width budget, no proposal form
-        # (bd 1cr9)
+        # a gender token is never rendered: no width budget (bd 1cr9), but
+        # the page offers the three-way pick (an override of the seed)
         st, _, body = get(port, "/api/unit", {"key": "Rat_Gender", "lang": "de"})
         ug = json.loads(body)
         check("gender token: no budget", st == 200 and
@@ -1095,11 +1104,14 @@ def main():
               not any(f_["check"] == "budget" for f_ in rep_g.get("findings", [])),
               str(rep_g.get("findings"))[:200])
         st, _, body = get(port, "/unit?key=Rat_Gender&lang=de")
-        check("gender token page: no limit, no form", st == 200 and
+        check("gender token page: no limit, a three-way pick", st == 200 and
               "limit 130px" not in body and "not rendered in the game" in body and
-              "nothing to propose" in body and 'name=preview' not in body,
+              "nothing to propose" not in body and
+              '<select name=preview>' in body and
+              all(f'value="{g}"' in body for g in ("feminine", "masculine", "neuter")) and
+              "Ratte" in body and "Rat_Gender" in body,
               f"st={st} limit={'limit 130px' in body} noop={'nothing to propose' in body} "
-              f"form={'name=preview' in body} line={'not rendered in the game' in body}")
+              f"form={'<select name=preview>' in body} line={'not rendered in the game' in body}")
         st, _, body = get(port, "/api/keys?family=generated&limit=200")
         kg = json.loads(body)
         check("keys index: family=generated selects the generated families",

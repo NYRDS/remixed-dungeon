@@ -2414,6 +2414,36 @@ def page_unit(store, params, ident):
 <p>kind <code>{esc(kind)}</code>, name <b>{esc(name)}</b> (gender token: {esc(gender)}).<br>
 Role - {esc(ROLE_HELP.get(role, '?'))}</p>
 <ul class=dim>{ex_html or '<li>no same-locale examples of this role yet</li>'}</ul>"""
+    gender_pick = None
+    if fam == "gender_token" and lang != "en":
+        kind = key[:-len("_Gender")]
+        local_name = locale_text(store, lang, kind + "_Name")
+        en_name = locale_text(store, "en", kind + "_Name") or ""
+        seed = locale_text(store, "en", key) or ""
+        forms = "".join(
+            f"<li><code>{esc(role)}</code> {esc(form)}</li>"
+            for role, form in (
+                (ek[len(kind) + 6:], locale_text(store, lang, ek))
+                for ek in (kind + "_Name_Objective", kind + "_Name_Gen"))
+            if form)
+        name_line = (f"<b>{esc(local_name)}</b>" if local_name else "<i>not translated yet</i>")
+        untranslated = local_name and local_name == en_name
+        seeds_ru = {"ru", "uk", "pl"}
+        nlg_forms_langs = {"fr", "it", "es", "pt-rBR", "de"}   # the article table
+        how = ("a dictionary seeds it" if lang in seeds_ru | set(nlg_forms_langs)
+               else
+               "it starts as a copy of the English token - the local gender "
+               "has to be set by hand")
+        forms_note = (f"<p class=dim>The stored forms of this name are "
+                      f"re-inflected automatically when this gender changes."
+                      f"</p>" if forms else "")
+        guided = f"""<h3>gender of <code>{esc(kind)}_Name</code></h3>
+<p>name in {esc(lang)}: {name_line}{' <span class=warn>(still the English name)</span>' if untranslated else ''}<br>
+English token: <code>{esc(seed)}</code>; in this language {how}.</p>
+<p>Pick the gender of the name <b>in {esc(lang)}</b> - the word above, not the English one.
+It drives the name's stored forms and the verbs around it; the player never sees the token.</p>
+<ul class=dim>{forms or ''}</ul>{forms_note}"""
+        gender_pick = params.get("preview") or acc_text or seed or "neuter"
     if fam == "agreement_variant" and lang != "en":
         base = k["base"] or nlg_keys.agreement_base(key)
         base_text = locale_text(store, lang, base) or ""
@@ -2538,6 +2568,13 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     # bd imwq: EN takes suggestions only - the wording says so
     form_head = "suggest a variant (EN takes suggestions only - a maintainer accepts)" \
         if lang == "en" else "propose a variant"
+    # a gender token is picked from the three tokens, everything else is text
+    value_input = (f'<textarea name=preview rows=3 placeholder="the translation">'
+                   f'{esc(params.get("preview", ""))}</textarea>')
+    if gender_pick is not None:
+        value_input = "<select name=preview>" + "".join(
+            f'<option value="{g}"{" selected" if g == gender_pick else ""}>{g}</option>'
+            for g in ("feminine", "masculine", "neuter")) + "</select>"
     form = f"""<h2>{form_head}</h2>
 {guided}
 <form class=tx method=get action=/unit>
@@ -2545,7 +2582,7 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 <input type=hidden name=lang value="{esc(lang)}">
 <input type=hidden name=ref value="{esc(ref)}">
 {mode_field}
-<textarea name=preview rows=3 placeholder="the translation">{esc(params.get('preview',''))}</textarea>
+{value_input}
 <br><label>note <input name=note size=40></label>
 <label>from <input name=ref_lang size=4 placeholder=ru></label>
 <input type=submit value="check (dry run)">
@@ -2554,14 +2591,9 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 the Submit button appears below. The API door is
 <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENTS.md</a>.
 {('writes need your <a href=/identity>identity token</a> (URL, header or a session cookie - entering it on /identity sets one)' if not ident else '')}</p>"""
-    if no_budget or not_carried:
+    if not_carried:
         # the API refuses these keys - say why instead of offering the box
-        why = ("This key is never shown in the game, so it has no width limit. "
-               "Its value is the gender of the name in this language; it is set "
-               "by the maintainers' tool, so the page takes no proposals - "
-               "report a wrong one. "
-               if no_budget else
-               "There is nothing to propose here - the game uses the name. ")
+        why = "There is nothing to propose here - the game uses the name. "
         form = (f"<h2>nothing to propose</h2>{guided}<p>{why}"
                 f'<a href=/help#family-{esc(fam)}>What is a {esc(fam)}?</a></p>')
         preview_html = submit_html = ""
@@ -3133,11 +3165,12 @@ GUIDE_FAMILIES = {
              "token - the gender of the name <i>in that language</i>: the bat is "
              "masculine in English and feminine in Russian, and the "
              "stored forms and the verbs around the name follow the local gender.",
-        do="Nothing here - it is never shown and has no width limit, and the page "
-           "takes no proposals for it. The token is set by a tool from the name in "
-           "each language. If a name's stored forms or agreement come out wrong "
-           "in your language, its token is the first thing to check - report it to "
-           "the maintainers.",
+        do="Check it against the name <b>in your language</b>. A tool seeds the "
+           "token from a dictionary in Russian, Ukrainian, Polish and the "
+           "article languages; elsewhere it starts as a copy of the English "
+           "one, so the local gender often has to be set by hand. Pick the "
+           "right token on the unit page - the stored forms of the name are "
+           "re-inflected when it changes. Never shown, no width limit.",
         example=("Rat_Gender", "ru")),
     "legacy_array": dict(
         title="Legacy array (generated)",
@@ -3226,8 +3259,9 @@ GUIDE_SECTIONS = [
         "accepted text and the leading alternative side by side until the vote settles.</dd>",
         "<dt>covered</dt><dd>Nothing to translate here: the base sentence already covers this "
         "unit in your language. Not counted as work.</dd>",
-        "<dt>generated</dt><dd>Made by a tool, never typed by hand - plural families, gender "
-        "tokens, legacy arrays.</dd>",
+        "<dt>generated</dt><dd>Made by a tool, never typed by hand - plural families, "
+        "legacy arrays. Gender tokens are seeded by a tool too, but a translator may "
+        "override one on its page.</dd>",
         "<dt>blocked by source</dt><dd>The English text is empty or missing, so the unit "
         "waits until the source exists. It stays out of every queue.</dd>",
         "</dl>",
@@ -3423,10 +3457,14 @@ with `request_id` (a retry returns the original answer and does not spend the
 rate limit). POST /mcp is a real MCP endpoint (initialize, tools/list,
 tools/call; the bare method names still work as an alias; notifications
 answer 202).
-Generated families (plural families, gender tokens, legacy arrays) are
-read-only (`family=generated` on /api/keys selects the three); gender tokens
-are never shown by the game, so they carry no width budget (surface "token",
-budget.limit null, origin "not_rendered") and take no proposals; stored forms and agreement variants go through the guided
+Generated families (plural families, legacy arrays) are
+read-only (`family=generated` on /api/keys selects them together with the
+gender tokens). Gender tokens (`<Kind>_Gender`) are never shown by the game,
+so they carry no width budget (surface "token", budget.limit null, origin
+"not_rendered"); their value is one of feminine/masculine/neuter - the gender
+of <Kind>_Name in that locale, seeded from a dictionary and proposable like
+any string (an override; the ru/uk/pl stored forms of the name are
+re-inflected at export). Stored forms and agreement variants go through the guided
 mode (`mode=stored_form|agreement`). Agreement variants exist only where the
 locale's grammar marks the shape (_m/_f/_n in ru/uk/pl, _f in ar/he, _p2 in
 the person-conjugating languages) - the rest are covered.
@@ -3477,8 +3515,11 @@ source of truth; do not commit string changes to the game repo directly.
 3. One accepted variant per unit. To change it: propose a challenger variant
    (with `parent` set to the variant it improves on) and/or vote. Withdraw
    your own pending proposal with GET /api/withdraw?key=&lang=&variant=.
-4. Do not translate generated keys (plural families `Nlg_*_*`, gender tokens
-   `*_Gender`, legacy arrays `*_0/_1/_2`) - the API refuses them.
+4. Do not translate generated keys (plural families `Nlg_*_*`, legacy arrays
+   `*_0/_1/_2`) - the API refuses them. A gender token `*_Gender` is the
+   exception: it is the gender of `<Kind>_Name` in that locale (one of
+   feminine/masculine/neuter), seeded from a dictionary - propose a different
+   one only when the name's gender in your language really differs.
 5. Stored forms (`*_Name_<Role>`) and agreement variants (`*_p2/_m/_f/_n`)
    need `mode=stored_form` / `mode=agreement`; read the guided context on the
    unit page first. A stored form equal to the nominative is refused, and a
@@ -3843,7 +3884,8 @@ KEY_SHAPE_CONTEXT = [
     (re.compile(r"_Gender$"),
      "the grammatical gender token of <Kind> (feminine/masculine/neuter): the "
      "gender of the name in this locale, it drives the name's declension and "
-     "agreement; each language has its own, set by a tool, never proposed here"),
+     "agreement; each language has its own - seeded from a dictionary, a "
+     "translator may override it (text = one of the three tokens)"),
     (re.compile(r"_Name_(Objective|Gen|Dat|Abl|Ins|Loc|Indef|Def|Plural|Pron|"
                 r"Poss|Refl)$"),
      "a stored grammatical form of <Kind>_Name - the localized name inflected "
