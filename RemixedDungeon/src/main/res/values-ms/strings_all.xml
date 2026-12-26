@@ -332,6 +332,7 @@
     <string name="BoneSaw_Name">Tulang Palu</string>
     <string name="BoneShard_Info">Serpihan tulang yang tajam diperoleh daripada musuh yang dikalahkan. Serpihan ini agak tahan lasak dan berguna untuk pembuatan.</string>
     <string name="BoneShard_Name">Serpihan Tulang</string>
+    <string name="BookOfTheRitual_Story">Ritual ini ringkas. Nama-nama di tepi halaman ialah harganya. Kini anda faham mengapa pengikat tanah liat itu tidak terbakar: ia pernah terbakar sekali, dan masih mengingatinya.\nBaki teks itu anda enggan membacanya dengan kuat.</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Setelah dilontar kepada pihak musuh, misil kayu rata yang berlekuk ini akan kembali semula kepada pelontarnya.</string>
     <string name="Boomerang_Name">boomerang</string>
@@ -1321,6 +1322,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="LibrarianNPC_Message_Not_Ready">Maafkan saya, ppperpustakaan belum dibuka... lagi.</string>
     <string name="LibrarianNPC_Name">pustakawan</string>
     <string name="LibrarianNPC_Name_Objective">pustakawan</string>
+    <string name="LibrarianQuest_3_InProgress">Masih tiada buku? _Pawang_ gnoll di gua yang membawanya - yang tergagap-gagap memercikkan bunga api ketika merapal mantra, itulah dia. Rampas daripadanya, bawa buku itu kepadaku... dan cuba jangan membacanya dalam perjalanan. Sesetengah halaman itu masih menggigit.</string>
     <string name="LibrarianQuest_3_Prologue">Kajian saya terhenti. Setiap jejak berakhir di celah yang sama: sihir pertempuran lama, dan tidak ada sehalaman pun yang selamat tentangnya.\nKecuali satu. Syaman gnoll di gua mencuri _buku mantra_ dari seorang petualang mati - saya telah melihat percikan api mereka mengucapkan, buku itu ASLI. Kembalikan buku itu padaku. Sebagai balasan: _Tome of Knowledge_ saya... dan jalan ke atas, yang akan saya buka untuk anda secara peribadi.</string>
     <string name="LibraryBook_Description">Buku ini sangat besar. Ia mengandungi semua jenis pengetahuan, yang pengembara temui di dalam kurungan bawah tanah.</string>
     <string name="LibraryBook_Name">Buku pustaka</string>
@@ -2375,6 +2377,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="VileEssence_Name">Esensi Keji</string>
     <string name="Viscosity_Status">ditangguh %d</string>
     <string name="Viscosity_Txt">{0} kelikatan</string>
+    <string name="VkPlayLink_done">Selesai! Iklan dinyahaktifkan sehingga %s.</string>
     <string name="VkPlayLink_doneDesktop">Selesai! Akaun dipautkan. Log masuk dengan VK ID yang sama dalam versi mudah alih untuk menyahaktifkan iklan di sana.</string>
     <string name="VkPlayLink_failed">Tidak dapat mengesahkan pembelian. Semak sambungan internet dan cuba lagi.</string>
     <string name="VkPlayLink_linked">Iklan dinyahaktifkan hingga %s.</string>
@@ -3103,6 +3106,9 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilitupi dengan kain sutera. Anda dapati pelbagai jenis kad tarot diletak dalam susunan yang tersendiri.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
+
 
 
 

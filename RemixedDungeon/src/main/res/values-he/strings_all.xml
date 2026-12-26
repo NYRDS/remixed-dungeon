@@ -1619,6 +1619,7 @@
     <string name="town_deco_movies_door_name">דלת</string>
     <string name="town_deco_mud_desc">אדמה מופשרת באזור קפוא-עד זה.</string>
     <string name="town_deco_mud_name">בוץ</string>
+    <string name="town_deco_painting_desc">יצירת אמנות יפהפייה למראה.</string>
     <string name="town_deco_painting_name">ציור</string>
     <string name="town_deco_pathway_name">שביל</string>
     <string name="town_deco_pedestal_desc">כן עם ספר קודש מונח עליו.</string>
@@ -1998,4 +1999,5 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
 </resources>
