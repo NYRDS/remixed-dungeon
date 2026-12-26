@@ -192,7 +192,12 @@ class _WriteTx:
         self.store = store
 
     def __enter__(self):
-        self.store._write_lock.acquire()
+        # a bounded wait: a wedged writer must not freeze every later write
+        # forever (the first diff-sync held the lock for minutes)
+        if not self.store._write_lock.acquire(timeout=60):
+            raise ApiError(503, "busy",
+                           "another write is in progress - retry shortly "
+                           "(request_id makes the retry free)")
         self.conn = self.store.conn()
         try:
             self.conn.execute("BEGIN IMMEDIATE")
@@ -1073,6 +1078,7 @@ def ensure_search_index(store):
             "unit, lang UNINDEXED, txt, en)")
         n = store.q1("SELECT count(*) AS n FROM search")["n"]
         if n:
+            store.conn().commit()
             return
         store.conn().execute("""
             INSERT INTO search(unit, lang, txt, en)
@@ -1084,7 +1090,11 @@ def ensure_search_index(store):
                                               WHERE x.key=u.key AND x.lang='en')
             LEFT JOIN texts te ON te.hash=ve.text_hash
             WHERE u.lang='en' OR u.accepted IS NOT NULL""")
+        # commit NOW: an open transaction on the boot connection holds a
+        # RESERVED lock and every later write waits out its busy_timeout
+        store.conn().commit()
     except Exception as e:  # noqa: BLE001 - an FTS-less sqlite must not kill the boot
+        store.conn().rollback()
         sys.stderr.write(f"search index unavailable: {e}\n")
 
 
@@ -1129,6 +1139,11 @@ def do_source_sync(store, params, ident):
         raise ApiError(400, "bad_payload", f"cannot decode payload: {e}")
     commit = snapshot.get("commit", "")
     files = snapshot.get("locales", {})   # {lang: {key: text}}
+    # a DIFF payload (the sync job's cache-based snapshot) cannot declare a
+    # removal: keys absent from the diff are simply unchanged - only a full
+    # snapshot may archive (bd bw0k: the first diff sync wrongly marked every
+    # EN unit absent)
+    full_snapshot = bool(snapshot.get("full"))
     t = now()
     changed_en, new_keys, removed = [], [], []
     stale_marked = 0
@@ -1180,14 +1195,19 @@ def do_source_sync(store, params, ident):
                         "WHERE key=? AND lang!='en' AND status='accepted'",
                         (t, key))
                     stale_marked += cur
-        for key in old_en:
-            if key not in new_en:
-                removed.append(key)
-                conn.execute("UPDATE units SET status='absent' WHERE key=? AND lang='en'")
-                try:
-                    conn.execute("DELETE FROM search WHERE unit=?", (key,))
-                except Exception:
-                    pass
+        if full_snapshot:
+            for key in old_en:
+                if key not in new_en:
+                    removed.append(key)
+                    # (the missing binding here hid until the first EN key
+                    # removal ever hit - bd bw0k's DevourBuff_* deletion was
+                    # the first)
+                    conn.execute("UPDATE units SET status='absent' WHERE key=? AND lang='en'",
+                                 (key,))
+                    try:
+                        conn.execute("DELETE FROM search WHERE unit=?", (key,))
+                    except Exception:
+                        pass
         # non-EN locales in the payload: the bots still commit to git during
         # the staged switch - record where git and the site diverge (the
         # exporter dry run reads this), never overwrite site-accepted state
@@ -2880,8 +2900,10 @@ def do_unit_api(store, params):
     elif k["family"] == "stored_form":
         m_ = nlg_keys.STORED_FORM.match(key)
         role = m_.group("role") if m_ else None
-    # an empty EN source blocks the unit (bd bw0k): out of every queue
-    blocked_by_source = bool(en_u and en_u["accepted"] is None) or \
+    # an empty or removed EN source blocks the unit (bd bw0k): out of every
+    # queue; a removed key keeps its last accepted variant but is 'absent'
+    blocked_by_source = bool(en_u and (en_u["accepted"] is None or
+                                       en_u["status"] == "absent")) or \
         (en_text is not None and en_text.strip() == "")
     usage = store.q("SELECT file, line, snippet, kind FROM usage WHERE key=? "
                     "ORDER BY file LIMIT 12", key)

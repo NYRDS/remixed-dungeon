@@ -98,7 +98,9 @@ def main():
             with open(args.state, "w") as f:
                 f.write(digest)
         return 0
-    snapshot = {"commit": commit, "locales": diff}
+    snapshot = {"commit": commit, "locales": diff,
+                # a diff cannot declare removals - only a full snapshot may
+                "full": not cache_path or not os.path.exists(cache_path)}
     print(f"diff vs cache: {n_changed} changed strings across "
           f"{len(diff)} locales")
 
