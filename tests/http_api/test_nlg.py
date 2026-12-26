@@ -33,6 +33,17 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from headless_server import server_command  # noqa: E402
 
+# kinds whose name is an uninflected loanword or model number (тенгу, зомби,
+# ДМ-300): no stored case form is the design, the nominative fallback is the
+# right text - "uninflected" on them is not a gap (tools/nlg_forms.INVARIABLE,
+# docs/nlg-language-aware-text.md)
+sys.path.insert(0, os.path.join(REPO, "tools"))
+from nlg_forms import INVARIABLE   # noqa: E402
+
+# a hard finding the design accounts for
+def by_design(f):
+    return f["what"] == "uninflected" and f["kind"].split(":")[0] in INVARIABLE
+
 LANGS_DEFAULT = ["en", "ru", "uk", "pl", "de", "tr", "hu", "ko", "ja", "ar", "he", "fr",
                  "es", "it", "pt_BR", "nl", "el", "vi", "in", "ms", "zh_CN", "zh_TW"]
 # languages whose non-object roles are fully stored; "uninflected" fails there
@@ -123,7 +134,7 @@ def main():
                 failed = True
                 continue
             report[lang] = rep
-            hard = [f for f in rep["failures"] if f["severity"] == "hard"]
+            hard = [f for f in rep["failures"] if f["severity"] == "hard" and not by_design(f)]
             if hard and lang in COMPLETE:
                 failed = True
             print("%-6s %6d %5d %5d  %s" % (lang, rep["checked"], rep["hard"], rep["soft"],

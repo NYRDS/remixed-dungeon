@@ -124,7 +124,9 @@ def main():
         check("agreement variant without flag refused", code != 0, out[-200:])
         code, out = insert(tmp, "de", "Char_Hit_f", "…hit", "--nlg-agreement")
         check("variant copy of base refused", code != 0, out[-200:])
-        code, out = insert(tmp, "de", "Char_Hit_f", "…traf dich", "--nlg-agreement")
+        # de marks no gender on a past-tense subject (bd x2qj) - the real
+        # variant is inserted where the grammar carries it
+        code, out = insert(tmp, "ru", "Char_Hit_f", "…ударила {1:obj}", "--nlg-agreement")
         check("real variant accepted", code == 0, out[-200:])
         code, out = insert(tmp, "de", "Char_Hit_pl", "…trafen", "--nlg-agreement")
         check("_pl refused anywhere", code != 0, out[-200:])
