@@ -95,6 +95,7 @@
     <string name="Badges_GrimWepon">تم قتل وحش بواسطة سلاح كئيب</string>
     <string name="Badges_HappyEnd">نهاية سعيدة</string>
     <string name="Badges_Ice_Guardian_Slain">تم القضاء على حارس الجليد</string>
+    <string name="Badges_Immured">الموت بسبب الدفن حيًا</string>
     <string name="Badges_Info2">شارة فائقة جديدة: %s</string>
     <string name="Badges_Info3">شارة جديدة: %s</string>
     <string name="Badges_ItemLvl3">تم الحصول على عنصر من المستوى 9</string>
@@ -731,6 +732,7 @@
     <string name="Level_TileBarricade">متاريس</string>
     <string name="Level_TileBookshelf">رف كتب</string>
     <string name="Level_TileChasm">هاوية</string>
+    <string name="Level_TileDefault">\?\?\?</string>
     <string name="Level_TileDescBarricade">الحاجز الخشبي مثبت بإحكام لكنه جف عبر السنين. هل قد يحترق؟</string>
     <string name="Level_TileDescChasm">لا تستطيع رؤية القاع.</string>
     <string name="Level_TileDescHighGrass">النباتات الكثيفة تحجب الرؤية.</string>
@@ -959,6 +961,7 @@
     <string name="Plant_ACPlant">ازرع</string>
     <string name="Plant_Info">ارمِ هذه البذرة في المكان الذي تريد أن تنمو فيه {0}.\n\n{1}</string>
     <string name="Plant_Seed">بذرة %s</string>
+    <string name="PlayerId_linkedPermanent">تم تعطيل الإعلانات وتفعيل الامتيازات بشكل دائم.</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Name">سهم سام</string>
     <string name="Poison_Death">مِتَّ مِن السم...</string>
@@ -1650,6 +1653,7 @@
     <string name="town_deco_library_sign_name">لافتة المكتبة</string>
     <string name="town_deco_locked_door_desc">ما الذي يمكن أن يكون خلف ذلك الباب؟</string>
     <string name="town_deco_magenta_carpet_desc">اللون الأرجواني لهذا السجادة يثير أفكار النبيذ المحلي.</string>
+    <string name="town_deco_misc_desc">كومة من الخردة والحلي الصغيرة.</string>
     <string name="town_deco_movies_door_name">باب</string>
     <string name="town_deco_mud_desc">تربة ذائبة في هذه المنطقة دائمة التجمد.</string>
     <string name="town_deco_mud_name">طين</string>
@@ -1665,6 +1669,7 @@
     <string name="town_deco_shelf_desc">أرفف فارغة.</string>
     <string name="town_deco_shelf_full_desc">على هذا الرف توجد مقتنيات صغيرة متنوعة.</string>
     <string name="town_deco_shelving_name">أرفف</string>
+    <string name="town_deco_shieldboard_desc">دروع متنوعة معلّقة على اللوح. ليست للبيع بعد.</string>
     <string name="town_deco_shop_sign_desc">يبدو أن هناك متجراً داخل هذا المبنى.</string>
     <string name="town_deco_skulls_desc">جماجم مصقولة تنتمي إلى مخلوقات من الزنزانة.</string>
     <string name="town_deco_skulls_name">جماجم</string>
@@ -1704,6 +1709,11 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
 
 
 

@@ -352,6 +352,7 @@
     <string name="Crystal_Name_Objective">גביש מרחף</string>
     <string name="CurareDart_Gender">masculine</string>
     <string name="CurareDart_Name">חץ קורארה</string>
+    <string name="CurseItem_AlreadyCursed">הפריט הזה כבר מקולל!</string>
     <string name="DM300_Desc">מכונה זו נוצרה על ידי הגמדים לפני כמה מאות שנים. מאוחר יותר, הגמדים החלו להחליף מכונות בגולמים, אלמנטלים ואפילו שדים. בסופו של דבר זה הוביל להידרדרות הציוויליזציה שלהם. ה-DM-300 ומכונות דומות שימשו בדרך כלל לבנייה וכרייה, ובמקרים מסוימים, להגנה על העיר.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">DM-300 מתקן את עצמו!</string>
@@ -1572,6 +1573,7 @@
     <string name="gdpr_agree">כן, אני מסכים</string>
     <string name="gdpr_choose">אנא בחרו</string>
     <string name="gdpr_title">התאם אישית את חוויית הפרסום שלך</string>
+    <string name="town_deco_armoronhanger_desc">סוג של שריון תלוי על מתלה.</string>
     <string name="town_deco_armoronhanger_name">שריון</string>
     <string name="town_deco_armorstand_leather_desc">שריון עור אמין יהיה רכישה מצוינת לפני היציאה לצינוק.</string>
     <string name="town_deco_armorstand_plate_desc">לדברי הסוחר, שריון הלוחות הכבד הזה היה פעם שייך ללוחם גדול.</string>
@@ -1631,6 +1633,7 @@
     <string name="town_deco_pole_desc">עמוד גבוה שנועד למתיחת החבל.</string>
     <string name="town_deco_pole_name">עמוד</string>
     <string name="town_deco_poster_desc">מודעות המכריזות על הקרנות עתידיות בקולנוע.</string>
+    <string name="town_deco_potions_desc">כמה שיקויים על המדף.</string>
     <string name="town_deco_red_carpet_desc">השמועה אומרת ששטיחים אדומים דומים מקשטים את אולמות המטרופולין הגמדי.</string>
     <string name="town_deco_rope_desc">חבל מפותל ידנית.</string>
     <string name="town_deco_rope_name">חבל</string>
@@ -2003,6 +2006,9 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
 
 
 
