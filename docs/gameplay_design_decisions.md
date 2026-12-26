@@ -1,6 +1,6 @@
 # Gameplay Design Decisions
 
-Living record of *how the game is meant to play*. Design rulings made by Mike in feedback rounds, reviews or day-to-day calls get a dated entry here; plain bug fixes stay out (those live in the feedback findings docs, which feed this file: `BETA8_FEEDBACK_FINDINGS.md`, `MINION_FEEDBACK_BETA6_FINDINGS.md`).
+Living record of *how the game is meant to play*. Design rulings made by Mike in feedback rounds, reviews or day-to-day calls get a dated entry here; plain bug fixes stay out (those live in git history — the per-beta feedback findings docs were retired 2026-12-27).
 
 Rules:
 - New entry per decision: date — ruling — rationale — commit/status. Newest first within a section.

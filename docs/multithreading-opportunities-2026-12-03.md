@@ -1,5 +1,11 @@
 # Multithreading opportunities — 2026-12-03
 
+> **Status (2026-12-27):** the save epic shipped 2026-12-13 (T1 save side +
+> T4a + T2 prework; device save walk 36-82ms). Residual T1 work is tracked in
+> bd: 9owy (gzip encode off-thread), 1s14 (T1b load path). Multi-engine was
+> REJECTED. Current recommended order: T5 → T6 → T3 → T2. The table below is
+> the original 12-03 analysis, kept verbatim.
+
 Investigation, no code changes. Three sweeps: (a) current threading inventory,
 (b) CPU/IO hotspot survey, (c) platform constraints. All file:line refs verified
 against master `c46744bb4`. Ranked opportunities at the end; non-goals last.
