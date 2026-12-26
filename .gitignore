@@ -93,3 +93,14 @@ generated/
 /rundir/
 /l10ns
 server.pid
+
+# more local rundir variants from QA/test sessions
+/rundir2/
+/rundir3/
+/rundir_desktop/
+/rundir_lt/
+/rundir_trader/
+
+# agent tool state (any depth)
+.gigacode/
+.zcodeignore
