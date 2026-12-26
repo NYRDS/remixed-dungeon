@@ -220,7 +220,7 @@ def get_identity(store, params, headers):
     Returns (row, name) or (None, None)."""
     token = params.get("token") or headers.get("X-L10n-Token") or ""
     if not token:
-        m = re.search(r"(?:^|;\s*)l10n_session=([A-Za-z0-9]{8,})",
+        m = re.search(r"(?:^|;\s*)l10n_session=([A-Za-z0-9_-]{8,})",
                       headers.get("Cookie") or "")
         if m:
             token = m.group(1)
@@ -305,8 +305,8 @@ def unit_en_text(store, key, _depth=0):
 
 
 def resolve_en_alias(store, raw, _depth=0):
-    if raw and _depth < 3 and checks.ALIAS_VALUE_RE.match(raw.strip()):
-        target = raw.strip()[len("@string/"):]
+    target = checks.alias_target(raw) if raw else None
+    if target is not None and _depth < 3:
         t = get_en_unit(store, target)
         resolved = text_of(store, t["accepted"]) if t and t["accepted"] else None
         if resolved is not None:
@@ -333,7 +333,7 @@ def alias_en_map(store):
             "SELECT u.key AS k, t.body AS raw FROM units u"
             " JOIN variants v ON v.hash=u.accepted"
             " JOIN texts t ON t.hash=v.text_hash"
-            " WHERE u.lang='en' AND t.body LIKE '@string/%'"):
+            " WHERE u.lang='en' AND (t.body LIKE '%@string/%')"):
         out[r["k"]] = resolve_en_alias(store, r["raw"])
     store.local.alias_map = (now() // 300, out)
     return out
@@ -530,7 +530,7 @@ def do_propose(store, params, ident, ip):
     en_raw = en_text_raw(store, key)
     # EN entries that are build-time aliases (the agreement-variant
     # mechanism) are read-only (bd njhw)
-    if lang == "en" and en_raw and checks.ALIAS_VALUE_RE.match(en_raw.strip()):
+    if lang == "en" and en_raw and checks.alias_target(en_raw) is not None:
         raise ApiError(403, "read_only",
                        "this key's EN entry is an alias (@string/...) - it "
                        "resolves at build time and is read-only")
@@ -1676,6 +1676,10 @@ button{{cursor:pointer}}
   table{{display:block;overflow-x:auto;max-width:100%}}
   nav a{{display:inline-block;margin-right:.6em}}
   textarea{{width:100%}}
+  input{{max-width:100%}}
+  li{{overflow-wrap:anywhere}}
+  code{{word-break:break-all}}
+  pre{{overflow-x:auto}}
 }}
 </style></head><body>
 <nav><a href=/>locales</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
