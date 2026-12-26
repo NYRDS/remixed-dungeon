@@ -1866,6 +1866,7 @@
     <string name="PlateArmor_Name">лати</string>
     <string name="PlayerId_bindCap">До цього статусу вже прив\'язано три пристрої. Надішліть автору повідомлення зі словом «unbind», а потім перевірте знову.</string>
     <string name="PlayerId_copied">Код скопійовано.</string>
+    <string name="PlayerId_copy">Копіювати код</string>
     <string name="PlayerId_desc">Ігровий ID пов\'язує ваш статус сторонника з цим пристроєм. Надішліть цей код у повідомленні автору, потім натисніть «Перевірити».</string>
     <string name="PlayerId_failed">Не вдалося перевірити код. Перевірте інтернет-з\'єднання і спробуйте ще раз.</string>
     <string name="PlayerId_title">ID гравця</string>

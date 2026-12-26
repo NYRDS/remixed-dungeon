@@ -790,6 +790,7 @@
     <string name="MissileWeapon_Missiles">נשק לטווח רחוק</string>
     <string name="MissileWeapon_No">לא, החלפתי את דעתי</string>
     <string name="MissileWeapon_Sure">האם אתה באמת רוצה לצייד את זה כנשק קרוב?</string>
+    <string name="MissileWeapon_Yes">כן, אני יודע מה אני עושה</string>
     <string name="MobAi_status">זה %1$s הוא %2$s</string>
     <string name="Mob_Attacking">חשב את {0:obj} כמת!</string>
     <string name="Mob_GoingTo">כבר בדרך!</string>
@@ -1608,6 +1609,7 @@
     <string name="town_deco_glass_stained_name">זכוכית משובצת</string>
     <string name="town_deco_hay_desc">ערימה קטנה של שחת ריחני</string>
     <string name="town_deco_hay_name">חציר</string>
+    <string name="town_deco_identifier_sign_name">שלט כדור קסם</string>
     <string name="town_deco_ladder_desc">סולם ישן, מראהו לא אמין.</string>
     <string name="town_deco_library_books_name">חומר קריאה</string>
     <string name="town_deco_library_sign_desc">נראה שיש ספרייה בתוך הבניין הזה.</string>

@@ -2889,6 +2889,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="WndModInstall_Version">versione</string>
     <string name="WndModSelect_AreYouSure">Eliminare mod: %s, sei sicuro?</string>
     <string name="WndModSelect_ReallyDelete">Vuoi davvero eliminare?</string>
+    <string name="WndModStack_GetMore">Ottieni altri mod…</string>
     <string name="WndModsDisclaimer_install">Installa mod locale</string>
     <string name="WndModsDisclaimer_manage">Gestisci lista mod</string>
     <string name="WndModsDisclaimer_title">Mod</string>

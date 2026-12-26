@@ -3068,6 +3068,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndModStack_BaseLayer">Remixed (Basisspiel, immer aktiv)</string>
     <string name="WndModStack_GetMore">Weitere Mods herunterladen…</string>
     <string name="WndModStack_NoMoreMods">Keine weiteren Mods installiert.</string>
+    <string name="WndModStack_Title">Mod-Stapel</string>
     <string name="WndModsDisclaimer_install">Lokalen Mod installieren</string>
     <string name="WndModsDisclaimer_manage">Mods-Liste verwalten</string>
     <string name="WndModsDisclaimer_title">Mods</string>
