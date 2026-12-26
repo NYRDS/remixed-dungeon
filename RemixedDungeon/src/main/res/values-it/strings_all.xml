@@ -241,7 +241,7 @@
     <string name="BattleAxe_Name">ascia da battaglia</string>
     <string name="BattleAxe_Name_Indef">un\'ascia da battaglia</string>
     <string name="Bee_Desc">Nonostante le loro piccole dimensioni, le api tendono a proteggere ferocemente il loro alveare. Tuttavia, non vivono a lungo.</string>
-    <string name="Bee_Gender">masculine</string>
+    <string name="Bee_Gender">feminine</string>
     <string name="Bee_Name">ape</string>
     <string name="Bee_Name_Indef">un\'ape</string>
     <string name="Bee_Name_Objective">ape</string>
@@ -298,7 +298,7 @@
     <string name="Bishop_title">Vescovo</string>
     <string name="BlackCat_AiStatus">Questo gatto fa classiche cose da gatto</string>
     <string name="BlackCat_Desc">E\' un gatto nero</string>
-    <string name="BlackCat_Gender">feminine</string>
+    <string name="BlackCat_Gender">masculine</string>
     <string name="BlackCat_Name">Gatto nero</string>
     <string name="BlackCat_Name_Indef">un Gatto nero</string>
     <string name="BlackCat_Name_Objective">gatto</string>
@@ -717,7 +717,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Deathling_Name_Indef">un Gregario della Morte</string>
     <string name="Deathling_Name_Objective">Gregario della Morte</string>
     <string name="DeepSnail_Desc">Questo tipo di mollusco si può spesso vedere vicino alle fonti d\'acqua ed è molto più veloce dello zigolo ordinario. Attenzione però alle bocche, possono avere un effetto sgradevole sulla tua pelle.</string>
-    <string name="DeepSnail_Gender">masculine</string>
+    <string name="DeepSnail_Gender">feminine</string>
     <string name="DeepSnail_Name">lumaca profonda</string>
     <string name="DeepSnail_Name_Indef">una lumaca profonda</string>
     <string name="DeepSnail_Name_Objective">lumaca delle profondità</string>
@@ -849,7 +849,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="ExplodingSkull_Name_Indef">un teschio esplosivo</string>
     <string name="ExplodingSkull_Name_Objective">teschio esplosivo</string>
     <string name="Eye_Desc">Uno degli altri nomi di questo demone è \"sfera d\'odio\" perché quando vede un nemico, usa il suo raggio mortale sconsideratamente, spesso ignorando i suoi alleati e ferendoli.</string>
-    <string name="Eye_Gender">neuter</string>
+    <string name="Eye_Gender">masculine</string>
     <string name="Eye_Kill">{0}\'s raggio mortale ti ha ucciso...</string>
     <string name="Eye_Name">malocchio </string>
     <string name="Eye_Name_Indef">un malocchio</string>
@@ -865,7 +865,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Fadeleaf_Desc">Toccare una Svanifoglia farà teletrasportare qualsiasi creatura in un posto a caso sul livello attuale.</string>
     <string name="Fadeleaf_Name">Svanifoglia</string>
     <string name="FetidRat_Desc">Questo topo marsupiale è molto più grande rispetto ad uno normale. Ed è circondato da una nuvola di gas puzzolente.</string>
-    <string name="FetidRat_Gender">feminine</string>
+    <string name="FetidRat_Gender">masculine</string>
     <string name="FetidRat_Name">ratto puzzolente</string>
     <string name="FetidRat_Name_Indef">un ratto puzzolente</string>
     <string name="FetidRat_Name_Objective">ratto puzzolente</string>
@@ -985,7 +985,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Golem_Name_Indef">un golem</string>
     <string name="Golem_Name_Objective">Golem</string>
     <string name="Goo_Desc">Poco si sa sul Goo. È molto probabile che non sia nemmeno una creatura, ma piuttosto un conglomerato di sostanze delle fognature che hanno acquisito i rudimenti della libera volontà. In ogni caso, è evidente che qui c\'è al lavoro una magia oscura.</string>
-    <string name="Goo_Gender">feminine</string>
+    <string name="Goo_Gender">masculine</string>
     <string name="Goo_Info1">Goo si sta pompando!</string>
     <string name="Goo_Info2">glurp... glurp...</string>
     <string name="Goo_Info3">GLURP-GLURP!</string>
@@ -1419,7 +1419,7 @@ Potrebbe bruciare?</string>
     <string name="LevitationBuff_Info">Il corpo fluttua sopra il suolo, evitando trappole e altri pericoli terrestri.</string>
     <string name="LevitationBuff_Name">Levitante</string>
     <string name="LibrarianNPC_Desc">Una persona molto timida, indossa un maglione dall\'aspetto goffo e un paio di occhiali con lenti molto spesse.</string>
-    <string name="LibrarianNPC_Gender">masculine</string>
+    <string name="LibrarianNPC_Gender">feminine</string>
     <string name="LibrarianNPC_Message_Instruction">C-ciao. Benvenuto alla Biblioteca. Qua puoi trovare informazioni su ogni genere di cosa che può essere trovata nel dungeon... A dire il vero possiamo solo informare su cose scoperte dagli avventurieri. Ehm... è un po\' imbarazzante, sì. Ogni volta che ci visiterai, probabilmente, ci saranno nuove cose da leggere</string>
     <string name="LibrarianNPC_Message_Not_Ready">I... I sono spiacente, l-libreria non è aperta... ancora.</string>
     <string name="LibrarianNPC_Name">bibliotecaria</string>
@@ -1531,7 +1531,7 @@ Potrebbe bruciare?</string>
     <string name="MindVisionBuff_Info">La visione interiore permette di vedere chiaramente il movimento di tutti gli esseri viventi sul piano.</string>
     <string name="MindVisionBuff_Name">Visione Mentale</string>
     <string name="MirrorImage_Desc">Questa illusione ha una stretta somiglianza con te, ma è più pallida e si deforma un po\'.</string>
-    <string name="MirrorImage_Gender">masculine</string>
+    <string name="MirrorImage_Gender">feminine</string>
     <string name="MirrorImage_Name">Immagine Riflessa </string>
     <string name="MirrorImage_Name_Indef">un\'Immagine Riflessa</string>
     <string name="MirrorImage_Name_Objective">Immagine Riflessa </string>
@@ -1703,7 +1703,7 @@ Potrebbe bruciare?</string>
     <string name="Pickaxe_NothingToMine">Non c\'è nulla da scavare qui!</string>
     <string name="Piercing_Name">Perforante {0}</string>
     <string name="Piranha_Desc">Questi pesci carnivori non sono abitanti naturali delle pozze sotterranee. Sono stati allevati specificamente per proteggere le camere del tesoro allagate.</string>
-    <string name="Piranha_Gender">feminine</string>
+    <string name="Piranha_Gender">masculine</string>
     <string name="Piranha_Name">Piranha gigante</string>
     <string name="Piranha_Name_Indef">un Piranha gigante</string>
     <string name="Piranha_Name_Objective">Piranha gigante</string>
@@ -1872,7 +1872,7 @@ Potrebbe bruciare?</string>
     <string name="PseudoPasty_Info">Questo è un\'autentico pasticcio della Cornovaglia col ripieno tradizionale di carne e patate.</string>
     <string name="PseudoPasty_Name">pasticcio</string>
     <string name="PseudoRat_Desc">Un orribile bestia che è emersa dal corpo del ratto non sembra somigliare ad un roditore o qualsiasi altro animale tu abbia mai visto. La bocca enorme, pieno di denti taglienti come rasoi, occupa la maggior parte del suo corpo. </string>
-    <string name="PseudoRat_Gender">feminine</string>
+    <string name="PseudoRat_Gender">masculine</string>
     <string name="PseudoRat_Name">Ratto falso</string>
     <string name="PseudoRat_Name_Indef">un Ratto falso</string>
     <string name="PseudoRat_Name_Objective">Ratto falso</string>
@@ -1923,7 +1923,7 @@ Potrebbe bruciare?</string>
     <string name="RatSkull_Info2">D\'altra parte dimostra che il possessore è in grado di uccidere i ratti, anche quelli grossi e puzzolenti.</string>
     <string name="RatSkull_Name">Teschio di ratto gigante</string>
     <string name="Rat_Desc">I ratti marsupiali sono aggressivi, ma abitanti piuttosto deboli delle fogne. Possono essere pericolosi solo in grandi numeri. Questo particolare ratto sembra essere un albino. Ha anche dei denti aguzzi anomali.</string>
-    <string name="Rat_Gender">feminine</string>
+    <string name="Rat_Gender">masculine</string>
     <string name="Rat_Name">topo marsupiale</string>
     <string name="Rat_Name_Indef">un topo marsupiale</string>
     <string name="Rat_Name_Objective">topo marsupiale</string>
@@ -2059,7 +2059,7 @@ Potrebbe bruciare?</string>
     <string name="ScaleArmor_Desc">Le scaglie metalliche cucite su una veste di pelle creano un\'armatura flessibile ma protettiva.</string>
     <string name="ScaleArmor_Name">armatura a scaglie</string>
     <string name="ScarecrowNPC_Desc">Non c\'è dubbio... questo spaventapasseri sta osservando ogni tuo movimento. I suoi occhi rossi luminosi ti trapassano, ma sorprendentemente non ti senti minacciato da esso.</string>
-    <string name="ScarecrowNPC_Gender">neuter</string>
+    <string name="ScarecrowNPC_Gender">masculine</string>
     <string name="ScarecrowNPC_Name">spaventapasseri</string>
     <string name="ScarecrowNPC_Name_Indef">uno spaventapasseri</string>
     <string name="ScarecrowNPC_Name_Objective">spaventapasseri</string>
@@ -2262,7 +2262,7 @@ Potrebbe bruciare?</string>
     <string name="SmashSpell_Name">Sfascio</string>
     <string name="SmashSpell_NeedWeapon">Ho bisogno di un\'arma per questa mossa.</string>
     <string name="Snail_Desc">Questo piccolo mollusco è cresciuto abbastanza mangiando fogna, ma è ancora molto lento, il che lo rende un avversario facile da affrontare.</string>
-    <string name="Snail_Gender">masculine</string>
+    <string name="Snail_Gender">feminine</string>
     <string name="Snail_Name">chiocciola</string>
     <string name="Snail_Name_Indef">una chiocciola</string>
     <string name="Snail_Name_Objective">lumaca</string>
@@ -2307,7 +2307,7 @@ Potrebbe bruciare?</string>
     <string name="SpiderCharm_Use">USA</string>
     <string name="SpiderEgg_Desc">Questo fragile uovo pulsa brevemente,al suo interno si può vedere qualcosa con molte gambe.
 </string>
-    <string name="SpiderEgg_Gender">neuter</string>
+    <string name="SpiderEgg_Gender">masculine</string>
     <string name="SpiderEgg_Name">uovo di ragno</string>
     <string name="SpiderEgg_Name_Indef">un uovo di ragno</string>
     <string name="SpiderEgg_Name_Objective">uovo di ragno</string>
@@ -2337,7 +2337,7 @@ Potrebbe bruciare?</string>
     <string name="SpiderMind_Name_Indef">un ragno psico</string>
     <string name="SpiderMind_Name_Objective">ragno psico</string>
     <string name="SpiderNest_Desc">Questo bozzolo è fatto di seta sottile e nasconde qualcosa di vivo all\'interno.</string>
-    <string name="SpiderNest_Gender">neuter</string>
+    <string name="SpiderNest_Gender">masculine</string>
     <string name="SpiderNest_Name">ragno bozzolo</string>
     <string name="SpiderNest_Name_Indef">un ragno bozzolo</string>
     <string name="SpiderNest_Name_Objective">ragno bozzolo</string>
@@ -2345,7 +2345,7 @@ Potrebbe bruciare?</string>
     <string name="SpiderQueenCarapace_Name">Carapace della Regina Ragno</string>
     <string name="SpiderQueen_Desc">Un corpo di una bella donna incrociato con un\'orribile ragno.Ogni essere vivente di questo covo è il suo servo. Rispondere a questa straordinaria donna può rivelarsi un\'esperienza mortale. Perché tu sei un trasgressore</string>
     <string name="SpiderQueen_DieInfo">La Regina Ragno è stata sconfitta! Ora dovrei tornare al livello 5 e continuare il mio viaggio verso gli Abissi.</string>
-    <string name="SpiderQueen_Gender">feminine</string>
+    <string name="SpiderQueen_Gender">masculine</string>
     <string name="SpiderQueen_Name">Ragno regina</string>
     <string name="SpiderQueen_Name_Indef">un Ragno regina</string>
     <string name="SpiderQueen_Name_Objective">Ragno regina</string>
@@ -2425,7 +2425,7 @@ Potrebbe bruciare?</string>
     <string name="Sungrass_Name">erba solare</string>
     <string name="SurfaceScene_GameOver">Partita Finita</string>
     <string name="SuspiciousRat_Desc">Il ratto non è una vista insolita nei dungeon, ma per abitare così in profondità... Puoi vedere come tutto il corpo del ratto spasmo quando si muove. </string>
-    <string name="SuspiciousRat_Gender">feminine</string>
+    <string name="SuspiciousRat_Gender">masculine</string>
     <string name="SuspiciousRat_Info1">Un ratto sospetto si sta contraendo violentemente. </string>
     <string name="SuspiciousRat_Name">Ratto sospettoso</string>
     <string name="SuspiciousRat_Name_Indef">un Ratto sospettoso</string>
@@ -2488,7 +2488,7 @@ Potrebbe bruciare?</string>
     <string name="ToughShield_desc">Questo scudo rinforzato con cinghie di cuoio sembra più resistente di uno di legno. Può certamente bloccare più danni.</string>
     <string name="ToughShield_name">Scudo di Cuoio Rinforzato</string>
     <string name="TownGuardNPC_Desc">Una normale guardia cittadina. </string>
-    <string name="TownGuardNPC_Gender">masculine</string>
+    <string name="TownGuardNPC_Gender">feminine</string>
     <string name="TownGuardNPC_Message1">Circolare.</string>
     <string name="TownGuardNPC_Message2">Grazie ad avventurieri come te, è diventato molto calmo quassù. </string>
     <string name="TownGuardNPC_Message3">Pensi che ci siano troppe guardie in questo paese? Beh, è perchè è l\'unico paese con un gigantesco dungeon infestato da mostri, giusto?</string>

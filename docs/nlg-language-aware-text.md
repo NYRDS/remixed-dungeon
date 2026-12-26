@@ -89,9 +89,14 @@ is accepted everywhere.
   - `--lang items` item accusatives for ru/uk (only where they differ from the
     nominative).
   - `--lang genders` the `<Kind>_Gender` of named beings that have none
-    (ru/uk: the pymorphy3 tag of the head noun, pl: the head-noun table, en:
-    a hand table, the other locales copy it; ru/uk/pl regularly differ - the
-    gender is a property of the name in that language).  Run before the form generators - a kind only enters
+    (ru/uk: the pymorphy3 tag of the head noun, pl: the head-noun table,
+    fr/it/es/pt-BR/de: the article table `INDEF_GENDERS`, en and the rest: the
+    en hand table - the gender is a property of the name in that language).
+    `--reseed` replaces a token that is still a copy of en where the
+    language's table disagrees; a token a translator set on the l10n site
+    (one that differs from en) stays.  `--refresh-forms <Kind>[,<Kind>]`
+    drops a kind's generator-owned forms and rebuilds them after a gender
+    override - the exporter runs it by itself.  Run before the form generators - a kind only enters
     their scope once it has a gender.
   - `--check` fails only for languages declared complete (`COMPLETE`) and
     verifies the genders of every named being.

@@ -20,7 +20,9 @@ its own write path. The families mirror docs/nlg-language-aware-text.md:
                     written through --nlg-forms (guided), generated for ru/uk/
                     pl by tools/nlg_forms.py
   gender_token      <Kind>_Gender - the gender of <Kind>_Name in the locale
-                    (the value is an English word, but it differs per language)
+                    (the value is an English word, but it differs per language);
+                    seeded by tools/nlg_forms.py --lang genders, a translator
+                    may override it on the l10n site
   plain             everything else
 
 Usage (from the tools):

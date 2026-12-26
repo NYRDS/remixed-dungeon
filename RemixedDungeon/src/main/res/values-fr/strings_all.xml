@@ -238,7 +238,7 @@
     <string name="BattleAxe_Name">hache de bataille</string>
     <string name="BattleAxe_Name_Indef">une hache de bataille</string>
     <string name="Bee_Desc">malgré leur petite taille, les abeilles tendent à protéger leur ruche férocement. Elles ne vivent pas longtemps par contre.</string>
-    <string name="Bee_Gender">masculine</string>
+    <string name="Bee_Gender">feminine</string>
     <string name="Bee_Name">abeille</string>
     <string name="Bee_Name_Indef">une abeille</string>
     <string name="Bee_Name_Objective">abeille</string>
@@ -297,7 +297,7 @@
     <string name="Bishop_title">Évêque</string>
     <string name="BlackCat_AiStatus">Ce chat noir domestique ne fait rien de plus qu\'un chat ordinaire</string>
     <string name="BlackCat_Desc">C\'est un chat noir</string>
-    <string name="BlackCat_Gender">feminine</string>
+    <string name="BlackCat_Gender">masculine</string>
     <string name="BlackCat_Name">Chat noir</string>
     <string name="BlackCat_Name_Indef">un Chat noir</string>
     <string name="BlackCat_Name_Objective">Chat</string>
@@ -2176,7 +2176,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Senior_Name_Indef">un moine senior</string>
     <string name="Senior_Name_Objective">mâle senior</string>
     <string name="ServantNPC_Desc">Une serveuse de l\'auberge très occupée.</string>
-    <string name="ServantNPC_Gender">feminine</string>
+    <string name="ServantNPC_Gender">masculine</string>
     <string name="ServantNPC_Name">Serveur de l\'auberge</string>
     <string name="ServantNPC_Name_Indef">un Serveur de l\'auberge</string>
     <string name="ServantNPC_Name_Objective">serveuse de l\'auberge</string>
@@ -2235,7 +2235,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ShieldWeaponInfo">Lorsqu\'il est utilisé comme une arme, ce bouclier inflige en moyenne %1$d dégâts.</string>
     <string name="Shielded_Defense">bloqué</string>
     <string name="Shielded_Desc">Les brutes sont les plus grands, les plus forts et les plus résistants de tous les gnolls. Quand ils sont sérieusement blessés, ils deviennent furieux, infligeant encore plus de dommages à leurs ennemis.</string>
-    <string name="Shielded_Gender">masculine</string>
+    <string name="Shielded_Gender">feminine</string>
     <string name="Shielded_Name">brute en armure</string>
     <string name="Shielded_Name_Indef">une brute en armure</string>
     <string name="Shielded_Name_Objective">brute en armure</string>

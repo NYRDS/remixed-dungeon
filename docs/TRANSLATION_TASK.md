@@ -234,9 +234,21 @@ generator for beings/items it covers; the guided path is for the rest.
 
 Tokens `feminine`/`masculine`/`neuter`: the gender of the name **in that
 locale** - languages differ (the bat is masculine in English, feminine in
-Russian). Never shown to the player. ru/uk/pl come from `tools/nlg_forms.py
---lang genders`, the other locales copy en; the l10n site takes no proposals
-for them.
+Russian). Never shown to the player.
+
+Seeded by a dictionary, overridable by a translator (Mike ruling 2026-12-26):
+
+- the seed: `tools/nlg_forms.py --lang genders` - ru/uk from the pymorphy3 tag
+  of the head noun, pl from the head-noun table, fr/it/es/pt-BR/de from the
+  article table `INDEF_GENDERS`, every other locale from the en hand table.
+  `--lang genders --reseed` also replaces a token that is still a copy of the
+  English one where the language's table disagrees.
+- the override: on the l10n site, the unit page offers the three tokens. A
+  token that differs from en is never touched by the generator again.
+- after an override the name's stored forms are re-inflected: the exporter
+  runs `tools/nlg_forms.py --refresh-forms <Kind>` (ru/uk/pl objective +
+  genitive, the fr/it/es/pt-BR/de indefinite article); run it by hand after a
+  manual edit of a token.
 
 ### Pre-push gates
 

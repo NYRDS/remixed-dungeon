@@ -11,9 +11,22 @@ language without regular rules (ru, uk, pl) has to store the form.
   nlg_forms.py --lang items        item accusatives for ru/uk
   nlg_forms.py --lang genders      <Kind>_Gender for named beings that have
                                    none (ru/uk: pymorphy3 tag, pl: head-noun
-                                   table, en: hand table) - run BEFORE the
-                                   form generators, a kind only enters their
-                                   scope once it has a gender
+                                   table, fr/it/es/pt-rBR/de: the article
+                                   table INDEF_GENDERS, elsewhere the en
+                                   hand table) - run BEFORE the form
+                                   generators, a kind only enters their scope
+                                   once it has a gender
+  nlg_forms.py --lang genders --reseed
+                                   also replace a token that is still a copy
+                                   of the English one where the language's
+                                   table says otherwise; a token a translator
+                                   set on the l10n site (one that differs
+                                   from en) is never touched
+  nlg_forms.py --refresh-forms A[,B]  drop the stored forms of these kinds
+                                   (ru/uk/pl objective+genitive, the
+                                   fr/it/es/pt-BR/de indefinite) and build
+                                   them again from the current name + gender -
+                                   run after a <Kind>_Gender override
   nlg_forms.py --lang indef        <Kind>_Name_Indef (noun phrase with the
                                    indefinite article) for the hero-as-attacker
                                    combat lines of fr/it/es/pt-rBR/nl/de; de
@@ -366,41 +379,64 @@ def gender_pl(name):
     return None
 
 
-def generate_genders():
+def token_gender(texts, kind):
+    """The locale's <Kind>_Gender as the letter the article tables use."""
+    return {"feminine": "f", "masculine": "m", "neuter": "n"}.get(
+        (texts.get(kind + "_Gender") or "").strip())
+
+
+def table_gender(lang, kind):
+    """The hand-kept gender of the article languages (INDEF_GENDERS)."""
+    if lang not in INDEF_COLUMN:
+        return None
+    return INDEF_GENDERS.get(kind, (None,) * 5)[INDEF_COLUMN[lang]]
+
+
+def generate_genders(reseed=False):
     """<Kind>_Gender for the named beings that have none: ru/uk from the
-    pymorphy3 tag, pl from the head-noun table, the other locales from the
-    en hand table.  The value is an English word, but the gender itself is
-    per language (ru/uk/pl regularly differ from en)."""
+    pymorphy3 tag, pl from the head-noun table, the article languages from
+    their article table, the other locales from the en hand table.  The
+    value is an English word, but the gender itself is per language
+    (ru/uk/pl regularly differ from en).  An existing token stays: it is
+    either this generator's seed or a translator's override on the l10n site
+    - except under --reseed, which replaces a token that is still a copy of
+    the English one where the language's own table disagrees."""
     en = strings("values")
-    todo = [k for k in sorted(being_kinds() & {x[:-len("_Name")] for x in en if x.endswith("_Name")})
-            if not en.get(k + "_Gender")]
-    en_token = {}
-    for kind in todo:
-        token = GENDER_MANUAL["en"].get(kind)
-        if not token:
-            print("  no english gender for", kind, repr(en.get(kind + "_Name")))
-            continue
-        en_token[kind] = token
+    # every named being the en hand table already gave a gender to; kinds
+    # that have none are work for the en table first
+    en_token = {k: (en.get(k + "_Gender") or "").strip()
+                for k in being_kinds() & {x[:-len("_Name")] for x in en if x.endswith("_Name")}
+                if (en.get(k + "_Gender") or "").strip()}
     total = 0
     for locale in locales():
         texts = strings(locale)
         lang = code(locale)
         changes = []
-        for kind, token in en_token.items():
+        for kind, token in sorted(en_token.items()):
             name = texts.get(kind + "_Name")
-            if texts.get(kind + "_Gender") or not name or "%" in name:
+            have = (texts.get(kind + "_Gender") or "").strip()
+            if not name or "%" in name:
                 continue
+            table = table_gender(lang, kind)
             if lang in ("ru", "uk"):
                 got = gender_slavic(lang, name) or GENDER_MANUAL.get(lang, {}).get(kind)
             elif lang == "pl":
                 got = gender_pl(name)
+            elif table:
+                got = {"m": "masculine", "f": "feminine", "n": "neuter"}[table]
             else:
                 got = token
-            if got != token and got is not None:
-                print("  WARNING %s %s: computed %s, en says %s" % (lang, kind, got, token))
-            if not got:
+            if have:
+                # a copy of en the language's table disagrees with was never
+                # seeded; anything else is a seed or a translator's override
+                if not (reseed and have == token and table and got != have):
+                    continue
+                print("  reseed %s %s: %s -> %s" % (lang, kind, have, got))
+            elif not got:
                 print("  no gender for", lang, kind, repr(name))
                 continue
+            elif got != token:
+                print("  seed %s %s: %s (en says %s)" % (lang, kind, got, token))
             changes.append((kind, kind + "_Gender", got))
         total += write(locale, changes)
     print("genders: %d strings written" % total)
@@ -715,7 +751,7 @@ def generate_indef():
             gender = None
             plural = kind in INDEF_PLURAL
             if lang != "nl":   # nl has one indefinite article for every noun
-                gender = INDEF_GENDERS.get(kind, (None,) * 5)[INDEF_COLUMN[lang]]
+                gender = token_gender(texts, kind) or table_gender(lang, kind)
             if gender is None and not plural and lang != "nl":
                 skipped += 1
                 print("  no", lang, "gender for", kind, repr(name))
@@ -732,8 +768,42 @@ def generate_indef():
     print("indef: %d forms written" % total)
 
 
+REFRESH_ROLES = ("Objective", "Gen", "Indef", "Dat")
+
+
+def refresh_forms(kinds):
+    """Drop the generator-owned stored forms of these kinds in every locale
+    and build them again from the current name + gender.  Called after a
+    <Kind>_Gender override: the old forms were inflected for the old gender.
+    The hand tables (MANUAL, PL_MANUAL) still win inside the generators."""
+    # only the generator-owned forms: (locale dir, roles it stores here).
+    # A hand-translated Objective of another language is not touched.
+    owned = {("values-ru", "Objective"), ("values-ru", "Gen"),
+             ("values-uk", "Objective"), ("values-uk", "Gen"),
+             ("values-pl", "Objective"), ("values-pl", "Gen")} | {
+        ("values-" + lang, role)
+        for lang in INDEF_COLUMN for role in ("Indef", "Dat")}
+    for locale in sorted({d for d, _ in owned}):
+        path = RES / locale / "strings_all.xml"
+        raw = path.read_text(encoding="utf-8")
+        for kind in kinds:
+            for role in sorted({r for d, r in owned if d == locale}):
+                raw = re.sub(r'[ \t]*<string name="%s_Name_%s">.*?</string>[ \t]*\n?'
+                             % (re.escape(kind), role), "", raw, flags=re.S)
+        ET.fromstring(raw)
+        path.write_text(raw, encoding="utf-8")
+    for one in ("ru", "uk"):
+        generate_slavic(one)
+        generate_item_objectives(one)
+    generate_pl()
+    generate_indef()
+
+
 def main():
     argv = sys.argv[1:]
+    if "--refresh-forms" in argv:
+        kinds = [k for k in argv[argv.index("--refresh-forms") + 1].split(",") if k]
+        refresh_forms(kinds)
     if "--lang" in argv:
         lang = argv[argv.index("--lang") + 1]
         if lang == "items":
@@ -742,7 +812,7 @@ def main():
         elif lang == "pl":
             generate_pl()
         elif lang == "genders":
-            generate_genders()
+            generate_genders(reseed="--reseed" in argv)
         elif lang == "indef":
             generate_indef()
         elif lang in MANUAL:
