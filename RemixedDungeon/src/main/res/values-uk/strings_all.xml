@@ -762,8 +762,8 @@
     <string name="DeathKnight_Name_Gen">лицаря смерті</string>
     <string name="DeathKnight_Name_Objective">лицаря смерті</string>
     <string name="Death_Name">Зловісний {0}</string>
-    <string name="Death_Name_n">Зловісне {0}</string>
     <string name="Death_Name_f">Зловісна {0}</string>
+    <string name="Death_Name_n">Зловісне {0}</string>
     <string name="Deathling_Desc">Смертлик - душа мертвого героя, якому не поталанило бути прикликаним своїм колегою шукачем пригод, який практикує некромантію.</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">смертлик</string>
@@ -942,8 +942,8 @@
     <string name="FireElemental_Name_Objective">вогняний елементаль</string>
     <string name="Fire_Info">Тут вирує полум\'я.</string>
     <string name="Fire_Name">Палючий {0}</string>
-    <string name="Fire_Name_n">Палюче {0}</string>
     <string name="Fire_Name_f">Палюча {0}</string>
+    <string name="Fire_Name_n">Палюче {0}</string>
     <string name="Firebloom_Desc">Кожен, хто торкнеться Драконки, загориться.</string>
     <string name="Firebloom_Name">Драконка</string>
     <string name="Foliage_Info">Стовп світла пронизує морок підземного саду.</string>
@@ -1236,8 +1236,8 @@
     <string name="HolyWater_Name">Свята Вода</string>
     <string name="HolyWater_Name_Objective">Святу Воду</string>
     <string name="Horror_Name">Жахливий {0}</string>
-    <string name="Horror_Name_n">Жахливе {0}</string>
     <string name="Horror_Name_f">Жахлива {0}</string>
+    <string name="Horror_Name_n">Жахливе {0}</string>
     <string name="HungerBuff_Info1">Ти голодний!</string>
     <string name="HungerBuff_Info2">Ви голодуєте! Вам потрібно їсти!</string>
     <string name="HungerBuff_Name1">Голодний</string>
@@ -1318,8 +1318,8 @@
     <string name="InnServant_Phrase_3">Виглядає чисто для мене</string>
     <string name="InnServant_Phrase_4">Ой, сьогодні так багато гостей</string>
     <string name="Instability_Name">Нестабільний {0}</string>
-    <string name="Instability_Name_n">Нестабільне {0}</string>
     <string name="Instability_Name_f">Нестабільна {0}</string>
+    <string name="Instability_Name_n">Нестабільне {0}</string>
     <string name="InterLevelScene_Ascending">Піднімаємося...</string>
     <string name="InterLevelScene_Descending">Спускаємося...</string>
     <string name="InterLevelScene_ErrorGeneric">Щось пішло не так...</string>
@@ -1434,8 +1434,8 @@
     <string name="LeatherArmor_Desc">Броня з висушеної шкіри монстра. Не така легка, як ткана броня, але захищає краще.</string>
     <string name="LeatherArmor_Name">шкіряна броня</string>
     <string name="Leech_Name">Вампірний {0}</string>
-    <string name="Leech_Name_n">Вампірне {0}</string>
     <string name="Leech_Name_f">Вампірна {0}</string>
+    <string name="Leech_Name_n">Вампірне {0}</string>
     <string name="Level_HiddenPlate">Клацнула прихована натисна плита!</string>
     <string name="Level_TileAlarmTrap">Сигнальна пастка</string>
     <string name="Level_TileAlchemy">Алхімічний котел</string>
@@ -1502,7 +1502,7 @@
     <string name="LibrarianQuest_2_Epilogue">*Бібліотекар перегортає кодекси, киваючи на кожній сторінці.*\nТак... так! Вони вижили. І ти заслужив це: мій власний монокль, відполирований до блиску. З ним полиця віддає не тільки кодекси — і сувої, заштовхнуті за книги. Тримай його близько, тримай чистим. І продовжуй читати.</string>
     <string name="LibrarianQuest_3_InProgress">Ще немає книги? Ноло-шамани печер несуть її - той, що заїкається іскрами, коли кастує, саме той. Забирай у них, приноси книгу мені... і спробуй не читати її по дорозі. Деякі з тих сторінок досі кусаються.</string>
     <string name="LibrarianQuest_4_Epilogue">*Він загортає книгу в три плати, зачиняє в залізній скриньці, і тільки тоді видихає.*\nГотово. Ти не уявляєш, що несяв — і я маю намір, щоб так і залишилося. Ось: сувій для твоєї зброї і моя Тома. Решта моїх досліджень... я роблю сам.\nІ герою — якщо коли-небудь знайдеш іншу глиняну книгу: не віддавай нікому. Спáli її.</string>
-    <string name="LibrarianQuest_4_Waiting">Ще ні, ще ні... моє дослідження повинно дозріти, і твоя слава теж. Повертайся, коли гори перестануть трястись — слава розбивача големах досіhaal навіть сюди.</string>
+    <string name="LibrarianQuest_4_Waiting">Ще ні, ще ні... моє дослідження повинно дозріти, і твоя слава теж. Повертайся, коли гори перестануть трястись — слава переможця големів дійшла навіть сюди.</string>
     <string name="LibrarianTimer_Info">Нова просьба старого бібліотекаря приймає форму десь у бібліотеці — а твоя слава все ще поширюється. Дай їй час.</string>
     <string name="LibraryBook_Description">Цей том виглядає величезним. Він містить всі знання, що шукачі пригод винесли з підземелля.</string>
     <string name="LibraryBook_Name">Бібліотечна книга</string>
@@ -1534,8 +1534,8 @@
     <string name="Longsword_Name">довгий меч</string>
     <string name="Longsword_Name_Gen">довгого меча</string>
     <string name="Luck_Name">Вдалий {0}</string>
-    <string name="Luck_Name_n">Вдале {0}</string>
     <string name="Luck_Name_f">Вдала {0}</string>
+    <string name="Luck_Name_n">Вдале {0}</string>
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">Залізний набалдашник цієї зброї здатний нанести великої шкоди.</string>
     <string name="Mace_Name">булава</string>
@@ -1766,8 +1766,8 @@
     <string name="ParalysisBuff_Info">Повністю паралізовано!</string>
     <string name="ParalysisBuff_Name">Паралізований</string>
     <string name="Paralysis_Name">Приголомшливий {0}</string>
-    <string name="Paralysis_Name_n">Приголомшливе {0}</string>
     <string name="Paralysis_Name_f">Приголомшлива {0}</string>
+    <string name="Paralysis_Name_n">Приголомшливе {0}</string>
     <string name="ParalyticGas_Info">Тут крутиться хмара з паралітичним газом.</string>
     <string name="Pasty_Info">Це традиційний Корнуоллський пиріг з начинкою яловичини і картоплі</string>
     <string name="Pasty_Name">пиріг з м\'ясом</string>
@@ -1796,8 +1796,8 @@
     <string name="Pickaxe_NoVein">Ти не бачиш жодного родовища чорного золота поблизу.</string>
     <string name="Pickaxe_NothingToMine">Тут нечого копати!</string>
     <string name="Piercing_Name">Пробивний {0}</string>
-    <string name="Piercing_Name_n">Пробивне {0}</string>
     <string name="Piercing_Name_f">Пробивна {0}</string>
+    <string name="Piercing_Name_n">Пробивне {0}</string>
     <string name="Piranha_Desc">Ці м\'ясоїдні рибки не є звичайними мешканцями підземелля, вони були спеціально виведені для захисту затоплених скарбниць.</string>
     <string name="Piranha_Gender">feminine</string>
     <string name="Piranha_Name">велика піранья</string>
@@ -1878,8 +1878,8 @@
     <string name="PoisonBuff_Name">Отруєний</string>
     <string name="Poison_Death">Ти помер від отруєння...</string>
     <string name="Poison_Name">Отруйний {0}</string>
-    <string name="Poison_Name_n">Отруйне {0}</string>
     <string name="Poison_Name_f">Отруйна {0}</string>
+    <string name="Poison_Name_n">Отруйне {0}</string>
     <string name="PortalExit_Desc">Цей портал перенесе тебе до входу у %s.</string>
     <string name="PortalExit_Desc_IceCaves">Крижані печери</string>
     <string name="PortalExit_Desc_Necropolis">Некрополіс</string>
@@ -2381,8 +2381,8 @@
     <string name="SlowBuff_Info">Повільне відчуття робить тебе повільнішим, ніж зазвичай.</string>
     <string name="SlowBuff_Name">Сповільнений</string>
     <string name="Slow_Name">Морозний {0}</string>
-    <string name="Slow_Name_n">Морозне {0}</string>
     <string name="Slow_Name_f">Морозна {0}</string>
+    <string name="Slow_Name_n">Морозне {0}</string>
     <string name="SmashSpell_Info">Підстрибує, і з силою врізається у землю, приголомшуючи противників навколо, та наносячи фізичну шкоду.</string>
     <string name="SmashSpell_Name">Приголомшливий удар</string>
     <string name="SmashSpell_NeedWeapon">Мені необхідна зброя для цього прийому.</string>
@@ -2563,8 +2563,8 @@
     <string name="Swarm_Name_Gen">рою мух</string>
     <string name="Swarm_Name_Objective">рій мух</string>
     <string name="Swing_Name">Дикий {0}</string>
-    <string name="Swing_Name_n">Дике {0}</string>
     <string name="Swing_Name_f">Дика {0}</string>
+    <string name="Swing_Name_n">Дике {0}</string>
     <string name="Sword_Gender">masculine</string>
     <string name="Sword_Info">Блиск гострого як бритва леза вселяє впевненість.</string>
     <string name="Sword_Name">меч</string>
@@ -3462,6 +3462,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

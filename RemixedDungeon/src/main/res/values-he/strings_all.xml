@@ -169,6 +169,7 @@
     <string name="BloodTransfusion_Info">מנקז כמעט את כל הדם ממטרה כדי לרפא את עצמך. טקס אפל של הקרבה והישרדות.</string>
     <string name="BloodTransfusion_Name">עירוי דם</string>
     <string name="BodyArmorBuff_Info">השריון גדל על חשבון מהירות התנועה.</string>
+    <string name="BoneSaw_Info">מסור כירורגי מדויק שתוכנן לנתיחה מהירה. הנזק ומהירות ההתקפה שלו הופכים קטלניים יותר עם מיומנותו של רופא המגפה. פגיעות קריטיות חורצות חלקים נוספים הניתנים לקצירה מהאויבים, והוא מכה ביעילות אכזרית נגד יריבים משותקים.</string>
     <string name="BoneSaw_Name">מסור עצמות</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Name">בומרנג</string>
@@ -716,12 +717,14 @@
     <string name="Level_TileDescTrap">דריכה על פלטת לחץ נסתרת תפעיל את המלכודת.</string>
     <string name="Level_TileEntrance">כניסה לעומק</string>
     <string name="Level_TileExit">יציאה מהעומק</string>
+    <string name="Level_TileGrippingTrap">מלכודת אחיזה</string>
     <string name="Level_TileHighGrass">דשא גבוה</string>
     <string name="Level_TileLockedDoor">דלת נעולה</string>
     <string name="Level_TileOpenDoor">דלת פתוחה</string>
     <string name="Level_TileParalyticTrap">מלכודת גז משתקת</string>
     <string name="Level_TilePoisonTrap">מלכודת חץ מורעל</string>
     <string name="Level_TileSummoningTrap">מלכודת זימון</string>
+    <string name="Level_TileToxicTrap">מלכודת גז רעיל</string>
     <string name="Level_TileWall">קיר</string>
     <string name="Level_TileWell">באר</string>
     <string name="LevitationBuff_Info">הגוף מרחף מעל הקרקע ונמנע ממלכודות ומסכנות אחרות על הקרקע.</string>
@@ -836,6 +839,7 @@
     <string name="NekoEars_Name">אוזני נeko</string>
     <string name="NeutralKing_Hostile">המלך פונה נגדך!</string>
     <string name="Nightcap_Info">כיבוש צינוקים בלילה חייב להיות משימה מעייפת מאוד. מה דעתך לשים את הכובע החם והנעים הזה ופשוט להירגע, ולתת לכל העולם לחכות.</string>
+    <string name="Nightcap_Name">כובע לילה</string>
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">סיוט</string>
     <string name="Nightmare_Name_Objective">סיוט</string>
@@ -1017,6 +1021,7 @@
     <string name="ResultDescriptions_Poison">מת מרעל בקומה %d</string>
     <string name="ResultDescriptions_Trap">נהרג על ידי פריקת {0} ברמה {1}</string>
     <string name="ResultDescriptions_Unknown">מת בנסיבות מסתוריות בשלב %d</string>
+    <string name="ResultDescriptions_Win">השיג את קמע ינדור</string>
     <string name="RingOfEvasion_Info">טבעת זו מגדילה את הסיכוי שלך להתחמק מהתקפת אויב.</string>
     <string name="RingOfFrost_Name">טבעת הכפור</string>
     <string name="RingOfHaggler_Info">למעשה, הטבעת הזו לא מספקת שום אפקט קסם, אבל היא מראה לסוחרים ולבעלי חנויות שהבעלים של הטבעת הוא חבר בגילדת הגנבים. בדרך כלל הם שמחים לתת הנחה בתמורה לערובה לחסינות זמנית. שדרוג הטבעת הזו לא ייתן בונוסים נוספים.</string>
@@ -1634,6 +1639,7 @@
     <string name="town_deco_rope_desc">חבל מפותל ידנית.</string>
     <string name="town_deco_rope_name">חבל</string>
     <string name="town_deco_rug_name">שטיח</string>
+    <string name="town_deco_scrolls_name">מגילות</string>
     <string name="town_deco_shelf_full_desc">פריטים שונים מונחים על המדף הזה.</string>
     <string name="town_deco_shelving_name">מדפים</string>
     <string name="town_deco_shieldboard_desc">מגינים שונים תלויים על הלוח. עדיין לא למכירה.</string>
@@ -2001,7 +2007,15 @@
 
 
 
+    <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
+
+
+
+
+
+
 
 
 

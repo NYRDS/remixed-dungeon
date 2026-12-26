@@ -1328,6 +1328,7 @@
     <string name="LibrarianNPC_Name_Objective">图书管理员</string>
     <string name="LibrarianQuest_1_InProgress">第一层书架依然抵抗着。记住是_三瓶纯净药水_——地下城商店有时会有货。小心点：纯净也能净化你周围的空气，别全浪费在一团毒气上。</string>
     <string name="LibrarianQuest_3_Epilogue">*圖書館員打開法術書，許久一言不發。*\n矮人符文……原來在那裡。這是矮人戰鬥魔法，那種在山脈下燃燒的力量——危險的同伴，卻正是我研究所缺的。\n拿走知識典籍——上層書架現在向你敞開。閱覽廳的傳送門通往上層；去看看，圖書館能成什麼樣。</string>
+    <string name="LibrarianQuest_3_Prologue">我的研究停滞了。每条线索都止于同一个空白：古老战斗的魔法，却没有一页幸存的记载。\n除了一个。洞穴中的豺狼人萨满从一名死去的冒险者手中偷走了一本_法术书_——我见过他们结结巴巴迸出的火花，那本书是真的。帮我把它夺回来。作为交换：我的_知识之书_……以及通往上层的路，我将亲自为你解封。</string>
     <string name="LibrarianQuest_4_Epilogue">*他用三层布包住书，将其锁进铁盒，这才吐出一口气。*\n完事了。你根本不知道你带着什么——我打算让这事永远保持这样。给你：一卷武器卷轴和我的典籍。其余研究……我独自完成。\n还有英雄——若你再找到另一本泥封书：别交给任何人。烧了它。</string>
     <string name="LibrarianQuest_4_InProgress">那本书在国王的私人档案馆里——穿过王座厅的宫殿内室。我不会叫你直接拿走它：仪式不喜欢被借用。你头上戴着属于你自己的王冠……打开它时你就会明白。\n听着——如果国王还活着，要……礼貌点。他也欠我个人情。</string>
     <string name="LibraryBook_Description">这本大部头真厚。里头盛满所有有关冒险者在地牢中下发掘的事物的知识。</string>
@@ -2656,15 +2657,18 @@ remix.31.1\n
     <string name="WndJournal_Levels">特殊地点</string>
     <string name="WndJournal_Logbook">事件记录</string>
     <string name="WndJournal_Title">事件</string>
+    <string name="WndKeys_Action_Bind">绑定快捷栏</string>
     <string name="WndKeys_Action_Hero">英雄</string>
     <string name="WndKeys_Action_Inventory">背包</string>
     <string name="WndKeys_Action_MoveLeft">向左移动</string>
     <string name="WndKeys_Action_MoveUp">向上移动</string>
     <string name="WndKeys_Action_PageUp">向上翻页</string>
+    <string name="WndKeys_Action_Rest">休息</string>
     <string name="WndKeys_PressKey">按下新按键，Esc 取消 - 用于：</string>
     <string name="WndLibrary_Catalogue_Instruction">选择下列一项查看。</string>
     <string name="WndLibrary_Catalogue_Title">图书馆</string>
     <string name="WndLibrary_Codex_Btn">故事</string>
+    <string name="WndLibrary_Group_Other">其他</string>
     <string name="WndLibrary_Items_Btn">道具</string>
     <string name="WndLibrary_Levels_Btn">地牢</string>
     <string name="WndLibrary_Mobs_Btn">怪物</string>
@@ -3131,6 +3135,10 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">水晶球</string>
     <string name="town_table_fortune_desc">你留意到数张塔罗牌在有丝巾铺垫的桌子上以一特殊顺序排列。</string>
     <string name="town_table_fortune_name">桌子</string>
+
+
+
+
 
 
 
