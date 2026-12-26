@@ -87,6 +87,8 @@ def key_label(key):
     if kind == "level":
         return f"the level '{rest}'"
     scene, _, win = rest.rpartition(":")
+    if win == "-":
+        return f"the menu screen '{scene}' (no window open)"
     return f"the '{win}' window opened over '{scene}'"
 
 

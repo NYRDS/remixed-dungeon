@@ -46,7 +46,7 @@ import time
 from datetime import datetime
 
 import requests
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "lumine_soak"))
@@ -81,10 +81,76 @@ Known-NORMAL, never report these: the black area beyond the level boundary (edge
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
 Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). TRAVEL: do NOT key-walk long distances - keys stop at every tree or wall. Instead CLICK the farthest walkable tile you can see in the direction of the compass_target; the hero auto-walks around obstacles; when it arrives, CLICK farther again, and repeat until close. You MUST have a weapon equipped to enter the dungeon gate (the STATE line shows weapon=...). If weapon=none: open the inventory (KEY I), CLICK your weapon item to equip it (huntress: the boomerang counts). If you have no weapon at all, the compass will lead you to the shop - enter it and buy one (you start with gold). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). STAIRS: you always ARRIVE on a dungeon level standing on the STAIRS UP - that tile leads back to town. Never click the tile you are standing on, and never click a stair tile right next to your arrival spot. Walk away from it and explore for the stairs down. A stair/gate only triggers when you STEP ONTO it: if you are standing on the target tile and nothing happens, press ONE key to step off it, then CLICK that tile again.
 The user message may list YOUR OWN HINTS for the current level or open window - lessons you wrote for yourself after earlier sessions there. Apply them instead of repeating old mistakes; when you figure out how something works, also write a MEMO about it so it becomes a hint.
+Each turn may also include image 3: the screen BEFORE your last action, with a blue crosshair where you tapped - compare it with image 1 to see what the tap did (or did not do).
+ACTION RESULTS: each turn's message tells you what your PREVIOUS action did. "had NO effect" means the game ignored that click - the spot is a wall or unreachable: never click it again, choose a visibly different floor tile.
 If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 # streamer mode: the model narrates the run for an audience
 SAY_MIN_GAP_TURNS = 4   # streamer mode: min turns between two comments
+
+TITLE_PROMPT = "STARTING LIKE A REAL PLAYER: this session begins on the game's TITLE screen. Click the button that starts a new game (e.g. Play), in the class selection click the class named {hero}, then confirm with the create/start button, accepting any difficulty or intro prompt that follows. Menus are operated by CLICKING their buttons (identify them in the zoom image, ZCLICK). Only once the hero stands in the town are you in the game."
+
+
+def frame_change(a_png, b_png):
+    """Fraction of pixels that differ noticeably between two frames
+    (0..1). Ambient animation (torch flicker, sparkles, water) stays far
+    below a window opening or a scene change."""
+    if not a_png or not b_png:
+        return 1.0
+    a = Image.open(io.BytesIO(a_png)).convert("L")
+    b = Image.open(io.BytesIO(b_png)).convert("L").resize(a.size)
+    hist = ImageChops.difference(a, b).point(lambda v: 255 if v > 24 else 0).histogram()
+    return hist[255] / float(a.size[0] * a.size[1])
+
+
+# taps below this fraction of changed pixels did nothing (animation only)
+NOOP_CHANGE = 0.015
+
+
+def outcome_of(prev, vs, changed):
+    """What the previous action did, from state before/after: the game
+    silently ignores a tap on a wall or an unreachable tile, which the agent
+    cannot tell from a mis-aimed one unless told. -> (kind, sentence) or
+    (None, "")."""
+    if not prev or not prev["applied"] or prev["applied"].startswith("nudge"):
+        return None, ""
+    if not prev.get("action"):
+        return None, ""
+    a, before = prev["action"], prev["st"]
+    what = prev["applied"].split("<")[0]
+    is_tap = a.get("kind") in ("CLICK", "LONGCLICK")
+    tap = f"tap at ({a['x']},{a['y']})" if is_tap else what
+    pos = vs["pos"] or {}
+    # menu screens (title, class select) have no hero: scene / window / frame
+    if before["ok"] and vs["ok"] and vs["depth"] != before["depth"]:
+        return "level", f"your {tap} worked: you entered depth {vs['depth']}"
+    if vs["window"] != before["window"]:
+        if vs["window"]:
+            return "window", f"your {tap} worked: a window opened ({vs['window']})"
+        return "window", f"your {tap} worked: the window closed"
+    if vs["scene"] != before["scene"]:
+        return "scene", f"your {tap} worked: the screen changed to {vs['scene']}"
+    if (vs["pos"] or {}) != before["pos"] and pos.get("x", -1) >= 0:
+        return "moved", (f"your {tap} worked: the hero is now on tile "
+                         f"({pos.get('x')},{pos.get('y')})")
+    if vs["ok"] and before["ok"] and vs["wt"] != before["wt"] >= 0:
+        return "turn", f"your {tap} had an effect (a game turn passed: move, attack or pickup)"
+    if a.get("kind") == "KEY":
+        return "noop", (f"your key {a.get('key')} had no visible effect - if it was a move the "
+                        "hero may have swallowed it mid-step (press once more); if a window is "
+                        "open it ate the key (click its buttons or press Esc)")
+    if not vs["ok"]:
+        # menus pan and flicker, so pixels say nothing there: no new window
+        # and no scene change = the tap hit no button
+        return "noop", (f"your {tap} had NO effect: nothing opened and the screen did not "
+                        "change - "
+                        "that pixel is not a button (tooltip, text or empty background). Find "
+                        "the button in the zoom image and ZCLICK the middle of its label")
+    if changed >= NOOP_CHANGE:
+        return "ui", (f"your {tap} changed the screen a little (animation, scroll or text) "
+                      "but nothing opened and nobody moved - it was not a button or a step")
+    return "noop", (f"your {tap} had NO effect: nothing moved, opened or changed. That spot "
+                    "is a wall or unreachable - do NOT click it again, pick a different tile")
 
 SAY_RE = re.compile(r"^\s*SAY:\s*(.+?)\s*$", re.I | re.M)
 STREAMER_PROMPT = """STREAMER MODE: you are live-streaming this run to an audience, but you speak ONLY when there is something worth saying - a new level or area, an enemy, an item, stairs, an NPC, damage taken, a fight, a pickup, a door or gate that will not open, a surprise, a real decision, something that looks wrong. Most turns are SILENT: plain walking, re-clicking the same spot, retrying the same move - NO SAY line, say nothing. Aim for at most one comment per 5-6 turns. Never repeat or reword a comment you already made (your recent on-air comments are listed for you) - silence beats repetition.
@@ -423,6 +489,12 @@ def main():
                     help="no play: analyze the given past sessions' traces "
                          "(default: every session under --work) into the hint "
                          "store, then exit")
+    ap.add_argument("--from-title", action="store_true",
+                    help="start on the title screen and let the agent click "
+                         "Play / class / Create like a real player (no "
+                         "/debug/start_game); per-screen hints apply")
+    ap.add_argument("--no-prev-frame", action="store_true",
+                    help="do not send the previous frame as a third image")
     ap.add_argument("--no-boot", action="store_true")
     args = ap.parse_args()
 
@@ -492,12 +564,28 @@ def main():
         sys.exit(2)
     print(f"game ready on :{args.port} ({why})")
 
-    r = game._get(f"/debug/start_game?class={args.hero}"
+    def fresh_run(reason):
+        """New run through the debug shortcut (or nothing in --from-title
+        mode, where the game is already back on the title screen and the
+        agent restarts through the menus itself)."""
+        if args.from_title:
+            print(f"[{reason}] from-title mode: leaving the restart to the agent")
+            return
+        game._get(f"/debug/start_game?class={args.hero}"
                   + (f"&seed={args.seed}" if args.seed else ""), timeout=60)
-    print("start_game:", r.text[:200])
-    jlog({"step": -1, "event": "start_game", "response": r.text[:400]})
-    time.sleep(3)
-    wait_world_live(game)
+        time.sleep(6)
+        wait_world_live(game)
+
+    if not args.from_title:
+        r = game._get(f"/debug/start_game?class={args.hero}"
+                      + (f"&seed={args.seed}" if args.seed else ""), timeout=60)
+        print("start_game:", r.text[:200])
+        jlog({"step": -1, "event": "start_game", "response": r.text[:400]})
+        time.sleep(3)
+        wait_world_live(game)
+    else:
+        time.sleep(4)  # let the title scene finish loading
+        jlog({"step": -1, "event": "start_on_title"})
 
     rt_meta = None
     # real-time capture: the game's GL thread streams every frame into
@@ -557,12 +645,25 @@ def main():
             for ln in lines:
                 print(f"         - {ln}")
 
+    def ui_state():
+        """Scene + open window when no game is running (title / menus)."""
+        try:
+            return game._get("/debug/dump_init_state", timeout=8).json()
+        except Exception:
+            return {}
+
     def track_context(st):
         """-> the 'YOUR OWN HINTS' block for the current level + window."""
         nonlocal cur_keys
         if hints is None:
             return ""
-        keys = () if st.get("error") else context_keys(st)
+        if st.get("error"):
+            # not in a game: the menu screen itself is the context
+            u = ui_state() if args.from_title else {}
+            keys = ((None, f"scene:{u.get('scene', '?')}:{u.get('window') or '-'}")
+                    if u else ())
+        else:
+            keys = context_keys(st)
         if keys != cur_keys:
             if cur_keys:
                 if keys and keys[1] != cur_keys[1] and cur_keys[1]:
@@ -574,6 +675,10 @@ def main():
             cur_keys = keys or cur_keys
         return hints_text(hints, cur_keys) if cur_keys else ""
 
+    prev_act = None   # {action, applied, st: before, md5, where}
+    prev_png = None   # last frame, sent to the model as "before" image
+    dead_taps = []    # ((x, y), where) taps the game ignored, per screen
+    no_op_streak = 0
     last_click = [VIEW_W // 2, VIEW_H // 2]
     last_frame_md5 = None
     unique_md5s = set()
@@ -618,11 +723,8 @@ def main():
                     if not ok:
                         print(f"reboot failed: {why}")
                         break
-                    game._get(f"/debug/start_game?class={args.hero}"
-                              + (f"&seed={args.seed}" if args.seed else ""),
-                              timeout=60)
                     time.sleep(4)
-                    wait_world_live(game)
+                    fresh_run("game rebooted")
                     last_world_time, frozen_steps = -1, 0
                     jlog({"step": step, "event": "game_rebooted"})
                     continue
@@ -666,13 +768,11 @@ def main():
                         bundle(session_dir, game, "left_game", frames_dir,
                                jsonl_path, "5 menu-restarts spent")
                         break
-                    game._get(f"/debug/start_game?class={args.hero}"
-                              + (f"&seed={args.seed}" if args.seed else ""),
-                              timeout=60)
-                    time.sleep(6)
-                    wait_world_live(game)
+                    fresh_run("menu-escape")
                     last_world_time, frozen_steps = -1, 0
                     left_game = 0
+                    if args.from_title:
+                        in_game = False
                     continue
         else:
             in_game = True
@@ -711,13 +811,32 @@ def main():
                     bundle(session_dir, game, "world_frozen", frames_dir,
                            jsonl_path, "5 restarts spent")
                     break
-                game._get(f"/debug/start_game?class={args.hero}"
-                          + (f"&seed={args.seed}" if args.seed else ""),
-                          timeout=60)
-                time.sleep(6)
-                wait_world_live(game)
+                fresh_run("world frozen")
                 frozen_steps = 0
                 continue
+        # --- what did the previous action do? (walls swallow taps silently) ---
+        # menu screens have no game state: their scene / window come from
+        # the UI probe, so taps are judged there too
+        ui_now = ui_state() if (st.get("error") and args.from_title) else {}
+        vs = {"scene": st.get("scene") or ui_now.get("scene") or "",
+              "window": st.get("window") or ui_now.get("window") or "",
+              "depth": depth if not st.get("error") else None,
+              "pos": hpos if not st.get("error") else {},
+              "wt": world_time, "ok": not st.get("error")}
+        changed = frame_change(prev_png, png) if prev_act else 1.0
+        kind, outcome_txt = outcome_of(prev_act, vs, changed)
+        if kind and prev_act and prev_act.get("applied") and not prev_act["applied"].startswith("nudge"):
+            jlog({"step": prev_act["step"], "event": "outcome", "outcome": kind,
+                  "action": prev_act["applied"]})
+        if kind == "noop":
+            stats["noops"] = stats.get("noops", 0) + 1
+            no_op_streak += 1
+            a = prev_act["action"]
+            if a.get("kind") in ("CLICK", "LONGCLICK"):
+                dead_taps.append(((a["x"], a["y"]), prev_act["where"]))
+        elif kind:
+            no_op_streak = 0
+
         stats["max_depth"] = max(stats["max_depth"], depth if isinstance(depth, int) else 0)
         if isinstance(hp, int) and hp >= 0:
             stats["min_hp"] = min(stats["min_hp"], hp)
@@ -758,6 +877,20 @@ def main():
 
         hint_txt = track_context(st)
 
+        # image 3: the frame before the last action, tap location marked
+        parts = [view, zoom]
+        if not args.no_prev_frame and prev_png is not None:
+            pv = img_to_data_url(prev_png)
+            draw_ruler(pv)
+            pa = (prev_act or {}).get("action") or {}
+            if pa.get("kind") in ("CLICK", "LONGCLICK"):
+                draw_last_click(pv, pa["x"], pa["y"])
+            parts.append(pv)
+        for im in parts[2:]:
+            b = io.BytesIO()
+            im.save(b, format="PNG")
+            enc.append(base64.b64encode(b.getvalue()).decode())
+
         def img_part(i):
             return {"type": "image_url", "image_url":
                     {"url": f"data:image/png;base64,{enc[i]}"}}
@@ -788,7 +921,12 @@ def main():
                                 f"the zoom, then ZCLICK it.")
         user_content = [
             img_part(0),
-            {"type": "text", "text": "Image 1: full game view."},
+            {"type": "text", "text": "Image 1: full game view, AFTER your last action."},
+            *([img_part(2),
+               {"type": "text", "text":
+                "Image 3: the screen BEFORE your last action; the blue "
+                "crosshair marks where you tapped - compare with image 1."}]
+              if len(enc) > 2 else []),
             img_part(1),
             {"type": "text", "text":
                 f"Image 2: 2x zoom of the center region around your hero, "
@@ -800,14 +938,35 @@ def main():
                  "window/dialog is eating movement keys) - stop repeating the same "
                  "key. First press ACTION: KEY Esc to close whatever is open, then "
                  "look again." if (frozen_steps >= 8 and world_time > 0)
+                 else ("URGENT: your last "
+                       f"{no_op_streak} actions in a row did NOTHING - every click "
+                       "landed on a wall or an unreachable tile. Stop clicking near the "
+                       "hero's current spot: click a clearly different, open floor tile "
+                       "further away, or press a movement key." if no_op_streak >= 4
                  else ("REPEAT WARNING: you have emitted the same action "
                        f"{repeat_action_count} times in a row and it barely moves "
                        "you. Think about WHY (wall in the way? wrong direction?), "
                        "then vary your actions using the GROUND-TRUTH STATE "
                        "entrance direction." if repeat_action_count >= 6
-                       else "Decide the next action."))}]
+                       else "Decide the next action.")))}]
         if hint_txt:
             user_content.insert(1, {"type": "text", "text": hint_txt})
+        # menu screens: no hero state, say where the player is
+        if st.get("error") and args.from_title:
+            if ui_now.get("scene"):
+                user_content.insert(1, {"type": "text", "text":
+                    f"MENU (no game running): scene {ui_now.get('scene')}"
+                    + (f", window {ui_now.get('window')} open" if ui_now.get("window") else "")
+                    + ". You are navigating the start menus like a player."})
+        if outcome_txt:
+            here = ((hpos.get("x"), hpos.get("y")) if hpos.get("x", -1) >= 0
+                    else ("menu", vs["scene"]))
+            dead_here = [xy for xy, w in dead_taps if w == here][-8:]
+            dead_txt = (" Clicks that had NO effect from this position (do not repeat): "
+                        + ", ".join(f"({x},{y})" for x, y in dead_here) + "."
+                        if len(dead_here) >= 2 else "")
+            user_content.insert(1, {"type": "text", "text":
+                                    "RESULT OF YOUR PREVIOUS ACTION: " + outcome_txt + dead_txt})
         if args.streamer and said_toks:
             user_content.insert(1, {"type": "text", "text":
                 "Your recent on-air comments (do NOT repeat them; stay silent "
@@ -830,8 +989,10 @@ def main():
                 "Everything you already reported (NEVER report these again, "
                 "rewording still counts as a repeat): "
                 + " | ".join(list(qa_notes_recent)[-12:])})
-        messages = [{"role": "system", "content": SYSTEM_PROMPT + (
-                        "\n\n" + STREAMER_PROMPT if args.streamer else "")},
+        sys_prompt = SYSTEM_PROMPT + ("\n\n" + STREAMER_PROMPT if args.streamer else "")
+        if args.from_title:
+            sys_prompt += "\n\n" + TITLE_PROMPT.replace("{hero}", args.hero.title())
+        messages = [{"role": "system", "content": sys_prompt},
                     {"role": "user", "content": user_content}]
 
         # --- summarization phase: compress turns older than the episode-log
@@ -976,6 +1137,12 @@ def main():
                 if k:
                     seg.setdefault(k, []).append(line)
 
+        prev_act = {"step": step, "action": action, "applied": applied,
+                    "st": vs,
+                    "md5": md5,
+                    "where": (hpos.get("x"), hpos.get("y")) if hpos.get("x", -1) >= 0
+                    else ("menu", vs["scene"])}
+        prev_png = png
         # --- trace row ---
         row = {"step": step, "depth": depth, "hp": hp, "world_time": world_time,
                "hero_tile": hpos or None, "gold": st.get("hero", {}).get("gold"),

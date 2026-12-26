@@ -929,13 +929,15 @@ public class DebugEndpoints {
     public static NanoHTTPD.Response handleDebugDumpInitState(NanoHTTPD.IHTTPSession session) {
         GameLoop loop = GameLoop.instance();
         Scene sc = loop != null ? loop.scene : null;
+        Window win = sc != null ? sc.lastOfType(Window.class) : null;
         String json = String.format(
-            "{\"width\":%d,\"height\":%d,\"headless\":%b,\"framesSinceInit\":%d,\"scene\":\"%s\",\"hero\":%b}",
+            "{\"width\":%d,\"height\":%d,\"headless\":%b,\"framesSinceInit\":%d,\"scene\":\"%s\",\"window\":\"%s\",\"hero\":%b}",
             GameLoop.width,
             GameLoop.height,
             GameLoop.headless,
             loop != null ? loop.framesSinceInit : -1,
             sc != null ? sc.getClass().getSimpleName() : "none",
+            win != null ? win.getClass().getSimpleName() : "",
             Dungeon.hero() != null
         );
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", json);
