@@ -23,6 +23,12 @@ Deltas vs the Lumine brain:
 Usage:
   python3 tools/qwen_soak/qwen_soak.py --session qw1 --seed 424242 \
       --hero WARRIOR --ticks 60 --port 8125
+--streamer records the run as a "streamer mode" video: every frame is kept
+and the model speaks up (SAY: line) only on noteworthy turns; at session end
+tools/qwen_soak/streamer_video.py composes frames + commentary overlay +
+HUD/events panel into <session>/streamer.mp4 (re-render any recorded session
+with: python3 tools/qwen_soak/streamer_video.py <session_dir>).
+
 Requires: game desktop jar (booted fresh per session), vtrm5 qwen-flash up.
 """
 
@@ -46,6 +52,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "lumine_soak"))
 from lumine_soak import (Game, boot_game, wait_ready, bundle, KEYMAP,
                          VIEW_W, VIEW_H, SCALE, img_to_data_url)
+from streamer_video import render_video
 
 DEFAULT_LLM = "http://10.10.10.43:8080"
 
@@ -73,6 +80,21 @@ Known-NORMAL, never report these: the black area beyond the level boundary (edge
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
 Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). TRAVEL: do NOT key-walk long distances - keys stop at every tree or wall. Instead CLICK the farthest walkable tile you can see in the direction of the compass_target; the hero auto-walks around obstacles; when it arrives, CLICK farther again, and repeat until close. You MUST have a weapon equipped to enter the dungeon gate (the STATE line shows weapon=...). If weapon=none: open the inventory (KEY I), CLICK your weapon item to equip it (huntress: the boomerang counts). If you have no weapon at all, the compass will lead you to the shop - enter it and buy one (you start with gold). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). STAIRS: you always ARRIVE on a dungeon level standing on the STAIRS UP - that tile leads back to town. Never click the tile you are standing on, and never click a stair tile right next to your arrival spot. Walk away from it and explore for the stairs down. A stair/gate only triggers when you STEP ONTO it: if you are standing on the target tile and nothing happens, press ONE key to step off it, then CLICK that tile again.
 If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
+
+# streamer mode: the model narrates the run for an audience
+SAY_RE = re.compile(r"^\s*SAY:\s*(.+?)\s*$", re.I | re.M)
+STREAMER_PROMPT = """STREAMER MODE: you are live-streaming this run to an audience, but you speak ONLY when there is something worth saying - a new level or area, an enemy, an item, stairs, an NPC, damage taken, a fight, a pickup, a door or gate that will not open, a surprise, a real decision, something that looks wrong. Most turns are SILENT: plain walking, re-clicking the same spot, retrying the same move - NO SAY line, say nothing. Aim for at most one comment per 5-6 turns. Never repeat or reword a comment you already made (your recent on-air comments are listed for you) - silence beats repetition.
+When you do speak, add ONE line
+SAY: <one or two short lively sentences, as spoken to viewers: what you see and how you react or what you decide>
+Never mention pixel coordinates or tiles in SAY. The SAY line goes BEFORE the action line; the action line is still mandatory and still ends the reply."""
+
+
+def say_of(text):
+    """The spoken commentary of a reply (streamer mode); "" if none."""
+    matches = list(ACTION_RE.finditer(text))
+    pre = text[:matches[-1].start()] if matches else text
+    return " ".join(s.strip() for s in SAY_RE.findall(pre))
+
 
 ACTION_RE = re.compile(r"ACTION:\s*(ZLONGCLICK|ZCLICK|KEY|CLICK|LONGCLICK|WAIT)\b\s*(.*)", re.I)
 
@@ -382,6 +404,9 @@ def main():
                     help="summarization phase interval (0 = off)")
     ap.add_argument("--stall-frames", type=int, default=15)
     ap.add_argument("--work", default="/tmp/qwen_soak")
+    ap.add_argument("--streamer", action="store_true",
+                    help="streamer mode: keep every frame, ask the model for "
+                         "a spoken SAY line per turn, render streamer.mp4")
     ap.add_argument("--no-boot", action="store_true")
     args = ap.parse_args()
 
@@ -442,6 +467,7 @@ def main():
     summary_calls = 0
     past_notes = []  # (step, token set) of distinct notes, for repeat-marking
     action_notes = []
+    said_toks, said_texts = [], []  # streamer mode: comments shown on air
     qa_notes_recent = []
     memory_pad = []   # agent-managed: MEMO: lines + summarizer output
     turn_log = []     # recent turns, raw (episode log tail)
@@ -586,6 +612,10 @@ def main():
         if step % 25 == 0:
             with open(os.path.join(frames_dir, f"frame_{step:04d}.png"), "wb") as f:
                 f.write(png)
+        if args.streamer:
+            # clean frame (no ruler/arrow overlays) for the video
+            with open(os.path.join(frames_dir, f"step_{step:04d}.png"), "wb") as f:
+                f.write(png)
 
         stalled = (md5 == last_frame_md5)
         identical = identical + 1 if stalled else 0
@@ -651,6 +681,10 @@ def main():
                        "then vary your actions using the GROUND-TRUTH STATE "
                        "entrance direction." if repeat_action_count >= 6
                        else "Decide the next action."))}]
+        if args.streamer and said_toks:
+            user_content.insert(1, {"type": "text", "text":
+                "Your recent on-air comments (do NOT repeat them; stay silent "
+                "unless something NEW happened): " + " | ".join(said_texts[-4:])})
         if turn_log:
             episode = " | ".join(t for t in turn_log[-args.history:])
             user_content.insert(1, {"type": "text", "text":
@@ -669,7 +703,8 @@ def main():
                 "Everything you already reported (NEVER report these again, "
                 "rewording still counts as a repeat): "
                 + " | ".join(list(qa_notes_recent)[-12:])})
-        messages = [{"role": "system", "content": SYSTEM_PROMPT},
+        messages = [{"role": "system", "content": SYSTEM_PROMPT + (
+                        "\n\n" + STREAMER_PROMPT if args.streamer else "")},
                     {"role": "user", "content": user_content}]
 
         # --- summarization phase: compress turns older than the episode-log
@@ -811,6 +846,18 @@ def main():
                "llm_s": round(llm_step_s, 1)}
         if thought:
             row["thought"] = thought[:300]
+        if args.streamer:
+            # spoken line (falls back to the thought when the model omitted SAY)
+            row["say"] = say_of(text) if text else ""
+            # anti-chatter: a reworded repeat of a recent comment is dropped
+            if row["say"] and note_is_repeat(row["say"], said_toks) is None:
+                said_toks.append((step, set(re.findall(r"[a-z0-9]+", row["say"].lower()))))
+                said_texts.append(row["say"])
+            else:
+                row["say_repeat_of"] = note_is_repeat(row["say"], said_toks) if row["say"] else None
+                row["say"] = ""
+            if notes:
+                row["notes_list"] = notes
         if action:
             row["action"] = action
         if err:
@@ -858,6 +905,12 @@ def main():
     with open(os.path.join(session_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
+
+    if args.streamer:
+        try:
+            render_video(session_dir)
+        except Exception as e:
+            print(f"streamer video FAILED: {e}", file=sys.stderr)
 
     if not args.no_boot and game.proc and game.proc.poll() is None:
         os.killpg(os.getpgid(game.proc.pid), signal.SIGTERM)
