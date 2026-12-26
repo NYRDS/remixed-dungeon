@@ -2173,8 +2173,8 @@ def page_keys(store, params):
         ctx = k_["context"]
         hint = ""
         if ctx["kind"]:
-            hint = (f"<br><span class=dim>{esc(ctx['kind_hint'] or '')} "
-                    f"(<a href={ctx['kind_link']}>{esc(ctx['kind'])} keys</a>)</span>")
+            hint = (f"<br><span class=dim>(<a href={ctx['kind_link']}>all "
+                    f"{esc(ctx['kind'])} keys</a>)</span>")
         elif ctx["summary"]:
             hint = f"<br><span class=dim>{esc(ctx['summary'][0])}</span>"
         if lang:
