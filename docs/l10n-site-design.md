@@ -108,13 +108,21 @@ may be proposed and by which path:
 | plural family | `Nlg_Points_one/_few/_many` | **generated** by `nlg_migrate_templates.py`; shown read-only with the generator named |
 | agreement variant | `Char_Hit_p2`, `Char_StaPoisoned_f` | a different sentence, not a copy of the base; offered only to locales whose grammar carries the suffix; guided form |
 | stored form | `Rat_Name_Gen`, `Rat_Name_Indef` | the EN value is never the source; guided form (localized name, gender, role meaning, same-locale examples); a form equal to the nominative is refused |
-| gender token | `Rat_Gender` | never translated; leaves the XML for `assets/nlg/genders_<lang>.json` when bd un1x lands - the site treats that file as the same family |
+| gender token | `Rat_Gender` | never translated; leaves the XML for `assets/nlg/genders_<lang>.json` when bd un1x lands - the site treats that file as the same family. **Never rendered, so it has no width budget** (Mike, 2026-12-26, bd 1cr9): `budget_for` answers the surface `token`, limit `null`, origin `not_rendered`, and the unit page offers no proposal form |
 | legacy array | `Char_Hit_0/_1/_2` | default strings only (mods reference the ids); read-only in the other locales |
 | alias | `@string/X_m` | read-only |
 | not translated | `strings_not_translate.xml`, `string_arrays.xml` pointers | read-only |
 
 A key the locale's grammar cannot carry is not shown as work - the same
 "never offer generated keys" rule the translation task already applies.
+
+**The guide for humans** (`/help`, bd opn7, Mike 2026-12-26): the families,
+the unit states, votes and the width line explained in plain words, one card
+per family with a link to a live example; the family badge on every unit
+page, queue row and dashboard row leads to its card. The site has to be
+usable on a phone: below 640 px every table folds into labelled rows (the
+column header becomes the cell's label, `stack_tables` in `site.py`) and the
+filter forms stack one field per line.
 
 ## Validation
 

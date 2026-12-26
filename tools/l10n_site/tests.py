@@ -1022,6 +1022,66 @@ def main():
         # 404s
         st, _, _ = get(port, "/nope")
         check("404 page", st == 404)
+
+        # a gender token is never rendered: no width budget, no proposal form
+        # (bd 1cr9)
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Gender", "lang": "de"})
+        ug = json.loads(body)
+        check("gender token: no budget", st == 200 and
+              ug["budget"]["limit"] is None and
+              ug["budget"]["origin"] == "not_rendered" and
+              ug["surface"] == "token", str(ug.get("budget")))
+        rep_g = json.loads(get(port, "/api/propose", {
+            "key": "Rat_Gender", "lang": "de", "text": "feminine",
+            "token": vetted_token, "dry_run": 1})[2])
+        check("gender token: report carries no budget finding",
+              not any(f_["check"] == "budget" for f_ in rep_g.get("findings", [])),
+              str(rep_g.get("findings"))[:200])
+        st, _, body = get(port, "/unit?key=Rat_Gender&lang=de")
+        check("gender token page: no limit, no form", st == 200 and
+              "limit 130px" not in body and "not rendered in the game" in body and
+              "nothing to propose" in body and 'name=preview' not in body,
+              f"st={st} limit={'limit 130px' in body} noop={'nothing to propose' in body} "
+              f"form={'name=preview' in body} line={'not rendered in the game' in body}")
+        st, _, body = get(port, "/api/keys?family=generated&limit=200")
+        kg = json.loads(body)
+        check("keys index: family=generated selects the generated families",
+              st == 200 and kg["count"] == kg["total"] > 0 and
+              {k["family"] for k in kg["keys"]} <=
+              {"gender_token", "plural_family", "legacy_array"},
+              f"{kg.get('count')}/{kg.get('total')}")
+        st, _, body = get(port, "/api/keys?family=gender_token&limit=3")
+        ks = json.loads(body)
+        check("keys index: gender tokens carry no limit",
+              st == 200 and ks["keys"] and
+              all(k["budget_limit"] is None and k["surface"] == "token"
+                  for k in ks["keys"]))
+        # a rendered key keeps its budget
+        ur = json.loads(get(port, "/api/unit", {"key": "Rat_Name", "lang": "de"})[2])
+        check("rendered key keeps a budget", ur["budget"]["limit"] is not None,
+              str(ur["budget"]))
+
+        # the guide for humans (bd opn7) and the mobile table folding
+        st, _, body = get(port, "/help")
+        check("guide page", st == 200 and 'id=families' in body and
+              'id=family-gender_token' in body and 'id=width' in body and
+              'href=/unit?key=Rat_Gender' in body)
+        check("guide linked from nav and about",
+              '<a href=/help>guide</a>' in get(port, "/")[2] and
+              'href=/help' in get(port, "/about")[2])
+        st, _, body = get(port, "/help", {"format": "json"})
+        gj = json.loads(body)
+        check("guide page json", st == 200 and bool(gj.get("guide")) and
+              "gender_token" in gj["families"])
+        st, _, body = get(port, "/unit?key=Char_Hit&lang=de")
+        check("unit page: family badge links to the guide",
+              st == 200 and 'href=/help#family-template' in body)
+        st, _, body = get(port, "/work?lang=de&status=missing")
+        check("tables carry column labels for phones", st == 200 and
+              'class=stack' in body and 'data-label="English"' in body)
+        st, _, body = get(port, "/lang/de")
+        check("dashboard: family rows link to the guide",
+              st == 200 and 'href=/help#family-' in body)
     finally:
         if proc:
             proc.terminate()

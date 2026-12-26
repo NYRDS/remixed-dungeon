@@ -1867,6 +1867,37 @@ def do_export_state(store, params, ident):
 RTL_LOCALES = ("he", "ar")
 
 
+def stack_tables(body):
+    """Give every table a `stack` class and every cell the label of its
+    column (taken from the header row), so that on a phone the rows fold into
+    labelled blocks instead of scrolling sideways (Mike 2026-12-26: the site
+    has to be usable on mobiles). The site's tables are never nested."""
+    def one(m):
+        tbl = m.group(0)
+        if "class=" in tbl[:tbl.index(">")]:
+            return tbl
+        head = re.search(r"<tr[^>]*>(.*?)</tr>", tbl, re.S)
+        labels = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+                  for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] \
+            if head else []
+        rows_seen = [0]
+
+        def row(rm):
+            rows_seen[0] += 1
+            if rows_seen[0] == 1 and labels:
+                return rm.group(0)
+            n = [0]
+
+            def cell(cm):
+                lab = labels[n[0]] if n[0] < len(labels) else ""
+                n[0] += 1
+                return f'<td data-label="{htmlescape_attr(lab)}"' + cm.group(1) + ">"
+            return re.sub(r"<td([^>]*)>", cell, rm.group(0))
+        out = re.sub(r"<tr[^>]*>.*?</tr>", row, tbl, flags=re.S)
+        return out.replace("<table", '<table class=stack', 1)
+    return re.sub(r"<table[^>]*>.*?</table>", one, body, flags=re.S)
+
+
 def page(title, body, subtitle="", lang="en"):
     sub = f"<p class=dim>{esc(subtitle)}</p>" if subtitle else ""
     dir_attr = "rtl" if lang in RTL_LOCALES else "ltr"
@@ -1896,12 +1927,36 @@ form.vote{{display:inline;margin:0}}
 form.vote button{{font-size:.8em;padding:0 .4em}}
 button{{cursor:pointer}}
 .rt{{font-size:.85em;color:#667}}
+dl.terms{{margin:.4em 0}}dl.terms dt{{font-weight:bold;margin-top:.6em}}
+dl.terms dd{{margin:0 0 0 1em}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:.6em;margin:.6em 0}}
+.card{{border:1px solid #ccc8;padding:.5em .8em;background:#fff;min-width:0}}
+.card h3{{margin:.1em 0 .3em}}
+a.badge{{text-decoration:none;color:#222}}
 [dir=rtl] .loc-text{{direction:rtl;text-align:right}}
-@media (max-width: 480px) {{
-  body{{padding:.4em}}
-  table{{display:block;overflow-x:auto;max-width:100%}}
-  nav a{{display:inline-block;margin-right:.6em}}
-  textarea{{width:100%}}
+@media (max-width: 640px) {{
+  body{{padding:.5em .6em;font-size:16px}}
+  h1{{font-size:1.25em}}h2{{margin-top:1.1em}}
+  nav a{{padding:.3em 0}}
+  dl.terms dd{{margin-left:.6em}}
+  .cards{{grid-template-columns:1fr}}
+  table.stack, table.stack tbody{{display:block;width:100%}}
+  table.stack tr{{display:block;border-bottom:1px solid #ccc8;padding:.35em 0}}
+  table.stack tr:first-child{{display:none}}
+  table.stack td{{display:block;border:0;padding:.1em 0;font-size:1em}}
+  table.stack td[data-label]:not([data-label=""])::before{{content:attr(data-label) ": ";
+    color:#777;font-size:.8em}}
+  table:not(.stack){{display:block;overflow-x:auto;max-width:100%}}
+  table.src td{{display:table-cell;font-size:1em;padding:.2em .3em}}
+  table.src td:first-child{{white-space:nowrap}}
+  nav a{{display:inline-block;margin:.15em .7em .15em 0}}
+  nav form{{display:block;margin:.2em 0 .3em}}
+  nav form input[name=q]{{width:calc(100% - 3.2em)}}
+  form.filters input:not([type=checkbox]):not([type=submit]), form.filters select{{display:block;
+    width:100%;box-sizing:border-box;margin:.15em 0 .5em}}
+  form.filters input[type=submit]{{margin-top:.4em}}
+  form.tx input[size]{{max-width:100%;box-sizing:border-box}}
+  textarea{{width:100%;box-sizing:border-box}}
   input{{max-width:100%}}
   li{{overflow-wrap:anywhere}}
   code{{word-break:break-all}}
@@ -1910,11 +1965,11 @@ button{{cursor:pointer}}
 </style></head><body>
 <nav><a href=/>locales</a><a href=/keys>keys</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
 <a href=/glossary>glossary</a><a href=/review>review</a><a href=/identity>identity</a>
-<a href=/about>about</a><a href=/llms.txt>llms.txt</a>
+<a href=/help>guide</a><a href=/about>about</a><a href=/llms.txt>llms.txt</a>
 <form method=get action=/search><input name=q placeholder=search size=12>
 <button type=submit>go</button></form></nav>
 <h1>{esc(title)}</h1>{sub}
-{body}
+{stack_tables(body)}
 <hr><p class=rt>Remixed Dungeon l10n site v{VERSION} - the source of truth for
 game strings (<a href=/AGENTS.md>agent contract</a>). English takes suggestions
 only; every other language takes edits and suggestions.</p></body></html>"""
@@ -1931,6 +1986,15 @@ def error_page(status, code, message):
 <li>take work from a <a href=/work?lang=ru&status=missing>work queue</a></li>
 <li>the contract for agents: <a href=/llms.txt>llms.txt</a>, <a href=/AGENTS.md>AGENTS.md</a></li>
 </ul></p>""")
+
+
+def family_link(fam):
+    """A family name that leads to its explanation in the guide (bd opn7)."""
+    f = GUIDE_FAMILIES.get(fam)
+    title = (f"{f['title'].split(' (')[0]} - explained in the guide"
+             if f else f"the {fam} family - explained in the guide")
+    return (f'<a class=badge href=/help#family-{esc(fam)} title="{esc(title)}">'
+            f'{esc(fam)}</a>')
 
 
 def fmt_px(w, limit):
@@ -1981,7 +2045,7 @@ def page_lang(store, lang, params):
                  f"</span> {esc(e['kind'])} <a href=/unit?key={quote(e['key'] or '')}&lang={lang}>"
                  f"{esc(e['key'] or '')}</a> <span class=dim>{esc(e['actor'])}</span></li>")
     fam_rows = "".join(
-        f"<tr><td>{esc(f)}</td><td><a href=/work?lang={lang}&status=missing&family={quote(f)}>{n} missing</a></td></tr>"
+        f"<tr><td>{family_link(f)}</td><td><a href=/work?lang={lang}&status=missing&family={quote(f)}>{n} missing</a></td></tr>"
         for f, n in sorted(r["missing_by_family"].items(), key=lambda kv: -kv[1]))
     activity_html = (f"<h2>recent activity</h2><ul>{acts}</ul>"
                      if acts.strip() else "")
@@ -2009,7 +2073,9 @@ contested {r['contested']}, <span class=dim>covered {r.get('covered') or 0}</spa
  <span class=dim>(width overrun - old translations to fix)</span></li>
 {native_html}
 </ul>
-<h2>missing by family</h2><table><tr><th>family</th><th>work</th></tr>{fam_rows}</table>
+<h2>missing by family</h2><p class=dim>The <a href=/help#families>family</a> is
+the kind of string - plain text, a sentence with slots, a grammatical form.</p>
+<table><tr><th>family</th><th>work</th></tr>{fam_rows}</table>
 {activity_html}{tops_html}
 <p class=dim>plural categories of this locale:
 {esc(' '.join(sorted(json.loads(cats['plural_categories']))))}</p>"""
@@ -2036,11 +2102,11 @@ def page_work(store, params):
                     f"work'>{u['pending']} pending</span>")
         rows += (f"<tr><td><a href=/unit?key={quote(u['key'])}&lang={lang}&ref={ref}>"
                  f"<code>{esc(u['key'])}</code></a><br><span class=rt>{esc(u['surface'])} "
-                 f"{esc(u['family'])} {width}{en_over}{pend}</span></td>"
+                 f"{family_link(u['family'])} {width}{en_over}{pend}</span></td>"
                  f"<td><span class=en>{en}</span></td>"
                  f"<td{(' class=loc-text' if lang in RTL_LOCALES else '')}>{rf}</td>"
                  f"<td><span class=rt>{esc(u['status'])}</span></td></tr>")
-    filters = (f"<form method=get action=/work>lang <input name=lang size=4 value={esc(lang)}> "
+    filters = (f"<form class=filters method=get action=/work>lang <input name=lang size=4 value={esc(lang)}> "
                f"status <select name=status>")
     for s in ("missing", "stale", "contested", "accepted", ""):
         sel = " selected" if params.get("status", "missing") == s else ""
@@ -2133,7 +2199,10 @@ def do_keys(store, params):
     if q:
         where.append("k.id LIKE ?")
         args.append(f"%{q}%")
-    if family:
+    if family == "generated":
+        # the generated families together, the unit status' name (bd 5lcl)
+        where.append("k.family IN ('plural_family','gender_token','legacy_array')")
+    elif family:
         where.append("k.family=?")
         args.append(family)
     if surface:
@@ -2169,9 +2238,11 @@ def do_keys(store, params):
             en_map[r["id"]] = unit_en_text(store, r["id"])
     for r in rows:
         ctx = key_context(r["id"], r["family"], r["surface"])
-        item = {"key": r["id"], "family": r["family"], "surface": r["surface"],
-                "budget_limit": r["budget_limit"], "base": r["base"],
-                "context": ctx}
+        rendered = not checks.not_rendered(r["id"])
+        item = {"key": r["id"], "family": r["family"],
+                "surface": r["surface"] if rendered else "token",
+                "budget_limit": r["budget_limit"] if rendered else None,
+                "base": r["base"], "context": ctx}
         if lang:
             item["status"] = r["status"] or "missing"
         else:
@@ -2218,15 +2289,15 @@ def page_keys(store, params):
                          f"<code>{esc(k_['key'])}</code></a>"
                          f"<br><span class=en>{esc(en[:80])}</span>")
         rows += (f"<tr><td>{unit_link}{hint}</td>"
-                 f"<td>{esc(k_['family'])}</td><td>{esc(k_['surface'])}</td>"
-                 f"<td class=rt>{esc(k_['budget_limit'] or '-')}</td>{state}</tr>")
-    filters = (f"<form method=get action=/keys>search key <input name=q size=20 "
+                 f"<td>{family_link(k_['family'])}</td><td>{esc(k_['surface'])}</td>"
+                 f"<td class=rt>{format(k_['budget_limit'], '.0f') if k_.get('budget_limit') else '-'}</td>{state}</tr>")
+    filters = (f"<form class=filters method=get action=/keys>search key <input name=q size=20 "
                f"value=\"{esc(params.get('q') or '')}\"> "
                f"lang <input name=lang size=4 value={esc(lang)}> "
                f"family <select name=family><option value=''>any</option>")
     for f in ("plain", "template", "printf", "agreement_variant",
-              "stored_form", "plural_family", "gender_token", "legacy_array",
-              "alias"):
+              "stored_form", "generated", "plural_family", "gender_token",
+              "legacy_array", "alias"):
         sel = " selected" if (params.get("family") or "") == f else ""
         filters += f"<option value='{f}'{sel}>{f}</option>"
     filters += ("</select> <label><input type=submit value=filter></label></form>"
@@ -2259,6 +2330,8 @@ def page_unit(store, params, ident):
     wf = width_fn_for(store)
     budget = checks.budget_for(key, en_text or "", budget_override(store, key))
     surface, limit, hard, origin = budget
+    # a key the game never renders has no width budget (bd 1cr9)
+    no_budget = origin == "not_rendered"
     acc_text = locale_text(store, lang, key)
     # the EN entry may be the @string/Base alias of an agreement variant
     # (bd njhw): show the resolved sentence, keep the mechanism visible
@@ -2406,7 +2479,8 @@ Role - {esc(ROLE_HELP.get(role, '?'))}</p>
                      f"<input type=hidden name=variant value=\"{esc(v['hash'])}\">"
                      f"<input type=hidden name=token value=\"{esc(params.get('token',''))}\">"
                      f"<button>accept{'+override' if warn_n else ''}</button></form>")
-        width_html = fmt_px(wf(v["body"]), limit) if limit is not None else f"{wf(v['body'])}px"
+        width_html = "" if no_budget else (
+            fmt_px(wf(v["body"]), limit) if limit is not None else f"{wf(v['body'])}px")
         var_html += f"""<div class={cls}>
 <div><b>{esc(v['body'])}</b></div>
 <div class=rt>by {esc(v['author'])}, {esc(time.strftime('%Y-%m-%d', time.gmtime(v['ts'])))},
@@ -2415,7 +2489,7 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 {('· from ' + esc(v['ref_lang'])) if v['ref_lang'] else ''}
 {('· git ' + esc((v['git_commit'] or '')[:8])) if v['git_commit'] else ''}</div>
 {ren_html}
-<div class=rt>width: {width_html} on {esc(surface)}</div>
+{f'<div class=rt>width: {width_html} on {esc(surface)}</div>' if width_html else ''}
 {rep_line}
 </div>"""
 
@@ -2470,6 +2544,13 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 the Submit button appears below. The API door is
 <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENTS.md</a>.
 {('writes need your <a href=/identity>identity token</a> (URL, header or a session cookie - entering it on /identity sets one)' if not ident else '')}</p>"""
+    if no_budget:
+        # the API refuses these keys - say why instead of offering the box
+        form = (f"<h2>nothing to propose</h2>{guided}"
+                "<p>This key is never shown in the game and never translated, so "
+                "it takes no proposals and has no width limit. "
+                f'<a href=/help#family-{esc(fam)}>What is a {esc(fam)}?</a></p>')
+        preview_html = submit_html = ""
 
     # the write path (bd wmw3): a real Submit button after a passing check;
     # a plain POST works without JS (the server renders this form only when
@@ -2537,6 +2618,11 @@ the Submit button appears below. The API door is
     width_line = (f"width: {fmt_px(acc_w, limit) if limit is not None else str(acc_w) + 'px'}"
                   f" ({esc(origin)})") if (acc_text or limit is not None) else \
                  f"<span class=dim>no accepted text yet</span>"
+    if no_budget:
+        width_line = "<span class=dim>not rendered in the game - no width budget</span>"
+    elif limit is not None and not acc_text:
+        width_line = (f"limit {limit}px ({esc(origin)}) - "
+                      "<span class=dim>no accepted text yet</span>")
 
     notes = ""
     if params.get("submitted"):
@@ -2550,11 +2636,11 @@ the Submit button appears below. The API door is
 
     body = f"""
 <p><code>{esc(key)}</code> {status_badge}
-<span class=badge>{esc(fam)}</span> <span class=badge>{esc(surface)}</span>
+{family_link(fam)} <span class=badge>{esc('not rendered' if no_budget else surface)}</span>
 {width_line}</p>
 {notes}{help_html}{stale_note}{blocked_note}{covered_note}
 <h2>source and reference</h2>
-<table>
+<table class=src>
 <tr><th>en (source)</th><td><span class=en>{esc(en_text or '(empty in git - blocked_by_source)')}</span>{alias_note}</td></tr>
 {ref_blocks}
 </table>
@@ -2946,7 +3032,294 @@ def page_about(store, params):
         html_out += "<ul>" + "".join(f"<li>{esc(b[2:])}</li>" for b in bullets) + "</ul>"
     html_out = html_out.replace("(https://github.com/NYRDS/remixed-dungeon)",
                                 '(<a href="https://github.com/NYRDS/remixed-dungeon">the game</a>)')
+    html_out = ('<p>New here? Read the <a href=/help>guide</a> - what a family '
+                'is, how a string reaches the game, what the width line '
+                'means.</p>' + html_out)
     return page("About", html_out)
+
+
+# ---------------------------------------------------------------- guide
+# The plain-language guide for humans (bd opn7, Mike 2026-12-26): what a
+# family is, how a string travels to the game, what the width line means.
+# The terms follow docs/l10n-site-design.md; the examples link live units.
+
+GUIDE_FAMILY_ORDER = ("plain", "template", "agreement_variant", "stored_form",
+                      "plural_family", "gender_token", "legacy_array")
+
+GUIDE_FAMILIES = {
+    "plain": dict(
+        title="Plain text",
+        looks="Wnd_Button_Close, Rat_Info, WndJournal_Levels",
+        what="An ordinary string: a button label, a window title, a line of text. "
+             "What you write is what the player reads.",
+        do="Translate it freely. Keep game markup as it is: <code>_underscores_</code> "
+           "make italic text, <code>[color:text]</code> colors a word, <code>%</code> "
+           "is a literal percent sign.",
+        example=("Wnd_Button_Close", "ru")),
+    "template": dict(
+        title="Sentence with slots",
+        looks="Char_Hit, Accuracy_Decreased",
+        what="A sentence with numbered holes. <code>{0}</code> and <code>{1}</code> are "
+             "filled in by the game: <code>{0} hit {1:obj}</code> becomes "
+             "<i>you hit the rat</i>. A slot may carry a role after a colon "
+             "(<code>{1:obj}</code> = the one being hit) or a counter "
+             "(<code>{0:#Nlg_Points}</code> = a number with the right plural form).",
+        do="Translate the sentence and move the slots wherever your grammar needs "
+           "them, but keep every slot with its own number and role. Never add a slot, "
+           "drop one, or rewrite the part after the colon - the game fills it with "
+           "a grammatical form, not with your words. The <b>check</b> shows sample "
+           "sentences with the slots filled in.",
+        example=("Char_Hit", "ru")),
+    "agreement_variant": dict(
+        title="Agreement variant (verb forms)",
+        looks="Char_Hit_m, Char_Hit_f, Char_Hit_p2",
+        what="A second version of a sentence for a different subject. In Russian the "
+             "hero <i>hit</i> (masculine) or <i>hit</i> (feminine) differently, so "
+             "<code>Char_Hit_m</code> and <code>Char_Hit_f</code> exist next to "
+             "<code>Char_Hit</code>. Endings: <code>_m</code> masculine, <code>_f</code> "
+             "feminine, <code>_n</code> neuter, <code>_pl</code> plural, "
+             "<code>_p2</code> when the hero is addressed as <i>you</i>.",
+        do="Write the sentence so that it agrees with that subject - a real change, "
+           "not a copy of the base sentence. Only languages whose grammar marks the "
+           "difference have these; elsewhere the unit says <b>covered by the base</b> "
+           "and there is nothing to do.",
+        example=("Char_Hit_m", "ru")),
+    "stored_form": dict(
+        title="Stored form (a name in a grammatical case)",
+        looks="Rat_Name_Objective, Skeleton_Name_Objective",
+        what="One grammatical form of a creature's name: <code>Rat_Name</code> is "
+             "<i>rat</i>, <code>Rat_Name_Objective</code> is the form used when "
+             "something is done to the rat - <i>hit the rat</i>. The game picks "
+             "the form a sentence needs, so <code>{0} hit {1:obj}</code> comes "
+             "out right in every language.",
+        do="Start from the name <b>in your language</b>, not from the English "
+           "word: in Russian <i>крыса</i> becomes <i>крысу</i> in this case. The "
+           "page shows the name, its gender and what the case means. Only fill "
+           "a form your language really distinguishes; a form identical to the "
+           "name is refused. This is work for a native speaker.",
+        example=("Rat_Name_Objective", "ru")),
+    "plural_family": dict(
+        title="Plural family (generated)",
+        looks="Nlg_Points_one, Nlg_Points_other (Russian adds _few and _many)",
+        what="The plural forms of a counted word, one key per plural category of the "
+             "language (English has <i>one</i> and <i>other</i>, Russian has four). "
+             "They are produced by a tool from the main sentence and are shown here "
+             "so that the picture is complete.",
+        do="Nothing here - they are generated. If a plural form is wrong, fix the "
+           "counted word in the sentence it comes from; the generator rebuilds the "
+           "family.",
+        example=("Nlg_Points_one", "ru")),
+    "gender_token": dict(
+        title="Gender token (never shown)",
+        looks="Rat_Gender, Albino_Gender",
+        what="One English word - <code>masculine</code>, <code>feminine</code> or "
+             "<code>neuter</code> - that tells the grammar engine how to decline this "
+             "creature's name. The player never sees it, and it is the same in every "
+             "language.",
+        do="Nothing - it is never translated and has no width limit. The gender is "
+           "the same in every language; a translation writes the name's forms to "
+           "match it.",
+        example=("Rat_Gender", "ru")),
+    "legacy_array": dict(
+        title="Legacy array (generated)",
+        looks="BlackCat_Phrases_0, BardSong_1",
+        what="Old-style numbered strings: a set of variants the game picks from by "
+             "number. They exist for the default English strings and for older mods, "
+             "which call them by name.",
+        do="Nothing here in the other languages - modern languages use agreement "
+           "variants for gender and plain keys for everything else.",
+        example=("BlackCat_Phrases_0", "ru")),
+}
+
+GUIDE_SECTIONS = [
+    ("start", "What this site is", [
+        "<p>Every sentence you see in <a href=\"https://github.com/NYRDS/remixed-dungeon\">Remixed Dungeon</a> "
+        "- a button label, a monster's description, a line in the log - is a <b>string</b>. "
+        "The game has about 3,200 of them and speaks 22 languages. This site is where "
+        "those strings are translated: people and translation bots propose texts, discuss "
+        "them, vote, and the accepted text is what the next version of the game ships.</p>",
+        "<p>You do not need an account to read everything. To propose a translation you "
+        "claim a name on the <a href=/identity>identity</a> page - no sign-in, no e-mail.</p>"]),
+    ("flow", "How a string gets translated", [
+        "<ol>",
+        "<li><b>Take work.</b> Open your language on the <a href=/>front page</a> and pick a "
+        "queue - <b>missing</b> (not translated yet), <b>stale</b> (the English text changed "
+        "since the translation was made), <b>contested</b> (people disagree), or "
+        "<b>over budget</b> (a translation is too long for its button or title).</li>",
+        "<li><b>Read the unit.</b> A <b>unit</b> is one string in one language. Its page shows "
+        "the English source, the current translation, other languages you choose as a "
+        "<b>reference</b>, where the game uses the string, and every earlier version.</li>",
+        "<li><b>Write and check.</b> Type your text, press <b>check</b>. The site runs the "
+        "same checks the game's own tools run - slots kept, no wrong-language text, fits the "
+        "space - and shows the result with sample sentences.</li>",
+        "<li><b>Submit.</b> When the check passes, a <b>Submit</b> button appears. Your text "
+        "is stored as a <b>variant</b>: a new version next to the old ones. Nothing is ever "
+        "overwritten or lost.</li>",
+        "<li><b>It becomes the accepted text.</b> A newcomer's proposal waits in the "
+        "moderation queue until a maintainer looks at it. An established member's edit is "
+        "accepted at once. A suggestion anyone made is accepted when it wins a vote.</li>",
+        "<li><b>It ships.</b> Periodically the accepted texts of every language are written "
+        "into the game's source as one commit per language.</li>",
+        "</ol>"]),
+    ("words", "Words you will meet", [
+        "<dl class=terms>",
+        "<dt>string, key</dt><dd>The name of a string in the game's files, e.g. "
+        "<code>Wnd_Button_Close</code>. Keys are English and never change; what changes is "
+        "the text behind them.</dd>",
+        "<dt>unit</dt><dd>One key in one language: <code>Wnd_Button_Close</code> in Russian "
+        "is a unit. The site has one unit per key and language - about 70,000 in all.</dd>",
+        "<dt>source</dt><dd>The English text. It is the starting point for every translation, "
+        "and English itself only takes suggestions, which a maintainer accepts.</dd>",
+        "<dt>reference</dt><dd>Any other language you like to work from - Russian, Ukrainian, "
+        "German... - shown next to the English on the unit page. Choose it in the "
+        "<code>ref</code> field of the address or the <b>from</b> field of the form.</dd>",
+        "<dt>variant</dt><dd>One proposed text of a unit, with its author, date and check "
+        "result. A unit keeps all its variants; one of them is <b>accepted</b>.</dd>",
+        "<dt>identity</dt><dd>Your name on the site and the secret token that goes with it. "
+        "Keep the token: it is your signature.</dd>",
+        "<dt>maintainer</dt><dd>The people who run the site. They review newcomers, accept "
+        "or reject proposals with a reason, and fix limits that are set wrong.</dd>",
+        "<dt>karma</dt><dd>Points earned when your text is accepted (1 to 3 depending on how "
+        "hard the string was). Lost only when a maintainer marks a text as vandalism or "
+        "clearly wrong. A proposal that is simply not chosen costs nothing.</dd>",
+        "<dt>standing</dt><dd>How far your account has got: <b>pending</b> (new - proposals "
+        "wait for review, votes are shown but not counted), <b>vetted</b> (edits apply at "
+        "once, votes count), <b>flagged</b> (proposals stay in the queue). You become vetted "
+        "at your first review.</dd>",
+        "</dl>"]),
+    ("families", "What is a family?",
+        ["<p>A <b>family</b> is the <i>kind</i> of string - what part it plays in the game. "
+         "Most strings are plain text, but the game also builds sentences on the fly, and "
+         "for that it needs pieces that are not texts in the usual sense: slots, verb forms "
+         "for different subjects, a name in a grammatical case, a plural form, a gender "
+         "marker. Each kind has its own rules, so the site checks and guides each one "
+         "differently.</p>",
+         "<p>The family is written on every unit page as a small label next to the key, and "
+         "the <b>missing by family</b> table on your language's page says how much work of "
+         "each kind is left. If a string puzzles you, look at its family first.</p>"]),
+    ("states", "The state of a unit", [
+        "<dl class=terms>",
+        "<dt>missing</dt><dd>No translation yet - this is the main work queue.</dd>",
+        "<dt>accepted</dt><dd>The text the game ships.</dd>",
+        "<dt>stale</dt><dd>The English source changed after the translation was accepted. "
+        "The old text still ships; check whether it needs an update.</dd>",
+        "<dt>contested</dt><dd>Someone downvoted the accepted text. The unit page shows the "
+        "accepted text and the leading alternative side by side until the vote settles.</dd>",
+        "<dt>covered</dt><dd>Nothing to translate here: the base sentence already covers this "
+        "unit in your language. Not counted as work.</dd>",
+        "<dt>generated</dt><dd>Made by a tool, never typed by hand - plural families, gender "
+        "tokens, legacy arrays.</dd>",
+        "<dt>blocked by source</dt><dd>The English text is empty or missing, so the unit "
+        "waits until the source exists. It stays out of every queue.</dd>",
+        "</dl>",
+        "<p>A <b>variant</b> has its own state: <b>proposed</b> (waiting), <b>accepted</b>, "
+        "or <b>withdrawn</b> (taken back by its author, kept in the history).</p>"]),
+    ("width", "The width line: <code>width 84.2px / limit 110px</code>",
+        ["<p>The game draws text with a small bitmap font inside controls of a fixed size. "
+         "A label that is too long is <i>cut off</i>; the site therefore measures every "
+         "text in that font and compares it with the space the string has to fit in. The "
+         "unit page shows the measurement of the accepted text and of each variant as a "
+         "small bar.</p>",
+         "<dl class=terms>",
+         "<dt>the number of pixels</dt><dd>How wide the text is when drawn, at the game's "
+         "base font size. It depends on the language: the same sentence is wider in German "
+         "than in English, and Chinese glyphs are twice as wide as Latin letters.</dd>",
+         "<dt>the limit</dt><dd>The space available. Where it comes from is written in "
+         "brackets after it:</dd>",
+         "<dt>measured</dt><dd>The game itself reported how much room this exact string's "
+         "control gives it. The most reliable kind. When the control wraps text onto a new "
+         "line, the limit is a line count instead: your text may use as many lines as the "
+         "English one.</dd>",
+         "<dt>declared</dt><dd>A maintainer set it by hand, usually after a wrong automatic "
+         "guess was reported.</dd>",
+         "<dt>derived</dt><dd><b>A guess from the key's name</b>: a key ending in "
+         "<code>_Title</code> is taken for a window title (150 px), <code>Wnd_Button_*</code> "
+         "for a button (110 px), <code>_Desc</code> or <code>_Info</code> for a description "
+         "that may wrap (no fixed limit, at most 1.6 times the English width), anything else "
+         "for a short label (130 px). The guess is wrong now and then - a sentence like "
+         "<code>Char_Hit</code> is not a label. If the English source itself is over the "
+         "limit, that is a sign the limit is wrong: your text is then accepted with a "
+         "warning, and a maintainer fixes the limit rather than you shortening the text.</dd>",
+         "<dt>no budget</dt><dd>Keys the game never shows - gender tokens - have no width "
+         "limit at all. A free-flowing description has no fixed limit either, only the "
+         "1.6-times rule.</dd>",
+         "</dl>",
+         "<p>What happens when a text is over the limit: on a button, tab, title or label "
+         "the check <b>refuses</b> the text, because the game would cut it off. On a "
+         "description or a log line the text is <b>accepted with a warning</b> - the game "
+         "wraps it - and a maintainer looks at it. The <b>over budget</b> queue lists "
+         "accepted translations that are too long.</p>"]),
+    ("votes", "Votes, edits and suggestions", [
+        "<ul>",
+        "<li>Everyone may <b>propose</b>. A proposal by a new (<b>pending</b>) account waits "
+        "for review; by a <b>vetted</b> account it is accepted at once as an edit, unless "
+        "the check reported a warning - then it waits like the others.</li>",
+        "<li>Anyone may <b>vote</b> on a variant with the +1 / -1 buttons next to it. Votes "
+        "of pending accounts are shown but do not count until the account is vetted.</li>",
+        "<li>A variant with <b>+2 from two different people</b> and no downvote in the last "
+        "48 hours becomes the accepted text.</li>",
+        "<li>A <b>downvote on the accepted text</b> marks the unit contested: people see the "
+        "arguments and the alternatives. If no alternative wins within 7 days, the unit "
+        "returns to accepted, and the dispute stays in the history.</li>",
+        "<li>You may <b>withdraw</b> your own proposal at any time.</li>",
+        "<li>English is special: everyone, maintainers included through the site, only "
+        "<b>suggests</b>; a maintainer accepts. English is the source every other language "
+        "translates from, so it changes carefully.</li>",
+        "</ul>"]),
+    ("tips", "Short checklist before you submit", [
+        "<ul>",
+        "<li>Keep every <code>{0}</code>, <code>{1}</code> slot with its own number; keep "
+        "what follows the colon unchanged.</li>",
+        "<li>Keep markup: <code>_italic_</code>, <code>[color:text]</code>, a double "
+        "<code>%</code> for a percent sign.</li>",
+        "<li>Use the <b>reference</b> column and the <b>usage</b> list: the same word should "
+        "mean the same thing everywhere. The <a href=/glossary>glossary</a> collects the "
+        "terms that are decided.</li>",
+        "<li>Press <b>check</b> and read the sample sentences under your text - they show "
+        "the sentence as the player will see it, with real names and numbers.</li>",
+        "<li>Leave a note when your choice needs an explanation, and discuss on the unit "
+        "page rather than over-voting.</li>",
+        "<li>Grammar forms (agreement variants, stored forms) are for native speakers. If "
+        "you are not sure, skip them - someone else will do them.</li>",
+        "</ul>",
+        "<p>Translation bots and other programs use the same site through an API; their "
+        "instructions are in <a href=/llms.txt>llms.txt</a> and <a href=/AGENTS.md>AGENTS.md</a>.</p>"]),
+]
+
+
+def family_card(fam):
+    f = GUIDE_FAMILIES[fam]
+    key, lang = f["example"]
+    return f"""<div class=card id=family-{fam}>
+<h3>{f['title']} <span class=badge>{fam}</span></h3>
+<p class=rt>looks like <code>{f['looks']}</code></p>
+<p>{f['what']}</p>
+<p><b>What you do:</b> {f['do']}</p>
+<p class=rt><a href=/unit?key={key}&lang={lang}>Open the example {key}</a></p>
+</div>"""
+
+
+def page_help(store, params):
+    """GET /help - the guide for humans (bd opn7). Plain language, the
+    families with live examples, what the width line means; the anchor of a
+    section is its id, so a unit page can link to its own family."""
+    fams = set(r["family"] for r in store.q("SELECT DISTINCT family FROM keys"))
+    toc = "".join(f'<li><a href=#{i}>{esc(t)}</a></li>' for i, t, _ in GUIDE_SECTIONS)
+    out = [f"<p class=dim>On this page: <a href=#words>words</a>, "
+           f"<a href=#families>what is a family</a>, "
+           f"<a href=#states>unit states</a>, "
+           f"<a href=#width>the width line</a>, "
+           f"<a href=#votes>votes</a>, <a href=#tips>checklist</a> - "
+           f"or read it from the top.</p>"]
+    for sid, title, paras in GUIDE_SECTIONS:
+        out.append(f'<h2 id={sid}>{esc(title)}</h2>' + "".join(paras))
+        if sid == "families":
+            out.append('<div class=cards>')
+            for fam in GUIDE_FAMILY_ORDER:
+                if fam in fams:
+                    out.append(family_card(fam))
+            out.append("</div>")
+    return page("Guide", "".join(out), subtitle="how this site works, in plain words")
 
 
 def page_api_docs(store, params):
@@ -3020,13 +3393,18 @@ Propose, compare, vote; the accepted state is exported to the game repo.
 
 Every read endpoint answers `?format=json` (also `Accept: application/json`) -
 including the HTML pages (/work, /unit, /keys, /lang/<x>, /activity, /review,
-/leaderboard, /glossary, /identity, /search) and the errors. Writes are GETs
+/leaderboard, /glossary, /identity, /search, /help) and the errors.
+/help is the plain-language guide for humans (what the key families are, unit
+states, votes, what the width budget means); ?format=json returns its
+sections. Writes are GETs
 with `request_id` (a retry returns the original answer and does not spend the
 rate limit). POST /mcp is a real MCP endpoint (initialize, tools/list,
 tools/call; the bare method names still work as an alias; notifications
 answer 202).
 Generated families (plural families, gender tokens, legacy arrays) are
-read-only; stored forms and agreement variants go through the guided
+read-only (`family=generated` on /api/keys selects the three); gender tokens
+are never shown by the game, so they carry no width budget (surface "token",
+budget.limit null, origin "not_rendered") and take no proposals; stored forms and agreement variants go through the guided
 mode (`mode=stored_form|agreement`). Agreement variants exist only where the
 locale's grammar marks the shape (_m/_f/_n in ru/uk/pl, _f in ar/he, _p2 in
 the person-conjugating languages) - the rest are covered.
@@ -3036,7 +3414,9 @@ the person-conjugating languages) - the rest are covered.
 - GET /api/keys?q=&lang=&family=&surface=&limit=&offset= - the whole key
   inventory, paginated and searchable: every key (work, accepted, generated,
   read-only) with family, surface, the game context of its shape and, with
-  lang=, that locale's unit status.
+  lang=, that locale's unit status. family= a family name or `generated`
+  (= plural_family + gender_token + legacy_array); budget_limit is null for
+  keys without a fixed limit and for never-rendered keys.
 - GET /api/search?q=<text>&lang=<locale> - FTS over keys, EN text, the
   locale text AND pending proposals (rows carry status/author).
 - GET /api/leaderboard - identities by karma. GET /api/identity_view - who
@@ -3129,11 +3509,15 @@ OPENAPI = {
                                    "schema": {"type": "string", "enum": ["1"]}},
                                   {"name": "limit", "in": "query", "schema": {"type": "integer"}}],
                               "responses": {"200": {"description": "units"}}}},
+        "/help": {"get": {"summary": "The plain-language guide for humans: what the key families are, unit states, votes, the width budget",
+                           "responses": {"200": {"description": "HTML guide; its sections as JSON with format=json"}}}},
         "/api/keys": {"get": {"summary": "The whole key inventory, paginated and searchable",
                               "parameters": [
                                   {"name": "q", "in": "query", "schema": {"type": "string"}},
                                   {"name": "lang", "in": "query", "schema": {"type": "string"}},
-                                  {"name": "family", "in": "query", "schema": {"type": "string"}},
+                                  {"name": "family", "in": "query",
+                                   "description": "a family name, or generated = plural_family + gender_token + legacy_array",
+                                   "schema": {"type": "string"}},
                                   {"name": "surface", "in": "query", "schema": {"type": "string"}},
                                   {"name": "status", "in": "query", "schema": {"type": "string"}},
                                   {"name": "limit", "in": "query", "schema": {"type": "integer"}},
@@ -3545,6 +3929,14 @@ def page_json(store, path, params, ident):
         return {"locale": r, "recent_activity": [dict(e) for e in recent]}
     if path == "/about":
         return {"about": ABOUT_TEXT.strip()}
+    if path == "/help":
+        # the guide as data: section ids/titles + the text without markup
+        return {"guide": [{"id": i, "title": esc(t), "html": "".join(p)}
+                          for i, t, p in GUIDE_SECTIONS],
+                "families": {f: {"title": GUIDE_FAMILIES[f]["title"],
+                                 "looks_like": GUIDE_FAMILIES[f]["looks"],
+                                 "example_key": GUIDE_FAMILIES[f]["example"][0]}
+                             for f in GUIDE_FAMILY_ORDER}}
     if path == "/ledger":
         name = params.get("identity", "")
         if not name:
@@ -3781,6 +4173,8 @@ async def main():
         return h(page_glossary(store, params))
     if path == "/about":
         return h(page_about(store, params))
+    if path == "/help":
+        return h(page_help(store, params))
     if path == "/api-docs" or path == "/api/":
         return h(page_api_docs(store, params))
     if path == "/search":
@@ -4372,6 +4766,12 @@ def main():
     Handler.path_prefix = args.path_prefix
     ensure_search_index(store)
     migrate_agreement_profile(store)
+    # keys imported before the rule carry a derived budget on gender tokens
+    with store.write() as mc:
+        mc.execute(
+            "UPDATE keys SET surface='token', budget_limit=NULL, budget_hard=0,"
+            " budget_origin='not_rendered' WHERE family='gender_token'"
+            " AND budget_origin!='not_rendered'")
 
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     srv.daemon_threads = True

@@ -87,6 +87,18 @@ RATIO_LIMIT = 1.6
 
 GENDER_VALUES = {"feminine", "masculine", "neuter"}
 
+# Families the game never draws as text: a gender token is read by the grammar
+# engine to decline a name, no player sees the string. Such a key has no width
+# budget at all - a limit on it would describe a control that does not exist
+# (bd 1cr9, Mike 2026-12-26).
+NOT_RENDERED = ("gender_token",)
+NOT_RENDERED_BUDGET = ("token", None, False, "not_rendered")
+
+
+def not_rendered(key):
+    """True for a key whose value the game never shows (no width budget)."""
+    return nlg_keys.classify(key, {}) in NOT_RENDERED
+
 
 def surface_of(key, en_value):
     for rx, surface, limit, hard in SURFACE_RULES:
@@ -102,7 +114,10 @@ def budget_for(key, en_value, declared=None):
     override of the derived budget: a (limit, hard) pair, a (surface, limit,
     hard) triple when the surface class itself is overridden (bd rfm2: a
     'Title' key that is really a scene description), or a (surface, limit,
-    hard, "measured") quadruple from the text-metrics sweep."""
+    hard, "measured") quadruple from the text-metrics sweep.
+    A key the game never renders has no budget, declared or not."""
+    if not_rendered(key):
+        return NOT_RENDERED_BUDGET
     surface = surface_of(key, en_value)
     if declared is not None:
         if len(declared) == 4:   # a measured budget names its own origin
@@ -457,6 +472,8 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None):
     if width_fn is None:
         return
     surface, limit, hard, origin = budget_for(key, en_value or "", declared)
+    if origin == "not_rendered":
+        return
     if origin == "measured" and not hard and limit:
         # a wrapping control measured live: its limit is the wrap width, and
         # a text wider than that simply takes another line - so the budget
