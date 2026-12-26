@@ -199,7 +199,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Badges_Yasd">Chết vì lửa, độc, khí độc &amp;amp; đói</string>
     <string name="Badges_Yog_Slain">Yog-Dzewa đã bị tiêu diệt</string>
     <string name="Bag_ACOpen">MỞ</string>
-    <string name="Bandit_Desc">Các tầng sâu của hầm ngục luôn là nơi trú ẩn cho mọi loại tội phạm. Không phải ai cũng có thể giữ vững tinh thần trong những thời gian dài xa ánh sáng ban ngày. Lâu nay, những tên cướp và kướp điên loạn này đã quên mất họ là ai và tại sao họ cướp bóc. Kẻ cướp này dường như đã bôi một thứ gì đó lên chiếc匕 của hắn!</string>
+    <string name="Bandit_Desc">Các tầng sâu của hầm ngục luôn là nơi trú ẩn cho mọi loại tội phạm. Không phải ai cũng có thể giữ vững tinh thần trong những thời gian dài xa ánh sáng ban ngày. Lâu nay, những tên cướp và kướp điên loạn này đã quên mất họ là ai và tại sao họ cướp bóc. Kẻ cướp này dường như đã bôi một thứ gì đó lên chiếc dao găm của hắn!</string>
     <string name="Bandit_Gender">masculine</string>
     <string name="Bandit_Name">tên cướp điên</string>
     <string name="Bandit_Name_Objective">kẻ cướp điên loạn</string>
@@ -244,7 +244,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BishopNPC_Name_Objective">giám mục</string>
     <string name="BishopQuest_1_1_Epilogue">Chúa ban phước cho con, con yêu quý — những kẻ chết không yên nghỉ ngơi yên giấc hôm nay nhờ con. Nhưng dịch bệnh của kẻ bất tử đi sâu hơn xương cốt. Hãy quay lại gặp ta khi con sẵn sàng cho thử thách tiếp theo, và hãy nhận bình thuốc này cho vết thương của con.</string>
     <string name="BishopQuest_1_1_InProgress">Bạn đã an táng %1$d trong %2$d xác sống, con ạ. Hãy tiếp tục.</string>
-    <string name="BishopQuest_1_1_Prologue">Các kẻ chết từ chối an nghỉ, con ạ. Xương cốt đi lại trong hành lang tù, và những thứ thối rữa bò ra từ thành chết. Cho mười具 xác sống an nghỉ, và ta sẽ biết niềm tin của con là chân chính.</string>
+    <string name="BishopQuest_1_1_Prologue">Các kẻ chết từ chối an nghỉ, con ạ. Xương cốt đi lại trong hành lang tù, và những thứ thối rữa bò ra từ thành chết. Cho mười xác sống an nghỉ, và ta sẽ biết niềm tin của con là chân chính.</string>
     <string name="BishopQuest_2_1_Epilogue">Ách, tinh túy của mặt trời... Nhàng hương sẽ lại làm cho không khí trong nhà thờ này ngọt ngào. Sự tận tụy của con làm ấm lòng ông già này. Hãy nhận bình thuốc này — chính ta đã tự điều chế.</string>
     <string name="BishopQuest_2_1_InProgress">Hãy mang cho ta _ba hạt sungrass_, con ơi. Bàn thờ đang chờ đợi.</string>
     <string name="BishopQuest_2_1_Prologue">Trước khi ta có thể truyền cho ngươi những bí mật của chức linh, bàn thờ phải được chuẩn bị. Hãy mang cho ta _ba hạt giống sungrass_ — tinh túy vàng của chúng tạo nên loại hương thượng hạng nhất.</string>
@@ -305,11 +305,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Blacksmith_Blood1">Này, con người! Muốn giúp đỡ à? Cầm lấy cái cuốc này và _giết một con dơi_ bằng nó, ta cần máu nó trên đầu. Ý ngươi là sao, ta sẽ trả thế nào? Đồ tham lam...\nĐược rồi, được rồi, ta không có tiền, nhưng ta có thể rèn cho ngươi. Hãy coi mình may mắn, ta là thợ rèn duy nhất quanh đây.</string>
     <string name="Blacksmith_Completed">Ôi, bạn đã quay lại... Muộn còn hơn không.</string>
     <string name="Blacksmith_Desc">Người thợ rèn trogl này trông giống như tất cả trogl: hắn cao và gầy, da hắn giống đá cả về màu lẫn kết cấu. Người thợ rèn trogl đang bận rộn với những công cụ nhỏ một cách không cân xứng.</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_GetLost">Tôi đang bận. Cút đi!</string>
     <string name="Blacksmith_Gold1">Này người! Muốn làm việc hữu ích chứ? Lên cái cuốc này và đào cho ta ít _khoáng vàng đen_, _15 miếng_ là đủ rồi. Cái gì? Như thế nào mà ta trả tiền? Ngươi tham lam...\nỪ, ừ, ta không có tiền trả, nhưng ta có thể làm đồ sắt cho ngươi. Coi ngươi may mắn, ta là thợ rèn duy nhất ở đây.</string>
     <string name="Blacksmith_LooksBetter">{0} của bạn trông tốt hơn bây giờ</string>
     <string name="Blacksmith_Name">thợ rèn troll</string>
-    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Bạn đang đùa tôi sao? Cái cuốc của tôi đâu rồi?!</string>
     <string name="Blacksmith_Txt3">Kháng kim. 15 mảnh. Thật sự, có khó lắm sao?</string>
     <string name="Blacksmith_Txt4">Tôi đã nói tôi cần máu dơi trên cái rào. Nhanh lên nào!</string>
@@ -418,11 +418,11 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Caves_TileWater">Nước lạnh buốt.</string>
     <string name="Challenges_Descriptions_0">Thức ăn và nước đã lâu bị hỏng, khiến mọi phiêu lưu gia phát điên vì suy nghĩ về cái chết do sợ hãi và đói khát. Chế độ ăn uống của bạn có giúp bạn sống sót đủ lâu không?</string>
     <string name="Challenges_Descriptions_1">Tấn công là phòng thủ tốt nhất. Theo những lời dạy này, bạn đi vào hầm ngục, với đức tin là người bảo vệ mạnh mẽ nhất cho cơ thể bạn.</string>
-    <string name="Challenges_Descriptions_2">Là một tín徒 của sự hồi phục tự nhiên của cơ thể bình thường, bạn luôn cảnh giác với những loại thuốc có tác dụng chữa bệnh. Thà phòng còn hơn chữa!</string>
+    <string name="Challenges_Descriptions_2">Là một tín đồ của sự hồi phục tự nhiên của cơ thể bình thường, bạn luôn cảnh giác với những loại thuốc có tác dụng chữa bệnh. Thà phòng còn hơn chữa!</string>
     <string name="Challenges_Descriptions_3">Vùng đất xung quanh hầm ngục đã lâu bị ác ý xâm nhiễm, ngăn cản sự nảy mầm của hạt giống cho các loại thảo mộc và thực vật. Ai biết được còn bao lâu nữa cây cối cuối cùng sẽ ngừng tồn tại trên vùng đất hoang tàn này.</string>
     <string name="Challenges_Descriptions_4">Một hiện diện tà ác đang ẩn nấp trong tâm trí của tất cả sinh vật trong hầm ngục, khiến chúng nhận thức được những sự kiện xảy ra với nhau.</string>
     <string name="Challenges_Descriptions_5">Thứ đầu tiên đến cùng với cái ác là một màn sương mù dày đặc và không thể xuyên qua, khiến việc định hướng rõ ràng trong những hành lang vô tận của ngục tối gần như không thể.</string>
-    <string name="Challenges_Descriptions_6">Nghệ thuật cổ xưa đọc chữ rune bị cấm và bị tránh xa tận răng, do lời nguyền ban cho mỗi cuốn巻轴 nào tìm đường vào hầm ngục hay khu vực xung quanh.</string>
+    <string name="Challenges_Descriptions_6">Nghệ thuật cổ xưa đọc chữ rune bị cấm và bị tránh xa tận răng, do lời nguyền ban cho mỗi cuộn giấy nào tìm đường vào hầm ngục hay khu vực xung quanh.</string>
     <string name="Challenges_Descriptions_7">Bạn đã quen với việc rằng sở hữu và sử dụng vũ khí là sai về mặt đạo đức, nhưng còn gì khác có thể bảo vệ bạn khỏi những sinh vật lang thang dưới đây?</string>
     <string name="Challenges_Descriptions_8">Hành trình của bạn sẽ bắt đầu ở hố ga đen tối và nguy hiểm của thành phố, với lối duy nhất ra mặt đất bị chặn. Để tr tình trạng tồi tệ hơn, bạn chỉ có thể sử dụng trang bị tìm thấy trong ngục. Với tài nguyên và trang bị giới hạn, sự sống còn của bạn sẽ phụ thuộc vào kỹ năng và chiến lược của bạn.</string>
     <string name="Challenges_Descriptions_9">Phương thuốc \'chữa bệnh\' mới nhất của Bác sĩ Dịch hạch đã xóa sạch trí nhớ không gian của bạn. Bạn không thể nhớ bất cứ thứ gì ngoài tầm nhìn trực tiếp.</string>
@@ -883,8 +883,8 @@ by drazool from reddit</string>
     <string name="GasImmuneBuff_Name">Miễn dịch khí gas</string>
     <string name="Ghost_Defense">né tránh</string>
     <string name="Ghost_Desc">Ma gần như không thể nhìn thấy. Nó trông như một đốm ánh sáng mờ vô hình với một khuôn mặt buồn bã.</string>
-    <string name="Ghost_Name">ma buồn</string>
     <string name="Ghost_Gender">masculine</string>
+    <string name="Ghost_Name">ma buồn</string>
     <string name="Ghost_Name_Objective">ma</string>
     <string name="Ghost_Rat1">Chào ngươi, người phiêu lưu... Trước đây ta giống như ngươi - mạnh mẽ và tự tin... Và bây giờ ta đã chết... Nhưng ta không thể rời khỏi nơi này... Chưa cho đến khi ta được trả thù... Hãy giết con _chuột hôi thối_, đã cướp đi cuộc đời ta...</string>
     <string name="Ghost_Rat2">Làm ơn... Giúp tôi... Tiêu diệt quái vật kia...</string>
@@ -955,7 +955,7 @@ by drazool from reddit</string>
     <string name="Halls_TileHighGrass">Nấm than hồng</string>
     <string name="Halls_TileStatue">Cột</string>
     <string name="Halls_TileWater">Dung nham lạnh</string>
-    <string name="Haste_Info">Thần Tốc cho phép người thi triển di chuyển với tốc độ cực độ, khiến mọi thứ xung quanh dường như tĩnh止. Việc di chuyển với tốc độ như vậy tiêu tốn rất nhiều năng lượng nên chỉ có thể duy trì trong một thời gian ngắn.\n\nCác bậc thầy thành thạo có thể duy trì trạng thái Thần Tốc lâu hơn.</string>
+    <string name="Haste_Info">Thần Tốc cho phép người thi triển di chuyển với tốc độ cực độ, khiến mọi thứ xung quanh dường như tĩnh chỉ. Việc di chuyển với tốc độ như vậy tiêu tốn rất nhiều năng lượng nên chỉ có thể duy trì trong một thời gian ngắn.\n\nCác bậc thầy thành thạo có thể duy trì trạng thái Thần Tốc lâu hơn.</string>
     <string name="Haste_Name">Tốc Độ Cực Nhanh</string>
     <string name="Heal_Cast">{0} đã được chữa trị.</string>
     <string name="Heal_Info">Một phép thuật khá hữu ích trong ngục, phải không?</string>
@@ -980,13 +980,13 @@ by drazool from reddit</string>
     <string name="HeartOfDarkness_Info">Trái tim đen nhịp đập của Thần Gian Dối.</string>
     <string name="HeartOfDarkness_Name">Trái tim của bóng tối</string>
     <string name="Hedgehog_Desc">Chú nhím đó có vẻ lo lắng.</string>
+    <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Tôi đến muộn, tôi đến muộn kinh khủng...</string>
     <string name="Hedgehog_Info1">Cậu có đang tìm chú Gấu không?</string>
     <string name="Hedgehog_Info2">Con ngựa thế nào, ở đó, trong sương mù?</string>
     <string name="Hedgehog_Info3">Bạn có thích trà với mứt mâm xôi không?</string>
     <string name="Hedgehog_Info4">Nhận cái bánh này</string>
     <string name="Hedgehog_Name">nhím</string>
-    <string name="Hedgehog_Gender">masculine</string>
     <string name="HeroClass_Doctor">Bác Sĩ Dịch Hạch</string>
     <string name="HeroClass_Elf">yêu tinh</string>
     <string name="HeroClass_ElfPerks_0">Yêu tinh bắt đầu với 15 điểm Sức khỏe và 9 điểm Sức mạnh.</string>
@@ -1151,19 +1151,19 @@ by drazool from reddit</string>
     <string name="Ignite_Info">Đốt ô được chọn. Có thể dùng để đốt cỏ, nhân vật và vật thể.</string>
     <string name="Ignite_Name">Đốt Cháy</string>
     <string name="ImpShopkeeper_Desc">Quỷ nhỏ là những loài quỷ thấp kém. Chúng không nổi bật về sức mạnh hay tài năng phép thuật. Nhưng chúng khá thông minh và hòa đồng, và nhiều quỷ nhỏ thích sống và kinh doanh cùng những người không phải quỷ.</string>
+    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="ImpShopkeeper_Greetings">Xin chào, bạn!</string>
     <string name="ImpShopkeeper_Name">imp tham vọng</string>
-    <string name="ImpShopkeeper_Gender">masculine</string>
     <string name="Imp_Cya">Hẹn gặp lại, %s!</string>
     <string name="Imp_Defense">đã né</string>
     <string name="Imp_Desc">Imp là những con quỷ cấp thấp. Chúng không nổi bật về sức mạnh hay tài năng phép thuật, nhưng lại khá thông minh và dễ gần. Nhiều imp thích sống giữa những người không phải quỷ.</string>
+    <string name="Imp_Gender">masculine</string>
     <string name="Imp_Golems1">Bạn có phải là một nhà thám hiểm không? Tôi thích các nhà thám hiểm! Bạn luôn có thể tin vào họ nếu cần giết thứ gì đó. Tôi nói đúng không? Vì tiền thưởng đấy ;)\nTrong trường hợp của tôi thì _golem_ là thứ cần bị giết. Bạn thấy đấy, tôi sẽ bắt đầu một công việc nhỏ ở đây, nhưng những con golem ngu ngốc này thật tệ cho việc làm ăn! Rất khó để đàm phán với những đống đá lang thang, chết tiệt chúng! Vì vậy, xin hãy giết... nói rằng _6 con_ và phần thưởng sẽ là của bạn.</string>
     <string name="Imp_Golems2">Chuyến săn bắn golem của bạn thế nào rồi?</string>
     <string name="Imp_Hey">Pst, %s!</string>
     <string name="Imp_Monks1">Bạn có phải là phiêu lưu gia? Tôi yêu thích những phiêu lưu gia! Bạn luôn có thể dựa vào họ khi cần giết cái gì đó. Đúng không? Dĩ nhiên là phải trả tiền ;)\nTrong trường hợp của tôi là _mönk_ cần bị tiêu diệt. Các bạn thấy, tôi định mở một chút kinh doanh ở đây, nhưng những kẻ điên khùng này không mua gì cả và sẽ làm hoảng sợ khách khác. Vậy hãy giúp tôi tiêu diệt... nói là _8 người_ và phần thưởng sẽ thuộc về bạn.</string>
     <string name="Imp_Monks2">Ôi, bạn vẫn còn sống! Tôi biết rằng kung-fu của bạn mạnh hơn ;) Chỉ đừng quên nhặt những tín chỉ của các nhà sư này.</string>
     <string name="Imp_Name">imp tham vọng</string>
-    <string name="Imp_Gender">masculine</string>
     <string name="IncendiaryDart_Gender">masculine</string>
     <string name="IncendiaryDart_Info">Đầu nhọn của mỗi phi tiêu này được thiết kế để ghim vào mục tiêu trong khi các hợp chất không ổn định buộc dọc theo chiều dài của nó bùng nổ thành những ngọn lửa rực rỡ.</string>
     <string name="IncendiaryDart_Name">phi tiêu phóng hỏa</string>
@@ -1236,6 +1236,7 @@ by drazool from reddit</string>
     <string name="KindOfBow_SelectArrowKind">Tôi nên dùng loại tên nào?</string>
     <string name="KindOfWeapon_EquipCursed">bạn nhăn mặt khi nắm chặt vô thức {0:obj} của mình</string>
     <string name="KingArchive_Description">Một cái giá sách nặng nề sau một tấm màn mỏng. Các cuốn sách đều là của người lùn - và một trong chúng rung lên khẽ khi bạn quay đi.</string>
+    <string name="KingArchive_Emptied">Chỉ còn lại các sơ đồ gia phả lùn và sổ kế toán thuế.</string>
     <string name="KingArchive_Looted">Phía sau những quyển sách do lùn viết, bạn tìm thấy Sách Lễ Nghi.</string>
     <string name="KingArchive_Name">kho lưu trữ của nhà vua</string>
     <string name="King_Defense">chặn</string>
@@ -1369,6 +1370,7 @@ by drazool from reddit</string>
     <string name="LibrarianQuest_4_Retired">*Thư viện yên tĩnh hơn bây giờ. Cái bàn quen thuộc đã được dọn sạch; những ngọn đèn ở tầng trên đã tắt.*\nGiám mục giờ giữ những gì từng thuộc về ta. Hãy đọc trong sự bình yên, anh hùng - một số câu chuyện kết thúc tốt đẹp hơn so với cách chúng bắt đầu.</string>
     <string name="LibrarianQuest_4_Waiting">Chưa, chưa... nghiên cứu của ta cần thời gian để chín muồi, và danh tiếng của ngươi cũng vậy. Hãy quay lại khi núi ngừng rung chuyển - danh tiếng của kẻ đập vỡ thỏi đất đã lan đến tận đây.</string>
     <string name="LibrarianTimer_Info">Yêu cầu mới nhất của thư ký già đang hình thành ở đâu đó trong thư viện - và danh tiếng của bạn vẫn đang lan tỏa. Hãy kiên nhẫn chờ đợi.</string>
+    <string name="LibrarianTimer_Name">Nghiên Cứu Chín Muồi</string>
     <string name="Librarian_Upstairs_Sealed">Đường lên bị phong ấn - thư ký già giữ chìa khóa, và giá của ông ấy là một ơn huệ.</string>
     <string name="LibraryBook_Description">Cuốn sách này thực sự khổng lồ. Nó chứa đựng tất cả kiến thức mà các phiêu lưu gia đã khám phá và mang về từ ngục tối.</string>
     <string name="LibraryBook_Name">Sách thư viện</string>
@@ -1686,6 +1688,7 @@ by drazool from reddit</string>
     <string name="PlateArmor_Name">áo giáp tấm</string>
     <string name="PlayerId_bindCap">Ba thiết bị đã được liên kết với trạng thái này. Gửi từ \&quot;unbind\&quot; trong tin nhắn cho tác giả, sau đó kiểm tra lại.</string>
     <string name="PlayerId_copied">Đã sao chép mã.</string>
+    <string name="PlayerId_copy">Sao chép mã</string>
     <string name="PlayerId_desc">ID người chơi liên kết trạng thái người ủng hộ của bạn với thiết bị này. Gửi mã này trong tin nhắn cho tác giả, sau đó nhấn Kiểm tra.</string>
     <string name="PlayerId_done">Xong! Quảng cáo bị tắt cho đến %s.</string>
     <string name="PlayerId_failed">Không thể kiểm tra mã. Vui lòng kiểm tra kết nối internet và thử lại.</string>
@@ -1694,6 +1697,7 @@ by drazool from reddit</string>
     <string name="PlayerId_noBinding">Chưa có trạng thái hoạt động nào được liên kết với mã này. Nếu bạn vừa gửi mã, hãy đợi một chút và kiểm tra lại.</string>
     <string name="PlayerId_noConnection">Không thể kết nối đến dịch vụ xác minh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
     <string name="PlayerId_row">ID Người Chơi</string>
+    <string name="PlayerId_title">ID Người Chơi</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Một giọt chất độc chết người lấp lánh trên đầu mũi tên này.</string>
     <string name="PoisonArrow_Name">mũi tên độc</string>
@@ -1703,6 +1707,7 @@ by drazool from reddit</string>
     <string name="Poison_Name_0">Độc %s</string>
     <string name="Poison_Name_1">%s Độc</string>
     <string name="Poison_Name_2">Độc %s</string>
+    <string name="PolishedMonocle_Info">Một chiếc kính đơn được mài tỉ mỉ, niềm tự hào của thủ thư. Đưa lên trước kệ sách, nó không chỉ tiết lộ các codex mà còn cả những cuộn giấy kẹp giữa các trang, dù không bao giờ là những cuốn mạnh nhất.</string>
     <string name="PortalExit_Desc">Cổng dịch chuyển này sẽ đưa bạn đến tầng đầu tiên của %s.</string>
     <string name="PortalExit_Desc_IceCaves">Hang băng</string>
     <string name="PortalExit_Desc_Necropolis">Nghĩa địa</string>
@@ -2130,8 +2135,8 @@ by drazool from reddit</string>
     <string name="Shopkeeper_Buy">Chọn vật phẩm để mua</string>
     <string name="Shopkeeper_BuyPrompt">Để tôi xem hàng hóa của bạn</string>
     <string name="Shopkeeper_Desc">Người đàn ông này trông giống như một thương nhân ở khu thương mại thành phố lớn hơn là ở hang động. Giá cả của anh ấy giải thích vì sao anh ấy thích làm ăn ở đây.</string>
-    <string name="Shopkeeper_Name">Người bán hàng</string>
     <string name="Shopkeeper_Gender">masculine</string>
+    <string name="Shopkeeper_Name">Người bán hàng</string>
     <string name="Shopkeeper_Sell">Chọn một vật phẩm để bán</string>
     <string name="Shopkeeper_SellPrompt">Tôi có đồ để bán</string>
     <string name="Shopkeeper_text">Chào mừng đến chi nhánh Pixel-Mart địa phương.\nTôi có thể giúp gì cho bạn?</string>
@@ -2381,8 +2386,8 @@ by drazool from reddit</string>
     <string name="TownPortal_Name">Cổng Thần Thoại</string>
     <string name="TownScript_NeedWeapon">Ta sẽ không vào hầm ngục với tay trắng!\nCó lẽ đáng ghé cửa hàng trấn trước đã?</string>
     <string name="TownShopkeeper_Desc">Anh ta là một chủ cửa hàng điển hình. Rõ ràng anh ta đã biết giá của bạn rồi.</string>
-    <string name="TownShopkeeper_Name">Người bán hàng</string>
     <string name="TownShopkeeper_Gender">masculine</string>
+    <string name="TownShopkeeper_Name">Người bán hàng</string>
     <string name="TownShopkeeper_Objective">người bán hàng</string>
     <string name="TownsfolkMovieNPC_Desc">Một người dân địa phương. Dù rõ ràng chỉ là thường dân, bộ quần áo của hắn lại trông rất đắt tiền.</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
@@ -2454,8 +2459,8 @@ by drazool from reddit</string>
     <string name="WandMaker_Desc">Người đàn ông già nua nhưng vẫn khỏe mạnh này mang vẻ bối rối nhẹ. Anh ta được bảo vệ bởi một khiên phép thuật.</string>
     <string name="WandMaker_Dust1">Ôi, thật bất ngờ dễ chịu khi gặp được một người đàng hoàng ở nơi này! Tôi đến đây để tìm một nguyên liệu hiếm - _bụi xác chết_. Nó có thể thu thập từ những bộ xương, và trong dungeon có rất nhiều. Là một pháp sư, tôi hoàn toàn có thể tự vệ trước quái vật nơi đây, nhưng tôi lạc mất chỉ trong chốc lát — thật xấu hổ. Có lẽ bạn có thể giúp tôi? Tôi sẽ vui lòng trả công cho bạn bằng một trong những cây đũa phép tốt nhất của mình.</string>
     <string name="WandMaker_Dust2">Có tin gì về bụi xác chết, %s? Những đống xương là nơi dễ tìm nhất.</string>
-    <string name="WandMaker_Name">người làm gậy phép già</string>
     <string name="WandMaker_Gender">masculine</string>
+    <string name="WandMaker_Name">người làm gậy phép già</string>
     <string name="WandMaker_RotberryDesc">Quả mọng trên bụi này có vị ngọt ngào, ngọt ngào như cái chết.</string>
     <string name="WandMaker_RotberryInfo">Hạt giống phát ra tiếng gầm vang khắp hầm ngục!</string>
     <string name="WandMaker_RotberryName">Quả thối</string>
@@ -2949,7 +2954,7 @@ by drazool from reddit</string>
     <string name="ZombieGnoll_Name_Objective">gnoll-zombie</string>
     <string name="ZombieMask_Info">Bạn có từng ước ao trông giống như một anh hùng bất tử, người đã thất bại trong nhiệm vụ của mình lần تلو lân? Vâng, đây là cơ hội của bạn.</string>
     <string name="ZombieMask_Name">Mặt nạ Zombie</string>
-    <string name="Zombie_Desc">Hầm ngục từ đầu đã là một nơi nguy hiểm và nhiều nhà冒險者 đã gặp định mệnh của họ tại đây. Nhưng cuộc đời của những người đen đủi nhất kết thúc ở Lĩnh địa chết chóc, và bây giờ họ bị buộc phải lang thang trong các sảnh này dưới dạng xác thối.</string>
+    <string name="Zombie_Desc">Hầm ngục từ đầu đã là một nơi nguy hiểm và nhiều phiêu lưu gia đã gặp định mệnh của họ tại đây. Nhưng cuộc đời của những người đen đủi nhất kết thúc ở Lĩnh địa chết chóc, và bây giờ họ bị buộc phải lang thang trong các sảnh này dưới dạng xác thối.</string>
     <string name="Zombie_Gender">masculine</string>
     <string name="Zombie_Name">kẻ sống chết</string>
     <string name="Zombie_Name_Objective">kẻ sống chết</string>
@@ -3206,20 +3211,4 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </resources>

@@ -671,6 +671,7 @@
     <string name="Javelin_Name">כידון</string>
     <string name="Journal_Alchemy">סיר אלכימיה</string>
     <string name="Journal_Caged_Kobold">קובולד בכלוב</string>
+    <string name="Journal_Ghost">רוח עצובה</string>
     <string name="Journal_Imp">שד שאפתני</string>
     <string name="Journal_Librarian3">ספר הכישופים הגנוב</string>
     <string name="Journal_PlagueDoctorNPC">רופא מגפה</string>
@@ -926,6 +927,7 @@
     <string name="PoisonArrow_Info">טיפת רעל קטלני נוצצת על ראש החץ הזה.</string>
     <string name="PoisonArrow_Name">חץ ארס</string>
     <string name="Poison_Name_1">ארסי %s</string>
+    <string name="PortalExit_Desc_IceCaves">מערות הקרח</string>
     <string name="PortalExit_Desc_SpiderNest">מאורת עכבישים</string>
     <string name="PortalGate_Activated">השער העתיק התעורר!</string>
     <string name="PortalGate_Desc">החריטות על פני השער יוצרות דפוס מוזר. נראה כאילו זהו מנהרה ענקית המובילה למרחק. אבל כשמסתכלים מהצד, מתברר שהפני כמעט שטוחה.</string>
@@ -1245,6 +1247,7 @@
     <string name="StartScene_Load">טען משחק</string>
     <string name="StartScene_New">משחק חדש</string>
     <string name="StartScene_No">לא, חזרה לתפריט הראשי</string>
+    <string name="StartScene_UnlockGnoll">כדי לשחרר את המחלקה הזו, עליך לשכנע את כומר העיירה לרפא את הגנול הברוט.</string>
     <string name="StartScene_Warning">ההתקדמות הנוכחית שלך במשחק תימחק.</string>
     <string name="StartScene_WinGame">כדי לפתוח \&quot;אתגרים\&quot;, נצח את המשחק עם כל סוג דמות.</string>
     <string name="Statue_Gender">feminine</string>
@@ -1996,86 +1999,4 @@
 
 
     <string name="town_table_fortune_name">שולחן</string>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </resources>
