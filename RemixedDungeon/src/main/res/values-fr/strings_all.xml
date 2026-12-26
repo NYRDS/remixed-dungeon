@@ -1777,6 +1777,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PlateArmor_Name">armure de plates</string>
     <string name="PlayerId_check">Vérifier</string>
     <string name="PlayerId_copy">Copier le code</string>
+    <string name="PlayerId_donePermanent">Terminé ! Les publicités sont désactivées définitivement.</string>
     <string name="PlayerId_failed">Impossible de vérifier le code. Vérifiez votre connexion internet et réessayez.</string>
     <string name="PlayerId_idle">Envoyez le code par message à l\'auteur sur le site où vous vous êtes abonné, puis appuyez sur Vérifier.</string>
     <string name="PlayerId_linked">Les publicités sont désactivées et les avantages sont actifs jusqu\'au %s.</string>
@@ -3369,6 +3370,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

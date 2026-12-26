@@ -48,6 +48,7 @@
     <string name="AmuletScene_Txt">סוף סוף אתה מחזיק בידיך את קמע ינדור. באמצעות כוחו אתה יכול להשתלט על העולם או להביא שלום ושגשוג לאנשים או כל דבר אחר. בכל מקרה, חייך ישתנו לנצח והמשחק יסתיים כאן. או שאתה יכול להישאר בן תמותה פשוט עוד קצת.</string>
     <string name="Amulet_Info">האמולט של ינדור הוא הארטיפקט החזק ביותר הידוע ממקור לא ידוע. נאמר שהוא יכול להגשים כל משאלה אם רצונו של הבעלים חזק מספיק כדי \&quot;לשכנע\&quot; אותו לעשות זאת.</string>
     <string name="Ankh_Info">זהו סמל עתיק של חיי נצח, המאפשר חזרה לחיים לאחר המוות. בעת התחייה, כל הפריטים שלא צוידו נאבדים.</string>
+    <string name="AntiEntropy_Txt">{0} של אנטי-אנטרופיה</string>
     <string name="ArmorKit_Name">ערכת שריון</string>
     <string name="ArmorKit_Upgraded">החלת ערכת שריון לשדרוג {0} שלך</string>
     <string name="Armor_Info2">\n\nבגלל כוחך הלא מספיק, מהירות התנועה וכישור ההגנה שלך פחתו.</string>
@@ -774,7 +775,7 @@
     <string name="MeleeWeapon_Info6a">בגלל הכוח הלא מספק שלך, הדיוק והמהירות של ההתקפה שלך עם %s מופחתים.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">שכיר חרב</string>
-    <string name="Metabolism_Txt">{0} a metabolizmus</string>
+    <string name="Metabolism_Txt">{0} של חילוף חומרים</string>
     <string name="MimicAmulet_Gender">masculine</string>
     <string name="MimicAmulet_Name">מימיק</string>
     <string name="MimicPie_Desc">מימיקים הם יצורים קסומים שיכולים לקבל כל צורה שירצו. זה נראה כמו מאפה גדול וטעים</string>
@@ -2012,6 +2013,8 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 

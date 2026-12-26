@@ -485,6 +485,7 @@
     <string name="Fire_Name">مشتعل {0}</string>
     <string name="Firebloom_Desc">عندما يلمس شيء زهرة النار، تشتعل فيها النيران.</string>
     <string name="Firebloom_Name">زهرة النار</string>
+    <string name="Food_Message">كان ذلك الطعام لذيذًا!</string>
     <string name="FortuneTellerNPC_Gender">feminine</string>
     <string name="FortuneTellerNPC_Name">عرافة</string>
     <string name="FreezeGlobe_Info">يجمد الشخصية المحددة، مما يجعلها غير قادرة على القيام بأي إجراءات لفترة قصيرة من الزمن.</string>
@@ -1713,6 +1714,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
