@@ -62,6 +62,40 @@ public class StringsManager {
         sStringMap.clear();
         sStringsMap.clear();
         allChars.clear();
+        valueToKey = null;
+    }
+
+    // ---- text metrics (UiAudit / TextMetricsDump) ----
+
+    // every string key: the R.string names plus any mod-layer key
+    public static Set<String> keys() {
+        Set<String> ret = new HashSet<>(keyToInt.keySet());
+        ret.addAll(sStringMap.keySet());
+        return ret;
+    }
+
+    // the reverse index behind keyOf(): current value -> key
+    private static Map<String, String> valueToKey;
+
+    // the key whose current value is exactly this text, or null. Quotes are
+    // ignored on both sides: getVar auto-quotes format specs and the color
+    // markup quotes are stripped before layout, so the text a live Text
+    // carries is not byte-identical to the table value
+    public static String keyOf(String value) {
+        if (value == null || value.isEmpty()) {
+            return null;
+        }
+        if (valueToKey == null) {
+            Map<String, String> index = new HashMap<>();
+            for (String key : keys()) {
+                String v = getVar(key);
+                if (!v.isEmpty()) {
+                    index.putIfAbsent(v.replace("\"", ""), key);
+                }
+            }
+            valueToKey = index;
+        }
+        return valueToKey.get(value.replace("\"", ""));
     }
 
     @SneakyThrows

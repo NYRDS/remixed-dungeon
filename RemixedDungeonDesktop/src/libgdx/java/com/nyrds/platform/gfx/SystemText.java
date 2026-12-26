@@ -352,11 +352,9 @@ public class SystemText extends SystemTextBase {
         checkParams.packer = null;
     }
 
+
     @Override
     protected float measureTextWidth(String text) {
-        if (fontData == null) {
-            ensureFontDataIsReady();
-        }
         pseudoGlyphLayout.setText(fontData, text);
         return pseudoGlyphLayout.width;
     }

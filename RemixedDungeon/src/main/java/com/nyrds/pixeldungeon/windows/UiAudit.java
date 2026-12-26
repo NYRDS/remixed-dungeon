@@ -8,6 +8,7 @@ import com.watabou.noosa.Group;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.Scene;
 import com.watabou.noosa.Text;
+import com.watabou.noosa.SystemTextBase;
 import com.watabou.noosa.TouchArea;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.ui.Button;
@@ -20,6 +21,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import com.nyrds.platform.util.TrackedRuntimeException;
+import com.nyrds.platform.util.StringsManager;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -258,7 +260,9 @@ public class UiAudit {
 			resp.put("elementRects", elementRects);
 		}
 		resp.put("violations", String.join(" | ", violations));
-		resp.put("texts", texts);
+		// an explicit JSONArray: android's org.json stores a bare List as a
+		// string, the desktop build's wraps it (the harnesses read records)
+		resp.put("texts", new JSONArray(texts));
 		resp.put("overflow", violations.isEmpty() ? "" : String.join("; ", violations));
 		return resp;
 	}
@@ -523,10 +527,28 @@ public class UiAudit {
 		rec.put("maxWidth", t.maxWidth());
 		rec.put("x", Math.round(x));
 		rec.put("y", Math.round(y));
+		if (t instanceof SystemTextBase) {
+			// the budget evidence (l10n site measured budgets): the unwrapped
+			// width against the maxWidth the control granted, the key the text
+			// came from, and a label scale below 1 = TextButton squeezed an
+			// overlong label to fit
+			rec.put("nat", round1(((SystemTextBase) t).naturalWidth()));
+			String key = StringsManager.keyOf(t.text());
+			if (key != null) {
+				rec.put("key", key);
+			}
+			if (t.scale.x != 1f) {
+				rec.put("sc", round1(t.scale.x));
+			}
+		}
 		if (scrolled) {
 			rec.put("scrolled", true);
 		}
 		return rec;
+	}
+
+	private static float round1(float v) {
+		return (float) (Math.round(v * 10f) / 10.0);
 	}
 
 	// the visibility CHAIN: Visual.isVisible is a camera-bounds check that

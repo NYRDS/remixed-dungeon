@@ -277,6 +277,12 @@ public abstract class SystemTextBase extends Text {
      * @return The width of the text
      */
     protected abstract float measureTextWidth(String text);
+
+    // the unwrapped width of the current text in UI units (UiAudit /
+    // TextMetricsDump: a live control's width budget against its content)
+    public float naturalWidth() {
+        return measureTextWidth(text);
+    }
     
     /**
      * Store the text lines after parsing and wrapping

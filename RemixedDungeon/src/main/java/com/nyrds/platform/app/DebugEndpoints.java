@@ -25,6 +25,7 @@ import com.nyrds.pixeldungeon.utils.GameControl;
 import com.nyrds.pixeldungeon.utils.ModDesc;
 import com.nyrds.pixeldungeon.utils.Position;
 import com.nyrds.pixeldungeon.windows.ScriptedWindow;
+import com.nyrds.pixeldungeon.windows.TextMetricsDump;
 import com.nyrds.pixeldungeon.windows.UiAudit;
 import com.nyrds.pixeldungeon.windows.WndHelper;
 import com.nyrds.pixeldungeon.windows.WndInstallingMod;
@@ -866,7 +867,7 @@ public class DebugEndpoints {
                 ? weapon.getEntityKind() : "none";
 
             // caveman: actor time + now exposed so turn-economy tests can check spend per action
-            String jsonString = String.format(
+            String jsonString = String.format(Locale.ROOT, 
                 "{\"hero\":{\"class\":\"%s\",\"level\":%d,\"hp\":%d,\"max_hp\":%d,\"actor_time\":%f,\"world_time\":%f,\"pos\":{\"x\":%d,\"y\":%d},\"gold\":%d,\"buffs\":[%s],\"weapon\":\"%s\"},\"level\":{\"depth\":%d,\"width\":%d,\"height\":%d,\"exit\":{\"x\":%d,\"y\":%d},\"compass\":{\"x\":%d,\"y\":%d}},\"depth\":%d}",
                 Dungeon.hero().className(),
                 heroLvl,
@@ -3347,6 +3348,17 @@ public class DebugEndpoints {
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", holder[0].toString());
     }
 
+    // /debug/text_metrics?start=1[&chars=1] starts the text-metrics special
+    // mode for the current locale (TextMetricsDump: every string key's real
+    // rendered width + line counts, optional per-codepoint widths); a poll
+    // without start=1 reports the job and, once finished, its result
+    public static NanoHTTPD.Response handleDebugTextMetrics(NanoHTTPD.IHTTPSession session) {
+        boolean chars = "1".equals(BaseWebServer.queryParam(session, "chars"));
+        JSONObject resp = "1".equals(BaseWebServer.queryParam(session, "start"))
+                ? TextMetricsDump.start(chars) : TextMetricsDump.status();
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json", resp.toString());
+    }
+
     // the /debug/open_window registry: every sweepable window name, one entry
     // per case in the switch below. SINGLE SOURCE OF TRUTH for the harnesses -
     // /debug/window_list serves it, so ui_audit.py never hardcodes the list
@@ -4500,7 +4512,11 @@ public class DebugEndpoints {
             // uiLanguage writes the pref BEFORE StringsManager.useLocale
             // resolves the file - a missing strings_<lang>.json would poison
             // the persisted locale for the next boot, so pre-check it
-            if (!lang.isEmpty() && !ModdingMode.isResourceExists("strings_" + lang + ".json")) {
+            // (only where the game reads strings_<lang>.json at all: android
+            // resolves them from resources, and there the file never exists)
+            boolean jsonStrings = ModdingMode.isResourceExists(
+                    "strings_" + GamePreferences.uiLanguage() + ".json");
+            if (!lang.isEmpty() && jsonStrings && !ModdingMode.isResourceExists("strings_" + lang + ".json")) {
                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.BAD_REQUEST, "application/json",
                     "{\"error\":\"no strings_" + lang + ".json\"}");
             }
@@ -4766,7 +4782,7 @@ public class DebugEndpoints {
 
             String levelId = (Dungeon.level != null) ? DungeonGenerator.getCurrentLevelId() : "";
 
-            String jsonString = String.format(
+            String jsonString = String.format(Locale.ROOT, 
                 "{\"alive\":%b,\"hp\":%d,\"ht\":%d,\"pos\":%d,\"x\":%d,\"y\":%d,\"action\":\"%s\",\"levelId\":\"%s\",\"depth\":%d,\"speed\":%f,\"str\":%d}",
                 hero.isAlive(),
                 hero.hp(),
@@ -5260,7 +5276,7 @@ public class DebugEndpoints {
         GameLoop.pushUiTaskAndWait(() -> Buff.affect(chr, buffKind, duration));
 
         return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
-            String.format("{\"success\":true,\"target\":\"%s\",\"buff\":\"%s\",\"dur\":%f}",
+            String.format(Locale.ROOT, "{\"success\":true,\"target\":\"%s\",\"buff\":\"%s\",\"dur\":%f}",
                 chr.getEntityKind(), buffKind, duration));
     }
 
@@ -5675,7 +5691,7 @@ public class DebugEndpoints {
             }
 
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "application/json",
-                String.format("{\"success\":true,\"item\":\"%s\",\"level\":%d,\"slot\":\"%s\",\"effectiveSTR\":%d,\"speed\":%f}",
+                String.format(Locale.ROOT, "{\"success\":true,\"item\":\"%s\",\"level\":%d,\"slot\":\"%s\",\"effectiveSTR\":%d,\"speed\":%f}",
                     itemType, finalLevel, equippedSlot[0], chr.effectiveSTR(), chr.speed()));
         } catch (Exception e) {
             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, "application/json",
@@ -6132,7 +6148,7 @@ public class DebugEndpoints {
             }
             inv.append("]");
 
-            String jsonString = String.format(
+            String jsonString = String.format(Locale.ROOT, 
                 "{\"alive\":%b,\"hp\":%d,\"ht\":%d,\"pos\":%d,\"x\":%d,\"y\":%d," +
                     "\"action\":\"%s\",\"levelId\":\"%s\",\"depth\":%d," +
                     "\"type\":\"%s\",\"fraction\":\"%s\",\"remote\":%b,\"reverted\":%b,\"revertAfter\":%d," +

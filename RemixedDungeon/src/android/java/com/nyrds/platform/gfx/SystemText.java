@@ -343,6 +343,7 @@ public class SystemText extends SystemTextBase {
         }
     }
 
+
     @Override
     protected float measureTextWidth(String text) {
         return contourPaint.measureText(text) / oversample;
