@@ -521,6 +521,7 @@ def main():
     player = QwenPlayer(args.llama, args.model, args.thinking, args.effort)
     t_model = 0.0
 
+    rt_meta = None
     # --- self-hints: lessons the agent writes for itself per level / window ---
     hints = None if args.no_hints else HintStore(
         args.hints_file or os.path.join(args.work, "self_hints.json"))
@@ -561,7 +562,7 @@ def main():
         keys = () if st.get("error") else context_keys(st)
         if keys != cur_keys:
             if cur_keys:
-                if keys and keys[1] != cur_keys[1]:
+                if keys and keys[1] != cur_keys[1] and cur_keys[1]:
                     learn_key(cur_keys[1])
                 if keys and keys[0] != cur_keys[0]:
                     learn_key(cur_keys[0])
@@ -753,8 +754,6 @@ def main():
             enc.append(base64.b64encode(b.getvalue()).decode())
 
         hint_txt = track_context(st)
-        if hint_txt:
-            user_content.insert(1, {"type": "text", "text": hint_txt})
 
         def img_part(i):
             return {"type": "image_url", "image_url":
@@ -804,6 +803,8 @@ def main():
                        "then vary your actions using the GROUND-TRUTH STATE "
                        "entrance direction." if repeat_action_count >= 6
                        else "Decide the next action."))}]
+        if hint_txt:
+            user_content.insert(1, {"type": "text", "text": hint_txt})
         if args.streamer and said_toks:
             user_content.insert(1, {"type": "text", "text":
                 "Your recent on-air comments (do NOT repeat them; stay silent "
@@ -969,7 +970,8 @@ def main():
                     + (" | game said: " + " / ".join(g[:70] for g in glogs[:3])
                        if glogs else ""))
             for k in cur_keys:
-                seg.setdefault(k, []).append(line)
+                if k:
+                    seg.setdefault(k, []).append(line)
 
         # --- trace row ---
         row = {"step": step, "depth": depth, "hp": hp, "world_time": world_time,
