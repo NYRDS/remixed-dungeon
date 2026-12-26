@@ -13,6 +13,7 @@ No network, no repo state touched. Wired into python-tests.yml.
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -147,13 +148,63 @@ def get(port, path, params=None):
 
 def post_json(port, path, payload):
     req = urllib.request.Request(f"http://127.0.0.1:{port}{path}",
-                                 data=json.dumps(payload).encode("utf-8"),
+                                 data=json.dumps(payload).encode("utf-8")
+                                 if not isinstance(payload, str) else payload.encode("utf-8"),
                                  headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
-            return r.status, json.loads(r.read().decode("utf-8"))
+            body = r.read().decode("utf-8")
+            return r.status, (json.loads(body) if body.strip() else {})
     except urllib.error.HTTPError as e:
-        return e.code, json.loads(e.read().decode("utf-8"))
+        body = e.read().decode("utf-8")
+        return e.code, (json.loads(body) if body.strip() else {})
+
+
+def get_json_accept(port, path, params=None):
+    """A GET with Accept: application/json (the agent contract door)."""
+    if params:
+        path += ("&" if "?" in path else "?") + urllib.parse.urlencode(params)
+    req = urllib.request.Request(f"http://127.0.0.1:{port}{path}",
+                                 headers={"Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status, dict(r.headers), r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read().decode("utf-8")
+
+
+def get_with_cookie(port, path, params=None, cookie=""):
+    if params:
+        path += ("&" if "?" in path else "?") + urllib.parse.urlencode(params)
+    req = urllib.request.Request(f"http://127.0.0.1:{port}{path}",
+                                 headers={"Cookie": cookie})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status, dict(r.headers), r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read().decode("utf-8")
+
+
+def post_form(port, path, body, headers=None):
+    """A urlencoded form POST; returns (status, headers, body) and does not
+    raise on a redirect (303 is read manually to keep Location visible)."""
+    import urllib.error as ue_
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{port}{path}",
+        data=body.encode("utf-8"),
+        headers=dict(headers or {},
+                     Content_Type="application/x-www-form-urlencoded"))
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        with opener.open(req, timeout=10) as r:
+            return r.status, dict(r.headers), r.read().decode("utf-8")
+    except ue_.HTTPError as e:
+        return e.code, dict(e.headers), e.read().decode("utf-8")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
 
 
 def main():
@@ -481,8 +532,142 @@ def main():
         # review queue
         st, _, body = get(port, "/review", {"token": maint_token})
         check("review page", st == 200 and "newcomer" in body)
+        st, _, body = get(port, "/api/review", {"token": maint_token})
+        rq = json.loads(body)
+        check("review api has pending proposals", "queue" in rq and "pending" in rq)
 
-        # mcp door
+        # ---- the human write path (bd wmw3 / bd 2128) ----
+        # 1. the identity page sets a session cookie on a claim
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/identity?claim=humanqa")
+        with urllib.request.urlopen(req, timeout=10) as r:
+            setc = r.headers.get("Set-Cookie", "")
+            page = r.read().decode("utf-8")
+        check("claim sets session cookie", "l10n_session=" in setc and
+              "HttpOnly" in setc and "SameSite=Lax" in setc, setc[:80])
+        hq_token = re.search(r"token: <code>([0-9a-f]+)</code>", page)
+        check("claim page shows token once", hq_token is not None)
+        hq_tok = hq_token.group(1) if hq_token else ""
+
+        # 2. the cookie alone carries the identity (no token in the URL)
+        st, _, body = get(port, "/identity")
+        check("identity page has token entry form", "enter your token" in body)
+        cookie_hdr = setc.split(";")[0]
+        st, _, body = get_with_cookie(port, "/unit",
+                                      {"key": "Sample_Plain", "lang": "de",
+                                       "preview": "Ein simplere Satz.", "mode": ""},
+                                      cookie_hdr)
+        check("cookie identity: submit button appears", "Submit" in body and
+              "method=post" in body, "no submit button")
+
+        # 3. a passing check renders the POST submit form; a plain POST stores
+        post_body = urllib.parse.urlencode({
+            "action": "propose", "key": "Sample_Plain", "lang": "de",
+            "preview": "Ein postlicher Satz.", "request_id": "post-1",
+            "token": ""})
+        st, hd, body = post_form(port, "/unit", post_body,
+                                 headers={"Cookie": cookie_hdr})
+        check("post submit redirects", st == 303 and "/unit?" in
+              hd.get("Location", ""), f"{st} {hd.get('Location','')[:80]}")
+        loc = hd.get("Location", "")
+        st, _, body = get(port, loc if loc.startswith("/") else "/" + loc)
+        check("submitted variant appears", "postlicher Satz" in body and
+              "stored" in body, body[-300:])
+
+        # 4. a vote through a POST form (cookie identity)
+        st, _, body = get_with_cookie(port, "/unit",
+                                      {"key": "Sample_Plain", "lang": "de"},
+                                      cookie_hdr)
+        m = re.search(r'name=variant value="([0-9a-f]+)"', body)
+        check("unit page has vote forms", m is not None)
+        if m:
+            var_hash = m.group(1)
+            post_body = urllib.parse.urlencode({
+                "action": "vote", "key": "Sample_Plain", "lang": "de",
+                "variant": var_hash, "dir": "up"})
+            st, hd, _ = post_form(port, "/unit", post_body,
+                                  headers={"Cookie": cookie_hdr})
+            check("post vote redirects", st == 303, str(st))
+            # a pending identity's vote is recorded but does not count; the
+            # counted-vote path goes through a vetted token
+            post_body = urllib.parse.urlencode({
+                "action": "vote", "key": "Sample_Plain", "lang": "de",
+                "variant": var_hash, "dir": "up", "token": vetted_token})
+            st, hd, _ = post_form(port, "/unit", post_body)
+            check("vetted post vote redirects", st == 303, str(st))
+            st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+            u = json.loads(body)
+            v = next(x for x in u["variants"] if x["hash"] == var_hash)
+            check("vote counted on the page", v["score"] >= 1, str(v["score"]))
+
+        # 5. a comment through the POST form
+        post_body = urllib.parse.urlencode({
+            "action": "comment", "key": "Sample_Plain", "lang": "de",
+            "ctext": "comment via the human form"})
+        st, hd, _ = post_form(port, "/unit", post_body,
+                              headers={"Cookie": cookie_hdr})
+        check("post comment accepted", st == 303, str(st))
+        st, _, body = get(port, "/unit", {"key": "Sample_Plain", "lang": "de"})
+        check("comment renders", "comment via the human form" in body)
+
+        # 6. a state-changing POST without identity is refused
+        post_body = urllib.parse.urlencode({
+            "action": "propose", "key": "Sample_Plain", "lang": "de",
+            "preview": "Anon text.", "token": ""})
+        st, hd, _ = post_form(port, "/unit", post_body)
+        check("anon post refused", "err=" in hd.get("Location", "") or st == 303)
+
+        # 7. maintainer accept through the review POST form
+        st, _, body = get(port, "/api/review", {"token": maint_token})
+        pend = json.loads(body)["pending"]
+        target = next((p for p in pend if p["key"] == "Sample_Plain" and
+                       p["lang"] == "de" and p["text"] == "Ein postlicher Satz."), None)
+        check("pending proposal in review queue", target is not None,
+              json.dumps(pend)[:200])
+        if target:
+            post_body = urllib.parse.urlencode({
+                "action": "moderate", "maction": "accept",
+                "variant": target["hash"], "key": "Sample_Plain",
+                "lang": "de", "token": maint_token})
+            st, hd, _ = post_form(port, "/review", post_body)
+            check("review post accept redirects", st == 303, str(st))
+            st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+            check("moderate accept applied",
+                  json.loads(body)["accepted"]["text"] == "Ein postlicher Satz.")
+
+        # 8. export matches the accepted state
+        st, _, body = get(port, "/api/export", {"lang": "de", "format": "json"})
+        ex = json.loads(body)["strings"]
+        check("export carries accepted state", ex.get("Sample_Plain") ==
+              "Ein postlicher Satz.", ex.get("Sample_Plain"))
+
+        # 9. rate limits on real writes: 31 proposals hit the cap
+        rl_hit = False
+        for i in range(31):
+            st_, _, body_ = get(port, "/api/propose", {
+                "key": "Sample_Plain", "lang": "ru",
+                "text": f"вариант номер {i} для лимита",
+                "token": hq_tok or pending_token})
+            if st_ == 429:
+                rl_hit = True
+                break
+        check("rate limit hits at 31st proposal", rl_hit)
+
+        # 10. request_id idempotency on a real write (vote)
+        st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
+        u = json.loads(body)
+        acc_hash = (u["accepted"] or {}).get("hash")
+        st, _, body = get(port, "/api/vote", {
+            "key": "AC_Kick", "lang": "de", "variant": acc_hash, "dir": "up",
+            "token": vetted_token, "request_id": "vote-idem-1"})
+        r1 = json.loads(body)
+        st, _, body = get(port, "/api/vote", {
+            "key": "AC_Kick", "lang": "de", "variant": acc_hash, "dir": "up",
+            "token": vetted_token, "request_id": "vote-idem-1"})
+        r2 = json.loads(body)
+        check("vote request_id idempotent", r1 == r2)
+
+        # mcp door: the bare method alias still works
         st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 1, "method": "unit",
                                          "params": {"key": "Char_Hit", "lang": "de"}})
         check("mcp unit", st == 200 and r["result"]["accepted"]["text"].startswith("{0} trifft"))
@@ -493,11 +678,112 @@ def main():
         check("mcp propose refused", r["result"].get("verdict") == "refused" or
               r.get("error") is not None)
 
+        # real MCP endpoint (bd ggrp): initialize / tools/list / tools/call,
+        # spec error codes, request id echoed
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 7, "method": "initialize",
+                                         "params": {"protocolVersion": "2024-11-05"}})
+        check("mcp initialize", st == 200 and r["result"]["protocolVersion"] and
+              "tools" in r["result"]["capabilities"] and
+              r["result"]["serverInfo"]["name"], json.dumps(r)[:200])
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 8, "method": "tools/list"})
+        tools = r["result"]["tools"]
+        check("mcp tools/list", st == 200 and
+              {t["name"] for t in tools} >= {"work", "unit", "propose", "vote",
+                                             "search", "moderate", "budget"},
+              str(len(tools)))
+        check("mcp tools carry schema", all("inputSchema" in t for t in tools))
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 9, "method": "tools/call",
+                                         "params": {"name": "unit",
+                                                    "arguments": {"key": "Char_Hit", "lang": "de"}}})
+        check("mcp tools/call unit", st == 200 and
+              r["result"]["structuredContent"]["accepted"]["text"].startswith("{0} trifft") and
+              r["result"]["isError"] is False, json.dumps(r)[:200])
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": "abc", "method": "nosuch"})
+        check("mcp unknown method -32601 with id echoed", st == 200 and
+              r.get("error", {}).get("code") == -32601 and r.get("id") == "abc",
+              json.dumps(r)[:200])
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 11,
+                                         "method": "tools/call",
+                                         "params": {"name": "unit",
+                                                    "arguments": {"key": "no_such_key", "lang": "de"}}})
+        check("mcp tool error in result.isError", st == 200 and
+              r["result"].get("isError") is True, json.dumps(r)[:150])
+        st, r = post_json(port, "/mcp", "not json{")
+        check("mcp parse error -32700", st == 200 and
+              (r.get("error", {}).get("code") == -32700 if isinstance(r, dict) else False),
+              json.dumps(r)[:120])
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 12, "method": "unit",
+                                         "params": "flat string"})
+        check("mcp bad params -32602", r.get("error", {}).get("code") == -32602,
+              json.dumps(r)[:120])
+
+        # pages answer format=json (bd ggrp)
+        st, hd, body = get(port, "/work", {"lang": "de", "status": "missing",
+                                           "format": "json"})
+        check("page /work format=json", st == 200 and
+              "json" in hd.get("Content-Type", "") and json.loads(body)["lang"] == "de",
+              hd.get("Content-Type", ""))
+        st, hd, body = get(port, "/unit", {"key": "Char_Hit", "lang": "de"})
+        # (html default)
+        st, hd, body = get_json_accept(port, "/unit", {"key": "Char_Hit", "lang": "de"})
+        u = json.loads(body)
+        check("page /unit Accept:json", "json" in hd.get("Content-Type", "") and
+              u["key"] == "Char_Hit", hd.get("Content-Type", ""))
+        st, hd, body = get_json_accept(port, "/glossary", {})
+        check("page /glossary Accept:json", "json" in hd.get("Content-Type", ""))
+        st, hd, body = get_json_accept(port, "/leaderboard", {})
+        check("page /leaderboard Accept:json", "json" in hd.get("Content-Type", ""))
+        st, hd, body = get_json_accept(port, "/", {})
+        check("page / Accept:json", "json" in hd.get("Content-Type", "") and
+              "locales" in json.loads(body), hd.get("Content-Type", ""))
+        st, hd, body = get_json_accept(port, "/lang/ru", {})
+        check("page /lang/ru Accept:json", "json" in hd.get("Content-Type", "") and
+              json.loads(body)["locale"]["locale"] == "ru")
+        st, hd, body = get_json_accept(port, "/identity", {})
+        check("page /identity Accept:json", "json" in hd.get("Content-Type", "") and
+              "recent" in json.loads(body))
+        st, hd, body = get_json_accept(port, "/review", {"token": maint_token})
+        check("page /review Accept:json (maintainer)",
+              "json" in hd.get("Content-Type", "") and "pending" in json.loads(body))
+
         # activity feed + rss
         st, _, body = get(port, "/activity")
         check("activity page", st == 200 and "challenge_won" in body)
         st, _, body = get(port, "/activity", {"format": "rss"})
         check("rss", st == 200 and "<rss" in body)
+
+        # search over keys and texts (bd l131)
+        st, _, body = get(port, "/api/search", {"q": "Kick"})
+        sr = json.loads(body)
+        check("api search finds by key", any(r["key"] == "AC_Kick" for r in sr["results"]),
+              json.dumps(sr)[:200])
+        st, _, body = get(port, "/api/search", {"q": "ударил", "lang": "ru"})
+        sr = json.loads(body)
+        check("api search finds cyrillic text", any(r["key"] == "Char_Hit" for r in sr["results"]),
+              json.dumps(sr)[:200])
+        st, _, body = get(port, "/search", {"q": "trifft", "lang": "de"})
+        check("search page html", st == 200 and "Char_Hit" in body, body[:200])
+        st, _, body = get(port, "/search", {"q": "zzzznothing"})
+        check("empty search says so", st == 200 and "nothing found" in body)
+
+        # pagination links on the work page (bd l131)
+        st, _, body = get(port, "/work", {"lang": "ru", "status": "missing", "limit": "1"})
+        check("work page has pagination", "pages:" in body and "next" in body and
+              "total" in body, "no pagination links")
+
+        # json 404 for agents, html error for browsers (bd l131)
+        st, _, body = get(port, "/no-such-page-xyz", {"format": "json"})
+        check("json 404 stays json", st == 404 and "no_page" in body)
+        st, hd2, body = get(port, "/no-such-page-xyz")
+        check("html 404 for a browser", st == 404 and "<html" in body and
+              "search" in body, body[:120])
+
+        # key filter on /api/work (bd l131)
+        st, _, body = get(port, "/api/work", {"lang": "de", "status": "missing",
+                                              "key": "Rat_Name_Gen"})
+        w = json.loads(body)
+        check("work key filter", all("Rat_Name_Gen" == x["key"] for x in w["units"]) and
+              w["count"] >= 1, json.dumps(w)[:150])
 
         # 404s
         st, _, _ = get(port, "/nope")

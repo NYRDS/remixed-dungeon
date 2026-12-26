@@ -214,14 +214,30 @@ class _WriteTx:
 
 # ---------------------------------------------------------------- identity
 def get_identity(store, params, headers):
-    """The identity of the request: ?token= / X-L10n-Token, matched against
-    the hashed token. Returns (row, name) or (None, None)."""
+    """The identity of the request: ?token=, then X-L10n-Token, then the
+    human session cookie (bd wmw3 - a browser should not carry the token in
+    every URL). Matched against the hashed token.
+    Returns (row, name) or (None, None)."""
     token = params.get("token") or headers.get("X-L10n-Token") or ""
+    if not token:
+        m = re.search(r"(?:^|;\s*)l10n_session=([A-Za-z0-9]{8,})",
+                      headers.get("Cookie") or "")
+        if m:
+            token = m.group(1)
     if not token:
         return None, None
     th = hash_token(token.strip())
     row = store.q1("SELECT * FROM identities WHERE token=?", th)
     return row, (row["name"] if row else None)
+
+
+def session_cookie(token, headers):
+    """The Set-Cookie value of the human session (bd wmw3 decision:
+    HttpOnly; SameSite=Lax; Secure - Secure dropped on plain-http localhost
+    so a local server still accepts its own cookie)."""
+    host = (headers.get("Host") or "").split(":")[0]
+    secure = "" if host in ("localhost", "127.0.0.1") else "; Secure"
+    return f"l10n_session={token}; HttpOnly; SameSite=Lax; Path=/{secure}"
 
 
 def require_identity(store, params, headers):
@@ -464,6 +480,12 @@ def accept_variant(conn, store, key, lang, variant_hash, rule, actor):
     record_event(conn, "acceptance", key, lang, actor,
                  {"variant": variant_hash, "rule": rule,
                   "author": v["author"], "prev": prev["accepted"] if prev else None})
+    # keep the search index current (the FTS row holds the accepted state)
+    if v["text_hash"]:
+        trow = store.q1("SELECT body FROM texts WHERE hash=?", v["text_hash"])
+        search_index_update(conn, key, lang,
+                            trow["body"] if trow else None,
+                            unit_en_text(store, key))
     # karma: the author earns by family; EN suggestions earn a flat +1
     fam = family_of(store, key)
     if lang == "en":
@@ -848,7 +870,10 @@ def do_moderate(store, params, ident, ip=""):
         if action in ("accept", "accept_override"):
             if not (variant and key and lang):
                 raise ApiError(400, "missing_params", "variant, key, lang required")
-            rep = store.q1("SELECT report FROM variants WHERE hash=?", (variant,))
+            # NOTE: q1 takes *args - pass the value, not a tuple (bd 2128:
+            # the maintainer accept path was never exercised before and hid
+            # a nested-tuple binding error here)
+            rep = store.q1("SELECT report FROM variants WHERE hash=?", variant)
             if rep and rep["report"]:
                 r = json.loads(rep["report"])
                 if r.get("warnings") and action != "accept_override":
@@ -905,6 +930,31 @@ def do_moderate(store, params, ident, ip=""):
 
 
 # ---------------------------------------------------------------- review view
+def pending_proposals(store, limit=50):
+    """Variants waiting (status=proposed), newest first, with the author's
+    standing - the review's proposal queue (bd wmw3)."""
+    rows = store.q(
+        "SELECT v.hash, v.key, v.lang, v.author, v.ts, v.report,"
+        " i.standing AS author_standing"
+        " FROM variants v LEFT JOIN identities i ON i.name=v.author"
+        " WHERE v.status='proposed' AND v.source='api'"
+        " ORDER BY v.ts DESC LIMIT ?", limit)
+    wf = width_fn_for(store)
+    out = []
+    for r in rows:
+        d = dict(r)
+        d["text"] = text_of(store, r["hash"])
+        try:
+            rep = json.loads(r["report"]) if r["report"] else {}
+            d["verdict"] = rep.get("verdict", "")
+            d["warnings"] = rep.get("warnings", 0)
+        except Exception:
+            d["verdict"], d["warnings"] = "", 0
+        del d["report"]
+        out.append(d)
+    return out
+
+
 def review_queue(store, since_ts):
     """Identities with activity since the last review, with their record."""
     rows = store.q(
@@ -926,6 +976,134 @@ def review_queue(store, since_ts):
                     "marks": mark["n"], "last_activity": r["last"],
                     "note": i["note"] if i else ""})
     return out
+
+
+# ---------------------------------------------------------------- search
+def do_search(store, params):
+    """GET /api/search?q=<text>&[lang&limit] - SQLite FTS over keys, EN text
+    and the locale's own text (bd l131: translators think in text, not keys)."""
+    qstr = (params.get("q") or "").strip()
+    lang = params.get("lang", "")
+    limit = min(int(params.get("limit", 50) or 50), 200)
+    if not qstr:
+        return {"q": qstr, "lang": lang or None, "results": [], "count": 0}
+    if lang and lang not in locale_list(store):
+        raise ApiError(404, "no_locale", f"unknown locale {lang}")
+    # an FTS MATCH query; fall back to LIKE for query syntax that FTS rejects
+    fts_q = " ".join('"%s"' % t.replace('"', "") for t in qstr.split())
+    rows = []
+    try:
+        sql = ("SELECT unit, lang, txt, en FROM search WHERE search MATCH ?")
+        args = [fts_q]
+        if lang:
+            sql += " AND lang=?"
+            args.append(lang)
+        sql += " LIMIT ?"
+        rows = store.q(sql, *args, limit)
+    except Exception:
+        rows = []
+    if not rows:
+        like = f"%{qstr}%"
+        if lang:
+            rows = store.q(
+                "SELECT u.key AS unit, u.lang, COALESCE(tl.body,'') AS txt,"
+                " COALESCE(te.body,'') AS en"
+                " FROM units u LEFT JOIN variants vl ON vl.hash=u.accepted"
+                " LEFT JOIN texts tl ON tl.hash=vl.text_hash"
+                " LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
+                "  WHERE x.key=u.key AND x.lang='en')"
+                " LEFT JOIN texts te ON te.hash=ve.text_hash"
+                " WHERE u.lang IN (?, 'en') AND (u.key LIKE ? OR COALESCE(tl.body,'')"
+                " LIKE ? OR COALESCE(te.body,'') LIKE ?) LIMIT ?",
+                lang, like, like, like, limit)
+        else:
+            rows = store.q(
+                "SELECT u.key AS unit, u.lang, COALESCE(tl.body,'') AS txt,"
+                " COALESCE(te.body,'') AS en"
+                " FROM units u LEFT JOIN variants vl ON vl.hash=u.accepted"
+                " LEFT JOIN texts tl ON tl.hash=vl.text_hash"
+                " LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
+                "  WHERE x.key=u.key AND x.lang='en')"
+                " LEFT JOIN texts te ON te.hash=ve.text_hash"
+                " WHERE u.key LIKE ? OR COALESCE(tl.body,'') LIKE ?"
+                " OR COALESCE(te.body,'') LIKE ? LIMIT ?",
+                like, like, like, limit)
+    out = []
+    for r in rows:
+        if r["lang"] == "en" and lang and r["unit"] in \
+                {x["unit"] for x in out}:
+            continue
+        out.append({"key": r["unit"], "lang": r["lang"],
+                    "text": r["txt"] or r["en"]})
+    # de-dup: EN-only rows collapse when the unit already appears with text
+    return {"q": qstr, "lang": lang or None, "count": len(out),
+            "results": out[:limit]}
+
+
+def page_search(store, params):
+    """The search page (bd l131): FTS over keys, EN text and the locale's own
+    text; every hit lands on a unit page."""
+    qstr = (params.get("q") or "").strip()
+    lang = params.get("lang", "") or ""
+    res = do_search(store, params) if qstr else {"results": [], "count": 0}
+    rows = ""
+    for r in res["results"]:
+        rows += (f"<tr><td><a href='/unit?key={quote(r['key'])}&lang={esc(r['lang'] if r['lang'] != 'en' else (lang or 'en'))}'>"
+                 f"<code>{esc(r['key'])}</code></a></td>"
+                 f"<td class=rt>{esc(r['lang'])}</td>"
+                 f"<td>{esc((r['text'] or '')[:160])}</td></tr>")
+    empty = ('<p class=dim>nothing found - try the <a href=/work?lang=%s&status=missing>'
+             'work queue</a> or a different word.</p>' % esc(lang or "ru")) \
+        if qstr and not res["results"] else ""
+    body = (f"<form method=get action=/search>search <input name=q value=\"{esc(qstr)}\" size=30>"
+            f" lang <input name=lang size=4 value={esc(lang)} placeholder=all>"
+            f" <input type=submit value=go></form>"
+            f"<p class=dim>keys, English text and the locale's own text (quoted words "
+            f"for a phrase; results open on the unit page).</p>"
+            f"<table><tr><th>key</th><th>lang</th><th>text</th></tr>{rows}</table>{empty}")
+    return page("Search", body, lang=lang or "en")
+
+
+def ensure_search_index(store):
+    """Boot migration for DBs built before the FTS index (the live site):
+    create the table and fill it from the accepted state when empty."""
+    try:
+        store.conn().execute(
+            "CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5("
+            "unit, lang UNINDEXED, txt, en)")
+        n = store.q1("SELECT count(*) AS n FROM search")["n"]
+        if n:
+            return
+        store.conn().execute("""
+            INSERT INTO search(unit, lang, txt, en)
+            SELECT u.key, u.lang, COALESCE(tl.body, ''), COALESCE(te.body, '')
+            FROM units u
+            LEFT JOIN variants vl ON vl.hash=u.accepted
+            LEFT JOIN texts tl ON tl.hash=vl.text_hash
+            LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x
+                                              WHERE x.key=u.key AND x.lang='en')
+            LEFT JOIN texts te ON te.hash=ve.text_hash
+            WHERE u.lang='en' OR u.accepted IS NOT NULL""")
+    except Exception as e:  # noqa: BLE001 - an FTS-less sqlite must not kill the boot
+        sys.stderr.write(f"search index unavailable: {e}\n")
+
+
+def search_index_update(conn, key, lang, txt, en):
+    """Keep the FTS row of one unit current on acceptance and source sync."""
+    try:
+        if lang == "en":
+            conn.execute("UPDATE search SET en=? WHERE unit=?", (en or "", key))
+            row = conn.execute("SELECT 1 FROM search WHERE unit=? AND lang='en'",
+                               (key,)).fetchone()
+            if not row:
+                conn.execute("INSERT INTO search(unit, lang, txt, en) VALUES(?,?,?,?)",
+                             (key, "en", en or "", en or ""))
+        else:
+            conn.execute("DELETE FROM search WHERE unit=? AND lang=?", (key, lang))
+            conn.execute("INSERT INTO search(unit, lang, txt, en) VALUES(?,?,?,?)",
+                         (key, lang, txt or "", en or ""))
+    except Exception:
+        pass  # a DB without the FTS table serves without search  # a DB without the FTS table serves without search
 
 
 # ---------------------------------------------------------------- source sync
@@ -969,6 +1147,7 @@ def do_source_sync(store, params, ident):
                              (key, fam, checks.surface_of(key, text), None, 0,
                               "derived", None, nlg_keys.FAMILY_HELP.get(fam, "")))
                 new_keys.append(key)
+                search_index_update(conn, key, "en", text, text)
                 for lang in locale_list(store):
                     if lang == "en":
                         continue
@@ -988,6 +1167,7 @@ def do_source_sync(store, params, ident):
                      None, None, "git", commit, 0, "accepted"))
                 conn.execute("UPDATE units SET accepted=?, state_ts=? WHERE key=? AND lang='en'",
                              (h, t, key))
+                search_index_update(conn, key, "en", text, text)
                 if key in old_en:
                     changed_en.append(key)
                     # its translations become stale (bd 3w6j.3): still accepted
@@ -1004,10 +1184,15 @@ def do_source_sync(store, params, ident):
             if key not in new_en:
                 removed.append(key)
                 conn.execute("UPDATE units SET status='absent' WHERE key=? AND lang='en'")
+                try:
+                    conn.execute("DELETE FROM search WHERE unit=?", (key,))
+                except Exception:
+                    pass
         # non-EN locales in the payload: the bots still commit to git during
         # the staged switch - record where git and the site diverge (the
         # exporter dry run reads this), never overwrite site-accepted state
         diverged = 0
+        diverged_keys = []
         for lang, values in files.items():
             if lang == "en" or lang not in locale_list(store) or not isinstance(values, dict):
                 continue
@@ -1017,10 +1202,14 @@ def do_source_sync(store, params, ident):
                                  (key, lang)).fetchone()
                 if r and r["accepted"] and r["accepted"] != git_h:
                     diverged += 1
+                    if len(diverged_keys) < 100:
+                        diverged_keys.append(f"{lang}/{key}")
         if diverged:
             record_event(conn, "git_diverge", None, None,
                          ident["name"] if ident else "sync",
-                         {"diverged_units": diverged, "commit": commit})
+                         {"diverged_units": diverged, "commit": commit,
+                          "diverged_keys": diverged_keys,
+                          "diverged_keys_truncated": diverged > len(diverged_keys)})
         conn.execute("INSERT INTO meta(key,value) VALUES('pinned_commit',?) "
                      "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (commit,))
         record_event(conn, "source_sync", None, None, ident["name"] if ident else "sync",
@@ -1029,7 +1218,8 @@ def do_source_sync(store, params, ident):
                       "stale_marked": stale_marked})
     return {"synced": True, "commit": commit, "changed_en": len(changed_en),
             "new_keys": len(new_keys), "removed": len(removed),
-            "stale_marked": stale_marked, "git_diverged_units": diverged}
+            "stale_marked": stale_marked, "git_diverged_units": diverged,
+            "git_diverged_keys": diverged_keys}
 
 
 def sha16(text):
@@ -1445,10 +1635,14 @@ def do_export_state(store, params, ident):
 
 
 # ---------------------------------------------------------------- html shell
-def page(title, body, subtitle=""):
+RTL_LOCALES = ("he", "ar")
+
+
+def page(title, body, subtitle="", lang="en"):
     sub = f"<p class=dim>{esc(subtitle)}</p>" if subtitle else ""
+    dir_attr = "rtl" if lang in RTL_LOCALES else "ltr"
     return f"""<!doctype html>
-<html lang=en><head><meta charset=utf-8>
+<html lang={esc(lang)} dir={dir_attr}><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>{esc(title)} - RPD l10n</title>
 <style>
@@ -1468,16 +1662,42 @@ code,.mono{{font-family:monospace;font-size:.9em}}
 form.tx textarea{{width:100%}}
 .badge{{display:inline-block;border:1px solid #99a;padding:0 .4em;border-radius:6px;font-size:.8em}}
 nav a{{margin-right:.9em}}
+nav form{{display:inline}}
+form.vote{{display:inline;margin:0}}
+form.vote button{{font-size:.8em;padding:0 .4em}}
+button{{cursor:pointer}}
 .rt{{font-size:.85em;color:#667}}
+[dir=rtl] .loc-text{{direction:rtl;text-align:right}}
+@media (max-width: 480px) {{
+  body{{padding:.4em}}
+  table{{display:block;overflow-x:auto;max-width:100%}}
+  nav a{{display:inline-block;margin-right:.6em}}
+  textarea{{width:100%}}
+}}
 </style></head><body>
 <nav><a href=/>locales</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
 <a href=/glossary>glossary</a><a href=/review>review</a><a href=/identity>identity</a>
-<a href=/about>about</a><a href=/llms.txt>llms.txt</a></nav>
+<a href=/about>about</a><a href=/llms.txt>llms.txt</a>
+<form method=get action=/search><input name=q placeholder=search size=12>
+<button type=submit>go</button></form></nav>
 <h1>{esc(title)}</h1>{sub}
 {body}
 <hr><p class=rt>Remixed Dungeon l10n site v{VERSION} - the source of truth for
 game strings (<a href=/AGENTS.md>agent contract</a>). English takes suggestions
 only; every other language takes edits and suggestions.</p></body></html>"""
+
+
+def error_page(status, code, message):
+    """An HTML error for a browser (bd l131): a way back, the nav and the
+    search box; the same URL with Accept: application/json answers JSON."""
+    return page(f"Error {status}", f"""
+<p class=err><b>{esc(code)}</b> - {esc(message)}</p>
+<p>Check the address, or:
+<ul>
+<li>search the string keys and texts: <a href=/search>search</a></li>
+<li>take work from a <a href=/work?lang=ru&status=missing>work queue</a></li>
+<li>the contract for agents: <a href=/llms.txt>llms.txt</a>, <a href=/AGENTS.md>AGENTS.md</a></li>
+</ul></p>""")
 
 
 def fmt_px(w, limit):
@@ -1545,7 +1765,7 @@ contested {r['contested']}.</p>
 <h2>recent activity</h2><ul>{acts}</ul>
 <p class=dim>plural categories of this locale:
 {esc(' '.join(sorted(json.loads(cats['plural_categories']))))}</p>"""
-    return page(f"{lang} - {cats['name']}", body)
+    return page(f"{lang} - {cats['name']}", body, lang=lang)
 
 
 def page_work(store, params):
@@ -1565,7 +1785,7 @@ def page_work(store, params):
                  f"<code>{esc(u['key'])}</code></a><br><span class=rt>{esc(u['surface'])} "
                  f"{esc(u['family'])} {width}{en_over}</span></td>"
                  f"<td><span class=en>{en}</span></td>"
-                 f"<td>{rf}</td>"
+                 f"<td{(' class=loc-text' if lang in RTL_LOCALES else '')}>{rf}</td>"
                  f"<td><span class=rt>{esc(u['status'])}</span></td></tr>")
     filters = (f"<form method=get action=/work>lang <input name=lang size=4 value={esc(lang)}> "
                f"status <select name=status>")
@@ -1597,7 +1817,7 @@ def page_work(store, params):
     return page("Work queue", filters + include_note +
                 f"<table><tr><th>key</th><th>English</th><th>{esc(ref)}</th><th>state</th></tr>{rows}</table>"
                 f"<p class=dim>{shown} units{(' - page ' + str(data.get('offset', 0) // max(data.get('limit', 1), 1) + 1)) if total > data['count'] else ''} - take them one by one through the unit page.</p>"
-                + page_nav)
+                + page_nav, lang=lang)
 
 
 def pagination(params, offset, limit, total):
@@ -1670,8 +1890,9 @@ def page_unit(store, params, ident):
         warn = ""
         if state in ("stale", "contested", "missing"):
             warn = f' <span class="warn">[{state}]</span>'
+        rtl_cls = " class=loc-text" if rl in RTL_LOCALES else ""
         ref_blocks += (f"<tr><td><a href='?key={quote(key)}&lang={lang}&ref={rl}'>{rl}</a>"
-                       f"{warn}</td><td>{esc(rt or '(missing)')}</td></tr>")
+                       f"{warn}</td><td{rtl_cls}>{esc(rt or '(missing)')}</td></tr>")
 
     # layer 1: usage
     usage_rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file LIMIT 12", key)
@@ -1737,17 +1958,27 @@ Role - {esc(ROLE_HELP.get(role, '?'))}</p>
             for r in renders[:6])
         votes = ""
         if ident:
-            votes = (f" <a href='/api/vote?key={quote(key)}&lang={lang}&variant={v['hash']}"
-                     f"&dir=up&token={quote(params.get('token',''))}&back=1'>+1</a> "
-                     f"<a href='/api/vote?key={quote(key)}&lang={lang}&variant={v['hash']}"
-                     f"&dir=down&token={quote(params.get('token',''))}&back=1'>-1</a>")
+            tok_f = f"<input type=hidden name=token value=\"{esc(params.get('token',''))}\">" \
+                if params.get("token") else ""
+            votes = (f" <form method=post action=/unit class=vote>"
+                     f"<input type=hidden name=action value=vote>"
+                     f"<input type=hidden name=key value=\"{esc(key)}\">"
+                     f"<input type=hidden name=lang value=\"{esc(lang)}\">"
+                     f"<input type=hidden name=variant value=\"{esc(v['hash'])}\">"
+                     f"{tok_f}"
+                     f"<button name=dir value=up title=up>+1</button>"
+                     f"<button name=dir value=down title=down>-1</button></form>")
         maint = ""
         if is_maintainer(store, ident) and v["hash"] != acc_hash:
-            ov = "&accept_override=1" if warn_n else ""
             action = "accept_override" if warn_n else "accept"
-            maint = (" <a class=maint href='/api/moderate?action=" + action +
-                     "&key=" + quote(key) + "&lang=" + lang + "&variant=" + v["hash"] +
-                     "&token=" + quote(params.get("token", "")) + "&back=1'>accept</a>")
+            maint = (f" <form method=post action=/unit class=vote>"
+                     f"<input type=hidden name=action value=moderate>"
+                     f"<input type=hidden name=maction value={action}>"
+                     f"<input type=hidden name=key value=\"{esc(key)}\">"
+                     f"<input type=hidden name=lang value=\"{esc(lang)}\">"
+                     f"<input type=hidden name=variant value=\"{esc(v['hash'])}\">"
+                     f"<input type=hidden name=token value=\"{esc(params.get('token',''))}\">"
+                     f"<button>accept{'+override' if warn_n else ''}</button></form>")
         width_html = fmt_px(wf(v["body"]), limit) if limit is not None else f"{wf(v['body'])}px"
         var_html += f"""<div class={cls}>
 <div><b>{esc(v['body'])}</b></div>
@@ -1793,7 +2024,10 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
                        f"<span class=rt>{esc(time.strftime('%Y-%m-%d', time.gmtime(c['ts'])))}</span></li>"
                        for c in comments)
     token_q = f"&token={quote(params.get('token',''))}" if params.get("token") else ""
-    form = f"""<h2>propose a variant</h2>
+    # bd imwq: EN takes suggestions only - the wording says so
+    form_head = "suggest a variant (EN takes suggestions only - a maintainer accepts)" \
+        if lang == "en" else "propose a variant"
+    form = f"""<h2>{form_head}</h2>
 {guided}
 <form class=tx method=get action=/unit>
 <input type=hidden name=key value="{esc(key)}">
@@ -1805,9 +2039,38 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 <label>from <input name=ref_lang size=4 placeholder=ru></label>
 <input type=submit value="check (dry run)">
 </form>
-<p class=dim>the check runs the same validation on submit; submitting from the
-API is <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENTS.md</a>.
-{('voting and proposing need your <a href=/identity>identity token</a> in the URL' if not ident else '')}</p>"""
+<p class=dim>the check runs the same validation a real submit runs; if it passes
+the Submit button appears below. The API door is
+<code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENTS.md</a>.
+{('writes need your <a href=/identity>identity token</a> (URL, header or a session cookie - entering it on /identity sets one)' if not ident else '')}</p>"""
+
+    # the write path (bd wmw3): a real Submit button after a passing check;
+    # a plain POST works without JS (the server renders this form only when
+    # the preview passed, so a no-JS flow is check -> submit)
+    submit_html = ""
+    if params.get("preview") is not None:
+        cand_s = params.get("preview", "")
+        rep_s = checks.check_candidate(lang, key, cand_s, en_snapshot(store),
+                                       locale_snapshot(store, lang),
+                                       width_fn=wf,
+                                       declared_budget=declared_budget(store, key),
+                                       mode=params.get("mode") or None,
+                                       accepted_value=acc_text)
+        is_noop_s = any(f_["check"] == "no_op" for f_ in rep_s.findings)
+        if not rep_s.errors and not is_noop_s:
+            submit_html = f"""<form class=tx method=post action=/unit>
+<input type=hidden name=action value=propose>
+<input type=hidden name=key value="{esc(key)}">
+<input type=hidden name=lang value="{esc(lang)}">
+<input type=hidden name=ref value="{esc(ref)}">
+{mode_field}
+<input type=hidden name=preview value="{esc(cand_s)}">
+<input type=hidden name=request_id value="u{esc(sha16(key + chr(0) + lang + chr(0) + cand_s))}">
+<br><label>note <input name=note size=40 value="{esc(params.get('note',''))}"></label>
+<label>from <input name=ref_lang size=4 placeholder=ru value="{esc(params.get('ref_lang',''))}"></label>
+<label>token <input name=token size=30 type=password value="{esc(params.get('token',''))}"></label>
+<input type=submit value="Submit">
+</form>"""
 
     hist = do_history(store, {"key": key, "lang": lang})
     ev_html = "".join(
@@ -1831,11 +2094,21 @@ API is <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENT
                   f" ({esc(origin)})") if (acc_text or limit is not None) else \
                  f"<span class=dim>no accepted text yet</span>"
 
+    notes = ""
+    if params.get("submitted"):
+        notes = ('<p class=ok>the proposal was stored - it appears in the '
+                 'variants below.</p>')
+    elif params.get("submit_refused"):
+        notes = ('<p class=err>the submit was refused - the preview shows the '
+                 'verdict; fix the errors and submit again.</p>')
+    if params.get("err"):
+        notes += f'<p class=err>{esc(params["err"])}</p>'
+
     body = f"""
 <p><code>{esc(key)}</code> {status_badge}
 <span class=badge>{esc(fam)}</span> <span class=badge>{esc(surface)}</span>
 {width_line}</p>
-{help_html}{stale_note}{blocked_note}
+{notes}{help_html}{stale_note}{blocked_note}
 <h2>source and reference</h2>
 <table>
 <tr><th>en (source)</th><td><span class=en>{esc(en_text or '(empty in git - blocked_by_source)')}</span>{alias_note}</td></tr>
@@ -1846,19 +2119,20 @@ API is <code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENT
 <h2>variants ({len(variants_of(store, key, lang))})</h2>
 {var_html or '<p class=dim>no variants yet</p>'}
 {preview_html}
+{submit_html}
 {form}
 <h2>discussion</h2>
 <ul>{com_html or '<li class=dim>no comments</li>'}</ul>
-<form method=get action=/unit>
+<form method=post action=/unit>
 <input type=hidden name=key value="{esc(key)}"><input type=hidden name=lang value="{esc(lang)}">
-<input type=hidden name=comment value=1>
+<input type=hidden name=action value=comment>
 <input name=ctext size=60 placeholder="discuss this string">
-<input name=token type=hidden value="{esc(params.get('token',''))}">
+<label>token <input name=token size=24 type=password value="{esc(params.get('token',''))}"></label>
 <input type=submit value=comment></form>
 <h2>history</h2>
 <ul>{ev_html or '<li class=dim>no events</li>'}</ul>
 """
-    return page(key, body, subtitle=f"{lang} - {fam}")
+    return page(key, body, subtitle=f"{lang} - {fam}", lang=lang)
 
 
 # ---------------------------------------------------------------- snapshots
@@ -1892,16 +2166,34 @@ def locale_snapshot(store, lang):
 
 
 # ---------------------------------------------------------------- more pages
-def page_identity(store, params):
+def do_identity_view(store, params, ident):
+    """GET /api/identity_view - who am I (by token/cookie) + recent identities."""
+    out = {"identity": None}
+    if ident:
+        out["identity"] = {"name": ident["name"], "standing": ident["standing"],
+                           "karma": karma_of(store, ident["name"])}
+    rows = store.q("SELECT name, standing, created FROM identities "
+                   "ORDER BY created DESC LIMIT 20")
+    out["recent"] = [{"name": r["name"], "standing": r["standing"],
+                      "created": r["created"]} for r in rows]
+    return out
+
+
+def page_identity(store, params, headers=None):
+    """Returns (html, cookie_token) - the cookie is set on a claim or on a
+    valid token entry (bd wmw3: the human session)."""
+    headers = headers or {}
     token = params.get("token", "")
     claim_name = params.get("claim", "")
     claim_out = ""
-    if claim_name and not get_identity(store, params, {})[0]:
+    cookie_token = token if get_identity(store, params, {})[0] else None
+    if claim_name and not cookie_token:
         try:
             r = do_identity_claim(store, {"name": claim_name}, params.get("_ip", ""))
             claim_out = (f"<div class=variant><b>identity {esc(r['identity'])} claimed.</b><br>"
                          f"token: <code>{esc(r['token'])}</code> - shown ONCE, store it.<br>"
                          f"<span class=rt>{esc(r['note'])}</span></div>")
+            cookie_token = r["token"]
         except ApiError as e:
             claim_out = f"<div class=err>{esc(e.message)}</div>"
     ident, name = get_identity(store, params, {})
@@ -1924,8 +2216,14 @@ and counted votes from the first review on. Vandalism or incompetency costs
 karma (ledger is public); standing is set by the periodic review.</p>
 <h2>recent identities</h2>
 <table><tr><th>name</th><th>standing</th><th>created</th></tr>{rows}</table>
-{('<p class=rt>your token works in the URL (?token=...) or the X-L10n-Token header.</p>' if ident else '<p class=rt>keep the token secret: it is your identity.</p>')}"""
-    return page("Identity", body)
+{('<p class=rt>your token works in the URL (?token=...), the X-L10n-Token '
+              'header, or as a session cookie - entering it here (or claiming) '
+              'sets one, so the URL stays clean.</p>' if ident else '<p class=rt>keep the token secret: it is your identity. '
+              'Claiming an identity or entering your token below sets a session cookie.</p>')}
+<h2>enter your token</h2>
+<form method=get action=/identity>token <input name=token size=40 type=password>
+<input type=submit value="sign in"></form>"""
+    return page("Identity", body), cookie_token
 
 
 def page_ledger(store, params):
@@ -1962,37 +2260,73 @@ def page_review(store, params, ident):
     else:
         r = store.q1("SELECT ts FROM events WHERE kind='review_sweep' ORDER BY id DESC LIMIT 1")
         since_ts = (r["ts"] if r else 0)
+    maint = is_maintainer(store, ident)
+    t = params.get("token", "")
+    tok_f = f'<input type=hidden name=token value="{esc(t)}">' if t else ""
     q = review_queue(store, since_ts)
     rows = ""
     for r in q:
         mark = f" <span class=err>{r['marks']} marks</span>" if r["marks"] else ""
         act = ""
-        if is_maintainer(store, ident):
-            t = quote(params.get("token", ""))
-            act = (f" <a href='/api/moderate?action=vet&identity={quote(r['identity'])}"
-                   f"&token={t}&back=1'>vet</a> "
-                   f"<a href='/api/moderate?action=flag&identity={quote(r['identity'])}"
-                   f"&token={t}&back=1'>flag</a>")
+        if maint:
+            act = (f"<form method=post action=/review class=vote>"
+                   f"<input type=hidden name=action value=moderate>"
+                   f"<input type=hidden name=maction value=vet>"
+                   f"<input type=hidden name=identity value=\"{esc(r['identity'])}\">"
+                   f"{tok_f}<button>vet</button></form>"
+                   f"<form method=post action=/review class=vote>"
+                   f"<input type=hidden name=action value=moderate>"
+                   f"<input type=hidden name=maction value=flag>"
+                   f"<input type=hidden name=identity value=\"{esc(r['identity'])}\">"
+                   f"{tok_f}<button>flag</button></form>")
         rows += (f"<tr><td><a href=/ledger?identity={quote(r['identity'])}>{esc(r['identity'])}</a></td>"
                  f"<td>{esc(r['standing'])}</td><td>{r['submissions']}</td>"
                  f"<td class=ok>{r['accepted']}</td><td>{mark}{act}</td></tr>")
     sweep = ""
-    if is_maintainer(store, ident):
+    if maint:
         sweep = ("<form method=get action=/review><input type=hidden name=token "
                  f"value=\"{esc(params.get('token', ''))}\">"
                  "<input type=submit name=sweep value=\"mark reviewed\"></form>")
-    if params.get("sweep") and is_maintainer(store, ident):
+    if params.get("sweep") and maint:
         with store.write() as conn:
             record_event(conn, "review_sweep", None, None, ident["name"], {})
+    # pending proposals (bd wmw3): the proposal queue with accept/reject
+    def pend_form(maction, p):
+        if not maint:
+            return ""
+        return (f"<form method=post action=/review class=vote>"
+                f"<input type=hidden name=action value=moderate>"
+                f"<input type=hidden name=maction value={maction}>"
+                f"<input type=hidden name=variant value=\"{esc(p['hash'])}\">"
+                f"<input type=hidden name=key value=\"{esc(p['key'])}\">"
+                f"<input type=hidden name=lang value=\"{esc(p['lang'])}\">"
+                f"{tok_f}<button>{maction}</button></form>")
+    pend_rows = ""
+    for p in pending_proposals(store, 30):
+        warn = f" <span class=warn>{p['warnings']} warn</span>" if p["warnings"] else ""
+        pend_rows += (f"<tr><td><a href='/unit?key={quote(p['key'])}&lang={p['lang']}'>"
+                      f"<code>{esc(p['key'])}</code></a> <span class=rt>{esc(p['lang'])}</span></td>"
+                      f"<td>{esc((p['text'] or '')[:120])}</td>"
+                      f"<td>{esc(p['author'])} <span class=rt>({esc(p['author_standing'] or '?')})</span></td>"
+                      f"<td class=rt>{esc(time.strftime('%m-%d', time.gmtime(p['ts'])))}{warn}</td>"
+                      f"<td>{pend_form('accept', p)}{pend_form('reject', p)}</td></tr>")
+    pend_section = ("<h2>pending proposals</h2>"
+                    "<table><tr><th>unit</th><th>text</th><th>author</th>"
+                    "<th>when</th><th>actions</th></tr>" + pend_rows + "</table>"
+                    if pend_rows else
+                    "<h2>pending proposals</h2><p class=dim>none - every "
+                    "proposal is accepted or withdrawn.</p>")
     body = (f"<p>Identities with activity since the last review. The review "
             f"reads what each proposed, how its proposals resolved, and its "
             f"karma ledger. Vandalism found here costs its author.</p>"
             f"<table><tr><th>identity</th><th>standing</th><th>submissions</th>"
-            f"<th>accepted</th><th>marks</th></tr>{rows}</table>{sweep}")
+            f"<th>accepted</th><th>marks</th></tr>{rows}</table>{sweep}"
+            f"{pend_section}")
     return page("Review", body)
 
 
-def page_leaderboard(store, params):
+def do_leaderboard(store, params):
+    """GET /api/leaderboard - by karma (accepted work earns, vandalism costs)."""
     rows = store.q(
         "SELECT l.identity AS name, SUM(l.delta) AS karma FROM karma_ledger l "
         "GROUP BY l.identity ORDER BY karma DESC LIMIT 50")
@@ -2001,11 +2335,16 @@ def page_leaderboard(store, params):
         "ON v.hash=u.accepted WHERE v.source='api' GROUP BY v.author "
         "ORDER BY n DESC LIMIT 50")
     by_name = {r["name"]: r["n"] for r in acc}
+    return {"leaderboard": [{"identity": r["name"], "karma": r["karma"],
+                             "accepted": by_name.get(r["name"], 0)} for r in rows]}
+
+
+def page_leaderboard(store, params):
+    data = do_leaderboard(store, params)
     tr = ""
-    for r in rows:
-        n = by_name.get(r["name"], 0)
-        tr += (f"<tr><td><a href=/ledger?identity={quote(r['name'])}>{esc(r['name'])}</a></td>"
-               f"<td>{r['karma']:+d}</td><td class=ok>{n}</td></tr>")
+    for r in data["leaderboard"]:
+        tr += (f"<tr><td><a href=/ledger?identity={quote(r['identity'])}>{esc(r['identity'])}</a></td>"
+               f"<td>{r['karma']:+d}</td><td class=ok>{r['accepted']}</td></tr>")
     body = (f"<p>By karma (accepted work earns, vandalism and incompetency "
             f"cost; being turned down is free).</p>"
             f"<table><tr><th>identity</th><th>karma</th><th>accepted</th></tr>{tr}</table>")
@@ -2053,30 +2392,45 @@ def page_glossary(store, params):
     return page("Glossary", body)
 
 
+ABOUT_TEXT = """The translation workspace of Remixed Dungeon
+(https://github.com/NYRDS/remixed-dungeon). The community proposes, discusses
+and chooses between variants of every game string; the accepted state is
+exported to the game's git, and the l10n bots write here instead of committing
+directly.
+
+- Every string is a unit (key x locale); a proposal is an immutable variant;
+  corrections are new variants with a parent - nothing is ever overwritten
+  or deleted.
+- English takes suggestions only; every other language takes wiki-style edits
+  (vetted identities) and suggestions. Everyone votes; acceptance rules and
+  karma are documented in the design.
+- Validation runs on every submission: the same checks the repo tools enforce
+  (slot templates, positional printf, plural categories, stored forms, script
+  test, character budget in the game font). A refused proposal stores nothing.
+- Agents: read /llms.txt and /AGENTS.md; the same answers as JSON via
+  ?format=json; POST /mcp is the MCP door (JSON-RPC).
+
+Identity is self-declared (meritocracy, no external sign-in yet): propose
+freely, edits and counted votes from the first review on. Karma is earned by
+accepted work and lost only for vandalism or incompetency."""
+
+
 def page_about(store, params):
-    return page("About", """
-<p>The translation workspace of Remixed Dungeon
-(<a href="https://github.com/NYRDS/remixed-dungeon">the game</a>). The
-community proposes, discusses and chooses between variants of every game
-string; the accepted state is exported to the game's git, and the l10n bots
-write here instead of committing directly.</p>
-<ul>
-<li>Every string is a <b>unit</b> (key x locale); a proposal is an immutable
-<b>variant</b>; corrections are new variants with a parent - nothing is ever
-overwritten or deleted.</li>
-<li><b>English takes suggestions only</b>; every other language takes wiki-style
-edits (vetted identities) and suggestions. Everyone votes; acceptance rules and
-karma are documented in <a href=/about>the design</a>.</li>
-<li>Validation runs on every submission: the same checks the repo tools enforce
-(slot templates, positional printf, plural categories, stored forms, script
-test, character budget in the game font). A refused proposal stores nothing.</li>
-<li>Agents: read <a href=/llms.txt>/llms.txt</a> and <a href=/AGENTS.md>/AGENTS.md</a>;
-the same answers as JSON via <code>?format=json</code>; the one POST door is
-<a href=/mcp-doc>/mcp</a> (JSON-RPC).</li>
-</ul>
-<p class=dim>Identity is self-declared (meritocracy, no external sign-in yet):
-propose freely, edits and counted votes from the first review on. Karma is
-earned by accepted work and lost only for vandalism or incompetency.</p>""")
+    paras, bullets = [], []
+    for ln in ABOUT_TEXT.split("\n\n"):
+        lines = ln.split("\n")
+        heads = [l for l in lines if l.startswith("- ")]
+        if heads:
+            paras.append(" ".join(l for l in lines if not l.startswith("- ")))
+            bullets.extend(heads)
+        else:
+            paras.append(" ".join(lines))
+    html_out = "".join(f"<p>{esc(p)}</p>" for p in paras)
+    if bullets:
+        html_out += "<ul>" + "".join(f"<li>{esc(b[2:])}</li>" for b in bullets) + "</ul>"
+    html_out = html_out.replace("(https://github.com/NYRDS/remixed-dungeon)",
+                                '(<a href="https://github.com/NYRDS/remixed-dungeon">the game</a>)')
+    return page("About", html_out)
 
 
 def page_api_docs(store, params):
@@ -2136,12 +2490,33 @@ Propose, compare, vote; the accepted state is exported to the game repo.
    `parent` or vote on the existing one instead.
 5. GET /api/activity?since=<last id> - what changed since your last run.
 
-Every read endpoint answers `?format=json` (also `Accept: application/json`).
-Writes are GETs with `request_id` (a retry returns the original answer and
-does not spend the rate limit). The one POST door is /mcp (JSON-RPC 2.0).
+Every read endpoint answers `?format=json` (also `Accept: application/json`) -
+including the HTML pages (/work, /unit, /lang/<x>, /activity, /review,
+/leaderboard, /glossary, /identity, /search) and the errors. Writes are GETs
+with `request_id` (a retry returns the original answer and does not spend the
+rate limit). POST /mcp is a real MCP endpoint (initialize, tools/list,
+tools/call; the bare method names still work as an alias).
 Generated families (plural families, gender tokens, legacy arrays) are
 read-only; stored forms and agreement variants go through the guided
 mode (`mode=stored_form|agreement`).
+
+## More endpoints
+
+- GET /api/search?q=<text>&lang=<locale> - FTS over keys, EN text and the
+  locale text.
+- GET /api/leaderboard - identities by karma. GET /api/identity_view - who
+  am I + recent identities.
+- GET /api/review (maintainer) - identities to review + pending proposals;
+  GET /api/moderate?action=accept|reject|... (maintainer) - act on them.
+- GET /api/budget?key=...&surface=&limit=&hard= (maintainer) - a per-key
+  surface/budget override.
+- GET /api/glossary?term=&lang=&definition= (maintainer) - fill the glossary;
+  GET /api/terminology?lang= reads it.
+- GET /api/export_state (maintainer) - the accepted state for the exporter.
+- /api/work responses carry `total` and `has_more`; `limit` caps at 200
+  per page (paginate with `offset`).
+- A no-op proposal (identical to the accepted text) is refused on a real
+  submit and carries a warning at dry_run - submit only real changes.
 """
 
 AGENTS_MD = """# l10n.nyrds.net - agent instructions
@@ -2174,8 +2549,11 @@ source of truth; do not commit string changes to the game repo directly.
 
 ## Endpoints
 
-/work /unit /activity (pages), /api/* (JSON), /mcp (POST JSON-RPC).
-The full loop is documented in /llms.txt.
+/work /unit /lang/<x> /activity /search (pages), /api/* (JSON; the pages
+answer ?format=json too), POST /mcp (real MCP: initialize, tools/list,
+tools/call - or the bare method names as an alias).
+Maintainer doors: /api/review, /api/moderate, /api/glossary, /api/budget,
+/api/export_state. The full loop is documented in /llms.txt.
 """
 
 OPENAPI = {
@@ -2234,6 +2612,76 @@ OPENAPI = {
                                 "responses": {"200": {"description": "samples"}}}},
         "/api/stats": {"get": {"summary": "Per-locale progress", "responses": {"200": {"description": "stats"}}}},
         "/api/activity": {"get": {"summary": "What changed", "responses": {"200": {"description": "events"}}}},
+        "/api/search": {"get": {"summary": "FTS over keys, EN text and locale text",
+                                "parameters": [{"name": "q", "in": "query", "required": True,
+                                                "schema": {"type": "string"}},
+                                               {"name": "lang", "in": "query", "schema": {"type": "string"}}],
+                                "responses": {"200": {"description": "results"}}}},
+        "/api/leaderboard": {"get": {"summary": "Identities by karma",
+                                     "responses": {"200": {"description": "leaderboard"}}}},
+        "/api/identity_view": {"get": {"summary": "Who am I + recent identities",
+                                       "responses": {"200": {"description": "identity"}}}},
+        "/api/review": {"get": {"summary": "Maintainer: review queue + pending proposals",
+                                "responses": {"200": {"description": "queue"},
+                                              "403": {"description": "maintainer only"}}}},
+        "/api/moderate": {"get": {"summary": "Maintainer: accept/reject/vet/flag",
+                                  "parameters": [{"name": "action", "in": "query", "required": True,
+                                                  "schema": {"type": "string",
+                                                             "enum": ["accept", "accept_override", "reject",
+                                                                      "incompetent", "vandalism", "vet",
+                                                                      "flag", "unflag"]}},
+                                                 {"name": "variant", "in": "query", "schema": {"type": "string"}},
+                                                 {"name": "identity", "in": "query", "schema": {"type": "string"}}],
+                                  "responses": {"200": {"description": "moderated"}}}},
+        "/api/glossary": {"get": {"summary": "Maintainer: set a glossary term",
+                                  "parameters": [{"name": "term", "in": "query", "required": True,
+                                                  "schema": {"type": "string"}},
+                                                 {"name": "lang", "in": "query", "required": True,
+                                                  "schema": {"type": "string"}},
+                                                 {"name": "definition", "in": "query", "required": True,
+                                                  "schema": {"type": "string"}}],
+                                  "responses": {"200": {"description": "ok"}}}},
+        "/api/budget": {"get": {"summary": "Maintainer: per-key surface/budget override",
+                                "parameters": [{"name": "key", "in": "query", "required": True,
+                                                "schema": {"type": "string"}},
+                                               {"name": "surface", "in": "query", "schema": {"type": "string"}},
+                                               {"name": "limit", "in": "query", "schema": {"type": "number"}}],
+                                "responses": {"200": {"description": "budget set"}}}},
+        "/api/export_state": {"get": {"summary": "Maintainer/exporter: accepted state",
+                                      "responses": {"200": {"description": "export"}}}},
+        "/api/history": {"get": {"summary": "Variants and events of one unit",
+                                 "parameters": [{"name": "key", "in": "query", "required": True,
+                                                 "schema": {"type": "string"}},
+                                                {"name": "lang", "in": "query", "required": True,
+                                                 "schema": {"type": "string"}}],
+                                 "responses": {"200": {"description": "history"}}}},
+        "/api/render": {"get": {"summary": "Preview sentences (see also /api/render twin)",
+                                "parameters": [{"name": "key", "in": "query", "required": True,
+                                                "schema": {"type": "string"}},
+                                               {"name": "lang", "in": "query", "required": True,
+                                                "schema": {"type": "string"}}],
+                                "responses": {"200": {"description": "samples"}}}},
+        "/api/comment": {"get": {"summary": "Post a comment on a unit",
+                                 "parameters": [{"name": "key", "in": "query", "required": True,
+                                                 "schema": {"type": "string"}},
+                                                {"name": "lang", "in": "query", "required": True,
+                                                 "schema": {"type": "string"}},
+                                                {"name": "text", "in": "query", "required": True,
+                                                 "schema": {"type": "string"}}],
+                                 "responses": {"200": {"description": "commented"}}}},
+        "/api/terminology": {"get": {"summary": "The glossary of a locale",
+                                     "parameters": [{"name": "lang", "in": "query", "schema": {"type": "string"}}],
+                                     "responses": {"200": {"description": "terms"}}}},
+        "/api/export": {"get": {"summary": "Accepted state of one locale",
+                                "parameters": [{"name": "lang", "in": "query", "required": True,
+                                                "schema": {"type": "string"}},
+                                               {"name": "format", "in": "query",
+                                                "schema": {"type": "string", "enum": ["json", "android-xml"]}}],
+                                "responses": {"200": {"description": "strings"}}}},
+        "/api/identity": {"get": {"summary": "Claim an identity (token shown once)",
+                                  "parameters": [{"name": "name", "in": "query", "required": True,
+                                                  "schema": {"type": "string"}}],
+                                  "responses": {"200": {"description": "token"}}}},
     },
 }
 
@@ -2378,6 +2826,56 @@ def do_unit_api(store, params):
 
 
 # ---------------------------------------------------------------- router
+def page_json(store, path, params, ident):
+    """The JSON twin of the HTML pages (bd ggrp): the same data the /api/*
+    door returns, so ?format=json or Accept: application/json answers JSON
+    everywhere the contract promises it."""
+    if path == "/":
+        return do_stats(store, params)
+    if path == "/work":
+        return do_work(store, params)
+    if path == "/unit":
+        return do_unit_api(store, params)
+    if path == "/activity":
+        return do_activity(store, params)
+    if path == "/glossary" or path == "/terminology":
+        return do_terminology(store, params)
+    if path == "/leaderboard":
+        return do_leaderboard(store, params)
+    if path == "/identity":
+        return do_identity_view(store, params, ident)
+    if path == "/review":
+        if not is_maintainer(store, ident):
+            raise ApiError(403, "not_maintainer", "review is a maintainer view")
+        return {"queue": review_queue(store, int(params.get("since", 0) or 0)),
+                "pending": pending_proposals(store)}
+    if path == "/search":
+        return do_search(store, params)
+    m = re.fullmatch(r"/lang/([a-zA-Z-]+)", path)
+    if m:
+        lang = m.group(1)
+        if lang not in locale_list(store):
+            raise ApiError(404, "no_locale", f"unknown locale {lang}")
+        st = do_stats(store, {})["locales"]
+        r = next(x for x in st if x["locale"] == lang)
+        recent = store.q("SELECT * FROM events WHERE lang=? ORDER BY id DESC LIMIT 15", lang)
+        return {"locale": r, "recent_activity": [dict(e) for e in recent]}
+    if path == "/about":
+        return {"about": ABOUT_TEXT.strip()}
+    if path == "/ledger":
+        name = params.get("identity", "")
+        if not name:
+            raise ApiError(400, "missing_params", "identity required")
+        rows = store.q("SELECT ts, delta, cause, variant, key, lang FROM karma_ledger "
+                       "WHERE identity=? ORDER BY id DESC LIMIT 100", name)
+        return {"identity": name, "standing": (store.q1(
+                    "SELECT standing FROM identities WHERE name=?", name)
+                or {"standing": "?"})["standing"],
+                "karma": karma_of(store, name),
+                "ledger": [dict(r) for r in rows]}
+    raise ApiError(404, "no_page", f"no page at {path}")
+
+
 def negotiate(params, handler):
     fmt = params.get("format", "")
     if fmt:
@@ -2417,12 +2915,39 @@ def route(store, path, params, handler, ip):
     if path in ("/robots.txt",):
         return t("User-agent: *\nAllow: /\nDisallow: /api/*token=\n")
     if path in ("/mcp-doc", "/mcp.md"):
-        return h(page("MCP", f"""<p>The one POST door: <code>POST /mcp</code>,
-JSON-RPC 2.0, methods mirror the GET API:
-<code>unit, work, propose, vote, comment, render, history, stats, activity,
-terminology, identity</code>. Params are the GET query parameters as a JSON
-object; token goes in <code>params.token</code>. Example:</p>
-<pre>{{"jsonrpc":"2.0","id":1,"method":"propose","params":{{"key":"Char_Hit","lang":"de","text":"{{0}} trifft {{1:obj}}","dry_run":"1","request_id":"r1","token":"..."}}}}</pre>"""))
+        return h(page("MCP", f"""<p><code>POST /mcp</code> is a real
+<b>MCP endpoint</b> (Model Context Protocol, JSON-RPC 2.0):
+<code>initialize</code>, <code>notifications/initialized</code>,
+<code>tools/list</code> (one tool per API method, JSON-schema input),
+<code>tools/call</code> (result content as text + structured JSON; tool
+errors inside <code>result.isError</code>). Unknown methods answer
+<code>-32601</code>, bad params <code>-32602</code>, parse errors
+<code>-32700</code> - every error echoes the request id. The bare method
+names (<code>{{"method":"unit","params":{{...}}}}</code>) still work as an
+alias for the pre-MCP callers.</p>
+<p>Standard MCP client config (Claude Desktop / Cursor / any streamable-HTTP
+client):</p>
+<pre>{{"mcpServers": {{
+  "rpd-l10n": {{
+    "url": "https://l10n.nyrds.net/mcp",
+    "headers": {{"X-L10n-Token": "&lt;your token&gt;"}}
+  }}
+}}}}</pre>
+<p>Python (the official SDK):</p>
+<pre>from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+
+async def main():
+    async with streamablehttp_client("https://l10n.nyrds.net/mcp",
+                                     headers={{"X-L10n-Token": TOKEN}}) as (r, w, _):
+        async with ClientSession(r, w) as s:
+            await s.initialize()
+            tools = await s.list_tools()
+            result = await s.call_tool("unit", {{"key": "Char_Hit", "lang": "ru"}})</pre>
+<p>Example raw call:</p>
+<pre>{{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{{"name":"propose",
+ "arguments":{{"key":"Char_Hit","lang":"de","text":"{{0}} trifft {{1:obj}}","dry_run":true,
+ "request_id":"r1"}}}}}}</pre>"""))
 
     # API: /api/*
     if path.startswith("/api/"):
@@ -2456,6 +2981,12 @@ object; token goes in <code>params.token</code>. Example:</p>
             return j(do_stats(store, params))
         if ep == "activity":
             return j(do_activity(store, params))
+        if ep == "search":
+            return j(do_search(store, params))
+        if ep == "leaderboard":
+            return j(do_leaderboard(store, params))
+        if ep == "identity_view":
+            return j(do_identity_view(store, params, ident))
         if ep == "export":
             data, xml = do_export(store, params)
             if xml:
@@ -2467,7 +2998,8 @@ object; token goes in <code>params.token</code>. Example:</p>
             if not is_maintainer(store, ident):
                 raise ApiError(403, "not_maintainer", "review is a maintainer view")
             return j({"queue": review_queue(
-                store, int(params.get("since", 0) or 0))})
+                store, int(params.get("since", 0) or 0)),
+                "pending": pending_proposals(store)})
         if ep == "moderate":
             out = with_idempotency(store, params, ident,
                                    lambda: do_moderate(store, params, ident, ip))
@@ -2521,6 +3053,10 @@ object; token goes in <code>params.token</code>. Example:</p>
         raise ApiError(404, "no_endpoint", f"unknown api endpoint {ep}")
 
     # pages
+    # the JSON twin of every page (bd ggrp): ?format=json or Accept:
+    # application/json serves the same data the /api/* door returns
+    if fmt == "json" and path not in ("/llms.txt", "/AGENTS.md"):
+        return j(page_json(store, path, params, ident))
     if path == "/":
         return h(page_index(store, params))
     m = re.fullmatch(r"/lang/([a-zA-Z-]+)", path)
@@ -2536,7 +3072,11 @@ object; token goes in <code>params.token</code>. Example:</p>
             params = {k: v for k, v in params.items() if k != "ctext"}
         return h(page_unit(store, params, ident))
     if path == "/identity":
-        return h(page_identity(store, params))
+        html_, cookie_token = page_identity(store, params, handler.headers)
+        if cookie_token:
+            return (200, "text/html; charset=utf-8", html_,
+                    {"Set-Cookie": session_cookie(cookie_token, handler.headers)})
+        return h(html_)
     if path == "/ledger":
         return h(page_ledger(store, params))
     if path == "/review":
@@ -2554,19 +3094,7 @@ object; token goes in <code>params.token</code>. Example:</p>
     if path == "/api-docs" or path == "/api/":
         return h(page_api_docs(store, params))
     if path == "/search":
-        qstr = params.get("q", "").strip()
-        rows = []
-        if qstr:
-            rows = store.q("SELECT k.id, k.family, k.surface FROM keys k WHERE k.id "
-                           "LIKE ? ORDER BY k.id LIMIT 100", f"%{qstr}%")
-        tr = "".join(f"<tr><td><a href='/unit?key={quote(r['id'])}&lang={esc(params.get('lang','en'))}'>"
-                     f"<code>{esc(r['id'])}</code></a></td><td>{esc(r['family'])}</td>"
-                     f"<td>{esc(r['surface'])}</td></tr>" for r in rows)
-        body = (f"<form method=get action=/search>key contains <input name=q value=\"{esc(qstr)}\">"
-                f" lang <input name=lang size=4 value={esc(params.get('lang','en'))}>"
-                f" <input type=submit></form>"
-                f"<table><tr><th>key</th><th>family</th><th>surface</th></tr>{tr}</table>")
-        return h(page("Search", body))
+        return h(page_search(store, params))
     raise ApiError(404, "no_page", f"no page at {path}")
 
 
@@ -2622,13 +3150,35 @@ class Handler(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(data)
 
+    def _wants_html(self):
+        """A browser page request: not /api/*, no format=json, Accept speaks
+        html (bd l131 - content-negotiated errors)."""
+        try:
+            parsed = urllib.parse.urlsplit(self.path)
+            if parsed.path.startswith("/api/") or parsed.path == "/mcp":
+                return False
+            if "format=json" in (parsed.query or ""):
+                return False
+            accept = self.headers.get("Accept", "") or ""
+            return "text/html" in accept or "*/*" in accept or accept == ""
+        except Exception:
+            return False
+
     def _err(self, e):
         if isinstance(e, ApiError):
+            if self._wants_html():
+                self._send(e.status, "text/html; charset=utf-8",
+                           error_page(e.status, e.code, e.message))
+                return
             payload = e.payload()
             self._send(e.status, "application/json; charset=utf-8",
                        json.dumps(payload, ensure_ascii=False, indent=1))
         else:
             traceback.print_exc()
+            if self._wants_html():
+                self._send(500, "text/html; charset=utf-8",
+                           error_page(500, "internal", str(e)[:300]))
+                return
             self._send(500, "application/json; charset=utf-8",
                        json.dumps({"error": "internal",
                                    "message": str(e)[:300]}))
@@ -2665,71 +3215,366 @@ class Handler(BaseHTTPRequestHandler):
             self._err(e)
 
     def do_POST(self):
-        if urllib.parse.urlsplit(self.path).path.rstrip("/") != "/mcp" \
-                and not urllib.parse.urlsplit(self.path).path.endswith("/mcp"):
-            self._send(405, "application/json; charset=utf-8",
-                       json.dumps({"error": "post_only_on_mcp"}))
+        path = urllib.parse.urlsplit(self.path).path
+        if self.path_prefix and path.startswith(self.path_prefix):
+            path = path[len(self.path_prefix):] or "/"
+        if path.rstrip("/") == "/mcp":
+            self._mcp_post()
             return
+        if path in ("/unit", "/review", "/glossary"):
+            self._form_post(path)
+            return
+        self._send(405, "application/json; charset=utf-8",
+                   json.dumps({"error": "post_only_on_mcp"}))
+        return
+
+    def _form_post(self, path):
+        """The human write path (bd wmw3): POST forms with the session cookie
+        or the token; every state change answers with a redirect back to the
+        page. Nothing state-changing on a page is a bare GET form."""
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            if length > 1 << 20:
+                raise ApiError(413, "too_large", "form too large")
+            body = self.rfile.read(length).decode("utf-8")
+            form = {k: v[-1] for k, v in urllib.parse.parse_qs(
+                body, keep_blank_values=True).items()}
+        except ApiError as e:
+            self._err(e)
+            return
+        ip = self._client_ip()
+        try:
+            if path == "/unit":
+                action = form.get("action", "propose")
+                if action == "vote":
+                    ident = require_identity(self.store, form, self.headers)
+                    do_vote(self.store, form, ident, ip)
+                    back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}"
+                    self._redirect(back, form, ident)
+                elif action == "moderate":
+                    ident = require_identity(self.store, form, self.headers)
+                    p2 = dict(form, action=form.get("maction", "accept"))
+                    do_moderate(self.store, p2, ident, ip)
+                    back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}"
+                    self._redirect(back, form, ident)
+                elif action == "comment":
+                    ident = require_identity(self.store, form, self.headers)
+                    p2 = dict(form, text=form.get("ctext", ""))
+                    do_comment(self.store, p2, ident, ip)
+                    back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}"
+                    self._redirect(back, form, ident)
+                else:
+                    # submit a proposal (the passing-check form)
+                    form["text"] = form.get("preview", "")
+                    ident = require_identity(self.store, form, self.headers)
+                    out = with_idempotency(self.store, form, ident,
+                                           lambda: do_propose(self.store, form, ident, ip))
+                    if out.get("stored"):
+                        back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}" \
+                               f"&submitted={quote(out.get('variant',''))}"
+                    else:
+                        # refused: back to the preview with the verdict shown
+                        back = (f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}"
+                                f"&preview={quote(form.get('preview',''))}"
+                                f"&submit_refused=1")
+                        if form.get("mode"):
+                            back += f"&mode={quote(form.get('mode'))}"
+                    self._redirect(back, form, ident)
+            elif path == "/review":
+                ident = require_identity(self.store, form, self.headers)
+                # the review forms carry maction (the page's own action field
+                # is the form's verb); do_moderate wants the verb in `action`
+                p2 = dict(form, action=form.get("maction", "accept"))
+                do_moderate(self.store, p2, ident, ip)
+                self._redirect("/review", form, ident)
+            elif path == "/glossary":
+                ident = require_identity(self.store, form, self.headers)
+                do_glossary_set(self.store, form, ident)
+                self._redirect("/glossary", form, ident)
+        except ApiError as e:
+            # a refused write: back to the page with the error visible
+            back = path
+            if path == "/unit":
+                back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}" \
+                       f"&err={quote(e.message[:200])}"
+            elif form.get("preview") is not None:
+                back = f"{path}?err={quote(e.message[:200])}"
+            else:
+                back = f"{path}?err={quote(e.message[:200])}"
+            self._redirect(back, form, None)
+
+    def _redirect(self, to, form, ident):
+        # keep the token in a query when there is no cookie session
+        if ident is None and form.get("token") and "token=" not in to:
+            sep = "&" if "?" in to else "?"
+            to += f"{sep}token={quote(form.get('token',''))}"
+        self.send_response(303)
+        self.send_header("Location", to)
+        if form.get("token") and ident is not None:
+            self.send_header("Set-Cookie",
+                             session_cookie(form["token"], self.headers))
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _mcp_post(self):
         try:
             length = int(self.headers.get("Content-Length", 0))
             if length > 16 << 20:
                 raise ApiError(413, "too_large", "16MB max (a full snapshot "
                               "of 22 locales gzips to ~2MB)")
             raw = self.rfile.read(length).decode("utf-8")
+        except ApiError as e:
+            self._send(e.status, "application/json; charset=utf-8",
+                       json.dumps(e.payload(), ensure_ascii=False))
+            return
+        try:
             req = json.loads(raw)
-            method = req.get("method", "")
-            params = req.get("params", {}) or {}
-            params = {k: str(v) for k, v in params.items()}
+        except Exception:
+            self._send(200, "application/json; charset=utf-8", json.dumps(
+                {"jsonrpc": "2.0", "id": None,
+                 "error": {"code": -32700, "message": "parse error: body is "
+                           "not valid JSON"}}))
+            return
+        if isinstance(req, list):
+            out = []
+            for r_ in req:
+                if isinstance(r_, dict):
+                    resp = self._mcp_one(r_)
+                    if resp is not None:
+                        out.append(resp)
+            self._send(200, "application/json; charset=utf-8",
+                       json.dumps(out, ensure_ascii=False))
+            return
+        resp = self._mcp_one(req)
+        if resp is None:  # a notification - nothing to answer
+            self._send(200, "application/json; charset=utf-8", "{}")
+            return
+        self._send(200, "application/json; charset=utf-8",
+                   json.dumps(resp, ensure_ascii=False))
+
+    def _mcp_one(self, req):
+        """One JSON-RPC request -> response object, or None for a
+        notification. Errors echo the request id (bd ggrp)."""
+        req_id = req.get("id") if isinstance(req, dict) else None
+        is_notification = isinstance(req, dict) and "id" not in req
+        try:
+            method = (req.get("method") or "") if isinstance(req, dict) else ""
+            raw_params = req.get("params") or {}
+            if not isinstance(raw_params, dict):
+                raise ApiError(400, "bad_params", "params must be an object")
+            # normalize: JSON booleans/numbers to the GET strings the
+            # handlers expect; dicts/lists (nested arguments) flattened below
+            params = {}
+            for k, v in raw_params.items():
+                if isinstance(v, (dict, list)):
+                    continue
+                params[k] = "1" if v is True else "" if v is False else str(v)
+            if method == "tools/call":
+                args = raw_params.get("arguments") or {}
+                if not isinstance(args, dict):
+                    raise ApiError(400, "bad_params", "arguments must be an object")
+                for k, v in args.items():
+                    if isinstance(v, (dict, list)):
+                        continue
+                    params[k] = "1" if v is True else "" if v is False else str(v)
             ident, _ = get_identity(self.store, params, self.headers)
             result = mcp_call(self.store, method, params, ident, self)
-            self._send(200, "application/json; charset=utf-8", json.dumps(
-                {"jsonrpc": "2.0", "id": req.get("id"), "result": result},
-                ensure_ascii=False))
+            if is_notification:
+                return None
+            if method == "tools/call":
+                # a tool result: content text + structured JSON; handler
+                # errors surface inside result.isError (MCP spec)
+                if isinstance(result, tuple):  # (isError, message)
+                    return {"jsonrpc": "2.0", "id": req_id,
+                            "result": {"content": [{"type": "text",
+                                                    "text": result[1]}],
+                                       "isError": True}}
+                return {"jsonrpc": "2.0", "id": req_id, "result": {
+                    "content": [{"type": "text",
+                                 "text": json.dumps(result, ensure_ascii=False)}],
+                    "structuredContent": result,
+                    "isError": False}}
+            return {"jsonrpc": "2.0", "id": req_id, "result": result}
         except ApiError as e:
-            self._send(200, "application/json; charset=utf-8", json.dumps(
-                {"jsonrpc": "2.0", "id": None,
-                 "error": {"code": -32000, "message": e.message,
-                           "data": e.payload()}}, ensure_ascii=False))
+            if is_notification:
+                return None
+            if method == "tools/call":
+                return {"jsonrpc": "2.0", "id": req_id, "result": {
+                    "content": [{"type": "text",
+                                 "text": f"{e.code}: {e.message}"}],
+                    "isError": True}}
+            code = -32601 if e.code == "no_method" else                    -32602 if e.status in (400, 404) else -32000
+            return {"jsonrpc": "2.0", "id": req_id,
+                    "error": {"code": code, "message": e.message,
+                              "data": e.payload()}}
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
-            self._send(200, "application/json; charset=utf-8", json.dumps(
-                {"jsonrpc": "2.0", "id": None,
-                 "error": {"code": -32603, "message": str(e)[:300]}}))
+            if is_notification:
+                return None
+            return {"jsonrpc": "2.0", "id": req_id,
+                    "error": {"code": -32603, "message": str(e)[:300]}}
+
+
+MCP_PROTOCOL_VERSION = "2024-11-05"
+
+
+def _tool(name, desc, req, opt=()):
+    """One MCP tool: the GET parameters as a flat string-object schema."""
+    return {"name": name, "description": " ".join(desc.split()),
+            "inputSchema": {"type": "object",
+                            "properties": {p: {"type": "string",
+                                               "description": ""}
+                                           for p in list(req) + list(opt)},
+                            "required": list(req)}}
+
+
+MCP_TOOLS = [
+    _tool("work", "The work queue: units to translate for a locale, by status "
+          "(missing/stale/contested/accepted), family, surface; ref=<locale> "
+          "is the pivot (present there, missing here); over_budget=1 lists "
+          "accepted texts over their surface budget.", ["lang"],
+          ["status", "family", "surface", "over_budget", "ref", "limit",
+           "offset", "key", "include"]),
+    _tool("unit", "One unit (key x locale): EN source, accepted text, variants "
+          "with scores, budget, usage sites, render preview, comments, "
+          "history. ref=<locale> shows that language first.", ["key", "lang"],
+          ["ref"]),
+    _tool("propose", "Propose a variant of a unit (or dry_run=1 for the "
+          "validation report without storing). mode=stored_form|agreement for "
+          "the guided NLG families; kind=edit|suggestion; request_id makes "
+          "retries free.", ["key", "lang", "text"],
+          ["parent", "note", "ref_lang", "mode", "kind", "request_id",
+           "dry_run", "token"]),
+    _tool("vote", "Vote up/down on a variant (needs an identity token).",
+          ["key", "lang", "variant", "dir"], ["request_id", "token"]),
+    _tool("comment", "Post a comment on a unit discussion.", ["key", "lang",
+          "text"], ["request_id", "token"]),
+    _tool("identity", "Claim an identity (self-declared); the token is shown "
+          "once.", ["name"], ["request_id"]),
+    _tool("identity_view", "Who am I (by token) + recent identities.", [],
+          ["token"]),
+    _tool("history", "Variants and events of one unit.", ["key", "lang"], []),
+    _tool("render", "Preview sentences of the accepted text, a candidate "
+          "text, and every challenger.", ["key", "lang"], ["text"]),
+    _tool("search", "FTS over keys, EN text and the locale's own text.", ["q"],
+          ["lang", "limit"]),
+    _tool("stats", "Per-locale progress by family and status.", [], []),
+    _tool("activity", "What changed since an event id.", [], ["since", "limit"]),
+    _tool("terminology", "The glossary of a locale.", [], ["lang"]),
+    _tool("leaderboard", "Identities by karma with accepted counts.", [], []),
+    _tool("review", "Maintainer view: identities with activity + pending "
+          "proposals.", [], ["since", "token"]),
+    _tool("moderate", "Maintainer actions: accept|accept_override|reject|"
+          "incompetent|vandalism on a variant, vet|flag|unflag an identity.",
+          ["action"], ["variant", "key", "lang", "identity", "reason",
+                       "request_id", "token"]),
+    _tool("glossary", "Maintainer: set a glossary term.", ["term", "lang",
+          "definition"], ["token"]),
+    _tool("export", "The accepted state of one locale (json or android-xml).",
+          ["lang"], ["format"]),
+    _tool("export_state", "Maintainer/exporter: accepted state that changed, "
+          "per locale.", [], ["langs", "token"]),
+    _tool("budget", "Maintainer: per-key surface/budget override (surface, "
+          "limit px, hard).", ["key"], ["surface", "limit", "hard",
+                                        "request_id", "token"]),
+    _tool("source_sync", "Maintainer: the git->site snapshot (gz+base64 "
+          "payload).", ["payload"], ["encoding", "request_id", "token"]),
+]
 
 
 def mcp_call(store, method, params, ident, handler):
-    """The MCP tools mirror the GET API."""
-    ip = handler._client_ip()
-    if method == "unit":
+    """The MCP door: initialize / tools/list / tools/call, plus the bare
+    method names kept as an alias for the pre-MCP callers (e.g.
+    source_sync_job.py posts {"method": "source_sync", ...})."""
+    if method == "initialize":
+        return {
+            "protocolVersion": MCP_PROTOCOL_VERSION,
+            "capabilities": {"tools": {}},
+            "serverInfo": {"name": "rpd-l10n", "title": "Remixed Dungeon "
+                           "l10n collaboration site", "version": VERSION},
+            "instructions": "Translation collaboration for Remixed Dungeon: "
+                "list work with 'work', read a unit with 'unit', dry_run a "
+                "proposal with 'propose' (dry_run=1), submit clean texts with "
+                "request_id. Token in arguments.token or the X-L10n-Token "
+                "header; claim one with 'identity'.",
+        }
+    if method in ("notifications/initialized", "initialized"):
+        return {}
+    if method == "ping":
+        return {}
+    if method == "tools/list":
+        return {"tools": MCP_TOOLS}
+    if method == "tools/call":
+        name = params.get("name", "")
+        return mcp_tool(store, name, params, ident, handler)
+    if not any(t["name"] == method for t in MCP_TOOLS):
+        raise ApiError(404, "no_method", f"unknown mcp method {method}")
+    return mcp_tool(store, method, params, ident, handler)
+
+
+def mcp_tool(store, name, params, ident, handler):
+    """tools/call -> the same handler the GET API uses."""
+    ip = handler._client_ip() if handler else ""
+    if name == "unit":
         return do_unit_api(store, params)
-    if method == "work":
+    if name == "work":
         return do_work(store, params)
-    if method == "propose":
+    if name == "propose":
         return with_idempotency(store, params, ident,
                                 lambda: do_propose(store, params, ident, ip))
-    if method == "vote":
+    if name == "vote":
         return with_idempotency(store, params, ident,
                                 lambda: do_vote(store, params, ident, ip))
-    if method == "comment":
+    if name == "comment":
         return with_idempotency(store, params, ident,
                                 lambda: do_comment(store, params, ident, ip))
-    if method == "identity":
+    if name == "identity":
         return with_idempotency(store, params, ident,
                                 lambda: do_identity_claim(store, params, ip))
-    if method == "history":
+    if name == "identity_view":
+        return do_identity_view(store, params, ident)
+    if name == "history":
         return do_history(store, params)
-    if method == "render":
+    if name == "render":
         return do_render(store, params)
-    if method == "stats":
+    if name == "search":
+        return do_search(store, params)
+    if name == "stats":
         return do_stats(store, params)
-    if method == "activity":
+    if name == "activity":
         return do_activity(store, params)
-    if method == "terminology":
+    if name == "terminology":
         return do_terminology(store, params)
-    if method == "source_sync":
+    if name == "leaderboard":
+        return do_leaderboard(store, params)
+    if name == "review":
+        if not is_maintainer(store, ident):
+            raise ApiError(403, "not_maintainer", "review is a maintainer view")
+        return {"queue": review_queue(store, int(params.get("since", 0) or 0)),
+                "pending": pending_proposals(store)}
+    if name == "moderate":
+        return with_idempotency(store, params, ident,
+                                lambda: do_moderate(store, params, ident, ip))
+    if name == "glossary":
+        return with_idempotency(store, params, ident,
+                                lambda: do_glossary_set(store, params, ident))
+    if name == "export":
+        data, xml = do_export(store, params)
+        if xml:
+            return {"format": "android-xml", "xml": data}
+        return data
+    if name == "export_state":
+        return do_export_state(store, params, ident)
+    if name == "budget":
+        return with_idempotency(store, params, ident,
+                                lambda: do_budget_set(store, params, ident))
+    if name == "source_sync":
         return with_idempotency(store, params, ident,
                                 lambda: do_source_sync(store, params, ident))
-    raise ApiError(404, "no_method", f"unknown mcp method {method}")
+    if name in ("spell_queue", "spell_report"):
+        raise ApiError(403, "worker_door",
+                       "the spell worker's door is /api/" + name + " (GET)")
+    raise ApiError(404, "no_method", f"unknown mcp tool {name}")
 
 
 # ---------------------------------------------------------------- main
@@ -2771,6 +3616,7 @@ def main():
         return
     Handler.store = store
     Handler.path_prefix = args.path_prefix
+    ensure_search_index(store)
 
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     srv.daemon_threads = True
