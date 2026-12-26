@@ -36,7 +36,7 @@ LOCALE_CATEGORIES = {
     "ar": {"zero", "one", "two", "few", "many", "other"},
     "ru": {"one", "few", "many"},
     "uk": {"one", "few", "many"},
-    "pl": {"one", "few", "many", "other"},
+    "pl": {"one", "few", "many"},
     "he": {"one", "two", "other"},
     "fr": {"one", "other"},
     "pt-rBR": {"one", "other"},

@@ -2,13 +2,11 @@
 package com.watabou.pixeldungeon.items.weapon;
 
 import com.nyrds.LuaInterface;
-import com.nyrds.pixeldungeon.ml.R;
 import com.nyrds.platform.EventCollector;
-import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.items.EquipableItem;
 import com.watabou.pixeldungeon.items.KindEnchantment;
-import com.watabou.pixeldungeon.utils.Utils;
+import com.watabou.pixeldungeon.utils.Nlg;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -24,10 +22,6 @@ import org.jetbrains.annotations.Nullable;
 public class Enchantment extends KindEnchantment {
 
 	private static final String SCRIPT_DIR = "scripts/enchants";
-
-	// lazy: <Kind>_Name 3 gender forms (the ctor must not read strings -
-	// a field initializer would run before the kind lands)
-	private String[] txtName;
 
 	// kind constants for the java-side kind checks (Char/Mob Death
 	// resist/immunity, MissileWeapon boomerang reroll)
@@ -66,14 +60,17 @@ public class Enchantment extends KindEnchantment {
 		return kindScript().runOptional("proc", false, weapon, attacker, defender, damage);
 	}
 
+	/**
+	 * The compound name: {@code <Kind>_Name} agrees with the weapon's gender
+	 * (the Slavic adjective: Искрящий / Искрящая) - the closest variant of the
+	 * live locale: {@code _n/_f}, the base, then the legacy {@code _0/_1/_2}
+	 * array a mod kind may still ship. Resolved on every call, never cached:
+	 * the ctor must not read strings (the kind lands after it).
+	 */
 	public String name(String weaponName, int gender) {
-		if (txtName == null) {
-			// lazy: <Kind>_Name 3 gender forms (the ctor must not read strings -
-			// a field initializer would run before the kind lands)
-			txtName = Utils.getClassParams(getEntityKind(), "Name", new String[]{Utils.EMPTY_STRING, Utils.EMPTY_STRING, Utils.EMPTY_STRING}, true);
-		}
 		try {
-			return Utils.format(txtName[gender], weaponName);
+			String name = Nlg.msg(getEntityKind() + "_Name", gender, weaponName);
+			return name.isEmpty() ? weaponName : name;
 		} catch (Exception e) {
 			EventCollector.logException(e);
 		}

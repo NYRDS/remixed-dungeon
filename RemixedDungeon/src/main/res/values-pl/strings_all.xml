@@ -756,9 +756,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="DeathKnight_Name">rycerz śmierci</string>
     <string name="DeathKnight_Name_Gen">rycerza śmierci</string>
     <string name="DeathKnight_Name_Objective">rycerza śmierci</string>
-    <string name="Death_Name_0">Śmiercionośny %s</string>
-    <string name="Death_Name_1">Śmiercionośny %s</string>
-    <string name="Death_Name_2">Śmiercionośny %s</string>
+    <string name="Death_Name">Śmiercionośny {0}</string>
     <string name="Deathling_Desc">Trupiarz to umęczona dusza poległego bohatera, która miała pecha, że została przywołana przez nekromanckie moce innego awanturnika.</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">Trupiarz</string>
@@ -935,9 +933,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="FireElemental_Name_Gen">żywiołaka ognia</string>
     <string name="FireElemental_Name_Objective">żywiołaka ognia</string>
     <string name="Fire_Info">Ogień szaleje w tym miejscu</string>
-    <string name="Fire_Name_0">Płonący %s</string>
-    <string name="Fire_Name_1">Płonący %s</string>
-    <string name="Fire_Name_2">Płonący %s</string>
+    <string name="Fire_Name">Płonący {0}</string>
     <string name="Firebloom_Desc">Kiedy coś dotknie Ogniokwiatu, natychmiast staje w płomieniach.</string>
     <string name="Firebloom_Name">Ogniokwiatu</string>
     <string name="Foliage_Info">Snopy światła przenikają roślinność tego pogrążonego w mroku podziemnego ogrodu.</string>
@@ -1234,9 +1230,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="HideInGrassSpell_NeedGrassToHide">Gdzie jest ta trawa kiedy jej potrzebuję!</string>
     <string name="HolyWater_Info">Przeciek poświęconej wody. Oparza i zwalnia nieumarłych na i wokół docelowej komórki.</string>
     <string name="HolyWater_Name">Święta Woda</string>
-    <string name="Horror_Name_0">Duchowy %s</string>
-    <string name="Horror_Name_1">Duchowy %s</string>
-    <string name="Horror_Name_2">Duchowy %s</string>
+    <string name="Horror_Name">Duchowy {0}</string>
     <string name="HungerBuff_Info1">Czujesz głód!</string>
     <string name="HungerBuff_Info2">Umierasz z głodu, musisz coś zjeść!</string>
     <string name="HungerBuff_Name1">Głód</string>
@@ -1315,9 +1309,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="InnServant_Phrase_2">Ten pijak doprowadza mnie do szału.</string>
     <string name="InnServant_Phrase_3">Jak dla mnie to wygląda na czyste.</string>
     <string name="InnServant_Phrase_4">Ojej, ale dzisaj ruch</string>
-    <string name="Instability_Name_0">Niestabilny %s</string>
-    <string name="Instability_Name_1">Niestabilny %s</string>
-    <string name="Instability_Name_2">Niestabilny %s</string>
+    <string name="Instability_Name">Niestabilny {0}</string>
     <string name="InterLevelScene_Ascending">Wejście...
 </string>
     <string name="InterLevelScene_Descending">Zejście...</string>
@@ -1439,9 +1431,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="LastShopLevel_TileWater">Podejrzanie barwna woda</string>
     <string name="LeatherArmor_Desc">Zbroja zrobiona z wygarbowanej skóry potwora. Nie jest tak lekka jak wełniana zbroja, lecz zapewnia lepszą ochronę.</string>
     <string name="LeatherArmor_Name">skórzana zbroja</string>
-    <string name="Leech_Name_0">Wampiryczny %s</string>
-    <string name="Leech_Name_1">Wampiryczny %s</string>
-    <string name="Leech_Name_2">Wampiryczny %s</string>
+    <string name="Leech_Name">Wampiryczny {0}</string>
     <string name="Level_HiddenPlate">Ukryta płytka naciskowa wcisnęła się z cichym kliknięciem!</string>
     <string name="Level_TileAlarmTrap">Pułapka alarmująca</string>
     <string name="Level_TileAlchemy">Kociołek alchemiczny</string>
@@ -1537,9 +1527,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Longsword_Name">miecz długi</string>
     <string name="Longsword_Name_Gen">miecza długiego</string>
     <string name="Longsword_Name_Objective">miecz długi</string>
-    <string name="Luck_Name_0">Szczęśliwy %s</string>
-    <string name="Luck_Name_1">Szczęśliwy %s</string>
-    <string name="Luck_Name_2">Szczęśliwy %s</string>
+    <string name="Luck_Name">Szczęśliwy {0}</string>
     <string name="Mace_Gender">masculine</string>
     <string name="Mace_Info">Stalowa głowica tej broni zadaje przyzwoite obrażenia.</string>
     <string name="Mace_Name">buzdygan</string>
@@ -1767,9 +1755,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="ParalysisArrow_Name_Objective">strzałę paraliżującą</string>
     <string name="ParalysisBuff_Info">Zupełny paraliż!</string>
     <string name="ParalysisBuff_Name">Paraliż</string>
-    <string name="Paralysis_Name_0">Ogłuszający %s</string>
-    <string name="Paralysis_Name_1">Ogłuszający %s</string>
-    <string name="Paralysis_Name_2">Ogłuszający %s</string>
+    <string name="Paralysis_Name">Ogłuszający {0}</string>
     <string name="ParalyticGas_Info">Chmura gazu paraliżującego unosi się w tym miejscu.</string>
     <string name="Pasty_Info">Oryginalny pasztecik Kornwalijski z tradycyjnym nadzieniem ziemniaczanym z kawałeczkami wołowiny.</string>
     <string name="Pasty_Name">pasztecik</string>
@@ -1798,9 +1784,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Pickaxe_Name_Objective">Kilof</string>
     <string name="Pickaxe_NoVein">Nie ma w pobliżu żadnej żyły mrocznego złota którą możesz wydobyć</string>
     <string name="Pickaxe_NothingToMine">Nie ma tu nic do wydobycia!</string>
-    <string name="Piercing_Name_0">Przebijający %s</string>
-    <string name="Piercing_Name_1">Przebijający %s</string>
-    <string name="Piercing_Name_2">Przebijający %s</string>
+    <string name="Piercing_Name">Przebijający {0}</string>
     <string name="Piranha_Desc">Te rządne krwi ryby nie są naturalnymi mieszkańcami podziemnych basenów. Zostały one wychodowane specjalnie, by bronić zalanych skarbnic.</string>
     <string name="Piranha_Gender">feminine</string>
     <string name="Piranha_Name">gigantyczna pirania</string>
@@ -1879,9 +1863,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="PoisonBuff_Info">Organizm jest powoli wykańczany przez truciznę!</string>
     <string name="PoisonBuff_Name">Zatrucie</string>
     <string name="Poison_Death">Smierć poprzez zatrucie...</string>
-    <string name="Poison_Name_0">Trujący %s</string>
-    <string name="Poison_Name_1">Trujący %s</string>
-    <string name="Poison_Name_2">Trujący %s</string>
+    <string name="Poison_Name">Trujący {0}</string>
     <string name="PolishedMonocle_Info">Starannie wypolerowana soczewka, dumna bibliotekarza. Przyłożona do półki z książkami odsłania nie tylko kodeksy, ale też zwijane pergaminy zasunięte między stronami, choć nigdy tych najpotężniejszych.</string>
     <string name="PortalExit_Desc">Te wrota zabiorą cię na pierwszy poziom %s.</string>
     <string name="PortalExit_Desc_IceCaves">Lodowe Groty</string>
@@ -2373,9 +2355,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="SleepBuff_Name">Śpiący</string>
     <string name="SlowBuff_Info">Uczucie ospałości powoduje że twoje działania są znacznie powolniejsze niż zazwyczaj.</string>
     <string name="SlowBuff_Name">Spowolniony</string>
-    <string name="Slow_Name_0">Zimny %s</string>
-    <string name="Slow_Name_1">Zimny %s</string>
-    <string name="Slow_Name_2">Zimny %s</string>
+    <string name="Slow_Name">Zimny {0}</string>
     <string name="SmashSpell_Info">Skocz wzwyż i gzmotnij w ziemię z ogromną siłą, raniąc i ogłuszając wszystkich przeciwników wokoło.</string>
     <string name="SmashSpell_Name">Rozbij</string>
     <string name="SmashSpell_NeedWeapon">Potrzebuje broni do tego ruchu.</string>
@@ -2556,9 +2536,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Swarm_Name">rój much</string>
     <string name="Swarm_Name_Gen">roju much</string>
     <string name="Swarm_Name_Objective">roju much</string>
-    <string name="Swing_Name_0">Dziki %s</string>
-    <string name="Swing_Name_1">Dziki %s</string>
-    <string name="Swing_Name_2">Dziki %s</string>
+    <string name="Swing_Name">Dziki {0}</string>
     <string name="Sword_Gender">masculine</string>
     <string name="Sword_Info">Ostre jak brzytwa stalowe ostrze błyszczy dumnie w ciemności.</string>
     <string name="Sword_Name">miecz</string>

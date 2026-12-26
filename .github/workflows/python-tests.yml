@@ -59,6 +59,12 @@ jobs:
       - name: NLG templates converted
         run: python3 tools/nlg_migrate_templates.py . --check
 
+      # docs/nlg-language-matrix.md is generated from the NLG tables: a stale
+      # document, or a plural table that drifted between Nlg.pluralCategory
+      # and nlg_keys, fails here
+      - name: NLG language matrix in sync
+        run: python3 tools/nlg_lang_matrix.py --check
+
       # bd qhje: no new java call site may pass a plain name into a formatted
       # message - every remaining site lives in tools/nlg_java_audit_allowlist.txt
       - name: NLG java call-site audit

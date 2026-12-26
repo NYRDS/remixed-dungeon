@@ -385,9 +385,8 @@
     <string name="DeathKnight_Desc">للوهلة الأولى، يبدو وكأنه محارب جبار يرتدي درعاً ثقيلاً، ولا تكشفه سوى ابتسامة ميتة. فارس الموت هو تجسيد لروح فارس فشل في الوفاء بنذوره. وفي حالته الملعونة، سيظل يتجول ساعياً للتطهير في المعارك، قاتلاً الأبرياء، غير قادر على تذكر من أقسم على حمايتهم.</string>
     <string name="DeathKnight_Gender">masculine</string>
     <string name="DeathKnight_Name">فارس الموت</string>
-    <string name="Death_Name_0">مروع %s</string>
-    <string name="Death_Name_1">مريع %s</string>
-    <string name="Death_Name_2">%s المريع</string>
+    <string name="Death_Name">مريع {0}</string>
+    <string name="Death_Name_f">{0} المريع</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">ميت صغير</string>
     <string name="Deathling_Name_Objective">ميت صغير</string>
@@ -481,8 +480,7 @@
     <string name="FireElemental_Name">عنصر ناري</string>
     <string name="FireElemental_Name_Objective">عنصر النار</string>
     <string name="Fire_Info">هنا نار مشتعلة.</string>
-    <string name="Fire_Name_1">مشتعل %s</string>
-    <string name="Fire_Name_2">مشتعل %s</string>
+    <string name="Fire_Name">مشتعل {0}</string>
     <string name="Firebloom_Desc">عندما يلمس شيء زهرة النار، تشتعل فيها النيران.</string>
     <string name="Firebloom_Name">زهرة النار</string>
     <string name="FortuneTellerNPC_Gender">feminine</string>
@@ -616,8 +614,8 @@
     <string name="Hero_StaVertigo">كل شيء يدور حولك!</string>
     <string name="Hero_Wait">انتظار...</string>
     <string name="HideInGrassSpell_NeedGrassToHide">حتى أنا لا أستطيع الاختباء في العراء</string>
-    <string name="Horror_Name_1">%s مخيف</string>
-    <string name="Horror_Name_2">غامض %s</string>
+    <string name="Horror_Name">{0} مخيف</string>
+    <string name="Horror_Name_f">غامض {0}</string>
     <string name="HungerBuff_Info1">أنت جائع!</string>
     <string name="HungerBuff_Info2">أنت تموت جوعاً! تحتاج إلى تناول الطعام!</string>
     <string name="HungerBuff_Name1">جائع</string>
@@ -662,8 +660,7 @@
     <string name="InnKeeperNPC_Name">صاحب الحانة</string>
     <string name="InnKeeperNPC_Name_Objective">صاحب الحانة</string>
     <string name="InnServant_Phrase_2">هذا السكران يدفعني للجنون!</string>
-    <string name="Instability_Name_0">غير مستقر %s</string>
-    <string name="Instability_Name_2">غير مستقر %s</string>
+    <string name="Instability_Name">غير مستقر {0}</string>
     <string name="InterLevelScene_Descending">ننزلق...</string>
     <string name="InterLevelScene_FileNotFound">لم يتم العثور على الملف. لسبب ما...</string>
     <string name="InterLevelScene_Loading">جاري التحميل...</string>
@@ -725,9 +722,7 @@
     <string name="LastShopLevel_TileDescExit">ممر يؤدي إلى الجحيم.</string>
     <string name="LastShopLevel_TileHighGrass">أزهار متفتحة عالية</string>
     <string name="LastShopLevel_TileWater">مياه مشبوهة اللون</string>
-    <string name="Leech_Name_0">مصاص دماء %s</string>
-    <string name="Leech_Name_1">مصاص دماء %s</string>
-    <string name="Leech_Name_2">مصاص دماء %s</string>
+    <string name="Leech_Name">مصاص دماء {0}</string>
     <string name="Level_TileAlarmTrap">فخ إنذار</string>
     <string name="Level_TileBarricade">متاريس</string>
     <string name="Level_TileBookshelf">رف كتب</string>
@@ -776,7 +771,7 @@
     <string name="Longsword_Gender">masculine</string>
     <string name="Longsword_Info">يفرض هذا السيف الشاهق ضرراً هائلاً بوضع ثقله في كل ضربة.</string>
     <string name="Longsword_Name">سيف طويل</string>
-    <string name="Luck_Name_0">محظوظ %s</string>
+    <string name="Luck_Name">محظوظ {0}</string>
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">رأس هذا السلاح الحديدي يلحق أضراراً جسيمة.</string>
     <string name="Mace_Name">هراوة</string>
@@ -912,7 +907,7 @@
     <string name="PalaceServants_Hostile">خدم القصر ينقلبون عليك!</string>
     <string name="ParalysisArrow_Gender">feminine</string>
     <string name="ParalysisArrow_Name">سهم شلل</string>
-    <string name="Paralysis_Name_0">مشلل %s</string>
+    <string name="Paralysis_Name">مشلل {0}</string>
     <string name="ParalyticGas_Info">سحابة من الغاز المشل تتداول هنا.</string>
     <string name="PetInventory_ACGiveToPet">أَعْطِ لِلْحَيَوَانِ الأَلِيفِ</string>
     <string name="PetInventory_ACTakeFromPet">خذ من الحيوان الأليف</string>
@@ -927,7 +922,7 @@
     <string name="Pickaxe_Gender">feminine</string>
     <string name="Pickaxe_InsufficientStr">قوة غير كافية للتعدين!</string>
     <string name="Pickaxe_Name">كريكة</string>
-    <string name="Piercing_Name_0">%s نافذ</string>
+    <string name="Piercing_Name">{0} نافذ</string>
     <string name="Piranha_Desc">هذه الأسماك اللاحمة ليست من السكان الطبيعيين للبرك الجوفية. وُلدت خصيصًا لحماية خزائن الكنوز المغمورة بالمياه.</string>
     <string name="Piranha_Gender">feminine</string>
     <string name="Piranha_Name">بيرانا عملاقة</string>
@@ -1210,7 +1205,7 @@
     <string name="Skeleton_Name_Objective">هيكل عظمي</string>
     <string name="SleepBuff_Name">نائم</string>
     <string name="SlowBuff_Info">الشعور بالخمول يجعل المرء أبطأ من المعتاد.</string>
-    <string name="Slow_Name_1">مُثَلّج %s</string>
+    <string name="Slow_Name">مُثَلّج {0}</string>
     <string name="SmashSpell_NeedWeapon">أحتاج إلى سلاح لهذه الحركة.</string>
     <string name="Snail_Desc">هذا الرخوي الصغير كبر كثيراً من تغذيه على مياه الصرف، لكنه لا يزال بطيئاً جداً، مما يجعله عدواً سهلاً.</string>
     <string name="Snail_Gender">masculine</string>
@@ -1300,7 +1295,7 @@
     <string name="SuspiciousRat_Name_Objective">فأر مشبوه</string>
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">سرب ذباب</string>
-    <string name="Swing_Name_1">%s البري</string>
+    <string name="Swing_Name">{0} البري</string>
     <string name="Sword_Gender">masculine</string>
     <string name="Sword_Name">سيف</string>
     <string name="Tamahawk_Gender">masculine</string>
