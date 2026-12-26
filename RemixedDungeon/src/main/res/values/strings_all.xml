@@ -721,8 +721,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DeferedDamageBuff_Info">The pain has been turned into a slowing pain, lessening the damage taken at once.\nDamage left to receive %d</string>
     <string name="DeferedDamageBuff_Name">Deferred Damage (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} killed you...</string>
-    <string name="DevourBuff_Info" />
-    <string name="DevourBuff_Name">Devour</string>
     <string name="DewVial_ACDRINK">DRINK</string>
     <string name="DewVial_AutoDrink">The dew vial was emptied to heal your wounds.</string>
     <string name="DewVial_Collected">You collected a dewdrop into your dew vial.</string>
@@ -1092,7 +1090,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroSubClass_DescFreR">The _Freerunner_ can move almost twice faster, than most of the monsters. When he is running, the Freerunner is much harder to hit. For that he must be unencumbered and not starving.</string>
     <string name="HeroSubClass_DescGlad">A successful attack with a melee weapon allows the _Gladiator_ to start a combo, in which every next successful hit inflicts more damage.</string>
     <string name="HeroSubClass_DescGuardian">Skillful defensive knowledge allows the _Guardian_ to counterattack with a shield, making him a formidable foe for those who dare to attack this walking bastion.</string>
-    <string name="HeroSubClass_DescNone" />
+    <string name="HeroSubClass_DescNone">This hero has not chosen a subclass yet.</string>
     <string name="HeroSubClass_DescScout">Elven _Scouts_ are masters of stealth. Trampling high grass grants them a temporary invisibility buff. Also they are even faster than regular Elves.</string>
     <string name="HeroSubClass_DescShaman">Elven _Shamans_ can use wands as melee weapons. Successful hits have a chance to activate the wand\'s power on a target without using a charge.</string>
     <string name="HeroSubClass_DescSnip">_Snipers_ are able to detect weak points in an enemy\'s armor, effectively ignoring it when using a missile weapon.</string>
@@ -2734,7 +2732,7 @@ Your opinion matters!</string>
     <string name="WndDonate_ruby">ruby</string>
     <string name="WndDonate_rubyDonate">ruby donation</string>
     <string name="WndDonate_rubyDonateText">Your generosity will help us continue to improve Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2" />
+    <string name="WndDonate_rubyDonateText2">Also unlocks all character classes and additional content.</string>
     <string name="WndDonate_silver">silver</string>
     <string name="WndDonate_silverDonate">silver donation</string>
     <string name="WndDonate_silverDonateText">Any donation will help the development of the project</string>

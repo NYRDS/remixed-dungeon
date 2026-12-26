@@ -667,8 +667,6 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="DeferedDamageBuff_Info">Rasa sakit telah bertukar menjadi sakit yang perlahan, mengurangkan kerosakan yang diterima sekaligus.\nKerosakan yang tinggal untuk diterima %d</string>
     <string name="DeferedDamageBuff_Name">Kerosakan yang ditangguhkan (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} telah membunuh anda...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Baham</string>
     <string name="DewVial_ACDRINK">MINUM</string>
     <string name="DewVial_AutoDrink">Bebuli embun telah dihabiskan untuk memulihkan luka anda.</string>
     <string name="DewVial_Collected">Anda telah mengumpul beberapa titisan embun ke dalam bebuli embun anda.</string>

@@ -772,8 +772,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="DeferedDamageBuff_Info">Ból został zamieniony w spowolniony ból, zmniejszając otrzymywane obrażenia. \nDamage wobec %d.</string>
     <string name="DeferedDamageBuff_Name">Opóźnione Obrażenia (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} zabił cię...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Pożerać ?</string>
     <string name="DewVial_ACDRINK">WYPIJ</string>
     <string name="DewVial_AutoDrink">Flakonik został opróżniony by uleczyć twe rany.</string>
     <string name="DewVial_Collected">Zebrałeś Rosę do swego flakonika.</string>

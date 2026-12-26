@@ -768,8 +768,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DeferedDamageBuff_Info">Боль заметно растянулась, что значительно уменьшило одновременно получаемый урон. \nУрона осталось получить %d</string>
     <string name="DeferedDamageBuff_Name">Отложенный урон (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} убивает тебя...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Пожирание</string>
     <string name="DewVial_ACDRINK">ВЫПИТЬ</string>
     <string name="DewVial_AutoDrink">Ты опустошил флакончик росы, чтобы залечить раны.</string>
     <string name="DewVial_Collected">Ты собрал каплю росы во флакончик.</string>

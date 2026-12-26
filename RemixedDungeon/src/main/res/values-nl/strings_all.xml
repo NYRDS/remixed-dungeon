@@ -714,8 +714,6 @@
     <string name="DeferedDamageBuff_Info">De pijn is omgezet in vertraagde pijn, wat de schade die op een keer wordt opgelopen vermindert.\nOvergebleven schade om te ontvangen %d</string>
     <string name="DeferedDamageBuff_Name">Uitgestelde schade (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} heeft je gedood...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Verslinden</string>
     <string name="DewVial_ACDRINK">DRINK</string>
     <string name="DewVial_AutoDrink">De douwfles is leeggedronken om uw wonden te genezen.</string>
     <string name="DewVial_Collected">Je verzamelde een dauwdruppel in je dauwflesje.</string>

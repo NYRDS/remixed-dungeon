@@ -724,8 +724,6 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="DeferedDamageBuff_Info">Il dolore è stato trasformato in un dolore rallentato, riducendo il danno subito in una volta.\nDanno rimanente: %d</string>
     <string name="DeferedDamageBuff_Name">Danno Differito (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} ti ha ucciso...</string>
-    <string name="DevourBuff_Info" />
-    <string name="DevourBuff_Name">Divorare</string>
     <string name="DewVial_ACDRINK">BEVI</string>
     <string name="DewVial_AutoDrink">Hai consumato una fiala di rugiada per curare le tue ferite.</string>
     <string name="DewVial_Collected">Hai raccolto una goccia di rugiada nella tua fiala.</string>

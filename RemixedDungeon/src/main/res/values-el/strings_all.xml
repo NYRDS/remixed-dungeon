@@ -710,8 +710,6 @@
     <string name="DeferedDamageBuff_Info">Ο πόνος έχει γίνει σταδιακός και η ζημιά δεν λαμβάνεται όλη απευθείας.\nΖημιά που απομένει να ληφθεί: %d</string>
     <string name="DeferedDamageBuff_Name">Αναβεβλημένη ζημιά (%d)</string>
     <string name="DeferedDamage_Killed_Txt">Η {0} σε εξόντωσε...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Καταβρόχθιση</string>
     <string name="DewVial_ACDRINK">ΠΙΕΣ</string>
     <string name="DewVial_AutoDrink">Το φιαλίδιο δρόσου άδειασε και θεράπευσε τις πληγές σου.</string>
     <string name="DewVial_Collected">Συλλέγεις τη δροσοσταλίδα στο φιαλίδιο δρόσου.</string>

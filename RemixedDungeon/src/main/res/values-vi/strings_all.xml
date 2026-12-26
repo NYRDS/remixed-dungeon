@@ -684,8 +684,6 @@ by drazool from reddit</string>
     <string name="DeferedDamageBuff_Info">Cơn đau đã biến thành cơn đau chậm, làm giảm sát thương nhận được một lần.\nSát thương còn lại để nhận %d</string>
     <string name="DeferedDamageBuff_Name">Sát thương hoãn lại (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} đã giết bạn...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Nuốt chửng</string>
     <string name="DewVial_ACDRINK">UỐNG</string>
     <string name="DewVial_AutoDrink">Lọ sương đã được dùng hết để chữa lành vết thương của bạn.</string>
     <string name="DewVial_Collected">Bạn đã nhặt một giọt sương vào lọ sương.</string>

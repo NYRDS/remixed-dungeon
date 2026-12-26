@@ -777,8 +777,6 @@
     <string name="DeferedDamageBuff_Info">Біль був перетворений на вповільнювальний біль, зменшуючи шкоду, що отримується одразу.\nШкоди залишилося отримати %d</string>
     <string name="DeferedDamageBuff_Name">Відкладений урон (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} вбив тебе...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Поглинання</string>
     <string name="DewVial_ACDRINK">ВИПИТИ</string>
     <string name="DewVial_AutoDrink">Ти спустошив фіал з росою, аби загоїти рани.</string>
     <string name="DewVial_Collected">Ти зібрав краплину роси до фіала.</string>

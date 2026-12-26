@@ -675,8 +675,6 @@
     <string name="DeferedDamageBuff_Info">疼痛已经变成了一种缓慢的疼痛，减少即将受到的伤害。\n待承受的伤害 %d 点</string>
     <string name="DeferedDamageBuff_Name">延时伤害 (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0}杀死了你</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">吞噬</string>
     <string name="DewVial_ACDRINK">饮用</string>
     <string name="DewVial_AutoDrink">空露珠瓶没法用来治疗伤口。</string>
     <string name="DewVial_Collected">你将一颗露珠收集到露珠瓶里</string>

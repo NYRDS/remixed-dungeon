@@ -676,8 +676,6 @@
     <string name="DeferedDamageBuff_Info">痛みが鈍り、一度に受けるダメージが減った。残されたダメージ%d</string>
     <string name="DeferedDamageBuff_Name">遅延ダメージ（%d）</string>
     <string name="DeferedDamage_Killed_Txt">{0} はあなたを殺した...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">ディバウアー</string>
     <string name="DewVial_ACDRINK">飲む</string>
     <string name="DewVial_AutoDrink">雫用の瓶は、あなたの傷を癒やして空になった。</string>
     <string name="DewVial_Collected">あなたは雫を瓶に集めた。</string>

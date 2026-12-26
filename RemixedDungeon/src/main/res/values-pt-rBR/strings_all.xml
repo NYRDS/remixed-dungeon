@@ -724,8 +724,6 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="DeferedDamageBuff_Info">A dor foi transformada em uma dor lenta, diminuindo o dano recebido imediatamente.\nDano restante a receber %d</string>
     <string name="DeferedDamageBuff_Name">Danos Diferidos (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} te matou...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Devorar</string>
     <string name="DewVial_ACDRINK">TOMAR</string>
     <string name="DewVial_AutoDrink">O frasco de orvalho foi esvaziado para curar suas feridas.</string>
     <string name="DewVial_Collected">Você coletou uma gota de orvalho em seu frasco de orvalho.</string>

@@ -672,8 +672,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DeferedDamageBuff_Info">Darah mengering.</string>
     <string name="DeferedDamageBuff_Name">Penderitaan tertunda</string>
     <string name="DeferedDamage_Killed_Txt">{0:subj} 당신을 죽였습니다...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">포식</string>
     <string name="DewVial_ACDRINK">마시기</string>
     <string name="DewVial_AutoDrink">이슬병이 당신의 상처를 치유하기 위해 비워졌습니다.</string>
     <string name="DewVial_Collected">이슬을 이슬병에 모았습니다.</string>

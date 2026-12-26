@@ -664,8 +664,6 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="DeferedDamageBuff_Info">Rasa sakit telah berubah menjadi rasa sakit yang melambat, mengurangi kerusakan yang diterima sekaligus.\nKerusakan tersisa untuk menerima %d</string>
     <string name="DeferedDamageBuff_Name">Kerusakan Ditangguhkan (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} membunuh anda...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Melahap</string>
     <string name="DewVial_ACDRINK">MINUM</string>
     <string name="DewVial_AutoDrink">Tabung dew sudah kosong untuk menyembuhkan lukamu.</string>
     <string name="DewVial_Collected">Anda mengumpulkan setetes air ke boto tetesan air.</string>

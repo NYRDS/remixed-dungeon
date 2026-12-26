@@ -729,8 +729,6 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="DeferedDamageBuff_Info">El dolor se ha convertido en un dolor ralentizado, disminuyendo el daño recibido de una vez.\nEl daño que queda por recibir es %d</string>
     <string name="DeferedDamageBuff_Name">Daño Diferido (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} te ha matado...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Devorar</string>
     <string name="DewVial_ACDRINK">BEBER</string>
     <string name="DewVial_AutoDrink">Has vaciado el frasco de rocío para curar tus heridas.</string>
     <string name="DewVial_Collected">Has recogido una gota de rocío en el frasco.</string>

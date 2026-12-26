@@ -770,8 +770,6 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="DeferedDamageBuff_Info">Schadensverzögerung</string>
     <string name="DeferedDamageBuff_Name">Verzögerter Schaden (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} hat dich getötet...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Verschlingen</string>
     <string name="DewVial_ACDRINK">TRINKEN</string>
     <string name="DewVial_AutoDrink">Deine Tauflasche wurde benutzt, um deine Wunden zu heilen.</string>
     <string name="DewVial_Collected">Du hast einen Tautropfen in deine Tauflasche gefüllt.</string>

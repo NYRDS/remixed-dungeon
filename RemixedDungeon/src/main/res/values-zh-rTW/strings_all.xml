@@ -683,8 +683,6 @@
     <string name="DeferedDamageBuff_Info">疼痛已被轉化為緩慢的痛楚，減少了同時受到的傷害。\n剩餘待承受傷害 %d</string>
     <string name="DeferedDamageBuff_Name">Deferred Damage (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} 殺了您……</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">吞噬</string>
     <string name="DewVial_ACDRINK">飲下</string>
     <string name="DewVial_AutoDrink">空的露水瓶沒法用來治療傷口。</string>
     <string name="DewVial_Collected">您將露水收集到了露水瓶裏。</string>

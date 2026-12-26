@@ -723,8 +723,6 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="DeferedDamageBuff_Info">La douleur a été changée en douleur sourde, atténuant les dégâts reçus en une fois.\n%d dégâts restants à recevoir</string>
     <string name="DeferedDamageBuff_Name">Dégâts différés (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} vous a tué...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Dévorer</string>
     <string name="DewVial_ACDRINK">BOIRE</string>
     <string name="DewVial_AutoDrink">Vous videz le pot à rosée pour soigner vos blessures.</string>
     <string name="DewVial_Collected">Vous mettez la rosée dans le pot.</string>

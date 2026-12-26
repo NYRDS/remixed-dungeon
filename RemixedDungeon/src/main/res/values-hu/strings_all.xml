@@ -678,8 +678,6 @@ Nem... nincs számára hely a fényben... nincs többé. Elfordult a gyenge fén
     <string name="DeferedDamageBuff_Info">A fájdalom lassító fájdalommá változott, csökkentve az egyszerre vett sebzést.\nHátralévő sebzés: %d</string>
     <string name="DeferedDamageBuff_Name">Elhárített kámasz(%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} megölt téged...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Felfalás</string>
     <string name="DewVial_ACDRINK">IDD MEG</string>
     <string name="DewVial_AutoDrink">A harmat fiola kiürült miközben a sebeidet gyógyítota.</string>
     <string name="DewVial_Collected">Begyűjtöttél egy harmatcseppet a fioládba.</string>

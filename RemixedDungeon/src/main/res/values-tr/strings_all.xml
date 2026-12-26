@@ -691,8 +691,6 @@ Aşırı hızlılardır ve kalın dış iskeletleri ağır vuruşlara dayanabili
     <string name="DeferedDamageBuff_Info">Acı, yavaşlayan bir acıya dönüştürüldü, bir kerede alınan hasar azaldı. Alınacak hasar %d kaldı</string>
     <string name="DeferedDamageBuff_Name">Ertelenmiş Hasar (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} seni öldürdü...</string>
-    <string name="DevourBuff_Info"/>
-    <string name="DevourBuff_Name">Obur</string>
     <string name="DewVial_ACDRINK">İÇ</string>
     <string name="DewVial_AutoDrink">Yaralarını iyileştirmek için tüm çiy damlaları tüketildi.</string>
     <string name="DewVial_Collected">Şişede 1 adet çiy damlası topladın.</string>
