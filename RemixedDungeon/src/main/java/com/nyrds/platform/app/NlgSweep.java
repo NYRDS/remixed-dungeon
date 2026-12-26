@@ -14,6 +14,7 @@ import org.json.JSONObject;
 
 import java.net.URLDecoder;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import fi.iki.elonen.NanoHTTPD;
@@ -261,8 +262,10 @@ public final class NlgSweep {
             }
             // a kind without a <Kind>_Gender string reports neuter: the Slavic
             // verb is then wrong over every being of it (Hero is exempt - its
-            // gender is a property of the hero class definition)
-            for (Named kind : kinds) {
+            // gender is a property of the hero class definition). Only the
+            // languages that read a gender carry the token at all
+            // (Nlg.usesGender) - elsewhere there is nothing to find
+            for (Named kind : Nlg.usesGender(lang) ? kinds : Collections.<Named>emptyList()) {
                 if (!"Hero".equals(kind.kind) && StringsManager.getVar(kind.kind + "_Gender").isEmpty()) {
                     issue(failures, lang, "", kind.kind, "no_gender",
                             Nlg.storesForms(lang) ? "hard" : "soft");

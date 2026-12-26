@@ -30,6 +30,15 @@ import urllib.parse
 import urllib.request
 import xml.parsers.expat
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import nlg_keys  # noqa: E402
+
+
+def _kind_of(key):
+    """The <Kind> of a <Kind>_Gender / <Kind>_Name_<Role> id, '' otherwise."""
+    m = nlg_keys.STORED_FORM.match(key)
+    return m.group("kind") if m else key[:-len("_Gender")]
+
 RES = "RemixedDungeon/src/main/res"
 ENTRY_RE = re.compile(
     r'^(?P<indent>[ \t]*)<string name="(?P<name>[^"]+)">(?P<body>.*)</string>[ \t]*$')
@@ -252,6 +261,16 @@ def main():
                 current = f.read()
             git_state = parse_entries(current)
             changed = {k: v for k, v in accepted.items() if git_state.get(k) != v}
+            # bd x2qj: a unit the language does not use (a gender token in a
+            # genderless locale, a stored form that copies the nominative or
+            # that its roles never read) was pruned from git - an accepted
+            # variant left in the database must not write it back
+            redundant = {k for k, v in changed.items()
+                         if nlg_keys.redundant_nlg(
+                             lang, k, v, accepted.get(_kind_of(k) + "_Name"))}
+            if redundant:
+                changed = {k: v for k, v in changed.items() if k not in redundant}
+                log(f"{lang}: {len(redundant)} unused NLG units not exported")
             if not changed:
                 log(f"{lang}: in sync ({len(accepted)} strings)")
                 continue

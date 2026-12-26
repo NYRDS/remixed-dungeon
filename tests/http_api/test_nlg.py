@@ -43,11 +43,13 @@ OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def kinds():
-    path = os.path.join(REPO, "RemixedDungeon/src/main/res/values/strings_all.xml")
+    # en carries no <Kind>_Gender (a genderless language) - ru stands for the
+    # kinds that have one
+    path = os.path.join(REPO, "RemixedDungeon/src/main/res/values-ru/strings_all.xml")
     names = {e.get("name") for e in ET.parse(path).getroot() if e.get("name")}
     gendered = {k[:-len("_Gender")] for k in names if k.endswith("_Gender")}
     # every being of the game (mobs, npcs): the ones without a <Kind>_Gender
-    # string are what the no_gender finding is for
+    # string are what the no_gender finding is for (gender languages only)
     mobs = {os.path.splitext(os.path.basename(p))[0] for p in
             glob.glob(os.path.join(REPO, "RemixedDungeon/src/main/assets/mobsDesc", "*.json"))}
     return sorted(gendered | mobs)

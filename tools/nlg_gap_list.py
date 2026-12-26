@@ -13,6 +13,7 @@ working sample:
 """
 
 import argparse
+import glob
 import os
 import random
 import re
@@ -53,7 +54,10 @@ def main():
         random.seed(args.seed)
 
     en = strings(os.path.join(RES, "values/strings_all.xml"))
-    kinds = sorted(k[:-7] for k in en if k.endswith("_Gender"))
+    # the named beings: en carries no <Kind>_Gender (a genderless language),
+    # the kinds are the mob descriptors (nlg_forms.being_kinds)
+    kinds = sorted(os.path.splitext(os.path.basename(f))[0]
+                   for f in glob.glob(os.path.join(RES, "../assets/mobsDesc/*.json")))
 
     rows = []
     for role, langs in GAPS.items():

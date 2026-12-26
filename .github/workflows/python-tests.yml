@@ -73,6 +73,12 @@ jobs:
       - name: NLG name forms
         run: python3 tools/nlg_forms.py --check
 
+      # bd x2qj (Mike ruling 2026-12-26): a language carries only the NLG data
+      # it uses - no gender token outside nlg_keys.GENDER_LANGUAGES, no stored
+      # form that copies the nominative or that the language's roles never read
+      - name: NLG data pruned
+        run: python3 tools/nlg_prune.py --check
+
       # bd eotv: the l10n tools' NLG behaviour - slot-structure validation,
       # family gates, the guided write paths (no server needed)
       - name: NLG l10n tools behaviour

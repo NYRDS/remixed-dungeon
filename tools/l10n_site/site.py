@@ -1462,8 +1462,7 @@ def standins(store, lang):
     for kind in STANDIN_KINDS:
         name = locale_text(store, lang, kind + "_Name") or \
                locale_text(store, "en", kind + "_Name") or kind
-        gender = locale_text(store, lang, kind + "_Gender") or \
-                 locale_text(store, "en", kind + "_Gender") or ""
+        gender = locale_text(store, lang, kind + "_Gender") or ""
         forms = {"Objective": name, "Gen": name, "Dat": name, "Indef": name}
         for role in forms:
             f = locale_text(store, lang, f"{kind}_Name_{role}")
@@ -2400,7 +2399,7 @@ def page_unit(store, params, ident):
         m = nlg_keys.STORED_FORM.match(key)
         kind, role = m.group("kind"), m.group("role")
         name = locale_text(store, lang, kind + "_Name") or en_text or ""
-        gender = locale_text(store, lang, kind + "_Gender") or locale_text(store, "en", kind + "_Gender") or "unknown"
+        gender = locale_text(store, lang, kind + "_Gender") or "unknown"
         examples = []
         for ek, ev in [(r["k"], r["b"]) for r in store.q(
                 "SELECT u.key AS k, t.body AS b FROM units u"
@@ -2419,7 +2418,7 @@ Role - {esc(ROLE_HELP.get(role, '?'))}</p>
         kind = key[:-len("_Gender")]
         local_name = locale_text(store, lang, kind + "_Name")
         en_name = locale_text(store, "en", kind + "_Name") or ""
-        seed = locale_text(store, "en", key) or ""
+        seed = acc_text or ""
         forms = "".join(
             f"<li><code>{esc(role)}</code> {esc(form)}</li>"
             for role, form in (
@@ -2428,22 +2427,24 @@ Role - {esc(ROLE_HELP.get(role, '?'))}</p>
             if form)
         name_line = (f"<b>{esc(local_name)}</b>" if local_name else "<i>not translated yet</i>")
         untranslated = local_name and local_name == en_name
-        seeds_ru = {"ru", "uk", "pl"}
-        nlg_forms_langs = {"fr", "it", "es", "pt-rBR", "de"}   # the article table
-        how = ("a dictionary seeds it" if lang in seeds_ru | set(nlg_forms_langs)
-               else
-               "it starts as a copy of the English token - the local gender "
-               "has to be set by hand")
+        if lang in {"ru", "uk", "pl"}:
+            how = "a dictionary seeds it"
+        elif lang in {"fr", "it", "es", "pt-rBR", "de"}:
+            how = "the article table seeds it"
+        else:
+            how = "it is set by hand - this language has no dictionary for it"
         forms_note = (f"<p class=dim>The stored forms of this name are "
                       f"re-inflected automatically when this gender changes."
                       f"</p>" if forms else "")
         guided = f"""<h3>gender of <code>{esc(kind)}_Name</code></h3>
 <p>name in {esc(lang)}: {name_line}{' <span class=warn>(still the English name)</span>' if untranslated else ''}<br>
-English token: <code>{esc(seed)}</code>; in this language {how}.</p>
-<p>Pick the gender of the name <b>in {esc(lang)}</b> - the word above, not the English one.
-It drives the name's stored forms and the verbs around it; the player never sees the token.</p>
+This language reads the gender of its names; {how}.
+{'Current token: <code>%s</code>.' % esc(seed) if seed else 'No token yet - the name reports neuter until one is set.'}</p>
+<p>Pick the gender of the name <b>in {esc(lang)}</b> - the word above.
+It drives the name's stored forms and the verbs around it; the player never sees the token.
+English carries no gender tokens: its grammar does not read them.</p>
 <ul class=dim>{forms or ''}</ul>{forms_note}"""
-        gender_pick = params.get("preview") or acc_text or seed or "neuter"
+        gender_pick = params.get("preview") or acc_text or ""
     if fam == "agreement_variant" and lang != "en":
         base = k["base"] or nlg_keys.agreement_base(key)
         base_text = locale_text(store, lang, base) or ""
@@ -2572,7 +2573,8 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     value_input = (f'<textarea name=preview rows=3 placeholder="the translation">'
                    f'{esc(params.get("preview", ""))}</textarea>')
     if gender_pick is not None:
-        value_input = "<select name=preview>" + "".join(
+        value_input = "<select name=preview>" + (
+            "" if gender_pick else "<option value='' selected>- pick -</option>") + "".join(
             f'<option value="{g}"{" selected" if g == gender_pick else ""}>{g}</option>'
             for g in ("feminine", "masculine", "neuter")) + "</select>"
     form = f"""<h2>{form_head}</h2>
@@ -2687,7 +2689,7 @@ the Submit button appears below. The API door is
 {notes}{help_html}{stale_note}{blocked_note}{covered_note}
 <h2>source and reference</h2>
 <table class=src>
-<tr><th>en (source)</th><td><span class=en>{esc(en_text or '(empty in git - blocked_by_source)')}</span>{alias_note}</td></tr>
+<tr><th>en (source)</th><td><span class=en>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}</td></tr>
 {ref_blocks}
 </table>
 <h2>usage in the game</h2>
@@ -3163,12 +3165,14 @@ GUIDE_FAMILIES = {
              "<code>neuter</code> - that tells the grammar engine how to decline this "
              "creature's name. The player never sees it. Every language has its own "
              "token - the gender of the name <i>in that language</i>: the bat is "
-             "masculine in English and feminine in Russian, and the "
-             "stored forms and the verbs around the name follow the local gender.",
+             "stored forms and the verbs around the name follow the local gender. Only "
+             "the languages whose grammar reads a gender carry tokens at all "
+             "(Russian, Ukrainian, Polish, Arabic, Hebrew, French, Italian, "
+             "Spanish, Portuguese, German, Dutch) - English has none.",
         do="Check it against the name <b>in your language</b>. A tool seeds the "
-           "token from a dictionary in Russian, Ukrainian, Polish and the "
-           "article languages; elsewhere it starts as a copy of the English "
-           "one, so the local gender often has to be set by hand. Pick the "
+           "token from a dictionary in Russian, Ukrainian, Polish and from the "
+           "article table in the article languages; in Arabic, Hebrew and "
+           "Dutch it is set by hand. Pick the "
            "right token on the unit page - the stored forms of the name are "
            "re-inflected when it changes. Never shown, no width limit.",
         example=("Rat_Gender", "ru")),
@@ -3519,7 +3523,8 @@ source of truth; do not commit string changes to the game repo directly.
    `*_0/_1/_2`) - the API refuses them. A gender token `*_Gender` is the
    exception: it is the gender of `<Kind>_Name` in that locale (one of
    feminine/masculine/neuter), seeded from a dictionary - propose a different
-   one only when the name's gender in your language really differs.
+   one only when the name's gender in your language really differs. A language
+   whose grammar does not read gender (English included) carries no tokens.
 5. Stored forms (`*_Name_<Role>`) and agreement variants (`*_p2/_m/_f/_n`)
    need `mode=stored_form` / `mode=agreement`; read the guided context on the
    unit page first. A stored form equal to the nominative is refused, and a
@@ -3885,7 +3890,8 @@ KEY_SHAPE_CONTEXT = [
      "the grammatical gender token of <Kind> (feminine/masculine/neuter): the "
      "gender of the name in this locale, it drives the name's declension and "
      "agreement; each language has its own - seeded from a dictionary, a "
-     "translator may override it (text = one of the three tokens)"),
+     "translator may override it (text = one of the three tokens); only the "
+     "languages whose grammar reads a gender carry it"),
     (re.compile(r"_Name_(Objective|Gen|Dat|Abl|Ins|Loc|Indef|Def|Plural|Pron|"
                 r"Poss|Refl)$"),
      "a stored grammatical form of <Kind>_Name - the localized name inflected "

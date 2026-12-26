@@ -23,14 +23,12 @@
     <string name="Accuracy_DecreasedDoctorBareHands">ידיים חשופות מזהמות את הטכניקה שלי. בלי החיתוך הנקי של המסור, המטרה שלי מתפרקת לכאוס.</string>
     <string name="Acidic_Gender">masculine</string>
     <string name="Acidic_Name">עקרב חומצי</string>
-    <string name="Acidic_Name_Objective">עקרב חומצי</string>
     <string name="AirElemental_Desc">אלמנטים של אוויר הם יצורים קסומים מעופפים עשויים אוויר חי.</string>
     <string name="AirElemental_Gender">masculine</string>
     <string name="AirElemental_Name">אלמנטל אוויר</string>
     <string name="AlarmTrap_Desc">המלכודת משמיעה קול חודר שמהדהד בכל הצינוק!</string>
     <string name="Albino_Gender">masculine</string>
     <string name="Albino_Name">עכברוש אלבינו</string>
-    <string name="Albino_Name_Objective">עכבר לבקן</string>
     <string name="AlchemyPot_SelectSeed">בחר זרע לזריקה</string>
     <string name="AllowStatisticsCollectionScene_Allow">אפשר</string>
     <string name="AllowStatisticsCollectionScene_Deny">לסרב</string>
@@ -60,7 +58,6 @@
     <string name="ArmoredStatue_Name">פסל מונפש</string>
     <string name="AzuterronNPC_Gender">masculine</string>
     <string name="AzuterronNPC_Name">זר</string>
-    <string name="AzuterronNPC_Name_Objective">זר</string>
     <string name="AzuterronNPC_Quest_Reminder">עזור לי ואני אעזור לך.</string>
     <string name="Backstab_Aware">הקורבן לא אמור להיות מודע אליך כדי לבצע דקירה אחורית טובה.</string>
     <string name="Backstab_Info">מכה שקטה בגב. לא ישר, אבל יעיל ביותר, נזק דקירה בגב יגדל עם רמת המיומנות של המבצע.\n\nדקירה מוצלחת בגב תתעלם לחלוטין משריון או יכולות הגנה מיוחדות של הקורבן.</string>
@@ -113,17 +110,14 @@
     <string name="Bandit_Name">שודד משוגע</string>
     <string name="BardNPC_Gender">masculine</string>
     <string name="BardNPC_Name">בארד</string>
-    <string name="BardNPC_Name_Objective">בארד</string>
     <string name="Bat_Desc">תושבים זריזים ועקשניים אלו של כיפות המערות יכולים להביס יריבים גדולים בהרבה על ידי חידוש בריאותם עם כל התקפה מוצלחת.</string>
     <string name="Bat_Gender">masculine</string>
     <string name="Bat_Name">עטלף ערפד</string>
-    <string name="Bat_Name_Objective">עטלף ערפד</string>
     <string name="BattleAxe_Gender">masculine</string>
     <string name="BattleAxe_Info">ראש הפלדה העצום של גרזן הקרב הזה מקנה משקל רב לכל מכה.</string>
     <string name="BattleAxe_Name">גרזן קרב</string>
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">דבורה</string>
-    <string name="Bee_Name_Objective">דבורה</string>
     <string name="BellaNPC_Angry">איך אתה מעז... אתה פשוט עני!</string>
     <string name="BellaNPC_Desc">נערה שנראית מאוד אלגנטית. כל המראה שלה אומר לך \&quot;אני טובה מדי עבור כולם.\&quot;</string>
     <string name="BellaNPC_Gender">feminine</string>
@@ -132,7 +126,6 @@
     <string name="BishopNPC_Desc">בישוף הכנסייה הקדושה של סנטה אדון המעמקים</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">הבישוף</string>
-    <string name="BishopNPC_Name_Objective">בישוף</string>
     <string name="BishopQuest_3_1_Epilogue">טקסי הקבורה האחרונים נאמרים, והזומבי הצייתן מתמוטט לאבק שליו. עכשיו הוא באמת במנוחה. חמלתך מכבדת אותך, בני — קח את המגילה הזו, תזדקק לה לאן שאתה הולך.</string>
     <string name="BishopQuest_4_1_InProgress">השמדת %1$d מתוך %2$d אבירי מוות. שבור את רצונם, והלגיונות ימעדו.</string>
     <string name="Bishop_great_bless">ברכה גדולה - %d g</string>
@@ -185,7 +178,6 @@
     <string name="BurningBuff_Name">בוער</string>
     <string name="BurningFist_Gender">masculine</string>
     <string name="BurningFist_Name">אגרוף בוער</string>
-    <string name="BurningFist_Name_Objective">אגרוף בוער</string>
     <string name="Burning_Death">נשרפת למוות...</string>
     <string name="CagedKobold_Desc">קובולד, בכלוב.</string>
     <string name="CagedKobold_Gender">masculine</string>
@@ -194,7 +186,6 @@
     <string name="CagedKobold_Message2">אתה חייב לעזור לי לצאת, חבר</string>
     <string name="CagedKobold_Message3">אני שונא הכול בכלוב הזה</string>
     <string name="CagedKobold_Name">קובולד כלוא</string>
-    <string name="CagedKobold_Name_Objective">קובולד בכלוב</string>
     <string name="CagedKobold_Quest_End">אוי, תודה לך, תודה רבה! איך הצלחת למצוא את המפתח? אתה... אתה השמדת את הנשק?! זה מדהים! אתה יודע מה, אמרתי שאעזור לך, ואני חושב שאני יודע את הדרך הטובה ביותר. אני אשאר איתך לזמן מה. * הקובולד הכלוא הפך לנר</string>
     <string name="Calm_Cast">{0} נרגע.</string>
     <string name="CandleOfMindVision_Info">נראה כמו נר רגיל, לא משהו שהיית מצפה למצוא בצינוק מסוכן. מוזר שזה די חם למגע, למרות שזה עדיין לא הודלק.</string>
@@ -329,7 +320,6 @@
     <string name="ColdSpirit_Desc">רוח הקור היא התגלמות הכפור, בצורתו הטהורה ביותר. בהיותה גוש חסר מודע של אנרגיה קסומה, היא מצייתת לרצון המכשף שקרא לה או פועלת לפי אינסטינקטים בסיסיים.</string>
     <string name="ColdSpirit_Gender">masculine</string>
     <string name="ColdSpirit_Name">רוח קרה</string>
-    <string name="ColdSpirit_Name_Objective">רוח קרה</string>
     <string name="ComboBuff_Name">קומבו</string>
     <string name="Combo_Combo">{0:#Nlg_ComboHits}</string>
     <string name="CommonArrow_Gender">feminine</string>
@@ -351,7 +341,6 @@
     <string name="Crystal_Desc">גביש גדול ומבריק מרחף באוויר. כנראה שהוא מלא בקסם חזק.</string>
     <string name="Crystal_Gender">masculine</string>
     <string name="Crystal_Name">גביש מרחף</string>
-    <string name="Crystal_Name_Objective">גביש מרחף</string>
     <string name="CurareDart_Gender">masculine</string>
     <string name="CurareDart_Name">חץ קורארה</string>
     <string name="CurseItem_AlreadyCursed">הפריט הזה כבר מקולל!</string>
@@ -380,7 +369,6 @@
     <string name="Death_Name_f">אפלה {0}</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">צאצא המוות</string>
-    <string name="Deathling_Name_Objective">נפטר קטן</string>
     <string name="DeepSnail_Gender">masculine</string>
     <string name="DeepSnail_Name">חילזון המעמקים</string>
     <string name="DeferedDamageBuff_Info">הכאב הפך לכאב מושהה, המפחית את הנזק המתקבל בבת אחת.\nנזק שנותר לקבל %d</string>
@@ -425,7 +413,6 @@
     <string name="EarthElemental_Desc">אלמנטלי אדמה הם גושי אדמה המונעים על ידי כוחות טבע מרוכזים.</string>
     <string name="EarthElemental_Gender">masculine</string>
     <string name="EarthElemental_Name">אלמנטל אדמה</string>
-    <string name="EarthElemental_Name_Objective">אלמנטל אדמה</string>
     <string name="ElfArmor_ACSpecial">קריאת הטבע</string>
     <string name="ElfArmor_Desc">בעזרת הגלימה הזו, האלף יכול לזמן את כוחות הטבע עצמם. דשא גבוה יצמח בן רגע אפילו דרך אבן מוצקה, וישתק את כל האויבים בטווח הראייה.</string>
     <string name="ElfArmor_Name">אדרת אלפים</string>
@@ -452,14 +439,12 @@
     <string name="Facilitations_Names_3">כוח ענק</string>
     <string name="FetidRat_Gender">feminine</string>
     <string name="FetidRat_Name">עכברוש מסריח</string>
-    <string name="FetidRat_Name_Objective">עכברוש מצחין</string>
     <string name="Fez_Info">זהו כיסוי ראש בצורת חרוט קטום העשוי מבד אדום, עם גדיל המחובר לראשו. ולא, זה לא הופך את העולם לתלת-ממדי.</string>
     <string name="FireArrow_Gender">masculine</string>
     <string name="FireArrow_Name">חץ אש</string>
     <string name="FireElemental_Desc">אלמנטלי אש נודדים הם תוצר לוואי של זימון ישויות גדולות. הם יותר מדי כאוטיים באופיים כדי להיות נשלטים אפילו על ידי הדמונולוג החזק ביותר.</string>
     <string name="FireElemental_Gender">masculine</string>
     <string name="FireElemental_Name">יסוד האש</string>
-    <string name="FireElemental_Name_Objective">יסוד האש</string>
     <string name="Fire_Info">אש בוערת כאן.</string>
     <string name="Fire_Name">בוער {0}</string>
     <string name="Firebloom_Desc">כאשר משהו נוגע בפרח אש, הוא פורץ בלהבות.</string>
@@ -491,7 +476,6 @@
     <string name="GasImmuneBuff_Name">חסינות לגז</string>
     <string name="Ghost_Defense">התחמק</string>
     <string name="Ghost_Desc">הרוח בקושי נראית. זה נראה כמו כתם חסר צורה של אור חלש עם פנים עצובות.</string>
-    <string name="Ghost_Name_Objective">רוח</string>
     <string name="Ghost_Rat1">שלום הרפתקן... פעם הייתי כמוך - חזק ובטוח... ועכשיו אני מת... אבל אני לא יכול לעזוב את המקום הזה... לא עד שאנקום... הרוג את _העכברוש המסריח_, שלקח את חיי...</string>
     <string name="Ghost_Rose1">שלום הרפתקן... פעם הייתי כמוך - חזק ובטוח... ועכשיו אני מת... אבל אני לא יכול לעזוב את המקום הזה... לא עד שיהיה לי את _הוורד היבש_ שלי... זה מאוד חשוב לי... איזה מפלצת גנבה אותו מגופתי...</string>
     <string name="Ghost_Rose2">בבקשה... תעזור לי... למצוא את הוורד...</string>
@@ -591,7 +575,6 @@
     <string name="HeroSubClass_NameWitchdoctor">רופא אליל</string>
     <string name="Hero_AnotherTry">מתת.\n האם תרצה לנסות שוב?</string>
     <string name="Hero_Name">אתה</string>
-    <string name="Hero_Name_Objective">אותך</string>
     <string name="Hero_NoticedSmth">הבחנת במשהו</string>
     <string name="Hero_Search">חיפוש</string>
     <string name="Hero_StaBleeding">אתה מדמם!</string>
@@ -623,14 +606,12 @@
     <string name="IceCaves_TileHighGrass">דשא גבוה קפוא</string>
     <string name="IceElemental_Gender">masculine</string>
     <string name="IceElemental_Name">יסוד הקרח</string>
-    <string name="IceElemental_Name_Objective">אלמנטל קרח</string>
     <string name="IceGuardianCoreModule_Info">זוהי מבנה מורכב עשוי מקרח קסום. אבן זוהרת ממוקמת בתוך ההמצאה הנפלאה הזו.</string>
     <string name="IceGuardianCoreModule_Name">ליבת שומר הקרח</string>
     <string name="IceGuardianCore_Gender">masculine</string>
     <string name="IceGuardianCore_Name">ליבת שומר הקרח</string>
     <string name="IceGuardian_Gender">masculine</string>
     <string name="IceGuardian_Name">שומר הקרח</string>
-    <string name="IceGuardian_Name_Objective">שומר קרח</string>
     <string name="IceKey_Info">מפתח זה נראה עשוי מקרח, אך הוא קשה כמו פלדה.</string>
     <string name="IceKey_Name">מפתח קרח</string>
     <string name="Ignite_Info">מדליק את התא הנבחר. ניתן להשתמש כדי לשרוף עשב, דמויות וחפצים.</string>
@@ -644,7 +625,6 @@
     <string name="InnKeeperNPC_Desc">בעל האכסניה גאה בעצמו.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
     <string name="InnKeeperNPC_Name">בעל הפונדק</string>
-    <string name="InnKeeperNPC_Name_Objective">בעל הפונדק</string>
     <string name="InnServant_Phrase_1">אוף, עדיין יש כל כך הרבה מה לעשות!</string>
     <string name="InnServant_Phrase_2">השיכור הזה משגע אותי!</string>
     <string name="InnServant_Phrase_4">אוי, כל כך הרבה אורחים היום</string>
@@ -688,7 +668,6 @@
     <string name="KoboldIcemancer_Name">קובולד קוסם קרח</string>
     <string name="Kobold_Gender">masculine</string>
     <string name="Kobold_Name">קובולד</string>
-    <string name="Kobold_Name_Objective">קובולד</string>
     <string name="KrampusHead_Info">האם אי פעם תהית איך זה מרגיש לקחת תפקיד יותר מרושע בזמן חקר הצינוק? ובכן, עם המראה השטני הזה, בוודאי תביא אימה לעכברונים המקומיים.</string>
     <string name="KrampusHead_Name">ראש קרמפוס</string>
     <string name="KunaiThrow_Info">זריקת הקונאי הקטלנית הזו מבוצעת במהירות עצומה, כה מהירה שאף לא תוכל לבחור מטרה.\n\nאמנים אמיתיים מסוגלים לזרוק יותר מקונאי אחד בבת אחת.</string>
@@ -699,7 +678,6 @@
     <string name="Kusarigama_Pull">משוך</string>
     <string name="Larva_Gender">feminine</string>
     <string name="Larva_Name">רימת האל</string>
-    <string name="Larva_Name_Objective">לרבת אלוהים</string>
     <string name="LastLevel_TileGrass">טחב גחלים</string>
     <string name="LastLevel_TileHighGrass">פטריות גחלת</string>
     <string name="LastRites_Info">טקס הלוויה הנערך מעל מקום. כל המתים-חיים ברדיוס של שני תאים ממנו נשרפים ונחלשים.</string>
@@ -733,13 +711,11 @@
     <string name="LibrarianNPC_Gender">masculine</string>
     <string name="LibrarianNPC_Message_Instruction">ש-שלום. ברוכים הבאים לספרייה. כאן תוכלו למצוא מידע על כל מיני דברים שניתן למצוא בצינוק... בעצם אנחנו יכולים לספק רק ידע שנמצא על ידי הרפתקנים. זה... זה קצת מביך. אז בכל פעם שתבקרו אותנו, כנראה שיהיו דברים חדשים לקרוא.</string>
     <string name="LibrarianNPC_Name">הספרן</string>
-    <string name="LibrarianNPC_Name_Objective">ספרן</string>
     <string name="LibraryBook_Description">הספר העתיק הזה עצום בגודלו. הוא מכיל את כל הידע שהרפתקנים גילו והביאו מהמבוך.</string>
     <string name="Lich_Desc">הנקרומנסר מצא את מותו בעומק הנקרופוליס, ובהדרגה, כוחות הרשע שזרמו לגופו הפכו אותו לליץ\'. מכשף מוות, בובה חסרת רצון, נשלט על ידי כוחות זדוניים...</string>
     <string name="Lich_DieInfo">מעולם לא אהבתי את הנקרומנסר הזה. הגיע הזמן לחזור לרמה 7 ולמצוא דרך אחרת להרפתקה החדשה.</string>
     <string name="Lich_Gender">masculine</string>
     <string name="Lich_Name">ליץ\'</string>
-    <string name="Lich_Name_Objective">ליץ\'</string>
     <string name="LightningBolt_Name">ברק</string>
     <string name="LightningTrap_Name">מלכודת ברק</string>
     <string name="LloidsBeacon_ACReturn">חזור</string>
@@ -781,13 +757,11 @@
     <string name="MimicPie_Desc">מימיקים הם יצורים קסומים שיכולים לקבל כל צורה שירצו. זה נראה כמו מאפה גדול וטעים</string>
     <string name="MimicPie_Gender">masculine</string>
     <string name="MimicPie_Name">מימיק</string>
-    <string name="MimicPie_Name_Objective">מימיק</string>
     <string name="Mimic_Desc">מימיקס הם יצורים קסומים שיכולים לקבל כל צורה שהם רוצים. במבוכים הם כמעט תמיד בוחרים בצורת תיבת אוצר, כי הם יודעים איך למשוך הרפתקן.</string>
     <string name="Mimic_Gender">masculine</string>
     <string name="Mimic_Name">חקיין</string>
     <string name="MirrorImage_Gender">masculine</string>
     <string name="MirrorImage_Name">תמונת ראי</string>
-    <string name="MirrorImage_Name_Objective">תמונת ראי</string>
     <string name="MissileWeapon_Info1">\n\nהנזק הממוצע של כלי נשק זה שווה ל-{0:#Nlg_Points} לפגיעה.</string>
     <string name="MissileWeapon_Info3">בשל כוחך העודף, הנזק של התקפתך עם %s זה גדל.</string>
     <string name="MissileWeapon_Missiles">נשק לטווח רחוק</string>
@@ -816,7 +790,6 @@
     <string name="Monk_Defense">הדף</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">נזיר גמד</string>
-    <string name="Monk_Name_Objective">נזיר גמד</string>
     <string name="MoongraceBuff_Info">האוויר מסביב נעשה רווי יותר, מה שמאפשר ריכוז טוב יותר ושיקום עתודות קסם.</string>
     <string name="MoongraceBuff_Name">מָן שָׁמַיִם</string>
     <string name="Moongrace_Name">ברכת הירח</string>
@@ -831,7 +804,6 @@
     <string name="NecromancerNPC_Gender">masculine</string>
     <string name="NecromancerNPC_Intro">איזה מחזה נדיר! הרפתקן שרק לא רק גופה חסרת חיים. בקושי ניתן להאמין! אה... סליחה, לפעמים אני מתרגש מדי. תראו, אני נקרומנסר. ואף על פי שלימוד המתים והמוות עצמו הוא עיסוקי, לראות את אותם דברים שוב ושוב נעשה מתיש בסופו של דבר. מצד שני, זה בדיוק הסיבה שאני כאן. לפי חישוב שלי, בעוד כמה שבועות, במקום כלשהו במבוך הזה, משהו מרהיב עומד לקרות. ה_נקרופוליס_, עיר עתיקה של המתים, עומדת לפתוח את שעריה. ואני... לא יכול לומר יותר, בזבזתי מספיק זמן. אני צריך להתכונן, _לחזור מאוחר יותר_.</string>
     <string name="NecromancerNPC_Name">נקרומנסר</string>
-    <string name="NecromancerNPC_Name_Objective">נקרומנסר</string>
     <string name="Necromancer_ACSpecial">נֶקְרוֹמַנְטִיָּה</string>
     <string name="Necromancy_NotEnoughSouls">אין לך מספיק נשמות כדי להטיל כישוף \&quot;%1$s\&quot;.</string>
     <string name="NecrotismBuff_Info">סימן המוות עצמו, הצחנה שממנו משפיעה על הקרובים וגורמת להם לחלוק את אותו גורל.</string>
@@ -844,7 +816,6 @@
     <string name="Nightcap_Name">כובע לילה</string>
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">סיוט</string>
-    <string name="Nightmare_Name_Objective">סיוט</string>
     <string name="Nlg_ComboHits_one">{0} מכה קומבו!</string>
     <string name="Nlg_ComboHits_other">{0} מכות קומבו!</string>
     <string name="Nlg_ComboHits_two">{0} מכות קומבו!</string>
@@ -880,7 +851,6 @@
     <string name="ParalyticGas_Info">כאן מרחף ענן של גז משתק.</string>
     <string name="Pasty_Info">זהו מאפה בשר קורנישי אותנטי עם מילוי מסורתי של בשר בקר ותפוחי אדמה.</string>
     <string name="Pasty_Name">מאפה בשר</string>
-    <string name="Pasty_Name_Objective">מאפה בשר</string>
     <string name="PetInventory_ACTakeFromPet">קח מהחיה</string>
     <string name="PetInventory_GaveItem">נתת {0:obj} ל-{1}</string>
     <string name="PetInventory_HeroBackpackFull">התרמיל שלך מלא</string>
@@ -904,7 +874,6 @@
     <string name="PlagueDoctorNPC_Desc">כל גופו של אדם גיבן זה מוסתר מתחת לחליפת עור. ממנו עולה ריח מר של תרופות ו... שום?</string>
     <string name="PlagueDoctorNPC_Gender">masculine</string>
     <string name="PlagueDoctorNPC_Name">רופא הדבר</string>
-    <string name="PlagueDoctorNPC_Name_Objective">רופא דבר</string>
     <string name="PlagueDoctorNPC_Quest_Reminder">תביא לי %d עורות עכברוש.</string>
     <string name="PlagueDoctorNPC_Quest_Start_Male">בה! אתה מאמין לזה?! הטיפשים האלה עדיין לא הבינו כמה מסוכן הביוב הזה! כאילו שומרים והרפתקנים יכולים להגן על העיר מכל דבר. הא! שום נשק לא יכול לעצור את התפשטות המחלה. אבל אני צריך הוכחות, אולי תוכל לעזור לי עם זה? תביא לי %d עורות עכברוש, כדי שאוכל לערוך כמה בדיקות נוספות.</string>
     <string name="PlagueDoctorQuest_1_1_InProgress">הביאו לי _חמש חולדות מתות_! כל אחת שאתם מביאים מקרבת אותנו להבנת המגפה הנוראית הזו.</string>
@@ -981,7 +950,6 @@
     <string name="PseudoPasty_Name">מאפה בשר</string>
     <string name="PseudoRat_Gender">feminine</string>
     <string name="PseudoRat_Name">עכבר מדומה</string>
-    <string name="PseudoRat_Name_Objective">עכבר מדומה</string>
     <string name="PumpkinPie_Name">מאפה דלעת</string>
     <string name="Pumpkin_Info">בימים עברו, אנשי הדלעת היו אומה גאה ומשגשגת. אך הכל השתנה עם בוא האנשים, שהותירו אחריהם רק חורבות. הראשים הכרותים והמגולפים של שבטי הדלעת שנעלמו מזמן משמשים כתזכורת לאירועים הנוראים ההם.</string>
     <string name="Quarterstaff_Gender">masculine</string>
@@ -1007,7 +975,6 @@
     <string name="Rat_Desc">חולדות כיס הן תוקפניות, אך די חלשות — הן תושבות הביוב. הן עלולות להיות מסוכנות רק בכמויות גדולות.</string>
     <string name="Rat_Gender">feminine</string>
     <string name="Rat_Name">חולדת כיס</string>
-    <string name="Rat_Name_Objective">חולדת כיס</string>
     <string name="Ration_Info">אין כאן שום דבר מפואר: בשר מיובש, כמה ביסקוויטים — דברים כאלה.</string>
     <string name="Ration_Name">מנת מזון</string>
     <string name="RawFish_Info">דג נא, אכול על אחריותך</string>
@@ -1062,7 +1029,6 @@
     <string name="RottingFist_Desc">אגרוף נרקב של האל העתיק</string>
     <string name="RottingFist_Gender">masculine</string>
     <string name="RottingFist_Name">אגרוף מרקיב</string>
-    <string name="RottingFist_Name_Objective">אגרוף נרקב</string>
     <string name="RoyalShield_desc">מגן מתכת מלא. כן, הוא כבד, אבל רק הוא יכול לספק לך את ההגנה הטובה ביותר.</string>
     <string name="RubyBow_Gender">masculine</string>
     <string name="RubyBow_Name">קשת אודם</string>
@@ -1079,7 +1045,6 @@
     <string name="ScaleArmor_Name">שריון קשקשים</string>
     <string name="ScarecrowNPC_Gender">neuter</string>
     <string name="ScarecrowNPC_Name">דחליל</string>
-    <string name="ScarecrowNPC_Name_Objective">דחליל</string>
     <string name="ScarecrowNPC_Quest_End">אוי איזו שמחה, אוי איזו התרגשות!\nעל זה תקבל פרוסת פאי מתוקה!</string>
     <string name="ScarecrowNPC_Quest_Reminder">חמש סוכריות זה כל מה שאני צריך.\nאוי, הפרס יהיה כל כך מתוק!</string>
     <string name="ScarecrowNPC_Quest_Start_Male">למה שלום ילד קטן, איך אתה?\nיש לי משהו מרגש בשבילך!\n\nאה, כמה אסיר תודה אהיה,\nאם תלך ותאסוף קצת ממתקים בשבילי!\n\n</string>
@@ -1128,15 +1093,12 @@
     <string name="Senior_Desc">הנזירים הללו הם קנאים, שהקדישו את עצמם להגנה על סודות עירם מפני כל זר. הם אינם משתמשים בשום שריון או כלי נשק, ומסתמכים אך ורק על אומנות הלחימה בידיים חשופות. נזיר זה השתלט על אומנות נטרול יריביו.</string>
     <string name="Senior_Gender">masculine</string>
     <string name="Senior_Name">הנזיר הבכיר</string>
-    <string name="Senior_Name_Objective">נזיר בכיר</string>
     <string name="ServantNPC_Desc">משרת פונדק עסוק מאוד.</string>
     <string name="ServantNPC_Gender">feminine</string>
     <string name="ServantNPC_Name">מלצרית פונדק</string>
-    <string name="ServantNPC_Name_Objective">מלצרית פונדק</string>
     <string name="ServiceManNPC_Desc">עובד רגיל של הממסדים המקומיים.</string>
     <string name="ServiceManNPC_Gender">masculine</string>
     <string name="ServiceManNPC_Name">עובד</string>
-    <string name="ServiceManNPC_Name_Objective">עובד</string>
     <string name="ServiceManNotReadyNPC_Message">מצטער, אבל הבניין הזה עדיין לא מוכן!</string>
     <string name="Sewer_TileDescDeco">טחב צהבהב ולח מכסה את הרצפה.</string>
     <string name="Shades_Info">יש אנשים שאומרים שמבוכים חשוכים מדי בשביל ללבוש את אלה. ואתה אומר שהאנשים האלה פשוט לא מספיק מגניבים.</string>
@@ -1144,17 +1106,14 @@
     <string name="ShadowLord_Death">לאאאא...</string>
     <string name="ShadowLord_Gender">masculine</string>
     <string name="ShadowLord_Name">אדון הצללים</string>
-    <string name="ShadowLord_Name_Objective">אדון הצללים</string>
     <string name="Shadow_Gender">feminine</string>
     <string name="Shadow_Name">צל</string>
-    <string name="Shadow_Name_Objective">צל</string>
     <string name="ShadowsBuff_Name">התמזגות עם הצללים</string>
     <string name="ShamanElder_Desc">הגנול המסוים הזה נראה הרבה יותר מבוגר משאמנים אחרים ובוודאי יש לו מעמד גבוה יותר בשבט. הילה מוזרה נוצרת סביבו באיטיות, שנראה שמשקפת כל מה שנוגע בה.</string>
     <string name="ShamanElder_Gender">masculine</string>
     <string name="ShamanElder_Name">שאמן זקן</string>
     <string name="Shaman_Gender">masculine</string>
     <string name="Shaman_Name">שמאן גנול</string>
-    <string name="Shaman_Name_Objective">גנול שאמאן</string>
     <string name="Shaman_ZapMiss">*מקלל בגנולית*</string>
     <string name="Sheep_Desc">זוהי כבשה קסומה. מה קסום בה? אינך יכול להרוג אותה. היא תעמוד במקום עד שתיעלם בקסם, בזמן שהיא לועסת גרה במבט ריק.</string>
     <string name="Sheep_Gender">feminine</string>
@@ -1181,7 +1140,6 @@
     <string name="Skeleton_Gender">masculine</string>
     <string name="Skeleton_Killed">נרצחת על ידי פיצוץ העצמות...</string>
     <string name="Skeleton_Name">שלד</string>
-    <string name="Skeleton_Name_Objective">שלד</string>
     <string name="SlowBuff_Name">מואט</string>
     <string name="Snail_Desc">רכיכה קטנה זו גדלה לממדים ניכרים בזכות אכילת ביוב, אך היא עדיין איטית מאוד, מה שהופך אותה ליריבה קלה.</string>
     <string name="Snail_Gender">masculine</string>
@@ -1191,7 +1149,6 @@
     <string name="SociologistNPC_Gender">masculine</string>
     <string name="SociologistNPC_InternetRequired">מצטער, אבל ללא גישה לאינטרנט לא תוכל להשתתף בסקר שלנו</string>
     <string name="SociologistNPC_Name">סוציולוג</string>
-    <string name="SociologistNPC_Name_Objective">סוציולוג</string>
     <string name="Sorrowmoss_Desc">סורומוס הוא פרח (לא טחב) עם עלי כותרת חדים כתער, מצופים ברעל קטלני.</string>
     <string name="SoulShard_Gender">masculine</string>
     <string name="SoulShard_Name">שבר נשמה</string>
@@ -1221,10 +1178,8 @@
     <string name="SpiderGuard_Name">שומר עכביש</string>
     <string name="SpiderMindAmber_Gender">masculine</string>
     <string name="SpiderMindAmber_Name">עכביש ענבר</string>
-    <string name="SpiderMindAmber_Name_Objective">עכביש ענבר</string>
     <string name="SpiderMind_Gender">masculine</string>
     <string name="SpiderMind_Name">עכביש-פסי</string>
-    <string name="SpiderMind_Name_Objective">עכביש-פסי</string>
     <string name="SpiderNest_Desc">הפקעת הזו עשויה מהמשי הדק ביותר ומסתירה משהו חי.</string>
     <string name="SpiderNest_Gender">neuter</string>
     <string name="SpiderNest_Name">קוקון עכביש</string>
@@ -1232,7 +1187,6 @@
     <string name="SpiderQueen_Desc">גוף של אישה יפה המשולב עם עכביש מחריד. כל היצורים החיים במאורה הזו הם משרתיה. מפגש עם הגברת יוצאת הדופן הזו עלול להתגלות כחוויה קטלנית. כי אתה פולש\!</string>
     <string name="SpiderQueen_Gender">feminine</string>
     <string name="SpiderQueen_Name">מלכת העכבישים</string>
-    <string name="SpiderQueen_Name_Objective">מלכת העכבישים</string>
     <string name="SpiderServant_Desc">החיילים הם היחידות הנפוצות ביותר במאורת העכבישים. הם נולדו כדי להגן על הטריטוריה שלהם. הקלצרות של החיילים פיתחו בלוטות ארס כדי להרעיל את אויביהם.</string>
     <string name="SpiderServant_Gender">masculine</string>
     <string name="SpiderServant_Name">חייל עכביש</string>
@@ -1306,7 +1260,6 @@
     <string name="TownGuardNPC_Message2">תודות להרפתקנים כמוך, המקום הזה הפך לשקט במיוחד</string>
     <string name="TownGuardNPC_Message3">אתה חושב שיש יותר מדי שומרים בעיר הזאת? ובכן, זה בגלל שזאת העיר היחידה עם מבוך ענק מלא מפלצות, לא?</string>
     <string name="TownGuardNPC_Name">שומר</string>
-    <string name="TownGuardNPC_Name_Objective">שומר העיר</string>
     <string name="TownPortal_Info">הלחש הזה מאפשר לך לחזור לבטחה באופן מיידי. עם זאת, מקורות קסם חזקים בקרבת מקום עלולים למנוע ממנו לפעול כמתוכנן.</string>
     <string name="TownPortal_Name">פורטל עירוני</string>
     <string name="TownScript_NeedWeapon">אני לא אלך לצינוק בידיים ריקות!\nאולי כדאי לבקר בחנות העירונית קודם?</string>
@@ -1334,7 +1287,6 @@
     <string name="Undead_Defense">נבלם</string>
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name">גמד אל-מת</string>
-    <string name="Undead_Name_Objective">גמד מת-חי</string>
     <string name="Using_Failed_Because_Magic">קסם רב עוצמה מונע ממך להשתמש ב\&quot;{0:obj}\&quot;.</string>
     <string name="VampireSkull_Info">המסכה הזו עשויה מגולגולת של ערפד טבעית לחלוטין. למעשה זהו גולגולת... גולגולת של ערפד בעל ראש גדול. מצמרר.</string>
     <string name="VertigoBuff_Info">תחושת הסחרחורת מקשה על הליכה ישרה!</string>
@@ -1383,12 +1335,10 @@
     <string name="Warlock_Gender">masculine</string>
     <string name="Warlock_Killed">חץ הצללים של %s הרג אותך...</string>
     <string name="Warlock_Name">מכשף גמד</string>
-    <string name="Warlock_Name_Objective">מכשף גמדי</string>
     <string name="WarriorArmor_Desc">למרות שהשריון הזה נראה כבד, הוא מאפשר ללוחם לבצע זינוק הירואי לעבר מיקום מטרה, ולנחות עם מכה שמממת את כל האויבים השכנים.</string>
     <string name="WarriorArmor_Name">שריון לוחם</string>
     <string name="WaterElemental_Gender">masculine</string>
     <string name="WaterElemental_Name">יסוד מים</string>
-    <string name="WaterElemental_Name_Objective">יסוד מים</string>
     <string name="WaterOfAwareness_Info">כוח הידע קורן מהמים של הבאר הזו. קח לגימה ממנה כדי לחשוף את כל הסודות של הפריטים המצוידים שלך.</string>
     <string name="WaterOfAwareness_Procced">כשאתה לוגם, אתה מרגיש שהידע זורם לתוך דעתך. עכשיו אתה יודע הכל על הפריטים שאתה לובש. בנוסף, אתה חש את כל הפריטים ברמה ויודע את כל סודותיה.</string>
     <string name="WaterOfHealth_Procced">כשאתה לוקח לגימה, אתה מרגיש שהפצעים שלך נרפאים לחלוטין.</string>
@@ -1545,7 +1495,6 @@
     <string name="WoodenShield_name">מגן עץ</string>
     <string name="Worm_Gender">masculine</string>
     <string name="Worm_Name">תולעת</string>
-    <string name="Worm_Name_Objective">תולעת</string>
     <string name="Wraith_Gender">masculine</string>
     <string name="Wraith_Name">רוח רפאים</string>
     <string name="WrnExperimental_hint">אם העולם המוזר והמעוות הזה קשה מדי עבורך, אנא השבת אפשרויות אלו באמצעות
@@ -1556,10 +1505,8 @@
     <string name="Yog_Gender">masculine</string>
     <string name="Yog_Info2">תקווה היא אשליה...</string>
     <string name="Yog_Name">יוג-דזווה</string>
-    <string name="Yog_Name_Objective">יוג-דזווה</string>
     <string name="YogsBrain_Gender">masculine</string>
     <string name="YogsBrain_Name">המוח של יוג</string>
-    <string name="YogsBrain_Name_Objective">המוח של יוג</string>
     <string name="YogsEye_Desc">עין האל העתיק, מבט רואה-כל מלא בשנאה נצחית. אתה יכול להרגיש אותה מביטה ישר דרך נשמתך.</string>
     <string name="YogsEye_Gender">masculine</string>
     <string name="YogsEye_Name">העין של יוג</string>

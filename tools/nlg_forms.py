@@ -10,18 +10,21 @@ language without regular rules (ru, uk, pl) has to store the form.
   nlg_forms.py --lang pl           generate Polish forms (rule + tables below)
   nlg_forms.py --lang items        item accusatives for ru/uk
   nlg_forms.py --lang genders      <Kind>_Gender for named beings that have
-                                   none (ru/uk: pymorphy3 tag, pl: head-noun
-                                   table, fr/it/es/pt-rBR/de: the article
-                                   table INDEF_GENDERS, elsewhere the en
-                                   hand table) - run BEFORE the form
-                                   generators, a kind only enters their scope
-                                   once it has a gender
+                                   none, in the languages whose grammar reads
+                                   a gender (nlg_keys.GENDER_LANGUAGES: ru/uk
+                                   pymorphy3 tag, pl head-noun table,
+                                   fr/it/es/pt-rBR/de the article table
+                                   INDEF_GENDERS; ar/he/nl have no source - a
+                                   translator picks the token on the l10n
+                                   site) - run BEFORE the form generators, a
+                                   kind only enters their scope once it has a
+                                   gender.  A genderless locale (en among
+                                   them) carries no token at all: absent is
+                                   neuter (tools/nlg_prune.py keeps it so)
   nlg_forms.py --lang genders --reseed
-                                   also replace a token that is still a copy
-                                   of the English one where the language's
-                                   table says otherwise; a token a translator
-                                   set on the l10n site (one that differs
-                                   from en) is never touched
+                                   also replace a seed the language's own
+                                   table now disagrees with; a kind with no
+                                   table (a translator's pick) is never touched
   nlg_forms.py --refresh-forms A[,B]  drop the stored forms of these kinds
                                    (ru/uk/pl objective+genitive, the
                                    fr/it/es/pt-BR/de indefinite) and build
@@ -43,6 +46,9 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nlg_keys  # noqa: E402
+
 RES = Path("RemixedDungeon/src/main/res")
 # roles produced by a regular rule in Nlg.inflect(), per language
 RULES = {"tr": {"obj", "dat", "abl", "gen", "loc"}, "hu": {"obj", "dat", "abl"},
@@ -55,6 +61,10 @@ COMPLETE = {"ru", "uk", "pl"}
 # languages whose names are used without an article, where the nominative is
 # acceptable in every role (German mob names: "traf Skorpion", "von Skorpion")
 NOMINATIVE_OK = {"de"}
+# kinds whose name is an uninflected loanword (тенгу, зомби, ДМ-300): a case
+# form is the nominative itself, so none is stored - a copy would be a
+# duplicate (tools/nlg_prune.py)
+INVARIABLE = {"Tengu", "Zombie", "DM300"}
 # languages that carry <Kind>_Name_Indef for every being (the _p2 combat lines
 # render the mob object through the {1:indef} slot there); the check fails for
 # these and reports the rest
@@ -273,20 +283,26 @@ def missing(locale):
                 for kind in sorted(beings & {k[:-len("_Name")] for k in texts if k.endswith("_Name")}):
                     if kind in INDEF_PROPER or (lang == "it" and kind in INDEF_IT_SKIP):
                         continue   # bare name, or the name already carries an article
+                    if kind in INDEF_PLURAL and lang in ("de", "nl"):
+                        continue   # de/nl take the bare plural: no form to store
                     if not texts.get(kind + "_Name_Indef"):
                         out.append((kind, role))
             continue
         if role in RULES.get(lang, ()) or lang in NOMINATIVE_OK:
             continue   # a regular rule (or the article-less nominative) covers it
         for kind in kinds_with_gender(texts):
-            if not texts.get("%s_Name_%s" % (kind, ROLE_SUFFIX[role])):
+            if not texts.get("%s_Name_%s" % (kind, ROLE_SUFFIX[role])) \
+                    and kind not in INVARIABLE:
                 out.append((kind, role))
     return out
 
 
 def missing_genders(locale):
     """Named beings of the game without a <Kind>_Gender string: they report
-    neuter, and ru/uk/pl then conjugate the wrong verb over them."""
+    neuter, and ru/uk/pl then conjugate the wrong verb over them.  Only the
+    languages that read a gender carry the token (nlg_keys.GENDER_LANGUAGES)."""
+    if not nlg_keys.uses_gender(code(locale)):
+        return []
     texts = strings(locale)
     named = {k[:-len("_Name")] for k in texts if k.endswith("_Name")}
     return sorted(being_kinds() & named - {k[:-len("_Gender")] for k in texts if k.endswith("_Gender")})
@@ -343,9 +359,6 @@ PL_GENDER = {"m": "masculine", "f": "feminine", "n": "neuter"}
 # kinds the dictionaries cannot tag: en names are not Slavic, the hyphenated
 # "тролль-кузнец" / "Троль-коваль" have no single-word parse
 GENDER_MANUAL = {
-    "en": {"Blacksmith": "masculine", "Ghost": "masculine", "Hedgehog": "masculine",
-           "Imp": "masculine", "ImpShopkeeper": "masculine", "Shopkeeper": "masculine",
-           "TownShopkeeper": "masculine", "WandMaker": "masculine"},
     "ru": {"Blacksmith": "masculine"},
     "uk": {"Blacksmith": "masculine"},
 }
@@ -393,26 +406,24 @@ def table_gender(lang, kind):
 
 
 def generate_genders(reseed=False):
-    """<Kind>_Gender for the named beings that have none: ru/uk from the
-    pymorphy3 tag, pl from the head-noun table, the article languages from
-    their article table, the other locales from the en hand table.  The
-    value is an English word, but the gender itself is per language
-    (ru/uk/pl regularly differ from en).  An existing token stays: it is
-    either this generator's seed or a translator's override on the l10n site
-    - except under --reseed, which replaces a token that is still a copy of
-    the English one where the language's own table disagrees."""
-    en = strings("values")
-    # every named being the en hand table already gave a gender to; kinds
-    # that have none are work for the en table first
-    en_token = {k: (en.get(k + "_Gender") or "").strip()
-                for k in being_kinds() & {x[:-len("_Name")] for x in en if x.endswith("_Name")}
-                if (en.get(k + "_Gender") or "").strip()}
+    """<Kind>_Gender for the named beings that have none, in the languages
+    whose grammar reads a gender only (nlg_keys.GENDER_LANGUAGES): ru/uk
+    from the pymorphy3 tag, pl from the head-noun table, the article
+    languages from their article table.  There is no English fallback -
+    a genderless locale carries no token, and ar/he/nl (no table) get
+    theirs from a translator on the l10n site.  The value is an English
+    word, but the gender itself is per language (ru/uk/pl regularly differ
+    from the English name's).  An existing token stays: it is either this
+    generator's seed or a translator's override - except under --reseed,
+    which replaces a token the language's own table disagrees with."""
     total = 0
     for locale in locales():
         texts = strings(locale)
         lang = code(locale)
         changes = []
-        for kind, token in sorted(en_token.items()):
+        if not nlg_keys.uses_gender(lang):
+            continue   # the locale carries no gender data at all
+        for kind in sorted(being_kinds()):
             name = texts.get(kind + "_Name")
             have = (texts.get(kind + "_Gender") or "").strip()
             if not name or "%" in name:
@@ -425,18 +436,18 @@ def generate_genders(reseed=False):
             elif table:
                 got = {"m": "masculine", "f": "feminine", "n": "neuter"}[table]
             else:
-                got = token
+                got = None   # ar/he/nl: a translator's pick on the l10n site
             if have:
-                # a copy of en the language's table disagrees with was never
-                # seeded; anything else is a seed or a translator's override
-                if not (reseed and have == token and table and got != have):
+                # a seed or a translator's override; --reseed replaces only
+                # what the language's own table disagrees with
+                if not (reseed and table and got and got != have):
                     continue
                 print("  reseed %s %s: %s -> %s" % (lang, kind, have, got))
             elif not got:
                 print("  no gender for", lang, kind, repr(name))
                 continue
-            elif got != token:
-                print("  seed %s %s: %s (en says %s)" % (lang, kind, got, token))
+            else:
+                print("  seed %s %s: %s" % (lang, kind, got))
             changes.append((kind, kind + "_Gender", got))
         total += write(locale, changes)
     print("genders: %d strings written" % total)
@@ -759,6 +770,8 @@ def generate_indef():
             stripped = name.strip()
             body = _de_accusative(stripped) if lang == "de" else stripped
             form = indef_article(lang, gender, body, plural) + body
+            if form == name.strip():
+                continue   # the bare name is the form: nothing to store
             changes.append((kind, kind + "_Name_Indef", form))
             if lang == "de" and not plural and not texts.get(kind + "_Name_Dat"):
                 dat = {"m": "einem ", "f": "einer ", "n": "einem "}[gender] + name.strip()

@@ -715,7 +715,6 @@
     <string name="Crystal_Gender">masculine</string>
     <string name="Crystal_Name">рухомий кристал</string>
     <string name="Crystal_Name_Gen">рухомого кристала</string>
-    <string name="Crystal_Name_Objective">рухомий кристал</string>
     <string name="CurareDart_Gender">masculine</string>
     <string name="CurareDart_Info">Ці маленькі зловісні дротики не здатні завдати значної шкоди, проте можуть тимчасово паралізувати ворога.</string>
     <string name="CurareDart_Name">дротик з кураре</string>
@@ -728,8 +727,6 @@
     <string name="DM300_Info2">Місію провалено. Вимикаюсь.</string>
     <string name="DM300_Info3">Виявлено неавторизовану персону.</string>
     <string name="DM300_Name">DM-300</string>
-    <string name="DM300_Name_Gen">DM-300</string>
-    <string name="DM300_Name_Objective">DM-300</string>
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Info">Простий залізний кинджал з зручною рукояткою</string>
     <string name="Dagger_Name">кинджал</string>
@@ -773,7 +770,6 @@
     <string name="DeepSnail_Gender">masculine</string>
     <string name="DeepSnail_Name">глибокий равлик</string>
     <string name="DeepSnail_Name_Gen">глибокого равлика</string>
-    <string name="DeepSnail_Name_Objective">глибокий равлик</string>
     <string name="DeferedDamageBuff_Info">Біль був перетворений на вповільнювальний біль, зменшуючи шкоду, що отримується одразу.\nШкоди залишилося отримати %d</string>
     <string name="DeferedDamageBuff_Name">Відкладений урон (%d)</string>
     <string name="DeferedDamage_Killed_Txt">{0} вбив тебе...</string>
@@ -903,13 +899,11 @@
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">череп-камікадзе</string>
     <string name="ExplodingSkull_Name_Gen">черепа-камікадзе</string>
-    <string name="ExplodingSkull_Name_Objective">череп-камікадзе</string>
     <string name="Eye_Desc">Одне з імен цього демона: шар ненависті, оскільки при потраплянні ворога в полі зору, той звертає на нього свій погляд смерті, не беручі до уваги, що може завдати шкоди союзникам.</string>
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">{0} вбиває тебе поглядом смерті...</string>
     <string name="Eye_Name">зле око</string>
     <string name="Eye_Name_Gen">злого ока</string>
-    <string name="Eye_Name_Objective">зле око</string>
     <string name="Facilitations_Descriptions_0">Мутанти завжди ставились з презрінням і страхом, але відсутність голоду знову дасть вам перевагу, цього разу в завоюванні глибин підземелля.</string>
     <string name="Facilitations_Descriptions_1">Досі невідомо, ким були ваші батьки, але природна троліча регенерація допоможе загоїти всі майбутні бойові шрами.</string>
     <string name="Facilitations_Descriptions_2">Глибоке та ретельне вивчення природи як джерела енергії дозволить вам поповнювати магічні резерви під час подорожі.</string>
@@ -939,7 +933,6 @@
     <string name="FireElemental_Gender">masculine</string>
     <string name="FireElemental_Name">вогняний елементаль</string>
     <string name="FireElemental_Name_Gen">вогняного елементаля</string>
-    <string name="FireElemental_Name_Objective">вогняний елементаль</string>
     <string name="Fire_Info">Тут вирує полум\'я.</string>
     <string name="Fire_Name">Палючий {0}</string>
     <string name="Fire_Name_f">Палюча {0}</string>
@@ -1352,7 +1345,6 @@
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">глечик душ</string>
     <string name="JarOfSouls_Name_Gen">глечика душ</string>
-    <string name="JarOfSouls_Name_Objective">глечик душ</string>
     <string name="Javelin_Gender">masculine</string>
     <string name="Javelin_Info">Цей довгий метальний спис збалансовано так, аби його гостре вістря обов\'язково потрапляв в ціль на протязі всього польоту.</string>
     <string name="Javelin_Name">метальний спис</string>
@@ -1727,7 +1719,6 @@
     <string name="Nightmare_Gender">masculine</string>
     <string name="Nightmare_Name">сонна мара</string>
     <string name="Nightmare_Name_Gen">сонної мари</string>
-    <string name="Nightmare_Name_Objective">сонна мара</string>
     <string name="Nlg_Points_few">{0} одиниці</string>
     <string name="Nlg_Points_many">{0} одиниць</string>
     <string name="Nlg_Points_one">{0} одиниця</string>
@@ -1858,7 +1849,6 @@
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">чумний лікар</string>
     <string name="PlagueDoctor_Name_Gen">чумного лікаря</string>
-    <string name="PlagueDoctor_Name_Objective">чумний лікар</string>
     <string name="Plant_ACPlant">ПОСАДИТИ</string>
     <string name="Plant_Info">Кинь насінину туди, де хочеш виростити {0}.\n\n{1}</string>
     <string name="Plant_Seed">насінину рослини %s</string>
@@ -2308,7 +2298,6 @@
     <string name="Shadow_Gender">feminine</string>
     <string name="Shadow_Name">тінь</string>
     <string name="Shadow_Name_Gen">тіні</string>
-    <string name="Shadow_Name_Objective">тінь</string>
     <string name="ShadowsBuff_Info">Серед тіней складніше помітити щось.</string>
     <string name="ShadowsBuff_Name">Злився з тінню</string>
     <string name="ShamanElder_Desc">Цей гнолл виглядає набагато старше за інших шаманів і напевно має вищий статус у племені. Навколо нього повільно утворюється дивна аура, яка, схоже, відбиває все, що до неї торкається.</string>
@@ -2402,7 +2391,6 @@
     <string name="SociologistNPC_InternetRequired">Вибач, але без доступу до мережі не можливо пройти опитування</string>
     <string name="SociologistNPC_Name">Соціолог</string>
     <string name="SociologistNPC_Name_Gen">Соціолога</string>
-    <string name="SociologistNPC_Name_Objective">Соціолог</string>
     <string name="Sorrowmoss_Desc">Моховик - це трава, (а не гриб) з гострим отруйним листям.</string>
     <string name="Sorrowmoss_Name">Моховик</string>
     <string name="SoulShard_Gender">masculine</string>
@@ -2436,7 +2424,6 @@
     <string name="SpiderEgg_Gender">neuter</string>
     <string name="SpiderEgg_Name">павуче яйце</string>
     <string name="SpiderEgg_Name_Gen">павучого яйця</string>
-    <string name="SpiderEgg_Name_Objective">павуче яйце</string>
     <string name="SpiderElite_Desc">Як і солдати, павукоподібні вартові поклялися захищати свою країну. Отрута елітного вартового використовується для дезорієнтації мети.</string>
     <string name="SpiderElite_Gender">masculine</string>
     <string name="SpiderElite_Name">елітний павучий вартовий</string>
@@ -2466,7 +2453,6 @@
     <string name="SpiderNest_Gender">masculine</string>
     <string name="SpiderNest_Name">павучий кокон</string>
     <string name="SpiderNest_Name_Gen">павучого кокона</string>
-    <string name="SpiderNest_Name_Objective">павучий кокон</string>
     <string name="SpiderQueenCarapace_Info">Уламок панциру Королеви павуків. В середині шматок павучої залози, виглядає ще живою.</string>
     <string name="SpiderQueenCarapace_Name">Панцир Королеви Павуків</string>
     <string name="SpiderQueen_Desc">Тіло чарівної жінки поєднане з огидним павуком. Під її командуванням знаходяться всі мешканці цього кубла. Зустріч з даною особою має смертельні наслідки, тому не очікуйте милості. Ти в її володіннях.</string>
@@ -2561,7 +2547,6 @@
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">рій мух</string>
     <string name="Swarm_Name_Gen">рою мух</string>
-    <string name="Swarm_Name_Objective">рій мух</string>
     <string name="Swing_Name">Дикий {0}</string>
     <string name="Swing_Name_f">Дика {0}</string>
     <string name="Swing_Name_n">Дике {0}</string>
@@ -2581,8 +2566,6 @@
     <string name="Tengu_Info2">Попався, %s!</string>
     <string name="Tengu_Info3">Попався, %s!</string>
     <string name="Tengu_Name">Тенґу</string>
-    <string name="Tengu_Name_Gen">Тенґу</string>
-    <string name="Tengu_Name_Objective">Тенґу</string>
     <string name="TerrorBuff_Info">Схоже, хтось дуже сильно наляканий.</string>
     <string name="TerrorBuff_Name">Наляканий</string>
     <string name="Thief_Carries">\n\n%1$s носить _%2$s_. Звичайно ж крадене.</string>
@@ -3182,22 +3165,18 @@
     <string name="YogsBrain_Gender">masculine</string>
     <string name="YogsBrain_Name">мозок Йога</string>
     <string name="YogsBrain_Name_Gen">мозку Йога</string>
-    <string name="YogsBrain_Name_Objective">мозок Йога</string>
     <string name="YogsEye_Desc">Око всевидяче Старого Бога, сповнене вічною ненавистю. Ти можеш відчути, як воно дивиться прямо крізь твою душу.</string>
     <string name="YogsEye_Gender">masculine</string>
     <string name="YogsEye_Name">око Йога</string>
     <string name="YogsEye_Name_Gen">ока Йога</string>
-    <string name="YogsEye_Name_Objective">око Йога</string>
     <string name="YogsHeart_Desc">На протязі багатьох століть люди вірили, що лише безсердечні здатні на справжні злі  вчинки. І все ж ти бачиш перед собою величезне серце Старого Бога, що бється.</string>
     <string name="YogsHeart_Gender">neuter</string>
     <string name="YogsHeart_Name">серце Йога</string>
     <string name="YogsHeart_Name_Gen">серця Йога</string>
-    <string name="YogsHeart_Name_Objective">серце Йога</string>
     <string name="YogsTeeth_Desc">Велетенська щелепа Старого Бога, сповнена гострими як бритва зубами. Досить вдале втілення його прагнення до руйнування та поглинання всього живого.</string>
     <string name="YogsTeeth_Gender">masculine</string>
     <string name="YogsTeeth_Name">щелепа Йога</string>
     <string name="YogsTeeth_Name_Gen">щелепи Йога</string>
-    <string name="YogsTeeth_Name_Objective">щелепа Йога</string>
     <string name="ZombieGnoll_Desc">Спотворене, зламане тіло зомбі-гнолла більше не нагадує а ні гієну, а ні гуманоїда. Все, що залишилося, це купа гнилої плоті та кісток, сповнена жагою вбивати та пожирати.</string>
     <string name="ZombieGnoll_Gender">masculine</string>
     <string name="ZombieGnoll_Info">Гнолл-зомбі повстав з мертвих!</string>
@@ -3209,8 +3188,6 @@
     <string name="Zombie_Desc">Підземелля завжди були небезпечним місцем, і багато шукачів пригод зустріли свою долю тут. Але шлях тих, кому поталанило менше за інших, обірвався тут, в Некрополісі. І тепер вони приречені блукати по коридорам у вигляді трупа.</string>
     <string name="Zombie_Gender">neuter</string>
     <string name="Zombie_Name">зомбі</string>
-    <string name="Zombie_Name_Gen">зомбі</string>
-    <string name="Zombie_Name_Objective">зомбі</string>
     <string name="deco_candle_desc">Велика свічка</string>
     <string name="deco_candle_name">Свічка</string>
     <string name="gdpr_agree">Так, я погоджуюсь</string>

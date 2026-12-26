@@ -111,7 +111,6 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ArmoredStatue_Gender">masculine</string>
     <string name="ArmoredStatue_Name">ożywiony posąg</string>
     <string name="ArmoredStatue_Name_Gen">ożywionego posągu</string>
-    <string name="ArmoredStatue_Name_Objective">ożywiony posąg</string>
     <string name="Artifact_Limit">Możesz założyć jednocześnie jedynie 2 artefakty.</string>
     <string name="AttackDelay_Increased">Nie mogę używać {0:obj}.  Ciężkie i powolne to...</string>
     <string name="Attack_Cooldown">Przerwa miedzy atakami</string>
@@ -244,7 +243,6 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="BattleAxe_Info">Ogromna stalowa głowica tego topora zadaje olbrzymie obrażenia z każdym uderzeniem.</string>
     <string name="BattleAxe_Name">topór bitewny</string>
     <string name="BattleAxe_Name_Gen">topora bitewnego</string>
-    <string name="BattleAxe_Name_Objective">topór bitewny</string>
     <string name="Bee_Desc">Pomimo ich małego rozmiaru, pszczoły przejawiają tendencję do zaciekłej ochrony swojego ula. Niestety nie są obdarzone zbytnio długim życiem.</string>
     <string name="Bee_Gender">feminine</string>
     <string name="Bee_Name">pszczoła</string>
@@ -384,7 +382,6 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Boomerang_Info">Po rzuceniu we wroga, ten płaski, zakrzywiony kawałek drewna powróci do swego właściciela.</string>
     <string name="Boomerang_Name">bumerang</string>
     <string name="Boomerang_Name_Gen">bumerangu</string>
-    <string name="Boomerang_Name_Objective">bumerang</string>
     <string name="Bounce_Txt">{0} odbicia</string>
     <string name="Bow_Info1">Jest to broń dystansowa. Jako broń krótkodystansowa zupełnie bezużyteczna, za wyjątkiem że jesteś elfem. Posiadanie założonego łuku umożliwia ci szycie strzałami.\n\n</string>
     <string name="Bowknot_Info">Piękna, różowa połyskująca wstążka zawiązana w kokardę i umieszczona na spince do włosów.</string>
@@ -488,12 +485,10 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ChaosBlade_Info">Jednoręczna sztylet czystego chaosu. Rośnie w walce jak sua dwuręczny kuzyn, ale wolniej i do mniejszego potencjału — pozostawiając drugą rękę wolną na tarczę.</string>
     <string name="ChaosBlade_Name">klingen chaosu</string>
     <string name="ChaosBlade_Name_Gen">klingena chaosu</string>
-    <string name="ChaosBlade_Name_Objective">klingen chaosu</string>
     <string name="ChaosBow_Gender">masculine</string>
     <string name="ChaosBow_Info">Złowrogi łuk, przepełniony potęgą Chaosu. Każda wystrzelona z niego strzała, uderzy cząstką energii Chaosu w cel. Lecz jeśli spudłujesz...</string>
     <string name="ChaosBow_Name">Łuk Chaosu</string>
     <string name="ChaosBow_Name_Gen">Łuku Chaosu</string>
-    <string name="ChaosBow_Name_Objective">Łuk Chaosu</string>
     <string name="ChaosCrystal_ArmorFused">Kryształ zlewa sie z twoją zbroją przyjmując chaotyczną formę.</string>
     <string name="ChaosCrystal_BladeFused">Kryształ wchłania twoją broń i przyjmuje formę klingen</string>
     <string name="ChaosCrystal_BowFused">Kryształ został wchłonięty przez twój łuk i przyjął formę Łuku</string>
@@ -519,12 +514,10 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ChaosStaff_Info">Kostur nasycony potęgą Chaosu! Nie ma pośród magów większego marzenia, bądź powodu do strachu.</string>
     <string name="ChaosStaff_Name">Kostur Chaosu</string>
     <string name="ChaosStaff_Name_Gen">Kostura Chaosu</string>
-    <string name="ChaosStaff_Name_Objective">Kostur Chaosu</string>
     <string name="ChaosSword_Gender">masculine</string>
     <string name="ChaosSword_Info">Ostrze miecza zostało wykonane z energii chaosu i niekiedy lekko wibruje. Broń przechowuje ogromną potęgę, która pozwala przepołowić niemalże wszystko. Jednakże by okiełznać tak niezrównaną moc, wymagana jest ogromna siła.</string>
     <string name="ChaosSword_Name">Miecz Chaosu</string>
     <string name="ChaosSword_Name_Gen">Miecza Chaosu</string>
-    <string name="ChaosSword_Name_Objective">Miecz Chaosu</string>
     <string name="CharAction_Charm">urok</string>
     <string name="CharAction_Expel">Wygnaj</string>
     <string name="CharAction_Give">daj</string>
@@ -617,7 +610,6 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Claymore_Info">Ten masywny miecz powinien być zdolny do przecięcia wszystkiego.</string>
     <string name="Claymore_Name">Claymore</string>
     <string name="Claymore_Name_Gen">Claymore\'a</string>
-    <string name="Claymore_Name_Objective">Claymore</string>
     <string name="CloakBuff_Info">Mroczna peleryna pomaga ukryć ci się w ciemnościach, czyniąc cię mniej zauważalnym dla wrogów.</string>
     <string name="CloakBuff_Name">Zamaskowany</string>
     <string name="CloakSpell_EnemiesNearby">Nie możesz ukryć się w cieniu gdy przeciwnicy są blisko.</string>
@@ -685,7 +677,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="CompoundBow_Info">Strzały wystrzelone z łuku kompozytowego zadają ogromne obrażenia i są niezwykle celne, kosztem szybkości strzału</string>
     <string name="CompoundBow_Name">łuk kompozytowy</string>
     <string name="CompoundBow_Name_Gen">łuku kompozytowego</string>
-    <string name="CompoundBow_Name_Objective">łuk kompozytowy</string>
     <string name="ConcreteBlock_Description">Wygląda na to że ten blok wymaga %d punktów siły aby został przesunięty.</string>
     <string name="ConcreteBlock_Name">Ciężki kloc betonu</string>
     <string name="ConfusionGas_Info">Chmura dezorientującego gazu unosi się w tym miejscu.</string>
@@ -723,13 +714,10 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="DM300_Info2">Misja nie powiodła się. Wyłączanie systemu.</string>
     <string name="DM300_Info3">Nieautoryzowany personel wykryty. Rozpocząć eksterminację.</string>
     <string name="DM300_Name">DM-300</string>
-    <string name="DM300_Name_Gen">DM-300</string>
-    <string name="DM300_Name_Objective">DM-300</string>
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Info">Zwykły żelazny sztylet z poręczną, drewnianą rękojeścią.</string>
     <string name="Dagger_Name">sztylet</string>
     <string name="Dagger_Name_Gen">sztyletu</string>
-    <string name="Dagger_Name_Objective">sztylet</string>
     <string name="Damage_Reduction">Zmniejszenie obrażeń</string>
     <string name="DarkGold_Info">Ta ruda złota jest nazywana mroczną nie ze względu na kolor (nie różni się od zwykłego złota), ale dlatego, że ulega stopieniu w świetle dnia, czyniąc go bezużytecznym na powierzchni.</string>
     <string name="DarkGold_Name">ruda mrocznego złota</string>
@@ -863,12 +851,10 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="ElvenBow_Info">Wyjątkowy przykład elfickiego rzemiosła. Jest zdecydowanie efektywniejszy i celniejszy od zwykłego łuku drewnianego.</string>
     <string name="ElvenBow_Name">elficki łuk</string>
     <string name="ElvenBow_Name_Gen">elfickiego łuku</string>
-    <string name="ElvenBow_Name_Objective">elficki łuk</string>
     <string name="ElvenDagger_Gender">masculine</string>
     <string name="ElvenDagger_Info">Broń tą wykonano ze specyficznego stopu metali, sprawiając że jest dużo lżejsza w porównaniu do zwykłego sztyletu.</string>
     <string name="ElvenDagger_Name">elficki sztylet</string>
     <string name="ElvenDagger_Name_Gen">elfickiego sztyletu</string>
-    <string name="ElvenDagger_Name_Objective">elficki sztylet</string>
     <string name="EncumbranceBuff_CharAct_1">Nie mam tyle siły by prawidłowo władać {0} .</string>
     <string name="EncumbranceBuff_CharAct_2">{0} jest zbyt ciężkie dla mnie.</string>
     <string name="EncumbranceBuff_CharAct_3">Musze popracować nad siłą zanim zacznę używać {0}.</string>
@@ -901,7 +887,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Eye_Kill">{0} zabiło cię swym zabójczym wzrokiem</string>
     <string name="Eye_Name">złe oko</string>
     <string name="Eye_Name_Gen">złego oka</string>
-    <string name="Eye_Name_Objective">złe oko</string>
     <string name="Facilitations_Descriptions_0">Mutanty zawsze były traktowane z pogardą i strachem, ale brak głodu ponownie da ci przewagę, tym razem w podboju czeluści lochów.</string>
     <string name="Facilitations_Descriptions_1">Nadal nie wiadomo, kim byli twoi rodzice, ale naturalna trollowa regeneracja pomoże naprawić wszystkie nadchodzące blizny po bitwach.</string>
     <string name="Facilitations_Descriptions_2">Głębokie i dogłębne studium przyrody jako źródła energii pozwoli uzupełnić magiczne rezerwy podczas podróży.</string>
@@ -1007,7 +992,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="GnollTamahawk_Info">Tradycyjny Tomahawk stworzony przez Gnolich Rzemieślników , każdy z klanów posiada swój unikatowy projekt. Ten Tomahawk jest nieco lżejszy niż jego odpowiednik stworzony przez ludzi.</string>
     <string name="GnollTamahawk_Name">gnolli tomahawk</string>
     <string name="GnollTamahawk_Name_Gen">gnolego tomahawka</string>
-    <string name="GnollTamahawk_Name_Objective">gnolli tomahawk</string>
     <string name="Gnoll_BecomeGuardianDesc">Zostań Obrońcą</string>
     <string name="Gnoll_BecomeWitchdoctorDesc">Zostań Szamanem</string>
     <string name="Gnoll_Desc">Gnolle są hienopodobnymi humanoidami. Ukrywają się w kanałach i lochach wybierając się na powierzchnię od czasu do czasu by przypuścić atak. Zwiadowcy gnolli to podstawowi członkowie ich klanu, nie są tak silni jak okrutnicy i nie tak inteligentni jak szamani.</string>
@@ -1027,12 +1011,10 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="GoldenStatue_Gender">masculine</string>
     <string name="GoldenStatue_Name">złoty posąg</string>
     <string name="GoldenStatue_Name_Gen">złotego posągu</string>
-    <string name="GoldenStatue_Name_Objective">złoty posąg</string>
     <string name="GoldenSword_Gender">masculine</string>
     <string name="GoldenSword_Info">Zazwyczaj bronie wykonane z tak miękkiego metalu, jakim jest złoto, najczęściej są wykorzystywane jako dekoracja. Pomimo tego ostrze to wygląda na stanowiące solidny oręż w walce.</string>
     <string name="GoldenSword_Name">złoty miecz</string>
     <string name="GoldenSword_Name_Gen">złotego miecza</string>
-    <string name="GoldenSword_Name_Objective">złoty miecz</string>
     <string name="Golem_Defense">blok</string>
     <string name="Golem_Desc">Krasnoludy próbowały połączyć swą wiedzę o mechanizmach oraz nowo odkrytą umiejętność przędzenia żywiołów. Jako źródło zasilania do mechanicznego ciała golema, istoty mającej być najbardziej podległa woli stwórcy, służyła \&quot;dusza\&quot; wykonana z duchów ziemi. Mimo wielu środków ostrożności, najmniejszy nawet błąd w przeprowadzaniu rytuału mógłby skutkować zupełnym kataklizmem.</string>
     <string name="Golem_Gender">masculine</string>
@@ -1046,7 +1028,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Goo_Info3">ŚLARP-ŚLARP!</string>
     <string name="Goo_Name">Szlam</string>
     <string name="Goo_Name_Gen">Szlamu</string>
-    <string name="Goo_Name_Objective">Szlam</string>
     <string name="Goo_StaInfo1">!!!</string>
     <string name="GothicArmor_Info">Gotycka zbroja jest szczytem sztuki wykuwania pancerza.</string>
     <string name="GothicArmor_Name">Gotycka zbroja</string>
@@ -1101,7 +1082,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="HeartOfDarkness_Info">Czarne, Pulsujące serce Zdradliwego Ducha.</string>
     <string name="HeartOfDarkness_Name">Serce ciemności</string>
     <string name="HeartOfDarkness_Name_Gen">Serca ciemności</string>
-    <string name="HeartOfDarkness_Name_Objective">Serce ciemności</string>
     <string name="Hedgehog_Desc">Ten jeż wygląda na podenerwowanego.</string>
     <string name="Hedgehog_Gender">masculine</string>
     <string name="Hedgehog_ImLate">Jestem spóźniony, okropnie spóźniony...</string>
@@ -1348,7 +1328,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Javelin_Info">Ten kawałek stali został specjalnie wyważony, by jego wysunięty na przód czubek płynnie zmniejszył dystans dzielący go od swojej ofiary.</string>
     <string name="Javelin_Name">oszczep</string>
     <string name="Javelin_Name_Gen">oszczepu</string>
-    <string name="Javelin_Name_Objective">oszczep</string>
     <string name="Journal_Alchemy">Kociołek Alchemiczny</string>
     <string name="Journal_Azuterron">Nieznajomy</string>
     <string name="Journal_Caged_Kobold">Uwięziony Kobold</string>
@@ -1388,7 +1367,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Knuckles_Info">Kawałek żelaza dopasowany do knykci.</string>
     <string name="Knuckles_Name">kastet</string>
     <string name="Knuckles_Name_Gen">kastetu</string>
-    <string name="Knuckles_Name_Objective">kastet</string>
     <string name="KoboldIcemancer_Desc">Koboldy Kriomanci należeli do elity swojej społeczności. Znakomici wojownicy, magowie, a przede wszystkim - naukowcy. Starożytni kriomanci doprowadzili sztukę formowania lodu do perfekcji, tworząc skomplikowane, lodowe mechanizmy, które następnie wzmacniali z pomocą specjalnych zaklęć.</string>
     <string name="KoboldIcemancer_Gender">masculine</string>
     <string name="KoboldIcemancer_Killed">1%s zabił ciebie lodowym kolcem...</string>
@@ -1526,13 +1504,11 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Longsword_Info">To wielkie ostrze zadaje ciężkie obrażenia z każdym cięciem.</string>
     <string name="Longsword_Name">miecz długi</string>
     <string name="Longsword_Name_Gen">miecza długiego</string>
-    <string name="Longsword_Name_Objective">miecz długi</string>
     <string name="Luck_Name">Szczęśliwy {0}</string>
     <string name="Mace_Gender">masculine</string>
     <string name="Mace_Info">Stalowa głowica tej broni zadaje przyzwoite obrażenia.</string>
     <string name="Mace_Name">buzdygan</string>
     <string name="Mace_Name_Gen">buzdygana</string>
-    <string name="Mace_Name_Objective">buzdygan</string>
     <string name="MageArmor_ACSpecial">WYPALENIE ZIEMI</string>
     <string name="MageArmor_Desc">Nosząc tę wspaniałą szatę, mag może rzucić zaklęcie wypalenia ziemi: wszyscy wrogowie w zasięgu wzroku staną w płomieniach i będą niezdolni do poruszenia się w tej samej chwili.</string>
     <string name="MageArmor_Name">szata maga</string>
@@ -1605,7 +1581,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="MirrorImage_Gender">neuter</string>
     <string name="MirrorImage_Name">lustrzane odbicie</string>
     <string name="MirrorImage_Name_Gen">lustrzanego odbicia</string>
-    <string name="MirrorImage_Name_Objective">lustrzane odbicie</string>
     <string name="MissileWeapon_Info1">\n\nŚrednie obrażenia tej broni wynoszą %d za każde uderzenie.</string>
     <string name="MissileWeapon_Info2">Ponieważ nie jesteś wystarczająco silny, %s jest znacznie mniej poręczny. Trafienie nim jest trudniejsze i wymaga więcej czasu na przygotowanie. </string>
     <string name="MissileWeapon_Info3">%s zadaje więcej obrażeń ze względu na twoją ogromną siłę.</string>
@@ -1781,7 +1756,6 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Pickaxe_InsufficientStr">Za mało siły by kopać!</string>
     <string name="Pickaxe_Name">Kilof</string>
     <string name="Pickaxe_Name_Gen">Kilofa</string>
-    <string name="Pickaxe_Name_Objective">Kilof</string>
     <string name="Pickaxe_NoVein">Nie ma w pobliżu żadnej żyły mrocznego złota którą możesz wydobyć</string>
     <string name="Pickaxe_NothingToMine">Nie ma tu nic do wydobycia!</string>
     <string name="Piercing_Name">Przebijający {0}</string>
@@ -1980,7 +1954,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Quiver_Info">Skórzany kołczan, będący w stanie pomieścić każdą ilość strzał</string>
     <string name="Quiver_Name">kołczan</string>
     <string name="Quiver_Name_Gen">kołczana</string>
-    <string name="Quiver_Name_Objective">kołczan</string>
     <string name="RabbitEars_Info">Według starożytnych przesądów, króliki są symbolem szczęścia a ich części ciała przynoszą szczęście. Ale czy bycie zabitym dla twoich uszu, by zrobić z nich dekorację brzmi dla ciebie szczęśliwie? </string>
     <string name="RabbitEars_Name">Królicze Uszy</string>
     <string name="RaiseDead_Info">Próba wskrzeszenia dopiero co (Rytuał wymaga dość świeżej ofiary) zabitej ofiary. Kiedy używasz tej mrocznej sztuki pamiętaj: prawie każde stworzenie może być wskrzeszone, jednak nie każde będzie łatwo kontrolować. </string>
@@ -2130,7 +2103,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="RubyBow_Info">Tylko najlepsi spośród łuczników są w stanie opanować rubinowy łuk. Prawie każda strzała przebija się przez wroga, zostawiając wielką dziurę w jego ciele, lecz napięcie cięciwy wymaga ogromnej siły.</string>
     <string name="RubyBow_Name">rubinowy łuk</string>
     <string name="RubyBow_Name_Gen">rubinowego łuku</string>
-    <string name="RubyBow_Name_Objective">rubinowy łuk</string>
     <string name="RubyCrossbow_Gender">feminine</string>
     <string name="RubyCrossbow_Info">Ta zabójcza broń jest prawdziwym arcydziełem krasnoludzkiej inżynieri.</string>
     <string name="RubyCrossbow_Name">Rubinowa kusza</string>
@@ -2147,7 +2119,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="SacrificialSword_Info">Na pierwszy rzut oka, ten stary, pokryty plamami patyny, brązowy miecz wydaje się absolutnie bezużyteczny; Jednakże drzemie w nim prastara moc, zdolna przemienić niemalże każdą istotę w pozbawionego wolnej woli sługusa. Musisz jednak odkryć sposób by ją zbudzić.</string>
     <string name="SacrificialSword_Name">rytualny miecz</string>
     <string name="SacrificialSword_Name_Gen">rytualnego miecza</string>
-    <string name="SacrificialSword_Name_Objective">rytualny miecz</string>
     <string name="SantaHat_Info">Nic tak wprawia cię w nastrój świąt \&quot;Zlochowacenia\&quot; jak czerwona jedwabna czapka Santy, Władcy Otchłani.</string>
     <string name="SantaHat_Name">Czapka Santy</string>
     <string name="ScaleArmor_Desc">Przyszyte do skórzanej zbroi łuski tworzą elastyczny, acz dobrze chroniący pancerz.</string>
@@ -2332,7 +2303,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ShortSword_Info">W rzeczy samej jest krótki, ponieważ jest o kilka cali dłuższy od sztyletu.</string>
     <string name="ShortSword_Name">miecz krótki</string>
     <string name="ShortSword_Name_Gen">miecza krótkiego</string>
-    <string name="ShortSword_Name_Objective">miecz krótki</string>
     <string name="ShortSword_NotBoomerang">Nie możesz ulepszyć bumerangu w ten sposób </string>
     <string name="ShortSword_Reforged">Przekułeś krótki miecz by wzmocnić {0:obj}</string>
     <string name="ShortSword_Select">wybierz broń do ulepszenia</string>
@@ -2340,7 +2310,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Shuriken_Info">Te ostre jak brzytwa kawałki metalu w kształcie gwiazdek zadają niczego sobie obrażenia kiedy uderzą cel. Mogą być rzucane z dużą szybkością.</string>
     <string name="Shuriken_Name">shuriken</string>
     <string name="Shuriken_Name_Gen">shurikena</string>
-    <string name="Shuriken_Name_Objective">shuriken</string>
     <string name="Sign_CantRead">Nie możesz czytać.</string>
     <string name="SkeletonKey_Info">Ten klucz wygląda poważnie: jego głowica ma kształt czaszki. Może otworzy jakieś równie poważnie wyglądające drzwi.</string>
     <string name="SkeletonKey_Name">kościany klucz</string>
@@ -2381,7 +2350,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="SoulShard_Info">To odłamek zebrany ze szczątków Słoja Dusz. Jarzy się mistyczną energią, być może jest tu ktoś zainteresowany taką rzeczą.</string>
     <string name="SoulShard_Name">odłamek duszy</string>
     <string name="SoulShard_Name_Gen">odłamka duszy</string>
-    <string name="SoulShard_Name_Objective">odłamek duszy</string>
     <string name="Spear_Gender">feminine</string>
     <string name="Spear_Info">Smukły drewniany kij zakończony ostrym, żelaznym grotem.</string>
     <string name="Spear_Name">włócznia</string>
@@ -2402,7 +2370,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="SpiderArmor_Info">Ta zbroja została wykonana ze starych, pajęczych karapaksów i dziwnej tkaniny. Zaskakującym jest fakt, że pancerz nadal posiada działające kądziołki przędne, Jeżeli wywołasz wystarczająco duży nacisk na jednej z chitynowych płytek, wystrzeli pajęczą sieć. Kolczaste podeszwy pozwalają ci swobodnie przemierzać tę sieć.</string>
     <string name="SpiderArmor_Name">pajęczy pancerz </string>
     <string name="SpiderArmor_Name_Gen">pajęczego pancerza</string>
-    <string name="SpiderArmor_Name_Objective">pajęczy pancerz</string>
     <string name="SpiderCharm_Info">Tą egzotyczną błyskotkę spowija aura tajemnicy. Któż wie, co może się przydarzyć temu, kto ją założy? </string>
     <string name="SpiderCharm_Name">Pajęczy Amulet</string>
     <string name="SpiderCharm_Use">UŻYJ</string>
@@ -2410,7 +2377,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="SpiderEgg_Gender">neuter</string>
     <string name="SpiderEgg_Name">jajo pająka</string>
     <string name="SpiderEgg_Name_Gen">jaja pająka</string>
-    <string name="SpiderEgg_Name_Objective">jajo pająka</string>
     <string name="SpiderElite_Desc">Podobnie jak żołnierze, pajączy strażnicy przysięgają chronić swoje królestwo. Jad elitarnego strażnika jest używany do dezorientacji celu.</string>
     <string name="SpiderElite_Gender">masculine</string>
     <string name="SpiderElite_Name">Pajęczy elitarny strażnik</string>
@@ -2440,7 +2406,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="SpiderNest_Gender">masculine</string>
     <string name="SpiderNest_Name">pajęczy kokon</string>
     <string name="SpiderNest_Name_Gen">pajęczego kokonu</string>
-    <string name="SpiderNest_Name_Objective">pajęczy kokon</string>
     <string name="SpiderQueenCarapace_Info">Fragment pancerza Królowej Pająków. Wewnątrz możesz dostrzec kawałki pajęczych gruczołów, wyglądających niemalże jakby jeszcze były żywe.</string>
     <string name="SpiderQueenCarapace_Name">Pancerz Królowej Pająków</string>
     <string name="SpiderQueen_Desc">Ciało pięknej kobiety skrzyżowane z ohydnym pająkiem. Każda żyjąca istota w tym legowisku jest jej służącym. Spotkanie tej niezwykłej damy może zmienić się w śmiertelne doświadczenie. Jesteś bowiem intruzem!</string>
@@ -2495,7 +2460,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Statue_Gender">masculine</string>
     <string name="Statue_Name">żywy posąg</string>
     <string name="Statue_Name_Gen">żywego posągu</string>
-    <string name="Statue_Name_Objective">żywy posąg</string>
     <string name="Stench_Txt">{0} smrodu</string>
     <string name="StoneBloodBuff_Info">Twa krew przemienia się w kamień umożliwiając łatwiejsze przenikanie przez sąsiadujące ściany, co niestety pociąga za sobą konsekwencje.</string>
     <string name="StoneBloodBuff_Name">Kamienna Krew</string>
@@ -2541,12 +2505,10 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Sword_Info">Ostre jak brzytwa stalowe ostrze błyszczy dumnie w ciemności.</string>
     <string name="Sword_Name">miecz</string>
     <string name="Sword_Name_Gen">miecza</string>
-    <string name="Sword_Name_Objective">miecz</string>
     <string name="Tamahawk_Gender">masculine</string>
     <string name="Tamahawk_Info">Ten toporek do rzucania nie jest aż tak ciężki, jednakże dalej wymaga sporej siły, by być użytym efektywnie.</string>
     <string name="Tamahawk_Name">tomahawk</string>
     <string name="Tamahawk_Name_Gen">tomahawka</string>
-    <string name="Tamahawk_Name_Objective">tomahawk</string>
     <string name="TenguLiver_Info">Ta wątroba należy do potężnego wroga. Widząc ją , twój dziki instynkt przejmuje kontrolę i czujesz chęć, by ją skonsumować.</string>
     <string name="TenguLiver_Name">Wątroba Tengu</string>
     <string name="Tengu_Desc">Tengu są członkami starożytnego klanu zabójców, który także nosi nazwę Tengu. Ci zabójcy są znani z niezwykłych umiejętności posługiwania się shurikenami i pułapkami.</string>
@@ -2555,8 +2517,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Tengu_Info2">Mam cię, %s!</string>
     <string name="Tengu_Info3">Mam cię, %s!</string>
     <string name="Tengu_Name">Tengu</string>
-    <string name="Tengu_Name_Gen">Tengu</string>
-    <string name="Tengu_Name_Objective">Tengu</string>
     <string name="TerrorBuff_Info">Wygląda na to że ktoś tu obsrał zbroję.</string>
     <string name="TerrorBuff_Name">Przerażony</string>
     <string name="Thief_Carries">\n\n%1$s nosi ze sobą  _%2$s_. Oczywiście ukradzione.</string>
@@ -2763,7 +2723,6 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="WarHammer_Info">Niewiele stworzeń jest w stanie wytrzymać miażdżące ciosy tego ogromnego młota wykonanego z ołowiu i stali, ale tylko najsilniejsi poszukiwacze przygód są w stanie używać go efektywnie.</string>
     <string name="WarHammer_Name">młot bitewny</string>
     <string name="WarHammer_Name_Gen">młota bitewnego</string>
-    <string name="WarHammer_Name_Objective">młot bitewny</string>
     <string name="Warlock_Desc">Kiedy krasnoludy zaczęły się interesować sztuką magii bardziej niż inżynierią, czarnoksiężnicy doszli do władzy w mieście. Początkowo posługiwali się magią żywiołów, ale przestawili się na demonologię i nekromancję.</string>
     <string name="Warlock_Gender">masculine</string>
     <string name="Warlock_Killed">%s zabił ciebie cienistym pociskiem</string>
@@ -3155,7 +3114,6 @@ remix.32.1\n
     <string name="WoodenBow_Info">Ten prosty, drewniany łuk może być użyteczny, o ile znajdziesz jakieś strzały</string>
     <string name="WoodenBow_Name">drewniany łuk</string>
     <string name="WoodenBow_Name_Gen">drewnianego łuku</string>
-    <string name="WoodenBow_Name_Objective">drewniany łuk</string>
     <string name="WoodenCrossbow_Gender">feminine</string>
     <string name="WoodenCrossbow_Info">Podstawowa drewniana kusza, wygląda na to że została zaprojektowana z myślą o strzelaniu strzałami do łuku.</string>
     <string name="WoodenCrossbow_Name">Drewniana kusza</string>
@@ -3173,7 +3131,6 @@ remix.32.1\n
     <string name="Wraith_Gender">neuter</string>
     <string name="Wraith_Name">widmo</string>
     <string name="Wraith_Name_Gen">widma</string>
-    <string name="Wraith_Name_Objective">widmo</string>
     <string name="WrnExperimental_hint">Jeśli ten dziwny i pokręcony świat jest dla ciebie zbyt dużym wyzwaniem, proszę wyłączyć podane ustawienia używając\nStart Screen-&gt;Options-&gt;Gameplay\nmenu i rozpocząć nową rozgrywkę lub załadować poprzedni zapis.</string>
     <string name="WrnExperimental_moveTimeout">Limit czasu ruchu został ustawiony na %d milisekund, myśl szybko!</string>
     <string name="WrnExperimental_realtime">Rozgrywka w czasie rzeczywistym została włączona! Klikaj albo zdychaj. Chcesz sprawdzić ekwipunek? Powodzenia z ściekowym krabem, który będzie w tym czasie rozpruwać twoje wnętrzności.</string>
@@ -3189,17 +3146,14 @@ remix.32.1\n
     <string name="YogsBrain_Gender">masculine</string>
     <string name="YogsBrain_Name">mózg yog</string>
     <string name="YogsBrain_Name_Gen">mózgu yog</string>
-    <string name="YogsBrain_Name_Objective">mózg yog</string>
     <string name="YogsEye_Desc">Oko Starego Boga, wszystkowidzące spojrzenie przepełnione wieczną nienawiścią. Możesz poczuć jak świdruje wzrokiem twoją duszę.</string>
     <string name="YogsEye_Gender">neuter</string>
     <string name="YogsEye_Name">oko yog</string>
     <string name="YogsEye_Name_Gen">oka yog</string>
-    <string name="YogsEye_Name_Objective">oko yog</string>
     <string name="YogsHeart_Desc">Przez milenia ludzie wierzyli, że tylko prawdziwie bezduszne istoty są zdolne do popełnienia czynów czystego zła. Teraz wszystko się zmieniło, oto przed tobą wielkie tętniące serce należące do Starego Boga we własnej osobie.</string>
     <string name="YogsHeart_Gender">neuter</string>
     <string name="YogsHeart_Name">serce yog</string>
     <string name="YogsHeart_Name_Gen">serca yog</string>
-    <string name="YogsHeart_Name_Objective">serce yog</string>
     <string name="YogsTeeth_Desc">Olbrzymia szczęka Starego Boga wypełniona ostrymi niczym brzytwa zębami. Idealnie odzwierciedla jego żądzę zniszczenia i pożarcia każdej żywej istoty.</string>
     <string name="YogsTeeth_Gender">feminine</string>
     <string name="YogsTeeth_Name">zęby yog</string>

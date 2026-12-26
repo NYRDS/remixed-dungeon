@@ -248,7 +248,6 @@
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">пчела</string>
     <string name="Bee_Name_Gen">пчелы</string>
-    <string name="Bee_Name_Objective">пчела</string>
     <string name="BellaNPC_Amulet_F">Ну здравствуй красавица, и что же это там у тебя? Ах, какой роскошный амулет! И ты... эти плебеи и в подмётки тебе не годятся. Как на счёт того чтобы прогуляться и обсудить... наше совместное будущее?</string>
     <string name="BellaNPC_Amulet_M">Ну здравствуй красавчик, и что же это там у тебя? Ах, какой роскошный амулет! И ты... эти плебеи и в подмётки тебе не годятся. Как на счёт того чтобы прогуляться и обсудить... наше совместное будущее?</string>
     <string name="BellaNPC_Angry">Как смеешь ты... ты плебей!</string>
@@ -407,7 +406,6 @@
     <string name="BurningFist_Gender">masculine</string>
     <string name="BurningFist_Name">пылающий кулак</string>
     <string name="BurningFist_Name_Gen">пылающего кулака</string>
-    <string name="BurningFist_Name_Objective">пылающий кулак</string>
     <string name="Burning_Burns">{0} в огне!</string>
     <string name="Burning_Death">Ты сгорел заживо...</string>
     <string name="CagedKobold_Desc">Кобольд в клетке.</string>
@@ -707,7 +705,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Crystal_Gender">masculine</string>
     <string name="Crystal_Name">парящий кристалл</string>
     <string name="Crystal_Name_Gen">парящего кристалла</string>
-    <string name="Crystal_Name_Objective">парящий кристалл</string>
     <string name="CurareDart_Gender">masculine</string>
     <string name="CurareDart_Info">Эти маленькие зловещие дротики наносят не много урона, но способны временно парализовать цель.</string>
     <string name="CurareDart_Name">дротик с кураре</string>
@@ -720,8 +717,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="DM300_Info2">Миссия провалена. Отключаюсь.</string>
     <string name="DM300_Info3">Обнаружено несанкционированное проникновение.</string>
     <string name="DM300_Name">ДМ-300</string>
-    <string name="DM300_Name_Gen">ДМ-300</string>
-    <string name="DM300_Name_Objective">ДМ-300</string>
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Info">Простейший железный кинжал с удобной деревянной рукоятью.</string>
     <string name="Dagger_Name">кинжал</string>
@@ -895,13 +890,11 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">взрывающийся череп</string>
     <string name="ExplodingSkull_Name_Gen">взрывающегося черепа</string>
-    <string name="ExplodingSkull_Name_Objective">взрывающийся череп</string>
     <string name="Eye_Desc">Этот демон также известен как \&quot;шар ненависти\&quot;, поскольку при виде врага, он, не задумываясь, обращает на того \&quot;взгляд смерти\&quot;, не принимая во внимание, что может ранить союзников.</string>
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">{0} убивает тебя взглядом смерти...</string>
     <string name="Eye_Name">око зла</string>
     <string name="Eye_Name_Gen">ока зла</string>
-    <string name="Eye_Name_Objective">око зла</string>
     <string name="Facilitations_Descriptions_0">К мутантам всегда относились с презрением и страхом, но отсутствие голода снова даст вам превосходство, на этот раз в покорении глубин подземелья.</string>
     <string name="Facilitations_Descriptions_1">До сих пор неизвестно, кем были ваши родители, но естественная регенерация, подобная тролльей, поможет загладить все предстоящие боевые шрамы.</string>
     <string name="Facilitations_Descriptions_2">Глубокое и тщательное изучение природы как источника энергии позволит вам пополнять свои магические резервы во время путешествия.</string>
@@ -931,7 +924,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="FireElemental_Gender">masculine</string>
     <string name="FireElemental_Name">огненный элементаль</string>
     <string name="FireElemental_Name_Gen">огненного элементаля</string>
-    <string name="FireElemental_Name_Objective">огненный элементаль</string>
     <string name="Fire_Info">Здесь бушует пламя.</string>
     <string name="Fire_Name">Искрящий {0}</string>
     <string name="Fire_Name_n">Искрящее {0}</string>
@@ -1344,7 +1336,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">кувшин душ</string>
     <string name="JarOfSouls_Name_Gen">кувшина душ</string>
-    <string name="JarOfSouls_Name_Objective">кувшин душ</string>
     <string name="Javelin_Gender">neuter</string>
     <string name="Javelin_Info">Это металлическое копьё тщательно сбалансировано, чтобы его острый наконечник неизменно стремился в цель, на протяжении всего полёта.</string>
     <string name="Javelin_Name">метательное копьё</string>
@@ -1867,7 +1858,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">Чумной доктор</string>
     <string name="PlagueDoctor_Name_Gen">Чумного доктора</string>
-    <string name="PlagueDoctor_Name_Objective">Чумной доктор</string>
     <string name="Plant_ACPlant">ПОСАДИТЬ</string>
     <string name="Plant_Info">Посади эти семена в то место, где ты хочешь вырастить растение {0}.\n\n{1}</string>
     <string name="Plant_Seed">семена растения %s</string>
@@ -2162,7 +2152,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RottingFist_Gender">masculine</string>
     <string name="RottingFist_Name">гнойный кулак</string>
     <string name="RottingFist_Name_Gen">гнойного кулака</string>
-    <string name="RottingFist_Name_Objective">гнойный кулак</string>
     <string name="RoyalShield_desc">Цельнометаллический щит. О да, он тяжел, но только он может обеспечить максимальную защиту.</string>
     <string name="RoyalShield_name">Королевский щит</string>
     <string name="RubyBow_Gender">masculine</string>
@@ -2179,7 +2168,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RunicSkull_Gender">masculine</string>
     <string name="RunicSkull_Name">рунный череп</string>
     <string name="RunicSkull_Name_Gen">рунного черепа</string>
-    <string name="RunicSkull_Name_Objective">рунный череп</string>
     <string name="SacrificialSword_Gender">masculine</string>
     <string name="SacrificialSword_Info">На первый взгляд, этот старый бронзовый меч с потёками патины совершенно бесполезен. Но внутри него спят какие-то древние, архаичные силы, способные превратить почти любое существо в безвольного раба. Нужно лишь найти способ их пробудить...</string>
     <string name="SacrificialSword_Name">жертвенный меч</string>
@@ -2192,7 +2180,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ScarecrowNPC_Gender">neuter</string>
     <string name="ScarecrowNPC_Name">пугало</string>
     <string name="ScarecrowNPC_Name_Gen">пугала</string>
-    <string name="ScarecrowNPC_Name_Objective">пугало</string>
     <string name="ScarecrowNPC_Quest_End">Ох радость, ах восторг!\n
 Ты заслужил вкуснейший пирог!</string>
     <string name="ScarecrowNPC_Quest_Reminder">Пять конфет, вот моя отрада.\n
@@ -2332,7 +2319,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Shadow_Gender">feminine</string>
     <string name="Shadow_Name">тень</string>
     <string name="Shadow_Name_Gen">тени</string>
-    <string name="Shadow_Name_Objective">тень</string>
     <string name="ShadowsBuff_Info">Среди теней довольно трудно что-то разглядеть.</string>
     <string name="ShadowsBuff_Name">Слился с тенью</string>
     <string name="ShamanElder_Desc">Это гнолл выглядит куда старше других шаманов, наверняка он кто-то важный в племени. Вокруг него мерцает странная аура, похоже она отражает все что приближается к ней.</string>
@@ -2426,7 +2412,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SociologistNPC_InternetRequired">Сожалею, но без доступа к Интернет ты не сможешь принять участие в нашем опросе.</string>
     <string name="SociologistNPC_Name">Социолог</string>
     <string name="SociologistNPC_Name_Gen">Социолога</string>
-    <string name="SociologistNPC_Name_Objective">Социолог</string>
     <string name="Sorrowmoss_Desc">Грустномох - это цветок (а не мох) с бритвенно острыми лепестками, покрытыми смертельным ядом.</string>
     <string name="Sorrowmoss_Name">Грустномох</string>
     <string name="SoulShard_Gender">masculine</string>
@@ -2460,7 +2445,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpiderEgg_Gender">neuter</string>
     <string name="SpiderEgg_Name">паучье яйцо</string>
     <string name="SpiderEgg_Name_Gen">паучьего яйца</string>
-    <string name="SpiderEgg_Name_Objective">паучье яйцо</string>
     <string name="SpiderElite_Desc">Подобно солдатам, пауки-стражи поклялись защищать свое королевство. Яд элитного стража деориентирует жертву.</string>
     <string name="SpiderElite_Gender">masculine</string>
     <string name="SpiderElite_Name">Элитный паучий страж</string>
@@ -2490,7 +2474,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpiderNest_Gender">masculine</string>
     <string name="SpiderNest_Name">паучий кокон</string>
     <string name="SpiderNest_Name_Gen">паучьего кокона</string>
-    <string name="SpiderNest_Name_Objective">паучий кокон</string>
     <string name="SpiderQueenCarapace_Info">Осколок панциря Королевы Пауков. Внутри кусочек паучьей гланды, почти как живая. </string>
     <string name="SpiderQueenCarapace_Name">Панцирь Королевы Пауков</string>
     <string name="SpiderQueen_Desc">Тело прекрасной девушки, скрещённое с отвратительным пауком. В её подчинении находятся все обитатели данного логова. Встреча с данной особой чревата смертельными последствиям, так что не ждите пощады. Вы в её владениях!</string>
@@ -2585,7 +2568,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">рой мух</string>
     <string name="Swarm_Name_Gen">роя мух</string>
-    <string name="Swarm_Name_Objective">рой мух</string>
     <string name="Swing_Name">Дикий {0}</string>
     <string name="Swing_Name_n">Дикое {0}</string>
     <string name="Swing_Name_f">Дикая {0}</string>
@@ -2605,8 +2587,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Tengu_Info2">Попался, %s!</string>
     <string name="Tengu_Info3">Попалась, %s!</string>
     <string name="Tengu_Name">тенгу</string>
-    <string name="Tengu_Name_Gen">тенгу</string>
-    <string name="Tengu_Name_Objective">тенгу</string>
     <string name="TerrorBuff_Info">Похоже, кто-то очень сильно напуган.</string>
     <string name="TerrorBuff_Name">Ужас</string>
     <string name="Thief_Carries">\n\n%1$s носит _%2$s_. Добро, конечно, краденое.</string>
@@ -3272,27 +3252,22 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Yog_Info2">Надежда - это иллюзия ...</string>
     <string name="Yog_Name">Йог-Джева</string>
     <string name="Yog_Name_Gen">Йога-Джевы</string>
-    <string name="Yog_Name_Objective">Йог-Джева</string>
     <string name="YogsBrain_Desc">Мозг Йог-Джевы. Источник всего зла, что когда-либо появлялось в подземелье.</string>
     <string name="YogsBrain_Gender">masculine</string>
     <string name="YogsBrain_Name">мозг Йога</string>
     <string name="YogsBrain_Name_Gen">мозга Йога</string>
-    <string name="YogsBrain_Name_Objective">мозг Йога</string>
     <string name="YogsEye_Desc">Всевидящее око Старого Бога наполнено всеобъемлющей ненавистью. Ты чувствуешь как оно смотрит прямо сквозь твою душу.</string>
     <string name="YogsEye_Gender">masculine</string>
     <string name="YogsEye_Name">глаз Йога</string>
     <string name="YogsEye_Name_Gen">глаза Йога</string>
-    <string name="YogsEye_Name_Objective">глаз Йога</string>
     <string name="YogsHeart_Desc">Испокон веков люди верили, что лишь бессердечные создания способны на по-настоящему злые поступки. Вопреки этому, ты видишь перед собой огромное бьющееся сердце Старого Бога.</string>
     <string name="YogsHeart_Gender">neuter</string>
     <string name="YogsHeart_Name">сердце Йога</string>
     <string name="YogsHeart_Name_Gen">сердца Йога</string>
-    <string name="YogsHeart_Name_Objective">сердце Йога</string>
     <string name="YogsTeeth_Desc">Гигантская пасть Старого Бога усеяна бритвенно-острыми зубами. Весьма подходящее воплощение его жажды к разрушению и поглощению всего и вся.</string>
     <string name="YogsTeeth_Gender">feminine</string>
     <string name="YogsTeeth_Name">пасть Йога</string>
     <string name="YogsTeeth_Name_Gen">пасти Йога</string>
-    <string name="YogsTeeth_Name_Objective">пасть Йога</string>
     <string name="ZombieGnoll_Desc">Исковерканное, изломанное тело гнолла-зомби более не напоминает ни гиену, ни гуманоида. Всё что осталось это груда гниющей плоти и костей, наполненная жаждой убивать и пожирать.</string>
     <string name="ZombieGnoll_Gender">masculine</string>
     <string name="ZombieGnoll_Info">Гнолл-зомби восстал из мёртвых!</string>
@@ -3304,8 +3279,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Zombie_Desc">Подземелья всегда были опасным местом и многие путешественники встретили здесь свою судьбу. Но путь тех, кому посчастливилось меньше всего, обрывался в Некрополе. И теперь они обречены слоняться по этим коридорам в виде гниющего трупа.</string>
     <string name="Zombie_Gender">masculine</string>
     <string name="Zombie_Name">зомби</string>
-    <string name="Zombie_Name_Gen">зомби</string>
-    <string name="Zombie_Name_Objective">зомби</string>
     <string name="deco_candle_desc">Большая свеча</string>
     <string name="deco_candle_name">Свеча</string>
     <string name="gdpr_agree">Да, я согласен</string>

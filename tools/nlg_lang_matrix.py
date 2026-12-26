@@ -258,8 +258,8 @@ def generate():
     for role, langs in declared:
         w("| `%s` | %s | %s |" % (role, meanings.get(role, ""), lst(langs)))
     w("")
-    w("A derivation reads the kind's `<Kind>_Gender`. A kind without one reports neuter, "
-      "and the article languages then render the bare name - the gender data (bd un1x) closes it.")
+    w("A derivation reads the kind's `<Kind>_Gender`, and only the languages whose grammar reads a "
+      "gender carry the token (the table's gender column; the others ship none - a missing token is neuter).")
     w("")
     w("## What each locale ships today")
     w("")

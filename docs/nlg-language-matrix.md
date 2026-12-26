@@ -46,7 +46,7 @@ A language needs a form when its grammar breaks without it. Every need is opt-in
 | `refl` | the reflexive | en, ru |
 | `pl` | the regular plural of the name | en |
 
-A derivation reads the kind's `<Kind>_Gender`. A kind without one reports neuter, and the article languages then render the bare name - the gender data (bd un1x) closes it.
+A derivation reads the kind's `<Kind>_Gender`, and only the languages whose grammar reads a gender carry the token (the table's gender column; the others ship none - a missing token is neuter).
 
 ## What each locale ships today
 
@@ -54,28 +54,28 @@ Counts from `values*/strings_all.xml` at generation time. They are a snapshot, n
 
 | Language | Stored forms by role | Agreement variants by suffix | Gender tokens | Plural families |
 |---|---|---|---|---|
-| en | `obj` 114 | `_f` 5, `_m` 5, `_n` 4 | 170 | 3 |
-| ar | `obj` 59 | `_p2` 3, `_f` 4 | 164 | 4 |
-| de | `obj` 114, `dat` 165, `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
-| el | `obj` 114, `indef` 162 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 2 |
-| es | `obj` 114, `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
-| fr | `obj` 114, `indef` 166 | `_p2` 3, `_f` 4, `_m` 1 | 170 | 3 |
-| he | `obj` 53 | `_p2` 3, `_f` 5, `_m` 1 | 166 | 4 |
-| hu | `obj` 114 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 0 |
-| in | `obj` 114 | `_f` 1, `_m` 1 | 170 | 0 |
-| it | `obj` 114, `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
-| ja | `obj` 114 | `_f` 1, `_m` 1 | 170 | 0 |
-| ko | `obj` 114 | `_f` 1, `_m` 1 | 170 | 0 |
-| ms | `obj` 114 | `_f` 1, `_m` 1 | 170 | 0 |
-| nl | `obj` 114, `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
-| pl | `obj` 172, `gen` 172 | `_f` 19, `_m` 2, `_n` 6 | 170 | 4 |
-| pt-rBR | `obj` 114, `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
-| ru | `obj` 172, `gen` 172 | `_f` 31, `_m` 1, `_n` 18 | 170 | 3 |
-| tr | `obj` 114 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 0 |
-| uk | `obj` 170, `gen` 171 | `_f` 29, `_m` 1, `_n` 18 | 170 | 3 |
-| vi | `obj` 114 | `_f` 1, `_m` 1 | 170 | 0 |
-| zh-rCN | `obj` 114 | `_f` 1, `_m` 1 | 170 | 0 |
-| zh-rTW | `obj` 114 | `_f` 1, `_m` 1 | 170 | 0 |
+| en | — | `_f` 5, `_m` 5, `_n` 4 | 0 | 3 |
+| ar | `obj` 27 | `_p2` 3, `_f` 4 | 164 | 4 |
+| de | `dat` 165, `indef` 165 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
+| el | `indef` 162 | `_p2` 3, `_f` 1, `_m` 1 | 0 | 2 |
+| es | `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
+| fr | `indef` 166 | `_p2` 3, `_f` 4, `_m` 1 | 170 | 3 |
+| he | — | `_p2` 3, `_f` 5, `_m` 1 | 166 | 4 |
+| hu | `obj` 28 | `_p2` 3, `_f` 1, `_m` 1 | 0 | 0 |
+| in | — | `_f` 1, `_m` 1 | 0 | 0 |
+| it | `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
+| ja | — | `_f` 1, `_m` 1 | 0 | 0 |
+| ko | `obj` 12 | `_f` 1, `_m` 1 | 0 | 0 |
+| ms | — | `_f` 1, `_m` 1 | 0 | 0 |
+| nl | `indef` 165 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
+| pl | `obj` 128, `gen` 170 | `_f` 19, `_m` 2, `_n` 6 | 170 | 4 |
+| pt-rBR | `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
+| ru | `obj` 148, `gen` 169 | `_f` 31, `_m` 1, `_n` 18 | 170 | 3 |
+| tr | `obj` 17 | `_p2` 3, `_f` 1, `_m` 1 | 0 | 0 |
+| uk | `obj` 150, `gen` 168 | `_f` 29, `_m` 1, `_n` 18 | 170 | 3 |
+| vi | — | `_f` 1, `_m` 1 | 0 | 0 |
+| zh-rCN | — | `_f` 1, `_m` 1 | 0 | 0 |
+| zh-rTW | — | `_f` 1, `_m` 1 | 0 | 0 |
 
 The role names are the string-id suffixes in lower case: `obj` is `<Kind>_Name_Objective`, `gen` `<Kind>_Name_Gen`, `indef` `<Kind>_Name_Indef`.
 

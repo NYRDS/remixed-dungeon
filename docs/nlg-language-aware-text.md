@@ -90,10 +90,14 @@ is accepted everywhere.
     nominative).
   - `--lang genders` the `<Kind>_Gender` of named beings that have none
     (ru/uk: the pymorphy3 tag of the head noun, pl: the head-noun table,
-    fr/it/es/pt-BR/de: the article table `INDEF_GENDERS`, en and the rest: the
-    en hand table - the gender is a property of the name in that language).
-    `--reseed` replaces a token that is still a copy of en where the
-    language's table disagrees; a token a translator set on the l10n site
+    fr/it/es/pt-BR/de: the article table `INDEF_GENDERS` - the gender is a
+    property of the name in that language; there is no English fallback).
+    Only `nlg_keys.GENDER_LANGUAGES` carry a token at all: a genderless
+    locale (en, el, tr, hu, in, ms, ja, ko, zh, vi) holds none, and
+    `tools/nlg_prune.py --check` fails on one - or on a stored form equal to
+    the nominative, or of a role the language does not store (Mike ruling
+    2026-12-26: a language bears only the forms it uses, no dups).
+    `--reseed` replaces a seed the language's table disagrees with; a token a translator set on the l10n site
     (one that differs from en) stays.  `--refresh-forms <Kind>[,<Kind>]`
     drops a kind's generator-owned forms and rebuilds them after a gender
     override - the exporter runs it by itself.  Run before the form generators - a kind only enters
@@ -128,7 +132,8 @@ locale in full, `RPD_L10N_DIR` redirects their output — used by the sweep.
   masculine in the complete languages.
   A named being without a `<Kind>_Gender` string reports neuter and is
   `no_gender` - hard for ru/uk/pl (the verb is wrong over that being), soft
-  elsewhere.  The static counterpart is `nlg_forms.py --check`, which also
+  elsewhere, and not at all in a language that does not read gender
+  (`Nlg.usesGender`).  The static counterpart is `nlg_forms.py --check`, which also
   demands a gender for every named being of `mobsDesc` and, for the complete
   languages, its stored forms.
   `obj` findings of the stored-form languages are **not** raised at runtime:

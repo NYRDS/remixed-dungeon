@@ -233,16 +233,20 @@ generator for beings/items it covers; the guided path is for the rest.
 ### 5. Gender tokens (`<Kind>_Gender`)
 
 Tokens `feminine`/`masculine`/`neuter`: the gender of the name **in that
-locale** - languages differ (the bat is masculine in English, feminine in
-Russian). Never shown to the player.
+locale** - languages differ (the rat is feminine in Russian, masculine in
+Polish). Never shown to the player. An entity tag, not a translation: only
+the languages whose grammar reads a gender carry it at all (ru, uk, pl, ar,
+he, fr, it, es, pt-BR, de, nl - `nlg_keys.GENDER_LANGUAGES`). The other
+locales, English among them, hold no token - a missing one is neuter and
+`tools/nlg_prune.py --check` (CI) keeps it that way.
 
 Seeded by a dictionary, overridable by a translator (Mike ruling 2026-12-26):
 
 - the seed: `tools/nlg_forms.py --lang genders` - ru/uk from the pymorphy3 tag
   of the head noun, pl from the head-noun table, fr/it/es/pt-BR/de from the
-  article table `INDEF_GENDERS`, every other locale from the en hand table.
-  `--lang genders --reseed` also replaces a token that is still a copy of the
-  English one where the language's table disagrees.
+  article table `INDEF_GENDERS`; ar/he/nl have no source, a translator sets
+  theirs on the site. `--lang genders --reseed` also replaces a seed the
+  language's table now disagrees with.
 - the override: on the l10n site, the unit page offers the three tokens. A
   token that differs from en is never touched by the generator again.
 - after an override the name's stored forms are re-inflected: the exporter

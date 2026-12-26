@@ -326,7 +326,11 @@ def family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreemen
             rep.error("family_rules",
                       f"invalid gender value - allowed: feminine, masculine, "
                       f"neuter (lowercase only)")
-        elif lang != "en":
+        elif not nlg_keys.uses_gender(lang):
+            rep.error("family_rules",
+                      f"this language's grammar does not read a gender - it "
+                      f"carries no gender tokens (English neither)")
+        else:
             kind = key[:-len("_Gender")]
             local_name = (texts or {}).get(kind + "_Name")
             if not local_name:

@@ -21,8 +21,10 @@ its own write path. The families mirror docs/nlg-language-aware-text.md:
                     pl by tools/nlg_forms.py
   gender_token      <Kind>_Gender - the gender of <Kind>_Name in the locale
                     (the value is an English word, but it differs per language);
-                    seeded by tools/nlg_forms.py --lang genders, a translator
-                    may override it on the l10n site
+                    carried by GENDER_LANGUAGES only - a genderless locale
+                    (en among them) holds no token, absent is neuter; seeded
+                    by tools/nlg_forms.py --lang genders, a translator may
+                    override it on the l10n site
   plain             everything else
 
 Usage (from the tools):
@@ -67,6 +69,12 @@ GENDERED_LANGUAGES = {"ru": {"n", "m", "f"}, "uk": {"n", "m", "f"},
                       "pl": {"n", "m", "f"}, "ar": {"f"}, "he": {"f"}}
 # languages that store an inflected form for every role their templates ask
 STORES_FORMS = {"ru", "uk", "pl"}
+# languages whose grammar reads a being's gender - agreement suffixes
+# (GENDERED_LANGUAGES) or articles that differ by it (Nlg.indefArticle /
+# defArticle: fr it es pt de nl). The other locales carry no <Kind>_Gender
+# at all (Mike ruling 2026-12-26: a language holds only the forms it uses;
+# en articles are a/an whatever the gender, so en is genderless here)
+GENDER_LANGUAGES = set(GENDERED_LANGUAGES) | {"fr", "it", "es", "pt-rBR", "de", "nl"}
 
 # <Kind>_Name_<Role> - the stored forms; the legacy Objective and the open
 # roles of model v2 (Plural spelled out)
@@ -99,6 +107,29 @@ def stores_role(lang, role):
     if lang == "en" or role not in ROLE_PROFILE:
         return True
     return lang in ROLE_PROFILE[role]
+
+
+def uses_gender(lang):
+    """Whether the language's grammar reads a being's gender (see
+    GENDER_LANGUAGES); elsewhere a <Kind>_Gender is data it never uses."""
+    return lang in GENDER_LANGUAGES
+
+
+def redundant_nlg(lang, key, value, name):
+    """Whether a string is language-aware data its locale must not carry
+    (Mike ruling 2026-12-26: a language holds only the forms it uses, no
+    copies): a <Kind>_Gender outside GENDER_LANGUAGES, a stored form of a
+    role the language does not store, or a stored form equal to the
+    nominative - the runtime inflects a form that matches the name anyway.
+    `name` is the locale's <Kind>_Name. False for everything else."""
+    if key.endswith("_Gender"):
+        return not uses_gender(lang)
+    m = STORED_FORM.match(key)
+    if m is None:
+        return False
+    if lang == "en" or not stores_role(lang, m.group("role")):
+        return True
+    return value is not None and name is not None and value.strip() == name.strip()
 
 
 STORED_FORM = re.compile(r"^(?P<kind>.+)_Name_(?P<role>" + "|".join(STORED_ROLES) + r")$")
@@ -245,9 +276,9 @@ FAMILY_HELP = {
         "by gender in this locale, write <base>_f through the agreement path.",
     "gender_token":
         "GENDER token (feminine/masculine/neuter): the gender of <Kind>_Name "
-        "in THIS locale - languages differ (rat: en neuter, ru feminine). "
-        "Only the three lowercase English "
-        "tokens are accepted.",
+        "in THIS locale - languages differ (rat: ru feminine, pl masculine). "
+        "Only the languages whose grammar reads a gender carry it; the rest "
+        "(English too) hold none. Only the three lowercase tokens are accepted.",
     "template":
         "SLOT TEMPLATE: keep exactly the slots of the source ({0}, {1:obj}, "
         "{0:#Nlg_Points}) - same indices, same roles, same families; slot "

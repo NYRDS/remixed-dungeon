@@ -29,7 +29,6 @@
     <string name="Albino_Desc">فئران الجراب عدوانية، لكنها ضعيفة نسبياً في المجاري. يمكن أن تكون خطرة فقط بأعداد كبيرة. يبدو أن هذا الفأر مهق (ألبينو). كما أن لديه أسناناً حادة بشكل غير طبيعي.</string>
     <string name="Albino_Gender">masculine</string>
     <string name="Albino_Name">فأر ألبينو</string>
-    <string name="Albino_Name_Objective">فأر ألبينو</string>
     <string name="AllowStatisticsCollectionScene_Allow">السماح</string>
     <string name="AllowStatisticsCollectionScene_Deny">رفض</string>
     <string name="AllowStatisticsCollectionScene_Request">إذا سمحت، ستقوم Remixed Dungeon بجمع إحصائيات الاستخدام. سيتم استخدام هذه البيانات من أجل:\n\n    - رصد وإصلاح الأخطاء البسيطة المختلفة ( في حالة حدوث خطأ حرج، ستطلب اللعبة صراحةً إرسال تقرير )\n\n    - تحسين توازن اللعبة\n\n    - إصلاح مشاكل الأداء الخاصة بالأجهزة\n\n    - نشر حقائق إحصائية مضحكة من وقت لآخر\n\n    يمكنك تغيير قرارك في أي وقت (انقر على أيقونة المخططات في شاشة العنوان )</string>
@@ -62,7 +61,6 @@
     <string name="Armor_Info7b">، وبما أنها ملعونة، فأنت عاجز عن إزالتها</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">تمثال متحرك</string>
-    <string name="ArmoredStatue_Name_Objective">تمثال متحرك</string>
     <string name="AttackDelay_Increased">لا يمكنك استخدام {0:obj} بهذه الطريقة. تأرجحات بطيئة، وأنفاس ثقيلة…</string>
     <string name="Attack_Cooldown">فترة إعادة الهجوم</string>
     <string name="Attack_Range">مدى الهجوم</string>
@@ -138,19 +136,16 @@
     <string name="BattleAxe_Name">فأس قتال</string>
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">نحلة</string>
-    <string name="Bee_Name_Objective">نحلة</string>
     <string name="BellaNPC_Angry">كيف تجرؤ... أنت دهماء!</string>
     <string name="BellaNPC_Desc">فتاة تبدو راقية جداً. مظهرها بالكامل يخبرك \&quot;أنا جيدة جداً للجميع.\&quot;</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">أنا لا أهتم بعامة الناس مثلك!</string>
     <string name="BellaNPC_Name">بيلا</string>
-    <string name="BellaNPC_Name_Objective">بيلا</string>
     <string name="BellaNPC_No">لا، ليس معك</string>
     <string name="Belongings_CantWearBoth">لا يمكنك تجهيز {0:obj} و {1:obj} في نفس الوقت!</string>
     <string name="Belongings_Name">حقيبة ظهر</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">الأسقف</string>
-    <string name="BishopNPC_Name_Objective">الأسقف</string>
     <string name="BishopQuest_1_1_Epilogue">أباركك يا بني — الأموات القلقون ينامون بسلام الليلة بفضلِك. لكن طاعون الموتى أعمق من العظام. عد إليّ عندما تكون مستعداً للمحنة التالية، وخذ هذا الشراب لجراحك.</string>
     <string name="BishopQuest_2_1_Epilogue">آه، جوهر الشمس نفسه... سيعطر البخور هواء هذه الكنيسة مجدداً. تفانيك يدفئ قلب شيخٍ عجوز. خذ هذا الشراب — أنا من صنعته بنفسي.</string>
     <string name="BishopQuest_2_2_InProgress">أحضر لي _ثلاث بذور من زهور القمر_، يا بني. المذبح في الانتظار.</string>
@@ -218,7 +213,6 @@
     <string name="CagedKobold_Message1">من فضلك...</string>
     <string name="CagedKobold_Message3">أكره كل شيء في هذا القفص</string>
     <string name="CagedKobold_Name">كوبولد مسجون</string>
-    <string name="CagedKobold_Name_Objective">كوبولد مسجون</string>
     <string name="CagedKobold_Quest_End">أوه، شكراً لك، شكراً جزيلاً! كيف تمكنت من العثور على المفتاح؟ أنت... أنت دمرت السلاح؟! هذا أمر لا يصدق! تعلم، قلت إنني سأساعدك، وأعتقد أنني أعرف أفضل طريقة للقيام بذلك. سأبقى معك لفترة. * تحول الكوبولد المسجون إلى شمعة</string>
     <string name="Calm_Cast">{0} يهدأ.</string>
     <string name="Calm_Info">هناك العديد من المخلوقات الغاضبة حولنا، دعونا نساعدهم.</string>
@@ -369,7 +363,6 @@
     <string name="DM300_Info2">فشلت المهمة. يتم إيقاف التشغيل.</string>
     <string name="DM300_Info3">تم اكتشاف أفراد غير مصرح لهم.</string>
     <string name="DM300_Name">DM-300</string>
-    <string name="DM300_Name_Objective">DM-300</string>
     <string name="Dagger_Gender">masculine</string>
     <string name="Dagger_Name">خنجر</string>
     <string name="Damage_Reduction">تقليل الضرر</string>
@@ -390,7 +383,6 @@
     <string name="Death_Name_f">{0} المريع</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">ميت صغير</string>
-    <string name="Deathling_Name_Objective">ميت صغير</string>
     <string name="DeepSnail_Desc">يمكن رؤية هذا النوع من الرخويات غالبًا بالقرب من مصادر المياه وهو أسرع بكثير من الحلزون العادي. لكن احذر من عضاته، فقد يكون لها تأثير غير سار على بشرتك.</string>
     <string name="DeepSnail_Gender">masculine</string>
     <string name="DeepSnail_Name">حلزون عميق</string>
@@ -410,7 +402,6 @@
     <string name="DogeMask_Name">قناع دوغ</string>
     <string name="DreadKnight_Gender">masculine</string>
     <string name="DreadKnight_Name">فارس الرعب</string>
-    <string name="DreadKnight_Name_Objective">فارس الرعب</string>
     <string name="Dreamweed_Desc">عند لمس عشبة الحلم، تفرز سحابة براقة من الغاز المحير.</string>
     <string name="Dreamweed_Name">عشب الدوار</string>
     <string name="DriedRoseBuff_Info">الوردة تبدو ساحرة جداً.</string>
@@ -441,7 +432,6 @@
     <string name="Dungeon_saveIoError">عند محاولة إنشاء ملف الحفظ:</string>
     <string name="EarthElemental_Gender">masculine</string>
     <string name="EarthElemental_Name">عنصر الأرض</string>
-    <string name="EarthElemental_Name_Objective">عنصر الأرض</string>
     <string name="Earthroot_Desc">عندما يلمس مخلوق جذر الأرض، تخلق جذوره نوعًا من الدروع الطبيعية حوله.</string>
     <string name="ElfArmor_NotElf">الجان فقط هم من يمكنهم استخدام هذه الدروع!</string>
     <string name="ElvenBow_Gender">masculine</string>
@@ -461,7 +451,6 @@
     <string name="ExplodingSkull_Desc">يبدو هذا الجمجمة الطافية المحترقة هشة للغاية، ويبدو أنها ستنفجر إلى قطع في أي لحظة.</string>
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">جمجمة متفجرة</string>
-    <string name="ExplodingSkull_Name_Objective">جمجمة متفجرة</string>
     <string name="Eye_Gender">neuter</string>
     <string name="Eye_Kill">نظر الموت من {0} قتلك...</string>
     <string name="Eye_Name">العين الشريرة</string>
@@ -532,7 +521,6 @@
     <string name="GoldenStatue_Desc">من الصعب تصديق ذلك، لكن هذا التمثال المهيب ليس مجرد زينة، بل هو كائن خبيث ينتظر مغامراً غافلاً. للوهلة الأولى، كنت ستحلف أن _{0}_ كان مجرد جزء من ذراعه.</string>
     <string name="GoldenStatue_Gender">feminine</string>
     <string name="GoldenStatue_Name">تمثال ذهبي</string>
-    <string name="GoldenStatue_Name_Objective">تمثال ذهبي</string>
     <string name="GoldenSword_Gender">masculine</string>
     <string name="GoldenSword_Name">سيف ذهبي</string>
     <string name="Golem_Desc">حاول القزم دمج معرفتهم بالآليات مع قوتهم المكتشفة حديثاً في ربط العناصر. استخدموا أرواح الأرض كـ \&quot;روح\&quot; لأجساد الغوليم الميكانيكية، والتي كان يُعتقد أنها الأكثر قابلية للسيطرة. على الرغم من ذلك، فإن أصغر خطأ في الطقوس قد يتسبب في اندلاع.</string>
@@ -559,7 +547,6 @@
     <string name="HealerNPC_Message1">علاج مجاني لكل مغامر!</string>
     <string name="HealerNPC_Message2">عد في أي وقت تشعر فيه بالمرض أو الجوع!</string>
     <string name="HealerNPC_Name">كاهن البلدة</string>
-    <string name="HealerNPC_Name_Objective">كاهن البلدة</string>
     <string name="HealthArrow_Gender">feminine</string>
     <string name="HealthArrow_Info">طرف هذه السهم مغطى بجرعة الشفاء.</string>
     <string name="HealthArrow_Name">سهم الشفاء</string>
@@ -645,7 +632,6 @@
     <string name="IceGuardian_Desc">تم إنشاء حراس الجليد من قبل الكوبولدز القديمة لحماية كهوفهم. طالما أن قلب الحارس يحتوي على طاقة كافية، فهو قادر على إعادة بناء نفسه حتى في خضم المعركة.</string>
     <string name="IceGuardian_Gender">masculine</string>
     <string name="IceGuardian_Name">حارس الجليد</string>
-    <string name="IceGuardian_Name_Objective">حارس الجليد</string>
     <string name="IceKey_Name">مفتاح جليدي</string>
     <string name="Icecap_Name">قلنسوة جليدية</string>
     <string name="Ignite_Info">يشعل الخلية المحددة. يمكن استخدامه لإشعال العشب، الشخصيات والأشياء.</string>
@@ -662,7 +648,6 @@
     <string name="InnKeeperNPC_Desc">صاحب الفندق فخور بنفسه.</string>
     <string name="InnKeeperNPC_Gender">masculine</string>
     <string name="InnKeeperNPC_Name">صاحب الحانة</string>
-    <string name="InnKeeperNPC_Name_Objective">صاحب الحانة</string>
     <string name="InnServant_Phrase_2">هذا السكران يدفعني للجنون!</string>
     <string name="Instability_Name">غير مستقر {0}</string>
     <string name="InterLevelScene_Descending">ننزلق...</string>
@@ -682,7 +667,6 @@
     <string name="JarOfSouls_Desc">عينا الجمجمة المضيئة المرسومة على هذا الجرّة القديمة، بالإضافة إلى الطاقة الغريبة التي تنبعث منها، تجعلك تشعر بعدم الارتياح.</string>
     <string name="JarOfSouls_Gender">masculine</string>
     <string name="JarOfSouls_Name">جرة الأرواح</string>
-    <string name="JarOfSouls_Name_Objective">جرة الأرواح</string>
     <string name="Javelin_Gender">neuter</string>
     <string name="Javelin_Name">رمح خفيف</string>
     <string name="Journal_Alchemy">قدرة الخيمياء</string>
@@ -698,7 +682,6 @@
     <string name="King_Desc">كان آخر ملوك الأقزام معروفاً بفهمه العميق لعمليات الحياة والموت. لقد أقنع أعضاء بلاطه بالمشاركة في طقس كان من المفترض أن يمنحهم الشباب الأبدي. في النهاية كان هو الوحيد الذي حصل عليه - وجيش من الموتى الأحياء كمكافأة إضافية.</string>
     <string name="King_Gender">masculine</string>
     <string name="King_Name">ملك الأقزام</string>
-    <string name="King_Name_Objective">ملك الأقزام</string>
     <string name="King_Spared">يضع ملك الأقزام فأسه.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Name">مقرعة</string>
@@ -708,7 +691,6 @@
     <string name="KoboldIcemancer_Name">كوبولد ساحر الجليد</string>
     <string name="Kobold_Gender">masculine</string>
     <string name="Kobold_Name">كوبلد</string>
-    <string name="Kobold_Name_Objective">كوبلد</string>
     <string name="KrampusHead_Info">هل تساءلت يومًا كيف سيكون شعورك عند لعب دور أكثر شرًا أثناء استكشاف الزنزانات؟ حسنًا، ستلقين الرعب في قلوب جرذان الأطفال المحليين بهذا المظهر الشيطاني.</string>
     <string name="KrampusHead_Name">رأس كرامبوس</string>
     <string name="KunaiThrow_Info">ستُنفَّذ هذه الرميّة القاتلة للكوناي بسرعة بالغة، بسرعة تجعلك عاجزًا حتى عن اختيار هدف.\n\nالأساتذة الحقيقيون قادرون على رمي أكثر من كوناي في آنٍ واحد.</string>
@@ -808,7 +790,6 @@
     <string name="MimicPie_Desc">الميماكس كائنات سحرية يمكنها اتخاذ أي شكل تريده. هذا يشبه فطيرة كبيرة ولذيذة.</string>
     <string name="MimicPie_Gender">masculine</string>
     <string name="MimicPie_Name">ميميكي</string>
-    <string name="MimicPie_Name_Objective">ميميكي</string>
     <string name="Mimic_Gender">masculine</string>
     <string name="Mimic_Name">مقلد</string>
     <string name="Mimic_Name_Objective">المموه</string>
@@ -847,7 +828,6 @@
     <string name="Mods_RestartRequired">مطلوب إعادة تشغيل</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">راهب قزم</string>
-    <string name="Monk_Name_Objective">راهب قزم</string>
     <string name="Mushroom_Eat_Message">هذا الفطر طعمه غريب!</string>
     <string name="MysteryMeat_Info1">أوه، إنه حار!</string>
     <string name="MysteryMeat_Info2">لا تستطيع أن تشعر بساقيك!</string>
@@ -938,7 +918,6 @@
     <string name="PlagueDoctorNPC_Desc">جسد هذا الشخص الحدباء بأكمله مخفي تحت بذلة جلدية. كما تفوح منه رائحة مرّة من الأدوية و... الثوم؟</string>
     <string name="PlagueDoctorNPC_Gender">masculine</string>
     <string name="PlagueDoctorNPC_Name">طبيب الطاعون</string>
-    <string name="PlagueDoctorNPC_Name_Objective">طبيب الطاعون</string>
     <string name="PlagueDoctorNPC_Quest_Reminder">أحضر لي %d جلود فئران.</string>
     <string name="PlagueDoctorNPC_Quest_Start_Male">به! هل يمكنك تصديق ذلك؟! هؤلاء الحمقى لم يدركوا بعد مدى خطورة هذا الصرف الصحي الملعون! وكأن الحراس والمغامرين يستطيعون حماية المدينة من أي شيء. ها! لا سلاح يمكن أن يوقف انتشار المرض. لكن أحتاج لدليل، ربما يمكنك مساعدتي في ذلك؟ أحضر لي %d من جلود الفئران، حتى أتمكن من إجراء بعض الاختبارات الإضافية.</string>
     <string name="PlagueDoctorQuest_1_1_Epilogue">آه، لقد عدت! _خمسة فئران ميتة_، ممتاز! جلودها ستكون حاسمة لأبحاثي. وكما وعدتك، بذلتي الشجاعة، صنعت لك هذا الدرع من جلودها. إنه مشبع بقليل من الطاعون، لكن لا تقلق! إنه مضبوط، وهو يحميك! والآن اذهب! احمِ المدينة!</string>
@@ -956,7 +935,6 @@
     <string name="PlagueDoctor_Desc">جسد هذا الشخص الحدباء بأكمله مخفي تحت بذلة جلدية. كما تفوح منه رائحة مرّة من الأدوية و... الثوم؟</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">طبيب الطاعون</string>
-    <string name="PlagueDoctor_Name_Objective">طبيب الطاعون</string>
     <string name="Plant_ACPlant">ازرع</string>
     <string name="Plant_Info">ارمِ هذه البذرة في المكان الذي تريد أن تنمو فيه {0}.\n\n{1}</string>
     <string name="Plant_Seed">بذرة %s</string>
@@ -1011,7 +989,6 @@
     <string name="PseudoPasty_Info">هذا فطيرة كورنيش أصلية مع حشوة تقليدية من اللحم والبطاطس.</string>
     <string name="PseudoRat_Gender">feminine</string>
     <string name="PseudoRat_Name">فأر كاذب</string>
-    <string name="PseudoRat_Name_Objective">فأر كاذب</string>
     <string name="PumpkinPie_Info">فطيرة قرع لذيذة، تمامًا مثل تلك التي كانت أمك تخبزها.</string>
     <string name="Pumpkin_Info">في الأيام الخوالي، كان شعب اليقطين أمة فخورة ومزدهرة. لكن كل شيء تغيّر بعد مجيء البشر، تاركين خلفهم الدمار فقط. وتبقى الرؤوس المنحوتة والمقطوعة لقبائل اليقطين المنقرضة تذكيراً بتلك الأحداث المروعة.</string>
     <string name="Quarterstaff_Gender">masculine</string>
@@ -1111,7 +1088,6 @@
     <string name="ScaleArmor_Name">درع حرشفي</string>
     <string name="ScarecrowNPC_Gender">neuter</string>
     <string name="ScarecrowNPC_Name">فزاعة</string>
-    <string name="ScarecrowNPC_Name_Objective">فزاعة</string>
     <string name="ScarecrowNPC_Quest_Start_Female">أهلاً يا صغيرتي، كيف حالك؟\nلدي شيء مثير لك!\n\nسأكون ممتناً جداً،\nإذا ذهبتِ وجمعتِ بعض الحلوى لي!\n\n</string>
     <string name="ScarecrowNPC_Quest_Start_Male">أهلاً يا بني الصغير، كيف حالك؟\nلديّ شيء مثير لك!\n\nكم سأكون ممتناً،\nلو ذهبت وجمعت بعض الحلوى من أجلي!\n\n</string>
     <string name="Scorpio_Desc">تتجنب هذه المخلوقات الشيطانية الشبيهة بالعنكبوت العملاقة القتال القريب بكل وسيلة، مطلقة أشواكًا مسننة مشلولة من مسافات بعيدة.</string>
@@ -1167,16 +1143,13 @@
     <string name="Shades_Gender">feminine</string>
     <string name="Shades_Info">يقول بعض الناس إن الزنزانات مظلمة جداً لارتداء النظارات الشمسية. وتقول إن هؤلاء الناس ليسوا باريدين بما فيه الكفاية.</string>
     <string name="Shades_Name">نظارات شمسية</string>
-    <string name="Shades_Name_Objective">نظارات شمسية</string>
     <string name="ShadowLord_Death">لااااا...</string>
     <string name="ShadowLord_Desc">هذا المخلوق مصنوع من شر خالص وظلام لا يُخترق. يعتقد الكثيرون أنه الإله القديم نفسه، نظراً لمدى قوته. بينما يفترض آخرون أنه مجرد حارس لأروقة الإله القديم.</string>
     <string name="ShadowLord_Gender">masculine</string>
     <string name="ShadowLord_Name">سيد الظلال</string>
-    <string name="ShadowLord_Name_Objective">سيد الظلال</string>
     <string name="Shadow_Desc">تتجول الظلال بصمت عبر أنقاض السجن القديم، ولا تظهر للمغامرين إلا في مناسبات نادرة، عادةً في مغامرتهم الأخيرة.</string>
     <string name="Shadow_Gender">feminine</string>
     <string name="Shadow_Name">ظل</string>
-    <string name="Shadow_Name_Objective">ظل</string>
     <string name="ShadowsBuff_Name">اندمج في الظلال</string>
     <string name="ShamanElder_Gender">masculine</string>
     <string name="ShamanElder_Name">شامان كبير</string>
@@ -1209,7 +1182,6 @@
     <string name="Skeleton_Gender">masculine</string>
     <string name="Skeleton_Killed">قُتلت بانفجار العظام...</string>
     <string name="Skeleton_Name">هيكل عظمي</string>
-    <string name="Skeleton_Name_Objective">هيكل عظمي</string>
     <string name="SleepBuff_Name">نائم</string>
     <string name="SlowBuff_Info">الشعور بالخمول يجعل المرء أبطأ من المعتاد.</string>
     <string name="Slow_Name">مُثَلّج {0}</string>
@@ -1221,7 +1193,6 @@
     <string name="SociologistNPC_Gender">masculine</string>
     <string name="SociologistNPC_InternetRequired">عذراً، لكن دون الوصول إلى الإنترنت لا يمكنك المشاركة في استطلاعنا</string>
     <string name="SociologistNPC_Name">عالم اجتماع</string>
-    <string name="SociologistNPC_Name_Objective">عالم اجتماع</string>
     <string name="Sorrowmoss_Desc">الزنبق الحزين هو زهرة (وليس طحلب) ذات بتلات حادة كالموس، مغطاة بسم قاتل.</string>
     <string name="Sorrowmoss_Name">طحلب الحزن</string>
     <string name="SoulShard_Gender">masculine</string>
@@ -1249,7 +1220,6 @@
     <string name="SpiderExploding_Name">عنكبوت عامل</string>
     <string name="SpiderGuard_Gender">masculine</string>
     <string name="SpiderGuard_Name">حارس العنكبوت</string>
-    <string name="SpiderGuard_Name_Objective">حارس العنكبوت</string>
     <string name="SpiderMindAmber_Gender">masculine</string>
     <string name="SpiderMindAmber_Name">عنكبوت الكهرمان</string>
     <string name="SpiderMind_Desc">تمتلك هذه العناكب الهشة ظاهريًا قوى عقلية فريدة، مما يسمح لها بالسيطرة على المستعمرة بأكملها. يستطيع العنكبوب النفسي التحكم في أي كائن حي، لكنه جبان تمامًا.</string>
@@ -1282,7 +1252,6 @@
     <string name="Statue_Desc">قد تظن أنها مجرد تمثال قبيح آخر في هذا الزنزانة، لكن عينيها الحمراء المتوهجة تكشف حقيقتهما. بينما التمثال نفسه مصنوع من الحجر، الـ _{0}_ الذي يحمله يبدو حقيقياً.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">تمثال متحرك</string>
-    <string name="Statue_Name_Objective">تمثال متحرك</string>
     <string name="Stench_Txt">{0} نتن</string>
     <string name="StoneBloodBuff_Name">دم الحجر</string>
     <string name="Stylus_ACInscribe">نَقْش</string>
@@ -1568,7 +1537,6 @@
     <string name="Worm_Desc">لا يمكن معرفة حجم هذا الدودة. تبرز جزئياً من الأرض، وجسم هذا الكائن مغطى بكتل من اللحم المتعفن والخراء. فكيه العملاقان يعطيان فكرة واضحة عن كيفية تحرك ذلك الوحش عبر السطح.</string>
     <string name="Worm_Gender">masculine</string>
     <string name="Worm_Name">دودة</string>
-    <string name="Worm_Name_Objective">دودة</string>
     <string name="Wraith_Defense">تهرب</string>
     <string name="Wraith_Desc">الشبح هو الروح الانتقامية لذنب، الذي تم إزعاج قبره أو ضريحه. كونه كيانًا أثيريًا، من الصعب جدًا إصابته بسلاح عادي.</string>
     <string name="Wraith_Gender">masculine</string>

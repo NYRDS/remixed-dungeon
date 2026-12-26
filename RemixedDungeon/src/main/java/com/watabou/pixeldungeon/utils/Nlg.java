@@ -223,9 +223,33 @@ public final class Nlg {
     }
 
     /**
-     * Languages that commit to a stored form for every role their templates
-     * ask for; elsewhere a nominative in a role is tolerated.
+     * Languages whose grammar reads a being's gender - agreement suffixes or
+     * articles that differ by it (mirrors tools/nlg_keys.GENDER_LANGUAGES).
+     * Only they carry {@code <Kind>_Gender} strings; elsewhere the token is
+     * data the language never reads and a missing one is simply neuter.
      */
+    public static boolean usesGender(String lang) {
+        if (lang == null) {
+            return false;
+        }
+        switch (lang.split("-")[0]) {
+            case "ru":
+            case "uk":
+            case "pl":
+            case "ar":
+            case "he":
+            case "fr":
+            case "it":
+            case "es":
+            case "pt":
+            case "de":
+            case "nl":
+                return true;
+            default:
+                return false;
+        }
+    }
+
     public static boolean storesForms(String lang) {
         if (lang == null) {
             return false;
