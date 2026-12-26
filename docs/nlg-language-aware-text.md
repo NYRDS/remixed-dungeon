@@ -90,8 +90,8 @@ is accepted everywhere.
     nominative).
   - `--lang genders` the `<Kind>_Gender` of named beings that have none
     (ru/uk: the pymorphy3 tag of the head noun, pl: the head-noun table, en:
-    a hand table; the token is a language neutral English word, the other
-    locales copy it).  Run before the form generators - a kind only enters
+    a hand table, the other locales copy it; ru/uk/pl regularly differ - the
+    gender is a property of the name in that language).  Run before the form generators - a kind only enters
     their scope once it has a gender.
   - `--check` fails only for languages declared complete (`COMPLETE`) and
     verifies the genders of every named being.

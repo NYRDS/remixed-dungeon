@@ -2556,8 +2556,10 @@ the Submit button appears below. The API door is
 {('writes need your <a href=/identity>identity token</a> (URL, header or a session cookie - entering it on /identity sets one)' if not ident else '')}</p>"""
     if no_budget or not_carried:
         # the API refuses these keys - say why instead of offering the box
-        why = ("This key is never shown in the game and never translated, so "
-               "it takes no proposals and has no width limit. "
+        why = ("This key is never shown in the game, so it has no width limit. "
+               "Its value is the gender of the name in this language; it is set "
+               "by the maintainers' tool, so the page takes no proposals - "
+               "report a wrong one. "
                if no_budget else
                "There is nothing to propose here - the game uses the name. ")
         form = (f"<h2>nothing to propose</h2>{guided}<p>{why}"
@@ -3127,11 +3129,15 @@ GUIDE_FAMILIES = {
         looks="Rat_Gender, Albino_Gender",
         what="One English word - <code>masculine</code>, <code>feminine</code> or "
              "<code>neuter</code> - that tells the grammar engine how to decline this "
-             "creature's name. The player never sees it, and it is the same in every "
-             "language.",
-        do="Nothing - it is never translated and has no width limit. The gender is "
-           "the same in every language; a translation writes the name's forms to "
-           "match it.",
+             "creature's name. The player never sees it. Every language has its own "
+             "token - the gender of the name <i>in that language</i>: the bat is "
+             "masculine in English and feminine in Russian, and the "
+             "stored forms and the verbs around the name follow the local gender.",
+        do="Nothing here - it is never shown and has no width limit, and the page "
+           "takes no proposals for it. The token is set by a tool from the name in "
+           "each language. If a name's stored forms or agreement come out wrong "
+           "in your language, its token is the first thing to check - report it to "
+           "the maintainers.",
         example=("Rat_Gender", "ru")),
     "legacy_array": dict(
         title="Legacy array (generated)",
@@ -3835,9 +3841,9 @@ KEY_SHAPE_CONTEXT = [
      "a generated plural family member (Nlg_<Family>_<category>): the runtime "
      "picks the category by this locale's CLDR rules; never hand-translated"),
     (re.compile(r"_Gender$"),
-     "the grammatical gender token of <Kind> (feminine/masculine/neuter, "
-     "identical in every locale): drives the name's declension and agreement; "
-     "never translated"),
+     "the grammatical gender token of <Kind> (feminine/masculine/neuter): the "
+     "gender of the name in this locale, it drives the name's declension and "
+     "agreement; each language has its own, set by a tool, never proposed here"),
     (re.compile(r"_Name_(Objective|Gen|Dat|Abl|Ins|Loc|Indef|Def|Plural|Pron|"
                 r"Poss|Refl)$"),
      "a stored grammatical form of <Kind>_Name - the localized name inflected "

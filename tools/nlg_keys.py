@@ -19,8 +19,8 @@ its own write path. The families mirror docs/nlg-language-aware-text.md:
   stored_form       <Kind>_Name_<Role> - an inflected form of <Kind>_Name,
                     written through --nlg-forms (guided), generated for ru/uk/
                     pl by tools/nlg_forms.py
-  gender_token      <Kind>_Gender - a language neutral token, never
-                    translated (bd un1x removes these strings later)
+  gender_token      <Kind>_Gender - the gender of <Kind>_Name in the locale
+                    (the value is an English word, but it differs per language)
   plain             everything else
 
 Usage (from the tools):
@@ -242,8 +242,9 @@ FAMILY_HELP = {
         "suffixes now (<base>_m/_f/_n). Do not add - if the sentence differs "
         "by gender in this locale, write <base>_f through the agreement path.",
     "gender_token":
-        "LANGUAGE-NEUTRAL token (feminine/masculine/neuter): identical in "
-        "every locale, never translated. Only the three lowercase English "
+        "GENDER token (feminine/masculine/neuter): the gender of <Kind>_Name "
+        "in THIS locale - languages differ (rat: en neuter, ru feminine). "
+        "Only the three lowercase English "
         "tokens are accepted.",
     "template":
         "SLOT TEMPLATE: keep exactly the slots of the source ({0}, {1:obj}, "

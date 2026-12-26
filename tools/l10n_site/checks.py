@@ -321,8 +321,11 @@ def family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreemen
     elif family == "gender_token":
         if lang != "en":
             rep.error("family_rules",
-                      "gender tokens are language-neutral (feminine/masculine/"
-                      "neuter, identical in every locale) - never translated")
+                      "a gender token is the gender of the name in this "
+                      "language - it differs per locale and is set by the "
+                      "maintainers' tool, not proposed here (allowed values: "
+                      "feminine/masculine/"
+                      "neuter, lowercase)")
         if value.strip() not in GENDER_VALUES:
             rep.error("family_rules",
                       f"invalid gender value - allowed: feminine, masculine, "

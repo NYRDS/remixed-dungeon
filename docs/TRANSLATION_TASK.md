@@ -232,8 +232,11 @@ generator for beings/items it covers; the guided path is for the rest.
 
 ### 5. Gender tokens (`<Kind>_Gender`)
 
-Language-neutral tokens (`feminine`/`masculine`/`neuter`), identical in every
-locale, never translated.
+Tokens `feminine`/`masculine`/`neuter`: the gender of the name **in that
+locale** - languages differ (the bat is masculine in English, feminine in
+Russian). Never shown to the player. ru/uk/pl come from `tools/nlg_forms.py
+--lang genders`, the other locales copy en; the l10n site takes no proposals
+for them.
 
 ### Pre-push gates
 

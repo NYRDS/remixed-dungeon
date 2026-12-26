@@ -368,9 +368,9 @@ def gender_pl(name):
 
 def generate_genders():
     """<Kind>_Gender for the named beings that have none: ru/uk from the
-    pymorphy3 tag, pl from the head-noun table, en from a hand table.  The
-    token is a language neutral English word everywhere, so the other locales
-    copy en."""
+    pymorphy3 tag, pl from the head-noun table, the other locales from the
+    en hand table.  The value is an English word, but the gender itself is
+    per language (ru/uk/pl regularly differ from en)."""
     en = strings("values")
     todo = [k for k in sorted(being_kinds() & {x[:-len("_Name")] for x in en if x.endswith("_Name")})
             if not en.get(k + "_Gender")]
