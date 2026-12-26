@@ -204,6 +204,19 @@ ROLES_LOCALE = {
     ("values-hu", "Mob_StaTerrorStatus2"): ["", "abl"],
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
+
+# The enchantment (weapon glyph) name arrays (2026-12-26): <Kind>_Name was
+# read as a _0/_1/_2 array by index; it is an agreement base now. Every
+# locale carries the base (the masculine form), the languages whose adjective
+# agrees with the weapon's gender add _n/_f, the rest differ by drift only
+# (pl carries three identical forms - no data to derive a variant from).
+# values/ keeps the array: mods reference the ids by name.
+NAME_ARRAYS = {"Death", "Fire", "Horror", "Instability", "Leech", "Luck",
+               "Paralysis", "Piercing", "Poison", "Slow", "Swing"}
+NAME_VARIANTS = {"values-ru": "nf", "values-uk": "nf",
+                 "values-ar": "f", "values-he": "f"}
+SUFFIX_OF = {0: "n", 2: "f"}
+NAME_UNTRANSLATED = {("values-ar", "Poison"), ("values-he", "Slow")}
 # third argument of Char_Stole ("stole an item from <victim>")
 STOLE_VICTIM = {
     "values": "", "values-ar": "", "values-es": "", "values-fr": "", "values-in": "",
@@ -734,8 +747,37 @@ def needs_work(locale, key, text):
     return "%" in text or re.search(r"[{}]", text) is None and key in ROLES
 
 
+def collapse_name_arrays(raw, locale):
+    """Replace the <Kind>_Name_0/1/2 members by the base (+ _n/_f) of a
+    locale. values/ gains the base and keeps the members. Idempotent."""
+    added = 0
+    member = r'[ \t]*<string name="((?:%s)_Name_\d)">([^<]*)</string>\n' % "|".join(sorted(NAME_ARRAYS))
+    if locale == "values":
+        # the array stays (mods reference the ids); its members become slot templates
+        raw = re.sub(member, lambda m: '    <string name="%s">%s</string>\n' % (m.group(1), m.group(2).replace("%s", "{0}")), raw)
+    for kind in sorted(NAME_ARRAYS):
+        members = {i: re.search(r'[ \t]*<string name="%s_Name_%d">([^<]*)</string>\n' % (kind, i), raw)
+                   for i in range(3)}
+        texts = {i: m.group(1) for i, m in members.items() if m}
+        key = kind + "_Name"
+        new = ""
+        if texts:
+            base = next(texts[i] for i in (1, 0, 2) if i in texts)
+            lines = [] if 'name="%s"' % key in raw else [(key, base)]
+            for i, suffix in SUFFIX_OF.items():
+                if suffix in NAME_VARIANTS.get(locale, "") and i in texts and texts[i] != base:
+                    lines.append((key + "_" + suffix, texts[i]))
+            new = "".join('    <string name="%s">%s</string>\n' % (k, t.replace("%s", "{0}")) for k, t in lines)
+            anchor = members[max(texts)]
+            raw = raw[:anchor.end()] + new + raw[anchor.end():]
+            added += len(lines)
+    if locale != "values":
+        raw = re.sub(member, "", raw)
+    return raw, added
+
+
 def migrate_file(path, locale):
-    raw = path.read_text(encoding="utf-8")
+    raw = original = path.read_text(encoding="utf-8")
     changed = 0
     added = 0
     for key, value in NEW_VARIANTS.get(locale, {}).items():
@@ -792,11 +834,11 @@ def migrate_file(path, locale):
         return m.group(0)
 
     raw = pattern.sub(sub, raw)
-    changed = counters[0]
-    if changed or added:
+    raw, names_added = collapse_name_arrays(raw, locale)
+    if raw != original:
         ET.fromstring(raw)   # must stay well formed
         path.write_text(raw, encoding="utf-8")
-    return changed, added
+    return counters[0], added + names_added
 
 
 def main():
@@ -839,6 +881,21 @@ def main():
                 if locale != "values":
                     for k in strings_keys:
                         if re.fullmatch(re.escape(base_key) + r"_\d", k):
+                            pending.append((locale, k, "legacy variant outside values/"))
+            # the enchantment name arrays: the base everywhere, the gender
+            # variants where the language agrees, no legacy member outside
+            # values/. ar/he _f is optional (only the genuinely feminine
+            # forms), and these two were never translated at all
+            for kind in sorted(NAME_ARRAYS):
+                if kind + "_Name" not in strings_keys and (locale, kind) not in NAME_UNTRANSLATED:
+                    pending.append((locale, kind + "_Name", "no base string"))
+                if "nf" in NAME_VARIANTS.get(locale, ""):
+                    for suffix in "nf":
+                        if kind + "_Name_" + suffix not in strings_keys:
+                            pending.append((locale, kind + "_Name_" + suffix, "missing gender suffix variant"))
+                if locale != "values":
+                    for k in strings_keys:
+                        if re.fullmatch(re.escape(kind) + r"_Name_\d", k):
                             pending.append((locale, k, "legacy variant outside values/"))
             continue
         changed, added = migrate_file(path, locale)

@@ -41,13 +41,15 @@ public final class NlgSweep {
 
     private NlgSweep() {}
 
+    private static final String[] ENCHANT_KINDS =
+            {"Death", "Fire", "Horror", "Instability", "Leech", "Luck", "Paralysis", "Piercing", "Poison", "Slow", "Swing"};
+
     // message key, then who plays each slot (0 = the swept kind, 1 = the hero, 2 = an item);
     // the grammatical role of every slot is read from the template itself.
     // A hero-first row renders the _p2 variant: the hero is the subject, the
     // kind stands in the object role (indef where the language stores it)
     private static final String[][] MESSAGES = {
-            {"Char_Hit", "0", "1"},
-            {"Char_Hit", "1", "0"},
+            {"Char_Hit", "0", "1"},            {"Char_Hit", "1", "0"},
             {"Char_Defeat", "0", "1"},
             {"Char_Defeat", "1", "0"},
             {"Char_Kill", "0"},
@@ -420,6 +422,24 @@ public final class NlgSweep {
                 }
             }
             report.put("agreement", agreement);
+
+            // the enchantment (weapon glyph) names: <Kind>_Name agrees with
+            // the weapon's gender through the same closest-first lookup -
+            // every kind over the three genders; a leftover slot or an empty
+            // name is hard. A locale without the base falls back to the en
+            // text invisibly: nlg_migrate_templates.py --check reports that
+            JSONArray enchantNames = new JSONArray();
+            for (String kind : ENCHANT_KINDS) {
+                for (int gender : new int[]{Utils.NEUTER, Utils.MASCULINE, Utils.FEMININE}) {
+                    String text = Nlg.msg(kind + "_Name", gender, "W");
+                    checked++;
+                    if (text.isEmpty() || text.indexOf('{') >= 0 || text.indexOf('%') >= 0) {
+                        issue(failures, lang, kind + "_Name", "", "leftover_slot", "hard");
+                    }
+                }
+                enchantNames.put(kind + ": " + Nlg.msg(kind + "_Name", Utils.MASCULINE, "W"));
+            }
+            report.put("enchantNames", enchantNames);
 
             // model v2 E: the open roles - probe every kind through each role
             // the live language derives (articles from the gender, pronouns,

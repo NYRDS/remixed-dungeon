@@ -281,6 +281,29 @@ gets the fr base through it, and a locale defining a real variant wins over
 it), and `make_json.py` expands the aliases per locale the same way for the
 desktop, headless and translation-pack builds.
 
+## The enchantment names (2026-12-26)
+
+The 11 weapon enchantment names (`Death_Name` … `Swing_Name`) were the last
+arrays read by index: `Enchantment.name` pulled `<Kind>_Name_0/1/2` through
+reflection and formatted member `[gender]`. They are an agreement base now -
+the adjective agrees with the weapon's gender (ru Искрящий / Искрящая):
+
+- `Enchantment.name` renders `Nlg.msg("<Kind>_Name", gender, weaponName)`: the
+  closest-first chain of every other message - `_n/_f`, the base, then the
+  legacy `_0/_1/_2` array, so a mod kind that still ships the array renders as
+  before. `Char_StaDodged` goes through the same chain
+  (`Nlg.statusLabel`), it was the one status label still read by index.
+- Data (`nlg_migrate_templates.py`, checked by `--check`): every locale carries
+  the base; ru/uk add `_n`/`_f`; ar/he add `_f` where the stored feminine
+  differed; values/ keeps the array (mods reference the ids) and gains the
+  base. The `%s` members became `{0}` templates. The differing members of nl,
+  vi, zh-rCN and pt-rBR were translation drift and collapsed into the base.
+- Not derived: pl carries three identical forms (no `_n/_f` data to split -
+  the chain picks a variant up the day one is translated), ar `Poison_Name`
+  and he `Slow_Name` were never translated and stay offered as missing work.
+- The sweep renders every kind over the three genders (`enchantNames` in the
+  report): a leftover slot or an empty name is hard.
+
 ## Other properties, and whether they are needed
 
 | Property | Where it exists in the locale set | Needed? |

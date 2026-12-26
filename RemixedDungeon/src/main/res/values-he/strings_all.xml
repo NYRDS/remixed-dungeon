@@ -373,8 +373,8 @@
     <string name="DashSpell_OnSelf">אני לא יכול לזנק במקום.</string>
     <string name="DeathKnight_Gender">masculine</string>
     <string name="DeathKnight_Name">אביר המוות</string>
-    <string name="Death_Name_1">מוות %s</string>
-    <string name="Death_Name_2">אפלה %s</string>
+    <string name="Death_Name">מוות {0}</string>
+    <string name="Death_Name_f">אפלה {0}</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">צאצא המוות</string>
     <string name="Deathling_Name_Objective">נפטר קטן</string>
@@ -458,8 +458,7 @@
     <string name="FireElemental_Name">יסוד האש</string>
     <string name="FireElemental_Name_Objective">יסוד האש</string>
     <string name="Fire_Info">אש בוערת כאן.</string>
-    <string name="Fire_Name_0">לוהט %s</string>
-    <string name="Fire_Name_1">בוער %s</string>
+    <string name="Fire_Name">בוער {0}</string>
     <string name="Firebloom_Desc">כאשר משהו נוגע בפרח אש, הוא פורץ בלהבות.</string>
     <string name="Firebloom_Name">פרח אש</string>
     <string name="Foliage_Info">קרני אור חודרות את אפלוליות הגן התת-קרקעי.</string>
@@ -603,7 +602,7 @@
     <string name="Hero_StaWeakness">אתה מרגיש מוחלש!</string>
     <string name="Hero_Wait">...</string>
     <string name="HideInGrassSpell_NeedGrassToHide">אפילו אני לא יכול להסתתר במישור גלוי.</string>
-    <string name="Horror_Name_1">אימתני %s</string>
+    <string name="Horror_Name">אימתני {0}</string>
     <string name="HungerBuff_Info1">אתה רעב!</string>
     <string name="HungerBuff_Info2">אתה גווע ברעב! אתה צריך לאכול!</string>
     <string name="HungerBuff_Name2">מורעב</string>
@@ -646,9 +645,7 @@
     <string name="InnServant_Phrase_1">אוף, עדיין יש כל כך הרבה מה לעשות!</string>
     <string name="InnServant_Phrase_2">השיכור הזה משגע אותי!</string>
     <string name="InnServant_Phrase_4">אוי, כל כך הרבה אורחים היום</string>
-    <string name="Instability_Name_0">לא יציב %s</string>
-    <string name="Instability_Name_1">לא יציב %s</string>
-    <string name="Instability_Name_2">לא יציב %s</string>
+    <string name="Instability_Name">לא יציב {0}</string>
     <string name="InterLevelScene_Descending">יורד...</string>
     <string name="InterLevelScene_ErrorGeneric">משהו השתבש...</string>
     <string name="InterLevelScene_Falling">נופלים...</string>
@@ -705,7 +702,7 @@
     <string name="LastRites_Info">טקס הלוויה הנערך מעל מקום. כל המתים-חיים ברדיוס של שני תאים ממנו נשרפים ונחלשים.</string>
     <string name="LastShopLevel_TileDescEmptySP">שטיח עבה מכסה את הרצפה.</string>
     <string name="LastShopLevel_TileDescExit">מדרון מוביל מטה אל התופת.</string>
-    <string name="Leech_Name_2">ערפדי %s</string>
+    <string name="Leech_Name">ערפדי {0}</string>
     <string name="Level_HiddenPlate">לוחית לחץ נסתרת נלחצת!</string>
     <string name="Level_TileAlarmTrap">מלכודת אזעקה</string>
     <string name="Level_TileBookshelf">כוננית ספרים</string>
@@ -746,7 +743,7 @@
     <string name="LloidsBeacon_Set">\n\nמאור זה הוגדר אי שם ברמה %d של Remixed Dungeon.</string>
     <string name="Longsword_Gender">masculine</string>
     <string name="Longsword_Name">חרב ארוכה</string>
-    <string name="Luck_Name_0">בן מזל %s</string>
+    <string name="Luck_Name">בן מזל {0}</string>
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">ראש הברזל של נשק זה גורם נזק משמעותי.</string>
     <string name="Mace_Name">אלה</string>
@@ -870,8 +867,8 @@
     <string name="PalaceServants_Hostile">משרתי הארמון פונים נגדך!</string>
     <string name="ParalysisArrow_Gender">feminine</string>
     <string name="ParalysisArrow_Name">חץ משתק</string>
-    <string name="Paralysis_Name_0">הלם %s</string>
-    <string name="Paralysis_Name_2">מהממת %s</string>
+    <string name="Paralysis_Name">הלם {0}</string>
+    <string name="Paralysis_Name_f">מהממת {0}</string>
     <string name="ParalyticGas_Info">כאן מרחף ענן של גז משתק.</string>
     <string name="Pasty_Info">זהו מאפה בשר קורנישי אותנטי עם מילוי מסורתי של בשר בקר ותפוחי אדמה.</string>
     <string name="Pasty_Name">מאפה בשר</string>
@@ -886,9 +883,8 @@
     <string name="Pickaxe_Gender">feminine</string>
     <string name="Pickaxe_InsufficientStr">לא מספיק כוח לכרות!</string>
     <string name="Pickaxe_Name">מקרופ</string>
-    <string name="Piercing_Name_0">חודר %s</string>
-    <string name="Piercing_Name_1">חודר %s</string>
-    <string name="Piercing_Name_2">חודרת %s</string>
+    <string name="Piercing_Name">חודר {0}</string>
+    <string name="Piercing_Name_f">חודרת {0}</string>
     <string name="Piranha_Gender">feminine</string>
     <string name="Piranha_Name">פיראנה ענקית</string>
     <string name="PirateSet_Info">אַרְרְ! יש לך אומץ להצטרף לחבר\'ה שלנו !? או שאתה סתם עוד עכבר יבשה? אני מקווה שלא, כי הדבר הזה מיועד רק לפיראטים אחרי הכל, אה, אני מתכוון... אַרְרְ!</string>
@@ -925,7 +921,7 @@
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">טיפת רעל קטלני נוצצת על ראש החץ הזה.</string>
     <string name="PoisonArrow_Name">חץ ארס</string>
-    <string name="Poison_Name_1">ארסי %s</string>
+    <string name="Poison_Name">ארסי {0}</string>
     <string name="PortalExit_Desc_IceCaves">מערות הקרח</string>
     <string name="PortalExit_Desc_SpiderNest">מאורת עכבישים</string>
     <string name="PortalGate_Activated">השער העתיק התעורר!</string>
@@ -1266,7 +1262,7 @@
     <string name="SuspiciousRat_Name">עכברוש חשוד</string>
     <string name="Swarm_Gender">masculine</string>
     <string name="Swarm_Name">נחיל זבובים</string>
-    <string name="Swing_Name_1">%s פראי</string>
+    <string name="Swing_Name">{0} פראי</string>
     <string name="Sword_Gender">masculine</string>
     <string name="Sword_Info">הברק של הלהב החד כתער מעניק ביטחון.</string>
     <string name="Sword_Name">חרב</string>

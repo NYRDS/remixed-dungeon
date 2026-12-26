@@ -678,7 +678,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         if (defenceVerb != null) {
             return defenceVerb;
         }
-        return StringsManager.getVars(R.array.Char_StaDodged)[getGender()];
+        return Nlg.statusLabel("Char_StaDodged", getGender());
     }
 
 
@@ -2546,7 +2546,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
     public String getDefenceVerb() {
-        return StringsManager.maybeId(getClassDef().optString("defenceVerb", StringsManager.getVars(R.array.Char_StaDodged)[getGender()]));
+        return Nlg.statusLabel("Char_StaDodged", getGender());
     }
 
     public int getGender() {
