@@ -49,6 +49,7 @@ sys.path.insert(0, os.path.join(_TOOLS, "l10n_site"))
 
 import nlg_keys  # noqa: E402
 import checks    # noqa: E402
+import text_metrics  # noqa: E402
 
 VERSION = "0.2.0"
 PAGE_SIZE = 50
@@ -405,15 +406,25 @@ def locale_cats(store, lang):
 
 
 def width_fn_for(store):
-    """width_fn(text) -> px from the char_widths table; cached per thread."""
+    """width_fn(text, lang=None) -> px at the title size. The game's own
+    measurement replaces the ttf estimates when the text-metrics data is
+    loaded (text_metrics.py); lang given = a measured string is looked up
+    as a whole and a new text gets the language's calibration."""
     c = getattr(store.local, "width_fn", None)
     if c is not None:
         return c
     rows = store.q("SELECT cp, px FROM char_widths")
     widths = {r["cp"]: r["px"] for r in rows}
 
-    def fn(text):
+    def estimate(text):
         return round(sum(widths.get(ord(ch), 0) for ch in (text or "")), 1)
+
+    conn = store.conn()
+    if text_metrics.has_measured_chars(conn):
+        fn = text_metrics.make_width_fn(conn, estimate)
+    else:
+        def fn(text, lang=None):
+            return estimate(text)
     store.local.width_fn = fn
     return fn
 
@@ -427,6 +438,22 @@ def declared_budget(store, key):
     if k and k["budget_origin"] == "declared":
         return (k["surface"], k["budget_limit"], bool(k["budget_hard"]))
     return None
+
+
+def budget_override(store, key):
+    """The budget that replaces the derived one: the declared override, else
+    the measured one (text_metrics.py: the tightest wrap limit a real control
+    granted this key's text, portrait first)."""
+    declared = declared_budget(store, key)
+    if declared is not None:
+        return declared
+    measured = text_metrics.measured_budget(store.conn(), key)
+    if measured is None:
+        return None
+    limit, hard, orient = measured
+    k = get_key_row(store, key)
+    surface = k["surface"] if k else "window"
+    return (f"{surface} ({orient})", limit, hard, "measured")
 
 
 def do_budget_set(store, params, ident):
@@ -612,7 +639,7 @@ def do_propose(store, params, ident, ip):
     accepted = texts.get(key)
     rep = checks.check_candidate(lang, key, text, en_values, texts,
                                  width_fn=width_fn,
-                                 declared_budget=declared_budget(store, key),
+                                 declared_budget=budget_override(store, key),
                                  mode=mode, accepted_value=accepted)
     if rep.errors:
         return {"verdict": "refused", "report": rep.to_json(),
@@ -2230,7 +2257,7 @@ def page_unit(store, params, ident):
     en_raw = en_text_raw(store, key)
     en_u = get_en_unit(store, key)
     wf = width_fn_for(store)
-    budget = checks.budget_for(key, en_text or "", declared_budget(store, key))
+    budget = checks.budget_for(key, en_text or "", budget_override(store, key))
     surface, limit, hard, origin = budget
     acc_text = locale_text(store, lang, key)
     # the EN entry may be the @string/Base alias of an agreement variant
@@ -2397,7 +2424,7 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     if params.get("preview") is not None:
         cand = params.get("preview", "")
         rep = checks.check_candidate(lang, key, cand, en_snapshot(store), locale_snapshot(store, lang),
-                                     width_fn=wf, declared_budget=declared_budget(store, key),
+                                     width_fn=wf, declared_budget=budget_override(store, key),
                                      mode=params.get("mode") or None,
                                      accepted_value=acc_text)
         findings = "".join(
@@ -2453,7 +2480,7 @@ the Submit button appears below. The API door is
         rep_s = checks.check_candidate(lang, key, cand_s, en_snapshot(store),
                                        locale_snapshot(store, lang),
                                        width_fn=wf,
-                                       declared_budget=declared_budget(store, key),
+                                       declared_budget=budget_override(store, key),
                                        mode=params.get("mode") or None,
                                        accepted_value=acc_text)
         is_noop_s = any(f_["check"] == "no_op" for f_ in rep_s.findings)
@@ -3316,7 +3343,7 @@ def do_unit_api(store, params):
     wf = width_fn_for(store)
     en_text = unit_en_text(store, key)
     en_raw = en_text_raw(store, key)
-    budget = checks.budget_for(key, en_text or "", declared_budget(store, key))
+    budget = checks.budget_for(key, en_text or "", budget_override(store, key))
     # the base/role of a family variant (bd njhw): the JSON unit exposes what
     # the HTML guided form shows - the base key, its resolved EN text and the
     # grammatical role this variant carries. A stored form's base is the
@@ -3363,8 +3390,15 @@ def do_unit_api(store, params):
         "surface": budget[0],
         "budget": {"metric": "width_px", "limit": budget[1], "hard": budget[2],
                    "origin": budget[3],
-                   "en_width": wf(en_text or ""),
-                   "accepted_width": wf(locale_text(store, lang, key) or "")},
+                   "en_width": wf(en_text or "", "en"),
+                   "accepted_width": wf(locale_text(store, lang, key) or "", lang),
+                   # the game's own measurement of the accepted texts
+                   # (text_metrics.py): unwrapped width at the title / regular
+                   # size, lines inside a portrait / landscape std window
+                   "measured": {l: dict(zip(
+                       ("w_title", "w_regular", "l_title_p", "l_title_l", "l_reg_p", "l_reg_l"),
+                       text_metrics.measured_string(store.conn(), l, key) or ()))
+                       for l in ("en", lang)}},
         "base": base, "role": role,
         "base_text": base_text, "base_text_lang": base_text_lang,
         "carried": carried,

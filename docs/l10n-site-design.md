@@ -222,9 +222,34 @@ from any other locale, not only from English (bd 3w6j.9).
 
 ## Character budget
 
-**Today there is no budget data at all** (bd 3w6j.1): `TRANSLATION_TASK.md`
-says "ensure the translation fits the space constraints" and nothing stores,
-measures or checks one. The design assumes the data will exist in this shape:
+**Measured budgets exist since 2026-12-26** (the text-metrics special mode,
+`/debug/text_metrics` + `tools/l10n_site/collect_text_metrics.py`, data under
+`tools/l10n_site/text_metrics_data/<platform>/`): the game's own `SystemText`
+measured every string key per language (unwrapped width at the title and the
+regular size, line counts inside a portrait and a landscape std window,
+per-codepoint advances), and the window sweep recorded the wrap limit every
+live control granted its label. On the site:
+
+- a key's budget is its **declared** override, else its **measured** one
+  (`measured_budgets`: the tightest control, portrait first), else the
+  derived name-based limit; `origin` in the API says which.
+- a **wrapping** measured control is checked by **line count**: the limit is
+  its wrap width, a text wider than that just takes another line, so the
+  finding is "N lines - the source wraps to M". A **hard** one (a tab, a
+  title bar, a squeezed label) is checked by width.
+- the width function is the game's exact measurement for a string it has
+  seen; a new candidate gets the per-glyph sum times the language's
+  calibration (the sum runs ~14% wide on desktop).
+- desktop is the binding platform (its font is ~30% wider than the phone's);
+  the android measurements are stored as reference.
+
+Known gaps: the window sweep covers the 69 sweepable windows (280 keys have
+a measured budget); the java-only windows, the scene chrome and the Android
+landscape pass are not measured yet.
+
+Before that there was no budget data at all (bd 3w6j.1): `TRANSLATION_TASK.md`
+said "ensure the translation fits the space constraints" and nothing stored,
+measured or checked one. The design assumed the data would exist in this shape:
 
 ```
 budget = { metric, limit, surface, origin }
@@ -236,7 +261,7 @@ budget = { metric, limit, surface, origin }
   limit   a number in that metric; may be a ratio of the EN source for
           free-flowing surfaces (descriptions: 1.6x source)
   origin  declared (a maintainer set it) | derived (from the surface
-          class) | measured (a UI audit measured the real control)
+          class) | measured (the text-metrics sweep saw the real control)
 ```
 
 How the site uses it:

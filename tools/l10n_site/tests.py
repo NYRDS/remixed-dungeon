@@ -122,7 +122,7 @@ def repo_init(repo):
 
 def build_db(repo, db, seeds):
     out = subprocess.run([sys.executable, os.path.join(HERE, "build_db.py"),
-                          repo, db, "--no-usage", "--seeds", seeds],
+                          repo, db, "--no-usage", "--no-metrics", "--seeds", seeds],
                          capture_output=True, text=True)
     if out.returncode != 0:
         raise RuntimeError(f"build_db failed: {out.stderr[-2000:]}")

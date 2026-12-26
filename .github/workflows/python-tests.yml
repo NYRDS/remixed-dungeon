@@ -78,6 +78,10 @@ jobs:
       - name: NLG l10n tools behaviour
         run: python3 tests/test_nlg_l10n_tools.py
 
+      # l10n site: the measured text budgets (text-metrics special mode data import)
+      - name: L10n site text metrics
+        run: python3 tools/l10n_site/text_metrics_test.py
+
       - name: L10n printf smoke test (all locales)
         run: |
           mkdir /tmp/l10n_smoke_cls

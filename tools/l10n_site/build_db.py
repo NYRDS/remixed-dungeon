@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 import nlg_keys          # noqa: E402
 import checks            # noqa: E402
 import font_widths       # noqa: E402
+import text_metrics     # noqa: E402
 
 RES = "RemixedDungeon/src/main/res"
 LOCALE_NAMES = {
@@ -234,6 +235,8 @@ def main():
     ap.add_argument("--history", type=int, default=20,
                     help="max revisions kept per unit from git history")
     ap.add_argument("--no-usage", action="store_true")
+    ap.add_argument("--no-metrics", action="store_true",
+                    help="skip the measured text metrics (text_metrics_data/)")
     ap.add_argument("--seeds", default=SEED_IDENTITIES,
                     help="identities seeds json (name -> standing/token_hash/note)")
     ap.add_argument("--quiet", action="store_true")
@@ -456,6 +459,15 @@ def main():
         FROM variants v JOIN texts t ON t.hash=v.text_hash
         WHERE v.status='proposed'""")
     q(f"search rows: {conn.execute('SELECT count(*) FROM search').fetchone()[0]}")
+
+    # ---- measured text metrics (text_metrics.py): the game's own widths and
+    # the live-control budgets collected by collect_text_metrics.py. The raw
+    # data is committed next to the code, so a rebuild keeps it; a rebuild
+    # without the data dir simply leaves the tables out
+    if not args.no_metrics and os.path.isdir(text_metrics.DATA_DIR):
+        conn.commit()
+        counts = text_metrics.import_into(conn)
+        q(f"measured: {counts}")
 
     # ---- meta ----
     conn.executemany("INSERT INTO meta VALUES(?,?)", [

@@ -98,12 +98,18 @@ def surface_of(key, en_value):
 
 
 def budget_for(key, en_value, declared=None):
-    """(surface, limit_px or None, hard, origin). `declared` is a
-    maintainer-set override from the site's DB: a (limit, hard) pair, or a
-    (surface, limit, hard) triple when the surface class itself is
-    overridden (bd rfm2: a 'Title' key that is really a scene description)."""
+    """(surface, limit_px or None, hard, origin). `declared` is an
+    override of the derived budget: a (limit, hard) pair, a (surface, limit,
+    hard) triple when the surface class itself is overridden (bd rfm2: a
+    'Title' key that is really a scene description), or a (surface, limit,
+    hard, "measured") quadruple from the text-metrics sweep."""
     surface = surface_of(key, en_value)
     if declared is not None:
+        if len(declared) == 4:   # a measured budget names its own origin
+            d_surface, d_limit, d_hard, d_origin = declared
+            if d_surface:
+                surface = d_surface
+            return surface, d_limit, bool(d_hard), d_origin
         if len(declared) == 3:
             d_surface, d_limit, d_hard = declared
             if d_surface:
@@ -431,7 +437,7 @@ def cross_locale_identical(rep, lang, key, value, en_value):
                         "(a real loanword is fine; say so in the note)")
 
 
-_MARKUP_RE = re.compile(r"<[^>]+>|\{[^}]*\}|%[\w$.\d]*")
+_MARKUP_RE = re.compile(r'''_(.*?)_(?=$|[^"])|"(.*?)"|\[(#?[a-zA-Z0-9]+):(.*?)?]''')
 
 
 def _strip_markup(value):
@@ -451,6 +457,12 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None):
     if width_fn is None:
         return
     surface, limit, hard, origin = budget_for(key, en_value or "", declared)
+    if origin == "measured" and not hard and limit:
+        # a wrapping control measured live: its limit is the wrap width, and
+        # a text wider than that simply takes another line - so the budget
+        # is the LINE count against the source, not the natural width
+        wrap_check(rep, value, en_value, width_fn, limit, surface)
+        return
     w = width_fn(value)
     en_w = width_fn(en_value) if en_value else 0
     info = f"width {w}px vs limit {limit}px ({surface}, {origin})"
@@ -476,6 +488,59 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None):
             rep.warning("budget", f"{info} - a {surface} wraps or scrolls")
     else:
         rep.info("budget", info)
+
+
+MARKUP_RE = re.compile(r'''_(.*?)_(?=$|[^"])|"(.*?)"|\[(#?[a-zA-Z0-9]+):(.*?)?]''')
+
+
+def plain_for_width(text):
+    """A text without the color markup the game strips before layout
+    (_violet_, "bronze", [color:text])."""
+    if not text:
+        return ""
+    return MARKUP_RE.sub(lambda m: next(g for g in m.groups() if g is not None), text)
+
+
+def wrap_lines(text, width_fn, limit):
+    """The number of lines a text wraps to inside `limit`: the game's own
+    rule (SystemTextBase.wrapText) replayed with the site's width function -
+    words up to the limit, a wider word (spaceless CJK, a long token) broken
+    per character, a newline forces a line."""
+    n = 1
+    cur = 0.0
+    for para in plain_for_width(text).split("\n"):
+        if cur > 0:
+            n += 1
+        cur = 0.0
+        for word in re.findall(r"\S+|\s+", para):
+            ww = width_fn(word)
+            if cur > 0 and cur + ww > limit:
+                n += 1
+                cur = 0.0
+            if ww <= limit:
+                cur += ww
+                continue
+            for ch in word:   # char-level fallback
+                cw = width_fn(ch)
+                if cur > 0 and cur + cw > limit:
+                    n += 1
+                    cur = 0.0
+                cur += cw
+    return n
+
+
+def wrap_check(rep, value, en_value, width_fn, limit, surface):
+    """The budget of a wrapping measured control: the candidate wraps to no
+    more lines than the source (bd 2026-12-26). One extra line is a warning -
+    the control grows and may push the window over the screen."""
+    lines = wrap_lines(value, width_fn, limit)
+    en_lines = wrap_lines(en_value, width_fn, limit) if en_value else 1
+    info = f"{lines} line(s) in {limit:.0f}px ({surface}, measured)"
+    if lines > en_lines:
+        rep.warning("budget", f"{info} - the source wraps to {en_lines}; the "
+                    f"control grows by {lines - en_lines} line(s)")
+    else:
+        rep.info("budget", f"{info}, source {en_lines}")
 
 
 # ---------------------------------------------------------------- entry point
@@ -516,7 +581,15 @@ def check_candidate(lang, key, value, en_values, texts, width_fn=None,
         agreement_checks(rep, lang, key, value, en_values, texts)
     script_test(rep, lang, key, value, en_value)
     cross_locale_identical(rep, lang, key, value, en_value)
-    budget_check(rep, key, value, en_value, width_fn, declared_budget)
+    # a width function that knows the language measures a known string as a
+    # whole and calibrates a new one (text_metrics.make_width_fn)
+    try:
+        takes_lang = width_fn is not None and width_fn.__code__.co_argcount == 2
+    except AttributeError:
+        takes_lang = False
+    budget_check(rep, key, value, en_value,
+                 (lambda t: width_fn(t, lang)) if takes_lang else width_fn,
+                 declared_budget)
 
     if accepted_value is not None and value == accepted_value.strip():
         # a warning, not an info (bd bw0k): an agent obeying "submit only
