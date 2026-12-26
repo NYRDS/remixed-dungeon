@@ -28,6 +28,16 @@ public class EuConsent {
     static public void check(final Activity activity) {
         checkStartedAt = System.currentTimeMillis();
         EuConsent.activity = activity;
+
+        // UMP 4.x reads the display cutout off its "Google consent worker" thread
+        // through activity.getWindow().getDecorView(). Game.onCreate never installs
+        // content (setContentView lives in onResume), so that call builds the decor
+        // concurrently with the framework's own install in performCreate - a torn
+        // PhoneWindow then throws "Window couldn't find content container view" on
+        // the main thread (32.4.fix.1, half of the Play installs on launch day).
+        // Installed here first, on the main thread, the SDK's call is a plain read.
+        activity.getWindow().getDecorView();
+
         consentInformation = UserMessagingPlatform.getConsentInformation(activity);
 
         ConsentRequestParameters.Builder params = new ConsentRequestParameters.Builder();
