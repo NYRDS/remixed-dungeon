@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.PixmapIO;
 import com.nyrds.pixeldungeon.game.GameLoop;
 import com.nyrds.pixeldungeon.windows.UiAudit;
 import com.nyrds.platform.EventCollector;
+import com.nyrds.platform.game.FrameRecorder;
 import com.nyrds.platform.input.PointerEvent;
 import com.nyrds.platform.storage.FileSystem;
 import com.nyrds.util.ModdingMode;
@@ -21,6 +22,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
 import java.util.concurrent.TimeUnit;
 
 import android.view.KeyEvent;
@@ -92,6 +95,9 @@ public class WebServer extends BaseWebServer {
         if ("/debug/screenshot_window".equals(uri)) {
             return handleDebugScreenshotWindow(session);
         }
+        if ("/debug/record".equals(uri)) {
+            return handleDebugRecord(session);
+        }
         if ("/debug/window_size".equals(uri)) {
             return handleDebugWindowSize(session);
         }
@@ -128,6 +134,39 @@ public class WebServer extends BaseWebServer {
             return newFixedLengthResponse(Response.Status.INTERNAL_ERROR, "application/json",
                 "{\"error\":\"" + e.getMessage() + "\"}");
         }
+    }
+
+    // /debug/record?action=start&file=<mp4>&fps=30 | action=stop - real-time
+    // capture: the GL thread streams every rendered frame into an ffmpeg
+    // child process (FrameRecorder). The response carries t_start_ms, the
+    // wall-clock time of video 0:00, for overlaying timed commentary.
+    private Response handleDebugRecord(IHTTPSession session) {
+        String action = "status";
+        String file = "";
+        int fps = 30;
+        String query = session.getQueryParameterString();
+        if (query != null) {
+            for (String param : query.split("&")) {
+                if (param.startsWith("action=")) {
+                    action = param.substring(7);
+                } else if (param.startsWith("file=")) {
+                    try {
+                        file = URLDecoder.decode(param.substring(5), "UTF-8");
+                    } catch (UnsupportedEncodingException e) {
+                        file = param.substring(5);
+                    }
+                } else if (param.startsWith("fps=")) {
+                    fps = Integer.parseInt(param.substring(4));
+                }
+            }
+        }
+        String json;
+        if ("start".equals(action)) {
+            json = FrameRecorder.start(fps, file);
+        } else {
+            json = FrameRecorder.stop();
+        }
+        return newFixedLengthResponse(Response.Status.OK, "application/json", json);
     }
 
     // /debug/screenshot_window[?pad=N] - the live ScriptedWindow cropped out

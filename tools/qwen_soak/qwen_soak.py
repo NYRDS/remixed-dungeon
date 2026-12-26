@@ -52,7 +52,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "lumine_soak"))
 from lumine_soak import (Game, boot_game, wait_ready, bundle, KEYMAP,
                          VIEW_W, VIEW_H, SCALE, img_to_data_url)
-from streamer_video import render_video
+from streamer_video import render_realtime, render_video
 
 DEFAULT_LLM = "http://10.10.10.43:8080"
 
@@ -82,6 +82,8 @@ Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, the
 If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's "Main menu" or "Exit" buttons (they end the play session); never navigate away from the game. Your reply must always end with an action line - never omit it."""
 
 # streamer mode: the model narrates the run for an audience
+SAY_MIN_GAP_TURNS = 4   # streamer mode: min turns between two comments
+
 SAY_RE = re.compile(r"^\s*SAY:\s*(.+?)\s*$", re.I | re.M)
 STREAMER_PROMPT = """STREAMER MODE: you are live-streaming this run to an audience, but you speak ONLY when there is something worth saying - a new level or area, an enemy, an item, stairs, an NPC, damage taken, a fight, a pickup, a door or gate that will not open, a surprise, a real decision, something that looks wrong. Most turns are SILENT: plain walking, re-clicking the same spot, retrying the same move - NO SAY line, say nothing. Aim for at most one comment per 5-6 turns. Never repeat or reword a comment you already made (your recent on-air comments are listed for you) - silence beats repetition.
 When you do speak, add ONE line
@@ -407,6 +409,10 @@ def main():
     ap.add_argument("--streamer", action="store_true",
                     help="streamer mode: keep every frame, ask the model for "
                          "a spoken SAY line per turn, render streamer.mp4")
+    ap.add_argument("--rt-fps", type=int, default=30,
+                    help="streamer mode: fps of the game-side real-time capture")
+    ap.add_argument("--rt-speed", type=float, default=1.0,
+                    help="streamer mode: realtime video playback speed")
     ap.add_argument("--no-boot", action="store_true")
     args = ap.parse_args()
 
@@ -450,6 +456,25 @@ def main():
     time.sleep(3)
     wait_world_live(game)
 
+    # real-time capture: the game's GL thread streams every frame into
+    # ffmpeg itself (/debug/record) - no per-frame HTTP traffic. rt.json
+    # keeps the wall-clock origin of video 0:00 for the timed overlays.
+    if args.streamer:
+        rt_file = os.path.abspath(os.path.join(session_dir, "rt_clean.mp4"))
+        try:
+            rt_meta = game._get(f"/debug/record?action=start&file={rt_file}"
+                                f"&fps={args.rt_fps}", timeout=30).json()
+        except Exception as e:
+            rt_meta = {"success": False, "error": str(e)}
+        if rt_meta.get("success"):
+            rt_meta["file"] = os.path.basename(rt_file)
+            with open(os.path.join(session_dir, "rt.json"), "w") as f:
+                json.dump(rt_meta, f)
+            print(f"realtime recording started (pid {rt_meta.get('pid')})")
+        else:
+            print(f"realtime recording unavailable: {rt_meta.get('error')}")
+            rt_meta = None
+
     player = QwenPlayer(args.llama, args.model, args.thinking, args.effort)
     t_model = 0.0
 
@@ -468,6 +493,7 @@ def main():
     past_notes = []  # (step, token set) of distinct notes, for repeat-marking
     action_notes = []
     said_toks, said_texts = [], []  # streamer mode: comments shown on air
+    last_say_step, last_say_depth = [-10**9], [None]
     qa_notes_recent = []
     memory_pad = []   # agent-managed: MEMO: lines + summarizer output
     turn_log = []     # recent turns, raw (episode log tail)
@@ -509,6 +535,7 @@ def main():
                     break
             break
 
+        t_step0 = time.time()
         # --- capture + watchdog ground truth ---
         try:
             png = game.screenshot()
@@ -847,12 +874,22 @@ def main():
         if thought:
             row["thought"] = thought[:300]
         if args.streamer:
+            # wall-clock span of the turn: frame shown -> reply logged (the
+            # realtime video times comments and HUD to these)
+            row["t0"], row["t_end"] = round(t_step0, 3), round(time.time(), 3)
             # spoken line (falls back to the thought when the model omitted SAY)
             row["say"] = say_of(text) if text else ""
-            # anti-chatter: a reworded repeat of a recent comment is dropped
+            # anti-chatter: a reworded repeat of a recent comment is dropped,
+            # and comments are rate-limited (the model rewords "one more try"
+            # endlessly at a wedge) - except on a depth change
+            too_soon = (step - last_say_step[0] < SAY_MIN_GAP_TURNS
+                        and depth == last_say_depth[0])
+            if row["say"] and too_soon:
+                row["say_repeat_of"], row["say"] = "rate-limit", ""
             if row["say"] and note_is_repeat(row["say"], said_toks) is None:
                 said_toks.append((step, set(re.findall(r"[a-z0-9]+", row["say"].lower()))))
                 said_texts.append(row["say"])
+                last_say_step[0], last_say_depth[0] = step, depth
             else:
                 row["say_repeat_of"] = note_is_repeat(row["say"], said_toks) if row["say"] else None
                 row["say"] = ""
@@ -892,6 +929,17 @@ def main():
         time.sleep(args.settle)
 
     # --- summary ---
+    if args.streamer and rt_meta:
+        try:  # EOF -> ffmpeg finalizes the file; must precede the game shutdown
+            rt_final = game._get("/debug/record?action=stop", timeout=30).json()
+            rt_meta.update({k: rt_final[k] for k in ("frames", "seconds") if k in rt_final})
+            if rt_final.get("warning"):
+                print(f"realtime recording warning: {rt_final['warning']}")
+        except Exception as e:
+            print(f"realtime recording stop failed: {e}")
+        with open(os.path.join(session_dir, "rt.json"), "w") as f:
+            json.dump(rt_meta, f)
+
     summary = dict(stats)
     summary["session"] = args.session
     summary["seed"] = args.seed
@@ -902,6 +950,7 @@ def main():
     summary["memory_pad_final"] = memory_pad
     summary["model_llm_s"] = round(t_model, 1)
     summary["finished"] = datetime.now().isoformat(timespec="seconds")
+    summary["realtime_frames"] = rt_meta.get("frames") if rt_meta else 0
     with open(os.path.join(session_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
@@ -909,6 +958,7 @@ def main():
     if args.streamer:
         try:
             render_video(session_dir)
+            render_realtime(session_dir, speed=args.rt_speed)
         except Exception as e:
             print(f"streamer video FAILED: {e}", file=sys.stderr)
 

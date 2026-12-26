@@ -137,6 +137,8 @@ public class Game implements ApplicationListener, InputProcessor {
 
         gameLoop.onFrame();
 
+        FrameRecorder.capture();
+
         if (BuildConfig.DEBUG && Gdx.input.isButtonPressed(Input.Buttons.RIGHT)) {
             takeScreenshot();
         }

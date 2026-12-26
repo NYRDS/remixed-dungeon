@@ -13,6 +13,8 @@ Requires ffmpeg on PATH.
 """
 
 import argparse
+import bisect
+import hashlib
 import io
 import json
 import os
@@ -145,7 +147,8 @@ def compose(canvas, png_bytes, say, row, ev_lines, notes, log_tail, title, ty):
     """Paint one video frame onto the canvas (RGBA, W x H). `say` is the
     comment on screen (a fresh one or one lingering from an earlier turn)."""
     canvas.paste(BG, (0, 0, W, H))
-    game = Image.open(io.BytesIO(png_bytes)).convert("RGB")
+    game = png_bytes if isinstance(png_bytes, Image.Image) else Image.open(io.BytesIO(png_bytes))
+    game = game.convert("RGB")
     if game.size != (GAME_W, GAME_H):
         game = game.resize((GAME_W, GAME_H), Image.LANCZOS)
     game = game.resize((GAME_SW, GAME_SH), Image.LANCZOS)
@@ -208,6 +211,76 @@ def compose(canvas, png_bytes, say, row, ev_lines, notes, log_tail, title, ty):
     d.text((px, H - 48), f"step {row.get('step')}   {row.get('t', '')[11:19]}",
            font=ty.small, fill=DIM)
     return canvas
+
+
+def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25):
+    """Overlay video from the game's own real-time capture (rt.json points at
+    the mp4 the GL thread streamed into ffmpeg via /debug/record):
+    <session_dir>/streamer_realtime.mp4. Playback follows wall-clock time
+    (divided by `speed`); a comment appears the moment the player said it
+    (the turn's reply time) and stays until the next one or `comment_s`
+    seconds. -> output path or None (no capture)."""
+    meta_path = os.path.join(session_dir, "rt.json")
+    if not os.path.exists(meta_path):
+        return None
+    with open(meta_path) as f:
+        meta = json.load(f)
+    clean = os.path.join(session_dir, meta["file"])
+    if not os.path.exists(clean):
+        return None
+    out = out or os.path.join(session_dir, "streamer_realtime.mp4")
+    title, steps, events = load_session(session_dir)
+    ty = Type()
+    t_start = meta["t_start_ms"] / 1000.0
+    rows = [r for r in steps if "t0" in r]
+    t_step = [r["t0"] for r in rows]
+    says = [(r["t_end"], r["say"]) for r in steps if r.get("say") and "t_end" in r]
+    t_says = [t for t, _ in says]
+    log_tail, last_row = [], None
+    canvas = Image.new("RGBA", (W, H), BG)
+    sample_fps = fps * speed
+    frame_bytes = GAME_W * GAME_H * 3
+
+    dec = subprocess.Popen(
+        ["ffmpeg", "-loglevel", "error", "-i", clean, "-r", str(sample_fps),
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{GAME_W}x{GAME_H}", "-"],
+        stdout=subprocess.PIPE)
+    ff = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo",
+         "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", out],
+        stdin=subprocess.PIPE)
+    n_frames = 0
+    try:
+        while True:
+            buf = dec.stdout.read(frame_bytes)
+            if len(buf) < frame_bytes:
+                break
+            T = t_start + n_frames / sample_fps
+            img = Image.frombytes("RGB", (GAME_W, GAME_H), buf)
+            i = bisect.bisect_right(t_step, T) - 1
+            row = rows[i] if i >= 0 else {"step": 0}
+            if row is not last_row:
+                last_row = row
+                act = (row.get("applied") or row.get("error") or "-")[:40]
+                log_tail.append(f"{row.get('step', 0):>4}  {act}")
+            j = bisect.bisect_right(t_says, T) - 1
+            said = says[j][1] if j >= 0 and T - says[j][0] <= comment_s else ""
+            compose(canvas, img, said, row, events.get(row.get("step"), []),
+                    row.get("notes_list") or [], log_tail, title, ty)
+            ff.stdin.write(canvas.convert("RGB").tobytes())
+            n_frames += 1
+    finally:
+        dec.stdout.close()
+        ff.stdin.close()
+        dec.wait()
+        rc = ff.wait()
+    if rc != 0:
+        raise SystemExit(f"ffmpeg failed ({rc})")
+    print(f"realtime video: {out}  ({n_frames / fps:.0f}s at {speed}x from "
+          f"{meta.get('frames', '?')} captured frames)")
+    return out
 
 
 def render_video(session_dir, out=None, clip_s=4.0, quiet_s=1.3, still_s=0.8,
@@ -280,6 +353,14 @@ if __name__ == "__main__":
     ap.add_argument("--linger", type=int, default=4,
                     help="silent turns a comment stays on screen")
     ap.add_argument("--fps", type=int, default=FPS)
+    ap.add_argument("--realtime", action="store_true",
+                    help="render the real-time capture instead")
+    ap.add_argument("--speed", type=float, default=1.0,
+                    help="realtime playback speed (2 = twice as fast)")
     a = ap.parse_args()
-    render_video(a.session_dir, a.out, a.clip_seconds, a.quiet_seconds,
-                 a.still_seconds, a.linger, a.fps)
+    if a.realtime:
+        if not render_realtime(a.session_dir, a.out, a.speed, a.fps):
+            raise SystemExit("no rt/timeline.jsonl - session was not recorded")
+    else:
+        render_video(a.session_dir, a.out, a.clip_seconds, a.quiet_seconds,
+                     a.still_seconds, a.linger, a.fps)
