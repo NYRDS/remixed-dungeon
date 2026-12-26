@@ -51,10 +51,11 @@ public class FrameRecorder {
                 "ffmpeg", "-y", "-loglevel", "error",
                 "-f", "rawvideo", "-pix_fmt", "rgba", "-s", width + "x" + height, "-r", String.valueOf(fps),
                 "-i", "pipe:0",
-                // glReadPixels rows run bottom-up
+                // fragmented mp4: the file stays playable if the game process
+                // dies mid-recording. glReadPixels rows run bottom-up
                 "-vf", "vflip",
                 "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18",
-                "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart+frag_keyframe+empty_moov",
                 new File(file).getAbsolutePath())
                 .redirectError(ProcessBuilder.Redirect.INHERIT)
                 .start();

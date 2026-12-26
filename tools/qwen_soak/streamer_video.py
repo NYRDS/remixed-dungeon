@@ -270,13 +270,15 @@ def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25,
         return None
     with open(meta_path) as f:
         meta = json.load(f)
-    clean = os.path.join(session_dir, meta["file"])
-    if not os.path.exists(clean):
+    # a game reboot starts a new capture file: every segment carries the
+    # wall-clock time of its own frame 0
+    segs = [m for m in meta.get("segments") or [meta]
+            if os.path.exists(os.path.join(session_dir, m["file"]))]
+    if not segs:
         return None
     out = out or os.path.join(session_dir, "streamer_realtime.mp4")
     title, steps, events = load_session(session_dir)
     ty = Type()
-    t_start = meta["t_start_ms"] / 1000.0
     # input timeline: (time, marker); comments: (time, text)
     inputs = sorted((r["t_act"], m) for r in steps if "t_act" in r
                     for m in [marker_of(r)] if m)
@@ -289,18 +291,22 @@ def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25,
     sample_fps = fps * speed
     frame_bytes = GAME_W * GAME_H * 3
 
-    dec = subprocess.Popen(
-        ["ffmpeg", "-loglevel", "error", "-i", clean, "-r", str(sample_fps),
-         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{GAME_W}x{GAME_H}", "-"],
-        stdout=subprocess.PIPE)
     ff = start_encoder(out, fps)
     n_frames = 0
-    try:
+    for seg in segs:
+        t_start = seg["t_start_ms"] / 1000.0
+        dec = subprocess.Popen(
+            ["ffmpeg", "-loglevel", "error", "-i", os.path.join(session_dir, seg["file"]),
+             "-r", str(sample_fps), "-f", "rawvideo", "-pix_fmt", "rgb24",
+             "-s", f"{GAME_W}x{GAME_H}", "-"],
+            stdout=subprocess.PIPE)
+        n_seg = 0
         while True:
             buf = dec.stdout.read(frame_bytes)
             if len(buf) < frame_bytes:
                 break
-            T = t_start + n_frames / sample_fps
+            T = t_start + n_seg / sample_fps
+            n_seg += 1
             img = Image.frombytes("RGB", (GAME_W, GAME_H), buf)
             i = bisect.bisect_right(t_step, T) - 1
             row = rows[i] if i >= 0 else {"step": 0}
@@ -317,12 +323,11 @@ def render_realtime(session_dir, out=None, speed=1.0, fps=FPS, comment_s=25,
             compose(canvas, img, said, m, step_tag(row), ty, age)
             ff.stdin.write(canvas.convert("RGB").tobytes())
             n_frames += 1
-    finally:
         dec.stdout.close()
         dec.wait()
-        finish_encoder(ff)
+    captured = sum(m.get("frames", 0) for m in segs)
     print(f"realtime video: {out}  ({n_frames / fps:.0f}s at {speed}x from "
-          f"{meta.get('frames', '?')} captured frames)")
+          f"{captured} captured frames, {len(segs)} segment(s))")
     return out
 
 

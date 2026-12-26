@@ -58,7 +58,7 @@ from self_hints import MIN_TURNS, HintStore, context_keys, hints_text, key_label
 DEFAULT_LLM = "http://10.10.10.43:8080"
 
 SYSTEM_PROMPT = """You are the player-agent of the turn-based pixel roguelike Remixed Dungeon. The game is TURN-BASED: each of your actions advances the world by one step.
-You get TWO images per turn: image 1 is the full game view (1280x720) and image 2 is a 2x ZOOM of the center region around your hero (your hero is near the zoom's center). Both images have yellow ruler ticks labeled with the SAME full-view pixel coordinates - read positions off either ruler, they agree.
+You get TWO images per turn: image 1 is the full game view (1280x720) and image 2 is a 2x ZOOM of the center region around your hero (your hero is near the zoom's center). Both images have yellow ruler ticks labeled with the SAME full-view pixel coordinates - read positions off either ruler, they agree. The full view additionally has a faint dashed grid every 80 px with the coordinate written on all four sides: to aim at something, find the nearest grid line, read its label, add the offset.
 Each turn's user message also contains a GROUND-TRUTH STATE line - the authoritative hero readout (class, level, hp, gold, turn, depth, tile, direction to the dungeon entrance, active buffs). Trust it over any numbers you think you see in pixels; use the tile coordinates and the entrance direction to plan your walking.
 Controls:
 - WASD keys move the hero one step (W up, A left, S down, D right).
@@ -114,6 +114,9 @@ def outcome_of(prev, vs, changed):
     (None, "")."""
     if not prev or not prev["applied"] or prev["applied"].startswith("nudge"):
         return None, ""
+    if prev["applied"].startswith("blocked"):
+        return None, (f"your {prev['action'].get('key')} key was NOT sent: on a menu screen it "
+                      "quits or leaves the game - use the on-screen buttons instead")
     if not prev.get("action"):
         return None, ""
     a, before = prev["action"], prev["st"]
@@ -252,12 +255,40 @@ def parse_reply(text):
     return thought, notes, memos, {"kind": "WAIT"}
 
 
-def draw_ruler(img, origin=(0, 0), scale=1.0):
+def _dashed_v(d, x, y0, y1):
+    y = y0
+    while y < y1:  # alternate bright / dark dashes: visible on any background
+        d.line([(x, y), (x, min(y + 5, y1))], fill=(255, 220, 0), width=1)
+        d.line([(x, y + 6), (x, min(y + 11, y1))], fill=(30, 30, 30), width=1)
+        y += 12
+
+
+def _dashed_h(d, y, x0, x1):
+    x = x0
+    while x < x1:
+        d.line([(x, y), (min(x + 5, x1), y)], fill=(255, 220, 0), width=1)
+        d.line([(x + 6, y), (min(x + 11, x1), y)], fill=(30, 30, 30), width=1)
+        x += 12
+
+
+def draw_ruler(img, origin=(0, 0), scale=1.0, grid=False):
     """Yellow ticks labeled in FULL-VIEW coordinates. On the zoom image the
     same 80-px full-view grid is drawn (scale/origin transform it), so rulers
-    on both images agree by construction."""
+    on both images agree by construction. grid=True (full view): faint dashed
+    lines across the whole image labeled on ALL four edges - targets far from
+    the edges (bottom-row buttons) were mis-aimed with edge ticks only."""
     d = ImageDraw.Draw(img)
     ox, oy = origin
+    if grid:
+        for x in range(80, VIEW_W, 80):
+            _dashed_v(d, x, 0, img.height)
+            d.text((x + 2, 10), str(x), fill=(255, 220, 0))
+            d.text((x + 2, img.height - 12), str(x), fill=(255, 220, 0))
+        for y in range(80, VIEW_H, 80):
+            _dashed_h(d, y, 0, img.width)
+            d.text((10, y + 1), str(y), fill=(255, 220, 0))
+            d.text((img.width - 34, y + 1), str(y), fill=(255, 220, 0))
+        return
     for x in range(80, VIEW_W, 80):
         zx = int((x - ox) * scale)
         if 0 <= zx < img.width:
@@ -587,25 +618,56 @@ def main():
         time.sleep(4)  # let the title scene finish loading
         jlog({"step": -1, "event": "start_on_title"})
 
-    rt_meta = None
     # real-time capture: the game's GL thread streams every frame into
     # ffmpeg itself (/debug/record) - no per-frame HTTP traffic. rt.json
-    # keeps the wall-clock origin of video 0:00 for the timed overlays.
-    if args.streamer:
-        rt_file = os.path.abspath(os.path.join(session_dir, "rt_clean.mp4"))
+    # keeps the wall-clock origin of video 0:00 for the timed overlays. A
+    # game reboot kills the recorder with the process, so each boot starts a
+    # new segment (rt_clean.mp4, rt_clean_2.mp4, ...), all listed in rt.json.
+    rt_meta = None
+    segments = []
+
+    def save_rt():
+        with open(os.path.join(session_dir, "rt.json"), "w") as f:
+            json.dump(dict(segments[0] if segments else rt_meta or {},
+                           segments=segments), f)
+
+    def start_recording():
+        """Start a capture segment on the running game."""
+        nonlocal rt_meta
+        if not args.streamer:
+            return
+        name = "rt_clean.mp4" if not segments else f"rt_clean_{len(segments) + 1}.mp4"
+        rt_file = os.path.abspath(os.path.join(session_dir, name))
         try:
-            rt_meta = game._get(f"/debug/record?action=start&file={rt_file}"
-                                f"&fps={args.rt_fps}", timeout=30).json()
+            m = game._get(f"/debug/record?action=start&file={rt_file}"
+                          f"&fps={args.rt_fps}", timeout=30).json()
         except Exception as e:
-            rt_meta = {"success": False, "error": str(e)}
-        if rt_meta.get("success"):
-            rt_meta["file"] = os.path.basename(rt_file)
-            with open(os.path.join(session_dir, "rt.json"), "w") as f:
-                json.dump(rt_meta, f)
-            print(f"realtime recording started (pid {rt_meta.get('pid')})")
+            m = {"success": False, "error": str(e)}
+        if m.get("success"):
+            m["file"] = name
+            segments.append(m)
+            rt_meta = m
+            save_rt()
+            print(f"realtime recording started ({name}, pid {m.get('pid')})")
         else:
-            print(f"realtime recording unavailable: {rt_meta.get('error')}")
-            rt_meta = None
+            print(f"realtime recording unavailable: {m.get('error')}")
+
+    def stop_recording():
+        """Finalize the current segment (EOF -> ffmpeg closes the file)."""
+        nonlocal rt_meta
+        if not rt_meta:
+            return
+        try:
+            r = game._get("/debug/record?action=stop", timeout=30).json()
+            if r.get("warning"):
+                print(f"realtime recording warning: {r['warning']}")
+            rt_meta.update({k: r[k] for k in ("frames", "seconds") if k in r})
+        except Exception as e:
+            print(f"realtime recording stop failed: {e}")
+        rt_meta = None
+        save_rt()
+
+    start_recording()
 
     player = QwenPlayer(args.llama, args.model, args.thinking, args.effort)
     t_model = 0.0
@@ -644,6 +706,23 @@ def main():
             print(f"  [HINT] {key} ({len(turns)} turns):")
             for ln in lines:
                 print(f"         - {ln}")
+
+    def on_menu():
+        """True on a start-menu screen with no window open (from-title mode):
+        Esc there is never injected - not by the model, not by the watchdog."""
+        if not args.from_title:
+            return False
+        try:
+            st0 = game.state()
+        except Exception:
+            return False
+        if not st0.get("error"):
+            return False
+        return not ui_state().get("window")
+
+    def safe_esc():
+        if not on_menu():
+            game.key(KEYMAP["Esc"])
 
     def ui_state():
         """Scene + open window when no game is running (title / menus)."""
@@ -726,6 +805,7 @@ def main():
                         break
                     time.sleep(4)
                     fresh_run("game rebooted")
+                    start_recording()  # the old recorder died with the process
                     last_world_time, frozen_steps = -1, 0
                     jlog({"step": step, "event": "game_rebooted"})
                     continue
@@ -808,7 +888,7 @@ def main():
             no_new_frame = len(unique_md5s) == unique_count_at_freeze
             if (frozen_steps >= 12 and frozen_steps % 12 == 0
                     and no_new_frame and world_time > 0):
-                game.key(KEYMAP["Esc"])
+                safe_esc()
                 jlog({"step": step, "event": "frozen_nudge", "world_time": world_time})
                 stats["frozen_nudges"] = stats.get("frozen_nudges", 0) + 1
                 print(f"[{step:4d}] TRUE stall (wt={world_time}, frames static) -> Esc poke #{stats['frozen_nudges']}")
@@ -878,7 +958,7 @@ def main():
 
         # --- model turn ---
         view = img_to_data_url(png)
-        draw_ruler(view)
+        draw_ruler(view, grid=True)
         draw_entrance_arrow(view, st)
         draw_last_click(view, last_click[0], last_click[1])
         zoom, (zx0, zy0, zx1, zy1) = zoom_crop(view)
@@ -894,7 +974,7 @@ def main():
         parts = [view, zoom]
         if not args.no_prev_frame and prev_png is not None:
             pv = img_to_data_url(prev_png)
-            draw_ruler(pv)
+            draw_ruler(pv, grid=True)
             pa = (prev_act or {}).get("action") or {}
             if pa.get("kind") in ("CLICK", "LONGCLICK"):
                 draw_last_click(pv, pa["x"], pa["y"])
@@ -1083,7 +1163,7 @@ def main():
             stats["no_action"] += 1
             no_action_run += 1
             if no_action_run == 4:
-                game.key(KEYMAP["Esc"])
+                safe_esc()
                 applied = "nudge:esc"
         else:
             no_action_run = 0
@@ -1109,9 +1189,15 @@ def main():
                     if "zraw" in action:
                         applied += f"<z{action['zraw']}"
             elif action["kind"] == "KEY":
-                game.key(KEYMAP[action["key"]])
-                stats["keys"] += 1
-                applied = f"key:{action['key']}"
+                if action["key"] == "Esc" and on_menu():
+                    # TitleScene back = the app exits (a clean, silent death
+                    # of the game process - long1 step 47); StartScene back
+                    # drops back to the title. No window to close there.
+                    applied = "blocked:Esc on a menu screen (it would quit the game)"
+                else:
+                    game.key(KEYMAP[action["key"]])
+                    stats["keys"] += 1
+                    applied = f"key:{action['key']}"
             else:  # WAIT
                 game.key(KEYMAP["Space"])
                 stats["waits"] += 1
@@ -1206,7 +1292,7 @@ def main():
 
         # --- stall nudge ---
         if identical >= args.stall_frames and (st.get("error") is None):
-            game.key(KEYMAP["Esc"])
+            safe_esc()
             stalls_nudged += 1
             identical = 0
             jlog({"step": step, "event": "stall_nudge", "n": stalls_nudged})
@@ -1231,16 +1317,7 @@ def main():
         learn_key(k)
     hints_log.close()
 
-    if args.streamer and rt_meta:
-        try:  # EOF -> ffmpeg finalizes the file; must precede the game shutdown
-            rt_final = game._get("/debug/record?action=stop", timeout=30).json()
-            rt_meta.update({k: rt_final[k] for k in ("frames", "seconds") if k in rt_final})
-            if rt_final.get("warning"):
-                print(f"realtime recording warning: {rt_final['warning']}")
-        except Exception as e:
-            print(f"realtime recording stop failed: {e}")
-        with open(os.path.join(session_dir, "rt.json"), "w") as f:
-            json.dump(rt_meta, f)
+    stop_recording()  # EOF -> ffmpeg finalizes the file; must precede the game shutdown
 
     summary = dict(stats)
     summary["session"] = args.session
@@ -1253,7 +1330,7 @@ def main():
     summary["model_llm_s"] = round(t_model, 1)
     summary["finished"] = datetime.now().isoformat(timespec="seconds")
     summary["contexts_learned"] = hints_learned
-    summary["realtime_frames"] = rt_meta.get("frames") if rt_meta else 0
+    summary["realtime_frames"] = sum(m.get("frames", 0) for m in segments)
     with open(os.path.join(session_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
