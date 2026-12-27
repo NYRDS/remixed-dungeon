@@ -78,6 +78,7 @@ Memory: you have a persistent MEMORY PAD (shown in each turn's message). Write t
 MEMO: <durable fact worth remembering: locations, NPC/shop positions, paths that did not work, threats>
 Use MEMO for important discoveries (e.g. "shop door at tile (12,14)", "entrance not at (20,8), it is decoy"). The pad also gets auto-summarized from your older turns; keep memos short.
 Known-NORMAL, never report these: the black area beyond the level boundary (edge of the map); the town being level 0; the day/night clock; intentional flavor messages ("One does not simply leave Remixed Dungeon"); the hero portrait.
+TOWN INTERIORS: depth 0 covers the town AND the buildings inside it (library, shop, inn...). When the STATE line says INSIDE A BUILDING you are NOT in the town: the dungeon gate is not in this room and nothing here leads down. Leave through the door you came in by (the STATE gives its tile as "door back to town"), then follow the compass_target again. Ladders, fireplaces and shelves drawn inside buildings are usually decoration: if stepping onto something or clicking it three times does nothing, it is not a way onward - write a MEMO that it is decoration and move on instead of trying it again.
 Notes must be NEW - the user message lists everything you already reported; rewording an old note still counts as a repeat and is forbidden. If nothing new is off, no NOTE lines.
 Strategy: the red bar top-left is health - when low, retreat or heal (KEY I, then CLICK the potion). TRAVEL: do NOT key-walk long distances - keys stop at every tree or wall. Instead CLICK the farthest walkable tile you can see in the direction of the compass_target; the hero auto-walks around obstacles; when it arrives, CLICK farther again, and repeat until close. You MUST have a weapon equipped to enter the dungeon gate (the STATE line shows weapon=...). If weapon=none: open the inventory (KEY I), CLICK your weapon item to equip it (huntress: the boomerang counts). If you have no weapon at all, the compass will lead you to the shop - enter it and buy one (you start with gold). When the STATE line says the compass target is at or next to your tile, find the dark stairway tile in the ZOOM image and ZCLICK it to enter the dungeon. In the dungeon: CLICK stairways (dark step tiles) to descend, walk into weak monsters to fight them, pick up gold and better equipment; the "Recent game events" line tells you what just happened (pickups, dialogs, damage). STAIRS: you always ARRIVE on a dungeon level standing on the STAIRS UP - that tile leads back to town. Never click the tile you are standing on, and never click a stair tile right next to your arrival spot. Walk away from it and explore for the stairs down. A stair/gate only triggers when you STEP ONTO it: if you are standing on the target tile and nothing happens, press ONE key to step off it, then CLICK that tile again.
 The user message may list YOUR OWN HINTS for the current level or open window - lessons you wrote for yourself after earlier sessions there. Apply them instead of repeating old mistakes; when you figure out how something works, also write a MEMO about it so it becomes a hint.
@@ -87,6 +88,9 @@ If a menu/window is open, close it with ACTION: KEY Esc - NEVER click the menu's
 
 # streamer mode: the model narrates the run for an audience
 SAY_MIN_GAP_TURNS = 4   # streamer mode: min turns between two comments
+STUCK_WARN = 30         # turns inside a 3-tile radius before the STUCK text
+STUCK_LEAVE = 60        # ... before the harness walks the hero out of a building
+MAX_UNSTICK = 3         # harness-led exits per session
 
 TITLE_PROMPT = "STARTING LIKE A REAL PLAYER: this session begins on the game's TITLE screen. Click the button that starts a new game (e.g. Play), in the class selection click the class named {hero}, then confirm with the create/start button, accepting any difficulty or intro prompt that follows. Menus are operated by CLICKING their buttons (identify them in the zoom image, ZCLICK). Only once the hero stands in the town are you in the game."
 
@@ -345,16 +349,47 @@ def wait_world_live(game, timeout_s=25):
     return False
 
 
-_ARRIVAL = {"depth": None, "pos": None}
+_ARRIVAL = {"key": None, "pos": None}
+_SPAWN_LEVEL = [None]  # level the run started on (the town)
+
+
+def reset_arrival(reset_spawn=True):
+    """Forget the arrival tile (after a harness-led level switch); a fresh
+    run also forgets which level is the town."""
+    _ARRIVAL.update(key=None, pos=None)
+    if reset_spawn:
+        _SPAWN_LEVEL[0] = None
+
+
+def level_key(st):
+    return st.get("level_id") or f"depth:{st.get('depth')}"
 
 
 def _track_arrival(st):
-    """Remember the tile the hero appeared on when the depth last changed -
-    in the dungeon that is the STAIRS UP back to the previous level."""
-    depth, pos = st.get("depth"), (st.get("hero", {}) or {}).get("pos") or {}
-    if depth != _ARRIVAL["depth"]:
-        _ARRIVAL.update(depth=depth, pos=(pos.get("x"), pos.get("y")))
+    """Remember the tile the hero appeared on when the LEVEL last changed -
+    in the dungeon that is the STAIRS UP back to the previous level, in a
+    town building the door back to the town. Keyed on the level id, not the
+    depth: town interiors (library, shop, inn) share the town's depth 0."""
+    h = st.get("hero", {}) or {}
+    pos = h.get("pos") or {}
+    key = level_key(st)
+    if key != _ARRIVAL["key"]:
+        _ARRIVAL.update(key=key, pos=(pos.get("x"), pos.get("y")))
+    if _SPAWN_LEVEL[0] is None and st.get("level_id"):
+        # world_time may still read 0 on the tile the run started on
+        _SPAWN_LEVEL[0] = st["level_id"]
     return _ARRIVAL["pos"]
+
+
+def is_interior(st):
+    """A depth-0 level that is not the one the run started on = inside a
+    town building. long2 lesson: depth 0 reads as "town" to the model, so
+    it hunted the dungeon gate between the library bookshelves for 950
+    turns."""
+    if not st.get("level_id") or st.get("depth") != 0:
+        return False
+    _track_arrival(st)
+    return _SPAWN_LEVEL[0] is not None and st["level_id"] != _SPAWN_LEVEL[0]
 
 
 def on_stairs_up(st):
@@ -372,6 +407,9 @@ def guidance_target(st):
     has a single edge), the way up is the entrance and is not an exit."""
     lv = st.get("level") or {}
     depth = st.get("depth", -1)
+    if is_interior(st):
+        ax, ay = _track_arrival(st)
+        return (ax, ay, "door back to town") if ax is not None else None
     if isinstance(depth, int) and depth > 0:
         for e in sorted(lv.get("exits") or [], key=lambda e: e.get("index", 0)):
             if e.get("x", -1) >= 0:
@@ -407,6 +445,11 @@ def state_line(st):
     if on_stairs_up(st):
         parts.append("you are standing on the STAIRS UP (they lead back to "
                      "town) - walk off them, do NOT click here")
+    if is_interior(st):
+        parts.append(f"you are INSIDE A BUILDING (level {st.get('level_id')}), "
+                     f"NOT in the town - depth is 0 in every town interior. "
+                     f"The dungeon gate is not here: leave through the door "
+                     f"you came in by (see door back to town)")
     tgt = guidance_target(st)
     if tgt and pos.get("x", -1) >= 0:
         tx, ty, label = tgt
@@ -437,8 +480,12 @@ def state_line(st):
                         f"see in this direction (hero auto-walks around "
                         f"obstacles), then repeat after each arrival; keys "
                         f"{keys or 'W'} are for single-step fixes only")
-        parts.append(f"{label} (stairs down / way onward) ~{', '.join(comp)} "
-                     f"of you ({dist} tiles)")
+        if label == "door back to town":
+            what = ("step onto it to return to the town; if nothing happens, "
+                    "step off with one key and step on again")
+        else:
+            what = "stairs down / way onward"
+        parts.append(f"{label} ({what}) ~{', '.join(comp)} of you ({dist} tiles)")
     buffs = h.get("buffs") or []
     if buffs:
         parts.append("buffs=" + ",".join(str(b) for b in buffs))
@@ -495,6 +542,10 @@ def main():
     ap.add_argument("--effort", choices=["off", "low", "medium"],
                     help="reasoning effort (default off; required for models "
                          "whose thinking cannot be disabled, e.g. low)")
+    ap.add_argument("--start-in-level", default="",
+                    help="debug: as soon as the run is in the game, move the "
+                         "hero to this level id once (test a building/dungeon "
+                         "floor without waiting for the agent to find it)")
     ap.add_argument("--hint-exit", action="store_true",
                     help="guided descend: tell the model the primary exit cell "
                          "direction from game state (QA mode - drops pixels-only)")
@@ -604,6 +655,8 @@ def main():
             return
         game._get(f"/debug/start_game?class={args.hero}"
                   + (f"&seed={args.seed}" if args.seed else ""), timeout=60)
+        reset_arrival()
+        area.update(key=None, pos=None, turns=0, warned=0)
         time.sleep(6)
         wait_world_live(game)
 
@@ -685,6 +738,8 @@ def main():
         """Left a context: analyze the agent's own turns there (once per key
         per session) and merge the lessons into the shared store."""
         nonlocal hints_learned
+        if key in tainted:
+            return  # a visit spent stuck teaches nothing but the fixation
         # short visits (a dialog open for 2 turns) are not worth a call on
         # their own: their turns stay in the segment and the next closing of
         # the same window (or the end of the session) analyzes the whole
@@ -730,6 +785,75 @@ def main():
             return game._get("/debug/dump_init_state", timeout=8).json()
         except Exception:
             return {}
+
+    # long2 lesson: 950 turns camped on one bookshelf ladder. Count the
+    # turns spent inside a 3-tile radius of one spot; past STUCK_WARN the
+    # model is told outright that the spot is a dead end, and inside a
+    # town building the harness finally walks the hero out itself.
+    area = {"key": None, "pos": None, "turns": 0, "warned": 0}
+    unsticks = 0
+    tainted = set()  # context keys whose visit was a stuck one
+
+    def stuck_turn(st):
+        """-> STUCK text for the user message, or ''."""
+        nonlocal unsticks
+        if st.get("error"):
+            return ""
+        hpos0 = (st.get("hero", {}) or {}).get("pos") or {}
+        if hpos0.get("x", -1) < 0 or world_time <= 0:
+            return ""
+        here = (hpos0["x"], hpos0["y"])
+        key = level_key(st)
+        if (key != area["key"] or area["pos"] is None
+                or max(abs(here[0] - area["pos"][0]),
+                       abs(here[1] - area["pos"][1])) > 3):
+            area.update(key=key, pos=here, turns=0, warned=0)
+            return ""
+        area["turns"] += 1
+        if area["turns"] not in (STUCK_WARN, STUCK_LEAVE) and \
+                area["turns"] % STUCK_LEAVE:
+            return ""
+        tainted.add(key)
+        area["warned"] += 1
+        jlog({"step": step, "event": "stuck", "level": key, "tile": list(here),
+              "turns": area["turns"]})
+        print(f"[{step:4d}] STUCK {area['turns']} turns around {here} in {key}")
+        where = f"in level {key}"
+        if is_interior(st):
+            where = (f"inside the building {key} - the dungeon gate is "
+                     f"outside, in the town")
+        txt = (f"STUCK: your last {area['turns']} turns all happened within 3 "
+               f"tiles of tile ({here[0]},{here[1]}) {where}. Whatever you keep "
+               f"tapping here is decoration or unreachable - it will NEVER "
+               f"work, stop trying. Look at the GROUND-TRUTH STATE line and "
+               f"go where it points instead; do not write MEMOs about this spot.")
+        if is_interior(st) and area["turns"] >= STUCK_LEAVE:
+            if leave_building("stuck"):
+                unsticks += 1
+                txt += (" The harness has just moved your hero back to the "
+                        "town: you are outside now.")
+            area["turns"] = STUCK_WARN
+        return txt
+
+    def leave_building(reason):
+        """Town interior -> the town through /debug/go_to_level (RETURN
+        transition; descend_to refuses - a building has no exits in the
+        level graph). False when not inside a building or out of budget."""
+        try:
+            st0 = game.state()
+        except Exception:
+            return False
+        if not is_interior(st0) or unsticks >= MAX_UNSTICK:
+            return False
+        r = game._get(f"/debug/go_to_level?id={_SPAWN_LEVEL[0]}", timeout=60)
+        ok = '"success":true' in r.text
+        jlog({"step": step, "event": "unstick_travel", "reason": reason,
+              "from": st0.get("level_id"), "response": r.text[:200]})
+        print(f"[{step:4d}] leaving {st0.get('level_id')} ({reason}): {r.text[:80]}")
+        reset_arrival(reset_spawn=False)
+        time.sleep(3)
+        wait_world_live(game)
+        return ok
 
     def track_context(st):
         """-> the 'YOUR OWN HINTS' block for the current level + window."""
@@ -894,6 +1018,16 @@ def main():
                 print(f"[{step:4d}] TRUE stall (wt={world_time}, frames static) -> Esc poke #{stats['frozen_nudges']}")
                 time.sleep(1.0)
             if frozen_steps >= 25:
+                if args.from_title:
+                    # fresh_run is a no-op in from-title mode (long2: five
+                    # "restarts" changed nothing and still ended the session)
+                    jlog({"step": step, "event": "world_frozen",
+                          "world_time": world_time, "level": st.get("level_id")})
+                    print(f"[{step:4d}] world_time frozen at {world_time} "
+                          f"({st.get('level_id')}) - from-title mode, no restart")
+                    leave_building("world frozen")
+                    frozen_steps = 0
+                    continue
                 restarts += 1
                 jlog({"step": step, "event": "world_frozen_restart",
                       "world_time": world_time, "restarts": restarts})
@@ -909,6 +1043,7 @@ def main():
         # menu screens have no game state: their scene / window come from
         # the UI probe, so taps are judged there too
         ui_now = ui_state() if (st.get("error") and args.from_title) else {}
+        hpos = st.get("hero", {}).get("pos") or {}
         vs = {"scene": st.get("scene") or ui_now.get("scene") or "",
               "window": st.get("window") or ui_now.get("window") or "",
               "depth": depth if not st.get("error") else None,
@@ -927,6 +1062,20 @@ def main():
                 dead_taps.append(((a["x"], a["y"]), prev_act["where"]))
         elif kind:
             no_op_streak = 0
+
+        if args.start_in_level and world_time > 0:
+            lvl = args.start_in_level
+            args.start_in_level = ""
+            if st.get("level_id") != lvl:
+                r = game._get(f"/debug/descend_to?id={lvl}", timeout=60)
+                if '"success"' not in r.text:  # not an exit: force the switch
+                    r = game._get(f"/debug/go_to_level?id={lvl}", timeout=60)
+                jlog({"step": step, "event": "start_in_level", "response": r.text[:200]})
+                print(f"start in {lvl}: {r.text[:120]}")
+                reset_arrival(reset_spawn=False)
+                time.sleep(3)
+                wait_world_live(game)
+                continue
 
         stats["max_depth"] = max(stats["max_depth"], depth if isinstance(depth, int) else 0)
         if isinstance(depth, int) and depth >= 0:
@@ -990,6 +1139,10 @@ def main():
 
         hpos = st.get("hero", {}).get("pos") or {}
         state_txt = state_line(st)
+        _track_arrival(st)
+        stuck_txt = stuck_turn(st)
+        if stuck_txt and state_txt:
+            state_txt += " " + stuck_txt
         if state_txt:
             lw = st.get("level", {})
             state_txt += (f" Level size {lw.get('width')}x{lw.get('height')}.")
