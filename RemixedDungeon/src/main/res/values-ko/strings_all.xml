@@ -53,7 +53,7 @@
     <string name="AncientSpellBook_Info">무겁고 여행으로 닳은 책입니다. 제본은 놀이 만든 것이지만, 페이지는 아닙니다. 누가 썼든 부족들이 모르는 글자를 알았습니다.</string>
     <string name="AnesthesiaBuff_Info">통증을 느끼지 않으며 공격으로 깨어나지 않지만 여전히 피해를 입습니다.</string>
     <string name="AnesthesiaBuff_Name">Anesthesia</string>
-    <string name="Anesthesia_Cast">Menyebarkan bius</string>
+    <string name="Anesthesia_Cast">{0} 깊고 꿈 없는 잠에 빠진다.</string>
     <string name="Anesthesia_Info">대상에 깊고 부자연스러운 잠을 유도합니다. 가장 격렬한 공격으로도 이 잠에서 깨어나지 않습니다.</string>
     <string name="Anesthesia_Name">마취</string>
     <string name="Ankh_Info">영생을 상징하는 고대의 물건으로 소유자의 생명을 되살릴 수 있는 능력이 있습니다. 부활할 시 장착하지 않은 모든 아이템은 손실됩니다.</string>
@@ -2854,6 +2854,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

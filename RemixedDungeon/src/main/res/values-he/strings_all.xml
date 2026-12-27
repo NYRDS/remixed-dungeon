@@ -123,6 +123,7 @@
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">אין לי עניין בפשוטי עם כמוך!</string>
     <string name="BellaNPC_Name">בלה</string>
+    <string name="BellaNPC_No">לא, לא איתך</string>
     <string name="BishopNPC_Desc">בישוף הכנסייה הקדושה של סנטה אדון המעמקים</string>
     <string name="BishopNPC_Gender">masculine</string>
     <string name="BishopNPC_Name">הבישוף</string>
@@ -1960,6 +1961,7 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
