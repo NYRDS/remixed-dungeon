@@ -431,6 +431,9 @@ def main():
         with urllib.request.urlopen(
                 f"http://127.0.0.1:{port}/shots/de/portrait/WndQuest.png", timeout=10) as r:
             served, ctype = r.read(), r.headers.get("Content-Type")
+        check("picture boxes are placed against a definite-width picture",
+              "figure.shot img{display:block;width:22em;max-width:100%" in body
+              and '<span class=pic><img' in body, body[:60])
         check("the picture file is served",
               served == fake_png and ctype == "image/png", (ctype, served[:8]))
         st, _, body = get(port, "/shots/de/portrait/../site.py")

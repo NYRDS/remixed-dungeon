@@ -2353,7 +2353,10 @@ a.badge{{text-decoration:none;color:#222}}
   ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
   figure.shot{{display:inline-block;margin:.3em .6em .3em 0;max-width:100%;vertical-align:top}}
   figure.shot .pic{{position:relative;display:inline-block;max-width:100%;line-height:0}}
-  figure.shot img{{display:block;max-width:min(100%,22em);height:auto;image-rendering:pixelated;
+  /* the img's width is definite (22em, capped by the container): a bare
+     percentage max-width lets a shrink-to-fit wrapper grow to the picture's
+     INTRINSIC width and every box is then placed against the wrong width */
+  figure.shot img{{display:block;width:22em;max-width:100%;height:auto;image-rendering:pixelated;
   border:1px solid #272e39;border-radius:6px;background:#0b0e13}}
   figure.shot .hl{{position:absolute;border:2px solid #6cb2ee;border-radius:2px;
   box-shadow:0 0 0 1px #000;pointer-events:none}}
