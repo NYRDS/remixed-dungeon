@@ -1840,7 +1840,14 @@ def usage_block(store, key):
         link = source_link(store, r["file"], r["line"])
         snippet = esc(r["snippet"] or "")
         if kind in ("java", "lua", "res", "json"):
+            # an action id: the game shows the VALUE as the button's label
+            # (item windows look each action up as a string) - the call
+            # site reads like a constant and hides that
             ctx = ""
+            note = ""
+            if key.startswith("AC_"):
+                note = ('<br><span class=dim>this names an action; its text is the '
+                        'label of that action\'s button</span>')
             try:
                 c = json.loads(r["ctx"]) if r["ctx"] else None
             except ValueError:
@@ -1851,7 +1858,7 @@ def usage_block(store, key):
                          + [f'<span class=dim>{esc(ln) or "&nbsp;"}</span>' for ln in c.get("a", [])])
                 ctx = ("<details class=ctx><summary>context</summary><pre>"
                        + "\n".join(lines) + "</pre></details>")
-            out.append(f"<li>{link}<br><code>{snippet}</code>{ctx}</li>")
+            out.append(f"<li>{link}<br><code>{snippet}</code>{note}{ctx}</li>")
         elif kind == "definition":
             stem = os.path.basename(r["file"]).rsplit(".", 1)[0]
             out.append(f'<li class=dim>{USAGE_KIND_LABEL[kind]} {link} '

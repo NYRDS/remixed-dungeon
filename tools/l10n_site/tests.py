@@ -12,6 +12,7 @@ No network, no repo state touched. Wired into python-tests.yml.
 
 import hashlib
 import io
+import gzip
 import json
 import os
 import re
@@ -307,6 +308,9 @@ def main():
         payload = _b64.b64encode(open(usage_file, "rb").read()).decode()
         head = git_out = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
                                         capture_output=True, text=True).stdout.strip()
+        import gzip as _gz
+        check("source links point at a published commit",
+              json.load(_gz.open(usage_file, "rt"))["commit"] == head, head)
         st, _, body = get(port, "/api/usage_sync", {"payload": payload,
                                                     "token": vetted_token})
         check("usage sync needs maintainer",
@@ -319,6 +323,9 @@ def main():
 
         st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
         use = json.loads(body)["usage"]
+        st, _, body = get(port, "/unit", {"key": "AC_Kick", "lang": "de"})
+        check("an action id's page says its text is the button label",
+              "this names an action; its text is the label" in body)
         check("usage: direct site with context and source link",
               use and use[0]["kind"] == "java"
               and use[0]["ctx"]["b"] and "kick off a ledge" in use[0]["ctx"]["b"][-1]

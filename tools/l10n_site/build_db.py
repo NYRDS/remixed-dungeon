@@ -486,10 +486,28 @@ def entity_sprites(repo):
 def usage_payload(repo, all_keys=None):
     """The usage index of a checkout as the /api/usage_sync payload dict."""
     rows, stats = usage_rows(repo, all_keys or key_names(repo))
-    commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
-                            capture_output=True, text=True).stdout.strip()
-    return {"commit": commit, "stats": stats, "rows": rows,
+    return {"commit": published_commit(repo), "stats": stats, "rows": rows,
             "sprites": entity_sprites(repo)}
+
+
+def published_commit(repo):
+    """The commit source links point at - one that exists on the remote.
+    A checkout ahead of its remote (or rebased since) has hashes GitHub
+    does not know: every link would 404. Then the newest published
+    ancestor is used, with a warning; the lines may lag the checkout."""
+    def git(*a):
+        return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True)
+    head = git("rev-parse", "HEAD").stdout.strip()
+    for ref in ("@{upstream}", "origin/master", "origin/main"):
+        r = git("rev-parse", "--verify", "-q", ref)
+        remote = r.stdout.strip()
+        if remote and git("merge-base", "--is-ancestor", "HEAD", remote).returncode == 0:
+            return head
+        if remote and git("merge-base", "--is-ancestor", remote, "HEAD").returncode == 0:
+            print(f"warning: HEAD {head[:10]} is not on {ref}; source links "
+                  f"point at {remote[:10]} - push and resync", file=sys.stderr)
+            return remote
+    return head
 
 
 # one request line carries ~50 KB: a slice stays under this gzipped
