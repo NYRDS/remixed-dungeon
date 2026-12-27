@@ -1728,6 +1728,12 @@ def do_usage_sync(store, params, ident):
         rows = [(r[0], r[1], int(r[2]), (r[3] or "")[:200], r[4] or "java",
                  r[5] if isinstance(r[5], str) else (json.dumps(r[5]) if r[5] else None))
                 for r in snapshot.get("rows", [])]
+        sprites = []
+        for kind, png in (snapshot.get("sprites") or {}).items():
+            if 0 < len(png) < 400_000:
+                raw = base64.b64decode(png, validate=True)
+                if raw[:4] == b"\x89PNG":
+                    sprites.append((kind[:64], sqlite3.Binary(raw)))
     except Exception as e:
         raise ApiError(400, "bad_payload", f"cannot decode payload: {e}")
     commit = snapshot.get("commit", "")
@@ -1735,13 +1741,17 @@ def do_usage_sync(store, params, ident):
         migrate_usage_ctx(store, conn)
         conn.execute("DELETE FROM usage")
         conn.executemany("INSERT OR REPLACE INTO usage VALUES(?,?,?,?,?,?)", rows)
+        conn.execute("CREATE TABLE IF NOT EXISTS sprites(kind TEXT PRIMARY KEY, png BLOB)")
+        conn.execute("DELETE FROM sprites")
+        conn.executemany("INSERT OR REPLACE INTO sprites VALUES(?,?)", sprites)
         conn.execute("INSERT INTO meta(key,value) VALUES('usage_commit',?) "
                      "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (commit,))
         record_event(conn, "usage_sync", None, None,
                      ident["name"] if ident else "sync",
-                     {"commit": commit, "rows": len(rows), "stats": snapshot.get("stats")})
+                     {"commit": commit, "rows": len(rows), "sprites": len(sprites),
+                      "stats": snapshot.get("stats")})
     return {"synced": True, "commit": commit, "rows": len(rows),
-            "stats": snapshot.get("stats")}
+            "sprites": len(sprites), "stats": snapshot.get("stats")}
 
 
 def migrate_usage_ctx(store, conn=None):
@@ -1766,6 +1776,28 @@ def source_link(store, rel, line):
             f'target=_blank rel=noopener><code>{esc(label)}</code></a>')
 
 
+def entity_picture(store, key):
+    """<img> for the entity the key belongs to (its definition row names the
+    kind), when the sync carried a picture for it (snap-3xa).''"""
+    for r in store.q("SELECT file FROM usage WHERE key=? AND kind='definition' "
+                     "ORDER BY file LIMIT 6", key):
+        stem = os.path.basename(r["file"]).rsplit(".", 1)[0]
+        row = store.q1("SELECT png FROM sprites WHERE kind=?", stem)
+        if row and row["png"]:
+            return (f'<a href="/sprite?kind={quote(stem)}" class=ent title="the entity '
+                    f'{esc(stem)} in the game"><img src="/sprite?kind={quote(stem)}" '
+                    f'alt="picture of {esc(stem)} in the game"></a>')
+    return ""
+
+
+def serve_sprite(store, params):
+    """GET /sprite?kind= - the entity picture; an index is one commit."""
+    row = store.q1("SELECT png FROM sprites WHERE kind=?", (params.get("kind", "") or "")[:64])
+    if not row or not row["png"]:
+        raise ApiError(404, "no_sprite", "no picture for this entity")
+    return row["png"], "image/png"
+
+
 def usage_block(store, key):
     """The "usage in the game" list of the unit page: every call site with
     its surrounding lines, the entity conventions behind keys no text scan
@@ -1774,7 +1806,8 @@ def usage_block(store, key):
     if not rows:
         return ('<li class=dim>no reference found in the game\'s code - unused, '
                 'or assembled at runtime in a way the index does not know</li>'), 0
-    order = {"java": 0, "lua": 0, "res": 0, "array": 1, "convention": 2, "definition": 3}
+    order = {"java": 0, "lua": 0, "res": 0, "json": 0, "array": 1, "convention": 2,
+             "definition": 3}
     rows = sorted(rows, key=lambda r: (order.get(r["kind"], 9), r["file"], r["line"]))
     total, shown, files_seen, out = len(rows), 0, set(), []
     for r in rows:
@@ -1783,7 +1816,7 @@ def usage_block(store, key):
         kind = r["kind"] or "java"
         link = source_link(store, r["file"], r["line"])
         snippet = esc(r["snippet"] or "")
-        if kind in ("java", "lua", "res"):
+        if kind in ("java", "lua", "res", "json"):
             ctx = ""
             try:
                 c = json.loads(r["ctx"]) if r["ctx"] else None
@@ -2193,6 +2226,9 @@ a.badge{{text-decoration:none;color:#222}}
   ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
   ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.82em}}
   ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
+  a.ent{{float:right;margin:.2em 0 .4em .8em;line-height:0}}
+  a.ent img{{width:64px;height:64px;image-rendering:pixelated;background:#0b0e13;
+  border:1px solid #272e39;border-radius:6px;padding:6px}}
 }}
 </style></head><body>
 <nav><a href=/>locales</a><a href=/keys>keys</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
@@ -2938,7 +2974,7 @@ the Submit button appears below. The API door is
 {ref_blocks}
 </table>
 <h2>usage in the game{f' ({usage_n})' if usage_n else ''}</h2>
-<ul class=usage>{usage_html}</ul>
+{entity_picture(store, key)}<ul class=usage>{usage_html}</ul>
 {ctx_html}
 {gloss_hits}
 <h2>variants ({len(variants_of(store, key, lang))})</h2>
@@ -4675,6 +4711,9 @@ async def main():
         return h(page_activity(store, params, "html"))
     if path == "/glossary":
         return h(page_glossary(store, params))
+    if path == "/sprite":
+        png, ctype = serve_sprite(store, params)
+        return 200, ctype, png
     if path == "/about":
         return h(page_about(store, params))
     if path == "/help":

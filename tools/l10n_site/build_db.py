@@ -26,6 +26,7 @@ Usage:
 """
 
 import argparse
+import base64
 import gzip
 import hashlib
 import json
@@ -229,7 +230,11 @@ def _source_files(repo):
         for dirpath, _, names in os.walk(root):
             for n in names:
                 path = os.path.join(dirpath, n)
-                if not n.endswith((".java", ".lua")):
+                if n.endswith(".json") and os.sep + "assets" + os.sep in path:
+                    # the entity descriptors under the assets name strings
+                    if os.path.getsize(path) > 200_000:
+                        continue
+                elif not n.endswith((".java", ".lua")):
                     if not (n.endswith(".xml") and os.sep + "res" + os.sep in path
                             and not os.path.basename(dirpath).startswith("values")):
                         continue
@@ -264,6 +269,7 @@ def _kind_sites(files, kind):
 # belong to Char - a kind name is a compound (CagedKobold, Bat is found by
 # its own file in _kind_sites, never as a stripped head)
 COMPOUND = re.compile(r"[a-z][A-Z]")
+JSON_VALUE = re.compile(r""":\s*["']([A-Za-z][A-Za-z0-9_]*)["']""")
 
 
 def resolve_unseen(keys, files):
@@ -281,13 +287,20 @@ def resolve_unseen(keys, files):
                   is a known kind names the owner; the row says so honestly
     Returns {key: [(rel, line, snippet, kind)]}.
     """
-    concat = {}
+    wanted = set(keys)
+    concat, json_sites = {}, {}
     for rel, lines in files:
         if rel.endswith(".xml"):
             continue
         for i, text in enumerate(lines, 1):
             for m in CONCAT_LITERAL.finditer(text):
                 concat.setdefault(m.group(1), []).append((rel, i, text.strip()[:200]))
+        if rel.endswith(".json"):
+            # an entity descriptor that names this string: the mob/item
+            # json under the assets (mobsDesc/X.json "name": "X_Name")
+            for m in JSON_VALUE.finditer(text):
+                if m.group(1) in wanted and m.group(1) not in json_sites:
+                    json_sites[m.group(1)] = (rel, i, text.strip()[:200], "definition")
     # concat suffixes by length, longest first: _Name_Objective before _Name
     suffixes = sorted(concat, key=len, reverse=True)
     # runtime code first, and one site per file: two rows that say the
@@ -324,6 +337,9 @@ def resolve_unseen(keys, files):
     out = {}
     for key in keys:
         rows = []
+        if key in json_sites:
+            out[key] = [json_sites[key]]
+            continue
         m = re.match(r"^(.*)_(\d+(?:_\d+)*)$", key)
         if m and m.group(1) in base_sites:
             for rel, i, snippet in base_sites[m.group(1)][:5]:
@@ -365,7 +381,8 @@ def usage_rows(repo, all_keys):
     found = set()
     rows = []
     for rel, lines in files:
-        kind = "lua" if rel.endswith(".lua") else ("res" if rel.endswith(".xml") else "java")
+        kind = ("lua" if rel.endswith(".lua") else "res" if rel.endswith(".xml")
+                else "json" if rel.endswith(".json") else "java")
         for i, text in enumerate(lines, 1):
             if len(text) > 4000:
                 continue
@@ -386,12 +403,90 @@ def usage_rows(repo, all_keys):
     return rows, stats
 
 
+# ---------------------------------------------------------------- entity pictures
+ASSETS = os.path.join("RemixedDungeon", "src", "main", "assets")
+# lua item/spell defs give imageFile + a frame index into a 16x16 sheet
+LUA_SHEET_CELL = 16
+LUA_IMAGE = re.compile(r"""imageFile\s*=\s*["']([^"']+)["']""")
+LUA_INDEX = re.compile(r"""\bimage\s*=\s*(\d+)""")
+
+
+def _frame(sheet, fw, fh, index):
+    """Frame `index` of a row-major grid, the way TextureFilm reads it."""
+    cols = sheet.width // fw
+    x, y = (index % cols) * fw, (index // cols) * fh
+    return sheet.crop((x, y, x + fw, y + fh))
+
+
+def _png_bytes(img):
+    import io
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def entity_sprites(repo):
+    """kind -> the picture a player sees for it (base64 PNG), where the
+    assets state it outright (snap-3xa):
+      spritesDesc/<Kind>.json  the idle frame of the sheet it names
+      scripts/**/<Kind>.lua    imageFile + image (a 16x16 sheet cell)
+    Java atlas items (image = ITEMS_SWORDS + an index) are not resolved
+    here - they need a runtime render. Needs Pillow; without it: {}."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return {}
+    assets = os.path.join(repo, ASSETS)
+    out = {}
+    desc_dir = os.path.join(assets, "spritesDesc")
+    for n in sorted(os.listdir(desc_dir)) if os.path.isdir(desc_dir) else []:
+        if not n.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(desc_dir, n), encoding="utf-8") as f:
+                d = json.load(f)
+            tex = os.path.join(assets, d["texture"])
+            if not os.path.isfile(tex):
+                continue
+            with Image.open(tex) as sheet:
+                sheet = sheet.convert("RGBA")
+                frames = (d.get("idle") or {}).get("frames") or [0]
+                out[n[:-5]] = _png_bytes(_frame(sheet, d["width"], d["height"], frames[0]))
+        except Exception:
+            continue
+    for root in (os.path.join(repo, "scripts"),):
+        for dirpath, _, names in os.walk(root):
+            for n in names:
+                if not n.endswith(".lua") or n[:-4] in out:
+                    continue
+                path = os.path.join(dirpath, n)
+                try:
+                    with open(path, encoding="utf-8", errors="replace") as f:
+                        text = f.read()
+                    m = LUA_IMAGE.search(text)
+                    if not m:
+                        continue
+                    tex = os.path.join(assets, m.group(1))
+                    if not os.path.isfile(tex):
+                        continue
+                    index = LUA_INDEX.search(text)
+                    with Image.open(tex) as sheet:
+                        sheet = sheet.convert("RGBA")
+                        out[n[:-4]] = _png_bytes(_frame(
+                            sheet, LUA_SHEET_CELL, LUA_SHEET_CELL,
+                            int(index.group(1)) if index else 0))
+                except Exception:
+                    continue
+    return out
+
+
 def usage_payload(repo, all_keys=None):
     """The usage index of a checkout as the /api/usage_sync payload dict."""
     rows, stats = usage_rows(repo, all_keys or key_names(repo))
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
-    return {"commit": commit, "stats": stats, "rows": rows}
+    return {"commit": commit, "stats": stats, "rows": rows,
+            "sprites": entity_sprites(repo)}
 
 
 def key_names(repo):

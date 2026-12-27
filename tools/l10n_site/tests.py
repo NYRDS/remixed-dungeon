@@ -11,6 +11,7 @@ No network, no repo state touched. Wired into python-tests.yml.
 """
 
 import hashlib
+import io
 import json
 import os
 import re
@@ -129,6 +130,22 @@ def scratch_repo(tmp):
         f.write('public class Char { String g() { return get(getEntityKind() + "_Gender"); } }\n')
     with open(os.path.join(mobs, "Rat.lua"), "w") as f:
         f.write('return mob.init{}\n')
+    # the rat's picture, as the assets state it: a 2x1 sheet of 16x16 frames
+    sprites_desc = os.path.join(repo, "RemixedDungeon", "src", "main", "assets",
+                                "spritesDesc")
+    os.makedirs(sprites_desc, exist_ok=True)
+    with open(os.path.join(sprites_desc, "Rat.json"), "w") as f:
+        f.write('{"texture": "rat.png", "width": 16, "height": 16, '
+                '"idle": {"fps": 8, "looped": true, "frames": [1, 0]}}\n')
+    try:
+        from PIL import Image
+        sheet = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+        sheet.putpixel((20, 3), (255, 0, 0, 255))     # frame 1: the idle one
+        sheet.putpixel((4, 3), (0, 255, 0, 255))      # frame 0
+        sheet.save(os.path.join(repo, "RemixedDungeon", "src", "main", "assets",
+                                "rat.png"))
+    except ImportError:
+        pass
     return repo
 
 
@@ -308,7 +325,8 @@ def main():
         kinds = [(x["kind"], x["file"]) for x in json.loads(body)["usage"]]
         check("usage: convention + definition for a dynamic key",
               ("convention", "RemixedDungeon/src/main/java/Char.java") in kinds
-              and ("definition", "scripts/mobs/Rat.lua") in kinds, kinds)
+              # the descriptor that names the string wins over the kind's file
+              and any(k == "definition" and f.endswith("/Rat.json") for k, f in kinds), kinds)
         st, _, body = get(port, "/unit", {"key": "AC_Kick", "lang": "de"})
         check("unit page shows context + link",
               '<details class=ctx>' in body and f"/blob/{head}/" in body
@@ -320,6 +338,26 @@ def main():
         st, _, body = get(port, "/unit", {"key": "Sample_Plain", "lang": "de"})
         check("unit page: unreferenced key says so",
               "no reference found in the game" in body)
+        # the entity picture rides the same payload (snap-3xa)
+        st, hd, body = get(port, "/unit", {"key": "Rat_Gender", "lang": "de"})
+        has_img = '<img src="/sprite?kind=Rat"' in body
+        try:
+            from PIL import Image  # noqa: F401
+            want_img = True
+        except ImportError:
+            want_img = False
+        check("unit page shows the entity picture", has_img == want_img, has_img)
+        if has_img:
+            import urllib.request as _u
+            with _u.urlopen(f"http://127.0.0.1:{port}/sprite?kind=Rat", timeout=10) as r:
+                raw = r.read()
+                check("sprite endpoint serves a 16x16 PNG", raw[:4] == b"\x89PNG"
+                      and Image.open(io.BytesIO(raw)).size == (16, 16))
+            # the idle frame (index 1), not frame 0
+            px = Image.open(io.BytesIO(raw)).convert("RGBA").getpixel((4, 3))
+            check("sprite is the idle frame of the sheet", px[:3] == (255, 0, 0), px)
+        st, _, body = get(port, "/sprite?kind=NoSuch")
+        check("unknown entity has no picture", st == 404)
         st, _, body = get(port, "/api/usage_sync", {"payload": "!!!not-base64!!!",
                                                     "token": maint_token})
         check("usage sync refuses a bad payload",
