@@ -461,6 +461,7 @@
     <string name="FreezeGlobe_Info">מקפיא את הדמות שנבחרה, ומונע ממנה לבצע כל פעולה למשך זמן קצר.</string>
     <string name="FreezeGlobe_Name">הקפאה</string>
     <string name="FriedFish_Name">דג מטוגן</string>
+    <string name="FriedFish_Taste">טעים!</string>
     <string name="FrostArrow_Gender">feminine</string>
     <string name="FrostArrow_Name">חץ קרח</string>
     <string name="FrostAuraBuff_Name">הילת כפור</string>
@@ -1973,6 +1974,7 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

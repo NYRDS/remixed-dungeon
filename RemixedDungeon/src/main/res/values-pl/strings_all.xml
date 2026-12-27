@@ -3101,6 +3101,7 @@ remix.32.1\n
     <string name="WndTradeItem_SellN">Sprzedaj %1$d za %2$dzłota</string>
     <string name="WndTradeItem_Sold">Sprzedałes {0:obj} za {1}złota</string>
     <string name="WndTranslationLoad_Body">Tłumaczenie %s nie jest jeszcze zainstalowane. Gra używa języka angielskiego, dopóki nie zostanie załadowany pakiet tłumaczenia.</string>
+    <string name="WndTranslationLoad_Use">Użyj %s</string>
     <string name="WndWandmaker_Battle">Bojowy kostur</string>
     <string name="WndWandmaker_Farawell">Powodzenia w twej misji, %s!</string>
     <string name="WndWandmaker_Message">Och, widzę, że ci się udało! Mam nadzieję, że zdobycie tego nie przysporzyło ci wielu kłopotów. Jak obiecałem, możesz wybrać jeden z moich wysokiej jakości kosturów.</string>
@@ -3426,6 +3427,7 @@ remix.32.1\n
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 
