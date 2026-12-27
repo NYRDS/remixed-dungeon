@@ -217,6 +217,7 @@
     <string name="CagedKobold_Quest_End">أوه، شكراً لك، شكراً جزيلاً! كيف تمكنت من العثور على المفتاح؟ أنت... أنت دمرت السلاح؟! هذا أمر لا يصدق! تعلم، قلت إنني سأساعدك، وأعتقد أنني أعرف أفضل طريقة للقيام بذلك. سأبقى معك لفترة. * تحول الكوبولد المسجون إلى شمعة</string>
     <string name="Calm_Cast">{0} يهدأ.</string>
     <string name="Calm_Info">هناك العديد من المخلوقات الغاضبة حولنا، دعونا نساعدهم.</string>
+    <string name="Calm_Name">هدوء</string>
     <string name="CandleOfMindVision_Info">يبدو كشمعة عادية، ليس شيئاً تتوقع العثور عليه في زنزنة خطيرة. الغريب أنه دافئ جداً عند لمسه، رغم أنه لم يُشعل بعد.</string>
     <string name="CandleOfMindVision_Info_Exhausted">لقد احترقت الشمعة، ولم تعد تضيء عندما تمسك بها. يبدو أنه لا يمكنك استخدامها بعد الآن.</string>
     <string name="CandleOfMindVision_Info_Lighted">اشتعلت الشمعة في اللحظة التي أخرجتها فيها من حقيبتك. يصدر اللهب ضوءاً أرجوانياً خافتاً، وبينما تنظر من خلاله، تصبح جميع الوحوش القريبة مرئية لك.</string>
@@ -718,6 +719,7 @@
     <string name="Level_TileDefault">\?\?\?</string>
     <string name="Level_TileDescBarricade">الحاجز الخشبي مثبت بإحكام لكنه جف عبر السنين. هل قد يحترق؟</string>
     <string name="Level_TileDescChasm">لا تستطيع رؤية القاع.</string>
+    <string name="Level_TileDescEmbers">الجمر يغطي الأرض.</string>
     <string name="Level_TileDescHighGrass">النباتات الكثيفة تحجب الرؤية.</string>
     <string name="Level_TileDescInactiveTrap">لقد تم تفعيل الفخ من قبل وهو لم يعد خطيراً.</string>
     <string name="Level_TileDescLockedDoor">هذا الباب مغلق، تحتاج إلى مفتاح مطابق لفتحه.</string>
@@ -1694,6 +1696,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 
