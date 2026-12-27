@@ -1182,6 +1182,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="LibrarianQuest_1_Epilogue">*Halaman-halamannya berderak pecah satu per satu, dan rak itu mengembuskan uap pengap yang terkumpul selama seabad.*\nBagus sekali. Ini - dua gulungan kosong dari persediaanku sendiri, dan stylusnya: tuliskan gulungan kosong itu dengannya, dan kekuatan misterius akan menentukan mantra untukmu. Kertas murah, tetapi pengetahuan tidak. Kembalilah setelah debu mengendap... aku akan punya lebih banyak pekerjaan untukmu.</string>
     <string name="LibrarianQuest_1_Prologue">Oh! Pengunjung... Maafkan kekacauan ini. Aku penjaga perpustakaan ini, dan perpustakaan ini... sedang tidak sehat.\nSeparuh kodeks tua menyatu rapat: seorang alkemis dahulu memperlakukan rak-rak ini seperti rak ramuan, dan uapnya merekatkan halaman-halamannya. _Ramuan Pemurnian_ melarutkan kerak itu - tiga seharusnya cukup untuk rak pertama.\nDan satu peringatan: jangan menyiramkan ramuan _Ramuan Pengangkat_ ke mana-mana, apa pun warna yang dikatakannya - debunya akan melayang, bukan bersih. Bawakan aku ramuan pemurnian itu, dan aku akan membayarmu dengan gulungan kosong, cocok untuk stylus misterius.</string>
     <string name="LibrarianQuest_2_Prologue">Mau lagi? Ha! Bagus - aku tau aku suka sama kamu. Buku-buku yang selamat dari racun uap dibawa pergi: para cendekiawan menjatuhkannya ke kedalaman di bawah saluran air, dan rak-rak di sana menelan mereka utuh.\nIni - ambil monokel lamaku. Kenakan, pegang ke rak buku mana pun di sana... lensa melihat apa yang tersembunyi di balik buku-buku, dan rak yang diperiksa kadang memberikan kodeks. Bawakan aku _tiga kodeks_ dan aku akan tunjukkan seperti apa lensa asli.</string>
+    <string name="LibrarianQuest_3_Prologue">Penelitianku terhenti. Setiap jejak berakhir pada celah yang sama: sihir pertempuran lama, dan tidak ada satu halaman pun yang bertahan tentangnya.\nKecuali satu. Para dukun gnoll dari gua-gua mencuri _buku mantra_ dari seorang petualang yang tewas - aku telah melihat percikan yang muncul saat mereka tergagap-gagap, dan buku itu NYATA. Dapatkan itu kembali untukku. Sebagai gantinya: _Buku Pengetahuan_ milikku... dan jalan ke lantai atas, yang akan kubuka segelnya untukmu secara pribadi.</string>
     <string name="LibrarianQuest_4_Epilogue">*Dia membungkus buku itu dengan tiga kain, menutupnya dalam kotak besi, dan baru kemudian dia menghela napas.*\nSelesai. Kamu tidak tahu apa yang kau bawa - dan aku berniat mempertahankannya begitu. Ini: gulungan untuk senjatamu dan Tomoku. Sisa penelitianku... aku akan lakukan sendirian.\nDan pahlawan - jika kau pernah menemukan buku terikat tanah liat lain: bawalah ke siapa pun. Bakar itu.</string>
     <string name="LibrarianQuest_4_Retired">*Perpustakaan lebih sunyi sekarang. Meja yang kau kenal sudah bersih total; lampu lantai atas sudah mati.*\nUskup Agung sekarang memegang milikku. Baca dengan tenang, pahlawan — beberapa cerita berakhir lebih baik dari yang diperkirakan.</string>
     <string name="LibraryBook_Description">Buku ini sangat besar. Ini memiliki semua pengetahuan, yang petualang telah temukan di dalam dungeon.</string>
@@ -1476,6 +1477,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="PoisonBuff_Name">Keracunan</string>
     <string name="Poison_Death">Kamu mati karena keracunan...</string>
     <string name="Poison_Name">{0} berbisa</string>
+    <string name="PolishedMonocle_Name">monokel mengilap</string>
     <string name="PortalExit_Desc">Portal ini akan naik ke tingkat pertama %s .</string>
     <string name="PortalExit_Desc_IceCaves">Gua Es</string>
     <string name="PortalExit_Desc_Necropolis">pekuburan</string>
@@ -2841,6 +2843,8 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
+
 
 
 

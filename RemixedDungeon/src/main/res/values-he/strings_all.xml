@@ -1064,6 +1064,7 @@
     <string name="ScrollOfDomination_Info">גלילה זו תכופף את רצונו של יצור אחד בטווח ראייתך. היצור יילחם עבורך עד המוות.</string>
     <string name="ScrollOfDomination_Name">מגילת שליטה</string>
     <string name="ScrollOfIdentify_Info">חושף לצמיתות את כל הסודות של פריט בודד.</string>
+    <string name="ScrollOfIdentify_Info1">זהו %s</string>
     <string name="ScrollOfIdentify_Name">מגילת זיהוי</string>
     <string name="ScrollOfLullaby_Info1">המגילה משמיעה מנגינה מרגיעה.</string>
     <string name="ScrollOfLullaby_Info3">המגילה משמיעה מנגינה מרגיעה והמפלצות נרדמות!</string>
@@ -1272,6 +1273,7 @@
     <string name="TownPortal_Name">פורטל עירוני</string>
     <string name="TownScript_NeedWeapon">אני לא אלך לצינוק בידיים ריקות!\nאולי כדאי לבקר בחנות העירונית קודם?</string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
+    <string name="TownsfolkMovieNPC_Message">אתה מכיר את השירות המיוחד שמספק \&quot;בית הקולנוע\&quot;? חבל שהם מבקשים איזה דבר אקזוטי בשם \&quot;אינטרנט\&quot;. אפילו לא שמעתי על דבר כזה.</string>
     <string name="TownsfolkMovieNPC_Name">תושבי העיירה</string>
     <string name="TownsfolkNPC_Gender">masculine</string>
     <string name="TownsfolkNPC_Message1">אה! הרפתקן נוסף, איזה כיף! תדאג לשדוד כמה שיותר חפצים יקרים!</string>
@@ -1971,6 +1973,8 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
+
 
 
 
