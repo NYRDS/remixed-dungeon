@@ -1325,6 +1325,15 @@ def main():
         names = [t["name"] for t in body2["result"]["tools"]]
         check("mcp: comment_delete and my are tools", "comment_delete" in names and "my" in names)
 
+        # 10. the phone pass (qa round 14b): the locales table folds tight, the
+        # api names comment ids (comment_delete needs one)
+        st, _, body = get(port, "/")
+        check("locales table carries the compact class", 'class="stack loc"' in body or "class=stack loc" in body, body[body.find("<table"):body.find("<table")+60])
+        st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+        check("api comments carry their id", all("id" in c for c in json.loads(body)["comments"]))
+        st, _, body = get(port, "/work?lang=de&status=missing")
+        check("other tables stay plain stack", "class=stack loc" not in body and "class=stack" in body)
+
     finally:
         if proc:
             proc.terminate()

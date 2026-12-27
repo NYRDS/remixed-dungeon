@@ -51,7 +51,7 @@ import nlg_keys  # noqa: E402
 import checks    # noqa: E402
 import text_metrics  # noqa: E402
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 PAGE_SIZE = 50
 DB_TIMEOUT = 30.0
 
@@ -1988,7 +1988,10 @@ def stack_tables(body):
                 return f'<td data-label="{htmlescape_attr(lab)}"' + cm.group(1) + ">"
             return re.sub(r"<td([^>]*)>", cell, rm.group(0))
         out = re.sub(r"<tr[^>]*>.*?</tr>", row, tbl, flags=re.S)
-        return out.replace("<table", '<table class=stack', 1)
+        # the locales table (qa round 14b): its rows fold tighter on a phone
+        loc = " loc" if labels[:2] == ["locale", "units"] else ""
+        return out.replace("<table", '<table class="stack loc"' if loc else
+                           "<table class=stack", 1)
     return re.sub(r"<table[^>]*>.*?</table>", one, body, flags=re.S)
 
 
@@ -2016,8 +2019,8 @@ code,.mono{{font-family:monospace;font-size:.9em}}
 form.tx textarea{{width:100%}}
 .badge{{display:inline-block;border:1px solid #99a;padding:0 .4em;border-radius:6px;font-size:.8em}}
 nav a{{margin-right:.9em}}
-nav .who{{margin-right:.9em}}
-nav form{{display:inline}}
+nav .who{{margin-left:.9em;margin-right:.9em}}
+nav form{{display:inline-flex;align-items:center;gap:.3em}}
 form.vote{{display:inline;margin:0}}
 form.vote button{{font-size:.8em;padding:0 .4em}}
 button{{cursor:pointer}}
@@ -2032,7 +2035,9 @@ a.badge{{text-decoration:none;color:#222}}
 @media (max-width: 640px) {{
   body{{padding:.5em .6em;font-size:16px}}
   h1{{font-size:1.25em}}h2{{margin-top:1.1em}}
-  nav a{{padding:.3em 0}}
+  nav a{{padding:.45em 0}}
+  button, input[type=submit]{{min-height:40px;min-width:44px;font-size:16px;padding:.4em .9em}}
+  form.vote button{{font-size:15px;padding:.35em .8em;margin:.1em 0}}
   dl.terms dd{{margin-left:.6em}}
   .cards{{grid-template-columns:1fr}}
   table.stack, table.stack tbody{{display:block;width:100%}}
@@ -2041,12 +2046,18 @@ a.badge{{text-decoration:none;color:#222}}
   table.stack td{{display:block;border:0;padding:.1em 0;font-size:1em}}
   table.stack td[data-label]:not([data-label=""])::before{{content:attr(data-label) ": ";
     color:#777;font-size:.8em}}
+  /* the locale table is for scanning, not reading: the name on its own
+     line, the numbers inline (three lines per locale, not six) */
+  table.stack.loc tr{{padding:.3em 0}}
+  table.stack.loc td{{display:inline;border:0;padding:0 .9em 0 0;font-size:.95em}}
+  table.stack.loc td:first-child{{display:block}}
+  table.stack.loc td:first-child::before{{content:none}}
   table:not(.stack){{display:block;overflow-x:auto;max-width:100%}}
   table.src td{{display:table-cell;font-size:1em;padding:.2em .3em}}
   table.src td:first-child{{white-space:nowrap}}
-  nav a{{display:inline-block;margin:.15em .7em .15em 0}}
-  nav form{{display:block;margin:.2em 0 .3em}}
-  nav form input[name=q]{{width:calc(100% - 3.2em)}}
+  nav a{{display:inline-block;margin:.1em .8em .1em 0;padding:.35em 0}}
+  nav form{{display:flex;margin:.2em 0 .4em}}
+  nav form input[name=q]{{width:100%;min-width:0;flex:1}}
   form.filters input:not([type=checkbox]):not([type=submit]), form.filters select{{display:block;
     width:100%;box-sizing:border-box;margin:.15em 0 .5em}}
   form.filters input[type=submit]{{margin-top:.4em}}
@@ -4093,7 +4104,7 @@ def do_unit_api(store, params):
                          "source": v["source"], "git_commit": v["git_commit"],
                          "report": json.loads(v["report"]) if v["report"] else None,
                          "render": render_preview(store, key, lang, v["body"])})
-    comments = store.q("SELECT author, body, ts, deleted_ts, deleted_by FROM comments "
+    comments = store.q("SELECT id, author, body, ts, deleted_ts, deleted_by FROM comments "
                        "WHERE key=? AND lang=? "
                        "ORDER BY id DESC LIMIT 50", key, lang)
     # a tombstoned comment keeps its place, not its text
