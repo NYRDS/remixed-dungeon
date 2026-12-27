@@ -1143,6 +1143,7 @@
     <string name="Skeleton_Gender">masculine</string>
     <string name="Skeleton_Killed">נרצחת על ידי פיצוץ העצמות...</string>
     <string name="Skeleton_Name">שלד</string>
+    <string name="SleepBuff_Info">ישן לחלוטין.</string>
     <string name="SlowBuff_Name">מואט</string>
     <string name="SmashSpell_Name">מכת ריסוק</string>
     <string name="Snail_Desc">רכיכה קטנה זו גדלה לממדים ניכרים בזכות אכילת ביוב, אך היא עדיין איטית מאוד, מה שהופך אותה ליריבה קלה.</string>
@@ -1964,6 +1965,7 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

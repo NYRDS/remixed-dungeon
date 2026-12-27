@@ -1734,7 +1734,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="RottenRation_Name">썩은 비상 식량</string>
     <string name="RottingFist_Desc">고대 신의 썩어가는 주먹</string>
     <string name="RottingFist_Name">썩어가는 주먹</string>
-    <string name="RoyalShield_desc">Perisai kerajaan.</string>
+    <string name="RoyalShield_desc">온전한 금속 방패입니다. 무겁긴 하지만 최고의 보호력을 제공합니다.</string>
     <string name="RubyBow_Info">오직 최고의 궁수만이 루비 활을 이용할 수 있습니다. 활시위를 당기기 위해선 엄청난 힘이 필요하지만, 그렇게 발사된 화살 대부분은 적의 몸통에 바람구멍을 내어 버린다고 합니다.</string>
     <string name="RubyBow_Name">루비 활</string>
     <string name="RubyCrossbow_Info">이 무시무시한 무기는 확실히 드워프의 기술로 만들어진 걸작입니다.</string>
@@ -2854,6 +2854,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
 
 
 

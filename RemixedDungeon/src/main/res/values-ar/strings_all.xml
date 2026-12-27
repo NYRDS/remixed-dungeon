@@ -827,6 +827,7 @@
     <string name="Mods_AuthorEmail">بريد المؤلف الإلكتروني:</string>
     <string name="Mods_Disclaimer">يتم إنشاء المودات من قبل اللاعبين للاعبين.\n\nقد تغير المودات طريقة اللعب بطرق غير متوقعة أو غريبة، لقد تم تحذيرك!\n\nفريق NYRDS غير مسؤول بأي شكل من الأشكال عن محتوى المودات أو جودتها أو استقرارها.\n\nقم بتحميلها على مسؤوليتك الخاصة واستمتع!</string>
     <string name="Mods_RestartRequired">مطلوب إعادة تشغيل</string>
+    <string name="Monk_Defense">صدّ</string>
     <string name="Monk_Gender">masculine</string>
     <string name="Monk_Name">راهب قزم</string>
     <string name="Mushroom_Eat_Message">هذا الفطر طعمه غريب!</string>
@@ -1687,6 +1688,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
