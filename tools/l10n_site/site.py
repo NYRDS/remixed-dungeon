@@ -275,8 +275,9 @@ def session_chip():
     if not s:
         return "<a href=/identity>sign in</a>"
     name, standing = s
-    return (f'<span class=who>you are <b>{esc(name)}</b> <span class=rt>{esc(standing)}</span>'
-            f' · <a href=/my>my work</a> · <a href=/identity?signout=1>sign out</a></span>')
+    return (f'<span class=who><span>you are <b>{esc(name)}</b> '
+            f'<span class=rt>{esc(standing)}</span></span>'
+            f'<a href=/my>my work</a><a href=/identity?signout=1>sign out</a></span>')
 
 
 def require_identity(store, params, headers):
@@ -2019,7 +2020,9 @@ code,.mono{{font-family:monospace;font-size:.9em}}
 form.tx textarea{{width:100%}}
 .badge{{display:inline-block;border:1px solid #99a;padding:0 .4em;border-radius:6px;font-size:.8em}}
 nav a{{margin-right:.9em}}
-nav .who{{margin-left:.9em;margin-right:.9em}}
+/* the session chip wraps by gap, not by dot characters (a dot dangling
+   at a line end reads as a broken link on a phone) */
+nav .who{{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15em .9em;margin-left:.9em}}
 nav form{{display:inline-flex;align-items:center;gap:.3em}}
 form.vote{{display:inline;margin:0}}
 form.vote button{{font-size:.8em;padding:0 .4em}}
