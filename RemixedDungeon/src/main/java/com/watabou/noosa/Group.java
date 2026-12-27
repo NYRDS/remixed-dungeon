@@ -4,6 +4,7 @@ package com.watabou.noosa;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import com.nyrds.LuaInterface;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
 
@@ -93,6 +94,7 @@ public class Group extends Gizmo {
 		super.kill();
 	}
 
+	@LuaInterface
 	public Gizmo add(Gizmo g) {
 
 		if (g.getParent() == this) {

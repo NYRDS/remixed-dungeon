@@ -718,6 +718,7 @@ public class ScriptedWindow extends Window {
     private boolean overflowLogged;
 
     @Override
+    @LuaInterface
     public void hide() {
         if (shown) {
             shown = false;

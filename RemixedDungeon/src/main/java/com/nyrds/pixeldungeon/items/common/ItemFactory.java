@@ -308,6 +308,7 @@ public class ItemFactory {
      * {@code instanceof Carcass}): "Carcass" itself and every
      * "Carcass of <mobKind>" composite.
      */
+    @LuaInterface
     public static boolean isCarcass(@NotNull Item item) {
         return item.getEntityKind().startsWith(CARCASS);
     }

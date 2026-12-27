@@ -764,7 +764,11 @@ local function handleWindow(hero)
         return false
     end
 
-    local wndClass = tostring(activeWindow:getClass())
+    -- tostring(gizmo) carries the java class name (LuaUserdata.tojstring ->
+    -- String.valueOf -> toString) WITHOUT the TeaVM reflection map, which
+    -- never exposes java.lang.Object.getClass - :getClass() was a nil-call
+    -- on web every bot step
+    local wndClass = tostring(activeWindow)
 
     if wndClass:match('CellSelector') then
         --RPD.debug("cell selector: %s", wndClass)
@@ -772,7 +776,7 @@ local function handleWindow(hero)
         if not activeWindow then
             return false
         end
-        wndClass = tostring(activeWindow:getClass())
+        wndClass = tostring(activeWindow)
     end
 
     track("windows", wndClass)

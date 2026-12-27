@@ -13,6 +13,75 @@ the running state doc.
 Serving setup: `python3 RemixedDungeonHtml/make_webapp.py --skip-build` then
 `python3 RemixedDungeonHtml/serve.py --port 8081` → http://127.0.0.1:8081
 
+## Session 20 (2026-12-27): full QA round - build fixed, session-19 blocker GONE, six reflection holes closed, auto test green
+
+**Build was RED at compile**: the l10n text-metrics round added
+`StringsManager.keys()/keyOf()` to the desktop/android twins only; main-source
+`TextMetricsDump`/`UiAudit` call them, so the html source set no longer
+compiled. Ported the two methods into the html `StringsManager`. (The first
+build attempt also printed 100 bogus `val`-inference errors in Dungeon.java -
+javac cascade from the same broken run, not a real defect.)
+
+**Session 19's "newgame dies in InterlevelScene io error" is GONE at HEAD**
+(teavm015 battery PASS: boot → newgame → GameScene → 12-strike fight → save →
+continue). Fixed somewhere in the ~40 commits since 12-20; no session-19
+follow-up was needed.
+
+**Unexposed-java sweep (bd aehq CLOSED, m4xm filed for leftovers).** Method:
+a temporary "RDPROBE" patch into the served teavm-app.js logging every
+JavaClass.getMethod miss (decode LuaString via $m_bytes/$m_offset/$m_length),
+then reading the console during a levelsTest bot run. Found and fixed:
+- `ItemFactory.isCarcass` + `CustomItem.runScriptInt` - no @LuaInterface
+  (alchemy.lua:295 "attempt to call a nil value"; luaj attributed the
+  runScriptInt nil-call inside the if-statement to the if-line 295)
+- `Group.add` - the aehq interlevelScene.lua:20 nil symbol
+- `ScriptedWindow.hide` - bot could not dismiss scripted windows
+- `Journal.Feature`, `MobItemAi.Context` - inner enums: luaj resolves inner
+  classes via Class.forName(binaryName+$member) which needs the map; both were
+  absent (wells of health/awareness, mob AI item use degraded). Annotation on
+  the enum puts it into lua-interface-map.json → findable + fields/methods
+  served. NOTE: RDPROBE still logs one miss line for these (the METHOD phase
+  logs before the field/inner-class fallback resolves them) - a miss line is
+  not proof of breakage; judge by actual lua exceptions.
+- lua-side: autoTestAi + Disarm used `tostring(x:getClass())` -
+  java.lang.Object.getClass is never in the map; plain `tostring(obj)` carries
+  the class name via LuaUserdata.tojstring → String.valueOf without reflection.
+- **StackTracePlus source-open cache**: every lua error traceback io.open'd
+  each frame's source; on web that ALWAYS fails → one error produced 17+
+  FileNotFoundException lines. Now cached per source, silent on failure. This
+  flood was also THE perf bug: 7-min levelsTest soak went 10.1 → 33.1 fps avg
+  (headless swiftshader; real GL is at vsync cap).
+Net: 0 lua exceptions per 60s of bot play (was ~94 + ~190 io-error log lines).
+Residual one-off misses (Chess/Librarian iterator, Text text/color, equipBadge)
+- bd m4xm.
+
+**Built-in lua auto test on web**: new
+`scripts/stuff/htmlport/autotest_web.js` - boots the game, enables LEVELS_TEST
+via the AboutScene easter egg (11 taps on the NYRDIE mascot - the icon sits at
+canvas (407,54) on the 800x480 landscape title; found by cropping and
+vision-measuring the sprite bbox after frame-diff proved ambiguous - the Archs
+background animates across the whole frame), Escape back to TitleScene, and
+the bot self-starts a run. Soak monitor samples scene transitions/fps/heap.
+7-min soak: 1 hop, raf loop alive (err 0), heap settles 261MB (534MB transient
+spike at level-gen). jsErr ring noise during play is CATCH-noise
+(tilePropertyByCell's JSONArray[-1] is caught → return null; platform-neutral).
+
+**PWA/portrait**: pwa_matrix ALL PASS (A: 11 files mirrored to IDB + SW
+registered; B: LS-wipe → merged=4 healed=4; C: portrait→landscape rotate +
+scene restart; D: offline boot), device_matrix ALL PASS (iPhone 15/Pixel 5/
+iPad Mini portrait+landscape canvas-fill + coarse-pointer + Pixel 7 touch
+flow). Portrait visual QA (412x915@2x phone viewport, clean shots - the
+?debug=1 overlay itself clips at phone edges, QA-only artifact): status top /
+toolbar bottom, no overlaps, no glyph garbling; the two vision-flagged
+"clippings" (version text, bag button) were pixel-disproven (819/824 px; bag
+fully drawn with edge gap).
+
+Tooling notes: make_webapp.py no longer warns on Long_fromNumber (fork picked
+up the NaN/clamp fix upstream). qa_err_probe.js captures console during a bot
+run; qa_portrait_shots.js captures clean portrait/rotate shots. QA env unchanged:
+/home/mike/.local/bin/node + NODE_PATH=/tmp/rd-html-test/node_modules +
+PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome; serve 8081 via serve.py.
+
 ## Session 19 (2026-12-20): master cannot start a game - one blocker fixed, one open
 
 `scripts/stuff/htmlport/teavm015_check.js` against a fresh build of master

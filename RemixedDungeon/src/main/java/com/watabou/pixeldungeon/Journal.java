@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 public class Journal {
 
 	@Deprecated
+	@LuaInterface
 	public enum Feature {
 		WELL_OF_HEALTH			(StringsManager.getVar(R.string.Journal_WellHealt)),
 		WELL_OF_AWARENESS		(StringsManager.getVar(R.string.Journal_WellAwareness)),

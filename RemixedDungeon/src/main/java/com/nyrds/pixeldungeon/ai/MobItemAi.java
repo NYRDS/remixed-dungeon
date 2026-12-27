@@ -21,6 +21,7 @@ import java.util.ArrayList;
 
 public class MobItemAi {
 
+    @LuaInterface
     public enum Context {
         COMBAT,
         FLEEING,

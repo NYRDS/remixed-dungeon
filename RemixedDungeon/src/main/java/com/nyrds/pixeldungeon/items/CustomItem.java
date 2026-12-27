@@ -2,6 +2,7 @@ package com.nyrds.pixeldungeon.items;
 
 import androidx.annotation.Keep;
 import com.nyrds.Packable;
+import com.nyrds.LuaInterface;
 import com.nyrds.lua.LuaEngine;
 import com.nyrds.pixeldungeon.items.artifacts.IActingItem;
 import com.nyrds.pixeldungeon.mechanics.CommonActions;
@@ -373,6 +374,7 @@ public class CustomItem extends EquipableItem implements IActingItem, Doom {
     }
 
     // value-returning sibling (Carcass upgradeMultiplier)
+    @LuaInterface
     public int runScriptInt(String fn, int defaultValue) {
         return script.runOptional(fn, defaultValue);
     }

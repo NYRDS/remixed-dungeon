@@ -54,6 +54,10 @@ LONG_FROM_NUMBER_DST = (
 def patch_teavm_js(js_text: str) -> str:
     if LONG_FROM_NUMBER_SRC in js_text:
         js_text = js_text.replace(LONG_FROM_NUMBER_SRC, LONG_FROM_NUMBER_DST)
+    elif "val !== val ? BigInt(0)" in js_text:
+        # the fork picked up the NaN/clamp guard upstream (formatting differs
+        # from LONG_FROM_NUMBER_DST but the semantics match)
+        pass
     else:
         print("warning: Long_fromNumber pattern not found - runtime patch skipped")
     js_text = patch_tea_input_coords(js_text)

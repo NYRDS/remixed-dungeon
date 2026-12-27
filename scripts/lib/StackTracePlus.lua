@@ -15,6 +15,12 @@ local string_gmatch = string.gmatch
 local string_sub = string.sub
 local table_concat = table.concat
 
+-- GuessFunctionName source-open caches: sources io.open failed on (never
+-- succeeds on TeaVM) and successfully opened file handles, keyed by the
+-- "@file" source string
+local sourceOpenFailed = {}
+local sourceOpenOk = {}
+
 local _M = {
 	max_tb_output_len = 70	-- controls the maximum length of the 'stringified' table before cutting with ' (more...)'
 }
@@ -139,17 +145,28 @@ end
 local function GuessFunctionName(info)
 	--print("guessing function name")
 	if type(info.source) == "string" and info.source:sub(1,1) == "@" then
-		local file, err = io_open(info.source:sub(2), "r")
-		if not file then
-			print("file not found: "..tostring(err))	-- whoops!
+		-- sources that failed to open once (all of them on TeaVM, where io.open
+		-- can't reach asset-relative script paths) are cached - without the
+		-- cache every traceback re-floods io.open with FileNotFoundException
+		-- and prints one line per frame
+		if sourceOpenFailed[info.source] then
 			return "?"
+		end
+		local file = sourceOpenOk[info.source]
+		if not file then
+			local err
+			file, err = io_open(info.source:sub(2), "r")
+			if not file then
+				sourceOpenFailed[info.source] = true
+				return "?"
+			end
+			sourceOpenOk[info.source] = file
 		end
 		local line
 		for i = 1, info.linedefined do
 			line = file:read("*l")
 		end
 		if not line then
-			print("line not found")	-- whoops!
 			return "?"
 		end
 		return ParseLine(line)

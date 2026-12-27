@@ -19,7 +19,9 @@ return trap.init(function(cell, char, data)
     local items = { "weapon", "armor", "leftHand", "ring1", "ring2" }
 
     local function removeItemFromHero(item)
-        if item and not ( string.len(notRemoveClass) > 0 and string.match(tostring(item:getClass()), notRemoveClass) ) then
+        -- tostring(item) carries the java class name without the TeaVM
+        -- reflection map (getClass is not exposed there - nil-call on web)
+        if item and not ( string.len(notRemoveClass) > 0 and string.match(tostring(item), notRemoveClass) ) then
             item:removeItemFrom(hero)
             local cellToDrop = level:getEmptyCellNextTo(cell)
 
