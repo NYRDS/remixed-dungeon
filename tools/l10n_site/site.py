@@ -68,7 +68,7 @@ VANDALISM_COST = 10
 
 RATE_LIMITS = {          # per identity (or ip), per hour
     "propose": 30, "propose_dry": 300, "vote": 120, "comment": 30,
-    "identity": 5, "source_sync": 6, "review": 600, "moderate": 120,
+    "identity": 5, "source_sync": 6, "usage_sync": 6, "review": 600, "moderate": 120,
     "spell": 600,
 }
 MAINTAINER_MULTIPLIER = 10
@@ -1694,6 +1694,125 @@ def render_preview(store, key, lang, text=None):
     return [{"sample": src, "args": "-", "finding": ""}]
 
 
+SOURCE_REPO = "https://github.com/NYRDS/remixed-dungeon"
+USAGE_KIND_LABEL = {
+    "convention": "every entity of this family gets this string the same way",
+    "definition": "the entity this string belongs to is defined in",
+    "array": "the game reads these as one array",
+}
+
+
+def usage_commit(store):
+    """The commit the usage index was taken at - what source links point to."""
+    r = store.q1("SELECT value FROM meta WHERE key='usage_commit'")
+    return r["value"] if r else None
+
+
+def do_usage_sync(store, params, ident):
+    """GET /api/usage_sync?payload=<gz json>&request_id  (maintainer or the
+    sync token) - replaces the call-site index with one built from a
+    checkout (build_db.py --usage-only). The live DB is never rebuilt, so
+    this is the only way usage follows the code (snap-843)."""
+    if ident is not None and not is_maintainer(store, ident):
+        raise ApiError(403, "not_maintainer", "usage sync is a maintainer action")
+    raw = params.get("payload", "")
+    if not raw:
+        raise ApiError(400, "missing_params", "payload required")
+    request_rate("usage_sync", ident, params.get("_ip", ""))
+    import base64
+    try:
+        blob = base64.b64decode(raw)
+        if params.get("encoding", "base64_gzip") == "base64_gzip":
+            blob = gzip.decompress(blob)
+        snapshot = json.loads(blob.decode("utf-8"))
+        rows = [(r[0], r[1], int(r[2]), (r[3] or "")[:200], r[4] or "java",
+                 r[5] if isinstance(r[5], str) else (json.dumps(r[5]) if r[5] else None))
+                for r in snapshot.get("rows", [])]
+    except Exception as e:
+        raise ApiError(400, "bad_payload", f"cannot decode payload: {e}")
+    commit = snapshot.get("commit", "")
+    with store.write() as conn:
+        migrate_usage_ctx(store, conn)
+        conn.execute("DELETE FROM usage")
+        conn.executemany("INSERT OR REPLACE INTO usage VALUES(?,?,?,?,?,?)", rows)
+        conn.execute("INSERT INTO meta(key,value) VALUES('usage_commit',?) "
+                     "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (commit,))
+        record_event(conn, "usage_sync", None, None,
+                     ident["name"] if ident else "sync",
+                     {"commit": commit, "rows": len(rows), "stats": snapshot.get("stats")})
+    return {"synced": True, "commit": commit, "rows": len(rows),
+            "stats": snapshot.get("stats")}
+
+
+def migrate_usage_ctx(store, conn=None):
+    """Databases built before the context column (snap-843) get it here.
+    Idempotent; pass a write transaction to run inside one."""
+    if conn is not None:
+        have = {r["name"] for r in conn.execute("PRAGMA table_info(usage)").fetchall()}
+        if "ctx" not in have:
+            conn.execute("ALTER TABLE usage ADD COLUMN ctx TEXT")
+        return
+    with store.write() as c:
+        migrate_usage_ctx(store, c)
+
+
+def source_link(store, rel, line):
+    """file:line as a link into the game repo at the indexed commit."""
+    label = f"{rel}:{line}"
+    sha = usage_commit(store)
+    if not sha or rel.startswith("/") or ".." in rel:
+        return f"<code>{esc(label)}</code>"
+    return (f'<a href="{SOURCE_REPO}/blob/{esc(sha)}/{esc(rel)}#L{int(line)}" '
+            f'target=_blank rel=noopener><code>{esc(label)}</code></a>')
+
+
+def usage_block(store, key):
+    """The "usage in the game" list of the unit page: every call site with
+    its surrounding lines, the entity conventions behind keys no text scan
+    sees, and an honest line for a key nothing references."""
+    rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file, line LIMIT 200", key)
+    if not rows:
+        return ('<li class=dim>no reference found in the game\'s code - unused, '
+                'or assembled at runtime in a way the index does not know</li>'), 0
+    order = {"java": 0, "lua": 0, "res": 0, "array": 1, "convention": 2, "definition": 3}
+    rows = sorted(rows, key=lambda r: (order.get(r["kind"], 9), r["file"], r["line"]))
+    total, shown, files_seen, out = len(rows), 0, set(), []
+    for r in rows:
+        if shown >= 25:
+            break
+        kind = r["kind"] or "java"
+        link = source_link(store, r["file"], r["line"])
+        snippet = esc(r["snippet"] or "")
+        if kind in ("java", "lua", "res"):
+            ctx = ""
+            try:
+                c = json.loads(r["ctx"]) if r["ctx"] else None
+            except ValueError:
+                c = None
+            if c and (c.get("b") or c.get("a")):
+                lines = ([f'<span class=dim>{esc(ln) or "&nbsp;"}</span>' for ln in c.get("b", [])]
+                         + [f"<mark>{snippet or '&nbsp;'}</mark>"]
+                         + [f'<span class=dim>{esc(ln) or "&nbsp;"}</span>' for ln in c.get("a", [])])
+                ctx = ("<details class=ctx><summary>context</summary><pre>"
+                       + "\n".join(lines) + "</pre></details>")
+            out.append(f"<li>{link}<br><code>{snippet}</code>{ctx}</li>")
+        elif kind == "definition":
+            stem = os.path.basename(r["file"]).rsplit(".", 1)[0]
+            out.append(f'<li class=dim>{USAGE_KIND_LABEL[kind]} {link} '
+                       f'(<code>{esc(stem)}</code>)</li>')
+        else:
+            # one row per site: the index already keeps one site per file
+            if (kind, r["file"]) in files_seen:
+                continue
+            files_seen.add((kind, r["file"]))
+            out.append(f'<li class=dim>{USAGE_KIND_LABEL[kind]}: {link}<br>'
+                       f'<code>{snippet}</code></li>')
+        shown += 1
+    if total > shown:
+        out.append(f'<li class=dim>+{total - shown} more sites in the index</li>')
+    return "".join(out), total
+
+
 def do_render(store, params):
     """GET /api/render?key&lang[&ref][&text] - the preview sentences of the
     accepted text, a candidate text, and every challenger."""
@@ -2070,6 +2189,10 @@ a.badge{{text-decoration:none;color:#222}}
   li{{overflow-wrap:anywhere}}
   code{{word-break:break-all}}
   pre{{overflow-x:auto}}
+  ul.usage li{{margin:.35em 0}}
+  ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
+  ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.82em}}
+  ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
 }}
 </style></head><body>
 <nav><a href=/>locales</a><a href=/keys>keys</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
@@ -2466,15 +2589,8 @@ def page_unit(store, params, ident):
         ref_blocks += (f"<tr><td><a href='?key={quote(key)}&lang={lang}&ref={rl}'>{rl}</a>"
                        f"{warn}</td><td{rtl_cls}>{esc(rt or '(missing)')}</td></tr>")
 
-    # layer 1: usage
-    usage_rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file LIMIT 12", key)
-    usage_html = ""
-    for us in usage_rows:
-        usage_html += (f"<li><code>{esc(us['file'])}:{us['line']}</code><br>"
-                       f"<span class=mono>{esc(us['snippet'])}</span></li>")
-    if not usage_html:
-        usage_html = "<li class=dim>no static call site (dynamic id?)</li>"
-
+    # layer 1: usage (sites, context, the conventions behind dynamic keys)
+    usage_html, usage_n = usage_block(store, key)
     # glossary hits: shared terminology appearing in this string
     # (bd rwsc: the glossary must be reachable where translators work)
     gloss_hits = ""
@@ -2821,8 +2937,8 @@ the Submit button appears below. The API door is
 <tr><th>en (source)</th><td><span class=en>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}</td></tr>
 {ref_blocks}
 </table>
-<h2>usage in the game</h2>
-<ul>{usage_html}</ul>
+<h2>usage in the game{f' ({usage_n})' if usage_n else ''}</h2>
+<ul class=usage>{usage_html}</ul>
 {ctx_html}
 {gloss_hits}
 <h2>variants ({len(variants_of(store, key, lang))})</h2>
@@ -3184,6 +3300,12 @@ def event_words(kind, data_json, key=None):
         return (f"git {str(d.get('commit', ''))[:10]}: {d.get('changed_en', 0)} EN changed,"
                 f" {d.get('new', 0)} new, {d.get('removed', 0)} removed,"
                 f" {d.get('stale_marked', 0)} marked stale")
+    if kind == "usage_sync":
+        st = d.get("stats") or {}
+        return (f"call-site index at {str(d.get('commit', ''))[:10]}: {d.get('rows', 0)} rows"
+                f" ({st.get('direct', 0)} keys with direct sites,"
+                f" {st.get('resolved', 0)} resolved by convention,"
+                f" {st.get('unresolved', 0)} unreferenced)")
     if kind == "git_diverge":
         keys = d.get("diverged_keys") or []
         n = d.get("diverged_units", len(keys))
@@ -3742,6 +3864,8 @@ the person-conjugating languages) - the rest are covered.
 - GET /api/glossary?term=&lang=&definition= (maintainer) - fill the glossary;
   GET /api/terminology?lang= reads it.
 - GET /api/export_state (maintainer) - the accepted state for the exporter.
+- GET /api/usage_sync (maintainer) - replace the call-site index (a
+  build_db.py --usage-only payload); source links and the usage list follow it.
 - /api/work responses carry `total` and `has_more`; `limit` caps at 200
   per page (paginate with `offset`).
 - A no-op proposal (identical to the accepted text) is refused on a real
@@ -3814,7 +3938,7 @@ tools/call - or the bare method names as an alias).
 game context of each key's shape) - the queues show only work, the keys
 index shows everything.
 Maintainer doors: /api/review, /api/moderate, /api/glossary, /api/budget,
-/api/export_state. The full loop is documented in /llms.txt.
+/api/usage_sync, /api/export_state. The full loop is documented in /llms.txt.
 """
 
 OPENAPI = {
@@ -4097,8 +4221,13 @@ def do_unit_api(store, params):
     blocked_by_source = bool(en_u and (en_u["accepted"] is None or
                                        en_u["status"] == "absent")) or \
         (en_text is not None and en_text.strip() == "")
-    usage = store.q("SELECT file, line, snippet, kind FROM usage WHERE key=? "
-                    "ORDER BY file LIMIT 12", key)
+    usage = [dict(file=r["file"], line=r["line"], snippet=r["snippet"],
+                  kind=r["kind"] or "java",
+                  ctx=json.loads(r["ctx"]) if r["ctx"] else None,
+                  url=(f"{SOURCE_REPO}/blob/{usage_commit(store)}/{r['file']}#L{r['line']}"
+                       if usage_commit(store) else None))
+             for r in store.q("SELECT * FROM usage WHERE key=? "
+                              "ORDER BY file, line LIMIT 50", key)]
     variants = []
     for v in variants_of(store, key, lang):
         variants.append({"hash": v["hash"], "text": v["body"], "author": v["author"],
@@ -4453,6 +4582,9 @@ async def main():
         if ep == "source_sync":
             return j(with_idempotency(store, params, ident,
                                       lambda: do_source_sync(store, params, ident)))
+        if ep == "usage_sync":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_usage_sync(store, params, ident)))
         if ep == "spell_queue":
             ident_r = require_identity(store, params, handler.headers)
             if not is_maintainer(store, ident_r):
@@ -4977,6 +5109,9 @@ MCP_TOOLS = [
                                         "request_id", "token"]),
     _tool("source_sync", "Maintainer: the git->site snapshot (gz+base64 "
           "payload).", ["payload"], ["encoding", "request_id", "token"]),
+    _tool("usage_sync", "Maintainer: replace the call-site index with one "
+          "built from a checkout (build_db.py --usage-only, gz+base64 "
+          "payload).", ["payload"], ["encoding", "request_id", "token"]),
 ]
 
 
@@ -5081,6 +5216,9 @@ def mcp_tool(store, name, params, ident, handler):
     if name == "source_sync":
         return with_idempotency(store, params, ident,
                                 lambda: do_source_sync(store, params, ident))
+    if name == "usage_sync":
+        return with_idempotency(store, params, ident,
+                                lambda: do_usage_sync(store, params, ident))
     if name in ("spell_queue", "spell_report"):
         raise ApiError(403, "worker_door",
                        "the spell worker's door is /api/" + name + " (GET)")
@@ -5213,6 +5351,7 @@ def main():
     migrate_agreement_profile(store)
     migrate_role_profile(store)
     migrate_addressee(store)
+    migrate_usage_ctx(store)
     # keys imported before the rule carry a derived budget on gender tokens
     with store.write() as mc:
         mc.execute(

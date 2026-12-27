@@ -110,11 +110,25 @@ def scratch_repo(tmp):
     src = os.path.join(repo, "RemixedDungeon", "src", "main", "java")
     os.makedirs(src, exist_ok=True)
     with open(os.path.join(src, "Game.java"), "w") as f:
-        f.write("public class Game { void x() { TXT(R.string.AC_Kick); } }\n")
+        # three lines around the call site: the usage view shows them
+        f.write("public class Game {\n"
+                "  void x() {\n"
+                "    // the kick off a ledge\n"
+                "    TXT(R.string.AC_Kick);\n"
+                "  }\n"
+                "}\n")
     scripts = os.path.join(repo, "scripts")
     os.makedirs(scripts, exist_ok=True)
     with open(os.path.join(scripts, "item.lua"), "w") as f:
         f.write('local K = "Rat_Name"\n')
+    # an entity convention the text scan cannot see: every mob's gender is
+    # read as <Kind>_Gender, and the mob is defined by its own file
+    mobs = os.path.join(scripts, "mobs")
+    os.makedirs(mobs, exist_ok=True)
+    with open(os.path.join(src, "Char.java"), "w") as f:
+        f.write('public class Char { String g() { return get(getEntityKind() + "_Gender"); } }\n')
+    with open(os.path.join(mobs, "Rat.lua"), "w") as f:
+        f.write('return mob.init{}\n')
     return repo
 
 
@@ -259,6 +273,57 @@ def main():
         check("unit en source", u["en"]["text"] == "{0} hit {1:obj}")
         check("unit budget", u["budget"]["limit"] is not None)
         check("unit usage from git history", u["history"]["variants"] >= 1)
+
+        # ---- usage index (snap-843): sync, context, conventions, links ----
+        st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
+        check("usage before sync: honest 'no reference'",
+              json.loads(body)["usage"] == [], body[:200])
+        usage_file = os.path.join(tmp, "usage.json.gz")
+        out = subprocess.run([sys.executable, os.path.join(HERE, "build_db.py"),
+                              repo, "--usage-only", "--out", usage_file],
+                             capture_output=True, text=True)
+        check("usage-only build runs", out.returncode == 0, out.stderr[-300:])
+        import base64 as _b64
+        payload = _b64.b64encode(open(usage_file, "rb").read()).decode()
+        head = git_out = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
+                                        capture_output=True, text=True).stdout.strip()
+        st, _, body = get(port, "/api/usage_sync", {"payload": payload,
+                                                    "token": vetted_token})
+        check("usage sync needs maintainer",
+              st == 403 and json.loads(body).get("error") == "not_maintainer", (st, body[:120]))
+        st, _, body = get(port, "/api/usage_sync", {"payload": payload,
+                                                    "token": maint_token})
+        us = json.loads(body)
+        check("usage sync by maintainer",
+              st == 200 and us.get("synced") and us.get("commit") == head, (st, body[:200]))
+
+        st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
+        use = json.loads(body)["usage"]
+        check("usage: direct site with context and source link",
+              use and use[0]["kind"] == "java"
+              and use[0]["ctx"]["b"] and "kick off a ledge" in use[0]["ctx"]["b"][-1]
+              and use[0]["url"].endswith(f"/{head}/RemixedDungeon/src/main/java/Game.java#L4"),
+              json.dumps(use)[:300])
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Gender", "lang": "de"})
+        kinds = [(x["kind"], x["file"]) for x in json.loads(body)["usage"]]
+        check("usage: convention + definition for a dynamic key",
+              ("convention", "RemixedDungeon/src/main/java/Char.java") in kinds
+              and ("definition", "scripts/mobs/Rat.lua") in kinds, kinds)
+        st, _, body = get(port, "/unit", {"key": "AC_Kick", "lang": "de"})
+        check("unit page shows context + link",
+              '<details class=ctx>' in body and f"/blob/{head}/" in body
+              and "<mark>TXT(R.string.AC_Kick);</mark>" in body, body[:100])
+        st, _, body = get(port, "/unit", {"key": "Rat_Gender", "lang": "de"})
+        check("unit page explains the convention",
+              "every entity of this family gets this string the same way" in body
+              and "the entity this string belongs to is defined in" in body)
+        st, _, body = get(port, "/unit", {"key": "Sample_Plain", "lang": "de"})
+        check("unit page: unreferenced key says so",
+              "no reference found in the game" in body)
+        st, _, body = get(port, "/api/usage_sync", {"payload": "!!!not-base64!!!",
+                                                    "token": maint_token})
+        check("usage sync refuses a bad payload",
+              st == 400 and json.loads(body).get("error") == "bad_payload", (st, body[:120]))
 
         st, _, body = get(port, "/unit", {"key": "Char_Hit", "lang": "de", "ref": "ru"})
         check("unit page html", st == 200 and "trifft" in body)

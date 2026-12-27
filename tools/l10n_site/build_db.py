@@ -10,6 +10,8 @@ Builds the SQLite database the site serves:
   families   nlg_keys.classify per key + the derived budget of its surface
              (bd 3w6j.1 v1: derived limits; declared overrides in budgets.json)
   usage      the layer-1 call-site index (bd 3w6j.9): one pass over java/lua
+             + the res xml, then a resolution pass for keys no text scan
+             can see (entity conventions, string arrays; snap-843)
   widths     the font-metrics table (bd 3w6j.1 v1: pixel_font.ttf at size 9)
 
 Run it on a full repo checkout (a git clone); the resulting DB is what gets
@@ -18,9 +20,13 @@ shipped to the site host - the host itself never needs the repo. Re-run with
 
 Usage:
   python3 tools/l10n_site/build_db.py <repo> <db> [--history N] [--quiet]
+  python3 tools/l10n_site/build_db.py <repo> --usage-only --out FILE.json.gz
+      the usage index alone, gzipped, for /api/usage_sync (the live DB is
+      never rebuilt - a rebuilt DB has no votes)
 """
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -91,7 +97,7 @@ CREATE TABLE IF NOT EXISTS comments(
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts INT, key TEXT, lang TEXT,
   author TEXT, body TEXT, deleted_ts INT, deleted_by TEXT);
 CREATE TABLE IF NOT EXISTS usage(
-  key TEXT, file TEXT, line INT, snippet TEXT, kind TEXT,
+  key TEXT, file TEXT, line INT, snippet TEXT, kind TEXT, ctx TEXT,
   PRIMARY KEY(key, file, line)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS char_widths(cp INTEGER PRIMARY KEY, px REAL);
 CREATE TABLE IF NOT EXISTS request_ids(
@@ -187,52 +193,225 @@ def git_history(repo, rel_path, max_depth):
 
 
 # ---------------------------------------------------------------- usage index
-def build_usage(conn, repo, all_keys):
-    """One pass over java/lua sources: key -> call sites (bd 3w6j.9 layer 1)."""
-    roots = [os.path.join(repo, "RemixedDungeon", "src"),
-             os.path.join(repo, "scripts")]  # assets/scripts is a symlink here
-    files = []
-    for root in roots:
+# How many lines either side of a call site the unit page shows (snap-843)
+USAGE_CONTEXT = 2
+
+USAGE_ROOTS = [("RemixedDungeon", "src", "main", "res"),
+               ("RemixedDungeon", "src", "android", "res"),
+               ("RemixedDungeon", "src")]
+
+# a string literal that is CONCATENATED onto something: getEntityKind() +
+# "_Name", kind .. "_Txt". The literal's suffix is the convention every
+# entity of that family follows - the call site of keys the text scan
+# cannot see (bd snap-843: 1293 of 2938 keys had no static call site)
+CONCAT_LITERAL = re.compile(r"""(?:\+\s*|\.\.\s*)["']([A-Za-z_][A-Za-z0-9_]{2,})["']""")
+
+# code that only READS strings to test them ranks below the game's own use
+# of them: NlgSweep concatenates "_Name" four times, Char.name() once
+NON_RUNTIME = re.compile(r"NlgSweep|/test/|Test[A-Z]|Sweep")
+
+
+def _runtime_rank(rel):
+    return (1 if NON_RUNTIME.search(rel) else 0, rel)
+
+
+
+def _source_files(repo):
+    """(rel path, lines) of every java/lua file plus the res xml OUTSIDE the
+    values-* string tables - string_arrays.xml points at the indexed items
+    (@string/Challenges_Names_0) and is the only place they are referenced."""
+    out = []
+    seen = set()
+    for root in (os.path.join(repo, "RemixedDungeon", "src"),
+                 os.path.join(repo, "scripts")):  # assets/scripts is a symlink here
         if not os.path.isdir(root):
             continue
         for dirpath, _, names in os.walk(root):
             for n in names:
-                if n.endswith((".java", ".lua")):
-                    files.append(os.path.join(dirpath, n))
-    # the exact-match alternation: longest keys first so Rat_Name_Gen wins
-    # over Rat_Name; word boundary on both sides
+                path = os.path.join(dirpath, n)
+                if not n.endswith((".java", ".lua")):
+                    if not (n.endswith(".xml") and os.sep + "res" + os.sep in path
+                            and not os.path.basename(dirpath).startswith("values")):
+                        continue
+                real = os.path.realpath(path)
+                if real in seen:
+                    continue
+                seen.add(real)
+                try:
+                    with open(path, encoding="utf-8", errors="replace") as f:
+                        content = f.read()
+                except OSError:
+                    continue
+                if len(content) > 2_000_000:
+                    continue
+                rel = os.path.relpath(path, repo)
+                out.append((rel, content.split("\n")))
+    return out
+
+
+def _kind_sites(files, kind):
+    """Where an entity kind is DEFINED or named: its own class/definition
+    file, else the first lua/json files that name it as a quoted word. At
+    most 4 (rel, line, snippet, kind) rows."""
+    low = kind.lower()
+    for rel, lines in files:
+        if os.path.basename(rel).rsplit(".", 1)[0].lower() == low:
+            return [(rel, 1, lines[0].strip()[:200] if lines else "", "definition")]
+    return []
+
+
+# a head is an entity kind, not a generic word: CharAction_Charm does not
+# belong to Char - a kind name is a compound (CagedKobold, Bat is found by
+# its own file in _kind_sites, never as a stripped head)
+COMPOUND = re.compile(r"[a-z][A-Z]")
+
+
+def resolve_unseen(keys, files):
+    """Call sites of keys the exact-text scan cannot see (bd snap-843).
+
+    Three conventions, tried per key:
+      array       Key_N / Key_N_M: the game reads the array `Key`; every
+                  reference to the base (R.array.Key, @string/Key_N in
+                  string_arrays.xml) is a site of every item
+      convention  <Kind><suffix> where something is concatenated with that
+                  suffix literal (getEntityKind() + "_Name"): the concat
+                  sites are the key's call sites, and the kind's definition
+                  says WHICH entity this is
+      definition  nothing above: the longest compound head of the key that
+                  is a known kind names the owner; the row says so honestly
+    Returns {key: [(rel, line, snippet, kind)]}.
+    """
+    concat = {}
+    for rel, lines in files:
+        if rel.endswith(".xml"):
+            continue
+        for i, text in enumerate(lines, 1):
+            for m in CONCAT_LITERAL.finditer(text):
+                concat.setdefault(m.group(1), []).append((rel, i, text.strip()[:200]))
+    # concat suffixes by length, longest first: _Name_Objective before _Name
+    suffixes = sorted(concat, key=len, reverse=True)
+    # runtime code first, and one site per file: two rows that say the
+    # same thing are noise
+    for suf in suffixes:
+        seen_files, ranked = set(), []
+        for site in sorted(concat[suf], key=lambda s: (_runtime_rank(s[0]), s[1])):
+            if site[0] not in seen_files:
+                seen_files.add(site[0])
+                ranked.append(site)
+        concat[suf] = ranked
+    kind_cache = {}
+
+    def sites_of(kind):
+        if kind not in kind_cache:
+            kind_cache[kind] = _kind_sites(files, kind)
+        return kind_cache[kind]
+
+    bases = {}
+    for key in keys:
+        m = re.match(r"^(.*)_(\d+(?:_\d+)*)$", key)
+        if m:
+            bases.setdefault(m.group(1), []).append(key)
+    base_pattern = re.compile(
+        "(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(b) for b in sorted(bases, key=len, reverse=True)) +
+        ")(?![A-Za-z0-9_])") if bases else None
+    base_sites = {}
+    if base_pattern:
+        for rel, lines in files:
+            for i, text in enumerate(lines, 1):
+                for m in base_pattern.finditer(text):
+                    base_sites.setdefault(m.group(0), []).append((rel, i, text.strip()[:200]))
+
+    out = {}
+    for key in keys:
+        rows = []
+        m = re.match(r"^(.*)_(\d+(?:_\d+)*)$", key)
+        if m and m.group(1) in base_sites:
+            for rel, i, snippet in base_sites[m.group(1)][:5]:
+                rows.append((rel, i, snippet, "array"))
+            out[key] = rows
+            continue
+        for suf in suffixes:
+            if key.endswith(suf) and len(key) > len(suf):
+                for rel, i, snippet in concat[suf][:2]:
+                    rows.append((rel, i, snippet, "convention"))
+                rows += sites_of(key[:-len(suf)])
+                break
+        if not rows:
+            head = key
+            while "_" in head:
+                head = head[:head.rfind("_")]
+                if not COMPOUND.search(head):
+                    continue
+                own = sites_of(head)
+                if own:
+                    rows = own
+                    break
+        if rows:
+            out[key] = rows
+    return out
+
+
+def usage_rows(repo, all_keys):
+    """The layer-1 call-site index (bd 3w6j.9) as rows
+    (key, file, line, snippet, kind, ctx). ctx is JSON {b, a}: the lines
+    either side of a direct site. Returns (rows, stats)."""
+    files = _source_files(repo)
     ordered = sorted(all_keys, key=len, reverse=True)
+    # longest keys first so Rat_Name_Gen wins over Rat_Name; word boundary
+    # on both sides
     pattern = re.compile(
         "(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(k) for k in ordered) +
         ")(?![A-Za-z0-9_])")
-    hit_count = 0
-    for path in files:
-        try:
-            with open(path, encoding="utf-8", errors="replace") as f:
-                content = f.read()
-        except OSError:
-            continue
-        rel = os.path.relpath(path, repo)
-        if len(content) > 2_000_000:
-            continue
-        for m in pattern.finditer(content):
-            key = m.group(0)
-            line = content.count("\n", 0, m.start()) + 1
-            ls = content.rfind("\n", 0, m.start()) + 1
-            le = content.find("\n", m.end())
-            snippet = content[ls:le if le != -1 else len(content)].strip()[:200]
-            kind = "lua" if path.endswith(".lua") else "java"
-            conn.execute("INSERT OR REPLACE INTO usage VALUES(?,?,?,?,?)",
-                         (key, rel, line, snippet, kind))
-            hit_count += 1
-    return hit_count, len(files)
+    found = set()
+    rows = []
+    for rel, lines in files:
+        kind = "lua" if rel.endswith(".lua") else ("res" if rel.endswith(".xml") else "java")
+        for i, text in enumerate(lines, 1):
+            if len(text) > 4000:
+                continue
+            for m in pattern.finditer(text):
+                key = m.group(0)
+                found.add(key)
+                b = [ln.strip()[:200] for ln in lines[max(0, i - 1 - USAGE_CONTEXT):i - 1]]
+                a = [ln.strip()[:200] for ln in lines[i:i + USAGE_CONTEXT]]
+                rows.append((key, rel, i, text.strip()[:200], kind,
+                             json.dumps({"b": b, "a": a})))
+    unseen = [k for k in ordered if k not in found]
+    resolved = resolve_unseen(unseen, files)
+    for key in unseen:
+        for rel, i, snippet, kind in resolved.get(key, []):
+            rows.append((key, rel, i, snippet, kind, None))
+    stats = {"direct": len(found), "resolved": len(resolved),
+             "unresolved": len(unseen) - len(resolved)}
+    return rows, stats
+
+
+def usage_payload(repo, all_keys=None):
+    """The usage index of a checkout as the /api/usage_sync payload dict."""
+    rows, stats = usage_rows(repo, all_keys or key_names(repo))
+    commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
+                            capture_output=True, text=True).stdout.strip()
+    return {"commit": commit, "stats": stats, "rows": rows}
+
+
+def key_names(repo):
+    """Every key of the checkout's default string table."""
+    values = parse_strings_xml(os.path.join(repo, RES, "values", "strings_all.xml"))
+    return list(values)
+
+
+def build_usage(conn, repo, all_keys):
+    """One pass over the sources: key -> call sites (bd 3w6j.9 layer 1)."""
+    rows, stats = usage_rows(repo, all_keys)
+    conn.executemany("INSERT OR REPLACE INTO usage VALUES(?,?,?,?,?,?)", rows)
+    return len(rows), stats
 
 
 # ---------------------------------------------------------------- main build
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("repo")
-    ap.add_argument("db")
+    ap.add_argument("db", nargs="?", default="")
     ap.add_argument("--history", type=int, default=20,
                     help="max revisions kept per unit from git history")
     ap.add_argument("--no-usage", action="store_true")
@@ -241,7 +420,19 @@ def main():
     ap.add_argument("--seeds", default=SEED_IDENTITIES,
                     help="identities seeds json (name -> standing/token_hash/note)")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--usage-only", action="store_true",
+                    help="no DB: write the usage index to --out instead "
+                         "(the /api/usage_sync payload)")
+    ap.add_argument("--out", default="", help="with --usage-only: the "
+                    "gzipped json to write")
     args = ap.parse_args()
+
+    if args.usage_only:
+        payload = usage_payload(args.repo)
+        with gzip.open(args.out or "usage.json.gz", "wt", encoding="utf-8") as f:
+            json.dump(payload, f)
+        print("usage: %d rows, %s -> %s" % (len(payload["rows"]), payload["stats"], args.out))
+        return
 
     import sqlite3
     if os.path.exists(args.db):
@@ -422,8 +613,8 @@ def main():
 
     # ---- usage index ----
     if not args.no_usage:
-        hits, nfiles = build_usage(conn, args.repo, list(en_values))
-        q(f"usage: {hits} call sites in {nfiles} files")
+        hits, stats = build_usage(conn, args.repo, list(en_values))
+        q(f"usage: {hits} call sites " + ", ".join(f"{v} {k}" for k, v in stats.items()))
 
     # ---- identities: seeds (maintainers + agents) are vetted ----
     if os.path.exists(args.seeds):
