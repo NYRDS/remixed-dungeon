@@ -248,7 +248,10 @@ def xml_value_checks(rep, key, value):
         for m in re.finditer(r"\\u([0-9A-Fa-f]{0,3})(?![0-9A-Fa-f])", value):
             rep.error("xml_escape", "improper \\u escape - use \\uXXXX")
             break
-    # HTML-ish tags must be balanced (the game renders a small html subset)
+    # HTML-ish tags must be balanced; the game draws no html subset (no
+    # locale string and no renderer carries one - qa round 14, F2), so a
+    # tag that survives here is a warning: it stores, it prints as plain
+    # characters in the game
     opened = []
     for m in re.finditer(r"<(/?)(\w+)[^>]*>", value):
         tag = m.group(2).lower()
@@ -263,6 +266,9 @@ def xml_value_checks(rep, key, value):
     else:
         if opened:
             rep.error("html_tags", f"unclosed tag(s) {opened}")
+    if not opened and re.search(r"<\w+[^>]*>", value):
+        rep.warning("markup", "HTML-like tag(s) in the value - the game draws "
+                   "tags as plain characters, it renders no html")
 
 
 _PRINTF_SIMPLE = re.compile(r"%(?!\d|%)[sdf]")
@@ -534,8 +540,15 @@ FORMAT_ONLY_FULL = re.compile(r"[%\s\d\$\.,:;/()+'\-A-Za-z{}#_\\]*")
 
 
 # ---------------------------------------------------------------- budget
-def budget_check(rep, key, value, en_value, width_fn, declared=None):
+def budget_check(rep, key, value, en_value, width_fn, declared=None,
+                 en_width_fn=None):
     """Width vs the budget of the key's surface. width_fn(text) -> px.
+    en_width_fn measures the English source (the game's own measurement
+    of a string it has seen answers only for the language it was measured
+    in - the EN source must be measured as EN, or the propose path compares
+    the translation against an estimate while the unit page shows the
+    measured width: qa round 14, three widths for one string); defaults to
+    width_fn.
     When the English source itself overruns the limit the finding is a
     warning even on a hard surface (bd rfm2): the translation is not refused
     for an overflow the original has - the surface budget needs a maintainer
@@ -552,7 +565,7 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None):
         wrap_check(rep, value, en_value, width_fn, limit, surface)
         return
     w = width_fn(value)
-    en_w = width_fn(en_value) if en_value else 0
+    en_w = (en_width_fn or width_fn)(en_value) if en_value else 0
     info = f"width {w}px vs limit {limit}px ({surface}, {origin})"
     en_over = limit is not None and en_w > limit
     if limit is None:
@@ -675,9 +688,12 @@ def check_candidate(lang, key, value, en_values, texts, width_fn=None,
         takes_lang = width_fn is not None and width_fn.__code__.co_argcount == 2
     except AttributeError:
         takes_lang = False
+    en_width_fn = None
+    if takes_lang:
+        en_width_fn = lambda t: width_fn(t, "en")  # noqa: E731
     budget_check(rep, key, value, en_value,
                  (lambda t: width_fn(t, lang)) if takes_lang else width_fn,
-                 declared_budget)
+                 declared_budget, en_width_fn)
 
     if accepted_value is not None and value == accepted_value.strip():
         # a warning, not an info (bd bw0k): an agent obeying "submit only

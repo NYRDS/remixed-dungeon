@@ -51,7 +51,7 @@ import nlg_keys  # noqa: E402
 import checks    # noqa: E402
 import text_metrics  # noqa: E402
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 PAGE_SIZE = 50
 DB_TIMEOUT = 30.0
 
@@ -258,6 +258,25 @@ def session_cookie(token, headers):
     host = (headers.get("Host") or "").split(":")[0]
     secure = "" if host in ("localhost", "127.0.0.1") else "; Secure"
     return f"l10n_session={token}; HttpOnly; SameSite=Lax; Path=/{secure}"
+
+
+def session_clear_cookie():
+    """The Set-Cookie value that ends the human session."""
+    return "l10n_session=; Max-Age=0; HttpOnly; SameSite=Lax; Path=/"
+
+
+# the identity of the request being served, for the nav chip (qa round 14:
+# the session was invisible - a signed-in human saw no "you are" anywhere)
+SESSION = threading.local()
+
+
+def session_chip():
+    s = getattr(SESSION, "info", None)
+    if not s:
+        return "<a href=/identity>sign in</a>"
+    name, standing = s
+    return (f'<span class=who>you are <b>{esc(name)}</b> <span class=rt>{esc(standing)}</span>'
+            f' · <a href=/my>my work</a> · <a href=/identity?signout=1>sign out</a></span>')
 
 
 def require_identity(store, params, headers):
@@ -518,9 +537,22 @@ def variants_of(store, key, lang, include_withdrawn=True):
     return out
 
 
-def record_event(conn, kind, key, lang, actor, data):
-    conn.execute("INSERT INTO events(ts,kind,key,lang,actor,data) VALUES(?,?,?,?,?,?)",
-                 (now(), kind, key, lang, actor, json.dumps(data, ensure_ascii=False)))
+def record_event(conn, kind, key, lang, actor, data, addressee=None):
+    """addressee: the identity the event is about (the author of an
+    accepted, rejected, withdrawn or stale-marked variant) - what /my
+    reads to show a contributor what happened to their work."""
+    if addressee is None and isinstance(data, dict) and data.get("variant"):
+        addressee = variant_author(conn, data["variant"])
+    conn.execute("INSERT INTO events(ts,kind,key,lang,actor,data,addressee) "
+                 "VALUES(?,?,?,?,?,?,?)",
+                 (now(), kind, key, lang, actor, json.dumps(data, ensure_ascii=False),
+                  addressee))
+
+
+def variant_author(conn, variant_hash):
+    r = conn.execute("SELECT author FROM variants WHERE hash=?",
+                     (variant_hash,)).fetchone()
+    return r["author"] if r else None
 
 
 def karma(conn, identity, delta, cause, variant=None, key=None, lang=None):
@@ -641,6 +673,19 @@ def do_propose(store, params, ident, ip):
                                  width_fn=width_fn,
                                  declared_budget=budget_override(store, key),
                                  mode=mode, accepted_value=accepted)
+    # a correction names the variant it improves on: the parent must be a
+    # variant of THIS unit (qa round 14, F6 - a dangling parent stored
+    # unchecked and broke the correction chain)
+    parent = params.get("parent") or None
+    if parent:
+        pr = store.q1("SELECT hash FROM variants WHERE hash=? AND key=? AND lang=?",
+                      parent, key, lang)
+        if pr is None:
+            msg = (f"unknown parent {parent[:16]} - a correction's parent is "
+                   f"an existing variant of this unit (see the variants list)")
+            if not dry_run:
+                raise ApiError(400, "unknown_parent", msg)
+            rep.error("parent", msg)
     if rep.errors:
         return {"verdict": "refused", "report": rep.to_json(),
                 "stored": False, "dry_run": dry_run}
@@ -658,10 +703,23 @@ def do_propose(store, params, ident, ip):
                           "to store (vote on the accepted variant or propose "
                           "a real change)"}
     if dry_run:
+        # the same text already stored (content-addressed) - a real submit
+        # would return it with existing:true; say so here (qa round 14: an
+        # identical pending challenger looked clean at preview)
+        ex = store.q1("SELECT hash, status, author FROM variants WHERE hash=?",
+                      vid(lang, key, text))
+        dup = {}
+        if ex:
+            dup = {"duplicate_of": ex["hash"], "existing_author": ex["author"],
+                   "existing_status": ex["status"]}
+            if ex["status"] != "withdrawn":
+                rep.info("duplicate", f"identical to a {ex['status']} "
+                         f"proposal by {ex['author']} - a submit returns it, "
+                         f"stores nothing; vote on it instead")
         return {"verdict": rep.verdict, "report": rep.to_json(),
                 "stored": False, "dry_run": True, "covered": covered,
                 "rate": rate_info("propose", ident),
-                "render": render_preview(store, key, lang, text)}
+                "render": render_preview(store, key, lang, text), **dup}
 
     if ident is None:
         raise ApiError(401, "no_identity",
@@ -699,7 +757,7 @@ def do_propose(store, params, ident, ip):
             "INSERT INTO variants(hash,lang,key,author,ts,parent,ref_lang,report,"
             "source,git_commit,git_seq,status,text_hash) "
             "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (vh, lang, key, ident["name"], now(), params.get("parent") or None,
+            (vh, lang, key, ident["name"], now(), parent,
              params.get("ref_lang") or None,
              json.dumps(rep.to_json(), ensure_ascii=False),
              "api", None, None, "covered" if covered else "proposed",
@@ -954,6 +1012,33 @@ def do_comment(store, params, ident, ip):
     return {"commented": True}
 
 
+def do_comment_delete(store, params, ident, ip):
+    """GET /api/comment_delete?id=&request_id - the author (or a maintainer)
+    tombstones a comment (qa rounds 11-14, F1: a typo was permanent). The
+    row stays, its text is gone from every reader."""
+    if ident is None:
+        raise ApiError(401, "no_identity", "deleting a comment needs an identity token")
+    cid = str(params.get("id", "") or "").strip()
+    if not cid.isdigit():
+        raise ApiError(400, "missing_params", "id (the comment id) is required")
+    c = store.q1("SELECT * FROM comments WHERE id=?", int(cid))
+    if c is None:
+        raise ApiError(404, "no_comment", "no such comment")
+    if c["author"] != ident["name"] and not is_maintainer(store, ident):
+        raise ApiError(403, "not_author",
+                       "only the author (or a maintainer) deletes a comment")
+    if c["deleted_ts"] is not None:
+        return {"deleted": int(cid), "already": True}
+    with store.write() as conn:
+        conn.execute("UPDATE comments SET deleted_ts=?, deleted_by=? WHERE id=?",
+                     (now(), ident["name"], int(cid)))
+        record_event(conn, "moderation", c["key"], c["lang"], ident["name"],
+                     {"action": "comment_delete", "comment": int(cid),
+                      "reason": params.get("reason", "").strip()},
+                     addressee=c["author"])
+    return {"deleted": int(cid)}
+
+
 # ---------------------------------------------------------------- identities
 def do_identity_claim(store, params, ip):
     name = params.get("name", "").strip().lower()
@@ -1016,7 +1101,8 @@ def do_moderate(store, params, ident, ip=""):
         elif action == "reject":
             conn.execute("UPDATE variants SET status='withdrawn' WHERE hash=?", (variant,))
             record_event(conn, "moderation", key, lang, ident["name"],
-                         {"action": "reject", "variant": variant, "reason": reason})
+                         {"action": "reject", "variant": variant, "reason": reason},
+                         addressee=variant_author(conn, variant))
             if key and lang:
                 search_unit_sync(conn, key, lang)
             ok = True
@@ -1039,7 +1125,8 @@ def do_moderate(store, params, ident, ip=""):
                 gain = EN_SUGGESTION_GAIN if v["lang"] == "en" else KARMA_GAIN.get(fam, 1)
                 karma(conn, v["author"], -gain, "incompetent", variant, v["key"], v["lang"])
             record_event(conn, "moderation", v["key"], v["lang"], ident["name"],
-                         {"action": action, "variant": variant, "reason": reason})
+                         {"action": action, "variant": variant, "reason": reason},
+                         addressee=v["author"])
             ok = True
         elif action in ("vet", "flag", "unflag"):
             if not target_identity:
@@ -1381,6 +1468,14 @@ def do_source_sync(store, params, ident):
                         "WHERE key=? AND lang!='en' AND status='accepted'",
                         (t, key))
                     stale_marked += cur
+                    # the authors of the stale translations hear about it
+                    for sr in conn.execute(
+                            "SELECT lang, accepted FROM units WHERE key=? AND lang!='en' "
+                            "AND status='stale' AND stale_since=?", (key, t)).fetchall():
+                        record_event(conn, "moderation", key, sr["lang"], "sync",
+                                     {"action": "stale", "variant": sr["accepted"],
+                                      "reason": "the English source changed"},
+                                     addressee=variant_author(conn, sr["accepted"]))
         if full_snapshot:
             for key in old_en:
                 if key not in new_en:
@@ -1727,7 +1822,7 @@ def do_work(store, params):
         reft = body_of(r["ref_th"])
         out.append({"key": r["key"], "status": r["status"], "family": r["family"],
                     "surface": r["surface"], "en": en,
-                    "en_width": wf(en or ""),
+                    "en_width": wf(en or "", "en"),
                     "pending": pend_map.get(r["key"], 0),
                     "ref": {refq: reft} if reft else {}})
     return {"lang": lang, "status": status, "ref": ref or None,
@@ -1770,7 +1865,7 @@ def work_over_budget(store, lang, limit, offset, ref=None, include=None):
         item = {"key": r2["key"], "status": r2["status"],
                 "family": r2["family"], "surface": r2["surface"],
                 "width": w, "limit": r2["budget_limit"], "text": cur,
-                "en_width": wf(en_disp or "")}
+                "en_width": wf(en_disp or "", "en")}
         if item["en_width"] > lim:
             item["en_over"] = True
             en_over.append(item)
@@ -1921,6 +2016,7 @@ code,.mono{{font-family:monospace;font-size:.9em}}
 form.tx textarea{{width:100%}}
 .badge{{display:inline-block;border:1px solid #99a;padding:0 .4em;border-radius:6px;font-size:.8em}}
 nav a{{margin-right:.9em}}
+nav .who{{margin-right:.9em}}
 nav form{{display:inline}}
 form.vote{{display:inline;margin:0}}
 form.vote button{{font-size:.8em;padding:0 .4em}}
@@ -1966,7 +2062,7 @@ a.badge{{text-decoration:none;color:#222}}
 <a href=/glossary>glossary</a><a href=/review>review</a><a href=/identity>identity</a>
 <a href=/help>guide</a><a href=/about>about</a><a href=/llms.txt>llms.txt</a>
 <form method=get action=/search><input name=q placeholder=search size=12>
-<button type=submit>go</button></form></nav>
+<button type=submit>go</button></form>{session_chip()}</nav>
 <h1>{esc(title)}</h1>{sub}
 {stack_tables(body)}
 <hr><p class=rt>Remixed Dungeon l10n site v{VERSION} - the source of truth for
@@ -2246,7 +2342,7 @@ def do_keys(store, params):
             item["status"] = r["status"] or "missing"
         else:
             item["en"] = en_map.get(r["id"])
-            item["en_width"] = wf(en_map.get(r["id"]) or "")
+            item["en_width"] = wf(en_map.get(r["id"]) or "", "en")
         out.append(item)
     resp = {"q": q, "family": family or None, "surface": surface or None,
             "lang": lang or None, "status": status or None,
@@ -2562,9 +2658,27 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 
     comments = store.q("SELECT * FROM comments WHERE key=? AND lang=? ORDER BY id DESC LIMIT 20",
                        key, lang)
-    com_html = "".join(f"<li>{esc(c['author'])}: {esc(c['body'])} "
-                       f"<span class=rt>{esc(time.strftime('%Y-%m-%d', time.gmtime(c['ts'])))}</span></li>"
-                       for c in comments)
+    can_del = (lambda a: bool(ident) and (ident["name"] == a or is_maintainer(store, ident)))
+    # (the session cookie carries the identity; the URL token, when given,
+    # must travel with the form)
+    tok_cf = (f"<input type=hidden name=token value=\"{esc(params.get('token',''))}\">"
+              if ident and params.get("token") else "")
+
+    def com_item(c):
+        if c["deleted_ts"] is not None:
+            return (f"<li><span class=dim>[removed] {esc(c['author'])} "
+                    f"<span class=rt>{esc(time.strftime('%Y-%m-%d', time.gmtime(c['ts'])))}</span></span></li>")
+        btn = ""
+        if can_del(c["author"]):
+            btn = (f" <form method=post action=/unit class=vote>"
+                   f"{tok_cf}<input type=hidden name=action value=delete_comment>"
+                   f"<input type=hidden name=key value=\"{esc(key)}\">"
+                   f"<input type=hidden name=lang value=\"{esc(lang)}\">"
+                   f"<input type=hidden name=comment_id value=\"{c['id']}\">"
+                   f"<button title='remove this comment'>delete</button></form>")
+        return (f"<li>{esc(c['author'])}: {esc(c['body'])} "
+                f"<span class=rt>{esc(time.strftime('%Y-%m-%d', time.gmtime(c['ts'])))}</span>{btn}</li>")
+    com_html = "".join(com_item(c) for c in comments)
     token_q = f"&token={quote(params.get('token',''))}" if params.get("token") else ""
     # bd imwq: EN takes suggestions only - the wording says so
     form_head = "suggest a variant (EN takes suggestions only - a maintainer accepts)" \
@@ -2631,8 +2745,9 @@ the Submit button appears below. The API door is
     hist = do_history(store, {"key": key, "lang": lang})
     ev_html = "".join(
         f"<li><span class=rt>{esc(time.strftime('%Y-%m-%d %H:%M', time.gmtime(e['ts'])))}</span> "
-        f"{esc(e['kind'])} <span class=dim>{esc(e['actor'])} "
-        f"{esc((e['data'] or '')[:120])}</span></li>" for e in reversed(hist["events"]))
+        f"{esc(event_words(e['kind'], e['data'], key))} "
+        f"<span class=dim>{esc(e['actor'])}</span></li>"
+        for e in reversed(hist["events"]))
 
     status_badge = f"<span class=badge>{esc(u['status'] if u else 'missing')}</span>"
     stale_note = ""
@@ -2759,6 +2874,116 @@ def do_identity_view(store, params, ident):
     return out
 
 
+FATE_KINDS = ("acceptance", "demotion", "moderation", "contested", "dispute_closed")
+
+
+def do_my(store, ident, params):
+    """GET /api/my[&since=<event id>] - my work: every variant I proposed
+    with its fate (a maintainer reject stores `withdrawn` like an author
+    withdraw - the event tells them apart), and the events addressed to me
+    since the cursor (qa round 13: the review was a black box)."""
+    name = ident["name"]
+    since = int(params.get("since", 0) or 0)
+    fate = {}
+    latest = {}
+    events = store.q("SELECT * FROM events WHERE addressee=? OR actor=? "
+                     "ORDER BY id DESC LIMIT 1000", name, name)
+    for e in events:
+        try:
+            d = json.loads(e["data"]) if e["data"] else {}
+        except ValueError:
+            d = {}
+        vh = d.get("variant") if isinstance(d, dict) else None
+        if not vh or e["kind"] not in FATE_KINDS or e["id"] <= latest.get(vh, 0):
+            continue
+        if e["kind"] == "moderation" and d.get("action") == "stale":
+            continue   # the unit's state, reported through unit_status
+        latest[vh] = e["id"]
+        act = d.get("action")
+        if e["kind"] == "acceptance" or act in ("accept", "accept_override"):
+            f = "accepted"
+        elif act == "reject" or act in ("incompetent", "vandalism"):
+            f = "rejected"
+        elif act == "withdraw":
+            f = "withdrawn"
+        elif e["kind"] == "demotion":
+            f = "demoted"
+        elif e["kind"] == "contested":
+            f = "contested"
+        else:
+            f = "dispute_closed"
+        fate[vh] = {"fate": f, "reason": d.get("reason") or "", "by": e["actor"],
+                    "event": e["id"], "ts": e["ts"]}
+    rows = store.q(
+        "SELECT v.hash, v.key, v.lang, v.ts, v.status, v.source, t.body AS text, "
+        "u.status AS unit_status, (u.accepted=v.hash) AS is_accepted "
+        "FROM variants v JOIN texts t ON t.hash=v.text_hash "
+        "LEFT JOIN units u ON u.key=v.key AND u.lang=v.lang "
+        "WHERE v.author=? AND v.source!='import' ORDER BY v.ts DESC", name)
+    counts = {}
+    proposals = []
+    for r in rows:
+        f = dict(fate.get(r["hash"], {"fate": None, "reason": "", "by": None,
+                                      "event": None, "ts": None}))
+        if f["fate"] is None:
+            f["fate"] = ("accepted" if r["is_accepted"] else
+                         "withdrawn" if r["status"] == "withdrawn" else
+                         "covered" if r["status"] == "covered" else "waiting")
+        counts[f["fate"]] = counts.get(f["fate"], 0) + 1
+        proposals.append({"hash": r["hash"], "key": r["key"], "lang": r["lang"],
+                          "ts": r["ts"], "status": r["status"], "text": r["text"],
+                          "unit_status": r["unit_status"], **f})
+    new = [dict(e) for e in reversed(events) if e["id"] > since][:200]
+    return {"identity": {"name": name, "standing": ident["standing"],
+                         "karma": karma_of(store, name)},
+            "counts": counts, "proposals": proposals, "events": new,
+            "since": max([e["id"] for e in new] + [since])}
+
+
+def page_my(store, params, ident):
+    if ident is None:
+        return page("My work", '<p class=warn>sign in to see your work.</p>'
+                    '<p><a href=/identity>identity page</a> - enter your token or '
+                    'claim a name; the session cookie keeps you signed in.</p>')
+    d = do_my(store, ident, params)
+    c = d["counts"]
+    order = [("waiting", "waiting for review"), ("accepted", "accepted"),
+             ("rejected", "turned down"), ("withdrawn", "withdrawn"),
+             ("covered", "covered by the base form"), ("contested", "disputed"),
+             ("demoted", "demoted")]
+    body = (f"<p>you are <b>{esc(ident['name'])}</b>, standing "
+            f"<b>{esc(ident['standing'])}</b>, karma <b>{d['identity']['karma']}</b>"
+            f" (<a href=/ledger?identity={quote(ident['name'])}>ledger</a>).</p>"
+            "<p>" + " · ".join(f"{esc(label)}: <b>{c.get(k, 0)}</b>" for k, label in order)
+            + "</p>")
+    for k, label in order:
+        rows = [p for p in d["proposals"] if p["fate"] == k]
+        if not rows:
+            continue
+        items = ""
+        for p in rows:
+            when = time.strftime('%Y-%m-%d', time.gmtime(p["ts"]))
+            note = ""
+            if k == "rejected":
+                note = f" <span class=err>- {esc(p['reason'] or 'no reason given')} (by {esc(p['by'] or '?')})</span>"
+            elif k == "accepted" and p.get("by") and p["by"] != ident["name"]:
+                note = f" <span class=ok>- accepted by {esc(p['by'])}</span>"
+            elif k == "contested":
+                note = ' <span class=warn>- a downvote disputes it</span>'
+            stale = ' <span class=warn>(the English source changed since)</span>'                 if p.get("unit_status") == "stale" and k == "accepted" else ""
+            items += (f"<li><a href=/unit?key={quote(p['key'])}&lang={quote(p['lang'] or 'en')}>"
+                      f"{esc(p['key'])}</a> <span class=rt>[{esc(p['lang'] or '')}] {when}</span>"
+                      f"<br><span class=en>{esc(p['text'])}</span>{note}{stale}</li>")
+        body += f"<h2>{esc(label)}</h2><ul>{items}</ul>"
+    if d["events"]:
+        ev = "".join(f"<li><span class=rt>{esc(time.strftime('%Y-%m-%d %H:%M', time.gmtime(e['ts'])))}</span> "
+                     f"{esc(event_words(e['kind'], e['data'], e['key']))} "
+                     f"<span class=dim>{esc(e['actor'])}</span></li>"
+                     for e in reversed(d["events"]))
+        body += f"<h2>what happened</h2><ul>{ev}</ul>"
+    return page("My work", body)
+
+
 def page_identity(store, params, headers=None):
     """Returns (html, cookie_token) - the cookie is set on a claim or on a
     valid token entry (bd wmw3: the human session)."""
@@ -2782,12 +3007,13 @@ def page_identity(store, params, headers=None):
             cookie_token = r["token"]
         except ApiError as e:
             claim_out = f"<div class=err>{esc(e.message)}</div>"
-    ident, name = get_identity(store, params, {})
+    ident, name = get_identity(store, params, headers)
     mine = ""
     if ident:
         k = karma_of(store, name)
         mine = (f"<p>you are <b>{esc(name)}</b>, standing <b>{esc(ident['standing'])}</b>, "
-                f"karma <b>{k}</b> (<a href=/ledger?identity={quote(name)}>ledger</a>).</p>")
+                f"karma <b>{k}</b> (<a href=/ledger?identity={quote(name)}>ledger</a>, "
+                f"<a href=/my>my work</a>).</p>")
     recent = store.q("SELECT name, standing, created FROM identities ORDER BY created DESC LIMIT 20")
     rows = "".join(f"<tr><td><a href=/ledger?identity={quote(r['name'])}>{esc(r['name'])}</a></td>"
                    f"<td>{esc(r['standing'])}</td>"
@@ -2953,6 +3179,8 @@ def event_words(kind, data_json, key=None):
                 f"limit={d.get('limit')}px, hard={d.get('hard')}")
     if kind == "review_sweep":
         return "review marked done"
+    if kind == "moderation" and d.get("action") == "comment_delete":
+        return f"comment {d.get('comment')} removed{': ' + d['reason'] if d.get('reason') else ''}"
     parts = ", ".join(f"{k}: {str(v)[:40]}" for k, v in list(d.items())[:4])
     return parts[:150]
 
@@ -3415,8 +3643,11 @@ Propose, compare, vote; the accepted state is exported to the game repo.
   base sentence covers it, it is not work, and a proposal equal to the base
   stores as a covered variant (never accepted by votes, never exported).
 - A proposal is an immutable **variant**; corrections are new variants with
-  a `parent`; nothing is ever edited or deleted. A pending proposal can be
-  withdrawn by its author: GET /api/withdraw?key=&lang=&variant=.
+  a `parent` (an existing variant of the same unit - anything else is
+  `400 unknown_parent`); nothing is ever edited. A pending proposal can be
+  withdrawn by its author: GET /api/withdraw?key=&lang=&variant=. A comment
+  can be tombstoned by its author or a maintainer: GET
+  /api/comment_delete?id=&request_id= (the row stays, the text is gone).
 - English takes **suggestions only** (a maintainer accepts). Every other
   language takes wiki-style **edits** (a vetted identity's clean edit is
   accepted on save) and **suggestions** (accepted by vote or adopted).
@@ -3445,7 +3676,9 @@ Propose, compare, vote; the accepted state is exported to the game repo.
    without storing. A dry run is free (it does not consume the propose
    budget and does NOT consume the request_id - reuse the same id for the
    real submit). Iterate until clean, then propose without dry_run. A
-   retried request returns the original answer with `replay:true`.
+   retried request returns the original answer with `replay:true`. A dry
+   run whose text is already stored carries `duplicate_of` (and the
+   existing author/status): a submit would return that variant, not add one.
 4. Never re-propose an existing variant text: propose a new variant with
    `parent` or vote on the existing one instead.
 5. GET /api/activity?since=<last id> - what changed since your last run
@@ -3484,7 +3717,10 @@ the person-conjugating languages) - the rest are covered.
 - GET /api/search?q=<text>&lang=<locale> - FTS over keys, EN text, the
   locale text AND pending proposals (rows carry status/author).
 - GET /api/leaderboard - identities by karma. GET /api/identity_view - who
-  am I + recent identities.
+  am I + recent identities. GET /api/my[&since=<event id>] - my work: every
+  variant I proposed with its fate (waiting / accepted / rejected + reason /
+  withdrawn / covered / contested) and the events addressed to me since the
+  cursor; the page is /my.
 - GET /api/review (maintainer) - identities to review + pending proposals;
   GET /api/moderate?action=accept|reject|... (maintainer) - act on them.
 - GET /api/budget?key=...&surface=&limit=&hard= (maintainer) - a per-key
@@ -3496,6 +3732,8 @@ the person-conjugating languages) - the rest are covered.
   per page (paginate with `offset`).
 - A no-op proposal (identical to the accepted text) is refused on a real
   submit and carries a warning at dry_run - submit only real changes.
+- A text carrying an HTML-like tag (`<b>...</b>`) stores with a `markup`
+  warning: the game renders no html, the tag prints as plain characters.
 - Rate limits are per identity per hour (propose 30 real submits, vote 120,
   comment 30; dry runs have their own generous window). A 429 carries a
   `Retry-After` header and `retry_after`/`limit`/`remaining` fields; propose
@@ -3519,6 +3757,8 @@ source of truth; do not commit string changes to the game repo directly.
 3. One accepted variant per unit. To change it: propose a challenger variant
    (with `parent` set to the variant it improves on) and/or vote. Withdraw
    your own pending proposal with GET /api/withdraw?key=&lang=&variant=.
+   `parent` must be an existing variant of the same unit (else 400
+   unknown_parent). GET /api/my shows what happened to your proposals.
 4. Do not translate generated keys (plural families `Nlg_*_*`, legacy arrays
    `*_0/_1/_2`) - the API refuses them. A gender token `*_Gender` is the
    exception: it is the gender of `<Kind>_Name` in that locale (one of
@@ -3629,6 +3869,19 @@ OPENAPI = {
                                       {"name": "reason", "in": "query", "schema": {"type": "string"}},
                                       {"name": "request_id", "in": "query", "schema": {"type": "string"}}],
                                   "responses": {"200": {"description": "withdrawn"}}}},
+        "/api/comment_delete": {"get": {"summary": "Tombstone a comment (its author or a maintainer)",
+                                        "parameters": [
+                                            {"name": "id", "in": "query", "required": True,
+                                             "schema": {"type": "integer"}},
+                                            {"name": "reason", "in": "query", "schema": {"type": "string"}},
+                                            {"name": "request_id", "in": "query", "schema": {"type": "string"}}],
+                                        "responses": {"200": {"description": "deleted"},
+                                                      "403": {"description": "not the author"}}}},
+        "/api/my": {"get": {"summary": "My work: my proposals with their fate + the events addressed to me",
+                            "parameters": [{"name": "since", "in": "query",
+                                            "schema": {"type": "integer"}}],
+                            "responses": {"200": {"description": "identity, counts, proposals, events, since"},
+                                          "401": {"description": "no identity"}}}},
         "/api/vote": {"get": {"summary": "Vote up/down on a variant",
                               "parameters": [
                                   {"name": "key", "in": "query", "required": True, "schema": {"type": "string"}},
@@ -3840,8 +4093,12 @@ def do_unit_api(store, params):
                          "source": v["source"], "git_commit": v["git_commit"],
                          "report": json.loads(v["report"]) if v["report"] else None,
                          "render": render_preview(store, key, lang, v["body"])})
-    comments = store.q("SELECT author, body, ts FROM comments WHERE key=? AND lang=? "
+    comments = store.q("SELECT author, body, ts, deleted_ts, deleted_by FROM comments "
+                       "WHERE key=? AND lang=? "
                        "ORDER BY id DESC LIMIT 50", key, lang)
+    # a tombstoned comment keeps its place, not its text
+    comments = [dict(c, body="[removed]") if c["deleted_ts"] is not None else dict(c)
+                for c in comments]
     hist = do_history(store, {"key": key, "lang": lang})
     return {
         "key": key, "lang": lang,
@@ -3988,6 +4245,10 @@ def page_json(store, path, params, ident):
         return do_leaderboard(store, params)
     if path == "/identity":
         return do_identity_view(store, params, ident)
+    if path == "/my":
+        if ident is None:
+            raise ApiError(401, "no_identity", "/my needs a signed-in identity")
+        return do_my(store, ident, params)
     if path == "/review":
         if not is_maintainer(store, ident):
             raise ApiError(403, "not_maintainer", "review is a maintainer view")
@@ -4045,6 +4306,7 @@ def negotiate(params, handler):
 def route(store, path, params, handler, ip):
     fmt = negotiate(params, handler)
     ident, ident_name = get_identity(store, params, handler.headers)
+    SESSION.info = ((ident["name"], ident["standing"]) if ident else None)
 
     def j(obj, status=200):
         return status, "application/json; charset=utf-8", json.dumps(
@@ -4123,6 +4385,13 @@ async def main():
         if ep == "withdraw":
             return j(with_idempotency(store, params, ident,
                                       lambda: do_withdraw(store, params, ident, ip)))
+        if ep == "comment_delete":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_comment_delete(store, params, ident, ip)))
+        if ep == "my":
+            if ident is None:
+                raise ApiError(401, "no_identity", "/api/my needs an identity token")
+            return j(do_my(store, ident, params))
         if ep == "identity":
             return j(with_idempotency(store, params, ident,
                                       lambda: do_identity_claim(store, params, ip)))
@@ -4210,6 +4479,10 @@ async def main():
         raise ApiError(404, "no_endpoint", f"unknown api endpoint {ep}")
 
     # pages
+    # the guide was announced as /guide before it moved to /help (qa round
+    # 13, U1): the old address keeps working
+    if path == "/guide":
+        path = "/help"
     # the JSON twin of every page (bd ggrp): ?format=json or Accept:
     # application/json serves the same data the /api/* door returns
     if fmt == "json" and path not in ("/llms.txt", "/AGENTS.md"):
@@ -4231,11 +4504,19 @@ async def main():
             params = {k: v for k, v in params.items() if k != "ctext"}
         return h(page_unit(store, params, ident))
     if path == "/identity":
+        if params.get("signout"):
+            # end the human session: the page renders as anonymous
+            SESSION.info = None
+            html_, _ = page_identity(store, {}, {})
+            return (200, "text/html; charset=utf-8", html_,
+                    {"Set-Cookie": session_clear_cookie()})
         html_, cookie_token = page_identity(store, params, handler.headers)
         if cookie_token:
             return (200, "text/html; charset=utf-8", html_,
                     {"Set-Cookie": session_cookie(cookie_token, handler.headers)})
         return h(html_)
+    if path == "/my":
+        return h(page_my(store, params, ident))
     if path == "/ledger":
         return h(page_ledger(store, params))
     if path == "/review":
@@ -4440,6 +4721,12 @@ class Handler(BaseHTTPRequestHandler):
                     do_moderate(self.store, p2, ident, ip)
                     back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}"
                     self._redirect(back, form, ident)
+                elif action == "delete_comment":
+                    ident = require_identity(self.store, form, self.headers)
+                    do_comment_delete(self.store, dict(form, id=form.get("comment_id", "")),
+                                      ident, ip)
+                    back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}"
+                    self._redirect(back, form, ident)
                 elif action == "comment":
                     ident = require_identity(self.store, form, self.headers)
                     p2 = dict(form, text=form.get("ctext", ""))
@@ -4642,6 +4929,10 @@ MCP_TOOLS = [
     _tool("withdraw", "Withdraw your own pending proposal (it stays in the "
           "history, marked withdrawn).", ["key", "lang", "variant"],
           ["reason", "request_id", "token"]),
+    _tool("comment_delete", "Tombstone a comment (its author or a maintainer).",
+          ["id"], ["reason", "request_id", "token"]),
+    _tool("my", "My work: my proposals with their fate and the events "
+          "addressed to me.", [], ["since", "token"]),
     _tool("identity", "Claim an identity (self-declared); the token is shown "
           "once.", ["name"], ["request_id"]),
     _tool("identity_view", "Who am I (by token) + recent identities.", [],
@@ -4726,6 +5017,13 @@ def mcp_tool(store, name, params, ident, handler):
     if name == "withdraw":
         return with_idempotency(store, params, ident,
                                 lambda: do_withdraw(store, params, ident, ip))
+    if name == "comment_delete":
+        return with_idempotency(store, params, ident,
+                                lambda: do_comment_delete(store, params, ident, ip))
+    if name == "my":
+        if ident is None:
+            raise ApiError(401, "no_identity", "my needs an identity token")
+        return do_my(store, ident, params)
     if name == "identity":
         return with_idempotency(store, params, ident,
                                 lambda: do_identity_claim(store, params, ip))
@@ -4773,6 +5071,33 @@ def mcp_tool(store, name, params, ident, handler):
         raise ApiError(403, "worker_door",
                        "the spell worker's door is /api/" + name + " (GET)")
     raise ApiError(404, "no_method", f"unknown mcp tool {name}")
+
+
+def migrate_addressee(store):
+    """Databases built before events.addressee / the comment tombstone
+    columns (qa round 14) get them here; existing events are addressed from
+    the variant their payload names. Idempotent."""
+    with store.write() as conn:
+        for table, cols in (("events", [("addressee", "TEXT")]),
+                            ("comments", [("deleted_ts", "INT"),
+                                          ("deleted_by", "TEXT")])):
+            have = {r["name"] for r in conn.execute(
+                f"PRAGMA table_info({table})").fetchall()}
+            for col, typ in cols:
+                if col not in have:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS events_addressee ON events(addressee, id)")
+        n = 0
+        rows = conn.execute(
+            "SELECT e.id, e.data, v.author AS a FROM events e "
+            "JOIN variants v ON v.hash = json_extract(e.data, '$.variant') "
+            "WHERE e.addressee IS NULL").fetchall()
+        for r in rows:
+            conn.execute("UPDATE events SET addressee=? WHERE id=?", (r["a"], r["id"]))
+            n += 1
+    if n:
+        sys.stderr.write(f"addressee: {n} existing events addressed\n")
 
 
 # ---------------------------------------------------------------- main
@@ -4873,6 +5198,7 @@ def main():
     ensure_search_index(store)
     migrate_agreement_profile(store)
     migrate_role_profile(store)
+    migrate_addressee(store)
     # keys imported before the rule carry a derived budget on gender tokens
     with store.write() as mc:
         mc.execute(

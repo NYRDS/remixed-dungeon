@@ -79,7 +79,8 @@ CREATE TABLE IF NOT EXISTS votes(
 CREATE INDEX IF NOT EXISTS votes_variant ON votes(variant);
 CREATE TABLE IF NOT EXISTS events(
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts INT, kind TEXT,
-  key TEXT, lang TEXT, actor TEXT, data TEXT);
+  key TEXT, lang TEXT, actor TEXT, data TEXT, addressee TEXT);
+CREATE INDEX IF NOT EXISTS events_addressee ON events(addressee, id);
 CREATE TABLE IF NOT EXISTS karma_ledger(
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts INT, identity TEXT, delta INT,
   cause TEXT, variant TEXT, key TEXT, lang TEXT);
@@ -88,7 +89,7 @@ CREATE TABLE IF NOT EXISTS identities(
   created INT, last_seen INT, note TEXT);
 CREATE TABLE IF NOT EXISTS comments(
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts INT, key TEXT, lang TEXT,
-  author TEXT, body TEXT);
+  author TEXT, body TEXT, deleted_ts INT, deleted_by TEXT);
 CREATE TABLE IF NOT EXISTS usage(
   key TEXT, file TEXT, line INT, snippet TEXT, kind TEXT,
   PRIMARY KEY(key, file, line)) WITHOUT ROWID;

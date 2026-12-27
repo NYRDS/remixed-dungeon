@@ -222,6 +222,7 @@ def main():
         maint_token = "m" * 40
         vetted_token = "v" * 40
         pending_token = "p" * 40
+        q_token = "q" * 40
         with open(seeds, "w") as f:
             json.dump({"identities": {
                 "mike": {"standing": "vetted", "note": "maintainer",
@@ -230,6 +231,8 @@ def main():
                            "token_hash": token_hash(vetted_token)},
                 "newcomer": {"standing": "pending",
                              "token_hash": token_hash(pending_token)},
+                "r14qa": {"standing": "pending",
+                          "token_hash": token_hash(q_token)},
             }}, f)
         db = os.path.join(tmp, "l10n.db")
         build_db(repo, db, seeds)
@@ -1077,8 +1080,12 @@ def main():
         check("mcp notification 202 no body", st2 == 202 and resp2 == {},
               (st2, resp2))
         st, _, body = get(port, "/openapi.json")
-        check("version 0.2.0",
-              json.loads(body)["info"]["version"] == "0.2.0")
+        # one version source: the manifest must name the version site.py
+        # carries (it was a literal here and broke on every bump)
+        with open(os.path.join(HERE, "site.py"), encoding="utf-8") as vf:
+            src_version = re.search(r'^VERSION = "([^"]+)"', vf.read(), re.M).group(1)
+        check(f"openapi version is the site version ({src_version})",
+              json.loads(body)["info"]["version"] == src_version)
 
         # wrong-token sign-in says so (bd walh.7, qa round 7)
         st, _, body = get(port, "/identity", {"token": "deadbeefdeadbeef"})
@@ -1151,6 +1158,173 @@ def main():
         st, _, body = get(port, "/lang/de")
         check("dashboard: family rows link to the guide",
               st == 200 and 'href=/help#family-' in body)
+
+        # ---- qa round 14: the verification fixes ----
+        # a seeded identity for this block: humanqa has spent its propose
+        # budget in the human write path above
+        q_tok = q_token
+        # setup under it: one proposal the maintainer turns down with a
+        # reason, and two comments (mine and somebody else's)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de", "text": "Falscher Satz.",
+            "token": q_tok, "request_id": "r14-rej"})
+        rej_v = json.loads(body).get("variant")
+        st, _, body = get(port, "/api/moderate", {
+            "action": "reject", "variant": rej_v, "key": "Sample_Plain", "lang": "de",
+            "reason": "wrong register", "token": maint_token, "request_id": "r14-reject"})
+        check("setup: maintainer rejects with a reason", st == 200, (st, body[:160]))
+        st, _, body = get(port, "/api/comment", {
+            "key": "Sample_Plain", "lang": "de", "text": "the typo comment",
+            "token": hq_tok, "request_id": "r14-c1"})
+        st, _, body = get(port, "/api/comment", {
+            "key": "Sample_Plain", "lang": "de", "text": "somebody else's note",
+            "token": pending_token, "request_id": "r14-c2"})
+        import sqlite3 as sq3
+        cdb = sq3.connect(db)
+        cm_mine = cdb.execute("SELECT id FROM comments WHERE body='the typo comment'").fetchone()[0]
+        cm_other = cdb.execute("SELECT id FROM comments WHERE body=?",
+                               ("somebody else's note",)).fetchone()[0]
+        cdb.close()
+        check("setup: two comments stored", bool(cm_mine and cm_other), (cm_mine, cm_other))
+        sys.path.insert(0, HERE)
+        import checks as checks_mod
+
+        # 1. one measured EN width: the EN source is measured as EN in the
+        # budget check, so an EN that is over the limit downgrades to a warning
+        # on a hard surface
+        def wfn(text, lang=None):
+            if text == "SRC":
+                return 136.0 if lang == "en" else 100.0
+            return 140.0
+        rep = checks_mod.Report()
+        checks_mod.budget_check(rep, "Hero_DescNone", "VAL", "SRC", wfn, None,
+                                en_width_fn=lambda t: wfn(t, "en"))
+        check("budget: EN measured as EN -> EN-also-over is a warning",
+              not rep.errors and rep.warnings, rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.budget_check(rep, "Hero_DescNone", "VAL", "SRC", wfn, None)
+        check("budget: without the EN measurer the same text is an error",
+              bool(rep.errors), rep.findings)
+
+        # 2. a parent that is not a variant of the unit is refused
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de", "text": "Anderer Satz.",
+            "parent": "0" * 40, "dry_run": 1})
+        d = json.loads(body)
+        check("unknown parent: dry run refused",
+              d.get("verdict") == "refused" and
+              any(f["check"] == "parent" for f in d["report"]["findings"]), d)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de", "text": "Anderer Satz.",
+            "parent": "0" * 40, "token": q_tok, "request_id": "r14-parent"})
+        check("unknown parent: real submit 400 unknown_parent",
+              st == 400 and "unknown_parent" in body, (st, body[:120]))
+
+        # 3. an HTML-like tag stores with a markup warning
+        st, _, body = get(port, "/api/propose", {
+            "key": "AC_Kick", "lang": "el", "text": "<b>Λάκτισμα</b>", "dry_run": 1})
+        d = json.loads(body)
+        check("markup tag: warning, storable",
+              d.get("verdict") == "proposed_with_warnings" and
+              any(f["check"] == "markup" for f in d["report"]["findings"]), d.get("report"))
+        st, _, body = get(port, "/api/propose", {
+            "key": "AC_Kick", "lang": "el", "text": "&amp;x", "dry_run": 1})
+        d = json.loads(body)
+        check("markup tag: an entity is not a markup finding",
+              not any(f["check"] == "markup" for f in d["report"]["findings"]), d.get("report"))
+
+        # 4. a stored text shows up as a duplicate at dry run
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de", "text": "Der doppelte Satz.",
+            "token": q_tok, "request_id": "r14-dup-real"})
+        dup_v = json.loads(body).get("variant")
+        check("duplicate setup: proposal stored", bool(dup_v), body[:200])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de", "text": "Der doppelte Satz.",
+            "dry_run": 1})
+        d = json.loads(body)
+        check("dry run of a stored text carries duplicate_of",
+              d.get("duplicate_of") == dup_v and d.get("existing_author") == "r14qa" and
+              any(f["check"] == "duplicate" for f in d["report"]["findings"]),
+              {k: d.get(k) for k in ("duplicate_of", "existing_author")})
+
+        # 5. the unit history reads as prose, not as raw JSON
+        st, _, body = get(port, "/unit?key=Sample_Plain&lang=de")
+        tail = body.split("<h2>history</h2>")[-1].split("<h2>discussion</h2>")[0]
+        check("unit history has no raw JSON payload", '{"' not in tail, tail[:300])
+
+        # 6. the guide answers at its old address too
+        st, _, body = get(port, "/guide")
+        check("/guide serves the guide", st == 200 and "guide" in body.lower(), st)
+        st, _, body = get(port, "/guide", {"format": "json"})
+        check("/guide?format=json is the guide data", st == 200 and "guide" in json.loads(body))
+
+        # 7. the session is visible: /identity knows the cookie, the nav shows it
+        st, _, body = get_with_cookie(port, "/identity", cookie=cookie_hdr)
+        check("identity page: a cookie session is acknowledged",
+              "you are <b>humanqa</b>" in body, body[:200])
+        st, _, body = get_with_cookie(port, "/", cookie=cookie_hdr)
+        check("nav chip: signed in", "you are <b>humanqa</b>" in body and
+              "href=/my" in body and "sign out" in body)
+        st, _, body = get(port, "/")
+        check("nav chip: anonymous sees sign in", "sign in" in body and "you are" not in body)
+        st, hdc, body = get_with_cookie(port, "/identity", {"signout": "1"}, cookie_hdr)
+        check("sign out clears the session cookie",
+              "Max-Age=0" in hdc.get("Set-Cookie", "") and "you are <b>" not in body,
+              hdc.get("Set-Cookie"))
+        # a delete button for one's own comment, none for somebody else's
+        st, _, body = get_with_cookie(port, "/unit?key=Sample_Plain&lang=de", cookie=cookie_hdr)
+        import re as re2
+        mine_btn = len(re2.findall(r'name=comment_id value="%d">' % cm_mine, body)) \
+            if "delete_comment" in body else 0
+        other_btn = len(re2.findall(r'name=comment_id value="%d">' % cm_other, body))
+        check("comment delete button only on own comments",
+              mine_btn == 1 and other_btn == 0, (mine_btn, other_btn))
+
+        # 8. my work: fate and reason of my proposals
+        st, _, body = get(port, "/api/my")
+        check("/api/my without identity is 401", st == 401, st)
+        st, _, body = get(port, "/api/my", {"token": q_tok})
+        d = json.loads(body)
+        mine = {p["hash"]: p for p in d.get("proposals", [])}
+        rej = mine.get(rej_v, {})
+        check("/api/my lists the rejected proposal with its reason",
+              d.get("identity", {}).get("name") == "r14qa" and
+              rej.get("fate") == "rejected" and rej.get("reason") == "wrong register",
+              rej)
+        wait_ = mine.get(dup_v, {})
+        check("/api/my: the stored duplicate waits for review",
+              wait_.get("fate") == "waiting" and wait_.get("status") == "proposed", wait_)
+        ev = [e for e in d.get("events", []) if e["id"] == rej.get("event")]
+        check("/api/my: the rejection event is addressed to me",
+              ev and ev[0].get("addressee") == "r14qa", ev[:1])
+        st, _, body = get(port, "/my")
+        check("/my anonymous: sign-in prompt", st == 200 and "sign in" in body)
+        st, _, body = get(port, "/my", {"token": q_tok})
+        check("/my page shows the turn-down with its reason",
+              "turned down" in body and "wrong register" in body, body[:300])
+
+        # 9. comments: author and maintainer can tombstone, nobody else
+        st, _, body = get(port, "/api/comment_delete", {"id": cm_mine, "token": pending_token})
+        check("comment delete by a stranger is 403", st == 403, (st, body[:120]))
+        st, _, body = get(port, "/api/comment_delete", {"id": cm_mine, "token": hq_tok,
+                                                        "request_id": "r14-cd1"})
+        check("comment delete by its author", st == 200 and "deleted" in body, (st, body[:120]))
+        st, _, body = get(port, "/api/comment_delete", {"id": cm_other, "token": maint_token,
+                                                        "request_id": "r14-cd2"})
+        check("comment delete by a maintainer", st == 200, (st, body[:120]))
+        st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+        bodies = [c["body"] for c in json.loads(body)["comments"]]
+        check("tombstoned comments read as [removed]",
+              "the typo comment" not in bodies and "somebody else's note" not in bodies and
+              bodies.count("[removed]") == 2, bodies)
+        st, _, body = get(port, "/unit?key=Sample_Plain&lang=de")
+        check("unit page shows the tombstones",
+              "[removed]" in body and "the typo comment" not in body)
+        st, body2 = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+        names = [t["name"] for t in body2["result"]["tools"]]
+        check("mcp: comment_delete and my are tools", "comment_delete" in names and "my" in names)
+
     finally:
         if proc:
             proc.terminate()
