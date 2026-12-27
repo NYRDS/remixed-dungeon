@@ -68,6 +68,7 @@ VANDALISM_COST = 10
 
 RATE_LIMITS = {          # per identity (or ip), per hour
     "propose": 30, "propose_dry": 300, "vote": 120, "comment": 30,
+    "lang_request": 5,
     "identity": 5, "source_sync": 6, "usage_sync": 6, "shots_sync": 60,
     "review": 600, "moderate": 120,
     "spell": 600,
@@ -2343,6 +2344,33 @@ dl.terms dd{{margin:0 0 0 1em}}
 .card h3{{margin:.1em 0 .3em}}
 a.badge{{text-decoration:none;color:#222}}
 [dir=rtl] .loc-text{{direction:rtl;text-align:right}}
+  ul.usage li{{margin:.35em 0}}
+  ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
+  ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.82em}}
+  ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
+  figure.shot{{position:relative;display:inline-block;margin:.3em .6em .3em 0;
+  max-width:100%;vertical-align:top}}
+  figure.shot img{{display:block;max-width:min(100%,22em);height:auto;image-rendering:pixelated;
+  border:1px solid #272e39;border-radius:6px;background:#0b0e13}}
+  figure.shot .hl{{position:absolute;border:2px solid #6cb2ee;border-radius:2px;
+  box-shadow:0 0 0 1px #000;pointer-events:none}}
+  figure.shot figcaption{{font-size:.8em;color:#8b95a3}}
+  ol.langreq li{{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;
+  margin:.6em 0}}
+  ol.langreq li>div{{flex:1 1 14em}}
+  ol.langreq form{{display:flex;gap:.4em;flex-wrap:wrap;margin:0}}
+  ol.langreq form button,ol.langreq a.langvote{{min-width:72px;min-height:40px;
+  display:inline-block;text-align:center;line-height:40px;padding:0 12px}}
+  form.langform{{display:grid;grid-template-columns:max-content minmax(8em,24em);
+  gap:.5em .6em;align-items:center;max-width:100%}}
+  form.langform input:not([type=hidden]){{width:100%;min-width:0;box-sizing:border-box}}
+  form.langform [type=submit]{{grid-column:2;justify-self:start;width:auto}}
+  form.langform [type=hidden]{{display:none}}
+  ul.langship{{display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));
+  padding-left:1.4em}}
+  a.ent{{float:right;margin:.2em 0 .4em .8em;line-height:0}}
+  a.ent img{{width:64px;height:64px;image-rendering:pixelated;background:#0b0e13;
+  border:1px solid #272e39;border-radius:6px;padding:6px}}
 @media (max-width: 640px) {{
   body{{padding:.5em .6em;font-size:16px}}
   h1{{font-size:1.25em}}h2{{margin-top:1.1em}}
@@ -2378,24 +2406,10 @@ a.badge{{text-decoration:none;color:#222}}
   li{{overflow-wrap:anywhere}}
   code{{word-break:break-all}}
   pre{{overflow-x:auto}}
-  ul.usage li{{margin:.35em 0}}
-  ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
-  ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.82em}}
-  ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
-  figure.shot{{position:relative;display:inline-block;margin:.3em .6em .3em 0;
-  max-width:100%;vertical-align:top}}
-  figure.shot img{{display:block;max-width:100%;height:auto;image-rendering:pixelated;
-  border:1px solid #272e39;border-radius:6px;background:#0b0e13}}
-  figure.shot .hl{{position:absolute;border:2px solid #6cb2ee;border-radius:2px;
-  box-shadow:0 0 0 1px #000;pointer-events:none}}
-  figure.shot figcaption{{font-size:.8em;color:#8b95a3}}
-  a.ent{{float:right;margin:.2em 0 .4em .8em;line-height:0}}
-  a.ent img{{width:64px;height:64px;image-rendering:pixelated;background:#0b0e13;
-  border:1px solid #272e39;border-radius:6px;padding:6px}}
 }}
 </style></head><body>
 <nav><a href=/>locales</a><a href=/keys>keys</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
-<a href=/glossary>glossary</a><a href=/review>review</a><a href=/identity>identity</a>
+<a href=/glossary>glossary</a><a href=/languages>languages</a><a href=/review>review</a><a href=/identity>identity</a>
 <a href=/help>guide</a><a href=/about>about</a><a href=/llms.txt>llms.txt</a>
 <form method=get action=/search><input name=q placeholder=search size=12>
 <button type=submit>go</button></form>{session_chip()}</nav>
@@ -3506,6 +3520,12 @@ def event_words(kind, data_json, key=None):
         return (f"git {str(d.get('commit', ''))[:10]}: {d.get('changed_en', 0)} EN changed,"
                 f" {d.get('new', 0)} new, {d.get('removed', 0)} removed,"
                 f" {d.get('stale_marked', 0)} marked stale")
+    if kind == "lang_request":
+        return f"asked for language {d.get('code')} ({d.get('name')})"
+    if kind == "lang_request_vote":
+        return f"voted for language {d.get('code')} ({d.get('name')})"
+    if kind == "lang_request_status":
+        return f"language {d.get('code')} is {d.get('status')}"
     if kind == "shots_sync":
         return (f"screenshot index {d.get('lang')}/{d.get('orient')}: "
                 f"{d.get('shots', 0)} windows, {d.get('texts', 0)} text elements")
@@ -3585,6 +3605,211 @@ def page_activity(store, params, fmt):
             f"<p><a href=/activity?since={since}>older</a> · "
             f"<a href=/activity?format=rss>RSS</a></p>")
     return page("Activity", body)
+
+
+# ------------------------------------------------------- language requests
+# a language the game does not ship yet: anyone with an identity asks for
+# it, everyone with an identity gets one vote on it, a maintainer moves it
+# along open -> planned -> shipped (or declined)
+LANG_CODE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$")
+LANG_REQUEST_STATES = ("open", "planned", "shipped", "declined")
+
+
+def norm_lang_code(raw):
+    """PT_RBR / pt-br -> pt-rBR: the site's spelling of an Android locale
+    (lowercase language, r + uppercase region)."""
+    parts = re.split(r"[-_]", (raw or "").strip())
+    code = parts[0].lower()
+    if len(parts) > 1 and parts[1]:
+        region = parts[1]
+        code += "-r" + (region.upper() if region.isalpha() else region)
+    return code
+
+
+def create_lang_request_tables(conn):
+    conn.execute("CREATE TABLE IF NOT EXISTS lang_requests("
+                 "code TEXT PRIMARY KEY, name TEXT, note TEXT, author TEXT, "
+                 "ts INT, status TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS lang_request_votes("
+                 "code TEXT, identity TEXT, ts INT, PRIMARY KEY(code, identity))")
+
+
+def lang_request_rows(store, ident):
+    """Every request with its vote counts; `mine` for the caller."""
+    rows = store.q(
+        "SELECT r.*, (SELECT count(*) FROM lang_request_votes v WHERE v.code=r.code) AS votes, "
+        "(SELECT count(*) FROM lang_request_votes v JOIN identities i ON i.name=v.identity "
+        " WHERE v.code=r.code AND i.standing='vetted') AS vetted "
+        "FROM lang_requests r ORDER BY votes DESC, r.ts LIMIT 200")
+    mine = set()
+    if ident:
+        mine = {r["code"] for r in store.q(
+            "SELECT code FROM lang_request_votes WHERE identity=?", ident["name"])}
+    out = []
+    for r in rows:
+        d = dict(code=r["code"], name=r["name"] or r["code"], note=r["note"] or "",
+                 author=r["author"], ts=r["ts"], status=r["status"] or "open",
+                 votes=r["votes"], vetted=r["vetted"], mine=r["code"] in mine)
+        out.append(d)
+    return out
+
+
+def do_lang_requests(store, params, ident):
+    """GET /api/lang_requests - the requested languages and the shipped ones."""
+    return {"requests": lang_request_rows(store, ident),
+            "locales": [dict(r) for r in store.q(
+                "SELECT code, name FROM locales ORDER BY name")]}
+
+
+def do_lang_request(store, params, ident, ip):
+    """GET /api/lang_request?code=sv&name=Svenska&note=...&token  (identity) -
+    ask for a language the game does not ship. The asker's vote is the
+    first one."""
+    if ident is None:
+        raise ApiError(401, "no_identity", "requesting a language needs an identity token")
+    code = norm_lang_code(params.get("code", ""))
+    name = (params.get("name", "") or "").strip()[:40]
+    note = (params.get("note", "") or "").strip()[:300]
+    if not LANG_CODE.match(code):
+        raise ApiError(400, "bad_code",
+                       "a language code is 2-3 letters, optionally a region: sv, pt-rPT")
+    request_rate("lang_request", ident, ip)
+    if store.q1("SELECT 1 FROM locales WHERE code=?", code):
+        raise ApiError(400, "locale_exists", f"{code} is already in the game")
+    existing = store.q1("SELECT * FROM lang_requests WHERE code=?", code)
+    if existing:
+        out = {"requested": False, "exists": True}
+        rows = [r for r in lang_request_rows(store, ident) if r["code"] == code]
+        out["request"] = rows[0] if rows else None
+        return out
+    with store.write() as conn:
+        create_lang_request_tables(conn)
+        conn.execute("INSERT INTO lang_requests VALUES(?,?,?,?,?,?)",
+                     (code, name or code, note, ident["name"], now(), "open"))
+        conn.execute("INSERT OR IGNORE INTO lang_request_votes VALUES(?,?,?)",
+                     (code, ident["name"], now()))
+        record_event(conn, "lang_request", None, code, ident["name"],
+                     {"code": code, "name": name or code, "note": note})
+    rows = [r for r in lang_request_rows(store, ident) if r["code"] == code]
+    return {"requested": True, "exists": False, "request": rows[0] if rows else None}
+
+
+def do_lang_request_vote(store, params, ident, ip):
+    """GET /api/lang_request_vote?code=sv&token  (identity) - vote for a
+    requested language; a second call takes the vote back."""
+    if ident is None:
+        raise ApiError(401, "no_identity", "voting needs an identity token")
+    code = norm_lang_code(params.get("code", ""))
+    request_rate("vote", ident, ip)
+    r = store.q1("SELECT * FROM lang_requests WHERE code=?", code)
+    if r is None:
+        raise ApiError(404, "no_request", f"nobody asked for {code} yet")
+    with store.write() as conn:
+        have = conn.execute("SELECT 1 FROM lang_request_votes WHERE code=? AND identity=?",
+                            (code, ident["name"])).fetchone()
+        if have:
+            conn.execute("DELETE FROM lang_request_votes WHERE code=? AND identity=?",
+                         (code, ident["name"]))
+            voted = False
+        else:
+            conn.execute("INSERT INTO lang_request_votes VALUES(?,?,?)",
+                         (code, ident["name"], now()))
+            voted = True
+        if voted:
+            record_event(conn, "lang_request_vote", None, code, ident["name"],
+                         {"code": code, "name": r["name"]}, addressee=r["author"])
+    rows = [x for x in lang_request_rows(store, ident) if x["code"] == code]
+    return {"voted": voted, "request": rows[0] if rows else None}
+
+
+def do_lang_request_status(store, params, ident):
+    """GET /api/lang_request_status?code=sv&status=planned&token  (maintainer)."""
+    if ident is None or not is_maintainer(store, ident):
+        raise ApiError(403, "not_maintainer", "a language request's state is a maintainer decision")
+    code = norm_lang_code(params.get("code", ""))
+    status = (params.get("status", "") or "").strip().lower()
+    if status not in LANG_REQUEST_STATES:
+        raise ApiError(400, "bad_status", "status is " + "|".join(LANG_REQUEST_STATES))
+    with store.write() as conn:
+        author = conn.execute("SELECT author FROM lang_requests WHERE code=?",
+                              (code,)).fetchone()
+        if author is None:
+            raise ApiError(404, "no_request", f"nobody asked for {code}")
+        conn.execute("UPDATE lang_requests SET status=? WHERE code=?", (status, code))
+        record_event(conn, "lang_request_status", None, code, ident["name"],
+                     {"code": code, "status": status}, addressee=author[0])
+    rows = [x for x in lang_request_rows(store, ident) if x["code"] == code]
+    return {"request": rows[0] if rows else None}
+
+
+def page_languages(store, params, ident):
+    """The request-a-language form, the requests by votes, the shipped ones.
+    Signed out, the vote buttons lead to /identity instead of carrying a
+    token box in every row."""
+    data = do_lang_requests(store, params, ident)
+    err = f'<p class=err>{esc(params["err"])}</p>' if params.get("err") else ""
+    ok = (f'<p class=ok>requested <code>{esc(params["requested"])}</code> - '
+          f'your vote counts first.</p>' if params.get("requested") else "")
+    tok_f = ""
+    tok_f = ""
+    if not ident:
+        tok_f = ('<label for=lrtok>token</label><input id=lrtok name=token type=password '
+                 'autocomplete=off placeholder="from the identity page">')
+        if params.get("token"):
+            tok_f = tok_f.replace('<input id=lrtok',
+                                  f'<input id=lrtok value="{esc(params["token"])}"')
+    li = ""
+    for r in data["requests"]:
+        state = "" if r["status"] == "open" else f' <span class=badge>{esc(r["status"])}</span>'
+        vetted = f", {r['vetted']} from vetted" if r["vetted"] else ""
+        note = f"<br><span class=dim>{esc(r['note'])}</span>" if r["note"] else ""
+        if ident:
+            vote = (f'<form method=post action=/languages class=langvote>'
+                    f'<input type=hidden name=action value=vote>'
+                    f'<input type=hidden name=code value="{esc(r["code"])}">'
+                    f'<button title="{"take your vote back" if r["mine"] else "vote for it"}">'
+                    f'{"▼" if r["mine"] else "▲"} {r["votes"]}</button></form>')
+        else:
+            vote = (f'<a class="btn langvote" href="/identity" title="sign in to vote">'
+                    f'▲ {r["votes"]}</a>')
+        maint = ""
+        if ident and is_maintainer(store, ident) and r["status"] != "shipped":
+            maint = "".join(
+                f'<form method=post action=/languages class=langvote>'
+                f'<input type=hidden name=action value=status>'
+                f'<input type=hidden name=status value={st}>'
+                f'<input type=hidden name=code value="{esc(r["code"])}">'
+                f'<button>{st}</button></form>'
+                for st in ("planned", "shipped", "declined") if st != r["status"])
+        li += (f'<li><div><b>{esc(r["name"])}</b> <code>{esc(r["code"])}</code>{state}'
+               f'<br><span class=dim>asked by {esc(r["author"])} on '
+               f'{esc(time.strftime("%Y-%m-%d", time.gmtime(r["ts"])))}{vetted}</span>{note}</div>'
+               f'{vote}{maint}</li>')
+    if not li:
+        li = "<li class=dim>no language requested yet - be the first</li>"
+    loc = "".join(
+        f'<li><a href=/?lang={quote(l["code"])}>{esc(l["name"])}</a> '
+        f'<code>{esc(l["code"])}</code></li>' for l in data["locales"])
+    body = f"""
+<p>The game ships {len(data["locales"])} languages. Yours is not among them?
+Ask for it here - every identity gets one vote per language, and the most
+voted ones are translated first. Asking and voting need a
+<a href=/identity>token</a>; a vote is yours to take back until it counts.</p>
+{err}{ok}
+<h2>requested languages</h2>
+<ol class=langreq>{li}</ol>
+<h2>request a language</h2>
+<form method=post action=/languages class=langform>
+<input type=hidden name=action value=request>
+<label for=lrcode>code</label><input id=lrcode name=code size=8 maxlength=16 required placeholder=sv
+ pattern="[a-zA-Z]{{2,3}}([-_][a-zA-Z0-9]{{2,8}})?" title="2-3 letters, optionally a region: sv, pt-rPT">
+<label for=lrname>name</label><input id=lrname name=name size=20 maxlength=40 placeholder=Svenska
+ title="the language calls itself">
+<label for=lrnote>why</label><input id=lrnote name=note size=40 maxlength=300 placeholder="who would play in it">
+{tok_f}<input type=submit value=request></form>
+<h2>languages in the game</h2>
+<ul class=langship>{loc}</ul>"""
+    return page("Languages", body)
 
 
 def page_glossary(store, params):
@@ -4075,6 +4300,9 @@ the person-conjugating languages) - the rest are covered.
 - GET /api/export_state (maintainer) - the accepted state for the exporter.
 - GET /api/shots_sync (maintainer) - the screenshot index of one
   language+orientation; the pictures are files under shots/.
+- GET /api/lang_requests, /api/lang_request (code, name?, note?; identity),
+  /api/lang_request_vote (code; identity, toggling), /api/lang_request_status
+  (maintainer) - ask for a language the game does not ship, vote for it.
 - GET /api/usage_sync (maintainer) - replace the call-site index (a
   build_db.py --usage-only payload); source links and the usage list follow it.
 - /api/work responses carry `total` and `has_more`; `limit` caps at 200
@@ -4809,6 +5037,17 @@ async def main():
         if ep == "shots_sync":
             return j(with_idempotency(store, params, ident,
                                       lambda: do_shots_sync(store, params, ident)))
+        if ep == "lang_requests":
+            return j(do_lang_requests(store, params, ident))
+        if ep == "lang_request":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_lang_request(store, params, ident, ip)))
+        if ep == "lang_request_vote":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_lang_request_vote(store, params, ident, ip)))
+        if ep == "lang_request_status":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_lang_request_status(store, params, ident)))
         if ep == "spell_queue":
             ident_r = require_identity(store, params, handler.headers)
             if not is_maintainer(store, ident_r):
@@ -4899,6 +5138,8 @@ async def main():
         return h(page_activity(store, params, "html"))
     if path == "/glossary":
         return h(page_glossary(store, params))
+    if path == "/languages":
+        return h(page_languages(store, params, ident))
     if path == "/sprite":
         png, ctype = serve_sprite(store, params)
         return 200, ctype, png
@@ -5056,7 +5297,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.rstrip("/") == "/mcp":
             self._mcp_post()
             return
-        if path in ("/unit", "/review", "/glossary"):
+        if path in ("/unit", "/review", "/glossary", "/languages"):
             self._form_post(path)
             return
         self._send(405, "application/json; charset=utf-8",
@@ -5137,6 +5378,21 @@ class Handler(BaseHTTPRequestHandler):
                 ident = require_identity(self.store, form, self.headers)
                 do_glossary_set(self.store, form, ident)
                 self._redirect("/glossary", form, ident)
+            elif path == "/languages":
+                ident = require_identity(self.store, form, self.headers)
+                action = form.get("action", "vote")
+                if action == "request":
+                    out = do_lang_request(self.store, form, ident, ip)
+                    back = f"/languages?requested={quote(form.get('code', ''))}"
+                    if out.get("exists"):
+                        back = f"/languages?err={quote('already requested - vote for it instead')}"
+                elif action == "status":
+                    do_lang_request_status(self.store, form, ident)
+                    back = "/languages"
+                else:
+                    do_lang_request_vote(self.store, form, ident, ip)
+                    back = "/languages"
+                self._redirect(back, form, ident)
         except ApiError as e:
             # a refused write: back to the page with the error visible
             back = path
@@ -5345,10 +5601,19 @@ MCP_TOOLS = [
     _tool("shots_sync", "Maintainer: the screenshot index of one "
           "language+orientation (capture_shots.py --sync).", ["payload"],
           ["encoding", "request_id", "token"]),
+    _tool("lang_requests", "The requested languages with votes, and the "
+          "shipped ones.", [], []),
+    _tool("lang_request", "Ask for a language the game does not ship yet "
+          "(identity); your vote is the first.", ["code"], ["name", "note", "request_id", "token"]),
+    _tool("lang_request_vote", "Vote for a requested language (identity); "
+          "again takes the vote back.", ["code"], ["request_id", "token"]),
+    _tool("lang_request_status", "Maintainer: open|planned|shipped|declined.",
+          ["code", "status"], ["request_id", "token"]),
 ]
 
 
 def mcp_call(store, method, params, ident, handler):
+    ip = handler._client_ip() if handler is not None else ""
     """The MCP door: initialize / tools/list / tools/call, plus the bare
     method names kept as an alias for the pre-MCP callers (e.g.
     source_sync_job.py posts {"method": "source_sync", ...})."""
@@ -5455,6 +5720,17 @@ def mcp_tool(store, name, params, ident, handler):
     if name == "shots_sync":
         return with_idempotency(store, params, ident,
                                 lambda: do_shots_sync(store, params, ident))
+    if name == "lang_requests":
+        return do_lang_requests(store, params, ident)
+    if name == "lang_request":
+        return with_idempotency(store, params, ident,
+                                lambda: do_lang_request(store, params, ident, ip))
+    if name == "lang_request_vote":
+        return with_idempotency(store, params, ident,
+                                lambda: do_lang_request_vote(store, params, ident, ip))
+    if name == "lang_request_status":
+        return with_idempotency(store, params, ident,
+                                lambda: do_lang_request_status(store, params, ident))
     if name in ("spell_queue", "spell_report"):
         raise ApiError(403, "worker_door",
                        "the spell worker's door is /api/" + name + " (GET)")
@@ -5594,6 +5870,7 @@ def main():
     migrate_usage_ctx(store)
     with store.write() as _sc:
         create_shots_tables(_sc)
+        create_lang_request_tables(_sc)
     # keys imported before the rule carry a derived budget on gender tokens
     with store.write() as mc:
         mc.execute(

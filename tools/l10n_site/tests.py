@@ -461,6 +461,96 @@ def main():
         st, _, body = get(port, "/api/unit", {"key": "Rat_Gender", "lang": "de"})
         check("a full sync drops the old rows and sprites",
               json.loads(body)["usage"] == [] and '<img src="/sprite?kind=Rat"' not in body)
+        # ---- language requests: ask, vote, toggle, maintainer state ----
+        st, _, body = get(port, "/api/lang_requests")
+        check("lang requests start empty", st == 200 and json.loads(body)["requests"] == [])
+        st, _, body = get(port, "/api/lang_request", {"code": "sv", "name": "Svenska",
+                                                       "note": "Sweden plays", "token": pending_token})
+        lr = json.loads(body)
+        check("a pending identity may ask for a language",
+              st == 200 and lr["requested"] and lr["request"]["votes"] == 1
+              and lr["request"]["status"] == "open", (st, body[:200]))
+        st, _, body = get(port, "/api/lang_request", {"code": "sv", "token": vetted_token})
+        check("asking again says it exists", st == 200 and json.loads(body)["exists"], (st, body[:120]))
+        st, _, body = get(port, "/api/lang_request", {"code": "de", "token": vetted_token})
+        check("a shipped locale cannot be requested",
+              st == 400 and json.loads(body)["error"] == "locale_exists", (st, body[:120]))
+        st, _, body = get(port, "/api/lang_request", {"code": "not a code", "token": vetted_token})
+        check("a language code is validated", st == 400 and json.loads(body)["error"] == "bad_code")
+        st, _, body = get(port, "/api/lang_request", {"code": "fi"})
+        check("requesting needs an identity", st == 401, st)
+        st, _, body = get(port, "/api/lang_request_vote", {"code": "sv", "token": vetted_token})
+        v1 = json.loads(body)
+        st, _, body = get(port, "/api/lang_request", {"code": "pt_BR", "name": "",
+                                                       "token": vetted_token})
+        check("a code normalises to the site's spelling (pt-rBR)",
+              st == 200 and json.loads(body)["requested"]
+              and json.loads(body)["request"]["code"] == "pt-rBR"
+              and json.loads(body)["request"]["votes"] == 1, (st, body[:200]))
+        st, _, body = get(port, "/api/lang_request_vote", {"code": "sv", "token": vetted_token})
+        v2 = json.loads(body)
+        check("voting again takes the vote back",
+              v1["voted"] and v1["request"]["votes"] == 2 and v1["request"]["vetted"] == 1
+              and not v2["voted"] and v2["request"]["votes"] == 1 and v2["request"]["vetted"] == 0,
+              (json.dumps(v1)[:160], json.dumps(v2)[:160]))
+        st, _, body = get(port, "/api/lang_request_vote", {"code": "xx", "token": vetted_token})
+        check("voting on an unrequested language is a 404", st == 404, st)
+        st, _, body = get(port, "/api/lang_requests", {"token": pending_token})
+        reqs = {r["code"]: r for r in json.loads(body)["requests"]}
+        check("requests list by votes and mark mine",
+              sorted(reqs) == ["pt-rBR", "sv"] and reqs["sv"]["mine"] and not reqs["pt-rBR"]["mine"]
+              and reqs["sv"]["note"] == "Sweden plays", json.dumps(reqs)[:220])
+        st, _, body = get(port, "/api/lang_request_status", {"code": "sv", "status": "planned",
+                                                              "token": vetted_token})
+        check("a request's state is a maintainer decision",
+              st == 403 and json.loads(body)["error"] == "not_maintainer", (st, body[:120]))
+        st, _, body = get(port, "/api/lang_request_status", {"code": "sv", "status": "planned",
+                                                              "token": maint_token})
+        check("maintainer marks a request planned",
+              st == 200 and json.loads(body)["request"]["status"] == "planned", (st, body[:160]))
+        st, _, body = get(port, "/api/lang_request_status", {"code": "sv", "status": "bogus",
+                                                              "token": maint_token})
+        check("a bad state is refused", st == 400 and json.loads(body)["error"] == "bad_status")
+        st, _, body = get(port, "/languages")
+        check("the languages page lists requests with votes and the form",
+              st == 200 and "Svenska" in body and "<code>sv</code>" in body
+              and 'name=action value=request' in body and 'pattern="[a-zA-Z]{2,3}' in body
+              and "planned" in body and "already in the game" not in body,
+              [x for x in ("Svenska", "<code>sv</code>", "name=action value=request",
+                           'pattern="[a-zA-Z]{2,3}', "planned") if x not in body])
+        st, _, body = get(port, "/languages", {"token": pending_token})
+        check("a voter sees their own vote marked",
+              'title="take your vote back"' in body and "▼ 1" in body
+              and 'title="vote for it"' in body, body[:100])
+        st, _, body = get(port, "/languages")
+        check("signed out, the vote buttons lead to the identity page",
+              'href="/identity" title="sign in to vote"' in body
+              and "take your vote back" not in body and 'name=token' in body)
+        # the human form: POST a request and a vote the way the page does
+        st, hd_, _ = post_form(port, "/languages", urllib.parse.urlencode(
+            {"action": "request", "code": "ca", "name": "Català", "note": "",
+             "token": vetted_token}))
+        loc_ = hd_.get("Location", "")
+        st2, _, body = get(port, "/api/lang_requests")
+        ca = [r for r in json.loads(body)["requests"] if r["code"] == "ca"]
+        check("the page form files a request", st == 303 and loc_.startswith("/languages?requested=ca")
+              and ca and ca[0]["votes"] == 1, (st, loc_, json.dumps(ca)[:120]))
+        st, hd_, _ = post_form(port, "/languages", urllib.parse.urlencode(
+            {"action": "vote", "code": "ca", "token": pending_token}))
+        loc_ = hd_.get("Location", "")
+        st2, _, body = get(port, "/api/lang_requests")
+        ca = [r for r in json.loads(body)["requests"] if r["code"] == "ca"]
+        check("the page form votes", st == 303 and loc_.startswith("/languages")
+              and ca and ca[0]["votes"] == 2, (st, loc_))
+        st, hd_, _ = post_form(port, "/languages", urllib.parse.urlencode(
+            {"action": "request", "code": "sv", "name": "", "note": "", "token": vetted_token}))
+        loc_ = hd_.get("Location", "")
+        check("the page form sends a repeat back with a message",
+              st == 303 and "err=" in loc_ and "already+requested" in loc_, (st, loc_))
+        st, hd_, _ = post_form(port, "/languages", urllib.parse.urlencode(
+            {"action": "vote", "code": "ca"}))
+        check("the page form without an identity is refused with a message",
+              st == 303 and "err=" in hd_.get("Location", ""), (st, hd_.get("Location", "")))
         st, _, body = get(port, "/api/usage_sync", {"payload": "!!!not-base64!!!",
                                                     "token": maint_token})
         check("usage sync refuses a bad payload",
