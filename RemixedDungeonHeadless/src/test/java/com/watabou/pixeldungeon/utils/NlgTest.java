@@ -5,6 +5,7 @@ import org.junit.Test;
 
 import java.lang.reflect.Field;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -25,6 +26,9 @@ public class NlgTest {
             Field arrays = StringsManager.class.getDeclaredField("sStringsMap");
             arrays.setAccessible(true);
             TEST_ARRAYS = (Map<String, String[]>) arrays.get(null);
+            Field local = StringsManager.class.getDeclaredField("localKeys");
+            local.setAccessible(true);
+            TEST_LOCAL_KEYS = (Set<String>) local.get(null);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
@@ -32,9 +36,11 @@ public class NlgTest {
 
     private static final Map<String, String> TEST_STRINGS;
     private static final Map<String, String[]> TEST_ARRAYS;
+    private static final Set<String> TEST_LOCAL_KEYS;
 
     private static void putString(String key, String value) {
         TEST_STRINGS.put(key, value);
+        TEST_LOCAL_KEYS.add(key);   // simulate a string defined by the current locale
     }
 
     private static void putArray(String key, String... values) {
@@ -44,6 +50,7 @@ public class NlgTest {
     private static void clearTable() {
         TEST_STRINGS.clear();
         TEST_ARRAYS.clear();
+        TEST_LOCAL_KEYS.clear();
     }
 
     @org.junit.After
