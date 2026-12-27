@@ -1179,6 +1179,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="LibrarianNPC_Message_Instruction">H-halo. Selamat datang di Perpustakaan. Di sini Anda dapat menemukan informasi tentang segala macam hal, yang dapat ditemukan di dungeons ... sebenarnya kami hanya dapat memberikan pengetahuan yang ditemukan oleh para petualang. Itu... agak memalukan. Jadi setiap kali Anda mengunjungi kami, mungkin akan ada hal-hal baru untuk dibaca.</string>
     <string name="LibrarianNPC_Message_Not_Ready">Aku... Maaf, perpustakaanku belum buka... belum.</string>
     <string name="LibrarianNPC_Name">pustakawan</string>
+    <string name="LibrarianQuest_1_Epilogue">*Halaman-halamannya berderak pecah satu per satu, dan rak itu mengembuskan uap pengap yang terkumpul selama seabad.*\nBagus sekali. Ini - dua gulungan kosong dari persediaanku sendiri, dan stylusnya: tuliskan gulungan kosong itu dengannya, dan kekuatan misterius akan menentukan mantra untukmu. Kertas murah, tetapi pengetahuan tidak. Kembalilah setelah debu mengendap... aku akan punya lebih banyak pekerjaan untukmu.</string>
     <string name="LibrarianQuest_1_Prologue">Oh! Pengunjung... Maafkan kekacauan ini. Aku penjaga perpustakaan ini, dan perpustakaan ini... sedang tidak sehat.\nSeparuh kodeks tua menyatu rapat: seorang alkemis dahulu memperlakukan rak-rak ini seperti rak ramuan, dan uapnya merekatkan halaman-halamannya. _Ramuan Pemurnian_ melarutkan kerak itu - tiga seharusnya cukup untuk rak pertama.\nDan satu peringatan: jangan menyiramkan ramuan _Ramuan Pengangkat_ ke mana-mana, apa pun warna yang dikatakannya - debunya akan melayang, bukan bersih. Bawakan aku ramuan pemurnian itu, dan aku akan membayarmu dengan gulungan kosong, cocok untuk stylus misterius.</string>
     <string name="LibrarianQuest_2_Prologue">Mau lagi? Ha! Bagus - aku tau aku suka sama kamu. Buku-buku yang selamat dari racun uap dibawa pergi: para cendekiawan menjatuhkannya ke kedalaman di bawah saluran air, dan rak-rak di sana menelan mereka utuh.\nIni - ambil monokel lamaku. Kenakan, pegang ke rak buku mana pun di sana... lensa melihat apa yang tersembunyi di balik buku-buku, dan rak yang diperiksa kadang memberikan kodeks. Bawakan aku _tiga kodeks_ dan aku akan tunjukkan seperti apa lensa asli.</string>
     <string name="LibrarianQuest_4_Epilogue">*Dia membungkus buku itu dengan tiga kain, menutupnya dalam kotak besi, dan baru kemudian dia menghela napas.*\nSelesai. Kamu tidak tahu apa yang kau bawa - dan aku berniat mempertahankannya begitu. Ini: gulungan untuk senjatamu dan Tomoku. Sisa penelitianku... aku akan lakukan sendirian.\nDan pahlawan - jika kau pernah menemukan buku terikat tanah liat lain: bawalah ke siapa pun. Bakar itu.</string>
@@ -2840,6 +2841,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_table_fortune_ball_name">Bola kristal</string>
     <string name="town_table_fortune_desc">Meja ini dilapisi kain sutra. Anda dapat melihat berbagai kartu tarot ditata dalam urutan yang aneh.</string>
     <string name="town_table_fortune_name">Meja</string>
+
 
 
 

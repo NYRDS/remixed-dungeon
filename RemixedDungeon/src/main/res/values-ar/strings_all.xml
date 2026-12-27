@@ -675,6 +675,7 @@
     <string name="Journal_Imp">عفريت طموح</string>
     <string name="Journal_Librarian4">كتاب الطقوس</string>
     <string name="Journal_PlagueDoctorNPC">طبيب الطاعون</string>
+    <string name="Journal_ScarecrowNPC">فزاعة</string>
     <string name="Journal_WellHealt">بئر الصحة</string>
     <string name="Keyring_Name">حلقة المفاتيح</string>
     <string name="KindOfWeapon_EquipCursed">تتقلص عيناك بينما تشتد قبضتك اللاإرادية على {0:obj}</string>
@@ -1686,6 +1687,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
