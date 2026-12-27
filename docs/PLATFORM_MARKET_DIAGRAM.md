@@ -36,7 +36,7 @@ Remixed Dungeon Project
 │   │   │   │   ├── ruStore Billing
 │   │   │   │   └── Russian market features
 │   │   │   │
-│   │   │   └── huawei (Planned)
+│   │   │   └── huawei (Commented out)
 │   │   │       ├── Huawei HMS Services
 │   │   │       └── AppGallery features
 │   │   │
@@ -51,8 +51,8 @@ Remixed Dungeon Project
 │   │   │   └── Cross-platform file I/O
 │   │   │
 │   │   ├── Market Flavors (Source Sets)
-│   │   │   ├── market_none
-│   │   │   └── market_vkplay
+│   │   │   ├── market_none (active srcDirs)
+│   │   │   └── market_vkplay (tree exists; FLAVOR_market default)
 │   │   │
 │   │   └── Build System
 │   │       ├── Source set organization
@@ -91,21 +91,25 @@ Remixed Dungeon Project
 | Android | googlePlay | androidGooglePlay | Firebase, AdMob, Google Play Billing |
 | Android | fdroid | androidFdroid | No analytics, no proprietary deps |
 | Android | ruStore | androidRuStore | Yandex Ads, ruStore Billing |
-| Android | huawei | androidHuawei | HMS Services (Planned) |
-| Desktop | vkplay | desktop | VK Play distribution |
-| Web | none | html | Browser deployment (WIP) |
+| Android | huawei | androidHuawei | HMS Services (commented out) |
+| Desktop | vkplay | desktop | VK Play distribution (`FLAVOR_market` default; active srcDirs use `market_none`) |
+| Web | none | html | Browser deployment (active port, WIP) |
 
 ## Dependency Management by Market
 
 ### Google Play
 ```
 dependencies {
+    googlePlayImplementation platform('com.google.firebase:firebase-bom:34.5.0')
     googlePlayImplementation 'com.google.firebase:firebase-analytics'
     googlePlayImplementation 'com.google.firebase:firebase-crashlytics'
-    googlePlayImplementation 'com.google.android.gms:play-services-ads'
-    googlePlayImplementation 'com.android.billingclient:billing'
-    googlePlayImplementation("com.appodeal.ads:sdk:3.7.0.0")
-    googlePlayImplementation 'com.yandex.android:mobileads:7.13.0'
+    googlePlayImplementation 'com.google.firebase:firebase-perf'
+    googlePlayImplementation 'com.google.firebase:firebase-config'
+    googlePlayImplementation 'com.google.android.gms:play-services-ads:25.4.0'
+    googlePlayImplementation 'com.android.billingclient:billing:8.0.0'
+    googlePlayImplementation 'com.appodeal.ads.sdk:core:4.3.0'
+    googlePlayImplementation 'com.appodeal.ads.sdk.adapters:admob:25.4.0.0'
+    googlePlayImplementation 'com.yandex.android:mobileads:8.5.0'
 }
 ```
 
@@ -120,8 +124,10 @@ dependencies {
 ### ruStore
 ```
 dependencies {
-    ruStoreImplementation 'com.yandex.android:mobileads:7.13.0'
-    ruStoreImplementation 'ru.rustore.sdk:billingclient:9.1.0'
+    ruStoreImplementation 'com.yandex.android:mobileads:8.5.0'
+    ruStoreImplementation 'com.yandex.ads.mediation:mobileads-mytarget:5.51.2.1'
+    ruStoreImplementation platform('ru.rustore.sdk:bom:2026.10.01')
+    ruStoreImplementation 'ru.rustore.sdk:pay'
 }
 ```
 
@@ -131,8 +137,8 @@ dependencies {
 
 1. **Google Play Implementation**: Full Firebase integration
 2. **F-Droid Implementation**: Empty stub methods
-3. **ruStore Implementation**: Minimal logging methods
-4. **Desktop Implementation**: Stub with basic logging
+3. **ruStore Implementation**: Empty stub methods
+4. **Desktop / Headless Implementation**: Stub with exception logging to stderr and GLog
 5. **Web Implementation**: Console logging only
 
 This structure allows the same core game code to be built for different platforms and markets while meeting the specific requirements of each distribution channel.

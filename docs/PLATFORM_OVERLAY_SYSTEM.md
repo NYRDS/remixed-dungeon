@@ -40,8 +40,9 @@ EventCollector.logEvent("game_started");
 
 **Market-Specific Implementations**:
 - `src/googlePlay/java/com/nyrds/platform/EventCollector.java` - Full Firebase implementation
-- `src/fdroid/java/com/nyrds/platform/EventCollector.java` - Empty stub implementation
-- `src/ruStore/java/com/nyrds/platform/EventCollector.java` - Minimal logging implementation
+- `src/fdroid/java/com/nyrds/platform/EventCollector.java` - Empty stub implementation (counted-event thresholds persist in Preferences)
+- `src/ruStore/java/com/nyrds/platform/EventCollector.java` - Empty stub implementation
+- `src/huawei/java/com/nyrds/pixeldungeon/ml/EventCollector.java` - stub in the legacy package for the commented-out huawei flavor
 
 The build system automatically selects the correct implementation based on the selected flavor.
 
@@ -50,11 +51,13 @@ The build system automatically selects the correct implementation based on the s
 Desktop uses Gradle source sets to organize overlays:
 
 #### Source Set Hierarchy
-1. `src/libgdx/java` (platform-specific LibGDX implementation)
+1. `../RemixedDungeon/src/main/java` (core shared code from Android module)
 2. `src/desktop/java` (desktop-specific code)
 3. `src/market_none/java` (market-specific code, currently minimal)
-4. `../RemixedDungeon/src/main/java` (core shared code from Android module)
+4. `src/libgdx/java` (platform-specific LibGDX implementation)
 5. `src/generated/java` (generated code)
+
+`src/market_vkplay/java` (VK Play IAP/ads helpers) exists in the repository but is not part of the default `sourceSets.main` srcDirs; `BuildConfig.FLAVOR_market` defaults to `vkplay` and can be overridden with `-Pflavor_market`.
 
 #### Overlay Example: Preferences
 **Core Game Usage** (in shared code):
@@ -77,8 +80,9 @@ Web platform uses source sets with TeaVM:
 #### Source Set Hierarchy
 1. `src/html/java` (web-specific TeaVM implementation)
 2. `../RemixedDungeon/src/main/java` (core shared code)
-3. `src/market_none/java` (market-specific code)
-4. `build/generated/sources/annotationProcessor/java/main` (generated code)
+3. `../RemixedDungeonDesktop/src/libgdx/java` (shared LibGDX backend; HTML-shadowed classes and desktop-only server helpers are excluded)
+4. `src/market_none/java` (market-specific code)
+5. `build/generated/sources/annotationProcessor/java/main` (generated code)
 
 #### Overlay Example: Preferences
 **Platform Implementation**:
@@ -102,8 +106,8 @@ Some markets provide stub implementations of services they don't support (e.g., 
 ### 1. EventCollector (Analytics)
 - **Google Play**: Full Firebase Analytics/Crashlytics integration
 - **F-Droid**: Empty stub methods
-- **ruStore**: Minimal logging
-- **Desktop**: Stub with basic logging
+- **ruStore**: Empty stub methods
+- **Desktop / Headless**: Stub with exception logging to stderr and `GLog`
 - **Web**: Console-based logging
 
 ### 2. Preferences (Storage)
@@ -166,9 +170,10 @@ sourceSets {
     main {
         java {
             srcDirs = [
-                'src/html/java',                    // HTML sources (highest priority)
-                '../RemixedDungeon/src/main/java',  // Core shared code
-                'src/market_none/java',             // Market-specific
+                'src/html/java',                                      // HTML sources (highest priority)
+                '../RemixedDungeon/src/main/java',                    // Core shared code
+                '../RemixedDungeonDesktop/src/libgdx/java',           // Shared LibGDX backend (HTML shadows excluded)
+                'src/market_none/java',                               // Market-specific
                 'build/generated/sources/annotationProcessor/java/main'  // Generated code
             ]
         }

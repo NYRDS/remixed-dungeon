@@ -20,7 +20,7 @@ rtk test            # run tests, show only failures
 rtk err command     # run command, show only errors
 ```
 
-**Built-in Qwen Code tools** (`Read`, `Grep`, `Glob`) bypass RTK and work normally. Use `rtk` for bash shell commands.
+**Built-in `Read`, `Grep`, `Glob` tools** bypass RTK and work normally. Use `rtk` for bash shell commands.
 
 ## Quick Reference
 
@@ -74,7 +74,7 @@ Gotchas that caused real player crashes (beta.23, 2026-11-30) — do not reintro
   reject (`Not an object: []`). An empty lua table as a mob/item descriptor must
   fall back to a dummy object; use `entityDesc()` in `scripts/lib/commonClasses.lua`
   (RPD.spawnMob / RPD.carcass / RPD.createItem already route through it).
-- **Assembled text is language aware** (`utils/Nlg.java`, see
+- **Assembled text is language aware** (`RemixedDungeon/src/main/java/com/watabou/pixeldungeon/utils/Nlg.java`, see
   `docs/nlg-language-aware-text.md`): pass the entity (`Char`/`Item`), not
   `getName()`, into `Utils.format` / `Nlg.msg` / `RPD.format`; templates address
   slots as `{0}`, `{1:obj}` (name in a grammatical role) and `{0:#Nlg_Points}`

@@ -104,7 +104,7 @@ round report — it is your only eyes and the reader will sanity-check it).
   "<repo>/RemixedDungeon/src/main/assets:$(cat /tmp/rpd-desktop-cp.txt)"
   com.nyrds.pixeldungeon.desktop.DesktopLauncher --webserver --windowed
   --nosound` — dump the cp via the init-script recipe in
-  `docs/mob_lua_migration.md` if `/tmp/rpd-desktop-cp.txt` is stale. Re-dump after
+  `docs/entity_lua_migration.md` if `/tmp/rpd-desktop-cp.txt` is stale. Re-dump after
   dependency changes; the cp file carries build/classes so java edits need the
   compile first, lua edits are live from the repo assets dir.
 - NEVER combine `pkill -f "Desktop[L]auncher"` and the java launch in one

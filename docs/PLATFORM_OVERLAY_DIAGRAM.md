@@ -8,7 +8,7 @@ REMIXED DUNGEON OVERLAY SYSTEM
 
 ANDROID PLATFORM OVERLAY
 ------------------------
-Build Variants: androidGooglePlay, androidFdroid, androidRuStore, androidHuawei
+Build Variants: androidGooglePlay, androidFdroid, androidRuStore (androidHuawei flavor is commented out)
 
 ┌─────────────────────────────────────────────────────────────┐
 │                    FLAVOR-SPECIFIC CODE                     │
@@ -40,9 +40,9 @@ DESKTOP PLATFORM OVERLAY
 Build Configuration: Single variant with source set hierarchy
 
 ┌─────────────────────────────────────────────────────────────┐
-│                 PLATFORM-SPECIFIC CODE                      │
-│              src/libgdx/java                                │
-│         (LibGDX implementations)                            │
+│                     CORE CODE                               │
+│         ../RemixedDungeon/src/main/java                     │
+│         (Shared game logic and abstractions)                │
 └─────────────────────────┬───────────────────────────────────┘
                           │
 ┌─────────────────────────▼───────────────────────────────────┐
@@ -58,9 +58,9 @@ Build Configuration: Single variant with source set hierarchy
 └─────────────────────────┬───────────────────────────────────┘
                           │
 ┌─────────────────────────▼───────────────────────────────────┐
-│                     CORE CODE                               │
-│         ../RemixedDungeon/src/main/java                     │
-│         (Shared game logic and abstractions)                │
+│                 LIBGDX PLATFORM LAYER                       │
+│              src/libgdx/java                                │
+│         (LibGDX implementations)                            │
 └─────────────────────────┬───────────────────────────────────┘
                           │
 ┌─────────────────────────▼───────────────────────────────────┐
@@ -88,6 +88,12 @@ Build Configuration: Single variant with source set hierarchy
 │                     CORE CODE                               │
 │         ../RemixedDungeon/src/main/java                     │
 │         (Shared game logic and abstractions)                │
+└─────────────────────────┬───────────────────────────────────┘
+                          │
+┌─────────────────────────▼───────────────────────────────────┐
+│        SHARED LIBGDX BACKEND (HTML shadows excluded)        │
+│      ../RemixedDungeonDesktop/src/libgdx/java               │
+│         (Shared LibGDX implementations)                     │
 └─────────────────────────┬───────────────────────────────────┘
                           │
 ┌─────────────────────────▼───────────────────────────────────┐
@@ -123,14 +129,16 @@ Android (Flavor-Based Resolution)
 
 Desktop/Web (Source Set Ordering)
 ┌─────────────────────────────────────────────────────────────┐
-│  Build Time: Compiler uses first matching file in path      │
+│  Build Time: Gradle compiles all source-set dirs together   │
 │                                                             │
 │  Core Code Import: import com.nyrds.platform.storage.Preferences
 │                                                             │
-│  Source Set Order:                                          │
-│  1. src/html/java         ← First match used                │
-│  2. src/libgdx/java       ← Fallback if not in #1           │
-│  3. src/main/java         ← Shared core code                │
+│  Web Source Set Order (srcDirs):                            │
+│  1. src/html/java                                           │
+│  2. ../RemixedDungeon/src/main/java (shared core)           │
+│  3. ../RemixedDungeonDesktop/src/libgdx/java (exclusions)   │
+│  4. src/market_none/java                                    │
+│  5. build/generated/.../annotationProcessor/java/main       │
 └─────────────────────────────────────────────────────────────┘
 
 
@@ -143,8 +151,8 @@ EventCollector (Analytics Interface)
 ├─────────────────────┼──────────────────────────────────────┤
 │ Google Play         │ Firebase Analytics/Crashlytics       │
 │ F-Droid             │ Empty stub methods                   │
-│ ruStore             │ Minimal logging                      │
-│ Desktop             │ Stub with basic logging              │
+│ ruStore             │ Empty stub methods                   │
+│ Desktop / Headless  │ Stub with exception logging (stderr) │
 │ Web                 │ Console-based logging                │
 └─────────────────────┴──────────────────────────────────────┘
 

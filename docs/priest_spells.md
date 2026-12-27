@@ -86,7 +86,7 @@ CustomSpellsList, not from the spell's own desc. Its icon is on the witchcraft s
 
 ### How a spellbook renders
 
-`SpellBook` (`items/artifacts/SpellBook.java`) is an Artifact holding a spell name string:
+`SpellBook` (`scripts/items/SpellBook.lua`, formerly `items/artifacts/SpellBook.java`) is an artifact-slot item holding a spell name string:
 
 - inventory/bag icon: `imageFile = "items/books.png"`, `image = 3` — one fixed tile for **all**
   spellbooks, identified or not;
@@ -113,10 +113,10 @@ CustomSpellsList, not from the spell's own desc. Its icon is on the witchcraft s
   block at the bottom of the cover. A priest/divine book reads best as the gold/cream + cross
   language of `spellsIcons/priest.png` (e.g., cream cover, gold orthodox cross, dark outline).
 - Wiring options, in order of cleanliness:
-  1. **Java subclass** of SpellBook overriding the initializer block (`image = N`) — the
-     TomeOfKnowledge pattern (`items/books/TomeOfKnowledge.java`), plus ItemFactory
-     registration if it needs its own kind.
-  2. **Lua/json item** — `item.init` desc accepts `image` and `imageFile` (CustomItem reads
+  1. **Lua item kind** — copy or extend `scripts/items/SpellBook.lua` (its `desc` sets
+     `image = 3`, `imageFile = "items/books.png"`); `TomeOfKnowledge`
+     (`scripts/items/TomeOfKnowledge.lua`) is the same pattern for a non-spell book.
+  2. **Mod/JSON item descriptor** — item.init desc accepts `image` and `imageFile` (CustomItem reads
      both, see `CustomItem.java` and docs/modding.md example) — zero java, suitable for a mod
      or a quick prototype.
 - The `spell` field is `@Packable`; a transmuted book (`WaterOfTransmutation`) is created with

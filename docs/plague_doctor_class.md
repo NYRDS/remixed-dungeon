@@ -10,7 +10,7 @@ The Plague Doctor playable class is now **fully implemented** and consistent wit
 - Enum value: `DOCTOR` in `HeroClass.java`
 - Display name: "Plague Doctor" (from string resource `HeroClass_Doctor`)
 - Magic affinity: "PlagueDoctor"
-- Class armor: `DoctorArmor` (extends `ClassArmor` but has no special abilities)
+- Class armor: `DoctorArmor` (Lua data kind in `scripts/items/DoctorArmor.lua`; `DoctorSpecial` action with a `doSpecial` hook)
 
 ## Starting Configuration
 In `initHeroes.json`, the DOCTOR class now starts with:

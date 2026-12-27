@@ -1310,8 +1310,8 @@ These tools help automate wiki maintenance by identifying linking patterns and p
 - **Code Verification**: The documentation is accurate - the EventCollector class exists with different implementations for different markets:
   - **googlePlay**: Full Firebase Analytics/Crashlytics implementation with actual logging and crash reporting
   - **fdroid**: Empty stub implementation with no tracking capabilities
-  - **ruStore**: Minimal logging implementation with basic functionality
-  - **Desktop**: Stub with basic logging and file output
+  - **ruStore**: Empty stub implementation (no analytics backend)
+  - **Desktop / Headless**: Stub with exception logging to stderr and GLog file
   - **Web**: Console-based logging implementation
 - **Additional Note**: The project also uses donation thresholds as alternative unlock mechanisms for some hero classes in addition to badge requirements
 

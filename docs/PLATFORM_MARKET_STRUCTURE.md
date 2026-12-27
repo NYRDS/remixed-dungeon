@@ -12,7 +12,8 @@ The project is organized into distinct modules for each platform:
 
 1. **RemixedDungeon** - Android application module
 2. **RemixedDungeonDesktop** - Desktop application module using LibGDX
-3. **RemixedDungeonHtml** - Web application module using TeaVM (work in progress)
+3. **RemixedDungeonHtml** - Web application module using TeaVM (active port, see `HTML_PORT_PLAN.md`)
+4. **RemixedDungeonHeadless** - Headless runtime module (`HeadlessLauncher`) sharing core sources
 
 ### 2. Platform Abstraction Layer
 
@@ -46,9 +47,9 @@ The Android module uses Gradle product flavors to support different markets:
    - Compatible with F-Droid's inclusion requirements
 
 3. **ruStore**
-   - Uses Yandex Mobile Ads for advertising
-   - Integrates with ruStore billing system
-   - Limited analytics capabilities
+   - Uses Yandex Mobile Ads (8.5.0) with the myTarget mediation adapter
+   - Payments go through the ruStore Pay SDK (`ru.rustore.sdk:pay`, BOM 2026.10.01); the legacy `billingclient` is no longer used
+   - Empty `EventCollector` stub (no analytics backend)
    - Russian market specific features
 
 4. **Huawei** (Partially implemented but commented out)
@@ -60,13 +61,13 @@ The Android module uses Gradle product flavors to support different markets:
 
 The desktop module uses source set organization for market separation:
 
-1. **market_none** - Basic desktop implementation without market-specific features
-2. **market_vkplay** - VK Play specific implementation (as seen in BuildConfig)
+1. **market_none** - Active desktop source set included in `sourceSets.main` (`src/market_none/java`)
+2. **market_vkplay** - VK Play helper source tree (`src/market_vkplay/java`: Iap, Ads, MarketApp). The generated `BuildConfig.FLAVOR_market` defaults to `vkplay` (overridable with `-Pflavor_market`), while the default `sourceSets.main` srcDirs include only `src/market_none/java`
 
 ### Web Market Flavors
 
 The web module currently uses:
-1. **market_none** - Basic web implementation without market-specific features
+1. **market_none** - Basic web implementation without market-specific features (`src/market_none/java`)
 
 ## Key Platform Abstraction Components
 
@@ -74,10 +75,10 @@ The web module currently uses:
 This is the most prominent example of market separation. Each market has its own implementation:
 
 1. **Google Play**: Full Firebase integration with analytics, crash reporting, and event tracking
-2. **F-Droid**: Empty stub implementation with no tracking capabilities
-3. **ruStore**: Minimal implementation with basic logging
-4. **Desktop**: Stub implementation similar to F-Droid
-5. **Web**: Console-based logging implementation
+2. **F-Droid**: Empty stub implementation with no tracking capabilities (counted-event thresholds are kept locally in Preferences)
+3. **ruStore**: Empty stub implementation (no analytics backend)
+4. **Desktop / Headless**: Stub with no analytics; exception logging goes to stderr and `GLog`
+5. **Web**: Console-based logging implementation (`System.out` / `System.err`)
 
 ### Build Configuration
 
@@ -94,9 +95,9 @@ Each platform has distinct build configurations:
 - Custom tasks for packaging platform-specific distributions
 
 #### Web
-- Uses TeaVM plugin for Java-to-JavaScript compilation
-- Source set organization for platform-specific implementations
-- Work in progress with current compilation issues
+- Uses the TeaVM Gradle plugin (0.15.0) for Java-to-JavaScript compilation
+- Source set organization for platform-specific implementations (shares the LibGDX backend sources with desktop, with HTML shadows and exclusions)
+- Active work in progress; see `HTML_PORT_PLAN.md` for current status
 
 ## Implementation Patterns
 
@@ -127,7 +128,7 @@ The desktop module includes custom packaging tasks for different platforms:
 - Windows (packageWinX64)
 
 ### Web Compilation
-The web module uses TeaVM for Java-to-JavaScript compilation, though currently non-functional.
+The web module uses TeaVM (0.15.0) for Java-to-JavaScript compilation. The build compiles and boots in a desktop browser as of the 2026-12-27 QA round; the mobile-device target is still in progress (see `HTML_PORT_PLAN.md`).
 
 ## Benefits of This Architecture
 
@@ -141,7 +142,7 @@ The web module uses TeaVM for Java-to-JavaScript compilation, though currently n
 ## Current Status
 
 ### Web Platform
-The web platform using TeaVM is currently under development and not yet compilable. The build process currently fails with a NullPointerException during the JavaScript generation phase.
+The web platform using TeaVM is under active development. The 2026-12-27 QA round fixed the compile break; the build/boot path is green on desktop browsers (`python3 RemixedDungeonHtml/make_webapp.py --skip-build`, then `python3 RemixedDungeonHtml/serve.py --port 8081`). Mobile-browser playability remains the open goal; see `HTML_PORT_PLAN.md` for the current state.
 
 ### Huawei Support
 Huawei market support was partially implemented but is currently commented out in the build configuration.

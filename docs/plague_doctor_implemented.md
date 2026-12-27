@@ -27,7 +27,7 @@ The Plague Doctor (internally known as "Doctor") class now has all its described
 
 ### 5. Toxic Gas Healing Mechanic
 - **Status**: ✅ Now Implemented
-- **Location**: `ToxicGas.java` - modified `poison()` method
+- **Location**: `scripts/blobs/ToxicGas.lua` (blob data kind, formerly `ToxicGas.java`)
 - **Mechanic**: When an enemy dies from toxic gas damage, the Doctor hero is healed for 1 HP
 
 ### 6. Ranged Weapon Restriction
