@@ -197,30 +197,50 @@ def capture_window(wnd, lang, orient, out_dir):
         if resp.get("window") is None:
             print(f"   {wnd}: no window (ui task crashed?)", flush=True)
             return None
-    get("/debug/screenshot", timeout=20)  # throwaway: flushes a full frame
-    time.sleep(0.45)
-    tree = api("/debug/ui_tree")
-    if not (tree or {}).get("windows"):
-        # the desktop loop pauses on focus loss and then answers "success"
-        # with no window at all (ui_audit.py's wedge): resume and retry once
-        api("/debug/resume_game")
-        time.sleep(1.5)
-        if not wait_ready(want_size=WANT_SIZE):
-            print(f"   {wnd}: the scene never resumed", flush=True)
-            return None
-        if api(f"/debug/open_window?wnd={wnd}").get("window") is None:
-            print(f"   {wnd}: no window after a resume", flush=True)
-            return None
-        get("/debug/screenshot", timeout=20)
-        time.sleep(0.45)
-        tree = api("/debug/ui_tree")
-    view = top_window(tree, resp)
+    # A scripted window re-lays itself out after it opens (its rect, even
+    # its size): a layout read before that no longer matches the picture,
+    # and the boxes land beside the text. Wait for the window to hold
+    # still, shoot, then read the layout the picture was taken with.
+    def settled():
+        last = None
+        for _ in range(12):
+            get("/debug/screenshot", timeout=20)  # flushes a full frame
+            time.sleep(0.3)
+            tree = api("/debug/ui_tree")
+            view = top_window(tree, resp)
+            if view is None:
+                # the desktop loop pauses on focus loss and then answers
+                # "success" with no window at all (ui_audit.py's wedge):
+                # resume and reopen once
+                if not healed[0]:
+                    healed[0] = True
+                    api("/debug/resume_game")
+                    time.sleep(1.5)
+                    if wait_ready(want_size=WANT_SIZE):
+                        api(f"/debug/open_window?wnd={wnd}")
+                        continue
+                return None, None
+            rect = (view.get("screenRect") or {}, view.get("width"), view.get("height"))
+            if rect == last:
+                return tree, view
+            last = rect
+        return tree, view
+
+    healed = [False]
+    tree, view = settled()
     if not view:
         print(f"   {wnd}: not in the layout map", flush=True)
         return None
     png = get("/debug/screenshot", timeout=20)
     if png[:4] != b"\x89PNG":
         return None
+    tree2 = api("/debug/ui_tree")
+    view2 = top_window(tree2, resp)
+    if view2 and ((view2.get("screenRect"), view2.get("width")) !=
+                  (view.get("screenRect"), view.get("width"))):
+        # it moved under the shot: one more round
+        png = get("/debug/screenshot", timeout=20)
+        tree, view = tree2, view2
     shot = build_shot(png, tree, view, wnd, lang, orient, out_dir)
     return shot
 
