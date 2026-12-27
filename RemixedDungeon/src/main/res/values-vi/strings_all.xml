@@ -2450,6 +2450,7 @@ by drazool from reddit</string>
     <string name="WndLibrary_Group_Food">Thức ăn</string>
     <string name="WndLibrary_Group_Other">Khác</string>
     <string name="WndLibrary_Group_Potions">Thuốc</string>
+    <string name="WndLibrary_Group_Scrolls">Cuộn giấy</string>
     <string name="WndLibrary_Items_Btn">Vật phẩm</string>
     <string name="WndLibrary_Levels_Btn">Hầm ngục</string>
     <string name="WndLibrary_Mobs_Btn">Quái vật</string>
@@ -2479,6 +2480,7 @@ by drazool from reddit</string>
     <string name="WndMovieTheatre_Title">Rạp Phim</string>
     <string name="WndMovieTheatre_Watch">xem quảng cáo</string>
     <string name="WndPetSelect_HP">HP: %1$d/%2$d</string>
+    <string name="WndPetSelect_PetLabel">{0} HP: {1}/{2}</string>
     <string name="WndPetSelect_Title">Chọn thú cưng</string>
     <string name="WndPlayGames_BackupProgress">Sao lưu Tiến độ Trò chơi</string>
     <string name="WndPlayGames_Connecting">Đang kết nối với Google Play Games, vui lòng chờ một chút</string>
@@ -2605,6 +2607,7 @@ by drazool from reddit</string>
     <string name="WndTradeItem_Sold">Bạn đã bán {0:obj} của mình với giá {1}</string>
     <string name="WndTranslationLoad_Body">Bản dịch %s chưa được cài đặt. Trò chơi sẽ sử dụng tiếng Anh cho đến khi gói bản dịch được tải.</string>
     <string name="WndTranslationLoad_Download">Tải xuống %s</string>
+    <string name="WndTranslationLoad_Hint">Bản dịch đến từ danh mục mod (nút Mods trên màn hình tiêu đề) hoặc có thể sao chép vào thư mục mods.</string>
     <string name="WndTranslationLoad_Title">Bản dịch</string>
     <string name="WndTranslationLoad_Use">Sử dụng %s</string>
     <string name="WndWandmaker_Battle">Gậy chiến đấu</string>
@@ -2904,5 +2907,8 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
+
+
 
 </resources>

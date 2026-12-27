@@ -1826,12 +1826,14 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlayerId_bindCap">Diesem Status sind bereits drei Geräte verknüpft. Senden Sie das Wort \'unbind\' in einer Nachricht an den Autor und prüfen Sie dann erneut.</string>
     <string name="PlayerId_check">Prüfen</string>
     <string name="PlayerId_copied">Code kopiert.</string>
+    <string name="PlayerId_desc">Die Player-ID verknüpft deinen Unterstützerstatus mit diesem Gerät. Sende diesen Code in einer Nachricht an den Autor und tippe dann auf Prüfen.</string>
     <string name="PlayerId_done">Fertig! Werbung ist deaktiviert bis %s.</string>
     <string name="PlayerId_failed">Code konnte nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
     <string name="PlayerId_idle">Senden Sie den Code in einer Nachricht an den Autor auf der Plattform, auf der Sie abonniert haben, und tippen Sie dann auf Prüfen.</string>
     <string name="PlayerId_noBinding">Diesem Code ist noch kein aktiver Status zugeordnet. Falls Sie ihn gerade erst gesendet haben, warten Sie einen Moment und prüfen Sie erneut.</string>
     <string name="PlayerId_noConnection">Der Verifikationsdienst ist nicht erreichbar. Überprüfe deine Internetverbindung und versuche es erneut.</string>
     <string name="PlayerId_row">Spieler-ID</string>
+    <string name="PlayerId_title">Player ID</string>
     <string name="PoisonArrow_Gender">feminine</string>
     <string name="PoisonArrow_Info">Tödliche Gifttropfen glänzen auf der Pfeilspitze. </string>
     <string name="PoisonArrow_Name">Giftpfeil</string>
@@ -2939,8 +2941,10 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndModInstall_Version">Version</string>
     <string name="WndModSelect_AreYouSure">Mod löschen: %s, bist du sicher?</string>
     <string name="WndModSelect_ReallyDelete">Wirklich löschen?</string>
+    <string name="WndModStack_AddMod">Mod hinzufügen…</string>
     <string name="WndModStack_Apply">Anwenden und neu starten</string>
     <string name="WndModStack_BaseLayer">Remixed (Basisspiel, immer aktiv)</string>
+    <string name="WndModStack_EmptyHint">Keine Mods gestapelt. Füge unten einen hinzu - der oberste Eintrag gewinnt, wenn Mods dieselbe Datei überschreiben.</string>
     <string name="WndModStack_GetMore">Weitere Mods herunterladen…</string>
     <string name="WndModStack_NoMoreMods">Keine weiteren Mods installiert.</string>
     <string name="WndModStack_Title">Mod-Stapel</string>
@@ -3412,6 +3416,10 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
+
+
+
 
 
 

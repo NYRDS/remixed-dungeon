@@ -408,7 +408,7 @@ Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bên�
     <string name="Carcass_DissectResult_One">De %1$s você obtém um item.</string>
     <string name="Carcass_Info">restos de %s totalmente morto.</string>
     <string name="Carcass_Kick">This %s is totally dead, no need to kick it.</string>
-    <string name="Carcass_Name">remains of %s</string>
+    <string name="Carcass_Name">restos de %s</string>
     <string name="Carcass_Necromancy">Você ergueu um cadáver de {0}!</string>
     <string name="Carcass_Necromancy_Failed">\&quot;Sua tentativa de levantar o cadáver de %s falhou!\&quot;</string>
     <string name="Carcass_SelectItem">Selecione um item</string>
@@ -3236,6 +3236,7 @@ remix.31.1\n
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Esta mesa está coberta com uma manta de seda. Você pode ver várias cartas de tarô colocadas em uma ordem peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

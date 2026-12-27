@@ -68,6 +68,7 @@
     <string name="Anathema_Info">Una palabra de excomuni\u00f3n. El enemigo marcado recibe una vez y media el da\u00f1o de cualquier fuente \u2014 los no-muertos y demonios permanecen marcados m\u00e1s tiempo.</string>
     <string name="Anathema_Name">Anatema</string>
     <string name="AncientSpellBook_Info">Un libro pesado y gastado por los viajes. La encuadernación es de gnoll, las páginas no - quien lo escribió conocía letras que las tribus nunca aprendieron.</string>
+    <string name="AncientSpellBook_Name">libro de hechizos antiguo</string>
     <string name="AncientSpellBook_Story">Abres con cuidado el libro robado. Las páginas están llenas de runas angulares que no reconoces - columnas de ellas, y diagramas de fuego extendiéndose bajo la piedra.\nSea cual sea la lengua de este libro, es antigua, disciplinada y belicosa. Una palabra se repite en cada página, afilada como un cincel: un nombre, quizás, del lugar del que proviene todo este fuego.\nAlguien encuadernó este libro en cuero de gnoll para ocultar su naturaleza. Un bibliotecario lo reconocería de un vistazo.</string>
     <string name="AnesthesiaBuff_Info">No siente dolor y no se despierta con los ataques, pero aún recibe daño.</string>
     <string name="AnesthesiaBuff_Name">Anestesia</string>
@@ -1271,6 +1272,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="King_Info1">No puedes matarme, %s... Soy... inmortal...</string>
     <string name="King_Info2">¡Alzaos, esclavos!</string>
     <string name="King_Info3">¡Cómo te atreves!</string>
+    <string name="King_Info4">¿Tú... me perdonas? Entonces tendrás lo que el palacio oculta: mi archivo, héroe. Lee, y ten cuidado con lo que lees.</string>
     <string name="King_Name">Rey de los Enanos</string>
     <string name="King_Name_Indef">un Rey de los Enanos</string>
     <string name="King_SpareAsk">El viejo rey se arrodilla, respirando con dificultad. Su vida está en tus manos - ¿qué harás con ella?</string>
@@ -2769,6 +2771,7 @@ otro lugar del nivel.</string>
     <string name="WndKeys_Action_PageUp">Subir página</string>
     <string name="WndKeys_Action_Rest">Descansar</string>
     <string name="WndKeys_Action_Search">Buscar</string>
+    <string name="WndKeys_Action_Target">Objetivo enemigo</string>
     <string name="WndKeys_PressKey">presione una tecla nueva, Esc cancela - para:</string>
     <string name="WndKeys_Reset">Restablecer a valores predeterminados</string>
     <string name="WndKeys_Title">Teclado</string>
@@ -2790,6 +2793,7 @@ otro lugar del nivel.</string>
     <string name="WndModSelect_ReallyDelete">borrar de verdad?</string>
     <string name="WndModStack_BaseLayer">Remixed (juego base, siempre activo)</string>
     <string name="WndModStack_EmptyHint">No hay mods apilados. Agrega uno abajo: la entrada superior gana cuando los mods sobrescriben el mismo archivo.</string>
+    <string name="WndModStack_NoMoreMods">No hay otros mods instalados.</string>
     <string name="WndModsDisclaimer_install">Instalar mod local</string>
     <string name="WndModsDisclaimer_manage">Gestionar</string>
     <string name="WndModsDisclaimer_title">Mods</string>
@@ -3251,6 +3255,10 @@ otro lugar del nivel.</string>
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
+
+
+
 
 
 

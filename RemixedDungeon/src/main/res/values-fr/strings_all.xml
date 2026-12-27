@@ -651,6 +651,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="CurareDart_Info">Ces petites fléchettes ne font que peu de dommages mais elles peuvent paralyser leur cible, la laissant immobile et sans défense pour un certain temps.</string>
     <string name="CurareDart_Name">flèchette paralysante</string>
     <string name="CurareDart_Name_Indef">une flèchette paralysante</string>
+    <string name="CurseItem_AlreadyCursed">Cet objet est déjà maudit !</string>
     <string name="DM300_Desc">Cette machine fut créée par les nains il y a bien des siècles. Puis les nains ont commencé à remplacer les machines par des golems, des élémentaires et même des démons. Cela a mené à la perte de leur civilisation. Le DM-300 et les autres machines étaient utilisés pour la construction, l\'exploitation des mines, et dans certains cas, à la défense de la ville. </string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">Le DM-300 se répare !</string>
@@ -1269,6 +1270,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="King_Name">Roi des nains</string>
     <string name="King_Name_Indef">un Roi des nains</string>
     <string name="King_Spare_No">Achevez-le</string>
+    <string name="King_Spare_Yes">Épargner le roi</string>
     <string name="King_Spared">Le Roi Nain baisse sa hache.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Un morceau de fer forgé s\'adaptant au poing.</string>
@@ -1732,6 +1734,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PoisonBuff_Name">Empoisonné</string>
     <string name="Poison_Death">Vous succombez au poison...</string>
     <string name="Poison_Name">{0} Venimeuse</string>
+    <string name="PolishedMonocle_Name">monocle poli</string>
     <string name="PortalExit_Desc">Ce portail vous amènera au premier étage de%s.</string>
     <string name="PortalExit_Desc_IceCaves">s Caves glacées</string>
     <string name="PortalExit_Desc_Necropolis"> Nécropolis</string>
@@ -3257,6 +3260,9 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
+
+
 
 
 

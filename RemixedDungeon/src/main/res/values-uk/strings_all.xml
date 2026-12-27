@@ -1660,6 +1660,7 @@
     <string name="Monk_Name">дворф-монах</string>
     <string name="Monk_Name_Gen">дворф-монаха</string>
     <string name="Monk_Name_Objective">дворфа-монаха</string>
+    <string name="Monocle_Info">Лінза в латунній оправі на короткому ланцюжку. Прикладена до книжкової полиці, вона іноді вказує на кодекс, захований за книгами.</string>
     <string name="MoongraceBuff_Info">Повітря навколо стає більш насиченим, що дозволяє краще концентруватися та відновлювати магічні запаси.</string>
     <string name="MoongraceBuff_Name">Небесна манна</string>
     <string name="Moongrace_Desc">Ці рослини ростуть невеликими кількостями і є джерелом природної магії.</string>
@@ -1870,6 +1871,7 @@
     <string name="Poison_Name">Отруйний {0}</string>
     <string name="Poison_Name_f">Отруйна {0}</string>
     <string name="Poison_Name_n">Отруйне {0}</string>
+    <string name="PolishedMonocle_Info">Ретельно відполірована лінза, гордість бібліотекаря. Прикладена до полиці з книгами, вона розкриває не лише кодекси, а й сувої, заховані між сторінками, хоча ніколи — наймогутніші.</string>
     <string name="PortalExit_Desc">Цей портал перенесе тебе до входу у %s.</string>
     <string name="PortalExit_Desc_IceCaves">Крижані печери</string>
     <string name="PortalExit_Desc_Necropolis">Некрополіс</string>
@@ -3441,6 +3443,8 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
+
 
 
 

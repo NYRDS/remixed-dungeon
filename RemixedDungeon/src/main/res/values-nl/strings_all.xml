@@ -406,7 +406,7 @@
     <string name="Carcass_DissectResult_One">Uit %1$s krijg je één voorwerp.</string>
     <string name="Carcass_Info">restanten van een volledig dode %s.</string>
     <string name="Carcass_Kick">Deze %s is volledig dood, geen reden om het te schoppen.</string>
-    <string name="Carcass_Name">resten van %1$s</string>
+    <string name="Carcass_Name">resten van %s</string>
     <string name="Carcass_Necromancy">Je hebt het lijk van {0} opgewekt!</string>
     <string name="Carcass_Necromancy_Failed">Je poging om het lijk van %s te verwekken is mislukt!</string>
     <string name="Carcass_SelectItem">Selecteer een voorwerp</string>
@@ -643,6 +643,7 @@
     <string name="CurareDart_Name">curare pijl</string>
     <string name="CurareDart_Name_Indef">een curare pijl</string>
     <string name="CurseItem_AlreadyCursed">Dat voorwerp is al vervloekt!</string>
+    <string name="CurseItem_Cursed">Je hebt je {0:obj} vervloekt!</string>
     <string name="DM300_Desc">Deze machine werd enkele eeuwen geleden door de Dwergen gemaakt. Later begonnen de Dwergen machines te vervangen door golems, elementalen en zelfs demonen. Uiteindelijk leidde dit tot het verval van hun beschaving. De DM-300 en vergelijkbare machines werden doorgaans gebruikt voor bouw en mijnbouw, en in sommige gevallen voor stadsverdediging.</string>
     <string name="DM300_Gender">masculine</string>
     <string name="DM300_Info1">DM-300 herstelt zichzelf!</string>
@@ -1197,6 +1198,7 @@
     <string name="InterLevelScene_Loading">Laden...</string>
     <string name="InterLevelScene_Resurrecting">Opstaan...</string>
     <string name="InterLevelScene_Returning">Terugkeren...</string>
+    <string name="Interlevel_BackupSaveError">Sorry, maar er is iets verschrikkelijks gebeurd met de reservekopie van de opslag voor {0}\n</string>
     <string name="IntroScene_Txt">Veel helden van allerlei aard zijn vóór jou in het Kerker gegaan. Sommigen keerden terug met schatten en magische artefacten, de meesten zijn nooit meer gehoord. Maar niemand slaagde erin het Amulet van Yendor te vinden, wat dert in de diepten van het Kerker verborgen te liggen.\n\nJij acht je klaar voor de uitdaging, maar het allerbelangrijkste is dat je voelt dat het geluk je lacht. Het is tijd om je eigen avontuur te beginnen!</string>
     <string name="InventoryScroll_No">Nee, ik heb mijn keuze veranderd</string>
     <string name="InventoryScroll_Title">Selecteer een voorwerp</string>
@@ -1711,6 +1713,7 @@
     <string name="PlayerId_copy">Kopieer code</string>
     <string name="PlayerId_desc">Speler ID koppelt je supporter-status aan dit apparaat. Stuur deze code in een bericht naar de auteur, tik daarna op Controleren.</string>
     <string name="PlayerId_done">Gereed! Reclame is uitgeschakeld tot %s.</string>
+    <string name="PlayerId_donePermanent">Klaar! Advertenties zijn permanent uitgeschakeld.</string>
     <string name="PlayerId_failed">Kon de code niet controleren. Controleer je internetverbinding en probeer opnieuw.</string>
     <string name="PlayerId_idle">Stuur de code in een bericht naar de auteur op de site waar je je abonneerde, tik daarna op Controleren.</string>
     <string name="PlayerId_linked">Reclames zijn uitgeschakeld en voorvoeten zijn actief tot %s.</string>
@@ -3254,6 +3257,10 @@
     <string name="town_table_fortune_desc">Deze tafel is gedekt met een zijden doek. Je kunt allerlei tarotkaarten zien, in een eigenaardige volgorde neergelegd.</string>
 
     <string name="town_table_fortune_name">Tafel</string>
+
+
+
+
 
 
 

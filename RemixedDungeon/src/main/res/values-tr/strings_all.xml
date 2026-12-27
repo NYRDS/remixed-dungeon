@@ -540,7 +540,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Codex_Story_18">Delici silah -  Başarılı vuruşta, hedefin arkasına dizili tüm düşmanlara hasar verebilir.</string>
     <string name="Codex_Story_19">Zehirli silah - Başarılı vuruşta, hedefi zehirleyebilir.</string>
     <string name="Codex_Story_2">Sevgi Glifi - Düşman birkaç tur boyunca büyülenirken Kahraman da birkaç tur boyunca büyülenir ama asla düşmandan daha fazla değil.</string>
-    <string name="Codex_Story_20">Üşütücü silah - Başarılı vuruşta, can slow target and will prevent it from burning.</string>
+    <string name="Codex_Story_20">Üşütücü silah - Başarılı vuruşta hedefi yavaşlatabilir ve yanmasını engeller.</string>
     <string name="Codex_Story_21">Vahşi silah - Başarılı vuruşta, can damage all enemies adjacent to the target.</string>
     <string name="Codex_Story_22">Bu kitap şeytan dilinde</string>
     <string name="Codex_Story_23">Bu kitap cüce dilinde</string>
@@ -2451,6 +2451,7 @@ remix.30.1\n
     <string name="WndKeys_Action_Bind">Hızlı yuva ata</string>
     <string name="WndKeys_Action_Help">Klavye yardımı</string>
     <string name="WndKeys_Action_Inventory">Envanter</string>
+    <string name="WndKeys_Action_MoveUp">Yukarı</string>
     <string name="WndKeys_Action_PageDown">Sayfa aşağı</string>
     <string name="WndKeys_Action_Rest">Dinlenme</string>
     <string name="WndKeys_Action_Search">Ara</string>
@@ -2553,6 +2554,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="WndSadGhost_Rat">Evet ! O çirkin yaratık öldü artık dinlenebilirim... Maceranda yardımcı olacak bu nesnelerden birini seçebilirsin...</string>
     <string name="WndSadGhost_Rose">Evet! Evet!!! İşte bu! Lütfen bana ver onu! Ayrıca bu nesnelerden istediğin birini alabilirsin, belki maceranda bir yardımı dokunur..</string>
     <string name="WndSadGhost_Wepon">Hayaletin silahı</string>
+    <string name="WndSaveSlotSelect_Broken">Bozuk kayıt</string>
     <string name="WndSaveSlotSelect_Delete_No">Hayır</string>
     <string name="WndSaveSlotSelect_Delete_Title">Bu kaydı silmek istediğinizden emin misiniz?</string>
     <string name="WndSaveSlotSelect_Delete_Yes">Evet, sil!</string>
@@ -2615,6 +2617,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="WndTradeItem_SellAll">Tümünü %dg karşılığında sat</string>
     <string name="WndTradeItem_SellN">%2$dg\'a %1$d sat</string>
     <string name="WndTradeItem_Sold">{1}a karşılığında {0:obj} eşyanızı sattınız</string>
+    <string name="WndTranslationLoad_Body">%s çevirisi henüz kurulmadı. Çeviri paketi yüklenene kadar oyun İngilizceye döner.</string>
     <string name="WndTranslationLoad_Use">Kullan %s</string>
     <string name="WndWandmaker_Battle">Savaş asası</string>
     <string name="WndWandmaker_Farawell">Maceranda başarılar, %s!</string>
@@ -2917,6 +2920,10 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
+
+
+
 
 
 
