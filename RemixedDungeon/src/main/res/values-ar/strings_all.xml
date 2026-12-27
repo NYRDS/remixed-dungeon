@@ -1479,6 +1479,7 @@
     <string name="WndPremiumSettings_chrome">اختيار مادة الواجهة</string>
     <string name="WndPremiumSettings_marble">رخام</string>
     <string name="WndPriest_Heal">علاج - %d ذهب</string>
+    <string name="WndPriest_Instruction2">إذا كنت تبحث عن المساعدة، يمكنني تقديم خدمة العلاج مقابل %d قطعة ذهبية فقط!\nوإن كنت تبحث عن البركة المقدسة، أو - لا قدر الله - كنت ملعوناً، فالرجاء مقابلة الأسقف في كنيستنا المتواضعة.</string>
     <string name="WndPriest_Instruction2_f">أهلاً بك يا ابنتي، أهلاً بك في الكنيسة المقدسة للقديس سانتا سيد الأعماق!</string>
     <string name="WndPriest_Instruction_m">أهلاً بك يا بني، أهلاً بك في الكنيسة المقدسة لسانتا العظيم سيد الأعماق! لسوء الحظ لا يمكنني السماح لك بالمرور الآن، لأن المبنى قيد إعادة الإعمار، لكن إذا كنت تبحث عن المساعدة، يمكنني تقديم خدمة الشفاء والطعام فقط مقابل %d قطعة ذهبية!</string>
     <string name="WndRanking_Badges">شارات</string>
@@ -1685,6 +1686,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
