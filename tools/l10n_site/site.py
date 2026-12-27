@@ -1992,9 +1992,12 @@ def shots_block(store, key, lang):
             note = f' <span class=warn>{esc(r0["overflow"])[:120]}</span>' if r0["overflow"] else ""
             where = "English picture - this language has no capture yet" \
                 if lg != lang else ""
-            out += (f'<figure class=shot><img src="/{esc(r0["file"])}" width="{r0["w"]}" '
+            # the boxes are percentages of the PICTURE: they and the img sit
+            # in one relative wrapper, not the figure (whose caption would
+            # stretch every top/height)
+            out += (f'<figure class=shot><span class=pic><img src="/{esc(r0["file"])}" width="{r0["w"]}" '
                     f'height="{r0["h"]}" alt="the {esc(r0["wnd"])} window in the game" '
-                    f'loading=lazy>{boxes}'
+                    f'loading=lazy>{boxes}</span>'
                     f'<figcaption>{esc(r0["wnd"])} ({esc(lg)}, {esc(r0["orient"])})'
                     f'{(" - " + where) if where else ""}{note}</figcaption></figure>')
             n += 1
@@ -2348,8 +2351,8 @@ a.badge{{text-decoration:none;color:#222}}
   ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
   ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.82em}}
   ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
-  figure.shot{{position:relative;display:inline-block;margin:.3em .6em .3em 0;
-  max-width:100%;vertical-align:top}}
+  figure.shot{{display:inline-block;margin:.3em .6em .3em 0;max-width:100%;vertical-align:top}}
+  figure.shot .pic{{position:relative;display:inline-block;max-width:100%;line-height:0}}
   figure.shot img{{display:block;max-width:min(100%,22em);height:auto;image-rendering:pixelated;
   border:1px solid #272e39;border-radius:6px;background:#0b0e13}}
   figure.shot .hl{{position:absolute;border:2px solid #6cb2ee;border-radius:2px;
