@@ -1682,7 +1682,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="ResultDescriptions_Hunger">%d. seviyede açlıktan öldün</string>
     <string name="ResultDescriptions_Immured">%d. seviyede taşa sıkıştın</string>
     <string name="ResultDescriptions_Mob">{1}. Seviyede {0} tarafından öldürüldün</string>
-    <string name="ResultDescriptions_Necromancy">Can düzeyinde ölü cesedi canlandırma girişiminde bulunurken yaşam gücü tükendi</string>
+    <string name="ResultDescriptions_Necromancy">%d. seviyedeki ölü cesedi canlandırmaya çalışırken yaşam gücü tükendi</string>
     <string name="ResultDescriptions_Necrotism">%d. seviyede Nekrotizm yüzünden öldün</string>
     <string name="ResultDescriptions_Ooze">%d. seviyede kostik sızıntıdan öldürüldün</string>
     <string name="ResultDescriptions_Poison">%d. seviyede zehirden öldün</string>

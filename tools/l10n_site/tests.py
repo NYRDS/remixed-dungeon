@@ -67,6 +67,9 @@ def scratch_repo(tmp):
     <string name="Sample_Plain">A plain sentence.</string>
     <string name="Nlg_Points_one">{0} point</string>
     <string name="Nlg_Points_other">{0} points</string>
+    <string name="Nlg_StrPoints_one">{0} strength</string>
+    <string name="Nlg_StrPoints_other">{0} strength</string>
+    <string name="Armor_Info4">Typical {0} provides damage absorption up to {1:#Nlg_Points} per attack and requires {2:#Nlg_StrPoints}.</string>
 </resources>
 """)
     subprocess.run(["git", "init", "-q", repo], check=True)
@@ -76,6 +79,7 @@ def scratch_repo(tmp):
         ("de", ('<string name="Char_Hit">{0} trifft {1:obj}</string>\n'
                 '<string name="Rat_Name">Ratte</string>\n'
                 '<string name="AC_Kick">Treten</string>\n'
+                '<string name="Armor_Info4">Typische {0} absorbiert bis zu {1:#Nlg_Points} pro Angriff und benoetigt {2:#Nlg_StrPoints}.</string>\n'
                 '<string name="Wnd_Title_Btn">Drücken</string>\n')),
         ("ru", ('<string name="Char_Hit">{0} ударил {1:obj}</string>\n'
                 '<string name="Rat_Name">крыса</string>\n'
@@ -105,6 +109,9 @@ def scratch_repo(tmp):
     <string name="Sample_Plain">A plain sentence.</string>
     <string name="Nlg_Points_one">{0} point</string>
     <string name="Nlg_Points_other">{0} points</string>
+    <string name="Nlg_StrPoints_one">{0} strength</string>
+    <string name="Nlg_StrPoints_other">{0} strength</string>
+    <string name="Armor_Info4">Typical {0} provides damage absorption up to {1:#Nlg_Points} per attack and requires {2:#Nlg_StrPoints}.</string>
 </resources>
 """)
     git(repo, "add", ".")
@@ -256,6 +263,8 @@ def main():
         vetted_token = "v" * 40
         pending_token = "p" * 40
         q_token = "q" * 40
+        recover_token = "r" * 40
+        recover_secret = "recover-secret"
         with open(seeds, "w") as f:
             json.dump({"identities": {
                 "mike": {"standing": "vetted", "note": "maintainer",
@@ -266,6 +275,9 @@ def main():
                              "token_hash": token_hash(pending_token)},
                 "r14qa": {"standing": "pending",
                           "token_hash": token_hash(q_token)},
+                "recoverme": {"standing": "pending",
+                              "token_hash": token_hash(recover_token),
+                              "recovery_hash": token_hash(recover_secret)},
             }}, f)
         db = os.path.join(tmp, "l10n.db")
         build_db(repo, db, seeds)
@@ -851,6 +863,37 @@ def main():
         r = json.loads(body)
         acc = r["accepted"] or []
         check("render samples", st == 200 and len(acc) >= 2, body[:200])
+        st, _, body = get(port, "/api/render", {"key": "Armor_Info4", "lang": "de"})
+        ra = json.loads(body)
+        aa = ra["accepted"] or []
+        check("render: count slots show plural phrases, no leftover slots",
+              st == 200 and aa and all(
+                  "{0}" not in x["sample"] and "{1" not in x["sample"]
+                  and "{2" not in x["sample"] and "unfilled_slot" not in x["finding"]
+                  for x in aa), aa[:2])
+        check("render: args list mapped values, not the bare label",
+              aa and all("the hero ->" not in x["args"] for x in aa)
+              and any("1=1 point" in x["args"] and "2=1 strength" in x["args"]
+                      for x in aa), aa[:2])
+        st, _, body = get(port, "/api/tm", {"q": "ударил", "lang": "ru"})
+        tm = json.loads(body)
+        check("assist: /api/tm finds accepted translations",
+              st == 200 and tm["count"] >= 1
+              and any(m["key"] == "Char_Hit" for m in tm["matches"]),
+              body[:200])
+        st, _, body = get(port, "/api/suggest", {"key": "Char_Hit", "lang": "de"})
+        sg = json.loads(body)
+        check("assist: /api/suggest lists references of the same key",
+              st == 200 and any(r["lang"] == "ru" for r in sg["references"])
+              and any(r["lang"] == "en" for r in sg["references"]),
+              json.dumps(sg)[:300])
+        st, _, body = get(port, "/")
+        navpart = body.split("<nav>")[1].split("</nav>")[0]
+        check("plumbing: llms.txt is not in the human nav",
+              "llms.txt" not in navpart and "href=/llms.txt" in body)
+        st, _, body = get(port, "/unit?key=Char_Hit&lang=de")
+        check("jargon: the unit form no longer cites the API door",
+              "The API door" not in body and 'value="check"' in body)
 
         # work queue + pivot
         st, _, body = get(port, "/api/work", {"lang": "de", "status": "missing"})
@@ -935,6 +978,35 @@ def main():
         hq_token = re.search(r"token: <code>([0-9a-f]+)</code>", page)
         check("claim page shows token once", hq_token is not None)
         hq_tok = hq_token.group(1) if hq_token else ""
+        hq_rec = re.search(r"recovery token: <code>([0-9a-f]+)</code>", page)
+        check("claim page shows the recovery token once", hq_rec is not None)
+
+        # identity recovery (qa report: token shown once, no recovery)
+        st, _, body = get(port, "/api/identity_recover", {
+            "name": "recoverme", "recovery_token": "wrong"})
+        check("recovery: wrong recovery token refused",
+              st == 403 and json.loads(body).get("error") == "invalid_recovery",
+              (st, body[:120]))
+        st, _, body = get(port, "/api/identity_recover", {
+            "name": "recoverme", "recovery_token": recover_secret})
+        rec = json.loads(body)
+        check("recovery: valid recovery token issues a new token pair",
+              st == 200 and rec.get("token") and rec.get("recovery_token")
+              and rec.get("identity") == "recoverme"
+              and rec.get("token") != recover_token, rec)
+        st, _, body = get(port, "/api/identity_view", {"token": recover_token})
+        check("recovery: the old token stops working",
+              json.loads(body).get("identity") is None, body[:120])
+        st, _, body = get(port, "/api/identity_view", {"token": rec["token"]})
+        check("recovery: the new token works",
+              json.loads(body).get("identity", {}).get("name") == "recoverme")
+        st, _, body = get(port, "/api/identity_recover", {
+            "name": "recoverme", "recovery_token": recover_secret})
+        check("recovery: the recovery token rotates after use",
+              st == 403, (st, body[:120]))
+        st, _, body = get(port, "/identity")
+        check("identity page offers the recovery form",
+              "recover an identity" in body and "recover_token" in body)
 
         # 2. the cookie alone carries the identity (no token in the URL)
         st, _, body = get(port, "/identity")
@@ -1023,6 +1095,25 @@ def main():
                   json.loads(body)["accepted"]["text"] == "Ein postlicher Satz.")
 
         # 8. export matches the accepted state
+        st, _, body = get(port, "/api/export_state", {"token": maint_token})
+        es_state = json.loads(body)
+        check("export_state carries the missing-key omit list",
+              st == 200 and "omit" in es_state
+              and "Rat_Name_Gen" in es_state["omit"].get("de", [])
+              and "AC_Kick" not in es_state["omit"].get("de", [])
+              and es_state.get("omit", {}).get("en") is None,
+              json.dumps(es_state.get("omit"))[:300])
+        sys.path.insert(0, HERE)
+        import exporter as exp_mod
+        sample_xml = (b'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                      b'    <string name="Keep">alt &amp; x</string>\n'
+                      b'    <string name="Drop">old</string>\n</resources>\n')
+        out_xml = exp_mod.splice(sample_xml, {"Keep": "a & b < c", "Drop": None})
+        check("exporter: raw value escaped once, not double-escaped",
+              b"a &amp; b &lt; c" in out_xml and b"&amp;amp;" not in out_xml,
+              out_xml)
+        check("exporter: None removes the entry from xml",
+              b'name="Drop"' not in out_xml and b'name="Keep"' in out_xml, out_xml)
         st, _, body = get(port, "/api/export", {"lang": "de", "format": "json"})
         ex = json.loads(body)["strings"]
         check("export carries accepted state", ex.get("Sample_Plain") ==
@@ -1458,6 +1549,18 @@ def main():
         st, _, body = get(port, "/unit?key=Char_Hit&lang=de")
         check("unit page: family badge links to the guide",
               st == 200 and 'href=/help#family-template' in body)
+        check("mobile M1: check form returns to the #propose anchor",
+              'id=propose' in body and 'action=/unit#propose' in body
+              and '<div id=propose>' in body)
+        st, _, body = get(port, "/identity")
+        check("mobile M2: claim input disables phone autocapitalize",
+              'autocapitalize=off' in body and 'autocorrect=off' in body
+              and 'spellcheck=false' in body
+              and 'pattern="[A-Za-z0-9_-]{1,32}"' in body)
+        st, _, body = get(port, "/")
+        check("mobile: search carries enterkeyhint and vote buttons have gap",
+              'enterkeyhint=search' in body
+              and 'form.vote button{font-size:.8em;padding:0 .4em;margin:0 .2em 0 0}' in body)
         st, _, body = get(port, "/work?lang=de&status=missing")
         check("tables carry column labels for phones", st == 200 and
               'class=stack' in body and 'data-label="English"' in body)
@@ -1511,6 +1614,53 @@ def main():
         checks_mod.budget_check(rep, "Hero_DescNone", "VAL", "SRC", wfn, None)
         check("budget: without the EN measurer the same text is an error",
               bool(rep.errors), rep.findings)
+
+        # import/QA validator: D1 script, D2 format signature, D4/D5 escapes
+        rep = checks_mod.Report()
+        checks_mod.script_test(rep, "de", "Sample_Plain", "Привет мир", "Hello")
+        check("script: Cyrillic in a Latin locale is refused",
+              any(f["check"] == "script_test" and f["severity"] == "error"
+                  for f in rep.errors), rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.script_test(rep, "de", "Sample_Plain", "Hallo Welt", "Hello")
+        check("script: normal German stays clean", not rep.errors, rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.format_signature_checks(
+            rep, "Char_Hit", "%1$s trifft %2$s", "{0} hit {1:obj}")
+        check("format signature: printf in a template unit refused",
+              any(f["check"] == "format_signature" for f in rep.errors), rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.format_signature_checks(
+            rep, "Carcass_Devoured", "Devorado",
+            "You have devoured corpse of %s!")
+        check("format signature: dropped printf placeholder refused",
+              any(f["check"] == "format_signature" for f in rep.errors), rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.format_signature_checks(
+            rep, "Carcass_Devoured", "%1$s devorado",
+            "You have devoured corpse of %s!")
+        check("format signature: positional upgrade stays clean",
+              not rep.errors, rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.xml_value_checks(rep, "Anathema_Info",
+                                    "comuni\\u00f3n")
+        check("escapes: literal \\uXXXX refused",
+              any(f["check"] == "escape_literal" and f["severity"] == "error"
+                  for f in rep.errors), rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.xml_value_checks(rep, "MimicPie_Desc", 'pastel\\";')
+        check("quotes: pasted string terminator warned",
+              any(f["check"] == "quote_leak" for f in rep.warnings), rep.findings)
+        rep = checks_mod.Report()
+        checks_mod.xml_value_checks(rep, "K", '\\"Hallo\\"')
+        check("quotes: a balanced quoted phrase is fine",
+              not any(f["check"] == "quote_leak" for f in rep.findings), rep.findings)
+        check("import normalization: escapes decode, code leak strips",
+              checks_mod.normalize_import_text("comuni\\u00f3n")
+              == "comunión"
+              and checks_mod.normalize_import_text('pastel\\";') == "pastel"
+              and checks_mod.normalize_import_text("d\\u00e9j\\u00e0") == "déjà",
+              checks_mod.normalize_import_text('pastel\\";'))
 
         # 2. a parent that is not a variant of the unit is refused
         st, _, body = get(port, "/api/propose", {
@@ -1639,6 +1789,99 @@ def main():
         check("api comments carry their id", all("id" in c for c in json.loads(body)["comments"]))
         st, _, body = get(port, "/work?lang=de&status=missing")
         check("other tables stay plain stack", "class=stack loc" not in body and "class=stack" in body)
+
+        # NFC normalization: a decomposed proposal is stored precomposed
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de", "text": "Cafe\u0301.",
+            "kind": "edit", "token": maint_token, "request_id": "nfc-1"})
+        nr = json.loads(body)
+        nu = json.loads(get(port, "/api/unit",
+                           {"key": "Sample_Plain", "lang": "de"})[2])
+        check("NFC: a decomposed proposal is stored as NFC",
+              st == 200 and nr.get("stored")
+              and (nu.get("accepted") or {}).get("text") == "Caf\u00e9.",
+              (body[:200], nu.get("accepted")))
+
+        # ---- qa report 2026-12-28: import validation + quality review queue ----
+        import sqlite3 as sq4
+        cdb2 = sq4.connect(db)
+        acc_h = cdb2.execute(
+            "SELECT accepted FROM units WHERE key='Wnd_Title_Btn' AND lang='de'"
+        ).fetchone()[0]
+        cdb2.execute(
+            "UPDATE variants SET report=? WHERE hash=?",
+            (json.dumps({"findings": [
+                {"check": "script_test", "severity": "error",
+                 "message": "synthetic import finding"}],
+                "errors": 1, "warnings": 0, "verdict": "refused"}),
+             acc_h))
+        cdb2.commit()
+        cdb2.close()
+        st, _, body = get(port, "/api/quality", {"lang": "de"})
+        qd = json.loads(body)
+        check("quality queue lists accepted import findings",
+              st == 200 and any(x["key"] == "Wnd_Title_Btn" and x["lang"] == "de"
+                                and x["errors"] == 1 for x in qd["findings"]),
+              json.dumps(qd)[:300])
+        st, _, body = get(port, "/review", {"token": maint_token})
+        check("review page shows the data-quality section",
+              st == 200 and "data quality" in body and "Wnd_Title_Btn" in body)
+
+        # build_db runs the submit-tier validator over imported git text
+        imp_repo = os.path.join(tmp, "imp_repo")
+        imp_res = os.path.join(imp_repo, "RemixedDungeon", "src", "main", "res")
+        os.makedirs(os.path.join(imp_res, "values"))
+        os.makedirs(os.path.join(imp_res, "values-de"))
+        with open(os.path.join(imp_res, "values", "strings_all.xml"), "w",
+                  encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                    '  <string name="Good_One">Good %s</string>\n'
+                    '  <string name="Bad_Escape">Bad %s</string>\n'
+                    '  <string name="Bad_Lang">Hello</string>\n'
+                    '</resources>\n')
+        with open(os.path.join(imp_res, "values-de", "strings_all.xml"), "w",
+                  encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                    '  <string name="Good_One">Gut %s</string>\n'
+                    '  <string name="Bad_Escape">Schlecht %s \\u00f3</string>\n'
+                    '  <string name="Bad_Lang">Привет</string>\n'
+                    '</resources>\n')
+        git(imp_repo, "init", "-q")
+        git(imp_repo, "add", ".")
+        git(imp_repo, "-c", "user.name=mike", "-c", "user.email=mike@rpd",
+            "commit", "-m", "imp init")
+        imp_db = os.path.join(tmp, "imp.db")
+        out = subprocess.run([sys.executable, os.path.join(HERE, "build_db.py"),
+                              imp_repo, imp_db, "--no-usage", "--no-metrics",
+                              "--seeds", seeds], capture_output=True, text=True)
+        cdb3 = sq4.connect(imp_db)
+        cdb3.row_factory = sq4.Row
+        bad = cdb3.execute(
+            "SELECT v.report, t.body FROM units u"
+            " JOIN variants v ON v.hash=u.accepted"
+            " JOIN texts t ON t.hash=v.text_hash"
+            " WHERE u.key='Bad_Lang' AND u.lang='de'").fetchone()
+        esc = cdb3.execute(
+            "SELECT v.report, t.body FROM units u"
+            " JOIN variants v ON v.hash=u.accepted"
+            " JOIN texts t ON t.hash=v.text_hash"
+            " WHERE u.key='Bad_Escape' AND u.lang='de'").fetchone()
+        good = cdb3.execute(
+            "SELECT v.report FROM units u JOIN variants v ON v.hash=u.accepted"
+            " WHERE u.key='Good_One' AND u.lang='de'").fetchone()
+        cdb3.close()
+        rep_bad = json.loads(bad["report"]) if bad and bad["report"] else {}
+        check("import validation: bad git text carries a report",
+              out.returncode == 0 and
+              any(f["check"] == "script_test"
+                  for f in rep_bad.get("findings", [])),
+              (out.stderr[-300:], rep_bad))
+        check("import normalization: \\uXXXX decoded on import",
+              esc is not None and esc["body"] == "Schlecht %s ó"
+              and esc["report"] is None,
+              esc and (esc["body"], esc["report"]))
+        check("import validation: clean git text keeps report null",
+              good is not None and good["report"] is None, good and good["report"])
 
     finally:
         if proc:

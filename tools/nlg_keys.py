@@ -51,6 +51,10 @@ LOCALE_CATEGORIES = {
     "vi": {"other"},
     "in": {"other"},
     "ms": {"other"},
+    "cs": {"one", "few", "other"},
+    "ro": {"one", "few", "other"},
+    "sr": {"one", "few", "other"},
+    "be": {"one", "few", "many"},
 }
 DEFAULT_CATEGORIES = {"one", "other"}
 

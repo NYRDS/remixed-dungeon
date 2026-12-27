@@ -41,6 +41,9 @@ SCRIPT_TESTS = {
     "zh-rTW": re.compile("[一-鿿]"),
     "ru": re.compile("[Ѐ-ӿ]"),
     "uk": re.compile("[Ѐ-ӿ]"),
+    "ba": re.compile("[Ѐ-ӿ]"),
+    "be": re.compile("[Ѐ-ӿ]"),
+    "hy": re.compile("[԰-֏]"),
     # Greek and Coptic U+0370-03FF plus Greek Extended U+1F00-1FFF (polytonic;
     # bd walh.1: the range was once written WITHOUT the brackets, which makes
     # it a literal 3-char pattern, and every Greek proposal failed script_test)
@@ -65,7 +68,8 @@ except (OSError, ValueError, KeyError):
     ZH_SIMP_ONLY = ZH_TRAD_ONLY = frozenset()
     ZH_TO_TRAD = ZH_TO_SIMP = {}
 
-LATIN_LOCALES = ["de", "es", "fr", "hu", "it", "nl", "pl", "pt-rBR", "tr", "vi"]
+LATIN_LOCALES = ["de", "es", "fr", "hu", "it", "nl", "pl", "pt-rBR", "tr", "vi",
+                 "az", "cs", "es-rMX", "et", "fil", "la", "nb", "pt-rPT", "ro"]
 SKIP_LOCALES = ["ms", "in"]  # the Indonesian family itself
 
 INDO_WORDS = re.compile(
@@ -76,6 +80,9 @@ INDO_WORDS = re.compile(
 NEUTRAL_TOKEN = re.compile(r"^[A-Z]{1,4}$")
 HAS_LETTER = re.compile(r"[^\W\d_]", re.UNICODE)
 WHITELIST_RE = re.compile(r"^(AboutScene_Translation_Names|Welcome_Text_\w+|.*_Gender)$")
+# script/language detection must not skip the changelog: kotlin/hu/... a
+# whole Welcome_Text batch was once filled with Russian text.
+SCRIPT_WHITELIST_RE = re.compile(r"^(AboutScene_Translation_Names|.*_Gender)$")
 # whole-value alias/reference strings are literal, not translatable prose.
 # Both spellings exist in git (bd njhw): a bare `@string/X` (aapt resolves it)
 # and an escaped `\@string/X` (the escaped-at form) - an alias either way.
@@ -222,6 +229,27 @@ class Report:
 _AMP_RE = re.compile(r"&(?![a-zA-Z]+;|#[0-9]+;|#x[0-9a-fA-F]+;)")
 
 
+def normalize_import_text(value):
+    """Normalize JSON-style escape leaks in a git-imported value (qa D4/D5):
+    decode \\uXXXX / \\xXX into real characters, drop unnecessary backslashes
+    before punctuation, strip a stray pasted string terminator, and remove an
+    unbalanced escaped quote. Leaves legitimate Android escapes (\\', \\\" in
+    balanced pairs, \\n, \\t, \\@, \\?) alone."""
+    if not value:
+        return value
+    v = re.sub(r"\\u([0-9A-Fa-f]{4})",
+               lambda m: chr(int(m.group(1), 16)), value)
+    v = re.sub(r"\\x([0-9A-Fa-f]{2})",
+               lambda m: chr(int(m.group(1), 16)), v)
+    v = re.sub(r"\\([!.:,;])", r"\1", v)
+    v = re.sub(r"\\([’‘“”])", r"\1", v)
+    # a pasted JSON terminator: \";  \".;  or a trailing \"
+    v = re.sub(r'\\"[.;,]*\s*$', "", v)
+    if len(re.findall(r'\\"', v)) % 2 == 1:
+        v = v.replace('\\"', "")
+    return v
+
+
 def xml_value_checks(rep, key, value):
     """Android XML string-content rules (validate_special_characters +
     validate_android_specific_formatting + validate_string_formatting)."""
@@ -248,6 +276,32 @@ def xml_value_checks(rep, key, value):
         for m in re.finditer(r"\\u([0-9A-Fa-f]{0,3})(?![0-9A-Fa-f])", value):
             rep.error("xml_escape", "improper \\u escape - use \\uXXXX")
             break
+    # D4 (qa report 2026-12-28): literal JSON-style escapes pasted into a
+    # translation. Android's aapt may decode \\uXXXX, but the site and the
+    # desktop/TeaVM loader render them verbatim - store the real character.
+    if re.search(r"\\u[0-9A-Fa-f]{4}", value):
+        rep.error("escape_literal",
+                  "literal \\uXXXX escape in the text - paste the decoded "
+                  "character instead (e.g. 'ó', not '\\u00f3')")
+    if re.search(r"\\x[0-9A-Fa-f]{2}", value):
+        rep.error("escape_literal",
+                  "literal \\xXX escape in the text - paste the decoded "
+                  "character instead")
+    bad_esc = sorted(set(re.findall(r"\\([!.:,;])", value)))
+    if bad_esc:
+        rep.warning("escape_literal",
+                    f"unnecessary backslash escape(s) {bad_esc} - the game "
+                    f"does not need the backslash before punctuation")
+    # D5: a stray escaped quote / pasted JSON string terminator (a balanced
+    # pair of quotes is legitimate prose).
+    if len(re.findall(r'\\"', value)) % 2 == 1:
+        rep.warning("quote_leak",
+                    "unbalanced escaped quote (\\\") - likely a pasted code "
+                    "fragment; check the quotation marks")
+    if re.search(r'\\"[.;,]+\s*$', value):
+        rep.warning("quote_leak",
+                    "stray code punctuation after a quote at the end - "
+                    "remove the pasted string terminator")
     # HTML-ish tags must be balanced; the game draws no html subset (no
     # locale string and no renderer carries one - qa round 14, F2), so a
     # tag that survives here is a warning: it stores, it prints as plain
@@ -273,6 +327,62 @@ def xml_value_checks(rep, key, value):
 
 _PRINTF_SIMPLE = re.compile(r"%(?!\d|%)[sdf]")
 _PRINTF_ANY = re.compile(r"%(?:\d+\$)?[@sdfegxX]")
+_PRINTF_SPEC_RE = re.compile(r"%(?:(\d+)\$)?([@sdfegxX])")
+
+
+def _printf_specs(text):
+    """[(index or None, conversion char)] for every printf placeholder."""
+    return [(int(m.group(1)) if m.group(1) else None, m.group(2))
+            for m in _PRINTF_SPEC_RE.finditer(text or "")]
+
+
+def _fmt_printf(specs):
+    return ", ".join((f"%{i}${t}" if i is not None else f"%{t}")
+                     for i, t in specs) or "-"
+
+
+def format_signature_checks(rep, key, value, en_value):
+    """The format-signature comparison vs EN (D2): printf vs slot template
+    and placeholder loss/type drift are independent of timestamps, so an
+    imported stale-blind string is caught at import and in the QA queue."""
+    if en_value is None:
+        return
+    src_tpl, new_tpl = nlg_keys.is_template(en_value), nlg_keys.is_template(value)
+    src_pf, new_pf = _printf_specs(en_value), _printf_specs(value)
+    if src_tpl and new_pf:
+        rep.error("format_signature",
+                  f"'{key}' is a slot template in the source, but the value "
+                  f"carries printf placeholder(s) {_fmt_printf(new_pf)} - keep "
+                  f"the source template slots {nlg_keys.slot_signature(en_value)}")
+        return
+    if new_tpl and src_pf:
+        rep.error("format_signature",
+                  f"'{key}' uses printf placeholder(s) {_fmt_printf(src_pf)} "
+                  f"in the source - do not convert it to a slot template")
+        return
+    if not src_pf and not new_pf:
+        return
+    if src_pf and not new_pf:
+        rep.error("format_signature",
+                  f"source printf placeholder(s) {_fmt_printf(src_pf)} were "
+                  f"dropped - keep every placeholder")
+        return
+    if new_pf and not src_pf:
+        rep.error("format_signature",
+                  f"the value adds printf placeholder(s) {_fmt_printf(new_pf)} "
+                  f"that are not in the source")
+        return
+    src_pos = {i: t for i, t in src_pf if i is not None}
+    new_pos = {i: t for i, t in new_pf if i is not None}
+    if src_pos and new_pos:
+        if src_pos != new_pos:
+            rep.error("format_signature",
+                      f"printf signature mismatch: source {_fmt_printf(src_pf)}, "
+                      f"value {_fmt_printf(new_pf)}")
+    elif sorted(t for _, t in src_pf) != sorted(t for _, t in new_pf):
+        rep.error("format_signature",
+                  f"printf placeholder types differ: source "
+                  f"{_fmt_printf(src_pf)}, value {_fmt_printf(new_pf)}")
 
 
 def printf_checks(rep, key, value, en_value):
@@ -454,11 +564,20 @@ def agreement_checks(rep, lang, key, value, en_values, texts):
 
 
 # ---------------------------------------------------------------- language
+def _is_latin_letter(ch):
+    try:
+        return unicodedata.name(ch).startswith("LATIN")
+    except ValueError:
+        return False
+
+
 def script_test(rep, lang, key, value, en_value):
     """Wrong-language script test (fix_wrong_language_strings.py): a ko/ru/...
     value with no Hangul/Cyrillic/... is the bot-poison family; a Latin value
-    full of Indonesian function words is the ko/zh-fill family."""
-    if lang in SKIP_LOCALES or WHITELIST_RE.match(key) or ALIAS_VALUE_RE.match(value):
+    full of Indonesian function words is the ko/zh-fill family. A Latin
+    locale written in Cyrillic/other script (qa D1) is refused too."""
+    if lang in SKIP_LOCALES or SCRIPT_WHITELIST_RE.match(key) \
+            or ALIAS_VALUE_RE.match(value):
         return
     if not HAS_LETTER.search(_strip_markup(value)):
         return  # format-only / neutral tokens carry no language
@@ -474,6 +593,21 @@ def script_test(rep, lang, key, value, en_value):
             zh_variant_check(rep, lang, plain)
             return
     elif lang in LATIN_LOCALES:
+        plain = _strip_markup(value)
+        letters = [c for c in plain if c.isalpha()]
+        latin = sum(1 for c in letters if _is_latin_letter(c))
+        non_latin = len(letters) - latin
+        if letters and latin == 0:
+            rep.error("script_test",
+                      f"the value carries no {lang} script - a wrong-language "
+                      f"fill (check you are writing {lang})")
+            return
+        if non_latin >= 3 and non_latin > latin:
+            rep.error("script_test",
+                      f"the value is mostly non-Latin script ({non_latin} of "
+                      f"{len(letters)} letters) - a wrong-language fill "
+                      f"(check you are writing {lang})")
+            return
         m = INDO_WORDS.search(value)
         if m and en_value and value.strip() != (en_value or "").strip():
             rep.warning("script_test",
@@ -675,6 +809,7 @@ def check_candidate(lang, key, value, en_values, texts, width_fn=None,
     family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreement, texts)
     xml_value_checks(rep, key, value)
     printf_checks(rep, key, value, en_value)
+    format_signature_checks(rep, key, value, en_value)
     structure_checks(rep, key, value, en_value)
     if guided_forms:
         stored_form_checks(rep, lang, key, value, en_values, texts)

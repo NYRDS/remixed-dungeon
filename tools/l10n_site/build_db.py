@@ -58,6 +58,11 @@ LOCALE_NAMES = {
     "pl": "Polish", "pt-rBR": "Portuguese (Brazil)", "tr": "Turkish", "uk": "Ukrainian",
     "vi": "Vietnamese", "zh-rCN": "Chinese (Simplified)", "zh-rTW": "Chinese (Traditional)",
     "ar": "Arabic",
+    "az": "Azerbaijani", "ba": "Bashkir", "be": "Belarusian",
+    "cs": "Czech", "es-rMX": "Spanish (Mexico)", "et": "Estonian",
+    "fil": "Filipino", "hy": "Armenian", "la": "Latin",
+    "nb": "Norwegian Bokmål", "pt-rPT": "Portuguese (Portugal)",
+    "ro": "Romanian", "sr": "Serbian",
 }
 
 SCHEMA = """
@@ -96,7 +101,7 @@ CREATE TABLE IF NOT EXISTS karma_ledger(
   cause TEXT, variant TEXT, key TEXT, lang TEXT);
 CREATE TABLE IF NOT EXISTS identities(
   name TEXT PRIMARY KEY, token TEXT, standing TEXT,
-  created INT, last_seen INT, note TEXT);
+  created INT, last_seen INT, note TEXT, recovery_hash TEXT);
 CREATE TABLE IF NOT EXISTS comments(
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts INT, key TEXT, lang TEXT,
   author TEXT, body TEXT, deleted_ts INT, deleted_by TEXT);
@@ -640,6 +645,12 @@ def main():
 
     values = {lang: parse_strings_xml(os.path.join(args.repo, RES, d, "strings_all.xml"))
               for lang, d in dirs}
+    # D4/D5: git-imported JSON-escaped text and pasted string terminators
+    # are normalized on import; the exporter writes the cleaned accepted
+    # state back to git on the next export.
+    for _lang in values:
+        values[_lang] = {k: checks.normalize_import_text(v)
+                         for k, v in values[_lang].items()}
     en_values = values["en"]
 
     commit = subprocess.run(["git", "-C", args.repo, "rev-parse", "HEAD"],
@@ -763,9 +774,28 @@ def main():
                     author, gts, gc = cur
                 else:
                     author, gts, gc = "(initial import)", t, commit
+                # Run the submit-tier validator over the git-imported value:
+                # historically the import path bypassed it (qa report D1-D5:
+                # every wrong-language/format/escape hit landed with
+                # report=null). Clean values keep report NULL to keep the DB
+                # small; findings land on the accepted variant and feed
+                # /api/quality + the maintainer review page.
+                report_json = None
+                if fam not in ("alias", "plural_family", "legacy_array") \
+                        and not (lang != "en" and fam == "gender_token"):
+                    mode = ("stored_form" if fam == "stored_form" else
+                            "agreement" if fam == "agreement_variant" else None)
+                    rep_imp = checks.check_candidate(
+                        lang, key, text, en_values, values[lang],
+                        width_fn=width_fn,
+                        declared_budget=declared_budget_of(declared.get(key)),
+                        mode=mode)
+                    if rep_imp.errors or rep_imp.warnings:
+                        report_json = json.dumps(rep_imp.to_json(),
+                                                 ensure_ascii=False)
                 conn.execute(
                     "INSERT OR REPLACE INTO variants VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (h, lang, key, author, gts or t, None, None, None,
+                    (h, lang, key, author, gts or t, None, None, report_json,
                      "git" if cur else "import", gc, 0, "accepted", sha(text)))
             en_source = sha(en_values.get(key, ""))
             conn.execute(
@@ -813,9 +843,11 @@ def main():
         with open(args.seeds, encoding="utf-8") as f:
             seeds = json.load(f)
         for name, s in seeds.get("identities", {}).items():
-            conn.execute("INSERT OR REPLACE INTO identities VALUES(?,?,?,?,?,?)",
-                         (name, s.get("token_hash", ""), s.get("standing", "pending"),
-                          t, t, s.get("note", "")))
+            conn.execute(
+                "INSERT OR REPLACE INTO identities(name,token,standing,created,"
+                "last_seen,note,recovery_hash) VALUES(?,?,?,?,?,?,?)",
+                (name, s.get("token_hash", ""), s.get("standing", "pending"),
+                 t, t, s.get("note", ""), s.get("recovery_hash", "")))
         q(f"seed identities: {len(seeds.get('identities', {}))}")
         maintainers = seeds.get("maintainers",
                                 [n for n, s_ in seeds.get("identities", {}).items()

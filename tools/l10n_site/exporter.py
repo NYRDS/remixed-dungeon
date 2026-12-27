@@ -234,6 +234,7 @@ def main():
 
     state = site_get(args.site, "/api/export_state", {"langs": args.langs}, args.token)
     export = state["export"]
+    omit_state = state.get("omit", {})
 
     repo = os.path.abspath(args.repo)
     git = ["git", "-C", repo]
@@ -249,6 +250,7 @@ def main():
     worktree = os.path.join(repo, f".export-work-{int(time.time())}")
     sh("worktree", "add", "--detach", worktree, base)
     held = []
+    staged = []
     try:
         for lang, accepted in sorted(export.items()):
             rel = f"{RES}/values/strings_all.xml" if lang == "en" else \
@@ -271,13 +273,26 @@ def main():
             if redundant:
                 changed = {k: v for k, v in changed.items() if k not in redundant}
                 log(f"{lang}: {len(redundant)} unused NLG units not exported")
-            if not changed:
+            # D6: keys with no accepted variant are omitted from git instead
+            # of being exported as empty <string> entries (an empty value is
+            # valid on Android and suppresses the EN fallback).
+            omit_keys = [k for k in (omit_state.get(lang) or [])
+                         if lang != "en" and k in git_state]
+            if not changed and not omit_keys:
                 log(f"{lang}: in sync ({len(accepted)} strings)")
                 continue
             plus = sum(1 for k in changed if k not in git_state)
-            log(f"{lang}: +{plus} ~{len(changed) - plus} changed")
-            new_xml = splice(current, {k: v.replace("&", "&amp;").replace("<", "&lt;")
-                                       for k, v in changed.items()})
+            log(f"{lang}: +{plus} ~{len(changed) - plus} -{len(omit_keys)} changed")
+
+            def changes_xml(keys_changed, keys_omit):
+                # splice/entry_text escapes XML once; pass the decoded text
+                # (the old double escape produced &amp;amp; in git).
+                ch = dict(keys_changed)
+                for k in keys_omit:
+                    ch[k] = None
+                return splice(current, ch)
+
+            new_xml = changes_xml(changed, omit_keys)
             with open(path, "wb") as f:
                 f.write(new_xml)
 
@@ -324,8 +339,7 @@ def main():
                     with open(path, "wb") as f:
                         f.write(current)
                     changed = {k: v for k, v in changed.items() if k not in bad}
-                    new_xml = splice(current, {k: v.replace("&", "&amp;").replace("<", "&lt;")
-                                               for k, v in changed.items()})
+                    new_xml = changes_xml(changed, omit_keys)
                     with open(path, "wb") as f:
                         f.write(new_xml)
                     gates = run_gates(worktree, with_java=not args.no_java)
@@ -342,29 +356,50 @@ def main():
                     log(f"{lang}: held back (gates red; re-run with --auto-demote)")
                     held.append(lang)
                     continue
-            subprocess.run(git + ["-C", worktree, "add", rel],
-                           capture_output=True, text=True, check=True)
             n_plus = sum(1 for k in changed if k not in git_state)
             green = ", ".join(n for n, c, o in gates if c == 0) or "none"
-            msg = (f"l10n(site): {lang} +{n_plus} ~{len(changed) - n_plus}\n\n"
-                   f"Accepted state of the l10n site; export gates green: {green}.\n"
-                   f"Site-Export: {int(time.time())}\n")
-            subprocess.run(
-                git + ["-c", "user.name=l10n-site", "-c", "user.email=l10n@nyrds.net",
-                       "-C", worktree, "commit", "-m", msg],
-                capture_output=True, text=True, check=True)
-            log(f"{lang}: committed +{n_plus} ~{len(changed) - n_plus}")
+            staged.append({"lang": lang, "rel": rel, "plus": n_plus,
+                           "changed": len(changed), "omitted": len(omit_keys),
+                           "green": green})
+            log(f"{lang}: prepared +{n_plus} ~{len(changed) - n_plus} "
+                f"-{len(omit_keys)} (gates: {green})")
 
         if dry:
             log("dry run complete - nothing committed, nothing pushed")
             return 0
-        # cherry-pick the worktree commits onto the checked-out branch and push
+        if not staged:
+            log("all locales in sync - nothing to export")
+            if held:
+                log(f"HELD BACK (gates red): {', '.join(held)}")
+                return 1
+            return 0
+        rels = [s["rel"] for s in staged]
+        subprocess.run(git + ["-C", worktree, "add", *rels],
+                       capture_output=True, text=True, check=True)
+        total_plus = sum(s["plus"] for s in staged)
+        total_changed = sum(s["changed"] for s in staged)
+        total_omitted = sum(s["omitted"] for s in staged)
+        green = ", ".join(sorted({s["green"] for s in staged if s["green"]})) or "none"
+        langs_s = ", ".join(s["lang"] for s in staged)
+        msg = (f"l10n(site): export {len(staged)} locale(s) ({langs_s}) "
+               f"+{total_plus} ~{total_changed} -{total_omitted}\n\n"
+               f"Accepted state of the l10n site exported atomically (one "
+               f"commit for every locale so any snapshot is consistent).\n"
+               f"Export gates green: {green}.\n"
+               f"Site-Export: {int(time.time())}\n")
+        subprocess.run(
+            git + ["-c", "user.name=l10n-site", "-c", "user.email=l10n@nyrds.net",
+                   "-C", worktree, "commit", "-m", msg],
+            capture_output=True, text=True, check=True)
+        log(f"committed export of {len(staged)} locales: +{total_plus} "
+            f"~{total_changed} -{total_omitted}")
+        # one worktree commit -> cherry-pick onto the checked-out branch and push
         wcommits = sh("-C", worktree, "rev-list", "--reverse", f"{base}..HEAD")
         for c in wcommits.split():
             subprocess.run(git + ["cherry-pick", c], capture_output=True, text=True)
         if wcommits:
             sh("push")
-            log(f"pushed {len(wcommits.split())} export commits")
+            log(f"pushed {len(wcommits.split())} export commit(s)")
         if held:
             log(f"HELD BACK (gates red): {', '.join(held)}")
             return 1

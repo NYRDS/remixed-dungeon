@@ -33,6 +33,7 @@ import sys
 import threading
 import time
 import traceback
+import unicodedata
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -51,7 +52,7 @@ import nlg_keys  # noqa: E402
 import checks    # noqa: E402
 import text_metrics  # noqa: E402
 
-VERSION = "0.2.3"
+VERSION = "0.2.5"
 PAGE_SIZE = 50
 DB_TIMEOUT = 30.0
 
@@ -69,8 +70,8 @@ VANDALISM_COST = 10
 RATE_LIMITS = {          # per identity (or ip), per hour
     "propose": 30, "propose_dry": 300, "vote": 120, "comment": 30,
     "lang_request": 5,
-    "identity": 5, "source_sync": 6, "usage_sync": 6, "shots_sync": 60,
-    "review": 600, "moderate": 120,
+    "identity": 5, "recover": 20, "source_sync": 6, "usage_sync": 6,
+    "shots_sync": 60, "review": 600, "moderate": 120,
     "spell": 600,
 }
 MAINTAINER_MULTIPLIER = 10
@@ -616,7 +617,7 @@ def do_propose(store, params, ident, ip):
     """GET /api/propose?key&lang&text&[parent&note&ref_lang&mode&kind&request_id&dry_run]"""
     key = params.get("key", "").strip()
     lang = params.get("lang", "").strip()
-    text = params.get("text", "").strip()
+    text = unicodedata.normalize("NFC", params.get("text", "").strip())
     dry_run = params.get("dry_run") in ("1", "true", "yes")
     if not key or not lang or not text:
         raise ApiError(400, "missing_params", "key, lang and text are required")
@@ -1050,7 +1051,9 @@ def do_identity_claim(store, params, ip):
                        "1-32 chars of a-z 0-9 _ - (lowercased on input)")
     request_rate("identity", None, ip)
     token = hashlib.sha256(os.urandom(24)).hexdigest()
+    recovery = hashlib.sha256(os.urandom(24)).hexdigest()
     th = hash_token(token)
+    rh = hash_token(recovery)
     with store.write() as conn:
         row = conn.execute("SELECT standing, token FROM identities WHERE name=?",
                            (name,)).fetchone()
@@ -1058,14 +1061,41 @@ def do_identity_claim(store, params, ip):
             raise ApiError(409, "name_taken",
                            f"'{name}' is claimed - supply its token to act",
                            reclaimable=False)
-        conn.execute("INSERT INTO identities(name,token,standing,created,last_seen,note) "
-                     "VALUES(?,?,?,?,?,?)",
-                     (name, th, "pending", now(), now(), ""))
-    return {"identity": name, "token": token,
+        conn.execute("INSERT INTO identities(name,token,standing,created,last_seen,note,"
+                     "recovery_hash) VALUES(?,?,?,?,?,?,?)",
+                     (name, th, "pending", now(), now(), "", rh))
+    return {"identity": name, "token": token, "recovery_token": recovery,
             "standing": "pending",
-            "note": "the token is shown once - store it. Pending identities "
-                    "propose freely; their proposals wait in the moderation "
-                    "queue and their votes do not count until the first review."}
+            "note": "the token and recovery token are shown once - store them. "
+                    "Pending identities propose freely; their proposals wait in "
+                    "the moderation queue and their votes do not count until "
+                    "the first review."}
+
+
+def do_identity_recover(store, params, ip):
+    """Recover a lost token with the one-time recovery token shown at claim.
+    Rotates both the access token and the recovery token."""
+    name = params.get("name", "").strip().lower()
+    rec = params.get("recovery_token") or params.get("recovery") or ""
+    if not name or not rec:
+        raise ApiError(400, "missing_params", "name and recovery_token are required")
+    request_rate("recover", None, ip)
+    row = store.q1("SELECT token, standing, recovery_hash FROM identities WHERE name=?",
+                   name)
+    if row is None or not row["recovery_hash"] or \
+            hash_token(rec.strip()) != row["recovery_hash"]:
+        raise ApiError(403, "invalid_recovery",
+                       "the recovery token does not match this identity")
+    token = hashlib.sha256(os.urandom(24)).hexdigest()
+    recovery = hashlib.sha256(os.urandom(24)).hexdigest()
+    with store.write() as conn:
+        conn.execute("UPDATE identities SET token=?, recovery_hash=?, last_seen=? "
+                     "WHERE name=?",
+                     (hash_token(token), hash_token(recovery), now(), name))
+    return {"identity": name, "token": token, "recovery_token": recovery,
+            "standing": row["standing"],
+            "note": "a new token and recovery token were issued; the old "
+                    "token no longer works."}
 
 
 # ---------------------------------------------------------------- moderation
@@ -1260,6 +1290,92 @@ def do_search(store, params):
     # de-dup: EN-only rows collapse when the unit already appears with text
     return {"q": qstr, "lang": lang or None, "count": len(out),
             "results": out[:limit]}
+
+
+def do_tm(store, params):
+    """GET /api/tm?q=&[lang&limit] - translation-memory substring search over
+    accepted texts and API proposals (never old git-history rows)."""
+    qstr = (params.get("q") or "").strip()
+    lang = params.get("lang", "")
+    limit = max(1, min(int(params.get("limit", 20) or 20), 100))
+    if not qstr:
+        raise ApiError(400, "missing_params", "q is required")
+    if lang and lang not in locale_list(store):
+        raise ApiError(404, "no_locale", f"unknown locale {lang}")
+    esc_q = (qstr.replace("\\", "\\\\")
+             .replace("%", "\\%").replace("_", "\\_"))
+    like = f"%{esc_q}%"
+    sql = ("SELECT v.key, v.lang, t.body AS text, v.status, v.author, v.hash,"
+           " (SELECT te.body FROM units ue JOIN variants ve ON ve.hash=ue.accepted"
+           "  JOIN texts te ON te.hash=ve.text_hash"
+           "  WHERE ue.key=v.key AND ue.lang='en') AS en"
+           " FROM variants v JOIN texts t ON t.hash=v.text_hash"
+           " WHERE (v.status='accepted' OR (v.status='proposed' AND v.source='api'))"
+           " AND t.body LIKE ? ESCAPE '\\'")
+    args = [like]
+    if lang:
+        sql += " AND v.lang=?"
+        args.append(lang)
+    sql += " ORDER BY (v.status='accepted') DESC, v.ts DESC LIMIT ?"
+    args.append(limit)
+    rows = store.q(sql, *args)
+    return {"q": qstr, "lang": lang or None, "count": len(rows),
+            "matches": [{"key": r["key"], "lang": r["lang"],
+                         "text": r["text"], "status": r["status"],
+                         "author": r["author"], "en": r["en"],
+                         "variant": r["hash"]} for r in rows]}
+
+
+def do_suggest(store, params):
+    """GET /api/suggest?key=&lang= - grounded translation-memory hints: the
+    same key in other locales, other keys sharing the English source text,
+    pending proposals and matching glossary terms."""
+    key = params.get("key", "").strip()
+    lang = params.get("lang", "").strip()
+    if not key or not lang:
+        raise ApiError(400, "missing_params", "key and lang are required")
+    if lang not in locale_list(store):
+        raise ApiError(404, "no_locale", f"unknown locale {lang}")
+    refs = store.q(
+        "SELECT u.lang, t.body AS text, v.status FROM units u"
+        " JOIN variants v ON v.hash=u.accepted"
+        " JOIN texts t ON t.hash=v.text_hash"
+        " WHERE u.key=? AND u.lang!=? AND u.accepted IS NOT NULL"
+        " ORDER BY CASE u.lang WHEN 'ru' THEN 0 WHEN 'en' THEN 1 ELSE 2 END,"
+        " u.lang", key, lang)
+    en_row = store.q1(
+        "SELECT t.body AS text FROM units u"
+        " JOIN variants v ON v.hash=u.accepted"
+        " JOIN texts t ON t.hash=v.text_hash"
+        " WHERE u.key=? AND u.lang='en'", key)
+    same = []
+    if en_row and en_row["text"]:
+        same = store.q(
+            "SELECT u.key, u.lang, t.body AS text FROM units u"
+            " JOIN variants v ON v.hash=u.accepted"
+            " JOIN texts t ON t.hash=v.text_hash"
+            " WHERE u.lang=? AND u.key!=? AND u.accepted IS NOT NULL"
+            " AND EXISTS (SELECT 1 FROM units ue"
+            "  JOIN variants ve ON ve.hash=ue.accepted"
+            "  JOIN texts te ON te.hash=ve.text_hash"
+            "  WHERE ue.key=u.key AND ue.lang='en' AND te.body=?)"
+            " LIMIT 10", lang, key, en_row["text"])
+    pending = store.q(
+        "SELECT v.hash, v.author, v.ts, t.body AS text FROM variants v"
+        " JOIN texts t ON t.hash=v.text_hash"
+        " WHERE v.key=? AND v.lang=? AND v.status='proposed'"
+        " AND v.source='api' ORDER BY v.ts DESC LIMIT 10", key, lang)
+    glossary = []
+    if en_row and en_row["text"]:
+        low = en_row["text"].lower()
+        for t in store.q("SELECT term, lang, definition FROM glossary LIMIT 200"):
+            if len(t["term"]) >= 3 and t["term"].lower() in low:
+                glossary.append(dict(t))
+    return {"key": key, "lang": lang,
+            "references": [dict(r) for r in refs],
+            "same_source": [dict(r) for r in same],
+            "pending": [dict(r) for r in pending],
+            "glossary": glossary[:10]}
 
 
 def page_search(store, params):
@@ -1632,49 +1748,68 @@ def render_preview(store, key, lang, text=None):
     if fam in ("plain", "stored_form", "gender_token", "legacy_array", "alias"):
         return [{"sample": src, "args": "-", "finding": ""}]
     if fam == "template":
-        for i, st in enumerate(kinds):
-            # the "hero acts" stand-in (the actor slot) and the kind (the target)
-            def repl(m):
-                idx, role = int(m.group(1)), m.group(2)
-                if idx == 0:
-                    return HERO
-                target = kinds[i % len(kinds)]
-                if role and role.startswith("#"):
-                    pt = plural_text(store, lang, role[1:], STANDIN_COUNTS[0])
-                    return pt or f"{{{idx}}}"
-                if role == "gen":
-                    return target["forms"]["Gen"]
-                if role == "obj":
-                    return target["forms"]["Objective"]
-                return target["name"]
-            sentence = SLOT_RE.sub(repl, src)
-            if SLOT_RE.search(sentence):
-                findings.add("unfilled_slot")
-            samples.append({"sample": sentence,
-                            "args": f"{HERO} -> {st['name']} ({st['gender'] or '?'})",
-                            "finding": ""})
         has_count = any(m.group(2) and m.group(2).startswith("#")
                         for m in SLOT_RE.finditer(src))
+        role_form = {"gen": "Gen", "obj": "Objective",
+                     "dat": "Dat", "indef": "Indef"}
+
+        def make_sample(st, count):
+            args = {}
+            local_findings = set()
+
+            def repl(m):
+                idx, role = int(m.group(1)), m.group(2) or ""
+                if role.startswith("#"):
+                    fam_name = role[1:]
+                    text = plural_text(store, lang, fam_name, count)
+                    if text is None:
+                        local_findings.add(
+                            f"missing_{fam_name}_{plural_category(lang, count)}")
+                        return f"{{{idx}}}"
+                    # a plural family is itself a {0} template ("{0} points"):
+                    # substitute the sample count so the preview shows a real
+                    # phrase, not a leftover slot (qa render-sample noise)
+                    text = SLOT_RE.sub(
+                        lambda sm: str(count)
+                        if sm.group(1) == "0" and not sm.group(2) else sm.group(0),
+                        text)
+                    args[idx] = text
+                    return text
+                form = role_form.get(role)
+                if form:
+                    val = st["forms"].get(form) or st["name"]
+                    args[idx] = f"{val} ({role})"
+                    return val
+                if idx == 0:
+                    if key.startswith("Armor_"):
+                        val = locale_text(store, lang, "Armor_Name") or "armor"
+                    elif key.startswith("WndMovieTheatre"):
+                        val = str(count)
+                    else:
+                        val = HERO
+                else:
+                    val = st["name"]
+                args[idx] = val
+                return val
+
+            sentence = SLOT_RE.sub(repl, src)
+            if SLOT_RE.search(sentence):
+                local_findings.add("unfilled_slot")
+            arg_s = ", ".join(f"{k}={v}" for k, v in sorted(args.items())) or "-"
+            return sentence, arg_s, local_findings
+
+        for st in kinds:
+            sentence, arg_s, ff = make_sample(st, STANDIN_COUNTS[0])
+            findings |= ff
+            samples.append({"sample": sentence,
+                            "args": f"{arg_s} ({st['name']}, {st['gender'] or '?'})",
+                            "finding": ""})
         if has_count:
             for n in STANDIN_COUNTS:
-                def replc(m, n=n):
-                    idx, role = int(m.group(1)), m.group(2)
-                    if role and role.startswith("#"):
-                        pt = plural_text(store, lang, role[1:], n)
-                        if pt is None:
-                            findings.add(f"missing_{role[1:]}_{plural_category(lang, n)}")
-                            return f"{{{idx}}}"
-                        return pt
-                    if idx == 0:
-                        return HERO
-                    target = kinds[n % len(kinds)]
-                    if role == "gen":
-                        return target["forms"]["Gen"]
-                    return target["name"]
-                sentence = SLOT_RE.sub(replc, src)
-                if SLOT_RE.search(sentence):
-                    findings.add("unfilled_slot")
-                samples.append({"sample": sentence, "args": f"count={n}",
+                st = kinds[n % len(kinds)]
+                sentence, arg_s, ff = make_sample(st, n)
+                findings |= ff
+                samples.append({"sample": sentence, "args": arg_s,
                                 "finding": ""})
         return [{"sample": s["sample"], "args": s["args"],
                  "finding": ", ".join(sorted(findings))} if s["finding"] == "" else s
@@ -2263,7 +2398,7 @@ def do_export_state(store, params, ident):
         raise ApiError(403, "not_maintainer", "exporter action")
     langs = params.get("langs", "")
     langs = langs.split(",") if langs else locale_list(store)
-    out = {}
+    out, omit = {}, {}
     for lang in langs:
         if lang not in locale_list(store):
             continue
@@ -2274,7 +2409,22 @@ def do_export_state(store, params, ident):
             " WHERE u.lang=? AND u.accepted IS NOT NULL AND u.status!='absent'"
             " ORDER BY u.key", lang)
         out[lang] = {r["key"]: r["body"] for r in rows}
-    return {"export": out}
+        # D6: a unit with no accepted variant is a MISSING key, not an empty
+        # translation. An empty <string> is a valid Android value and
+        # suppresses the English fallback, so the exporter must remove the
+        # entry from git (only where EN is non-empty - an empty EN source
+        # blocks the unit instead).
+        if lang != "en":
+            miss = store.q(
+                "SELECT u.key FROM units u"
+                " JOIN units eu ON eu.key=u.key AND eu.lang='en'"
+                " JOIN variants ev ON ev.hash=eu.accepted"
+                " JOIN texts et ON et.hash=ev.text_hash"
+                " WHERE u.lang=? AND u.accepted IS NULL AND u.status='missing'"
+                " AND eu.accepted IS NOT NULL AND trim(et.body)!=''"
+                " ORDER BY u.key", lang)
+            omit[lang] = [r["key"] for r in miss]
+    return {"export": out, "omit": omit}
 
 
 # ---------------------------------------------------------------- html shell
@@ -2336,7 +2486,7 @@ code,.mono{{font-family:monospace;font-size:.9em}}
 .meter{{background:#ddd8;display:inline-block;width:140px;height:.8em;vertical-align:middle}}
 .meter i{{display:block;height:100%;background:#282}}
 .meter i.over{{background:#c33}}
-form.tx textarea{{width:100%}}
+form.tx textarea{{width:100%;field-sizing:content;min-height:4em}}
 .badge{{display:inline-block;border:1px solid #99a;padding:0 .4em;border-radius:6px;font-size:.8em}}
 nav a{{margin-right:.9em}}
 /* the session chip wraps by gap, not by dot characters (a dot dangling
@@ -2344,7 +2494,7 @@ nav a{{margin-right:.9em}}
 nav .who{{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15em .9em;margin-left:.9em}}
 nav form{{display:inline-flex;align-items:center;gap:.3em}}
 form.vote{{display:inline;margin:0}}
-form.vote button{{font-size:.8em;padding:0 .4em}}
+form.vote button{{font-size:.8em;padding:0 .4em;margin:0 .2em 0 0}}
 button{{cursor:pointer}}
 .rt{{font-size:.85em;color:#667}}
 dl.terms{{margin:.4em 0}}dl.terms dt{{font-weight:bold;margin-top:.6em}}
@@ -2389,7 +2539,7 @@ a.badge{{text-decoration:none;color:#222}}
   h1{{font-size:1.25em}}h2{{margin-top:1.1em}}
   nav a{{padding:.45em 0}}
   button, input[type=submit]{{min-height:40px;min-width:44px;font-size:16px;padding:.4em .9em}}
-  form.vote button{{font-size:15px;padding:.35em .8em;margin:.1em 0}}
+  form.vote button{{font-size:15px;padding:.35em .8em;margin:.1em .4em .1em 0}}
   dl.terms dd{{margin-left:.6em}}
   .cards{{grid-template-columns:1fr}}
   table.stack, table.stack tbody{{display:block;width:100%}}
@@ -2423,14 +2573,14 @@ a.badge{{text-decoration:none;color:#222}}
 </style></head><body>
 <nav><a href=/>locales</a><a href=/keys>keys</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
 <a href=/glossary>glossary</a><a href=/languages>languages</a><a href=/review>review</a><a href=/identity>identity</a>
-<a href=/help>guide</a><a href=/about>about</a><a href=/llms.txt>llms.txt</a>
-<form method=get action=/search><input name=q placeholder=search size=12>
+<a href=/help>guide</a><a href=/about>about</a>
+<form method=get action=/search><input name=q placeholder=search size=12 enterkeyhint=search>
 <button type=submit>go</button></form>{session_chip()}</nav>
 <h1>{esc(title)}</h1>{sub}
 {stack_tables(body)}
 <hr><p class=rt>Remixed Dungeon l10n site v{VERSION} - the source of truth for
-game strings (<a href=/AGENTS.md>agent contract</a>). English takes suggestions
-only; every other language takes edits and suggestions.</p></body></html>"""
+game strings (<a href=/AGENTS.md>agent contract</a> · <a href=/llms.txt>llms.txt</a>).
+English takes suggestions only; every other language takes edits and suggestions.</p></body></html>"""
 
 
 def error_page(status, code, message):
@@ -2995,7 +3145,7 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     # proposal form (GET, no-JS; dry_run previews server-side)
     preview_html = ""
     if params.get("preview") is not None:
-        cand = params.get("preview", "")
+        cand = unicodedata.normalize("NFC", params.get("preview", ""))
         rep = checks.check_candidate(lang, key, cand, en_snapshot(store), locale_snapshot(store, lang),
                                      width_fn=wf, declared_budget=budget_override(store, key),
                                      mode=params.get("mode") or None,
@@ -3046,16 +3196,16 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     form_head = "suggest a variant (EN takes suggestions only - a maintainer accepts)" \
         if lang == "en" else "propose a variant"
     # a gender token is picked from the three tokens, everything else is text
-    value_input = (f'<textarea name=preview rows=3 placeholder="the translation">'
-                   f'{esc(params.get("preview", ""))}</textarea>')
+    value_input = (f'<textarea name=preview rows=3 placeholder="the translation" '
+                   f'enterkeyhint=done>{esc(params.get("preview", ""))}</textarea>')
     if gender_pick is not None:
         value_input = "<select name=preview>" + (
             "" if gender_pick else "<option value='' selected>- pick -</option>") + "".join(
             f'<option value="{g}"{" selected" if g == gender_pick else ""}>{g}</option>'
             for g in ("feminine", "masculine", "neuter")) + "</select>"
-    form = f"""<h2>{form_head}</h2>
+    form = f"""<h2 id=propose>{form_head}</h2>
 {guided}
-<form class=tx method=get action=/unit>
+<form class=tx method=get action=/unit#propose>
 <input type=hidden name=key value="{esc(key)}">
 <input type=hidden name=lang value="{esc(lang)}">
 <input type=hidden name=ref value="{esc(ref)}">
@@ -3063,12 +3213,11 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 {value_input}
 <br><label>note <input name=note size=40></label>
 <label>from <input name=ref_lang size=4 placeholder=ru></label>
-<input type=submit value="check (dry run)">
+<input type=submit value="check">
 </form>
-<p class=dim>the check runs the same validation a real submit runs; if it passes
-the Submit button appears below. The API door is
-<code>/api/propose?key=...&lang=...</code> - see <a href=/AGENTS.md>AGENTS.md</a>.
-{('writes need your <a href=/identity>identity token</a> (URL, header or a session cookie - entering it on /identity sets one)' if not ident else '')}</p>"""
+<p class=dim>The check runs the same validation as a real submit; if it passes,
+the Submit button appears below.
+{('To save a proposal, sign in with your <a href=/identity>identity</a> first' if not ident else '')}</p>"""
     if not_carried:
         # the API refuses these keys - say why instead of offering the box
         why = "There is nothing to propose here - the game uses the name. "
@@ -3081,7 +3230,7 @@ the Submit button appears below. The API door is
     # the preview passed, so a no-JS flow is check -> submit)
     submit_html = ""
     if params.get("preview") is not None:
-        cand_s = params.get("preview", "")
+        cand_s = unicodedata.normalize("NFC", params.get("preview", ""))
         rep_s = checks.check_candidate(lang, key, cand_s, en_snapshot(store),
                                        locale_snapshot(store, lang),
                                        width_fn=wf,
@@ -3176,9 +3325,11 @@ the Submit button appears below. The API door is
 {gloss_hits}
 <h2>variants ({len(variants_of(store, key, lang))})</h2>
 {var_html or '<p class=dim>no variants yet</p>'}
+<div id=propose>
 {preview_html}
 {submit_html}
 {form}
+</div>
 <h2>discussion</h2>
 <ul>{com_html or '<li class=dim>no comments</li>'}</ul>
 <form method=post action=/unit>
@@ -3353,19 +3504,37 @@ def page_identity(store, params, headers=None):
     headers = headers or {}
     token = params.get("token", "")
     claim_name = params.get("claim", "")
+    recover_name = params.get("recover_name", "")
+    recover_token = params.get("recover_token", "")
     claim_out = ""
     ident_row, _ = get_identity(store, params, {})
     cookie_token = token if ident_row else None
-    if token and ident_row is None and not claim_name:
+    if token and ident_row is None and not claim_name and not recover_name:
         # bd walh.7 (qa round 7): a wrong token silently re-rendered the form
         claim_out = ("<div class=err><b>invalid token</b> - no identity "
-                     "matches it. Tokens are shown once at claim; claim a "
-                     "new identity if the token is lost.</div>")
+                     "matches it. Tokens are shown once at claim; use the "
+                     "recovery token below or claim a new identity if the "
+                     "token is lost.</div>")
     if claim_name and not cookie_token:
         try:
             r = do_identity_claim(store, {"name": claim_name}, params.get("_ip", ""))
             claim_out = (f"<div class=variant><b>identity {esc(r['identity'])} claimed.</b><br>"
                          f"token: <code>{esc(r['token'])}</code> - shown ONCE, store it.<br>"
+                         f"recovery token: <code>{esc(r['recovery_token'])}</code> - "
+                         f"shown ONCE, store it in a safe place (it can issue a new token).<br>"
+                         f"<span class=rt>{esc(r['note'])}</span></div>")
+            cookie_token = r["token"]
+        except ApiError as e:
+            claim_out = f"<div class=err>{esc(e.message)}</div>"
+    if recover_name and recover_token and not cookie_token:
+        try:
+            r = do_identity_recover(store, {"name": recover_name,
+                                            "recovery_token": recover_token},
+                                    params.get("_ip", ""))
+            claim_out = (f"<div class=variant><b>identity {esc(r['identity'])} "
+                         f"recovered.</b><br>new token: <code>{esc(r['token'])}</code> "
+                         f"- shown ONCE, store it.<br>new recovery token: "
+                         f"<code>{esc(r['recovery_token'])}</code> - shown ONCE.<br>"
                          f"<span class=rt>{esc(r['note'])}</span></div>")
             cookie_token = r["token"]
         except ApiError as e:
@@ -3384,7 +3553,7 @@ def page_identity(store, params, headers=None):
                    for r in recent)
     body = f"""{claim_out}{mine}
 <h2>claim an identity</h2>
-<form method=get action=/identity>name <input name=claim size=20 pattern="[a-z0-9_-]{{1,32}}">
+<form method=get action=/identity>name <input name=claim size=20 pattern="[A-Za-z0-9_-]{{1,32}}" autocapitalize=off autocorrect=off spellcheck=false enterkeyhint=go>
 <input type=submit value=claim></form>
 <p class=dim>self-declared, on the meritocracy path: propose immediately; edits
 and counted votes from the first review on. Vandalism or incompetency costs
@@ -3396,8 +3565,15 @@ karma (ledger is public); standing is set by the periodic review.</p>
               'sets one, so the URL stays clean.</p>' if ident else '<p class=rt>keep the token secret: it is your identity. '
               'Claiming an identity or entering your token below sets a session cookie.</p>')}
 <h2>enter your token</h2>
-<form method=get action=/identity>token <input name=token size=40 type=password>
-<input type=submit value="sign in"></form>"""
+<form method=get action=/identity>token <input name=token size=40 type=password autocapitalize=off autocorrect=off spellcheck=false>
+<input type=submit value="sign in"></form>
+<h2>recover an identity</h2>
+<p class=dim>Lost the token? Paste the recovery token you stored at claim.</p>
+<form method=get action=/identity>name <input name=recover_name size=20
+pattern="[A-Za-z0-9_-]{{1,32}}" autocapitalize=off autocorrect=off spellcheck=false>
+recovery token <input name=recover_token size=40 type=password
+autocapitalize=off autocorrect=off spellcheck=false>
+<input type=submit value=recover></form>"""
     return page("Identity", body), cookie_token
 
 
@@ -3426,6 +3602,51 @@ def page_ledger(store, params):
             f"<h2>submissions</h2><table><tr><th>when</th><th>key</th><th>lang</th>"
             f"<th>status</th></tr>{subs_html}</table>")
     return page(f"{name} - identity", body)
+
+
+QUALITY_WARNING_CHECKS = {"script_test", "format_signature",
+                          "escape_literal", "quote_leak"}
+
+
+def quality_findings(store, params=None):
+    """Accepted variants whose stored validation report carries a data-quality
+    finding (import-time validator, qa D1-D5). Info/noise findings stay out of
+    the queue; the full report remains on the variant."""
+    params = params or {}
+    limit = max(1, min(int(params.get("limit", 50) or 50), 500))
+    offset = max(0, int(params.get("offset", 0) or 0))
+    lang = params.get("lang") or None
+    only_check = params.get("check") or None
+    sql = ("SELECT v.hash, v.lang, v.key, v.report, t.body FROM variants v"
+           " JOIN texts t ON t.hash=v.text_hash"
+           " WHERE v.status='accepted' AND v.report IS NOT NULL")
+    args = []
+    if lang:
+        sql += " AND v.lang=?"
+        args.append(lang)
+    sql += " ORDER BY v.lang, v.key"
+    out = []
+    for r in store.q(sql, *args):
+        try:
+            rep = json.loads(r["report"])
+        except (TypeError, ValueError):
+            continue
+        hits = []
+        for f in rep.get("findings", []):
+            c = f.get("check")
+            if f.get("severity") == "error" or c in QUALITY_WARNING_CHECKS:
+                if only_check and c != only_check:
+                    continue
+                hits.append(f)
+        if hits:
+            out.append({
+                "key": r["key"], "lang": r["lang"], "variant": r["hash"],
+                "text": r["body"], "findings": hits,
+                "errors": sum(1 for f in hits if f.get("severity") == "error"),
+                "warnings": sum(1 for f in hits if f.get("severity") == "warning"),
+            })
+    return {"total": len(out), "limit": limit, "offset": offset,
+            "findings": out[offset:offset + limit]}
 
 
 def page_review(store, params, ident):
@@ -3491,12 +3712,30 @@ def page_review(store, params, ident):
                     if pend_rows else
                     "<h2>pending proposals</h2><p class=dim>none - every "
                     "proposal is accepted or withdrawn.</p>")
+    # data-quality queue: accepted imported strings that the validator
+    # refuses/warns about (qa report D1-D5; runs at build_db import)
+    qf = quality_findings(store, {"limit": 50})
+    qrows = ""
+    for item in qf["findings"]:
+        checks_txt = ", ".join(sorted({f.get("check", "?")
+                                       for f in item["findings"]}))
+        sev_cls = "err" if item["errors"] else "warn"
+        qrows += (f"<tr><td><a href='/unit?key={quote(item['key'])}&lang={quote(item['lang'])}'>"
+                  f"<code>{esc(item['key'])}</code></a></td>"
+                  f"<td>{esc(item['lang'])}</td>"
+                  f"<td class={sev_cls}>{item['errors']} err / {item['warnings']} warn</td>"
+                  f"<td>{esc(checks_txt)}</td>"
+                  f"<td>{esc(item['text'][:80])}</td></tr>")
+    q_section = (f"<h2>data quality ({qf['total']})</h2>"
+                 + (f"<table><tr><th>unit</th><th>lang</th><th>findings</th>"
+                    f"<th>checks</th><th>text</th></tr>{qrows}</table>"
+                    if qrows else "<p class=dim>no imported validation findings.</p>"))
     body = (f"<p>Identities with activity since the last review. The review "
             f"reads what each proposed, how its proposals resolved, and its "
             f"karma ledger. Vandalism found here costs its author.</p>"
             f"<table><tr><th>identity</th><th>standing</th><th>submissions</th>"
             f"<th>accepted</th><th>marks</th></tr>{rows}</table>{sweep}"
-            f"{pend_section}")
+            f"{pend_section}{q_section}")
     return page("Review", body)
 
 
@@ -5000,6 +5239,9 @@ async def main():
         if ep == "identity":
             return j(with_idempotency(store, params, ident,
                                       lambda: do_identity_claim(store, params, ip)))
+        if ep == "identity_recover":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_identity_recover(store, params, ip)))
         if ep == "history":
             return j(do_history(store, params))
         if ep == "render":
@@ -5014,6 +5256,10 @@ async def main():
             return j(do_activity(store, params))
         if ep == "search":
             return j(do_search(store, params))
+        if ep == "tm":
+            return j(do_tm(store, params))
+        if ep == "suggest":
+            return j(do_suggest(store, params))
         if ep == "leaderboard":
             return j(do_leaderboard(store, params))
         if ep == "identity_view":
@@ -5031,6 +5277,8 @@ async def main():
             return j({"queue": review_queue(
                 store, int(params.get("since", 0) or 0)),
                 "pending": pending_proposals(store)})
+        if ep == "quality":
+            return j(quality_findings(store, params))
         if ep == "moderate":
             out = with_idempotency(store, params, ident,
                                    lambda: do_moderate(store, params, ident, ip))
@@ -5750,6 +5998,17 @@ def mcp_tool(store, name, params, ident, handler):
     raise ApiError(404, "no_method", f"unknown mcp tool {name}")
 
 
+def migrate_identity_recovery(store):
+    """Databases built before identities.recovery_hash get the column here
+    (qa report: token shown once, no recovery). Existing identities keep a
+    NULL hash until a new identity is claimed."""
+    with store.write() as conn:
+        have = {r["name"] for r in conn.execute(
+            "PRAGMA table_info(identities)").fetchall()}
+        if "recovery_hash" not in have:
+            conn.execute("ALTER TABLE identities ADD COLUMN recovery_hash TEXT")
+
+
 def migrate_addressee(store):
     """Databases built before events.addressee / the comment tombstone
     columns (qa round 14) get them here; existing events are addressed from
@@ -5880,6 +6139,7 @@ def main():
     migrate_agreement_profile(store)
     migrate_role_profile(store)
     migrate_addressee(store)
+    migrate_identity_recovery(store)
     migrate_usage_ctx(store)
     with store.write() as _sc:
         create_shots_tables(_sc)
