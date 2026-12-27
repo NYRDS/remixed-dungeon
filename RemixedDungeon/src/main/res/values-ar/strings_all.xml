@@ -191,6 +191,7 @@
     <string name="BlindnessBuff_Name">مُعمّى</string>
     <string name="BloodTransfusion_Drained">تتدفق جوهر الحياة من حيوانك الأليف إليك.</string>
     <string name="BodyArmorBuff_Info">تزداد الدروع على حساب سرعة الحركة.</string>
+    <string name="BodyArmorSpell_Name">درع الجسم</string>
     <string name="BoneSaw_Name">منشار العظام</string>
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">عند رميها على العدو، سيعود هذا القذيفة الخشبية المسطحة والمقوسة إلى يد راميها.</string>
@@ -768,6 +769,7 @@
     <string name="MailArmor_Name">درع حلقي</string>
     <string name="ManaPotion_Name">جرعة المانا</string>
     <string name="Mana_Cost">تكلفة المانا: </string>
+    <string name="MeleeWeapon_Info1a">هذا %1$s هو %2$s سلاح بليد من الدرجة %3$d.</string>
     <string name="MeleeWeapon_Info1c">مُحسَّن</string>
     <string name="MeleeWeapon_Info1d">مُوهَن</string>
     <string name="MeleeWeapon_Info2a">متوسط ضرره {0:#Nlg_Points} لكل ضربة.</string>
@@ -1167,6 +1169,7 @@
     <string name="ShieldBuffReady_Name">الدرع جاهز</string>
     <string name="ShieldStrTemplate">يجب أن يمتلك حامل الدرع على الأقل {0:#Nlg_StrPoints} لاستخدامه بشكل صحيح.</string>
     <string name="ShieldWeaponInfo">عند استخدامه كسلاح، سيُلحق هذا الدرع ضررًا بمعدل %1$d في المتوسط.</string>
+    <string name="Shielded_Defense">صدّ</string>
     <string name="Shielded_Gender">masculine</string>
     <string name="Shielded_Name">الغريم المحمي بالدرع</string>
     <string name="Shielded_Name_Objective">الوحش المحمي</string>
@@ -1609,9 +1612,11 @@
     <string name="town_deco_crate_scrolls_desc">هذا الصندوق ممتلئ حتى الحافة بالمعرفة السرية.</string>
     <string name="town_deco_cross_desc">صليب فضي صلب، رمز للدين المحلي - \&quot;شهود سانتا سيد الأعماق\&quot;.</string>
     <string name="town_deco_crossroad_desc">عمود خشبي بسيط عليه لوائح على شكل سهم، وقد باهت النص عليها منذ زمن طويل، ربما بسبب قسوة الطقس.</string>
+    <string name="town_deco_crossroad_name">لافتة تقاطع</string>
     <string name="town_deco_door_name">باب</string>
     <string name="town_deco_dungeon_door_desc">مدخل إلى الزنزانة.</string>
     <string name="town_deco_emptyboard_desc">الرف العادي لوضع الأشياء للعرض</string>
+    <string name="town_deco_emptyboard_name">رف</string>
     <string name="town_deco_entrance_name">مدخل</string>
     <string name="town_deco_exit_desc">من غير المعروف ما ينتظرك إذا نزلت هذه الدرجات.</string>
     <string name="town_deco_fence_desc">سياج خشبي مغطى بالثلج.</string>
@@ -1621,6 +1626,7 @@
     <string name="town_deco_firewood_name">حطب</string>
     <string name="town_deco_flowerinthepot_desc">زهرة زينة ذات نكهة حلوة</string>
     <string name="town_deco_flowerinthepot_name">زهرة في وعاء</string>
+    <string name="town_deco_glass_stained_desc">يبدو أن صانع هذا الزجاج بذل جهداً كبيراً فيه.</string>
     <string name="town_deco_glass_stained_name">زجاج ملون</string>
     <string name="town_deco_grave_desc">شاهد قبر قياسي، عليه نقش متآكل.</string>
     <string name="town_deco_grave_name">قبر</string>
@@ -1688,6 +1694,13 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
+
+
+
+
+
 
 
 

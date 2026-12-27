@@ -1196,6 +1196,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="LibrarianQuest_2_Prologue">더 원해? 하! 좋아 - 네가 마음에 들 줄 알았어. 증기 중독에서 살아남은 책들은 학자들이 하수구 아래 깊은 곳으로 떨어뜨렸고, 그곳의 선반들이 그걸 통째로 삼켜버렸지.\n자 - 내 옛 단안경을 가져가. 쓰고, 거기 아래에 있는 책장에 대봐... 렌즈가 책 뒤에 숨은 걸 볼 수 있어, 그리고 조사된 선반은 때때로 코덱스를 내놓지. _세 개의 코덱스_를 가져오면 진짜 렌즈가 어떻게 생겼는지 보여줄게.</string>
     <string name="LibrarianQuest_4_Prologue">때가 되었네. 내 연구가 마지막 벽에 부딪혔어: 드워프들의 의식 마법에 대한 모든 것이 단 한 권의 책에 있었고, 늙은 왕이 그걸 옥좌 뒤의 개인 기록실에 가둬뒀지. 도시가 홍수에 잠겼던 해부터 그는 내게 빚을 졌어.\n그의 경비병은 너에게 열어주지 않을 거야 — 하지만 왕관을 다루는 재주가 있다더군. 왕을 물리쳐 — 그리고 내가 너무 늙어서 못 내린 선택을 하게: 그의 목숨과 그의 도서관을 맞바꾸는 거야. 의식의 책을 내게 가져오면, 내 완성된 작품들이 놓인 선반은 네 차지가 될 거야.</string>
     <string name="LibrarianQuest_4_Waiting">아직 아니야, 아직... 내 연구가 무르익어야 하고, 너의 명성도 그래. 산이 흔들림을 멈출 때 다시 와라 — 골렘 격파자의 명성이 이곳까지 닿았으니까.</string>
+    <string name="Librarian_Upstairs_Sealed">위로 가는 길은 봉인되어 있다 - 늙은 사서가 열쇠를 쥐고 있으며, 그의 대가는 호의다.</string>
     <string name="LibraryBook_Description">이 책은 정말로 거대하다. 이 책은 모험가들이 던전에서 발견한 모든 정보를 담고 있다.</string>
     <string name="LibraryBook_Name">도서관 책</string>
     <string name="Lich_Desc">네크로맨서는 그의 죽음을 네크로폴리스에서 맞이하였고,  이 장소의 사악한 힘이 그의 몸속으로 흘러들어갔습니다. 그는 결국  사악한 힘에 의해 조종당하는 의지가 없는 언데드 마법사인 리치로 변했습니다.</string>
@@ -2675,7 +2676,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_cross_desc">토착 종교 \&quot;심연의 군주 산타의 증인들\&quot;의 상징인 은 십자가입니다. </string>
     <string name="town_deco_cross_name">십자가</string>
     <string name="town_deco_crossroad_desc">Persimpangan jalan.</string>
-    <string name="town_deco_crossroad_name">Persimpangan</string>
+    <string name="town_deco_crossroad_name">교차로 표지판</string>
     <string name="town_deco_curtains_desc">필요 없는 빛을 모두 차단하고 훌륭한 장식의 역할도 한다.</string>
     <string name="town_deco_curtains_name">커튼</string>
     <string name="town_deco_door_desc">평범힌 나무 문이다.</string>
@@ -2728,7 +2729,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_magenta_carpet_name">카펫</string>
     <string name="town_deco_medicine_desc">플라스크와 의약재들은 이 선반에 조심스럽게 놓여야 합니다.</string>
     <string name="town_deco_medicine_name">약</string>
-    <string name="town_deco_misc_desc">Perkakas berantakan.</string>
+    <string name="town_deco_misc_desc">쓰레기와 장신구의 더미.</string>
     <string name="town_deco_misc_name">쓰레기</string>
     <string name="town_deco_movies_door_desc">이 문은 특히 잘 만들어져 있습니다. 아마도 무언가 대단한 것과 이어져 있을 것 같습니다.</string>
     <string name="town_deco_movies_door_name">문</string>
@@ -2854,6 +2855,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_table_fortune_ball_name">수정구슬</string>
     <string name="town_table_fortune_desc">비단 담요로 덮인 탁자입니다. 당신은 다양한 타로 카드가 특이한 순서로 놓여져 있는 것을 볼 수 있습니다.</string>
     <string name="town_table_fortune_name">탁자</string>
+
+
+
 
 
 

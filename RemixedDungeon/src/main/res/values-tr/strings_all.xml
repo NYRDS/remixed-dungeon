@@ -1518,6 +1518,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="Plant_Seed">%s tohumu</string>
     <string name="PlateArmor_Desc">Devasa metal parçaları biraraya gelerek ağırlığının taşıyabilen delikanlılara hakkını veren eşşiz bir zırh ortaya çıkarmış.</string>
     <string name="PlateArmor_Name">plaka zırh</string>
+    <string name="PlayerId_copy">Kodu kopyala</string>
     <string name="PlayerId_row">Oyuncu Kimliği</string>
     <string name="PoisonArrow_Info">Bu okun başında ölümcül zehir parlıyor.</string>
     <string name="PoisonArrow_Name">zehirli ok</string>
@@ -2920,6 +2921,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 
