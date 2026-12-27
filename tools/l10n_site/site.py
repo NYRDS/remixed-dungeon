@@ -51,7 +51,7 @@ import nlg_keys  # noqa: E402
 import checks    # noqa: E402
 import text_metrics  # noqa: E402
 
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 PAGE_SIZE = 50
 DB_TIMEOUT = 30.0
 
@@ -68,7 +68,8 @@ VANDALISM_COST = 10
 
 RATE_LIMITS = {          # per identity (or ip), per hour
     "propose": 30, "propose_dry": 300, "vote": 120, "comment": 30,
-    "identity": 5, "source_sync": 6, "usage_sync": 6, "review": 600, "moderate": 120,
+    "identity": 5, "source_sync": 6, "usage_sync": 6, "shots_sync": 60,
+    "review": 600, "moderate": 120,
     "spell": 600,
 }
 MAINTAINER_MULTIPLIER = 10
@@ -1709,11 +1710,17 @@ def usage_commit(store):
 
 
 def do_usage_sync(store, params, ident):
-    """GET /api/usage_sync?payload=<gz json>&request_id  (maintainer or the
-    sync token) - replaces the call-site index with one built from a
-    checkout (build_db.py --usage-only). The live DB is never rebuilt, so
-    this is the only way usage follows the code (snap-843)."""
-    if ident is not None and not is_maintainer(store, ident):
+    """GET /api/usage_sync?payload=<gz json>&request_id  (maintainer) -
+    all or a slice of the call-site index built from a checkout
+    (build_db.py --usage-only --sync-site). The live DB is never rebuilt,
+    so this is the only way usage follows the code (snap-843).
+
+    One request line carries ~50 KB, so the index travels in slices, by
+    key: {"commit", "stats", "rows", "sprites", "full", "last"}. A slice
+    replaces every row of each key it carries and upserts its sprites;
+    "full" (the first slice) wipes the index first; "last" writes the
+    event. An interrupted sync leaves a partial index until it is rerun."""
+    if ident is None or not is_maintainer(store, ident):
         raise ApiError(403, "not_maintainer", "usage sync is a maintainer action")
     raw = params.get("payload", "")
     if not raw:
@@ -1725,33 +1732,40 @@ def do_usage_sync(store, params, ident):
         if params.get("encoding", "base64_gzip") == "base64_gzip":
             blob = gzip.decompress(blob)
         snapshot = json.loads(blob.decode("utf-8"))
-        rows = [(r[0], r[1], int(r[2]), (r[3] or "")[:200], r[4] or "java",
+        rows = [(r[0][:100], (r[1] or "")[:200], int(r[2] or 0), (r[3] or "")[:200],
+                 (r[4] or "java")[:16],
                  r[5] if isinstance(r[5], str) else (json.dumps(r[5]) if r[5] else None))
-                for r in snapshot.get("rows", [])]
+                for r in snapshot.get("rows") or []]
         sprites = []
         for kind, png in (snapshot.get("sprites") or {}).items():
             if 0 < len(png) < 400_000:
-                raw = base64.b64decode(png, validate=True)
-                if raw[:4] == b"\x89PNG":
-                    sprites.append((kind[:64], sqlite3.Binary(raw)))
+                raw_png = base64.b64decode(png, validate=True)
+                if raw_png[:4] == b"\x89PNG":
+                    sprites.append((kind[:64], sqlite3.Binary(raw_png)))
     except Exception as e:
         raise ApiError(400, "bad_payload", f"cannot decode payload: {e}")
-    commit = snapshot.get("commit", "")
+    commit = str(snapshot.get("commit", ""))[:40]
+    full, last = bool(snapshot.get("full")), bool(snapshot.get("last"))
     with store.write() as conn:
         migrate_usage_ctx(store, conn)
-        conn.execute("DELETE FROM usage")
-        conn.executemany("INSERT OR REPLACE INTO usage VALUES(?,?,?,?,?,?)", rows)
         conn.execute("CREATE TABLE IF NOT EXISTS sprites(kind TEXT PRIMARY KEY, png BLOB)")
-        conn.execute("DELETE FROM sprites")
+        if full:
+            conn.execute("DELETE FROM usage")
+            conn.execute("DELETE FROM sprites")
+        for key in sorted({r[0] for r in rows}):
+            conn.execute("DELETE FROM usage WHERE key=?", (key,))
+        conn.executemany("INSERT OR REPLACE INTO usage VALUES(?,?,?,?,?,?)", rows)
         conn.executemany("INSERT OR REPLACE INTO sprites VALUES(?,?)", sprites)
         conn.execute("INSERT INTO meta(key,value) VALUES('usage_commit',?) "
                      "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (commit,))
-        record_event(conn, "usage_sync", None, None,
-                     ident["name"] if ident else "sync",
-                     {"commit": commit, "rows": len(rows), "sprites": len(sprites),
-                      "stats": snapshot.get("stats")})
+        if last:
+            n_rows = conn.execute("SELECT count(*) FROM usage").fetchone()[0]
+            record_event(conn, "usage_sync", None, None, ident["name"],
+                         {"commit": commit, "rows": n_rows,
+                          "sprites": conn.execute("SELECT count(*) FROM sprites").fetchone()[0],
+                          "stats": snapshot.get("stats")})
     return {"synced": True, "commit": commit, "rows": len(rows),
-            "sprites": len(sprites), "stats": snapshot.get("stats")}
+            "sprites": len(sprites), "full": full, "last": last}
 
 
 def migrate_usage_ctx(store, conn=None):
@@ -1776,12 +1790,20 @@ def source_link(store, rel, line):
             f'target=_blank rel=noopener><code>{esc(label)}</code></a>')
 
 
+ENTITY_SUFFIX = re.compile(r"_(Name_Objective|Name_Gen|Name|Desc|Info\d*|Gender|Txt)$")
+
+
 def entity_picture(store, key):
-    """<img> for the entity the key belongs to (its definition row names the
-    kind), when the sync carried a picture for it (snap-3xa).''"""
-    for r in store.q("SELECT file FROM usage WHERE key=? AND kind='definition' "
-                     "ORDER BY file LIMIT 6", key):
-        stem = os.path.basename(r["file"]).rsplit(".", 1)[0]
+    """<img> for the entity the key belongs to (snap-3xa): the kind its
+    definition/descriptor row names, else the key's own <Kind> head, when
+    the sync carried a picture for it."""
+    stems = [os.path.basename(r["file"]).rsplit(".", 1)[0]
+             for r in store.q("SELECT file FROM usage WHERE key=? AND kind IN "
+                              "('definition', 'json') ORDER BY file LIMIT 6", key)]
+    m = ENTITY_SUFFIX.search(key)
+    if m and m.group(0) != key:
+        stems.append(key[:-len(m.group(0))])
+    for stem in dict.fromkeys(stems):
         row = store.q1("SELECT png FROM sprites WHERE kind=?", stem)
         if row and row["png"]:
             return (f'<a href="/sprite?kind={quote(stem)}" class=ent title="the entity '
@@ -1844,6 +1866,140 @@ def usage_block(store, key):
     if total > shown:
         out.append(f'<li class=dim>+{total - shown} more sites in the index</li>')
     return "".join(out), total
+
+
+# ------------------------------------------------------- in-game pictures (snap-4bq)
+# the captured windows (capture_shots.py) are static files next to the
+# code; only the index key -> picture + rect lives in the DB
+SHOTS_DIR = os.path.join(_HERE, "shots")
+SHOTS_SHOWN = 3    # pictures per unit page
+SHOT_FILE = re.compile(r"^shots/([a-z]{2,3}(?:-r[A-Z]{2})?)/(landscape|portrait)/([A-Za-z0-9_]+)\.png$")
+
+
+def do_shots_sync(store, params, ident):
+    """GET /api/shots_sync?payload=<gz json>&request_id  (maintainer) - the
+    screenshot index of one language+orientation from capture_shots.py:
+    {commit, lang, orient, shots:[{wnd, w, h, overflow, keys:[{key, text,
+    x, y, w, h, scrolled}]}]}. Replaces that language+orientation whole."""
+    if ident is None or not is_maintainer(store, ident):
+        raise ApiError(403, "not_maintainer", "shots sync is a maintainer action")
+    raw = params.get("payload", "")
+    if not raw:
+        raise ApiError(400, "missing_params", "payload required")
+    request_rate("shots_sync", ident, params.get("_ip", ""))
+    import base64
+    try:
+        blob = base64.b64decode(raw)
+        if params.get("encoding", "base64_gzip") == "base64_gzip":
+            blob = gzip.decompress(blob)
+        snap = json.loads(blob.decode("utf-8"))
+        lang, orient, commit = str(snap["lang"]), str(snap["orient"]), str(snap.get("commit", ""))
+        shots_in = snap.get("shots") or []
+        if not re.fullmatch(r"[a-z]{2,3}(?:-r[A-Z]{2})?", lang) or \
+                orient not in ("landscape", "portrait"):
+            raise ValueError("bad lang/orient")
+        if len(shots_in) > 3000:
+            raise ValueError("too many shots")
+    except Exception as e:
+        raise ApiError(400, "bad_payload", f"cannot decode payload: {e}")
+    n_keys = 0
+    with store.write() as conn:
+        create_shots_tables(conn)
+        conn.execute("DELETE FROM shot_keys WHERE shot_id IN "
+                     "(SELECT id FROM shots WHERE lang=? AND orient=?)", (lang, orient))
+        conn.execute("DELETE FROM shots WHERE lang=? AND orient=?", (lang, orient))
+        for sh in shots_in:
+            wnd = re.sub(r"[^A-Za-z0-9_]", "", str(sh.get("wnd", "")))[:64]
+            if not wnd:
+                continue
+            # the file path is derived, never taken from the payload
+            cur = conn.execute(
+                "INSERT INTO shots(lang, orient, wnd, file, w, h, overflow, git_commit) "
+                "VALUES(?,?,?,?,?,?,?,?)",
+                (lang, orient, wnd, f"shots/{lang}/{orient}/{wnd}.png",
+                 int(sh.get("w") or 0), int(sh.get("h") or 0),
+                 (sh.get("overflow") or "")[:300], commit[:40]))
+            sid = cur.lastrowid
+            for k in sh.get("keys") or []:
+                key = str(k.get("key") or "")[:100]
+                if not key:
+                    continue
+                conn.execute("INSERT INTO shot_keys VALUES(?,?,?,?,?,?,?,?)",
+                             (sid, key, int(k.get("x") or 0), int(k.get("y") or 0),
+                              int(k.get("w") or 0), int(k.get("h") or 0),
+                              (k.get("text") or "")[:160], 1 if k.get("scrolled") else 0))
+                n_keys += 1
+        record_event(conn, "shots_sync", None, None, ident["name"],
+                     {"lang": lang, "orient": orient, "shots": len(shots_in),
+                      "keys": n_keys, "commit": commit})
+    return {"synced": True, "lang": lang, "orient": orient,
+            "shots": len(shots_in), "texts": n_keys, "commit": commit}
+
+
+def create_shots_tables(conn):
+    conn.execute("CREATE TABLE IF NOT EXISTS shots(id INTEGER PRIMARY KEY, lang TEXT, "
+                 "orient TEXT, wnd TEXT, file TEXT, w INT, h INT, overflow TEXT, git_commit TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS shot_keys(shot_id INT, key TEXT, "
+                 "x INT, y INT, w INT, h INT, text TEXT, scrolled INT)")
+    conn.execute("CREATE INDEX IF NOT EXISTS shot_keys_key ON shot_keys(key, shot_id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS shots_lang ON shots(lang, orient)")
+
+
+def serve_shot(store, path):
+    """GET /shots/<lang>/<orient>/<wnd>.png - a captured window."""
+    m = SHOT_FILE.match(path.lstrip("/"))
+    if not m:
+        raise ApiError(404, "no_shot", "no such picture")
+    full = os.path.join(SHOTS_DIR, *m.groups()[0:1], m.group(2), m.group(3) + ".png")
+    if not os.path.isfile(full):
+        raise ApiError(404, "no_shot", "picture not deployed")
+    with open(full, "rb") as f:
+        return f.read(), "image/png"
+
+
+def shots_block(store, key, lang):
+    """The captured windows that render this key in the working locale (an
+    English picture when that locale has none), the key's own text
+    outlined. Returns (html, n)."""
+    out, n = "", 0
+    langs = [lang] if lang == "en" else [lang, "en"]
+    for lg in langs:
+        if n >= SHOTS_SHOWN:
+            break
+        # the window where the text is largest first: the most readable one
+        rows = store.q(
+            "SELECT s.id, s.file, s.w, s.h, s.wnd, s.orient, s.overflow, "
+            "k.x AS kx, k.y AS ky, k.w AS kw, k.h AS kh FROM shot_keys k "
+            "JOIN shots s ON s.id=k.shot_id "
+            "WHERE k.key=? AND s.lang=? ORDER BY k.w * k.h DESC, s.orient LIMIT ?",
+            key, lg, 3 * SHOTS_SHOWN)
+        if not rows:
+            continue
+        by_shot = {}
+        for r in rows:
+            by_shot.setdefault(r["id"], []).append(r)
+        for sid, occ in by_shot.items():
+            r0 = occ[0]
+            if not os.path.isfile(os.path.join(SHOTS_DIR, *r0["file"].split("/")[1:])):
+                continue
+            boxes = "".join(
+                f'<span class=hl style="left:{x / r0["w"] * 100:.2f}%;'
+                f'top:{y / r0["h"] * 100:.2f}%;width:{w / r0["w"] * 100:.2f}%;'
+                f'height:{h / r0["h"] * 100:.2f}%"></span>'
+                for x, y, w, h in ((o["kx"], o["ky"], o["kw"], o["kh"]) for o in occ)
+                if r0["w"] and r0["h"])
+            note = f' <span class=warn>{esc(r0["overflow"])[:120]}</span>' if r0["overflow"] else ""
+            where = "English picture - this language has no capture yet" \
+                if lg != lang else ""
+            out += (f'<figure class=shot><img src="/{esc(r0["file"])}" width="{r0["w"]}" '
+                    f'height="{r0["h"]}" alt="the {esc(r0["wnd"])} window in the game" '
+                    f'loading=lazy>{boxes}'
+                    f'<figcaption>{esc(r0["wnd"])} ({esc(lg)}, {esc(r0["orient"])})'
+                    f'{(" - " + where) if where else ""}{note}</figcaption></figure>')
+            n += 1
+            if n >= SHOTS_SHOWN:
+                break
+    return out, n
 
 
 def do_render(store, params):
@@ -2226,6 +2382,13 @@ a.badge{{text-decoration:none;color:#222}}
   ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
   ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.82em}}
   ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
+  figure.shot{{position:relative;display:inline-block;margin:.3em .6em .3em 0;
+  max-width:100%;vertical-align:top}}
+  figure.shot img{{display:block;max-width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid #272e39;border-radius:6px;background:#0b0e13}}
+  figure.shot .hl{{position:absolute;border:2px solid #6cb2ee;border-radius:2px;
+  box-shadow:0 0 0 1px #000;pointer-events:none}}
+  figure.shot figcaption{{font-size:.8em;color:#8b95a3}}
   a.ent{{float:right;margin:.2em 0 .4em .8em;line-height:0}}
   a.ent img{{width:64px;height:64px;image-rendering:pixelated;background:#0b0e13;
   border:1px solid #272e39;border-radius:6px;padding:6px}}
@@ -2627,6 +2790,12 @@ def page_unit(store, params, ident):
 
     # layer 1: usage (sites, context, the conventions behind dynamic keys)
     usage_html, usage_n = usage_block(store, key)
+    # layer 3: the real window, the key's text outlined (snap-4bq)
+    shots_html, shots_n = shots_block(store, key, lang)
+    if shots_html:
+        shots_html = (f"<h2>in the game ({shots_n})</h2>"
+                      f"<p class=dim>captured from the running game; the outlined text "
+                      f"is this string.</p>{shots_html}")
     # glossary hits: shared terminology appearing in this string
     # (bd rwsc: the glossary must be reachable where translators work)
     gloss_hits = ""
@@ -2975,6 +3144,7 @@ the Submit button appears below. The API door is
 </table>
 <h2>usage in the game{f' ({usage_n})' if usage_n else ''}</h2>
 {entity_picture(store, key)}<ul class=usage>{usage_html}</ul>
+{shots_html}
 {ctx_html}
 {gloss_hits}
 <h2>variants ({len(variants_of(store, key, lang))})</h2>
@@ -3336,6 +3506,9 @@ def event_words(kind, data_json, key=None):
         return (f"git {str(d.get('commit', ''))[:10]}: {d.get('changed_en', 0)} EN changed,"
                 f" {d.get('new', 0)} new, {d.get('removed', 0)} removed,"
                 f" {d.get('stale_marked', 0)} marked stale")
+    if kind == "shots_sync":
+        return (f"screenshot index {d.get('lang')}/{d.get('orient')}: "
+                f"{d.get('shots', 0)} windows, {d.get('texts', 0)} text elements")
     if kind == "usage_sync":
         st = d.get("stats") or {}
         return (f"call-site index at {str(d.get('commit', ''))[:10]}: {d.get('rows', 0)} rows"
@@ -3900,6 +4073,8 @@ the person-conjugating languages) - the rest are covered.
 - GET /api/glossary?term=&lang=&definition= (maintainer) - fill the glossary;
   GET /api/terminology?lang= reads it.
 - GET /api/export_state (maintainer) - the accepted state for the exporter.
+- GET /api/shots_sync (maintainer) - the screenshot index of one
+  language+orientation; the pictures are files under shots/.
 - GET /api/usage_sync (maintainer) - replace the call-site index (a
   build_db.py --usage-only payload); source links and the usage list follow it.
 - /api/work responses carry `total` and `has_more`; `limit` caps at 200
@@ -3974,7 +4149,7 @@ tools/call - or the bare method names as an alias).
 game context of each key's shape) - the queues show only work, the keys
 index shows everything.
 Maintainer doors: /api/review, /api/moderate, /api/glossary, /api/budget,
-/api/usage_sync, /api/export_state. The full loop is documented in /llms.txt.
+/api/usage_sync, /api/shots_sync, /api/export_state. The full loop is documented in /llms.txt.
 """
 
 OPENAPI = {
@@ -4272,6 +4447,15 @@ def do_unit_api(store, params):
                          "source": v["source"], "git_commit": v["git_commit"],
                          "report": json.loads(v["report"]) if v["report"] else None,
                          "render": render_preview(store, key, lang, v["body"])})
+    shots = [dict(file=r["file"], lang=r["lang"], orient=r["orient"], wnd=r["wnd"],
+                  w=r["w"], h=r["h"], rect=[r["kx"], r["ky"], r["kw"], r["kh"]],
+                  overflow=r["overflow"])
+             for r in store.q(
+                 "SELECT s.file, s.lang, s.orient, s.wnd, s.w, s.h, s.overflow, "
+                 "k.x AS kx, k.y AS ky, k.w AS kw, k.h AS kh FROM shot_keys k "
+                 "JOIN shots s ON s.id=k.shot_id "
+                 "WHERE k.key=? AND s.lang IN (?, 'en') "
+                 "ORDER BY (s.lang != ?), s.orient, s.id LIMIT 12", key, lang, lang)]
     comments = store.q("SELECT id, author, body, ts, deleted_ts, deleted_by FROM comments "
                        "WHERE key=? AND lang=? "
                        "ORDER BY id DESC LIMIT 50", key, lang)
@@ -4309,6 +4493,7 @@ def do_unit_api(store, params):
         "accepted": {"hash": u["accepted"], "text": locale_text(store, lang, key)} if u else None,
         "variants": variants,
         "usage": [dict(x) for x in usage],
+        "shots": shots,
         "comments": [dict(x) for x in comments],
         "history": {"variants": len(hist["variants"]), "events": hist["events"][:20]},
     }
@@ -4621,6 +4806,9 @@ async def main():
         if ep == "usage_sync":
             return j(with_idempotency(store, params, ident,
                                       lambda: do_usage_sync(store, params, ident)))
+        if ep == "shots_sync":
+            return j(with_idempotency(store, params, ident,
+                                      lambda: do_shots_sync(store, params, ident)))
         if ep == "spell_queue":
             ident_r = require_identity(store, params, handler.headers)
             if not is_maintainer(store, ident_r):
@@ -4713,6 +4901,9 @@ async def main():
         return h(page_glossary(store, params))
     if path == "/sprite":
         png, ctype = serve_sprite(store, params)
+        return 200, ctype, png
+    if path.startswith("/shots/"):
+        png, ctype = serve_shot(store, path)
         return 200, ctype, png
     if path == "/about":
         return h(page_about(store, params))
@@ -5151,6 +5342,9 @@ MCP_TOOLS = [
     _tool("usage_sync", "Maintainer: replace the call-site index with one "
           "built from a checkout (build_db.py --usage-only, gz+base64 "
           "payload).", ["payload"], ["encoding", "request_id", "token"]),
+    _tool("shots_sync", "Maintainer: the screenshot index of one "
+          "language+orientation (capture_shots.py --sync).", ["payload"],
+          ["encoding", "request_id", "token"]),
 ]
 
 
@@ -5258,6 +5452,9 @@ def mcp_tool(store, name, params, ident, handler):
     if name == "usage_sync":
         return with_idempotency(store, params, ident,
                                 lambda: do_usage_sync(store, params, ident))
+    if name == "shots_sync":
+        return with_idempotency(store, params, ident,
+                                lambda: do_shots_sync(store, params, ident))
     if name in ("spell_queue", "spell_report"):
         raise ApiError(403, "worker_door",
                        "the spell worker's door is /api/" + name + " (GET)")
@@ -5353,6 +5550,8 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8585)
     ap.add_argument("--db", default="l10n.db")
+    ap.add_argument("--shots-dir", default="",
+                    help="the captured windows (default: shots/ next to the code)")
     ap.add_argument("--trust-proxy", action="store_true",
                     help="honor X-Forwarded-For / CF-Connecting-IP (behind nginx)")
     ap.add_argument("--path-prefix", default="")
@@ -5386,11 +5585,15 @@ def main():
         return
     Handler.store = store
     Handler.path_prefix = args.path_prefix
+    global SHOTS_DIR
+    SHOTS_DIR = os.path.abspath(args.shots_dir or SHOTS_DIR)
     ensure_search_index(store)
     migrate_agreement_profile(store)
     migrate_role_profile(store)
     migrate_addressee(store)
     migrate_usage_ctx(store)
+    with store.write() as _sc:
+        create_shots_tables(_sc)
     # keys imported before the rule carry a derived budget on gender tokens
     with store.write() as mc:
         mc.execute(

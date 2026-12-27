@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -270,7 +271,8 @@ def main():
 
         proc = subprocess.Popen([sys.executable, os.path.join(HERE, "site.py"),
                                  "--host", "127.0.0.1", "--port", str(port),
-                                 "--db", db],
+                                 "--db", db,
+                                 "--shots-dir", os.path.join(tmp, "shots")],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         if not wait_port(port):
             print("server did not boot")
@@ -301,6 +303,7 @@ def main():
                              capture_output=True, text=True)
         check("usage-only build runs", out.returncode == 0, out.stderr[-300:])
         import base64 as _b64
+        import gzip as _gz
         payload = _b64.b64encode(open(usage_file, "rb").read()).decode()
         head = git_out = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
                                         capture_output=True, text=True).stdout.strip()
@@ -358,6 +361,106 @@ def main():
             check("sprite is the idle frame of the sheet", px[:3] == (255, 0, 0), px)
         st, _, body = get(port, "/sprite?kind=NoSuch")
         check("unknown entity has no picture", st == 404)
+        # ---- in-game pictures (snap-4bq): index in, files served, text outlined
+        def _shots_payload(lang, orient, shots):
+            return _b64.b64encode(_gz.compress(json.dumps(
+                {"commit": head, "lang": lang, "orient": orient,
+                 "shots": shots}).encode())).decode()
+        fake_png = b"\x89PNG\r\n\x1a\n" + b"0" * 16
+        for orient in ("landscape", "portrait"):
+            os.makedirs(os.path.join(tmp, "shots", "de", orient), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "shots", "en", orient), exist_ok=True)
+        with open(os.path.join(tmp, "shots", "de", "portrait", "WndQuest.png"), "wb") as f:
+            f.write(fake_png)
+        de_shots = [{"wnd": "WndQuest", "w": 200, "h": 100, "overflow": "Text sticks out",
+                     "keys": [{"key": "AC_Kick", "text": "Kick", "x": 20, "y": 10,
+                               "w": 50, "h": 10},
+                              {"key": "AC_Kick", "text": "Kick", "x": 30, "y": 60,
+                               "w": 50, "h": 10},
+                              {"key": "Rat_Name", "text": "rat", "x": 0, "y": 0,
+                               "w": 9, "h": 9}]}]
+        en_shots = [{"wnd": "../evil", "w": 10, "h": 10,
+                     "keys": [{"key": "AC_Kick", "text": "Kick", "x": 1, "y": 1,
+                               "w": 5, "h": 5}]}]
+        st, _, body = get(port, "/api/shots_sync", {"payload": "nope", "token": vetted_token})
+        check("shots sync needs maintainer", st == 403, (st, body[:80]))
+        st, _, body = get(port, "/api/shots_sync", {"payload": _shots_payload(
+            "de", "portrait", de_shots), "token": maint_token})
+        ss = json.loads(body)
+        check("shots sync by maintainer",
+              st == 200 and ss.get("shots") == 1 and ss.get("texts") == 3, (st, body[:200]))
+        st, _, body = get(port, "/api/shots_sync", {"payload": _shots_payload(
+            "en", "portrait", en_shots), "token": maint_token})
+        st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "en"})
+        en_files = [x["file"] for x in json.loads(body)["shots"]]
+        check("shots sync: an unsafe window name is sanitised",
+              st == 200 and en_files == ["shots/en/portrait/evil.png"]
+              and not os.path.exists(os.path.join(tmp, "shots", "en", "evil.png")),
+              (st, en_files))
+        st, _, body = get(port, "/api/shots_sync", {"payload": "!!!not-base64!!!",
+                                                    "token": maint_token})
+        check("shots sync refuses a bad payload",
+              st == 400 and json.loads(body).get("error") == "bad_payload", (st, body[:120]))
+        st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
+        sh = json.loads(body)["shots"]
+        check("/api/unit lists the picture with its rect",
+              sh and sh[0]["file"] == "shots/de/portrait/WndQuest.png"
+              and sh[0]["rect"] == [20, 10, 50, 10] and sh[0]["overflow"] == "Text sticks out",
+              json.dumps(sh)[:200])
+        st, hd, body = get(port, "/unit", {"key": "AC_Kick", "lang": "de"})
+        check("unit page shows the picture with the text outlined",
+              'src="/shots/de/portrait/WndQuest.png"' in body
+              and 'style="left:10.00%;top:10.00%;width:25.00%;height:10.00%"' in body
+              and body.count('class=hl') == 2 and "Text sticks out" in body, body[:100])
+        st, hd, body = get(port, "/unit", {"key": "AC_Kick", "lang": "en"})
+        check("unit page: a language with no capture yet is honest",
+              'src="/shots/en/' not in body and 'class=hl' not in body)
+
+        # three pictures at most on a unit page
+        many = [{"wnd": f"W{i}", "w": 100, "h": 50,
+                 "keys": [{"key": "Sample_Plain", "text": "x", "x": 1, "y": 1,
+                           "w": 5, "h": 5}]} for i in range(5)]
+        for i in range(5):
+            with open(os.path.join(tmp, "shots", "de", "portrait", f"W{i}.png"), "wb") as f:
+                f.write(fake_png)
+        get(port, "/api/shots_sync", {"payload": _shots_payload("de", "portrait", many),
+                                      "token": maint_token})
+        st, _, body = get(port, "/unit", {"key": "Sample_Plain", "lang": "de"})
+        check("unit page shows at most three pictures",
+              body.count("<figure class=shot>") == 3, body.count("<figure class=shot>"))
+        with urllib.request.urlopen(
+                f"http://127.0.0.1:{port}/shots/de/portrait/WndQuest.png", timeout=10) as r:
+            served, ctype = r.read(), r.headers.get("Content-Type")
+        check("the picture file is served",
+              served == fake_png and ctype == "image/png", (ctype, served[:8]))
+        st, _, body = get(port, "/shots/de/portrait/../site.py")
+        check("no path through the shots dir", st == 404, st)
+        st, _, body = get(port, "/shots/de/portrait/Missing.png")
+        check("a picture not deployed yet is a 404", st == 404, st)
+        # a real index is ~180 KB gzipped - too big for one request line: it
+        # travels in slices by key (full wipes, last writes the event)
+        def _usage_slice(rows, sprites=None, flags=()):
+            return _b64.b64encode(_gz.compress(json.dumps(dict(
+                {"commit": head, "stats": {}, "rows": rows,
+                 "sprites": sprites or {}}, **{f: True for f in flags})).encode())).decode()
+        st, _, body = get(port, "/api/usage_sync", {"token": maint_token, "payload": _usage_slice(
+            [("Sample_Plain", "A.java", 7, "TXT(R.string.Sample_Plain);", "java", None)],
+            flags=("full",))})
+        check("usage slice 1 (full) wipes and stores",
+              st == 200 and json.loads(body).get("full"), (st, body[:160]))
+        st, _, body = get(port, "/api/usage_sync", {"token": maint_token, "payload": _usage_slice(
+            [("AC_Kick", "B.java", 9, "TXT(R.string.AC_Kick);", "java", None)],
+            flags=("last",))})
+        st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
+        use = json.loads(body)["usage"]
+        check("slice 2 lands beside slice 1",
+              len(use) == 1 and use[0]["file"] == "B.java", json.dumps(use)[:200])
+        st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+        check("a full sync drops keys no slice carries",
+              json.loads(body)["usage"] and json.loads(body)["usage"][0]["file"] == "A.java")
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Gender", "lang": "de"})
+        check("a full sync drops the old rows and sprites",
+              json.loads(body)["usage"] == [] and '<img src="/sprite?kind=Rat"' not in body)
         st, _, body = get(port, "/api/usage_sync", {"payload": "!!!not-base64!!!",
                                                     "token": maint_token})
         check("usage sync refuses a bad payload",

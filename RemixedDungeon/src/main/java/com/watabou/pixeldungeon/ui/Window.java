@@ -103,6 +103,23 @@ public class Window extends Group implements Signal.Listener<Key>, IWindow {
 		liveWindows.add( this );
 	}
 
+	// The frame the ui_tree layout map is measured in (UiAudit.elementRects,
+	// the l10n site's screenshots): a window-local point (x, y) sits at
+	// (x + contentOffsetX(), y + contentOffsetY()) units from the chrome's
+	// top-left corner - the camera's screenRect - and one unit is
+	// unitZoom() framebuffer pixels
+	public float contentOffsetX() {
+		return -chrome.getX();
+	}
+
+	public float contentOffsetY() {
+		return -chrome.getY();
+	}
+
+	public float unitZoom() {
+		return camera != null ? camera.zoom : 1f;
+	}
+
 	public int stdWidth() {
 		return RemixedDungeon.landscape() ? STD_WIDTH_L : STD_WIDTH_P;
 	}

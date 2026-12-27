@@ -23,6 +23,9 @@ Usage:
   python3 tools/l10n_site/build_db.py <repo> --usage-only --out FILE.json.gz
       the usage index alone, gzipped, for /api/usage_sync (the live DB is
       never rebuilt - a rebuilt DB has no votes)
+  python3 tools/l10n_site/build_db.py <repo> --usage-only \
+      --sync-site https://l10n.nyrds.net --sync-token TOKEN
+      build it and upload it in slices
 """
 
 import argparse
@@ -489,6 +492,71 @@ def usage_payload(repo, all_keys=None):
             "sprites": entity_sprites(repo)}
 
 
+# one request line carries ~50 KB: a slice stays under this gzipped
+SYNC_SLICE_GZ = 40_000
+
+
+def usage_slices(payload):
+    """The payload as /api/usage_sync slices, split by key: rows of one key
+    always travel together (a slice replaces each key it carries whole)."""
+    by_key = {}
+    for r in payload["rows"]:
+        by_key.setdefault(r[0], []).append(r)
+
+    slices = []
+    keys = sorted(by_key)
+    # a key's rows are ~4x their size once gzipped
+    batches, cur, cur_size = [], [], 0
+    for k in keys:
+        n = len(json.dumps(by_key[k])) // 4
+        if cur and cur_size + n > SYNC_SLICE_GZ:
+            batches.append(cur)
+            cur, cur_size = [], 0
+        cur.append(k)
+        cur_size += n
+    if cur:
+        batches.append(cur)
+    for keys_ in batches:
+        slices.append({"rows": [r for k in keys_ for r in by_key[k]], "sprites": {}})
+    sprites = payload.get("sprites") or {}
+    names = sorted(sprites)
+    for i in range(0, len(names), 60):
+        slices.append({"rows": [], "sprites": {k: sprites[k] for k in names[i:i + 60]}})
+    for i, sl in enumerate(slices):
+        sl.update({"commit": payload["commit"], "stats": payload["stats"],
+                   "full": i == 0, "last": i == len(slices) - 1})
+    return slices
+
+
+def upload_usage(payload, site, token, timeout=120):
+    """POST (as a GET, the site's write convention) the slices one by one.
+    Returns (ok, lines)."""
+    import base64
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    lines, ok = [], True
+    for i, sl in enumerate(usage_slices(payload), 1):
+        url = site.rstrip("/") + "/api/usage_sync?payload=" + urllib.parse.quote(
+            base64.b64encode(gzip.compress(json.dumps(sl).encode("utf-8"))).decode(),
+            safe="") + (f"&token={urllib.parse.quote(token)}" if token else "")
+        try:
+            with opener.open(url, timeout=timeout) as r:
+                body = json.loads(r.read().decode("utf-8"))
+                lines.append(f"slice {i}: {body.get('rows', 0)} rows, "
+                             f"{body.get('sprites', 0)} sprites")
+        except urllib.error.HTTPError as e:
+            lines.append(f"slice {i}: HTTP {e.code} {e.read().decode('utf-8', 'replace')[:200]}")
+            ok = False
+            break
+        except Exception as e:
+            lines.append(f"slice {i}: {e}")
+            ok = False
+            break
+    return ok, lines
+
+
 def key_names(repo):
     """Every key of the checkout's default string table."""
     values = parse_strings_xml(os.path.join(repo, RES, "values", "strings_all.xml"))
@@ -520,13 +588,24 @@ def main():
                          "(the /api/usage_sync payload)")
     ap.add_argument("--out", default="", help="with --usage-only: the "
                     "gzipped json to write")
+    ap.add_argument("--sync-site", default="", help="with --usage-only: also "
+                    "upload the index to this site, in slices")
+    ap.add_argument("--sync-token", default="", help="a maintainer token "
+                    "for --sync-site")
     args = ap.parse_args()
 
     if args.usage_only:
         payload = usage_payload(args.repo)
         with gzip.open(args.out or "usage.json.gz", "wt", encoding="utf-8") as f:
             json.dump(payload, f)
-        print("usage: %d rows, %s -> %s" % (len(payload["rows"]), payload["stats"], args.out))
+        print("usage: %d rows, %d sprites, %s -> %s" % (
+            len(payload["rows"]), len(payload.get("sprites") or {}),
+            payload["stats"], args.out or "usage.json.gz"))
+        if args.sync_site:
+            ok, lines = upload_usage(payload, args.sync_site, args.sync_token)
+            print("\n".join(lines))
+            if not ok:
+                sys.exit(1)
         return
 
     import sqlite3

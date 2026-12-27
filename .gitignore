@@ -104,3 +104,6 @@ server.pid
 # agent tool state (any depth)
 .gigacode/
 .zcodeignore
+
+# l10n site: captured windows for the unit pages (capture_shots.py, deployed by copy)
+tools/l10n_site/shots/

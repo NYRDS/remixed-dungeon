@@ -195,6 +195,8 @@ Details:
   context as a small render worker next to the site, one capture per (key,
   variant hash), cached the same way.
 
+**Running layer 3** (landed 2026-12-27, `tools/l10n_site/capture_shots.py`): a windowed desktop build with `--webserver=11001` is driven through `/debug/open_window`, `/debug/ui_tree` and `/debug/screenshot`, per language and orientation, over the `/debug/window_list` registry. `UiAudit` tags every text element with its string key and window-local rect; `Window.contentOffsetX/Y()` and `unitZoom()` map that rect onto the screenshot (the camera is the chrome, the content origin sits inside it). Each window is cropped, palettised (~20 KB) and written to `shots/<lang>/<orient>/<wnd>.png`; the index (key -> picture + rect) goes to `/api/shots_sync`, one request per language+orientation. The pictures themselves are static files served from the site's `--shots-dir` (default `shots/` next to the code): copy them there with the code. The unit page shows up to three, the key's own text outlined, in the working locale, with English when that locale has no capture yet. Windows whose text is assembled at run time (quest stories, option labels) carry no key and are indexed without one. To refresh: capture, `rsync` the `shots/` tree, `capture_shots.py --sync --token <maintainer>`. The call-site index (layer 1) refreshes the same way: `build_db.py <repo> --usage-only --sync-site https://l10n.nyrds.net --sync-token T` (slices by key, `full` wipes, `last` writes the event).
+
 ## Any language as the reference - not only English
 
 Mike's requirement (2026-12-25): a user may translate **from Russian**, or

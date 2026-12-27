@@ -224,6 +224,11 @@ public class UiAudit {
 			screenRect.put("w", Math.round(cam.screenWidth()));
 			screenRect.put("h", Math.round(cam.screenHeight()));
 			resp.put("screenRect", screenRect);
+			// how window-local rects map onto screenRect: the content origin
+			// inside the chrome, and the framebuffer pixels per unit
+			resp.put("originX", wnd.contentOffsetX());
+			resp.put("originY", wnd.contentOffsetY());
+			resp.put("zoom", wnd.unitZoom());
 		}
 
 		Camera ui = PixelScene.uiCamera;
