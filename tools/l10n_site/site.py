@@ -3174,6 +3174,8 @@ def event_words(kind, data_json, key=None):
         return f"challenger {str(d.get('challenger', ''))[:10]} against {str(d.get('accepted', ''))[:10]}"
     if kind == "dispute_closed":
         return "the dispute timed out - accepted text stays"
+    if kind == "moderation" and d.get("action") == "comment_delete":
+        return f"comment {d.get('comment')} removed{': ' + d.get('reason') if d.get('reason') else ''}"
     if kind == "moderation":
         return f"{d.get('action', '?')} {str(d.get('variant', ''))[:10]}{': ' + d.get('reason') if d.get('reason') else ''}"
     if kind == "review":
@@ -3193,8 +3195,6 @@ def event_words(kind, data_json, key=None):
                 f"limit={d.get('limit')}px, hard={d.get('hard')}")
     if kind == "review_sweep":
         return "review marked done"
-    if kind == "moderation" and d.get("action") == "comment_delete":
-        return f"comment {d.get('comment')} removed{': ' + d['reason'] if d.get('reason') else ''}"
     parts = ", ".join(f"{k}: {str(v)[:40]}" for k, v in list(d.items())[:4])
     return parts[:150]
 
