@@ -1379,6 +1379,7 @@
     <string name="King_Name">Король Дворфів</string>
     <string name="King_Name_Gen">Короля Дворфів</string>
     <string name="King_Name_Objective">Короля Дворфів</string>
+    <string name="King_Spare_Yes">Пощадити короля</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Залізна скоба, щільно прилягає до пальців.</string>
     <string name="Knuckles_Name">кастет</string>
@@ -3443,6 +3444,7 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
 
 
 

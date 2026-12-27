@@ -412,6 +412,7 @@
     <string name="Dungeon_Tips_4">היזהר מהגו!</string>
     <string name="Dungeon_Tips_5">פיקסל-מארט - כל מה שאתה צריך להרפתקה מוצלחת!</string>
     <string name="Dungeon_Tips_7">רעב לא כואב, אבל רעב חמור כואב.</string>
+    <string name="Dungeon_Tips_8">להתקפות פתע יש סיכוי טוב יותר לפגוע. לדוגמה, אתה יכול לארוב לאויב שלך מאחורי דלת סגורה כשאתה יודע שהוא מתקרב.</string>
     <string name="Dungeon_saveIoError">כשמנסים ליצור קובץ שמירה:</string>
     <string name="DwarfToken_Info">גמדים רבים וכמה מהיצירות הגדולות יותר שלהם נושאים את חתיכות המתכת הקטנות האלה של מטרה לא ידועה. אולי הן תכשיטים או איזשהו תעודת זהות. גמדים הם אנשים מוזרים.</string>
     <string name="EarthElemental_Desc">אלמנטלי אדמה הם גושי אדמה המונעים על ידי כוחות טבע מרוכזים.</string>
@@ -1977,6 +1978,7 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 
