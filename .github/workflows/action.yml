@@ -255,12 +255,14 @@ jobs:
       - name: Verify bundled JDK architecture
         run: |
           case "${{ matrix.arch }}" in M1) want=arm64;; X64) want=x86_64;; esac
+          # plain if/else on purpose: the macOS runners ship bash 3.2
           bad=$(find "$PKG/jdk/bin" "$PKG/jdk/lib" -type f | while IFS= read -r f; do
             t=$(file -b "$f")
-            case "$t" in
-              *Mach-O*) echo "$t" | grep -q "$want" || echo "$f";;
-              ELF*|PE32*) echo "$f";;
-            esac
+            if echo "$t" | grep -q "Mach-O"; then
+              if ! echo "$t" | grep -q "$want"; then echo "$f"; fi
+            elif echo "$t" | grep -q -E "^(ELF|PE32)"; then
+              echo "$f"
+            fi
           done)
           test -z "$bad" || { echo "::error::wrong architecture in: $bad"; exit 1; }
           echo "bundled JDK is $want"
