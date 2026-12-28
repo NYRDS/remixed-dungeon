@@ -312,6 +312,7 @@ dependencies {
 def jdkUrls = [
         linux: "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.14%2B7/OpenJDK17U-jdk_x64_linux_hotspot_17.0.14_7.tar.gz",
         mac: "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.14%2B7/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.14_7.tar.gz",
+        macx64: "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.14%2B7/OpenJDK17U-jdk_x64_mac_hotspot_17.0.14_7.tar.gz",
         windows: "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.14%2B7/OpenJDK17U-jdk_x64_windows_hotspot_17.0.14_7.zip"
 ]
 
@@ -369,18 +370,33 @@ tasks.register('minimizeJdks') {
         jdkUrls.each { platform, url ->
             def jdkDir = new File(jdkDownloadDir, platform).listFiles().find { it.name.startsWith('jdk') }
             def minimizedJdkDir = new File(jdkMinimizedDir, platform)
+            // the mac JDK archives are bundles: jmods live under Contents/Home.
+            // A missing module path makes jlink link its own JDK instead, which
+            // silently ships Linux binaries inside the mac package.
+            def jmodsDir = new File(jdkDir, platform.startsWith('mac') ? 'Contents/Home/jmods' : 'jmods')
+            if (!jmodsDir.isDirectory()) {
+                throw new GradleException("no jmods dir at ${jmodsDir}")
+            }
             if (minimizedJdkDir.exists()) {
                 minimizedJdkDir.deleteDir()
             }
 
+            // objcopy on a Linux host cannot strip Mach-O - keep --strip-debug
+            // to the formats it knows
+            def linkArgs = [
+                    "${jdkDownloadDir}/linux/jdk-17.0.14+7/bin/jlink",
+                    '--module-path', jmodsDir.absolutePath,
+                    '--add-modules', 'java.base,java.compiler,java.desktop,java.scripting,java.sql,jdk.unsupported,jdk.crypto.ec',
+                    '--output', minimizedJdkDir,
+                    '--no-header-files',
+                    '--no-man-pages'
+            ]
+            if (!platform.startsWith('mac')) {
+                linkArgs.add(3, '--strip-debug')
+            }
+
             exec {
-                commandLine "${jdkDownloadDir}/linux/jdk-17.0.14+7/bin/jlink",
-                        '--module-path', "${jdkDir}/jmods",
-                        '--add-modules', 'java.base,java.compiler,java.desktop,java.scripting,java.sql,jdk.unsupported,jdk.crypto.ec',
-                        '--output', minimizedJdkDir,
-                        '--strip-debug',
-                        '--no-header-files',
-                        '--no-man-pages'
+                commandLine linkArgs
             }
         }
     }
@@ -443,36 +459,49 @@ tasks.register('packageLinuxX64', Zip) {
     }
 }
 
-tasks.register('packageMacM1', Zip) {
-    dependsOn 'minimizeJdks'
-    archiveFileName = "RemixedDungeon-${project.ext.version}-macM1.zip"
-    destinationDirectory = file("../dist")
+// Both mac targets share one layout; arch names the bundle, jdkKey the
+// minimized JDK it embeds (mac = Apple Silicon, macx64 = Intel)
+void macPackage(String arch, String jdkKey) {
+    def pkgName = "RemixedDungeon-${project.ext.version}-mac${arch}"
+    // captured here: inside the task closure a bare name resolves against
+    // the task, not the script (and script-level def vars are invisible to
+    // methods, hence the path is rebuilt)
+    def minDir = file("${buildDir}/jdk-minimized")
+    def jarTask = shadowJar
+    tasks.register("packageMac${arch}", Zip) {
+        dependsOn 'minimizeJdks'
+        archiveFileName = "${pkgName}.zip"
+        destinationDirectory = file("../dist")
 
-    from(shadowJar) {
-        into "RemixedDungeon-${project.ext.version}-macM1"
-    }
+        from(jarTask) {
+            into "${pkgName}"
+        }
 
-    from(file("src/desktop/assets")) {
-        into "RemixedDungeon-${project.ext.version}-macM1/mods/Remixed"
-    }
+        from(file("src/desktop/assets")) {
+            into "${pkgName}/mods/Remixed"
+        }
 
-    from(file("src/desktop/d_assets")) {
-        into "RemixedDungeon-${project.ext.version}-macM1/mods/Remixed"
-    }
+        from(file("src/desktop/d_assets")) {
+            into "${pkgName}/mods/Remixed"
+        }
 
-    from(file("src/desktop/l10ns")) {
-        into "RemixedDungeon-${project.ext.version}-macM1/mods/Remixed"
-    }
+        from(file("src/desktop/l10ns")) {
+            into "${pkgName}/mods/Remixed"
+        }
 
-    from(new File(jdkMinimizedDir, 'mac')) {
-        into "RemixedDungeon-${project.ext.version}-macM1/jdk"
-    }
+        from(new File(minDir, jdkKey)) {
+            into "${pkgName}/jdk"
+        }
 
-    from(file("src/desktop/run-mac.sh")) {
-        into "RemixedDungeon-${project.ext.version}-macM1"
-        fileMode 0755
+        from(file("src/desktop/run-mac.sh")) {
+            into pkgName
+            fileMode 0755
+        }
     }
 }
+
+macPackage('M1', 'mac')
+macPackage('X64', 'macx64')
 
 tasks.register('packageWinX64', Zip) {
     dependsOn 'minimizeJdks', 'createExe'
@@ -617,5 +646,5 @@ tasks.register('testLuaScripts', JavaExec) {
 }
 
 tasks.register('buildAllBundles') {
-    dependsOn 'packageLinuxX64', 'packageMacM1', 'packageWinX64'
+    dependsOn 'packageLinuxX64', 'packageMacM1', 'packageMacX64', 'packageWinX64'
 }

@@ -177,13 +177,118 @@ jobs:
         with:
           name: windows-bundle
           path: 'dist/*'  # Adjust this path to match the output of your Windows bundle
+        # artifact only (Mike ruling 2026-12-28): the Windows and macOS
+        # bundles are supporter perks and are never attached to a public release
 
-      - name: Upload Windows bundle to release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+  package-macos:
+    name: Package macOS (Apple Silicon + Intel)
+    needs: version-guard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          files: dist/*
+          ref: '${{ github.ref }}'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # jlink cross-links both mac JDKs from Linux; nothing here runs on macOS
+      - name: Package macOS bundles with Gradle
+        run: ./gradlew -c settings.desktop.gradle packageMacM1 packageMacX64 --no-configuration-cache
+
+      # artifact only (Mike ruling 2026-12-28): the Windows and macOS bundles
+      # are supporter perks and are never attached to a public release
+      - name: Upload macOS bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-bundles
+          path: |
+            dist/*-macM1.zip
+            dist/*-macX64.zip
           if-no-files-found: error
+
+  smoke-macos:
+    name: Smoke test macOS (${{ matrix.arch }})
+    needs: package-macos
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: M1
+            runner: macos-15
+          - arch: X64
+            runner: macos-15-intel
+
+    steps:
+      - name: Download macOS bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-bundles
+          path: bundles
+
+      - name: Unpack
+        run: |
+          unzip -q bundles/*-mac${{ matrix.arch }}.zip -d game
+          echo "PKG=$(ls -d "$PWD"/game/RemixedDungeon-*)" >> "$GITHUB_ENV"
+
+      # every executable in the bundled JDK must be a Mach-O of the target arch
+      - name: Verify bundled JDK architecture
+        run: |
+          case "${{ matrix.arch }}" in M1) want=arm64;; X64) want=x86_64;; esac
+          bad=$(find "$PKG/jdk/bin" "$PKG/jdk/lib" -type f | while IFS= read -r f; do
+            t=$(file -b "$f")
+            case "$t" in
+              *Mach-O*) echo "$t" | grep -q "$want" || echo "$f";;
+              ELF*|PE32*) echo "$f";;
+            esac
+          done)
+          test -z "$bad" || { echo "::error::wrong architecture in: $bad"; exit 1; }
+          echo "bundled JDK is $want"
+
+      # the game waits at the title screen: alive after 60s means window, GL
+      # context and assets all came up. Killed by pid afterwards.
+      - name: Launch the game
+        run: |
+          "$PKG/run-mac.sh" > game.log 2>&1 &
+          echo $! > game.pid
+
+      - name: Wait 60s
+        run: sleep 60
+
+      - name: Check the game is alive
+        run: |
+          if ! kill -0 "$(cat game.pid)" 2>/dev/null; then
+            echo "::error::game exited within 60s"
+            exit 1
+          fi
+          echo "game alive after 60s (pid $(cat game.pid))"
+
+      - name: Screenshot
+        if: always()
+        run: screencapture -x shot.png
+
+      - name: Upload log and screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-smoke-${{ matrix.arch }}
+          path: |
+            game.log
+            shot.png
+          if-no-files-found: warn
+
+      - name: Stop the game
+        if: always()
+        run: kill "$(cat game.pid)" 2>/dev/null || true
 
   package-appimage:
     name: Package AppImage
