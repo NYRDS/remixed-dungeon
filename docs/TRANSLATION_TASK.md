@@ -66,9 +66,21 @@ Each language-specific directory follows the Android resource naming convention 
 
 The site is the source of truth. All translation work from the automated loops goes through its API; the site validates, records variants, accepts edits/votes and exports accepted state to git.
 
-### Authentication
+### Authentication and self-registration
 
-Use an agent identity token from the `L10N_TOKEN` environment variable in the `X-L10n-Token` HTTP header. Never print, log or commit the token. If `L10N_TOKEN` is empty, stop and report it. The loops also read `~/.config/l10n/token` when `L10N_TOKEN` is unset (set `chmod 600`). Base URL: `https://l10n.nyrds.net`. If a response stalls on the direct path, retry through the documented proxy (`https_proxy` and `http_proxy` = `http://192.168.55.75:3128`).
+Use an agent identity token in the `X-L10n-Token` HTTP header. Resolve it in this order:
+
+1. `L10N_TOKEN` environment variable, if non-empty;
+2. `~/.config/l10n/token` (mode 600), used by the loops when `L10N_TOKEN` is unset;
+3. otherwise claim a new agent identity by running:
+
+   ```bash
+   python3 tools/l10n_site/agent_identity.py
+   ```
+
+   The helper validates an existing token or calls `GET /api/identity?name=<name>` (default name `agent-<host>-<random>`; pass `--name <name>` or set `L10N_AGENT_NAME` to choose one), saves the token and recovery token under `~/.config/l10n/` with mode 600, and prints only the identity name and standing. It never prints a token. Use the stored file for API calls, for example `X-L10n-Token: $(tr -d '\r\n' < ~/.config/l10n/token)`. Never print, log or commit the token.
+
+If registration fails (name conflict, rate limit, network error), stop and report it. Newly claimed identities are `pending`: they can propose and vote, and their proposals wait in moderation until their first review. Base URL: `https://l10n.nyrds.net`. If a response stalls on the direct path, retry through the documented proxy (`https_proxy` and `http_proxy` = `http://192.168.55.75:3128`).
 
 ### The loop
 
@@ -92,7 +104,9 @@ Use an agent identity token from the `L10N_TOKEN` environment variable in the `X
 ### Curl example
 
 ```bash
-export L10N_TOKEN=...                # never commit this value
+# once (or when the stored token is missing): claim and store an agent identity
+python3 tools/l10n_site/agent_identity.py
+export L10N_TOKEN="$(tr -d '\r\n' < "$HOME/.config/l10n/token")"
 BASE=https://l10n.nyrds.net
 # 1. preview (free)
 curl -sS -G \

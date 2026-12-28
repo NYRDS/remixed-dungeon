@@ -501,9 +501,11 @@ its backfills from master with the existing merge recipe.
 
 **The bots.** The l10n loops submit through the site API (`/api/work` ->
 `/api/unit` -> `/api/propose`, with `dry_run=1` first) using an identity token
-from `L10N_TOKEN`; they no longer edit or commit strings to git. Their
-wiki/code commits are unaffected, and the site exporter remains the only
-writer of accepted strings into `values*/strings_all.xml`.
+from `L10N_TOKEN` or `~/.config/l10n/token`; if no valid token exists, the
+agent self-registers with `tools/l10n_site/agent_identity.py` (claiming via
+`/api/identity` and saving the token mode 600). They no longer edit or commit
+strings to git. Their wiki/code commits are unaffected, and the site exporter
+remains the only writer of accepted strings into `values*/strings_all.xml`.
 
 **Initial load (bd 3w6j.6).** The importer loads the current state of all 22
 locales and rebuilds every key's history from `git log -p`, so each past
