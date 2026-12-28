@@ -699,9 +699,6 @@ def main():
     conn.executemany("INSERT INTO char_widths VALUES(?,?)", sorted(widths.items()))
     q(f"char widths: {len(widths)}")
 
-    def width_fn(text):
-        return round(sum(widths.get(ord(c), 0) for c in (text or "")), 1)
-
     # ---- state -> variants + units ----
     # git history first (old -> new), so the current state lands last and
     # becomes the accepted variant; import history only for locales whose
@@ -743,6 +740,7 @@ def main():
 
     # current state: the accepted variant of every unit
     t = now()
+    report_jobs = []
     for lang, d in dirs:
         cats = set(json.loads(conn.execute(
             "SELECT plural_categories FROM locales WHERE code=?",
@@ -774,28 +772,19 @@ def main():
                     author, gts, gc = cur
                 else:
                     author, gts, gc = "(initial import)", t, commit
-                # Run the submit-tier validator over the git-imported value:
-                # historically the import path bypassed it (qa report D1-D5:
-                # every wrong-language/format/escape hit landed with
-                # report=null). Clean values keep report NULL to keep the DB
+                # Run the submit-tier validator after the measured text
+                # metrics are loaded (below): the width findings must use
+                # the same canonical width model as the live site (qa
+                # round 20: stale budget ghosts came from an estimate-only
+                # report). Clean values keep report NULL to keep the DB
                 # small; findings land on the accepted variant and feed
                 # /api/quality + the maintainer review page.
-                report_json = None
                 if fam not in ("alias", "plural_family", "legacy_array") \
                         and not (lang != "en" and fam == "gender_token"):
-                    mode = ("stored_form" if fam == "stored_form" else
-                            "agreement" if fam == "agreement_variant" else None)
-                    rep_imp = checks.check_candidate(
-                        lang, key, text, en_values, values[lang],
-                        width_fn=width_fn,
-                        declared_budget=declared_budget_of(declared.get(key)),
-                        mode=mode)
-                    if rep_imp.errors or rep_imp.warnings:
-                        report_json = json.dumps(rep_imp.to_json(),
-                                                 ensure_ascii=False)
+                    report_jobs.append((h, lang, key, text, fam))
                 conn.execute(
                     "INSERT OR REPLACE INTO variants VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (h, lang, key, author, gts or t, None, None, report_json,
+                    (h, lang, key, author, gts or t, None, None, None,
                      "git" if cur else "import", gc, 0, "accepted", sha(text)))
             en_source = sha(en_values.get(key, ""))
             conn.execute(
@@ -892,6 +881,29 @@ def main():
         conn.commit()
         counts = text_metrics.import_into(conn)
         q(f"measured: {counts}")
+
+    # ---- validation reports (canonical width model) ----
+    imp_width_fn = text_metrics.make_db_width_fn(conn)
+    n_rep = 0
+    for h, lang, key, text, fam in report_jobs:
+        mode = ("stored_form" if fam == "stored_form" else
+                "agreement" if fam == "agreement_variant" else None)
+        try:
+            rep_imp = checks.check_candidate(
+                lang, key, text, en_values, values[lang],
+                width_fn=imp_width_fn,
+                declared_budget=declared_budget_of(declared.get(key)),
+                mode=mode)
+        except Exception as e:  # noqa: BLE001
+            print(f"warning: validator failed on {lang}/{key}: {e}",
+                  file=sys.stderr)
+            continue
+        if rep_imp.errors or rep_imp.warnings:
+            conn.execute(
+                "UPDATE variants SET report=? WHERE hash=?",
+                (json.dumps(rep_imp.to_json(), ensure_ascii=False), h))
+            n_rep += 1
+    q(f"validation reports: {n_rep}")
 
     # ---- meta ----
     conn.executemany("INSERT INTO meta VALUES(?,?)", [

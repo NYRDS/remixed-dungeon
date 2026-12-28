@@ -26,6 +26,7 @@ sys.path.insert(0, TOOLS)
 import checks      # noqa: E402
 import build_db    # noqa: E402
 import nlg_keys    # noqa: E402
+import text_metrics  # noqa: E402
 
 
 def declared_budget_of(entry):
@@ -115,11 +116,7 @@ def main():
             except Exception:  # noqa: BLE001
                 return "plain"
 
-        widths = {r["cp"]: r["px"] for r in conn.execute(
-            "SELECT cp, px FROM char_widths")}
-
-        def width_fn(text):
-            return round(sum(widths.get(ord(c), 0) for c in (text or "")), 1)
+        width_fn = text_metrics.make_db_width_fn(conn)
 
         now = int(time.time())
         n_text_changed = n_report = n_units = n_demoted = 0

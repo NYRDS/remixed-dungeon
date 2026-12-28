@@ -1883,6 +1883,29 @@ def main():
               and (nu.get("accepted") or {}).get("text") == "Caf\u00e9.",
               (body[:200], nu.get("accepted")))
 
+        # replacing accepted text needs a vetted upvoter (vote governance,
+        # qa round 20): two pending identities alone do not suffice
+        st, _, body = get(port, "/api/propose", {
+            "key": "Rat_Name", "lang": "ru", "text": "крыска",
+            "request_id": "vet-anchor-1", "token": pending_token})
+        ch_v = json.loads(body).get("variant")
+        for tk in (q_token, hq_tok):
+            get(port, "/api/vote", {"key": "Rat_Name", "lang": "ru",
+                                    "variant": ch_v, "dir": "up", "token": tk})
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Name", "lang": "ru"})
+        u_va = json.loads(body)
+        check("pending-only challenger does not replace accepted text",
+              (u_va.get("accepted") or {}).get("text") == "крыса",
+              u_va.get("accepted"))
+        get(port, "/api/vote", {"key": "Rat_Name", "lang": "ru",
+                                "variant": ch_v, "dir": "up",
+                                "token": vetted_token})
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Name", "lang": "ru"})
+        u_va2 = json.loads(body)
+        check("vetted-anchored challenger wins",
+              (u_va2.get("accepted") or {}).get("text") == "крыска",
+              u_va2.get("accepted"))
+
         # ---- qa report 2026-12-28: import validation + quality review queue ----
         import sqlite3 as sq4
         cdb2 = sq4.connect(db)

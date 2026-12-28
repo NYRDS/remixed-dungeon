@@ -130,6 +130,24 @@ def main():
     check("no tables -> no measured chars", text_metrics.has_measured_chars(bare) is False)
     check("no tables -> no budget", text_metrics.measured_budget(bare, "Btn_Yes") is None)
 
+    # the shared canonical width function prefers measured chars over the
+    # ttf estimate (site + importer + re-import use one model)
+    dbw = sqlite3.connect(":memory:")
+    dbw.execute("CREATE TABLE char_widths(cp INTEGER PRIMARY KEY, px REAL)")
+    dbw.executemany("INSERT INTO char_widths VALUES(?,?)",
+                    [(ord("a"), 10.0), (ord("b"), 20.0)])
+    est_fn = text_metrics.make_db_width_fn(dbw)
+    check("db width fn falls back to char_widths without measured data",
+          est_fn("ab") == 30.0, est_fn("ab"))
+    dbw.executescript(text_metrics.SCHEMA)
+    dbw.execute("INSERT INTO char_widths_measured VALUES(?,?,?,?)",
+                (ord("a"), "en", "desktop", 7.0))
+    dbw.execute("INSERT INTO text_metrics_scale VALUES('en','desktop',1.0,1)")
+    meas_fn = text_metrics.make_db_width_fn(dbw)
+    check("db width fn uses measured chars when present",
+          meas_fn("a", "en") == 7.0 and meas_fn("b", "en") == 20.0,
+          (meas_fn("a", "en"), meas_fn("b", "en")))
+
     print(f"\n{len(FAILURES)} failure(s)" if FAILURES else "\nall ok")
     return 1 if FAILURES else 0
 

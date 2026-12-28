@@ -261,6 +261,29 @@ def script_profile(conn, measured, platform="desktop"):
             "ko": (med(is_hangul), scale_of(conn, "ko", platform))}
 
 
+def make_db_width_fn(conn, platform="desktop"):
+    """The site's canonical width_fn for a DB connection: the measured
+    platform chars when present, else the ttf-derived char_widths estimate.
+    Shared by the site, the importer and the re-import so validation reports
+    and /api/quality use one width model."""
+    try:
+        rows = conn.execute("SELECT cp, px FROM char_widths").fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    widths = {r[0]: r[1] for r in rows}
+
+    def estimate(text):
+        return round(sum(widths.get(ord(ch), 0) for ch in (text or "")), 1)
+
+    if has_measured_chars(conn):
+        return make_width_fn(conn, estimate, platform)
+
+    def fn(text, lang=None):
+        return estimate(text)
+
+    return fn
+
+
 def make_width_fn(conn, estimate, platform="desktop"):
     """fn(text, lang=None) -> px at the title size: the game's own measurement
     of a text it has seen (the accepted strings), else the per-glyph sum of

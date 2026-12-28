@@ -436,18 +436,7 @@ def width_fn_for(store):
     c = getattr(store.local, "width_fn", None)
     if c is not None:
         return c
-    rows = store.q("SELECT cp, px FROM char_widths")
-    widths = {r["cp"]: r["px"] for r in rows}
-
-    def estimate(text):
-        return round(sum(widths.get(ord(ch), 0) for ch in (text or "")), 1)
-
-    conn = store.conn()
-    if text_metrics.has_measured_chars(conn):
-        fn = text_metrics.make_width_fn(conn, estimate)
-    else:
-        def fn(text, lang=None):
-            return estimate(text)
+    fn = text_metrics.make_db_width_fn(store.conn())
     store.local.width_fn = fn
     return fn
 
@@ -520,6 +509,16 @@ def variant_score(store, variant_hash):
         " COALESCE(SUM(dir=1),0) AS up, COALESCE(SUM(dir=-1),0) AS down"
         " FROM votes WHERE variant=?", variant_hash)
     return (r["s"], r["up"], r["down"]) if r else (0, 0, 0)
+
+
+def has_vetted_upvoter(store, variant_hash):
+    """Whether at least one vetted identity upvotes the variant: all votes
+    count in the score, but replacing an accepted text needs this anchor
+    against two freshly minted pending names (qa round 20)."""
+    return store.q1(
+        "SELECT 1 FROM votes v JOIN identities i ON i.name=v.identity"
+        " WHERE v.variant=? AND v.dir=1 AND i.standing='vetted' LIMIT 1",
+        variant_hash) is not None
 
 
 def variants_of(store, key, lang, include_withdrawn=True):
@@ -892,9 +891,10 @@ def leading_challenger(store, key, lang):
 
 def resolve_challenges(store, key, lang):
     """The challenger rules: a downvote makes the unit contested; a
-    challenger with score >= threshold from two identities and no downvote in
-    the quiet window replaces the accepted text; a contested unit with no
-    winner after DISPUTE_DAYS returns to accepted."""
+    challenger with score >= threshold from two identities, at least one of
+    them vetted, and no downvote in the quiet window replaces the accepted
+    text; a contested unit with no winner after DISPUTE_DAYS returns to
+    accepted."""
     u = get_unit(store, key, lang)
     if u is None or u["status"] in ("generated",):
         return None
@@ -929,7 +929,8 @@ def resolve_challenges(store, key, lang):
             "AND dir=1", lead["hash"])["n"]
         recent_down = store.q1(
             "SELECT 1 FROM votes WHERE variant=? AND dir=-1 AND ts>?", lead["hash"], quiet_edge)
-        if s >= CHALLENGE_THRESHOLD and distinct >= 2 and not recent_down:
+        if s >= CHALLENGE_THRESHOLD and distinct >= 2 and not recent_down \
+                and has_vetted_upvoter(store, lead["hash"]):
             winner = lead
     status_now = u["status"]
     with store.write() as conn:
@@ -3778,7 +3779,8 @@ def quality_findings(store, params=None):
     only_check = params.get("check") or None
     sql = ("SELECT v.hash, v.lang, v.key, v.report, t.body FROM variants v"
            " JOIN texts t ON t.hash=v.text_hash"
-           " WHERE v.status='accepted' AND v.report IS NOT NULL")
+           " JOIN units u ON u.accepted=v.hash AND u.key=v.key AND u.lang=v.lang"
+           " WHERE v.report IS NOT NULL")
     args = []
     if lang:
         sql += " AND v.lang=?"
@@ -4522,8 +4524,9 @@ GUIDE_SECTIONS = [
         "the check reported a warning - then it waits like the others.</li>",
         "<li>Anyone may <b>vote</b> on a variant with the +1 / -1 buttons next to it. Every "
         "vote counts, whatever the account's standing.</li>",
-        "<li>A variant with <b>+2 from two different people</b> and no downvote in the last "
-        "48 hours becomes the accepted text.</li>",
+        "<li>A variant with <b>+2 from two different people</b> (at least one of them a "
+        "vetted identity) and no downvote in the last 48 hours becomes the accepted "
+        "text.</li>",
         "<li>A <b>downvote on the accepted text</b> marks the unit contested: people see the "
         "arguments and the alternatives. If no alternative wins within 7 days, the unit "
         "returns to accepted, and the dispute stays in the history.</li>",
@@ -4635,7 +4638,8 @@ Propose, compare, vote; the accepted state is exported to the game repo.
   language takes wiki-style **edits** (a vetted identity's clean edit is
   accepted on save) and **suggestions** (accepted by vote or adopted).
 - Votes: one per identity per variant, changeable. A challenger replaces the
-  accepted text at score >= +2 from two distinct identities with no downvote
+  accepted text at score >= +2 from two distinct identities (at least one
+  vetted) with no downvote
   in 48h; a downvote makes the unit `contested`; a dispute older than 7 days
   closes back to `accepted`.
 - Karma: accepted work earns (+1 plain, +2 printf/template, +3 stored form or

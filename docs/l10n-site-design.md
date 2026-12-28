@@ -335,7 +335,8 @@ Two kinds of submission, in every language:
   - a downvote makes the unit `contested` - the page shows the accepted text
     and the leading challenger side by side;
   - a challenger replaces the accepted text when score >= +2 from two
-    distinct identities and no downvote in the last 48 h;
+    distinct identities, at least one of them `vetted`, and no downvote in
+    the last 48 h;
   - a contested unit with no winning challenger after 7 days returns to
     `accepted`, and the dispute stays in the history.
 - **Voting on the challenge** earns karma as in the table below: an
