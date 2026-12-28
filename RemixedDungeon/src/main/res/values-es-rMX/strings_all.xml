@@ -227,7 +227,7 @@ Puedes cambiar tu decisión en cualquier momento (presiona el icono de gráficas
     <string name="Scroll_Blinded">No puedes leer un pergamino mientras estés cegado.</string>
     <string name="Scroll_Name">pergamino \"%s\"</string>
     <string name="Scroll_Runes_1">SOWILO</string>
-    <string name="SeedPouch_Info">Esta bolsita es muy buena para guardar semillitas \"\"\"especiales\"\"\" y traficarlas bien agustin</string>
+    <string name="SeedPouch_Info">Esta bolsita es mu<string name="Scroll_Name">pergamino %s</string>\" y traficarlas bien agustin</string>
     <string name="SeedPouch_Name">Bolsa narcotica</string>
     <string name="ShadowLord_Death">Nooooo...</string>
     <string name="ShadowLord_Desc">Una criatura hacha de pura maldad y oscuridad. Considerando lo poderoso que es, muchos creen que el es el Dios Antiguo.
