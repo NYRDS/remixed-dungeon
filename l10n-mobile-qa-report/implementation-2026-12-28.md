@@ -1,6 +1,6 @@
 # l10n.nyrds.net — Fix Implementation Summary (2026-12-28)
 
-**Status:** implemented in local working tree (`tools/l10n_site/site.py`, `tools/l10n_site/tests.py`); `python3 tools/l10n_site/tests.py` → **all l10n site tests passed**. Changes are **not committed / not deployed** yet.
+**Status:** implemented and **deployed to live** on 2026-12-28 (commits `59f9ae1dc` + follow-up `711895bd9`, pushed to `origin/master`); `python3 tools/l10n_site/tests.py` → **all l10n site tests passed**. See `deploy-verification-2026-12-28.md` §5 for live re-verification; follow-up fixes were required after the first deploy attempt: add `manifest-src 'self'` to CSP (manifest was blocked) and switch stacked locale cells to `display:inline-block` with `nowrap` (inline `nowrap` cells caused 489 px overflow on home).
 
 ---
 

@@ -98,3 +98,20 @@ Verified live and still problematic:
 - Deploy **succeeded**: backup made first, previous release retained, three changed files installed with matching hashes, service restarted and healthy.
 - The live mobile fix batch is **verified in place** at 390 px: 0 sub-44 px targets, 16 px/44 px inputs, working sortbar/skip-link/labels, scoped RTL/lang, favicon/manifest routes, no horizontal overflow.
 - Remaining issues from the QA report (security headers, caching, `/about` parser bug, `/help` copy, `/unit` GET check, 404 internals, counters) are **not in this deploy** and remain tracked in `fix-plan.md` Track 1.
+
+---
+
+## 5. Second deploy — visual/content/security/caching fixes (19:41 UTC)
+
+**Commits pushed:** `59f9ae1dc l10n site: visual, content, security and caching fixes` (rebased on `6aa91dcc1`), then follow-up `711895bd9 l10n site: allow web manifest in CSP, keep locale stats on one line`.
+
+**Backup / rollback:** DB backup `/var/lib/private/l10n/backup-20261228-193654.db` (first deploy) and `/var/lib/private/l10n/backup-20261228-194118.db` (follow-up); rollback copies `/home/nyrds/l10n-rollback-20261228-193654/` and `/home/nyrds/l10n-rollback-20261228-194118/`. Final installed `site.py` md5 `e922a70bf3353e015a8e20e7a71aece3`; service active PID 440695 since 19:41:45 UTC.
+
+**Live verification (via proxy + mobile Chrome 390 × 844):**
+- **Security headers live:** CSP `default-src 'none'; … manifest-src 'self'; script-src 'self' 'sha256-Cdkc…' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'`, HSTS `max-age=31536000; includeSubDomains`, XCTO `nosniff`, X-Frame-Options `DENY`, Referrer-Policy `strict-origin-when-cross-origin`, Permissions-Policy present. CSP no longer blocks `/manifest.webmanifest` (console violations gone).
+- **ETag note:** origin sends `ETag` and conditional 304 (verified in `tests.py` and on `http://127.0.0.1:8585/` via ssh; static `/favicon.svg` exposes `ETag` + `public, max-age=604800` through Cloudflare). **Cloudflare strips `ETag` on dynamic HTML responses** (origin gzips → edge recompresses), so browser-facing HTML 304 is not effective through the live edge — recorded as an edge limitation; HTML stays `cache-control: no-cache`. Static assets are cached as intended.
+- **Mobile rendered check:** home viewport `390`, `scrollWidth 390` (earlier draft briefly overflowed to 489 px because `nowrap` inline `<td>` cells could not wrap; fixed with `display:inline-block` and verified), stat cell `white-space:nowrap`, nav height 98 px (was ~400 px), sortbar label + button on one row (both top 228), **0 targets under 44 px** / 55 targets, legend `units = keys x locales` present, footer clearance 46.08 px.
+- **Content:** `/about` renders complete sentence/bullets + new-tab game link; `/help` has no literal `<code>` and no “the bat is stored” phrase, dynamic counts show; `/identity` shows QA-probe note; HTML 404 says “Page not found – No page exists at that address” without `no_page`; unit check form is `POST /unit` with `action=check` and live POST returns 200 preview (`ohne slots` + `value="n1"` preserved); `/sitemap.xml` 200 and `/robots.txt` includes `Sitemap: https://l10n.nyrds.net/sitemap.xml`; `/api/keys?limit=2` still 200 `total: 3236`.
+- **Tests:** `python3 tools/l10n_site/tests.py` → all l10n site tests passed before each deploy.
+
+**Remaining tracked gaps:** `/search` `l\'épreuve` data escaping, Russian plural `other`, maintainer surfaces/noindex/labels, locale-code presentation, table `caption`/`scope`, Cloudflare ETag-on-HTML stripping.
