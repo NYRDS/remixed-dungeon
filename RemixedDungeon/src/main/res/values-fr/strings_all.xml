@@ -41,13 +41,7 @@
     <string name="AlchemyPot_SelectSeed">Choisissez une graine à lancer</string>
     <string name="AllowStatisticsCollectionScene_Allow">Autoriser</string>
     <string name="AllowStatisticsCollectionScene_Deny">Refuser</string>
-    <string name="AllowStatisticsCollectionScene_Request">Si vous le permettez, Remixed Dungeon collectera des statistiques d\'utilisation. Ces données seront utilisées pour : \n
-     - repérez et corrigez divers problèmes mineurs (en cas d\'erreur critique, le jeu vous demandera explicitement d\'envoyer un rapport) \n
-     - amélioration de la balance de jeu \n
-     - résoudre les problèmes de performances spécifiques à un périphérique\n
-     - publier des statistiques amusantes de temps en temps \n
-     Vous pouvez modifier votre décision à tout moment (cliquez sur l\'icône des graphiques dans l\'écran de titre)
-</string>
+    <string name="AllowStatisticsCollectionScene_Request">Si vous le permettez, Remixed Dungeon collectera des statistiques d\'utilisation. Ces données seront utilisées pour : \n\n     - repérez et corrigez divers problèmes mineurs (en cas d\'erreur critique, le jeu vous demandera explicitement d\'envoyer un rapport) \n\n     - amélioration de la balance de jeu \n\n     - résoudre les problèmes de performances spécifiques à un périphérique\n\n     - publier des statistiques amusantes de temps en temps \n\n     Vous pouvez modifier votre décision à tout moment (cliquez sur l\'icône des graphiques dans l\'écran de titre)\n</string>
     <string name="AllowStatisticsCollectionScene_Title">Collection des statistiques d\'utilisation</string>
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">Le liquide empreignant la pointe de cette flèche transformera tout être vivant en fou furieux sans pitié.</string>
@@ -383,8 +377,7 @@
     <string name="CagedKobold_Message3">Cette cage est horrible</string>
     <string name="CagedKobold_Name">kobold en cage</string>
     <string name="CagedKobold_Name_Indef">un kobold en cage</string>
-    <string name="CagedKobold_Quest_End">Oh, merci, vraiment ! Comment as-tu pu trouver la clé ? Tu as... détruit cette arme ? C\'est incroyable ! Tu sais quoi, j\'ai dis que j\'allais t\'aider, et je crois savoir quel est le meilleur moyen. Je vais t\'accompagner un moment.\n
- * Le Kobold en cage s\'est transformé en une bougie</string>
+    <string name="CagedKobold_Quest_End">Oh, merci, vraiment ! Comment as-tu pu trouver la clé ? Tu as... détruit cette arme ? C\'est incroyable ! Tu sais quoi, j\'ai dis que j\'allais t\'aider, et je crois savoir quel est le meilleur moyen. Je vais t\'accompagner un moment.\n\n * Le Kobold en cage s\'est transformé en une bougie</string>
     <string name="Calm_Cast">{0} se calme.</string>
     <string name="Calm_Info">Il y a beaucoup de créatures exaspérées dans le coin, aidons-les.</string>
     <string name="Calm_Name">Calme</string>
@@ -543,7 +536,7 @@
     <string name="Chess_YourMove">Cliquez sur le plateau — c\'est à vous de jouer, héros.</string>
     <string name="ChristmasTurkey_Info">La meilleur façon de célébrer le Donjonoël est une bonne bouchée de dinde rôtie. Vous pouvez participer, et honorer le jour où les monstres ont envahi le donjon en attirant aventuriers et héros de partout dans le monde, boostant ainsi le tourisme et profitant à toute sorte de commerces locaux.</string>
     <string name="ChristmasTurkey_Name">Dinde festive</string>
-    <string name="CityBossLevel_ChessSign">D\u00e9posez vos armes \u2014 le Roi mettra votre esprit \u00e0 l\u0027\u00e9preuve, non votre force.</string>
+    <string name="CityBossLevel_ChessSign">Déposez vos armes — le Roi mettra votre esprit à l\'épreuve, non votre force.</string>
     <string name="City_TileDescBookshelf">Des rangs de livres sur des sujets divers remplissent la bibliothèque.</string>
     <string name="City_TileDescDeco">Il manque plusieurs briques ici.</string>
     <string name="City_TileDescEmptySP">Un épais tapis est sur le sol.</string>
@@ -589,16 +582,7 @@
     <string name="Codex_Story_22">Ce livre est écrit en langue démoniaque</string>
     <string name="Codex_Story_23">Ce livre est écrit dans la langue des nains.</string>
     <string name="Codex_Story_24">Ce livre est écrit dans la langue des elfes.</string>
-    <string name="Codex_Story_25">Elle se figea devant la lourde porte de chêne, et observa les rayons de lumière passant à travers les bordures de la porte. Du fond embrouillé de sa mémoire, elle essaya de rassembler ses souvenirs.\n
-\&quot;La lumière du soleil...\&quot; murmura-t-elle pour elle-même. Combien de temps cela avait pris ? Dans la noirceur perpétuelle du Donjon, elle avait depuis longtemps arrêté de compter les jours. La lumière commençait à éclaircir sa mémoire affaiblie. Elle se souvenait de son terrible entraînement, de ces durs exercices avec les armes ou les sorts, de l\'enseignent de la prise de notes et de la réalisation de cartes. Elle se souvenait des mantras et de la discipline qu\'elle s\'était imposés pour acquérir le contrôle mental qui lui était nécessaire pour affronter ces profondeurs inconnues. Ce dont elle ne pouvait plus se souvenir, c\'était de ces compagnons.\n
-Elle se souvenait de leurs ordres, de leurs avertissements et de leurs intonations, mais plus de leurs visages ni de leurs personnalités.\n
-La souffrance l\'avait reprise. Les souvenirs du danger, de tant de dangers... Des animaux enragés, des morts-vivants, des brigands déments, de rusés ninjas ... Tous étaient tombés à terre de ses mains. Elle avait tranché, brûlé, poignardé et empoisonné des abominations, des démons, des machines perverses et des nécromanciens vicieux. Même des dieux étaient tombés devant elle.\n
-Elle avait poursuivi Yog partout du Ciel jusqu\'en Enfer, avant de faire taire pour toujours l\'infâme corrupteur. Mais ce n\'était pas fini. Yog n\'était que le serviteur d\'une Puissance encore plus grande.\n
-Donc elle continua. Elle fut guidée par les pages d\'un puissant almanach magique. Avec leur aide, elle traversa un pays inconnu, et atteint un petit village installé au coeur d\'une profonde forêt séculaire. Là, elle pénétra sur les traces du mal dans un véritable labyrinthe, et vainquit encore tous ceux qui se dressèrent devant elle.\n
-Maintenant, au petit jour, elle se regardait dans une flaque d\'eau souterraine. Son corps présentait les difformités propres aux blessures magiques. Sa peau pâle, presque transparente, était couverte de saleté, de crasse et de suie. Sa collection de bagues était suffisante pour payer la rançon d\'un roi et sa hotte contenait suffisamment de sceptres magiques pour anéantir une armée. Elle étreignit ses armes, suffisamment acérées pour abattre les dieux eux-mêmes. Elle était désormais devenue la véritable maîtresse de ce royaume obscure, ce désert de désespoir.\n
-Elle avait chassé le mal aux quatre coins de l\'univers, mais elle était à présent paralysée par la peur. Et s’ils la rejetaient ? Et s\'ils ne le faisaient pas ? Comment pourrait-elle encore vivre avec ces gens ? Bon sang, elle avait cessé de compter le nombre de fois où la mort l\'avait réclamée, uniquement pour échapper à sa froide emprise.\n
-Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle tourna le dos à la faible lumière et descendit dans le noir, peut-être pour la dernière fois.\n
-\n\n\tby drazool from reddit</string>
+    <string name="Codex_Story_25">Elle se figea devant la lourde porte de chêne, et observa les rayons de lumière passant à travers les bordures de la porte. Du fond embrouillé de sa mémoire, elle essaya de rassembler ses souvenirs.\n\n\"La lumière du soleil...\" murmura-t-elle pour elle-même. Combien de temps cela avait pris ? Dans la noirceur perpétuelle du Donjon, elle avait depuis longtemps arrêté de compter les jours. La lumière commençait à éclaircir sa mémoire affaiblie. Elle se souvenait de son terrible entraînement, de ces durs exercices avec les armes ou les sorts, de l\'enseignent de la prise de notes et de la réalisation de cartes. Elle se souvenait des mantras et de la discipline qu\'elle s\'était imposés pour acquérir le contrôle mental qui lui était nécessaire pour affronter ces profondeurs inconnues. Ce dont elle ne pouvait plus se souvenir, c\'était de ces compagnons.\n\nElle se souvenait de leurs ordres, de leurs avertissements et de leurs intonations, mais plus de leurs visages ni de leurs personnalités.\n\nLa souffrance l\'avait reprise. Les souvenirs du danger, de tant de dangers... Des animaux enragés, des morts-vivants, des brigands déments, de rusés ninjas ... Tous étaient tombés à terre de ses mains. Elle avait tranché, brûlé, poignardé et empoisonné des abominations, des démons, des machines perverses et des nécromanciens vicieux. Même des dieux étaient tombés devant elle.\n\nElle avait poursuivi Yog partout du Ciel jusqu\'en Enfer, avant de faire taire pour toujours l\'infâme corrupteur. Mais ce n\'était pas fini. Yog n\'était que le serviteur d\'une Puissance encore plus grande.\n\nDonc elle continua. Elle fut guidée par les pages d\'un puissant almanach magique. Avec leur aide, elle traversa un pays inconnu, et atteint un petit village installé au coeur d\'une profonde forêt séculaire. Là, elle pénétra sur les traces du mal dans un véritable labyrinthe, et vainquit encore tous ceux qui se dressèrent devant elle.\n\nMaintenant, au petit jour, elle se regardait dans une flaque d\'eau souterraine. Son corps présentait les difformités propres aux blessures magiques. Sa peau pâle, presque transparente, était couverte de saleté, de crasse et de suie. Sa collection de bagues était suffisante pour payer la rançon d\'un roi et sa hotte contenait suffisamment de sceptres magiques pour anéantir une armée. Elle étreignit ses armes, suffisamment acérées pour abattre les dieux eux-mêmes. Elle était désormais devenue la véritable maîtresse de ce royaume obscure, ce désert de désespoir.\n\nElle avait chassé le mal aux quatre coins de l\'univers, mais elle était à présent paralysée par la peur. Et s’ils la rejetaient ? Et s\'ils ne le faisaient pas ? Comment pourrait-elle encore vivre avec ces gens ? Bon sang, elle avait cessé de compter le nombre de fois où la mort l\'avait réclamée, uniquement pour échapper à sa froide emprise.\n\nNon, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle tourna le dos à la faible lumière et descendit dans le noir, peut-être pour la dernière fois.\n\n\n\n\tby drazool from reddit</string>
     <string name="Codex_Story_3">Glyphe d\'anti-entropie - Le héros sera illuminé et prendra feu, et l\'ennemi sera gelé.</string>
     <string name="Codex_Story_4">Glyphe de multiplicité - Cet effet invoque une image miroir du héros, mais le blesse aussi. Cela peut tuer le héros.</string>
     <string name="Codex_Story_5">Glyphe de potentiel - Cela va déclencher une contre-attaque foudroyante sur l\'ennemi qui a attaqué le joueur et va blesser le héros d\'environ la moitié des dégâts infligés.</string>
@@ -839,8 +823,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="FetidRat_Name_Indef">un rat fétide</string>
     <string name="Fez_Info">C\'est une coiffe feutrée en forme de cône tronqué en feutrine rouge, avec un pompon attaché au sommet. Et non, cela ne rend pas le monde tri-dimensionniel.</string>
     <string name="Fez_Name">Fez</string>
-    <string name="FilteredMask_Info">Un respirateur est un appareil conçu pour protéger son porteur des risques d\'inhalation dans les atmosphères dangereuses, par exemple les fumées, vapeurs, gaz et matières particulaires comme les poussières et micro-organismes aériens.
- \n\n Cependant ce masque est purement décoratif.</string>
+    <string name="FilteredMask_Info">Un respirateur est un appareil conçu pour protéger son porteur des risques d\'inhalation dans les atmosphères dangereuses, par exemple les fumées, vapeurs, gaz et matières particulaires comme les poussières et micro-organismes aériens.\n \n\n Cependant ce masque est purement décoratif.</string>
     <string name="FilteredMask_Name">Masque N95</string>
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Cette flèche ressemble tout à fait à une flèche normale, excepté la tiède lumière rouge qui émane de sa tête.</string>
@@ -884,8 +867,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="FrozenCarpaccio_Name">carpaccio glacé</string>
     <string name="FrozenFish_Info">Poisson congelé, qu\'on croirait être encore vivant.</string>
     <string name="FrozenFish_Name">poisson congelé</string>
-    <string name="FullFaceMask_Info">Un masque à gaz est utilisé pour protéger son porteur de l\'inhalation de polluants aériens et de gaz toxiques. Le masque forme une enveloppe scellée autour du nez, de la bouche et des yeux.
-  \n\nIl manque les filtres sur ce masque mais il a l\'air cool quand même. </string>
+    <string name="FullFaceMask_Info">Un masque à gaz est utilisé pour protéger son porteur de l\'inhalation de polluants aériens et de gaz toxiques. Le masque forme une enveloppe scellée autour du nez, de la bouche et des yeux.\n  \n\nIl manque les filtres sur ce masque mais il a l\'air cool quand même. </string>
     <string name="FullFaceMask_Name">Masque à gaz</string>
     <string name="FuryBuff_Info">Les yeux sont devenus rouges sang de toute cette colère rentrée.</string>
     <string name="FuryBuff_Name">Furieux</string>
@@ -1207,8 +1189,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="InterLevelScene_Loading">Chargement...</string>
     <string name="InterLevelScene_Resurrecting">Résurrection...</string>
     <string name="InterLevelScene_Returning">Retour...</string>
-    <string name="IntroScene_Txt">Bien des héros de tous les horizons se sont aventurés dans le donjon avant vous. Quelques uns en sont ressortis avec des trésors et des artefacts magiques, la plupart n\'en sont jamais revenus. Mais aucun d\'entre eux n\'a réussi à retrouver l\'amulette de Yendor, qui serait cachée dans les profondeurs du donjon.
-Vous vous considérez prêt à relever le défi, mais plus important encore, vous sentez que la chance vous sourit. Il est temps de commencer votre propre aventure !</string>
+    <string name="IntroScene_Txt">Bien des héros de tous les horizons se sont aventurés dans le donjon avant vous. Quelques uns en sont ressortis avec des trésors et des artefacts magiques, la plupart n\'en sont jamais revenus. Mais aucun d\'entre eux n\'a réussi à retrouver l\'amulette de Yendor, qui serait cachée dans les profondeurs du donjon.\nVous vous considérez prêt à relever le défi, mais plus important encore, vous sentez que la chance vous sourit. Il est temps de commencer votre propre aventure !</string>
     <string name="InventoryScroll_No">Non, j\'ai changé d\'avis</string>
     <string name="InventoryScroll_Title">Choisissez un objet</string>
     <string name="InventoryScroll_Warning">Voulez vous vraiment annuler l\'effet de ce parchemin ? Il sera consumé de toutes façons.</string>
@@ -1433,8 +1414,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="ManaShieldBuff_Name">Bouclier magique</string>
     <string name="Mana_Cost">Coût mana : </string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">Un masque chirurgical est fait pour bloquer les micro-organismes rejetés dans les gouttelettes de liquide et les aérosols par la bouche et le nez du porteur.
- \n\nPorter un masque, c\'est prendre soin des autres. </string>
+    <string name="MedicineMask_Info">Un masque chirurgical est fait pour bloquer les micro-organismes rejetés dans les gouttelettes de liquide et les aérosols par la bouche et le nez du porteur.\n \n\nPorter un masque, c\'est prendre soin des autres. </string>
     <string name="MedicineMask_Name">Masque chirurgical</string>
     <string name="MedicineMask_Obtained">Masque chirurgical obtenu</string>
     <string name="MeleeWeapon_Info1a">Cette %1$s est une arme de mélée %2$s de rang %3$d.</string>
@@ -1486,8 +1466,7 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="MissileWeapon_Info1">\nLes dommages moyens de cette arme sont de {0:#Nlg_Points} par coup.</string>
     <string name="MissileWeapon_Info2">A cause de votre manque de force, la précision et la vitesse de vos coups avec ce %s diminuent.</string>
     <string name="MissileWeapon_Info3">Grâce à votre excès de force les dommages de vos attaques avec ce %s sont augmentés.</string>
-    <string name="MissileWeapon_Info4">
-Vous maintenez le %s prête à l\'emploi.</string>
+    <string name="MissileWeapon_Info4">\nVous maintenez le %s prête à l\'emploi.</string>
     <string name="MissileWeapon_Missiles">Arme à distance</string>
     <string name="MissileWeapon_No">Non, j\'ai changé d\'avis</string>
     <string name="MissileWeapon_Sure">Voulez vous vraiment vous en équiper en tant qu\'arme de mêlée ?</string>
@@ -1521,12 +1500,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Mods_AuthorEmail">Mail du créateur :</string>
     <string name="Mods_AuthorSite">Site du créateur :</string>
     <string name="Mods_CreatedBy">Créé par :</string>
-    <string name="Mods_Disclaimer">
-        Les mods sont créés par les joueurs pour les joueurs\n
-        Les mods changent parfois le gameplay de manière imprévisible ou étrange, vous êtes prévenus !\n
-        L\'équipe de NYRDS n\'est en aucun cas responsable du contenu des mods, de leur qualité ou de leur stabilité.\n
-        Téléchargez-les à vos risques et amusez-vous !!\n
-    </string>
+    <string name="Mods_Disclaimer">\n        Les mods sont créés par les joueurs pour les joueurs\n\n        Les mods changent parfois le gameplay de manière imprévisible ou étrange, vous êtes prévenus !\n\n        L\'équipe de NYRDS n\'est en aucun cas responsable du contenu des mods, de leur qualité ou de leur stabilité.\n\n        Téléchargez-les à vos risques et amusez-vous !!\n\n    </string>
     <string name="Mods_RestartRequired">Redémarrage requis</string>
     <string name="Monk_Defense">paré</string>
     <string name="Monk_Desc">Ces moines sont des fanatiques, ils se sont dévoués à protéger les secrets de leur cité des intrus. Ils n\'utilisent pas d\'armure ou d\'armes, se reposant uniquement sur le combat à mains nues.</string>
@@ -1583,8 +1557,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="NecrotismBuff_Name">Nécrotisme</string>
     <string name="Necrotism_ACSpecial">NÉCROTISME</string>
     <string name="Necrotism_Death">Vous êtes mort de nécrotisme...</string>
-    <string name="NekoEars_Info">Parfois vous voulez nettoyer tout le sang de monstre et la terre et vous sentir mignon et duveteux .... Ou dans le pire des cas vous pouvez porter de mignonnes oreilles de chat
-.</string>
+    <string name="NekoEars_Info">Parfois vous voulez nettoyer tout le sang de monstre et la terre et vous sentir mignon et duveteux .... Ou dans le pire des cas vous pouvez porter de mignonnes oreilles de chat\n.</string>
     <string name="NekoEars_Name">Oreilles de Neko</string>
     <string name="NeutralKing_Hostile">Le Roi se retourne contre vous !</string>
     <string name="Nightcap_Info">Conquérir les donjons la nuit doit être une activité vraiment épuisante. Que diriez-vous de mettre un chapeau confortable et chaleureux, et que toutes vos préoccupations s\'en aillent.</string>
@@ -1709,8 +1682,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PlagueDoctor_Name">médecin de la peste</string>
     <string name="PlagueDoctor_Name_Indef">un médecin de la peste</string>
     <string name="Plant_ACPlant">PLANTER</string>
-    <string name="Plant_Info">Lancez cette graine à l\'endroit voulu pour faire pousser un {0}.
-{1}</string>
+    <string name="Plant_Info">Lancez cette graine à l\'endroit voulu pour faire pousser un {0}.\n{1}</string>
     <string name="Plant_Seed">graine de %s</string>
     <string name="PlateArmor_Desc">D\'énormes plaques de métal forment une tenue qui offre une protection sans égal pour tout aventurier assez fort pour supporter son poids colossal.</string>
     <string name="PlateArmor_Name">armure de plates</string>
@@ -2064,11 +2036,9 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="ScrollOfTeleportation_Info">Le sort de ce parchemin téléportera instantanément le lecteur à un endroit aléatoire de l\'étage. Il peut être utilisé pour s\'échapper d\'une situation périlleuse, mais le lecteur malchanceux pourrait se retrouver dans un endroit encore plus dangereux.</string>
     <string name="ScrollOfTeleportation_Name">parchemin de téléportation</string>
     <string name="ScrollOfTeleportation_NoTeleport">La forte aura magique de cet endroit empêche la téléportation !</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Une forte aura magique dans cet endroit empêche {0:obj}
-  d\'être téléportés !</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Une forte aura magique dans cet endroit empêche {0:obj}\n  d\'être téléportés !</string>
     <string name="ScrollOfTeleportation_Teleport">Vous êtes téléporté en un clin d\'oeil.</string>
-    <string name="ScrollOfTeleportation_Teleport2">En un clin d\'œil {0:obj} ont été téléportés vers
-    un autre endroit du niveau.</string>
+    <string name="ScrollOfTeleportation_Teleport2">En un clin d\'œil {0:obj} ont été téléportés vers\n    un autre endroit du niveau.</string>
     <string name="ScrollOfTerror_Info">Un flash de lumière rouge va submerger de terreur toutes les créatures du champ de vision, qui fuiront. Attaquer un de ces fuyards dissipera l\'effet.</string>
     <string name="ScrollOfTerror_Info1">Le parchemin émet un flash brillant de lumière rouge</string>
     <string name="ScrollOfTerror_Info2">Le parchemin émet un flash brillant de lumière rouge et le {0} s\'enfuit !</string>
@@ -2382,8 +2352,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Tengu_Name_Indef">un Tengu</string>
     <string name="TerrorBuff_Info">On dirait que quelqu\'un a eu très peur.</string>
     <string name="TerrorBuff_Name">Terrifié</string>
-    <string name="Thief_Carries">
-Le %1$s transporte un %2$s. Volé visiblement.</string>
+    <string name="Thief_Carries">\nLe %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="Thief_Desc">Les profondeurs du donjon ont toujours été une cachette pour les criminels en tous genres. Ils n\'ont pas tous gardé la raison pendant ces excursions si loin de la lumière du jour. Cela fait longtemps que ces voleurs et bandits fous ont oublié qui ils étaient et pourquoi ils volaient.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name">voleur fou</string>
@@ -2613,46 +2582,11 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="Weightstone_WndChoice">Comment voulez vous équilibrer votre {0} ?</string>
     <string name="Weightstone_WndSpeed">Pour la vitesse</string>
     <string name="Welcome_Ok">Okey!</string>
-    <string name="Welcome_Text_30_1">
-    remix.30.1\n
-    - Jouabilité :\n
-    -- Sous-classes pour le Gnoll !\n
-    -- Escargots !\n
-    -- Nerf de la progression des objets du chaos.\n
-    -- La potion de mana est désormais une potion standard.\n
-    -- Les badges peuvent désormais être obtenus en jouant les DLCs (mais pas les mods).\n
-    - Correction de bugs\n
-    </string>
-    <string name="Welcome_Text_31_0">
-    remix.31.0\n
-    - Gameplay:\n
-    -- Mode Isométrique optionnel!\n
-    - Modding:\n
-    -- Armes personnalisées!\n
-    - Bugs Corrigés\n
-    </string>
-    <string name="Welcome_Text_31_1">
-    remix.31.1\n
-    - Gameplay:\n
-    -- Nouvelles Customisations!\n
-    -- Nouvelles espèces d\'araignées!\n
-    -- L\'araignée psy renforcera les autres araignées au lieu d\'affaiblir le héros.\n
-    - Bugs corrigés\n
-    </string>
+    <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - Jouabilité :\n\n    -- Sous-classes pour le Gnoll !\n\n    -- Escargots !\n\n    -- Nerf de la progression des objets du chaos.\n\n    -- La potion de mana est désormais une potion standard.\n\n    -- Les badges peuvent désormais être obtenus en jouant les DLCs (mais pas les mods).\n\n    - Correction de bugs\n\n    </string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    - Gameplay:\n\n    -- Mode Isométrique optionnel!\n\n    - Modding:\n\n    -- Armes personnalisées!\n\n    - Bugs Corrigés\n\n    </string>
+    <string name="Welcome_Text_31_1">\n    remix.31.1\n\n    - Gameplay:\n\n    -- Nouvelles Customisations!\n\n    -- Nouvelles espèces d\'araignées!\n\n    -- L\'araignée psy renforcera les autres araignées au lieu d\'affaiblir le héros.\n\n    - Bugs corrigés\n\n    </string>
     <string name="Welcome_Text_32">    remix.32\n    - Gameplay:\n    -- Mobs et Pets peuvent gagner de l\'expérience et des niveaux maintenant\n    -- Bouclier du Chaos\n    -- Champions\n    -- Combat de Yog équilibré\n    -- Ajustements d\'équilibre\n    - UX:\n    -- Statistiques détaillées du Héros et des Mobs\n    -- Meilleure interface de personnalisation\n    -- Caméra fluide\n    - Modding:\n    -- Animations personnalisées\n    -- Scripts personnalisés pour les Mobs intégrés\n    -- Lueur pour les Mobs\n    - Bugs corrigés\n</string>
-    <string name="Welcome_Text_32_1">
-    remix.32.1\n
-    - Jouabilité:\n
-    -- Ligne de quête du Docteur en peste\n
-    -- Les cadavres de monstres sont désormais des objets utilisables\n
-    -- Meilleur contrôle des animaux de compagnie\n
-    - UX:\n
-    -- Amélioration de la gestion des sauvegardes\n
-    - Modification:\n
-    -- Méthodes d\'installation locales de modules\n
-    -- Les objets personnalisés peuvent maintenant effectuer des actions même s\'ils sont regroupés\n
-    - Corrections de bugs\n
-    </string>
+    <string name="Welcome_Text_32_1">\n    remix.32.1\n\n    - Jouabilité:\n\n    -- Ligne de quête du Docteur en peste\n\n    -- Les cadavres de monstres sont désormais des objets utilisables\n\n    -- Meilleur contrôle des animaux de compagnie\n\n    - UX:\n\n    -- Amélioration de la gestion des sauvegardes\n\n    - Modification:\n\n    -- Méthodes d\'installation locales de modules\n\n    -- Les objets personnalisés peuvent maintenant effectuer des actions même s\'ils sont regroupés\n\n    - Corrections de bugs\n\n    </string>
     <string name="Welcome_Title">Bienvenue!</string>
     <string name="WindGust_Info">Fait souffler une rafale de vent repoussant le personnage sélectionné.</string>
     <string name="WindGust_Name">Rafale de vent</string>
@@ -2839,8 +2773,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndPremiumSettings_std">standard</string>
     <string name="WndPremiumSettings_toolbar">Sélectionne la barre d\'outils</string>
     <string name="WndPriest_Heal">soins - %d pièces</string>
-    <string name="WndPriest_Heal_Minions">Guérison de tous vos serviteurs pour juste %d pieces d\'or !
-</string>
+    <string name="WndPriest_Heal_Minions">Guérison de tous vos serviteurs pour juste %d pieces d\'or !\n</string>
     <string name="WndPriest_Instruction2">Si tu as besoin d\'aide, je peux te fournir des soins de guérison pour seulement %d pièces d\'or !\nSi tu as besoin d\'une sainte bénédiction, ou, Dieu m\'en préserve, si tu es ensorcelé, entre dans notre humble église pour rencontrer l\'évêque.</string>
     <string name="WndPriest_Instruction2_f">Bienvenue, ma fille, bienvenue à la Sainte Église du grand Saint Seigneur des Profondeurs !</string>
     <string name="WndPriest_Instruction2_m">Bienvenue, mon fils, bienvenue à la Sainte Église du grand Saint Seigneur des Profondeurs !</string>
@@ -2917,8 +2850,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndSpells_Title">Sorts</string>
     <string name="WndStory_Caves">Les grottes, qui s\'étendent sous la prison abandonnée, ne sont que peu peuplées. Elles sont top profondes pour être exploitées par la ville, et sont trop pauvres en minéraux pour susciter l\'intérêt des nains. Il y avait un avant-poste commercial quelque part sur le chemin entre les deux nations, mais il a disparu depuis le déclin de la métropole naine. Seuls les gnolls et autres créatures souterraines résident ici désormais. </string>
     <string name="WndStory_Guts">Défait, déchiré en mille morceaux, mais pas complètement détruit, l\'Ancien Dieu était enfermé dans les plus profonds étages du donjon. Mais récemment le sceau fut brisé, laissant le passage menant vers l\'antre du démon ouvert. Les monstres cauchemardesques, créés par l\'Ancien Dieu pendant son sommeil étaient si nombreux qu\'ils ne trouvaient aucun moyen de s\'échapper ensemble, et ils finirent par fusionner pour former ces salles grotesques. Et en marchant sur le sol constitué de leurs chairs vivantes vous pouvez sentir les battements d\'un coeur de l\'Ancien Dieu palpitant à travers eux.</string>
-    <string name="WndStory_Halls">Ces étages sont les vestiges des banlieues de la métropole naine. Après la victoire coûteuse dans la guerre contre l\'ancien dieu, les nains furent trop affaiblis pour se débarrasser des démons restants. Peu à peu les démons se sont attachés à cet endroit qu\'on appelle désormais le Hall des Démons.
-Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
+    <string name="WndStory_Halls">Ces étages sont les vestiges des banlieues de la métropole naine. Après la victoire coûteuse dans la guerre contre l\'ancien dieu, les nains furent trop affaiblis pour se débarrasser des démons restants. Peu à peu les démons se sont attachés à cet endroit qu\'on appelle désormais le Hall des Démons.\nTrès peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="WndStory_Metropolis">La métropole naine était la plus grande de toutes les cités-états naines. Lors de son apogée, l\'armée mécanique des nains repoussa avec succès l\'invasion du dieu ancien et son armée de démons. Mais on raconte que les guerriers qui en sont revenus ont apportés les graines de la corruption avec eux, et que la victoire n\'était que le début de la fin de ce royaume souterrain.</string>
     <string name="WndStory_Prision">Il y a des années, une prison souterraine fut bâtie ici pour les criminels les plus dangereux. A l\'époque, cela semblait une bonne idée, car il était très difficile de s\'échapper de cet endroit. Mais des vapeurs ténébreuses de magie noire ne tardèrent pas à monter des profondeurs, rendant prisonniers et gardes fous à lier. Au final, la prison fut abandonnée, même si certains condamnés sont restés enfermés dans ces murs...</string>
     <string name="WndStory_Sewers">Le donjon se trouve juste sous la ville, ses étages les plus élevés sont en fait le système des égouts de la ville. Etant officiellement une partie de la ville, ces étages ne sont pas si dangereux. On ne peut pas dire que c\'est un endroit sûr, mais au moins, vous n\'aurez pas affaire à de la magie noire par ici.</string>

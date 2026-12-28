@@ -1419,7 +1419,7 @@
     <string name="Mace_Name">knots</string>
     <string name="Mace_Name_Indef">een knots</string>
     <string name="MageArmor_ACSpecial">GESMOLTEN AARDE</string>
-    <string name="MageArmor_Desc">Als een magi\u00ebr deze prachtige robe draagt, kan hij de spreuk \u0027Gemolten Aarde\u0027 spreken: alle vijanden in zijn zichtveld worden in brand gestoken en onbewegelijk gemaakt.</string>
+    <string name="MageArmor_Desc">Als een magiër deze prachtige robe draagt, kan hij de spreuk \'Gemolten Aarde\' spreken: alle vijanden in zijn zichtveld worden in brand gestoken en onbewegelijk gemaakt.</string>
     <string name="MageArmor_Name">magiër\'s robe</string>
     <string name="MageArmor_NotMage">Alleen magiërs kunnen dit harnas gebruiken!</string>
     <string name="MagicArrow_Info">Goede oude magische pijl, de juiste keuze als je geen pijlen meer hebt.</string>
@@ -2607,32 +2607,8 @@
     <string name="Weightstone_WndChoice">Hoe wil je je {0} balanceren?</string>
     <string name="Weightstone_WndSpeed">Voor snelheid</string>
     <string name="Welcome_Ok">Oké!</string>
-    <string name="Welcome_Text_30_1">remix.30.1
-
-    - Spel:
-
-    -- Gnoll-subklassen!
-
-    -- Slakken!
-
-    -- Voortgang Chaos-items ongemakkelijk gemaakt.
-
-    -- Manadrank is nu een gewone drank.
-
-    -- Prestaties nu ook behaalbaar in officiële DLC\'s (maar niet in mods).
-
-    - Fouten gecorrigeerd</string>
-    <string name="Welcome_Text_31_0">remix.31.0
-
-- Gameplay:
-
--- Optionele Isometrische Modus!
-
-- Modden:
-
--- Aanpasbare Level-objecten
-
-- Bugs opgelost</string>
+    <string name="Welcome_Text_30_1">remix.30.1\n\n    - Spel:\n\n    -- Gnoll-subklassen!\n\n    -- Slakken!\n\n    -- Voortgang Chaos-items ongemakkelijk gemaakt.\n\n    -- Manadrank is nu een gewone drank.\n\n    -- Prestaties nu ook behaalbaar in officiële DLC\'s (maar niet in mods).\n\n    - Fouten gecorrigeerd</string>
+    <string name="Welcome_Text_31_0">remix.31.0\n\n- Gameplay:\n\n-- Optionele Isometrische Modus!\n\n- Modden:\n\n-- Aanpasbare Level-objecten\n\n- Bugs opgelost</string>
     <string name="Welcome_Text_31_1">    remix.31.1\n\n    - Gameplay:\n\n    -- Nieuwe aanpassingen!\n\n    -- Nieuwe spinsoort!\n\n    -- Psi-Spin versterkt nu andere spinnen in plaats van de Held te verzwakken.\n\n    - Fouten gecorrigeerd\n</string>
     <string name="Welcome_Text_32">    remix.32\n\n    - Gameplay:\n\n    -- Mobs en Huisdieren krijgen nu ervaring en niveaus\n\n    -- Chaos Schild\n\n    -- Kampioenen\n\n    -- Yog strijd opnieuw gebalanceerd\n\n    -- Balans aanpassingen\n\n    - UX:\n\n    -- Gedetailleerde Held en Mobs statistieken\n\n    -- Beter Aanpassingen interface\n\n    -- Soepele camera\n\n    - Modding:\n\n    -- Aangepaste animaties\n\n    -- Aangepaste Scripts voor ingebouwde Mobs\n\n    -- Gloed voor Mobs\n\n    - Bugs opgelost\n    </string>
     <string name="Welcome_Text_32_1">    remix.32.1\n\n    - Gameplay:\n\n    -- Pesten Dokter questlijn\n\n    -- Lichamen van monsters nu enigszins bruikbare items\n\n    -- Betere huisdierenbesturing\n\n    - UX:\n\n    -- Verbeterd beheer van saves\n\n    - Modding:\n\n    -- Lokale mod installatiemethoden\n\n    -- Aangepaste items kunnen nu acties uitvoeren terwijl ze in stapels liggen\n\n    - Bugs opgelost\n\n    </string>
