@@ -126,9 +126,11 @@ def xml_unescape(body):
 def splice(xml_bytes, changes):
     """Apply {name: new_text | None(remove)} to the xml; every untouched
     entry stays byte-identical. New keys go in sorted position with the
-    file's own indent."""
+    file's own indent. Expat spans are BYTE offsets, so all splicing is done
+    on bytes; decoding a multi-byte file and slicing it by byte offsets
+    corrupts every entry after the first non-ASCII character."""
     spans = parse_spans(xml_bytes)
-    text = xml_bytes.decode("utf-8")
+    data = xml_bytes
     ops = []
     for name, body in changes.items():
         if name in spans:
@@ -136,14 +138,16 @@ def splice(xml_bytes, changes):
     ops.sort(key=lambda o: o[0][0], reverse=True)
     for (s, e), name, body in ops:
         if body is None:
-            ls = text.rfind("\n", 0, s)
-            text = text[:ls] + text[e:]
+            ls = data.rfind(b"\n", 0, s)
+            data = data[:ls] + data[e:]
         else:
-            # text[:s] keeps the line's original indent byte-identical
-            text = text[:s] + entry_text(name, body, "") + text[e:]
+            # data[:s] keeps the line's original indent byte-identical
+            data = (data[:s] + entry_text(name, body, "").encode("utf-8")
+                    + data[e:])
     inserts = sorted((n, b) for n, b in changes.items()
                      if b is not None and n not in spans)
     if inserts:
+        text = data.decode("utf-8")
         lines = text.split("\n")
         line_of = {}
         indent = "    "
@@ -170,8 +174,8 @@ def splice(xml_bytes, changes):
                 m = ENTRY_RE.match(ln)
                 if m:
                     line_of.setdefault(m.group("name"), i)
-        text = "\n".join(lines)
-    return text.encode("utf-8")
+        data = "\n".join(lines).encode("utf-8")
+    return data
 
 
 # ---------------------------------------------------------------- gates

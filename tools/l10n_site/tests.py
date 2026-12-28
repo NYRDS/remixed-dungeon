@@ -1139,6 +1139,25 @@ def main():
               out_xml)
         check("exporter: None removes the entry from xml",
               b'name="Drop"' not in out_xml and b'name="Keep"' in out_xml, out_xml)
+        utf8_xml = ('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                    '    <string name="Before">Привет — café</string>\n'
+                    '    <string name="Change">старое — значение</string>\n'
+                    '    <string name="Drop">удалить</string>\n'
+                    '    <string name="After">日本語</string>\n'
+                    '</resources>\n').encode("utf-8")
+        utf8_out = exp_mod.splice(utf8_xml, {
+            "Change": "новое — значение", "Drop": None})
+        import xml.etree.ElementTree as ET
+        try:
+            root = ET.fromstring(utf8_out)
+            got = {e.get("name"): e.text for e in root.findall("string")}
+        except Exception as ex:  # noqa: BLE001
+            got = {"__error__": str(ex)}
+        check("exporter: utf-8 entries before/after splice stay intact",
+              got.get("Before") == "Привет — café"
+              and got.get("Change") == "новое — значение"
+              and got.get("After") == "日本語"
+              and "Drop" not in got, (utf8_out[:300], got))
         st, _, body = get(port, "/api/export", {"lang": "de", "format": "json"})
         ex = json.loads(body)["strings"]
         check("export carries accepted state", ex.get("Sample_Plain") ==
