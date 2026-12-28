@@ -499,11 +499,11 @@ Downstream nothing changes: `make_json.py`, `min_locale.py` and the CI
 locales read the XML in git as they do today. The beta line keeps getting
 its backfills from master with the existing merge recipe.
 
-**The bots.** The l10n loops stop committing strings to git and call
-`propose` and `vote` instead; their code commits are unaffected. The switch
-is staged: the exporter runs dry for a week (diffing what it would commit
-against what the bots commit), then goes live, then the loops are pointed at
-the API. During the dry run the loops keep their direct commits.
+**The bots.** The l10n loops submit through the site API (`/api/work` ->
+`/api/unit` -> `/api/propose`, with `dry_run=1` first) using an identity token
+from `L10N_TOKEN`; they no longer edit or commit strings to git. Their
+wiki/code commits are unaffected, and the site exporter remains the only
+writer of accepted strings into `values*/strings_all.xml`.
 
 **Initial load (bd 3w6j.6).** The importer loads the current state of all 22
 locales and rebuilds every key's history from `git log -p`, so each past

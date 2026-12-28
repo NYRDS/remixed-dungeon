@@ -36,6 +36,12 @@ SLEEP_SECONDS="${SLEEP_SECONDS:-3600}"
 LOG_FILE="${LOG_FILE:-$HOME/.hermes/logs/hermes_maintenance.log}"   # outside the repo: must survive repo-side resets and cleans
 LEARN_EVERY="${LEARN_EVERY:-12}"    # run a skill/memory consolidation every N maintenance iterations
 
+# l10n.nyrds.net identity token: export L10N_TOKEN, or put it in ~/.config/l10n/token (chmod 600).
+if [ -z "${L10N_TOKEN:-}" ] && [ -r "${HOME}/.config/l10n/token" ]; then
+    L10N_TOKEN="$(tr -d '\r\n' < "${HOME}/.config/l10n/token")"
+fi
+export L10N_TOKEN="${L10N_TOKEN:-}"
+
 WIKI_LANGS="en, ru, es, fr, de, it, pl, pt-rBR, ja, ko, zh-rCN, zh-rTW, uk, hu, tr, el, in, ms, nl, vi, ar, he"
 
 cat > "$PROMPT_DIR/wiki.txt" <<EOF
@@ -45,19 +51,7 @@ EOF
 
 cat > "$PROMPT_DIR/translation.txt" <<EOF
 For tool usage in this task: shell commands run through the \`terminal\` tool (there is no \`bash\` tool); file edits via \`patch\` always require the explicit \`path\` argument.
-Read @docs/TRANSLATION_TASK.md, pull repo master, identify a few random missing strings in random languages (use tools/select_random_missing_string.py — it only offers work the locale's grammar can carry), find their context using tools/find_string_usage.py, translate them properly based on the English reference and code context, add translations to the appropriate strings_all.xml files using tools/insert_translated_string.py, verify consistency with existing translations, also select a few random strings and ensure consistency among all languages.
-Language aware text (NLG) rules — read the "Slot Templates and NLG Keys" section of TRANSLATION_TASK.md before writing anything:
-- a translation of a slot template ({0}, {1:obj}, {0:#Nlg_Points}) keeps exactly the same slot indices and plural-family names; never convert a template to printf %n$ or back; slot order is free, roles are grammar and are never reworded;
-- never hand-write generated keys: Nlg_<Family>_<category> plural families (python3 tools/nlg_migrate_templates.py . generates them), <Kind>_Gender tokens, legacy <base>_0/_1/_2 arrays;
-- <Kind>_Name_<Role> stored forms and <base>_p2/_m/_f/_n agreement variants are written only through the guided paths (insert_translated_string.py --nlg-forms / --nlg-agreement) — never machine-translate the English name into a stored form;
-- the tool prints the instruction for the key family it selected — follow it.
-Before committing, run these gates in order and DO NOT push if any fails:
-  python3 tools/lint_lua_format.py
-  python3 tools/nlg_migrate_templates.py . --check
-  python3 tools/nlg_forms.py --check
-  python3 tools/validate_translations.py . (run --auto-fix first if it reports escape issues)
-  tools/l10n_smoke/L10nSmoke (javac -d /tmp/l10n_smoke_cls tools/l10n_smoke/L10nSmoke.java && java -cp /tmp/l10n_smoke_cls L10nSmoke RemixedDungeon/src/main/res) if a JDK is present
-Commit your changes and push. Focus on maintaining consistency with existing translations, proper grammar, cultural appropriateness for target languages, and proper string formatting following Android XML standards.
+Read @docs/TRANSLATION_TASK.md, pull repo master for code context, and use the l10n.nyrds.net site as the source of truth. All translation writes go through the site API: do NOT edit RemixedDungeon/src/main/res/values-*/strings_all.xml or any XML file, do NOT use tools/insert_translated_string.py, and do NOT commit or push translation changes (the site exporter writes accepted translations to git). Authenticate with the agent identity token from the L10N_TOKEN environment variable in the X-L10n-Token header; never print, log or commit the token. If L10N_TOKEN is empty, stop and report it. Base URL: https://l10n.nyrds.net; if a response stalls on the direct path, retry with https_proxy and http_proxy set to http://192.168.55.75:3128. Pick 1-2 random non-English target locales and a few missing units (3-6 total) from GET /api/work?lang=<locale>&status=missing&limit=50&ref=ru; skip units with pending > 0 and do not duplicate existing proposals. For each unit read GET /api/unit?key=<key>&lang=<locale>&ref=ru for source, reference, usage, game context, rendered samples, budget and existing variants; keep all printf placeholders and slot-template {n} / {n:#Family} placeholders and plural-family names, never convert a template to printf or back, and follow the key-family rules in TRANSLATION_TASK.md; for stored forms use mode=stored_form and for agreement variants mode=agreement (never machine-translate a stored form from English); propose a gender token only when AGENTS.md says an override is needed and never guess. Preview every candidate with GET /api/propose?key=<key>&lang=<locale>&text=<urlencoded>&ref_lang=ru&kind=edit&dry_run=1&request_id=<unique> (use curl -G --data-urlencode for text; dry_run=1 is free and returns errors, warnings and budget). Iterate until the dry-run report is clean, then submit the same URL without dry_run=1 with the same request_id. A clean edit from a vetted identity is accepted on save; a pending identity proposal waits in moderation. If dry_run reports duplicate_of or existing variants, do not re-propose: report it. Also spot-check a few existing translations across locales with /api/search or /api/tm for consistency and report issues. Respect the propose rate limit (30 real submits/hour); stop on 429. Report the units translated, dry-run verdicts, stored status, rate.remaining and anything skipped; do not commit or push. Focus on maintaining consistency with existing translations, proper grammar, cultural appropriateness and avoiding duplicate work.
 EOF
 
 cat > "$PROMPT_DIR/learn.txt" <<EOF
@@ -214,35 +208,34 @@ while true; do
     else
         log "$TASK_NAME completed successfully"
 
-        if [[ -n $(git -C "$REPO_ROOT" status --porcelain) ]]; then
-            log "Changes detected, committing..."
-
-            if [ $TASK_CHOICE -eq 0 ]; then
+        if [ $TASK_CHOICE -eq 0 ]; then
+            if [[ -n $(git -C "$REPO_ROOT" status --porcelain) ]]; then
+                log "Changes detected, committing..."
                 git -C "$REPO_ROOT" add wiki-data/
                 git -C "$REPO_ROOT" add RemixedDungeon/src/main/java/ 2>/dev/null || true
                 git -C "$REPO_ROOT" add tools/py-tools/ 2>/dev/null || true
                 git -C "$REPO_ROOT" add docs/ 2>/dev/null || true
                 COMMIT_MSG="Auto-wiki: Update wiki pages based on maintenance iteration"
-            else
-                git -C "$REPO_ROOT" add RemixedDungeon/src/main/res/values-*/strings_all.xml
-                COMMIT_MSG="Auto-translation: Add missing string translations"
-            fi
+                git -C "$REPO_ROOT" commit -m "$COMMIT_MSG
 
-            git -C "$REPO_ROOT" commit -m "$COMMIT_MSG
-
-Automated commit to $([ $TASK_CHOICE -eq 0 ] && echo 'update wiki pages' || echo 'add missing translations') identified during iteration."
-
-            if git -C "$REPO_ROOT" pull --rebase -q; then
-                if git -C "$REPO_ROOT" push origin HEAD; then
-                    log "$TASK_NAME changes committed and pushed successfully"
+Automated commit to update wiki pages identified during iteration."
+                if git -C "$REPO_ROOT" pull --rebase -q; then
+                    if git -C "$REPO_ROOT" push origin HEAD; then
+                        log "$TASK_NAME changes committed and pushed successfully"
+                    else
+                        log "Failed to push wiki changes"
+                    fi
                 else
-                    log "Failed to push $([ $TASK_CHOICE -eq 0 ] && echo 'wiki' || echo 'translation') changes"
+                    log "Rebase against origin failed; leaving changes committed locally"
                 fi
             else
-                log "Rebase against origin failed; leaving changes committed locally"
+                log "No changes detected after $TASK_NAME iteration"
             fi
         else
-            log "No changes detected after $([ $TASK_CHOICE -eq 0 ] && echo 'wiki' || echo 'translation') iteration"
+            log "Translation task writes go to l10n.nyrds.net; no git commit or push"
+            if [[ -n $(git -C "$REPO_ROOT" status --porcelain) ]]; then
+                log "WARNING: translation task left unexpected repo changes; they were not committed"
+            fi
         fi
     fi
 

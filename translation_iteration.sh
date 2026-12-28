@@ -3,7 +3,13 @@
 # Script to perform timed runs for translation tasks with 1-hour sleep intervals
 
 # Hardcoded command to run
-COMMAND="qwen -y 'read @docs/TRANSLATION_TASK.md, pull repo master, identify few random missing strings in random languages (use tools/select_random_missing_string.py), find their context using tools/find_string_usage.py, translate them properly based on English reference and code context, add translations to appropriate strings_all.xml files, verify consistency with existing translations, also select few random strings and ensure it consistency among all languages. Language aware text (NLG) rules: translations of slot templates ({0}, {1:obj}, {0:#Family}) keep the same slot indices and family names, never convert a template to printf or back; never hand-write Nlg_* plural families, <Kind>_Gender tokens, legacy <base>_0/_1/_2 arrays, <Kind>_Name_<Role> stored forms or <base>_p2/_m/_f/_n variants — the stored forms and agreement variants go through insert_translated_string.py --nlg-forms / --nlg-agreement only; follow the per-family instruction the selector prints. Before committing run and satisfy: python3 tools/lint_lua_format.py && python3 tools/nlg_migrate_templates.py . --check && python3 tools/nlg_forms.py --check && python3 tools/validate_translations.py . — do NOT commit or push if any fails. Commit your changes, push it. Focus on maintaining consistency with existing translations, proper grammar, and cultural appropriateness for target languages.'"
+COMMAND="qwen -y 'Read @docs/TRANSLATION_TASK.md, pull repo master for code context, and use the l10n.nyrds.net site as the source of truth. All translation writes go through the site API: do NOT edit RemixedDungeon/src/main/res/values-*/strings_all.xml or any XML file, do NOT use tools/insert_translated_string.py, and do NOT commit or push translation changes (the site exporter writes accepted translations to git). Authenticate with the agent identity token from the L10N_TOKEN environment variable in the X-L10n-Token header; never print, log or commit the token. If L10N_TOKEN is empty, stop and report it. Base URL: https://l10n.nyrds.net; if a response stalls on the direct path, retry with https_proxy and http_proxy set to http://192.168.55.75:3128. Pick 1-2 random non-English target locales and a few missing units (3-6 total) from GET /api/work?lang=<locale>&status=missing&limit=50&ref=ru; skip units with pending > 0 and do not duplicate existing proposals. For each unit read GET /api/unit?key=<key>&lang=<locale>&ref=ru for source, reference, usage, game context, rendered samples, budget and existing variants; keep all printf placeholders and slot-template {n} / {n:#Family} placeholders and plural-family names, never convert a template to printf or back, and follow the key-family rules in TRANSLATION_TASK.md; for stored forms use mode=stored_form and for agreement variants mode=agreement (never machine-translate a stored form from English); propose a gender token only when AGENTS.md says an override is needed and never guess. Preview every candidate with GET /api/propose?key=<key>&lang=<locale>&text=<urlencoded>&ref_lang=ru&kind=edit&dry_run=1&request_id=<unique> (use curl -G --data-urlencode for text; dry_run=1 is free and returns errors, warnings and budget). Iterate until the dry-run report is clean, then submit the same URL without dry_run=1 with the same request_id. A clean edit from a vetted identity is accepted on save; a pending identity proposal waits in moderation. If dry_run reports duplicate_of or existing variants, do not re-propose: report it. Also spot-check a few existing translations across locales with /api/search or /api/tm for consistency and report issues. Respect the propose rate limit (30 real submits/hour); stop on 429. Report the units translated, dry-run verdicts, stored status, rate.remaining and anything skipped; do not commit or push. Focus on maintaining consistency with existing translations, proper grammar, cultural appropriateness and avoiding duplicate work.'"
+
+# l10n.nyrds.net identity token: export L10N_TOKEN, or put it in ~/.config/l10n/token (chmod 600).
+if [ -z "${L10N_TOKEN:-}" ] && [ -r "${HOME}/.config/l10n/token" ]; then
+    L10N_TOKEN="$(tr -d '\r\n' < "${HOME}/.config/l10n/token")"
+fi
+export L10N_TOKEN="${L10N_TOKEN:-}"
 
 echo "Will run the translation command, sleep for 1 hour, and repeat indefinitely."
 echo "Press Ctrl+C to stop."
@@ -23,31 +29,7 @@ while true; do
     if [ $CMD_STATUS -ne 0 ]; then
         echo "[$(date)] Command failed with exit status: $CMD_STATUS"
     else
-        echo "[$(date)] Translation command completed successfully"
-        
-        # Check for changes in git
-        if [[ -n $(git status --porcelain) ]]; then
-            echo "[$(date)] Changes detected, committing..."
-
-            # Add all changes to localization files
-            git add RemixedDungeon/src/main/res/values-*/strings_all.xml
-
-            # Commit with a descriptive message
-            git commit -m "Auto-translation: Add missing string translations
-
-            Automated commit to add missing translations identified during iteration."
-
-            # Push changes to the current branch
-            git push origin HEAD
-
-            if [ $? -eq 0 ]; then
-                echo "[$(date)] Translation changes committed and pushed successfully"
-            else
-                echo "[$(date)] Failed to push translation changes"
-            fi
-        else
-            echo "[$(date)] No changes detected after translation iteration"
-        fi
+        echo "[$(date)] Translation command completed successfully (writes went to l10n.nyrds.net; nothing to commit)"
     fi
 
     echo "[$(date)] Sleeping for 1 hour (3600 seconds)..."

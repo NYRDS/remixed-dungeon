@@ -7,7 +7,13 @@
 SAMPLE=${SAMPLE:-12}
 
 # Hardcoded command to run
-COMMAND="qwen -y 'read @docs/TRANSLATION_TASK.md (section: Slot Templates and NLG Keys) and @docs/nlg-language-aware-text.md (sections: Where a form comes from, Data). Pull repo master. Run: python3 tools/nlg_gap_list.py --sample $SAMPLE — it prints a random sample of missing grammatical forms (language, role, kind, the localized name, the English name, the gender token). Work through the sample one row at a time. For each row decide the grammatical gender of the LOCALIZED name by the grammar of that language as a native speaker would - never from the gender token column, it is the English-biased token the other locales copy and it disagrees with the translated word in roughly one name in six. Then write the form: Indef = the noun phrase WITH its indefinite article (de ein/eine, fr un/une, es un/una, it un/uno/una, pt-rBR um/uma, nl een/een, el μια/ένας/ένα without a capital unless the name starts the phrase); Dat = the dative noun phrase with its article (de im/der, einem/einer); Gen = the genitive of the name (ru/uk/pl: -а/-я/-у, -a/-i/-u, Polish case endings). Insert ONLY through the guided path: python3 tools/insert_translated_string.py <lang> <Kind>_Name_<Role> \"<form>\" --nlg-forms — read the context it prints (same-locale examples of that role), never edit strings_all.xml by hand for these keys. Skip and move on when: the value equals the plain name (the tool refuses it - that language does not distinguish the form there), the name is a proper name or a title, or you are not sure of the gender - an unsure guess is worse than a gap, the runtime falls back to the nominative. Never touch: Nlg_* plural families, <Kind>_Gender tokens, legacy <base>_0/_1/_2 arrays, <base>_p2/_m/_f/_n variants, slot templates. Before committing run and satisfy: python3 tools/lint_lua_format.py && python3 tools/nlg_migrate_templates.py . --check && python3 tools/nlg_forms.py --check && python3 tools/validate_translations.py . — do NOT commit or push if any fails. Commit your changes, push it. Report the rows filled and the rows skipped with the reason.'"
+COMMAND="qwen -y 'Read @docs/TRANSLATION_TASK.md (Slot Templates and NLG Keys) and @docs/nlg-language-aware-text.md (Where a form comes from, Data), pull repo master for code context, and use the l10n.nyrds.net site as the source of truth. All translation writes go through the site API: do NOT edit RemixedDungeon/src/main/res/values-*/strings_all.xml or any XML file, do NOT use tools/insert_translated_string.py, and do NOT commit or push translation changes (the site exporter writes accepted translations to git). Authenticate with the agent identity token from the L10N_TOKEN environment variable in the X-L10n-Token header; never print, log or commit the token. If L10N_TOKEN is empty, stop and report it. Base URL: https://l10n.nyrds.net; if a response stalls on the direct path, retry with https_proxy and http_proxy set to http://192.168.55.75:3128. Pick a few missing stored-form or agreement-variant units from GET /api/work?lang=<locale>&status=missing&family=stored_form&limit=50&ref=ru and family=agreement_variant; skip units with pending > 0. For each unit read GET /api/unit?key=<key>&lang=<locale>&ref=ru and read the guided context: localized name, gender token, role meaning, same-locale examples, base sentence and suffix help. Decide the grammatical gender of the LOCALIZED name by the language grammar, never from the English-biased gender token column; skip and report when unsure, when the name is a proper name or title, or when the form equals the nominative. For stored forms submit with mode=stored_form; for agreement variants submit with mode=agreement and never copy the base sentence; never machine-translate a stored form from English. Never touch generated Nlg_* plural families, <Kind>_Gender tokens, legacy <base>_0/_1/_2 arrays or slot templates in this task. Preview every candidate with GET /api/propose?key=<key>&lang=<locale>&text=<urlencoded>&ref_lang=ru&kind=edit&mode=<stored_form|agreement>&dry_run=1&request_id=<unique> (use curl -G --data-urlencode for text; dry_run=1 is free and returns errors, warnings and budget). Iterate until the dry-run report is clean, then submit the same URL without dry_run=1 with the same request_id. A clean edit from a vetted identity is accepted on save; a pending identity proposal waits in moderation. If dry_run reports duplicate_of or existing variants, do not re-propose: report it. Respect the propose rate limit (30 real submits/hour); stop on 429. Report the rows filled, dry-run verdicts, stored status, rate.remaining and the rows skipped with the reason; do not commit or push.'"
+
+# l10n.nyrds.net identity token: export L10N_TOKEN, or put it in ~/.config/l10n/token (chmod 600).
+if [ -z "${L10N_TOKEN:-}" ] && [ -r "${HOME}/.config/l10n/token" ]; then
+    L10N_TOKEN="$(tr -d '\r\n' < "${HOME}/.config/l10n/token")"
+fi
+export L10N_TOKEN="${L10N_TOKEN:-}"
 
 echo "Will run the NLG gap-fill command, sleep for 1 hour, and repeat indefinitely."
 echo "Press Ctrl+C to stop."
@@ -17,7 +23,6 @@ while true; do
     # Print current time and run the command
     git pull --rebase
 
-    echo "[$(date)] Remaining gaps: $(python3 tools/nlg_gap_list.py | head -1)"
     echo "[$(date)] Running NLG gap-fill command"
     eval 'time $COMMAND'
 
@@ -28,28 +33,11 @@ while true; do
     else
         echo "[$(date)] NLG gap-fill command completed successfully"
 
-        # Check for changes in git
+        # Translation writes go to l10n.nyrds.net; nothing to commit here.
         if [[ -n $(git status --porcelain -- RemixedDungeon/src/main/res) ]]; then
-            echo "[$(date)] Changes detected, committing..."
-
-            # Add all localization files
-            git add RemixedDungeon/src/main/res/values-*/strings_all.xml
-
-            # Commit with a descriptive message
-            git commit -m "l10n(nlg): grammatical forms for kinds that had none
-
-            Automated commit of the NLG gap-fill iteration (tools/nlg_gap_list.py sample)."
-
-            # Push the current branch
-            git push origin HEAD
-
-            if [ $? -eq 0 ]; then
-                echo "[$(date)] NLG forms committed and pushed successfully"
-            else
-                echo "[$(date)] Failed to push NLG forms"
-            fi
+            echo "[$(date)] WARNING: unexpected repo changes after NLG gap-fill; not committing"
         else
-            echo "[$(date)] No changes detected after NLG gap-fill iteration"
+            echo "[$(date)] NLG gap-fill completed (writes went to l10n.nyrds.net)"
         fi
     fi
 

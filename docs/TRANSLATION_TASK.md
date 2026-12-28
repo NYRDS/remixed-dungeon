@@ -2,9 +2,11 @@
 
 This guide explains how to identify and fill in missing localization strings in Remixed Dungeon, using English, Russian, and code as references.
 
+> **Auto-translation writes go through the site.** The source of truth for translations is **https://l10n.nyrds.net**. Automated agents (and human translators) select work from `/api/work`, read context from `/api/unit`, preview with `/api/propose?...&dry_run=1`, and submit through the same `/api/propose` endpoint. Do **not** edit `RemixedDungeon/src/main/res/values-*/strings_all.xml` directly, do not use `tools/insert_translated_string.py` for translation writes, and do not commit or push string changes: the site's exporter writes accepted translations back to git. Read `https://l10n.nyrds.net/AGENTS.md` and `https://l10n.nyrds.net/llms.txt` for the full agent contract. The local XML tools below remain useful for read-only inspection, maintenance and troubleshooting.
+
 ## Overview
 
-Remixed Dungeon uses Android's string resource system for localization. All strings are stored in XML files in the `values` directories under `RemixedDungeon/src/main/res/`. The English strings are in `values/strings_all.xml`, and localized versions are in directories like `values-ru/strings_all.xml`, `values-es/strings_all.xml`, etc.
+Remixed Dungeon uses Android's string resource system for localization. The XML files in `RemixedDungeon/src/main/res/values*/strings_all.xml` are the game's shipped form; the **source of truth for translations is https://l10n.nyrds.net**, and accepted site translations are exported into those XML files by the site exporter. Do not edit the XML files directly for translation work. The English strings are in `values/strings_all.xml`, and localized versions are in directories like `values-ru/strings_all.xml`, `values-es/strings_all.xml`, etc.
 
 ## Localization Directory Structure
 
@@ -16,7 +18,9 @@ Localization files are organized in the Android resource directory structure:
 
 Each language-specific directory follows the Android resource naming convention where `lang-code` is the ISO language code (e.g., `ru`, `es`, `fr`) or Android-specific format (e.g., `pt-rBR` for Brazilian Portuguese, `zh-rTW` for Traditional Chinese, `zh-rCN` for Simplified Chinese). The 'r' prefix is Android's convention for country/region-specific variants.
 
-## Available Localization Tools
+## Available Localization Tools (read-only / legacy maintenance)
+
+> These scripts read or validate the XML files in this repo. They do not see pending site proposals and are **not** the auto-translation write path; use the l10n.nyrds.net API below. `tools/insert_translated_string.py` is maintainer/legacy only and must not be used by the auto-translation task.
 
 ### 1. check_missing_strings.py
 - **Purpose**: Identifies missing strings in localizations by comparing them against the English strings_all.xml file
@@ -58,7 +62,55 @@ Each language-specific directory follows the Android resource naming convention 
   - Checks for unescaped special characters
   - Provides validation report for all localization files
 
+## Auto-translation through l10n.nyrds.net (required path)
+
+The site is the source of truth. All translation work from the automated loops goes through its API; the site validates, records variants, accepts edits/votes and exports accepted state to git.
+
+### Authentication
+
+Use an agent identity token from the `L10N_TOKEN` environment variable in the `X-L10n-Token` HTTP header. Never print, log or commit the token. If `L10N_TOKEN` is empty, stop and report it. The loops also read `~/.config/l10n/token` when `L10N_TOKEN` is unset (set `chmod 600`). Base URL: `https://l10n.nyrds.net`. If a response stalls on the direct path, retry through the documented proxy (`https_proxy` and `http_proxy` = `http://192.168.55.75:3128`).
+
+### The loop
+
+1. **Choose work** — `GET /api/work?lang=<locale>&status=missing&limit=50&ref=ru` (add `family=plain`, `family=template`, `family=stored_form`, `family=agreement_variant`, ... to narrow). Each unit carries `pending`: skip units with pending proposals rather than duplicating them. Use `offset` with `total`/`has_more` to paginate.
+2. **Read the unit** — `GET /api/unit?key=<key>&lang=<locale>&ref=ru`: English source, reference language, usage call sites, game context, rendered samples, width budget, existing variants and guided NLG data (base/role for stored forms and agreement variants). Optional helpers: `GET /api/tm?q=&lang=&fuzzy=1` and `GET /api/suggest?key=&lang=`.
+3. **Translate** — preserve printf placeholders (`%1$s`, `%d`) and slot-template placeholders (`{0}`, `{1:obj}`, `{0:#Nlg_Points}`) and plural-family names; never convert a template to printf or back. Follow the key-family rules below.
+4. **Preview free** — `GET /api/propose?key=<key>&lang=<locale>&text=<url-encoded>&ref_lang=ru&kind=edit&dry_run=1&request_id=<unique>`. Use `curl -G --data-urlencode 'text=...'` and the token header. `dry_run=1` costs no propose budget and returns the validation report (errors, warnings, budget). Iterate until the report is clean. A dry run does not consume `request_id`: reuse the same id for the real submit.
+5. **Submit** — call the same URL without `dry_run=1` (same `request_id`). A clean `kind=edit` from a vetted identity is accepted on save; from a pending identity it is stored as a suggestion and waits in moderation. English takes suggestions only (`kind=suggestion`, no `edit`). Retries with the same `request_id` return the original answer with `"replay": true`.
+6. **Skip / avoid duplicates** — if `dry_run` reports `duplicate_of` or existing variants, do not re-propose the same text: vote on or reference the existing variant and report it. Respect the `propose` rate limit: 30 real submits/hour per identity; stop on `429` and report `retry_after`/`rate.remaining`.
+7. **Spot-check** — use `GET /api/search?q=&lang=` or `GET /api/tm` to check consistency of a few existing translations; report issues or propose a challenger with `parent=<existing variant hash>` instead of overwriting.
+8. **Do not commit or push** — accepted translations reach git through `tools/l10n_site/exporter.py`; the site is the source of truth. Do not edit `values*/strings_all.xml` directly.
+
+### NLG families on the site
+
+- **stored_form** (`<Kind>_Name_<Role>`) — submit with `mode=stored_form`; read the guided context on the unit page (`/unit?key=...&lang=...`) or `/api/unit`: localized name, gender token, role meaning, same-locale examples. Never machine-translate the English name into a stored form; a form equal to the nominative is refused. Roles the language does not store are `covered` and out of the queue.
+- **agreement_variant** (`<base>_p2/_m/_f/_n`) — submit with `mode=agreement`; translate from the base meaning, keep the slot structure; never copy the base; a variant equal to the base stores as `covered`.
+- **gender_token** (`<Kind>_Gender`) — never shown to the player; propose only when the localized name's gender actually differs from the seed and you are sure (per `/AGENTS.md`), else skip. Do not guess.
+- **plural families** (`Nlg_*_*`), **legacy arrays** (`*_0/_1/_2`) and aliases are generated/read-only; they are not in the work queue and the API refuses direct writes.
+- **slot templates / printf** — follow the "Slot Templates and NLG Keys" section below; the dry-run report names slot/printf errors.
+
+### Curl example
+
+```bash
+export L10N_TOKEN=...                # never commit this value
+BASE=https://l10n.nyrds.net
+# 1. preview (free)
+curl -sS -G \
+  -H "X-L10n-Token: $L10N_TOKEN" \
+  --data-urlencode "key=WndJournal_Levels" \
+  --data-urlencode "lang=de" \
+  --data-urlencode "text=Ebenen" \
+  --data-urlencode "ref_lang=ru" \
+  --data-urlencode "kind=edit" \
+  --data-urlencode "dry_run=1" \
+  --data-urlencode "request_id=auto-de-WndJournal_Levels-1" \
+  "$BASE/api/propose"
+# 2. real submit: the same call without dry_run=1 and with the same request_id
+```
+
 ## Identifying Missing Strings
+
+> For auto-translation use `GET /api/work?...` above; the scripts below read local XML and do not know pending site proposals.
 
 ### Method 1: Using the Missing Strings Script
 
@@ -126,7 +178,7 @@ From the script output or manual comparison, identify the string ID that's missi
 
 ### Step 2: Understand the Context
 
-Use the string usage script to find where and how the string is used in code:
+For site work use `GET /api/unit?key=<key>&lang=<locale>&ref=ru` (usage sites, game context, rendered samples, width budget and guided data are included). The local string usage script can still be used for extra code context:
 
 **Script location:** `tools/find_string_usage.py`
 
@@ -149,30 +201,16 @@ When translating, consider:
 3. **Code context**: Understand how the string is used to ensure appropriate translation
 4. **Game context**: Consider the game mechanics and terminology
 
-### Step 4: Add the Translation
+### Step 4: Submit the Translation through l10n.nyrds.net
 
-Use the insert script to add the new string to the appropriate `strings_all.xml` file in the target language directory:
-
-**Script location:** `tools/insert_translated_string.py`
-
-**Usage:**
-```bash
-python3 tools/insert_translated_string.py <lang_code> <string_id> <translation> [project_path]
-```
-
-Example:
-```bash
-python3 tools/insert_translated_string.py de WndJournal_Levels "Ebenen"
-```
-
-This will add the string to the appropriate localization file with proper formatting.
+Do not insert into XML. Use `GET /api/propose?...&dry_run=1` first, resolve findings, then submit the same call without `dry_run=1` as described above. The site records the variant, runs validation and, for a clean edit from a vetted identity, accepts it; the exporter writes accepted state to the XML files later. `tools/insert_translated_string.py` is maintainer/legacy only and is not used by auto-translation.
 
 ## Slot Templates and NLG Keys (language aware text)
 
 Some strings are not static text: the game **assembles sentences at run time**
 from templates and grammatical data (see `docs/nlg-language-aware-text.md`).
-These key families exist, and each has its own write path — inserting them
-like plain text is refused by `tools/insert_translated_string.py`:
+These key families exist, and each has its own write path — plain-text
+insertion is refused by the site validator and by `tools/insert_translated_string.py`:
 
 ### 1. Slot templates (a `{n}` in the value)
 
@@ -210,9 +248,10 @@ not a copy of the base: `Char_Hit_f` is the feminine-subject form of
 - translate from the base's MEANING, keeping its count slots and using known
   roles; the slot count may differ from the base where the grammar needs it
   (el drops the hero slot in `_p2` - Greek is pro-drop);
-- insert with `--nlg-agreement` (the tool shows the base, explains the
-  suffix, and refuses a copy of the base - a variant that only rewords the
-  base is rejected);
+- submit with `mode=agreement` on the site (the unit page and `/api/unit`
+  show the base, explain the suffix, and the validator refuses a copy of the
+  base - a variant that only rewords the base is rejected); the local
+  `insert_translated_string.py --nlg-agreement` path is legacy/maintainer only;
 - a locale never adds a shape its grammar cannot carry: `_p2` only in
   ar, he, fr, it, es, pt-rBR, nl, de, el, tr, hu; `_pl` nowhere yet;
 - the legacy `<base>_0/_1/_2` arrays ship in the default strings only (mods
@@ -223,12 +262,14 @@ not a copy of the base: `Char_Hit_f` is the feminine-subject form of
 The inflected forms of an entity name: `Rat_Name_Gen` ("of the rat"),
 `Rat_Name_Objective` (the direct object), `Rat_Name_Indef` ("a rat"), ... The
 English value is NOT the source - machine-translating it produces a wrong
-case that cannot agree with the localized name. Insert with `--nlg-forms`:
-the tool shows the kind's localized name, its gender token, the role's
-meaning and same-locale examples, then validates the result (a form equal to
-the nominative is refused - the runtime treats it as absent). The complete
-languages ru/uk/pl are also generated by `tools/nlg_forms.py` — prefer the
-generator for beings/items it covers; the guided path is for the rest.
+case that cannot agree with the localized name. Submit with `mode=stored_form`
+on the site; the unit page and `/api/unit` show the kind's localized name,
+its gender token, the role's meaning and same-locale examples, then validate
+the result (a form equal to the nominative is refused - the runtime treats it
+as absent). The complete languages ru/uk/pl are also generated by
+`tools/nlg_forms.py` — prefer the generator for beings/items it covers; the
+site guided path is for the rest. The local `insert_translated_string.py
+--nlg-forms` path is legacy/maintainer only.
 
 ### 5. Gender tokens (`<Kind>_Gender`)
 
@@ -254,10 +295,12 @@ Seeded by a dictionary, overridable by a translator (Mike ruling 2026-12-26):
   genitive, the fr/it/es/pt-BR/de indefinite article); run it by hand after a
   manual edit of a token.
 
-### Pre-push gates
+### Export / maintainer gates (not for auto-translation)
 
-Run before committing any strings change - a commit that fails one of these
-breaks master (the l10n bot's commits are reverted otherwise):
+The site exporter and maintainers run these before export/commit; the
+auto-translation task must not edit XML or commit/push strings. A commit that
+fails one of these breaks master (the l10n bot's commits are reverted
+otherwise):
 
 ```
 python3 tools/lint_lua_format.py
@@ -297,46 +340,57 @@ translation of another locale - each has its own path above.
   - `feminine`
   - `masculine`
   - `neuter`
-- When using the `insert_translated_string.py` tool, any other values (including uppercase variants) will be rejected
+- On the site, use the guided token picker; the validation report refuses any other values (including uppercase variants). The local `insert_translated_string.py` tool enforces the same rule.
 - This ensures consistency across all language translations for grammatical gender
 
 ### Cultural Adaptation
 - Adapt cultural references appropriately for the target language
 - Consider if direct translation makes sense in the target culture
 
-## Example Workflow
+## Example Workflow (site API)
 
-1. **Run the missing strings script:**
+1. **Choose work on the site:**
    ```bash
-   python3 tools/check_missing_strings.py /path/to/remixed-dungeon
+   curl -sS -H "X-L10n-Token: $L10N_TOKEN" \
+     "https://l10n.nyrds.net/api/work?lang=de&status=missing&limit=50&ref=ru"
    ```
    This shows that `WndJournal_Levels` is missing in the German translation.
 
-2. **Check the string usage:**
+2. **Read the unit context:**
    ```bash
-   python3 tools/find_string_usage.py WndJournal_Levels /path/to/remixed-dungeon
+   curl -sS -H "X-L10n-Token: $L10N_TOKEN" \
+     "https://l10n.nyrds.net/api/unit?key=WndJournal_Levels&lang=de&ref=ru"
    ```
    This shows:
    - English: "Levels"
    - Russian: "Уровни"
-   - Used in `WndJournal.java` as a tab title
-   - Part of the Journal window UI
+   - Usage sites, game context, rendered samples and width budget
 
-3. **Translate appropriately:**
+3. **Translate and preview for free:**
    ```bash
-   python3 tools/insert_translated_string.py de WndJournal_Levels "Ebenen"
+   curl -sS -G -H "X-L10n-Token: $L10N_TOKEN" \
+     --data-urlencode "key=WndJournal_Levels" \
+     --data-urlencode "lang=de" \
+     --data-urlencode "text=Ebenen" \
+     --data-urlencode "ref_lang=ru" \
+     --data-urlencode "kind=edit" \
+     --data-urlencode "dry_run=1" \
+     --data-urlencode "request_id=auto-de-WndJournal_Levels-1" \
+     "https://l10n.nyrds.net/api/propose"
    ```
+
+4. **Submit** by repeating the same request without `dry_run=1` and with the same `request_id`. Do not edit XML or push; the site exporter handles git.
 
 ### Translation Iteration Scripts
 
 #### translation_iteration.sh
 - Runs automated translation tasks in a loop with 1-hour intervals
-- Performs git operations to commit and push changes
+- Translation runs submit through the l10n.nyrds.net API; they do not commit or push string changes (the site exporter writes accepted translations to git)
 
 #### wiki_translation_maintenance.sh
 - Combined maintenance loop (repo root) that randomly alternates between wiki and translation tasks
-- Runs each task via a `qwen -y` agent, commits and pushes changes, sleeps 1 hour between iterations
-- Sibling variants exist (`wiki_translation_maintenance_grok.sh`, `wiki_translation_maintenance_yoyo.sh`, `wiki_iteration.sh`, `translation_iteration.sh`) — check which is actually in use before changing behavior
+- Runs each task via a `qwen -y` agent, sleeps 1 hour between iterations; wiki tasks still commit/push wiki-data, translation tasks write only to l10n.nyrds.net
+- Sibling variants exist (`wiki_translation_maintenance_grok.sh`, `wiki_translation_maintenance_hermes.sh`, `wiki_translation_maintenance_cmd.sh`, `wiki_iteration.sh`, `translation_iteration.sh`, `nlg_gap_iteration.sh`) — check which is actually in use before changing behavior
 
 ## Reference Materials
 
@@ -355,15 +409,17 @@ translation of another locale - each has its own path above.
 
 ## Quality Assurance
 
-After adding translations:
+After proposing translations through the site:
 
-1. **Verify completeness:** Ensure all placeholders and formatting are preserved
-2. **Check context:** Make sure the translation makes sense in the game UI
-3. **Test in game:** If possible, test the translation in the actual game
-4. **Consistency check:** Ensure the translation is consistent with other similar strings
-5. **Run validation:** Use the validation script to check for common issues: `python3 tools/validate_translations.py /path/to/remixed-dungeon`
+1. **Check the dry-run report:** `error` findings refuse; `warning` findings store but block acceptance — fix them and re-run `dry_run=1`.
+2. **Check context and budget:** use `/api/unit` (usage, rendered samples, width budget) and the dry-run budget finding.
+3. **Verify submission:** confirm `stored`, variant status (`accepted` or `proposed`) and `rate.remaining`; report skipped units.
+4. **Consistency check:** use `/api/search` or `/api/tm` for similar strings.
+5. **Do not edit XML or run push gates:** the site exporter runs `tools/validate_translations.py` and the other export gates.
 
 ## Common Issues and Solutions
+
+> These rules explain formatting findings returned by the site API. Fix the finding and re-run `dry_run=1`; for API writes send the string value with Android/XML escapes accepted by the validator (`\'`, `\"`, `&amp;`, `\@`, `\?`, `\n`; no outer quotes). `dry_run=1` reports `xml_escape` errors. Do not hand-edit XML for translation work. The local XML tools and auto-fix steps below are legacy/manual maintenance only.
 
 ### Language Code Format Issues
 - **Problem**: Android uses specific resource naming conventions like `zh-rTW` (with 'r' prefix) rather than standard formats like `zh-TW`
@@ -399,8 +455,7 @@ After adding translations:
   - Unescaped quotes in any language
   - Malformed XML tags
   - Invalid Unicode escape sequences
-- **Solution**: Always validate your XML after adding translations
-- **Best Practice**: Use the validation script regularly: `python3 tools/validate_translations.py /path/to/remixed-dungeon`
+- **Solution**: Fix the finding from the site `dry_run=1` report before submitting; for manual XML maintenance, validate the XML. The exporter runs the validation script before committing.
 
 ### Android-Specific String Resource Requirements
 - **Problem**: Android has specific requirements for string resources that differ from standard XML
@@ -423,9 +478,9 @@ After adding translations:
 - **Solution**:
   - Always use positional identifiers for multiple placeholders: `%1$s`, `%2$s`, etc.
   - Ensure all special characters are properly escaped in XML format
-  - Run the validation script before committing changes
+  - Submit through the site API and clear every `dry_run=1` finding (the exporter runs the validation gates before committing)
   - Test the Android build after adding new translations
-  - Use the insertion tools (`insert_translated_string.py`) which help prevent these issues
+  - Use the site API; its validator prevents these issues for auto-translation (locals `insert_translated_string.py` is legacy/maintainer only)
 
 ### Wrapped Quotes Issues
 - **Problem**: Sometimes strings get wrapped with quotes in the XML (e.g., `<string name="example">"This text is wrapped"</string>`) - **THIS WILL CAUSE BUILD ISSUES**
@@ -434,8 +489,9 @@ After adding translations:
   - If you need quotes within the string content, use `\"` (preferred) or `&quot;` to escape them
   - The validation script will detect and auto-fix this issue when using `--auto-fix` option
 
-### Validation Checklist
-Before submitting translations, ensure:
+### Validation Checklist (site dry_run does these; legacy/manual XML maintenance reference)
+
+The site's `dry_run=1` runs the equivalent checks automatically before anything is stored. For manual XML maintenance only, ensure:
 1. All apostrophes are properly escaped in any language using `\'` or `&apos;`
 2. All quotes are properly escaped using `\"`
 3. Multiple placeholders use positional identifiers (%1$s, %2$s, etc.)
@@ -454,10 +510,10 @@ Before submitting translations, ensure:
 16. Avoid wrapping entire string content with quotes (e.g., `"This is text"` should be `This is text`)
 17. The auto-fix script has been run to address trivial escape issues: `python3 tools/validate_translations.py --auto-fix`
 
-## Auto-Fix Functionality
+## Auto-Fix Functionality (legacy/manual XML maintenance only)
 
 ### Overview
-The project includes an auto-fix functionality that automatically resolves common escape issues in localization files:
+Auto-translation must not use this; it submits the translation through the site API with the Android escapes the validator expects and fixes findings from `dry_run=1`. The project also includes an auto-fix functionality that automatically resolves common escape issues in localization files:
 
 **Script location:** `tools/validate_translations.py`
 
@@ -485,13 +541,13 @@ The auto-fix functionality addresses the following common issues:
 - Automatically detects and fixes strings with quotes wrapping entire content
 - Consistently applies `\"` notation for quote escaping throughout all files
 
-### Workflow Integration
+### Workflow Integration (legacy/manual XML maintenance only)
 1. Run the auto-fix script before committing changes: `python3 tools/validate_translations.py --auto-fix`
 2. Review the changes made by the auto-fix script
 3. Run the validation script again to ensure all issues are resolved: `python3 tools/validate_translations.py`
 4. Test the Android build to confirm buildability
 
-## Duplicate String Detection and Removal
+## Duplicate String Detection and Removal (legacy/manual XML maintenance only)
 
 ### Problem
 Localization files can sometimes contain duplicate string entries, which cause Android build failures with errors like:
@@ -536,10 +592,8 @@ This script will:
 For cases with many duplicates (like the Greek localization), manual removal is tedious. The auto-fix functionality in `validate_translations.py` now handles this automatically.
 
 ### Prevention
-- Always use the insertion tools (`insert_translated_string.py`) which prevent duplicate entries
-- Regularly run duplicate checks as part of the localization workflow
-- Validate localization files before committing changes using the validation script: `python3 tools/validate_translations.py /path/to/remixed-dungeon`
-- The validation script now includes checks for duplicate strings as part of the standard validation process
+- Auto-translation writes through the site API (no direct XML entry, so no duplicate entries); the exporter runs validation before committing
+- For manual XML maintenance, use `insert_translated_string.py` and run duplicate checks/`tools/validate_translations.py` before committing
 
 ## Common String Patterns
 
