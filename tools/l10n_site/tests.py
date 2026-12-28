@@ -595,7 +595,7 @@ def main():
         st, _, body = get(port, "/api/identity", {"name": "tester"})
         check("name taken", st == 409 or json.loads(body).get("error") == "name_taken")
 
-        # pending identity: proposal goes to the queue, vote not counted
+        # pending identity: proposal goes to the queue
         st, _, body = get(port, "/api/propose", {
             "key": "Sample_Plain", "lang": "de", "text": "Ein einfacher Satz.",
             "request_id": "r-pend-1", "token": pending_token})
@@ -654,7 +654,7 @@ def main():
         st, _, body = get(port, "/ledger", {"identity": "hermes"})
         check("hermes karma from own edit", st == 200 and "+1" in body)
 
-        # challenger rule: two vetted upvotes elect a challenger
+        # challenger rule: two upvotes elect a challenger
         st, _, body = get(port, "/api/propose", {
             "key": "Sample_Plain", "lang": "de", "text": "Ein simpler Satz.",
             "request_id": "c1", "token": pending_token})
@@ -1065,24 +1065,40 @@ def main():
         m = re.search(r'name=variant value="([0-9a-f]+)"', body)
         check("unit page has vote forms", m is not None)
         if m:
-            var_hash = m.group(1)
+            # vote on a variant authored by someone else (self-votes are refused)
+            st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+            u = json.loads(body)
+            other = next(x for x in u["variants"]
+                         if x["author"] not in ("humanqa", "hermes", "r14qa"))
+            var_hash = other["hash"]
+            before = other["score"]
             post_body = urllib.parse.urlencode({
                 "action": "vote", "key": "Sample_Plain", "lang": "de",
                 "variant": var_hash, "dir": "up"})
             st, hd, _ = post_form(port, "/unit", post_body,
                                   headers={"Cookie": cookie_hdr})
             check("post vote redirects", st == 303, str(st))
-            # a pending identity's vote is recorded but does not count; the
-            # counted-vote path goes through a vetted token
+            # every identity's vote counts, including a pending one
+            st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+            u = json.loads(body)
+            v = next(x for x in u["variants"] if x["hash"] == var_hash)
+            check("pending post vote counted on the page", v["score"] == before + 1,
+                  f"{v['score']} (was {before})")
+            post_body = urllib.parse.urlencode({
+                "action": "vote", "key": "Sample_Plain", "lang": "de",
+                "variant": var_hash, "dir": "up", "token": q_token})
+            st, hd, _ = post_form(port, "/unit", post_body)
+            check("second pending post vote redirects", st == 303, str(st))
+            st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
+            u = json.loads(body)
+            v = next(x for x in u["variants"] if x["hash"] == var_hash)
+            check("both pending votes counted on the page", v["score"] == before + 2,
+                  f"{v['score']} (was {before})")
             post_body = urllib.parse.urlencode({
                 "action": "vote", "key": "Sample_Plain", "lang": "de",
                 "variant": var_hash, "dir": "up", "token": vetted_token})
             st, hd, _ = post_form(port, "/unit", post_body)
             check("vetted post vote redirects", st == 303, str(st))
-            st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "de"})
-            u = json.loads(body)
-            v = next(x for x in u["variants"] if x["hash"] == var_hash)
-            check("vote counted on the page", v["score"] >= 1, str(v["score"]))
 
         # 5. a comment through the POST form
         post_body = urllib.parse.urlencode({

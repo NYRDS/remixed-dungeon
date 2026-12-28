@@ -514,12 +514,11 @@ def do_budget_set(store, params, ident):
 
 
 def variant_score(store, variant_hash):
-    """(score, up, down) over counting votes (vetted identities only)."""
+    """(score, up, down) over all votes on the variant."""
     r = store.q1(
         "SELECT COALESCE(SUM(dir),0) AS s,"
         " COALESCE(SUM(dir=1),0) AS up, COALESCE(SUM(dir=-1),0) AS down"
-        " FROM votes v JOIN identities i ON i.name=v.identity"
-        " WHERE v.variant=? AND i.standing='vetted'", variant_hash)
+        " FROM votes WHERE variant=?", variant_hash)
     return (r["s"], r["up"], r["down"]) if r else (0, 0, 0)
 
 
@@ -846,7 +845,7 @@ def do_vote(store, params, ident, ip):
     dirn = 1 if dir_s == "up" else -1
     u = get_unit(store, key, lang)
     was_accepted = u and u["accepted"] == variant
-    counted = ident["standing"] == "vetted"
+    counted = True
     with store.write() as conn:
         conn.execute(
             "INSERT INTO votes(unit_key,unit_lang,variant,identity,dir,ts) "
@@ -855,10 +854,9 @@ def do_vote(store, params, ident, ip):
             (key, lang, variant, ident["name"], dirn, now()))
     out = {"voted": dir_s, "variant": variant, "counted": counted,
            "score": variant_score(store, variant)[0]}
-    if counted:
-        resolution = resolve_challenges(store, key, lang)
-        if resolution:
-            out.update(resolution)
+    resolution = resolve_challenges(store, key, lang)
+    if resolution:
+        out.update(resolution)
     u2 = get_unit(store, key, lang)
     if u2 and u2["status"] == "contested":
         out["contested"] = True
@@ -907,8 +905,7 @@ def resolve_challenges(store, key, lang):
             s_, up, down = variant_score(store, lead["hash"])
             distinct = store.q1(
                 "SELECT count(DISTINCT identity) AS n FROM votes WHERE variant=? "
-                "AND dir=1 AND identity IN (SELECT name FROM identities WHERE standing='vetted')",
-                lead["hash"])["n"]
+                "AND dir=1", lead["hash"])["n"]
             quiet = now() - CHALLENGE_QUIET_H * 3600
             recent_down = store.q1(
                 "SELECT 1 FROM votes WHERE variant=? AND dir=-1 AND ts>?", lead["hash"], quiet)
@@ -921,8 +918,7 @@ def resolve_challenges(store, key, lang):
     acc_score, acc_up, acc_down = variant_score(store, u["accepted"])
     quiet_edge = now() - CHALLENGE_QUIET_H * 3600
     acc_downed_recent = store.q1(
-        "SELECT 1 FROM votes WHERE variant=? AND dir=-1 AND ts>? AND identity IN "
-        "(SELECT name FROM identities WHERE standing='vetted')",
+        "SELECT 1 FROM votes WHERE variant=? AND dir=-1 AND ts>?",
         u["accepted"], quiet_edge)
     winner = None
     lead = leading_challenger(store, key, lang)
@@ -930,8 +926,7 @@ def resolve_challenges(store, key, lang):
         s, up, down = variant_score(store, lead["hash"])
         distinct = store.q1(
             "SELECT count(DISTINCT identity) AS n FROM votes WHERE variant=? "
-            "AND dir=1 AND identity IN (SELECT name FROM identities WHERE standing='vetted')",
-            lead["hash"])["n"]
+            "AND dir=1", lead["hash"])["n"]
         recent_down = store.q1(
             "SELECT 1 FROM votes WHERE variant=? AND dir=-1 AND ts>?", lead["hash"], quiet_edge)
         if s >= CHALLENGE_THRESHOLD and distinct >= 2 and not recent_down:
@@ -943,8 +938,7 @@ def resolve_challenges(store, key, lang):
                            winner["author"])
             return {"resolved": "challenge_won", "variant": winner["hash"]}
         acc_down_any = store.q1(
-            "SELECT 1 FROM votes WHERE variant=? AND dir=-1 AND identity IN "
-            "(SELECT name FROM identities WHERE standing='vetted')",
+            "SELECT 1 FROM votes WHERE variant=? AND dir=-1",
             u["accepted"])
         if (acc_down_any or (lead and lead["score"] >= CHALLENGE_THRESHOLD)) \
                 and status_now != "contested":
@@ -1067,9 +1061,9 @@ def do_identity_claim(store, params, ip):
     return {"identity": name, "token": token, "recovery_token": recovery,
             "standing": "pending",
             "note": "the token and recovery token are shown once - store them. "
-                    "Pending identities propose freely; their proposals wait in "
-                    "the moderation queue and their votes do not count until "
-                    "the first review."}
+                    "Pending identities propose freely and vote; their proposals "
+                    "wait in the moderation queue and they become vetted at the "
+                    "first review."}
 
 
 def do_identity_recover(store, params, ip):
@@ -3720,8 +3714,8 @@ def page_identity(store, params, headers=None):
 <h2>claim an identity</h2>
 <form method=get action=/identity>name <input name=claim size=20 pattern="[A-Za-z0-9_-]{{1,32}}" autocapitalize=off autocorrect=off spellcheck=false enterkeyhint=go>
 <input type=submit value=claim></form>
-<p class=dim>self-declared, on the meritocracy path: propose immediately; edits
-and counted votes from the first review on. Vandalism or incompetency costs
+<p class=dim>self-declared, on the meritocracy path: propose and vote
+immediately; edits from the first review on. Vandalism or incompetency costs
 karma (ledger is public); standing is set by the periodic review.</p>
 <h2>recent identities</h2>
 <table><tr><th>name</th><th>standing</th><th>created</th></tr>{rows}</table>
@@ -4275,8 +4269,8 @@ directly.
 - Agents: read /llms.txt and /AGENTS.md; the same answers as JSON via
   ?format=json; POST /mcp is the MCP door (JSON-RPC).
 
-Identity is self-declared (meritocracy, no external sign-in yet): propose
-freely, edits and counted votes from the first review on. Karma is earned by
+Identity is self-declared (meritocracy, no external sign-in yet): propose and
+vote freely, edits from the first review on. Karma is earned by
 accepted work and lost only for vandalism or incompetency."""
 
 
@@ -4454,7 +4448,7 @@ GUIDE_SECTIONS = [
         "hard the string was). Lost only when a maintainer marks a text as vandalism or "
         "clearly wrong. A proposal that is simply not chosen costs nothing.</dd>",
         "<dt>standing</dt><dd>How far your account has got: <b>pending</b> (new - proposals "
-        "wait for review, votes are shown but not counted), <b>vetted</b> (edits apply at "
+        "wait for review, votes count), <b>vetted</b> (edits apply at "
         "once, votes count), <b>flagged</b> (proposals stay in the queue). You become vetted "
         "at your first review.</dd>",
         "</dl>"]),
@@ -4526,8 +4520,8 @@ GUIDE_SECTIONS = [
         "<li>Everyone may <b>propose</b>. A proposal by a new (<b>pending</b>) account waits "
         "for review; by a <b>vetted</b> account it is accepted at once as an edit, unless "
         "the check reported a warning - then it waits like the others.</li>",
-        "<li>Anyone may <b>vote</b> on a variant with the +1 / -1 buttons next to it. Votes "
-        "of pending accounts are shown but do not count until the account is vetted.</li>",
+        "<li>Anyone may <b>vote</b> on a variant with the +1 / -1 buttons next to it. Every "
+        "vote counts, whatever the account's standing.</li>",
         "<li>A variant with <b>+2 from two different people</b> and no downvote in the last "
         "48 hours becomes the accepted text.</li>",
         "<li>A <b>downvote on the accepted text</b> marks the unit contested: people see the "
@@ -4648,8 +4642,9 @@ Propose, compare, vote; the accepted state is exported to the game repo.
   agreement variant, +1 EN suggestion, +1 to upvoters of a winner); lost only
   for maintainer-marked vandalism (-10) or incompetency (-gain). A rejected
   suggestion costs nothing.
-- Standing: `pending` identities propose freely (moderation queue; votes do
-  not count) and become `vetted` at their first review; `flagged` waits.
+- Standing: `pending` identities propose and vote freely (proposals go to
+  the moderation queue) and become `vetted` at their first review; `flagged`
+  waits.
   Claim: GET /api/identity?name=<name> - the token is shown once.
 
 ## Agent loop (the 10-minute version)
