@@ -936,6 +936,7 @@
     <string name="deco_candle_name">Svíčka</string>
     <string name="town_deco_armoronhanger_name">Zbroj</string>
     <string name="town_deco_barrel_name">Barel</string>
+    <string name="town_deco_barrel_wine_name">Vinný barel</string>
     <string name="town_deco_beige_carpet_name">Koberec</string>
     <string name="town_deco_bell_name">Zvon</string>
     <string name="town_deco_blue_carpet_name">Koberec</string>
@@ -1007,5 +1008,6 @@
     <string name="town_deco_wooden_drawer_name">Komoda</string>
     <string name="town_deco_wooden_stairs_name">Schody</string>
     <string name="town_table_fortune_name">Stůl</string>
+
 
 </resources>
