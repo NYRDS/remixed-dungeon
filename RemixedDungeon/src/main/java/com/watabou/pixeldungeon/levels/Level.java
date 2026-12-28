@@ -1209,6 +1209,8 @@ public abstract class Level implements Bundlable {
 
 		map[cell] = terrain;
 
+		losVersion++; // bd 4gn2: terrain flips change what the shadowcast sees
+
 		int flags = TerrainFlags.flags[terrain];
 		passable[cell] = (flags & TerrainFlags.PASSABLE) != 0;
 		losBlocking[cell] = (flags & TerrainFlags.LOS_BLOCKING) != 0;
@@ -1597,6 +1599,11 @@ public abstract class Level implements Bundlable {
 	// lets an enemy notice an inactive hero standing away from the active one
 	private boolean[] partyFov;
 
+	// bd 4gn2: bumped by every runtime mutation that changes what the
+	// shadowcast sees (Level.set covers terrain flips incl. Door open/leave);
+	// part of the per-actor FoV cache key below
+	public long losVersion = 0;
+
 	public void updateFieldOfView(Char c) {
 
 		//GLog.i("fov: %s",c.toString());
@@ -1618,6 +1625,20 @@ public abstract class Level implements Bundlable {
 				updateFieldOfViewImpl(partyHero, partyFov);
 				BArray.or(fieldOfView, partyFov, fieldOfView);
 			}
+			return;
+		}
+
+		if (c.fovCacheable()) {
+			int viewDistance = c.buffLevel(BuffFactory.SHADOWS) > 0 ? 1 : c.getViewDistance();
+			boolean blind = c.buffLevel(BuffFactory.BLINDNESS) > 0;
+
+			if (c.fovCacheValid(this, c.getPos(), viewDistance, blind)) {
+				System.arraycopy(c.fovCacheArray(), 0, fieldOfView, 0, fieldOfView.length);
+				return;
+			}
+
+			updateFieldOfViewImpl(c, fieldOfView);
+			c.storeFovCache(this, c.getPos(), viewDistance, blind, fieldOfView);
 			return;
 		}
 

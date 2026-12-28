@@ -82,6 +82,13 @@ public class HeadlessLauncher {
 			return;
 		}
 
+		if (flags.petBench) {
+			int[] counts = flags.petCounts.length > 0 ? flags.petCounts : new int[]{0, 5, 10, 20, 40};
+			PetTurnBench.run(flags.benchLevelClass, flags.benchLevelId, flags.benchSizes, counts,
+					flags.petRounds, flags.benchSeed);
+			return;
+		}
+
 		if (flags.benchLevels != null) {
 			LevelBench.run(flags.benchLevelClass, flags.benchLevelId, flags.benchSizes, flags.benchRuns, flags.benchSeed, flags.benchDump);
 			return;
@@ -219,6 +226,10 @@ public class HeadlessLauncher {
 		int benchTurns = 0;
 		String benchDump;
 		String benchLevelId = "2";
+
+		boolean petBench = false;
+		int[] petCounts = new int[0];
+		int petRounds = 400;
 	}
 
 	private static Flags parse(String[] args) {
@@ -257,9 +268,20 @@ public class HeadlessLauncher {
 				flags.benchDump = arg.substring("--bench-dump=".length());
 			} else if (arg.startsWith("--bench-turns=")) {
 				flags.benchTurns = Integer.parseInt(arg.substring("--bench-turns=".length()));
-			} else if (arg.startsWith("--bench-level-id=")) {
-				flags.benchLevelId = arg.substring("--bench-level-id=".length());
-			} else if (arg.equals("--help") || arg.equals("-h")) {
+		} else if (arg.startsWith("--bench-level-id=")) {
+			flags.benchLevelId = arg.substring("--bench-level-id=".length());
+		} else if (arg.equals("--pet-bench")) {
+			flags.petBench = true;
+		} else if (arg.startsWith("--pet-counts=")) {
+			flags.petBench = true;
+			String[] parts = arg.substring("--pet-counts=".length()).split(",");
+			flags.petCounts = new int[parts.length];
+			for (int i = 0; i < parts.length; i++) {
+				flags.petCounts[i] = Integer.parseInt(parts[i].trim());
+			}
+		} else if (arg.startsWith("--pet-rounds=")) {
+			flags.petRounds = Integer.parseInt(arg.substring("--pet-rounds=".length()));
+		} else if (arg.equals("--help") || arg.equals("-h")) {
 				System.out.println("Remixed Dungeon headless");
 				System.out.println("  --webserver[=port]  HTTP debug API");
 				System.out.println("  --tui               interactive stdin REPL");
@@ -275,6 +297,9 @@ public class HeadlessLauncher {
 				System.out.println("  --bench-seed=N      seed for --bench-levels");
 				System.out.println("  --bench-dump=DIR    write the first level per size as text into DIR");
 				System.out.println("  --bench-turns=N     per-turn cost benchmark, N rounds per size, same size flags");
+				System.out.println("  --pet-bench         turn cost vs pet-count benchmark (passive + wandering pets)");
+				System.out.println("  --pet-counts=N,N... pet counts for --pet-bench (default 0,5,10,20,40)");
+				System.out.println("  --pet-rounds=N      timed rounds per pet count (default 400)");
 				System.out.println("  --bench-level-id=ID Dungeon.json entry the benchmark level stands in for (default 2)");
 				System.exit(0);
 			}

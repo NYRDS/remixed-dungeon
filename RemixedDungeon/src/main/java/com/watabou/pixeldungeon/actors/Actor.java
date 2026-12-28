@@ -34,6 +34,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Set;
 import lombok.val;
 import org.jetbrains.annotations.NotNull;
@@ -106,6 +107,9 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             }
         }
         time += d_t;
+        if (added) {
+            pushTurnEntry(this);
+        }
         spendEma = (1 - SPEND_EMA_ALPHA) * spendEma + SPEND_EMA_ALPHA * d_t;
         if (spendEma < 0.01) {
             GLog.debug("spendEma = %4.2f", spendEma);
@@ -237,6 +241,9 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     public void postpone(float d_t) {
         if (time < now + d_t) {
             time = now + d_t;
+            if (added) {
+                pushTurnEntry(this);
+            }
         }
     }
 
@@ -299,6 +306,19 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     }
 
     // caveman: why is the turn loop spinning? min actor vs hero presence.
+    // Profiling accumulators, set SCHED_PROFILING=true only from benches:
+    // zero cost when disabled (the ?-guarded nanoTime is never evaluated).
+    public static boolean SCHED_PROFILING = false;
+    public static long schedNs;
+    public static long actNs;
+    public static long nextActorCalls;
+
+    public static void resetProfiling() {
+        schedNs = 0;
+        actNs = 0;
+        nextActorCalls = 0;
+    }
+
     public static String queueState() {
         Actor min = null;
         for (Actor a : all) {
@@ -344,6 +364,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         // files with their keys, and fresh keys must stay above them. Only a new
         // run (Dungeon.reset) starts the counter over.
         chars.clear();
+        turnQueue.clear();
 
         for (Actor a : all) {
             a.added = false;
@@ -381,6 +402,12 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             if (a.time < now) {
                 a.time = now;
             }
+        }
+
+        // every entry above is stale now - rebuild the turn queue (bd 4gn2)
+        turnQueue.clear();
+        for (Actor a : all) {
+            pushTurnEntry(a);
         }
     }
 
@@ -485,7 +512,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             return;
         }
 
-        while ((current = nextActor()) != null) {
+        while ((current = (SCHED_PROFILING ? profiledNextActor() : nextActor())) != null) {
             now = current.time;
 
             if (hero.actorTime() > now + TICK * 2) {
@@ -497,7 +524,11 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             //GLog.debug("actor %s %4.1f hero: %4.1f now: %4.1f", current.getEntityKind(), current.time, hero.actorTime(), now);
 
             if (current != hero) {
+                long t0 = SCHED_PROFILING ? System.nanoTime() : 0;
                 current.checkedAct();
+                if (SCHED_PROFILING) {
+                    actNs += System.nanoTime() - t0;
+                }
                 // caveman: char that dodged die() (hp written below 0 in defenseProc
                 // etc.) must not wedge the turn loop - dead Mob.act returns without
                 // spend and would be picked forever
@@ -509,10 +540,23 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
                     break;
                 }
             } else {
+                long t0 = SCHED_PROFILING ? System.nanoTime() : 0;
                 current.checkedAct();
+                if (SCHED_PROFILING) {
+                    actNs += System.nanoTime() - t0;
+                }
                 break;
             }
         }
+    }
+
+    // SCHED_PROFILING only: wraps nextActor() with the scheduler-time counter
+    private static Actor profiledNextActor() {
+        long t0 = System.nanoTime();
+        Actor next = nextActor();
+        schedNs += System.nanoTime() - t0;
+        nextActorCalls++;
+        return next;
     }
 
     public static void process(float elapsed) {
@@ -595,28 +639,39 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
         return next;
     }
 
-    static ArrayList<Actor> toActBeforeHero = new ArrayList<>();
+    // *******************************************************************
+    // Turn-based queue (bd 4gn2): a lazy min-heap of (time, actor) entries
+    // ordered by the exact comparator the per-actor-turn full sort used -
+    // (time, hero-first, turnOffset, seqKey) - so the pop order is bit-for-
+    // bit the order nextActor() produced before (bd vfs4/5mmz contracts).
+    // Entries are pushed on add() and on every time change (spend/postpone/
+    // fixTime); stale entries (actor removed, or its time moved on) are
+    // discarded on peek. The winner is PEEKED, not popped: an actor whose
+    // act() does not reschedule it (hero idle) stays the head, exactly like
+    // the old copy+sort kept returning the same minimum. `all` remains the
+    // authoritative membership set; the chars occupancy map is maintained
+    // incrementally by add/remove/setPos (the old per-call refill replicated
+    // what those already do).
+    private static final PriorityQueue<QueueEntry> turnQueue = new PriorityQueue<>();
 
-    static Actor nextActor() {
-        toActBeforeHero.clear();
-        chars.clear();
+    private static final class QueueEntry implements Comparable<QueueEntry> {
+        final float time;
+        final Actor actor;
 
-        for (Actor actor : all) {
-            toActBeforeHero.add(actor);
+        QueueEntry(float time, Actor actor) {
+            this.time = time;
+            this.actor = actor;
         }
 
-        if(toActBeforeHero.isEmpty()) {
-            return null;
-        }
-
-        Collections.sort(toActBeforeHero, (a1, a2) -> {
-            int result = Float.compare(a1.time, a2.time);
+        @Override
+        public int compareTo(@NotNull QueueEntry other) {
+            int result = Float.compare(time, other.time);
             if (result != 0) {
                 return result;
             }
             // caveman: exact ties fell to HashSet order - a pet could act
             // before the hero after a click. hero wins ties.
-            boolean hero1 = a1 instanceof Hero, hero2 = a2 instanceof Hero;
+            boolean hero1 = actor instanceof Hero, hero2 = other.actor instanceof Hero;
             if (hero1 != hero2) {
                 return hero1 ? -1 : 1;
             }
@@ -625,25 +680,50 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
                 // the same time are separated by the per-hero start offset
                 // drawn once from the seeded stream - the timeline decides
                 // who acts first, not a stable "hero 1 always wins"
-                int byOffset = Float.compare(((Hero) a1).getTurnOffset(), ((Hero) a2).getTurnOffset());
+                int byOffset = Float.compare(((Hero) actor).getTurnOffset(), ((Hero) other.actor).getTurnOffset());
                 if (byOffset != 0) {
                     return byOffset;
                 }
             }
             // remaining ties fall back to insertion order, not set order
-            return Integer.compare(a1.seqKey, a2.seqKey);
-        });
-
-        // caveman: fill the occupancy map AFTER the sort, in the deterministic
-        // order - per-cell insertion order here is what chars.values() feeds to
-        // chooseEnemy/chooseNearestChar/getRandomChar. Filling from the raw
-        // HashSet iteration made equal-distance candidate order (and every
-        // Random.Int gating along it) run-dependent (bd vfs4).
-        for (Actor actor : toActBeforeHero) {
-            actor.useCell();
+            return Integer.compare(actor.seqKey, other.actor.seqKey);
         }
+    }
 
-        return toActBeforeHero.get(0);
+    private static void pushTurnEntry(Actor actor) {
+        if (Dungeon.realtime()) {
+            // realtime drains getNextActor(), never the turn queue - pushing
+            // there would leak entries for the whole realtime session; a
+            // realtime->turn-based switch rebuilds via the nextActor() net
+            return;
+        }
+        turnQueue.add(new QueueEntry(actor.time, actor));
+    }
+
+    static Actor nextActor() {
+        while (true) {
+            while (!turnQueue.isEmpty()) {
+                QueueEntry head = turnQueue.peek();
+                Actor actor = head.actor;
+                if (actor.added && actor.time == head.time) {
+                    // sprite catch-up for the actor about to act (was done for
+                    // every actor on every scheduler call)
+                    actor.useCell();
+                    return actor;
+                }
+                turnQueue.poll();
+            }
+            if (all.isEmpty()) {
+                return null;
+            }
+            // Safety net: a time write bypassed the hooks (fixTime mid-load,
+            // a script writing actor.time directly). Rebuild from the
+            // membership set; (time, seqKey) keys are unique per actor, so
+            // the push order (HashSet iteration) cannot change the pop order.
+            for (Actor a : all) {
+                pushTurnEntry(a);
+            }
+        }
     }
 
     protected void useCell() {
@@ -674,6 +754,11 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             actor.time = new_time;
         }
 
+        // bd 4gn2: the turn queue entry is pushed for the actor itself;
+        // buffs/items registered below are pushed by their own add() when
+        // attached, or picked up by the nextActor() safety-net rebuild
+        pushTurnEntry(actor);
+
         if (actor instanceof Char) {
             Char ch = (Char) actor;
 
@@ -685,11 +770,13 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             for (Actor buff : ch.buffs()) {
                 if (!all.contains(buff)) {
                     register(buff);
+                    pushTurnEntry(buff);
                 }
             }
             for (var item : ch.getBelongings()) {
                 if (!all.contains(item)) {
                     register(item);
+                    pushTurnEntry(item);
                 }
             }
         }

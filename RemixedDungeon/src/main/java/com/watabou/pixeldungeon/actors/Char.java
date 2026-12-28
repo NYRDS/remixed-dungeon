@@ -224,6 +224,30 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     // insertion-ordered: deterministic buff act/detach/save order for lockstep
     protected final Set<Buff> buffs = new LinkedHashSet<>();
 
+    // O(1) buff-kind queries (bd 4gn2): hasBuff runs per candidate per turn
+    // from friendly()/AI scans; a LinkedHashSet iterator per call was the top
+    // allocation site of pet-horde turns. Count-only: the kind never changes
+    // after attach. buffLevel(String) still scans the snapshot (levels are
+    // script-mutable mid-life), but allocation-free now.
+    private final Map<String, Integer> buffKindCounts = new HashMap<>();
+
+    // snapshot for allocation-free iteration (forEachBuff, Class queries,
+    // destroy loop); rebuilt on every add/remove - the callback may detach
+    // buffs, so callers iterate their own local reference
+    private Buff[] buffSnapshot = new Buff[0];
+
+    // bd 4gn2: per-actor FoV cache (Level.updateFieldOfView). Plain mobs
+    // recompute the shadowcast every act even while stationary; the cache
+    // skips that until an input (pos, view distance, blindness, level LOS
+    // state) changes. Chars with level-state-dependent vision extensions
+    // (heroes, mind vision, awareness) never enter the cache.
+    private boolean[] fovCache;
+    private Level fovCacheLevel;
+    private int fovCachePos = -1;
+    private int fovCacheViewDistance = -1;
+    private boolean fovCacheBlind;
+    private long fovCacheLosVersion;
+
     private Map<String, Number> spellsUsage = new HashMap<>();
 
     @LuaInterface
@@ -954,7 +978,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         hp(0);
         Actor.remove(this);
 
-        for (Buff buff : buffs.toArray(new Buff[0])) {
+        for (Buff buff : buffSnapshot) {
             buff.detach();
         }
 
@@ -1107,18 +1131,14 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     @LuaInterface
     public boolean hasBuff(String buffName) {
-        for (Buff b : buffs) {
-            if (buffName.equals(b.getEntityKind())) {
-                return true;
-            }
-        }
-        return false;
+        Integer count = buffKindCounts.get(buffName);
+        return count != null && count > 0;
     }
 
     @LuaInterface
     public int buffLevel(String buffName) {
         int level = 0;
-        for (Buff b : buffs) {
+        for (Buff b : buffSnapshot) {
             if (buffName.equals(b.getEntityKind())) {
                 level += b.level();
             }
@@ -1129,7 +1149,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     @Deprecated
     public int buffLevel(Class<? extends Buff> c) {
         int level = 0;
-        for (Buff b : buffs) {
+        for (Buff b : buffSnapshot) {
             if (c.isInstance(b)) {
                 level += b.level();
             }
@@ -1139,7 +1159,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
     @Deprecated
     public boolean hasBuff(Class<? extends Buff> c) {
-        for (Buff b : buffs) {
+        for (Buff b : buffSnapshot) {
             if (c.isInstance(b)) {
                 return true;
             }
@@ -1178,8 +1198,16 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             }
         }
 
-        buffs.add(buff);
+        // caveman: the index tracks the SET mutation, not the call - attach and
+        // detach are both idempotent re-entry safe (Buff.detach may fire twice:
+        // self-detach then the destroy loop), the old plain buffs.remove was a
+        // no-op then and the index must no-op too (bd 4gn2 twin-divergence fix)
+        boolean added = buffs.add(buff);
         Actor.add(buff);
+
+        if (added) {
+            indexBuff(buff, 1);
+        }
 
         buffsUpdatedCount++;
 
@@ -1196,7 +1224,10 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
     public void remove(@Nullable Buff buff) {
-        buffs.remove(buff);
+        final boolean removed = buff != null && buffs.remove(buff);
+        if (removed) {
+            indexBuff(buff, -1);
+        }
         Actor.remove(buff);
 
         if (buff != null) {
@@ -1905,9 +1936,70 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         return true;
     }
 
+    // bd 4gn2: keep the kind→count index and the iteration snapshot in step
+    // with `buffs` - called from add/remove(Buff) only
+    private void indexBuff(@NotNull Buff buff, int delta) {
+        String kind = buff.getEntityKind();
+        if (kind != null) {
+            if (delta > 0) {
+                buffKindCounts.merge(kind, 1, Integer::sum);
+            } else {
+                Integer count = buffKindCounts.get(kind);
+                if (count == null) {
+                    EventCollector.logException("buff index underflow for " + kind + " on " + getEntityKind());
+                } else if (count <= 1) {
+                    buffKindCounts.remove(kind);
+                } else {
+                    buffKindCounts.put(kind, count - 1);
+                }
+            }
+        }
+        rebuildBuffSnapshot();
+    }
+
+    private void rebuildBuffSnapshot() {
+        buffSnapshot = buffs.toArray(new Buff[0]);
+    }
+
+    // bd 4gn2 FoV cache - see the field comments. Only plain sighted mobs
+    // (no hero pet-extension, no mind vision / awareness level-state loops)
+    // may use it; gaining one of those buffs just bypasses the cache.
+    public boolean fovCacheable() {
+        return !(this instanceof Hero)
+                && isAlive()
+                && buffLevel(BuffFactory.MIND_VISION) == 0
+                && buffLevel(BuffFactory.AWARENESS) == 0;
+    }
+
+    public boolean fovCacheValid(Level level, int pos, int viewDistance, boolean blind) {
+        return fovCache != null
+                && fovCache.length == level.getLength()
+                && fovCacheLevel == level
+                && fovCachePos == pos
+                && fovCacheViewDistance == viewDistance
+                && fovCacheBlind == blind
+                && fovCacheLosVersion == level.losVersion;
+    }
+
+    public void storeFovCache(Level level, int pos, int viewDistance, boolean blind, boolean[] fov) {
+        if (fovCache == null || fovCache.length != fov.length) {
+            fovCache = new boolean[fov.length];
+        }
+        System.arraycopy(fov, 0, fovCache, 0, fov.length);
+        fovCacheLevel = level;
+        fovCachePos = pos;
+        fovCacheViewDistance = viewDistance;
+        fovCacheBlind = blind;
+        fovCacheLosVersion = level.losVersion;
+    }
+
+    public boolean[] fovCacheArray() {
+        return fovCache;
+    }
+
     public void forEachBuff(BuffCallback cb) {
-        Buff[] copyOfBuffsSet = buffs.toArray(new Buff[0]);
-        for (Buff b : copyOfBuffsSet) {
+        Buff[] snapshot = buffSnapshot;
+        for (Buff b : snapshot) {
             cb.onBuff(b);
         }
 

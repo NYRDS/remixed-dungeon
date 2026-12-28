@@ -611,6 +611,20 @@ public class Mob extends Char implements IZapper {
             return false;
         }
 
+        // bd 4gn2 fast path: the base fraction decision without paying the
+        // owner chain. The chain (owner ids, step below) and the class-kin
+        // branch (chr instanceof Hero) can only ADD friendship, so when the
+        // base check already says hostile - for me AND for my owner - the
+        // full evaluation returns hostile too. This is the hot shape of the
+        // pet-horde scans: every pet × every FoV-visible candidate, both
+        // directions (pets hunting, monsters spotting the horde).
+        if (fraction().isEnemy(chr.fraction())
+                && !(chr instanceof Hero)
+                && (getOwnerId() == getId()
+                    || getOwner().fraction().isEnemy(chr.fraction()))) {
+            return false;
+        }
+
         if (getOwnerId() != getId()) {
             Char owner = getOwner();
             // Don't recurse into a stale/DUMMY owner (getOwner() returns DUMMY for unresolved ids)
