@@ -272,7 +272,6 @@
     <string name="PortalGate_Name">Պորտալ</string>
     <string name="PortalGate_Used">Դուք դիպաք պորտալին եւ ... ոչինչ չպատահեց։</string>
     <string name="PotionOfInvisibility_Apply">Դուք տեսնում եք թե ինչպես է ձեր ձեռքերը դառնում անտեսանելի!</string>
-    <string name="PotionOfMindVision_Info">Սա խմելուց հետո ձեր միտքը կհարմարվի հեռավոր արարածների հոգեկան ստորագրությանը, ինչը թույլ կտա ձեզ պատերի միջով զգալ կենսաբանական ներկայություններ: Բացի այդ, այս խմելիքը թույլ կտա ձեզ տեսնել մոտակա պատերի և դռների միջով.</string>
     <string name="Potion_ACDrink">ԽՄԵԼ</string>
     <string name="Potion_ACMoisten">ԽՈՆԱՎԱՑՆԵԼ</string>
     <string name="Potion_ArrowMoisten">Դուք հաջողությամբ խոնավացրիք նետերը:</string>
