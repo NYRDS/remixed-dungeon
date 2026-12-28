@@ -148,6 +148,35 @@ def main():
           meas_fn("a", "en") == 7.0 and meas_fn("b", "en") == 20.0,
           (meas_fn("a", "en"), meas_fn("b", "en")))
 
+    # a locale measurement equal to EN's width for a different text is a
+    # stale EN fallback row - _index_by_text must not trust it (qa round 21)
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS texts(hash TEXT PRIMARY KEY, body TEXT);
+        CREATE TABLE IF NOT EXISTS variants(hash TEXT PRIMARY KEY, key TEXT,
+            lang TEXT, text_hash TEXT);
+        CREATE TABLE IF NOT EXISTS units(key TEXT, lang TEXT, accepted TEXT);
+    """)
+    en_txt, es_txt = "Select item to moist", "Selecciona el objeto que quieras impregnar."
+    for h, body in (("h_en", en_txt), ("h_es", es_txt)):
+        conn.execute("INSERT INTO texts VALUES(?,?)", (h, body))
+    for h, lang, th in (("v_en", "en", "h_en"), ("v_es", "es", "h_es")):
+        conn.execute("INSERT INTO variants VALUES(?,?,?,?)",
+                     (h, "Potion_SelectForMoisten", lang, th))
+    conn.execute("INSERT INTO units VALUES(?,?,?)",
+                 ("Potion_SelectForMoisten", "en", "v_en"))
+    conn.execute("INSERT INTO units VALUES(?,?,?)",
+                 ("Potion_SelectForMoisten", "es", "v_es"))
+    conn.execute("INSERT OR REPLACE INTO text_metrics VALUES"
+                 " ('en','Potion_SelectForMoisten','desktop',66.5,53.3,1,1,1,1)")
+    conn.execute("INSERT OR REPLACE INTO text_metrics VALUES"
+                 " ('es','Potion_SelectForMoisten','desktop',66.5,53.3,1,1,1,1)")
+    text_metrics._index_by_text(conn, "desktop", None)
+    n_es = conn.execute(
+        "SELECT count(*) FROM text_metrics_by_text WHERE lang='es' AND platform='desktop'"
+        " AND text_hash=?", (text_metrics.text_hash(es_txt),)).fetchone()[0]
+    check("copied EN measurement is not trusted for a different locale text",
+          n_es == 0, n_es)
+
     print(f"\n{len(FAILURES)} failure(s)" if FAILURES else "\nall ok")
     return 1 if FAILURES else 0
 

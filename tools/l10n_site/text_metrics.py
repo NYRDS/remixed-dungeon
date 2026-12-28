@@ -163,11 +163,26 @@ def _index_by_text(conn, platform, langs):
     conn.execute("DELETE FROM text_metrics_by_text WHERE platform=?", (platform,))
     conn.execute("DELETE FROM text_metrics_scale WHERE platform=?", (platform,))
     chars = measured_char_widths(conn) if platform == "desktop" else _char_widths(conn, platform)
+    # A sweep row is keyed by (lang, key), not by the text it measured: if a
+    # locale's accepted text differs from EN but its measured width is
+    # byte-identical to EN's, the sweep measured EN (stale render / fallback)
+    # rather than the locale text (qa round 21: Potion_SelectForMoisten es).
+    # Trusting it would make the live width and quality report hide a real
+    # difference, so drop that measurement and let the calibrated glyph
+    # estimate answer instead.
+    by_lk = {}
+    for lang, key, w_title, body in rows:
+        by_lk[(lang, key)] = (w_title, checks.plain_for_width(body or "").replace("\"", ""))
+    en_keys = {key for lang, key in by_lk if lang == "en"}
     ratios = {}
     for lang, key, w_title, body in rows:
         plain = checks.plain_for_width(body or "").replace("\"", "")
         if not plain:
             continue
+        if lang != "en" and key in en_keys:
+            en_w, en_plain = by_lk[("en", key)]
+            if plain != en_plain and w_title == en_w:
+                continue
         conn.execute("INSERT OR REPLACE INTO text_metrics_by_text VALUES (?,?,?,?)",
                      (lang, platform, text_hash(plain), w_title))
         total = sum(chars.get(ord(c), 0.0) for c in plain)

@@ -1906,6 +1906,29 @@ def main():
               (u_va2.get("accepted") or {}).get("text") == "крыска",
               u_va2.get("accepted"))
 
+        # fill-missing acceptance has the same vetted anchor (qa round 21):
+        # two pending identities alone cannot install text into a missing unit
+        st, _, body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "ru", "text": "Простое предложение.",
+            "request_id": "fill-anchor-1", "token": pending_token})
+        ch_fill = json.loads(body).get("variant")
+        for tk in (q_token, hq_tok):
+            get(port, "/api/vote", {"key": "Sample_Plain", "lang": "ru",
+                                    "variant": ch_fill, "dir": "up", "token": tk})
+        st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "ru"})
+        u_fill = json.loads(body)
+        check("pending-only challenger does not fill a missing unit",
+              not (u_fill.get("accepted") or {}).get("text"),
+              u_fill.get("accepted"))
+        get(port, "/api/vote", {"key": "Sample_Plain", "lang": "ru",
+                                "variant": ch_fill, "dir": "up",
+                                "token": vetted_token})
+        st, _, body = get(port, "/api/unit", {"key": "Sample_Plain", "lang": "ru"})
+        u_fill2 = json.loads(body)
+        check("vetted-anchored challenger fills a missing unit",
+              (u_fill2.get("accepted") or {}).get("text") == "Простое предложение.",
+              u_fill2.get("accepted"))
+
         # ---- qa report 2026-12-28: import validation + quality review queue ----
         import sqlite3 as sq4
         cdb2 = sq4.connect(db)

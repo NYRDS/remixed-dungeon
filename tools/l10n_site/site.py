@@ -909,7 +909,8 @@ def resolve_challenges(store, key, lang):
             quiet = now() - CHALLENGE_QUIET_H * 3600
             recent_down = store.q1(
                 "SELECT 1 FROM votes WHERE variant=? AND dir=-1 AND ts>?", lead["hash"], quiet)
-            if s_ >= CHALLENGE_THRESHOLD and distinct >= 2 and not recent_down:
+            if s_ >= CHALLENGE_THRESHOLD and distinct >= 2 and not recent_down \
+                    and has_vetted_upvoter(store, lead["hash"]):
                 with store.write() as conn:
                     accept_variant(conn, store, key, lang, lead["hash"],
                                    "challenge_won", lead["author"])
