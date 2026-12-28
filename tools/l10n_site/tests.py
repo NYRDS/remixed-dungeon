@@ -881,12 +881,35 @@ def main():
               st == 200 and tm["count"] >= 1
               and any(m["key"] == "Char_Hit" for m in tm["matches"]),
               body[:200])
+        st, _, body = get(port, "/api/tm", {"q": "Kick", "lang": "ru"})
+        tm_src = json.loads(body)
+        check("assist: /api/tm searches the English source too",
+              st == 200 and any(m["key"] == "AC_Kick"
+                                for m in tm_src["matches"]), body[:200])
+        st, _, body = get(port, "/api/tm", {"q": "Пнуь", "lang": "ru",
+                                            "fuzzy": "1"})
+        tm_fz = json.loads(body)
+        check("assist: /api/tm fuzzy=1 tolerates one-character typos",
+              st == 200 and tm_fz.get("fuzzy") is True
+              and any(m["key"] == "AC_Kick" for m in tm_fz["matches"]),
+              body[:200])
         st, _, body = get(port, "/api/suggest", {"key": "Char_Hit", "lang": "de"})
         sg = json.loads(body)
         check("assist: /api/suggest lists references of the same key",
               st == 200 and any(r["lang"] == "ru" for r in sg["references"])
               and any(r["lang"] == "en" for r in sg["references"]),
               json.dumps(sg)[:300])
+        st, _, body = get(port, "/api/suggest", {"key": "NoSuch_Key_123",
+                                                 "lang": "de"})
+        check("assist: /api/suggest unknown key is 404 no_key",
+              st == 404 and json.loads(body).get("error") == "no_key",
+              (st, body[:120]))
+        st, _, body = get(port, "/llms.txt")
+        check("assist: llms.txt documents tm and suggest",
+              "/api/tm" in body and "/api/suggest" in body)
+        st, _, body = get(port, "/AGENTS.md")
+        check("assist: AGENTS.md documents tm and suggest",
+              "/api/tm" in body and "/api/suggest" in body)
         st, _, body = get(port, "/")
         navpart = body.split("<nav>")[1].split("</nav>")[0]
         check("plumbing: llms.txt is not in the human nav",
@@ -1018,6 +1041,8 @@ def main():
                                       cookie_hdr)
         check("cookie identity: submit button appears", "Submit" in body and
               "method=post" in body, "no submit button")
+        check("mobile M8: cookie session hides the token password field",
+              "type=password" not in body, body[:200])
 
         # 3. a passing check renders the POST submit form; a plain POST stores
         post_body = urllib.parse.urlencode({
@@ -1170,6 +1195,8 @@ def main():
                                              "search", "moderate", "budget"},
               str(len(tools)))
         check("mcp tools carry schema", all("inputSchema" in t for t in tools))
+        check("mcp: tm and suggest are tools",
+              {"tm", "suggest"} <= {t["name"] for t in tools})
         st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 9, "method": "tools/call",
                                          "params": {"name": "unit",
                                                     "arguments": {"key": "Char_Hit", "lang": "de"}}})
@@ -1561,6 +1588,13 @@ def main():
         check("mobile: search carries enterkeyhint and vote buttons have gap",
               'enterkeyhint=search' in body
               and 'form.vote button{font-size:.8em;padding:0 .4em;margin:0 .2em 0 0}' in body)
+        check("mobile M4: secondary nav collapses into details",
+              '<details class=more><summary>more</summary>' in body
+              and '<a href=/>locales</a>' in body)
+        check("mobile M7: dark color scheme block",
+              "prefers-color-scheme: dark" in body)
+        check("mobile M9: overflow tables carry a scroll hint",
+              "scrollbar-color" in body and "background-image:linear-gradient" in body)
         st, _, body = get(port, "/work?lang=de&status=missing")
         check("tables carry column labels for phones", st == 200 and
               'class=stack' in body and 'data-label="English"' in body)

@@ -1293,33 +1293,65 @@ def do_search(store, params):
 
 
 def do_tm(store, params):
-    """GET /api/tm?q=&[lang&limit] - translation-memory substring search over
-    accepted texts and API proposals (never old git-history rows)."""
+    """GET /api/tm?q=&[lang&limit&fuzzy=1] - translation-memory substring
+    search over accepted texts and API proposals (never old git-history rows),
+    matching both the target text and the English source. fuzzy=1 accepts
+    one-character typos per word (insert/delete/substitute)."""
     qstr = (params.get("q") or "").strip()
     lang = params.get("lang", "")
     limit = max(1, min(int(params.get("limit", 20) or 20), 100))
+    fuzzy = str(params.get("fuzzy", "")).lower() in ("1", "true", "yes")
     if not qstr:
         raise ApiError(400, "missing_params", "q is required")
     if lang and lang not in locale_list(store):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
-    esc_q = (qstr.replace("\\", "\\\\")
-             .replace("%", "\\%").replace("_", "\\_"))
-    like = f"%{esc_q}%"
+
+    def esc_like(part):
+        return (part.replace("\\", "\\\\")
+                .replace("%", "\\%").replace("_", "\\_"))
+
+    def patterns(tok):
+        e = esc_like(tok)
+        out = [f"%{e}%"]
+        if fuzzy and len(tok) >= 4:
+            for i in range(len(tok)):
+                # one substituted, inserted or dropped character
+                out.append("%" + esc_like(tok[:i]) + "_" +
+                           esc_like(tok[i + 1:]) + "%")
+                out.append("%" + esc_like(tok[:i]) + "_" +
+                           esc_like(tok[i:]) + "%")
+                out.append("%" + esc_like(tok[:i] + tok[i + 1:]) + "%")
+        return list(dict.fromkeys(out))
+
     sql = ("SELECT v.key, v.lang, t.body AS text, v.status, v.author, v.hash,"
            " (SELECT te.body FROM units ue JOIN variants ve ON ve.hash=ue.accepted"
            "  JOIN texts te ON te.hash=ve.text_hash"
            "  WHERE ue.key=v.key AND ue.lang='en') AS en"
            " FROM variants v JOIN texts t ON t.hash=v.text_hash"
-           " WHERE (v.status='accepted' OR (v.status='proposed' AND v.source='api'))"
-           " AND t.body LIKE ? ESCAPE '\\'")
-    args = [like]
+           " WHERE (v.status='accepted' OR (v.status='proposed' AND v.source='api'))")
+    args = []
+    for tok in (qstr.split() if fuzzy else [qstr]):
+        pats = patterns(tok)
+        conds = []
+        for pat in pats:
+            conds.append("t.body LIKE ? ESCAPE '\\'")
+            args.append(pat)
+        for pat in pats:
+            conds.append(
+                "EXISTS (SELECT 1 FROM units ue JOIN variants ve"
+                " ON ve.hash=ue.accepted JOIN texts te ON te.hash=ve.text_hash"
+                " WHERE ue.key=v.key AND ue.lang='en'"
+                " AND te.body LIKE ? ESCAPE '\\')")
+            args.append(pat)
+        sql += " AND (" + " OR ".join(conds) + ")"
     if lang:
         sql += " AND v.lang=?"
         args.append(lang)
     sql += " ORDER BY (v.status='accepted') DESC, v.ts DESC LIMIT ?"
     args.append(limit)
     rows = store.q(sql, *args)
-    return {"q": qstr, "lang": lang or None, "count": len(rows),
+    return {"q": qstr, "lang": lang or None, "fuzzy": fuzzy,
+            "count": len(rows),
             "matches": [{"key": r["key"], "lang": r["lang"],
                          "text": r["text"], "status": r["status"],
                          "author": r["author"], "en": r["en"],
@@ -1329,13 +1361,15 @@ def do_tm(store, params):
 def do_suggest(store, params):
     """GET /api/suggest?key=&lang= - grounded translation-memory hints: the
     same key in other locales, other keys sharing the English source text,
-    pending proposals and matching glossary terms."""
+    pending proposals and matching glossary terms. Unknown keys are 404."""
     key = params.get("key", "").strip()
     lang = params.get("lang", "").strip()
     if not key or not lang:
         raise ApiError(400, "missing_params", "key and lang are required")
     if lang not in locale_list(store):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
+    if store.q1("SELECT 1 FROM keys WHERE id=?", key) is None:
+        raise ApiError(404, "no_key", f"unknown key {key}")
     refs = store.q(
         "SELECT u.lang, t.body AS text, v.status FROM units u"
         " JOIN variants v ON v.hash=u.accepted"
@@ -2534,6 +2568,12 @@ a.badge{{text-decoration:none;color:#222}}
   a.ent{{float:right;margin:.2em 0 .4em .8em;line-height:0}}
   a.ent img{{width:64px;height:64px;image-rendering:pixelated;background:#0b0e13;
   border:1px solid #272e39;border-radius:6px;padding:6px}}
+details.more{{display:inline-block;margin-right:.9em}}
+details.more summary{{display:inline;cursor:pointer;color:#36b}}
+details.more[open] summary{{margin-right:.9em}}
+details.more a{{margin-right:.9em}}
+details.mygroup summary{{cursor:pointer;color:#36b}}
+table:not(.stack){{scrollbar-width:thin;scrollbar-color:#aaa8 transparent}}
 @media (max-width: 640px) {{
   body{{padding:.5em .6em;font-size:16px}}
   h1{{font-size:1.25em}}h2{{margin-top:1.1em}}
@@ -2569,13 +2609,33 @@ a.badge{{text-decoration:none;color:#222}}
   li{{overflow-wrap:anywhere}}
   code{{word-break:break-all}}
   pre{{overflow-x:auto}}
+  details.more{{display:block;margin:.15em 0}}
+  details.more a{{display:inline-block;margin:.1em .8em .1em 0;padding:.35em 0}}
+  table:not(.stack){{background-image:linear-gradient(to left, rgba(0,0,0,.10), transparent);
+    background-repeat:no-repeat;background-position:right center;background-size:1.2em 100%;
+    scrollbar-color:#aaa8 transparent}}
+}}
+@media (prefers-color-scheme: dark) {{
+  body{{background:#181a1b;color:#e8e2d6}}
+  a{{color:#8cc4ff}}a:visited{{color:#c3a6ff}}
+  td,th{{border-color:#3a3f45}}
+  .variant,.card{{background:#22262a;border-color:#3a3f45}}
+  .accepted{{background:#1e2a20;border-color:#3f7a4b}}
+  .dim,.rt,.en{{color:#a7afb8}}
+  code{{background:#22262a}}
+  .meter{{background:#333a40}}
+  .err{{color:#ff8080}}.warn{{color:#ffbe6b}}.ok{{color:#84d892}}
+  input,textarea,select,button{{background:#22262a;color:#e8e2d6;border:1px solid #3a3f45}}
+  table:not(.stack){{background-image:linear-gradient(to left, rgba(255,255,255,.12), transparent)}}
 }}
 </style></head><body>
-<nav><a href=/>locales</a><a href=/keys>keys</a><a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
-<a href=/glossary>glossary</a><a href=/languages>languages</a><a href=/review>review</a><a href=/identity>identity</a>
-<a href=/help>guide</a><a href=/about>about</a>
+<nav><a href=/>locales</a><a href=/keys>keys</a><a href=/my>my work</a>
 <form method=get action=/search><input name=q placeholder=search size=12 enterkeyhint=search>
-<button type=submit>go</button></form>{session_chip()}</nav>
+<button type=submit>go</button></form>{session_chip()}
+<details class=more><summary>more</summary>
+<a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
+<a href=/glossary>glossary</a><a href=/languages>languages</a><a href=/review>review</a><a href=/identity>identity</a>
+<a href=/help>guide</a><a href=/about>about</a></details></nav>
 <h1>{esc(title)}</h1>{sub}
 {stack_tables(body)}
 <hr><p class=rt>Remixed Dungeon l10n site v{VERSION} - the source of truth for
@@ -3192,6 +3252,16 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
                 f"<span class=rt>{esc(time.strftime('%Y-%m-%d', time.gmtime(c['ts'])))}</span>{btn}</li>")
     com_html = "".join(com_item(c) for c in comments)
     token_q = f"&token={quote(params.get('token',''))}" if params.get("token") else ""
+
+    def token_input(size):
+        # a signed-in human should not retype the token on every form
+        if ident is not None:
+            t = params.get("token", "")
+            return (f'<input type=hidden name=token value="{esc(t)}">'
+                    if t else "")
+        return (f'<label>token <input name=token size={size} type=password '
+                f'value="{esc(params.get("token", ""))}"></label>')
+
     # bd imwq: EN takes suggestions only - the wording says so
     form_head = "suggest a variant (EN takes suggestions only - a maintainer accepts)" \
         if lang == "en" else "propose a variant"
@@ -3249,7 +3319,7 @@ the Submit button appears below.
 <input type=hidden name=request_id value="u{esc(sha16(key + chr(0) + lang + chr(0) + cand_s))}">
 <br><label>note <input name=note size=40 value="{esc(params.get('note',''))}"></label>
 <label>from <input name=ref_lang size=4 placeholder=ru value="{esc(params.get('ref_lang',''))}"></label>
-<label>token <input name=token size=30 type=password value="{esc(params.get('token',''))}"></label>
+{token_input(30)}
 <input type=submit value="Submit">
 </form>"""
 
@@ -3336,7 +3406,7 @@ the Submit button appears below.
 <input type=hidden name=key value="{esc(key)}"><input type=hidden name=lang value="{esc(lang)}">
 <input type=hidden name=action value=comment>
 <input name=ctext size=60 placeholder="discuss this string">
-<label>token <input name=token size=24 type=password value="{esc(params.get('token',''))}"></label>
+{token_input(24)}
 <input type=submit value=comment></form>
 <h2>history</h2>
 <ul>{ev_html or '<li class=dim>no events</li>'}</ul>
@@ -3470,25 +3540,40 @@ def page_my(store, params, ident):
             f" (<a href=/ledger?identity={quote(ident['name'])}>ledger</a>).</p>"
             "<p>" + " · ".join(f"{esc(label)}: <b>{c.get(k, 0)}</b>" for k, label in order)
             + "</p>")
+    def my_item(p, k):
+        when = time.strftime('%Y-%m-%d', time.gmtime(p["ts"]))
+        note = ""
+        if k == "rejected":
+            note = f" <span class=err>- {esc(p['reason'] or 'no reason given')} (by {esc(p['by'] or '?')})</span>"
+        elif k == "accepted" and p.get("by") and p["by"] != ident["name"]:
+            note = f" <span class=ok>- accepted by {esc(p['by'])}</span>"
+        elif k == "contested":
+            note = ' <span class=warn>- a downvote disputes it</span>'
+        stale = ' <span class=warn>(the English source changed since)</span>' \
+            if p.get("unit_status") == "stale" and k == "accepted" else ""
+        return (f"<li><a href=/unit?key={quote(p['key'])}&lang={quote(p['lang'] or 'en')}>"
+                f"{esc(p['key'])}</a> <span class=rt>[{esc(p['lang'] or '')}] {when}</span>"
+                f"<br><span class=en>{esc(p['text'])}</span>{note}{stale}</li>")
+
     for k, label in order:
         rows = [p for p in d["proposals"] if p["fate"] == k]
         if not rows:
             continue
-        items = ""
-        for p in rows:
-            when = time.strftime('%Y-%m-%d', time.gmtime(p["ts"]))
-            note = ""
-            if k == "rejected":
-                note = f" <span class=err>- {esc(p['reason'] or 'no reason given')} (by {esc(p['by'] or '?')})</span>"
-            elif k == "accepted" and p.get("by") and p["by"] != ident["name"]:
-                note = f" <span class=ok>- accepted by {esc(p['by'])}</span>"
-            elif k == "contested":
-                note = ' <span class=warn>- a downvote disputes it</span>'
-            stale = ' <span class=warn>(the English source changed since)</span>'                 if p.get("unit_status") == "stale" and k == "accepted" else ""
-            items += (f"<li><a href=/unit?key={quote(p['key'])}&lang={quote(p['lang'] or 'en')}>"
-                      f"{esc(p['key'])}</a> <span class=rt>[{esc(p['lang'] or '')}] {when}</span>"
-                      f"<br><span class=en>{esc(p['text'])}</span>{note}{stale}</li>")
-        body += f"<h2>{esc(label)}</h2><ul>{items}</ul>"
+        if len(rows) > 6:
+            # long lists: collapse by language so a phone is not one wall
+            by_lang = {}
+            for p in rows:
+                by_lang.setdefault(p["lang"] or "en", []).append(p)
+            items = ""
+            for lang_code in sorted(by_lang):
+                sub = "".join(my_item(p, k) for p in by_lang[lang_code])
+                items += (f"<details class=mygroup><summary>{esc(lang_code)} "
+                          f"({len(by_lang[lang_code])})</summary>"
+                          f"<ul>{sub}</ul></details>")
+            body += f"<h2>{esc(label)}</h2>{items}"
+        else:
+            items = "".join(my_item(p, k) for p in rows)
+            body += f"<h2>{esc(label)}</h2><ul>{items}</ul>"
     if d["events"]:
         ev = "".join(f"<li><span class=rt>{esc(time.strftime('%Y-%m-%d %H:%M', time.gmtime(e['ts'])))}</span> "
                      f"{esc(event_words(e['kind'], e['data'], e['key']))} "
@@ -4444,6 +4529,8 @@ GET /api/terminology?lang=de
 GET /api/export?lang=de&format=android-xml|json
 GET /api/activity?since=<id>
 GET /api/stats
+GET /api/tm?q=..[&lang=..&limit=..&fuzzy=1]
+GET /api/suggest?key=..&lang=..
 GET /api/identity?name=<name>            (claim - shows the token once)</pre>
 <p>All endpoints answer html (pages) or <code>?format=json</code>. Writes
 carry <code>request_id</code> for idempotent retries and the identity token.
@@ -4538,6 +4625,12 @@ the person-conjugating languages) - the rest are covered.
   keys without a fixed limit and for never-rendered keys.
 - GET /api/search?q=<text>&lang=<locale> - FTS over keys, EN text, the
   locale text AND pending proposals (rows carry status/author).
+- GET /api/tm?q=&[lang&limit&fuzzy=1] - translation-memory search over
+  accepted texts and API proposals in both the locale text and the English
+  source; fuzzy=1 tolerates one-character typos per word.
+- GET /api/suggest?key=&lang= - grounded translation-memory hints for one
+  unit: sibling-locale references (ru first), same-source keys, pending
+  proposals and glossary matches; an unknown key returns 404 no_key.
 - GET /api/leaderboard - identities by karma. GET /api/identity_view - who
   am I + recent identities. GET /api/my[&since=<event id>] - my work: every
   variant I proposed with its fate (waiting / accepted / rejected + reason /
@@ -4628,6 +4721,10 @@ tools/call - or the bare method names as an alias).
 /api/keys is the whole key inventory (paginated, searchable by key, with the
 game context of each key's shape) - the queues show only work, the keys
 index shows everything.
+Assist doors: GET /api/tm?q=&[lang&limit&fuzzy=1] searches accepted and
+API-proposed target texts AND the English source (fuzzy=1 tolerates one
+character per word); GET /api/suggest?key=&lang= returns sibling references,
+same-source keys, pending proposals and glossary hints (404 no_key).
 Maintainer doors: /api/review, /api/moderate, /api/glossary, /api/budget,
 /api/usage_sync, /api/shots_sync, /api/export_state. The full loop is documented in /llms.txt.
 """
@@ -4731,6 +4828,21 @@ OPENAPI = {
                                                 "schema": {"type": "string"}},
                                                {"name": "lang", "in": "query", "schema": {"type": "string"}}],
                                 "responses": {"200": {"description": "results"}}}},
+        "/api/tm": {"get": {"summary": "Translation-memory search over target text and English source",
+                            "parameters": [{"name": "q", "in": "query", "required": True,
+                                            "schema": {"type": "string"}},
+                                           {"name": "lang", "in": "query", "schema": {"type": "string"}},
+                                           {"name": "limit", "in": "query", "schema": {"type": "integer"}},
+                                           {"name": "fuzzy", "in": "query",
+                                            "schema": {"type": "string", "enum": ["1"]}}],
+                            "responses": {"200": {"description": "matches"}}}},
+        "/api/suggest": {"get": {"summary": "Grounded TM hints for one unit",
+                                 "parameters": [{"name": "key", "in": "query", "required": True,
+                                                 "schema": {"type": "string"}},
+                                                {"name": "lang", "in": "query", "required": True,
+                                                 "schema": {"type": "string"}}],
+                                 "responses": {"200": {"description": "hints"},
+                                               "404": {"description": "unknown key or locale"}}}},
         "/api/leaderboard": {"get": {"summary": "Identities by karma",
                                      "responses": {"200": {"description": "leaderboard"}}}},
         "/api/identity_view": {"get": {"summary": "Who am I + recent identities",
@@ -5835,6 +5947,12 @@ MCP_TOOLS = [
           "text, and every challenger.", ["key", "lang"], ["text"]),
     _tool("search", "FTS over keys, EN text and the locale's own text.", ["q"],
           ["lang", "limit"]),
+    _tool("tm", "Translation-memory search over accepted and API-proposed "
+          "texts and the English source; fuzzy=1 tolerates one-character "
+          "typos per word.", ["q"], ["lang", "limit", "fuzzy"]),
+    _tool("suggest", "Grounded translation-memory hints for one unit: "
+          "sibling references, same-source keys, pending proposals, glossary.",
+          ["key", "lang"], []),
     _tool("stats", "Per-locale progress by family and status.", [], []),
     _tool("activity", "What changed since an event id.", [], ["since", "limit"]),
     _tool("terminology", "The glossary of a locale.", [], ["lang"]),
@@ -5943,6 +6061,10 @@ def mcp_tool(store, name, params, ident, handler):
         return do_render(store, params)
     if name == "search":
         return do_search(store, params)
+    if name == "tm":
+        return do_tm(store, params)
+    if name == "suggest":
+        return do_suggest(store, params)
     if name == "stats":
         return do_stats(store, params)
     if name == "activity":
