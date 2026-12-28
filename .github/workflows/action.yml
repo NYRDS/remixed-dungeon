@@ -339,8 +339,6 @@ jobs:
           JP=$(cat java.pid 2>/dev/null | head -1)
           [ -z "$JP" ] || kill "$JP" 2>/dev/null || true
           [ ! -f launcher.pid ] || kill "$(cat launcher.pid)" 2>/dev/null || true
-        if: always()
-        run: kill "$(cat game.pid)" 2>/dev/null || true
 
   package-appimage:
     name: Package AppImage
