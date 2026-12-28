@@ -3,20 +3,13 @@
     <string name="AlchemyPot_SelectSeed">Selecciona una semilla para dejarlo </string>
     <string name="AllowStatisticsCollectionScene_Allow">Permitir</string>
     <string name="AllowStatisticsCollectionScene_Deny">Denegar</string>
-    <string name="AllowStatisticsCollectionScene_Request">Si lo permites, Remixed Dungeon recopilará tus estadísticas de uso, estos datos serán utilizados para:\n
-- Encontrar y reparar errores menores (en caso de error fatal, se te pedirá explícitamente que envíes un reporte)\n
-- Mejoras de balance en el juego\n
-- Reparar problemas de rendimiento de tu dispositivo en específico\n
-- Publicar divertidos datos de estadísticas de vez en cuando\n
-Puedes cambiar tu decisión en cualquier momento (presiona el icono de gráficas en la pantalla inicial)</string>
+    <string name="AllowStatisticsCollectionScene_Request">Si lo permites, Remixed Dungeon recopilará tus estadísticas de uso, estos datos serán utilizados para:\n\n- Encontrar y reparar errores menores (en caso de error fatal, se te pedirá explícitamente que envíes un reporte)\n\n- Mejoras de balance en el juego\n\n- Reparar problemas de rendimiento de tu dispositivo en específico\n\n- Publicar divertidos datos de estadísticas de vez en cuando\n\nPuedes cambiar tu decisión en cualquier momento (presiona el icono de gráficas en la pantalla inicial)</string>
     <string name="AllowStatisticsCollectionScene_Title">Recopilación de estadísticas de uso</string>
     <string name="AmuletScene_Txt">Finalmente lo sostienes en tus manos, el Amuleto de Yendor. Usando su poder puedes conquistar el mundo o traer paz y prosperidad a la gente o lo que sea. De todas formas, tu vida cambiara para siempre y este juego terminara aquí. O puedes quedarte como un mero mortal un tiempo mas.</string>
     <string name="Armor_Incompatible">¡La interacción de diferentes tipos de magia han borrado el glifo de esta armadura!</string>
     <string name="Armor_Info1">Esta %1$s provee una protección contra el daño de hasta %2$d puntos por ataque.</string>
-    <string name="Armor_Info2">
-\n\nDebido a tu falta de fuerza tu velocidad y habilidad de defensa se reducen.</string>
-    <string name="Armor_Info3">
-\n\nDebido a tu falta de fuerza tu velocidad y habilidad de defensa se reducirán al ser equipado.</string>
+    <string name="Armor_Info2">\n\n\nDebido a tu falta de fuerza tu velocidad y habilidad de defensa se reducen.</string>
+    <string name="Armor_Info3">\n\n\nDebido a tu falta de fuerza tu velocidad y habilidad de defensa se reducirán al ser equipado.</string>
     <string name="Armor_Info5">Probablemente esta armadura sea muy pesada para ti.</string>
     <string name="Armor_Info6">Está inscrito.</string>
     <string name="Armor_Info7a">\n\nEstás vistiendo la %1$s%2$s.</string>
@@ -230,8 +223,7 @@ Puedes cambiar tu decisión en cualquier momento (presiona el icono de gráficas
     <string name="SeedPouch_Info">Esta bolsita es muy buena para guardar semillitas \"\"\"especiales\"\"\" y traficarlas bien agustin</string>
     <string name="SeedPouch_Name">Bolsa narcotica</string>
     <string name="ShadowLord_Death">Nooooo...</string>
-    <string name="ShadowLord_Desc">Una criatura hacha de pura maldad y oscuridad. Considerando lo poderoso que es, muchos creen que el es el Dios Antiguo.
-Otros, asumen que solo es un guardian de las cámaras del Dios Antiguo.</string>
+    <string name="ShadowLord_Desc">Una criatura hacha de pura maldad y oscuridad. Considerando lo poderoso que es, muchos creen que el es el Dios Antiguo.\nOtros, asumen que solo es un guardian de las cámaras del Dios Antiguo.</string>
     <string name="ShadowLord_Intro">¡Preparate!</string>
     <string name="ShadowLord_Name">Señor de las Sombras</string>
     <string name="Shopkeeper_Sell">Selecciona un objeto para vender</string>

@@ -41,13 +41,7 @@
     <string name="AlchemyPot_SelectSeed">Selecciona la semilla que lanzar</string>
     <string name="AllowStatisticsCollectionScene_Allow">Permitir</string>
     <string name="AllowStatisticsCollectionScene_Deny">Denegar</string>
-    <string name="AllowStatisticsCollectionScene_Request">Si tú lo permites, Remixed Dungeon reunirá estadísticas de uso. Esos datos se usarán para:\n
-    - Encontrar y arreglar fallos menores ( en caso de error crítico, el juego te pedirá explícitamente enviar un reporte )\n
-    - Mejoras en el balance del juego\n
-    - Arreglar problemas de rendimiento en dispositivos específicos\n
-    - Publicar datos estadísticos divertidos de vez en cuando\n
-    Puedes cambiar tu decisión en cualquier momento ( tocando el icono de barras en el menú principal )
-    </string>
+    <string name="AllowStatisticsCollectionScene_Request">Si tú lo permites, Remixed Dungeon reunirá estadísticas de uso. Esos datos se usarán para:\n\n    - Encontrar y arreglar fallos menores ( en caso de error crítico, el juego te pedirá explícitamente enviar un reporte )\n\n    - Mejoras en el balance del juego\n\n    - Arreglar problemas de rendimiento en dispositivos específicos\n\n    - Publicar datos estadísticos divertidos de vez en cuando\n\n    Puedes cambiar tu decisión en cualquier momento ( tocando el icono de barras en el menú principal )\n    </string>
     <string name="AllowStatisticsCollectionScene_Title">Uso de las estadísticas recolectadas</string>
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">La mezcla que tiene esta flecha convertirá a cualquiera en un loco sin piedad.</string>
@@ -88,18 +82,14 @@
     <string name="Armor_Identify">te has familiarizado con {0:obj} y la identificas. Es {1}.</string>
     <string name="Armor_Incompatible">¡La influencia de diferentes tipos de magia ha borrado el glifo de esta armadura!</string>
     <string name="Armor_Info1">Esta %1$s absorbe hasta \&quot;%2$d\&quot; puntos de daño por ataque.</string>
-    <string name="Armor_Info2">
-\n\nDado que no tienes la fuerza necesaria, tu velocidad de movimiento y tu defensa se han reducido.</string>
-    <string name="Armor_Info3">
-\n\nDado que no tienes la fuerza necesaria, esta armadura reducirá tu velocidad de movimiento y tu defensa.</string>
+    <string name="Armor_Info2">\n\n\nDado que no tienes la fuerza necesaria, tu velocidad de movimiento y tu defensa se han reducido.</string>
+    <string name="Armor_Info3">\n\n\nDado que no tienes la fuerza necesaria, esta armadura reducirá tu velocidad de movimiento y tu defensa.</string>
     <string name="Armor_Info4">\n\n\nLa típica {0} te protege de hasta {1:#Nlg_Points} de daño por ataque y requiere {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Probablemente esta armadura pese demasiado para ti.</string>
     <string name="Armor_Info6">Está inscrito.</string>
-    <string name="Armor_Info7a">
-\n\nEstás vistiendo una %1$s%2$s.</string>
+    <string name="Armor_Info7a">\n\n\nEstás vistiendo una %1$s%2$s.</string>
     <string name="Armor_Info7b">, y como esta maldita, no puedes quitártela.</string>
-    <string name="Armor_Info8">
-\n\nPuedes sentir una malevolente magia acechando dentro de la %s.</string>
+    <string name="Armor_Info8">\n\n\nPuedes sentir una malevolente magia acechando dentro de la %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
     <string name="ArmoredStatue_Desc">Ni siquiera se podría pensar que sólo es otra fea estatua. No solo por los ojos color rojo brillante, si no por que nadie pondría un  _{0:obj}_  real en la estatua.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
@@ -596,17 +586,7 @@
     <string name="Codex_Story_22">Este libro esta escrito en lengua demoníaca</string>
     <string name="Codex_Story_23">Este libro esta escrito en lengua enana</string>
     <string name="Codex_Story_24">Este libro esta escrito en lengua élfica</string>
-    <string name="Codex_Story_25">Ella se detuvo, congelada, frente a la pesada puerta de roble, observó la luz que emergía del otro lado de la puerta. Desde un rincón olvidado de su mente, la reconoció.\n
-\&quot;La luz del sol...\&quot; murmuró para sí misma. ¿Cuánto tiempo había pasado? En la eterna penumbra de la mazmorra… hacía mucho tiempo que había dejado de lado el seguimiento de los días. La luz iluminó sus recuerdos en desuso. Se acordó de su entrenamiento, sus largas jornadas de ardua práctica con el sonido de las cuchillas, haciendo revisiones y elaborando mapas. Se acordó de los mantras y las disciplinas para retener cierto nivel de cordura mientras se aventuraba en las profundidades desconocidas. Lo que ella no recordaba, lo que no podía recordar, era a las personas.\n
-Se acordó de sus voces, sus reglas y de sus advertencias, pero no de sus rostros, ni de su contacto con ellos.\n
-El dolor le había entrenado. Recordando los peligros, solamente los peligros. Animales rabiosos, no muertos, bandidos locos y ninjas astutos habían caído ante ella. Se había cortado, quemado, apuñalado y envenenado caminando entre abominaciones, demonios, mecanismos abominables y nigromantes dementes. Incluso los dioses habían caído ante ella.\n
-Ella había rastreado Yog a través del cielo y el infierno, antes de silenciar sus malvados susurros para siempre. Incluso en ese entonces, aún había trabajo por hacer. Yog solo era sirviente de otro dios más oculto y poderoso.\n
-Así se adentró más profundo, mucho más profundo. El diario del viejo mago, todavía irradiando energía, le había mostrado el camino. Con la magia entre sus páginas, viajó a una nueva tierra, un pequeño pueblo instalado en un enorme bosque. Allí, finalmente siguió al mal hasta su fuente en el laberinto, venciendo a todos los que se ponían frente a ella.\n
-Ahora, con la tenue luz del día, se observó en un charco de agua de la mazmorra. Su cuerpo estaba deformado, casi irreconocible por el uso de la magia. Su piel, pálida al punto de la translucidez, estaba cubierta de suciedad, mugre y hollín. Su collar de anillos podría pagar el rescate de varios reyes y su funda de varitas mágicas contenía suficiente energía para arrasar con ejércitos. Ella tomó sus armas, literalmente, eran lo suficientemente filosas como para cortar a los mismos dioses. En verdad, se había convertido en una maestra de ese reino oscuro, de ese desierto de la desesperación.\n
-Ella había perseguido al mal por todos los rincones del multiverso, pero ahora estaba paralizada por el miedo. ¿Y si le rechazan? ¿Y si no lo hacían? ¿Cómo podía volver interactuar con estas personas? Demonios, había perdido la cuenta de las veces que la muerte la había reclamado, sólo para alejada por sus heladas garras.\n
-No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz, y descendió a la oscuridad, quizá por última vez.\n
-\n\n\tby drazool desde reddit
-</string>
+    <string name="Codex_Story_25">Ella se detuvo, congelada, frente a la pesada puerta de roble, observó la luz que emergía del otro lado de la puerta. Desde un rincón olvidado de su mente, la reconoció.\n\n\"La luz del sol...\" murmuró para sí misma. ¿Cuánto tiempo había pasado? En la eterna penumbra de la mazmorra… hacía mucho tiempo que había dejado de lado el seguimiento de los días. La luz iluminó sus recuerdos en desuso. Se acordó de su entrenamiento, sus largas jornadas de ardua práctica con el sonido de las cuchillas, haciendo revisiones y elaborando mapas. Se acordó de los mantras y las disciplinas para retener cierto nivel de cordura mientras se aventuraba en las profundidades desconocidas. Lo que ella no recordaba, lo que no podía recordar, era a las personas.\n\nSe acordó de sus voces, sus reglas y de sus advertencias, pero no de sus rostros, ni de su contacto con ellos.\n\nEl dolor le había entrenado. Recordando los peligros, solamente los peligros. Animales rabiosos, no muertos, bandidos locos y ninjas astutos habían caído ante ella. Se había cortado, quemado, apuñalado y envenenado caminando entre abominaciones, demonios, mecanismos abominables y nigromantes dementes. Incluso los dioses habían caído ante ella.\n\nElla había rastreado Yog a través del cielo y el infierno, antes de silenciar sus malvados susurros para siempre. Incluso en ese entonces, aún había trabajo por hacer. Yog solo era sirviente de otro dios más oculto y poderoso.\n\nAsí se adentró más profundo, mucho más profundo. El diario del viejo mago, todavía irradiando energía, le había mostrado el camino. Con la magia entre sus páginas, viajó a una nueva tierra, un pequeño pueblo instalado en un enorme bosque. Allí, finalmente siguió al mal hasta su fuente en el laberinto, venciendo a todos los que se ponían frente a ella.\n\nAhora, con la tenue luz del día, se observó en un charco de agua de la mazmorra. Su cuerpo estaba deformado, casi irreconocible por el uso de la magia. Su piel, pálida al punto de la translucidez, estaba cubierta de suciedad, mugre y hollín. Su collar de anillos podría pagar el rescate de varios reyes y su funda de varitas mágicas contenía suficiente energía para arrasar con ejércitos. Ella tomó sus armas, literalmente, eran lo suficientemente filosas como para cortar a los mismos dioses. En verdad, se había convertido en una maestra de ese reino oscuro, de ese desierto de la desesperación.\n\nElla había perseguido al mal por todos los rincones del multiverso, pero ahora estaba paralizada por el miedo. ¿Y si le rechazan? ¿Y si no lo hacían? ¿Cómo podía volver interactuar con estas personas? Demonios, había perdido la cuenta de las veces que la muerte la había reclamado, sólo para alejada por sus heladas garras.\n\nNo, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz, y descendió a la oscuridad, quizá por última vez.\n\n\n\n\tby drazool desde reddit\n</string>
     <string name="Codex_Story_3">Glifo Anti-entropía - El héroe es iluminado e incendiado, el enemigo es congelado.</string>
     <string name="Codex_Story_4">Glifo de Multiplicación - Este efecto hace que el héroe cree copias, pero recibirá daño. Esto puede matar al héroe</string>
     <string name="Codex_Story_5">Glifo de Potencia - Esto lanzara una especie de rayo explosivo dañando al enemigo que golpeo al héroe, pero el héroe recibirá la mitad del daño.</string>
@@ -847,8 +827,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="FetidRat_Name_Indef">una rata fétida</string>
     <string name="Fez_Info">Es un tocado de fieltro en forma de cono truncado, esta hecho de fieltro rojo con una borla pegada en la tapa. Y no, no hace un mundo de 3 dimensiones.</string>
     <string name="Fez_Name">Fez</string>
-    <string name="FilteredMask_Info">Un respirador es un dispositivo diseñado para proteger al usuario de la inhalación de atmósferas peligrosas, incluyendo humos, vapores, gases y partículas como polvos y microorganismos en el aire.
-  \n\nSin embargo, esta máscara sólo tiene una función decorativa.</string>
+    <string name="FilteredMask_Info">Un respirador es un dispositivo diseñado para proteger al usuario de la inhalación de atmósferas peligrosas, incluyendo humos, vapores, gases y partículas como polvos y microorganismos en el aire.\n  \n\nSin embargo, esta máscara sólo tiene una función decorativa.</string>
     <string name="FilteredMask_Name">Máscara N95</string>
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Parece una flecha normal, pero su punta emite una cálida luz roja.</string>
@@ -892,8 +871,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="FrozenCarpaccio_Name">carpaccio congelado</string>
     <string name="FrozenFish_Info">Pescado congelado, parece vivo, pero está congelado.</string>
     <string name="FrozenFish_Name">pescado congelado</string>
-    <string name="FullFaceMask_Info">Una máscara de gas es una máscara utilizada para proteger al usuario de la inhalación de contaminantes y gases tóxicos en el aire. La máscara forma una cubierta sellada sobre la nariz, la boca y los ojos.
-  \n\nEn esta máscara faltan los filtros, pero a pesar de ello queda muy bien.</string>
+    <string name="FullFaceMask_Info">Una máscara de gas es una máscara utilizada para proteger al usuario de la inhalación de contaminantes y gases tóxicos en el aire. La máscara forma una cubierta sellada sobre la nariz, la boca y los ojos.\n  \n\nEn esta máscara faltan los filtros, pero a pesar de ello queda muy bien.</string>
     <string name="FullFaceMask_Name">Máscara de gas</string>
     <string name="FuryBuff_Info">Los ojos se pusieron rojo sangre de toda esa furia interior.</string>
     <string name="FuryBuff_Name">Furia</string>
@@ -1440,8 +1418,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="ManaShieldBuff_Name">Escudo mágico</string>
     <string name="Mana_Cost">Costo de Mana:</string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">Una mascarilla quirúrgica está diseñada para atrapar los microorganismos que se desprenden en gotas líquidas y aerosoles de la boca y la nariz del usuario.
-\n\nLlevar una máscara significa que te preocupas por los demás.</string>
+    <string name="MedicineMask_Info">Una mascarilla quirúrgica está diseñada para atrapar los microorganismos que se desprenden en gotas líquidas y aerosoles de la boca y la nariz del usuario.\n\n\nLlevar una máscara significa que te preocupas por los demás.</string>
     <string name="MedicineMask_Name">Mascarilla quirúrgica</string>
     <string name="MedicineMask_Obtained">Mascarilla quirúrgica obtenida</string>
     <string name="MeleeWeapon_Info1a">Este/a %1$s es %2$s arma cuerpo a cuerpo de nivel-%3$d </string>
@@ -1493,8 +1470,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="MissileWeapon_Info1">\n\n\nEl daño promedio de esta arma de {0:#Nlg_Points} por golpe.</string>
     <string name="MissileWeapon_Info2">Dado que no tienes la fuerza necesaria, tu puntería y tu velocidad de ataque con %s ha disminuido.</string>
     <string name="MissileWeapon_Info3">Gracias a tu gran fuerza, tu daño de ataque con %s ha aumentado.</string>
-    <string name="MissileWeapon_Info4">
-\n\n Sostienes la %s preparada.</string>
+    <string name="MissileWeapon_Info4">\n\n\n Sostienes la %s preparada.</string>
     <string name="MissileWeapon_Missiles">arma a distancia</string>
     <string name="MissileWeapon_No">No, he cambiado de opinión</string>
     <string name="MissileWeapon_Sure">¿De verdad quieres equiparla como arma cuerpo a cuerpo?</string>
@@ -1528,12 +1504,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Mods_AuthorEmail">E-mail del autor:</string>
     <string name="Mods_AuthorSite">Sitio del autor:</string>
     <string name="Mods_CreatedBy">Creado por:</string>
-    <string name="Mods_Disclaimer">
-        Los mods son creados por los jugadores para los jugadores.\n
-         Los mods a veces cambian el juego de manera impredecible o extraña, ¡estás avisado!\n
-         El equipo de NYRDS no es responsable del contenido, la calidad o la estabilidad de los mods.\n
-         ¡Descárgalos bajo su propia responsabilidad y disfrute!.\n
-    </string>
+    <string name="Mods_Disclaimer">\n        Los mods son creados por los jugadores para los jugadores.\n\n         Los mods a veces cambian el juego de manera impredecible o extraña, ¡estás avisado!\n\n         El equipo de NYRDS no es responsable del contenido, la calidad o la estabilidad de los mods.\n\n         ¡Descárgalos bajo su propia responsabilidad y disfrute!.\n\n    </string>
     <string name="Mods_RestartRequired">Requiere reinicio</string>
     <string name="Monk_Defense">repelido</string>
     <string name="Monk_Desc">Estos monjes son fanáticos, que se dedicaron a proteger los secretos de su ciudad de cualquier extranjero. No usan armadura o armas, confiando plenamente en el arte del combate mano a mano.</string>
@@ -2022,11 +1993,8 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="ScarecrowNPC_Name_Indef">un espantapájaros</string>
     <string name="ScarecrowNPC_Quest_End">¡Oh, que alegría! ¡Oh, que bueno!\n ¡Tu recompensa será un alimento verdadero!</string>
     <string name="ScarecrowNPC_Quest_Reminder">Cinco dulces es todo lo que necesito.\n ¡Oh, la recompensa será tan dulce!</string>
-    <string name="ScarecrowNPC_Quest_Start_Female">Hola pequeña, ¿Cómo te va?\n ¡Tengo algo emocionante para ti!\n\n Oh, ¡no sabes lo agradecido que estaría\n si vas a recoger algunos dulces para mí!\n\n
-</string>
-    <string name="ScarecrowNPC_Quest_Start_Male">Hola pequeño, ¿Cómo te va?\n ¡Tengo algo emocionante para ti!\n\n Oh, ¡no sabes lo agradecido que estaría\n si vas a recoger algunos dulces para mí!\n\n
-
-</string>
+    <string name="ScarecrowNPC_Quest_Start_Female">Hola pequeña, ¿Cómo te va?\n ¡Tengo algo emocionante para ti!\n\n Oh, ¡no sabes lo agradecido que estaría\n si vas a recoger algunos dulces para mí!\n\n\n</string>
+    <string name="ScarecrowNPC_Quest_Start_Male">Hola pequeño, ¿Cómo te va?\n ¡Tengo algo emocionante para ti!\n\n Oh, ¡no sabes lo agradecido que estaría\n si vas a recoger algunos dulces para mí!\n\n\n\n</string>
     <string name="Scorpio_Desc">Estos demonios arácnidos evitan el combate cercano a toda costa, disparando proyectiles paralizantes desde lejos.</string>
     <string name="Scorpio_Gender">masculine</string>
     <string name="Scorpio_Name">escorpión</string>
@@ -2071,11 +2039,9 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="ScrollOfTeleportation_Info">El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el nivel actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún mas peligroso.</string>
     <string name="ScrollOfTeleportation_Name">Pergamino de teletransportación</string>
     <string name="ScrollOfTeleportation_NoTeleport">¡El fuerte aura mágica de este lugar impide que te teletransportes!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">¡El fuerte aura mágica de este lugar impide a {0:obj}
-    que se teletransporte!</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">¡El fuerte aura mágica de este lugar impide a {0:obj}\n    que se teletransporte!</string>
     <string name="ScrollOfTeleportation_Teleport">En un segundo fuiste teletransportado a otro lugar de la mazmorra.</string>
-    <string name="ScrollOfTeleportation_Teleport2">En un abrir y cerrar de ojos {0:obj} fue teletransportado a
-otro lugar del nivel.</string>
+    <string name="ScrollOfTeleportation_Teleport2">En un abrir y cerrar de ojos {0:obj} fue teletransportado a\notro lugar del nivel.</string>
     <string name="ScrollOfTerror_Info">Un destello de luz roja abrumará a todas las criaturas en tu campo visual, aterrorizándolas y haciendo que se den la vuelta y huyan. Atacar a un enemigo que está huyendo disipará el efecto.</string>
     <string name="ScrollOfTerror_Info1">El pergamino emite un destello brillante de luz roja</string>
     <string name="ScrollOfTerror_Info2">¡El pergamino emite un brillante destello de luz roja y los {0} huyen!</string>
@@ -2389,8 +2355,7 @@ otro lugar del nivel.</string>
     <string name="Tengu_Name_Indef">un Tengu</string>
     <string name="TerrorBuff_Info">Parece que alguien estaba muy asustado.</string>
     <string name="TerrorBuff_Name">Aterrorizado</string>
-    <string name="Thief_Carries">
-\n\n%1$s lleva un _%2$s_. Obviamente, robado.</string>
+    <string name="Thief_Carries">\n\n\n%1$s lleva un _%2$s_. Obviamente, robado.</string>
     <string name="Thief_Desc">Los niveles más bajos de la mazmorra siempre tienen un sitio oculto para todo tipo de criminales. No todos ellos pueden mantener la mente lúcida durante sus largos periodos sin luz solar. Hace mucho que esos bandidos y ladrones olvidaron quienes son y por qué roban.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name">ladrón loco</string>
@@ -2619,29 +2584,9 @@ otro lugar del nivel.</string>
     <string name="Weightstone_WndChoice">¿Qué te gustaría equilibrar de tu {0}?</string>
     <string name="Weightstone_WndSpeed">Velocidad</string>
     <string name="Welcome_Ok">¡Muy bien!</string>
-    <string name="Welcome_Text_30_1">
-    remix.30.1\n
-    - Gameplay:\n
-    -- ¡Sub-clases para Gnoll!\n
-    -- ¡Caracoles!\n
-    -- Progresión en los items del Caos nerfeada.\n
-    -- Desde ahora las pociones de Mana son pociones regulares.\n
-    -- Ahora puedes obtener los logros cuando juegas con DLC\'s (pero no mods).\n
-    - Bugs arreglados.\n
-    </string>
-    <string name="Welcome_Text_31_0">remix.31.0\n
-- Jugabilidad:\n
--- ¡Modo isométrico opcional!\n
-- Modificación:\n 
--- Objetos de nivel modificables\n
--- Errores solucionados\n</string>
-    <string name="Welcome_Text_31_1">remix.31.1\n
-- Jugabilidad:\n
--- ¡Nuevas personalizaciones!\n
--- ¡Nuevo tipo de araña!\n
--- Psi-Spider ahora mejorará a otras arañas en lugar de debilitar al heroe.\n
-- Errores corregidos\n
-</string>
+    <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - Gameplay:\n\n    -- ¡Sub-clases para Gnoll!\n\n    -- ¡Caracoles!\n\n    -- Progresión en los items del Caos nerfeada.\n\n    -- Desde ahora las pociones de Mana son pociones regulares.\n\n    -- Ahora puedes obtener los logros cuando juegas con DLC\'s (pero no mods).\n\n    - Bugs arreglados.\n\n    </string>
+    <string name="Welcome_Text_31_0">remix.31.0\n\n- Jugabilidad:\n\n-- ¡Modo isométrico opcional!\n\n- Modificación:\n \n-- Objetos de nivel modificables\n\n-- Errores solucionados\n</string>
+    <string name="Welcome_Text_31_1">remix.31.1\n\n- Jugabilidad:\n\n-- ¡Nuevas personalizaciones!\n\n-- ¡Nuevo tipo de araña!\n\n-- Psi-Spider ahora mejorará a otras arañas en lugar de debilitar al heroe.\n\n- Errores corregidos\n\n</string>
     <string name="Welcome_Text_32">    remix.32\n    - Jugabilidad:\n    -- Ahora los mobs y mascotas pueden ganar experiencia y niveles\n    -- Escudo del Caos\n    -- Campeones\n    -- Rebalanceo de la batalla contra Yog\n    -- Ajustes de balance\n    - UX:\n    -- Estadísticas detalladas de héroes y mobs\n    -- Mejor interfaz de personalización\n    -- Cámara suave\n    - Modding:\n    -- Animaciones personalizadas\n    -- Scripts personalizados para mobs integrados\n    -- Brillo para mobs\n    - Errores corregidos\n    </string>
     <string name="Welcome_Text_32_1">    remix.32.1\n    - Gameplay:\n    -- Línea de misión del Médico de la Peste\n    -- Ahora los cadáveres de los enemigos son en cierta medida objetos útiles\n    -- Mejor control de mascotas\n    - UX:\n    -- Mejora en la gestión de partidas guardadas\n    - Modding:\n    -- Métodos de instalación local de mods\n    -- Los objetos personalizados ahora pueden realizar acciones mientras están en montones\n    - Errores corregidos\n    </string>
     <string name="Welcome_Title">¡Bienvenido!</string>

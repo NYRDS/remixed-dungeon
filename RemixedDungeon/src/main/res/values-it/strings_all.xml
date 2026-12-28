@@ -42,12 +42,7 @@
     <string name="AlchemyPot_SelectSeed">Seleziona un seme da lanciare</string>
     <string name="AllowStatisticsCollectionScene_Allow">Consenti </string>
     <string name="AllowStatisticsCollectionScene_Deny">Nega</string>
-    <string name="AllowStatisticsCollectionScene_Request">Se acconsenti, Remixed Dungeon raccoglierà statistiche d\'uso. Questi dati verranno usati per:\n
-    - individuare e correggere vari piccoli bug (in caso di errore critico, il gioco chiederà esplicitamente di inviare un rapporto)\n
-    - miglioramenti al bilanciamento del gioco\n
-    - risolvere problemi di prestazioni specifici del dispositivo\n
-    - pubblicare curiosità statistiche divertenti di tanto in tanto\n
-    Puoi cambiare idea in qualsiasi momento (clicca l\'icona dei grafici nella schermata iniziale)</string>
+    <string name="AllowStatisticsCollectionScene_Request">Se acconsenti, Remixed Dungeon raccoglierà statistiche d\'uso. Questi dati verranno usati per:\n\n    - individuare e correggere vari piccoli bug (in caso di errore critico, il gioco chiederà esplicitamente di inviare un rapporto)\n\n    - miglioramenti al bilanciamento del gioco\n\n    - risolvere problemi di prestazioni specifici del dispositivo\n\n    - pubblicare curiosità statistiche divertenti di tanto in tanto\n\n    Puoi cambiare idea in qualsiasi momento (clicca l\'icona dei grafici nella schermata iniziale)</string>
     <string name="AllowStatisticsCollectionScene_Title">Raccolta delle statistiche d\'utilizzo</string>
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">La sostanza sulla punta di questa freccia farà diventare chiunque in un pazzo e spietato supermatto</string>
@@ -86,18 +81,14 @@
     <string name="Armor_Identify">hai abbastanza confidenza con il/la tuo/a {0:obj} per identificarlo/a. È {1}.</string>
     <string name="Armor_Incompatible">L\'interazione di diversi tipi di magia ha cancellato il glifo su questa armatura!</string>
     <string name="Armor_Info1">Questa %1$s fornisce un assorbimento del danno fino a \&quot;%2$d\&quot; punti per attacco.</string>
-    <string name="Armor_Info2">
-\n\nA causa della tua forza insufficiente la tua velocità di movimento e le tue abilità difensive sono diminuite.</string>
-    <string name="Armor_Info3">
-\n\nA causa della tua forza insufficiente indossare questa armatura diminuirà la tua velocità di movimento e le tue capacità difensive.</string>
+    <string name="Armor_Info2">\n\n\nA causa della tua forza insufficiente la tua velocità di movimento e le tue abilità difensive sono diminuite.</string>
+    <string name="Armor_Info3">\n\n\nA causa della tua forza insufficiente indossare questa armatura diminuirà la tua velocità di movimento e le tue capacità difensive.</string>
     <string name="Armor_Info4">\n\n\nTipica {0} provvede un assorbimento del danno fino a {1:#Nlg_Points} per attacco e richiede {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Probabilmente questa armatura è troppo pesante per te.</string>
     <string name="Armor_Info6">È inscritto/a.</string>
-    <string name="Armor_Info7a">
-\n\nStai indossando il/l\' %1$s%2$s.</string>
+    <string name="Armor_Info7a">\n\n\nStai indossando il/l\' %1$s%2$s.</string>
     <string name="Armor_Info7b">, e poiché è maledetto/a, non sei in grado di toglierlo/a.</string>
-    <string name="Armor_Info8">
-\n\nPuoi sentire una magia malevola celarsi all\'interno del/dello/della/dell\' %s.</string>
+    <string name="Armor_Info8">\n\n\nPuoi sentire una magia malevola celarsi all\'interno del/dello/della/dell\' %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
     <string name="ArmoredStatue_Desc">Non puoi nemmeno iniziare a pensare che sia solamente un\'altra statua brutta, ma il fatto che nessuno metta un _{0:obj}_ su quella cosa.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
@@ -590,17 +581,7 @@
     <string name="Codex_Story_22">Questo libro è scritto in un linguaggio demoniaco</string>
     <string name="Codex_Story_23">Questo libro, è scritto in un linguaggio nano</string>
     <string name="Codex_Story_24">Questo libro, è scritto in un linguaggio elfico</string>
-    <string name="Codex_Story_25">Lei si fermò, come congelata, davanti alla pesante porta di quercia, e i suoi occhi emersero dal margine della porta. Da qualche angolo dimenticato della sua mente, il riconoscimento.\n
-\&quot;Luce del sole..\&quot; lei mormorò tra se e se. Quanto tempo era stata? Nelle eterne tenebre del Dungeon, aveva da tempo abbandonato il conteggio dei suoi giorni. La luce illuminava ricordi rimossi. Lei ricordava il suo allenamento, lunghi giorni di intensa pratica con lame e archi, tenere il ceppo, e disegnare mappe. lei ricordò i mantra e le discipline col fine di mantenere in lei una qualche parvenza di sanità mentre esplorava le profondità oscure. Quello che lei non ricordava, non poteva ricordare, erano le persone.\n
-Lei ricordava le loro voci, i loro comandi e i loro avvertimenti, ma non le loro facce e nemmeno il loro tocco.\n
-Il dolore l\'aveva allenata. Ricorda i pericoli, sempre i pericoli: gli animali rabbiosi, i non-morti, I pazzi briganti, e gli abili ninja caddero prima di lei. E\' stata ferita, bruciata, accoltellata, e avvelenata nella sua strada attraverso abomini, demoni, orrori meccanici e necromanti folli. Addirittura gli Dei caddero prima di lei.\n
-Lei aveva seguito Yog attraverso il Paradiso e l\'Inferno, prima di zittire i suoi sussurri corrotti per sempre. Anche allora, c\'era lavoro da fare. Yog era servo di qualcuno più potente e misterioso di lui.\n
-Cosi approfondì ulteriormente, più in profondità. Il diaro dell\'anziano mago, ancora irradiante potere, le aveva mostrato la via. Con la magia nelle sue pagine, lei viaggiò verso una nuova landa selvaggia, fino a un minuscolo villaggio nascosto in una possente foresta. Lì, lei finalmente tracciò il malignofino alla sua labirintica sorgente, e sopraffò tutti quelli che gli si trovarono davanti a lei.\n
-Ora, nella tenue luce del giorno, lei si autoesaminò in una pozza di acqua della caverna. Il suo corpo era deformato dalla magia quasi senza possibilità di riconoscerlo. La sua pelle, pallida fino alla traslucenza, era incrostata di sporco, fango e cenere. La sua collana ad anelli avrebbe potuto pagare un riscatto da re, e la sua fondina di bacchette conteneva abbastanza energia magica da distruggere un\'armata. Lei impugnava la sua arma, abbastanza pregevole da ferire anche gli Dei. Sinceramente, lei era diventata la padrona di questo regno oscuro, questo deserto della disperazione.\n
-Lei aveva inseguito il male fin negli angoli più lontani dell\'universo, Ma adesso lei era paralizzata dalla paura. E se la respingeva? E se no? Come poteva più interagire con queste persone? Inferno, lei ha perso il conto di tutte le volte che la morte l\'ha reclamata, solo per essere tirata dalla sua gelida stretta.\n
-No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera luce e scese nell\'oscurità, forse per l\'ultima volta.\n
-\n\n\tby drazool da reddit
-</string>
+    <string name="Codex_Story_25">Lei si fermò, come congelata, davanti alla pesante porta di quercia, e i suoi occhi emersero dal margine della porta. Da qualche angolo dimenticato della sua mente, il riconoscimento.\n\n\"Luce del sole..\" lei mormorò tra se e se. Quanto tempo era stata? Nelle eterne tenebre del Dungeon, aveva da tempo abbandonato il conteggio dei suoi giorni. La luce illuminava ricordi rimossi. Lei ricordava il suo allenamento, lunghi giorni di intensa pratica con lame e archi, tenere il ceppo, e disegnare mappe. lei ricordò i mantra e le discipline col fine di mantenere in lei una qualche parvenza di sanità mentre esplorava le profondità oscure. Quello che lei non ricordava, non poteva ricordare, erano le persone.\n\nLei ricordava le loro voci, i loro comandi e i loro avvertimenti, ma non le loro facce e nemmeno il loro tocco.\n\nIl dolore l\'aveva allenata. Ricorda i pericoli, sempre i pericoli: gli animali rabbiosi, i non-morti, I pazzi briganti, e gli abili ninja caddero prima di lei. E\' stata ferita, bruciata, accoltellata, e avvelenata nella sua strada attraverso abomini, demoni, orrori meccanici e necromanti folli. Addirittura gli Dei caddero prima di lei.\n\nLei aveva seguito Yog attraverso il Paradiso e l\'Inferno, prima di zittire i suoi sussurri corrotti per sempre. Anche allora, c\'era lavoro da fare. Yog era servo di qualcuno più potente e misterioso di lui.\n\nCosi approfondì ulteriormente, più in profondità. Il diaro dell\'anziano mago, ancora irradiante potere, le aveva mostrato la via. Con la magia nelle sue pagine, lei viaggiò verso una nuova landa selvaggia, fino a un minuscolo villaggio nascosto in una possente foresta. Lì, lei finalmente tracciò il malignofino alla sua labirintica sorgente, e sopraffò tutti quelli che gli si trovarono davanti a lei.\n\nOra, nella tenue luce del giorno, lei si autoesaminò in una pozza di acqua della caverna. Il suo corpo era deformato dalla magia quasi senza possibilità di riconoscerlo. La sua pelle, pallida fino alla traslucenza, era incrostata di sporco, fango e cenere. La sua collana ad anelli avrebbe potuto pagare un riscatto da re, e la sua fondina di bacchette conteneva abbastanza energia magica da distruggere un\'armata. Lei impugnava la sua arma, abbastanza pregevole da ferire anche gli Dei. Sinceramente, lei era diventata la padrona di questo regno oscuro, questo deserto della disperazione.\n\nLei aveva inseguito il male fin negli angoli più lontani dell\'universo, Ma adesso lei era paralizzata dalla paura. E se la respingeva? E se no? Come poteva più interagire con queste persone? Inferno, lei ha perso il conto di tutte le volte che la morte l\'ha reclamata, solo per essere tirata dalla sua gelida stretta.\n\nNo, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera luce e scese nell\'oscurità, forse per l\'ultima volta.\n\n\n\n\tby drazool da reddit\n</string>
     <string name="Codex_Story_3">Glifo anti-entropico - L\'eroe sarà illuminato e prenderà fuoco, e il nemico sarà congelato.</string>
     <string name="Codex_Story_4">Glifo della molteplicità - Questo effetto fa sì che l\'Eroe generi un\'immagine speculare ma danneggiata. Questo può uccidere l\'Eroe.</string>
     <string name="Codex_Story_5">Glifo del potenziale - Questo scatena una sorta di colpo di fulmine che potrebbe danneggiare il nemico che ha attaccato il giocatore e potrebbe danneggiare l\'eroe con in media la metà del danno fatto al nemico.</string>
@@ -1211,8 +1192,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="InventoryScroll_No">No, ho cambiato idea</string>
     <string name="InventoryScroll_Title">Seleziona un item</string>
     <string name="InventoryScroll_Warning">Vuoi davvero cancellare questa pergamena? Sarà comunque consumata.</string>
-    <string name="InventoryScroll_Yes">Si,sono positivo
-</string>
+    <string name="InventoryScroll_Yes">Si,sono positivo\n</string>
     <string name="InvisibilityBuff_Info">Completamente invisibile, che può aiutare a evitare i pericoli o diventare uno.</string>
     <string name="InvisibilityBuff_Name">Invisibile</string>
     <string name="IronKey_FromDepth">Chiave di ferro dalla profondità %d</string>
@@ -1323,8 +1303,7 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="Level_TileClosedDoor">Porta chiusa</string>
     <string name="Level_TileDefault">\?\?\?</string>
     <string name="Level_TileDescAlchemy">Metti dei semi qui per cucinare una pozione</string>
-    <string name="Level_TileDescBarricade">La barricata di legno  è impostata con forza ma è secca dagli anni.  
-Potrebbe bruciare?</string>
+    <string name="Level_TileDescBarricade">La barricata di legno  è impostata con forza ma è secca dagli anni.  \nPotrebbe bruciare?</string>
     <string name="Level_TileDescChasm">Non riesci a vederne il fondo.</string>
     <string name="Level_TileDescEmbers">le ceneri coprono il pavimento</string>
     <string name="Level_TileDescEmptyWell">Il pozzo può funzionare a secco.</string>
@@ -2224,8 +2203,7 @@ Potrebbe bruciare?</string>
     <string name="SpiderCharm_Info">Questo gingillo esotico è avvolta da un\'aura di mistero. Chi lo sa, che cosa potrebbe accadere a chi lo indossa?</string>
     <string name="SpiderCharm_Name">Ragno Amuleto</string>
     <string name="SpiderCharm_Use">USA</string>
-    <string name="SpiderEgg_Desc">Questo fragile uovo pulsa brevemente,al suo interno si può vedere qualcosa con molte gambe.
-</string>
+    <string name="SpiderEgg_Desc">Questo fragile uovo pulsa brevemente,al suo interno si può vedere qualcosa con molte gambe.\n</string>
     <string name="SpiderEgg_Gender">masculine</string>
     <string name="SpiderEgg_Name">uovo di ragno</string>
     <string name="SpiderEgg_Name_Indef">un uovo di ragno</string>
@@ -2592,32 +2570,8 @@ Potrebbe bruciare?</string>
     <string name="Welcome_Ok">Vabbene!</string>
     <string name="Welcome_Text_30_1">remix.30.1\n- Gameplay:\n-- Gnoll Alt Sınıfları!\n-- Salyangozlar!\n-- Kaos Eşyaları ilerlemesi azaltıldı.\n-- Mana İksiri artık sıradan bir iksirdir.\n-- Rozetler artık DLC\'leri oynarken elde edilebilir (ancak modlar değil).\n- Düzeltilen hatalar\n</string>
     <string name="Welcome_Text_31_0">remix.31.0\n- Gameplay:\n-- Modalità Isometrica Opzionale!\n- Modding:\n-- Oggetti modificabili nei livelli\n- Bug fixati</string>
-    <string name="Welcome_Text_31_1">
-    remix.31.1\n
-    - Gioco:\n
-    -- Nuove Personalizzazioni!\n
-    -- Nuovo tipo di ragno!\n
-    -- Il Ragno Psi ora potenzia gli altri ragni invece di indebolire l\'Eroe.\n
-    - Correzioni di bug\n
-    </string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - Gameplay:\n
-    -- Mobs e Pet possono ottenere esperienza e livelli ora\n
-    -- Scudo del Caos\n
-    -- Campioni\n
-    -- Battaglia contro Yog ribilanciata\n
-    -- Aggiustamenti di bilanciamento\n
-    - UX:\n
-    -- Statistiche dettagliate per Eroe e Mobs\n
-    -- Interfaccia di personalizzazione migliore\n
-    -- Telecamera fluida\n
-    - Modding:\n
-    -- Animazioni personalizzate\n
-    -- Script personalizzati per i Mobs integrati\n
-    -- Effetto luminoso per i Mobs\n
-    - Bug corretti\n
-    </string>
+    <string name="Welcome_Text_31_1">\n    remix.31.1\n\n    - Gioco:\n\n    -- Nuove Personalizzazioni!\n\n    -- Nuovo tipo di ragno!\n\n    -- Il Ragno Psi ora potenzia gli altri ragni invece di indebolire l\'Eroe.\n\n    - Correzioni di bug\n\n    </string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - Gameplay:\n\n    -- Mobs e Pet possono ottenere esperienza e livelli ora\n\n    -- Scudo del Caos\n\n    -- Campioni\n\n    -- Battaglia contro Yog ribilanciata\n\n    -- Aggiustamenti di bilanciamento\n\n    - UX:\n\n    -- Statistiche dettagliate per Eroe e Mobs\n\n    -- Interfaccia di personalizzazione migliore\n\n    -- Telecamera fluida\n\n    - Modding:\n\n    -- Animazioni personalizzate\n\n    -- Script personalizzati per i Mobs integrati\n\n    -- Effetto luminoso per i Mobs\n\n    - Bug corretti\n\n    </string>
     <string name="Welcome_Text_32_1">remix.32.1\n- Gameplay:\n-- Plague Doctor quest line\n-- Mob carcasses now somewhat usable items\n-- Better pets control\n- UX:\n-- Improved save-game management\n- Modding:\n-- Local mod installation methods\n-- Custom items now can perform actions while being in heaps\n- Bugs fixed</string>
     <string name="Welcome_Title">Benvenuto!</string>
     <string name="WindGust_Info">Evoca una raffica di vento che soffia via il personaggio selezionato.</string>
@@ -2707,8 +2661,7 @@ Potrebbe bruciare?</string>
     <string name="WndHero_Stats">Statistiche</string>
     <string name="WndHero_Stealth">Furtività</string>
     <string name="WndHero_Str">Forza</string>
-    <string name="WndImp_Message">Oh, si! Sei il mio eroe! 
-Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di meglio per te. Questo è il cimelio della mia famiglia: mio nonno raccolse questo anello dal dito di un paladino morto. </string>
+    <string name="WndImp_Message">Oh, si! Sei il mio eroe! \nRiguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di meglio per te. Questo è il cimelio della mia famiglia: mio nonno raccolse questo anello dal dito di un paladino morto. </string>
     <string name="WndImp_Reward">Prendi l\'anello</string>
     <string name="WndInfoCell_Nothing">Non c\'è niente qui.</string>
     <string name="WndInfoItem_Chest">Cassa</string>

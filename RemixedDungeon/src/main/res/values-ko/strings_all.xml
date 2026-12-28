@@ -524,17 +524,7 @@
     <string name="Codex_Story_22">이 책은 악마의 언어로 적혀 있습니다. </string>
     <string name="Codex_Story_23">이 책은 드워프의 언어로 적혀 있습니다 .</string>
     <string name="Codex_Story_24">이 책은 엘프의 언어로 적혀 있습니다. </string>
-    <string name="Codex_Story_25">She stopped, frozen, at the heavy oaken door, and eyed the light emerging from the door\'s borders. From some neglected corner of her mind, recognition.\n
-\&quot;Sunlight..\&quot; she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n
-She remembered their voices, their commands, and their warnings, but not their faces, nor their touch.\n
-Pain had trained her. Remember the dangers, always the dangers. Rabid animals, undead, insane brigands, and cunning ninjas had fallen before her. She had cut, burned, stabbed, and poisoned her way through abominations, demons, clockwork abominations, and insane necromancers. Even Gods had fallen before her.\n
-She had tracked Yog through Heaven and Hell, before silencing his corrupting whispers forever. Even then, there was work to be done. Yog was a servant of one even more occult and powerful than himself.\n
-So she delved further, deeper. The old wizard\'s journal, still radiating power, had shown her the path. With the magic in it\'s pages, she traveled to a wild new land, a tiny village ensconced in a mighty forest. There, she finally tracked the evil to its labyrinthine source, and vanquished all who stood before her.\n
-Now, in the faint daylight, she examined herself in a pool of cavewater. Her body was warped almost beyond recognition by magic. Her skin, pale to he point of translucency, was caked with dirt, grime, and soot. Her necklace of rings could pay a kings ransom, and her holster of wands contained enough magical energy to lay waste to armies. She gripped her weapons, literally fine enough to cut down the very gods. Truly, she had become master of this dark realm, this wasteland of despair.\n
-She had chased evil to the far corners of the multiverse, but now she was paralyzed with fear. What if they reject her? What if they don\'t? How could she interact with these people anymore? Hell, she had lost count of the times death had claimed her, only to be pulled from its icy grasp.\n
-No, there was no place for her in the light, not anymore. She turned from the meager light, and descended into the dark, perhaps for the last time.\n
-\n\n\tby drazool from reddit
-</string>
+    <string name="Codex_Story_25">She stopped, frozen, at the heavy oaken door, and eyed the light emerging from the door\'s borders. From some neglected corner of her mind, recognition.\n\n\"Sunlight..\" she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n\nShe remembered their voices, their commands, and their warnings, but not their faces, nor their touch.\n\nPain had trained her. Remember the dangers, always the dangers. Rabid animals, undead, insane brigands, and cunning ninjas had fallen before her. She had cut, burned, stabbed, and poisoned her way through abominations, demons, clockwork abominations, and insane necromancers. Even Gods had fallen before her.\n\nShe had tracked Yog through Heaven and Hell, before silencing his corrupting whispers forever. Even then, there was work to be done. Yog was a servant of one even more occult and powerful than himself.\n\nSo she delved further, deeper. The old wizard\'s journal, still radiating power, had shown her the path. With the magic in it\'s pages, she traveled to a wild new land, a tiny village ensconced in a mighty forest. There, she finally tracked the evil to its labyrinthine source, and vanquished all who stood before her.\n\nNow, in the faint daylight, she examined herself in a pool of cavewater. Her body was warped almost beyond recognition by magic. Her skin, pale to he point of translucency, was caked with dirt, grime, and soot. Her necklace of rings could pay a kings ransom, and her holster of wands contained enough magical energy to lay waste to armies. She gripped her weapons, literally fine enough to cut down the very gods. Truly, she had become master of this dark realm, this wasteland of despair.\n\nShe had chased evil to the far corners of the multiverse, but now she was paralyzed with fear. What if they reject her? What if they don\'t? How could she interact with these people anymore? Hell, she had lost count of the times death had claimed her, only to be pulled from its icy grasp.\n\nNo, there was no place for her in the light, not anymore. She turned from the meager light, and descended into the dark, perhaps for the last time.\n\n\n\n\tby drazool from reddit\n</string>
     <string name="Codex_Story_3">반-엔트로피의 문양은 공격자를 얼리고, 자신을 불태우며 발광시킵니다.</string>
     <string name="Codex_Story_4">다중성의 문양은 거울상을 하나 생성하지만 피해를 받습니다. 이 효과로 인해서 당신은 죽을 수도 있습니다.</string>
     <string name="Codex_Story_5">전위의 문양은 공격자에게 전류를 방출해 피해를 줍니다. 자신도 피해를 입지만 적에게 준 피해에서 평균적으로 절반의 피해를 입습니다.</string>
@@ -558,9 +548,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ConfusionGas_Info">혼란을 주는 가스 구름이 소용돌이 칩니다.</string>
     <string name="CorpseDustBuff_Info">혈기에 차게 된 공격력이 대폭 증가하여 특히 위험합니다.</string>
     <string name="CorpseDustBuff_Name">피에 굶주린</string>
-    <string name="CorpseDust_Info">이 시체 먼지 덩어리는 다른 먼지 덩어리랑 별 차이 없어 보입니다. 하지만 당신은 사악한 에너지가 이것을 감싸고 있는 것을 느낍니다.
-
-가능한 한 빨리 없애 버리는 게 좋을 것입니다.</string>
+    <string name="CorpseDust_Info">이 시체 먼지 덩어리는 다른 먼지 덩어리랑 별 차이 없어 보입니다. 하지만 당신은 사악한 에너지가 이것을 감싸고 있는 것을 느낍니다.\n\n가능한 한 빨리 없애 버리는 게 좋을 것입니다.</string>
     <string name="CorpseDust_Info2">아무래도 이걸 들고 있는 것만으로도 당신은 불안과 분노를 느끼는 것 같습니다.</string>
     <string name="CorpseDust_Name">시체 먼지</string>
     <string name="CorpseExplosion_Info">Ledakan bangkai.</string>
@@ -1278,12 +1266,10 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="MindVisionBuff_Name">심안</string>
     <string name="MirrorImage_Desc">이 환영은 당신과 빼닮은 형상을 하고 있지만, 좀 더 창백하고 조금씩 아른거린다.</string>
     <string name="MirrorImage_Name">거울상</string>
-    <string name="MissileWeapon_Info1">
-평균 데미지는 타격당 %d 포인트와 같다.</string>
+    <string name="MissileWeapon_Info1">\n평균 데미지는 타격당 %d 포인트와 같다.</string>
     <string name="MissileWeapon_Info2">당신의 부족한 힘 수치 때문에 %s 의 정확도와 공격속도가 감소됩니다.</string>
     <string name="MissileWeapon_Info3">당신의 초과한 힘 수치 만큼 %s 의 데미지가 증가합니다.</string>
-    <string name="MissileWeapon_Info4">
-당신이 쥐고 있는 %s 의 준비가 완료되었습니다.</string>
+    <string name="MissileWeapon_Info4">\n당신이 쥐고 있는 %s 의 준비가 완료되었습니다.</string>
     <string name="MissileWeapon_Missiles">원거리 무기</string>
     <string name="MissileWeapon_No">아니, 생각을 바꿨어</string>
     <string name="MissileWeapon_Sure">정말로 이걸 근접 무기로 장착하시겠습니까?</string>
@@ -1317,12 +1303,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mods_AuthorEmail">제작자 이메일:</string>
     <string name="Mods_AuthorSite">제작자 홈페이지:</string>
     <string name="Mods_CreatedBy">제작자:</string>
-    <string name="Mods_Disclaimer">
-        MOD는 플레이어가 플레이어를 위해 만듭니다.\n
-        MOD가 때때로 게임플레이를 예측할 수 없거나 이상하게 바꿉니다. 경고했습니다\n
-        NYRDS 팀은 MOD 컨텐츠, 품질 및 안정성을 책임지지 않습니다! \n
-        위협을 무릅쓰고 다운로드 하여 즐기세요!\n
-    </string>
+    <string name="Mods_Disclaimer">\n        MOD는 플레이어가 플레이어를 위해 만듭니다.\n\n        MOD가 때때로 게임플레이를 예측할 수 없거나 이상하게 바꿉니다. 경고했습니다\n\n        NYRDS 팀은 MOD 컨텐츠, 품질 및 안정성을 책임지지 않습니다! \n\n        위협을 무릅쓰고 다운로드 하여 즐기세요!\n\n    </string>
     <string name="Mods_RestartRequired">재시작하십시오</string>
     <string name="Monk_Defense">막음</string>
     <string name="Monk_Desc">외부 침략자로부터 자신의 도시의 비밀을 지키는데 헌신하는 이 수도승은 광기에 빠져 있다. 녀석은 아무런 갑옷도 무기도 사용하지 않고, 오직 맨 주먹에 의지하여 싸운다.</string>
@@ -1445,10 +1426,8 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctorNPC_Name">역병 의사</string>
     <string name="PlagueDoctorNPC_Quest_End">아, 고마워. 나는 저것들이 역병의 증거를 가졌다면 좋겠어. 예전 표본들은 완벽히 무해하다고 밝혀졌기 때문에 나는 새 표본들을 기다릴 동안 너를 위해 이걸 만들었어.</string>
     <string name="PlagueDoctorNPC_Quest_Reminder">나한테 쥐가죽 %d개만 가져다 줘.</string>
-    <string name="PlagueDoctorNPC_Quest_Start_Female">하! 믿을수 있겠어?! 저 멍청이들은 아직도 이 빌어먹을 하수구가 얼마나 위험한지 깨닫지 못하고 있어! 모험가들과 경비원들이 마을을 어떤 것이든 막아낼 수 있다고 믿나 봐. 하! 역병이 퍼지는 것을 막을 무기는 없어. 하지만 나는 증거가 필요해. 나를 도와줄수 있겠어? 내가 추가적인 실험을 할 수 있게 %d 개의 쥐 가죽을 가져와 줘.
-</string>
-    <string name="PlagueDoctorNPC_Quest_Start_Male">하! 믿을수 있겠어?! 저 멍청이들은 아직도 이 빌어먹을 하수구가 얼마나 위험한지 깨닫지 못하고 있어! 모험가들과 경비원들이 마을을 어떤 것이든 막아낼 수 있다고 믿나 봐. 하! 역병이 퍼지는 것을 막을 무기는 없어. 하지만 나는 증거가 필요해. 나를 도와줄수 있겠어? 내가 추가적인 실험을 할 수 있게 %d개의 쥐 가죽을 가져와 줘.
-</string>
+    <string name="PlagueDoctorNPC_Quest_Start_Female">하! 믿을수 있겠어?! 저 멍청이들은 아직도 이 빌어먹을 하수구가 얼마나 위험한지 깨닫지 못하고 있어! 모험가들과 경비원들이 마을을 어떤 것이든 막아낼 수 있다고 믿나 봐. 하! 역병이 퍼지는 것을 막을 무기는 없어. 하지만 나는 증거가 필요해. 나를 도와줄수 있겠어? 내가 추가적인 실험을 할 수 있게 %d 개의 쥐 가죽을 가져와 줘.\n</string>
+    <string name="PlagueDoctorNPC_Quest_Start_Male">하! 믿을수 있겠어?! 저 멍청이들은 아직도 이 빌어먹을 하수구가 얼마나 위험한지 깨닫지 못하고 있어! 모험가들과 경비원들이 마을을 어떤 것이든 막아낼 수 있다고 믿나 봐. 하! 역병이 퍼지는 것을 막을 무기는 없어. 하지만 나는 증거가 필요해. 나를 도와줄수 있겠어? 내가 추가적인 실험을 할 수 있게 %d개의 쥐 가죽을 가져와 줘.\n</string>
     <string name="PlagueDoctorQuest_1_1_Epilogue">Ah, 돌아오셨군요! _다섯 마리 죽은 쥐_, 완벽해요! 그 피부는 제 연구에 핵심이 될 거예요. 약속대로, 당신의 용감한 노력에 감사드리며, 저는 그 피부로 이 갑옷을 만들었습니다. 독에 씌워져 있지만 걱정 마세요! 통제되고, 보호합니다! 이제 가세요! 도시를 지키세요!</string>
     <string name="PlagueDoctorQuest_1_1_InProgress">_다섯 마리의 죽은 쥐_를 가져오세요! 당신이 가져오는 쥐 한 마리 한 마리가 이 끔찍한 전염병을 이해하는 데 한 걸음 더 가까워집니다.</string>
     <string name="PlagueDoctorQuest_1_1_Prologue">아쥬! 이 지독한 역병! 도시 전체에 들불처럼 퍼지고, 눈에 띄지 않는 사람들의 뼈 속에 끓고 있어! 바하! 그 초라한 경비병들이 이 음침한 재앙에 맞설 수 있다고 생각해? 너! 강하고 건강한 녀석. 나를 도와줄 수 있겠어. 하수구의 더러운 쥐들… 걔들이 퍼뜨려! 나한테 말이야, 그 불쌍한 놈들의 몸속에 역병의 씨앗이 있어! 그 끔찍한 것들을 5마리, 물론 죽은 상태로 가져와! 그 가죽은 내 연구에 무척이나 소중할 거야. 내가 너에게 훌륭한 갑옷을 만들어 주지, 역병이 시작되는 곳을 막아주는 보호막 같은 거!</string>
@@ -1601,8 +1580,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Quiver_Name">화살통</string>
     <string name="RabbitEars_Info">전설에 따르면 토끼들은 운이 좋은 짐승으로 알려져 있다. 아니면 토끼의 몸 일부를 가지는 게 행운을 가져다 준다는 믿음이 있다. 생각해 보니 잡혀서 장식으로 만들어진 토끼한테는 그다지 운이 좋다곤 할  수 없을 듯 하다.</string>
     <string name="RabbitEars_Name">토끼 귀 머리띠</string>
-    <string name="RaiseDead_Info">가장 마지막에 죽은(의식은 비교적 신선한 시체를 요구합니다) 생명체를 일으킵니다.
-이 어두운 의식을 치룰 때 기억하실 것이 있습니다: 거의 모든 생물체들을 일으킬 수 있으나, 모두의 의지를 꺾을 수는 없습니다.</string>
+    <string name="RaiseDead_Info">가장 마지막에 죽은(의식은 비교적 신선한 시체를 요구합니다) 생명체를 일으킵니다.\n이 어두운 의식을 치룰 때 기억하실 것이 있습니다: 거의 모든 생물체들을 일으킬 수 있으나, 모두의 의지를 꺾을 수는 없습니다.</string>
     <string name="RaiseDead_Name">강령술</string>
     <string name="RaiseDead_NoKill">당신은 일으키기 전에 누군가를 죽여야 합니다.</string>
     <string name="RaiseDead_NoSpace">빈 공간이 없었기 때문에 강령술에 실패했습니다.</string>
@@ -2248,43 +2226,10 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Weightstone_WndChoice">{0} 의 무게중심을 어떻게 조절하시겠습니까?</string>
     <string name="Weightstone_WndSpeed">공격 속도</string>
     <string name="Welcome_Ok">알겠습니다!</string>
-    <string name="Welcome_Text_30_1">
-    remix.30.1\n
-    - 게임플레이:\n
-    -- 놀리 서브클래스!\n
-    -- 달팽이!\n
-    - 카오스 아이템 진행 너프.\n
-    -- 마나 물약은 이제 일반 물약이 되었습니다.\n
-    -- 이제 DLC 에서 배지를 획득할 수 있습니다 (모드는 제외).\n
-    - 버그 수정\n
-    </string>
-    <string name="Welcome_Text_31_0">
-    remix.31.0\n
-    - 게임플레이:\n
-    -- 선택적 아이소메트릭 모드!\n
-    - 모딩:\n
-    -- 모딩 가능한 레벨 오브젝트\n
-    - 버그 수정\n
-    </string>
+    <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - 게임플레이:\n\n    -- 놀리 서브클래스!\n\n    -- 달팽이!\n\n    - 카오스 아이템 진행 너프.\n\n    -- 마나 물약은 이제 일반 물약이 되었습니다.\n\n    -- 이제 DLC 에서 배지를 획득할 수 있습니다 (모드는 제외).\n\n    - 버그 수정\n\n    </string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    - 게임플레이:\n\n    -- 선택적 아이소메트릭 모드!\n\n    - 모딩:\n\n    -- 모딩 가능한 레벨 오브젝트\n\n    - 버그 수정\n\n    </string>
     <string name="Welcome_Text_31_1">\nremix.31.1\n- 게임플레이:\n-- 새 커스터마이징!\n-- 새 거미 종류!\n-- Psi-Spider가 이제 영웅을 디버프하는 대신 다른 거미를 버프합니다.\n- 버그 수정\n</string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - 게임플레이:\n
-    -- 몹과 펫들이 경험치와 레벨을 얻을 수 있습니다\n
-    -- 카오스 실드\n
-    -- 챔피언\n
-    -- 요그 보스전 밸런스 조정\n
-    -- 밸런스 조정\n
-    - 사용자 인터페이스:\n
-    -- 상세한 영웅 및 몹 스탯\n
-    -- 개선된 맞춤 설정 인터페이스\n
-    -- 부드러운 카메라\n
-    - 모딩:\n
-    -- 사용자 정의 애니메이션\n
-    -- 내장 몹들을 위한 사용자 정의 스크립트\n
-    -- 몹들을 위한 발광 효과\n
-    - 버그 수정\n
-    </string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - 게임플레이:\n\n    -- 몹과 펫들이 경험치와 레벨을 얻을 수 있습니다\n\n    -- 카오스 실드\n\n    -- 챔피언\n\n    -- 요그 보스전 밸런스 조정\n\n    -- 밸런스 조정\n\n    - 사용자 인터페이스:\n\n    -- 상세한 영웅 및 몹 스탯\n\n    -- 개선된 맞춤 설정 인터페이스\n\n    -- 부드러운 카메라\n\n    - 모딩:\n\n    -- 사용자 정의 애니메이션\n\n    -- 내장 몹들을 위한 사용자 정의 스크립트\n\n    -- 몹들을 위한 발광 효과\n\n    - 버그 수정\n\n    </string>
     <string name="Welcome_Text_32_1">\nremix.32.1\n- Gameplay:\n-- Plague Doctor quest line\n-- Mob carcasses now somewhat usable items\n-- Better pets control\n- UX:\n-- Improved save-game management\n- Modding:\n-- Local mod installation methods\n-- Custom items now can perform actions while being in heaps\n- Bugs fixed\n</string>
     <string name="Welcome_Title">환영합니다!</string>
     <string name="WindGust_Info">돌풍을 일으켜 선택한 캐릭터를 밀쳐냅니다.</string>
@@ -2374,8 +2319,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndHero_Stats">스탯</string>
     <string name="WndHero_Stealth">은밀성</string>
     <string name="WndHero_Str">힘</string>
-    <string name="WndImp_Message">오 좋아! 큰 신세를 졌어!
-당장 줄 돈은 없지만, 그것보다 더 좋은 게 있어. 이 반지는 우리 집안의 가보인데, 울 할아버지가 죽은 성기사의 손가락에서 빼내온 거라고 해.</string>
+    <string name="WndImp_Message">오 좋아! 큰 신세를 졌어!\n당장 줄 돈은 없지만, 그것보다 더 좋은 게 있어. 이 반지는 우리 집안의 가보인데, 울 할아버지가 죽은 성기사의 손가락에서 빼내온 거라고 해.</string>
     <string name="WndImp_Reward">반지를 가져간다</string>
     <string name="WndInfoCell_Nothing">여긴 아무것도 없습니다.</string>
     <string name="WndInfoItem_Chest">보물 상자</string>
@@ -2486,9 +2430,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndResurrect_Yes">그래, 난 싸우겠어!</string>
     <string name="WndSadGhostNecro_No">아니, 저것이 말하게 해줘.</string>
     <string name="WndSadGhostNecro_Persuaded">슬픈 유령이 지배당했습니다!</string>
-    <string name="WndSadGhostNecro_Text">이 영혼은 저주에 고통스러워 하고 있어. 나에게 무언가를 부탁하려는 듯해. 
-강령술을 쓴다면, 그의 부탁이 이미 이루어 졌다고 믿게 할수 있는 듯해. 
-그렇게 하면 내 시간을 아낄 수 있지. 그럴 가치가 있을까?</string>
+    <string name="WndSadGhostNecro_Text">이 영혼은 저주에 고통스러워 하고 있어. 나에게 무언가를 부탁하려는 듯해. \n강령술을 쓴다면, 그의 부탁이 이미 이루어 졌다고 믿게 할수 있는 듯해. \n그렇게 하면 내 시간을 아낄 수 있지. 그럴 가치가 있을까?</string>
     <string name="WndSadGhostNecro_Yes">맞아, 저것이 내 의지대로 꺾이게 해.</string>
     <string name="WndSadGhost_Armor">유령의 갑옷</string>
     <string name="WndSadGhost_Farewell">잘가요, 모험가님!</string>

@@ -34,12 +34,7 @@
     <string name="AlchemyPot_SelectSeed">選擇你要投擲的種子</string>
     <string name="AllowStatisticsCollectionScene_Allow">允許</string>
     <string name="AllowStatisticsCollectionScene_Deny">拒絕</string>
-    <string name="AllowStatisticsCollectionScene_Request">如果您允許，混合地牢將會收集使用情況統計信息。該數據將用於：\n
-     - 發現並修復各種小bug（對於遊戲發生致命錯誤，希望您可以主動發送報告）\n
-     - 遊戲平衡改進\n
-     - 修復設備特定的性能問題\n
-     - 不時發布有趣的統計數據\n
-    您可以隨時更改決定（單擊標題屏幕上的圖表圖標）</string>
+    <string name="AllowStatisticsCollectionScene_Request">如果您允許，混合地牢將會收集使用情況統計信息。該數據將用於：\n\n     - 發現並修復各種小bug（對於遊戲發生致命錯誤，希望您可以主動發送報告）\n\n     - 遊戲平衡改進\n\n     - 修復設備特定的性能問題\n\n     - 不時發布有趣的統計數據\n\n    您可以隨時更改決定（單擊標題屏幕上的圖表圖標）</string>
     <string name="AllowStatisticsCollectionScene_Title">用戶使用統計報告</string>
     <string name="AmokArrow_Info">這個箭頭尖端的瘋狂詛咒的力量將使任何生物變得無情、狂暴，兇殘無比。</string>
     <string name="AmokArrow_Name">狂亂箭</string>
@@ -73,17 +68,14 @@
     <string name="Armor_Identify">你現在已經熟悉了{0:obj}的性質，以致能夠自行鑒定它。這件裝備是{1}</string>
     <string name="Armor_Incompatible">不同屬性的魔法產生了衝突，消除了這件護甲上的附魔效果！</string>
     <string name="Armor_Info1">這件%1$s在每次受到物理傷害時可以平均抵擋%2$d點的傷害。</string>
-    <string name="Armor_Info2">
-因為你的力量不足，所以你的移動速度和防禦能力都下降了。</string>
+    <string name="Armor_Info2">\n因為你的力量不足，所以你的移動速度和防禦能力都下降了。</string>
     <string name="Armor_Info3">因為您的力量不足，穿上這件護甲會降低你的移動速度和防禦能力。</string>
-    <string name="Armor_Info4">
-一般情況下 %1$s 對於受到的物理攻擊提供平均 %2$d 點的減傷，並需要 %3$d 點力量才能正常使用。</string>
+    <string name="Armor_Info4">\n一般情況下 %1$s 對於受到的物理攻擊提供平均 %2$d 點的減傷，並需要 %3$d 點力量才能正常使用。</string>
     <string name="Armor_Info5">也許這件護甲對您來說太重了。</string>
     <string name="Armor_Info6">這件裝備已經被刻上符文。</string>
     <string name="Armor_Info7a">您正在裝備著 %1$s %2$s 。</string>
     <string name="Armor_Info7b">，然而因為它被詛咒了，你沒辦法把它脫下來。</string>
-    <string name="Armor_Info8">
-您能感受到 %s 中潛伏著一股惡意的魔力。</string>
+    <string name="Armor_Info8">\n您能感受到 %s 中潛伏著一股惡意的魔力。</string>
     <string name="Armor_ToString">%1$s : %2$d</string>
     <string name="ArmoredStatue_Desc">你無法相信這只是地牢另一座醜陋的雕像。不僅因為它眼中發著紅光，事實上，如果它只是一座雕像的話，不會有人把真正的_{0:obj}_放在它身上。</string>
     <string name="ArmoredStatue_Name">活化石像</string>
@@ -526,26 +518,7 @@
     <string name="Codex_Story_22">這本書是用惡魔語寫的</string>
     <string name="Codex_Story_23">這本書是用矮人語寫的</string>
     <string name="Codex_Story_24">這本書是用精靈語寫的</string>
-    <string name="Codex_Story_25">她在厚重的橡木門前停下，如被凍住一般。門框邊閃爍的微光吸引了她的眼球，令她逐漸回想起了一些被遺忘的往事。\n
-
-\&quot;光...\&quot;她喃呢著。過去了多久?在永遠黑暗的地牢中,她早就忘記去記錄時間了。這微光使她回想起了過去。她想起了她過去的練習,長時間的揮舞和穿刺,以及對地圖和事件的記錄訓練。她想起她曾經用祈禱和知識來使她能在未知的地方保留一點點的理智。但是她想不起，也記不起，那些她遇見過的人。\n
-
-她回想起了他們聲音，他們的指令，他們的警告，但記不起他們的臉，他們的觸感。\n
-
-疼痛使她成長，記住危機，面對危險。險惡之地，險象叢生。發狂的動物、不滅的亡靈、瘋顛的盜賊、狡詐的忍者在她面前一一倒下。燒、砍、刺、毒，她想盡一切辦法擊敗一切阻擋她的物體。惡魔倒下了，魔像倒下了，術士倒下了，最後連神也在她面前倒下了。\n
-
-一路前行，穿越天堂和地獄，她追尋著古神的足跡。即便萬物早已安寧，邪音早已停歇，她也知道她依然有工作要去做。古神不過是一個更加神秘而且強大的邪惡的仆人。\n
-
-所以她想更進一步，繼續深入。老賢者的魔法日誌指引她前往目的地點。那是在一個野蠻的大陸,一片巨大的森林，一座微小的村莊中。在那，邪惡的源頭向她招手，引誘著她去征服。\n
-
-現在，憑借著這微光,她在一灘積水邊查看了她的容貌。魔法改變了她。她的皮膚，粗糙如男，蒼白微透，滿是塵垢。她的飾品富可敵國，她的魔力足以滅軍，她的武器力能弒神。說真的,她早已成為了這片充滿絕望的黑暗荒原中的主宰者。\n
-
-她無懼邪惡，四處追獵邪惡,但她已對正常的生活感到害怕。人類會接納她嗎?如果不呢?她應該怎麼和正常人一起生活?天殺的,時間早已流逝，她理應過世,任由冰冷的死神將其帶走。\n
-不，她已經不再屬於光了,不再是了。背朝微光,遁入黑暗,她永不回頭。\n
-
-\n\n\t by drazool from reddit
-
-</string>
+    <string name="Codex_Story_25">她在厚重的橡木門前停下，如被凍住一般。門框邊閃爍的微光吸引了她的眼球，令她逐漸回想起了一些被遺忘的往事。\n\n\n\"光...\"她喃呢著。過去了多久?在永遠黑暗的地牢中,她早就忘記去記錄時間了。這微光使她回想起了過去。她想起了她過去的練習,長時間的揮舞和穿刺,以及對地圖和事件的記錄訓練。她想起她曾經用祈禱和知識來使她能在未知的地方保留一點點的理智。但是她想不起，也記不起，那些她遇見過的人。\n\n\n她回想起了他們聲音，他們的指令，他們的警告，但記不起他們的臉，他們的觸感。\n\n\n疼痛使她成長，記住危機，面對危險。險惡之地，險象叢生。發狂的動物、不滅的亡靈、瘋顛的盜賊、狡詐的忍者在她面前一一倒下。燒、砍、刺、毒，她想盡一切辦法擊敗一切阻擋她的物體。惡魔倒下了，魔像倒下了，術士倒下了，最後連神也在她面前倒下了。\n\n\n一路前行，穿越天堂和地獄，她追尋著古神的足跡。即便萬物早已安寧，邪音早已停歇，她也知道她依然有工作要去做。古神不過是一個更加神秘而且強大的邪惡的仆人。\n\n\n所以她想更進一步，繼續深入。老賢者的魔法日誌指引她前往目的地點。那是在一個野蠻的大陸,一片巨大的森林，一座微小的村莊中。在那，邪惡的源頭向她招手，引誘著她去征服。\n\n\n現在，憑借著這微光,她在一灘積水邊查看了她的容貌。魔法改變了她。她的皮膚，粗糙如男，蒼白微透，滿是塵垢。她的飾品富可敵國，她的魔力足以滅軍，她的武器力能弒神。說真的,她早已成為了這片充滿絕望的黑暗荒原中的主宰者。\n\n\n她無懼邪惡，四處追獵邪惡,但她已對正常的生活感到害怕。人類會接納她嗎?如果不呢?她應該怎麼和正常人一起生活?天殺的,時間早已流逝，她理應過世,任由冰冷的死神將其帶走。\n\n不，她已經不再屬於光了,不再是了。背朝微光,遁入黑暗,她永不回頭。\n\n\n\n\n\t by drazool from reddit\n\n</string>
     <string name="Codex_Story_3">反熵刻印-燃燒自己，凍住敵人。</string>
     <string name="Codex_Story_4">分身刻印-用生命制造分身，可致死。</string>
     <string name="Codex_Story_5">電勢刻印-電擊雙方，但英雄只受一半的傷害。</string>
@@ -741,8 +714,7 @@
     <string name="FetidRat_Name">腐臭老鼠</string>
     <string name="Fez_Info">這是一種紅色圓臺狀的毛氈頭飾，上邊點綴著流蘇。當然，它不會讓這個世界變成3次元的。</string>
     <string name="Fez_Name">土耳其氈帽</string>
-    <string name="FilteredMask_Info">面罩上的呼吸器是一種保護佩戴者免受吸入有害氣體（包括煙霧、蒸汽、氣體和微粒物質，如粉塵和空氣中的微生物）的裝置。
-  \n\n不過這個面罩只起裝飾作用。</string>
+    <string name="FilteredMask_Info">面罩上的呼吸器是一種保護佩戴者免受吸入有害氣體（包括煙霧、蒸汽、氣體和微粒物質，如粉塵和空氣中的微生物）的裝置。\n  \n\n不過這個面罩只起裝飾作用。</string>
     <string name="FilteredMask_Name">N95面罩</string>
     <string name="FireArrow_Info">這支箭除了有個洋溢著和暖紅光的箭頭外，看起來和普通的沒大差別。</string>
     <string name="FireArrow_Name">火箭</string>
@@ -765,8 +737,7 @@
     <string name="FrostArrow_Info">您能感受到從箭頭湧出的霜寒氣息。</string>
     <string name="FrostArrow_Name">寒霜箭</string>
     <string name="FrostAuraBuff_Info">冰霜環繞著身體，使所有靠近的事物減速。</string>
-    <string name="FrostAuraBuff_Name">寒冰護罩
-</string>
+    <string name="FrostAuraBuff_Name">寒冰護罩\n</string>
     <string name="FrostBuff_Info">被冰凍住，完全無法進行任何行動。</string>
     <string name="FrostBuff_Name">冰凍</string>
     <string name="Frost_Shatter">寒鋒令{0}瓶碎裂了！</string>
@@ -779,8 +750,7 @@
     <string name="FrozenCarpaccio_Name">凍肉</string>
     <string name="FrozenFish_Info">冰凍的魚，你拿在手上時感覺它好像動了一下，就像是還活的一樣。</string>
     <string name="FrozenFish_Name">凍魚</string>
-    <string name="FullFaceMask_Info">防毒面具是用來防止佩戴者吸入空氣中的汙染物和有毒氣體的面具。面具在鼻子、嘴和眼睛上形成一個密封罩。 
- \n\n這個面具上沒有過濾器，但是看起來很酷。</string>
+    <string name="FullFaceMask_Info">防毒面具是用來防止佩戴者吸入空氣中的汙染物和有毒氣體的面具。面具在鼻子、嘴和眼睛上形成一個密封罩。 \n \n\n這個面具上沒有過濾器，但是看起來很酷。</string>
     <string name="FullFaceMask_Name">防毒面具</string>
     <string name="FuryBuff_Info">眼睛因內心的憤怒而變得通紅。</string>
     <string name="FuryBuff_Name">暴怒</string>
@@ -962,8 +932,7 @@
     <string name="HeroSubClass_NameWarL">術士</string>
     <string name="HeroSubClass_NameWard">守望者</string>
     <string name="HeroSubClass_NameWitchdoctor">巫醫</string>
-    <string name="Hero_AnotherTry">你與殘酷無情的人間告別了。
-想再回去吃苦頭嗎？</string>
+    <string name="Hero_AnotherTry">你與殘酷無情的人間告別了。\n想再回去吃苦頭嗎？</string>
     <string name="Hero_Leave">沒有人會輕易地離開混合地牢。</string>
     <string name="Hero_LevelUp">升級！</string>
     <string name="Hero_LockedChest">寶箱已上鎖，等你有鑰匙時再回來吧</string>
@@ -1037,12 +1006,10 @@
     <string name="Imp_Cya">下次見，%s！</string>
     <string name="Imp_Defense">回避</string>
     <string name="Imp_Desc">小惡魔是一種低等惡魔。它們並沒有強大的的力量或魔法，但是它們十分的睿智且善於交際。許多小惡魔更傾向於在沒有其他惡魔的環境中生活。</string>
-    <string name="Imp_Golems1">你是個冒險家嗎？我愛冒險家！你們總能解決那些需要被幹掉的東西，對嗎？當然是在有賞金的前提下：)
-對我來說，我需要你幹掉一些_魔像_。你看，我要在這地方弄點小本生意，但那些愚蠢的魔像只會把我的生意弄糟！我和這些到處遊蕩的花崗巖塊根本無法交流，真是該死！所以，請殺死…呃…_6個魔像_，獎勵就是你的了。</string>
+    <string name="Imp_Golems1">你是個冒險家嗎？我愛冒險家！你們總能解決那些需要被幹掉的東西，對嗎？當然是在有賞金的前提下：)\n對我來說，我需要你幹掉一些_魔像_。你看，我要在這地方弄點小本生意，但那些愚蠢的魔像只會把我的生意弄糟！我和這些到處遊蕩的花崗巖塊根本無法交流，真是該死！所以，請殺死…呃…_6個魔像_，獎勵就是你的了。</string>
     <string name="Imp_Golems2">你的魔像狩獵進行的怎麼樣了？</string>
     <string name="Imp_Hey">這裏，%s！</string>
-    <string name="Imp_Monks1">你是個冒險家嗎？我愛冒險家！你們總能解決那些需要被幹掉的東西，對嗎？當然是在有賞金的前提下：)
-對我來說，我需要你幹掉一些_武僧_。你看，我要在這地方弄點小本生意，但那些武僧瘋子根本不會照顧我的生意，還會嚇跑我的顧客！所以，請殺死…呃…_8個武僧_，獎勵就是你的了。</string>
+    <string name="Imp_Monks1">你是個冒險家嗎？我愛冒險家！你們總能解決那些需要被幹掉的東西，對嗎？當然是在有賞金的前提下：)\n對我來說，我需要你幹掉一些_武僧_。你看，我要在這地方弄點小本生意，但那些武僧瘋子根本不會照顧我的生意，還會嚇跑我的顧客！所以，請殺死…呃…_8個武僧_，獎勵就是你的了。</string>
     <string name="Imp_Monks2">噢，你還活著！我就知道你的功夫比他們更強：)只是別忘了拿走他們的武僧徽記。</string>
     <string name="Imp_Name">野心勃勃的小惡魔</string>
     <string name="IncendiaryDart_Info">鏢頭牢牢插在敵人身上，而鏢身上的不穩定無機熔點低分子混合物（燃料）繼以起燃。</string>
@@ -1223,8 +1190,7 @@
     <string name="LloidsBeacon_Name">萊德傳送信標</string>
     <string name="LloidsBeacon_Preventing">某種強大的魔法力量阻止了您使用萊德傳送信標！</string>
     <string name="LloidsBeacon_Return">萊德傳送信標設置成功，現在您已經隨時可以回來了。</string>
-    <string name="LloidsBeacon_Set">
-這個傳送信標被設置在混合地牢的%d層的某個地方。</string>
+    <string name="LloidsBeacon_Set">\n這個傳送信標被設置在混合地牢的%d層的某個地方。</string>
     <string name="Longsword_Info">擎天巨刃，擊擊鏗鏘，削鐵如泥。</string>
     <string name="Longsword_Name">長劍</string>
     <string name="Luck_Name">幸運{0}</string>
@@ -1248,8 +1214,7 @@
     <string name="ManaShieldBuff_Name">魔法屏障</string>
     <string name="Mana_Cost">瑪那消耗：</string>
     <string name="Mana_Title">瑪那</string>
-    <string name="MedicineMask_Info">一種外科口罩被設計用來捕捉從佩戴者的口鼻中流出的液滴和氣溶膠中的微生物。
-  \n\n自己戴口罩也是在關心他人。</string>
+    <string name="MedicineMask_Info">一種外科口罩被設計用來捕捉從佩戴者的口鼻中流出的液滴和氣溶膠中的微生物。\n  \n\n自己戴口罩也是在關心他人。</string>
     <string name="MedicineMask_Name">醫用口罩</string>
     <string name="MedicineMask_Obtained">獲得醫用口罩</string>
     <string name="MeleeWeapon_Info1a">這把%1$s是%2$s的%3$d階近戰武器。</string>
@@ -1288,12 +1253,10 @@
     <string name="MindVisionBuff_Name">心靈視野</string>
     <string name="MirrorImage_Desc">這個鏡像與你十分相似，但是它更黯淡且在微微震顫。</string>
     <string name="MirrorImage_Name">鏡像</string>
-    <string name="MissileWeapon_Info1">
-這件武器平均能造成%d點傷害。</string>
+    <string name="MissileWeapon_Info1">\n這件武器平均能造成%d點傷害。</string>
     <string name="MissileWeapon_Info2">因為你的力量不足，您在使用這把%s攻擊時，精準度和攻速因而下降。</string>
     <string name="MissileWeapon_Info3">因為您的力量已遠遠高過武器所需，您在使用這把%s攻擊時傷害會增加。</string>
-    <string name="MissileWeapon_Info4">
-\n\n您已經握著這件%s。</string>
+    <string name="MissileWeapon_Info4">\n\n\n您已經握著這件%s。</string>
     <string name="MissileWeapon_Missiles">投擲武器</string>
     <string name="MissileWeapon_No">不，我改主意了</string>
     <string name="MissileWeapon_Sure">您確定要將其用作近戰武器？</string>
@@ -1326,12 +1289,7 @@
     <string name="Mods_AuthorEmail">創建者電郵地址：</string>
     <string name="Mods_AuthorSite">創建網頁：</string>
     <string name="Mods_CreatedBy">創建者：</string>
-    <string name="Mods_Disclaimer">
-        模組是由玩家為玩家創建的.\n
-        模組有時會以不可預測或怪異的方式改變遊戲規則，請註意說明！\n
-        NYRDS團隊對模組的內容、質量或穩定性不負任何責任。\n
-        模組需要獨立下載，祝您玩得開心!\n
-    </string>
+    <string name="Mods_Disclaimer">\n        模組是由玩家為玩家創建的.\n\n        模組有時會以不可預測或怪異的方式改變遊戲規則，請註意說明！\n\n        NYRDS團隊對模組的內容、質量或穩定性不負任何責任。\n\n        模組需要獨立下載，祝您玩得開心!\n\n    </string>
     <string name="Mods_RestartRequired">需重新開啟遊戲</string>
     <string name="Monk_Defense">招架</string>
     <string name="Monk_Desc">這些武僧都是些狂信徒，他們會傾其所能從一切異族手中保護他們城市的秘密。他們不使用任何盔甲亦或武器，單純依靠徒手格鬥技巧來戰鬥。</string>
@@ -1454,10 +1412,8 @@
     <string name="PlagueDoctorNPC_Name">瘟疫巫醫</string>
     <string name="PlagueDoctorNPC_Quest_End">啊，謝謝，我希望我能找到病原體。過去我什麼都沒找到。所以我在等你的時候為你做了這個。</string>
     <string name="PlagueDoctorNPC_Quest_Reminder">給我%d個老鼠腿。</string>
-    <string name="PlagueDoctorNPC_Quest_Start_Female">呸！你信嗎？那些白癡還沒意識到這該死的下水道有多危險！像警衛和冒險家可以保護城市免除疾病嗎！沒有武器可以阻止疾病蔓延。但我需要證據，你能幫助我嗎？給我拿%d只老鼠皮，這樣我就可以做一些額外的測試了。
-</string>
-    <string name="PlagueDoctorNPC_Quest_Start_Male">呸！你信嗎？那些白癡還沒意識到這該死的下水道有多危險！像警衛和冒險家可以保護城市免除疾病嗎！沒有武器可以阻止疾病蔓延。但我需要證據，你能幫助我嗎？給我拿%d只老鼠皮，這樣我就可以做一些額外的測試了。
-</string>
+    <string name="PlagueDoctorNPC_Quest_Start_Female">呸！你信嗎？那些白癡還沒意識到這該死的下水道有多危險！像警衛和冒險家可以保護城市免除疾病嗎！沒有武器可以阻止疾病蔓延。但我需要證據，你能幫助我嗎？給我拿%d只老鼠皮，這樣我就可以做一些額外的測試了。\n</string>
+    <string name="PlagueDoctorNPC_Quest_Start_Male">呸！你信嗎？那些白癡還沒意識到這該死的下水道有多危險！像警衛和冒險家可以保護城市免除疾病嗎！沒有武器可以阻止疾病蔓延。但我需要證據，你能幫助我嗎？給我拿%d只老鼠皮，這樣我就可以做一些額外的測試了。\n</string>
     <string name="PlagueDoctorQuest_1_1_Epilogue">啊，你回來了！_五隻死老鼠_，完美！牠們的皮毛對我的研究至關重要。如約，為了你的英勇努力，我用牠們的皮毛為你製作了這件盔甲。它浸透了瘟疫的痕跡，但別擔心！它是受控制的，它能保護你！現在去吧！保護城市！</string>
     <string name="PlagueDoctorQuest_1_1_InProgress">帶五隻死老鼠給我！你帶的每一隻老鼠都讓我們更接近理解這種可怕的瘟疫。</string>
     <string name="PlagueDoctorQuest_1_1_Prologue">啊——嚏！！！\n可惡的可憎瘟疫！它像野火一樣在城市中蔓延，在毫無戒備的民眾骨頭裡潰爛！呸！你認為那些可悲的守衛有機會對抗這種陰險的災禍嗎？你，那邊那個！強壯、健康的樣本。也許你能幫我。那些骯髒的下水道_老鼠_……我告訴你，它們攜帶瘟疫，它們腐爛的小身體裡有瘟疫的種子！給我帶_五_隻那些可惡的生物來，當然是_死的_！它們的皮對我的研究將是無價之寶。我會為你製作一件奇妙的盔甲，一個抵禦瘟疫本身的保護屏障！</string>
@@ -1761,10 +1717,8 @@
     <string name="ScarecrowNPC_Name">稻草人</string>
     <string name="ScarecrowNPC_Quest_End">哦，開心，棒極了！\n 為此，你可以得到一份實在的食物！</string>
     <string name="ScarecrowNPC_Quest_Reminder">我所需要的五個糖果。\n 你將的到很甜蜜的獎勵！</string>
-    <string name="ScarecrowNPC_Quest_Start_Female">你好啊小鬼，最近怎樣？\n 我有一個令你驚喜的消息！\n\n 如果你為我收集一些糖果的話，\n 我會十分感激你的！\n\n
-</string>
-    <string name="ScarecrowNPC_Quest_Start_Male">你好啊小鬼，最近怎樣？\n 我有一個令你驚喜的消息！\n\n 如果你為我收集一些糖果的話，\n 我會十分感激你的！\n\n
-</string>
+    <string name="ScarecrowNPC_Quest_Start_Female">你好啊小鬼，最近怎樣？\n 我有一個令你驚喜的消息！\n\n 如果你為我收集一些糖果的話，\n 我會十分感激你的！\n\n\n</string>
+    <string name="ScarecrowNPC_Quest_Start_Male">你好啊小鬼，最近怎樣？\n 我有一個令你驚喜的消息！\n\n 如果你為我收集一些糖果的話，\n 我會十分感激你的！\n\n\n</string>
     <string name="Scorpio_Desc">這些巨大的節肢類惡魔生物會盡可能的避免近距離戰鬥，並且在遠處射出能致殘的鋸齒尖刺。</string>
     <string name="Scorpio_Name">惡魔蠍子</string>
     <string name="ScrollHolder_Info">你可以把很多卷軸放在裏面，既節省了空間，又保證了它們不會被火所燒毀。</string>
@@ -1925,9 +1879,7 @@
     <string name="SociologistNPC_AlreadyTaken">你已經反饋過了。請稍後再來</string>
     <string name="SociologistNPC_Desc">這位調研員專門收集你對這款混合地牢的意見和建議</string>
     <string name="SociologistNPC_DownloadError">抱歉，崩潰了，請稍後再試</string>
-    <string name="SociologistNPC_Hi">你好
-你有什麼意見和建議想對混合地牢作者說嗎(請確保網絡順暢)
-你的意見十分重要</string>
+    <string name="SociologistNPC_Hi">你好\n你有什麼意見和建議想對混合地牢作者說嗎(請確保網絡順暢)\n你的意見十分重要</string>
     <string name="SociologistNPC_InternetRequired">抱歉，沒有網絡你沒法發送意見和建議</string>
     <string name="SociologistNPC_Name">調研員</string>
     <string name="Sorrowmoss_Desc">斷腸苔並不是一種苔蘚，而是一種有極強毒性，花瓣利如刀片的花。</string>
@@ -2051,8 +2003,7 @@
     <string name="Tengu_Name">天狗</string>
     <string name="TerrorBuff_Info">看样子有人嚇壞了。</string>
     <string name="TerrorBuff_Name">驚恐</string>
-    <string name="Thief_Carries">
-%1$s攜帶著_%2$s_，明顯是偷來的。</string>
+    <string name="Thief_Carries">\n%1$s攜帶著_%2$s_，明顯是偷來的。</string>
     <string name="Thief_Desc">地牢的深處總是各式罪犯的藏身之地。不是所有人都能在漫長的歲月中保持清醒的神智，在很久以前，這些瘋狂的小偷和強盜就已經忘記了自己是誰，為什麼要偷東西。</string>
     <string name="Thief_Name">瘋狂小偷</string>
     <string name="Thief_Stole">%1$s把%2$s從你身上偷走了！</string>
@@ -2256,24 +2207,7 @@
     <string name="Welcome_Text_30_1">remix.30.1\n- 遊戲玩法:\n-- 狼人 subclass!\n-- 蝸牛!\n-- Chaos 物品進度削弱。\n-- 魔法藥水現在是普通藥水。\n-- 徽章現在可以在玩 DLC 時獲得(但不是 mods)。\n- 修復錯誤\n</string>
     <string name="Welcome_Text_31_0">remix.31.0\n- 遊戲玩法：\n-- 可選的等軸測模式！\n- 模組製作：\n-- 可模組化的關卡物件\n- 錯誤修復\n</string>
     <string name="Welcome_Text_31_1">remix.31.1\n- 遊戲玩法：\n-- 新的自定義功能！\n-- 新種類蜘蛛！\n-- 現在心靈蜘蛛會增強其他蜘蛛，而不是削弱英雄。\n- 錯誤修復\n</string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - 遊戲玩法：\n
-    -- 怪物和寵物現在可以獲得經驗和升級\n
-    -- 混沌之盾\n
-    -- 冠軍\n
-    -- 約格戰鬥重新平衡\n
-    -- 平衡調整\n
-    - 使用者體驗：\n
-    -- 詳細的英雄和怪物統計\n
-    -- 更好的自訂介面\n
-    -- 流暢的鏡頭\n
-    - 模組製作：\n
-    -- 自訂動畫\n
-    -- 內建模組的自訂腳本\n
-    -- 怪物發光效果\n
-    - 錯誤修復\n
-    </string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - 遊戲玩法：\n\n    -- 怪物和寵物現在可以獲得經驗和升級\n\n    -- 混沌之盾\n\n    -- 冠軍\n\n    -- 約格戰鬥重新平衡\n\n    -- 平衡調整\n\n    - 使用者體驗：\n\n    -- 詳細的英雄和怪物統計\n\n    -- 更好的自訂介面\n\n    -- 流暢的鏡頭\n\n    - 模組製作：\n\n    -- 自訂動畫\n\n    -- 內建模組的自訂腳本\n\n    -- 怪物發光效果\n\n    - 錯誤修復\n\n    </string>
     <string name="Welcome_Text_32_1">remix.32.1\n- Gameplay:\n-- Plague Doctor quest line\n-- Mob carcasses now somewhat usable items\n-- Better pets control\n- UX:\n-- Improved save-game management\n- Modding:\n-- Local mod installation methods\n-- Custom items now can perform actions while being in heaps\n- Bugs fixed</string>
     <string name="Welcome_Title">歡迎！</string>
     <string name="WindGust_Info">召喚一陣狂風，將選定生物吹走。</string>
@@ -2302,9 +2236,7 @@
     <string name="WndCryptoDonate_tron">TRON</string>
     <string name="WndCryptoDonate_walletAddress">錢包地址</string>
     <string name="WndCustomizations_Title">自訂設定</string>
-    <string name="WndDonate_commonDonateText">混合地牢——永遠對所有人免費。
-但是，你能幫我們讓這個遊戲變得更好。
-除了我們的衷心感謝以外，你還將獲得一些界面上的美化。</string>
+    <string name="WndDonate_commonDonateText">混合地牢——永遠對所有人免費。\n但是，你能幫我們讓這個遊戲變得更好。\n除了我們的衷心感謝以外，你還將獲得一些界面上的美化。</string>
     <string name="WndDonate_donate">捐獻：</string>
     <string name="WndDonate_gold">黃金</string>
     <string name="WndDonate_goldDonate">黃金級捐獻</string>
@@ -2325,8 +2257,7 @@
     <string name="WndDontLikeAds_NotThisTime">還不是時候~</string>
     <string name="WndError_Title">未知錯誤</string>
     <string name="WndFortuneTeller_IdentifyAll">全部</string>
-    <string name="WndFortuneTeller_Instruction">我可以為您揭開任何道具的神秘面紗！
-每次只收 %d 個金幣。</string>
+    <string name="WndFortuneTeller_Instruction">我可以為您揭開任何道具的神秘面紗！\n每次只收 %d 個金幣。</string>
     <string name="WndFortuneTeller_No_Item">看來您身上並沒有尚未鑒定的道具，您確定您真要送錢給我花嗎？</string>
     <string name="WndFortuneTeller_Title">算命家</string>
     <string name="WndGame_Challenges">挑戰</string>
@@ -2452,8 +2383,7 @@
     <string name="WndPremiumSettings_toolbar">選擇工具欄素材</string>
     <string name="WndPriest_Heal">治療-花費%d金幣</string>
     <string name="WndPriest_Heal_Minions">治療你所有的隨從 - 只需%d金幣!</string>
-    <string name="WndPriest_Instruction2">如果您想尋求幫助，我只能提供%dg金幣的療愈服務。
-如果您尋求神聖祝福，或者去除詛咒，請進入我們卑微的教堂內與主教會面。</string>
+    <string name="WndPriest_Instruction2">如果您想尋求幫助，我只能提供%dg金幣的療愈服務。\n如果您尋求神聖祝福，或者去除詛咒，請進入我們卑微的教堂內與主教會面。</string>
     <string name="WndPriest_Instruction2_f">歡迎你，我的女孩。歡迎來到聖教堂，贊美上帝！</string>
     <string name="WndPriest_Instruction2_m">歡迎你，我的男孩。歡迎來到聖教堂，贊美上帝！</string>
     <string name="WndPriest_Instruction_f">我的小姑娘，歡迎來到深淵領主聖誕老人大教堂！不幸的是教堂內部現正維修，所以我沒法帶您參觀。若有需要，只需 %d 金幣，我可以為您治療，給您溫飽!</string>
@@ -2528,9 +2458,7 @@
     <string name="WndSpells_Title">特殊技能</string>
     <string name="WndStory_Caves">這個從廢棄監獄延伸而下的洞穴，早已空無一人。對於地上城市，要開發它難若登天，加上洞內礦物少得可憐，矮人對其嗤之以鼻。曾幾何時，從都市起步到達矮人之都的路途上，有一個小型貿易點。但當矮人之都衰落後，只有無處不在的豺狼人和地下生物還在此地定居。</string>
     <string name="WndStory_Guts">碎成渣但還沒被完全摧毀的古神被封印在地牢的最深處。但是這封印已經被破壞了，惡魔巢穴的大門正式向你敞開。這些如噩夢的怪物是古神在睡夢中創造的，它們無法逃脫，只能在這個怪誕的大廳裏相互融合。當你走如這個活著的大廳時，你可以感覺到古神的心臟的跳動。</string>
-    <string name="WndStory_Halls">很久以前，這片區域曾是矮人都市的郊區。在與古神的戰爭中取得慘勝的矮人已經無力掌控並清理惡魔餘黨。於是存活的爪牙漸漸鞏固了對這裏的控制。現在，這裏被稱為惡魔大廳。
-
-很少有冒險者能夠深入到這種地方...</string>
+    <string name="WndStory_Halls">很久以前，這片區域曾是矮人都市的郊區。在與古神的戰爭中取得慘勝的矮人已經無力掌控並清理惡魔餘黨。於是存活的爪牙漸漸鞏固了對這裏的控制。現在，這裏被稱為惡魔大廳。\n\n很少有冒險者能夠深入到這種地方...</string>
     <string name="WndStory_Metropolis">矮人都市曾經是最宏偉的矮人城邦。鼎盛時期的矮人們派遣的機械化部隊曾成功擊退過古神及其惡魔軍隊的入侵。但是也有傳聞說，凱旋而歸的戰士同時帶來了腐壞的種子，矮人王國的勝利正是其步向毀滅的開端。</string>
     <string name="WndStory_Prision">為了收納最具威脅的罪犯，此地下監獄於多年前建立。因為要逃出此地極之困難，起初大家都覺得此為上策，但不久之後從地底更深處散發出的黑暗瘴氣在獄中彌漫開去，令該處的罪犯和守衛喪失理智。監獄裏變成一片混亂。秩序、服從、法則、人性通通崩潰。於是城市封鎖了整個監獄，然而尚有些人仍然被鎖上，不能重見天日。</string>
     <string name="WndStory_Sewers">這個地牢位於城市的正下方，較靠近地面的樓層是城市的下水道系統，因此不太危險。儘管如此，沒人會認為這裏是安全之地，但至少您不用應付許多陰險狡黠的法術。</string>

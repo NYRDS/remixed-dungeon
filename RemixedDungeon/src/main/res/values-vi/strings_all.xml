@@ -79,9 +79,7 @@
     <string name="Armor_Info6">Nó được khắc chữ.</string>
     <string name="Armor_Info7a">\n\nBạn đang mắc %1$s%2$s.</string>
     <string name="Armor_Info7b">và vì nó bị nguyền rủa, bạn không thể cởi nó ra</string>
-    <string name="Armor_Info8">
-
-Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s.</string>
+    <string name="Armor_Info8">\n\nBạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
     <string name="ArmoredStatue_Desc">Không ai có thể nghĩ rằng đó chỉ là một bức tượng bình thường. Không chỉ vì đôi mắt phát sáng đỏ, mà còn vì không ai lại đặt một _{0:obj}_ thực sự lên một thứ như vậy.</string>
     <string name="ArmoredStatue_Name">tượng hoạt động</string>
@@ -536,17 +534,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Codex_Story_22">Cuốn sách này được viết bằng ngôn ngữ quỷ</string>
     <string name="Codex_Story_23">Cuốn sách này được viết bằng tiếng lùn</string>
     <string name="Codex_Story_24">Cuốn sách này được viết bằng tiếng Elf</string>
-    <string name="Codex_Story_25">Cô dừng lại, cứng đờ trước cánh cửa sồi nặng nề, và nhìn ánh sáng ló ra từ các kẽ cửa. Từ một góc bỏ quên của tâm trí, sự nhận ra.
-\&quot;Ánh nắng mặt trời..\&quot; cô thì thầm với mình. Đã bao lâu rồi? Trong bóng tối vĩnh cửu của Ngục, cô đã từ lâu bỏ qua việc đếm ngày. Ánh sáng soi sáng những ký ức bụi bặm. Cô nhớ về việc huấn luyện, những ngày dài thực hành khổ luyện với boomerang và lưỡi kiếm, viết nhật ký và vẽ bản đồ. Cô nhớ những câu chú và kỷ luật để giữ vững tinh thần khi thám thấu những độ sâu không biết. Điều cô không nhớ, không thể nhớ, là con người.
-Cô nhớ giọng nói, mệnh lệnh, và cảnh báo của họ, nhưng không nhớ khuôn mặt, cũng không cảm giác chạm tay.
-Nỗi đau đã huấn luyện cô. Nhớ những nguy hiểm, luôn những nguy hiểm. Thú dữ, xác sống, cướp đường điên loạn, và ninja khôn khéo đã ngã trước chân cô. Cô đã chém, đốt, đâm, và đầu độc qua những quái thú, ác quỷ, quái thú cơ khí, và pháp sư chết sống điên cuồng. Thần thánh cũng đã ngã trước cô.
-Cô đã truy lùng Yog qua Thiên Đàng và Địa Ngục, trước khi làm im lặng những thì thầm tà ác của hắn mãi mãi. Ngay cả vậy, vẫn còn việc phải làm. Yog là tỳ phu của kẻ huyền bí và mạnh mẽ hơn hắn.
-Vì vậy cô đào sâu hơn, xa hơn. Nhật ký của pháp sư già, vẫn rạng rỡ phép thuật, đã chỉ cho cô con đường. Với phép thuật trong trang sách, cô đi đến một đất mới hoang dã, một làng nhỏ giữa rừng già. Tại đó, cô cuối cùng cũng truy tận gốc rễ của cái ác, và tiêu diệt tất cả những ai cản đường.
-Giờ đây, dưới ánh sáng ngày yếu ớt, cô kiểm tra mình trong một ao nước hang. Cơ thể cô bị biến dạng gần như không thể nhận ra bởi phép thuật. Da cô, trắng bệch đến mức trong suốt, bám đầy bùn đất, bụi bẩn, và khói đen. Dây chuyền nhẫn của cô có thể chuộc một khoản tiền vua, và ốp gậy phép chứa đủ năng lượng phép thuật để tàn phá quân đội. Cô nắm chặt vũ khí, sắc bén đủ để chém rũ các vị thần. Thực sự, cô đã thành chủ của vương quốc bóng tối này, đất hoang tuyệt vọng.
-Cô đã truy đuổi cái ác đến những góc xa xôi của đa vũ trụ, nhưng bây giờ cô bị tê liệt bởi nỗi sợ hãi. Nếu họ từ chối thì sao? Nếu không thì sao? Làm sao cô có thể tương tác với những người này nữa? Chết tiệt, cô đã mất đếm số lần cái chết đã đến lấy cô, chỉ để bị kéo ra khỏi nắm tay lạnh lẽo.
-Không, không còn chỗ cho cô trong ánh sáng, không còn nữa. Cô quay lưng lại với chút ánh sáng kia, và xuống vào bóng tối, có lẽ là lần cuối.
-
-by drazool from reddit</string>
+    <string name="Codex_Story_25">Cô dừng lại, cứng đờ trước cánh cửa sồi nặng nề, và nhìn ánh sáng ló ra từ các kẽ cửa. Từ một góc bỏ quên của tâm trí, sự nhận ra.\n\"Ánh nắng mặt trời..\" cô thì thầm với mình. Đã bao lâu rồi? Trong bóng tối vĩnh cửu của Ngục, cô đã từ lâu bỏ qua việc đếm ngày. Ánh sáng soi sáng những ký ức bụi bặm. Cô nhớ về việc huấn luyện, những ngày dài thực hành khổ luyện với boomerang và lưỡi kiếm, viết nhật ký và vẽ bản đồ. Cô nhớ những câu chú và kỷ luật để giữ vững tinh thần khi thám thấu những độ sâu không biết. Điều cô không nhớ, không thể nhớ, là con người.\nCô nhớ giọng nói, mệnh lệnh, và cảnh báo của họ, nhưng không nhớ khuôn mặt, cũng không cảm giác chạm tay.\nNỗi đau đã huấn luyện cô. Nhớ những nguy hiểm, luôn những nguy hiểm. Thú dữ, xác sống, cướp đường điên loạn, và ninja khôn khéo đã ngã trước chân cô. Cô đã chém, đốt, đâm, và đầu độc qua những quái thú, ác quỷ, quái thú cơ khí, và pháp sư chết sống điên cuồng. Thần thánh cũng đã ngã trước cô.\nCô đã truy lùng Yog qua Thiên Đàng và Địa Ngục, trước khi làm im lặng những thì thầm tà ác của hắn mãi mãi. Ngay cả vậy, vẫn còn việc phải làm. Yog là tỳ phu của kẻ huyền bí và mạnh mẽ hơn hắn.\nVì vậy cô đào sâu hơn, xa hơn. Nhật ký của pháp sư già, vẫn rạng rỡ phép thuật, đã chỉ cho cô con đường. Với phép thuật trong trang sách, cô đi đến một đất mới hoang dã, một làng nhỏ giữa rừng già. Tại đó, cô cuối cùng cũng truy tận gốc rễ của cái ác, và tiêu diệt tất cả những ai cản đường.\nGiờ đây, dưới ánh sáng ngày yếu ớt, cô kiểm tra mình trong một ao nước hang. Cơ thể cô bị biến dạng gần như không thể nhận ra bởi phép thuật. Da cô, trắng bệch đến mức trong suốt, bám đầy bùn đất, bụi bẩn, và khói đen. Dây chuyền nhẫn của cô có thể chuộc một khoản tiền vua, và ốp gậy phép chứa đủ năng lượng phép thuật để tàn phá quân đội. Cô nắm chặt vũ khí, sắc bén đủ để chém rũ các vị thần. Thực sự, cô đã thành chủ của vương quốc bóng tối này, đất hoang tuyệt vọng.\nCô đã truy đuổi cái ác đến những góc xa xôi của đa vũ trụ, nhưng bây giờ cô bị tê liệt bởi nỗi sợ hãi. Nếu họ từ chối thì sao? Nếu không thì sao? Làm sao cô có thể tương tác với những người này nữa? Chết tiệt, cô đã mất đếm số lần cái chết đã đến lấy cô, chỉ để bị kéo ra khỏi nắm tay lạnh lẽo.\nKhông, không còn chỗ cho cô trong ánh sáng, không còn nữa. Cô quay lưng lại với chút ánh sáng kia, và xuống vào bóng tối, có lẽ là lần cuối.\n\nby drazool from reddit</string>
     <string name="Codex_Story_3">Ký tự Chống-entropi - Anh hùng sẽ được chiếu sáng và bốc cháy, và kẻ thù sẽ bị đóng băng.</string>
     <string name="Codex_Story_4">Glyph Nhân Bản - Hiệu ứng này khiến Anh Hùng tạo ra một bản sao nhưng bị tổn thương. Điều này có thể giết chết Anh Hùng.</string>
     <string name="Codex_Story_5">Chữ tượng Poten - Điều này giải phóng một vụ nổ kiểu sét sẽ gây sát thương cho kẻ thù tấn công người chơi và gây sát thương cho Anh hùng trung bình một nửa sát thương gây ra cho kẻ thù.</string>
@@ -1274,9 +1262,7 @@ by drazool from reddit</string>
     <string name="ManaShieldBuff_Name">Khiên phép thuật</string>
     <string name="Mana_Cost">Chi phí mana: </string>
     <string name="Mana_Title">Năng lượng</string>
-    <string name="MedicineMask_Info">Khẩu trang y tế được thiết kế để lọc vi sinh vật trong các giọt dịch và khí aerosol từ miệng và mũi của người đeo.
-
-Đeo khẩu trang nghĩa là bạn quan tâm đến người khác.</string>
+    <string name="MedicineMask_Info">Khẩu trang y tế được thiết kế để lọc vi sinh vật trong các giọt dịch và khí aerosol từ miệng và mũi của người đeo.\n\nĐeo khẩu trang nghĩa là bạn quan tâm đến người khác.</string>
     <string name="MedicineMask_Name">Khẩu trang y tế</string>
     <string name="MedicineMask_Obtained">Đã nhận được khẩu trang y tế</string>
     <string name="MeleeWeapon_Info1a">%1$s là %2$s vũ khí cận chiến cấp-%3$d.</string>
@@ -2080,9 +2066,7 @@ by drazool from reddit</string>
     <string name="Tengu_Name">Tengu</string>
     <string name="TerrorBuff_Info">Có vẻ như ai đó rất sợ hãi.</string>
     <string name="TerrorBuff_Name">Sợ hãi</string>
-    <string name="Thief_Carries">
-
-%1$s đang mang một _%2$s_. Rõ ràng là ăn cắp.</string>
+    <string name="Thief_Carries">\n\n%1$s đang mang một _%2$s_. Rõ ràng là ăn cắp.</string>
     <string name="Thief_Desc">Các tầng sâu của hầm ngục luôn là nơi trốn tránh cho mọi loại tội phạm. Không phải ai cũng giữ được tinh thần rõ ràng khi xa ánh sáng mặt trời lâu ngày. Lâu lắm rồi, những tên trộm cướp điên khùng này đã quên mất họ là ai và tại sao chúng trộm cướp.</string>
     <string name="Thief_Name">tên trộm điên</string>
     <string name="Thief_Stole">%1$s đã lấy trộm %2$s của bạn!</string>
@@ -2289,31 +2273,9 @@ by drazool from reddit</string>
     <string name="Weightstone_WndSpeed">Tốc độ</string>
     <string name="Welcome_Ok">Được thôi!</string>
     <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - Lối chơi:\n\n    -- Phân lớp Gnoll!\n\n    -- Ốc sên!\n\n    -- Giảm sức mạnh tiến trình vật phẩm Hỗn loạn.\n\n    -- Thuốc mana giờ là thuốc thường.\n\n    -- Huy hiệu giờ có thể nhận khi chơi DLC (nhưng không phải mod).\n\n    - Lỗi đã sửa\n\n    </string>
-    <string name="Welcome_Text_31_0">remix.31.0
-- Lối chơi:
--- Chế độ Isometric tùy chọn!
-- Mod:
--- Các đối tượng mức có thể mod
-- Đã sửa lỗi</string>
+    <string name="Welcome_Text_31_0">remix.31.0\n- Lối chơi:\n-- Chế độ Isometric tùy chọn!\n- Mod:\n-- Các đối tượng mức có thể mod\n- Đã sửa lỗi</string>
     <string name="Welcome_Text_31_1">remix.31.1\n\n- Cách chơi:\n\n-- Tùy chỉnh mới!\n\n-- Loại nhện mới!\n\n-- Psi-Nhện bây giờ sẽ tăng cường nhện khác thay vì làm yếu Nhân vật.\n\n- Sửa lỗi</string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - Cách chơi:\n
-    -- Quái và Thú cưng bây giờ nhận được kinh nghiệm và cấp độ\n
-    -- Khiên Hỗn loạn\n
-    -- Anh hùng\n
-    -- Trận chiến Yog được cân bằng lại\n
-    -- Điều chỉnh cân bằng\n
-    - UX:\n
-    -- Chỉ số chi tiết cho Anh hùng và Quái\n
-    -- Giao diện Tùy chỉnh tốt hơn\n
-    -- Camera mượt mà\n
-    - Modding:\n
-    -- Hiệu ứng tùy chỉnh\n
-    -- Script tùy chỉnh cho Quái tích hợp\n
-    -- Hiệu ứng phát sáng cho Quái\n
-    - Sửa lỗi\n
-    </string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - Cách chơi:\n\n    -- Quái và Thú cưng bây giờ nhận được kinh nghiệm và cấp độ\n\n    -- Khiên Hỗn loạn\n\n    -- Anh hùng\n\n    -- Trận chiến Yog được cân bằng lại\n\n    -- Điều chỉnh cân bằng\n\n    - UX:\n\n    -- Chỉ số chi tiết cho Anh hùng và Quái\n\n    -- Giao diện Tùy chỉnh tốt hơn\n\n    -- Camera mượt mà\n\n    - Modding:\n\n    -- Hiệu ứng tùy chỉnh\n\n    -- Script tùy chỉnh cho Quái tích hợp\n\n    -- Hiệu ứng phát sáng cho Quái\n\n    - Sửa lỗi\n\n    </string>
     <string name="Welcome_Text_32_1">    remix.32.1\n\n    - Cách chơi:\n\n    -- Dòng nhiệm vụ Bác sĩ Chết Chóc\n\n    -- Xác quái hiện thành vật phẩm có thể dùng được\n\n    -- Điều khiển thú cưng tốt hơn\n\n    - UX:\n\n    -- Quản lý lưu trò chơi cải tiến\n\n    - Modding:\n\n    -- Cài đặt mod cục bộ\n\n    -- Vật phẩm tùy chỉnh giờ có thể thực hiện hành động khi ở trong đống\n\n    - Sửa lỗi\n</string>
     <string name="Welcome_Title">Chào mừng!</string>
     <string name="WindGust_Info">Triệu hồi một cơn gió giật, đẩy nhân vật được chọn ra xa.</string>

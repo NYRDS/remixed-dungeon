@@ -35,12 +35,7 @@
     <string name="AlchemyPot_SelectSeed">选择你要投掷的种子</string>
     <string name="AllowStatisticsCollectionScene_Allow">允许</string>
     <string name="AllowStatisticsCollectionScene_Deny">否定</string>
-    <string name="AllowStatisticsCollectionScene_Request">如果你允许，混合地牢将收集使用情况统计信息。 该数据将用于：\n 
-     —发现并修复各种小故障（对于致命错误，你将明确要求发送报告）\n 
-     —游戏平衡改进\n 
-     —修复设备特定的性能问题\n 
-     —不时发布有趣的统计数据\n 
-     你可以随时更改决定（单击标题屏幕上的图表图标）</string>
+    <string name="AllowStatisticsCollectionScene_Request">如果你允许，混合地牢将收集使用情况统计信息。 该数据将用于：\n \n     —发现并修复各种小故障（对于致命错误，你将明确要求发送报告）\n \n     —游戏平衡改进\n \n     —修复设备特定的性能问题\n \n     —不时发布有趣的统计数据\n \n     你可以随时更改决定（单击标题屏幕上的图表图标）</string>
     <string name="AllowStatisticsCollectionScene_Title">使用数据收集</string>
     <string name="AmokArrow_Info">这支箭头尖端的溶液将使任何生物变得无情、狂暴，凶残无比。</string>
     <string name="AmokArrow_Name">狂乱箭</string>
@@ -526,18 +521,7 @@
     <string name="Codex_Story_22">这本书是用恶魔语写的</string>
     <string name="Codex_Story_23">这本书是用矮人语写的</string>
     <string name="Codex_Story_24">这本书是用精灵语写的</string>
-    <string name="Codex_Story_25">她在厚重的橡木门前停下，如被冻住一般。门框边闪烁的微光吸引了她的眼球，令她逐渐回想起了一些被遗忘的往事。\n
-\&quot;光……\&quot;她喃呢着。过去了多久？在永远黑暗的地牢中，她早就忘记去记录时间了。这微光使她回想起了过去。她想起了她过去的练习，长时间的挥舞和穿刺，以及对地图和事件的记录训练。她想起她曾经用祈祷和知识来使她能在未知的地方保留一点点的理智。但是她想不起，也记不起，那些她遇见过的人。\n
-她回想起了他们声音、他们的指令、他们的警告，但记不起他们的脸、他们的触感。\n
-疼痛使她成长，记住危机，面对危险。险恶之地，险象丛生。发狂的动物、不灭的亡灵、疯颠的盗贼、狡诈的忍者在她面前一一倒下。烧、砍、刺、毒，她想尽一切办法击败一切阻挡她的物体。恶魔倒下了，魔像倒下了，术士倒下了，最后连神也在她面前倒下了。
-
-一路前行，穿越天堂和地狱，她追寻着Yog的足迹。即便万物早已安宁，邪音早已停歇，她也知道她依然有工作要去做。Yog不过是一个更加神秘而且强大的人的仆人。\n
-所以她想更进一步，继续深入。老贤者的魔法日志指引她前往目的地点。那是在一块野蛮的大陆，一片巨大的森林，一座微小的村庄中。在那，邪恶的源头向她招手，引诱着她去征服。\n
-现在，凭借着这微光，她在一滩积水边查看了她的容貌。魔法改变了她。她的皮肤，粗糙如男，苍白微透，满是尘垢。她的饰品富可敌国，她的魔力足以灭军，她的武器力能弑神。说真的，她早已成为了这片充满绝望的黑暗荒原中的主宰者。\n
-她无惧邪恶，四处追猎邪恶，但她已对正常的生活感到害怕。人类会接纳她吗？如果不呢？她应该怎么和正常人一起生活？天杀的，时间早已流逝，她理应过世，任由冰冷的死神将其带走。\n
-不，她已经不再属于光了，不再是了。背朝微光，遁入黑暗，她永不回头。\n
-\n\nby drazool from reddit
-</string>
+    <string name="Codex_Story_25">她在厚重的橡木门前停下，如被冻住一般。门框边闪烁的微光吸引了她的眼球，令她逐渐回想起了一些被遗忘的往事。\n\n\"光……\"她喃呢着。过去了多久？在永远黑暗的地牢中，她早就忘记去记录时间了。这微光使她回想起了过去。她想起了她过去的练习，长时间的挥舞和穿刺，以及对地图和事件的记录训练。她想起她曾经用祈祷和知识来使她能在未知的地方保留一点点的理智。但是她想不起，也记不起，那些她遇见过的人。\n\n她回想起了他们声音、他们的指令、他们的警告，但记不起他们的脸、他们的触感。\n\n疼痛使她成长，记住危机，面对危险。险恶之地，险象丛生。发狂的动物、不灭的亡灵、疯颠的盗贼、狡诈的忍者在她面前一一倒下。烧、砍、刺、毒，她想尽一切办法击败一切阻挡她的物体。恶魔倒下了，魔像倒下了，术士倒下了，最后连神也在她面前倒下了。\n\n一路前行，穿越天堂和地狱，她追寻着Yog的足迹。即便万物早已安宁，邪音早已停歇，她也知道她依然有工作要去做。Yog不过是一个更加神秘而且强大的人的仆人。\n\n所以她想更进一步，继续深入。老贤者的魔法日志指引她前往目的地点。那是在一块野蛮的大陆，一片巨大的森林，一座微小的村庄中。在那，邪恶的源头向她招手，引诱着她去征服。\n\n现在，凭借着这微光，她在一滩积水边查看了她的容貌。魔法改变了她。她的皮肤，粗糙如男，苍白微透，满是尘垢。她的饰品富可敌国，她的魔力足以灭军，她的武器力能弑神。说真的，她早已成为了这片充满绝望的黑暗荒原中的主宰者。\n\n她无惧邪恶，四处追猎邪恶，但她已对正常的生活感到害怕。人类会接纳她吗？如果不呢？她应该怎么和正常人一起生活？天杀的，时间早已流逝，她理应过世，任由冰冷的死神将其带走。\n\n不，她已经不再属于光了，不再是了。背朝微光，遁入黑暗，她永不回头。\n\n\n\nby drazool from reddit\n</string>
     <string name="Codex_Story_3">反熵刻纹—燃烧自己，冻住敌人。</string>
     <string name="Codex_Story_4">分身刻纹—此效果会导致英雄产生一个镜像，但是英雄会因此受伤。这可能导致英雄被杀死。</string>
     <string name="Codex_Story_5">电势刻纹—这将释放出一次闪电式的爆炸，对攻击玩家的敌人造成伤害，对英雄的伤害平均为敌人的一半。</string>
@@ -733,8 +717,7 @@
     <string name="FetidRat_Name">腐臭老鼠</string>
     <string name="Fez_Info">这是一种红色圆台状的毛毡头饰，上边点缀着流苏。当然，它不会让这个世界变成3维的。</string>
     <string name="Fez_Name">土耳其毡帽</string>
-    <string name="FilteredMask_Info">面罩上的呼吸器是一种保护佩戴者免受吸入有害气体的装置，有害气体包括烟雾、蒸汽、气体和微粒物质，如粉尘和空气中的微生物。
-\n\n不过这个面罩只起装饰作用。</string>
+    <string name="FilteredMask_Info">面罩上的呼吸器是一种保护佩戴者免受吸入有害气体的装置，有害气体包括烟雾、蒸汽、气体和微粒物质，如粉尘和空气中的微生物。\n\n\n不过这个面罩只起装饰作用。</string>
     <string name="FilteredMask_Name">N95面罩</string>
     <string name="FireArrow_Info">这支箭除了箭头发出温暖的红光之外，跟普通的箭没什么不一样。</string>
     <string name="FireArrow_Name">火箭</string>
@@ -770,8 +753,7 @@
     <string name="FrozenCarpaccio_Name">冰冻肉片</string>
     <string name="FrozenFish_Info">冰冻的鱼，你拿在手上时感觉它好像动了一下，就像是还活的一样。</string>
     <string name="FrozenFish_Name">冻鱼</string>
-    <string name="FullFaceMask_Info">防毒面具是用来防止佩戴者吸入空气中的污染物和有毒气体的面具。面具在鼻子、嘴和眼睛上形成一个密封罩。 
-\n\n这张面具上没有过滤器，但是看起来很酷。</string>
+    <string name="FullFaceMask_Info">防毒面具是用来防止佩戴者吸入空气中的污染物和有毒气体的面具。面具在鼻子、嘴和眼睛上形成一个密封罩。 \n\n\n这张面具上没有过滤器，但是看起来很酷。</string>
     <string name="FullFaceMask_Name">防毒面具</string>
     <string name="FuryBuff_Info">眼中因愤怒而布满血丝。</string>
     <string name="FuryBuff_Name">暴怒</string>
@@ -1242,8 +1224,7 @@
     <string name="ManaShieldBuff_Name">魔法护盾</string>
     <string name="Mana_Cost">魔法消耗：</string>
     <string name="Mana_Title">魔力</string>
-    <string name="MedicineMask_Info">一种外科口罩被设计用来捕捉从佩戴者的口鼻中流出的液滴和气溶胶中的微生物。
-\n\n自己戴口罩也是在关心他人。</string>
+    <string name="MedicineMask_Info">一种外科口罩被设计用来捕捉从佩戴者的口鼻中流出的液滴和气溶胶中的微生物。\n\n\n自己戴口罩也是在关心他人。</string>
     <string name="MedicineMask_Name">医用口罩</string>
     <string name="MedicineMask_Obtained">获得医用口罩</string>
     <string name="MeleeWeapon_Info1a">这把%1$s是%2$s %3$d 阶近战武器。</string>
@@ -1320,12 +1301,7 @@
     <string name="Mods_AuthorEmail">创建者邮箱：</string>
     <string name="Mods_AuthorSite">创建网页：</string>
     <string name="Mods_CreatedBy">创建者：</string>
-    <string name="Mods_Disclaimer">
-        MOD是由玩家为玩家创建的。\n
-        MOD有时会以不可预测或怪异的方式改变游戏规则，请注意说明！\n
-        NYRDS团队对MOD的内容、质量或稳定性不负任何责任。\n
-        MOD需要独立下载，祝你玩得开心！\n
-    </string>
+    <string name="Mods_Disclaimer">\n        MOD是由玩家为玩家创建的。\n\n        MOD有时会以不可预测或怪异的方式改变游戏规则，请注意说明！\n\n        NYRDS团队对MOD的内容、质量或稳定性不负任何责任。\n\n        MOD需要独立下载，祝你玩得开心！\n\n    </string>
     <string name="Mods_RestartRequired">需要重启游戏</string>
     <string name="Monk_Defense">招架</string>
     <string name="Monk_Desc">这些武僧都是些狂信徒，他们会倾其所能从一切异族手中保护他们城市的秘密。他们不使用任何盔甲亦或武器，单纯依靠徒手格斗技巧来战斗。</string>
@@ -2253,30 +2229,9 @@
     <string name="Weightstone_WndChoice">你希望怎样强化这件{0}?</string>
     <string name="Weightstone_WndSpeed">速度</string>
     <string name="Welcome_Ok">棒极了！</string>
-    <string name="Welcome_Text_30_1">
-remix.30.1\n
-——游戏性\n
-—豺狼人的子类！\n
-—大蜗牛！\n
-—混沌物品的进展被削弱了。\n
-—从现在开始，魔力药水是普通药水。\n
-—现在玩DLC（但不是mod）时可以获得徽章。\n
-——修复错误</string>
-    <string name="Welcome_Text_31_0">
-    remix.31.0\n
-    ——游戏性：\n
-    —可选等距视角贴图模式！\n
-    ——修改：\n
-    —部分楼层对象！\n
-    ——修复错误\n
-    </string>
-    <string name="Welcome_Text_31_1">
-remix.31.1\n
-——游戏性：\n
-—新的城镇居民！\n
-—新的蜘蛛类型！\n
-—灵能催眠蜘蛛将会给其它蜘蛛施加buff，而不是向玩家施加debuff。\n
-——修复错误\n</string>
+    <string name="Welcome_Text_30_1">\nremix.30.1\n\n——游戏性\n\n—豺狼人的子类！\n\n—大蜗牛！\n\n—混沌物品的进展被削弱了。\n\n—从现在开始，魔力药水是普通药水。\n\n—现在玩DLC（但不是mod）时可以获得徽章。\n\n——修复错误</string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    ——游戏性：\n\n    —可选等距视角贴图模式！\n\n    ——修改：\n\n    —部分楼层对象！\n\n    ——修复错误\n\n    </string>
+    <string name="Welcome_Text_31_1">\nremix.31.1\n\n——游戏性：\n\n—新的城镇居民！\n\n—新的蜘蛛类型！\n\n—灵能催眠蜘蛛将会给其它蜘蛛施加buff，而不是向玩家施加debuff。\n\n——修复错误\n</string>
     <string name="Welcome_Text_32">更多英雄正在等待</string>
     <string name="Welcome_Text_32_1">    remix.32.1\n    - 游戏玩法:\n    -- 瘟疫医生任务线\n    -- 怪物尸体现在是某种可用的物品\n    -- 更好的宠物控制\n    - 用户体验:\n    -- 改进的存档管理\n    - 模组支持:\n    -- 本地模组安装方法\n    -- 自定义物品现在可以在堆中执行动作\n    - 错误修复\n    </string>
     <string name="Welcome_Title">欢迎！</string>
@@ -2479,8 +2434,7 @@ remix.31.1\n
     <string name="WndRanking_StaStr">力量</string>
     <string name="WndRanking_StaTitle">等级 %1$d %2$s</string>
     <string name="WndRanking_Stats">属性</string>
-    <string name="WndResurrect_Message">你死了，但十字架给了你再次挑战的机会。
-要复活吗？</string>
+    <string name="WndResurrect_Message">你死了，但十字架给了你再次挑战的机会。\n要复活吗？</string>
     <string name="WndResurrect_No"> 不，我放弃。</string>
     <string name="WndResurrect_Yes">是的，我要继续战斗！</string>
     <string name="WndSadGhostNecro_No">不，让它继续。</string>

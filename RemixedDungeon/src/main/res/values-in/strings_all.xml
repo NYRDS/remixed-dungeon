@@ -35,12 +35,7 @@
     <string name="AlchemyPot_SelectSeed">Pilih biji untuk dilempar</string>
     <string name="AllowStatisticsCollectionScene_Allow">Izinkan</string>
     <string name="AllowStatisticsCollectionScene_Deny">Tolak</string>
-    <string name="AllowStatisticsCollectionScene_Request">Jika anda membolehkan, Remixed Pixel Dungeon akan mengumpulkan data statistik. Data akan di gunakan untuk:\n
-- Mencari dan memperbaiki berbagai masalah kecil ( untuk kesalahan fatal kamu secara tegas akan di minta untuk mengirim laporan )\n
-- Meningkatkan kestabilan permainan\n
-- Memperbaiki masalah kinerja spesifik perangkat\n
-- Mempublikasikan statistik fakta lucu dari waktu ke waktu\n
-Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</string>
+    <string name="AllowStatisticsCollectionScene_Request">Jika anda membolehkan, Remixed Pixel Dungeon akan mengumpulkan data statistik. Data akan di gunakan untuk:\n\n- Mencari dan memperbaiki berbagai masalah kecil ( untuk kesalahan fatal kamu secara tegas akan di minta untuk mengirim laporan )\n\n- Meningkatkan kestabilan permainan\n\n- Memperbaiki masalah kinerja spesifik perangkat\n\n- Mempublikasikan statistik fakta lucu dari waktu ke waktu\n\nKamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</string>
     <string name="AllowStatisticsCollectionScene_Title">Koleksi penggunaan statistik</string>
     <string name="AmokArrow_Info">Solusi, di ujung anak panah ini akan membuat siapa pun mengamuk tanpa ampun.</string>
     <string name="AmokArrow_Name">Anak Panah Amuk</string>
@@ -75,19 +70,14 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Armor_Identify">sekarang Anda sudah mengenal {0:obj} Anda dengan cukup baik untuk mengenalinya. Ini adalah {1}.</string>
     <string name="Armor_Incompatible">Interaksi dari berbagai tipe sihir telah menghapuskan sihir di zirah ini!</string>
     <string name="Armor_Info1"> %1$s menyediakan pengurangan serangan musuh yang didapat sampai dengan \&quot;%2$d\&quot;  poin per serangan musuh.</string>
-    <string name="Armor_Info2">
-\n\nKarena kekuatan yang tidak memadai kecepatan gerak Anda dan keterampilan pertahanan berkurang. </string>
-    <string name="Armor_Info3">
-\n\nKarena kekuatan yang tidak memadai untuk memakai zirah ini kecepatan gerak Anda dan keterampilan pertahanan berkurang. </string>
-    <string name="Armor_Info4">
-\n\n %1$s umum menyediakan pengurangan serangan musuh yang didapat sampai dengan %2$d poin per serangan dan membutuhkan %3$d poin kekuatan.</string>
+    <string name="Armor_Info2">\n\n\nKarena kekuatan yang tidak memadai kecepatan gerak Anda dan keterampilan pertahanan berkurang. </string>
+    <string name="Armor_Info3">\n\n\nKarena kekuatan yang tidak memadai untuk memakai zirah ini kecepatan gerak Anda dan keterampilan pertahanan berkurang. </string>
+    <string name="Armor_Info4">\n\n\n %1$s umum menyediakan pengurangan serangan musuh yang didapat sampai dengan %2$d poin per serangan dan membutuhkan %3$d poin kekuatan.</string>
     <string name="Armor_Info5">Mungkin zirah ini terlalu berat untuk Anda.</string>
     <string name="Armor_Info6">itu disimbolkan</string>
-    <string name="Armor_Info7a">
-\n\nAnda sedang memakai %1$s%2$s.</string>
+    <string name="Armor_Info7a">\n\n\nAnda sedang memakai %1$s%2$s.</string>
     <string name="Armor_Info7b">, karena benda ini terkutuk, Anda tidak bisa melepaskannya.</string>
-    <string name="Armor_Info8">
-\n\nAnda dapat merasakan sihir jahat meliputi %s ini.</string>
+    <string name="Armor_Info8">\n\n\nAnda dapat merasakan sihir jahat meliputi %s ini.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
     <string name="ArmoredStatue_Desc">Anda tidak akan berpikir ini hanyalah patung jelek lainnya. Bukan hanya mata merah berkilaunya saja, tapi tidak ada orang yang akan meletakkan _{0:obj}_ asli di benda seperti ini.</string>
     <string name="ArmoredStatue_Name">patung tersihir</string>
@@ -525,8 +515,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Codex_Story_22">Buku ini ditulis dalam bahasa iblis</string>
     <string name="Codex_Story_23">Buku ini ditulis dalam bahasa kurcaci</string>
     <string name="Codex_Story_24">Buku ini ditulis dalam bahasa elf</string>
-    <string name="Codex_Story_25">Dia berhenti, membeku, di pintu kayu ek yang berat, dan menatap cahaya yang muncul dari batas pintu. Dari sudut pikirannya yang terabaikan, pengakuan.\n\&quot;Sinar matahari..\&quot; gumamnya pada dirinya sendiri. Sudah berapa lama? Dalam kegelapan abadi Dungeon, dia sudah lama menyerah untuk melacak hari-hari. Cahaya menerangi kenangan yang tidak terpakai. Dia ingat pelatihannya, hari-hari panjang latihan yang sulit dengan \'rang dan pisau, penyimpanan kayu, dan pembuatan peta. Dia ingat mantra dan disiplin yang dimaksudkan untuk memungkinkannya mempertahankan semacam kewarasan saat dia menyelami kedalaman yang tidak diketahui. Apa yang dia tidak ingat, tidak ingat, adalah manusia.\nDia ingat suara mereka, perintah mereka, dan peringatan mereka, tapi tidak wajah mereka, atau sentuhan mereka.\nRasa sakit telah melatihnya. Ingat bahayanya, selalu bahayanya. Hewan-hewan gila, undead, perampok gila, dan ninja-ninja licik telah jatuh di hadapannya. Dia telah memotong, membakar, menikam, dan meracuni jalannya melalui kekejian, setan, kekejian jarum jam, dan ahli nujum gila. Bahkan Dewa telah jatuh di hadapannya.\nDia telah melacak Yog melalui Surga dan Neraka, sebelum membungkam bisikannya yang merusak selamanya. Bahkan kemudian, ada pekerjaan yang harus dilakukan. Yog adalah pelayan dari salah satu ilmu gaib dan lebih kuat dari dirinya sendiri.\nJadi dia menggali lebih jauh, lebih dalam. Jurnal penyihir tua itu, yang masih memancarkan kekuatan, telah menunjukkan jalan padanya. Dengan keajaiban di halaman-halamannya, dia melakukan perjalanan ke tanah baru yang liar, sebuah desa kecil yang berlindung di hutan yang luas. Di sana, dia akhirnya melacak kejahatan ke sumber labirinnya, dan mengalahkan semua orang yang berdiri di depannya.\nSekarang, di siang hari yang redup, dia memeriksa dirinya sendiri di genangan air gua. Tubuhnya melengkung hampir tak bisa dikenali oleh sihir. Kulitnya, pucat sampai tembus pandang, dilumuri kotoran, debu, dan jelaga. Kalung cincinnya bisa membayar tebusan raja, dan sarung tongkatnya mengandung energi magis yang cukup untuk menghancurkan pasukan. Dia mencengkeram senjatanya, benar-benar cukup baik untuk menebas para dewa. Sungguh, dia telah menjadi penguasa alam gelap ini, gurun keputusasaan ini.\nDia telah mengejar kejahatan ke sudut terjauh dari multiverse, tetapi sekarang dia lumpuh karena ketakutan. Bagaimana jika mereka menolaknya? Bagaimana jika mereka tidak melakukannya? Bagaimana dia bisa berinteraksi dengan orang-orang ini lagi? Sial, dia telah kehilangan hitungan berapa kali kematian telah merenggutnya, hanya untuk ditarik dari genggamannya yang sedingin es.\nTidak, tidak ada tempat baginya dalam terang, tidak lagi. Dia berbalik dari cahaya redup, dan turun ke kegelapan, mungkin untuk terakhir 
-kalinya.\n\n\n\t oleh drazool dari reddit</string>
+    <string name="Codex_Story_25">Dia berhenti, membeku, di pintu kayu ek yang berat, dan menatap cahaya yang muncul dari batas pintu. Dari sudut pikirannya yang terabaikan, pengakuan.\n\"Sinar matahari..\" gumamnya pada dirinya sendiri. Sudah berapa lama? Dalam kegelapan abadi Dungeon, dia sudah lama menyerah untuk melacak hari-hari. Cahaya menerangi kenangan yang tidak terpakai. Dia ingat pelatihannya, hari-hari panjang latihan yang sulit dengan \'rang dan pisau, penyimpanan kayu, dan pembuatan peta. Dia ingat mantra dan disiplin yang dimaksudkan untuk memungkinkannya mempertahankan semacam kewarasan saat dia menyelami kedalaman yang tidak diketahui. Apa yang dia tidak ingat, tidak ingat, adalah manusia.\nDia ingat suara mereka, perintah mereka, dan peringatan mereka, tapi tidak wajah mereka, atau sentuhan mereka.\nRasa sakit telah melatihnya. Ingat bahayanya, selalu bahayanya. Hewan-hewan gila, undead, perampok gila, dan ninja-ninja licik telah jatuh di hadapannya. Dia telah memotong, membakar, menikam, dan meracuni jalannya melalui kekejian, setan, kekejian jarum jam, dan ahli nujum gila. Bahkan Dewa telah jatuh di hadapannya.\nDia telah melacak Yog melalui Surga dan Neraka, sebelum membungkam bisikannya yang merusak selamanya. Bahkan kemudian, ada pekerjaan yang harus dilakukan. Yog adalah pelayan dari salah satu ilmu gaib dan lebih kuat dari dirinya sendiri.\nJadi dia menggali lebih jauh, lebih dalam. Jurnal penyihir tua itu, yang masih memancarkan kekuatan, telah menunjukkan jalan padanya. Dengan keajaiban di halaman-halamannya, dia melakukan perjalanan ke tanah baru yang liar, sebuah desa kecil yang berlindung di hutan yang luas. Di sana, dia akhirnya melacak kejahatan ke sumber labirinnya, dan mengalahkan semua orang yang berdiri di depannya.\nSekarang, di siang hari yang redup, dia memeriksa dirinya sendiri di genangan air gua. Tubuhnya melengkung hampir tak bisa dikenali oleh sihir. Kulitnya, pucat sampai tembus pandang, dilumuri kotoran, debu, dan jelaga. Kalung cincinnya bisa membayar tebusan raja, dan sarung tongkatnya mengandung energi magis yang cukup untuk menghancurkan pasukan. Dia mencengkeram senjatanya, benar-benar cukup baik untuk menebas para dewa. Sungguh, dia telah menjadi penguasa alam gelap ini, gurun keputusasaan ini.\nDia telah mengejar kejahatan ke sudut terjauh dari multiverse, tetapi sekarang dia lumpuh karena ketakutan. Bagaimana jika mereka menolaknya? Bagaimana jika mereka tidak melakukannya? Bagaimana dia bisa berinteraksi dengan orang-orang ini lagi? Sial, dia telah kehilangan hitungan berapa kali kematian telah merenggutnya, hanya untuk ditarik dari genggamannya yang sedingin es.\nTidak, tidak ada tempat baginya dalam terang, tidak lagi. Dia berbalik dari cahaya redup, dan turun ke kegelapan, mungkin untuk terakhir \nkalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Codex_Story_3">Anti-entropy Glyph - Pahlawan akan menyala dan terbakar, dan musuh akan dibekukan.</string>
     <string name="Codex_Story_4">Multiplicity Glyph - Efek ini menyebabkan Pahlawan menelurkan bayangan cermin tetapi rusak. Ini bisa membunuh Pahlawan.</string>
     <string name="Codex_Story_5">Potensi Glyph - Ini melepaskan ledakan gaya petir yang akan merusak musuh yang menyerang pemain dan akan merusak Pahlawan rata-rata setengah dari kerusakan yang dilakukan pada musuh.</string>
@@ -757,8 +746,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="FrozenCarpaccio_Name">carpaccio beku</string>
     <string name="FrozenFish_Info">Ikan beku, terlihat seperti hidup, tapi beku</string>
     <string name="FrozenFish_Name">Ikan Beku</string>
-    <string name="FullFaceMask_Info">Masker gas adalah masker yang digunakan untuk melindungi pemakainya dari menghirup polutan udara dan gas beracun. Topeng membentuk penutup tertutup di atas hidung, mulut dan mata.
-   \n\nFilter tidak ada di topeng ini, tetapi tetap terlihat keren.</string>
+    <string name="FullFaceMask_Info">Masker gas adalah masker yang digunakan untuk melindungi pemakainya dari menghirup polutan udara dan gas beracun. Topeng membentuk penutup tertutup di atas hidung, mulut dan mata.\n   \n\nFilter tidak ada di topeng ini, tetapi tetap terlihat keren.</string>
     <string name="FullFaceMask_Name">Masker gas</string>
     <string name="FuryBuff_Info">Mata menjadi merah darah karena semua kemarahan di dalam.</string>
     <string name="FuryBuff_Name">Kemarahan</string>
@@ -1225,8 +1213,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="ManaShieldBuff_Name">Perisai Ajaib</string>
     <string name="Mana_Cost">Biaya mana:</string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">Masker bedah dirancang untuk menangkap mikroorganisme yang ditumpahkan dalam tetesan cairan dan aerosol dari mulut dan hidung pemakainya. 
-  \n\nMengenakan topeng berarti Anda peduli dengan orang lain.</string>
+    <string name="MedicineMask_Info">Masker bedah dirancang untuk menangkap mikroorganisme yang ditumpahkan dalam tetesan cairan dan aerosol dari mulut dan hidung pemakainya. \n  \n\nMengenakan topeng berarti Anda peduli dengan orang lain.</string>
     <string name="MedicineMask_Name">masker bedah</string>
     <string name="MedicineMask_Obtained">Masker bedah diperoleh</string>
     <string name="MeleeWeapon_Info1a">%1$s ini adalah senjata jarak dekat %2$s tingkat%3$d .</string>
@@ -1265,12 +1252,10 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="MindVisionBuff_Name">penglihatan pikiran</string>
     <string name="MirrorImage_Desc">Ilusi ini sangat mirip dengan Anda, tetapi lebih pucat dan sedikit berkedut.</string>
     <string name="MirrorImage_Name">Bayangan cermin</string>
-    <string name="MissileWeapon_Info1">
-\n\nSerangan biasanya dari senjata ini adalah %d poin tiap pukulan.</string>
+    <string name="MissileWeapon_Info1">\n\n\nSerangan biasanya dari senjata ini adalah %d poin tiap pukulan.</string>
     <string name="MissileWeapon_Info2">Karena kekuatan yang tidak memadai akurasi dan kecepatan serangan menggunakan ini %s berkurang.</string>
     <string name="MissileWeapon_Info3">Karena kekuatan yang lebih serangan Anda menggunakan ini %s bertambah.</string>
-    <string name="MissileWeapon_Info4">
-\n\nAnda memegang %s dengan siap.</string>
+    <string name="MissileWeapon_Info4">\n\n\nAnda memegang %s dengan siap.</string>
     <string name="MissileWeapon_Missiles">Senjata jarak jauh</string>
     <string name="MissileWeapon_No">Tidak, aku berubah pikiran</string>
     <string name="MissileWeapon_Sure">Apakah Anda yakin akan menggunakan ini sebagai senjata jarak dekat?</string>
@@ -1302,12 +1287,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Mods_AuthorEmail">Email pembuat:</string>
     <string name="Mods_AuthorSite">Situs pembuat:</string>
     <string name="Mods_CreatedBy">Dibuat oleh:</string>
-    <string name="Mods_Disclaimer">
-         Mod dibuat oleh pemain untuk pemain.\n
-         Mod terkadang mengubah alur permainan dengan cara yang tidak terduga atau aneh, Anda telah diperingatkan!\n
-         Tim NYRDS sama sekali tidak bertanggung jawab atas konten, kualitas, atau stabilitas mod.\n  
-       Unduh dengan risiko Anda sendiri dan bersenang-senanglah!\n
- </string>
+    <string name="Mods_Disclaimer">\n         Mod dibuat oleh pemain untuk pemain.\n\n         Mod terkadang mengubah alur permainan dengan cara yang tidak terduga atau aneh, Anda telah diperingatkan!\n\n         Tim NYRDS sama sekali tidak bertanggung jawab atas konten, kualitas, atau stabilitas mod.\n  \n       Unduh dengan risiko Anda sendiri dan bersenang-senanglah!\n\n </string>
     <string name="Mods_RestartRequired">Membuka ulang dibutuhkan</string>
     <string name="Monk_Defense">tertangkis</string>
     <string name="Monk_Desc">Biksu ini adalah fanatik, yang membaktikan diri mereka untuk menjaga rahasia kota mereka dari semua makhluk asing. Mereka tidak menggunakan pengaman atau senjata, hanya mengandalkan seni dari pertempuran tangan.</string>
@@ -1454,8 +1434,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="PlagueDoctorQuest_4_1_Prologue">Achoo! Dwarf! Para penghuni bawah tanah yang keras kepala, terobsesi dengan permata dan emas. Tapi _Dwarf Warlock_-lah yang aku inginkan… sihir terpelintir mereka, didorong oleh kedalaman tempat mereka tinggal. Lima, aku butuh lima dari jiwa-jiwa layu itu! Tubuh mereka memegang kunci untuk memahami suatu… fenomena. Sesuatu tentang menyalurkan energi arkan melalui bumi itu sendiri. Aku percaya aku dekat dengan terobosan, tapi aku butuh esensi mereka, sihir terkutuk mereka! *Dia batuk dengan keras ke sapu tangannya, noda gelap menyebar di kain halus itu*</string>
     <string name="PlagueDoctorQuest_4_2_Epilogue">Hebat! Lima _Kobold Pembekal Es_, esensi es mereka sekarang milik saya untuk menjelajahi! Koneksi mereka dengan padang es yang membeku, sungguh menakjubkan. Cara mereka memanipulasi air itu sendiri… benar-benar luar biasa.  *Dia menyerahkan Anda sebotol berkilau yang terisi cairan merah menyala* Ini, untuk usaha berani Anda: _Ramuan Kekuatan_! Minumlah dan rasakan kekuatan sepuluh prajurit mengalir melalui pembuluh darah Anda! Ingat, pengetahuan adalah kekuatan… dan kekuatan adalah senjata satu-satunya yang kita miliki melawan kegelapan yang mendekat. Sekarang… mari kita bedah jiwa-jiwa es ini dan temukan rahasia mengerikannya!</string>
     <string name="PlagueDoctorQuest_4_2_InProgress">Ambil lima _Kobold Icemancer_ mati! Tubuh beku mereka menyimpan kunci untuk membuka rahasia sihir dingin mereka!</string>
-    <string name="PlagueDoctorQuest_4_2_Prologue">*Jari-jari kerangkanya mengetuk ritmis di atas sebuah periuk mendidih, udara di sekelilingnya dipenuhi bau menyengat belerang dan pembusukan*
-_Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-gua beku mereka, memegang erat sihir es mereka. Aku butuh lima dari mereka, mayat beku mereka akan menjadi... menerangi. Penguasaan es mereka, itu... aneh. Aku percaya mereka mengakses energi purba, kekuatan tidur di bawah permukaan dunia ini.</string>
+    <string name="PlagueDoctorQuest_4_2_Prologue">*Jari-jari kerangkanya mengetuk ritmis di atas sebuah periuk mendidih, udara di sekelilingnya dipenuhi bau menyengat belerang dan pembusukan*\n_Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-gua beku mereka, memegang erat sihir es mereka. Aku butuh lima dari mereka, mayat beku mereka akan menjadi... menerangi. Penguasaan es mereka, itu... aneh. Aku percaya mereka mengakses energi purba, kekuatan tidur di bawah permukaan dunia ini.</string>
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Dia menatap dua _succubi_, senyum kebahagiaan merekah di balik topengnya.* Luar biasa! Gemilang! Ini akan membuka begitu banyak… kemungkinan! *Dia menoleh kepada anda, suaranya tebal dengan terima kasih… dan sesuatu yang lain.* Usaha anda… tidak akan dilupakan. Saya berhutang terima kasih yang paling mendalam kepada anda. *Pandangannya bertahan pada _succubi_ selama beberapa saat terlalu lama, sebelum dia mundur ke laboratoriumnya, bergumam tentang membuka rahasia pesona.</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Pikirannya mengembara saat dia berbicara, suaranya semakin pelan, hampir berbisik.* Bawakan aku dua _succubus_... hidup-hidup. Kekuatan mereka... itu... menakjubkan.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Dia gagap, suaranya serak seperti ranting rapuh*. A-ah, _succubi_! Dua... ya, dua, hidup! Ini... hem... untuk penelitian saya! Anda lihat... feromon mereka... ini penting untuk memahami keseimbangan halus dari... ah... *Ia terdiam, tangannya yang berotot mencoba menyesuaikan topengnya dengan gugup, matanya menatap Anda dengan intensitas demam.* Mereka... esensi... ini sebuah teka-teki... teka-teki indah, misterius! *Ia batuk keras, mencoba mengumpulkan kembali ketenangannya.* Saya berjanji, untuk membawa saya dua dari makhluk... ini... Anda akan mendapatkan rasa terima kasih saya selamanya. Anggap saja ini sebagai... ganjaran ilmu pengetahuan! Ya! Untuk ilmu pengetahuan!</string>
@@ -1781,11 +1760,9 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="ScrollOfTeleportation_Info">Mantra pada perkamen ini langsung membawa pembaca ke lokasi acak di tingkat penjara bawah tanah. Ini dapat digunakan untuk melarikan diri dari situasi berbahaya, tetapi pembaca yang tidak beruntung mungkin menemukan dirinya di tempat yang lebih berbahaya.</string>
     <string name="ScrollOfTeleportation_Name">Gulungan Teleportasi</string>
     <string name="ScrollOfTeleportation_NoTeleport">Aura sihir yang kuat dari tempat ini mencegahmu dari teleportasi!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Aura sihir yang kuat dari tempat ini mencegah {0:obj} 
-  dari teleportasi!</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Aura sihir yang kuat dari tempat ini mencegah {0:obj} \n  dari teleportasi!</string>
     <string name="ScrollOfTeleportation_Teleport">Dalam sekejap mata Anda diteleportasi ke lokasi lain dari level tersebut.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Dalam sekejap mata {0:obj} diteleportasi ke
-  lokasi lain dari tingkat.</string>
+    <string name="ScrollOfTeleportation_Teleport2">Dalam sekejap mata {0:obj} diteleportasi ke\n  lokasi lain dari tingkat.</string>
     <string name="ScrollOfTerror_Info">Kilatan lampu merah akan membanjiri semua makhluk di bidang pandang Anda dengan teror, dan mereka akan berbalik dan melarikan diri. Menyerang musuh yang melarikan diri akan menghilangkan efeknya.</string>
     <string name="ScrollOfTerror_Info1">Gulungan itu memancarkan kilatan cahaya merah yang cemerlang</string>
     <string name="ScrollOfTerror_Info2">Gulungan memancarkan kilatan cahaya merah yang cemerlang dan {0} melarikan diri!</string>
@@ -2027,8 +2004,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Tengu_Name">Tengu</string>
     <string name="TerrorBuff_Info">It looks like someone was very frightened.</string>
     <string name="TerrorBuff_Name">Ketakutan</string>
-    <string name="Thief_Carries">
-\n\n%1$s sedang membawa _%2$s_. Dicuri pastinya.</string>
+    <string name="Thief_Carries">\n\n\n%1$s sedang membawa _%2$s_. Dicuri pastinya.</string>
     <string name="Thief_Desc">Tingkat lebih dalam dari Dungeon selalu menjadi persembunyian berbagai macam kriminal. Tidak semuanya dapat memiliki pikiran jernih di waktu yang lebih lama jauh dari sinar matahari. Dahulu, pencuri dan penjahat gila ini telah lupa siapa mereka dan mengapa mereka mencuri.</string>
     <string name="Thief_Name">pencuri gila</string>
     <string name="Thief_Stole">%1$s mencuri %2$s dari Anda!</string>
@@ -2230,49 +2206,10 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Weightstone_WndChoice">Bagaimana Anda ingin menyeimbangkan {0} Anda?</string>
     <string name="Weightstone_WndSpeed">Untuk kecepatan</string>
     <string name="Welcome_Ok">Ok!</string>
-    <string name="Welcome_Text_30_1">
-  remix.30.1\n 
-    - Gameplay:\n
-     -- Subkelas Gnoll!\n
-     -- Siput!\n 
-    -- Perkembangan Item Kekacauan di-nerf.\n
-     -- Ramuan Mana adalah ramuan biasa mulai sekarang.\n
-     -- Lencana sekarang dapat diperoleh saat memainkan DLC (tetapi bukan mod).\n 
-    - Bug diperbaiki\n
- </string>
-    <string name="Welcome_Text_31_0">
-    remix.31.0\n
-    - Gameplay:\n  
-    -- Mode Isometrik Opsional!\n 
-    - Modding:\n   
-    -- Objek Level yang dapat dimodifikasi\n 
-    - Bug diperbaiki\n</string>
-    <string name="Welcome_Text_31_1">
-    remix.31.1\n
-    - Gameplay:\n
-    -- Penyesuaian baru!\n
-    -- Jenis laba-laba baru !\n
-    -- Psi-Spider sekarang akan memberikan buff pada laba-laba lain alih-alih melakukan debuff pada Hero.\n
-    - Bug diperbaiki\n
-    </string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - Gameplay:\n
-    -- Monster dan Hewan Peliharaan sekarang bisa mendapatkan pengalaman dan level\n
-    -- Perisai Chaos\n
-    -- Champion\n
-    -- Pertarungan Yog diseimbangkan ulang\n
-    -- Penyesuaian keseimbangan\n
-    - UX:\n
-    -- Statistik Hero dan Monster yang lebih detail\n
-    -- Antarmuka Kustomisasi yang lebih baik\n
-    -- Kamera yang halus\n
-    - Modding:\n
-    -- Animasi kustom\n
-    -- Skrip Kustom untuk Monster bawaan\n
-    -- Efek cahaya untuk Monster\n
-    - Bug diperbaiki\n
-    </string>
+    <string name="Welcome_Text_30_1">\n  remix.30.1\n \n    - Gameplay:\n\n     -- Subkelas Gnoll!\n\n     -- Siput!\n \n    -- Perkembangan Item Kekacauan di-nerf.\n\n     -- Ramuan Mana adalah ramuan biasa mulai sekarang.\n\n     -- Lencana sekarang dapat diperoleh saat memainkan DLC (tetapi bukan mod).\n \n    - Bug diperbaiki\n\n </string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    - Gameplay:\n  \n    -- Mode Isometrik Opsional!\n \n    - Modding:\n   \n    -- Objek Level yang dapat dimodifikasi\n \n    - Bug diperbaiki\n</string>
+    <string name="Welcome_Text_31_1">\n    remix.31.1\n\n    - Gameplay:\n\n    -- Penyesuaian baru!\n\n    -- Jenis laba-laba baru !\n\n    -- Psi-Spider sekarang akan memberikan buff pada laba-laba lain alih-alih melakukan debuff pada Hero.\n\n    - Bug diperbaiki\n\n    </string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - Gameplay:\n\n    -- Monster dan Hewan Peliharaan sekarang bisa mendapatkan pengalaman dan level\n\n    -- Perisai Chaos\n\n    -- Champion\n\n    -- Pertarungan Yog diseimbangkan ulang\n\n    -- Penyesuaian keseimbangan\n\n    - UX:\n\n    -- Statistik Hero dan Monster yang lebih detail\n\n    -- Antarmuka Kustomisasi yang lebih baik\n\n    -- Kamera yang halus\n\n    - Modding:\n\n    -- Animasi kustom\n\n    -- Skrip Kustom untuk Monster bawaan\n\n    -- Efek cahaya untuk Monster\n\n    - Bug diperbaiki\n\n    </string>
     <string name="Welcome_Text_32_1">remix.32.1\n- Gameplay:\n-- Plague Doctor quest line\n-- Mob carcasses now somewhat usable items\n-- Better pets control\n- UX:\n-- Improved save-game management\n- Modding:\n-- Local mod installation methods\n-- Custom items now can perform actions while being in heaps\n- Bugs fixed</string>
     <string name="Welcome_Title">Selamat Datang!</string>
     <string name="WindGust_Info">Memanggil hembusan angin yang kuat, yang mendorong pergi karakter yang dipilih.</string>

@@ -38,13 +38,7 @@
     <string name="AlchemyPot_SelectSeed">Select a seed to throw</string>
     <string name="AllowStatisticsCollectionScene_Allow">Allow</string>
     <string name="AllowStatisticsCollectionScene_Deny">Deny</string>
-    <string name="AllowStatisticsCollectionScene_Request">If you\'ll allow, Remixed Dungeon will collect usage statistics. That data will be used to:\n
-    - spot and fix various minor glitches ( in case of a critical error, the game will explicitly ask you to send a report )\n
-    - game balance improvements\n
-    - fix device specific performance issues\n
-    - publish funny statistics facts from time to time\n
-    You can change your decision at any time (click the charts icon at the title screen )
-    </string>
+    <string name="AllowStatisticsCollectionScene_Request">If you\'ll allow, Remixed Dungeon will collect usage statistics. That data will be used to:\n\n    - spot and fix various minor glitches ( in case of a critical error, the game will explicitly ask you to send a report )\n\n    - game balance improvements\n\n    - fix device specific performance issues\n\n    - publish funny statistics facts from time to time\n\n    You can change your decision at any time (click the charts icon at the title screen )\n    </string>
     <string name="AllowStatisticsCollectionScene_Title">Usage statistics collection</string>
     <string name="AmokArrow_Info">Solution on tip of this arrow will turn anyone in mindless merciless berserk.</string>
     <string name="AmokArrow_Name">Amok Arrow</string>
@@ -561,17 +555,7 @@
     <string name="Codex_Story_22">This book is written in demon language</string>
     <string name="Codex_Story_23">This book is written in dwarf language</string>
     <string name="Codex_Story_24">This book is written in elven language</string>
-    <string name="Codex_Story_25">She stopped, frozen, at the heavy oaken door, and eyed the light emerging from the door\'s borders. From some neglected corner of her mind, recognition.\n
-\"Sunlight..\" she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n
-She remembered their voices, their commands, and their warnings, but not their faces, nor their touch.\n
-Pain had trained her. Remember the dangers, always the dangers. Rabid animals, undead, insane brigands, and cunning ninjas had fallen before her. She had cut, burned, stabbed, and poisoned her way through abominations, demons, clockwork abominations, and insane necromancers. Even Gods had fallen before her.\n
-She had tracked Yog through Heaven and Hell, before silencing his corrupting whispers forever. Even then, there was work to be done. Yog was a servant of one even more occult and powerful than himself.\n
-So she delved further, deeper. The old wizard\'s journal, still radiating power, had shown her the path. With the magic in it\'s pages, she traveled to a wild new land, a tiny village ensconced in a mighty forest. There, she finally tracked the evil to its labyrinthine source, and vanquished all who stood before her.\n
-Now, in the faint daylight, she examined herself in a pool of cavewater. Her body was warped almost beyond recognition by magic. Her skin, pale to he point of translucency, was caked with dirt, grime, and soot. Her necklace of rings could pay a kings ransom, and her holster of wands contained enough magical energy to lay waste to armies. She gripped her weapons, literally fine enough to cut down the very gods. Truly, she had become master of this dark realm, this wasteland of despair.\n
-She had chased evil to the far corners of the multiverse, but now she was paralyzed with fear. What if they reject her? What if they don\'t? How could she interact with these people anymore? Hell, she had lost count of the times death had claimed her, only to be pulled from its icy grasp.\n
-No, there was no place for her in the light, not anymore. She turned from the meager light, and descended into the dark, perhaps for the last time.\n
-\n\n\tby drazool from reddit
-</string>
+    <string name="Codex_Story_25">She stopped, frozen, at the heavy oaken door, and eyed the light emerging from the door\'s borders. From some neglected corner of her mind, recognition.\n\n\"Sunlight..\" she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n\nShe remembered their voices, their commands, and their warnings, but not their faces, nor their touch.\n\nPain had trained her. Remember the dangers, always the dangers. Rabid animals, undead, insane brigands, and cunning ninjas had fallen before her. She had cut, burned, stabbed, and poisoned her way through abominations, demons, clockwork abominations, and insane necromancers. Even Gods had fallen before her.\n\nShe had tracked Yog through Heaven and Hell, before silencing his corrupting whispers forever. Even then, there was work to be done. Yog was a servant of one even more occult and powerful than himself.\n\nSo she delved further, deeper. The old wizard\'s journal, still radiating power, had shown her the path. With the magic in it\'s pages, she traveled to a wild new land, a tiny village ensconced in a mighty forest. There, she finally tracked the evil to its labyrinthine source, and vanquished all who stood before her.\n\nNow, in the faint daylight, she examined herself in a pool of cavewater. Her body was warped almost beyond recognition by magic. Her skin, pale to he point of translucency, was caked with dirt, grime, and soot. Her necklace of rings could pay a kings ransom, and her holster of wands contained enough magical energy to lay waste to armies. She gripped her weapons, literally fine enough to cut down the very gods. Truly, she had become master of this dark realm, this wasteland of despair.\n\nShe had chased evil to the far corners of the multiverse, but now she was paralyzed with fear. What if they reject her? What if they don\'t? How could she interact with these people anymore? Hell, she had lost count of the times death had claimed her, only to be pulled from its icy grasp.\n\nNo, there was no place for her in the light, not anymore. She turned from the meager light, and descended into the dark, perhaps for the last time.\n\n\n\n\tby drazool from reddit\n</string>
     <string name="Codex_Story_3">Anti-entropy Glyph - The Hero will be illuminated and catch fire, and the enemy will be frozen.</string>
     <string name="Codex_Story_4">Multiplicity Glyph - This effect causes the Hero to spawn a mirror image but be damaged. This can kill the Hero.</string>
     <string name="Codex_Story_5">Potential Glyph - This unleashes a lightning-style blast that will damage the enemy which attacked the player and will damage the Hero on average half the damage done to the enemy.</string>
@@ -770,8 +754,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="FetidRat_Name">fetid rat</string>
     <string name="Fez_Info">It\'s a headdress in the shape of a truncated cone made out of red fabric, with a tassel attached to the top. And no, it doesn\'t make the world 3-dimensional.</string>
     <string name="Fez_Name">Fez</string>
-    <string name="FilteredMask_Info">A respirator is a device designed to protect the wearer from inhaling hazardous atmospheres, including fumes, vapours, gases and particulate matter such as dusts and airborne microorganisms.
-  \n\nThis mask however serves only decorative purpose.</string>
+    <string name="FilteredMask_Info">A respirator is a device designed to protect the wearer from inhaling hazardous atmospheres, including fumes, vapours, gases and particulate matter such as dusts and airborne microorganisms.\n  \n\nThis mask however serves only decorative purpose.</string>
     <string name="FilteredMask_Name">N95 mask</string>
     <string name="FireArrow_Info">This arrow looks just like a normal one, other than a warm red light radiating from its head.</string>
     <string name="FireArrow_Name">fire arrow</string>
@@ -810,8 +793,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="FrozenCarpaccio_Name">frozen carpaccio</string>
     <string name="FrozenFish_Info">Frozen fish, looks like it\'s alive, but frozen.</string>
     <string name="FrozenFish_Name">frozen fish</string>
-    <string name="FullFaceMask_Info">A gas mask is a mask used to protect the wearer from inhaling airborne pollutants and toxic gases. The mask forms a sealed cover over the nose, mouth and eyes.
-  \n\nFilters are missing from this mask but it looks cool nevertheless.</string>
+    <string name="FullFaceMask_Info">A gas mask is a mask used to protect the wearer from inhaling airborne pollutants and toxic gases. The mask forms a sealed cover over the nose, mouth and eyes.\n  \n\nFilters are missing from this mask but it looks cool nevertheless.</string>
     <string name="FullFaceMask_Name">Gas mask</string>
     <string name="FuryBuff_Info">The eyes went bloody red from all that fury inside.</string>
     <string name="FuryBuff_Name">Fury</string>
@@ -1319,8 +1301,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ManaShieldBuff_Name">Magic Shield</string>
     <string name="Mana_Cost">Mana Cost: </string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">A surgical mask is designed to catch microorganisms shed in liquid droplets and aerosols from the wearer\'s mouth and nose.
-  \n\nWearing a mask means you care about others.</string>
+    <string name="MedicineMask_Info">A surgical mask is designed to catch microorganisms shed in liquid droplets and aerosols from the wearer\'s mouth and nose.\n  \n\nWearing a mask means you care about others.</string>
     <string name="MedicineMask_Name">Surgical mask</string>
     <string name="MedicineMask_Obtained">Surgical mask obtained</string>
     <string name="MeleeWeapon_Info1a">This %1$s is %2$s tier-%3$d melee weapon.</string>
@@ -1396,12 +1377,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Mods_AuthorEmail">Author email:</string>
     <string name="Mods_AuthorSite">Author site:</string>
     <string name="Mods_CreatedBy">Created by:</string>
-    <string name="Mods_Disclaimer">
-        Mods are created by players for players.\n
-        Mods would sometimes change gameplay in unpredictable or weird manner, you have been warned!\n
-        NYRDS team in no way responsible for mods content, quality or stability.\n
-        Download them on your own risk and have fun!\n
-    </string>
+    <string name="Mods_Disclaimer">\n        Mods are created by players for players.\n\n        Mods would sometimes change gameplay in unpredictable or weird manner, you have been warned!\n\n        NYRDS team in no way responsible for mods content, quality or stability.\n\n        Download them on your own risk and have fun!\n\n    </string>
     <string name="Mods_RestartRequired">Restart required</string>
     <string name="Monk_Defense">parried</string>
     <string name="Monk_Desc">These monks are fanatics, who devoted themselves to protecting their city\'s secrets from all aliens. They don\'t use any armor or weapons, relying solely on the art of hand-to-hand combat.</string>
@@ -1887,11 +1863,9 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="ScrollOfTeleportation_Info">The spell on this parchment instantly transports the reader to a random location on the dungeon level. It can be used to escape a dangerous situation, but the unlucky reader might find himself in an even more dangerous place.</string>
     <string name="ScrollOfTeleportation_Name">Scroll of Teleportation</string>
     <string name="ScrollOfTeleportation_NoTeleport">Strong magic aura of this place prevents you from teleporting!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">Strong magic aura of this place prevents {0:obj}
-    from teleporting!</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">Strong magic aura of this place prevents {0:obj}\n    from teleporting!</string>
     <string name="ScrollOfTeleportation_Teleport">In a blink of an eye you were teleported to another location of the level.</string>
-    <string name="ScrollOfTeleportation_Teleport2">In a blink of an eye {0:obj} were teleported to
-    another location of the level.</string>
+    <string name="ScrollOfTeleportation_Teleport2">In a blink of an eye {0:obj} were teleported to\n    another location of the level.</string>
     <string name="ScrollOfTerror_Info">A flash of red light will overwhelm all creatures in your field of view with terror, and they will turn and flee. Attacking a fleeing enemy will dispel the effect.</string>
     <string name="ScrollOfTerror_Info1">The scroll emits a brilliant flash of red light</string>
     <string name="ScrollOfTerror_Info2">The scroll emits a brilliant flash of red light and the {0} flees!</string>
@@ -2012,9 +1986,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SociologistNPC_AlreadyTaken">You already took part in this survey, please come back later</string>
     <string name="SociologistNPC_Desc">This sociologist is on a holy quest of collecting public opinions</string>
     <string name="SociologistNPC_DownloadError">Sorry, something went wrong, please try again later</string>
-    <string name="SociologistNPC_Hi">Hi!
-Did you want to take part in our survey?(Internet access will be required)
-Your opinion matters!</string>
+    <string name="SociologistNPC_Hi">Hi!\nDid you want to take part in our survey?(Internet access will be required)\nYour opinion matters!</string>
     <string name="SociologistNPC_InternetRequired">Sorry, but without access to the Internet you cannot pass our survey</string>
     <string name="SociologistNPC_Name">Sociologist</string>
     <string name="Sorrowmoss_Desc">A Sorrowmoss is a flower (not a moss) with razor-sharp petals, coated with a deadly venom.</string>
@@ -2368,63 +2340,11 @@ Your opinion matters!</string>
     <string name="Weightstone_WndChoice">How would you like to balance your {0}?</string>
     <string name="Weightstone_WndSpeed">For speed</string>
     <string name="Welcome_Ok">Okay!</string>
-    <string name="Welcome_Text_30_1">
-    remix.30.1\n
-    - Gameplay:\n
-    -- Gnoll Subclasses!\n
-    -- Snails!\n
-    -- Chaos Items progression nerfed.\n
-    -- Mana Potion is regular potion from now.\n
-    -- Badges now obtainable when playing DLC\'s (but not mods).\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_31_0">
-    remix.31.0\n
-    - Gameplay:\n
-    -- Optional Isometric Mode!\n
-    - Modding:\n
-    -- Moddable Level Objects\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_31_1">
-    remix.31.1\n
-    - Gameplay:\n
-    -- New Customizations!\n
-    -- New Spider kind!\n
-    -- Psi-Spider now will buff other spiders instead of debuffing Hero.\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - Gameplay:\n
-    -- Mobs and Pets cloud get experience and levels now\n
-    -- Chaos Shield\n
-    -- Champions\n
-    -- Yog battle rebalanced\n
-    -- Balance tunes\n
-    - UX:\n
-    -- Detailed Hero and Mobs stats\n
-    -- Better Customizations interface\n
-    -- Smooth camera\n
-    - Modding:\n
-    -- Custom animations\n
-    -- Custom Scripts for built-in Mobs\n
-    -- Glowing for Mobs\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_32_1">
-    remix.32.1\n
-    - Gameplay:\n
-    -- Plague Doctor quest line\n
-    -- Mob carcasses now somewhat usable items\n
-    -- Better pets control\n
-    - UX:\n
-    -- Improved save-game management\n
-    - Modding:\n
-    -- Local mod installation methods\n
-    -- Custom items now can perform actions while being in heaps\n
-    - Bugs fixed\n
-    </string>
+    <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - Gameplay:\n\n    -- Gnoll Subclasses!\n\n    -- Snails!\n\n    -- Chaos Items progression nerfed.\n\n    -- Mana Potion is regular potion from now.\n\n    -- Badges now obtainable when playing DLC\'s (but not mods).\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    - Gameplay:\n\n    -- Optional Isometric Mode!\n\n    - Modding:\n\n    -- Moddable Level Objects\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_31_1">\n    remix.31.1\n\n    - Gameplay:\n\n    -- New Customizations!\n\n    -- New Spider kind!\n\n    -- Psi-Spider now will buff other spiders instead of debuffing Hero.\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - Gameplay:\n\n    -- Mobs and Pets cloud get experience and levels now\n\n    -- Chaos Shield\n\n    -- Champions\n\n    -- Yog battle rebalanced\n\n    -- Balance tunes\n\n    - UX:\n\n    -- Detailed Hero and Mobs stats\n\n    -- Better Customizations interface\n\n    -- Smooth camera\n\n    - Modding:\n\n    -- Custom animations\n\n    -- Custom Scripts for built-in Mobs\n\n    -- Glowing for Mobs\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_32_1">\n    remix.32.1\n\n    - Gameplay:\n\n    -- Plague Doctor quest line\n\n    -- Mob carcasses now somewhat usable items\n\n    -- Better pets control\n\n    - UX:\n\n    -- Improved save-game management\n\n    - Modding:\n\n    -- Local mod installation methods\n\n    -- Custom items now can perform actions while being in heaps\n\n    - Bugs fixed\n\n    </string>
     <string name="Welcome_Title">Welcome!</string>
     <string name="WindGust_Info">Summons a gust of wind, that pushes the selected character away.</string>
     <string name="WindGust_Name">Wind gust</string>

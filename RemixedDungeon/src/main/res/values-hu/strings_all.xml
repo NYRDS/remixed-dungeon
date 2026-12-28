@@ -36,12 +36,7 @@
     <string name="AlchemyPot_SelectSeed">Válaszd ki a magot a dobáshoz</string>
     <string name="AllowStatisticsCollectionScene_Allow">Elfogad</string>
     <string name="AllowStatisticsCollectionScene_Deny">Elutasít</string>
-    <string name="AllowStatisticsCollectionScene_Request">Ha meg engeded, a Pixel Dungeon használati statisztikát gyűjtene. Az adatok felhasználása a következőkre vonatkozik:
-- Megtalálni és kijavítani változó kis hibákat ( A végzetes hibákért kifejezetten megleszel kérve, hogy küldj bejelentést )
-- A játék egyensúlyon javítani
-- Kijavítani a készülék specifikus teljesítőképességi hibákat
-- Publikálni vicces statisztikai tényeket időről időre
-Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra a főmenüben )</string>
+    <string name="AllowStatisticsCollectionScene_Request">Ha meg engeded, a Pixel Dungeon használati statisztikát gyűjtene. Az adatok felhasználása a következőkre vonatkozik:\n- Megtalálni és kijavítani változó kis hibákat ( A végzetes hibákért kifejezetten megleszel kérve, hogy küldj bejelentést )\n- A játék egyensúlyon javítani\n- Kijavítani a készülék specifikus teljesítőképességi hibákat\n- Publikálni vicces statisztikai tényeket időről időre\nAkármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra a főmenüben )</string>
     <string name="AllowStatisticsCollectionScene_Title">Használati statisztikagyűjtés</string>
     <string name="AmokArrow_Info">A vegyület a nyíl végén bárkit eszméletlen, kegyetlen örjöngővé vált.</string>
     <string name="AmokArrow_Name">Amok Nyíl</string>
@@ -426,8 +421,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="ChaosCrystal_ShieldFused">A kristály egyesült a pajzsoddal, és felvette a káosz formáját.</string>
     <string name="ChaosCrystal_StaffFused">A kristály elnyelte a pálcád és egy Varázsbot alakját vette át</string>
     <string name="ChaosCrystal_SwordFused">A kristály elnyelte a fegyveredet és egy Kard alakját vette át</string>
-    <string name="ChaosCrystal_Use">HASZNÁL
- </string>
+    <string name="ChaosCrystal_Use">HASZNÁL\n </string>
     <string name="ChaosHelmet_Info">A vérvörös sisak a káoszharcos eszenciális szimbóluma.</string>
     <string name="ChaosHelmet_Name">Káosz Sisak</string>
     <string name="ChaosShield_desc">A Káosz Pajzs egy Káosz Kristály és egy közönséges pajzs egyesítésének eredménye, amely sikeres blokkoláskor véletlenszerű káotikus hatásokat idéz elő.</string>
@@ -537,17 +531,7 @@ Akármikor megváltoztathatod a döntésedet erről ( Klikkelj a diagram ikonra 
     <string name="Codex_Story_22">Ez a könyv egy ismeretlen démoni nyelven írodott</string>
     <string name="Codex_Story_23">Ez a könyv egy ismeretlen démoni nyelven írodott</string>
     <string name="Codex_Story_24">Ez a könyv egy ismeretlen démoni nyelven írodott</string>
-    <string name="Codex_Story_25">A lány megállt, megdermedt a nehéz tölgy ajtó előtt, és nézte az ajtó rései között növekvő fényt. Mélyen az agya egy eldugott kis része felismerte hogy mi ez.\n
-\&quot;Napfény..\&quot; motyogta magában. Mióta nem láttam? A kazamata végtelen sötétjében már rég feladta, hogy számolja a napokat. A fény megvilágította az elfeledett emlékeket. Eszébe jutott a kiképzése, hosszú napok, fáradságos gyakorlása karddal valamint jegyzet és térképkészítéssel. Eszébe jutottak a mantrák és azok tudományágak, amelyek lehetővé tették számára, hogy megtartsa a józan eszét, miközben bejárta az ismeretlen mélységeket. Amire viszont nem emlékezett és nem is tudott visszaemlékezni azok az emberek voltak.\n
-Emlékezett a hangjukra a parancsokra amiket kapott és a figyelmeztetéseikre, de az arcukra már egyáltalán nem.\n
-A fájdalom megtanította rá. Emlékezz a veszélyekre, mindíg a veszélyekre. Vadászó állatok, élőhalottok, őrült banditák és ravasz nindzsák estek el a keze által. Tűzzel, vassal, mérgekkel, és mágiával kűzdötte át magát a förtelmeken, démonokon, mechanikus teremtményeken és az őrült halottidézőkön. Még Istenek is pusztultak el általa.\n
-Végig Yog nyomában volt Mennyen és Poklon át, mielőtt a rontásba csábító suttogását örökre elnémította volna. Még ezt követően is volt megoldatlan feladat. Yog csak egy szolgája volt valaminek ami nála is sokkal rejtélyesebb és hatalmasabb.\n
-Szóval tovább kellett kutatni. Mélyebbre kellett menni. Az oreg varázsló feljegyzései még mindíg árasztották magukból az erőt, és mutatták tovább az utat. A lapokon szereplő varázslat segítségével egy távoli földre bukkant, egy kicsiny falucskára amit hatalmas erdő övezett. Ott végül megtalálta a gonoszság forrását a labirintus mélyén, mindenkit legyőzve aki az útjába állt.\n
-Most a hajnalodó napfénynél megvizsgálta magát egy barlangi tavacska tükrében. A testét a mágia majdnem felismerhetetlenségig eltorzította. A bőre nagyon sápadt már már teljesen színtelen volt, a testét pedig piszok korom és alvadt vér borította. A nyakláncára fűzött gyűrűkből akár egy király adósságát is megválthatná, és a pálcatartójában elég mágikus energia van ahhoz hogy egész hadseregeket töröljenek el vele. A fegyverei minőségét tükrözi az is hogy szó szerint alkalmasak voltak arra hogy isteneket vágjon le velük. Valójában a mesterévé vált ennek a sötét birodalomnak, a kétségbeesés pusztaságának.\n
-Élete során végig üldözte a gonoszt a multiverzumok legvégső határáig, de most mégis megbénította a félelem. Mi van ha nem fogadják el Őt? Vagy mi van ha igen? Hogyan tud majd beilleszkedni az emberek közé ezek után? Hogyan teremt kapcsolatot velük? A pokolba már azt se tudja hányszor csusszant ki a halál yeges szorításából.\n
-Nem... nincs számára hely a fényben... nincs többé. Elfordult a gyenge fénytől és a sötétség felé vette az irányt... talán utoljára.\n
-\n\n\fordította MERON
-</string>
+    <string name="Codex_Story_25">A lány megállt, megdermedt a nehéz tölgy ajtó előtt, és nézte az ajtó rései között növekvő fényt. Mélyen az agya egy eldugott kis része felismerte hogy mi ez.\n\n\"Napfény..\" motyogta magában. Mióta nem láttam? A kazamata végtelen sötétjében már rég feladta, hogy számolja a napokat. A fény megvilágította az elfeledett emlékeket. Eszébe jutott a kiképzése, hosszú napok, fáradságos gyakorlása karddal valamint jegyzet és térképkészítéssel. Eszébe jutottak a mantrák és azok tudományágak, amelyek lehetővé tették számára, hogy megtartsa a józan eszét, miközben bejárta az ismeretlen mélységeket. Amire viszont nem emlékezett és nem is tudott visszaemlékezni azok az emberek voltak.\n\nEmlékezett a hangjukra a parancsokra amiket kapott és a figyelmeztetéseikre, de az arcukra már egyáltalán nem.\n\nA fájdalom megtanította rá. Emlékezz a veszélyekre, mindíg a veszélyekre. Vadászó állatok, élőhalottok, őrült banditák és ravasz nindzsák estek el a keze által. Tűzzel, vassal, mérgekkel, és mágiával kűzdötte át magát a förtelmeken, démonokon, mechanikus teremtményeken és az őrült halottidézőkön. Még Istenek is pusztultak el általa.\n\nVégig Yog nyomában volt Mennyen és Poklon át, mielőtt a rontásba csábító suttogását örökre elnémította volna. Még ezt követően is volt megoldatlan feladat. Yog csak egy szolgája volt valaminek ami nála is sokkal rejtélyesebb és hatalmasabb.\n\nSzóval tovább kellett kutatni. Mélyebbre kellett menni. Az oreg varázsló feljegyzései még mindíg árasztották magukból az erőt, és mutatták tovább az utat. A lapokon szereplő varázslat segítségével egy távoli földre bukkant, egy kicsiny falucskára amit hatalmas erdő övezett. Ott végül megtalálta a gonoszság forrását a labirintus mélyén, mindenkit legyőzve aki az útjába állt.\n\nMost a hajnalodó napfénynél megvizsgálta magát egy barlangi tavacska tükrében. A testét a mágia majdnem felismerhetetlenségig eltorzította. A bőre nagyon sápadt már már teljesen színtelen volt, a testét pedig piszok korom és alvadt vér borította. A nyakláncára fűzött gyűrűkből akár egy király adósságát is megválthatná, és a pálcatartójában elég mágikus energia van ahhoz hogy egész hadseregeket töröljenek el vele. A fegyverei minőségét tükrözi az is hogy szó szerint alkalmasak voltak arra hogy isteneket vágjon le velük. Valójában a mesterévé vált ennek a sötét birodalomnak, a kétségbeesés pusztaságának.\n\nÉlete során végig üldözte a gonoszt a multiverzumok legvégső határáig, de most mégis megbénította a félelem. Mi van ha nem fogadják el Őt? Vagy mi van ha igen? Hogyan tud majd beilleszkedni az emberek közé ezek után? Hogyan teremt kapcsolatot velük? A pokolba már azt se tudja hányszor csusszant ki a halál yeges szorításából.\n\nNem... nincs számára hely a fényben... nincs többé. Elfordult a gyenge fénytől és a sötétség felé vette az irányt... talán utoljára.\n\n\n\n\fordította MERON\n</string>
     <string name="Codex_Story_3">Anti Entrópia Írásjel - A Hőst ért ütés után az ellenség megfagy a hős pedig lángra robban.</string>
     <string name="Codex_Story_4">Sokaság Írásjele - Sebződést követően a Hős létrehoz egy képmást, eközben sebződik. A Hős ebben bele is halhat.</string>
     <string name="Codex_Story_5">Lehetőség Írásjele - Sebződés hatására a Hősből szabadjára kel egy villámcsapás szerű robbanás, amely sebezni fogja az ellenfelet és fele akkora mértékben a Hőst is</string>
@@ -640,8 +624,7 @@ Nem... nincs számára hely a fényben... nincs többé. Elfordult a gyenge fén
     <string name="DoctorArmor_Name">Doktor Ruházat</string>
     <string name="DoctorArmor_NotDoctor">Csak a pestisdoktorok használhatják ezt az páncélt!</string>
     <string name="DoctorSpecial">Miasma Felhő</string>
-    <string name="DogeMask_Info">Akartál már valaha a híres Doge-ként öltözni? Most itt van rá a lehetőséged!
-Micsoda Maszk! Mennyi Álca! Wow!</string>
+    <string name="DogeMask_Info">Akartál már valaha a híres Doge-ként öltözni? Most itt van rá a lehetőséged!\nMicsoda Maszk! Mennyi Álca! Wow!</string>
     <string name="DogeMask_Name">Dózse álarc</string>
     <string name="DonateButton_pleaseDonate">kérlek gondold át, hogy támogatsz!</string>
     <string name="DonateButton_thanks">Köszönjük a támogatásodat!</string>
@@ -746,8 +729,7 @@ Micsoda Maszk! Mennyi Álca! Wow!</string>
     <string name="FetidRat_Name">bűzös patkány</string>
     <string name="Fez_Info">Ez a csonkakúp alakú fejdísz piros szövetből készült egy bojttal a tetején. És nem, nem teszi a világot 3 dimenzióssá.</string>
     <string name="Fez_Name">Fez</string>
-    <string name="FilteredMask_Info">A légzőkészülékeket arra tervezték, hogy megvédjék viselőjüket a veszélyes levegő beszívásától, beleértve mindenféle gőzöket, gázokat, port és légi mikroorganizmusokat.
-Ez a maszk azonban csak dekoratív célt szolgál.</string>
+    <string name="FilteredMask_Info">A légzőkészülékeket arra tervezték, hogy megvédjék viselőjüket a veszélyes levegő beszívásától, beleértve mindenféle gőzöket, gázokat, port és légi mikroorganizmusokat.\nEz a maszk azonban csak dekoratív célt szolgál.</string>
     <string name="FilteredMask_Name">N95-ös maszk</string>
     <string name="FireArrow_Info">Ez a nyílvessző hasonlít az átlagos társához, de a feje meleg fényt bocsát ki.</string>
     <string name="FireArrow_Name">gyújtó nyíl</string>
@@ -783,8 +765,7 @@ Ez a maszk azonban csak dekoratív célt szolgál.</string>
     <string name="FrozenCarpaccio_Name">Fagyott carpaccio</string>
     <string name="FrozenFish_Info">Fagyott hal. úgy tűnik még él, de meg van fagyva.</string>
     <string name="FrozenFish_Name">fagyott hal</string>
-    <string name="FullFaceMask_Info">A Gázmaszk megvédi viselőjét a szennyező levegőtől és más mérgező gázoktól. A maszk egyszerre zárja le az orrot, a szájat és a szemeket.
-A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetlenül.</string>
+    <string name="FullFaceMask_Info">A Gázmaszk megvédi viselőjét a szennyező levegőtől és más mérgező gázoktól. A maszk egyszerre zárja le az orrot, a szájat és a szemeket.\nA szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetlenül.</string>
     <string name="FullFaceMask_Name">Gázmaszk</string>
     <string name="FuryBuff_Info">A szemek véresvörössek lettek a belsejében heverő düh miatt.</string>
     <string name="FuryBuff_Name">Harag</string>
@@ -1256,8 +1237,7 @@ A szűrők hiányoznak ebből a példányból, de menőn néz ki ettől függetl
     <string name="ManaShieldBuff_Name">Varázssθυρί</string>
     <string name="Mana_Cost">Mana Igény:</string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">A Sebészi maszk arra lett kitalálva, hogy megállítsa a viselő szájából kijövő, cseppfolyós mikroorganizmusokat és aeroszolokat.
-Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
+    <string name="MedicineMask_Info">A Sebészi maszk arra lett kitalálva, hogy megállítsa a viselő szájából kijövő, cseppfolyós mikroorganizmusokat és aeroszolokat.\nEnnek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="MedicineMask_Name">Sebészi maszk</string>
     <string name="MedicineMask_Obtained">Sebészi maszk megszerezve</string>
     <string name="MeleeWeapon_Info1a">%1$s: közelharci fegyver,  %2$s Szint:%3$d.</string>
@@ -1334,11 +1314,7 @@ Ennek a viselése azt jelenti, hogy odafigyelsz másokra.</string>
     <string name="Mods_AuthorEmail">Készítő e-mailje:</string>
     <string name="Mods_AuthorSite">Készítő weboldala:</string>
     <string name="Mods_CreatedBy">Készítette:</string>
-    <string name="Mods_Disclaimer">
-A modokat egymásnak készítik a játékosok.
-A modok időnként kiszámíthatatlanul és furcsán működnek, mi figyelmeztettünk!
-Az NYRDS csapata semmilyen módon nem felelős a modok tartalmáért, minőségéért és stabilitásáért.
-Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
+    <string name="Mods_Disclaimer">\nA modokat egymásnak készítik a játékosok.\nA modok időnként kiszámíthatatlanul és furcsán működnek, mi figyelmeztettünk!\nAz NYRDS csapata semmilyen módon nem felelős a modok tartalmáért, minőségéért és stabilitásáért.\nCsak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="Mods_RestartRequired">Újraindítás szükséges</string>
     <string name="Monk_Defense">hárított</string>
     <string name="Monk_Desc">Ezek a szerzetesek fanatikusok, akik arra szentelték az életüket hogy a városuk titkait védjék minden idegentől. Nem használnak semmilyen fegyvert vagy páncélt, kizárolag a pusztakezes harcra támaszkodnak.</string>
@@ -1664,8 +1640,7 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="ResultDescriptions_Immured">Maguk alá temettek a kövek a %d. szinten</string>
     <string name="ResultDescriptions_Mob">{0} végzett veled a(z) {1} szinten.</string>
     <string name="ResultDescriptions_Necromancy">Kiégett az életenergia a %d szinten próbálva összetettekkel élni</string>
-    <string name="ResultDescriptions_Necrotism">
-%d. szinten elhunyt Nekrotizmus által</string>
+    <string name="ResultDescriptions_Necrotism">\n%d. szinten elhunyt Nekrotizmus által</string>
     <string name="ResultDescriptions_Ooze">Egy maró massza ölt meg a %d. szinten</string>
     <string name="ResultDescriptions_Poison">A(z) %d. szinten méreg végzett veled.</string>
     <string name="ResultDescriptions_Trap">A(z) {0} kisülése végzett veled a(z) {1}. szinten.</string>
@@ -1768,17 +1743,10 @@ Csak saját felelősségre töltsd le őket; azért jó szórakozást!</string>
     <string name="ScaleArmor_Name">lemezpáncél</string>
     <string name="ScarecrowNPC_Desc">Ez a madárijesztő kétségtelenül figyeli minden egyes lépésed. A ragyogó piros tekintetével áthatol rajtad, de meglepő módon nem érzed fenyegetve magad.</string>
     <string name="ScarecrowNPC_Name">madárijesztő</string>
-    <string name="ScarecrowNPC_Quest_End">Ó, kedvesem!
-Ezért nagy jutalomban lesz részed!</string>
+    <string name="ScarecrowNPC_Quest_End">Ó, kedvesem!\nEzért nagy jutalomban lesz részed!</string>
     <string name="ScarecrowNPC_Quest_Reminder">Csupán öt gyertyára van szükségem. Ó, milyen édes lesz a jutalmam!</string>
-    <string name="ScarecrowNPC_Quest_Start_Female">Üdvözöllek kislány, hogy vagy?
-Van valami érdekességem a számodra!
-Ó, mennyire hálás lennék, ha gyűjtenél nekem néhány cukorkát!
-</string>
-    <string name="ScarecrowNPC_Quest_Start_Male">Üdvözöllek kisfiú, hogy vagy?
-Van valami érdekességem a számodra!
-Ó, mennyire hálás lennék, ha gyűjtenél nekem néhány cukorkát!
-</string>
+    <string name="ScarecrowNPC_Quest_Start_Female">Üdvözöllek kislány, hogy vagy?\nVan valami érdekességem a számodra!\nÓ, mennyire hálás lennék, ha gyűjtenél nekem néhány cukorkát!\n</string>
+    <string name="ScarecrowNPC_Quest_Start_Male">Üdvözöllek kisfiú, hogy vagy?\nVan valami érdekességem a számodra!\nÓ, mennyire hálás lennék, ha gyűjtenél nekem néhány cukorkát!\n</string>
     <string name="Scorpio_Desc">Ezek a hatalmas pókszerű démoni teremtmények mindenképp kerülik a közelharcot. Messziröl bénító fogazott tüskéket lőnek az ellenfelük felé.</string>
     <string name="Scorpio_Name">skorpió</string>
     <string name="ScrollHolder_Info">Bármennyi tekercset bele tudsz tenni ebbe a hengeres tartóba. Sok helyet spórolhatsz meg vele és a tűztől is óvja a pergameneket.</string>
@@ -1823,8 +1791,7 @@ Van valami érdekességem a számodra!
     <string name="ScrollOfTeleportation_NoTeleport">Egy erős mágikus aura megakadályozza hogy itt teleportálj!</string>
     <string name="ScrollOfTeleportation_NoTeleport2">Az itteni erős mágikus aura megakadályozza, hogy {0} teleportáljon</string>
     <string name="ScrollOfTeleportation_Teleport">Egy szempillantás alatt elteleportáltál egy másik helyre a szinten.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Egy szempillantás alatt {0:obj} elteleportált
-egy másik helyre a szinten.</string>
+    <string name="ScrollOfTeleportation_Teleport2">Egy szempillantás alatt {0:obj} elteleportált\negy másik helyre a szinten.</string>
     <string name="ScrollOfTerror_Info">Egy vörös villanás a körülötted levő összes teremtményt halálra rémíti, aminek hatására az összes fejvesztve menekülni kezd. Ha maegtámadod a menekülő lényeket a hatás azonnal szertefoszlik.</string>
     <string name="ScrollOfTerror_Info1">A tekercs egy ragyogó vöröss villanást bocsájt ki magából</string>
     <string name="ScrollOfTerror_Info2">A tekercs egy ragyogó vöröss villanást bocsájt ki magából aminek hatására a/az {0} fejvesztve menekülni kezd!</string>
@@ -1969,8 +1936,7 @@ egy másik helyre a szinten.</string>
     <string name="SpiderArmor_Name">pók páncél</string>
     <string name="SpiderCharm_Info">Ezt a bizsut titokzatos kisugárzás veszi körül. Ki tudja, mi történik azzal aki viseli...</string>
     <string name="SpiderCharm_Name">Pók csalogató</string>
-    <string name="SpiderCharm_Use">HASZNÁL
- </string>
+    <string name="SpiderCharm_Use">HASZNÁL\n </string>
     <string name="SpiderEgg_Desc">Ez a törékeny tojás ritmusosan pulzál, a belsejében látsz valamit aminek sok sok lába van.</string>
     <string name="SpiderEgg_Name">póktojás</string>
     <string name="SpiderElite_Desc">Mint a a katonák, a pókkoracsőrösök elkötelezettek a birodalomuk védelmére. Az elit őrség mérge célját összezavarja.</string>
@@ -2280,13 +2246,7 @@ egy másik helyre a szinten.</string>
     <string name="Welcome_Ok">Oké!</string>
     <string name="Welcome_Text_30_1">    remix.30.1\n    - Gameplay:\n    -- Gnoll Subclasses!\n    -- Snails!\n    -- Chaos Items progression nerfed.\n    -- Mana Potion is regular potion from now.\n    -- Badges now obtainable when playing DLC\'s (but not mods).\n    - Bugs fixed\n    </string>
     <string name="Welcome_Text_31_0">remix.31.0\n- Játékmenet:\n-- Opcionális izometrikus mód!\n- Modding:\n-- Módosítható szint objektumok\n- Hiba javítások</string>
-    <string name="Welcome_Text_31_1">    remix.31.1\n
-    - Játékmenet:\n
-    -- Új testreszabások!\n
-    -- Új pókfaj!\n
-    -- A Psi-Pókok mostantól erősítik a többi pókot, ahelyett hogy meggyengítenék a hőst.\n
-    - Hibajavítások\n
-</string>
+    <string name="Welcome_Text_31_1">    remix.31.1\n\n    - Játékmenet:\n\n    -- Új testreszabások!\n\n    -- Új pókfaj!\n\n    -- A Psi-Pókok mostantól erősítik a többi pókot, ahelyett hogy meggyengítenék a hőst.\n\n    - Hibajavítások\n\n</string>
     <string name="Welcome_Text_32">    remix.32\n    - Gameplay:\n    -- Mobs és Pets felkelnek a szintet és az élményt most\n    -- Kaotikus Pajzs\n    -- Bajnokok\n    -- Yog csata átbalanszolva\n    -- Ezenegyensúly javítások\n    - UX:\n    -- Részletes Hős és Mob statisztikák\n    -- Jobb Egyedi beállítások felület\n    -- Sima kamera\n    - Modding:\n    -- Egyedi animációk\n    -- Beépített Mobokhoz készült Lua szkriptek\n    -- Moboknak Ragyogása\n    - Hibák javítva\n</string>
     <string name="Welcome_Text_32_1">remix.32.1\n- Геймплей:\n-- Линия квестов Чумного Доктора.\n--Туши мобов теперь в каком-то смысле полезные предметы\n-- Улучшенное управление питомцами\n- UX:\n-- Улучшено управление сейвами\n- Моддинг:\n--Методы локальной установки модов\n-- Пользовательские предметы теперь могут выполнять действия, находясь в кучах\n- Багофиксы</string>
     <string name="Welcome_Title">Üdv!</string>
@@ -2611,9 +2571,7 @@ egy másik helyre a szinten.</string>
     <string name="gdpr_agree">Igen, egyetértek.</string>
     <string name="gdpr_choose">Kérlek válassz</string>
     <string name="gdpr_disagree">Nem, köszi.</string>
-    <string name="gdpr_text">A Remixed Dungeon az Admob és az Appodeal (további szolgáltatók) segítségével szabja személyre a hirdetési igényeid. Előfordulhat, hogy a szolgáltatók és partnereik személyes érdeklődési adatokat vagy eszköz azonosítókat gyűjtenek. Mindezt azért teszik, hogy a hirdetések kifejezetten rád legyenek szabva. Azzal, hogy ebbe beleegyezel, olyan hirdetéseket fogsz látni, amiket a szolgáltatók és partnereik a legaktuálisabbnak találnak.
-A beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a személyre szabott szolgáltatást.
-</string>
+    <string name="gdpr_text">A Remixed Dungeon az Admob és az Appodeal (további szolgáltatók) segítségével szabja személyre a hirdetési igényeid. Előfordulhat, hogy a szolgáltatók és partnereik személyes érdeklődési adatokat vagy eszköz azonosítókat gyűjtenek. Mindezt azért teszik, hogy a hirdetések kifejezetten rád legyenek szabva. Azzal, hogy ebbe beleegyezel, olyan hirdetéseket fogsz látni, amiket a szolgáltatók és partnereik a legaktuálisabbnak találnak.\nA beleegyezéseddel megerősíted, hogy elmúltál 16 éves és elfogadod a személyre szabott szolgáltatást.\n</string>
     <string name="gdpr_title">Állítsd be a reklám igényeid.</string>
     <string name="town_deco_INN_sign_desc">Űgy tűnik van egy kocsma az épület belsejében.</string>
     <string name="town_deco_INN_sign_name">Kocsma tábla</string>

@@ -4,18 +4,13 @@
     <string name="Armor_Glyph">Simbol</string>
     <string name="Armor_Incompatible">Infracțiunea diferitelor tipuri de magie a șters simbolul de pe această armură! </string>
     <string name="Armor_Info1">Această %1$s conferă reducere a daunelor de până la \&quot;%2$d\&quot; puncte pe fiecare atac primit. </string>
-    <string name="Armor_Info2">
-\n\nDatorită forței tale insuficiente viteza ta de mișcare și 
-puterea defensivă sunt afectate. </string>
-    <string name="Armor_Info3">
-\n\nDatorită forței tale insuficiente, purtarea acestei armuri iști va scădea viteza de mișcare și puterea defensivă. </string>
+    <string name="Armor_Info2">\n\n\nDatorită forței tale insuficiente viteza ta de mișcare și \nputerea defensivă sunt afectate. </string>
+    <string name="Armor_Info3">\n\n\nDatorită forței tale insuficiente, purtarea acestei armuri iști va scădea viteza de mișcare și puterea defensivă. </string>
     <string name="Armor_Info5">Probabil această armură este prea grea pentru tine. </string>
     <string name="Armor_Info6">Este inscripționată</string>
-    <string name="Armor_Info7a">
-\n\nPorți %1$s%2$s</string>
+    <string name="Armor_Info7a">\n\n\nPorți %1$s%2$s</string>
     <string name="Armor_Info7b">,  și pentru că este blestemat, nu ai puterea de a-l da jos. </string>
-    <string name="Armor_Info8">
-\n\nPorți simții o magie negativă ascunzându-se în %s. </string>
+    <string name="Armor_Info8">\n\n\nPorți simții o magie negativă ascunzându-se în %s. </string>
     <string name="Armor_ToString">%1$s :%2$d</string>
     <string name="Badges_StrengthAttained3">17 puncte de Putere obținute</string>
     <string name="ChaosHelmet_Info">O cască roșie de sânge este un simbol esențial al unui războinic al haosului.</string>

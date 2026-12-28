@@ -34,12 +34,7 @@
     <string name="AlchemyPot_SelectSeed">投げる種を選択</string>
     <string name="AllowStatisticsCollectionScene_Allow">許可する</string>
     <string name="AllowStatisticsCollectionScene_Deny">拒否する</string>
-    <string name="AllowStatisticsCollectionScene_Request">Remixed Dungeonは利用統計を収集します。そのデータは以下の目的で使用されます：
-- 様々な小さな不具合の発見と修正（重大なエラーが発生した場合、ゲームから明示的に報告するよう求められます）
-- ゲームバランスの改善
-- デバイス固有のパフォーマンス問題の修正
-- 時折、面白い統計情報を公開します。
-  あなたはいつでも決定を変更することができます (タイトル画面のチャートアイコンをクリック)</string>
+    <string name="AllowStatisticsCollectionScene_Request">Remixed Dungeonは利用統計を収集します。そのデータは以下の目的で使用されます：\n- 様々な小さな不具合の発見と修正（重大なエラーが発生した場合、ゲームから明示的に報告するよう求められます）\n- ゲームバランスの改善\n- デバイス固有のパフォーマンス問題の修正\n- 時折、面白い統計情報を公開します。\n  あなたはいつでも決定を変更することができます (タイトル画面のチャートアイコンをクリック)</string>
     <string name="AllowStatisticsCollectionScene_Title">利用統計の収集</string>
     <string name="AmokArrow_Info">この矢の先端についた溶液は、誰をも心なき無慈悲な凶暴者に変えてしまう。</string>
     <string name="AmokArrow_Name">逆上の矢</string>
@@ -525,21 +520,7 @@
     <string name="Codex_Story_22">この本は悪魔の言語で書かれている</string>
     <string name="Codex_Story_23">この本はドワーフの言語で書かれている</string>
     <string name="Codex_Story_24">この本はエルフの言語で書かれている</string>
-    <string name="Codex_Story_25">彼女は固まったまま、重厚な樫の扉の前で立ち止まり、扉のふちから差し込む光を見つめた。心のどこか忘れ去られていた片隅が、それを認識した。
-「太陽の光...」と彼女は独り言のようにつぶやいた。どれくらい経っただろう。ダンジョンの永遠の暗闇の中で、彼女はもうずいぶん前に日を追うことを諦めていた。
-光は使われなくなった記憶を照らした。彼女は修行の日々を思い出していた。銃や剣を使った厳しい練習、日誌のつけ方、地図の作り方。
-深淵に分け入るとき、正気を保つためのマントラや訓練も覚えていた。覚えていなかったのは、思い出せなかったのは、人間だった。
-彼女は彼らの声、命令、警告を覚えていたが、彼らの顔や感触は覚えていなかった。
-痛みが彼女を鍛えた。危険を忘れるな、常に危険を忘れるな。猛獣、アンデッド、狂気の山賊、狡猾な忍者が彼女の前に倒れた。
-忌まわしきもの、悪魔、時計仕掛けの忌まわしきもの、狂気の死霊術師を切り裂き、焼き、刺し、毒殺した。神々でさえ彼女の前に倒れた。
-彼女は天国と地獄を通してヨグを追跡し、ヨグの邪悪なささやきを永遠に黙らせた。それでも、やるべきことはあった。ヨグは自分よりもさらにオカルト的で強力な者の手下だったのだ。彼女はさらに深層へと向かった。古い魔法使いの手記はまだ力を放ち、彼女に道を示した。その手記の魔力を頼りに、彼女は荒涼とした新天地へと旅立った。
-そこで彼女はついに、邪悪なものをその迷宮の源まで追跡し、彼女の前に立ちはだかる者すべてを打ち負かしたのだ。
-今、かすかな日差しの中、彼女は洞窟の水たまりの中で自分自身を調べていた。彼女の体は、魔法によってほとんど認識できないほど歪んでいた。透き通るほど青白い肌は、汚れと垢と煤にまみれていた。指輪のネックレスは王の身代金にも値し、杖のホルスターには軍隊を蹂躙するのに十分な魔力が込められていた。文字通り、神々を切り倒すのに十分な武器をその手に握っていた。本当に、彼女はこの暗黒の領域、この絶望の荒れ地の支配者となったのだ。
-彼女は多元宇宙の果てまで悪を追いかけてきたが、今は恐怖で身動きが取れなくなっていた。もし彼らが彼女を拒絶したら？拒絶されたら？これ以上どうやって人々と交流できるだろう？死が彼女に襲いかかり、その氷のような掌から引き離されたことは数え切れない。
-いや、もう光の中に彼女の居場所はなかった。彼女はわずかな光から目を背け、おそらくこれが最後となる暗闇の中へと降りていった。
-
-著・レッドディットのドラズール
-</string>
+    <string name="Codex_Story_25">彼女は固まったまま、重厚な樫の扉の前で立ち止まり、扉のふちから差し込む光を見つめた。心のどこか忘れ去られていた片隅が、それを認識した。\n「太陽の光...」と彼女は独り言のようにつぶやいた。どれくらい経っただろう。ダンジョンの永遠の暗闇の中で、彼女はもうずいぶん前に日を追うことを諦めていた。\n光は使われなくなった記憶を照らした。彼女は修行の日々を思い出していた。銃や剣を使った厳しい練習、日誌のつけ方、地図の作り方。\n深淵に分け入るとき、正気を保つためのマントラや訓練も覚えていた。覚えていなかったのは、思い出せなかったのは、人間だった。\n彼女は彼らの声、命令、警告を覚えていたが、彼らの顔や感触は覚えていなかった。\n痛みが彼女を鍛えた。危険を忘れるな、常に危険を忘れるな。猛獣、アンデッド、狂気の山賊、狡猾な忍者が彼女の前に倒れた。\n忌まわしきもの、悪魔、時計仕掛けの忌まわしきもの、狂気の死霊術師を切り裂き、焼き、刺し、毒殺した。神々でさえ彼女の前に倒れた。\n彼女は天国と地獄を通してヨグを追跡し、ヨグの邪悪なささやきを永遠に黙らせた。それでも、やるべきことはあった。ヨグは自分よりもさらにオカルト的で強力な者の手下だったのだ。彼女はさらに深層へと向かった。古い魔法使いの手記はまだ力を放ち、彼女に道を示した。その手記の魔力を頼りに、彼女は荒涼とした新天地へと旅立った。\nそこで彼女はついに、邪悪なものをその迷宮の源まで追跡し、彼女の前に立ちはだかる者すべてを打ち負かしたのだ。\n今、かすかな日差しの中、彼女は洞窟の水たまりの中で自分自身を調べていた。彼女の体は、魔法によってほとんど認識できないほど歪んでいた。透き通るほど青白い肌は、汚れと垢と煤にまみれていた。指輪のネックレスは王の身代金にも値し、杖のホルスターには軍隊を蹂躙するのに十分な魔力が込められていた。文字通り、神々を切り倒すのに十分な武器をその手に握っていた。本当に、彼女はこの暗黒の領域、この絶望の荒れ地の支配者となったのだ。\n彼女は多元宇宙の果てまで悪を追いかけてきたが、今は恐怖で身動きが取れなくなっていた。もし彼らが彼女を拒絶したら？拒絶されたら？これ以上どうやって人々と交流できるだろう？死が彼女に襲いかかり、その氷のような掌から引き離されたことは数え切れない。\nいや、もう光の中に彼女の居場所はなかった。彼女はわずかな光から目を背け、おそらくこれが最後となる暗闇の中へと降りていった。\n\n著・レッドディットのドラズール\n</string>
     <string name="Codex_Story_3">反エントロピーの刻印 - ヒーローは照らされ、燃え上がり、敵は凍りつく。</string>
     <string name="Codex_Story_4">多重の刻印- この効果により、ヒーローは鏡像を生み出すが、ダメージを受ける。これによりヒーローは死亡することがある。</string>
     <string name="Codex_Story_5">感電の刻印 - これは稲妻のような爆風を放ち、プレイヤーを攻撃した敵にダメージを与え、ヒーローには敵に与えたダメージの約半分のダメージを与える。</string>
@@ -735,8 +716,7 @@
     <string name="FetidRat_Name">腐ったネズミ</string>
     <string name="Fez_Info">赤い布で作られた円錐形の頭飾りで、てっぺんに房がついている。そして、世界を3次元にするものでもない。</string>
     <string name="Fez_Name">フェズ</string>
-    <string name="FilteredMask_Info">呼吸器は、煙、蒸気、ガス、粉塵や浮遊微生物などの粒子状物質を含む危険な雰囲気の吸入から着用者を保護するために設計された装置である。
-しかし、このマスクは装飾的な役割しか果たしていない。</string>
+    <string name="FilteredMask_Info">呼吸器は、煙、蒸気、ガス、粉塵や浮遊微生物などの粒子状物質を含む危険な雰囲気の吸入から着用者を保護するために設計された装置である。\nしかし、このマスクは装飾的な役割しか果たしていない。</string>
     <string name="FilteredMask_Name">N95マスク</string>
     <string name="FireArrow_Info">この矢は、矢じりから暖かい赤い光が放射されている以外は、普通の矢と同じように見える。</string>
     <string name="FireArrow_Name">炎の矢</string>
@@ -772,8 +752,7 @@
     <string name="FrozenCarpaccio_Name">冷凍カルパッチョ</string>
     <string name="FrozenFish_Info">冷凍魚、生きているように見えるが、凍っている。</string>
     <string name="FrozenFish_Name">凍った魚</string>
-    <string name="FullFaceMask_Info">ガスマスクは、空気中の汚染物質や有毒ガスの吸入から着用者を守るためのマスクである。マスクは鼻、口、目を密閉して覆う。
-このマスクにはフィルターがない。</string>
+    <string name="FullFaceMask_Info">ガスマスクは、空気中の汚染物質や有毒ガスの吸入から着用者を守るためのマスクである。マスクは鼻、口、目を密閉して覆う。\nこのマスクにはフィルターがない。</string>
     <string name="FullFaceMask_Name">ガスマスク</string>
     <string name="FuryBuff_Info">その目は、内に秘めた怒りで血のように赤くなっていた。</string>
     <string name="FuryBuff_Name">激怒</string>
@@ -962,8 +941,7 @@
     <string name="Hero_LockedChest">箱には鍵がかかっているが、合う鍵を持っていない。</string>
     <string name="Hero_LockedDoor">一致する鍵を持っていない</string>
     <string name="Hero_Name">あなた</string>
-    <string name="Hero_NewLevel">レベル %d へようこそ！
-今、あなたはより健康で、より集中している。敵に攻撃を当てたり、回避するのがより簡単になった。</string>
+    <string name="Hero_NewLevel">レベル %d へようこそ！\n今、あなたはより健康で、より集中している。敵に攻撃を当てたり、回避するのがより簡単になった。</string>
     <string name="Hero_NoticedSmth">あなたは何かに気づいた</string>
     <string name="Hero_Search">探す</string>
     <string name="Hero_SomethingElse">ここには何かがある</string>
@@ -1030,12 +1008,10 @@
     <string name="Imp_Cya">またね、%s ！</string>
     <string name="Imp_Defense">回避した</string>
     <string name="Imp_Desc">インプは小悪魔である。強さも魔法の才能も特筆すべきものではないが、非常に賢く社交的である。多くのインプは非魔族の中で暮らすことを好む。</string>
-    <string name="Imp_Golems1">あんた冒険者かい？冒険者は大好きだ！何か殺さなければならないとき、彼らはいつでも頼りになるんだ。そうだろ？もちろん、賞金目当てだろうけどね ;)　オイラはこれから商売を始めるんだけど、「ゴーレム」のようなバカは商売にならないんだ！彷徨う花崗岩の塊と交渉するのは流石のオイラでもちょっと難しいわけさ！ということで、ちょいと殺して来てくれないかい？......そうだな...
-「6体」くらい殺してくれれば、報酬をあげるよ。</string>
+    <string name="Imp_Golems1">あんた冒険者かい？冒険者は大好きだ！何か殺さなければならないとき、彼らはいつでも頼りになるんだ。そうだろ？もちろん、賞金目当てだろうけどね ;)　オイラはこれから商売を始めるんだけど、「ゴーレム」のようなバカは商売にならないんだ！彷徨う花崗岩の塊と交渉するのは流石のオイラでもちょっと難しいわけさ！ということで、ちょいと殺して来てくれないかい？......そうだな...\n「6体」くらい殺してくれれば、報酬をあげるよ。</string>
     <string name="Imp_Golems2">ゴーレム狩りはどうなった？</string>
     <string name="Imp_Hey">ちょっと、%s ！</string>
-    <string name="Imp_Monks1">あんた冒険者かい？冒険者は大好きだ！何か殺さなければならないとき、彼らはいつでも頼りになるんだ。そうだろ？もちろん、賞金目当てだろうけどね ;)　オイラはこれから商売を始めるんだけど、ここの「モンク」たちは自分では何も買わないし、他のお客さんを怖がらせてしまうしで、本当に邪魔なんだよね。ということで、ちょいと殺して来てくれないかい？......そうだな....
-「8人」くらい殺してくれたら、報酬をあげるよ。</string>
+    <string name="Imp_Monks1">あんた冒険者かい？冒険者は大好きだ！何か殺さなければならないとき、彼らはいつでも頼りになるんだ。そうだろ？もちろん、賞金目当てだろうけどね ;)　オイラはこれから商売を始めるんだけど、ここの「モンク」たちは自分では何も買わないし、他のお客さんを怖がらせてしまうしで、本当に邪魔なんだよね。ということで、ちょいと殺して来てくれないかい？......そうだな....\n「8人」くらい殺してくれたら、報酬をあげるよ。</string>
     <string name="Imp_Monks2">ああ、まだ生きていたんだね！やっぱり君のカンフーは強いな ;)　あ、ちゃんとモンクのトークンを手に入れるのを忘れないでね。</string>
     <string name="Imp_Name">野心的なインプ</string>
     <string name="IncendiaryDart_Info">このダーツは、取り付けられた不安定な化合物が鮮やかな炎を上げる間、ターゲットに固定されるように設計されている。</string>
@@ -1239,8 +1215,7 @@
     <string name="ManaShieldBuff_Name">マジックシールド</string>
     <string name="Mana_Cost">マナ消費量</string>
     <string name="Mana_Title">マナ</string>
-    <string name="MedicineMask_Info">サージカルマスクは、液体飛沫や着用者の口や鼻からのエアロゾルに含まれる微生物をキャッチするように設計されている。
-マスクをつけるということは、他人を気遣うということだ。</string>
+    <string name="MedicineMask_Info">サージカルマスクは、液体飛沫や着用者の口や鼻からのエアロゾルに含まれる微生物をキャッチするように設計されている。\nマスクをつけるということは、他人を気遣うということだ。</string>
     <string name="MedicineMask_Name">サージカルマスク</string>
     <string name="MedicineMask_Obtained">サージカルマスク入手</string>
     <string name="MeleeWeapon_Info1a">この %1$s は %2$s ランク-%3$d の近接武器だ。</string>
@@ -1316,11 +1291,7 @@
     <string name="Mods_AuthorEmail">作者Eメール:</string>
     <string name="Mods_AuthorSite">作者サイト:</string>
     <string name="Mods_CreatedBy">作成者:</string>
-    <string name="Mods_Disclaimer">
-MODはプレイヤーがプレイヤーのために作成したものです。
-MODは時々ゲームプレイを予測できない、または奇妙な方法で変更することがあります。
-NYRDSチームはMODの内容、品質、安定性に関して一切責任を負いません。
-自己責任でダウンロードして楽しんでください！</string>
+    <string name="Mods_Disclaimer">\nMODはプレイヤーがプレイヤーのために作成したものです。\nMODは時々ゲームプレイを予測できない、または奇妙な方法で変更することがあります。\nNYRDSチームはMODの内容、品質、安定性に関して一切責任を負いません。\n自己責任でダウンロードして楽しんでください！</string>
     <string name="Mods_RestartRequired">再起動が必要</string>
     <string name="Monk_Defense">受け流し</string>
     <string name="Monk_Desc">このモンクたちは狂信的で、あらゆる侵略者から自分たちの街の秘密を守ることに専念している。彼らは鎧や武器を一切使わず、手刀による戦闘術のみに頼っている。</string>
@@ -1696,9 +1667,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Ring_Info">この金属の環は暗闇で輝く大きな %s の宝石で飾られている。身につけるとどんな効果があるのかは、誰にもわからない。</string>
     <string name="Ring_Info1">あなたは一度に2つのリングを身につけることが出来る。</string>
     <string name="Ring_Info2">{0} があなたの指を痛いくらい締め付けた</string>
-    <string name="Ring_Info3a">{0}
-
-あなたの指に{2} {1} がある。</string>
+    <string name="Ring_Info3a">{0}\n\nあなたの指に{2} {1} がある。</string>
     <string name="Ring_Info3b">それは呪われているため、取り除くことが出来ない</string>
     <string name="Ring_Info4">{0}あなたは {1} の中に潜む邪悪な魔力を感じることが出来る。</string>
     <string name="Ring_Name">%s リング</string>
@@ -1796,8 +1765,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="ScrollOfTeleportation_NoTeleport">この場所の強い魔法のオーラは、テレポートを妨げる！</string>
     <string name="ScrollOfTeleportation_NoTeleport2">この場所の強い魔法のオーラは{0:obj}のテレポートを妨げる！</string>
     <string name="ScrollOfTeleportation_Teleport">瞬く間に、あなたは階層の別の場所にテレポートされた。</string>
-    <string name="ScrollOfTeleportation_Teleport2">瞬く間に{0:obj}はテレポートした。
-階層の別の場所にテレポートされた。</string>
+    <string name="ScrollOfTeleportation_Teleport2">瞬く間に{0:obj}はテレポートした。\n階層の別の場所にテレポートされた。</string>
     <string name="ScrollOfTerror_Info">赤い閃光は視界にいるすべての生き物を恐怖で圧倒し、彼らは一目散に逃げ去るだろう。逃げ惑う敵を攻撃すると、この効果は解除される。</string>
     <string name="ScrollOfTerror_Info1">スクロールは鮮やかな赤い閃光を発した</string>
     <string name="ScrollOfTerror_Info2">スクロールは鮮やかな赤い閃光を発して、 {0} は逃げ出した！</string>
@@ -1970,8 +1938,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="StartScene_ChooseFromSlot">セーブスロットから選択する</string>
     <string name="StartScene_ComingSoon">Coming soon</string>
     <string name="StartScene_ContinueLatest">直近の冒険を続けるか、セーブスロットから選択する</string>
-    <string name="StartScene_Depth">階層: %1$d
-レベル: %2$d</string>
+    <string name="StartScene_Depth">階層: %1$d\nレベル: %2$d</string>
     <string name="StartScene_DifficultyEasy">やさしい (広告付き)</string>
     <string name="StartScene_DifficultyEasyNoAds">やさしい</string>
     <string name="StartScene_DifficultyExpert">むずかしい</string>
@@ -2011,8 +1978,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Succubus_Desc">サキュバスは魅惑的な（少しゴシック風の）少女のような姿をした悪魔である。サキュバスは魔法を使ってヒーローを魅了することができ、魅了が切れるまでヒーローは相手を攻撃できなくなる。</string>
     <string name="Succubus_Name">サキュバス</string>
     <string name="SummonBeast_AtYourCommand">あなたの命令で</string>
-    <string name="SummonBeast_Info">強大な獣の大群を召喚してみよう。
-※実際の結果は異なる場合があります。</string>
+    <string name="SummonBeast_Info">強大な獣の大群を召喚してみよう。\n※実際の結果は異なる場合があります。</string>
     <string name="SummonBeast_Name">ビーストコール</string>
     <string name="SummonDeathling_Info">アンデッドの従者を召喚する。デスリングのHPとダメージはヒーローレベルに応じて増加する。 召喚制限: 「%1$d」(魔法レベル毎に+1)</string>
     <string name="SummonDeathling_Name">デスリングを召喚</string>
@@ -2244,63 +2210,11 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Weightstone_WndChoice">あなたは {0} の何を重視する？</string>
     <string name="Weightstone_WndSpeed">速さを</string>
     <string name="Welcome_Ok">オーケー！</string>
-    <string name="Welcome_Text_30_1">
-    remix.30.1\n
-    - Gameplay:\n
-    -- Gnoll Subclasses!\n
-    -- Snails!\n
-    -- Chaos Items progression nerfed.\n
-    -- Mana Potion is regular potion from now.\n
-    -- Badges now obtainable when playing DLC\'s (but not mods).\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_31_0">
-    remix.31.0\n
-    - Gameplay:\n
-    -- Optional Isometric Mode!\n
-    - Modding:\n
-    -- Moddable Level Objects\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_31_1">
-    remix.31.1\n
-    - Gameplay:\n
-    -- New Customizations!\n
-    -- New Spider kind!\n
-    -- Psi-Spider now will buff other spiders instead of debuffing Hero.\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - Gameplay:\n
-    -- Mobs and Pets cloud get experience and levels now\n
-    -- Chaos Shield\n
-    -- Champions\n
-    -- Yog battle rebalanced\n
-    -- Balance tunes\n
-    - UX:\n
-    -- Detailed Hero and Mobs stats\n
-    -- Better Customizations interface\n
-    -- Smooth camera\n
-    - Modding:\n
-    -- Custom animations\n
-    -- Custom Scripts for built-in Mobs\n
-    -- Glowing for Mobs\n
-    - Bugs fixed\n
-    </string>
-    <string name="Welcome_Text_32_1">
-    remix.32.1\n
-    - Gameplay:\n
-    -- Plague Doctor quest line\n
-    -- Mob carcasses now somewhat usable items\n
-    -- Better pets control\n
-    - UX:\n
-    -- Improved save-game management\n
-    - Modding:\n
-    -- Local mod installation methods\n
-    -- Custom items now can perform actions while being in heaps\n
-    - Bugs fixed\n
-    </string>
+    <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - Gameplay:\n\n    -- Gnoll Subclasses!\n\n    -- Snails!\n\n    -- Chaos Items progression nerfed.\n\n    -- Mana Potion is regular potion from now.\n\n    -- Badges now obtainable when playing DLC\'s (but not mods).\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    - Gameplay:\n\n    -- Optional Isometric Mode!\n\n    - Modding:\n\n    -- Moddable Level Objects\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_31_1">\n    remix.31.1\n\n    - Gameplay:\n\n    -- New Customizations!\n\n    -- New Spider kind!\n\n    -- Psi-Spider now will buff other spiders instead of debuffing Hero.\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - Gameplay:\n\n    -- Mobs and Pets cloud get experience and levels now\n\n    -- Chaos Shield\n\n    -- Champions\n\n    -- Yog battle rebalanced\n\n    -- Balance tunes\n\n    - UX:\n\n    -- Detailed Hero and Mobs stats\n\n    -- Better Customizations interface\n\n    -- Smooth camera\n\n    - Modding:\n\n    -- Custom animations\n\n    -- Custom Scripts for built-in Mobs\n\n    -- Glowing for Mobs\n\n    - Bugs fixed\n\n    </string>
+    <string name="Welcome_Text_32_1">\n    remix.32.1\n\n    - Gameplay:\n\n    -- Plague Doctor quest line\n\n    -- Mob carcasses now somewhat usable items\n\n    -- Better pets control\n\n    - UX:\n\n    -- Improved save-game management\n\n    - Modding:\n\n    -- Local mod installation methods\n\n    -- Custom items now can perform actions while being in heaps\n\n    - Bugs fixed\n\n    </string>
     <string name="Welcome_Title">ようこそ！</string>
     <string name="WindGust_Info">選択したキャラクターを押しのける突風を呼び出す。</string>
     <string name="WindGust_Name">風よ</string>

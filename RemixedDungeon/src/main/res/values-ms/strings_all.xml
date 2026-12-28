@@ -35,13 +35,7 @@
     <string name="AlchemyPot_SelectSeed">Pilih satu benih untuk ditanam</string>
     <string name="AllowStatisticsCollectionScene_Allow">Benarkan</string>
     <string name="AllowStatisticsCollectionScene_Deny">Nafikan</string>
-    <string name="AllowStatisticsCollectionScene_Request">Jika anda beri kebenaran, Remixed Dungeon akan mengutip statistik penggunaan. Data tersebut akan digunakan untuk:\n
-    - mencari dan membaiki glic kecil ( bagi ralat kritikal, anda perlu serahkan laporan )\n
-    - penambahbaikan keseimbangan permainan\n
-    - baiki masalah prestasi tertentu peranti\n
-    - siarkan fakta statistik kelakar dari masa ke semasa\n
-    Anda boleh mengubah pendirian anda pada bila-bila masa (klik ikon carta pada skrin tajuk )
-    </string>
+    <string name="AllowStatisticsCollectionScene_Request">Jika anda beri kebenaran, Remixed Dungeon akan mengutip statistik penggunaan. Data tersebut akan digunakan untuk:\n\n    - mencari dan membaiki glic kecil ( bagi ralat kritikal, anda perlu serahkan laporan )\n\n    - penambahbaikan keseimbangan permainan\n\n    - baiki masalah prestasi tertentu peranti\n\n    - siarkan fakta statistik kelakar dari masa ke semasa\n\n    Anda boleh mengubah pendirian anda pada bila-bila masa (klik ikon carta pada skrin tajuk )\n    </string>
     <string name="AllowStatisticsCollectionScene_Title">Koleksi statistik penggunaan</string>
     <string name="AmokArrow_Info">Hujung anak panah ini disaluti dengan cecair yang menyebabkan anda mengamuk tanpa sebab.</string>
     <string name="AmokArrow_Name">Anak Panah Mengamok</string>
@@ -521,17 +515,7 @@
     <string name="Codex_Story_22">Buku ini ditulis dalam bahasa setan</string>
     <string name="Codex_Story_23">Buku ini ditulis dalam bahasa orang kerdil</string>
     <string name="Codex_Story_24">Buku ini ditulis dalam bahasa bunian</string>
-    <string name="Codex_Story_25">Dia berhenti seketika, kaku, di pintu besar oak, matanya meliar pada cahaya yang menembusi bingkai pintu. Dipenjuru minda beliau, mengatakan.\n
-\&quot;Cahaya Matahari..\&quot; dia berbisik sendirian. Berapa lamakah beliau di sini? Dalam kegelapan Kurungan Bawah Tanah, sudah lama tidak mengetahui hari-hari yang telah berlalu. Cahaya yang berpancaran itu mengimbau ingatan lampaunya. Dia teringat latihan sukar yang dilaluinya, hari-hari berlatih dengan \'senjata\', membaca, dan melukis peta. Teringat juga mantera dan disiplin yang membolehkan beliau kekal waras di dalam kegelapan. Apa yang tidak diingatinya ialah, orang yang disekitar sebelum ini.\n
-Dia masih mengingati suara mereka, perintah mereka, dan amaran mereka, tetapi bukannya wajah mereka, mahupun sentuhan mereka.\n
-Kesakitan telah melatih dia, Mengingati bahaya, senantiasa bahaya. Haiwan gila, orang hidup semula, penyamun gila, dan ninja licik semuanya tersungkur kalah. Dia telah menghadapi luka-luka, terbakar, ditikam, dan terkena racun sepanjang pengembaraan merempuhi makhluk dibenci, setan, dan pembangkit mayat gila. Dewa pun telah beliau kalahkan.\n
-Dia telah berjaya menjejak Yog dalam neraka dunia, sebelum menidurkannya buat selama-lamanya. Yog sebenarnya adalah hamba bagi salah satu kuasa ghaib yang lebih hebat darinya.\n
-Oleh itu dia telah cuba mendalami. Jurnal ahli sihir tua, yang masih mempunyai sisa-sisa kuasa, didalamnya telah menunjukkan kepadanya suatu laluan. Dengan kuasa ajaib di dalam buku ini, dia telah mengembara ke dunia liar yang serba baharu, iaitu sebuah kampung kecil yang diselubungi dengan hutan belantara yang tebal. Di sana, dia telah berjaya menjejak kejahatan dan sumber asalnya, sekali lagi beliau telah berjaya membenteras kejahatan tersebut.\n
-Kini, dalam panahan cahaya siang yang samar-samar, dia melihat bayangan dirinya di permukaan kolam gua. Badannya yang dilitupi kuasa ajaib hampir sukar dikenali. Kulitnya menjadi putih, hampir-hampir lutsinar itu telah dikotori dengan debu, asap dan jelaga. Barisan koleksi cincinnya sangat-sangat bernilai, dan koleksi tongkat sakti boleh menghancurkan sekumpulan besar tentera sekaligus, Dia memegang erat senjata-senjata itu, yang pernah menewaskan makhluk sekuat dewa. Memang benar, beliau sememangnya telah menguasai dunia kegelapan ini, tanah terbiar yang tandus ini.\n
-Walaupun telah mengejar kejahatan sehingga ke sudut jauh alam ini, kini beliau masih takut. Bagaimana jika tidak diterima oleh masyarakat di atas sana? Macamana hendak berinteraksi dengan mereka lagi?\n
-Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik dari cahaya, dan turun semula ke dunia kegelapan mungkin inilah kali yang terakhir.\n
-\n\n\toleh drazool dari reddit
-</string>
+    <string name="Codex_Story_25">Dia berhenti seketika, kaku, di pintu besar oak, matanya meliar pada cahaya yang menembusi bingkai pintu. Dipenjuru minda beliau, mengatakan.\n\n\"Cahaya Matahari..\" dia berbisik sendirian. Berapa lamakah beliau di sini? Dalam kegelapan Kurungan Bawah Tanah, sudah lama tidak mengetahui hari-hari yang telah berlalu. Cahaya yang berpancaran itu mengimbau ingatan lampaunya. Dia teringat latihan sukar yang dilaluinya, hari-hari berlatih dengan \'senjata\', membaca, dan melukis peta. Teringat juga mantera dan disiplin yang membolehkan beliau kekal waras di dalam kegelapan. Apa yang tidak diingatinya ialah, orang yang disekitar sebelum ini.\n\nDia masih mengingati suara mereka, perintah mereka, dan amaran mereka, tetapi bukannya wajah mereka, mahupun sentuhan mereka.\n\nKesakitan telah melatih dia, Mengingati bahaya, senantiasa bahaya. Haiwan gila, orang hidup semula, penyamun gila, dan ninja licik semuanya tersungkur kalah. Dia telah menghadapi luka-luka, terbakar, ditikam, dan terkena racun sepanjang pengembaraan merempuhi makhluk dibenci, setan, dan pembangkit mayat gila. Dewa pun telah beliau kalahkan.\n\nDia telah berjaya menjejak Yog dalam neraka dunia, sebelum menidurkannya buat selama-lamanya. Yog sebenarnya adalah hamba bagi salah satu kuasa ghaib yang lebih hebat darinya.\n\nOleh itu dia telah cuba mendalami. Jurnal ahli sihir tua, yang masih mempunyai sisa-sisa kuasa, didalamnya telah menunjukkan kepadanya suatu laluan. Dengan kuasa ajaib di dalam buku ini, dia telah mengembara ke dunia liar yang serba baharu, iaitu sebuah kampung kecil yang diselubungi dengan hutan belantara yang tebal. Di sana, dia telah berjaya menjejak kejahatan dan sumber asalnya, sekali lagi beliau telah berjaya membenteras kejahatan tersebut.\n\nKini, dalam panahan cahaya siang yang samar-samar, dia melihat bayangan dirinya di permukaan kolam gua. Badannya yang dilitupi kuasa ajaib hampir sukar dikenali. Kulitnya menjadi putih, hampir-hampir lutsinar itu telah dikotori dengan debu, asap dan jelaga. Barisan koleksi cincinnya sangat-sangat bernilai, dan koleksi tongkat sakti boleh menghancurkan sekumpulan besar tentera sekaligus, Dia memegang erat senjata-senjata itu, yang pernah menewaskan makhluk sekuat dewa. Memang benar, beliau sememangnya telah menguasai dunia kegelapan ini, tanah terbiar yang tandus ini.\n\nWalaupun telah mengejar kejahatan sehingga ke sudut jauh alam ini, kini beliau masih takut. Bagaimana jika tidak diterima oleh masyarakat di atas sana? Macamana hendak berinteraksi dengan mereka lagi?\n\nPedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik dari cahaya, dan turun semula ke dunia kegelapan mungkin inilah kali yang terakhir.\n\n\n\n\toleh drazool dari reddit\n</string>
     <string name="Codex_Story_3">Glif Anti-entropi - Adiwira akan menyala dan terbakar, dan musuh akan menjadi beku.</string>
     <string name="Codex_Story_4">Glif Gandaan - Kesan ini menyebabkan Adiwira mempunyai banyak imej dirinya tetapi dia masih menerima kesan kecederaan. Boleh menyebabkan Adiwira mati.</string>
     <string name="Codex_Story_5">Glif Potensi - Satu ledakan berbentuk-kilat yang dapat mencederakan musuh yang menyerang pemain dan juga memberi separuh kecederaan pada Adiwira.</string>
@@ -1301,12 +1285,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Mods_AuthorEmail">Emel pengarang:</string>
     <string name="Mods_AuthorSite">Laman pengarang:</string>
     <string name="Mods_CreatedBy">Dicipta oleh:</string>
-    <string name="Mods_Disclaimer">
-        Mod-mod dicipta oleh pemain untuk pemain.\n
-        Mod-mod ini kadang kala menyebabkan pola permainan menjadi tidak dijangka atau berkelakuan pelik, anda telah diberi amaran berkenaan ini!\n
-        Pasukan NYRDS tidak bertanggungjawab ke atas kandungan mod, kualitinya atau kestabilannya.\n
-        Muat turun ia atas risiko anda sendiri dan nikmatilah!\n
-    </string>
+    <string name="Mods_Disclaimer">\n        Mod-mod dicipta oleh pemain untuk pemain.\n\n        Mod-mod ini kadang kala menyebabkan pola permainan menjadi tidak dijangka atau berkelakuan pelik, anda telah diberi amaran berkenaan ini!\n\n        Pasukan NYRDS tidak bertanggungjawab ke atas kandungan mod, kualitinya atau kestabilannya.\n\n        Muat turun ia atas risiko anda sendiri dan nikmatilah!\n\n    </string>
     <string name="Mods_RestartRequired">Mula semula diperlukan</string>
     <string name="Monk_Defense">ditepis</string>
     <string name="Monk_Desc">Sami ini merupakan si fanatik, yang tegar melindungi rahsia bandar mereka dari semua makhluk lain. Mereka tidak memakai perisai atau menggunakan senjata, hanya bersandarkan seni pertempuran tanpa senjata.</string>
@@ -2223,14 +2202,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Welcome_Ok">Baiklah!</string>
     <string name="Welcome_Text_30_1">remix.30.1\n- Permainan:\n-- Subkelas Gnohl!\n-- Siput!\n-- Kemajuan Item Chaos telah diperlemah.\n-- Ramuan Mantera kini merupakan ramuan biasa mulai sekarang.\n-- Lencana sekarang dapat diperoleh ketika bermain DLC (tetapi bukan modifikasi).\n- Bug telah diperbaiki\n</string>
     <string name="Welcome_Text_31_0">remix.31.0\n- Gameplay:\n-- Optional Isometric Mode!\n- Modding:\n-- Moddable Level Objects\n- Bugs fixed</string>
-    <string name="Welcome_Text_31_1">
-    remix.31.1\n
-    - Permainan:\n
-    -- Penyesuaian Baharu!\n
-    -- Jenis Labah-labah Baharu!\n
-    -- Labah-Psi kini akan memberi kesan baik kepada labah-labah lain berbanding memberi kesan buruk kepada Wira.\n
-    - Pepijat telah dibaiki\n
-    </string>
+    <string name="Welcome_Text_31_1">\n    remix.31.1\n\n    - Permainan:\n\n    -- Penyesuaian Baharu!\n\n    -- Jenis Labah-labah Baharu!\n\n    -- Labah-Psi kini akan memberi kesan baik kepada labah-labah lain berbanding memberi kesan buruk kepada Wira.\n\n    - Pepijat telah dibaiki\n\n    </string>
     <string name="Welcome_Text_32">remix.32\n- Permainan:\n-- Mobs dan Pets kini boleh mendapat pengalaman dan tahap\n-- Perisai Kegoncangan\n-- Juara\n-- Pertarungan Yog diseimbangkan semula\n-- Penalaan keseimbangan\n- UX:\n-- Statistik Hero dan Mobs yang terperinci\n-- Antaramuka Penyesuaian yang lebih baik\n-- Kamera yang licin\n- Modding:\n-- Animasi tersuai\n-- Skrip Tersuai untuk Mobs bawaan\n-- Bersinar untuk Mobs\n-- Ralat diperbaiki</string>
     <string name="Welcome_Text_32_1">remix.32.1\n- Gameplay:\n-- Plague Doctor quest line\n-- Mob carcasses now somewhat usable items\n-- Better pets control\n- UX:\n-- Improved save-game management\n- Modding:\n-- Local mod installation methods\n-- Custom items now can perform actions while being in heaps\n- Bugs fixed</string>
     <string name="Welcome_Title">Selamat Datang!</string>

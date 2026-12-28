@@ -41,13 +41,7 @@
     <string name="AlchemyPot_SelectSeed">Escolha uma semente para jogar</string>
     <string name="AllowStatisticsCollectionScene_Allow">Permitir</string>
     <string name="AllowStatisticsCollectionScene_Deny">Negar</string>
-    <string name="AllowStatisticsCollectionScene_Request">Se você permitir, o Remixed Dungeon irá coletar estatísticas de uso. Esses dados serão usados para:\n
-    - detectar e corrigir vários problemas pequenos (para erros fatais, será solicitado que você envie um relatório)\n
-    - Melhorias no balanceamento do jogo\n
-    - corrigir problemas de desempenho de dispositivos específicos\n
-    - publicar estatísticas engraçadas de vez em quando\n
-    Você pode desativar essa função qualquer momento (clique no ícone de gráficos na tela de título)
-    </string>
+    <string name="AllowStatisticsCollectionScene_Request">Se você permitir, o Remixed Dungeon irá coletar estatísticas de uso. Esses dados serão usados para:\n\n    - detectar e corrigir vários problemas pequenos (para erros fatais, será solicitado que você envie um relatório)\n\n    - Melhorias no balanceamento do jogo\n\n    - corrigir problemas de desempenho de dispositivos específicos\n\n    - publicar estatísticas engraçadas de vez em quando\n\n    Você pode desativar essa função qualquer momento (clique no ícone de gráficos na tela de título)\n    </string>
     <string name="AllowStatisticsCollectionScene_Title">Coleção das estatísticas do usuário</string>
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">A solução na ponta desta flecha transformará qualquer um em uma besta furiosa, implacável e sem piedade.</string>
@@ -273,8 +267,7 @@
     <string name="BishopQuest_5_1_Prologue">Resta uma prova, a mais difícil de todas. O infernotomou conhecimento do seu trabalho, meu filho, e enviou suas filhas. _Súcubos_ vagam pelos salões profundos, e seus sussurros são um veneno doce. Banha _duas súcubos_, e eu lhe passarei os mistérios do sacerdócio.</string>
     <string name="BishopQuest_AllDone">Você percorreu o longo caminho, meu filho, e a igreja não esquece. Minha porta está sempre aberta para você.</string>
     <string name="Bishop_QuestCompleted">Classe Sacerdote desbloqueada</string>
-    <string name="Bishop_Ritual_Accepted">*O Bispo não abre o livro. Ele o segura sobre a vela até que a argila se parta, e o que sai não é fumaça.*
-Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bênção à sua casa: força para o corpo, conhecimento para o resto. O velho bibliotecário entenderá. Ele sempre entende.</string>
+    <string name="Bishop_Ritual_Accepted">*O Bispo não abre o livro. Ele o segura sobre a vela até que a argila se parta, e o que sai não é fumaça.*\nEstá feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bênção à sua casa: força para o corpo, conhecimento para o resto. O velho bibliotecário entenderá. Ele sempre entende.</string>
     <string name="Bishop_Ritual_Ask">A coisa debaixo do seu braço zumbi com uma fome que conheço bem demais. Entregue-a a mim, herói — já queimei livros piores por pessoas melhores.</string>
     <string name="Bishop_Ritual_Yes">Entregue o livro</string>
     <string name="Bishop_bye">Eu rezarei por você, meu filho.</string>
@@ -591,17 +584,7 @@ Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bên�
     <string name="Codex_Story_22">Este livro está escrito em linguagem demoníaca</string>
     <string name="Codex_Story_23">Este livro está escrito linguagem anã</string>
     <string name="Codex_Story_24">Este livro está escrito em linguagem élfica</string>
-    <string name="Codex_Story_25">Ela parou, congelada, na pesada porta de carvalho, e olhou a luz emergindo pelas bordas da porta. De algum canto negligenciado de sua mente, reconheceu.\n
-\&quot;Luz do sol...\&quot; ela murmurou para si mesma. Quanto tempo demorou? Na escuridão eterna do Calabouço, há muito tempo desistira de contar os dias. A luz iluminou usas memórias em desuso. Lembrou-se de seu treinamento, longos dias de prática árdua com o som das lâminas, manutenção de registros e confecção de mapas. Lembrou-se dos mantras e disciplinas destinados a permitir que ela mantivesse sua sanidade enquanto sondava as profundezas desconhecidas. O que ela não lembrava, não conseguia lembrar, eram das pessoas.\n
-Ela lembrou-se de suas vozes, suas ordens e seus avisos, mas não seus rostos, nem seu toque.\n
-A dor a treinou. Lembre-se dos perigos, sempre os perigos. Animais raivosos, mortos-vivos, bandidos insanos e ninjas astuciosos haviam caído diante dela. Ela havia cortado, queimado, esfaqueado e envenenado seu caminho através de abominações, demônios, abominações do tempo e necromantes insanos. Até mesmo deuses haviam caído diante dela.\n
-Ela havia rastreado Yog pelo Céu e Inferno, antes de silenciar seus sussurros corrompidos pela eternidade. Mesmo assim, havia trabalho a ser feito. Yog era um servo de algo ainda mais oculto e poderoso que ele.\n
-Então ela se aprofundou mais e mais profundamente. O diário de um velho mago, ainda irradiando poder, mostrara-lhe o caminho. Com a magia em suas páginas, ela viajou para uma nova terra selvagem, uma pequena aldeia abrigada em uma floresta poderosa. Lá, ela finalmente rastreou o mal até sua fonte labiríntica e derrotou todos que estavam diante dela.\n
-Agora, na luz fraca, ela se examinou em uma poça de água da caverna. Seu corpo foi deformado de modo que seu reconhecimento era impossível, por conta da magia. Sua pele, pálida até o ponto de translucidez, estava coberta de sujeira, poeira e fuligem. Seu colar de anéis poderia pagar um resgate de reis, e seu coldre de varinhas continha energia mágica suficiente para devastar exércitos. Ela agarrou suas armas, literalmente boas o suficiente para derrubar os próprios deuses. Na verdade, ela se tornou dona desse reino sombrio, desse deserto de desespero.\n
-Ela havia perseguido o mal nos cantos distantes do multiverso, mas agora estava paralisada de medo. E se eles a rejeitarem? E se eles não o fizerem? Como ela poderia interagir com essas pessoas ? Inferno, ela havia perdido a conta das vezes em que a morte a havia reivindicado, apenas para ser tirada de seu alcance gelado.\n
-Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desceu de volta para a escutidão, talvez pela última vez.\n
-\n\n\t Por drazool do reddit
-</string>
+    <string name="Codex_Story_25">Ela parou, congelada, na pesada porta de carvalho, e olhou a luz emergindo pelas bordas da porta. De algum canto negligenciado de sua mente, reconheceu.\n\n\"Luz do sol...\" ela murmurou para si mesma. Quanto tempo demorou? Na escuridão eterna do Calabouço, há muito tempo desistira de contar os dias. A luz iluminou usas memórias em desuso. Lembrou-se de seu treinamento, longos dias de prática árdua com o som das lâminas, manutenção de registros e confecção de mapas. Lembrou-se dos mantras e disciplinas destinados a permitir que ela mantivesse sua sanidade enquanto sondava as profundezas desconhecidas. O que ela não lembrava, não conseguia lembrar, eram das pessoas.\n\nEla lembrou-se de suas vozes, suas ordens e seus avisos, mas não seus rostos, nem seu toque.\n\nA dor a treinou. Lembre-se dos perigos, sempre os perigos. Animais raivosos, mortos-vivos, bandidos insanos e ninjas astuciosos haviam caído diante dela. Ela havia cortado, queimado, esfaqueado e envenenado seu caminho através de abominações, demônios, abominações do tempo e necromantes insanos. Até mesmo deuses haviam caído diante dela.\n\nEla havia rastreado Yog pelo Céu e Inferno, antes de silenciar seus sussurros corrompidos pela eternidade. Mesmo assim, havia trabalho a ser feito. Yog era um servo de algo ainda mais oculto e poderoso que ele.\n\nEntão ela se aprofundou mais e mais profundamente. O diário de um velho mago, ainda irradiando poder, mostrara-lhe o caminho. Com a magia em suas páginas, ela viajou para uma nova terra selvagem, uma pequena aldeia abrigada em uma floresta poderosa. Lá, ela finalmente rastreou o mal até sua fonte labiríntica e derrotou todos que estavam diante dela.\n\nAgora, na luz fraca, ela se examinou em uma poça de água da caverna. Seu corpo foi deformado de modo que seu reconhecimento era impossível, por conta da magia. Sua pele, pálida até o ponto de translucidez, estava coberta de sujeira, poeira e fuligem. Seu colar de anéis poderia pagar um resgate de reis, e seu coldre de varinhas continha energia mágica suficiente para devastar exércitos. Ela agarrou suas armas, literalmente boas o suficiente para derrubar os próprios deuses. Na verdade, ela se tornou dona desse reino sombrio, desse deserto de desespero.\n\nEla havia perseguido o mal nos cantos distantes do multiverso, mas agora estava paralisada de medo. E se eles a rejeitarem? E se eles não o fizerem? Como ela poderia interagir com essas pessoas ? Inferno, ela havia perdido a conta das vezes em que a morte a havia reivindicado, apenas para ser tirada de seu alcance gelado.\n\nNão, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desceu de volta para a escutidão, talvez pela última vez.\n\n\n\n\t Por drazool do reddit\n</string>
     <string name="Codex_Story_3">Glifo Anti Entropia - O Herói será iluminado e pegará fogo, o inimigo será congelado.</string>
     <string name="Codex_Story_4">Glifo Multiplicatório - O Herói fará surgir uma cópia sua e receber dano. Isso pode matar o herói.</string>
     <string name="Codex_Story_5">Glifo do Potencial - Este libera uma explosão como um raio que vai atacar o inimigo que atacou o Herói e dará metade deste dano ao Herói.</string>
@@ -842,8 +825,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="FetidRat_Name_Indef">um rato fedorento</string>
     <string name="Fez_Info">É um cocar de feltro em forma de um cone truncado feito de feltro vermelho, com uma borla anexada ao topo. E não, isso não faz mundo em 3 dimensões.</string>
     <string name="Fez_Name">Fez</string>
-    <string name="FilteredMask_Info">Uma máscara respiratória é um dispositivo feito para proteger o usuário de inalar atmosferas perigosas, incluindo fumaças, vapores, gases e outras coisas como poeira e microrganismos transportados pelo ar.
-  \n\nEssa máscara no entanto só serve como decoração.</string>
+    <string name="FilteredMask_Info">Uma máscara respiratória é um dispositivo feito para proteger o usuário de inalar atmosferas perigosas, incluindo fumaças, vapores, gases e outras coisas como poeira e microrganismos transportados pelo ar.\n  \n\nEssa máscara no entanto só serve como decoração.</string>
     <string name="FilteredMask_Name">Máscara respiratória</string>
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Esta flecha parece normal, exceto pela luz vermelha quente emanando da ponta.</string>
@@ -887,8 +869,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="FrozenCarpaccio_Name">carpaccio congelado</string>
     <string name="FrozenFish_Info">Peixe congelado, parece vivo, mas congelado.</string>
     <string name="FrozenFish_Name">peixe congelado</string>
-    <string name="FullFaceMask_Info">Uma máscara de gás é uma máscara utilizada para proteger o usuário de poluentes e gases tóxicos transportados pelo ar. A máscara forma uma cobertura selada sobre o nariz, boca e olhos.
-\n\nOs filtros dessa máscara sumiram, mas ela parece bem legal mesmo assim</string>
+    <string name="FullFaceMask_Info">Uma máscara de gás é uma máscara utilizada para proteger o usuário de poluentes e gases tóxicos transportados pelo ar. A máscara forma uma cobertura selada sobre o nariz, boca e olhos.\n\n\nOs filtros dessa máscara sumiram, mas ela parece bem legal mesmo assim</string>
     <string name="FullFaceMask_Name">Máscara de gás</string>
     <string name="FuryBuff_Info">Os olhos ficaram vermelhos de sangue de toda aquela fúria interna.</string>
     <string name="FuryBuff_Name">Furioso</string>
@@ -1363,9 +1344,7 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="Level_TileSummoningTrap">Armadilha de invocação</string>
     <string name="Level_TileToxicTrap">Armadilha de gás tóxico</string>
     <string name="Level_TileUnlockedExit">Saída desbloqueada</string>
-    <string name="Level_TileWall">
-Parede
-</string>
+    <string name="Level_TileWall">\nParede\n</string>
     <string name="Level_TileWater">Água</string>
     <string name="Level_TileWell">Poço</string>
     <string name="LevitationBuff_Info">O corpo paira acima do solo, evitando armadilhas e outros perigos terrenos.</string>
@@ -1428,8 +1407,7 @@ Parede
     <string name="ManaShieldBuff_Name">Escudo Mágico</string>
     <string name="Mana_Cost">Custo de Mana: </string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">Uma máscara cirúrgica é projetada para capturar microorganismos lançados em gotas e aerossóis da boca e nariz do usuário.
-\n\nUsar uma máscara significa que você se importa com os outros.</string>
+    <string name="MedicineMask_Info">Uma máscara cirúrgica é projetada para capturar microorganismos lançados em gotas e aerossóis da boca e nariz do usuário.\n\n\nUsar uma máscara significa que você se importa com os outros.</string>
     <string name="MedicineMask_Name">Máscara cirúrgica</string>
     <string name="MedicineMask_Obtained">Máscara cirúrgica obtida</string>
     <string name="MeleeWeapon_Info1a">%1$s: Uma arma corpo a corpo nível %3$d %2$s.</string>
@@ -1515,12 +1493,7 @@ Parede
     <string name="Mods_AuthorEmail">E-mail do Autor:</string>
     <string name="Mods_AuthorSite">Site do Autor:</string>
     <string name="Mods_CreatedBy">Criado por:</string>
-    <string name="Mods_Disclaimer">
-        Os mods são criados por jogadores para jogadores.\n
-        Os mods às vezes mudam a jogabilidade de forma imprevisível ou estranha, você foi avisado!\n
-        A equipe NYRDS não é de forma alguma responsável pelo conteúdo, qualidade ou estabilidade dos mods.\n
-        Baixe por sua conta e risco e divirta-se!\n
-    </string>
+    <string name="Mods_Disclaimer">\n        Os mods são criados por jogadores para jogadores.\n\n        Os mods às vezes mudam a jogabilidade de forma imprevisível ou estranha, você foi avisado!\n\n        A equipe NYRDS não é de forma alguma responsável pelo conteúdo, qualidade ou estabilidade dos mods.\n\n        Baixe por sua conta e risco e divirta-se!\n\n    </string>
     <string name="Mods_RestartRequired">É necessário reiniciar</string>
     <string name="Monk_Defense">defendeu</string>
     <string name="Monk_Desc">Estes monges são fanáticos, que se dedicaram a proteger segredos de suas cidades de todos os estrangeiros. Eles não usam nenhum tipo de armadura ou armas, contando apenas com a arte de combate corpo-a-corpo.</string>
@@ -2044,11 +2017,9 @@ Parede
     <string name="ScrollOfTeleportation_Info">O feitiço neste pergaminho transporta instantaneamente o leitor para um local aleatório no nível atual. Ele pode ser usado para escapar de uma situação perigosa, mas um leitor azarado pode acabar em um lugar ainda mais perigoso.</string>
     <string name="ScrollOfTeleportation_Name">Pergaminho do Teletransporte</string>
     <string name="ScrollOfTeleportation_NoTeleport">A forte aura magia deste lugar impede seu teletransporte!</string>
-    <string name="ScrollOfTeleportation_NoTeleport2">A forte aura mágica deste lugar impede {0:obj}
-de teletransporte!</string>
+    <string name="ScrollOfTeleportation_NoTeleport2">A forte aura mágica deste lugar impede {0:obj}\nde teletransporte!</string>
     <string name="ScrollOfTeleportation_Teleport">Em um piscar de olhos você foi teletransportado para outro local do nível.</string>
-    <string name="ScrollOfTeleportation_Teleport2">Em um piscar de olhos {0:obj} foram teletransportados para
-outro local do nível.</string>
+    <string name="ScrollOfTeleportation_Teleport2">Em um piscar de olhos {0:obj} foram teletransportados para\noutro local do nível.</string>
     <string name="ScrollOfTerror_Info">Um flash de luz vermelha irá causar terror a todas as criaturas em seu campo de visão, fazendo com que fujam de você. Atacar um inimigo em fuga irá dissipar o efeito.</string>
     <string name="ScrollOfTerror_Info1">O pergaminho emite um flash brilhante de luz vermelha</string>
     <string name="ScrollOfTerror_Info2">O pergaminho emite um flash brilhante de luz vermelha e o {0} foge!</string>
@@ -2592,48 +2563,10 @@ outro local do nível.</string>
     <string name="Weightstone_WndChoice">Como você gostaria de balancear a {0}?</string>
     <string name="Weightstone_WndSpeed">Para velocidade</string>
     <string name="Welcome_Ok">Ok!</string>
-    <string name="Welcome_Text_30_1">
-    remix.30.1\n
-    - Jogabilidade:\n
-    -- Subclasses de Gnoll!\n
-    -- Caracóis!\n
-    -- Progressão dos Itens do Caos nerfada.\n
-    -- Poção de Mana é uma poção comum agora.\n
-    -- Distintivos agora podem ser obtidos jogando DLCs oficiais (mas não em mods).\n
-    - Bugs corrigidos\n
-    </string>
-    <string name="Welcome_Text_31_0">
-remix.31.0\n
-- Jogabilidade:\n
--- Modo isométrico opcional!\n
-- Modificação:\n
--- Objetos de nível modificável\n
-- Erros corrigidos\n</string>
-    <string name="Welcome_Text_31_1">
-remix.31.1\n
-- Jogabilidade:\n
--- Novas personalizações!\n
--- Novo tipo de aranha!\n
--- Psi-Spider agora irá buffar outras aranhas em vez de debuffar o Herói.\n
-- Erros corrigidos\n</string>
-    <string name="Welcome_Text_32">
-    remix.32\n
-    - Jogabilidade:\n
-    -- Mobs e Mascotes agora podem ganhar experiência e níveis\n
-    -- Escudo do Caos\n
-    -- Campeões\n
-    -- Batalha contra Yog reequilibrada\n
-    -- Ajustes de balanceamento\n
-    - Experiência do usuário:\n
-    -- Estatísticas detalhadas para Heróis e Mobs\n
-    -- Melhor interface de Personalizações\n
-    -- Câmera suave\n
-    - Modificação:\n
-    -- Animações personalizadas\n
-    -- Scripts personalizados para Mobs integrados\n
-    -- Brilho para Mobs\n
-    - Correções de bugs\n
-</string>
+    <string name="Welcome_Text_30_1">\n    remix.30.1\n\n    - Jogabilidade:\n\n    -- Subclasses de Gnoll!\n\n    -- Caracóis!\n\n    -- Progressão dos Itens do Caos nerfada.\n\n    -- Poção de Mana é uma poção comum agora.\n\n    -- Distintivos agora podem ser obtidos jogando DLCs oficiais (mas não em mods).\n\n    - Bugs corrigidos\n\n    </string>
+    <string name="Welcome_Text_31_0">\nremix.31.0\n\n- Jogabilidade:\n\n-- Modo isométrico opcional!\n\n- Modificação:\n\n-- Objetos de nível modificável\n\n- Erros corrigidos\n</string>
+    <string name="Welcome_Text_31_1">\nremix.31.1\n\n- Jogabilidade:\n\n-- Novas personalizações!\n\n-- Novo tipo de aranha!\n\n-- Psi-Spider agora irá buffar outras aranhas em vez de debuffar o Herói.\n\n- Erros corrigidos\n</string>
+    <string name="Welcome_Text_32">\n    remix.32\n\n    - Jogabilidade:\n\n    -- Mobs e Mascotes agora podem ganhar experiência e níveis\n\n    -- Escudo do Caos\n\n    -- Campeões\n\n    -- Batalha contra Yog reequilibrada\n\n    -- Ajustes de balanceamento\n\n    - Experiência do usuário:\n\n    -- Estatísticas detalhadas para Heróis e Mobs\n\n    -- Melhor interface de Personalizações\n\n    -- Câmera suave\n\n    - Modificação:\n\n    -- Animações personalizadas\n\n    -- Scripts personalizados para Mobs integrados\n\n    -- Brilho para Mobs\n\n    - Correções de bugs\n\n</string>
     <string name="Welcome_Text_32_1">    remix.32.1\n    - Gameplay:\n    -- Plague Doctor quest line\n    -- Mob carcasses now somewhat usable items\n    -- Better pets control\n    - UX:\n    -- Improved save-game management\n    - Modding:\n    -- Local mod installation methods\n    -- Custom items now can perform actions while being in heaps\n    - Bugs fixed\n    </string>
     <string name="Welcome_Title">Bem-vindo!</string>
     <string name="WindGust_Info">Uma rajada de vento que afasta o alvo selecionado.</string>

@@ -26,17 +26,13 @@
     <string name="Armor_Glyph">glyph</string>
     <string name="Armor_Incompatible">Interakce s různými typy magie smazaly glyph na tomto brnění! </string>
     <string name="Armor_Info1">Tohle %1$s poskytuje absorpci poškození až na \"%2$d\" bodů za útok.</string>
-    <string name="Armor_Info2">
-\n\nProtože kvůli tvé nedostatečné síle je rychlost pohybu a obraná dovednost je snížena.</string>
-    <string name="Armor_Info3">
-\n\nProtože kvůli tvé nedostatečné síle nošení tohoto brnění bude snižovat tvoji rychlost pohybu a obranné schopnosti.</string>
+    <string name="Armor_Info2">\n\n\nProtože kvůli tvé nedostatečné síle je rychlost pohybu a obraná dovednost je snížena.</string>
+    <string name="Armor_Info3">\n\n\nProtože kvůli tvé nedostatečné síle nošení tohoto brnění bude snižovat tvoji rychlost pohybu a obranné schopnosti.</string>
     <string name="Armor_Info5">Pravděpodobně je toto brnění na tebe příliš těžké.</string>
     <string name="Armor_Info6">Je to zapsáno.</string>
-    <string name="Armor_Info7a">
-\n\nTy nosíš %1$s%2$s.</string>
+    <string name="Armor_Info7a">\n\n\nTy nosíš %1$s%2$s.</string>
     <string name="Armor_Info7b">, a protože je to prokleté,nemůžeš jsi sundat</string>
-    <string name="Armor_Info8">
-\n\nCítíš možnou zlovolnou magii číhající uvnitř %s.</string>
+    <string name="Armor_Info8">\n\n\nCítíš možnou zlovolnou magii číhající uvnitř %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
     <string name="ArmoredStatue_Name">animovaná socha</string>
     <string name="AwarenessBuff_Name">Povědomí</string>

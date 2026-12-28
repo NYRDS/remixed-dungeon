@@ -18,11 +18,7 @@
     <string name="AboutScene_SourceCode">Tutaj znajdziesz kod źródłowy gry:</string>
     <string name="AboutScene_Thanks">Specjalne podziękowania:</string>
     <string name="AboutScene_Translation">Tłumaczenie wykonane przez:</string>
-    <string name="AboutScene_Translation_Names">Marek Piętka
-Przemo10371
-Leszy z Bieszczad
-Lufix
-(oraz inni)</string>
+    <string name="AboutScene_Translation_Names">Marek Piętka\nPrzemo10371\nLeszy z Bieszczad\nLufix\n(oraz inni)</string>
     <string name="AboutScene_Txt_Intro">Remixed Pixel Dungeon stworzony przez NYRDS, bazuje na kodzie źródłowym Pixel Dungeon, napisanym przez Watabou.</string>
     <string name="Accuracy_Decreased">Dlaczego uważasz ze mogę używać {0}? Nieodpowiednie narzędzie w nieodpowiednich rękach!!</string>
     <string name="Accuracy_DecreasedDoctor">Każdy cios z {0:gen} rozsiewa ułomność.. Piła chirurgiczna.. Leczy ta ułomność</string>
@@ -48,12 +44,7 @@ Lufix
     <string name="AlchemyPot_SelectSeed">Wybierz nasiono które chcesz wrzucić</string>
     <string name="AllowStatisticsCollectionScene_Allow">Pozwól</string>
     <string name="AllowStatisticsCollectionScene_Deny">Odmów</string>
-    <string name="AllowStatisticsCollectionScene_Request">Jeśli pozwolisz, Remixed Dungeon będzie zbierać dane odnośnie Twojej rozgrywki. Informacje to posłużą do:
-- namierzania i naprawy pomniejszych błędów
-- poprawy balansu rozgrywki
-- naprawy problemów z wydajnością na poszczególnych urządzeniach
-- publikowania zabawnych ciekawostek od czasu do czasu :)
-W każdym momencie możesz zmienić swoją decyzję. </string>
+    <string name="AllowStatisticsCollectionScene_Request">Jeśli pozwolisz, Remixed Dungeon będzie zbierać dane odnośnie Twojej rozgrywki. Informacje to posłużą do:\n- namierzania i naprawy pomniejszych błędów\n- poprawy balansu rozgrywki\n- naprawy problemów z wydajnością na poszczególnych urządzeniach\n- publikowania zabawnych ciekawostek od czasu do czasu :)\nW każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="AllowStatisticsCollectionScene_Title">Wykres statystyk użytkowania</string>
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">Roztwór na grocie tej strzały zamieni każdego w  bezmyślnego i okrutnego berserka.</string>
@@ -95,15 +86,12 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Armor_Identify_f">zaznajomiłaś się już wystarczająco z %1$s, aby go zidentyfikować. Jest to %2$s.</string>
     <string name="Armor_Incompatible">Interakcja różnych typów magii usunęła glif z tej zbroi!</string>
     <string name="Armor_Info1">Ta %1$s wchłania \&quot;%2$d\&quot;  obrażeń.</string>
-    <string name="Armor_Info2">
-\n\nPonieważ twoja siła jest niewystarczająca, twoja szybkość i zdolności obronne są obniżone. </string>
-    <string name="Armor_Info3">
-\n\nPonieważ nie masz wystarczającej Siły, ta zbroja obniży twoją prędkość i zdolności obronne.</string>
+    <string name="Armor_Info2">\n\n\nPonieważ twoja siła jest niewystarczająca, twoja szybkość i zdolności obronne są obniżone. </string>
+    <string name="Armor_Info3">\n\n\nPonieważ nie masz wystarczającej Siły, ta zbroja obniży twoją prędkość i zdolności obronne.</string>
     <string name="Armor_Info4">\n\nTypowa {0} wchłania do {1:#Nlg_PointsGen} obrażeń i wymaga {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Prawdopodobnie ta zbroja jest za ciężka dla Ciebie.</string>
     <string name="Armor_Info6">To zostało zaklęte.</string>
-    <string name="Armor_Info7a">
-\n\nMasz na sobie %1$s%2$s.</string>
+    <string name="Armor_Info7a">\n\n\nMasz na sobie %1$s%2$s.</string>
     <string name="Armor_Info7b">, ponieważ jest to przeklęte, jesteś bezsilny w próbach usunięcia tego ze swego ciała.</string>
     <string name="Armor_Info8">\n\nMożesz odczuć mroczną magię przenikającą %s.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
@@ -478,8 +466,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="ChampionOfFireBuff_Info">Napełniony wściekłością płomieni, Ta cecha wzmacnia dzikość i sprawność bojową stworzenia. Mistrz ognia wyłania się jako przerażający przeciwnik, przeprowadzając niszczycielskie ataki, które mogą pochłonąć jego wrogów w palących płomieniach, siejąc terror u wszystkich, którzy ośmielą się mu przeciwstawić.</string>
     <string name="ChampionOfFireBuff_Name">Mistrz Ognia</string>
     <string name="ChampionOfWaterBuff_Info">Mistrz Wody ucieleśnia niezłomną siłę oceanów, zwiększając odporność i hart ducha stworzenia. W rezultacie staje się niezłomnym przeciwnikiem, zdolnym przetrwać nieustanną falę ataków i stać się nieustępliwym strażnikiem w obliczu przeciwności losu.</string>
-    <string name="ChampionOfWaterBuff_Name">Mistrz Wody
-</string>
+    <string name="ChampionOfWaterBuff_Name">Mistrz Wody\n</string>
     <string name="ChaosArmor_Info">Ta broń składa się z krwistoczerwonych płytek połączonych ze sobą ciemnoczerwonymi łańcuchami. Przy dotknięciu promienieje chaotyczną energią.</string>
     <string name="ChaosArmor_Name">Zbroja Chaosu</string>
     <string name="ChaosBlade_Gender">masculine</string>
@@ -640,15 +627,7 @@ W każdym momencie możesz zmienić swoją decyzję. </string>
     <string name="Codex_Story_22">Ta książka została napisana w demonicznym języku</string>
     <string name="Codex_Story_23">Ta książka została napisana w krasnoludzkim języku</string>
     <string name="Codex_Story_24">Ta książka została napisana w elfickim języku</string>
-    <string name="Codex_Story_25">Zatrzymała się, zastygła w ciężkich dębowych drzwiach i spojrzała na światło wychodzące z granic drzwi. Z jakiegoś zaniedbanego zakątka jej umysłu. „Światło słoneczne ...” mruknęła do siebie. Jak długo to trwało? W wiecznym mroku lochu już dawno zrezygnowała ze liczenia dni. Światło oświetlało nieużywane wspomnienia. Przypomniała sobie treningi, długie dni żmudnej praktyki z „dzwonkiem i ostrzem, prowadzenia dziennika i tworzenia map. Przypomniała sobie mantry i dyscypliny, które miały pozwolić jej zachować pozory zdrowego rozsądku, gdy zgłębiała nieznane głębiny. Nie pamiętała, nie mogła sobie przypomnieć, byli ludzie
-Przypomniała sobie ich głosy, ich polecenia i ich ostrzeżenia, ale nie ich twarze ani ich dotyk. Ból ją wyszkolił. Pamiętaj o niebezpieczeństwach, zawsze o niebezpieczeństwach. Wściekłe zwierzęta, nieumarli, szaleni bandyci i przebiegli ninja padli przed nią. Przecięła, poparzyła, dźgnęła i zatruła swoją drogę przez obrzydliwości, demony, obrzydliwe mechanizmy i szalonych nekromantów. Nawet bogowie upadli przed nią
-Wyśledziła Yoga przez Niebo i Piekło, zanim na zawsze uciszyła jego szokujące szepty.
-Nawet wtedy była praca do wykonania. Yog był sługą jeszcze bardziej okultystycznego i potężnego niż on sam
-Pogłębiała się więc głębiej. Dziennik starego czarodzieja, wciąż promieniujący mocą, pokazał jej drogę. Z magią na swoich stronach podróżowała do dzikiej nowej krainy, małej wioski otoczonej potężnym lasem. Tam w końcu wytropiła zło w jego labiryntowym źródle i pokonała wszystkich, którzy stali przed nią
-Teraz, w słabym świetle dnia, obejrzała się w kałuży jaskiniowej wody. Jej ciało było wypaczone niemal nie do poznania przez magię. Jej skóra, blada do przezroczystości, była pokryta brudem i sadzą.  Jej naszyjnik z pierścieni mógł zapłacić okup królowi, a jej kabura z różdżkami zawierała wystarczająco dużo magicznej energii, by zniszczyć armie. Chwyciła swoją broń, dosłownie na tyle, by wyciąć samych bogów. Naprawdę stała się mistrzynią tego mrocznego królestwa, tego pustkowia rozpaczy
-Ścigała zło w najdalsze zakątki wieloświata, ale teraz była sparaliżowana strachem. Co, jeśli ją odrzucą? Co jeśli nie? Jak mogła już wchodzić w interakcje z tymi ludźmi? Do diabła, straciła rachubę czasu, w którym zginęła jej śmierć, tylko po to, by wyciągnąć ją z lodowatego uścisku
-Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromnego światła i weszła w ciemność, może po raz ostatni.
-</string>
+    <string name="Codex_Story_25">Zatrzymała się, zastygła w ciężkich dębowych drzwiach i spojrzała na światło wychodzące z granic drzwi. Z jakiegoś zaniedbanego zakątka jej umysłu. „Światło słoneczne ...” mruknęła do siebie. Jak długo to trwało? W wiecznym mroku lochu już dawno zrezygnowała ze liczenia dni. Światło oświetlało nieużywane wspomnienia. Przypomniała sobie treningi, długie dni żmudnej praktyki z „dzwonkiem i ostrzem, prowadzenia dziennika i tworzenia map. Przypomniała sobie mantry i dyscypliny, które miały pozwolić jej zachować pozory zdrowego rozsądku, gdy zgłębiała nieznane głębiny. Nie pamiętała, nie mogła sobie przypomnieć, byli ludzie\nPrzypomniała sobie ich głosy, ich polecenia i ich ostrzeżenia, ale nie ich twarze ani ich dotyk. Ból ją wyszkolił. Pamiętaj o niebezpieczeństwach, zawsze o niebezpieczeństwach. Wściekłe zwierzęta, nieumarli, szaleni bandyci i przebiegli ninja padli przed nią. Przecięła, poparzyła, dźgnęła i zatruła swoją drogę przez obrzydliwości, demony, obrzydliwe mechanizmy i szalonych nekromantów. Nawet bogowie upadli przed nią\nWyśledziła Yoga przez Niebo i Piekło, zanim na zawsze uciszyła jego szokujące szepty.\nNawet wtedy była praca do wykonania. Yog był sługą jeszcze bardziej okultystycznego i potężnego niż on sam\nPogłębiała się więc głębiej. Dziennik starego czarodzieja, wciąż promieniujący mocą, pokazał jej drogę. Z magią na swoich stronach podróżowała do dzikiej nowej krainy, małej wioski otoczonej potężnym lasem. Tam w końcu wytropiła zło w jego labiryntowym źródle i pokonała wszystkich, którzy stali przed nią\nTeraz, w słabym świetle dnia, obejrzała się w kałuży jaskiniowej wody. Jej ciało było wypaczone niemal nie do poznania przez magię. Jej skóra, blada do przezroczystości, była pokryta brudem i sadzą.  Jej naszyjnik z pierścieni mógł zapłacić okup królowi, a jej kabura z różdżkami zawierała wystarczająco dużo magicznej energii, by zniszczyć armie. Chwyciła swoją broń, dosłownie na tyle, by wyciąć samych bogów. Naprawdę stała się mistrzynią tego mrocznego królestwa, tego pustkowia rozpaczy\nŚcigała zło w najdalsze zakątki wieloświata, ale teraz była sparaliżowana strachem. Co, jeśli ją odrzucą? Co jeśli nie? Jak mogła już wchodzić w interakcje z tymi ludźmi? Do diabła, straciła rachubę czasu, w którym zginęła jej śmierć, tylko po to, by wyciągnąć ją z lodowatego uścisku\nNie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromnego światła i weszła w ciemność, może po raz ostatni.\n</string>
     <string name="Codex_Story_3">Glif Chaosu - sprawi że Bohater dozna oświecenia i stanie w płomieniach, zaś wróg zostanie zamrożony.</string>
     <string name="Codex_Story_4">Glif Duplikacji - stworzy lustrzany obraz Bohatera, lecz w przypadku otrzymania obrażeń może spowodować śmierć właściciela.</string>
     <string name="Codex_Story_5">Glif Porażenia - uwolni wybuch ładunku elektrycznego raniąc wroga który zaatakował gracza, po czym zrani Bohatera o połowę obrażeń zadanych wrogowi.</string>
@@ -905,8 +884,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="FetidRat_Name_Objective">cuchnącego ściekoszczura</string>
     <string name="Fez_Info">Nakrycie głowy o kształcie przypominającym ścięty stożek, wykonane z bordowego filcu i ozdobione czarnym frędzlem. I nie, świat nie stanie się przez to trójwymiarowy.</string>
     <string name="Fez_Name">Fez</string>
-    <string name="FilteredMask_Info">Maska oddechowa to urządzenie zaprojektowane w celu ochrony użytkownika przed wdychaniem niebezpiecznych gazów i cząstek stałych, takich jak pyły i mikroorganizmy zawieszone w powietrzu.
-  \ n\n  a maska ​​służy jednak wyłącznie do celów dekoracyjnych.</string>
+    <string name="FilteredMask_Info">Maska oddechowa to urządzenie zaprojektowane w celu ochrony użytkownika przed wdychaniem niebezpiecznych gazów i cząstek stałych, takich jak pyły i mikroorganizmy zawieszone w powietrzu.\n  \ n\n  a maska ​​służy jednak wyłącznie do celów dekoracyjnych.</string>
     <string name="FilteredMask_Name">Maska N95</string>
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Ta strzała wygląda na zupełnie zwyczajną, rzecz jasna poza ciepłym czerwonym światłem emanującym z jej grotu.</string>
@@ -954,8 +932,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="FrozenCarpaccio_Name">mrożone carpaccio</string>
     <string name="FrozenFish_Info">Zamrożona ryba, wygląda jak żywa, tylko że zamrożona.</string>
     <string name="FrozenFish_Name">zamrożona ryba</string>
-    <string name="FullFaceMask_Info">Maska przeciwgazowa jest używana do ochrony użytkownika przed wdychaniem zanieczyszczeń i toksycznych gazów. Maska tworzy szczelną osłonę na nosie, ustach i oczach.
- \n\n Filtrów brakuje w tej masce, ale mimo to wygląda fajnie.</string>
+    <string name="FullFaceMask_Info">Maska przeciwgazowa jest używana do ochrony użytkownika przed wdychaniem zanieczyszczeń i toksycznych gazów. Maska tworzy szczelną osłonę na nosie, ustach i oczach.\n \n\n Filtrów brakuje w tej masce, ale mimo to wygląda fajnie.</string>
     <string name="FullFaceMask_Name">Maska Przeciwgazowa</string>
     <string name="FuryBuff_Info">Twe oczy nabiegają krwistą czerwienią, co jest spowodowane całą tą furią, która cię wypełnia.</string>
     <string name="FuryBuff_Name">Furia</string>
@@ -1290,8 +1267,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="InnServant_Phrase_3">Jak dla mnie to wygląda na czyste.</string>
     <string name="InnServant_Phrase_4">Ojej, ale dzisaj ruch</string>
     <string name="Instability_Name">Niestabilny {0}</string>
-    <string name="InterLevelScene_Ascending">Wejście...
-</string>
+    <string name="InterLevelScene_Ascending">Wejście...\n</string>
     <string name="InterLevelScene_Descending">Zejście...</string>
     <string name="InterLevelScene_ErrorGeneric">Coś poszło nie tak jak powinno...</string>
     <string name="InterLevelScene_Falling">Upadek...</string>
@@ -1497,8 +1473,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="LloidsBeacon_Name">Rdzeń Lloyda</string>
     <string name="LloidsBeacon_Preventing">Silna aura magiczna tego miejsca uniemożliwia ci używanie Rdzenia!</string>
     <string name="LloidsBeacon_Return">Rdzeń Lloyda został pomyślnie ustawiony na twojej obecnej pozycji. Teraz możesz powrócić w to miejsce kiedy chcesz.</string>
-    <string name="LloidsBeacon_Set">\n\nRdzeń został ustawiony gdzieś na %d poziomie Remixed Pixel Dungeon.
-</string>
+    <string name="LloidsBeacon_Set">\n\nRdzeń został ustawiony gdzieś na %d poziomie Remixed Pixel Dungeon.\n</string>
     <string name="Longsword_Gender">masculine</string>
     <string name="Longsword_Info">To wielkie ostrze zadaje ciężkie obrażenia z każdym cięciem.</string>
     <string name="Longsword_Name">miecz długi</string>
@@ -1526,8 +1501,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="ManaShieldBuff_Name">Magiczna Tarcza</string>
     <string name="Mana_Cost">Koszt Many:</string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">Maska chirurgiczna przeznaczona jest do wychwytywania mikroorganizmów wydychanych  z ust i nosa użytkownika.
-\n\n Noszenie maski oznacza, że ​​zależy Ci na innych.</string>
+    <string name="MedicineMask_Info">Maska chirurgiczna przeznaczona jest do wychwytywania mikroorganizmów wydychanych  z ust i nosa użytkownika.\n\n\n Noszenie maski oznacza, że ​​zależy Ci na innych.</string>
     <string name="MedicineMask_Name">Maska Chirurgiczna</string>
     <string name="MedicineMask_Obtained">Maska Chirurgiczna Zdobyta!</string>
     <string name="MeleeWeapon_Info1a"> %1$s jest %2$s %3$d-ego tieru bronią białą.</string>
@@ -1617,12 +1591,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Mods_AuthorEmail">Email autora:</string>
     <string name="Mods_AuthorSite">Strona autora:</string>
     <string name="Mods_CreatedBy">Stworzone przez:</string>
-    <string name="Mods_Disclaimer">
-        Mody są tworzone przez graczy dla graczy.\n
-        Mody czasami zmieniają rozgrywkę w niespodziewane lub dziwne sposoby, zostałeś ostrzeżony!\n
-        Zespół NYRDS w żaden sposób nie jest odpowiedzialny za zawartość, jakość lub stabilność modów.\n
-        Pobieraj je na swoją własną odpowiedzialność i baw się dobrze!\n
-    </string>
+    <string name="Mods_Disclaimer">\n        Mody są tworzone przez graczy dla graczy.\n\n        Mody czasami zmieniają rozgrywkę w niespodziewane lub dziwne sposoby, zostałeś ostrzeżony!\n\n        Zespół NYRDS w żaden sposób nie jest odpowiedzialny za zawartość, jakość lub stabilność modów.\n\n        Pobieraj je na swoją własną odpowiedzialność i baw się dobrze!\n\n    </string>
     <string name="Mods_RestartRequired">Wymagany jest restart</string>
     <string name="Monk_Defense">sparowano</string>
     <string name="Monk_Desc">Ci mnisi to fanatycy którzy zobowiązali się chronić sekrety ich miasta przed wszystkimi obcymi z zewnątrz. Nie używają żadnego pancerza ani broni, polegając wyłącznie na sztuce tradycyjnej walki wręcz.</string>
@@ -1765,8 +1734,7 @@ Nie, nie było dla niej miejsca w świetle, już nie. Odwróciła się od skromn
     <string name="Piranha_Name_Objective">gigantyczną piranię</string>
     <string name="PirateSet_Info">Arrr! Czy masz odwagę by wstąpić w szeregi naszej załogi?! A może jesteś kolejnym lądowym szczurem który się tu przypałętał? Liczę jednak na to że nie, gdyż te błyskotki zarezerwowane są jedynie dla prawdziwych piratów, tego, ma się znaczyć.. Arr!</string>
     <string name="PirateSet_Name">Zestaw Pirata</string>
-    <string name="PlagueDoctorMaskHood_Info">Wyrzeźbiona hebanowa czaszka, której puste oczodoły świecą eterycznym blaskiem ametystów . Każdy oddech, który wdychasz, szepcze przez labirynt rurek i filtrów, niosąc zapach silnych ziół i przypraw, które maskują przylegający do ciebie rozkład. Ale nie chodzi tylko o maskę. Ciężki kaptur z nocnego aksamitu,
-zasłaniając twarz i głowę cieniem. Kaptur niczym skrzydło kruka spływa po plecach, a jego brzegi obszyte są frędzlami z kościstobiałej koronki, co stanowi przerażająco piękny kontrast. Razem maska ​​i kaptur tworzą widmowe oblicze, ponure świadectwo niekończącej się walki z siłami rozkładu.</string>
+    <string name="PlagueDoctorMaskHood_Info">Wyrzeźbiona hebanowa czaszka, której puste oczodoły świecą eterycznym blaskiem ametystów . Każdy oddech, który wdychasz, szepcze przez labirynt rurek i filtrów, niosąc zapach silnych ziół i przypraw, które maskują przylegający do ciebie rozkład. Ale nie chodzi tylko o maskę. Ciężki kaptur z nocnego aksamitu,\nzasłaniając twarz i głowę cieniem. Kaptur niczym skrzydło kruka spływa po plecach, a jego brzegi obszyte są frędzlami z kościstobiałej koronki, co stanowi przerażająco piękny kontrast. Razem maska ​​i kaptur tworzą widmowe oblicze, ponure świadectwo niekończącej się walki z siłami rozkładu.</string>
     <string name="PlagueDoctorMaskHood_Name">Maska Doktora Plagi z kapturem</string>
     <string name="PlagueDoctorMask_Info">To nie jest zwykła maska. To bariera. Tarcza chroniąca przed siłami rozkładu z którymi Lekarz Plagi bez wytchnienia walczy od tak dawna. Stworzona z najlepszego hebanu misternie wyrzeźbiony wizerunek wygłodniałej czaszki. Jego puste oczodoły wypełnione są błyszczącymi, ametystami, które pulsują jak dogasający żar ognia. Każdy oddech, który bierzesz, każda wypowiedź, którą wypowiadasz, jest filtrowana przez sieć rurek i filtrów. Mieszanka silnych ziół i egzotycznych przypraw napełnia powietrze wnętrzem, maskując smród śmierci, który przylega do ciebie jak całun.</string>
     <string name="PlagueDoctorMask_Name">Maska Doktora Plagi</string>
@@ -1807,10 +1775,8 @@ zasłaniając twarz i głowę cieniem. Kaptur niczym skrzydło kruka spływa po 
     <string name="PlagueDoctorQuest_4_2_Prologue">*Jego kościste palce uderzają rytmicznie o bulgoczący kocioł, powietrze wokół niego gęste jest od gryzącego smrodu siarki i zgnilizny* \n_Kobold Kriomanta_! Te żałosne stworzenia, skuleni w swoich zamarzniętych jaskiniach, desperacko trzymając się swojej magii lodu. Potrzebuję pięciu, ich zamarznięte zwłoki będą… pouczające. Ich mistrzostwo w lodzie jest… osobliwe. Wierzę, że czerpią z pierwotnej energii, mocy drzemiącej pod powierzchnią tego właśnie świata.</string>
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Wpatruje się w dwójkę _sukubów_ błogo się uśmiechając* Świetnie! Doskonale! To odblokuje wiele... możliwości! *Obraca się ku tobie w jego głosie słychać było wdzięczność… i coś jeszcze.* Twoje zasługi... nie będą zapomniane, Jestem winien ci najserdeczniejszą wdzięczność. *Jego wzrok zatrzymuje się na sukubie o chwilę za długo, po czym wraca do swojego laboratorium, mamrocząc o odkrywaniu tajemnic uwodzenia.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Jego myśli błądzą, kiedy mówi, jego głos staje się cichszy, ledwie szeptem.* Przyprowadź mi dwa _sukkuby_... żywe. Ich… moc… jest zniewalająca.</string>
-    <string name="PlagueDoctorQuest_5_1_Prologue">*Jąka, a jego głos łamie się jak krucha gałązka*. A-ach, _sukkuby_! Dwa… tak, dwa, żywe! To… hm… na moje badania! Widzisz… ich feromony… jest to kluczowe dla zrozumienia delikatnej równowagi… ach… *Urywa, jego koścista dłoń wyciąga się, by nerwowo poprawić maskę, a jego oczy rzucają się na ciebie z gorączkową intensywnością.
-*Ich… esencja… to łamigłówka… piękna, enigmatyczna łamigłówka! *Kaszle gwałtownie, próbując odzyskać panowanie nad sobą.* Obiecuję, że za przyprowadzenie mi dwóch z tych… stworzeń… będziesz miał moją dozgonną wdzięczność. Potraktuj to jako… dobrodziejstwo wiedzy! Tak! Do wiedzy!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Wypuszcza suchy, świszczący śmiech.* „Twoje czyny odsłoniły tajemnice ponad miarę! Zdobyta wiedza… pulsuje we mnie, symfonia odkryć. Ale wiedza” – dodaje, a jego głos zniża się do konspiracyjnego szeptu , „wiedza to potęga. A moc… ach… to najbardziej odurzający eliksir”. Przez chwilę patrzy na ciebie uważnie,
-Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” – mruczy – „nasze ścieżki znów się skrzyżują. Jest jeszcze wiele… tajemnic… do rozwiązania.</string>
+    <string name="PlagueDoctorQuest_5_1_Prologue">*Jąka, a jego głos łamie się jak krucha gałązka*. A-ach, _sukkuby_! Dwa… tak, dwa, żywe! To… hm… na moje badania! Widzisz… ich feromony… jest to kluczowe dla zrozumienia delikatnej równowagi… ach… *Urywa, jego koścista dłoń wyciąga się, by nerwowo poprawić maskę, a jego oczy rzucają się na ciebie z gorączkową intensywnością.\n*Ich… esencja… to łamigłówka… piękna, enigmatyczna łamigłówka! *Kaszle gwałtownie, próbując odzyskać panowanie nad sobą.* Obiecuję, że za przyprowadzenie mi dwóch z tych… stworzeń… będziesz miał moją dozgonną wdzięczność. Potraktuj to jako… dobrodziejstwo wiedzy! Tak! Do wiedzy!</string>
+    <string name="PlagueDoctorQuest_AllDone">*Wypuszcza suchy, świszczący śmiech.* „Twoje czyny odsłoniły tajemnice ponad miarę! Zdobyta wiedza… pulsuje we mnie, symfonia odkryć. Ale wiedza” – dodaje, a jego głos zniża się do konspiracyjnego szeptu , „wiedza to potęga. A moc… ach… to najbardziej odurzający eliksir”. Przez chwilę patrzy na ciebie uważnie,\nJego ametystowe oczy płonęły gorączkową intensywnością. „Być może” – mruczy – „nasze ścieżki znów się skrzyżują. Jest jeszcze wiele… tajemnic… do rozwiązania.</string>
     <string name="PlagueDoctor_Desc">Ten przygarbiony osobnik jest pokryty od stóp do głów skórzanym kombinezonem. Czuć od niego ostrą woń medykamentów i ... czosnku?</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">lekarz plagi</string>
@@ -2130,8 +2096,7 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="ScarecrowNPC_Name_Objective">stracha na wróble</string>
     <string name="ScarecrowNPC_Quest_End">Żaden ci do pięt nie dorasta! Dostaniesz za to kawałek tego słodkiego ciasta!</string>
     <string name="ScarecrowNPC_Quest_Reminder">Pięć cukierków to wszystko co chcę, \nZ pewnością ci to wynagrodzę!</string>
-    <string name="ScarecrowNPC_Quest_Start_Female">Och, witaj dziewczę me małe! \nPomysły w głowie mam ja wspaniałe! \nTrochę cukierków mi nazbierasz, \nTo może w zamian coś otrzymasz!\n\n
-</string>
+    <string name="ScarecrowNPC_Quest_Start_Female">Och, witaj dziewczę me małe! \nPomysły w głowie mam ja wspaniałe! \nTrochę cukierków mi nazbierasz, \nTo może w zamian coś otrzymasz!\n\n\n</string>
     <string name="ScarecrowNPC_Quest_Start_Male">Och, witaj chłopcze mój mały! \nMam ja dziś pomysł nader wspaniały! \nTrochę cukierków mi nazbierasz, \nTo może w zamian coś otrzymasz!\n\n</string>
     <string name="Scorpio_Desc">Te ogromne pająkopodobne demoniczne kreatury za wszelką cenę unikają walki w zwarciu, zdecydowanie preferują ostrzeliwanie swej ofiary ząbkowanymi kolcami z pewnej odległości</string>
     <string name="Scorpio_Gender">masculine</string>
@@ -2761,58 +2726,11 @@ Jego ametystowe oczy płonęły gorączkową intensywnością. „Być może” 
     <string name="Weightstone_WndChoice">Jak chcesz zbalansować twój {0}?</string>
     <string name="Weightstone_WndSpeed">Dla szybkości</string>
     <string name="Welcome_Ok">Jasne!</string>
-    <string name="Welcome_Text_30_1">
- remix.30.1\n
-- Rozgrywka:\n
--- Podklasy Gnolla!\n
--- Ślimaki!\n
--- Rozwój przedmiotów chaosu zbalansowany.\n
--- Potka many jest od teraz normalnym eliksirem.\n
--- Odznaki od teraz możliwe do zdobycia podczas gry w  DLC (lecz nie mody).\n
- - Błędy poprawione</string>
-    <string name="Welcome_Text_31_0">
-    remix.31.0\n
-    - Rozgrywka:\n
-    -- Opcjonalny tryb izometryczny!\n
-    - Modowanie:\n
-    -- Modyfikowalne obiekty poziomów \n
-    - Naprawiono  bugi\n
-    </string>
-    <string name="Welcome_Text_31_1"> remix.31.1\n
-- Rozgrywka:\n
--- Nowe modyfikacje!\n
--- Nowe rodzaje pająków\n
--- Psi-pająk teraz bedzie wzmacniać inne pająki zamiast osłabiać bohatera.\n
-- Naprawione błędy\n
-</string>
-    <string name="Welcome_Text_32">remix.32/n
--Rozgrywka:\n
---Potwory i zwierzątka mogą otrzymywać doświadczenie i levelować.\n
---Tarcza Chaosu\n
---Mistrzowie\n
---Walka z Yogiem została przebalansowana\n
---Zrównoważone Melodie\n
--Doświadczenie Użytkownika:\n
-Szczegółowe statystyki bohaterów i potworów\n
---Płynna kamera\n
---Lepszy interfejs\n
--Modowanie\n
---Własne animacje\n
---Własne skrypty dla wbudowanych potworów\n
---Świecenie dla potworów\n
-</string>
-    <string name="Welcome_Text_32_1">
-remix.32.1\n
-- Rozgrywka:\n
---Lekarz Plagi chce z tobą pomówić\n
--- Zwłoki potworów są teraz użyteczne\n
---Lepsza kontrola podwładnych
-- Interfejs Użytkownika:\n
--- Ulepszono zarządzanie zapisanymi grami\n
--  Modyfikacje:\n
-- Teraz można instalować mody lokalnie\n
--- Przedmioty mogą teraz pełnić funkcje gdy są w jeden na drugim\n
-- Naprawa błędów\n</string>
+    <string name="Welcome_Text_30_1">\n remix.30.1\n\n- Rozgrywka:\n\n-- Podklasy Gnolla!\n\n-- Ślimaki!\n\n-- Rozwój przedmiotów chaosu zbalansowany.\n\n-- Potka many jest od teraz normalnym eliksirem.\n\n-- Odznaki od teraz możliwe do zdobycia podczas gry w  DLC (lecz nie mody).\n\n - Błędy poprawione</string>
+    <string name="Welcome_Text_31_0">\n    remix.31.0\n\n    - Rozgrywka:\n\n    -- Opcjonalny tryb izometryczny!\n\n    - Modowanie:\n\n    -- Modyfikowalne obiekty poziomów \n\n    - Naprawiono  bugi\n\n    </string>
+    <string name="Welcome_Text_31_1"> remix.31.1\n\n- Rozgrywka:\n\n-- Nowe modyfikacje!\n\n-- Nowe rodzaje pająków\n\n-- Psi-pająk teraz bedzie wzmacniać inne pająki zamiast osłabiać bohatera.\n\n- Naprawione błędy\n\n</string>
+    <string name="Welcome_Text_32">remix.32/n\n-Rozgrywka:\n\n--Potwory i zwierzątka mogą otrzymywać doświadczenie i levelować.\n\n--Tarcza Chaosu\n\n--Mistrzowie\n\n--Walka z Yogiem została przebalansowana\n\n--Zrównoważone Melodie\n\n-Doświadczenie Użytkownika:\n\nSzczegółowe statystyki bohaterów i potworów\n\n--Płynna kamera\n\n--Lepszy interfejs\n\n-Modowanie\n\n--Własne animacje\n\n--Własne skrypty dla wbudowanych potworów\n\n--Świecenie dla potworów\n\n</string>
+    <string name="Welcome_Text_32_1">\nremix.32.1\n\n- Rozgrywka:\n\n--Lekarz Plagi chce z tobą pomówić\n\n-- Zwłoki potworów są teraz użyteczne\n\n--Lepsza kontrola podwładnych\n- Interfejs Użytkownika:\n\n-- Ulepszono zarządzanie zapisanymi grami\n\n-  Modyfikacje:\n\n- Teraz można instalować mody lokalnie\n\n-- Przedmioty mogą teraz pełnić funkcje gdy są w jeden na drugim\n\n- Naprawa błędów\n</string>
     <string name="Welcome_Title">Witaj!</string>
     <string name="WindGust_Info">Tworzy podmuch który odpycha wybraną postać.</string>
     <string name="WindGust_Name">Podmuch wiatru</string>

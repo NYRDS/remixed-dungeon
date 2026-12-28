@@ -44,12 +44,7 @@
     <string name="AlchemyPot_SelectSeed">Wähle einen Samen aus um ihn zu werfen.</string>
     <string name="AllowStatisticsCollectionScene_Allow">Erlauben</string>
     <string name="AllowStatisticsCollectionScene_Deny">Verweigern</string>
-    <string name="AllowStatisticsCollectionScene_Request">Wenn du Remixed Dungeon erlaubst Verwendungsstatistiken zu sammeln, werden die Daten verwendet um:\n
-- Verschiedene kleine Störungen ausfindig zu machen und zu beseitigen ( bei kritischen Fehlern wirst du ausdrücklich gefragt, einen Bericht zu senden )\n
-- Spiel-Balance-Verbesserungen\n
-- Gerätespezifische Performancefehler zu beheben\n
-- Lustige Statistik Fakten von Zeit zu Zeit zu veröffentlichen\n
-Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol beim Titelbildschirm ) </string>
+    <string name="AllowStatisticsCollectionScene_Request">Wenn du Remixed Dungeon erlaubst Verwendungsstatistiken zu sammeln, werden die Daten verwendet um:\n\n- Verschiedene kleine Störungen ausfindig zu machen und zu beseitigen ( bei kritischen Fehlern wirst du ausdrücklich gefragt, einen Bericht zu senden )\n\n- Spiel-Balance-Verbesserungen\n\n- Gerätespezifische Performancefehler zu beheben\n\n- Lustige Statistik Fakten von Zeit zu Zeit zu veröffentlichen\n\nDu kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol beim Titelbildschirm ) </string>
     <string name="AllowStatisticsCollectionScene_Title">Verwendungsstatistiksammlung</string>
     <string name="AmokArrow_Gender">feminine</string>
     <string name="AmokArrow_Info">Die Lösung auf der Spitze dieses Pfeils wird jeden in einen geistlosen und gnadenlosen Berserker verwandeln.</string>
@@ -92,21 +87,16 @@ Du kannst deine Entscheidung jederzeit ändern (Klicke auf das Diagrammsymbol be
     <string name="Armor_Identify">Du bist nun vertraut genug mit deiner {0:obj} um sie zu identifizieren. Es ist eine {1}.</string>
     <string name="Armor_Incompatible">Eine Überlagerung verschiedener Magiearten hat die Glyphe von dieser Rüstung entfernt.</string>
     <string name="Armor_Info1">Diese %1$s bietet bis zu \&quot;%2$d\&quot; Schadensreduzierung pro Angriff.</string>
-    <string name="Armor_Info2">
-\n\nDeine Stärke ist zu gering. Deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit sind verringert, solange du diese Rüstung trägst.</string>
-    <string name="Armor_Info3">
-\n\nDa deine Stärke zu gering ist, wird das Tragen dieser Rüstung deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit verringern.</string>
+    <string name="Armor_Info2">\n\n\nDeine Stärke ist zu gering. Deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit sind verringert, solange du diese Rüstung trägst.</string>
+    <string name="Armor_Info3">\n\n\nDa deine Stärke zu gering ist, wird das Tragen dieser Rüstung deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit verringern.</string>
     <string name="Armor_Info4">\n\n\nEine typische {0} absorbiert bis zu {1:#Nlg_Points} pro Angriff und benötigt {2:#Nlg_StrPoints}.</string>
     <string name="Armor_Info5">Diese Rüstung ist wahrscheinlich zu schwer für dich.</string>
     <string name="Armor_Info6">Sie hat eine Gravur.</string>
-    <string name="Armor_Info7a">
-\n\n Du trägst die %1$s%2$s.</string>
+    <string name="Armor_Info7a">\n\n\n Du trägst die %1$s%2$s.</string>
     <string name="Armor_Info7b">, und da sie verflucht ist, kannst du sie nicht entfernen.</string>
-    <string name="Armor_Info8">
-\n\nDu spürst, dass eine bösartige Magie in dieser %s lauert.</string>
+    <string name="Armor_Info8">\n\n\nDu spürst, dass eine bösartige Magie in dieser %s lauert.</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ArmoredStatue_Desc">Denke bloß nicht, dass es nur noch so eine häßliche Statue ist.
-Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niemand eine neue _{0:obj}_ diesem Ding geben würde.</string>
+    <string name="ArmoredStatue_Desc">Denke bloß nicht, dass es nur noch so eine häßliche Statue ist.\nEs sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niemand eine neue _{0:obj}_ diesem Ding geben würde.</string>
     <string name="ArmoredStatue_Gender">feminine</string>
     <string name="ArmoredStatue_Name">Lebendige Statue</string>
     <string name="ArmoredStatue_Name_Dat">einer Lebendigen Statue</string>
@@ -382,8 +372,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Boomerang_Name_Dat">einem Boomerang</string>
     <string name="Boomerang_Name_Indef">ein Boomerang</string>
     <string name="Bounce_Txt">{0} des Rückstoßes</string>
-    <string name="Bow_Info1">Dies ist eine Distanzwaffe. Sie ist nutzlos für alle außer Elfen im Nahkampf. Mit einem Bogen ausgestattet kannst du Pfeile abfeuern.
-</string>
+    <string name="Bow_Info1">Dies ist eine Distanzwaffe. Sie ist nutzlos für alle außer Elfen im Nahkampf. Mit einem Bogen ausgestattet kannst du Pfeile abfeuern.\n</string>
     <string name="Bowknot_Info">Eine glitzernde, rosa Schleife, die an eine Haarnadel geheftet ist.</string>
     <string name="Bowknot_Name">Knoten</string>
     <string name="Brute_Desc">Schläger sind die größten, stärksten und zähesten unter den Gnollen. Wenn sie ernsthaft verletzt sind, fallen sie in einen Berserkerzustand und fügen ihren Feinden sogar noch mehr Schaden zu.</string>
@@ -504,8 +493,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="ChaosCrystal_StaffFused">Der Kristall absorbiert deinen Zauberstab und hat die Gestalt eines Zauberstabs angenommen</string>
     <string name="ChaosCrystal_SwordFused">Der Kristall absorbiert deine Waffe und hat die Gestalt eines Schwertes angenommen</string>
     <string name="ChaosCrystal_Use">BENUTZEN</string>
-    <string name="ChaosHelmet_Info">Ein Blutroter Helm. Das Symbol ein Chaos Kriegers.
-Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
+    <string name="ChaosHelmet_Info">Ein Blutroter Helm. Das Symbol ein Chaos Kriegers.\nEin blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="ChaosHelmet_Name">Chaos Helm</string>
     <string name="ChaosShield_desc">Der Chaosschild ist das Ergebnis der Verschmelzung eines Chaosekristalls mit einem gewöhnlichen Schild und bewirkt bei erfolgreichem Block zufällige chaotische Effekte.</string>
     <string name="ChaosShield_name">Chaosschild</string>
@@ -623,17 +611,7 @@ Ein blutroter Helm ist ein wesentliches Symbol eines Chaos Kriegers.</string>
     <string name="Codex_Story_22">Dieses Buch ist in der Sprache der Dämonen geschrieben</string>
     <string name="Codex_Story_23">Dieses Buch ist in der Sprache der Zwerge geschrieben</string>
     <string name="Codex_Story_24">Dieses Buch ist in der Sprache der Elfen geschrieben</string>
-    <string name="Codex_Story_25">Sie stoppte, gefroren an der schweren Eichentür und sah das Licht um die Ränder der Tür.Daran erinnert sie sich aus einem dunklen Winkel in ihrem Geist.\n
-\&quot;Sonnenlicht...\&quot; Murmelt sie zu sich selbst. Wie lang ist es her? In der ewigen Dunkelheit des Dungeons, hat sie schon lange aufgegeben die Tage zu zählen. Das Licht scheint auf ihre ungenutzte Erinnerungen. Sie erinnert sich an ihr Training, lange anstrengende Tage mit Übungen und Karten erstellen. Sie erinnert sich an ihre Mantras und Disziplinen die ihr erlauben den Anschein der Geistigen Gesundheit zu wahren, als sie die unbekannten Tiefen ausgelotet hat. An was sie sich nicht erinnern kann, sind Menschen.\n
-Sie erinnert sich an ihre Stimmen, ihre Befehle und ihre Warnungen, aber nicht ihre Gesichter, oder ihre Berührung.\n
-Schmerz hat sie trainiert. Erinnere dich an dich an die Gefahren, immer die Gefahren. Wilde Tiere, Untote, verrückte Räuber und Geschickte Ninjas sind vor ihr gefallen. Sie hat sich ihren Weg durch Abscheulichkeiten, Dämonen, Uhrwerk-Abscheulichkeiten und verrückte Nekromanten geschnitten, verbrannt, erstochen und vergiftet. Sogar Götter sind vor ihr Gefallen.\n
-Sie hat Yog durch Himmel und Hölle verfolgt, bevor sein korrumpierendes Flüstern für immer verstummt ist. Sogar dann war noch Arbeit da, die erledigt werden will. Yog war ein Diener eines verborgenen und mächtigeren als sich selbst.\n
-Also forschte sie weiter und tiefer. Der alte Zauberjournal, der immer noch Energie abstrahlt, zeigte ihr den Weg. Mit der Magie in diesen Seiten, reiste sie in wildes neues Land, wo ein kleines Dorf sich in einem Wald niedergelassen hat. Dort, fand sie endlich die Labyrinthquelle des Bösen und tötete alle, die ihr im Weg standen.\n
-Nun im schwachen Tageslicht, fand sie sich selbst in einem Pool aus Höhlenwasser. Ihr Körper war durch Magie verzerrt worden. Ihre Haut, weiß und fast durchsichtig war mit Erde, Schmutz und Ruß verdreckt. Ihre Halskette aus Ringen könnte einen König Freikaufen und ihr Holster voller Stäbe enthielt genug Magische Energie um Armeen zu verschwenden. Sie nahm ihre Waffen, womit sie sogar die größten Götter töten könnte. Wahrhaftig ist sie ein Meister dieses dunklen Reichs geworden, dem Ödland der Verzweiflung.\n
-Sie jagte das Böse in die fernen Ecken des Multiversum, aber jetzt ist sie gelähmt durch Angst. Was wenn sie zurückweisen? Was wenn nicht? Wie könnte sie jetzt mit diesen Leuten interagieren? Sie hat vergessen, wie oft der Tod sie erobert hat, um dann von ihrem eisigen Griff zurückgezogen zu werden.\n
-Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihrem spärlichen Licht weg und stieg hinab in die Dunkelheit, vielleicht für das letzte Mal.\n
-\n\n\tby drazool von Reddit
-</string>
+    <string name="Codex_Story_25">Sie stoppte, gefroren an der schweren Eichentür und sah das Licht um die Ränder der Tür.Daran erinnert sie sich aus einem dunklen Winkel in ihrem Geist.\n\n\"Sonnenlicht...\" Murmelt sie zu sich selbst. Wie lang ist es her? In der ewigen Dunkelheit des Dungeons, hat sie schon lange aufgegeben die Tage zu zählen. Das Licht scheint auf ihre ungenutzte Erinnerungen. Sie erinnert sich an ihr Training, lange anstrengende Tage mit Übungen und Karten erstellen. Sie erinnert sich an ihre Mantras und Disziplinen die ihr erlauben den Anschein der Geistigen Gesundheit zu wahren, als sie die unbekannten Tiefen ausgelotet hat. An was sie sich nicht erinnern kann, sind Menschen.\n\nSie erinnert sich an ihre Stimmen, ihre Befehle und ihre Warnungen, aber nicht ihre Gesichter, oder ihre Berührung.\n\nSchmerz hat sie trainiert. Erinnere dich an dich an die Gefahren, immer die Gefahren. Wilde Tiere, Untote, verrückte Räuber und Geschickte Ninjas sind vor ihr gefallen. Sie hat sich ihren Weg durch Abscheulichkeiten, Dämonen, Uhrwerk-Abscheulichkeiten und verrückte Nekromanten geschnitten, verbrannt, erstochen und vergiftet. Sogar Götter sind vor ihr Gefallen.\n\nSie hat Yog durch Himmel und Hölle verfolgt, bevor sein korrumpierendes Flüstern für immer verstummt ist. Sogar dann war noch Arbeit da, die erledigt werden will. Yog war ein Diener eines verborgenen und mächtigeren als sich selbst.\n\nAlso forschte sie weiter und tiefer. Der alte Zauberjournal, der immer noch Energie abstrahlt, zeigte ihr den Weg. Mit der Magie in diesen Seiten, reiste sie in wildes neues Land, wo ein kleines Dorf sich in einem Wald niedergelassen hat. Dort, fand sie endlich die Labyrinthquelle des Bösen und tötete alle, die ihr im Weg standen.\n\nNun im schwachen Tageslicht, fand sie sich selbst in einem Pool aus Höhlenwasser. Ihr Körper war durch Magie verzerrt worden. Ihre Haut, weiß und fast durchsichtig war mit Erde, Schmutz und Ruß verdreckt. Ihre Halskette aus Ringen könnte einen König Freikaufen und ihr Holster voller Stäbe enthielt genug Magische Energie um Armeen zu verschwenden. Sie nahm ihre Waffen, womit sie sogar die größten Götter töten könnte. Wahrhaftig ist sie ein Meister dieses dunklen Reichs geworden, dem Ödland der Verzweiflung.\n\nSie jagte das Böse in die fernen Ecken des Multiversum, aber jetzt ist sie gelähmt durch Angst. Was wenn sie zurückweisen? Was wenn nicht? Wie könnte sie jetzt mit diesen Leuten interagieren? Sie hat vergessen, wie oft der Tod sie erobert hat, um dann von ihrem eisigen Griff zurückgezogen zu werden.\n\nNein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihrem spärlichen Licht weg und stieg hinab in die Dunkelheit, vielleicht für das letzte Mal.\n\n\n\n\tby drazool von Reddit\n</string>
     <string name="Codex_Story_3">Glyphe der Negativen-Entropie - Der Held leuchtet und fängt Feuer, der Gegner friert ein.</string>
     <string name="Codex_Story_4">Glyphe der Multiplizierung - Dieser Effekt bewirkt, dass der Held ein Spiegelbild erstellt, er nimmt dabei aber Schaden. Dies kann den Helden töten.</string>
     <string name="Codex_Story_5">Glyphe der Macht - Dies befreit einen blitzartigen Strahl, welcher den Gegner verletzt, der den Helden angegriffen hat. Der Held wird um ca. die Hälfte des Schadens verletzt, der dem Gegner zugefügt wurde.</string>
@@ -853,8 +831,7 @@ Nein, dort ist kein Platz für sie im Licht, nicht mehr. Sie drehte sich von ihr
     <string name="EncumbranceBuff_CharAct_5">{0} ist zu viel für mich, um es jetzt zu handhaben.</string>
     <string name="EncumbranceBuff_Info">Nicht genug Stärke, um {0} effektiv zu benutzen.</string>
     <string name="EncumbranceBuff_Name">Belastung</string>
-    <string name="EnslavedSoul_Desc">Sie können diese geisterhafte Erscheinung fast sehen. Obwohl es für einen Bruchteil einer Sekunde wie ein Schädel aussieht, erscheint ein Gesicht voller Leiden und Qualen für einen Bruchteil einer Sekunde.
-Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schädel aussieht, erscheint manchmal für den Bruchteil einer Sekunde ein Gesicht voller Schmerzen und Folter.</string>
+    <string name="EnslavedSoul_Desc">Sie können diese geisterhafte Erscheinung fast sehen. Obwohl es für einen Bruchteil einer Sekunde wie ein Schädel aussieht, erscheint ein Gesicht voller Leiden und Qualen für einen Bruchteil einer Sekunde.\nDu kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schädel aussieht, erscheint manchmal für den Bruchteil einer Sekunde ein Gesicht voller Schmerzen und Folter.</string>
     <string name="EnslavedSoul_Gender">feminine</string>
     <string name="EnslavedSoul_Name">Versklavte Seele</string>
     <string name="EnslavedSoul_Name_Dat">einer Versklavten Seele</string>
@@ -897,8 +874,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="FetidRat_Name_Indef">eine stinkende Ratte</string>
     <string name="Fez_Info">Es ist ein Filzschmuck in Form eines Kegelstumpfes aus rotem Filz, an dessen Spitze eine Quaste befestigt ist. Und nein, es macht die Welt nicht 3D.</string>
     <string name="Fez_Name">Fez</string>
-    <string name="FilteredMask_Info">Ein Atemschutzgerät ist ein Gerät, das den Träger vor dem Einatmen gefährlicher Substanzen wie Dämpfe, Gase und Partikel wie Stäube und Mikroorganismen in der Luft schützt.
-\n\nDiese Maske jedoch dient nur zu dekorativen Zwecken.</string>
+    <string name="FilteredMask_Info">Ein Atemschutzgerät ist ein Gerät, das den Träger vor dem Einatmen gefährlicher Substanzen wie Dämpfe, Gase und Partikel wie Stäube und Mikroorganismen in der Luft schützt.\n\n\nDiese Maske jedoch dient nur zu dekorativen Zwecken.</string>
     <string name="FilteredMask_Name">N95-Maske</string>
     <string name="FireArrow_Gender">feminine</string>
     <string name="FireArrow_Info">Dieser Pfeil sieht, bis auf das warme, rote Licht, das seine Spitze ausstrahlt, normal aus.</string>
@@ -946,8 +922,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="FrozenCarpaccio_Name">Gefrorene Fleischscheiben</string>
     <string name="FrozenFish_Info">Gefrorener Fisch, sieht aus als würde es leben, ist aber gefroren.</string>
     <string name="FrozenFish_Name">Gefrorener Fisch</string>
-    <string name="FullFaceMask_Info">Eine Gasmaske ist eine Maske, die den Träger vor dem Einatmen von Luftschadstoffen und giftigen Gasen schützt. Die Maske bildet eine versiegelte Abdeckung über Nase, Mund und Augen.
-\n\nDieser Maske fehlen Filter, aber sie sieht trotzdem cool aus.</string>
+    <string name="FullFaceMask_Info">Eine Gasmaske ist eine Maske, die den Träger vor dem Einatmen von Luftschadstoffen und giftigen Gasen schützt. Die Maske bildet eine versiegelte Abdeckung über Nase, Mund und Augen.\n\n\nDieser Maske fehlen Filter, aber sie sieht trotzdem cool aus.</string>
     <string name="FullFaceMask_Name">Gasmaske</string>
     <string name="FuryBuff_Info">Die Augen wurden blutrot vor lauter Wut.</string>
     <string name="FuryBuff_Name">Wütend</string>
@@ -1500,9 +1475,7 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="LloidsBeacon_Name">Lloyds Leuchtfeuer</string>
     <string name="LloidsBeacon_Preventing">Die starke magische Aura dieses Ortes hindert dich daran, Lloyds Leuchtfeuer zu benutzen.</string>
     <string name="LloidsBeacon_Return">Lloyd\'s Leutfeuer wurde mit Erfolg an deine momentane Stelle gesetzt, jetzt kannst du jederzeit hierher zurückkehren.</string>
-    <string name="LloidsBeacon_Set">
-
-Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gesetzt.</string>
+    <string name="LloidsBeacon_Set">\n\nDieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gesetzt.</string>
     <string name="Longsword_Gender">masculine</string>
     <string name="Longsword_Info">Diese gewaltige Klinge verursacht aufgrund ihres Gewichts mit jedem Schnitt schweren Schaden.</string>
     <string name="Longsword_Name">Langschwert</string>
@@ -1532,8 +1505,7 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="ManaShieldBuff_Name">Magischer Schild</string>
     <string name="Mana_Cost">Mana Kosten:</string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">Eine OP-Maske dient dazu, Mikroorganismen, die sich in Flüssigkeitströpfchen und Aerosolen befinden, aus Mund und Nase des Trägers abzuhalten.
-\n\nEine Maske zu tragen heißt, dass dir andere nicht egal sind.</string>
+    <string name="MedicineMask_Info">Eine OP-Maske dient dazu, Mikroorganismen, die sich in Flüssigkeitströpfchen und Aerosolen befinden, aus Mund und Nase des Trägers abzuhalten.\n\n\nEine Maske zu tragen heißt, dass dir andere nicht egal sind.</string>
     <string name="MedicineMask_Name">OP-Maske</string>
     <string name="MedicineMask_Obtained">OP-Maske erhalten</string>
     <string name="MeleeWeapon_Info1a">Dieser %1$s ist %2$s Nahkampfwaffe der Stufe %3$d.</string>
@@ -1624,11 +1596,7 @@ Dieses Leuchtfeuer wurde auf irgendwo in der %d . Etage von Remixed Dungeon gese
     <string name="Mods_AuthorEmail">Entwickler Email:</string>
     <string name="Mods_AuthorSite">Entwickler Seite:</string>
     <string name="Mods_CreatedBy">Erstellt von: </string>
-    <string name="Mods_Disclaimer">
-Mods werden von Spielern für Spieler erstellt.\n
-Mods werden manchmal das Spielauf unvorhersehbare oder seltsame Weise verändert, du wurdest gewarnt!\n
-Das NYRDS-Team ist in keiner Weise für den Inhalt, die Qualität oder die Stabilität der Mods verantwortlich.\n
-Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
+    <string name="Mods_Disclaimer">\nMods werden von Spielern für Spieler erstellt.\n\nMods werden manchmal das Spielauf unvorhersehbare oder seltsame Weise verändert, du wurdest gewarnt!\n\nDas NYRDS-Team ist in keiner Weise für den Inhalt, die Qualität oder die Stabilität der Mods verantwortlich.\n\nLade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Mods_RestartRequired">Neustart erforderlich</string>
     <string name="Monk_Defense">pariert</string>
     <string name="Monk_Desc">Diese Mönche sind Fanatiker, die sich dem Schutz der Geheimnisse ihrer Stadt vor allen Fremden verschrieben haben. Sie benutzen keine Rüstung oder Waffen und verlassen sich ausschließlich auf die Kunst des unbewaffneten Kampfes.</string>
@@ -1781,10 +1749,8 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlagueDoctorNPC_Name_Indef">einen Virendoktor</string>
     <string name="PlagueDoctorNPC_Quest_End">Ah, danke, ich hoffe, dass die eine Spur einer Krankheit haben werden. Frühere Beispiele waren absolut harmlos. Also habe ich das für Sie gemacht, während ich auf neue Proben gewartet habe.</string>
     <string name="PlagueDoctorNPC_Quest_Reminder">Bring mir %d Rattenhäute.</string>
-    <string name="PlagueDoctorNPC_Quest_Start_Female">Bah! Kannst du es glauben? Diese Idioten haben noch nicht erkannt, wie gefährlich diese verdammten Abwasserkanäle sind! Wie Wachen und Abenteurer die Stadt vor allem schützen können. Hah! Keine Waffe kann die Ausbreitung der Krankheit verhindern. Aber ich brauche Beweise, kannst du mir helfen? Bring mir %d Rattenhäute, damit ich zusätzliche Tests machen kann.\n
-</string>
-    <string name="PlagueDoctorNPC_Quest_Start_Male">Bah! Kannst du es glauben? Diese Idioten haben noch nicht erkannt, wie gefährlich diese verdammten Abwasserkanäle sind! Wie Wachen und Abenteurer die Stadt vor allem schützen können. Hah! Keine Waffe kann die Ausbreitung der Krankheit verhindern. Aber ich brauche Beweise, kannst du mir helfen? Bring mir %d Rattenhäute, damit ich zusätzliche Tests machen kann.\n
-</string>
+    <string name="PlagueDoctorNPC_Quest_Start_Female">Bah! Kannst du es glauben? Diese Idioten haben noch nicht erkannt, wie gefährlich diese verdammten Abwasserkanäle sind! Wie Wachen und Abenteurer die Stadt vor allem schützen können. Hah! Keine Waffe kann die Ausbreitung der Krankheit verhindern. Aber ich brauche Beweise, kannst du mir helfen? Bring mir %d Rattenhäute, damit ich zusätzliche Tests machen kann.\n\n</string>
+    <string name="PlagueDoctorNPC_Quest_Start_Male">Bah! Kannst du es glauben? Diese Idioten haben noch nicht erkannt, wie gefährlich diese verdammten Abwasserkanäle sind! Wie Wachen und Abenteurer die Stadt vor allem schützen können. Hah! Keine Waffe kann die Ausbreitung der Krankheit verhindern. Aber ich brauche Beweise, kannst du mir helfen? Bring mir %d Rattenhäute, damit ich zusätzliche Tests machen kann.\n\n</string>
     <string name="PlagueDoctorQuest_1_1_Epilogue">Ah, Sie sind zurückgekehrt! _Fünf tote Ratten_, perfekt! Ihre Felle werden für meine Forschung entscheidend sein. Und wie versprochen, für Ihren tapferen Einsatz habe ich Ihnen aus ihren eigenen Fellen diese Rüstung gefertigt. Sie ist mit einem Hauch der Pest versehen, aber keine Sorge! Sie ist kontrolliert, sie schützt! Jetzt gehen Sie! Beschützen Sie die Stadt!</string>
     <string name="PlagueDoctorQuest_1_1_InProgress">Bring mir _fünf tote Ratten_! Jede, die du mir bringst, bringt uns näher an das Verständnis dieser schrecklichen Pest.</string>
     <string name="PlagueDoctorQuest_1_1_Prologue">Achooo!\n Verfluche diese höllische Pest! Sie breitet sich wie ein Lauffeuer durch die Stadt aus, gärt in den Knochen der arglosen Bevölkerung! BAH! Glaubst du, dass diese erbärmlichen Wächter eine Chance gegen diese heimtückische Seuche haben? Du da! Starker, gesunder Exemplar. Vielleicht kannst du mir helfen. Diese schmutzigen Kanal _Ratten_… sie tragen sie, sage ich dir, die Samen der Pestilenz in ihren fauligen kleinen Körpern! Bring mir _fünf_ dieser elenden Kreaturen, _tot_, natürlich! Ihre Felle werden unbezahlbar für meine Forschung sein. Ich werde dir eine wunderbare Rüstung anfertigen, eine Schutzbarriere gegen genau die Pest, von der sie ausgeht!</string>
@@ -2003,8 +1969,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="RawFish_Info">Roher Fisch, essen auf eigene Gefahr</string>
     <string name="RawFish_Name">Roher Fisch</string>
     <string name="RawFish_Taste">Fischig!</string>
-    <string name="RegenerationBuff_Info">Die Funktion zur natürlichen Regeneration ist in einer Buff-Form, um die Dinge zu vereinfachen.
- </string>
+    <string name="RegenerationBuff_Info">Die Funktion zur natürlichen Regeneration ist in einer Buff-Form, um die Dinge zu vereinfachen.\n </string>
     <string name="RegenerationBuff_Name">Natürliche Regeneration</string>
     <string name="RemixedPixelDungeonApp_sendCrash">Unser Spiel ist abgestürtzt... \n Entschuldigung. \nBitte sende uns den Fehler-Bericht, um uns zu helfen den Fehler zu beheben.</string>
     <string name="ResultDescriptions_Bleeding">Ist auf Ebene %d verblutet.</string>
@@ -2298,8 +2263,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="ShootInEye_Name">Augenschuss</string>
     <string name="Shopkeeper_Buy">Wähle den zu kaufenden Gegenstand.</string>
     <string name="Shopkeeper_BuyPrompt">Lass mich dein Inventar sehen.</string>
-    <string name="Shopkeeper_Desc">Dieser dicke Typ sieht eher danach aus als würde er in einer großen Stadt handel treiben als in einem Verließ.
-Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
+    <string name="Shopkeeper_Desc">Dieser dicke Typ sieht eher danach aus als würde er in einer großen Stadt handel treiben als in einem Verließ.\nSeine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="Shopkeeper_Gender">masculine</string>
     <string name="Shopkeeper_Name">Verkäufer</string>
     <string name="Shopkeeper_Name_Dat">einem Verkäufer</string>
@@ -2472,8 +2436,7 @@ Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="StartScene_Warning">Dein aktueller Spielfortschritt wird gelöscht.</string>
     <string name="StartScene_WinGame">Um »Herausforderungen« freizuschalten, gewinne das Spiel mit einer beliebigen Klasse.</string>
     <string name="StartScene_Yes">Ja, starte ein neues Spiel</string>
-    <string name="Statue_Desc">Während du denkst, dass es wieder nur eine hässliche Statue ist, stellst du fest, dass die Augen rot leuchten.
-Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
+    <string name="Statue_Desc">Während du denkst, dass es wieder nur eine hässliche Statue ist, stellst du fest, dass die Augen rot leuchten.\nDie Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="Statue_Gender">feminine</string>
     <string name="Statue_Name">Lebende Statue</string>
     <string name="Statue_Name_Dat">einer Lebenden Statue</string>
@@ -2541,8 +2504,7 @@ Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="Tengu_Name_Indef">einen Tengu</string>
     <string name="TerrorBuff_Info">Es sieht aus, als hätte jemand große Angst gehabt.</string>
     <string name="TerrorBuff_Name">Verängstigt</string>
-    <string name="Thief_Carries">
-\n\n%1$s trägt ein  _%2$s_. Wahrscheinlich gestolen.</string>
+    <string name="Thief_Carries">\n\n\n%1$s trägt ein  _%2$s_. Wahrscheinlich gestolen.</string>
     <string name="Thief_Desc">Die tieferen Ebenen der Gewölbe waren immer ein Versteck für alle möglichen Verbrecher. Nicht alle konnten während ihrer ausgedehnten Aufenthalte im Dunkeln, weit weg vom Tageslicht, einen klaren Verstand bewahren. Vor langer Zeit vergaßen diese verrückten Diebe und Banditen, wer sie sind und warum sie stehlen.</string>
     <string name="Thief_Gender">masculine</string>
     <string name="Thief_Name">Verrückter Dieb</string>
@@ -2658,13 +2620,11 @@ Die Statue ist aus Stein während das _{0}_ echt aussieht.</string>
     <string name="VkPlayLink_waiting">Warten auf VK-ID-Anmeldung. Schließen Sie sie im Browser ab; dieses Fenster aktualisiert sich automatisch.</string>
     <string name="WandHolster_Info">Dieser schmale Behälter ist aus Leder von einem exotischen Tier. Er erlaubt es dir %d Zauberstäbe zu tragen.</string>
     <string name="WandHolster_Name">Stabtasche</string>
-    <string name="WandMaker_Berry1">Oh was für eine angenehme Überraschung eine so anständige Person an so einem Ort zu treffen.
-Ich bin hier weil ich eine seltene Zutat suche: einen _Faulbeerensamen_. Da ich mich der Kunst des Zaubern bediene, kann ich mich zwar gegen die Monster verteidigen, würde mich aber ganz schnell verlaufen. Das ist echt beschämend. Vielleicht könntest du mir ja helfen. Ich würde liebend gerne diesen Dienst mit meinem besten Zauberstab vergüten.</string>
+    <string name="WandMaker_Berry1">Oh was für eine angenehme Überraschung eine so anständige Person an so einem Ort zu treffen.\nIch bin hier weil ich eine seltene Zutat suche: einen _Faulbeerensamen_. Da ich mich der Kunst des Zaubern bediene, kann ich mich zwar gegen die Monster verteidigen, würde mich aber ganz schnell verlaufen. Das ist echt beschämend. Vielleicht könntest du mir ja helfen. Ich würde liebend gerne diesen Dienst mit meinem besten Zauberstab vergüten.</string>
     <string name="WandMaker_Berry2">Hattest du Glück mit den Faulbeerensamen, %s? Nein? Kein Problem, ich habs nicht eilig.</string>
     <string name="WandMaker_Defense">absorbiert</string>
     <string name="WandMaker_Desc">Dieser alte aber kräftige Gentleman schaut leicht verstört aus. Er wird durch ein magisches Schild beschützt.</string>
-    <string name="WandMaker_Dust1">Oh was für eine angenehme Überraschung eine so anständige Person an so einem Ort zu treffen.
-Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Überresten von Skelletten auffindbar von denen es hier eine Menge gibt. Da ich mich der Kunst des Zaubern bediene, kann ich mich zwar gegen die Monster verteidigen, würde mich aber ganz schnell verlaufen. Das ist echt beschämend. Vielleicht könntest du mir ja helfen. Ich würde liebend gerne diesen Dienst mit meinem besten Zauberstab vergüten.</string>
+    <string name="WandMaker_Dust1">Oh was für eine angenehme Überraschung eine so anständige Person an so einem Ort zu treffen.\nIch bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Überresten von Skelletten auffindbar von denen es hier eine Menge gibt. Da ich mich der Kunst des Zaubern bediene, kann ich mich zwar gegen die Monster verteidigen, würde mich aber ganz schnell verlaufen. Das ist echt beschämend. Vielleicht könntest du mir ja helfen. Ich würde liebend gerne diesen Dienst mit meinem besten Zauberstab vergüten.</string>
     <string name="WandMaker_Dust2">Hattest du Glück mit dem Leichenstaub, %s? Knochenhaufen sind der offensichtlichste Ort zum Nachschauen.</string>
     <string name="WandMaker_Gender">masculine</string>
     <string name="WandMaker_Name">alter Zauberstabmacher</string>
@@ -3071,8 +3031,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndStory_Metropolis">Die Metropole der Zwerge war einst einer der größten Zwergenstadtstaaten. In ihrer Glanzzeit schaffte es die mechanisierte Zwergenarmee die Invasion der alten Götter mit ihrer Dämonenschar abzuwehren. Doch man erzählt sich auch, dass die wiederkehrenden Krieger den Samen der Korruption in sich trugen und dass der Sieg der Anfang des Endes für das gesamte unterirdische Königreich war.</string>
     <string name="WndStory_Prision">Vor vielen Jahren wurde hier für die gefährlichsten Verbrecher ein unterirdisches Gefängnis gebaut. Zu der Zeit schien es wie eine sehr kluge Idee, denn dieser Ort war wirklich sehr schwer zu entkommen. Doch bald fing es an, von unten her dunkles Miasma zu durchdringen, Gefangene und Wächter zu töten. Schließlich wurde das Gefängnis verlassen, obwohl einige Sträflinge hier eingesperrt waren.</string>
     <string name="WndStory_Sewers">Der Dungeon liegt direkt unter der Stadt, die oberen Ebenen bilden sozusagen das Abwassersystem der Stadt. Daher sollten sie nicht allzu schwer sein. Keiner nennt sie einen sicheren Platz, aber du wirst hier nicht gegen mächtige Magie kämpfen müssen.</string>
-    <string name="WndStory_Spiders">Vor vielen, vielen Jahren gab es eine reichhaltige Mine, voll mit magischen Steinen. Aber als die Mineral-Minen erschöpft waren verliessen die Minenarbeiter die Mine und hinterließen ein weites Netzwerk an Tunneln.
-Irgendwann nisteten sich Spinnen ein. Aber selbst diese gefährlichen Kreaturen, lauernd in der Dunkelheit, waren nicht genug um die Mutigen und Wahnsinnigen davon abzuhalten, sehensüchtig nach den Schätzen zu suchen, die hier vielleicht zu finden sind. Für die Größe der Gefahr gibt es immer eine große Menge an Gerüchten über magische Artefakte. Vor langer Zeit wanderte mal eine böse Hexe in die Tunnel, um vor Hexenjägern zu flüchten. Die Abergläubischen wagten es nicht in die Dunkelheit zu treten. Also warteten sie. Aber niemand hat sie je wieder gesehen. Vielleicht hat die Hexe einen Weg raus gefunden, vielleicht hat sie sich an den Wachen vorbeigeschliechen... Oder sie starb, umgeben vom Rascheln der Kreaturen in der Dunkelheit.</string>
+    <string name="WndStory_Spiders">Vor vielen, vielen Jahren gab es eine reichhaltige Mine, voll mit magischen Steinen. Aber als die Mineral-Minen erschöpft waren verliessen die Minenarbeiter die Mine und hinterließen ein weites Netzwerk an Tunneln.\nIrgendwann nisteten sich Spinnen ein. Aber selbst diese gefährlichen Kreaturen, lauernd in der Dunkelheit, waren nicht genug um die Mutigen und Wahnsinnigen davon abzuhalten, sehensüchtig nach den Schätzen zu suchen, die hier vielleicht zu finden sind. Für die Größe der Gefahr gibt es immer eine große Menge an Gerüchten über magische Artefakte. Vor langer Zeit wanderte mal eine böse Hexe in die Tunnel, um vor Hexenjägern zu flüchten. Die Abergläubischen wagten es nicht in die Dunkelheit zu treten. Also warteten sie. Aber niemand hat sie je wieder gesehen. Vielleicht hat die Hexe einen Weg raus gefunden, vielleicht hat sie sich an den Wachen vorbeigeschliechen... Oder sie starb, umgeben vom Rascheln der Kreaturen in der Dunkelheit.</string>
     <string name="WndTilesKind_ClassicLook">Klassischer Look</string>
     <string name="WndTilesKind_NewLook">Neues Aussehen</string>
     <string name="WndTilesKind_Title">Nur noch eine Kleinigkeit:</string>
@@ -3118,8 +3077,7 @@ Irgendwann nisteten sich Spinnen ein. Aber selbst diese gefährlichen Kreaturen,
     <string name="Worm_Name_Dat">einem Wurm</string>
     <string name="Worm_Name_Indef">einen Wurm</string>
     <string name="Wraith_Defense">ausgewichen</string>
-    <string name="Wraith_Desc">Ein Geist ist eine rachsüchtige Seele eines Sünders, dessen Grab oder Ruhestätte gestört worden ist.
-Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer gewöhnlichen Waffe zu treffen.</string>
+    <string name="Wraith_Desc">Ein Geist ist eine rachsüchtige Seele eines Sünders, dessen Grab oder Ruhestätte gestört worden ist.\nDa es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer gewöhnlichen Waffe zu treffen.</string>
     <string name="Wraith_Gender">masculine</string>
     <string name="Wraith_Name">Geist</string>
     <string name="Wraith_Name_Dat">einem Geist</string>

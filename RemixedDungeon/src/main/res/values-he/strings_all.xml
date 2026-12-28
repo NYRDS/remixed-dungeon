@@ -1513,9 +1513,7 @@
     <string name="Worm_Name">תולעת</string>
     <string name="Wraith_Gender">masculine</string>
     <string name="Wraith_Name">רוח רפאים</string>
-    <string name="WrnExperimental_hint">אם העולם המוזר והמעוות הזה קשה מדי עבורך, אנא השבת אפשרויות אלו באמצעות
-מסך התחלה-&gt;אפשרויות-&gt;משחקיות
-והתחל משחק חדש או טען שמירה אחרת.</string>
+    <string name="WrnExperimental_hint">אם העולם המוזר והמעוות הזה קשה מדי עבורך, אנא השבת אפשרויות אלו באמצעות\nמסך התחלה->אפשרויות->משחקיות\nוהתחל משחק חדש או טען שמירה אחרת.</string>
     <string name="WrnExperimental_realtime">מצב זמן אמת הופעל: זה עכשיו רוגלייק בזמן אמת, הקש מהר או תמות.\nרוצה לבדוק מלאי?\nבהצלחה עם זה בזמן שסרטן הביוב בודק את הקרביים שלך.</string>
     <string name="WrnExperimental_title">אפשרויות ניסיוניות הופעלו!</string>
     <string name="Yog_Gender">masculine</string>
