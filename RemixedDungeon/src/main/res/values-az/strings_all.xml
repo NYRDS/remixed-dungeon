@@ -33,6 +33,7 @@
     <string name="Potion_Colors_7">fil sümüyü</string>
     <string name="Potion_Colors_8">kəhrəba rəngi</string>
     <string name="Potion_Colors_9">Barıt rəngi</string>
+    <string name="RingOfAccuracy_Name">İsabet üzüyü</string>
     <string name="RootSpell_Info">Seçilən karakterə onu bir müddət hərəkətsiz saxlayacaq kök salar.</string>
     <string name="RootSpell_Name">Kök</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
@@ -64,6 +65,7 @@
     <string name="town_deco_broken_wall_name">Qırıq divar</string>
     <string name="town_deco_stone_wall_broken_desc">Köhnə daş divar, pis gündədir.</string>
     <string name="town_deco_stone_wall_broken_name">Qırıq divar</string>
+
 
 
 </resources>

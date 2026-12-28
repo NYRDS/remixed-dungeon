@@ -505,6 +505,7 @@
     <string name="PortalExit_Desc_Necropolis">Město Mrtvých</string>
     <string name="PortalGate_Name">Portál</string>
     <string name="Possess_Name">Posednutí</string>
+    <string name="PotionBelt_Name">Opasek na lektvary</string>
     <string name="PotionOfInvisibility_Apply">Vidíš jak ti ruce mizí před očima!</string>
     <string name="PotionOfMana_Info">Tento lektvar obnoví tvou duševní energii</string>
     <string name="PotionOfMana_Name">Lektvar Many</string>
@@ -1007,6 +1008,7 @@
     <string name="town_deco_wooden_drawer_name">Komoda</string>
     <string name="town_deco_wooden_stairs_name">Schody</string>
     <string name="town_table_fortune_name">Stůl</string>
+
 
 
 

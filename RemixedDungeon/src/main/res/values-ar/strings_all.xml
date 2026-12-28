@@ -723,6 +723,7 @@
     <string name="Level_TileDescHighGrass">النباتات الكثيفة تحجب الرؤية.</string>
     <string name="Level_TileDescInactiveTrap">لقد تم تفعيل الفخ من قبل وهو لم يعد خطيراً.</string>
     <string name="Level_TileDescLockedDoor">هذا الباب مغلق، تحتاج إلى مفتاح مطابق لفتحه.</string>
+    <string name="Level_TileDescLockedExit">قضبان ثقيلة تحجب الدرج المؤدي إلى الأسفل.</string>
     <string name="Level_TileDescWell">بئر غامض. يمكنك الشعور بالقوة السحرية المنبعثة منه.</string>
     <string name="Level_TileEmbers">جمرة</string>
     <string name="Level_TileEmptyWell">بئر فارغ</string>
@@ -1167,6 +1168,7 @@
     <string name="Sheep_Desc">هذه خروف سحري. ما الذي يجعله سحرياً؟ لا يمكنك قتله. سيبقى في مكانه حتى يختفي سحرياً، بينما يمضغ الطعام بنظرة خالية.</string>
     <string name="Sheep_Gender">feminine</string>
     <string name="Sheep_Name">خروف</string>
+    <string name="ShieldBuffNotReady_Name">الدرع غير جاهز</string>
     <string name="ShieldBuffReady_Info">درعك جاهز لمنع الهجوم القادم.</string>
     <string name="ShieldBuffReady_Name">الدرع جاهز</string>
     <string name="ShieldStrTemplate">يجب أن يمتلك حامل الدرع على الأقل {0:#Nlg_StrPoints} لاستخدامه بشكل صحيح.</string>
@@ -1697,6 +1699,8 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
+
 
 
 
