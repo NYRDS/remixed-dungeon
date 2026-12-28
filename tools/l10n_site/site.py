@@ -3475,7 +3475,8 @@ def page_work_quick(store, params, ident=None):
     if ref:
         unit_q += f"&ref={quote(ref)}"
     unit_url = "/unit?" + unit_q
-    skip_link = f' · <a href="{skip_url}">skip</a>' if skip_url else ""
+    skip_link = (f' · <a href="{skip_url}">skip this one</a>'
+                 if skip_url else "")
     body = f"""
 <p class=dim><a href="{full_q}">← full work queue</a> · quick mode: short
 plain strings (up to {QUICK_MAX_EN} chars, no slots) · {total} left in this
