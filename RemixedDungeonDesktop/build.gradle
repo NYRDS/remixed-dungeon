@@ -386,7 +386,7 @@ tasks.register('minimizeJdks') {
             def linkArgs = [
                     "${jdkDownloadDir}/linux/jdk-17.0.14+7/bin/jlink",
                     '--module-path', jmodsDir.absolutePath,
-                    '--add-modules', 'java.base,java.compiler,java.desktop,java.scripting,java.sql,jdk.unsupported,jdk.crypto.ec',
+                    '--add-modules', 'java.base,java.compiler,java.desktop,java.scripting,java.sql,jdk.unsupported,jdk.crypto.ec,jdk.jcmd',
                     '--output', minimizedJdkDir,
                     '--no-header-files',
                     '--no-man-pages'
