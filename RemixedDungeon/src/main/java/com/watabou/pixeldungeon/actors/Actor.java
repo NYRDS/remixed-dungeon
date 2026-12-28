@@ -107,7 +107,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             }
         }
         time += d_t;
-        if (added) {
+        if (all.contains(this)) {
             pushTurnEntry(this);
         }
         spendEma = (1 - SPEND_EMA_ALPHA) * spendEma + SPEND_EMA_ALPHA * d_t;
@@ -241,7 +241,7 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
     public void postpone(float d_t) {
         if (time < now + d_t) {
             time = now + d_t;
-            if (added) {
+            if (all.contains(this)) {
                 pushTurnEntry(this);
             }
         }
@@ -705,7 +705,9 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             while (!turnQueue.isEmpty()) {
                 QueueEntry head = turnQueue.peek();
                 Actor actor = head.actor;
-                if (actor.added && actor.time == head.time) {
+                // membership, not the added flag: buffs ride in `all` with
+                // added=false on some restore paths and still take turns
+                if (all.contains(actor) && actor.time == head.time) {
                     // sprite catch-up for the actor about to act (was done for
                     // every actor on every scheduler call)
                     actor.useCell();
