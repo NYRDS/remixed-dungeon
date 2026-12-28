@@ -346,6 +346,11 @@ def _fmt_printf(specs):
                      for i, t in specs) or "-"
 
 
+def _fmt_slots(sig):
+    return ", ".join("{" + str(i) + (":" + r if r else "") + "}"
+                     for i, r in sig) or "-"
+
+
 def format_signature_checks(rep, key, value, en_value):
     """The format-signature comparison vs EN (D2): printf vs slot template
     and placeholder loss/type drift are independent of timestamps, so an
@@ -358,7 +363,7 @@ def format_signature_checks(rep, key, value, en_value):
         rep.error("format_signature",
                   f"'{key}' is a slot template in the source, but the value "
                   f"carries printf placeholder(s) {_fmt_printf(new_pf)} - keep "
-                  f"the source template slots {nlg_keys.slot_signature(en_value)}")
+                  f"the source template slots {_fmt_slots(nlg_keys.slot_signature(en_value))}")
         return
     if new_tpl and src_pf:
         rep.error("format_signature",
@@ -490,7 +495,7 @@ def structure_checks(rep, key, value, en_value):
     if src_tpl and not new_tpl:
         rep.error("structure",
                   f"'{key}' is a slot template in the source; the value has no "
-                  f"slots. Keep the template slots {nlg_keys.slot_signature(en_value)} "
+                  f"slots. Keep the template slots {_fmt_slots(nlg_keys.slot_signature(en_value))} "
                   f"(slot ORDER is free, roles are not translated)")
     elif new_tpl and not src_tpl:
         rep.error("structure",

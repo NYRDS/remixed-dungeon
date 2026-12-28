@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>l10n.nyrds.net — Mobile QA & UX Report</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.55; color: #222; background: #f7f4ee; margin: 0 auto; max-width: 980px; padding: 28px 20px 60px; }
+  h1 { font-size: 1.9rem; margin: 0 0 .2em; }
+  h2 { margin-top: 2em; border-bottom: 1px solid #d8d2c4; padding-bottom: .25em; }
+  h3 { margin-top: 1.7em; }
+  table { border-collapse: collapse; margin: .8em 0; font-size: .95rem; }
+  th, td { border: 1px solid #c9c3b6; padding: .35em .6em; text-align: left; vertical-align: top; }
+  th { background: #ece6da; }
+  code { background: #ece6da; padding: .08em .3em; border-radius: 3px; font-size: .9em; }
+  pre code { display: block; overflow-x: auto; padding: .6em; }
+  img { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid #bdb6a8; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.08); margin: .5em 0 1.2em; background: #fff; }
+  p:has(img) { margin-bottom: .5em; }
+  a { color: #2a5db0; }
+  blockquote { border-left: 4px solid #b8af9d; margin-left: 0; padding-left: 1em; color: #555; }
+  hr { border: 0; border-top: 1px solid #d8d2c4; margin: 2em 0; }
+  @media (max-width: 640px) { body { padding: 16px 12px 40px; } body { font-size: 15px; } }
+</style>
+</head>
+<body>
+<h1>l10n.nyrds.net — Mobile QA &amp; UX Report</h1>
+<p><strong>Site:</strong> https://l10n.nyrds.net<br />
+<strong>Test date:</strong> 28 December 2026<br />
+<strong>Viewports tested:</strong> 390 × 844 (primary mobile), 320 × 844 (small phone), 844 × 390 (landscape), plus dark-mode rendering<br />
+<strong>Scope:</strong> Public pages and read-only flows: <code>/</code>, <code>/keys</code>, <code>/search</code>, <code>/lang/ru</code>, <code>/lang/ar</code>, <code>/work</code>, <code>/unit</code>, <code>/identity</code>, <code>/my</code>, <code>/review</code>, <code>/glossary</code>, <code>/languages</code>, <code>/activity</code>, <code>/leaderboard</code>, <code>/help</code>, <code>/about</code>, and a 404 URL.<br />
+<strong>Method:</strong> Live mobile-viewport inspection at 390 px, saved-DOM/computed-layout measurements at 320 and 390 px, landscape-width measurements, CSS/contrast analysis, and read-only HTTP timing checks. No account was created and no proposals, votes, or glossary entries were submitted.<br />
+<strong>Report only — no site changes or fixes were applied.</strong></p>
+<hr />
+<h2>Executive summary</h2>
+<p>The site is lightweight and has a solid responsive baseline: <strong>zero horizontal page overflow at 320, 390, and 844 px</strong> across all tested pages, stacked table layouts, a working dark mode, and useful empty/error states. The payload is small (shared ~7.2 KB inline CSS, ~2.5 KB inline JS, no external fonts/images).</p>
+<p>However, mobile usability is significantly held back by:</p>
+<ol>
+<li><strong>Primary language links on the home page are tiny, code-only tap targets</strong> — as small as 8 × 17 px.</li>
+<li><strong>All text inputs use a 13.33 px font and are ~21 px high</strong>, causing iOS Safari to zoom on focus and making forms hard to operate.</li>
+<li><strong>Widespread sub-44 px touch targets</strong>: navigation links, work-queue actions, table links, expanders, checkboxes.</li>
+<li><strong>Identity tokens are submitted with GET</strong>, exposing them in URLs, history, and logs.</li>
+<li><strong>Locale pages set <code>lang</code>/<code>dir</code> on the whole document</strong>, mislabeling English UI for screen readers and mirroring the English UI on the Arabic page.</li>
+<li><strong>Intermittent server delays and hanging responses</strong> (some pages return a full body but keep the connection open &gt;40 s).</li>
+<li><strong>Table sorting is unavailable on phones</strong> because mobile CSS hides the table header row.</li>
+<li><strong>Many form fields lack programmatically associated labels.</strong></li>
+<li><strong>Several light-mode colors fail WCAG contrast</strong>, dark-mode input borders are nearly invisible, and many labels/badges are very small (down to ~10.9 px).</li>
+<li><strong>Very long pages with no mobile pagination/filtering</strong> (up to ~16,000 px tall) and secondary navigation hidden behind a 17 px-tall “more” summary.</li>
+</ol>
+<hr />
+<h2>Screenshot gallery</h2>
+<p>All screenshots are 390 CSS px wide rendered at 2× DPR (780 px wide images). The dark-mode screenshot was captured via forced dark scheme.</p>
+<h3>1. Home — locale list at 390 px</h3>
+<p><img alt="Home page mobile" src="screenshots/01-home-locales.png" /></p>
+<p>The main navigation stacks into several rows. Each locale entry shows a small underlined language code (only the code is a link, 8–48 × 17 px) followed by an unlinked language name and run-on statistics.</p>
+<h3>2. Russian language dashboard at 390 px</h3>
+<p><img alt="Russian dashboard mobile" src="screenshots/02-lang-ru-dashboard.png" /></p>
+<p>The work-queue links (<code>missing</code>, <code>stale</code>, <code>contested</code>, <code>over budget</code>, <code>needs a native speaker</code>) are 17 px-high inline links. Status numbers and metadata are also small.</p>
+<h3>3. Keys inventory and filters at 390 px</h3>
+<p><img alt="Keys filters mobile" src="screenshots/03-keys-filters.png" /></p>
+<p>Filter fields are full-width but only ~21 px high with 13.33 px text. Stacked result rows display via CSS <code>data-label</code> pseudo-elements; the sortable header row is hidden.</p>
+<h3>4. Work queue at 390 px</h3>
+<p><img alt="Work queue mobile" src="screenshots/04-work-queue.png" /></p>
+<p>The filter form works, but inputs/selects are 19–21 px high. Row metadata includes ~10.9 px and ~11.6 px text (<code>plain</code>, <code>136.0px</code>). The “over budget” checkbox is 13 × 13 px.</p>
+<h3>5. Unit page — propose and discussion area at 390 px</h3>
+<p><img alt="Unit propose form mobile" src="screenshots/05-unit-propose.png" /></p>
+<p>The textarea relies on a placeholder only. Controls are narrow and ~21 px high. The page also has a duplicate <code>id="propose"</code> (on both a <code>&lt;div&gt;</code> and an <code>&lt;h2&gt;</code>).</p>
+<h3>6a. Identity page — top at 390 px</h3>
+<p><img alt="Identity page top mobile" src="screenshots/06a-identity-top.png" /></p>
+<p>Plain-text captions (<code>name</code>) are not associated <code>&lt;label&gt;</code> elements; inputs are 21 px high with 13.33 px text.</p>
+<h3>6b. Identity page — token and recovery forms at 390 px</h3>
+<p><img alt="Identity token forms mobile" src="screenshots/06b-identity-token-forms.png" /></p>
+<p>Both token forms use <code>method="get"</code>, placing password/token values in the URL. Recovery inputs are also unlabeled.</p>
+<h3>7. Review page at 390 px</h3>
+<p><img alt="Review page mobile" src="screenshots/07-review-queue.png" /></p>
+<p>Three large stacked tables make this page ~10,772 px tall at 390 px. The “actions” cells are empty when signed out and there is no sign-in hint on this page.</p>
+<h3>8. Arabic dashboard at 390 px — full-page RTL mirroring</h3>
+<p><img alt="Arabic RTL mobile" src="screenshots/08-lang-ar-rtl.png" /></p>
+<p><code>&lt;html lang="ar" dir="rtl"&gt;</code> flips the entire English UI into RTL: navigation, search form, and status text are reversed and right-aligned.</p>
+<h3>9. Search results at 390 px</h3>
+<p><img alt="Search results mobile" src="screenshots/09-search-results.png" /></p>
+<p>Search results stack into a tall single column (~4,288 px for 50 rows). There is a second search form in addition to the header search; inputs are unlabeled and 21 px high.</p>
+<h3>10. Home page — dark mode</h3>
+<p><img alt="Home dark mode mobile" src="screenshots/10-home-dark.png" /></p>
+<p>Dark mode is implemented via <code>prefers-color-scheme</code> and has good text contrast. However, input/button borders against surfaces are very low contrast (1.43:1).</p>
+<hr />
+<h2>Findings by severity</h2>
+<h3>High priority</h3>
+<h4>H1. Homepage language selection uses tiny code-only links</h4>
+<p>Each locale link is rendered as <code>&lt;a href="/lang/ar"&gt;ar&lt;/a&gt; &lt;span class="dim"&gt;Arabic&lt;/span&gt;</code>. The language name is not clickable and the row is not a link. Measured link sizes at 390 px include:</p>
+<table>
+<thead>
+<tr>
+<th>Locale code</th>
+<th style="text-align: right;">Link width × height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>it</code></td>
+<td style="text-align: right;">8 × 17 px</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td style="text-align: right;">9 × 17 px</td>
+</tr>
+<tr>
+<td><code>fr</code></td>
+<td style="text-align: right;">10 × 17 px</td>
+</tr>
+<tr>
+<td><code>ar</code></td>
+<td style="text-align: right;">12 × 17 px</td>
+</tr>
+<tr>
+<td><code>es-rMX</code></td>
+<td style="text-align: right;">47 × 17 px</td>
+</tr>
+</tbody>
+</table>
+<p>This is the primary navigation action on the mobile home page.</p>
+<h4>H2. Inputs are 13.33 px and trigger iOS focus zoom</h4>
+<p>Computed styles across all forms show:</p>
+<ul>
+<li>Text inputs, textareas, and selects: <strong>13.3333 px font</strong>.</li>
+<li>Height: <strong>21 px</strong> for inputs/textareas, <strong>19 px</strong> for selects.</li>
+<li>Submit buttons: <strong>40 px high</strong> (CSS <code>min-height: 40px</code>, <code>min-width: 44px</code>).</li>
+<li>Mobile CSS sets <code>body</code> to 16 px but never sets <code>input, select, textarea { font-size: 16px; }</code>.</li>
+</ul>
+<p>iOS Safari zooms the viewport automatically when focusing a field below 16 px, causing layout jumps on every form interaction. Affected screens include header search, <code>/keys</code>, <code>/work</code>, <code>/search</code>, <code>/identity</code>, <code>/glossary</code>, <code>/languages</code>, and <code>/unit</code>.</p>
+<h4>H3. Widespread undersized touch targets</h4>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Measured size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main nav links</td>
+<td>height 29 px</td>
+</tr>
+<tr>
+<td>“more” <code>&lt;summary&gt;</code></td>
+<td>33 × 17 px</td>
+</tr>
+<tr>
+<td>Opened “more” links</td>
+<td>height 29 px, ~1.6 px vertical spacing</td>
+</tr>
+<tr>
+<td>Homepage locale links</td>
+<td>height 17 px, widths 8–48 px</td>
+</tr>
+<tr>
+<td>Work-queue links on <code>/lang/ru</code></td>
+<td>height 17 px</td>
+</tr>
+<tr>
+<td>Table key links</td>
+<td>height 17 px</td>
+</tr>
+<tr>
+<td>Unit page context expanders</td>
+<td>331 × 16 px</td>
+</tr>
+<tr>
+<td><code>/work</code> checkbox</td>
+<td>13 × 13 px</td>
+</tr>
+<tr>
+<td>Footer links</td>
+<td>~15 px high</td>
+</tr>
+</tbody>
+</table>
+<p>The 1.6 px vertical gaps in the wrapped nav and 16–17 px action links create a high risk of mis-taps on a phone.</p>
+<h4>H4. Identity token submission uses GET</h4>
+<p>On <code>/identity</code>, all identity forms use <code>method="get"</code>:</p>
+<ul>
+<li><code>claim</code> form</li>
+<li><code>token</code> form (<code>type=password</code>)</li>
+<li><code>recover_name</code> + <code>recover_token</code> form (<code>type=password</code>)</li>
+</ul>
+<p>Tokens therefore appear in the address bar, browser history, screenshots, shared links, server/Cloudflare logs, and referrer headers. These forms should use POST. Token fields also lack autocomplete hints.</p>
+<h4>H5. Document language/direction incorrect on locale pages</h4>
+<ul>
+<li><code>/lang/ru</code>, <code>/work?lang=ru</code>, <code>/unit?lang=ru</code> set <code>&lt;html lang="ru"&gt;</code> while the entire UI is still English → screen readers pronounce English UI as Russian.</li>
+<li><code>/lang/ar</code> sets <code>&lt;html lang="ar" dir="rtl"&gt;</code> → the whole English navigation and form layout mirrors to RTL (see screenshot 08).</li>
+<li>Translated strings in table/search results (e.g., Arabic/Russian rows on <code>/search</code>) do not have per-element <code>lang</code> attributes.</li>
+</ul>
+<h4>H6. Intermittent server delays and hanging responses</h4>
+<p>Observed on 28 December 2026:</p>
+<ul>
+<li>Some full responses never complete within 40 s:</li>
+<li><code>/</code> — HTTP 200, TTFB <strong>2.90 s</strong>, 20,508 bytes received, curl timed out at <strong>40.0 s</strong>.</li>
+<li><code>/keys</code> — HTTP 200, TTFB <strong>2.11 s</strong>, 18,701 bytes received, timed out at <strong>40.0 s</strong>.</li>
+<li><code>/review</code> — HTTP 200, TTFB <strong>9.29 s</strong>, 20,070 bytes received, timed out at <strong>40.0 s</strong>.</li>
+<li>Other pages completed normally:</li>
+<li><code>/work?lang=ru&amp;status=missing</code> — 2.57 s</li>
+<li><code>/unit?key=Char_Hit_m&amp;lang=ru</code> — 1.32 s</li>
+<li>Earlier successful requests ranged from <strong>0.5 s to 13.5 s</strong>; several browser navigations produced blank documents and required reload.</li>
+<li>A batch of 16 parallel fetches had <strong>10 timeouts at 7 s</strong>.</li>
+</ul>
+<p>Payloads are small; this is server/edge reliability rather than page weight.</p>
+<hr />
+<h3>Medium priority</h3>
+<h4>M1. Sorting is hidden on mobile</h4>
+<p>The sorting script attaches handlers and <code>role="button"</code>/<code>tabindex="0"</code> to <code>&lt;th&gt;</code> elements. Mobile CSS hides the entire header row:</p>
+<pre><code class="language-css">table.stack tr:first-child { display: none; }
+</code></pre>
+<p>Measured <code>thVisible: false</code> on <code>/</code>, <code>/keys</code>, <code>/work</code>, <code>/lang/ru</code>, <code>/lang/ar</code>, <code>/activity</code>, <code>/review</code>, <code>/identity</code>, and <code>/search</code>. Mobile users cannot sort any of these tables. The missing header row also drops semantic table headers; stacked cells rely on CSS <code>::before</code> content, which assistive technology does not reliably expose as headers.</p>
+<p>In landscape (844 × 390), the desktop table header reappears but is only 24 px high — still a small touch target.</p>
+<h4>M2. Missing programmatically associated labels</h4>
+<p>Fields with no <code>&lt;label&gt;</code>, <code>aria-label</code>, or <code>aria-labelledby</code> (even if visually labeled nearby or placeholder-labeled):</p>
+<ul>
+<li>Header search <code>q</code> on every page (placeholder only)</li>
+<li><code>/keys</code>: <code>q</code>, <code>lang</code>, <code>family</code></li>
+<li><code>/work</code>: <code>lang</code>, <code>status</code>, <code>ref</code>, <code>family</code>, <code>key</code></li>
+<li><code>/search</code>: body <code>q</code>, <code>lang</code></li>
+<li><code>/identity</code>: <code>claim</code>, <code>token</code>, <code>recover_name</code>, <code>recover_token</code></li>
+<li><code>/unit</code>: <code>preview</code> textarea, <code>ctext</code> discussion field</li>
+</ul>
+<p>Glossary and language request forms mostly wrap inputs in <code>&lt;label&gt;</code> correctly. Submit buttons with <code>value</code> are omitted here because their value forms an accessible name.</p>
+<h4>M3. Color contrast failures</h4>
+<p><strong>Light mode</strong> (body <code>#f7f4ee</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th style="text-align: right;">Ratio</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.dim</code> <code>#777</code></td>
+<td style="text-align: right;"><strong>4.08:1</strong></td>
+<td>Below 4.5:1 AA normal text</td>
+</tr>
+<tr>
+<td><code>.ok</code> <code>#228822</code></td>
+<td style="text-align: right;"><strong>4.15:1</strong></td>
+<td>Below 4.5:1</td>
+</tr>
+<tr>
+<td><code>.warn</code> <code>#bb6600</code></td>
+<td style="text-align: right;"><strong>3.82:1</strong></td>
+<td>Below 4.5:1</td>
+</tr>
+<tr>
+<td>Context summary <code>#8b95a3</code></td>
+<td style="text-align: right;"><strong>2.76:1</strong></td>
+<td>Far below AA</td>
+</tr>
+<tr>
+<td>Badge border <code>#9999aa</code></td>
+<td style="text-align: right;"><strong>2.55:1</strong></td>
+<td>Below 3:1 UI contrast</td>
+</tr>
+</tbody>
+</table>
+<p>Many of these appear at 0.8–0.92 em (~12.8–14.7 px), where 4.5:1 is required. <code>.err</code> (4.68:1), links (5.09:1), <code>.rt</code> (5.13:1), <code>.en</code> (6.79:1), and body text (14.49:1) pass.</p>
+<p><strong>Dark mode:</strong></p>
+<ul>
+<li>Text contrast is strong: body 13.54:1, links 9.53:1, metadata 7.87:1.</li>
+<li>Input/button border <code>#3a3f45</code> vs input background <code>#22262a</code> is <strong>1.43:1</strong>; vs body background <strong>1.64:1</strong>. Boundaries of controls are barely visible (3:1 required for UI components).</li>
+</ul>
+<h4>M4. Very small metadata text</h4>
+<ul>
+<li><code>/work</code> computed <strong>10.88 px</strong> for <code>plain</code> badges and <strong>11.56 px</strong> for pixel-width values.</li>
+<li>Count of elements below 14 px at 390 px: <code>/review</code> 62, <code>/keys</code> 52, <code>/unit</code> 29, <code>/help</code> 16, <code>/work</code> 14, <code>/lang/ar</code> 7, <code>/lang/ru</code> 5.</li>
+<li>Stacked table labels are ~12.8 px; <code>.rt</code> metadata is ~13.6 px.</li>
+</ul>
+<h4>M5. Extremely long pages with no mobile pagination or in-page filter</h4>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th style="text-align: right;">Scroll height at 390 px</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/activity</code> (100 rows × 6 stacked cells)</td>
+<td style="text-align: right;"><strong>16,005 px</strong></td>
+</tr>
+<tr>
+<td><code>/review</code> (3 stacked tables: 6/31/51 rows)</td>
+<td style="text-align: right;"><strong>10,772 px</strong></td>
+</tr>
+<tr>
+<td><code>/keys</code> (51 rows)</td>
+<td style="text-align: right;"><strong>8,391 px</strong></td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td style="text-align: right;"><strong>7,317 px</strong></td>
+</tr>
+<tr>
+<td><code>/search</code> (50 rows)</td>
+<td style="text-align: right;"><strong>4,288 px</strong></td>
+</tr>
+<tr>
+<td><code>/</code> (35 locales)</td>
+<td style="text-align: right;"><strong>2,679 px</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>/activity</code>, <code>/review</code>, and <code>/search</code> have no filter or pagination controls on mobile. The navigation is not sticky, there is no back-to-top control, and secondary navigation is hidden behind the 17 px “more” summary. Users must scroll thousands of pixels to search or switch sections.</p>
+<h4>M6. Unit page markup and density issues</h4>
+<ul>
+<li><strong>Duplicate <code>id="propose"</code></strong> on <code>&lt;div id=propose&gt;</code> and <code>&lt;h2 id=propose&gt;</code> — invalid HTML and ambiguous anchor behavior.</li>
+<li>GitHub source links show full long Java paths wrapping 2–3 lines at 390 px; functional but cluttered. They do include <code>target="_blank" rel="noopener"</code>.</li>
+<li>Source/reference table (<code>table.src</code>) is not stacked on mobile; at 320 px its header cell becomes 133 px tall because the adjacent explanation wraps heavily.</li>
+<li>Translation “check” validation shows useful errors (e.g., slot-template mismatch), but wording is technical for non-developer translators.</li>
+</ul>
+<h4>M7. Identity UX gaps</h4>
+<ul>
+<li>Claim-name rules (<code>[A-Za-z0-9_-]{1,32}</code>) are enforced by <code>pattern</code> but not shown as inline help before submitting.</li>
+<li>No autocomplete hints on claim/token inputs.</li>
+<li><code>/review</code> shows empty “actions” columns when signed out without the explanation that <code>/my</code> provides.</li>
+</ul>
+<hr />
+<h3>Low priority / polish</h3>
+<ul>
+<li><code>/favicon.ico</code> returns <strong>404</strong>; no site icon in browser tabs.</li>
+<li>No <code>theme-color</code> meta or web app manifest for mobile browser chrome.</li>
+<li>No active-navigation indicator (<code>aria-current</code>/class).</li>
+<li>No <code>&lt;main&gt;</code> landmark or skip link; navigation comes first in DOM order on every page.</li>
+<li><code>/search</code> has two search forms (header + body).</li>
+<li>Interface is English-only across 35 locale workspaces.</li>
+<li>External GitHub links open in a new tab (good), but long path labels reduce scannability.</li>
+</ul>
+<hr />
+<h2>What works well</h2>
+<ul>
+<li><strong>Zero horizontal page overflow</strong> at 320, 390, or 844 px across all tested pages. Long code/pre blocks scroll inside their own containers; URLs wrap.</li>
+<li><strong>Responsive stacked tables</strong> on ≤640 px work structurally; homepage locale stats compress into a compact layout.</li>
+<li><strong>Viewport meta is present everywhere</strong>: <code>width=device-width,initial-scale=1</code>, with no <code>maximum-scale</code>/<code>user-scalable=no</code> — pinch-zoom remains allowed.</li>
+<li><strong>Dark mode</strong> is implemented via <code>prefers-color-scheme</code>; text contrast is strong (input borders are the exception).</li>
+<li><strong>Helpful empty/error states</strong>: 404 page has recovery links; empty search shows “nothing found — try the …”; glossary explains its empty state; <code>/my</code> explains sign-in.</li>
+<li><strong>Validation exists</strong>: translation check reports errors and explains that a passing check reveals Submit.</li>
+<li><strong>Lightweight payload</strong>: ~7.2 KB shared inline CSS, ~2.5 KB inline JS, no external fonts/images; pages ~5–22 KB (review/activity ~38–43 KB).</li>
+<li><strong>Good input attributes where present</strong>: <code>enterkeyhint=search</code> on header search; <code>enterkeyhint=go</code>, <code>autocapitalize=off</code>, <code>autocorrect=off</code>, <code>spellcheck=false</code> on claim; <code>enterkeyhint=done</code> on the translation textarea.</li>
+<li><strong><code>details.more</code> navigation works without JavaScript</strong> and stays within 371 px/320 px widths.</li>
+</ul>
+<hr />
+<h2>Recommended fix order (for whoever implements the fixes)</h2>
+<ol>
+<li>Make the whole locale row/language name tappable; ensure touch targets ≥44 × 44 px.</li>
+<li>Set form control font-size ≥16 px (prevents iOS zoom) and enlarge input/checkbox/summary hit areas.</li>
+<li>Change identity token/recovery forms to POST; add visible name-rule hints and autocomplete attributes.</li>
+<li>Correct <code>lang</code>/<code>dir</code> scoping and add per-element <code>lang</code> attributes for translated strings.</li>
+<li>Investigate and stabilize server response completion/connection handling (stalls &gt;40 s).</li>
+<li>Restore mobile sorting via visible controls and preserve accessible table headers.</li>
+<li>Add proper <code>&lt;label&gt;</code> associations; fix contrast and small metadata typography.</li>
+<li>Improve navigation on long pages (pagination/filter/sticky or back-to-top) and add small polish (favicon, theme-color/manifest, active nav, main landmark).</li>
+</ol>
+<hr />
+<h2>Test coverage summary</h2>
+<p><strong>Pages verified:</strong> <code>/</code>, <code>/keys</code>, <code>/search?q=button</code>, <code>/search?q=zzzzzzqqq</code> (empty), <code>/lang/ru</code>, <code>/lang/ar</code>, <code>/work?lang=ru&amp;status=missing</code>, <code>/unit?key=Char_Hit_m&amp;lang=ru</code> (including check-form validation response), <code>/identity</code>, <code>/my</code>, <code>/review</code>, <code>/glossary</code>, <code>/languages</code>, <code>/activity</code>, <code>/leaderboard</code>, <code>/help</code>, <code>/about</code>, <code>/nope</code> (404).</p>
+<p><strong>Responsive checks:</strong> 320 and 390 px widths across all listed pages; 844 × 390 landscape for home, keys, activity, review, work, unit, identity, languages; no horizontal overflow found. Desktop/landscape sorting headers are visible at 24 px height; mobile stacked headers are hidden.</p>
+<p><strong>Read-only confirmation:</strong> No account claimed, no token entered, no vote or translation submitted, and no site files changed. Screenshots were rendered from pages downloaded from the live site for deterministic mobile capture.</p>
+</body>
+</html>

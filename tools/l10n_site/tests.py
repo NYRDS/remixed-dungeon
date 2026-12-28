@@ -353,6 +353,9 @@ def main():
         check("unit page shows context + link",
               '<details class=ctx>' in body and f"/blob/{head}/" in body
               and "<mark>TXT(R.string.AC_Kick);</mark>" in body, body[:100])
+        check("mobile QA: source link label is short, full path in title",
+              'title="RemixedDungeon/src/main/java/Game.java:4"' in body
+              and '<code>Game.java:4</code>' in body)
         st, _, body = get(port, "/unit", {"key": "Rat_Gender", "lang": "de"})
         check("unit page explains the convention",
               "every entity of this family gets this string the same way" in body
@@ -1045,8 +1048,9 @@ def main():
                                       cookie_hdr)
         check("cookie identity: submit button appears", "Submit" in body and
               "method=post" in body, "no submit button")
+        html_body = body.split("</style>", 1)[-1]
         check("mobile M8: cookie session hides the token password field",
-              "type=password" not in body, body[:200])
+              "type=password" not in html_body, html_body[:200])
 
         # 3. a passing check renders the POST submit form; a plain POST stores
         post_body = urllib.parse.urlencode({
@@ -1296,7 +1300,7 @@ def main():
               "json" in hd.get("Content-Type", "") and "pending" in json.loads(body))
 
         # activity feed + rss
-        st, _, body = get(port, "/activity")
+        st, _, body = get(port, "/activity", {"limit": "100"})
         check("activity page", st == 200 and "challenge_won" in body)
         st, _, body = get(port, "/activity", {"format": "rss"})
         check("rss", st == 200 and "<rss" in body)
@@ -1637,7 +1641,7 @@ def main():
               and "addEventListener" in body and "<table" in body)
         check("mobile M4: secondary nav collapses into details",
               '<details class=more><summary>more</summary>' in body
-              and '<a href=/>locales</a>' in body)
+              and '<a href=/ aria-current=page>locales</a>' in body)
         check("mobile M7: dark color scheme block",
               "prefers-color-scheme: dark" in body)
         check("mobile M9: overflow tables carry a scroll hint",
@@ -1648,6 +1652,115 @@ def main():
         st, _, body = get(port, "/lang/de")
         check("dashboard: family rows link to the guide",
               st == 200 and 'href=/help#family-' in body)
+
+        # ---- mobile QA fixes 2026-12-28 (except token GET, by design) ----
+        st, _, body = get(port, "/")
+        check("mobile QA: locale link wraps code and name with 44px row target",
+              '<a href=/lang/en><code>en</code> <span class=dim>English</span></a>' in body
+              and "table.stack.loc td:first-child a{display:flex;align-items:center;gap:.35em;min-height:44px" in body,
+              body[:200])
+        check("mobile QA: inputs are 16px/44px and touch targets enlarged",
+              "input:not([type=checkbox]):not([type=radio]), select, textarea{font-size:16px;min-height:44px" in body
+              and "button, input[type=submit]{min-height:44px" in body
+              and "nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px" in body
+              and "details.more summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px" in body
+              and "details.ctx summary{display:flex;align-items:center;min-height:44px" in body
+              and "input[type=checkbox]{width:20px;height:20px}" in body,
+              "missing mobile CSS rule")
+        check("mobile QA: contrast palette and nested metadata sizes fixed",
+              ".dim{color:#5f6670}" in body and ".ok{color:#1b6b1b}" in body
+              and ".warn{color:#8a4c00}" in body
+              and ".badge{display:inline-block;border:1px solid #6b7480" in body
+              and ".rt{font-size:.9em;color:#667}" in body
+              and ".rt .rt,.rt .badge{font-size:1em}" in body
+              and "input,textarea,select,button{background:#22262a;color:#e8e2d6;border:1px solid #707b86}" in body)
+        check("mobile QA: labels, skip link, main landmark, active nav",
+              '<label class=sr-only for=site-search>search keys and text</label>' in body
+              and '<a class=skip-link href=#main>skip to content</a>' in body
+              and '<main id=main>' in body and 'id=toTop' in body
+              and 'rel=icon' in body and 'rel=manifest' in body
+              and 'name=theme-color' in body)
+        check("mobile QA: sorted tables carry a mobile sortbar and DOM labels",
+              "sortbar" in body and "cell-label" in body
+              and "updateSortBar" in body)
+
+        st, _, body = get(port, "/work?lang=de&status=missing")
+        check("mobile QA: filter fields are labelled",
+              "<label>lang <input name=lang" in body
+              and "<label>status <select name=status>" in body
+              and "<label class=check><input type=checkbox name=over_budget" in body)
+        check("mobile QA: stacked cells keep visible labels in the DOM",
+              '<span class=cell-label>English: </span>' in body
+              and 'data-label="English"' in body)
+
+        st, _, body = get(port, "/keys?lang=de&limit=1")
+        check("mobile QA: keys filter labels and top/bottom pagers",
+              "<label>search key <input name=q" in body
+              and "<label>lang <input name=lang" in body
+              and "<label>family <select name=family>" in body
+              and body.count("class=pager") >= 2 and "pages:" in body)
+
+        st, _, body = get(port, "/search", {"q": "e", "limit": "1"})
+        check("mobile QA: search page has one labelled form and paginates",
+              body.count("action=/search") == 1
+              and "<label>search <input name=q" in body
+              and "<label>lang <input name=lang" in body
+              and "class=pager" in body)
+
+        st, _, body = get(port, "/activity", {"limit": "5"})
+        check("mobile QA: activity page paginates",
+              "class=pager" in body and "pages:" in body and "next" in body
+              and "total" in body)
+
+        st, _, body = get(port, "/identity")
+        check("mobile QA: identity labels, hint, and GET flow kept by design",
+              "<label>name <input name=claim" in body
+              and "<label>token <input name=token" in body
+              and "<label>recovery token <input name=recover_token" in body
+              and "Name rules: 1-32" in body
+              and "method=get action=/identity" in body)
+
+        st, _, body = get(port, "/unit?key=Char_Hit&lang=de")
+        check("mobile QA: locale content marked, UI shell stays en/ltr",
+              '<html lang=en dir=ltr>' in body and 'lang="de" dir="ltr"' in body)
+        check("mobile QA: unique propose anchor and accessible unit fields",
+              body.count("id=propose") == 1 and "<div id=propose>" in body
+              and "for=translation-input" in body
+              and "for=ctext" in body)
+        st, _, body = get(port, "/unit", {
+            "key": "Char_Hit", "lang": "de", "preview": "ohne slots"})
+        check("mobile QA: slot validation names braces, not Python tuples",
+              "{0}, {1:obj}" in body and "((0," not in body,
+              body[body.find("slot template"):body.find("slot template") + 180])
+
+        st, _, body = get(port, "/review")
+        check("mobile QA: signed-out review explains maintainer actions",
+              "maintainers" in body and "sign in" in body)
+
+        st, hd, body = get(port, "/favicon.svg")
+        check("polish: favicon route",
+              st == 200 and "svg" in hd.get("Content-Type", "") and "<svg" in body)
+        st, _, body = get(port, "/favicon.ico")
+        check("polish: /favicon.ico no longer 404", st == 200)
+        st, hd, body = get(port, "/manifest.webmanifest")
+        check("polish: manifest route",
+              st == 200 and "manifest" in hd.get("Content-Type", "")
+              and "Remixed Dungeon l10n" in body)
+
+        req_gz = urllib.request.Request(
+            f"http://127.0.0.1:{port}/",
+            headers={"Accept-Encoding": "gzip"})
+        with urllib.request.urlopen(req_gz, timeout=10) as rg:
+            gz_body = rg.read()
+            gz_enc = rg.headers.get("Content-Encoding", "")
+        gz_ok = False
+        if gz_enc == "gzip":
+            try:
+                gz_ok = b"<html" in gzip.decompress(gz_body)
+            except Exception:
+                gz_ok = False
+        check("server: gzip response when the client accepts gzip",
+              gz_ok, (gz_enc, len(gz_body)))
 
         # ---- qa round 14: the verification fixes ----
         # a seeded identity for this block: humanqa has spent its propose

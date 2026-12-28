@@ -1283,7 +1283,7 @@ def do_moderate(store, params, ident, ip=""):
 
 
 # ---------------------------------------------------------------- review view
-def pending_proposals(store, limit=50):
+def pending_proposals(store, limit=50, offset=0):
     """Variants waiting (status=proposed), newest first, with the author's
     standing - the review's proposal queue (bd wmw3)."""
     rows = store.q(
@@ -1291,7 +1291,7 @@ def pending_proposals(store, limit=50):
         " i.standing AS author_standing"
         " FROM variants v LEFT JOIN identities i ON i.name=v.author"
         " WHERE v.status='proposed' AND v.source='api'"
-        " ORDER BY v.ts DESC LIMIT ?", limit)
+        " ORDER BY v.ts DESC LIMIT ? OFFSET ?", limit, offset)
     wf = width_fn_for(store)
     out = []
     for r in rows:
@@ -1342,8 +1342,13 @@ def do_search(store, params):
     qstr = (params.get("q") or "").strip()
     lang = params.get("lang", "")
     limit = min(int(params.get("limit", 50) or 50), 200)
+    try:
+        offset = max(int(params.get("offset", 0) or 0), 0)
+    except ValueError:
+        raise ApiError(400, "bad_params", "offset is an integer")
     if not qstr:
-        return {"q": qstr, "lang": lang or None, "results": [], "count": 0}
+        return {"q": qstr, "lang": lang or None, "results": [], "count": 0,
+                "total": 0, "limit": limit, "offset": offset}
     if lang and lang not in locale_list(store):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
     # an FTS MATCH query; fall back to LIKE for query syntax that FTS rejects.
@@ -1353,33 +1358,40 @@ def do_search(store, params):
     # strings that carry no such character (qa round 7's broad-match bug)
     fts_q = " ".join('"%s"' % t.replace('"', "") for t in qstr.split())
     rows = []
+    total = 0
+    fts_ok = False
     try:
-        sql = ("SELECT unit, lang, txt, en, status, author FROM search "
-               "WHERE search MATCH ?")
+        where = "WHERE search MATCH ?"
         args = [fts_q]
         if lang:
-            sql += " AND lang=?"
+            where += " AND lang=?"
             args.append(lang)
-        sql += " LIMIT ?"
-        rows = store.q(sql, *args, limit)
+        total = store.q1("SELECT count(*) AS n FROM search " + where,
+                         *args)["n"]
+        sql = ("SELECT unit, lang, txt, en, status, author FROM search "
+               + where + " LIMIT ? OFFSET ?")
+        rows = store.q(sql, *args, limit, offset)
+        fts_ok = True
     except Exception:
         rows = []
-    if not rows:
+        total = 0
+    if not fts_ok or (total == 0 and offset == 0):
         # substring fallback over the materialized FTS rows - the old
         # units/variants/texts join with per-row subselects took 9-18s on a
         # zero-match query (bd walh.3/N2)
         esc_q = (qstr.replace("\\", "\\\\")
                  .replace("%", "\\%").replace("_", "\\_"))
         like = f"%{esc_q}%"
-        sql = ("SELECT unit, lang, txt, en, status, author FROM search WHERE "
-               "(unit LIKE ? ESCAPE '\\' OR txt LIKE ? ESCAPE '\\'"
-               " OR en LIKE ? ESCAPE '\\')")
+        where = ("WHERE (unit LIKE ? ESCAPE '\\' OR txt LIKE ? ESCAPE '\\'"
+                 " OR en LIKE ? ESCAPE '\\')")
         args = [like, like, like]
         if lang:
-            sql += " AND lang=?"
+            where += " AND lang=?"
             args.append(lang)
-        sql += " LIMIT ?"
-        rows = store.q(sql, *args, limit)
+        total = store.q1("SELECT count(*) AS n FROM search " + where,
+                         *args)["n"]
+        rows = store.q("SELECT unit, lang, txt, en, status, author FROM search "
+                       + where + " LIMIT ? OFFSET ?", *args, limit, offset)
     out = []
     for r in rows:
         if r["lang"] == "en" and lang and r["unit"] in \
@@ -1391,6 +1403,7 @@ def do_search(store, params):
                     "author": r["author"] or None})
     # de-dup: EN-only rows collapse when the unit already appears with text
     return {"q": qstr, "lang": lang or None, "count": len(out),
+            "total": total, "limit": limit, "offset": offset,
             "results": out[:limit]}
 
 
@@ -1519,7 +1532,14 @@ def page_search(store, params):
     text; every hit lands on a unit page."""
     qstr = (params.get("q") or "").strip()
     lang = params.get("lang", "") or ""
-    res = do_search(store, params) if qstr else {"results": [], "count": 0}
+    try:
+        limit = max(1, min(int(params.get("limit", 20) or 20), 200))
+        offset = max(int(params.get("offset", 0) or 0), 0)
+    except ValueError:
+        raise ApiError(400, "bad_params", "limit and offset are integers")
+    res = (do_search(store, dict(params, limit=limit, offset=offset))
+           if qstr else {"results": [], "count": 0, "total": 0,
+                         "limit": limit, "offset": offset})
     rows = ""
     for r in res["results"]:
         pend = ""
@@ -1528,20 +1548,26 @@ def page_search(store, params):
                     f"accepted text yet'>pending"
                     f"{': ' + esc(r['author']) if r.get('author') else ''}"
                     f"</span>")
+        rlang = r["lang"]
+        rtl_cls = " class=loc-text" if rlang in RTL_LOCALES else ""
         rows += (f"<tr><td><a href='/unit?key={quote(r['key'])}&lang={esc(r['lang'] if r['lang'] != 'en' else (lang or 'en'))}'>"
                  f"<code>{esc(r['key'])}</code></a></td>"
                  f"<td class=rt>{esc(r['lang'])}</td>"
-                 f"<td>{esc((r['text'] or '')[:160])}{pend}</td></tr>")
+                 f"<td{rtl_cls}{lang_attr(rlang)}>{esc((r['text'] or '')[:160])}{pend}</td></tr>")
     empty = ('<p class=dim>nothing found - try the <a href=/work?lang=%s&status=missing>'
              'work queue</a> or a different word.</p>' % esc(lang or "ru")) \
         if qstr and not res["results"] else ""
-    body = (f"<form method=get action=/search>search <input name=q value=\"{esc(qstr)}\" size=30>"
-            f" lang <input name=lang size=4 value={esc(lang)} placeholder=all>"
+    page_nav = pagination(params, res.get("offset", 0),
+                          res.get("limit", limit), res.get("total", 0))
+    body = (f"<form method=get action=/search>"
+            f"<label>search <input name=q value=\"{esc(qstr)}\" size=30 enterkeyhint=search></label>"
+            f" <label>lang <input name=lang size=4 value={esc(lang)} placeholder=all></label>"
             f" <input type=submit value=go></form>"
             f"<p class=dim>keys, English text and the locale's own text (quoted words "
             f"for a phrase; results open on the unit page).</p>"
-            f"<table><tr><th>key</th><th>lang</th><th>text</th></tr>{rows}</table>{empty}")
-    return page("Search", body, lang=lang or "en")
+            f"{page_nav}<table><tr><th>key</th><th>lang</th><th>text</th></tr>{rows}</table>"
+            f"{empty}{page_nav}")
+    return page("Search", body, lang=lang or "en", hide_search=True)
 
 
 def ensure_search_index(store):
@@ -2088,13 +2114,16 @@ def migrate_usage_ctx(store, conn=None):
 
 
 def source_link(store, rel, line):
-    """file:line as a link into the game repo at the indexed commit."""
-    label = f"{rel}:{line}"
+    """file:line as a link into the game repo at the indexed commit; the
+    visible label stays short on phones, the full path is in the title."""
+    full = f"{rel}:{line}"
+    short = f"{os.path.basename(rel)}:{line}"
     sha = usage_commit(store)
     if not sha or rel.startswith("/") or ".." in rel:
-        return f"<code>{esc(label)}</code>"
+        return f'<code title="{esc(full)}">{esc(short)}</code>'
     return (f'<a href="{SOURCE_REPO}/blob/{esc(sha)}/{esc(rel)}#L{int(line)}" '
-            f'target=_blank rel=noopener><code>{esc(label)}</code></a>')
+            f'target=_blank rel=noopener title="{esc(full)}">'
+            f'<code>{esc(short)}</code></a>')
 
 
 ENTITY_SUFFIX = re.compile(r"_(Name_Objective|Name_Gen|Name|Desc|Info\d*|Gender|Txt)$")
@@ -2619,9 +2648,16 @@ def do_history(store, params):
 def do_activity(store, params):
     since = int(params.get("since", 0) or 0)
     limit = min(int(params.get("limit", 100) or 100), 500)
-    rows = store.q("SELECT * FROM events WHERE id>? ORDER BY id DESC LIMIT ?",
-                   since, limit)
-    return {"events": [dict(r) for r in rows]}
+    try:
+        offset = max(int(params.get("offset", 0) or 0), 0)
+    except ValueError:
+        raise ApiError(400, "bad_params", "offset is an integer")
+    total = store.q1("SELECT count(*) AS n FROM events WHERE id>?", since)["n"]
+    rows = store.q("SELECT * FROM events WHERE id>? ORDER BY id DESC "
+                   "LIMIT ? OFFSET ?", since, limit, offset)
+    return {"events": [dict(r) for r in rows], "count": len(rows),
+            "total": total, "limit": limit, "offset": offset,
+            "has_more": offset + len(rows) < total}
 
 
 def do_export_state(store, params, ident):
@@ -2664,6 +2700,18 @@ def do_export_state(store, params, ident):
 
 # ---------------------------------------------------------------- html shell
 RTL_LOCALES = ("he", "ar")
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="12" fill="#3366bb"/>'
+    '<path d="M18 46V18h14c8 0 13 4 13 11 0 5-3 8-7 10l8 7H36l-7-6h-3v6zm8-13h5'
+    'c4 0 6-1 6-4s-2-4-6-4h-5z" fill="#fff"/></svg>')
+MANIFEST_JSON = {
+    "name": "Remixed Dungeon l10n", "short_name": "RPD l10n",
+    "start_url": "/", "display": "standalone",
+    "background_color": "#f7f4ee", "theme_color": "#f7f4ee",
+    "icons": [{"src": "/favicon.svg", "sizes": "any",
+               "type": "image/svg+xml"}],
+}
 
 
 def stack_tables(body):
@@ -2690,7 +2738,10 @@ def stack_tables(body):
             def cell(cm):
                 lab = labels[n[0]] if n[0] < len(labels) else ""
                 n[0] += 1
-                return f'<td data-label="{htmlescape_attr(lab)}"' + cm.group(1) + ">"
+                lab_span = (f'<span class=cell-label>{esc(lab)}: </span>'
+                            if lab else "")
+                return (f'<td data-label="{htmlescape_attr(lab)}"' + cm.group(1)
+                        + ">" + lab_span)
             return re.sub(r"<td([^>]*)>", cell, rm.group(0))
         out = re.sub(r"<tr[^>]*>.*?</tr>", row, tbl, flags=re.S)
         # the locales table (qa round 14b): its rows fold tighter on a phone
@@ -2735,17 +2786,21 @@ SORTABLE_TABLES_JS = """
       collator = new Intl.Collator(undefined,
         {numeric: true, sensitivity: "base"});
     } catch (e) {}
+    function clearSort() {
+      Array.prototype.forEach.call(head.cells, function (c) {
+        c.removeAttribute("aria-sort");
+        c.removeAttribute("data-sortdir");
+      });
+    }
+    var cols = [], updateSortBar = null;
     Array.prototype.forEach.call(head.cells, function (th, idx) {
-      if (!th.textContent.trim()) return;
+      if (th.tagName !== "TH" || !th.textContent.trim()) return;
       th.tabIndex = 0;
       th.setAttribute("role", "button");
       th.title = "sort by this column";
       function sortBy() {
         var dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
-        Array.prototype.forEach.call(head.cells, function (c) {
-          c.removeAttribute("aria-sort");
-          c.removeAttribute("data-sortdir");
-        });
+        clearSort();
         th.setAttribute("aria-sort",
           dir === 1 ? "ascending" : "descending");
         th.setAttribute("data-sortdir", dir === 1 ? "asc" : "desc");
@@ -2760,6 +2815,7 @@ SORTABLE_TABLES_JS = """
         });
         var parent = body[0].parentNode;
         for (var j = 0; j < body.length; j++) parent.appendChild(body[j]);
+        if (updateSortBar) updateSortBar();
       }
       th.addEventListener("click", sortBy);
       th.addEventListener("keydown", function (e) {
@@ -2768,21 +2824,113 @@ SORTABLE_TABLES_JS = """
           sortBy();
         }
       });
+      cols.push({th: th, sortBy: sortBy});
     });
+    if (table.classList.contains("stack") && cols.length) {
+      var bar = document.createElement("div");
+      bar.className = "sortbar";
+      var lab = document.createElement("label");
+      lab.appendChild(document.createTextNode("sort by "));
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "sort by column");
+      cols.forEach(function (c, i) {
+        var o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = c.th.textContent.trim();
+        sel.appendChild(o);
+      });
+      var dirBtn = document.createElement("button");
+      dirBtn.type = "button";
+      dirBtn.className = "sortdir";
+      dirBtn.setAttribute("aria-label", "toggle sort direction");
+      lab.appendChild(sel);
+      bar.appendChild(lab);
+      bar.appendChild(dirBtn);
+      updateSortBar = function () {
+        var current = 0;
+        cols.forEach(function (c, i) {
+          if (c.th.hasAttribute("aria-sort")) current = i;
+        });
+        sel.value = String(current);
+        var a = cols[current].th.getAttribute("aria-sort");
+        dirBtn.textContent = a === "descending" ? "Z→A" : "A→Z";
+        dirBtn.title = a === "descending"
+          ? "sorted descending - click for ascending"
+          : "sorted ascending - click for descending";
+      };
+      sel.addEventListener("change", function () {
+        var c = cols[parseInt(sel.value, 10)];
+        if (c) c.sortBy();
+      });
+      dirBtn.addEventListener("click", function () {
+        var c = cols[parseInt(sel.value, 10)] || cols[0];
+        if (c) c.sortBy();
+      });
+      updateSortBar();
+      table.parentNode.insertBefore(bar, table);
+    }
   }
   var tables = document.querySelectorAll("table");
   for (var i = 0; i < tables.length; i++) sortTable(tables[i]);
+  var topBtn = document.getElementById("toTop");
+  if (topBtn) {
+    var updateTop = function () {
+      if (window.scrollY > 500) topBtn.classList.add("show");
+      else topBtn.classList.remove("show");
+    };
+    window.addEventListener("scroll", updateTop, {passive: true});
+    updateTop();
+  }
 })();
 </script>"""
 
 
-def page(title, body, subtitle="", lang="en"):
+def _nav_link(href, label):
+    """A nav link, marked when it is the current section (aria-current)."""
+    cur = getattr(SESSION, "path", "") or ""
+    active = (cur == href or (href == "/help" and cur == "/guide")
+              or (href == "/" and cur.startswith("/lang/"))
+              or (href == "/keys" and cur in ("/keys", "/unit")))
+    attr = " aria-current=page" if active else ""
+    return f"<a href={href}{attr}>{label}</a>"
+
+
+def lang_attr(lang):
+    """Attributes for a block of text in a locale: the UI shell stays
+    lang=en dir=ltr; translated content carries its own language."""
+    lang = lang or "en"
+    return (f' lang="{esc(lang)}" dir="'
+            f'{"rtl" if lang in RTL_LOCALES else "ltr"}"')
+
+
+def page(title, body, subtitle="", lang="en", hide_search=False):
     sub = f"<p class=dim>{esc(subtitle)}</p>" if subtitle else ""
-    dir_attr = "rtl" if lang in RTL_LOCALES else "ltr"
+    search_html = "" if hide_search else (
+        '<form method=get action=/search>'
+        '<label class=sr-only for=site-search>search keys and text</label>'
+        '<input id=site-search name=q placeholder=search size=12 '
+        'enterkeyhint=search><button type=submit>go</button></form>')
+    nav_html = (
+        "<nav>" + _nav_link("/", "locales") + _nav_link("/keys", "keys")
+        + _nav_link("/my", "my work") + search_html + session_chip()
+        + '<details class=more><summary>more</summary>'
+        + _nav_link("/activity", "activity")
+        + _nav_link("/leaderboard", "leaderboard")
+        + _nav_link("/glossary", "glossary")
+        + _nav_link("/languages", "languages")
+        + _nav_link("/review", "review")
+        + _nav_link("/identity", "identity")
+        + _nav_link("/help", "guide")
+        + _nav_link("/about", "about")
+        + "</details></nav>")
     return f"""<!doctype html>
-<html lang={esc(lang)} dir={dir_attr}><head><meta charset=utf-8>
+<html lang=en dir=ltr><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>{esc(title)} - RPD l10n</title>
+<link rel=icon type=image/svg+xml href=/favicon.svg>
+<link rel=manifest href=/manifest.webmanifest>
+<meta name=theme-color content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name=theme-color content="#181a1b" media="(prefers-color-scheme: dark)">
 <style>
 body{{font-family:serif;margin:0 auto;max-width:72em;padding:1em;background:#f7f4ee;color:#222}}
 a{{color:#36b}}a:visited{{color:#548}}
@@ -2790,7 +2938,7 @@ h1{{font-size:1.4em}}h2{{font-size:1.15em;margin-top:1.4em}}
 table{{border-collapse:collapse;margin:.6em 0}}
 td,th{{border:1px solid #ccc8;padding:.2em .5em;font-size:.92em;text-align:left;vertical-align:top}}
 code,.mono{{font-family:monospace;font-size:.9em}}
-.dim{{color:#777}}.ok{{color:#282}}.warn{{color:#b60}}.err{{color:#c33}}
+.dim{{color:#5f6670}}.ok{{color:#1b6b1b}}.warn{{color:#8a4c00}}.err{{color:#c33}}
 .variant{{border:1px solid #ccc8;padding:.5em .7em;margin:.4em 0;background:#fff}}
 .accepted{{border-color:#282;background:#f0f7f0}}
 .en{{color:#555;font-style:italic}}
@@ -2798,8 +2946,11 @@ code,.mono{{font-family:monospace;font-size:.9em}}
 .meter i{{display:block;height:100%;background:#282}}
 .meter i.over{{background:#c33}}
 form.tx textarea{{width:100%;field-sizing:content;min-height:4em}}
-.badge{{display:inline-block;border:1px solid #99a;padding:0 .4em;border-radius:6px;font-size:.8em}}
+.badge{{display:inline-block;border:1px solid #6b7480;padding:0 .4em;border-radius:6px;font-size:.9em}}
+.rt{{font-size:.9em;color:#667}}
+.rt .rt,.rt .badge{{font-size:1em}}
 nav a{{margin-right:.9em}}
+nav a[aria-current=page]{{font-weight:700;text-decoration:none}}
 /* the session chip wraps by gap, not by dot characters (a dot dangling
    at a line end reads as a broken link on a phone) */
 nav .who{{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15em .9em;margin-left:.9em}}
@@ -2807,7 +2958,6 @@ nav form{{display:inline-flex;align-items:center;gap:.3em}}
 form.vote{{display:inline;margin:0}}
 form.vote button{{font-size:.8em;padding:0 .4em;margin:0 .2em 0 0}}
 button{{cursor:pointer}}
-.rt{{font-size:.85em;color:#667}}
 dl.terms{{margin:.4em 0}}dl.terms dt{{font-weight:bold;margin-top:.6em}}
 dl.terms dd{{margin:0 0 0 1em}}
 .cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:.6em;margin:.6em 0}}
@@ -2818,10 +2968,10 @@ table.sortable th{{cursor:pointer;user-select:none}}
 table.sortable th:hover{{background:#8881}}
 table.sortable th[data-sortdir=asc]::after{{content:" \\25B2";font-size:.75em}}
 table.sortable th[data-sortdir=desc]::after{{content:" \\25BC";font-size:.75em}}
-[dir=rtl] .loc-text{{direction:rtl;text-align:right}}
+.loc-text{{direction:rtl;text-align:right}}
   ul.usage li{{margin:.35em 0}}
-  ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
-  ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.82em}}
+  ul.usage details.ctx summary{{cursor:pointer;font-size:.9em;color:#586273}}
+  ul.usage details.ctx pre{{margin:.25em 0 0;font-size:.9em}}
   ul.usage mark{{background:color-mix(in srgb,#6cb2ee 22%,transparent);color:inherit}}
   figure.shot{{display:inline-block;margin:.3em .6em .3em 0;max-width:100%;vertical-align:top}}
   figure.shot .pic{{position:relative;display:inline-block;max-width:100%;line-height:0}}
@@ -2832,13 +2982,13 @@ table.sortable th[data-sortdir=desc]::after{{content:" \\25BC";font-size:.75em}}
   border:1px solid #272e39;border-radius:6px;background:#0b0e13}}
   figure.shot .hl{{position:absolute;border:2px solid #6cb2ee;border-radius:2px;
   box-shadow:0 0 0 1px #000;pointer-events:none}}
-  figure.shot figcaption{{font-size:.8em;color:#8b95a3}}
+  figure.shot figcaption{{font-size:.9em;color:#586273}}
   ol.langreq li{{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;
   margin:.6em 0}}
   ol.langreq li>div{{flex:1 1 14em}}
   ol.langreq form{{display:flex;gap:.4em;flex-wrap:wrap;margin:0}}
-  ol.langreq form button,ol.langreq a.langvote{{min-width:72px;min-height:40px;
-  display:inline-block;text-align:center;line-height:40px;padding:0 12px}}
+  ol.langreq form button,ol.langreq a.langvote{{min-width:72px;min-height:44px;
+  display:inline-block;text-align:center;line-height:44px;padding:0 12px}}
   form.langform{{display:grid;grid-template-columns:max-content minmax(8em,24em);
   gap:.5em .6em;align-items:center;max-width:100%}}
   form.langform input:not([type=hidden]){{width:100%;min-width:0;box-sizing:border-box}}
@@ -2855,34 +3005,40 @@ details.more[open] summary{{margin-right:.9em}}
 details.more a{{margin-right:.9em}}
 details.mygroup summary{{cursor:pointer;color:#36b}}
 table:not(.stack){{scrollbar-width:thin;scrollbar-color:#aaa8 transparent}}
+.sr-only{{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+.skip-link{{position:absolute;left:-999px;top:0;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:0 1em;background:#fff;color:#222;border:1px solid #222;text-decoration:none}}
+.skip-link:focus{{left:.5em;top:.5em}}
+.pager{{display:flex;flex-wrap:wrap;gap:.3em .7em;align-items:center;margin:.6em 0}}
+.pager a{{display:inline-flex;align-items:center;min-height:36px;padding:0 .35em}}
+.sortbar{{display:none}}
+.cell-label{{display:none}}
+.to-top{{position:fixed;right:.8em;bottom:.8em;z-index:50;display:none;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .9em;background:#f7f4ee;color:#222;border:1px solid #6b7480;border-radius:1.5em;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.2)}}
+.to-top.show{{display:inline-flex}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{{outline:3px solid #2a5db0;outline-offset:2px}}
 @media (max-width: 640px) {{
   body{{padding:.5em .6em;font-size:16px}}
   h1{{font-size:1.25em}}h2{{margin-top:1.1em}}
-  nav a{{padding:.45em 0}}
-  button, input[type=submit]{{min-height:40px;min-width:44px;font-size:16px;padding:.4em .9em}}
+  input:not([type=checkbox]):not([type=radio]), select, textarea{{font-size:16px;min-height:44px;box-sizing:border-box}}
+  select,input[type=text],input[type=password],input[type=number],input[name=q]{{padding:.35em .5em}}
+  textarea{{padding:.45em .5em}}
+  input[type=checkbox]{{width:20px;height:20px}}
+  button, input[type=submit]{{min-height:44px;min-width:44px;font-size:16px;padding:.4em .9em}}
   form.vote button{{font-size:15px;padding:.35em .8em;margin:.1em .4em .1em 0}}
   dl.terms dd{{margin-left:.6em}}
   .cards{{grid-template-columns:1fr}}
-  table.stack, table.stack tbody{{display:block;width:100%}}
-  table.stack tr{{display:block;border-bottom:1px solid #ccc8;padding:.35em 0}}
-  table.stack tr:first-child{{display:none}}
-  table.stack td{{display:block;border:0;padding:.1em 0;font-size:1em}}
-  table.stack td[data-label]:not([data-label=""])::before{{content:attr(data-label) ": ";
-    color:#777;font-size:.8em}}
-  /* the locale table is for scanning, not reading: the name on its own
-     line, the numbers inline (three lines per locale, not six) */
-  table.stack.loc tr{{padding:.3em 0}}
-  table.stack.loc td{{display:inline;border:0;padding:0 .9em 0 0;font-size:.95em}}
-  table.stack.loc td:first-child{{display:block}}
-  table.stack.loc td:first-child::before{{content:none}}
-  table:not(.stack){{display:block;overflow-x:auto;max-width:100%}}
-  table.src td{{display:table-cell;font-size:1em;padding:.2em .3em}}
-  table.src td:first-child{{white-space:nowrap}}
-  nav a{{display:inline-block;margin:.1em .8em .1em 0;padding:.35em 0}}
+  nav a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:.1em .7em .1em 0;padding:0 .15em}}
   nav form{{display:flex;margin:.2em 0 .4em}}
   nav form input[name=q]{{width:100%;min-width:0;flex:1}}
+  details.more{{display:block;margin:.15em 0}}
+  details.more summary{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .2em}}
+  details.more a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:.1em .8em .1em 0;padding:0 .15em}}
+  ul.queue a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .15em}}
+  table.stack td > a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .1em}}
+  details.ctx summary{{display:flex;align-items:center;min-height:44px;padding:.2em 0}}
+  form.filters label{{display:block;margin:.35em 0 0}}
+  form.filters label.check{{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:.3em 0;margin:.3em 0}}
   form.filters input:not([type=checkbox]):not([type=submit]), form.filters select{{display:block;
-    width:100%;box-sizing:border-box;margin:.15em 0 .5em}}
+    width:100%;box-sizing:border-box;margin:.15em 0 .3em}}
   form.filters input[type=submit]{{margin-top:.4em}}
   form.tx input[size]{{max-width:100%;box-sizing:border-box}}
   textarea{{width:100%;box-sizing:border-box}}
@@ -2890,8 +3046,30 @@ table:not(.stack){{scrollbar-width:thin;scrollbar-color:#aaa8 transparent}}
   li{{overflow-wrap:anywhere}}
   code{{word-break:break-all}}
   pre{{overflow-x:auto}}
-  details.more{{display:block;margin:.15em 0}}
-  details.more a{{display:inline-block;margin:.1em .8em .1em 0;padding:.35em 0}}
+  table.stack, table.stack tbody{{display:block;width:100%}}
+  table.stack tr{{display:block;border-bottom:1px solid #ccc8;padding:.35em 0}}
+  table.stack tr:first-child{{display:none}}
+  table.stack td{{display:block;border:0;padding:.1em 0;font-size:1em}}
+  table.stack td .cell-label{{display:inline;color:#586273;font-size:.9em}}
+  /* the locale table is for scanning, not reading: the name on its own
+     line, the numbers inline (three lines per locale, not six) */
+  table.stack.loc tr{{padding:.3em 0}}
+  table.stack.loc td{{display:inline;border:0;padding:0 .9em 0 0;font-size:.95em}}
+  table.stack.loc td:first-child{{display:block}}
+  table.stack.loc td:first-child .cell-label{{display:none}}
+  table.stack.loc td:first-child a{{display:flex;align-items:center;gap:.35em;min-height:44px;justify-content:flex-start;padding:.25em 0}}
+  table:not(.stack){{display:block;overflow-x:auto;max-width:100%}}
+  table.src, table.src tbody, table.src tr, table.src th, table.src td{{display:block;width:auto}}
+  table.src tr{{padding:.35em 0;border-bottom:1px solid #ccc8}}
+  table.src th, table.src td{{border:0;padding:.1em 0;white-space:normal;font-size:1em}}
+  table.sortable th{{min-height:44px;padding:.55em .6em}}
+  .pager a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .45em}}
+  .foot a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .2em}}
+  .help-toc a,ul.langship a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .15em}}
+  .sortbar{{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:.5em 0}}
+  .sortbar label{{display:inline-flex;align-items:center;gap:.4em;width:100%}}
+  .sortbar select{{flex:1;min-width:0;min-height:44px;font-size:16px}}
+  .sortbar button{{min-height:44px}}
   table:not(.stack){{background-image:linear-gradient(to left, rgba(0,0,0,.10), transparent);
     background-repeat:no-repeat;background-position:right center;background-size:1.2em 100%;
     scrollbar-color:#aaa8 transparent}}
@@ -2906,22 +3084,24 @@ table:not(.stack){{scrollbar-width:thin;scrollbar-color:#aaa8 transparent}}
   code{{background:#22262a}}
   .meter{{background:#333a40}}
   .err{{color:#ff8080}}.warn{{color:#ffbe6b}}.ok{{color:#84d892}}
-  input,textarea,select,button{{background:#22262a;color:#e8e2d6;border:1px solid #3a3f45}}
+  input,textarea,select,button{{background:#22262a;color:#e8e2d6;border:1px solid #707b86}}
+  table.stack td .cell-label{{color:#a7afb8}}
+  ul.usage details.ctx summary,figure.shot figcaption{{color:#9aa6b5}}
+  .skip-link,.to-top{{background:#22262a;color:#e8e2d6;border-color:#707b86}}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{{outline-color:#8cc4ff}}
   table:not(.stack){{background-image:linear-gradient(to left, rgba(255,255,255,.12), transparent)}}
 }}
-</style></head><body>
-<nav><a href=/>locales</a><a href=/keys>keys</a><a href=/my>my work</a>
-<form method=get action=/search><input name=q placeholder=search size=12 enterkeyhint=search>
-<button type=submit>go</button></form>{session_chip()}
-<details class=more><summary>more</summary>
-<a href=/activity>activity</a><a href=/leaderboard>leaderboard</a>
-<a href=/glossary>glossary</a><a href=/languages>languages</a><a href=/review>review</a><a href=/identity>identity</a>
-<a href=/help>guide</a><a href=/about>about</a></details></nav>
+</style></head><body id=top>
+<a class=skip-link href=#main>skip to content</a>
+{nav_html}
+<main id=main>
 <h1>{esc(title)}</h1>{sub}
 {stack_tables(body)}
-<hr><p class=rt>Remixed Dungeon l10n site v{VERSION} - the source of truth for
+</main>
+<hr><p class="rt foot">Remixed Dungeon l10n site v{VERSION} - the source of truth for
 game strings (<a href=/AGENTS.md>agent contract</a> · <a href=/llms.txt>llms.txt</a>).
-English takes suggestions only; every other language takes edits and suggestions.</p>{SORTABLE_TABLES_JS}</body></html>"""
+English takes suggestions only; every other language takes edits and suggestions.</p>
+<a class=to-top id=toTop href=#top aria-label="Back to top">↑ top</a>{SORTABLE_TABLES_JS}</body></html>"""
 
 
 def error_page(status, code, message):
@@ -2964,8 +3144,8 @@ def page_index(store, params):
         total = max(r["total"], 1)
         pct = int(100 * (r["accepted"] or 0) / total)
         langs = store.q1("SELECT name FROM locales WHERE code=?", r["locale"])
-        tr += (f"<tr><td><a href=/lang/{r['locale']}>{r['locale']}</a> "
-               f"<span class=dim>{esc(langs['name'])}</span></td>"
+        tr += (f"<tr><td><a href=/lang/{r['locale']}><code>{r['locale']}</code> "
+               f"<span class=dim>{esc(langs['name'])}</span></a></td>"
                f"<td>{r['total']}</td><td class=ok>{r['accepted']}</td>"
                f"<td class=err>{r['missing']}</td>"
                f"<td class=warn>{r['stale']}</td><td>{r['contested']}</td>"
@@ -3014,7 +3194,7 @@ def page_lang(store, lang, params):
 <p>{esc(cats['name'])} - units {r['total']}, <span class=ok>accepted {r['accepted']}</span>,
 <span class=err>missing {r['missing']}</span>, <span class=warn>stale {r['stale']}</span>,
 contested {r['contested']}, <span class=dim>covered {r.get('covered') or 0}</span>.</p>
-<ul>
+<ul class=queue>
 <li><a href=/work?lang={lang}&status=missing>work queue: missing</a></li>
 <li><a href=/work?lang={lang}&status=stale>stale (the English source changed)</a></li>
 <li><a href=/work?lang={lang}&status=contested>contested</a></li>
@@ -3037,6 +3217,8 @@ def page_work(store, params):
     ref = data.get("ref") or (params.get("ref") or "ru")
     over_budget = params.get("over_budget") in ("1", "true")
     rows = ""
+    ref_attr = ((" class=loc-text" if ref in RTL_LOCALES else "")
+                + lang_attr(ref))
     for u in data["units"]:
         en = esc(u.get("en") or u.get("text") or "")
         rf = esc((u.get("ref") or {}).get(ref) or "")
@@ -3056,17 +3238,19 @@ def page_work(store, params):
                  f"<code>{esc(u['key'])}</code></a><br><span class=rt>{esc(u['surface'])} "
                  f"{family_link(u['family'])} {width}{en_over}{pend}</span></td>"
                  f"<td>{en_cell}</td>"
-                 f"<td{(' class=loc-text' if lang in RTL_LOCALES else '')}>{rf}</td>"
+                 f"<td{ref_attr}>{rf}</td>"
                  f"<td><span class=rt>{esc(u['status'])}</span></td></tr>")
-    filters = (f"<form class=filters method=get action=/work>lang <input name=lang size=4 value={esc(lang)}> "
-               f"status <select name=status>")
+    filters = (f"<form class=filters method=get action=/work>"
+               f"<label>lang <input name=lang size=4 value={esc(lang)}></label> "
+               f"<label>status <select name=status>")
     for s in ("missing", "stale", "contested", "accepted", ""):
         sel = " selected" if params.get("status", "missing") == s else ""
         filters += f"<option value='{s}'{sel}>{s or 'any'}</option>"
-    filters += ("</select> ref <input name=ref size=4 value=" + esc(ref) + "> "
-                "family <input name=family size=8 value=" + esc(params.get("family", "")) + "> "
-                "key/text <input name=key size=12 value=" + esc(params.get("key", "")) + "> "
-                "<label><input type=checkbox name=over_budget value=1> over budget</label> "
+    filters += ("</select></label> "
+                "<label>ref <input name=ref size=4 value=" + esc(ref) + "></label> "
+                "<label>family <input name=family size=8 value=" + esc(params.get("family", "")) + "></label> "
+                "<label>key/text <input name=key size=12 value=" + esc(params.get("key", "")) + "></label> "
+                "<label class=check><input type=checkbox name=over_budget value=1> over budget</label> "
                 "<input type=submit value=filter></form>")
     total = data.get("total", data["count"])
     shown = f"{data['count']} of {total}"
@@ -3091,22 +3275,22 @@ def page_work(store, params):
         pending_note = (f" <a class=dim href={pnq}>{data['with_pending']} of "
                         f"them already have a pending proposal</a> - check it "
                         f"before doing the same work")
-    return page("Work queue", filters + include_note +
+    return page("Work queue", filters + include_note + page_nav +
                 f"<table><tr><th>key</th><th>English</th><th>{esc(ref)}</th><th>state</th></tr>{rows}</table>"
                 f"<p class=dim>{shown} units{(' - page ' + str(data.get('offset', 0) // max(data.get('limit', 1), 1) + 1)) if total > data['count'] else ''} - take them one by one through the unit page.{pending_note}</p>"
                 + page_nav, lang=lang)
 
 
-def pagination(params, offset, limit, total):
+def pagination(params, offset, limit, total, offset_name="offset"):
     """prev/next/first/last links with the total (bd l131)."""
     if total <= limit:
         return ""
     def qpage(n):
-        p = {k: v for k, v in params.items() if k != "offset"}
-        p["offset"] = n
+        p = {k: v for k, v in params.items() if k != offset_name}
+        p[offset_name] = n
         return "?" + urllib.parse.urlencode(p)
     last = max(0, ((total - 1) // limit) * limit)
-    out = ["<p>pages: "]
+    out = ["<p class=pager>pages: "]
     if offset > 0:
         out.append(f"<a href={qpage(0)}>first</a> "
                    f"<a href={qpage(max(0, offset - limit))}>prev</a> ")
@@ -3264,16 +3448,17 @@ def page_keys(store, params):
                  f"<br><span class=dim>{esc(k_.get('layout') or 'unknown')} · "
                  f"{esc(k_.get('surface_source') or 'heuristic')}</span></td>"
                  f"<td class=rt>{format(k_['budget_limit'], '.0f') if k_.get('budget_limit') else '-'}</td>{state}</tr>")
-    filters = (f"<form class=filters method=get action=/keys>search key <input name=q size=20 "
-               f"value=\"{esc(params.get('q') or '')}\"> "
-               f"lang <input name=lang size=4 value={esc(lang)}> "
-               f"family <select name=family><option value=''>any</option>")
+    filters = (f"<form class=filters method=get action=/keys>"
+               f"<label>search key <input name=q size=20 "
+               f"value=\"{esc(params.get('q') or '')}\"></label> "
+               f"<label>lang <input name=lang size=4 value={esc(lang)}></label> "
+               f"<label>family <select name=family><option value=''>any</option>")
     for f in ("plain", "template", "printf", "agreement_variant",
               "stored_form", "generated", "plural_family", "gender_token",
               "legacy_array", "alias"):
         sel = " selected" if (params.get("family") or "") == f else ""
         filters += f"<option value='{f}'{sel}>{f}</option>"
-    filters += ("</select> <label><input type=submit value=filter></label></form>"
+    filters += ("</select></label> <input type=submit value=filter></form>"
                 f"<p class=dim>every key of the game - the queues show only "
                 f"work; this is the whole inventory ({data['total']} keys "
                 f"match). A row opens on the unit page of the chosen locale."
@@ -3281,7 +3466,7 @@ def page_keys(store, params):
     page_nav = pagination(params, data.get("offset", 0), data.get("limit", PAGE_SIZE),
                           data["total"])
     head = f"<tr><th>key</th><th>family</th><th>surface</th><th>limit px</th><th>{esc(lang)}</th></tr>"
-    return page("Keys", filters +
+    return page("Keys", filters + page_nav +
                 f"<table>{head}{rows}</table>"
                 f"<p class=dim>{data['count']} shown.</p>" + page_nav, lang=lang)
 
@@ -3306,6 +3491,8 @@ def page_unit(store, params, ident):
     # a key the game never renders has no width budget (bd 1cr9)
     no_budget = origin == "not_rendered"
     acc_text = locale_text(store, lang, key)
+    loc_attrs = lang_attr(lang)
+    loc_rtl = lang in RTL_LOCALES
     # the EN entry may be the @string/Base alias of an agreement variant
     # (bd njhw): show the resolved sentence, keep the mechanism visible
     alias_note = ""
@@ -3327,8 +3514,9 @@ def page_unit(store, params, ident):
         if state in ("stale", "contested", "missing"):
             warn = f' <span class="warn">[{state}]</span>'
         rtl_cls = " class=loc-text" if rl in RTL_LOCALES else ""
+        shown = (f'<span{lang_attr(rl)}>{esc(rt)}</span>' if rt else '(missing)')
         ref_blocks += (f"<tr><td><a href='?key={quote(key)}&lang={lang}&ref={rl}'>{rl}</a>"
-                       f"{warn}</td><td{rtl_cls}>{esc(rt or '(missing)')}</td></tr>")
+                       f"{warn}</td><td{rtl_cls}>{shown}</td></tr>")
 
     # layer 1: usage (sites, context, the conventions behind dynamic keys)
     usage_html, usage_n = usage_block(store, key)
@@ -3460,7 +3648,8 @@ English carries no gender tokens: its grammar does not read them.</p>
                 rep_line += f"<div class={'err' if sev=='error' else 'warn' if sev=='warning' else 'rt'}>{esc(f_['check'])}: {esc(f_['message'])}</div>"
         renders = render_preview(store, key, lang, v["body"]) or []
         ren_html = "".join(
-            f"<div class=rt>«{esc(r['sample'])}» <span class=dim>({esc(r['args'])})</span></div>"
+            f"<div class=rt{(' loc-text' if loc_rtl else '')}{loc_attrs}>"
+            f"«{esc(r['sample'])}» <span class=dim>({esc(r['args'])})</span></div>"
             for r in renders[:6])
         votes = ""
         if ident:
@@ -3496,7 +3685,7 @@ English carries no gender tokens: its grammar does not read them.</p>
         width_html = "" if no_budget else (
             fmt_px(wf(v["body"]), limit) if limit is not None else f"{wf(v['body'])}px")
         var_html += f"""<div class={cls}>
-<div><b>{esc(v['body'])}</b></div>
+<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}><b>{esc(v['body'])}</b></div>
 <div class=rt>by {esc(v['author'])}, {esc(time.strftime('%Y-%m-%d', time.gmtime(v['ts'])))},
 score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 {('· ' + esc(v['status'])) if v['status'] not in ('proposed','accepted') else ''}
@@ -3519,14 +3708,16 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
             f"<div class={'err' if f_['severity']=='error' else 'warn' if f_['severity']=='warning' else 'rt'}>"
             f"{esc(f_['check'])}: {esc(f_['message'])}</div>" for f_ in rep.findings)
         renders = render_preview(store, key, lang, cand) or []
-        ren = "".join(f"<div class=rt>«{esc(r['sample'])}»</div>" for r in renders[:6])
+        ren = "".join(
+            f"<div class=rt{(' loc-text' if loc_rtl else '')}{loc_attrs}>"
+            f"«{esc(r['sample'])}»</div>" for r in renders[:6])
         is_noop = any(f_["check"] == "no_op" for f_ in rep.findings)
         verdict_line = "REFUSED - fix the errors" if rep.errors else \
             ("identical to the accepted text - a no-op; submitting is refused"
              if is_noop else
              f"passes{' with warnings (stored, but a maintainer override is needed to accept)' if rep.warnings else ' clean'} - submit below")
         preview_html = f"""<div class=variant><h3>preview</h3>
-<div>{esc(cand)}</div>{ren}{findings}
+<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}>{esc(cand)}</div>{ren}{findings}
 <p class=dim>{verdict_line}</p></div>"""
 
     mode_field = ""
@@ -3571,14 +3762,17 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     form_head = "suggest a variant (EN takes suggestions only - a maintainer accepts)" \
         if lang == "en" else "propose a variant"
     # a gender token is picked from the three tokens, everything else is text
-    value_input = (f'<textarea name=preview rows=3 placeholder="the translation" '
-                   f'enterkeyhint=done>{esc(params.get("preview", ""))}</textarea>')
+    value_input = (f'<label class=sr-only for=translation-input>the translation</label>'
+                   f'<textarea id=translation-input name=preview rows=3 '
+                   f'placeholder="the translation" enterkeyhint=done{loc_attrs}>'
+                   f'{esc(params.get("preview", ""))}</textarea>')
     if gender_pick is not None:
-        value_input = "<select name=preview>" + (
+        value_input = ('<label class=sr-only>the translation '
+                       '<select name=preview>' + (
             "" if gender_pick else "<option value='' selected>- pick -</option>") + "".join(
             f'<option value="{g}"{" selected" if g == gender_pick else ""}>{g}</option>'
-            for g in ("feminine", "masculine", "neuter")) + "</select>"
-    form = f"""<h2 id=propose>{form_head}</h2>
+            for g in ("feminine", "masculine", "neuter")) + "</select></label>")
+    form = f"""<h2>{form_head}</h2>
 {guided}
 <form class=tx method=get action=/unit#propose>
 <input type=hidden name=key value="{esc(key)}">
@@ -3700,7 +3894,7 @@ the Submit button appears below.
 {notes}{help_html}{stale_note}{blocked_note}{covered_note}
 <h2>source and reference</h2>
 <table class=src>
-<tr><th>en (source)</th><td><span class=en>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}{agreement_html}</td></tr>
+<tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}{agreement_html}</td></tr>
 {ref_blocks}
 </table>
 <h2>usage in the game{f' ({usage_n})' if usage_n else ''}</h2>
@@ -3720,7 +3914,8 @@ the Submit button appears below.
 <form method=post action=/unit>
 <input type=hidden name=key value="{esc(key)}"><input type=hidden name=lang value="{esc(lang)}">
 <input type=hidden name=action value=comment>
-<input name=ctext size=60 placeholder="discuss this string">
+<label class=sr-only for=ctext>discuss this string</label>
+<input id=ctext name=ctext size=60 placeholder="discuss this string">
 {token_input(24)}
 <input type=submit value=comment></form>
 <h2>history</h2>
@@ -3862,7 +4057,7 @@ def page_my(store, params, ident):
             if p.get("unit_status") == "stale" and k == "accepted" else ""
         return (f"<li><a href=/unit?key={quote(p['key'])}&lang={quote(p['lang'] or 'en')}>"
                 f"{esc(p['key'])}</a> <span class=rt>[{esc(p['lang'] or '')}] {when}</span>"
-                f"<br><span class=en>{esc(p['text'])}</span>{note}{stale}</li>")
+                f"<br><span class=en{lang_attr(p['lang'] or 'en')}>{esc(p['text'])}</span>{note}{stale}</li>")
 
     for k, label in order:
         rows = [p for p in d["proposals"] if p["fate"] == k]
@@ -3946,10 +4141,10 @@ def page_identity(store, params, headers=None):
                    f"<td class=rt>{esc(time.strftime('%Y-%m-%d', time.gmtime(r['created'])))}</td></tr>"
                    for r in recent)
     body = f"""{claim_out}{mine}
-<h2>claim an identity</h2>
-<form method=get action=/identity>name <input name=claim size=20 pattern="[A-Za-z0-9_-]{{1,32}}" autocapitalize=off autocorrect=off spellcheck=false enterkeyhint=go>
+<h2 id=claim>claim an identity</h2>
+<form method=get action=/identity><label>name <input name=claim size=20 pattern="[A-Za-z0-9_-]{{1,32}}" autocomplete=username autocapitalize=off autocorrect=off spellcheck=false enterkeyhint=go></label>
 <input type=submit value=claim></form>
-<p class=dim>self-declared, on the meritocracy path: propose and vote
+<p class=dim>Name rules: 1-32 letters, digits, _ or -. Self-declared, on the meritocracy path: propose and vote
 immediately; edits from the first review on. Vandalism or incompetency costs
 karma (ledger is public); standing is set by the periodic review.</p>
 <h2>recent identities</h2>
@@ -3958,15 +4153,15 @@ karma (ledger is public); standing is set by the periodic review.</p>
               'header, or as a session cookie - entering it here (or claiming) '
               'sets one, so the URL stays clean.</p>' if ident else '<p class=rt>keep the token secret: it is your identity. '
               'Claiming an identity or entering your token below sets a session cookie.</p>')}
-<h2>enter your token</h2>
-<form method=get action=/identity>token <input name=token size=40 type=password autocapitalize=off autocorrect=off spellcheck=false>
+<h2 id=token>enter your token</h2>
+<form method=get action=/identity><label>token <input name=token size=40 type=password autocomplete=off autocapitalize=off autocorrect=off spellcheck=false></label>
 <input type=submit value="sign in"></form>
-<h2>recover an identity</h2>
+<h2 id=recover>recover an identity</h2>
 <p class=dim>Lost the token? Paste the recovery token you stored at claim.</p>
-<form method=get action=/identity>name <input name=recover_name size=20
-pattern="[A-Za-z0-9_-]{{1,32}}" autocapitalize=off autocorrect=off spellcheck=false>
-recovery token <input name=recover_token size=40 type=password
-autocapitalize=off autocorrect=off spellcheck=false>
+<form method=get action=/identity><label>name <input name=recover_name size=20
+pattern="[A-Za-z0-9_-]{{1,32}}" autocapitalize=off autocorrect=off spellcheck=false></label>
+<label>recovery token <input name=recover_token size=40 type=password
+autocomplete=off autocapitalize=off autocorrect=off spellcheck=false></label>
 <input type=submit value=recover></form>"""
     return page("Identity", body), cookie_token
 
@@ -4092,24 +4287,40 @@ def page_review(store, params, ident):
                 f"<input type=hidden name=key value=\"{esc(p['key'])}\">"
                 f"<input type=hidden name=lang value=\"{esc(p['lang'])}\">"
                 f"{tok_f}<button>{maction}</button></form>")
+    try:
+        poffset = max(int(params.get("poffset", 0) or 0), 0)
+        qoffset = max(int(params.get("qoffset", 0) or 0), 0)
+    except ValueError:
+        raise ApiError(400, "bad_params", "offsets are integers")
+    pend_limit = 20
+    pend_total = store.q1(
+        "SELECT count(*) AS n FROM variants WHERE status='proposed' "
+        "AND source='api'")["n"]
     pend_rows = ""
-    for p in pending_proposals(store, 30):
+    for p in pending_proposals(store, pend_limit, poffset):
         warn = f" <span class=warn>{p['warnings']} warn</span>" if p["warnings"] else ""
         pend_rows += (f"<tr><td><a href='/unit?key={quote(p['key'])}&lang={p['lang']}'>"
                       f"<code>{esc(p['key'])}</code></a> <span class=rt>{esc(p['lang'])}</span></td>"
-                      f"<td>{esc((p['text'] or '')[:120])}</td>"
+                      f"<td{lang_attr(p['lang'])}>{esc((p['text'] or '')[:120])}</td>"
                       f"<td>{esc(p['author'])} <span class=rt>({esc(p['author_standing'] or '?')})</span></td>"
                       f"<td class=rt>{esc(time.strftime('%m-%d', time.gmtime(p['ts'])))}{warn}</td>"
                       f"<td>{pend_form('accept', p)}{pend_form('reject', p)}</td></tr>")
-    pend_section = ("<h2>pending proposals</h2>"
-                    "<table><tr><th>unit</th><th>text</th><th>author</th>"
-                    "<th>when</th><th>actions</th></tr>" + pend_rows + "</table>"
-                    if pend_rows else
-                    "<h2>pending proposals</h2><p class=dim>none - every "
-                    "proposal is accepted or withdrawn.</p>")
+    p_nav = pagination(params, poffset, pend_limit, pend_total,
+                       offset_name="poffset")
+    if pend_rows:
+        pend_section = (f"<h2>pending proposals ({pend_total})</h2>{p_nav}"
+                        "<table><tr><th>unit</th><th>text</th><th>author</th>"
+                        "<th>when</th><th>actions</th></tr>" + pend_rows
+                        + "</table>" + p_nav)
+    elif pend_total:
+        pend_section = (f"<h2>pending proposals ({pend_total})</h2>{p_nav}"
+                        "<p class=dim>no proposals on this page.</p>" + p_nav)
+    else:
+        pend_section = ("<h2>pending proposals</h2><p class=dim>none - every "
+                        "proposal is accepted or withdrawn.</p>")
     # data-quality queue: accepted imported strings that the validator
     # refuses/warns about (qa report D1-D5; runs at build_db import)
-    qf = quality_findings(store, {"limit": 50})
+    qf = quality_findings(store, {"limit": 20, "offset": qoffset})
     qrows = ""
     for item in qf["findings"]:
         checks_txt = ", ".join(sorted({f.get("check", "?")
@@ -4120,14 +4331,19 @@ def page_review(store, params, ident):
                   f"<td>{esc(item['lang'])}</td>"
                   f"<td class={sev_cls}>{item['errors']} err / {item['warnings']} warn</td>"
                   f"<td>{esc(checks_txt)}</td>"
-                  f"<td>{esc(item['text'][:80])}</td></tr>")
-    q_section = (f"<h2>data quality ({qf['total']})</h2>"
+                  f"<td{lang_attr(item['lang'])}>{esc(item['text'][:80])}</td></tr>")
+    q_nav = pagination(params, qoffset, 20, qf["total"], offset_name="qoffset")
+    q_section = (f"<h2>data quality ({qf['total']})</h2>" + q_nav
                  + (f"<table><tr><th>unit</th><th>lang</th><th>findings</th>"
-                    f"<th>checks</th><th>text</th></tr>{qrows}</table>"
+                    f"<th>checks</th><th>text</th></tr>{qrows}</table>" + q_nav
                     if qrows else "<p class=dim>no imported validation findings.</p>"))
+    hint = "" if maint else (
+        '<p class=dim>Review actions (vet, flag, accept, reject) are for '
+        'maintainers - <a href=/identity>sign in</a> with your identity '
+        'token to act.</p>')
     body = (f"<p>Identities with activity since the last review. The review "
             f"reads what each proposed, how its proposals resolved, and its "
-            f"karma ledger. Vandalism found here costs its author.</p>"
+            f"karma ledger. Vandalism found here costs its author.</p>{hint}"
             f"<table><tr><th>identity</th><th>standing</th><th>submissions</th>"
             f"<th>accepted</th><th>marks</th></tr>{rows}</table>{sweep}"
             f"{pend_section}{q_section}")
@@ -4224,8 +4440,8 @@ def page_leaderboard(store, params):
 
 
 def page_activity(store, params, fmt):
-    rows = do_activity(store, params)["events"]
     if fmt == "rss":
+        rows = do_activity(store, params)["events"]
         items = ""
         for e in rows[:50]:
             items += (f"<item><title>{esc(e['kind'])} {esc(e['key'] or '')} [{esc(e['lang'] or '')}]</title>"
@@ -4237,6 +4453,13 @@ def page_activity(store, params, fmt):
                 "<rss version=\"2.0\"><channel><title>RPD l10n activity</title>"
                 f"<link>https://l10n.nyrds.net/</link><description>what changed</description>"
                 f"{items}</channel></rss>")
+    try:
+        limit = max(1, min(int(params.get("limit", 25) or 25), 100))
+        offset = max(int(params.get("offset", 0) or 0), 0)
+    except ValueError:
+        raise ApiError(400, "bad_params", "limit and offset are integers")
+    data = do_activity(store, dict(params, limit=limit, offset=offset))
+    rows = data["events"]
     tr = ""
     for e in rows:
         key_link = (f"<a href=/unit?key={quote(e['key'])}&lang={e['lang'] or 'en'}>"
@@ -4247,8 +4470,13 @@ def page_activity(store, params, fmt):
                f"<td>{esc(e['lang'] or '')}</td><td>{esc(e['actor'])}</td>"
                f"<td class=rt>{esc(event_words(e['kind'], e['data'], e['key']))}</td></tr>")
     since = rows[-1]["id"] if rows else 0
-    body = (f"<table><tr><th>when</th><th>what</th><th>key</th><th>lang</th>"
-            f"<th>who</th><th>data</th></tr>{tr}</table>"
+    page_nav = pagination(params, offset, limit, data["total"])
+    if rows:
+        table_html = (f"<table><tr><th>when</th><th>what</th><th>key</th><th>lang</th>"
+                      f"<th>who</th><th>data</th></tr>{tr}</table>")
+    else:
+        table_html = "<p class=dim>no activity yet.</p>"
+    body = (page_nav + table_html + page_nav +
             f"<p><a href=/activity?since={since}>older</a> · "
             f"<a href=/activity?format=rss>RSS</a></p>")
     return page("Activity", body)
@@ -4462,7 +4690,8 @@ voted ones are translated first. Asking and voting need a
 def page_glossary(store, params):
     rows = store.q("SELECT * FROM glossary ORDER BY term LIMIT 500")
     tr = "".join(f"<tr><td><b>{esc(r['term'])}</b></td><td>{esc(r['lang'])}</td>"
-                 f"<td>{esc(r['definition'])}</td></tr>" for r in rows)
+                 f"<td{lang_attr(r['lang'])}>{esc(r['definition'])}</td></tr>"
+                 for r in rows)
     if not rows:
         tr = '<tr><td colspan=3 class=dim>the glossary is empty yet - add the first term below</td></tr>'
     err = f'<p class=err>{esc(params["err"])}</p>' if params.get("err") else ""
@@ -4811,7 +5040,7 @@ def page_help(store, params):
     section is its id, so a unit page can link to its own family."""
     fams = set(r["family"] for r in store.q("SELECT DISTINCT family FROM keys"))
     toc = "".join(f'<li><a href=#{i}>{esc(t)}</a></li>' for i, t, _ in GUIDE_SECTIONS)
-    out = [f"<p class=dim>On this page: <a href=#words>words</a>, "
+    out = [f"<p class=\"dim help-toc\">On this page: <a href=#words>words</a>, "
            f"<a href=#families>what is a family</a>, "
            f"<a href=#states>unit states</a>, "
            f"<a href=#width>the width line</a>, "
@@ -5606,6 +5835,7 @@ def negotiate(params, handler):
 
 
 def route(store, path, params, handler, ip):
+    SESSION.path = path
     fmt = negotiate(params, handler)
     ident, ident_name = get_identity(store, params, handler.headers)
     SESSION.info = ((ident["name"], ident["standing"]) if ident else None)
@@ -5620,6 +5850,11 @@ def route(store, path, params, handler, ip):
     def t(text, status=200):
         return status, "text/plain; charset=utf-8", text
 
+    if path in ("/favicon.svg", "/favicon.ico"):
+        return 200, "image/svg+xml; charset=utf-8", FAVICON_SVG
+    if path == "/manifest.webmanifest":
+        return (200, "application/manifest+json; charset=utf-8",
+                json.dumps(MANIFEST_JSON, indent=1))
     if path in ("/llms.txt",):
         return t(LLMS_TXT)
     if path in ("/AGENTS.md", "/agents.md"):
@@ -5927,17 +6162,30 @@ class Handler(BaseHTTPRequestHandler):
         return self.client_address[0]
 
     def _send(self, status, ctype, body, extra_headers=None):
-        data = body.encode("utf-8") if isinstance(body, str) else body
+        raw = body.encode("utf-8") if isinstance(body, str) else body
+        headers = dict(extra_headers or {})
+        data = raw
+        ae = (self.headers.get("Accept-Encoding", "")
+              if getattr(self, "headers", None) else "")
+        compressible = ctype.startswith((
+            "text/", "application/json", "application/xml",
+            "application/javascript", "image/svg"))
+        if (raw and len(raw) >= 1024 and "gzip" in ae.lower()
+                and "Content-Encoding" not in headers and compressible):
+            data = gzip.compress(raw, compresslevel=6)
+            headers["Content-Encoding"] = "gzip"
+            headers["Vary"] = "Accept-Encoding"
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("X-Robots-Tag", "noindex" if status != 200 else "")
         self.send_header("Cache-Control", "no-cache")
-        for k, v in (extra_headers or {}).items():
+        for k, v in headers.items():
             self.send_header(k, v)
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(data)
+            self.wfile.flush()
 
     def _wants_html(self):
         """A browser page request: not /api/*, no format=json, Accept speaks
@@ -5985,6 +6233,7 @@ class Handler(BaseHTTPRequestHandler):
         self.handle_req("HEAD")
 
     def handle_req(self, method):
+        SESSION.path = ""
         try:
             parsed = urllib.parse.urlsplit(self.path)
             path = parsed.path
