@@ -267,8 +267,10 @@ jobs:
           test -z "$bad" || { echo "::error::wrong architecture in: $bad"; exit 1; }
           echo "bundled JDK is $want"
 
-      # the game waits at the title screen: alive after 60s means window, GL
-      # context and assets all came up. Killed by pid afterwards.
+      # In a release build the uncaught-exception handler shows a Swing
+      # "Error" dialog and prints nothing to stdout, while the JVM stays alive
+      # behind it. So a live pid proves nothing: look for the dialog, and keep
+      # the screenshot as the evidence a human checks.
       - name: Launch the game
         run: |
           "$PKG/run-mac.sh" > game.log 2>&1 &
@@ -277,21 +279,30 @@ jobs:
       - name: Wait 60s
         run: sleep 60
 
-      - name: Check the game is alive
+      - name: Check the game is up
         run: |
           if ! kill -0 "$(cat game.pid)" 2>/dev/null; then
             echo "::error::game exited within 60s"
             cat game.log
             exit 1
           fi
-          # an unhandled exception leaves the JVM alive behind an error dialog,
-          # so a live pid alone proves nothing
-          if grep -q -E "Unhandled Exception|Exception in thread|IllegalStateException" game.log; then
+          if grep -q -E "Uncaught exception|Exception in thread|IllegalStateException" game.log; then
             echo "::error::game raised an unhandled exception"
             cat game.log
             exit 1
           fi
-          echo "game alive after 60s (pid $(cat game.pid))"
+          # needs System Events; without the Automation permission this just
+          # reports that it could not look
+          if dialogs=$(osascript -e 'tell application "System Events" to count (every window of (first process whose unix id is '"$(cat game.pid)"') whose name is "Error")' 2>&1); then
+            if [ "$dialogs" != "0" ]; then
+              echo "::error::the game shows an unhandled-exception Error dialog"
+              osascript -e 'tell application "System Events" to get value of every static text of (first window of (first process whose unix id is '"$(cat game.pid)"') whose name is "Error")' 2>/dev/null | cut -c1-1500
+              exit 1
+            fi
+            echo "no Error dialog, game alive after 60s (pid $(cat game.pid))"
+          else
+            echo "::notice::could not inspect windows ($dialogs) - check the screenshot artifact"
+          fi
 
       - name: Screenshot
         if: always()
