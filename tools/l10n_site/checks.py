@@ -247,6 +247,11 @@ def normalize_import_text(value):
     v = re.sub(r'\\"[.;,]*\s*$', "", v)
     if len(re.findall(r'\\"', v)) % 2 == 1:
         v = v.replace('\\"', "")
+    # a decoded apostrophe/quote/newline is still an Android escape rule:
+    # \u0027 must become \' (and \u0022 -> \", control chars -> \n/\r/\t)
+    v = re.sub(r"(?<!\\)'", r"\\'", v)
+    v = re.sub(r'(?<!\\)"', r'\\"', v)
+    v = v.replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
     return v
 
 

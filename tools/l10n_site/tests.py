@@ -1612,6 +1612,9 @@ def main():
         check("mobile: search carries enterkeyhint and vote buttons have gap",
               'enterkeyhint=search' in body
               and 'form.vote button{font-size:.8em;padding:0 .4em;margin:0 .2em 0 0}' in body)
+        check("tables: click-to-sort script and styles are present",
+              "table.sortable th" in body and "aria-sort" in body
+              and "addEventListener" in body and "<table" in body)
         check("mobile M4: secondary nav collapses into details",
               '<details class=more><summary>more</summary>' in body
               and '<a href=/>locales</a>' in body)
@@ -1717,7 +1720,11 @@ def main():
               checks_mod.normalize_import_text("comuni\\u00f3n")
               == "comunión"
               and checks_mod.normalize_import_text('pastel\\";') == "pastel"
-              and checks_mod.normalize_import_text("d\\u00e9j\\u00e0") == "déjà",
+              and checks_mod.normalize_import_text("d\\u00e9j\\u00e0") == "déjà"
+              and checks_mod.normalize_import_text("l\\u0027\\u00e9preuve")
+              == "l\\'épreuve"
+              and checks_mod.normalize_import_text('\\u0022x\\u0022')
+              == '\\"x\\"',
               checks_mod.normalize_import_text('pastel\\";'))
 
         # 2. a parent that is not a variant of the unit is refused

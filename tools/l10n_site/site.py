@@ -2499,6 +2499,82 @@ def stack_tables(body):
     return re.sub(r"<table[^>]*>.*?</table>", one, body, flags=re.S)
 
 
+SORTABLE_TABLES_JS = """
+<script>
+(function () {
+  function textOf(row, idx) {
+    var cell = row.cells[idx];
+    if (!cell) return "";
+    var v = cell.getAttribute("data-sort");
+    if (v === null) v = cell.textContent || "";
+    return v.replace(/\\s+/g, " ").trim();
+  }
+  function numeric(s) {
+    if (!s || !/[0-9]/.test(s)) return null;
+    var t = s.replace(/\\u00a0/g, " ").replace(/[^0-9.,-]+/g, "");
+    if (!t || !/[0-9]/.test(t)) return null;
+    var n = Number(t.replace(/,/g, ""));
+    return isFinite(n) ? n : null;
+  }
+  function sortTable(table) {
+    var rows = Array.prototype.slice.call(table.rows);
+    var head = null, body = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (r.querySelector("th")) {
+        if (!head) head = r;
+        continue;
+      }
+      if (head && r.cells.length) body.push(r);
+    }
+    if (!head || body.length < 2) return;
+    table.classList.add("sortable");
+    var collator = null;
+    try {
+      collator = new Intl.Collator(undefined,
+        {numeric: true, sensitivity: "base"});
+    } catch (e) {}
+    Array.prototype.forEach.call(head.cells, function (th, idx) {
+      if (!th.textContent.trim()) return;
+      th.tabIndex = 0;
+      th.setAttribute("role", "button");
+      th.title = "sort by this column";
+      function sortBy() {
+        var dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+        Array.prototype.forEach.call(head.cells, function (c) {
+          c.removeAttribute("aria-sort");
+          c.removeAttribute("data-sortdir");
+        });
+        th.setAttribute("aria-sort",
+          dir === 1 ? "ascending" : "descending");
+        th.setAttribute("data-sortdir", dir === 1 ? "asc" : "desc");
+        body.sort(function (a, b) {
+          var x = textOf(a, idx), y = textOf(b, idx);
+          var nx = numeric(x), ny = numeric(y);
+          var cmp;
+          if (nx !== null && ny !== null && nx !== ny) cmp = nx - ny;
+          else if (collator) cmp = collator.compare(x, y);
+          else cmp = x.localeCompare(y);
+          return cmp * dir;
+        });
+        var parent = body[0].parentNode;
+        for (var j = 0; j < body.length; j++) parent.appendChild(body[j]);
+      }
+      th.addEventListener("click", sortBy);
+      th.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          sortBy();
+        }
+      });
+    });
+  }
+  var tables = document.querySelectorAll("table");
+  for (var i = 0; i < tables.length; i++) sortTable(tables[i]);
+})();
+</script>"""
+
+
 def page(title, body, subtitle="", lang="en"):
     sub = f"<p class=dim>{esc(subtitle)}</p>" if subtitle else ""
     dir_attr = "rtl" if lang in RTL_LOCALES else "ltr"
@@ -2537,6 +2613,10 @@ dl.terms dd{{margin:0 0 0 1em}}
 .card{{border:1px solid #ccc8;padding:.5em .8em;background:#fff;min-width:0}}
 .card h3{{margin:.1em 0 .3em}}
 a.badge{{text-decoration:none;color:#222}}
+table.sortable th{{cursor:pointer;user-select:none}}
+table.sortable th:hover{{background:#8881}}
+table.sortable th[data-sortdir=asc]::after{{content:" \\25B2";font-size:.75em}}
+table.sortable th[data-sortdir=desc]::after{{content:" \\25BC";font-size:.75em}}
 [dir=rtl] .loc-text{{direction:rtl;text-align:right}}
   ul.usage li{{margin:.35em 0}}
   ul.usage details.ctx summary{{cursor:pointer;font-size:.85em;color:#8b95a3}}
@@ -2640,7 +2720,7 @@ table:not(.stack){{scrollbar-width:thin;scrollbar-color:#aaa8 transparent}}
 {stack_tables(body)}
 <hr><p class=rt>Remixed Dungeon l10n site v{VERSION} - the source of truth for
 game strings (<a href=/AGENTS.md>agent contract</a> · <a href=/llms.txt>llms.txt</a>).
-English takes suggestions only; every other language takes edits and suggestions.</p></body></html>"""
+English takes suggestions only; every other language takes edits and suggestions.</p>{SORTABLE_TABLES_JS}</body></html>"""
 
 
 def error_page(status, code, message):
