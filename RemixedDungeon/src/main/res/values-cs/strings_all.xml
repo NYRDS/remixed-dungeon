@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AC_Necromancy">Černokněžnictví</string>
     <string name="Abilities_Default">Mistrovství</string>
@@ -25,7 +24,7 @@
     <string name="ArmorKit_ACAplly">APLIKOVAT</string>
     <string name="Armor_Glyph">glyph</string>
     <string name="Armor_Incompatible">Interakce s různými typy magie smazaly glyph na tomto brnění! </string>
-    <string name="Armor_Info1">Tohle %1$s poskytuje absorpci poškození až na \"%2$d\" bodů za útok.</string>
+    <string name="Armor_Info1">Tohle %1$s poskytuje absorpci poškození až na \&quot;%2$d\&quot; bodů za útok.</string>
     <string name="Armor_Info2">\n\n\nProtože kvůli tvé nedostatečné síle je rychlost pohybu a obraná dovednost je snížena.</string>
     <string name="Armor_Info3">\n\n\nProtože kvůli tvé nedostatečné síle nošení tohoto brnění bude snižovat tvoji rychlost pohybu a obranné schopnosti.</string>
     <string name="Armor_Info5">Pravděpodobně je toto brnění na tebe příliš těžké.</string>
@@ -287,7 +286,7 @@
     <string name="HeroClass_Rog">darebák</string>
     <string name="HeroClass_War">válečník </string>
     <string name="HeroClass_WarPerks_0">Valecnici začínají s 11 body síly. </string>
-    <string name="HeroClass_WarPerks_1">Válečníci začínají s unikátním krátkým mečem. Tento meč může být později \"překován\" na jinou ruční zbraň.</string>
+    <string name="HeroClass_WarPerks_1">Válečníci začínají s unikátním krátkým mečem. Tento meč může být později \&quot;překován\&quot; na jinou ruční zbraň.</string>
     <string name="HeroClass_WarPerks_2">Válečníci jsou méně efektivní se zbraněmi na dálku </string>
     <string name="HeroClass_WarPerks_3">Jakékoliv jídlo obnovuje při snězení část zdraví.</string>
     <string name="HeroClass_WarPerks_4">Lektvary síly jsou identifikovany již od začátku hry.</string>
@@ -596,7 +595,7 @@
     <string name="Ring_Info3b">a protože je prokletý, tak ho nemůžeš sundat.</string>
     <string name="Ring_Name">%s prsten</string>
     <string name="RogueArmor_ACSpecial">KOUŘOVÁ BOMBA</string>
-    <string name="RogueArmor_Desc">Nošením tohoto tmavého oděvu může zloděj provést trik,který se jmenuje \"kouřová bomba\" (nejsou použity žádné opravdové výbušniny): oslepí nepřátele kteří ho vidí a uskočí.</string>
+    <string name="RogueArmor_Desc">Nošením tohoto tmavého oděvu může zloděj provést trik,který se jmenuje \&quot;kouřová bomba\&quot; (nejsou použity žádné opravdové výbušniny): oslepí nepřátele kteří ho vidí a uskočí.</string>
     <string name="RogueArmor_Fov">Můžeš skákat pouze na prázdné pozice ve tvém dohledu</string>
     <string name="RogueArmor_Name">zlodějův oděv</string>
     <string name="RogueArmor_NotRogue">Pouze zlodějové mohou nosit toto brnění!</string>
@@ -729,7 +728,7 @@
     <string name="StartScene_No">Ne. Jít zpět do menu</string>
     <string name="StartScene_Really">Opravdu chceš začít novou hru?</string>
     <string name="StartScene_Warning">Rozehraná hra bude smazána.</string>
-    <string name="StartScene_WinGame">Pro odemčení \"Výzev\", musíš vyhrát hru s jakoukoliv třídou.</string>
+    <string name="StartScene_WinGame">Pro odemčení \&quot;Výzev\&quot;, musíš vyhrát hru s jakoukoliv třídou.</string>
     <string name="StartScene_Yes">Ano. Spustit novou hru</string>
     <string name="Statue_Name">animovaná socha</string>
     <string name="Stylus_ACInscribe">VYRÝT</string>
@@ -802,6 +801,7 @@
     <string name="Weapon_Incompatible">Interakce mezi různými typy magie vymazala okouzlení této zbraně!</string>
     <string name="Weightstone_ACApply">APLIKOVAT</string>
     <string name="Weightstone_Name">závaží</string>
+    <string name="Weightstone_Select">Vyber zbraň k vyvážení</string>
     <string name="Welcome_Ok">Dobře!</string>
     <string name="Welcome_Title">Vítej!</string>
     <string name="WindGust_Info">Vyvolá závan větru, který odstrčí vybraný cíl.</string>
@@ -1008,4 +1008,5 @@
     <string name="town_deco_wooden_drawer_name">Komoda</string>
     <string name="town_deco_wooden_stairs_name">Schody</string>
     <string name="town_table_fortune_name">Stůl</string>
+
 </resources>

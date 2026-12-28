@@ -462,6 +462,7 @@
     <string name="FortuneTellerNPC_Name">מגדת עתידות</string>
     <string name="FreezeGlobe_Info">מקפיא את הדמות שנבחרה, ומונע ממנה לבצע כל פעולה למשך זמן קצר.</string>
     <string name="FreezeGlobe_Name">הקפאה</string>
+    <string name="FriedFish_Info">דג מטוגן, נראה טעים</string>
     <string name="FriedFish_Name">דג מטוגן</string>
     <string name="FriedFish_Taste">טעים!</string>
     <string name="FrostArrow_Gender">feminine</string>
@@ -1513,7 +1514,7 @@
     <string name="Worm_Name">תולעת</string>
     <string name="Wraith_Gender">masculine</string>
     <string name="Wraith_Name">רוח רפאים</string>
-    <string name="WrnExperimental_hint">אם העולם המוזר והמעוות הזה קשה מדי עבורך, אנא השבת אפשרויות אלו באמצעות\nמסך התחלה->אפשרויות->משחקיות\nוהתחל משחק חדש או טען שמירה אחרת.</string>
+    <string name="WrnExperimental_hint">אם העולם המוזר והמעוות הזה קשה מדי עבורך, אנא השבת אפשרויות אלו באמצעות\nמסך התחלה-&gt;אפשרויות-&gt;משחקיות\nוהתחל משחק חדש או טען שמירה אחרת.</string>
     <string name="WrnExperimental_realtime">מצב זמן אמת הופעל: זה עכשיו רוגלייק בזמן אמת, הקש מהר או תמות.\nרוצה לבדוק מלאי?\nבהצלחה עם זה בזמן שסרטן הביוב בודק את הקרביים שלך.</string>
     <string name="WrnExperimental_title">אפשרויות ניסיוניות הופעלו!</string>
     <string name="Yog_Gender">masculine</string>
@@ -1976,6 +1977,7 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

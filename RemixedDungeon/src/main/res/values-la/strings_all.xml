@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AC_Necromancy">Necromantia</string>
     <string name="Abilities_Necromancy">Necromantia</string>
@@ -131,8 +130,10 @@
     <string name="town_deco_chest_name">Cista</string>
     <string name="town_deco_cross_name">Crux</string>
     <string name="town_deco_grave_name">Sepulchrum</string>
+    <string name="town_deco_pillar_desc">Olim haec columna egregium fulcrum et ornamentum erat.</string>
     <string name="town_deco_scrolls_name">Volumina</string>
     <string name="town_deco_snow_name">Nix</string>
     <string name="town_deco_tree_name">Arbor</string>
     <string name="town_deco_window_name">Fenestra</string>
+
 </resources>

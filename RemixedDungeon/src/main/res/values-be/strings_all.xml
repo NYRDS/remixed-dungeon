@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AboutScene_Code">Код:</string>
     <string name="AboutScene_Email_Us">Наша пошта:</string>
@@ -120,11 +119,12 @@
     <string name="TitleScene_Play">Гуляць</string>
     <string name="TomeOfMastery_ACRead">ЧЫТАЦЬ</string>
     <string name="TomeOfMastery_Blinded">Вы не можаце чытаць падчас асляплення</string>
-    <string name="Using_Failed_Because_Blind">Вы не можаце выкарыстоўваць \"%s\", пакуль аслеплены.</string>
+    <string name="Using_Failed_Because_Blind">Вы не можаце выкарыстоўваць \&quot;%s\&quot;, пакуль аслеплены.</string>
     <string name="WandOfShadowbolt_Info">Гэтая палачка выпраменьвае цемру, злосную энэргію. </string>
     <string name="WandOfShadowbolt_Name">Палачка ценявых стрэл</string>
     <string name="Welcome_Ok">Акей!</string>
     <string name="Welcome_Title">Вітаем!</string>
+    <string name="WndCryptoDonate_warningText">УВАГА: Заўсёды правярайце адрас перад адпраўкай сродкаў. Транзакцыі крыптавалют неабарачальныя!</string>
     <string name="WndDonate_donate">ахвяраваць:</string>
     <string name="WndDonate_gold">золата</string>
     <string name="WndDonate_goldDonate">падтрымка золатам</string>
@@ -174,4 +174,5 @@
     <string name="WndSettings_ZoomIn">+</string>
     <string name="WndSettings_ZoomOut">-</string>
     <string name="Wraith_Defense">ухіліўся</string>
+
 </resources>
