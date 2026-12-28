@@ -82,7 +82,7 @@ puterea defensivă sunt afectate. </string>
     <string name="Shopkeeper_Sell">Selectează un articol de vândut</string>
     <string name="SpellBook_Info">Arată mai mult ca o compilație de pagini asortate cusute împreună decât o carte. S-ar putea să înțelegi ceva din ea dacă ai suficientă atenție.</string>
     <string name="SpellBook_Name">Carte de Vrăji</string>
-    <string name="Spells_NotEnoughSP">Nu ai suficientă mana pentru a invoca o vrajă \&quot;%1$s\&quot;</string>
+    <string name="Spells_NotEnoughSP">Nu ai suficientă mana pentru a invoca o vrajă %1$s</string>
     <string name="SpiderMind_Name">Păianjen-Psi</string>
     <string name="SpiderQueenCarapace_Name">Carapacea Reginei Păianjen</string>
     <string name="StartScene_Depth">Adâncime: %1$d\nNivel: %2$d</string>

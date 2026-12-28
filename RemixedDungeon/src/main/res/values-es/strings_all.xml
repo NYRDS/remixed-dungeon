@@ -65,7 +65,7 @@
     <string name="Amulet_ACEnd">TERMINAR EL JUEGO</string>
     <string name="Amulet_Info">El Amuleto de Yendor es el artefacto de origen desconocido más poderoso que existe. Se dice que el amuleto es capaz de cumplir cualquier deseo si la fuerza de voluntad del dueño es suficiente para \&quot;persuadirlo\&quot; de que lo haga.</string>
     <string name="Amulet_Name">Amuleto de Yendor </string>
-    <string name="Anathema_Info">Una palabra de excomuni\u00f3n. El enemigo marcado recibe una vez y media el da\u00f1o de cualquier fuente \u2014 los no-muertos y demonios permanecen marcados m\u00e1s tiempo.</string>
+    <string name="Anathema_Info">Una palabra de excomunión. El enemigo marcado recibe una vez y media el daño de cualquier fuente — los no-muertos y demonios permanecen marcados más tiempo.</string>
     <string name="Anathema_Name">Anatema</string>
     <string name="AncientSpellBook_Info">Un libro pesado y gastado por los viajes. La encuadernación es de gnoll, las páginas no - quien lo escribió conocía letras que las tribus nunca aprendieron.</string>
     <string name="AncientSpellBook_Name">libro de hechizos antiguo</string>
@@ -240,7 +240,7 @@
     <string name="BellaNPC_Amulet_F">Oh! Hola cariño, ¿Pero que tienes allí?. ¡Ah, un amuleto tan elegante! Y tú ... brillas mucho más que todos. ¿Te gustaría dar un paseo y discutir nuestro futuro juntos?</string>
     <string name="BellaNPC_Amulet_M">¡Oh! Hola guapo, ¿Qué tienes allí? ¡Ah, un amuleto tan elegante! Y tú ... estás por encima de todos esos plebeyos. ¿Te gustaría dar un paseo y discutir nuestro futuro juntos?</string>
     <string name="BellaNPC_Angry">¡Cómo te atreves... plebeyo!</string>
-    <string name="BellaNPC_Desc">Una chica muy elegante. Su apariencia te dice \&quot;Yo soy bueno para todos\&quot;.</string>
+    <string name="BellaNPC_Desc">Una chica muy elegante. Su apariencia te dice Yo soy bueno para todos</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">¡No me interesan plebeyos como tú!</string>
     <string name="BellaNPC_Name">Bella</string>
@@ -268,10 +268,10 @@
     <string name="BishopQuest_3_2_InProgress">Tráeme un _murciélago_ domesticado, hijo mío. No asustes a la pobre criatura.</string>
     <string name="BishopQuest_3_2_Prologue">Incluso las bestias de la oscuridad merecen una bendición, hijo mío. Tráeme un _murciélago_ que hayas domesticado, y lo consagraré a la luz.</string>
     <string name="BishopQuest_4_1_Epilogue">Las legiones tambalean como marionetas con hilos cortados — puedo sentirlo incluso desde aquí. Su amo no perdonará esto. Toma esta poción de fuerza, hijo mío; necesitarás tu fuerza.</string>
-    <string name="BishopQuest_4_1_InProgress">Has destruido %1$d de %2$d caballeros de la muerte. Rompe su voluntad, y las legiones tropezar\u00e1n.</string>
+    <string name="BishopQuest_4_1_InProgress">Has destruido %1$d de %2$d caballeros de la muerte. Rompe su voluntad, y las legiones tropezarán.</string>
     <string name="BishopQuest_4_1_Prologue">Has dado descanso a la infantería — ahora toca con sus amos. Los _caballeros de la muerte_ mandan las legiones de los muertos, y su voluntad ata los huesos a su marcha. Destruye a _dos caballeros de la muerte_, hijo mío.</string>
     <string name="BishopQuest_4_2_Epilogue">Las campanas de la iglesia repicaron solas cuando el último pasó — una buena señal, hijo mío. Toma esta poción de poder; la prueba final te exigirá mucho.</string>
-    <string name="BishopQuest_4_2_InProgress">Has liberado %1$d de %2$d almas esclavizadas. Que no sirvan m\xe1s.</string>
+    <string name="BishopQuest_4_2_InProgress">Has liberado %1$d de %2$d almas esclavizadas. Que no sirvan más.</string>
     <string name="BishopQuest_4_2_Prologue">Hay muertos atados además de huesos andantes, hijo mío. _Almas esclavizadas_ — pobres almas encadenadas en una servidumbre eterna, odiando a los vivos por la libertad que perdieron. Su dolor es un arma. Libera _cuatro almas esclavizadas_ de ello.</string>
     <string name="BishopQuest_5_1_Epilogue">¡La obra del Señor está hecha! Desde este día puedes caminar el camino de un sacerdote. Toma esta bendición y estas limosnas, hijo mío — te las has ganado.</string>
     <string name="BishopQuest_5_1_InProgress">Destierra a _dos súcubos_, hijo mío — %1$d de %2$d desterrados. Guarda tu alma; sus susurros son dulce veneno.</string>
@@ -306,8 +306,8 @@
     <string name="BlackSkull_Activated">¡El cráneo negro a sido despertado!</string>
     <string name="BlackSkull_Deactivated">El cráneo negro está dormido, una vez más...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">Un pequeño cráneo de obsidiana. Era una fuente de poder en la Necrópolis, pero después de la caída del Lich parece que perdió todo su poder. Al sostenerlo en la mano un pensamiento extraño viene a su mente: \&quot;Estoy hambriento\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">El cráneo esta emitiendo poder, puede verse a través de los cuencas vacías del cráneo. Mientras lo sostienes en la mano puede oír a una voz espantosa decir: \&quot;La muerte esta cerca\&quot;.</string>
+    <string name="BlackSkull_Info">Un pequeño cráneo de obsidiana. Era una fuente de poder en la Necrópolis, pero después de la caída del Lich parece que perdió todo su poder. Al sostenerlo en la mano un pensamiento extraño viene a su mente: Estoy hambriento</string>
+    <string name="BlackSkull_Info_Awakened">El cráneo esta emitiendo poder, puede verse a través de los cuencas vacías del cráneo. Mientras lo sostienes en la mano puede oír a una voz espantosa decir: La muerte esta cerca</string>
     <string name="BlackSkull_Name">cráneo negro</string>
     <string name="BlackSkull_Name_Awakened">cráneo negro despertado.</string>
     <string name="BlackSkull_Ressurrect">¡El cráneo negro a levantando al monstruo muerto para servirte!</string>
@@ -403,7 +403,7 @@
     <string name="Candy_Name">dulce</string>
     <string name="Candy_Warning_1">No debiste comerte ese caramelo. Prometiste darlo a otra persona. No parece que le haya afectado, sin embargo, tu hambre no se reducirá, es un simple dulce después de todo.</string>
     <string name="Candy_Warning_2">Realmente tenias muchos. Su panza duele por comer tantos dulces.</string>
-    <string name="Capotain_Info">Un sombrero alto de ala pequeña. Por lo general lo usan los puritanos, pero no se debe de ser religioso para usarlo. Por alguna razón, tiene una placa de identificación, dice \&quot;Salomón\&quot;.</string>
+    <string name="Capotain_Info">Un sombrero alto de ala pequeña. Por lo general lo usan los puritanos, pero no se debe de ser religioso para usarlo. Por alguna razón, tiene una placa de identificación, dice Salomón</string>
     <string name="Capotain_Name">Tricornio</string>
     <string name="Carcass_Devoured">Devorado</string>
     <string name="Carcass_DissectFailed">Diseccionas el %s pero no encuentras nada de valor.</string>
@@ -450,7 +450,7 @@
     <string name="ChampionOfAirBuff_Name">Campeón del Aire</string>
     <string name="ChampionOfEarthBuff_Info">El Campeón de la Tierra encarna una fuerza inquebrantable, ya que este rasgo mejora la resistencia al daño de la criatura y aumenta su vitalidad máxima. Esta transformación lo convierte en un adversario temible en las traicioneras profundidades, capaz de resistir ataques con facilidad y soportar batallas prolongadas con una determinación inquebrantable.</string>
     <string name="ChampionOfEarthBuff_Name">Campeón de la Tierra</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;Infundida con la furia de las llamas, esta cualidad amplifica la ferocidad y la destreza en combate de la criatura. El Campeón de Fuego se convierte en un adversario temible, desatando ataques devastadores que pueden envolver a sus enemigos en llamas abrasadoras, infundiendo terror en todos los que se atreven a oponérsele.</string>
+    <string name="ChampionOfFireBuff_Info">Infundida con la furia de las llamas, esta cualidad amplifica la ferocidad y la destreza en combate de la criatura. El Campeón de Fuego se convierte en un adversario temible, desatando ataques devastadores que pueden envolver a sus enemigos en llamas abrasadoras, infundiendo terror en todos los que se atreven a oponérsele.</string>
     <string name="ChampionOfFireBuff_Name">Campeón del Fuego</string>
     <string name="ChampionOfWaterBuff_Info">El Campeón del Agua encarna la fuerza indomable de los océanos, mejorando la resistencia y la fortaleza de la criatura. Como resultado, se convierte en un adversario inquebrantable, capaz de soportar una lluvia implacable de ataques y mantenerse como un guardián inmutable frente a la adversidad.</string>
     <string name="ChampionOfWaterBuff_Name">Campeón del Agua</string>
@@ -687,7 +687,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Dart_Info">Estos simples dardos de metal están fabricados para volar hacia su presa y clavarse en ella, con solo un movimiento de muñeca.</string>
     <string name="Dart_Name">dardo</string>
     <string name="Dart_Name_Indef">un dardo</string>
-    <string name="DashSpell_Info">Embiste hacia la dirección elegida colisionando con enemigos, provocando daños y causando \&quot;Mutilado\&quot;.</string>
+    <string name="DashSpell_Info">Embiste hacia la dirección elegida colisionando con enemigos, provocando daños y causando Mutilado</string>
     <string name="DashSpell_Name">Embestida</string>
     <string name="DashSpell_OnSelf">No puedo embestir ahí.</string>
     <string name="DashSpell_TooFar">No puedo embestir tan lejos.</string>
@@ -1084,7 +1084,6 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="HeroSubClass_DescFreR">El _Corredor_ puede moverse casi el doble de rápido que la mayoría de monstruos. Cuando está corriendo es más difícil acertarle. Para ello no puede estar impedido ni hambriento.</string>
     <string name="HeroSubClass_DescGlad">Un ataque con exito con un arma cuerpo a cuerpo permite al _Gladiador_ empezar un combo, con lo que cada golpe consecutivo causa más daño.</string>
     <string name="HeroSubClass_DescGuardian">Un hábil conocimiento defensivo permite al _Guardián_ contraatacar con un escudo, lo que le convierte en un enemigo formidable para quienes se atreven a atacar este bastión andante.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">Los _Exploradores_ elfos son maestros del sigilo. Entrar en hierba alta les otorga invisibilidad temporal. Además son más rápidos que los elfos normales.</string>
     <string name="HeroSubClass_DescShaman">Los _Chamanes_ elfos pueden usar varitas como arma cuerpo a cuerpo. Un golpe con éxito tiene la posibilidad de liberar el poder de la varita sin gastar una carga.</string>
     <string name="HeroSubClass_DescSnip">Los _Tiradores_  son capaces de detectar los puntos débiles de la armadura de su enemigo, ignorándola cuando usan armas arrojadizas.</string>
@@ -1347,7 +1346,6 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Level_TileDescStatue">Alguién intento decorar este lugar. Obviamente falló.</string>
     <string name="Level_TileDescTrap">Andar sobre una placa de presión oculta activará la trampa.</string>
     <string name="Level_TileDescWater">Si estás ardiendo anda sobre el agua para apagar el fuego.</string>
-    <string name="Level_TileDescWell"/>
     <string name="Level_TileEmbers">Ascuas</string>
     <string name="Level_TileEmptyWell">Fuente vacía</string>
     <string name="Level_TileEntrance">Entrada a la profundidad</string>
@@ -1482,7 +1480,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="MimicPie_Gender">masculine</string>
     <string name="MimicPie_Name">mímico</string>
     <string name="MimicPie_Name_Indef">un mímico</string>
-    <string name="Mimic_Desc">Los mímicos son criaturas mágicas que pueden adoptar la forma que deseen. En las mazmorras casi siempre eligen la forma de cofres del tesoro, ya que saben como atraer a un aventurero. \&quot;;</string>
+    <string name="Mimic_Desc">Los mímicos son criaturas mágicas que pueden adoptar la forma que deseen. En las mazmorras casi siempre eligen la forma de cofres del tesoro, ya que saben como atraer a un aventurero. </string>
     <string name="Mimic_Gender">masculine</string>
     <string name="Mimic_Name">mímico</string>
     <string name="Mimic_Name_Indef">un mímico</string>
@@ -1582,7 +1580,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="Necromancer_ACSpecial">NIGROMANCIA</string>
     <string name="Necromancy_BecameALich">¡Te has convertido en un Lich! ¡Tu poder crece y tu capacidad de almas se ha duplicado! Pero has perdido %1$d puntos de fuerza.</string>
     <string name="Necromancy_Death">Agotaste toda tu fuerza vital mientras practicabas nigromancia.</string>
-    <string name="Necromancy_NotEnoughSouls">No tienes suficientes almas para lanzar el hechizo \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">No tienes suficientes almas para lanzar el hechizo %1$s</string>
     <string name="Necromancy_ReincarnationName">Reencarnación</string>
     <string name="Necromancy_ReincarnationTriggered">¡Tus poderes burlaron a la muerte! Pero has perdido todas las almas recolectadas y tus objetos.</string>
     <string name="Necromancy_SoulsCountLabel">Almas</string>
@@ -1686,7 +1684,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="PlagueDoctorQuest_1_1_Epilogue">¡Ah, has vuelto! _Cinco ratas muertas_, ¡perfecto! Sus pieles serán cruciales para mi investigación. Y como prometí, por tu valiente esfuerzo, he fabricado esta armadura con sus propias pieles. ¡Está imbuida con un toque de la plaga, pero no te preocupes! ¡Está controlado, protege! ¡Ahora ve! ¡Protege la ciudad!</string>
     <string name="PlagueDoctorQuest_1_1_InProgress">¡Tráeme _cinco ratas muertas_! Cada una que me traigas nos acerca más a entender esta horrible plaga.</string>
     <string name="PlagueDoctorQuest_1_1_Prologue">¡Achú!\n ¡Maldita sea esta plaga infernal! ¡Se está extendiendo por la ciudad como un reguero de pólvora, pudriéndose en los huesos de la población desprevenida! ¡BAH! ¿Crees que esos patéticos guardias tienen alguna oportunidad contra esta plaga insidiosa? ¡Tú, ahí! Ejemplar fuerte y saludable. Quizás puedas ayudarme. Esas sucias _ratas_ de las alcantarillas… ¡las llevan, te lo digo, las semillas de la pestilencia dentro de sus cuerpos putrefactos! ¡Tráeme _cinco_ de esas miserables criaturas, _muertas_, por supuesto! Sus pieles serán invalorables para mi investigación. ¡Te forjaré una armadura maravillosa, una barrera protectora contra la misma plaga que la origina!</string>
-    <string name="PlagueDoctorQuest_1_2_Epilogue">Ahhhh\u2026 ¡magn\u00edfico! Las _caracolas_, sus secretos se desvelan lentamente como p\u00e9talos bajo la luz de la luna. ¡Realmente una abundancia de informaci\u00f3n! Pero tienes raz\u00f3n, _cincuenta piezas de oro_ apenas es una recompensa adecuada. *Se r\u00ede man\u00edacamente*.</string>
+    <string name="PlagueDoctorQuest_1_2_Epilogue">Ahhhh… ¡magnífico! Las _caracolas_, sus secretos se desvelan lentamente como pétalos bajo la luz de la luna. ¡Realmente una abundancia de información! Pero tienes razón, _cincuenta piezas de oro_ apenas es una recompensa adecuada. *Se ríe maníacamente*.</string>
     <string name="PlagueDoctorQuest_1_2_InProgress">_Diez caracoles_, diez susurros del abismo. Su limo será analizado, su esencia escrutada. Los secretos que guardan están al alcance.</string>
     <string name="PlagueDoctorQuest_1_2_Prologue">*Tose violentamente* ¡Achú!\n _Las babosas_… se deslizan. Se filtran. Y susurran secretos de una era olvidada. Las necesito, _diez_ de ellas, con sus conchas aún intactas. ¿Crees que _cincuenta monedas de oro_ son suficientes para un conocimiento tan preciado?\n ¡Bah! No importa. La información que contienen podría ser la clave para detener esta plaga. O… podría conducirnos a algo aún más terrible. Tú decides.</string>
     <string name="PlagueDoctorQuest_2_1_Epilogue">_La Benefica_... un testimonianza della magia che attraversa questo mondo. Ho imparato molto dalla sua essenza, ma la tua ricompensa... beh, è stata preparata con la massima cura. *Dà all\'eroe una _Pozione di Mana_ scintillante* Sia il suo potere che ti guidi attraverso i pericoli che ti attendono.</string>
@@ -1710,7 +1708,7 @@ No, no había lugar para ella en la luz, ya no. Ella se apartó de la escasa luz
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Él mira fijamente a las dos _súcubos_, con una sonrisa beatífica extendiéndose bajo su máscara.* ¡Espléndido! ¡Magnífico! Esto desbloqueará tantas... posibilidades! *Se vuelve hacia ti, su voz gruesa de gratitud... y algo más.* Tus esfuerzos... no serán olvidados. Le debo las gracias más profundas. *Su mirada se demora en las _súcubos_ un momento demasiado largo, antes de retirarse a su laboratorio, murmurando sobre cómo desbloquear los secretos de la seducción.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">Misión 5.1 en progreso</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Él tartamudea, su voz cruje como una rama quebradiza*.  A-ah, _¡súcubos_! ¡Dos… sí, dos, vivas! Es… ejem… para mi investigación. Verá… sus feromonas… son cruciales para comprender el delicado equilibrio de… ah… *Se interrumpe, su mano huesuda se eleva nerviosamente para ajustar su máscara, sus ojos se dirigen hacia usted con una intensidad febril.* Su… esencia… es un enigma… ¡un enigma hermoso y enigmático! *Tose violentamente, intentando recuperar la compostura.* Se lo prometo, por traerme dos de estas… criaturas… tendrá mi eterna gratitud. ¡Piénselo como un… un regalo al conocimiento! ¡Sí! ¡Al conocimiento!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Él deja escapar una risa seca y jadeante.* \&quot;¡Tus hazañas han desbloqueado secretos más allá de toda medida! El conocimiento adquirido... late dentro de mí, una sinfonía de descubrimiento. Pero el conocimiento,\&quot; añade, bajando la voz a un susurro conspiratorio, \&quot;el conocimiento es poder. Y el poder... ah... ese es un elixir más embriagador.\&quot; Te mira fijamente por un momento, sus ojos amatista ardiendo con una intensidad febril. \&quot;Quizás,\&quot; murmura, \&quot;nuestros caminos se crucen de nuevo. Porque todavía hay muchos... misterios... por desvelar.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*Él deja escapar una risa seca y jadeante.* ¡Tus hazañas han desbloqueado secretos más allá de toda medida! El conocimiento adquirido... late dentro de mí, una sinfonía de descubrimiento. Pero el conocimiento, añade, bajando la voz a un susurro conspiratorio, el conocimiento es poder. Y el poder... ah... ese es un elixir más embriagador. Te mira fijamente por un momento, sus ojos amatista ardiendo con una intensidad febril. Quizás, murmura, nuestros caminos se crucen de nuevo. Porque todavía hay muchos... misterios... por desvelar.</string>
     <string name="PlagueDoctor_Desc">Este hombre jorobado está vestido completamente con cuero. Huele fuertemente a medicamentos y ... ¿ajo?</string>
 
     <string name="PlagueDoctor_Gender">masculine</string>
@@ -2094,7 +2092,7 @@ otro lugar del nivel.</string>
     <string name="Scroll_ACRead">LEER</string>
     <string name="Scroll_Blinded">No puedes leer un pergamino si estás cegado.</string>
     <string name="Scroll_Info">Este pergamino es indescifrable, y porta el titulo de la runa %s ¿Quién sabe que hará cuando se lea en voz alta?</string>
-    <string name="Scroll_Name">pergamino \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">pergamino %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -2241,11 +2239,11 @@ otro lugar del nivel.</string>
     <string name="SpeedBuff_Info">La vivacidad y la energía emanan del cuerpo, y los movimientos se sienten más rápidos de lo habitual.</string>
     <string name="SpeedBuff_Name">Velocidad</string>
     <string name="SpellBook_Info">Tiene el aspecto de hojas aleatorias que fueron cocidas juntas en lugar de un verdadero libro. Es posible obtener provecho de el si se estudia lo suficiente.</string>
-    <string name="SpellBook_Info_Identified">Entre las paginas has descubierto un texto completo con el hechizo \&quot;{0}\&quot;\n\&quot;{1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">Entre las paginas has descubierto un texto completo con el hechizo {0}\n{1}</string>
     <string name="SpellBook_Name">Libro de Hechizo</string>
     <string name="Spell_SelectACell">Selecciona una casilla como objetivo</string>
     <string name="Spell_SelectAChar">Selecciona un ser objetivo.</string>
-    <string name="Spells_NotEnoughSP">No tienes la cantidad de mana necesaria para \&quot;%1$s\&quot;.</string>
+    <string name="Spells_NotEnoughSP">No tienes la cantidad de mana necesaria para %1$s</string>
     <string name="Spells_NotInOwnBody">No puedes realizar %s mientras tu alma se encuentra separada de tu cuerpo.</string>
     <string name="Spells_NotTooFast">%s no esta listo para usarse todavía.</string>
     <string name="Spells_SummonLimitReached">¡{0}: Límite de invocación alcanzado (Máximo actual: {1})!</string>
@@ -2475,7 +2473,7 @@ otro lugar del nivel.</string>
     <string name="Ushanka_Info">Un sombrero Ushanka, caliente y acogedor adornado con una elegante estrella roja. El mejor amigo de un aventurero en esta fría y tenebrosa mazmorra.</string>
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">No puedes usar \&quot;%s\&quot; estando cegado.</string>
-    <string name="Using_Failed_Because_Magic">Una fuerza mágica te impide usar \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Una fuerza mágica te impide usar {0:obj}</string>
     <string name="VampireSkull_Info">Esta máscara está hecha con el cráneo de un vampiro. Realmente es un cráneo de vampiro... el cráneo de un vampiro grande Escalofriante...</string>
     <string name="VampireSkull_Name">Cráneo vampiro</string>
     <string name="VertigoBuff_Info">La sensación de mareo hace que sea más difícil caminar en línea recta.</string>
@@ -2488,8 +2486,7 @@ otro lugar del nivel.</string>
     <string name="VkPlayLink_desc">¿Compraste Remixed Pixel Dungeon para PC en VK Play? Inicia sesión con el mismo VK ID y los anuncios en esta versión móvil se desactivarán.</string>
     <string name="VkPlayLink_done">¡Hecho! Los anuncios están deshabilitados hasta %s.</string>
     <string name="VkPlayLink_doneDesktop">¡Hecho! Cuenta vinculada. Inicia sesión con el mismo VK ID en la versión móvil para desactivar los anuncios allí.</string>
-    <string name="VkPlayLink_failed">No se puede confirmar la compra. Verifique su conexi\xf3n a internet e int\xe9ntelo de nuevo.</string>
-    <string name="VkPlayLink_idle"/>
+    <string name="VkPlayLink_failed">No se puede confirmar la compra. Verifique su conexión a internet e inténtelo de nuevo.</string>
     <string name="VkPlayLink_linked">Los anuncios están desactivados hasta %s.</string>
     <string name="VkPlayLink_needGameCenter">Inicia el juego a través de la aplicación VK Play (Game Center) — proporciona el ticket de compra necesario para vincular.</string>
     <string name="VkPlayLink_noConnection">No se puede alcanzar el servicio de verificación. Verifique su conexión a internet e inténtelo de nuevo.</string>
@@ -2548,7 +2545,7 @@ otro lugar del nivel.</string>
     <string name="WandOfPoison_Info">El vil disparo de este retorcido pedazo de madera impregnará a su objetivo con un veneno mortal. Una criatura que ha sido envenenada sufrirá daño periódico hasta que el efecto termine. La duración del efecto se incrementa con el nivel del bastón.</string>
     <string name="WandOfPoison_Info1">No pasó nada</string>
     <string name="WandOfPoison_Name">Varita de Veneno</string>
-    <string name="WandOfRegrowth_Info">\&quot;Cuando la vida termina, nueva vida siempre empieza a crecer... ¡El ciclo eterno siempre permanece!\&quot;</string>
+    <string name="WandOfRegrowth_Info">Cuando la vida termina, nueva vida siempre empieza a crecer... ¡El ciclo eterno siempre permanece!</string>
     <string name="WandOfRegrowth_Info1">No pasó nada.</string>
     <string name="WandOfRegrowth_Name">Varita de Vegetación</string>
     <string name="WandOfShadowbolt_Info">Esta varita emite oscuridad, una energía malvada.</string>
@@ -2689,7 +2686,6 @@ otro lugar del nivel.</string>
     <string name="WndDonate_ruby">rubí</string>
     <string name="WndDonate_rubyDonate">donación de rubí</string>
     <string name="WndDonate_rubyDonateText">Tu generosidad nos ayudará a seguir improvisando Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">plata</string>
     <string name="WndDonate_silverDonate">donación de plata</string>
     <string name="WndDonate_silverDonateText">Cualquier donación ayudará al desarrollo del proyecto</string>
@@ -2865,7 +2861,7 @@ otro lugar del nivel.</string>
     <string name="WndResurrect_Yes">Si, ¡lucharé!</string>
     <string name="WndSadGhostNecro_No">No, escucharlo.</string>
     <string name="WndSadGhostNecro_Persuaded">¡El fantasma triste ha sido dominado!</string>
-    <string name="WndSadGhostNecro_Text">\&quot;Este espíritu parece estar luchando contra su maldición y quiere algo de mí. Si uso mis poderes nigrománticos podre engañarlo de que hice lo que me pidió. Por lo que no necesitaré perder mi tiempo. ¿Debería de hacerlo?</string>
+    <string name="WndSadGhostNecro_Text">Este espíritu parece estar luchando contra su maldición y quiere algo de mí. Si uso mis poderes nigrománticos podre engañarlo de que hice lo que me pidió. Por lo que no necesitaré perder mi tiempo. ¿Debería de hacerlo?</string>
     <string name="WndSadGhostNecro_Yes">Si, dominar al fantasma.</string>
     <string name="WndSadGhost_Armor">armadura de Fantasma</string>
     <string name="WndSadGhost_Farewell">¡Adiós, aventurero!</string>
@@ -3076,7 +3072,7 @@ otro lugar del nivel.</string>
     <string name="town_deco_crate_name">Cajón</string>
     <string name="town_deco_crate_scrolls_desc">Este cajón está lleno de conocimientos secretos.</string>
     <string name="town_deco_crate_scrolls_name">Cajón con pergaminos</string>
-    <string name="town_deco_cross_desc">Una cruz de plata solida, un símbolo de la religión local - \&quot;Los Testigos de Santa el Señor de las Profundidades\&quot;.</string>
+    <string name="town_deco_cross_desc">Una cruz de plata solida, un símbolo de la religión local - Los Testigos de Santa el Señor de las Profundidades</string>
     <string name="town_deco_cross_name">Cruz</string>
     <string name="town_deco_crossroad_desc">Pilar de madera en bruto con placas en forma de flecha con texto que se desvaneció hace mucho tiempo probablemente debido a las duras condiciones climáticas.</string>
     <string name="town_deco_crossroad_name">Señal de encrucijada</string>

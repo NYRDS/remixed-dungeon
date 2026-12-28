@@ -77,7 +77,7 @@
     <string name="Armor_Info4">\n\nĐiển hình %1$s cung cấp khả năng hấp thụ sát thương lên đến %2$d điểm mỗi lần tấn công và yêu cầu %3$d điểm sức mạnh.</string>
     <string name="Armor_Info5">Chiếc giáp này có lẽ quá nặng cho bạn.</string>
     <string name="Armor_Info6">Nó được khắc chữ.</string>
-    <string name="Armor_Info7a">\n\nB\u1ea1n \u0111ang m\u1eafc %1$s%2$s.</string>
+    <string name="Armor_Info7a">\n\nBạn đang mắc %1$s%2$s.</string>
     <string name="Armor_Info7b">và vì nó bị nguyền rủa, bạn không thể cởi nó ra</string>
     <string name="Armor_Info8">
 
@@ -208,7 +208,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BellaNPC_Amulet_F">Chào cô nàng xinh đẹp, ngươi có gì ở đó? Ah, một bùa thật tuyệt vời! Và ngươi... ngươi rực rỡ hơn bất kỳ ai. Thế nào nếu chúng ta đi dạo và bàn về tương lai chung?</string>
     <string name="BellaNPC_Amulet_M">Chào anh chàng đẹp trai, ngươi có gì ở đó? Ah, một bùa thật tuyệt vời! Và ngươi... ngươi đứng trên những kẻ phàm nhân kia. Thế nào nếu chúng ta đi dạo và bàn về tương lai chung?</string>
     <string name="BellaNPC_Angry">Dám... ngươi kẻ nhục nát!</string>
-    <string name="BellaNPC_Desc">Một cô gái trông rất sang trọng. Toàn bộ vẻ ngoài của cô ấy nói với bạn: \&quot;Tôi quá tốt cho mọi người.\&quot;</string>
+    <string name="BellaNPC_Desc">Một cô gái trông rất sang trọng. Toàn bộ vẻ ngoài của cô ấy nói với bạn: Tôi quá tốt cho mọi người.</string>
     <string name="BellaNPC_Message">Tôi không quan tâm đến những kẻ phàm nhân như bạn!</string>
     <string name="BellaNPC_Name">Bella</string>
     <string name="BellaNPC_No">Không, không cùng bạn</string>
@@ -269,8 +269,8 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="BlackSkullOfMastery_Title">Bạn có thể phá vỡ phép thuật. Hoặc bạn có thể thao túng công thức ma thuật của nó theo một cách nào đó, cho phép bạn hấp thụ sức mạnh của cả phép thuật và chính hiện vật đó, biến bản thân thành một Lich.</string>
     <string name="BlackSkull_Activated">Đầu lâu đen đã thức tỉnh!</string>
     <string name="BlackSkull_Deactivated">Chiếc Sương Đen đã ngủ yên một lần nữa...</string>
-    <string name="BlackSkull_Info">Một chiếc hộp sọ nhỏ bằng đá obsidian. Nó từng là nguồn sức mạnh của Thành Phố Người Chết, nhưng sau thất bại của Lich, dường như nó đã mất đi toàn bộ sức mạnh. Tuy nhiên, khi bạn cầm nó trong tay, một suy nghĩ kỳ lạ thoáng qua đầu bạn: \&quot;Nó đang đói\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">Chiếc sọ rung lên vì sức mạnh, và bạn có thể thấy nó tràn ra từ những hốc mắt trống rỗng. Và khi cầm nó trong tay, bạn nghe một tiếng nói đáng sợ: \&quot; Hãy ngắm nhìn hành trình của tử thần \&quot;.</string>
+    <string name="BlackSkull_Info">Một chiếc hộp sọ nhỏ bằng đá obsidian. Nó từng là nguồn sức mạnh của Thành Phố Người Chết, nhưng sau thất bại của Lich, dường như nó đã mất đi toàn bộ sức mạnh. Tuy nhiên, khi bạn cầm nó trong tay, một suy nghĩ kỳ lạ thoáng qua đầu bạn: Nó đang đói</string>
+    <string name="BlackSkull_Info_Awakened">Chiếc sọ rung lên vì sức mạnh, và bạn có thể thấy nó tràn ra từ những hốc mắt trống rỗng. Và khi cầm nó trong tay, bạn nghe một tiếng nói đáng sợ:  Hãy ngắm nhìn hành trình của tử thần </string>
     <string name="BlackSkull_Name">đầu lâu đen</string>
     <string name="BlackSkull_Name_Awakened">sọ đen thức tỉnh</string>
     <string name="BlackSkull_Ressurrect">Đỉnh Đen Đã Hồi Sinh Quái Vật Chết Để Phục Vụ Bạn!</string>
@@ -358,7 +358,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Candy_Name">kẹo</string>
     <string name="Candy_Warning_1">Bạn không nên ăn viên kẹo đó. Bạn đã hứa sẽ trả nó cho người khác. Nó dường như không ảnh hưởng đến bạn chút nào, cơn đói của bạn không tan biến, nó chỉ là kẹo thôi.</string>
     <string name="Candy_Warning_2">Bây giờ thì ngươi thực sự đã ăn quá nhiều rồi. Bụng ngươi đau vì ăn quá nhiều kẹo.</string>
-    <string name="Capotain_Info">Một chiếc mũ vành cao, vành hẹp. Nó thường gắn liền với người Thanh giáo, nhưng bạn không cần phải sùng đạo để đội nó. Vì lý do nào đó nó có một nhãn ghi \&quot;Solomon\&quot;.</string>
+    <string name="Capotain_Info">Một chiếc mũ vành cao, vành hẹp. Nó thường gắn liền với người Thanh giáo, nhưng bạn không cần phải sùng đạo để đội nó. Vì lý do nào đó nó có một nhãn ghi Solomon</string>
     <string name="Capotain_Name">Nón Pu-rinh</string>
     <string name="Carcass_Devoured">Bạn đã ăn xác của %s!</string>
     <string name="Carcass_DissectFailed">Bạn phẫu thuật %s nhưng không tìm thấy thứ gì có giá trị.</string>
@@ -403,7 +403,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="ChampionOfAirBuff_Info">Đặc tính này ban tặng cho sinh vật bản chất của gió, nâng cao sự nhanh nhẹn và khả năng chiến đấu. Võ sĩ Bậc Thầy Khí trở thành đối thủ đáng gờm, có thể tung ra những đòn tấn công nhanh chóng và tàn phá có thể thay đổi nhanh chóng cục diện trận chiến.</string>
     <string name="ChampionOfAirBuff_Name">Vô Địch Của Khí</string>
     <string name="ChampionOfEarthBuff_Name">Nhà vô địch Đất</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;Được thâu nhục bởi cơn giận của ngọn lửa, đặc tính này khuếch đại sự dữ dằn và khả năng chiến đấu của sinh vật. Võ sĩ Lửa nổi lên như một đối thủ đáng sợ, tung ra những đòn tấn công tàn khốc có thể bao quanh kẻ thù trong ngọn lửa thiêu rực, khiến tất cả những kẻ dám chống đối đều run rợn.\&quot;</string>
+    <string name="ChampionOfFireBuff_Info">Được thâu nhục bởi cơn giận của ngọn lửa, đặc tính này khuếch đại sự dữ dằn và khả năng chiến đấu của sinh vật. Võ sĩ Lửa nổi lên như một đối thủ đáng sợ, tung ra những đòn tấn công tàn khốc có thể bao quanh kẻ thù trong ngọn lửa thiêu rực, khiến tất cả những kẻ dám chống đối đều run rợn.</string>
     <string name="ChampionOfFireBuff_Name">Nhà Vô Địch Lửa</string>
     <string name="ChampionOfWaterBuff_Info">Chiến Binh Nước thể hiện sức mạnh bất khuất của đại dương, tăng cường khả năng chịu đựng và kiên cường của sinh vật. Kết quả là nó trở thành một đối thủ kiên cường, có khả năng chịu đựng đợt tấn công không ngừng nghỉ và đứng vững như một người bảo vệ bất khuất trước nghịch cảnh.</string>
     <string name="ChampionOfWaterBuff_Name">Vô Địch Nước</string>
@@ -474,7 +474,7 @@ Bạn có thể cảm thấy một phép thuật ác độc tàng hình trong %s
     <string name="Char_StaVision">tầm nhìn</string>
     <string name="Char_Stole">{0} đã trộm {1:obj} từ {2}!</string>
     <string name="Char_YouMissed">{0} {1} đòn tấn công của bạn</string>
-    <string name="ChargrilledMeat_Info">Trông nó như một mi\u1ebfng b\u00edt t\u1ebft ngon.</string>
+    <string name="ChargrilledMeat_Info">Trông nó như một miếng bít tết ngon.</string>
     <string name="ChargrilledMeat_Name">thịt nướng than hoa</string>
     <string name="CharmBuff_Info">Tâm trí và cơ thể đã bị mê hoặc!</string>
     <string name="CharmBuff_Name">Bị Truyền Tĩnh</string>
@@ -809,7 +809,7 @@ by drazool from reddit</string>
     <string name="GnollCostume_Name">Trang phục Gnoll</string>
     <string name="GnollTamahawk_Info">Một chiếc Rìu Tomahawk truyền thống được tạo ra bởi các bậc thầy Gnoll, nơi mỗi bộ lạc có thiết kế độc đáo riêng. Chiếc Rìu này nhẹ hơn một chút so với các đối thủ của nó.</string>
     <string name="GnollTamahawk_Name">rìu chiến gnoll</string>
-    <string name="Gnoll_BecomeGuardianDesc">Tr\u1edf th\u00e0nh Ng\u01b0\u1eddi G\u00e1c</string>
+    <string name="Gnoll_BecomeGuardianDesc">Trở thành Người Gác</string>
     <string name="Gnoll_BecomeWitchdoctorDesc">Trở thành Y sĩ</string>
     <string name="Gnoll_Desc">Gnoll là những nhân loại giống linh cẩu. Chúng sống trong cống và ngục tối, thỉnh thoảng lên bề mặt để cướp phá. Trinh sát Gnoll là thành viên bình thường của bầy, không mạnh mẽ như kẻ cục súc và không thông minh như pháp sư.</string>
     <string name="Gnoll_Name">gnoll trinh sát</string>
@@ -1084,7 +1084,7 @@ by drazool from reddit</string>
     <string name="Item_PackFull">Balo của bạn quá đầy để chứa {0}</string>
     <string name="JarOfSouls_Desc">Cặp mắt sáng lóa của chiếc sọ được vẽ trên cái hũ cũ này, cũng như năng lượng kỳ lạ mà nó tỏa ra, khiến bạn cảm thấy bất an.</string>
     <string name="JarOfSouls_Name">hũ linh hồn</string>
-    <string name="Javelin_Info">D\u1ed1an kim lo\u1ea1i n\u00e0y \u0111\u01b0\u1ee3c c\u0103n b\u1eb1ng \u0111\u1ec3 gi\u1eefa cho l\u01b0\u1edba m\u01b0\u1eddi t\u00eam lu\u00f4n h\u01b0\u1edbng v\u1ec1 ph\u00eda tr\u01b0\u1edbc khi bay qua kh\u00f4ng trung v\u1ec1 ph\u00eda con m\u1ed3i c\u1ee7a n\u00f3</string>
+    <string name="Javelin_Info">Dốan kim loại này được căn bằng để giữa cho lướa mười têm luôn hướng về phía trước khi bay qua không trung về phía con mồi của nó</string>
     <string name="Javelin_Name">phi tiêu</string>
     <string name="Journal_Alchemy">Nồi giả kim thuật</string>
     <string name="Journal_Azuterron">Người lạ</string>
@@ -1394,7 +1394,7 @@ by drazool from reddit</string>
     <string name="Necromancer_ACSpecial">THUẬT HỒI SINH</string>
     <string name="Necromancy_BecameALich">Bạn đã trở thành Lich! Sức mạnh của bạn tăng lên và dung lượng linh hồn đã được gấp đôi! Nhưng bạn đã mất %1$d điểm sức mạnh.</string>
     <string name="Necromancy_Death">Bạn đã cạn kiệt toàn bộ sinh lực khi thực hành thuật hồi sinh.</string>
-    <string name="Necromancy_NotEnoughSouls">Bạn không đủ linh hồn để thi triển phép thuật \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">Bạn không đủ linh hồn để thi triển phép thuật %1$s</string>
     <string name="Necromancy_ReincarnationName">Luân hồi</string>
     <string name="Necromancy_ReincarnationTriggered">Sức mạnh của bạn đối mặt với chính cái chết! Nhưng bạn đã mất tất cả linh hồn và đồ vật đã thu thập.</string>
     <string name="Necromancy_SoulsCountLabel">Linh hồn</string>
@@ -1504,7 +1504,7 @@ by drazool from reddit</string>
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Anh ta nhìn chăm chú vào hai _súc quy_, một nụ cười an yên lan tỏa dưới chiếc mặt nạ.* Tuyệt vời! Huy hoàng! Điều này sẽ mở ra bao nhiêu… khả năng! *Anh ta quay lại nhìn bạn, giọng nói dày đặc vì lòng biết ơn… và điều gì đó khác.* Nỗ lực của bạn… sẽ không bao giờ bị quên. Tôi xin gửi lời cảm ơn sâu sắc nhất. *Ánh mắt anh ta lững lờ trên những _súc quy_ một lúc quá lâu, trước khi lui vào phòng thí nghiệm, lẩm bẩm về việc khám phá bí mật của sự cám dỗ.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Tâm trí anh ấy lang thang khi nói, giọng nói càng lúc càng nhỏ, chỉ còn là thì thầm.* Mang cho ta hai *súc quyên*... sống. Quyền năng của chúng... mê hoặc.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Hắn ấp úng, giọng khàn khàn như cành cây khô giòn*. A-a, _súc quy_! Hai... có, hai, còn sống! Nó là... hem... cho nghiên cứu của ta! Các ngươi thấy... pheromone của chúng... nó quan trọng để hiểu cái cân bằng tinh tế của... a... *Hắn ngập ngừng, bàn tay xương cốt đưa lên gõ nghiến mặt nạ, ánh mắt chớm chớp nhìn về phía các ngươi với cường độ sốt ruột.* Cái... bản chất của chúng... nó là một câu đố... một câu đố đẹp đẽ, bí ẩn! *Hắn ho khan gắt gao, cố gắng lấy lại bình tĩnh.* Ta hứa, vì mang cho ta hai con... quái vật này... các ngươi sẽ có lòng biết ơn vĩnh cửu của ta. Hãy coi đó như một... một ơn huệ cho tri thức! Đúng! Vì tri thức!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Hắn bật ra một tràng cười khàn khô.* \&quot;Chiến công của ngươi đã mở khóa những bí mật vô biên! Khối kiến thức thu được… đang dồn dập trong ta, như một bản giao hưởng của khám phá. Nhưng kiến thức,\&quot; hắn nói thêm, giọng hạ xuống thành lời thì thầm đầy mưu mẹo, \&quot;kiến thức là quyền lực. Và quyền lực… à… đó là thứ thuốc tiên say đắm nhất.\&quot; Hắn chăm chú nhìn bạn một lúc, đôi mắt tím hổ phách rực cháy cuồng nhiệt. \&quot;Biết đâu,\&quot; hắn lẩm bẩm, \&quot;đường chúng ta sẽ lại giao nhau. Vì vẫn còn nhiều… bí ẩn… chờ được vén màn.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*Hắn bật ra một tràng cười khàn khô.* Chiến công của ngươi đã mở khóa những bí mật vô biên! Khối kiến thức thu được… đang dồn dập trong ta, như một bản giao hưởng của khám phá. Nhưng kiến thức, hắn nói thêm, giọng hạ xuống thành lời thì thầm đầy mưu mẹo, kiến thức là quyền lực. Và quyền lực… à… đó là thứ thuốc tiên say đắm nhất. Hắn chăm chú nhìn bạn một lúc, đôi mắt tím hổ phách rực cháy cuồng nhiệt. Biết đâu, hắn lẩm bẩm, đường chúng ta sẽ lại giao nhau. Vì vẫn còn nhiều… bí ẩn… chờ được vén màn.</string>
     <string name="PlagueDoctor_Desc">Cả cơ thể của người gù lưng này bị che giấu dưới một bộ đồ nhảy da. Ngoài ra, từ người ấy tỏa ra mùi thuốc đắng và... tỏi?</string>
     <string name="PlagueDoctor_Name">y sĩ đen</string>
     <string name="Plant_ACPlant">TRỒNG</string>
@@ -1855,7 +1855,7 @@ by drazool from reddit</string>
     <string name="Scroll_ACRead">ĐỌC</string>
     <string name="Scroll_Blinded">Bạn không thể đọc cuộn khi bị mù</string>
     <string name="Scroll_Info">Cuộn giấy này bị phủ kín bởi những chữ viết không thể giải mã, và mang tiêu đề của chữ runa %s. Ai biết được nó sẽ làm gì khi được đọc to?</string>
-    <string name="Scroll_Name">cuộn giấy \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">cuộn giấy %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -1968,11 +1968,11 @@ by drazool from reddit</string>
     <string name="SpeedBuff_Info">Sức sống và năng lượng tỏa ra từ cơ thể, và chuyển động cảm thấy nhanh hơn bình thường.</string>
     <string name="SpeedBuff_Name">Tốc độ</string>
     <string name="SpellBook_Info">Nó trông giống như một bộ sưu tập các trang giấy được may lại với nhau hơn là một cuốn sách thực sự. Bạn có thể hiểu được điều gì đó từ nó nếu bạn đủ chú ý.</string>
-    <string name="SpellBook_Info_Identified">Trong những trang này bạn đã tìm thấy toàn bộ nội dung của phép thuật \&quot;{0}\&quot;.\n\&quot; {1} \&quot;</string>
+    <string name="SpellBook_Info_Identified">Trong những trang này bạn đã tìm thấy toàn bộ nội dung của phép thuật {0}.\n {1} </string>
     <string name="SpellBook_Name">Sách Phép Thuật</string>
     <string name="Spell_SelectACell">Chọn một ô mục tiêu.</string>
     <string name="Spell_SelectAChar">Chọn một mục tiêu.</string>
-    <string name="Spells_NotEnoughSP">Bạn không đủ mana để thi triển phép \&quot;%1$s\&quot;.</string>
+    <string name="Spells_NotEnoughSP">Bạn không đủ mana để thi triển phép %1$s</string>
     <string name="Spells_NotInOwnBody">Bạn không thể thực hiện %s khi linh hồn bạn tách rời khỏi cơ thể.</string>
     <string name="Spells_NotTooFast">%s chưa sẵn sàng để sử dụng</string>
     <string name="Spells_SummonLimitReached">{0}: đã đạt giới hạn triệu hồi (Tối đa hiện tại: {1})!</string>
@@ -2149,7 +2149,7 @@ by drazool from reddit</string>
     <string name="Ushanka_Info">Mũ ushanka ấm áp và êm ái, được trang trí bằng một ngôi sao đỏ sang trọng. Một người bạn đồng hành hoàn hảo cho một người đồng chí chiến đấu chống lại ngục địa tàn ác và lạnh lẽo.</string>
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">Bạn không thể sử dụng \\&quot;%s\\&quot; khi đang bị mù.</string>
-    <string name="Using_Failed_Because_Magic">Một phép thuật mạnh mẽ ngăn cản bạn sử dụng \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Một phép thuật mạnh mẽ ngăn cản bạn sử dụng {0:obj}</string>
     <string name="VampireSkull_Info">Mặt nạ này được làm từ hộp sọ vampire hoàn toàn tự nhiên. Thực tế nó là hộp sọ vampire... hộp sọ của vampire to đầu. Ghê rợn.</string>
     <string name="VampireSkull_Name">Hộp sọ vampire</string>
     <string name="VertigoBuff_Info">Cảm giác choáng váng khiến đi thẳng trở nên khó khăn!</string>
@@ -2728,7 +2728,7 @@ by drazool from reddit</string>
     <string name="town_deco_crate_name">Thùng</string>
     <string name="town_deco_crate_scrolls_desc">Cái thùng này đầy ắp kiến thức bí mật.</string>
     <string name="town_deco_crate_scrolls_name">Thùng đựng cuộn giấy</string>
-    <string name="town_deco_cross_desc">Một chiếc thập giá bạc nguyên khối, biểu tượng của tôn giáo địa phương - \&quot;Các Nhân chứng của Santa Chúa Tể Vực Sâu\&quot;.</string>
+    <string name="town_deco_cross_desc">Một chiếc thập giá bạc nguyên khối, biểu tượng của tôn giáo địa phương - Các Nhân chứng của Santa Chúa Tể Vực Sâu</string>
     <string name="town_deco_cross_name">Thập tự</string>
     <string name="town_deco_crossroad_desc">Trụ gỗ thô sơ với các tấm biển hình mũi tên, chữ trên đó đã phai màu từ lâu có lẽ do thời tiết khắc nghiệt.</string>
     <string name="town_deco_crossroad_name">Biển chỉ đường ngã tư</string>
@@ -2835,7 +2835,7 @@ by drazool from reddit</string>
     <string name="town_deco_skulls_name">Đầu lâu</string>
     <string name="town_deco_slush_desc">Đống tuyết này bắt đầu tan chảy, biến nơi xung quanh nó thành bùn nhão.</string>
     <string name="town_deco_slush_name">Bùn lầy</string>
-    <string name="town_deco_snow_desc">M\u1ea1c d\u00f9 n\u01a1i n\u00e0y n\u1ed5i ti\u1ebfng \u1edf \u0111\u1ed9i v\u1edbi phi\u00eau l\u01b0u gi\u1ea3, nh\u01b0ng \u1edf \u0111\u00e2y c\u00f3 nhi\u1ec1u tuy\u1ebft m\u1ed9t c\u00e1ch \u0111\u00e1ng ng\u1ea1c nhi\u00ean. C\u00f3 v\u1ebd nh\u01b0 r\u1ea5t \u00edt ng\u01b0\u1eddi \u0111i l\u1ea1i tr\u00ean nh\u1eefng con \u0111\u01b0\u1eddng n\u00e0y</string>
+    <string name="town_deco_snow_desc">Mạc dù nơi này nổi tiếng ở đội với phiêu lưu giả, nhưng ở đây có nhiều tuyết một cách đáng ngạc nhiên. Có vẽ như rất ít người đi lại trên những con đường này</string>
     <string name="town_deco_snow_name">Tuyết</string>
     <string name="town_deco_snowdrift_desc">Đó là một đống tuyết khá lớn và rõ ràng không ai định dọn nó.</string>
     <string name="town_deco_snowdrift_name">Tuyết trôi</string>

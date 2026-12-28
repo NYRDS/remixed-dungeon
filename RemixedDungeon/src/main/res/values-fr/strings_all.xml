@@ -236,7 +236,7 @@
     <string name="BellaNPC_Amulet_F">Oh, salut ma belle, qu\'est-ce que tu portes là ? Ah, quelle merveilleuse amulette ! Toi... tu est si resplendissante par rapport à tous ces roturiers. Pourquoi ne pas faire quelques pas ensemble et parler de futur mutuel ?</string>
     <string name="BellaNPC_Amulet_M">Oh, salut beau mec, qu\'est-ce que tu portes là ? Ah, quelle merveilleuse amulette ! Toi... tu te hisses bien au-dessus de tous ces roturiers. Pourquoi ne pas faire quelques pas ensemble et parler de futur mutuel ?</string>
     <string name="BellaNPC_Angry">Comme oses-tu, membre de la plèbe !</string>
-    <string name="BellaNPC_Desc">Une fille tout à fait bon chic bon genre. Toute son apparence semble vous dire \&quot;Je suis trop bien pour des gens comme toi\&quot;.</string>
+    <string name="BellaNPC_Desc">Une fille tout à fait bon chic bon genre. Toute son apparence semble vous dire Je suis trop bien pour des gens comme toi</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">Je ne porte aucun intérêt aux membres de la populace comme toi.</string>
     <string name="BellaNPC_Name">Bella</string>
@@ -259,7 +259,7 @@
     <string name="BishopQuest_2_2_Prologue">Le rite d\'initiation requiert de l\'encens béni par la lune, mon enfant. Apporte-moi _trois graines de moongrace_, cueillies là où la lumière de la lune persiste dans les profondeurs.</string>
     <string name="BishopQuest_3_1_Epilogue">Les derniers rites sont prononcés, et le zombie docile s\'effondre en poussière paisible. Il est en paix maintenant, vraiment. Votre compassion vous honore, mon enfant — prenez ce parchemin, vous en aurez besoin là où vous allez.</string>
     <string name="BishopQuest_3_1_InProgress">Apporte-moi un _zombie_ apprivoisé, mon enfant. Traite-le doucement — il ne sait pas ce qu\'il fait.</string>
-    <string name="BishopQuest_3_1_Prologue">M\u00eame les morts qui marchent m\u00e9ritent la mis\u00e9ricorde, mon enfant. Apporte-moi un _zombie_ que tu as apprivois\u00e9 \u2014 je le mettrai en terre avec les rites sacrs, et ses tourments cesseront.</string>
+    <string name="BishopQuest_3_1_Prologue">Même les morts qui marchent méritent la miséricorde, mon enfant. Apporte-moi un _zombie_ que tu as apprivoisé — je le mettrai en terre avec les rites sacrs, et ses tourments cesseront.</string>
     <string name="BishopQuest_3_2_Epilogue">L\'évêque asperge d\'eau bénite la chauve-souris indignée, marmonnant une bénédiction. Elle s\'envole, d\'une manière quelque peu digne. Prends ce parchemin pour ta patience, mon enfant.</string>
     <string name="BishopQuest_3_2_InProgress">Apporte-moi une _chauve-souris_ apprivoisée, mon enfant. N\'effraie pas la pauvre créature.</string>
     <string name="BishopQuest_3_2_Prologue">Même les bêtes des ténèbres méritent une bénédiction, mon enfant. Apporte-moi une _chauve-souris_ que tu as apprivoisée, et je la consacrerai à la lumière.</string>
@@ -303,7 +303,7 @@
     <string name="BlackSkull_Deactivated">Le Crâne Noir est inactif, encore une fois</string>
     <string name="BlackSkull_Gender">masculine</string>
     <string name="BlackSkull_Info">Un petit crâne en obsidienne. C\'était la source du pouvoir de Nécropolis, or après la défaite de la Liche, il semble qu\'il ait perdu ses pouvoirs. Mais en le tenant dans vos mains, une idée curieuse vous traverse l\'esprit : \&quot;Il a faim\&quot;:</string>
-    <string name="BlackSkull_Info_Awakened">Le crâne vibre d\'une grande puissance que vous pouvez voir sortir de ses yeux creux. Alors que vous le tenez dans votre main, vous distinguez une voix terrifiante : \&quot;Voici la Mort qui s\'approche\&quot;.</string>
+    <string name="BlackSkull_Info_Awakened">Le crâne vibre d\'une grande puissance que vous pouvez voir sortir de ses yeux creux. Alors que vous le tenez dans votre main, vous distinguez une voix terrifiante : Voici la Mort qui s\'approche</string>
     <string name="BlackSkull_Name">crâne noir</string>
     <string name="BlackSkull_Name_Awakened">crâne noir réveillé</string>
     <string name="BlackSkull_Ressurrect">Le Crâne Noir a crée ce monstre pour vous servir !</string>
@@ -396,7 +396,7 @@
     <string name="Candy_Name">Bonbon</string>
     <string name="Candy_Warning_1">Vous n\'auriez pas dû manger ce bonbon. Vous aviez promi de le donner à quelqu\'un. Mais il ne semble pas vous faire un effet, et votre faim est toujours là. C\'était juste un bonbon après tout. </string>
     <string name="Candy_Warning_2">Là vous en avez vraiment trop avalés. Votre ventre vous fait mal puisque vous avez mangé trop de bonbons.</string>
-    <string name="Capotain_Info">Un chapeau à haute coiffe et à bord étroit. Il est habituellement associé aux puritains, mais il ne faut pas être religieux pour le porter. Pour une raison quelconque, il a une plaque, sur laquelle est écrite \&quot;Salomon\&quot;.</string>
+    <string name="Capotain_Info">Un chapeau à haute coiffe et à bord étroit. Il est habituellement associé aux puritains, mais il ne faut pas être religieux pour le porter. Pour une raison quelconque, il a une plaque, sur laquelle est écrite Salomon</string>
     <string name="Capotain_Name">Capotaine</string>
     <string name="Carcass_Devoured">Vous avez dévoré le cadavre de %s !</string>
     <string name="Carcass_DissectFailed">Vous disséquez le %s mais ne trouvez rien de valeur.</string>
@@ -1028,7 +1028,7 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="HeroClass_Hun">chasseresse</string>
     <string name="HeroClass_HunPerks_0">Les chasseresses ne commencent qu\'avec 15 points de Vie.</string>
     <string name="HeroClass_HunPerks_1">Les chasseresses commencent avec un boomerang exclusif améliorable.</string>
-    <string name="HeroClass_HunPerks_2">Les chasseresses sont expertes dans l\'utilisation d\'armes à distance et leur excès de force inflige des dommages supplémentaires lorsqu\’elles y ont recours.</string>
+    <string name="HeroClass_HunPerks_2">Les chasseresses sont expertes dans l\'utilisation d\'armes à distance et leur excès de force inflige des dommages supplémentaires lorsqu’elles y ont recours.</string>
     <string name="HeroClass_HunPerks_3">Les chasseresses gagnent plus de points de vie en buvant la rosée.</string>
     <string name="HeroClass_HunPerks_4">Les chasseresses détectent les monstres à proximité même s\'ils sont cachés par des obstacles.</string>
     <string name="HeroClass_Mag">mage</string>
@@ -1076,7 +1076,6 @@ Non, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle
     <string name="HeroSubClass_DescFreR">Le _Coureur_ se déplace presque deux fois plus vite que la plupart des monstres. Quand il court, le coureur est beaucoup plus dur à toucher. Mais pour cela, il ne doit pas être encombré et ne pas être affamé.</string>
     <string name="HeroSubClass_DescGlad">Une attaque réussie avec une arme de mélée permet au _Gladiateur_ de commencer un combo, durant lequel chaque nouvelle attaque réussie inflige plus de dégâts.</string>
     <string name="HeroSubClass_DescGuardian">Ses connaissances défensives habiles permettent au _Gardien_ de contre-attaquer avec un bouclier, ce qui en fait un ennemi redoutable pour ceux qui osent attaquer ce bastion ambulant.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">Les Elfes _Éclaireurs_ sont les maîtres de la discrétion. Piétiner les hautes herbes leur octroie un bonus d\'invisibilité temporaire. Ils sont également plus rapides que les Elfes classiques.</string>
     <string name="HeroSubClass_DescShaman">Les Elfes _Shamans_ peuvent utiliser les sceptres comme armes de mêlée. Des coups réussis ont une chance d\'activer le pouvoir du sceptre sur une cible sans utiliser de charge.</string>
     <string name="HeroSubClass_DescSnip">Les _Snipers_ sont capables de détecter les points faibles dans l\'armure d\'un ennemi, infligeant des dégats ignorant cette protection lors de l\'utilisation d\'armes à distance. </string>
@@ -1340,7 +1339,6 @@ Vous vous considérez prêt à relever le défi, mais plus important encore, vou
     <string name="Level_TileDescStatue">Quelqu\'un a voulu décorer cet endroit, mais a échoué visiblement.</string>
     <string name="Level_TileDescTrap">Marcher sur une plaque de pression cachée activera le piège.</string>
     <string name="Level_TileDescWater">En cas de brûlure, marchez dans l\'eau pour éteindre les flammes.</string>
-    <string name="Level_TileDescWell"/>
     <string name="Level_TileEmbers">Braises</string>
     <string name="Level_TileEmptyWell">Puits vide</string>
     <string name="Level_TileEntrance">Entrée de l\'étage</string>
@@ -1575,7 +1573,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Necromancer_ACSpecial">NECROMANCIE</string>
     <string name="Necromancy_BecameALich">You êtes désormais une Liche ! Vos pouvoirs grandissent et vous pouvez récolter deux fois plus d\'âmes ! Mais vous avez perdu %1$d points de force.</string>
     <string name="Necromancy_Death">Vous avez épuisé toute votre force vitale en pratiquant la nécromancie.</string>
-    <string name="Necromancy_NotEnoughSouls">Vous n\'avez pas assez d\'âmes pour jeter un sort \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">Vous n\'avez pas assez d\'âmes pour jeter un sort %1$s</string>
     <string name="Necromancy_ReincarnationName">Réincarnation</string>
     <string name="Necromancy_ReincarnationTriggered">Vos pouvoirs défient la mort ! Mais vous avez perdu toutes les âmes collectées et vos possessions. </string>
     <string name="Necromancy_SoulsCountLabel">Âmes</string>
@@ -1704,7 +1702,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Il fixe les deux _succubes_, un sourire béat s\'étendant sous son masque.* Splendide ! Magnifique ! Cela débloquera tant de... possibilités ! *Il se tourne vers vous, sa voix épaisse de gratitude... et autre chose.* Vos efforts... ils ne seront pas oubliés. Je vous dois mes remerciements les plus profonds. *Son regard s\'attarde un moment de trop sur les _succubes_, avant qu\'il ne se retire dans son laboratoire, murmurant à propos de déverrouiller les secrets de la séduction.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Son esprit erre tandis qu\'il parle, sa voix s\'affaiblit, devenant à peine un murmure.* Amenez-moi deux _succubes_… vivantes. Leur… pouvoir… est captivant.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Il bredouille, sa voix se brisant comme un petit bout de bois sec*. A-ah, _succubes_! Deux... oui, deux, vivantes ! C\'est... hum... pour mes recherches ! Voyez-vous... leurs phéromones... c\'est crucial pour comprendre l\'équilibre délicat de... ah... *Il s\'interrompt, sa main osseuse s\'élevant nerveusement pour ajuster son masque, ses yeux lançant des éclairs vers vous avec une intensité fébrile.* Leur... essence... c\'est une énigme... une magnifique, énigmatique énigme ! *Il tousse violemment, tentant de retrouver sa contenance.* Je vous le promets, pour m\'avoir apporté deux de ces... créatures... vous aurez toute ma gratitude éternelle. Considérez cela comme... une faveur à la connaissance ! Oui ! À la connaissance !</string>
-    <string name="PlagueDoctorQuest_AllDone">*Il émet un rire sec et sifflant.* \&quot;Vos exploits ont déverrouillé des secrets sans mesure ! La connaissance acquise... elle pulse en moi, une symphonie de découverte. Mais la connaissance,\&quot; ajoute-t-il, baissant la voix jusqu\'à un chuchotement conspirateur, \&quot;la connaissance c\'est le pouvoir. Et le pouvoir... ah... c\'est un élixir des plus enivrants.\&quot; Il vous fixe intensément pendant un moment, ses yeux améthyste brûlant d\'une intensité fébrile. \&quot;Peut-être,\&quot; murmure-t-il, \&quot;nos chemins se croiseront à nouveau. Car il reste encore bien des... mystères... à élucider.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*Il émet un rire sec et sifflant.* Vos exploits ont déverrouillé des secrets sans mesure ! La connaissance acquise... elle pulse en moi, une symphonie de découverte. Mais la connaissance, ajoute-t-il, baissant la voix jusqu\'à un chuchotement conspirateur, la connaissance c\'est le pouvoir. Et le pouvoir... ah... c\'est un élixir des plus enivrants. Il vous fixe intensément pendant un moment, ses yeux améthyste brûlant d\'une intensité fébrile. Peut-être, murmure-t-il, nos chemins se croiseront à nouveau. Car il reste encore bien des... mystères... à élucider.</string>
     <string name="PlagueDoctor_Desc">Cet homme bossu est complètement recouvert de cuir. Il sent très fort les préparations médicinales et... l\'aïl ?</string>
 
     <string name="PlagueDoctor_Gender">masculine</string>
@@ -2087,7 +2085,7 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="Scroll_ACRead">LIRE</string>
     <string name="Scroll_Blinded">Vous ne pouvez pas lire un parchemin en étant aveugle </string>
     <string name="Scroll_Info">Le parchemin est couvert d\'écritures indéchiffrables, et porte le titre de rune %s. Qui sait ce que ça fera une fois lu à voix haute ?</string>
-    <string name="Scroll_Name">parchemin \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">parchemin %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -2234,11 +2232,11 @@ Vous maintenez le %s prête à l\'emploi.</string>
     <string name="SpeedBuff_Info">Vivacité et énergie émanent du corps, et les mouvement semblent plus rapides que la normale.</string>
     <string name="SpeedBuff_Name">Vitesse</string>
     <string name="SpellBook_Info">On dirait plus une compilation de feuilles qui ont été cousues ensemble qu\'un véritable livre. Vous pourrez éventuellement en tirer quelque chose si vous en prenez le temps. </string>
-    <string name="SpellBook_Info_Identified">Dans ces pages, vous avez découvert le texte complet du sort \&quot;{0}\&quot;. \n\&quot; {1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">Dans ces pages, vous avez découvert le texte complet du sort {0}. \n {1}</string>
     <string name="SpellBook_Name">Livre de sorts</string>
     <string name="Spell_SelectACell">Sélectionnez la cellule cible.</string>
     <string name="Spell_SelectAChar">Sélectionnez une cible.</string>
-    <string name="Spells_NotEnoughSP">Vous manquez de mana pour lancer un sort \&quot;%1$s\&quot;.</string>
+    <string name="Spells_NotEnoughSP">Vous manquez de mana pour lancer un sort %1$s</string>
     <string name="Spells_NotInOwnBody">Vous ne pouvez pas continuer %s tant que votre âme est séparée de votre corps.</string>
     <string name="Spells_NotTooFast">%s n\'est pas prêt à être utilisé.</string>
     <string name="Spells_SummonLimitReached">{0} : limite d\'invocation atteinte (Max actuel: {1})!</string>
@@ -2468,7 +2466,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="Ushanka_Info">Chapeau ouchanka chaud et confortable décoré avec classe grâce à son étoile rouge. Le parfait compagnon pour pour un camarade luttant contre un dungeon diaboliquement froid.</string>
     <string name="Ushanka_Name">Ouchanka </string>
     <string name="Using_Failed_Because_Blind">Vous ne pouvez pas utiliser \&quot;%s\&quot; en étant aveuglé.</string>
-    <string name="Using_Failed_Because_Magic">Une magie puissante vous empêche d\'utiliser \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Une magie puissante vous empêche d\'utiliser {0:obj}</string>
     <string name="VampireSkull_Info">Ce masque est fabriqué à partir d\'un crâne de vampire 100% naturel. En fait, c\'est un crâne de vampire... d\'un vampire à la tête bien grosse. Lugubre.</string>
     <string name="VampireSkull_Name">Crâne vampire</string>
     <string name="VertigoBuff_Info">La tête légère rend difficile le fait de marcher droit !</string>
@@ -2482,7 +2480,6 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="VkPlayLink_done">Terminé ! Les publicités sont désactivées jusqu\'au %s.</string>
     <string name="VkPlayLink_doneDesktop">Terminé ! Compte lié. Connectez-vous avec le même VK ID sur la version mobile pour désactiver les publicités là-bas.</string>
     <string name="VkPlayLink_failed">Impossible de confirmer l\'achat. Vérifiez votre connexion Internet et réessayez.</string>
-    <string name="VkPlayLink_idle"/>
     <string name="VkPlayLink_linked">Les publicités sont désactivées jusqu\'au %s.</string>
     <string name="VkPlayLink_needGameCenter">Lancez le jeu via l\'application VK Play (Game Center) — elle fournit le ticket d\'achat nécessaire pour la liaison.</string>
     <string name="VkPlayLink_noConnection">Impossible d\'atteindre le service de vérification. Vérifiez votre connexion internet et réessayez.</string>
@@ -2541,7 +2538,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WandOfPoison_Info">Le vil souffle de ce morceau de bois tordu imprégnera sa cible avec un venin mortel. Une créature empoisonnée souffrira de dégâts périodiques jusqu\'à la fin de l\'effet. La durée de l\'effet augmente avec le niveau du sceptre.</string>
     <string name="WandOfPoison_Info1">il ne s\'est rien passé</string>
     <string name="WandOfPoison_Name">Baguette de poison</string>
-    <string name="WandOfRegrowth_Info">\&quot;Lorsqu\'une vie cesse, une nouvelle vie commence à grandir... Le cycle éternel pour toujours demeurera !\&quot;</string>
+    <string name="WandOfRegrowth_Info">Lorsqu\'une vie cesse, une nouvelle vie commence à grandir... Le cycle éternel pour toujours demeurera !</string>
     <string name="WandOfRegrowth_Info1">il ne s\'est rien passé</string>
     <string name="WandOfRegrowth_Name">Baguette de refloraison</string>
     <string name="WandOfShadowbolt_Info">Ce Sceptre émet une énergie noire et malveillante.</string>
@@ -2698,7 +2695,6 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndDonate_ruby">rubis</string>
     <string name="WndDonate_rubyDonate">don en rubis</string>
     <string name="WndDonate_rubyDonateText">Votre générosité nous aidera à continuer à améliorer Remixed Dungeon !</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">argent</string>
     <string name="WndDonate_silverDonate">don en argent</string>
     <string name="WndDonate_silverDonateText">Tout don aidera le développement du projet</string>
@@ -2871,7 +2867,7 @@ Le %1$s transporte un %2$s. Volé visiblement.</string>
     <string name="WndResurrect_Yes">Oui, je me battrai !</string>
     <string name="WndSadGhostNecro_No">Non, laissez-le s\'expliquer</string>
     <string name="WndSadGhostNecro_Persuaded">Le fantôme triste a été asservi.</string>
-    <string name="WndSadGhostNecro_Text">Cet esprit à l\'air de se débattre dans le sort qui le hante. Il semble vouloir quelque chose de vous. \&quot;Si j\'utilise mes pouvoirs de nécromancier, je pourrai le persuader que j\'ai déjà fait ce qu\'il demande. Comme ça, je ne perdrai pas mon temps ici. Est-ce la chose à faire ?\&quot;</string>
+    <string name="WndSadGhostNecro_Text">Cet esprit à l\'air de se débattre dans le sort qui le hante. Il semble vouloir quelque chose de vous. Si j\'utilise mes pouvoirs de nécromancier, je pourrai le persuader que j\'ai déjà fait ce qu\'il demande. Comme ça, je ne perdrai pas mon temps ici. Est-ce la chose à faire ?</string>
     <string name="WndSadGhostNecro_Yes">Oui, soumettez-le à votre volonté.</string>
     <string name="WndSadGhost_Armor">Armure du fantôme</string>
     <string name="WndSadGhost_Farewell">Adieu, aventurier !</string>
@@ -3079,7 +3075,7 @@ Très peu d\'aventuriers ont réussi à descendre aussi loin...</string>
     <string name="town_deco_crate_name">Caisse</string>
     <string name="town_deco_crate_scrolls_desc">Cette caisse est remplie à ras bord de connaissances secrètes.</string>
     <string name="town_deco_crate_scrolls_name">Caisse de parchemins</string>
-    <string name="town_deco_cross_desc">Une solide croix argentée, symbole de la religion locale - \&quot;Les Témoins du Saint Seigneur des Profondeurs\&quot;.</string>
+    <string name="town_deco_cross_desc">Une solide croix argentée, symbole de la religion locale - Les Témoins du Saint Seigneur des Profondeurs</string>
     <string name="town_deco_cross_name">Croix</string>
     <string name="town_deco_crossroad_desc">Pilier en bois brut avec un texte de plaques en forme de flèche sur lequel s\'est délavé il y a longtemps, probablement en raison des conditions météorologiques difficiles.</string>
     <string name="town_deco_crossroad_name">Panneau de direction</string>

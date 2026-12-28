@@ -125,7 +125,7 @@
     <string name="Badges_AllBags">Tutte le borse comprate</string>
     <string name="Badges_AllItems">Tutte le pozioni, gli incantesimi, gli anelli &amp;amp; le bacchette identificate</string>
     <string name="Badges_AllPotions">Tutte le pozione identificate</string>
-    <string name="Badges_AllRings">Tutti gli anelli identificati\&quot;</string>
+    <string name="Badges_AllRings">Tutti gli anelli identificati</string>
     <string name="Badges_AllScrolls">Tutti gli incantesimi identificati</string>
     <string name="Badges_AllWands">Tutte le bacchette identificate</string>
     <string name="Badges_BossSlain1">La melma è stata sconfitta</string>
@@ -238,7 +238,7 @@
     <string name="BellaNPC_Amulet_F">Ciao, caro tesoro, cosa hai là? Ah, un amuleto così bellissimo! E tu... splendi molto più di chiunque altro. Cosa ne dici se facciamo una passeggiata e ne parliamo del nostro futuro?</string>
     <string name="BellaNPC_Amulet_M">Ehi ciao bello, cosa hai lì. Ah, che amuleto squisito! E tu... sei ben al di sopra di quelle plebi. Che ne dici di fare una passeggiata e discutere del nostro futuro comune?</string>
     <string name="BellaNPC_Angry">Come osi... tu plebeo!</string>
-    <string name="BellaNPC_Desc">Una ragazza dall\'aspetto molto elegante. Tutto il suo aspetto ti dice: \&quot;Sono troppo buona per tutti.\&quot;</string>
+    <string name="BellaNPC_Desc">Una ragazza dall\'aspetto molto elegante. Tutto il suo aspetto ti dice: Sono troppo buona per tutti.</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">Non provo alcun interesse per plebei come te!</string>
     <string name="BellaNPC_Name">Bella</string>
@@ -302,8 +302,8 @@
     <string name="BlackSkull_Activated">Il Teschio Nero è stato risvegliato!</string>
     <string name="BlackSkull_Deactivated">Il Teschio Nero giace dormiente, ancora una volta...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">un piccolo teschio d\'ossidiana. Era una fonte di potere della Necropoli, ma dopo la sconfitta del Lich sembra aver perso tutti i suoi poteri. Ma se lo stringi nelle tue mani uno strano pensiero ti scorre in testa: \&quot;Ha fame\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">Il teschio pulsa con potere, puoi vederlo scrosciare dagl\'occhi vuoti. E nel momento in cui lo tieni nella tua mano puoi sentire una voce spaventosa: \&quot;La morte avanza\&quot;</string>
+    <string name="BlackSkull_Info">un piccolo teschio d\'ossidiana. Era una fonte di potere della Necropoli, ma dopo la sconfitta del Lich sembra aver perso tutti i suoi poteri. Ma se lo stringi nelle tue mani uno strano pensiero ti scorre in testa: Ha fame</string>
+    <string name="BlackSkull_Info_Awakened">Il teschio pulsa con potere, puoi vederlo scrosciare dagl\'occhi vuoti. E nel momento in cui lo tieni nella tua mano puoi sentire una voce spaventosa: La morte avanza</string>
     <string name="BlackSkull_Name">teschio nero</string>
     <string name="BlackSkull_Name_Awakened">teschio nero risvegliato</string>
     <string name="BlackSkull_Ressurrect">Il Teschio Nero ha rianimato i mostri morti per servirti!</string>
@@ -1075,7 +1075,6 @@ No, non c\'era nessun posto alla luce per lei, non più. Si girò dalla leggera 
     <string name="HeroSubClass_DescFreR">Il _Freerunner_ può muoversi quasi il doppio più velocemente, rispetto alla maggior parte dei mostri. Quando è in movimento, il Freerunner è molto più difficile da colpire. Per questo egli deve essere svincolato e non morire di fame.</string>
     <string name="HeroSubClass_DescGlad">Un attacco di successo con un arma da mischia permette al _Gladiatore_ di iniziare una combo, in cui ogni successivo colpo andato a segno infligge più danni.</string>
     <string name="HeroSubClass_DescGuardian">La sapiente conoscenza difensiva permette al _Guardiano_ di contrattaccare con lo scudo, rendendolo un avversario formidabile per coloro che osano attaccare questa fortezza ambulante.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">_Esploratori_ elfici sono maestri di azioni furtive. Calpestare l\'erba alta concede loro un buff invisibilità temporanea. Inoltre sono anche più veloce di regolari Elfi.</string>
     <string name="HeroSubClass_DescShaman">_Sciamani_ elfici possono usare le bacchette come armi da mischia. Colpi di successo hanno la possibilità di attivare il potere della bacchetta su un bersaglio senza l\'utilizzo di una carica.</string>
     <string name="HeroSubClass_DescSnip">I _Tiratori_ sono in grado di rilevare i punti deboli nell\' armatura di un nemico, di fatto ignora quando si usa un\'arma missile.</string>
@@ -1563,7 +1562,7 @@ Potrebbe bruciare?</string>
     <string name="Necromancer_ACSpecial">NEGROMANZIA</string>
     <string name="Necromancy_BecameALich">Sei divenuto un Lich! Il tuo potere cresce e la tua capienza di anime è raddoppiata! Ma hai perso %1$d punti di forza.</string>
     <string name="Necromancy_Death">Hai esaurito tutte le tue forze vitali praticando la negromanzia.</string>
-    <string name="Necromancy_NotEnoughSouls">Non possiedi abbastanza anime per lanciare un incantesimo \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">Non possiedi abbastanza anime per lanciare un incantesimo %1$s</string>
     <string name="Necromancy_ReincarnationName">Reincarnazione</string>
     <string name="Necromancy_ReincarnationTriggered">I tuoi poteri trascendono la morte! Ma hai perso tutte le anime raccolte ed i tuoi possedimenti.</string>
     <string name="Necromancy_SoulsCountLabel">Anime</string>
@@ -2063,7 +2062,7 @@ Potrebbe bruciare?</string>
     <string name="Scroll_ACRead">LEGGI</string>
     <string name="Scroll_Blinded">Non è possibile leggere una pergamena mentre sei accecato</string>
     <string name="Scroll_Info">Questa pergamena è coperta con una scrittura indecifrabile, e porta un titolo di runa %s. Chi sa che cosa farà quando si legge ad alta voce?</string>
-    <string name="Scroll_Name">Pergamena \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">Pergamena %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -2210,11 +2209,11 @@ Potrebbe bruciare?</string>
     <string name="SpeedBuff_Info">Vivacità ed energia emanano dal corpo, e i movimenti si percepiscono più veloci del solito.</string>
     <string name="SpeedBuff_Name">Velocità</string>
     <string name="SpellBook_Info">Sembra più un insieme di pagine diverse cucite insieme che un vero e proprio libro. Potresti essere in grado di cavarci fuori qualcosa se gli presterai la giusta attenzione.</string>
-    <string name="SpellBook_Info_Identified">In queste pagine hai scoperto il testo completo della magia \&quot;{0}\&quot;.\n\&quot;{1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">In queste pagine hai scoperto il testo completo della magia {0}.\n{1}</string>
     <string name="SpellBook_Name">Libro di magia</string>
     <string name="Spell_SelectACell">Seleziona una cella bersaglio.</string>
     <string name="Spell_SelectAChar">Seleziona un essere bersaglio.</string>
-    <string name="Spells_NotEnoughSP">Non hai abbastanza mana per lanciare la magia \&quot;%1$s\&quot;</string>
+    <string name="Spells_NotEnoughSP">Non hai abbastanza mana per lanciare la magia %1$s</string>
     <string name="Spells_NotInOwnBody">Non puoi eseguire %s mentre la tua anima è separata dal corpo.</string>
     <string name="Spells_NotTooFast">%s non è ancora pronto per essere usato</string>
     <string name="Spells_SummonLimitReached">{0}: limite di evocazioni raggiunto (Limite attuale: {1})!</string>
@@ -2444,7 +2443,7 @@ Potrebbe bruciare?</string>
     <string name="Ushanka_Info">Un caldo e comodo cappello ushanka decorato con una stella rossa. Il compagno perfetto per lottare in questo malvagio e freddo Dungeon.</string>
     <string name="Ushanka_Name">Cappello Ushanka </string>
     <string name="Using_Failed_Because_Blind">Non puoi usare \&quot;%s\&quot; mentre sei accecato.</string>
-    <string name="Using_Failed_Because_Magic">Una potente magia ti impedisce di usare \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Una potente magia ti impedisce di usare {0:obj}</string>
     <string name="VampireSkull_Info">Questa maschera è fatta col teschio di un vampiro. Infatti è il teschio di un vampiro... il teschio di un grande vampiro. Spaventoso.</string>
     <string name="VampireSkull_Name">teschio di vampiro</string>
     <string name="VertigoBuff_Info">La sensazione di leggerezza rende più difficile camminare dritto!</string>
@@ -2517,7 +2516,7 @@ Potrebbe bruciare?</string>
     <string name="WandOfPoison_Info">L\'esplosione vile di questo bit intrecciato di legno sarà infondere il suo obiettivo con un veleno mortale. Una creatura che viene avvelenato subiranno danni periodica fino a quando l\'effetto finisce. La durata dell\'effetto aumenta con il livello del personale.</string>
     <string name="WandOfPoison_Info1">non è successo nulla</string>
     <string name="WandOfPoison_Name">Bacchetta Di Veleno</string>
-    <string name="WandOfRegrowth_Info">\&quot;Quando la vita cessa una nuova vita inizia sempre a crescere... Il ciclo eterno rimane sempre!\&quot;</string>
+    <string name="WandOfRegrowth_Info">Quando la vita cessa una nuova vita inizia sempre a crescere... Il ciclo eterno rimane sempre!</string>
     <string name="WandOfRegrowth_Info1">non è successo nulla</string>
     <string name="WandOfRegrowth_Name">Bacchetta Di Ricrescita</string>
     <string name="WandOfShadowbolt_Info">Questa bacchetta emette un\'energia oscura e malvagia.</string>
@@ -2662,7 +2661,6 @@ Potrebbe bruciare?</string>
     <string name="WndDonate_ruby">rubino</string>
     <string name="WndDonate_rubyDonate">Donazione rubino</string>
     <string name="WndDonate_rubyDonateText">La tua generosità ci aiuterà a continuare a migliorare Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">argento</string>
     <string name="WndDonate_silverDonate">Donazione d\'Argento</string>
     <string name="WndDonate_silverDonateText">Ogni donazione contribuirà allo sviluppo del progetto</string>
@@ -3041,7 +3039,7 @@ Riguardo la tua ricompensa, non ho monete con me al momento, ma ho qualcosa di m
     <string name="town_deco_crate_name">Cassetto</string>
     <string name="town_deco_crate_scrolls_desc">Questa cassa è piena fino all\'orlo di conoscenza segreta.</string>
     <string name="town_deco_crate_scrolls_name">Cassa di pergamene</string>
-    <string name="town_deco_cross_desc">Una croce di argento, il simbolo della religione locale - \&quot;I Testimoni di Santa il Signore delle Profondità\&quot;</string>
+    <string name="town_deco_cross_desc">Una croce di argento, il simbolo della religione locale - I Testimoni di Santa il Signore delle Profondità</string>
     <string name="town_deco_cross_name">Croce</string>
     <string name="town_deco_crossroad_desc">Colonna di legno grezzo con placche a forma di freccia il cui testo è sbiadito da tempo probabilmente a causa delle dure condizioni meteorologiche.</string>
     <string name="town_deco_crossroad_name">Cartello stradale</string>

@@ -89,7 +89,7 @@
     <string name="Armor_Info1">\n\nEsta %1$s concede até \&quot;%2$d\&quot; pontos de absorção de danos por ataque.</string>
     <string name="Armor_Info2">\n\nPor causa de sua força inadequada, sua velocidade de movimento e habilidade de defesa será diminuída.</string>
     <string name="Armor_Info3">\n\nPor causa de sua força inadequada, vestindo esta armadura irá diminuir a sua velocidade de movimento e habilidade de defesa.</string>
-    <string name="Armor_Info4">\n\nUm típico {0} fornece absorção de danos de até {1:#Nlg_Points} por ataque e precisa de {2:#Nlg_StrPoints}.\u0020</string>
+    <string name="Armor_Info4">\n\nUm típico {0} fornece absorção de danos de até {1:#Nlg_Points} por ataque e precisa de {2:#Nlg_StrPoints}. </string>
     <string name="Armor_Info5">Provavelmente, esta armadura é pesada demais para você.</string>
     <string name="Armor_Info6">Possui encantamento.</string>
     <string name="Armor_Info7a">\n\nVocê está vestindo a %1$s%2$s.</string>
@@ -235,7 +235,7 @@
     <string name="BellaNPC_Amulet_F">Oi querida, o que você tem aí? Ah, que amuleto elegante! E você ... você não parece ser uma plebeia. Gostaria de dar um passeio e discutir o nosso futuro juntos?</string>
     <string name="BellaNPC_Amulet_M">Oi gatinho, o que você tem aí? Ah, que amuleto elegante! E você ... você não parece ser um plebeu. Gostaria de dar um passeio e discutir o nosso futuro juntos?</string>
     <string name="BellaNPC_Angry">Como se atreve... plebeia!</string>
-    <string name="BellaNPC_Desc">Uma menina muito elegante. Sua aparência diz \&quot;Eu sou boazinha com todo mundo.\&quot;</string>
+    <string name="BellaNPC_Desc">Uma menina muito elegante. Sua aparência diz Eu sou boazinha com todo mundo.</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">Eu não tenho interesse em plebeus como você!</string>
     <string name="BellaNPC_Name">Bella</string>
@@ -303,8 +303,8 @@ Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bên�
     <string name="BlackSkull_Activated">O Crânio Negro despertou!</string>
     <string name="BlackSkull_Deactivated">O Crânio Negro adormeceu, mais uma vez...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">Um pequeno crânio de obsidiana. Era uma das fontes dos poderes de Necropolis, mas após a derrota do Lich, parece que perdeu todos os seus poderes. Mas, enquanto você a segura em suas mãos, um pensamento estranho vem à sua mente: \&quot;Estou com fome\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">O crânio está emitindo poder, você pode vê-lo escorrendo dos olhos vazios do crânio. E, enquanto você a segura em suas mãos, você pode ouvir a voz tenebrosa dizendo: \&quot;A morte se aproxima\&quot;</string>
+    <string name="BlackSkull_Info">Um pequeno crânio de obsidiana. Era uma das fontes dos poderes de Necropolis, mas após a derrota do Lich, parece que perdeu todos os seus poderes. Mas, enquanto você a segura em suas mãos, um pensamento estranho vem à sua mente: Estou com fome</string>
+    <string name="BlackSkull_Info_Awakened">O crânio está emitindo poder, você pode vê-lo escorrendo dos olhos vazios do crânio. E, enquanto você a segura em suas mãos, você pode ouvir a voz tenebrosa dizendo: A morte se aproxima</string>
     <string name="BlackSkull_Name">crânio negro</string>
     <string name="BlackSkull_Name_Awakened">crânio negro acordado</string>
     <string name="BlackSkull_Ressurrect">O Crânio Negro levantou o monstro morto para servi-lo!</string>
@@ -398,9 +398,9 @@ Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bên�
     <string name="Candy_Name">Doce</string>
     <string name="Candy_Warning_1">Você não devia ter comido o doce. Você prometeu dá-lo a alguém. Ele não parece ter lhe afetado de qualquer maneira, porém, você ainda está com fome, afinal, é apenas doce.</string>
     <string name="Candy_Warning_2">Realmente eram muitos. Sua barriga dói por você ter comido muitos doces.</string>
-    <string name="Capotain_Info">Um chapéu alto de aba pequena. Geralmente é usado por puritanos, mas você não precisa ser religioso para usa-lo. Por algum motivo, possui uma placa de identificação, que diz \&quot;Salomão\&quot;.</string>
+    <string name="Capotain_Info">Um chapéu alto de aba pequena. Geralmente é usado por puritanos, mas você não precisa ser religioso para usa-lo. Por algum motivo, possui uma placa de identificação, que diz Salomão</string>
     <string name="Capotain_Name">Capotain</string>
-    <string name="Carcass_Devoured">\&quot;Você devorou o cadáver de %s!\&quot;</string>
+    <string name="Carcass_Devoured">Você devorou o cadáver de %s!</string>
     <string name="Carcass_DissectFailed">Você disseca o %s mas não encontra nada de valor.</string>
     <string name="Carcass_DissectMessage">Você diseca o cadáver e obtém um %s.</string>
     <string name="Carcass_DissectResult">Do %1$s você obtém %2$d colheita %3$s.</string>
@@ -410,7 +410,7 @@ Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bên�
     <string name="Carcass_Kick">This %s is totally dead, no need to kick it.</string>
     <string name="Carcass_Name">restos de %s</string>
     <string name="Carcass_Necromancy">Você ergueu um cadáver de {0}!</string>
-    <string name="Carcass_Necromancy_Failed">\&quot;Sua tentativa de levantar o cadáver de %s falhou!\&quot;</string>
+    <string name="Carcass_Necromancy_Failed">Sua tentativa de levantar o cadáver de %s falhou!</string>
     <string name="Carcass_SelectItem">Selecione um item</string>
     <string name="Carcass_TooFarToDissect">Você precisa estar mais perto para dissecar a carcaça.</string>
     <string name="Caves_TileDescBookshelf">Quem precisa de uma estante de livros em uma caverna?</string>
@@ -445,7 +445,7 @@ Está feito. Aquela coisa nunca foi um livro, herói - era uma boca. Minha bên�
     <string name="ChampionOfAirBuff_Name">Campeão do Ar</string>
     <string name="ChampionOfEarthBuff_Info">O Campeão da Terra encarna uma força inabalável, pois esta característica aumenta a resistência a dano da criatura e aumenta sua vitalidade máxima. Esta transformação faz dele um adversário temível nas profundezas traiçoeiras, capaz de ignorar ataques com facilidade e resistir a batalhas prolongadas com determinação inabalável.</string>
     <string name="ChampionOfEarthBuff_Name">Campeão da Terra</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;Infundido com a fúria das chamas, esta característica amplifica a ferocidade e a proeza em combate da criatura. O Campeão do Fogo surge como um adversário temível, desferindo ataques devastadores que podem envolver seus inimigos em chamas abrasadoras, incutindo terror em todos que ousam se opor a ele.</string>
+    <string name="ChampionOfFireBuff_Info">Infundido com a fúria das chamas, esta característica amplifica a ferocidade e a proeza em combate da criatura. O Campeão do Fogo surge como um adversário temível, desferindo ataques devastadores que podem envolver seus inimigos em chamas abrasadoras, incutindo terror em todos que ousam se opor a ele.</string>
     <string name="ChampionOfFireBuff_Name">Campeão do Fogo</string>
     <string name="ChampionOfWaterBuff_Info">O Campeão da Água encarna a força indomável dos oceanos, aumentando a resiliência e a fortaleza da criatura. Como resultado, torna-se um adversário firme, capaz de resistir a um bombardeio incessante de ataques e se manter como um guardião inflexível diante da adversidade.</string>
     <string name="ChampionOfWaterBuff_Name">Campeão da Água</string>
@@ -1079,7 +1079,6 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="HeroSubClass_DescFreR">O _Corredor_ pode se mover quase duas vezes mais rápido do que a maioria dos monstros. Quando ele estiver em correndo, é muito mais difícil de acertá-lo. Para isso, ele deve estar livre e não ficar com fome.</string>
     <string name="HeroSubClass_DescGlad">Um ataque bem sucedido com arma branca permite que o _Gladiador_ inicie um combo, onde no próximo ataque causa mais danos</string>
     <string name="HeroSubClass_DescGuardian">O conhecimento defensivo habilidoso permite ao _Guardian_ contra-atacar com um escudo, tornando-o um inimigo formidável para aqueles que se atrevem a atacar este bastião ambulante.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">_Escoteiros_ Élficos são mestres da furtividade. Entrar na grama alta lhes concede um bônus temporário de invisibilidade. Eles também são mais rápidos que Elfos normais.</string>
     <string name="HeroSubClass_DescShaman">_Xamãs_ Élficos podem usar varinhas como armas corpo a corpo. Ataques sucedidos possuem uma chance de ativar o poder da varinha no alvo, mesmo sem carga.</string>
     <string name="HeroSubClass_DescSnip">_Atirador_ é capaz de detectar pontos fracos na armadura de um inimigo mais efetivamente quando estiver usando uma arma de mísseis.</string>
@@ -1341,7 +1340,6 @@ Não, não havia lugar para ela na luz, não mais. Ela se afastou da luz e desce
     <string name="Level_TileDescStatue">Alguém queria decoram este lugar, mas obviamente não conseguiu.</string>
     <string name="Level_TileDescTrap">Pisar em uma placa de pressão oculta irá ativar a armadilha.</string>
     <string name="Level_TileDescWater">Caso você se queime, pule na água para apagar o fogo.</string>
-    <string name="Level_TileDescWell"/>
     <string name="Level_TileEmbers">Cinzas</string>
     <string name="Level_TileEmptyWell">Poço vazio.</string>
     <string name="Level_TileEntrance">Entrada </string>
@@ -1466,7 +1464,7 @@ Parede
     <string name="MimicAmulet_Gender">masculine</string>
     <string name="MimicAmulet_Name">mímico</string>
     <string name="MimicAmulet_Name_Indef">um mímico</string>
-    <string name="MimicPie_Desc">Imitações são criaturas mágicas que pode assumir qualquer forma que desejarem. Esse aqui parece um grande e delicioso pastel\&quot;;</string>
+    <string name="MimicPie_Desc">Imitações são criaturas mágicas que pode assumir qualquer forma que desejarem. Esse aqui parece um grande e delicioso pastel</string>
     <string name="MimicPie_Gender">feminine</string>
     <string name="MimicPie_Name">imitação</string>
     <string name="MimicPie_Name_Indef">uma imitação</string>
@@ -1567,7 +1565,7 @@ Parede
     <string name="Necromancer_ACSpecial">NECROMANCIA</string>
     <string name="Necromancy_BecameALich">Você tornou-se o Lich! Seu poder cresceu e sua capacidade de almas dobrou! Mas você perdeu %1$d pontos de força.</string>
     <string name="Necromancy_Death">Você esgotou toda a sua força vital enquanto praticava necromancia.</string>
-    <string name="Necromancy_NotEnoughSouls">Você não possui almas suficientes para conjurar um feitiço de \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">Você não possui almas suficientes para conjurar um feitiço de %1$s</string>
     <string name="Necromancy_ReincarnationName">Reencarnação</string>
     <string name="Necromancy_ReincarnationTriggered">Seus poderes desafiam a morte! Mas você perdeu todas as almas coletadas e posses.</string>
     <string name="Necromancy_SoulsCountLabel">Almas</string>
@@ -1695,7 +1693,7 @@ Parede
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Ele encara os dois _succubi_, um sorriso feliz se espalhando sob sua máscara.* Esplêndido! Magnífico! Isso desbloqueará tantas… possibilidades! *Ele se vira para você, sua voz grossa de gratidão… e algo mais.* Seus esforços… não serão esquecidos. Eu lhe devo minhas mais profundas gratidões. *Seu olhar permanece nos _succubi_ por um momento demasiadamente longo, antes de ele se retirar em seu laboratório, murmurando sobre desvendar os segredos da sedução.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*O seu pensamento vagueia enquanto fala, sua voz fica mais baixa, quase um sussurro.* Traga-me duas _succubi_... vivas. Seu... poder... é envolvente.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Ele treme, sua voz rachando como um graveto frágil*. A-ah, _succubus_! Duas… sim, duas, vivas! É… ahem… para minha pesquisa! Você vê… seus feromônios… é crucial para entender o delicado equilíbrio de… ah… *Ele se interrompe, sua mão ossuda se estendendo para ajustar nervosamente sua máscara, seus olhos lançando para você com uma intensidade febril.*Suas… essência… é um quebra-cabeça… um belo e enigmático quebra-cabeça! *Ele tossi violentamente, tentando se recompor.* Eu prometo, por me trazer duas dessas… criaturas… você terá minha gratidão eterna. Pense nisso como um… um benefício para o conhecimento! Sim! Para o conhecimento!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Ele solta uma risada seca e ofegante.* \&quot;Suas ações desbloquearam segredos sem medida! O conhecimento adquirido... ele pulsa dentro de mim, uma sinfonia de descobertas. Mas o conhecimento,\&quot; ele acrescenta, sua voz caindo para um sussurro conspiratório, \&quot;conhecimento é poder. E poder... ah... esse é um elixir mais embriagante.\&quot; Ele encara você intensamente por um momento, seus olhos de ametista queimando com uma intensidade febril. \&quot;Talvez,\&quot; murmura ele, \&quot;nossos caminhos se cruzem novamente. Pois ainda há muitos... mistérios... a serem desvendados.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*Ele solta uma risada seca e ofegante.* Suas ações desbloquearam segredos sem medida! O conhecimento adquirido... ele pulsa dentro de mim, uma sinfonia de descobertas. Mas o conhecimento, ele acrescenta, sua voz caindo para um sussurro conspiratório, conhecimento é poder. E poder... ah... esse é um elixir mais embriagante. Ele encara você intensamente por um momento, seus olhos de ametista queimando com uma intensidade febril. Talvez, murmura ele, nossos caminhos se cruzem novamente. Pois ainda há muitos... mistérios... a serem desvendados.</string>
     <string name="PlagueDoctor_Desc">Este homem corcunda está totalmente vestido com couro. Ele tem cheiro forte de medicamentos e... alho?</string>
 
     <string name="PlagueDoctor_Gender">masculine</string>
@@ -1839,7 +1837,7 @@ Parede
     <string name="RankingsScene_NoGames">Nenhum jogo iniciado.</string>
     <string name="RankingsScene_NoInfo">Sem informações adicionais!</string>
     <string name="RankingsScene_Title">Melhores Rankings</string>
-    <string name="RankingsScene_Total">Total jogos ganhos/iniciados:\u0020</string>
+    <string name="RankingsScene_Total">Total jogos ganhos/iniciados: </string>
     <string name="RatArmor_Info">Uma armadura feita de pele de rato. Provavelmente não é contagiosa...</string>
     <string name="RatArmor_Name">armadura de rato</string>
     <string name="RatHide_Info">Um pedaço sujo de carne e pele. Isso realmente poderia ser útil para alguém?</string>
@@ -2067,7 +2065,7 @@ outro local do nível.</string>
     <string name="Scroll_ACRead">LER</string>
     <string name="Scroll_Blinded">Você não pode ler um pergaminho enquanto cego</string>
     <string name="Scroll_Info">Este pergaminho é tem uma escrita indecifrável, e tem um título de runa %s. Quem sabe o que vai acontecer quando lido em voz alta?</string>
-    <string name="Scroll_Name">pergaminho \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">pergaminho %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -2214,7 +2212,7 @@ outro local do nível.</string>
     <string name="SpeedBuff_Info">Vivacidade e energia emanam do corpo, e os movimentos parecem mais rápidos que o normal.</string>
     <string name="SpeedBuff_Name">Velocidade</string>
     <string name="SpellBook_Info">Isso parece mais como uma compilação de paginas sortidas que foram colocas juntas, do que um livro. Você  talvez seja capaz de aprender alguma coisa se você dar atenção o suficiente.</string>
-    <string name="SpellBook_Info_Identified">Entre as páginas você descobriu um texto completo com o feitiço \&quot;{0}\&quot;.\n\&quot;{1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">Entre as páginas você descobriu um texto completo com o feitiço {0}.\n{1}</string>
     <string name="SpellBook_Name">Livro de feitiços</string>
     <string name="Spell_SelectACell">Selecione a Célula Alvo</string>
     <string name="Spell_SelectAChar">Selecione um alvo.</string>
@@ -2447,7 +2445,7 @@ outro local do nível.</string>
     <string name="Ushanka_Info">Um chapéu Ushanka, quente e acolhedor, decorado com uma elegante estrela vermelha. A companhia perfeita para alguém nesse calabouço frio e tenebroso.</string>
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">Você não pode usar \&quot;%s\&quot; enquanto está cego!</string>
-    <string name="Using_Failed_Because_Magic">A Poderosa Magia Prevenir Você de usar \&quot;{0:obj}\&quot;</string>
+    <string name="Using_Failed_Because_Magic">A Poderosa Magia Prevenir Você de usar {0:obj}</string>
     <string name="VampireSkull_Info">Esta máscara é feita a partir do crânio de um vampiro. É realmente o crânio de um vampiro... o crânio de um vampiro com a cabeça grande. Assustador.</string>
     <string name="VampireSkull_Name">Crânio de Vampiro</string>
     <string name="VertigoBuff_Info">A sensação de tontura torna mais difícil andar em linha reta!</string>
@@ -2520,7 +2518,7 @@ outro local do nível.</string>
     <string name="WandOfPoison_Info">A explosão vil desta pequena madeira torcida vai impregnar seu alvo com um veneno mortal. Uma criatura que está envenenada sofrerá dano periódico até que o efeito termine. A duração de seu efeito aumenta conforme seu level.</string>
     <string name="WandOfPoison_Info1">nada aconteceu</string>
     <string name="WandOfPoison_Name">Varinha de Veneno</string>
-    <string name="WandOfRegrowth_Info">\&quot;Quando a vida cessa, uma nova vida começa a crescer ... O eterno ciclo permanece sempre!\&quot;</string>
+    <string name="WandOfRegrowth_Info">Quando a vida cessa, uma nova vida começa a crescer ... O eterno ciclo permanece sempre!</string>
     <string name="WandOfRegrowth_Info1">nada aconteceu</string>
     <string name="WandOfRegrowth_Name">Varinha dos Brotos</string>
     <string name="WandOfShadowbolt_Info">Esta varinha emite uma negra, maliciosa energia.</string>
@@ -2679,7 +2677,6 @@ remix.31.1\n
     <string name="WndDonate_ruby">rubi</string>
     <string name="WndDonate_rubyDonate">doação de rubi</string>
     <string name="WndDonate_rubyDonateText">Sua generosidade nos ajudará a continuar melhorando o Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">prata</string>
     <string name="WndDonate_silverDonate">doação de prata</string>
     <string name="WndDonate_silverDonateText">Qualquer doação ajudará o desenvolvimento do projeto</string>
@@ -2849,7 +2846,7 @@ remix.31.1\n
     <string name="WndResurrect_Yes">Sim, vou lutar!</string>
     <string name="WndSadGhostNecro_No">Não, deixe-o falar.</string>
     <string name="WndSadGhostNecro_Persuaded">O fantasma triste foi dominado!</string>
-    <string name="WndSadGhostNecro_Text">\&quot;Este espírito parece estar lutando em sua maldição. Ele parece querer algo de mim.Se eu usar meus poderes necromânticos, devo ser capaz de persuadi-lo de já ter feito o que ele pediu.Então não precisarei desperdiçar meu tempo aqui. Eu deveria fazer tal coisa? \&quot;</string>
+    <string name="WndSadGhostNecro_Text">Este espírito parece estar lutando em sua maldição. Ele parece querer algo de mim.Se eu usar meus poderes necromânticos, devo ser capaz de persuadi-lo de já ter feito o que ele pediu.Então não precisarei desperdiçar meu tempo aqui. Eu deveria fazer tal coisa? </string>
     <string name="WndSadGhostNecro_Yes">Sim, dominar o fantasma.</string>
     <string name="WndSadGhost_Armor">Armadura do Fantasma</string>
     <string name="WndSadGhost_Farewell">Adeus, aventureiro!</string>
@@ -3054,7 +3051,7 @@ remix.31.1\n
     <string name="town_deco_crate_name">Caixa</string>
     <string name="town_deco_crate_scrolls_desc">Essa caixa está cheia até a boca com conhecimento secreto</string>
     <string name="town_deco_crate_scrolls_name">Caixa com pergaminhos</string>
-    <string name="town_deco_cross_desc">Uma cruz de prata sólida, o símbolo da religião local - \&quot;A Testemunha de Santa o Senhor da Profundidade\&quot;.</string>
+    <string name="town_deco_cross_desc">Uma cruz de prata sólida, o símbolo da religião local - A Testemunha de Santa o Senhor da Profundidade</string>
     <string name="town_deco_cross_name">Cruz</string>
     <string name="town_deco_crossroad_desc">Pilar de madeira bruto com texto em placas em forma de flecha, desbotado há muito tempo, provavelmente devido a condições climáticas adversas.</string>
     <string name="town_deco_crossroad_name">Sinal de encruzilhada</string>

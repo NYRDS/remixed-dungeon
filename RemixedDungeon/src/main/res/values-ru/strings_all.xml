@@ -251,7 +251,7 @@
     <string name="BellaNPC_Amulet_F">Ну здравствуй красавица, и что же это там у тебя? Ах, какой роскошный амулет! И ты... эти плебеи и в подмётки тебе не годятся. Как на счёт того чтобы прогуляться и обсудить... наше совместное будущее?</string>
     <string name="BellaNPC_Amulet_M">Ну здравствуй красавчик, и что же это там у тебя? Ах, какой роскошный амулет! И ты... эти плебеи и в подмётки тебе не годятся. Как на счёт того чтобы прогуляться и обсудить... наше совместное будущее?</string>
     <string name="BellaNPC_Angry">Как смеешь ты... ты плебей!</string>
-    <string name="BellaNPC_Desc">Эта девушка выглядит поистине шикарно. Весь её внешний вид будто кричит: \&quot;Я слишком хороша для вас.\&quot;</string>
+    <string name="BellaNPC_Desc">Эта девушка выглядит поистине шикарно. Весь её внешний вид будто кричит: Я слишком хороша для вас.</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">Меня не интересуют плебеи вроде тебя!</string>
     <string name="BellaNPC_Name">Белла</string>
@@ -323,8 +323,8 @@
     <string name="BlackSkull_Activated">Чёрный Череп пробудился!</string>
     <string name="BlackSkull_Deactivated">Чёрный Череп вновь дремлет...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">Маленький обсидиановый череп. Он был источником сил Некрополя, но, после поражения Лича, утратил их. Однако когда ты держишь его в руках тебя посещает чуждая мысль: \&quot;Он жаждет\&quot;. </string>
-    <string name="BlackSkull_Info_Awakened">Череп дышит мощью, видно как она льётся из его пустых глазниц. И держа его в руках ты слышишь ужасающий голос: \&quot;Узри поступь смерти\&quot;.</string>
+    <string name="BlackSkull_Info">Маленький обсидиановый череп. Он был источником сил Некрополя, но, после поражения Лича, утратил их. Однако когда ты держишь его в руках тебя посещает чуждая мысль: Он жаждет</string>
+    <string name="BlackSkull_Info_Awakened">Череп дышит мощью, видно как она льётся из его пустых глазниц. И держа его в руках ты слышишь ужасающий голос: Узри поступь смерти</string>
     <string name="BlackSkull_Name">черный череп</string>
     <string name="BlackSkull_Name_Awakened">пробудившийся черный череп</string>
     <string name="BlackSkull_Name_Gen">чёрного черепа</string>
@@ -431,7 +431,7 @@
     <string name="Candy_Name_Objective">конфету</string>
     <string name="Candy_Warning_1">Не следовало тебе есть эту конфету. Ты ведь обещал что вернёшь её владельцу. Не то чтобы она оказала на тебя заметное действие, голод она не утолила. Это ведь всего лишь конфета.</string>
     <string name="Candy_Warning_2">Вот эта точно была лишней. Из-за переедания конфет у тебя заболел живот.</string>
-    <string name="Capotain_Info">Высокая шляпа, опоясанная кожаным ремешком. Обычно данный головной убор приписывают приверженцам пуританской веры. Но не обязательно быть религиозным чтобы её носить. Что странно, на ней есть бирка на которой написано \&quot;Соломон\&quot;.</string>
+    <string name="Capotain_Info">Высокая шляпа, опоясанная кожаным ремешком. Обычно данный головной убор приписывают приверженцам пуританской веры. Но не обязательно быть религиозным чтобы её носить. Что странно, на ней есть бирка на которой написано Соломон</string>
     <string name="Capotain_Name">Пуританская Шляпа</string>
     <string name="Capotain_Name_Objective">Пуританскую Шляпу</string>
     <string name="Carcass_Devoured">Ты пожрал труп %s!</string>
@@ -479,7 +479,7 @@
     <string name="ChampionOfAirBuff_Name">Чемпион воздуха</string>
     <string name="ChampionOfEarthBuff_Info">Чемпион Земли воплощает в себе непреклонную силу, так как эта черта повышает сопротивляемость существа к урону и увеличивает его максимальную жизненную силу. Это превращение делает его грозным противником в коварных глубинах, способным с легкостью отражать атаки и выдерживать длительные сражения с непоколебимой решимостью.</string>
     <string name="ChampionOfEarthBuff_Name">Чемпион Земли</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;Пронизанная яростью пламени, эта способность усиливает свирепость и боевое мастерство существа. Чемпион огня становится грозным противником, нанося разрушительные атаки, которые могут поглотить его врагов в обжигающем пламени, вселяя ужас во всех, кто осмелится противостоять ему.</string>
+    <string name="ChampionOfFireBuff_Info">Пронизанная яростью пламени, эта способность усиливает свирепость и боевое мастерство существа. Чемпион огня становится грозным противником, нанося разрушительные атаки, которые могут поглотить его врагов в обжигающем пламени, вселяя ужас во всех, кто осмелится противостоять ему.</string>
     <string name="ChampionOfFireBuff_Name">Чемпион огня</string>
     <string name="ChampionOfWaterBuff_Info">Чемпион воды воплощает в себе неукротимую силу океанов, повышая устойчивость и стойкость существа. В результате оно становится непоколебимым противником, способным выдержать непрекращающийся шквал атак и стать непреклонным защитником перед лицом невзгод.</string>
     <string name="ChampionOfWaterBuff_Name">Чемпион Воды</string>
@@ -542,6 +542,7 @@
     <string name="Char_Hit_n">{0} ударило {1:obj}</string>
     <string name="Char_Kill">{0} убил тебя</string>
     <string name="Char_Kill_f">{0} убила тебя</string>
+    <string name="Char_Kill_m">ты убил врага</string>
     <string name="Char_Kill_n">{0} убило тебя</string>
     <string name="Char_Name">монстр</string>
     <string name="Char_Name_Gen">монстра</string>
@@ -1166,7 +1167,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroSubClass_DescFreR">_Бегун_ двигается почти вдвое быстрее большинства монстров. В движущегося _Бегуна_ труднее попасть. Но лишь в тех случаях, когда он сыт и не перегружен.</string>
     <string name="HeroSubClass_DescGlad">Успешная атака ближнего боя позволяет, _Гладиатору_ начать серию комбо-ударов, в течение которой каждое последующее попадание наносит больше урона.</string>
     <string name="HeroSubClass_DescGuardian">Непревзойденное мастерство защиты позволяет _Стражам_ контратаковать щитом, и горе тем кто посмеет атаковать такую крепость.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">_Следопыты_  эльфов - мастера незаметности. Вытаптывание высокой травы дает им временный эффект невидимости. Также они быстрее, чем обычные Эльфы.</string>
     <string name="HeroSubClass_DescShaman">_Шаманы_ эльфов могут использовать посохи как оружие ближнего боя. При попадании в цель волшебство палочки может использоваться без потери заряда.</string>
     <string name="HeroSubClass_DescSnip">_Снайперы_ способны заметить прорехи в броне противника, практически игнорируя её при использовании оружия дальнего боя.</string>
@@ -1713,7 +1713,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Necromancer_ACSpecial">НЕКРОМАНТИЯ</string>
     <string name="Necromancy_BecameALich">Ты стал Личём! Твоя сила возросла и ты теперь можешь содержать в два раза больше душ! Но ты потерял %1$d Силы.</string>
     <string name="Necromancy_Death">Ты исчерпал все жизненные силы занимаясь некромантией.</string>
-    <string name="Necromancy_NotEnoughSouls">У тебя не достаточно душ для заклинания \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">У тебя не достаточно душ для заклинания %1$s</string>
     <string name="Necromancy_ReincarnationName">Реинкарнация</string>
     <string name="Necromancy_ReincarnationTriggered">Твоё могущество отвергает смерть! Но ты потерял все души и свои пожитки.</string>
     <string name="Necromancy_SoulsCountLabel">Души</string>
@@ -1853,7 +1853,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Он смотрит на двух _суккубов_, под его маской расплывается блаженная улыбка.* Великолепно! Великолепно! Это откроет так много... возможностей! *Он поворачивается к вам, в его голосе звучит благодарность... и что-то еще. Ваши усилия... они не будут забыты. Я обязан вам глубочайшей благодарностью. *Его взгляд на мгновение задерживается на _суккубе_, после чего он удаляется в свою лабораторию, бормоча о раскрытии секретов обольщения.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Его разум рассеивается, пока он говорит, его голос становится все тише, едва слышным шепотом.* Приведи мне двух _суккубов_... живыми. Их... сила... пленительна.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Он заикается, его голос трещит, как хрупкая веточка*.  А-а-а, _суккубы_!Две... да, две, живые! Это... гм... для моих исследований! Видите ли... их феромоны... они крайне важны для понимания тонкого баланса... ах... *Он осекается, его костлявая рука тянется вверх, чтобы нервно поправить маску, его глаза бросаются на вас с лихорадочной убежденностью*. Их... сущность... это головоломка... прекрасная, загадочная головоломка! *Я обещаю, что за то, что вы доставите мне двух этих... существ... вы получите мою вечную благодарность. Считай это... даром познания! Да! Для познания! </string>
-    <string name="PlagueDoctorQuest_AllDone">Он издал сухой, хриплый смех. \&quot;Твои деяния открыли тайны сверх меры! Полученные знания... они пульсируют во мне, как симфония открытий. Но знание, - добавляет он, понижая голос до заговорщического шепота, - знание - это сила. А власть... ах... это самый пьянящий эликсир\&quot;. На мгновение он пристально смотрит на вас, его аметистовые глаза горят лихорадочным огнем. \&quot;Возможно, - пробормотал он, - наши пути еще пересекутся. Ведь есть еще много... тайн... которые еще предстоит разгадать\&quot;.</string>
+    <string name="PlagueDoctorQuest_AllDone">Он издал сухой, хриплый смех. Твои деяния открыли тайны сверх меры! Полученные знания... они пульсируют во мне, как симфония открытий. Но знание, - добавляет он, понижая голос до заговорщического шепота, - знание - это сила. А власть... ах... это самый пьянящий эликсир. На мгновение он пристально смотрит на вас, его аметистовые глаза горят лихорадочным огнем. Возможно, - пробормотал он, - наши пути еще пересекутся. Ведь есть еще много... тайн... которые еще предстоит разгадать</string>
     <string name="PlagueDoctor_Desc">Всё тело этого горбатого человека скрыто под кожаным комбинезоном. Кроме того, от него исходит горький запах лекарств и... чеснока?</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">Чумной доктор</string>
@@ -2264,7 +2264,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Scroll_ACRead">ЧИТАТЬ</string>
     <string name="Scroll_Blinded">Ты не можешь прочесть свиток, будучи ослеплённым</string>
     <string name="Scroll_Info">Этот свиток покрыт непонятными письменами и озаглавлен руной %s. Кто знает, что случится если его прочесть вслух?</string>
-    <string name="Scroll_Name">свиток \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">свиток %s</string>
     <string name="Scroll_Runes_0">КАУНАН</string>
     <string name="Scroll_Runes_1">СОВИЛО</string>
     <string name="Scroll_Runes_10">ОДАЛ</string>
@@ -2408,7 +2408,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SociologistNPC_Desc">Этот социолог охвачен священным рвением сбора общественного мнения</string>
     <string name="SociologistNPC_DownloadError">Извините, что-то пошло не так, попробуйте снова позже</string>
     <string name="SociologistNPC_Gender">masculine</string>
-    <string name="SociologistNPC_Hi">\&quot;Здравствуй!\nТы бы хотел принять участие в нашем опросе?(Потребуется соединение с интернетом)\nТвоё мнение имеет значение!\&quot;</string>
+    <string name="SociologistNPC_Hi">Здравствуй!\nТы бы хотел принять участие в нашем опросе?(Потребуется соединение с интернетом)\nТвоё мнение имеет значение!</string>
     <string name="SociologistNPC_InternetRequired">Сожалею, но без доступа к Интернет ты не сможешь принять участие в нашем опросе.</string>
     <string name="SociologistNPC_Name">Социолог</string>
     <string name="SociologistNPC_Name_Gen">Социолога</string>
@@ -2425,12 +2425,12 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpeedBuff_Info">От тела исходит заряд бодрости и энергии, а движения ощущаются быстрее обычного.</string>
     <string name="SpeedBuff_Name">Ускорение</string>
     <string name="SpellBook_Info">Это больше похоже на стопку случайных страниц, нежели на книгу. Но возможно ты сможешь что-то из неё вычленить, при должном внимании.</string>
-    <string name="SpellBook_Info_Identified">Среди этих страниц отыскался полный текст заклинания \&quot;{0}\&quot;.\n\&quot;{1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">Среди этих страниц отыскался полный текст заклинания {0}.\n{1}</string>
     <string name="SpellBook_Name">Книга Заклинаний</string>
     <string name="SpellBook_Name_Objective">Книгу Заклинаний</string>
     <string name="Spell_SelectACell">Выберете цель</string>
     <string name="Spell_SelectAChar">Выбери цель (существо).</string>
-    <string name="Spells_NotEnoughSP">Недостаточно маны для заклинания \&quot;%1$s\&quot;.</string>
+    <string name="Spells_NotEnoughSP">Недостаточно маны для заклинания %1$s</string>
     <string name="Spells_NotInOwnBody">Вы не можете использовать %s пока Ваша душа вне тела.</string>
     <string name="Spells_NotTooFast">Ты пока не можешь применить %s</string>
     <string name="Spells_SummonLimitReached">{0}: лимит призыва достигнут (Текущий максимум: {1})!</string>
@@ -2681,7 +2681,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Ushanka_Name">Ушанка</string>
     <string name="Ushanka_Name_Objective">Ушанку</string>
     <string name="Using_Failed_Because_Blind">Ты не можешь использовать \&quot;%s\&quot; во время слепоты.</string>
-    <string name="Using_Failed_Because_Magic">Могущественная магия не позволяет использовать \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Могущественная магия не позволяет использовать {0:obj}</string>
     <string name="VampireSkull_Info">Эта маска выполнена из полностью натурального черепа вампира. По-большому счёту это и есть череп... череп большеголового вампира. Жуть.</string>
     <string name="VampireSkull_Name">Череп Вампира</string>
     <string name="VertigoBuff_Info">Ощущение головокружения значительно затрудняет дальнейшее движение!</string>
@@ -2698,7 +2698,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
 
 
     <string name="VkPlayLink_failed">Не удалось подтвердить покупку. Проверьте интернет и попробуйте снова.</string>
-    <string name="VkPlayLink_idle"/>
     <string name="VkPlayLink_linked">Реклама отключена до %s.</string>
     <string name="VkPlayLink_needGameCenter">Запустите игру через приложение VK Play (Game Center) — оно выдаёт билет покупки, который нужен для привязки.</string>
     <string name="VkPlayLink_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>
@@ -2768,7 +2767,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WandOfPoison_Info1">ничего не произошло</string>
     <string name="WandOfPoison_Name">Палочка Яда</string>
     <string name="WandOfPoison_Name_Objective">Палочку Яда</string>
-    <string name="WandOfRegrowth_Info">\&quot;В окончании одной жизни новая жизнь берёт своё начало... Бесконечный цикл нерушим!\&quot;</string>
+    <string name="WandOfRegrowth_Info">В окончании одной жизни новая жизнь берёт своё начало... Бесконечный цикл нерушим!</string>
     <string name="WandOfRegrowth_Info1">ничего не произошло</string>
     <string name="WandOfRegrowth_Name">Палочка Роста</string>
     <string name="WandOfRegrowth_Name_Objective">Палочку Роста</string>
@@ -2949,7 +2948,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndDonate_ruby">рубин</string>
     <string name="WndDonate_rubyDonate">рубиновое пожертвование</string>
     <string name="WndDonate_rubyDonateText">Ваша щедрость поможет нам и дальше улучшать Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">серебро</string>
     <string name="WndDonate_silverDonate">серебряное пожертвование</string>
     <string name="WndDonate_silverDonateText">Любой вклад поможет развитию проекта.</string>
@@ -3134,7 +3132,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndResurrect_Yes">Да, я продолжу биться!</string>
     <string name="WndSadGhostNecro_No">Нет, пусть говорит.</string>
     <string name="WndSadGhostNecro_Persuaded">Печальный призрак был подчинён!</string>
-    <string name="WndSadGhostNecro_Text">\&quot;Над этим призраком тяготит проклятье. Кажется, что он хочет о чём-то меня попросить. С помощью некромантии, я  мог бы убедить его, что просьба исполнена. Это сэкономит мне время. Но стоит ли так поступать?\&quot;</string>
+    <string name="WndSadGhostNecro_Text">Над этим призраком тяготит проклятье. Кажется, что он хочет о чём-то меня попросить. С помощью некромантии, я  мог бы убедить его, что просьба исполнена. Это сэкономит мне время. Но стоит ли так поступать?</string>
     <string name="WndSadGhostNecro_Yes">Да, подчинить его волю.</string>
     <string name="WndSadGhost_Armor">Доспехи призрака</string>
     <string name="WndSadGhost_Farewell">Счастливого пути!</string>
@@ -3160,7 +3158,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndSettings_FpsLimit">Ограничение FPS</string>
     <string name="WndSettings_GameplaySettings">Геймплей</string>
     <string name="WndSettings_Handedness">Преобладающая рука</string>
-    <string name="WndSettings_Immersive">Режим \&quot;погружение\&quot;</string>
+    <string name="WndSettings_Immersive">Режим погружение</string>
     <string name="WndSettings_InGameUiSettings">Настройки интерфейса</string>
     <string name="WndSettings_KeyHints">Цифровые подсказки на кнопках</string>
     <string name="WndSettings_Music">Музыка</string>
@@ -3351,7 +3349,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="town_deco_crate_name">Ящик</string>
     <string name="town_deco_crate_scrolls_desc">Этот ящик доверху забит тайными знаниями.</string>
     <string name="town_deco_crate_scrolls_name">Ящик со свитками</string>
-    <string name="town_deco_cross_desc">Литой серебряный крест, символ местной религии - \&quot;Свидетели Санты - Владыки Глубин\&quot;.</string>
+    <string name="town_deco_cross_desc">Литой серебряный крест, символ местной религии - Свидетели Санты - Владыки Глубин</string>
     <string name="town_deco_cross_name">Крест</string>
     <string name="town_deco_crossroad_desc">Грубо сделанный деревянный столб с приколоченными дощечками в форме стрелок, текст на них давно выцвел, похоже что из-за суровой погоды.</string>
     <string name="town_deco_crossroad_name">Дорожный указатель</string>

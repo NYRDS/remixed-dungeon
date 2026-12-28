@@ -209,7 +209,7 @@
     <string name="BellaNPC_Amulet_F">Hai si kacak, apa benda yang berkilauan tu. Azimat yang luar biasa! Hmmm, awak... lebih menonjol dan lebih hebat dari yang lain. Marilah kita berbual-bual dan berbincang tentang masa hadapan kita bersama?</string>
     <string name="BellaNPC_Amulet_M">Hai si kacak, apa benda tu yang berkilauan. Azimat yang luar biasa! Dan awak... lebih hebat dari golongan kelas bawahan yang lain. Marilah kita berbual-bual dan berbincang tentang masa hadapan kita bersama?</string>
     <string name="BellaNPC_Angry">Kurang ajar... memang dasar golongan kelas bawahan!</string>
-    <string name="BellaNPC_Desc">Gadis yang berpenampilan mewah dan anggun. Kelakuan dia seolah-olah \&quot;Saya lebih baik dan bergaya dari orang lain.\&quot;</string>
+    <string name="BellaNPC_Desc">Gadis yang berpenampilan mewah dan anggun. Kelakuan dia seolah-olah Saya lebih baik dan bergaya dari orang lain.</string>
     <string name="BellaNPC_Message">Saya tidak minat orang berkelas rendah seperti awak!</string>
     <string name="BellaNPC_Name">Bella</string>
     <string name="BellaNPC_No">Tidak, tak maulah dengan awak</string>
@@ -257,8 +257,8 @@
     <string name="BlackSkullOfMastery_Title">Anda boleh tawarkan mantera. Atau anda boleh manipulasi formula ajaib supaya anda boleh telan kedua-dua mantera dan artifak tersebut, membolehkan diri anda menjadi Lich.</string>
     <string name="BlackSkull_Activated">Tengkorak Hitam telah dibangunkan!</string>
     <string name="BlackSkull_Deactivated">Tengkorak Hitam tidur kembali...</string>
-    <string name="BlackSkull_Info">Sebuah tengkorak obsidian kecil. Ia merupakan sumber kuasa Necropolis, tetapi selepas Lich dikalahkan ia kehilangan semua kuasanya. Tetapi jika anda memegangnya satu tanggapan pelik melintasi minda anda: \&quot;Aku lapar\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">Tengkorak berdenyut-denyut dengan kuasa, anda dapat lihat ia keluar dari soket mata tengkorak. Jika anda memegangnya dapat mendengar suara menakutkan: \&quot;Kawat maut:</string>
+    <string name="BlackSkull_Info">Sebuah tengkorak obsidian kecil. Ia merupakan sumber kuasa Necropolis, tetapi selepas Lich dikalahkan ia kehilangan semua kuasanya. Tetapi jika anda memegangnya satu tanggapan pelik melintasi minda anda: Aku lapar</string>
+    <string name="BlackSkull_Info_Awakened">Tengkorak berdenyut-denyut dengan kuasa, anda dapat lihat ia keluar dari soket mata tengkorak. Jika anda memegangnya dapat mendengar suara menakutkan: Kawat maut:</string>
     <string name="BlackSkull_Name">tengkorak hitam</string>
     <string name="BlackSkull_Name_Awakened">tengkorak hitam hidup</string>
     <string name="BlackSkull_Ressurrect">Tengkorak Hitam telah memanggil raksaksa kematian berkhidmat untuk anda!</string>
@@ -341,7 +341,7 @@
     <string name="Candy_Name">gula-gula</string>
     <string name="Candy_Warning_1">Anda tidak sepatutnya makan gula-gula tersebut. Anda telah pun berjanji menghadiahkannya kepada seseorang. Ia tidak memberi manafaat kepada anda, rasa lapar masih ada, gula-gula itu tidak mencukupi.</string>
     <string name="Candy_Warning_2">Oleh kerana anda makan terlalu banyak, perut anda mulai sakit.</string>
-    <string name="Capotain_Info">Topi bertepi sempit dan tinggi. Ia dikaitkan dengan orang alim, tetapi tidak perlu tahu selok-belok agama untuk memakainya. Atas sebab tertentu ia mempunyai tanda nama, iaitu \&quot;Sulaiman\&quot;.</string>
+    <string name="Capotain_Info">Topi bertepi sempit dan tinggi. Ia dikaitkan dengan orang alim, tetapi tidak perlu tahu selok-belok agama untuk memakainya. Atas sebab tertentu ia mempunyai tanda nama, iaitu Sulaiman</string>
     <string name="Capotain_Name">Capotain</string>
     <string name="Carcass_Devoured">Anda telah memakan mayat %s!</string>
     <string name="Carcass_DissectFailed">Anda menyiasat %s tetapi tidak menemui apa-apa yang berharga.</string>
@@ -353,7 +353,7 @@
     <string name="Carcass_Kick">Ini %s sudah mati sepenuhnya, tiada perlu sepak.</string>
     <string name="Carcass_Name">baki-baki %s</string>
     <string name="Carcass_Necromancy">Anda telah membangkitkan mayat {0}!</string>
-    <string name="Carcass_Necromancy_Failed">\&quot;Percubaan anda untuk menghidupkan mayat %s gagal!\&quot;</string>
+    <string name="Carcass_Necromancy_Failed">Percubaan anda untuk menghidupkan mayat %s gagal!</string>
     <string name="Carcass_SelectItem">Pilih satu item</string>
     <string name="Carcass_TooFarToDissect">Anda perlu lebih dekat untuk menyiasat bangkai tersebut.</string>
     <string name="Caves_TileDescBookshelf">Siapa yang perlukan rak buku di dalam gua?</string>
@@ -923,7 +923,6 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="HeroSubClass_DescFreR">_Pelari Bebas_ dapat bergerak dua kali ganda lebih cepat berbanding kebanyakan raksaksa. Ketika berlari, beliau lebih sukar dipukul. Untuk kelebihan ini beliau tidak boleh terlebih beban dan tidak berada dalam keadaan kelaparan.</string>
     <string name="HeroSubClass_DescGlad">Serangan berjaya dengan senjata jarak dekat membolehkan _Gladiator_ memulakan satu kombo, dimana bagi setiap pukulan yang berjaya dapat hasilkan lebih banyak kecederaan.</string>
     <string name="HeroSubClass_DescGuardian">Pengetahuan pertahanan yang mahir membolehkan _Guardian_ melakukan serangan balas dengan perisai, menjadikannya musuh yang digeruni bagi mereka yang berani menyerang kubu berjalan ini.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">_Peninjau_ Bunian adalah pakar dalam penyelinapan. Pengayaman lalang membolehkan mereka hasilkan halimunan buat sementara. Mereka juga lebih pantas berbanding Bunian biasa.</string>
     <string name="HeroSubClass_DescShaman">_Pawang_ Bunian boleh menggunakan tongkat sakti sebagai senjata jarak dekat. Serangan yang berjaya dapat peluang mengaktifkan kuasa tongkat sakti pada sasaran tanpa perlu mengecas.</string>
     <string name="HeroSubClass_DescSnip">_Penembak Hendap_ dapat mengenalpasti titik lemah pada perisai pihak musuh, dan dapat menembusi perisai jika menggunakan senjata bermisil.</string>
@@ -1257,9 +1256,9 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="MiasmaGas_Info">Miasma yang bermasalah yang meracuni, melemahkan dan memusingkan mereka yang menghidu.</string>
     <string name="MimicAmulet_Desc">Detik paling gemilang dalam kerjaya pengembaraan anda telah menjadi satu perangkap maut.</string>
     <string name="MimicAmulet_Name">mimik</string>
-    <string name="MimicPie_Desc">Mimik merupakan sejenis makhluk ajaib yang dapat meniru rupa yang dikehendaki. Yang ini rupa sebijik macam pasty besar yang sedap\&quot;.;</string>
+    <string name="MimicPie_Desc">Mimik merupakan sejenis makhluk ajaib yang dapat meniru rupa yang dikehendaki. Yang ini rupa sebijik macam pasty besar yang sedap</string>
     <string name="MimicPie_Name">mimik</string>
-    <string name="Mimic_Desc">Mimik merupakan sejenis makhluk ajaib yang dapat meniru rupa yang dikehendaki. Dalam kurungan bawah tanah meraka suka memilih rupa peti harta-karun, kerana mereka tahu mengumpan pengembara.\&quot;;</string>
+    <string name="Mimic_Desc">Mimik merupakan sejenis makhluk ajaib yang dapat meniru rupa yang dikehendaki. Dalam kurungan bawah tanah meraka suka memilih rupa peti harta-karun, kerana mereka tahu mengumpan pengembara.</string>
     <string name="Mimic_Name">mimik</string>
     <string name="MindVisionBuff_Info">Penglihatan batin membolehkan anda melihat dengan jelas pergerakan semua makhluk hidup di lantai.</string>
     <string name="MindVisionBuff_Name">Penglihatan Batin</string>
@@ -1348,7 +1347,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Necromancer_ACSpecial">NECROMANCY</string>
     <string name="Necromancy_BecameALich">Anda bertukar menjadi Lich! Kuasa anda semakin kuat dan muatan roh anda bertambah sekali ganda! Tetapi anda telah kehilangan %1$d mata kekuatan.</string>
     <string name="Necromancy_Death">Anda telah memamalkan semua tenaga hidup semasa mengamalkan nekromansi.</string>
-    <string name="Necromancy_NotEnoughSouls">Anda tidak mempunyai roh yang mencukupi untuk menyihir mantera \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">Anda tidak mempunyai roh yang mencukupi untuk menyihir mantera %1$s</string>
     <string name="Necromancy_ReincarnationName">Penjelmaan Semula</string>
     <string name="Necromancy_ReincarnationTriggered">Kuasa anda melangkaui kematian! Tetapi anda kehilangan semua roh dan barangan yang telah dikumpul</string>
     <string name="Necromancy_SoulsCountLabel">Roh</string>
@@ -1457,7 +1456,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Dia memandang dua _succubi_ itu, senyuman bahagia merebak di bawah topengnya.* Hebat! Menakjubkan! Ini akan membuka banyak… kemungkinan! *Dia berpaling kepadamu, suaranya penuh dengan rasa syukur… dan sesuatu yang lain.* Usaha anda… tidak akan dilupakan. Saya berterima kasih kepadamu atas terima kasih yang terdalam. *Pandangannya menatap terlalu lama pada _succubi_ sejenak, sebelum kembali ke makmalnya, mengomel tentang membuka rahsia rayuan.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Fikirannya melayang-layang semasa bercakap, suaranya semakin perlahan, hampir berbisik.* Bawa saya dua _succubi_… hidup-hidup. Kuasa mereka… mempesona.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Dia teragak-agak, suaranya retak seperti ranting rapuh*. A-ah, _succubi_! Dua… ya, dua, masih hidup! Ini… ahem… untuk penyelidikan saya! Anda nampak… feromon mereka… ia penting untuk memahami keseimbangan halus… ah… *Dia terhenti, tangan kurusnya mencapai untuk membetulkan topengnya dengan gugup, matanya melirik ke arah anda dengan intensiti demam.*Essensi mereka… ia satu teka-teki… teka-teki yang indah dan penuh misteri! *Dia batuk dengan kuat, cuba mendapatkan semula komposisinya.* Saya janji, untuk membawa saya dua… makhluk ini… anda akan mendapat penghargaan abadi saya. Anggaplah ini sebagai… hadiah untuk pengetahuan! Ya! Untuk pengetahuan!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Dia mengeluarkan ketawa kering yang berleguk-leguk.* \&quot;Perbuatan anda, ia telah membuka rahsia yang tidak terukur! Pengetahuan yang diperoleh... ia berdenyut dalam diri saya, satu simfoni penemuan. Tetapi pengetahuan,\&quot; tambahnya, suaranya merendah kepada bisikan konspirasi, \&quot;pengetahuan adalah kuasa. Dan kuasa... ah... itu adalah eliksir yang paling memabukkan.\&quot; Dia merenung anda dengan tekun untuk seketika, mata ametisnya terbakar dengan intensiti demam. \&quot;Mungkin,\&quot; dia berbisik, \&quot;jalan kita akan bersilang lagi. Kerana masih ada banyak... misteri... yang perlu dileraikan.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*Dia mengeluarkan ketawa kering yang berleguk-leguk.* Perbuatan anda, ia telah membuka rahsia yang tidak terukur! Pengetahuan yang diperoleh... ia berdenyut dalam diri saya, satu simfoni penemuan. Tetapi pengetahuan, tambahnya, suaranya merendah kepada bisikan konspirasi, pengetahuan adalah kuasa. Dan kuasa... ah... itu adalah eliksir yang paling memabukkan. Dia merenung anda dengan tekun untuk seketika, mata ametisnya terbakar dengan intensiti demam. Mungkin, dia berbisik, jalan kita akan bersilang lagi. Kerana masih ada banyak... misteri... yang perlu dileraikan.</string>
     <string name="PlagueDoctor_Desc">Sibongkok ini sepenuh diliputi dengan pakaian berkulit. Dia berbau ubat dan juga... bawang putih?</string>
     <string name="PlagueDoctor_Name">doktor wabak</string>
     <string name="Plant_ACPlant">TUMBUHAN</string>
@@ -1796,7 +1795,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Scroll_ACRead">BACA</string>
     <string name="Scroll_Blinded">Anda tidak boleh membaca skrol kerana tidak nampak</string>
     <string name="Scroll_Info">Kertas kekulit ini dipenuhi dengan tulis yang sukar dibaca, dan terdapat tajuk rune %s. Siapa tahu apa yang ia lakukan jika dibaca dengan kuat?</string>
-    <string name="Scroll_Name">skrol \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">skrol %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -1909,11 +1908,11 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="SpeedBuff_Info">Pergerakan meningkat</string>
     <string name="SpeedBuff_Name">Kesatuan</string>
     <string name="SpellBook_Info">Buku ini merupakan kompilasi pelbagai halaman yang dijahit menjadi satu buku. Anda boleh mengambil manafaat di dalamnya jika anda lebih teliti.</string>
-    <string name="SpellBook_Info_Identified">Di dalam halaman ini anda menemui teks lengkap  bagi mantera \&quot;{0}\&quot;.\n\&quot; {1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">Di dalam halaman ini anda menemui teks lengkap  bagi mantera {0}.\n {1}</string>
     <string name="SpellBook_Name">Buku Mantera</string>
     <string name="Spell_SelectACell">Pilih satu sel sasaran.</string>
     <string name="Spell_SelectAChar">Pilih sasaran</string>
-    <string name="Spells_NotEnoughSP">Anda tidak mempunyai mana yang mencukupi untuk menyihir mantera \&quot;%1$s\&quot;.</string>
+    <string name="Spells_NotEnoughSP">Anda tidak mempunyai mana yang mencukupi untuk menyihir mantera %1$s</string>
     <string name="Spells_NotInOwnBody">Anda tidak boleh buat %s ketika roh anda  tidak berada di dalam jasad anda.</string>
     <string name="Spells_NotTooFast">%s belum boleh digunakan lagi</string>
     <string name="Spells_SummonLimitReached">{0}: had panggilan dicapai (Maks semasa: {1})!</string>
@@ -2088,7 +2087,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="Ushanka_Info">Topi serkup ushanka yang hangat dihiasi dengan bintang merah klasik. Pendamping yang sesuai untuk rakan-rakan yang berjuang melawan kurungan bawah tanah yang sejuk dan jahat. </string>
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">Anda tidak boleh guna \&quot;%s\&quot; kerana tidak nampak.</string>
-    <string name="Using_Failed_Because_Magic">Satu kuasa sihir yang kuat menghalang anda menggunakan \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Satu kuasa sihir yang kuat menghalang anda menggunakan {0:obj}</string>
     <string name="VampireSkull_Info">Topeng ini diperbuat daripada tengkorak pontianak asli. Sebenarnya ia adalah tengkorak pontianak... Menakutkan.</string>
     <string name="VampireSkull_Name">Tengkorak pontianak</string>
     <string name="VertigoBuff_Info">Rasa pening membuatkan sukar untuk berjalan lurus!</string>
@@ -2154,7 +2153,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="WandOfPoison_Info">Tembakan berbisa dari batang kayu terpiuh ini akan membenamkan bisa yang membawa maut kepada sasarannya. Makhluk yang terkena bisa ini akan merana kesakitan dalam tempoh yang lama sehingga kesannya hilang. Tempoh keberkesanannya meningkat jika tahap tongkat sakti ini meningkat.</string>
     <string name="WandOfPoison_Info1">tiada apa-apa berlaku</string>
     <string name="WandOfPoison_Name">Tongkat Sakti Beracun</string>
-    <string name="WandOfRegrowth_Info">\&quot;Bila hayat sampai ke penghujungnya, kehidupan baharu akan bermula... kitaran abadi akan senantiasa keka selamanya!\&quot;</string>
+    <string name="WandOfRegrowth_Info">Bila hayat sampai ke penghujungnya, kehidupan baharu akan bermula... kitaran abadi akan senantiasa keka selamanya!</string>
     <string name="WandOfRegrowth_Info1">tiada apa-apa berlaku</string>
     <string name="WandOfRegrowth_Name">Tongkat Sakti Hiudp Semula</string>
     <string name="WandOfShadowbolt_Info">Tongkat sakti ini memancarkan tenaga gelap yang jahat.</string>
@@ -2276,7 +2275,6 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="WndDonate_ruby">delima</string>
     <string name="WndDonate_rubyDonate">sumbangan delima</string>
     <string name="WndDonate_rubyDonateText">Kemurahan hati anda dapat membantu kami terus menambahbaik Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">perak</string>
     <string name="WndDonate_silverDonate">sumbangan perak</string>
     <string name="WndDonate_silverDonateText">Semua pendermaan akan membantu pembangunan projek ini</string>
@@ -2436,7 +2434,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="WndResurrect_Yes">Ya, Saya akan terus berlawan!</string>
     <string name="WndSadGhostNecro_No">Tidak, mari berbincang.</string>
     <string name="WndSadGhostNecro_Persuaded">Hantu sedu telah berjaya dikuasai!</string>
-    <string name="WndSadGhostNecro_Text">\&quot;Semangat ini masih bertarung dengan sumpahannya. Ia tampaknya mahu sesuatu daripada saya. Jika saya gunakan kuasa necromatik, saya boleh pujuk dia dan beritahu saya telah tunaikan permintaannya. Jadi saya tidak perlu bazirkan masa di sini. Patutkah saya lakukannya?\&quot;</string>
+    <string name="WndSadGhostNecro_Text">Semangat ini masih bertarung dengan sumpahannya. Ia tampaknya mahu sesuatu daripada saya. Jika saya gunakan kuasa necromatik, saya boleh pujuk dia dan beritahu saya telah tunaikan permintaannya. Jadi saya tidak perlu bazirkan masa di sini. Patutkah saya lakukannya?</string>
     <string name="WndSadGhostNecro_Yes">Ya, kalahkan dengan kemahuan anda.</string>
     <string name="WndSadGhost_Armor">Perisai hantu</string>
     <string name="WndSadGhost_Farewell">Selamat tinggal, pengembara!</string>
@@ -2621,7 +2619,7 @@ Pedulikan semua itu, tiada lagi syurga di atas sana, Maka, beliau berpatah balik
     <string name="town_deco_crate_name">Kotak</string>
     <string name="town_deco_crate_scrolls_desc">Peti dengan gulungan</string>
     <string name="town_deco_crate_scrolls_name">Peti dengan skrol</string>
-    <string name="town_deco_cross_desc">Palang logam perak, simbol bagai agama tempatan - \&quot;Saksi Santa Penguasa Bawah Tanah\&quot;.</string>
+    <string name="town_deco_cross_desc">Palang logam perak, simbol bagai agama tempatan - Saksi Santa Penguasa Bawah Tanah</string>
     <string name="town_deco_cross_name">Palang</string>
     <string name="town_deco_crossroad_desc">Kasar kayu direk dengan anak panah berbentuk papan yang sudah pudar lama kian, mungkin disebabkan oleh keadaan cuaca yang keras.</string>
     <string name="town_deco_crossroad_name">Tanda simpang</string>

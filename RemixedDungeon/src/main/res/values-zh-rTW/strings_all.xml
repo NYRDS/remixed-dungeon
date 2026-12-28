@@ -942,7 +942,6 @@
     <string name="HeroSubClass_DescFreR">當_疾行者_處於不負重和不饑餓的狀態下，能以絕大多數怪物兩倍的速度移動，奔跑期間，敵人攻擊更難命中。</string>
     <string name="HeroSubClass_DescGlad">一次成功的近戰攻擊可以讓_角鬥士_找回節奏，開始連擊。接下來每次近戰攻擊命中都會造成更多傷害。</string>
     <string name="HeroSubClass_DescGuardian">熟練的防禦知識使_守護者_能夠用盾牌反擊，讓那些敢於攻擊這座移動堡壘的人面對一個可怕的敵人。</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">精靈_斥候_是隱匿大師，踩踏高草會讓他們獲得一個短暫的隱身狀態。此外，他們比通常的精靈更快更靈敏。</string>
     <string name="HeroSubClass_DescShaman">精靈_薩滿_能夠將法杖作為近戰武器使用。近戰攻擊命中將有機會對敵人釋放法杖的能量，且不捎耗充能。</string>
     <string name="HeroSubClass_DescSnip">_狙擊手_見微知著，能夠找出敵人護甲的脆弱點，使用遠程武器攻擊時，能有效地無視敵人護甲打出傷害。</string>
@@ -1301,7 +1300,7 @@
     <string name="MissileWeapon_Yes">是的，我知道我在做什麼</string>
     <string name="MobAi_status">這個 %1$s 是 %2$s</string>
     <string name="Mob_Attacking">把這個{0:obj}當作死了！</string>
-    <string name="Mob_Cannot_Be_Pet">你沒法控制住 \&quot;{0}\&quot;</string>
+    <string name="Mob_Cannot_Be_Pet">你沒法控制住 {0}</string>
     <string name="Mob_CantDoIt">我做不到。我有小爪子。</string>
     <string name="Mob_Desc">真正的說明即將到來！</string>
     <string name="Mob_Died">你聽到有什麼東西在遠處死去了</string>
@@ -1486,7 +1485,7 @@
     <string name="PlagueDoctorQuest_5_1_Epilogue">*他凝視著兩隻_魅魔_，面具下滿是幸福的微笑。* 太棒了！太壯觀了！這將解鎖如此多的……可能性！*他轉向你，聲音飽含感激……還有別的什麼。* 你的努力……不會被遺忘的。我深深感謝你。*他的目光在_魅魔_身上停留過久，然後退入實驗室，嘟囔著解鎖誘惑的秘密。</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*他的思緒在說話時飄散，聲音越來越小，幾乎是耳語。* 給我帶兩隻_魅魔_來……活的。她們的……力量……令人著迷。</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*他結結巴巴，聲音像脆弱的樹枝般斷裂*。啊-啊，_魅魔_！兩個…是的，兩個，活的！這是…咳咳…為了我的研究！你看…她們的費洛蒙…對於理解…啊…的微妙平衡至關重要… *他漸弱下去，骨瘦如柴的手緊張地調整面具，眼睛帶著狂熱的強度望向你*。她們…的本質…是個謎…美麗、神秘的謎！ *他劇烈咳嗽，試圖恢復鎮定*。我保證，給我帶來兩個…這些生物…你將獲得我永恆的感激。把它當作對知識的…恩賜！是的！為了知識！</string>
-    <string name="PlagueDoctorQuest_AllDone">*他發出一聲乾澀、嘶啞的笑聲。* \&quot;你的事蹟，解開了無法衡量的秘密！獲得的知識……在我體內脈動，如同發現的交響曲。但知識，\&quot;他補充道，聲音降到密謀般的低語，\&quot;知識就是力量。而力量……啊……那是最令人陶醉的靈藥。\&quot;他凝視著你片刻，他的紫水晶眼睛燃燒著發熱般的強度。\&quot;也許，\&quot;他低語，\&quot;我們的路徑將再次交會。因為還有許多……謎團……有待解開。\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*他發出一聲乾澀、嘶啞的笑聲。* 你的事蹟，解開了無法衡量的秘密！獲得的知識……在我體內脈動，如同發現的交響曲。但知識，他補充道，聲音降到密謀般的低語，知識就是力量。而力量……啊……那是最令人陶醉的靈藥。他凝視著你片刻，他的紫水晶眼睛燃燒著發熱般的強度。也許，他低語，我們的路徑將再次交會。因為還有許多……謎團……有待解開。</string>
     <string name="PlagueDoctor_Desc">散發奇怪味道的...皮革?下面應該是個人吧...</string>
 
     <string name="PlagueDoctor_Name">瘟疫巫醫</string>
@@ -1940,7 +1939,7 @@
     <string name="SpeedBuff_Info">身體散發出活力和能量，動作感覺比平常更快。</string>
     <string name="SpeedBuff_Name">速度</string>
     <string name="SpellBook_Info">它看起來更像是各種頁面縫在一起拼湊的，而不是一本實際的書。如果您付出足夠的時間的話，您也許可以從中獲益。</string>
-    <string name="SpellBook_Info_Identified">閱覽完這些頁面你發現\&quot;{0}\&quot;術式的全文.\n\&quot; {1} \&quot;</string>
+    <string name="SpellBook_Info_Identified">閱覽完這些頁面你發現{0}術式的全文.\n {1} </string>
     <string name="SpellBook_Name">魔法書殘頁</string>
     <string name="Spell_SelectACell">選擇一個位置</string>
     <string name="Spell_SelectAChar">選擇一個目標生物</string>
@@ -2209,18 +2208,18 @@
     <string name="Wand_SelfTarget">你不能以自己為施法目標。</string>
     <string name="Wand_Weapon">你可以將這根法杖當近戰武器使用。</string>
     <string name="Wand_Wood">這根%s法杖摸上去很暖和。誰能知道使用它會發生什麼事？</string>
-    <string name="Wand_Wood_Types_0">\&quot;冬青\&quot;</string>
-    <string name="Wand_Wood_Types_1">\&quot;紅豆杉\&quot;</string>
-    <string name="Wand_Wood_Types_10">\&quot;橡木\&quot;</string>
-    <string name="Wand_Wood_Types_11">\&quot;樺木\&quot;</string>
-    <string name="Wand_Wood_Types_2">\&quot;烏木\&quot;</string>
-    <string name="Wand_Wood_Types_3">\&quot;櫻桃\&quot;</string>
-    <string name="Wand_Wood_Types_4">\&quot;柚木\&quot;</string>
+    <string name="Wand_Wood_Types_0">冬青</string>
+    <string name="Wand_Wood_Types_1">紅豆杉</string>
+    <string name="Wand_Wood_Types_10">橡木</string>
+    <string name="Wand_Wood_Types_11">樺木</string>
+    <string name="Wand_Wood_Types_2">烏木</string>
+    <string name="Wand_Wood_Types_3">櫻桃</string>
+    <string name="Wand_Wood_Types_4">柚木</string>
     <string name="Wand_Wood_Types_5">花楸</string>
-    <string name="Wand_Wood_Types_6">\&quot;柳\&quot;</string>
-    <string name="Wand_Wood_Types_7">\&quot;桃花心木\&quot;</string>
-    <string name="Wand_Wood_Types_8">\&quot;竹\&quot;</string>
-    <string name="Wand_Wood_Types_9">\&quot;紫心\&quot;</string>
+    <string name="Wand_Wood_Types_6">柳</string>
+    <string name="Wand_Wood_Types_7">桃花心木</string>
+    <string name="Wand_Wood_Types_8">竹</string>
+    <string name="Wand_Wood_Types_9">紫心</string>
     <string name="WarHammer_Info">沒有多少生物可以承受這種武器的碾壓，但只有少數強者才可以精通它。</string>
     <string name="WarHammer_Name">戰錘</string>
     <string name="Warlock_Desc">當矮人們的興趣由工程轉向奧術時，城市中的權力開始被術士掌握。他們最開始研究元素魔法，但不久就轉為研究惡魔學和死靈術。</string>
@@ -2319,7 +2318,6 @@
     <string name="WndDonate_ruby">紅寶石</string>
     <string name="WndDonate_rubyDonate">紅寶石級捐獻</string>
     <string name="WndDonate_rubyDonateText">您的慷慨將會幫助我們改善混合的像素地牢！</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">白銀</string>
     <string name="WndDonate_silverDonate">白銀級捐獻</string>
     <string name="WndDonate_silverDonateText">任何捐獻皆作此遊戲之開發用途。</string>

@@ -137,7 +137,7 @@
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">نحلة</string>
     <string name="BellaNPC_Angry">كيف تجرؤ... أنت دهماء!</string>
-    <string name="BellaNPC_Desc">فتاة تبدو راقية جداً. مظهرها بالكامل يخبرك \&quot;أنا جيدة جداً للجميع.\&quot;</string>
+    <string name="BellaNPC_Desc">فتاة تبدو راقية جداً. مظهرها بالكامل يخبرك أنا جيدة جداً للجميع.</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">أنا لا أهتم بعامة الناس مثلك!</string>
     <string name="BellaNPC_Name">بيلا</string>
@@ -165,7 +165,7 @@
     <string name="BlackSkullOfMastery_Necromancer">اكسر التعويذة</string>
     <string name="BlackSkull_Deactivated">الجمجمة السوداء خامدة مرة أخرى...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">جمجمة صغيرة من السبج. كانت مصدر قوى مدينة الأموات، لكن بعد هزيمة الليش يبدو أنها فقدت كل قواها. ومع ذلك، حين تمسكها بين يديك، تمر فكرة غريبة في ذهنك: \&quot;إنها جائعة\&quot;.</string>
+    <string name="BlackSkull_Info">جمجمة صغيرة من السبج. كانت مصدر قوى مدينة الأموات، لكن بعد هزيمة الليش يبدو أنها فقدت كل قواها. ومع ذلك، حين تمسكها بين يديك، تمر فكرة غريبة في ذهنك: إنها جائعة</string>
     <string name="BlackSkull_Name">جمجمة سوداء</string>
     <string name="BlackSkull_Ressurrect">الجمجمة السوداء أقامت الوحش الميت ليخدمك!</string>
     <string name="Blacksmith_Blood1">يا إنسان! تريد أن تكون مفيدًا، أليس كذلك؟ خذ هذا المعول و_اقتل خفاشاً_ به، أحتاج دمه على رأسه. ماذا تقصد، كيف سأدفع لك؟ أنت جشع...\nحسناً، حسناً، ليس لدي مال لأدفع لك، لكن يمكنني القيام ببعض الحدادة لك. اعتبر نفسك محظوظاً، أنا الحدّاد الوحيد في الجوار.</string>
@@ -251,7 +251,7 @@
     <string name="ChampionOfAirBuff_Info">تمنح هذه السمة الكائن جوهر الرياح، مما يعزز رشاقته وبراعته في القتال. يصبح بطل الهواء خصماً هائلاً، قادراً على إطلاق هجمات سريعة ومدمرة يمكن أن تغير بسرعة مسار المعركة.</string>
     <string name="ChampionOfAirBuff_Name">بطل الهواء</string>
     <string name="ChampionOfEarthBuff_Info">يجسد بطل الأرض قوة لا تلين، حيث تعزز هذه السمة مقاومة المخلوق للضرر وتزيد من حيويته القصوى. يجعل هذا التحول منه خصمًا مرعبًا في الأعماق الغادرة، قادرًا على صد الهجمات بسهولة وتحمل معارك مطولة بعزيمة لا تلين.</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;منقوعًا بغضب اللهب، تضخّم هذه السمة شراسة المخلوق وبراعته القتالية. يبرز بطل النار كخصم مخيف، مطلقًا هجمات مدمرة يمكن أن تبتلع أعداءه في لهيب حارق، وتزرع الرعب في كل من يجرؤ على معارضته.</string>
+    <string name="ChampionOfFireBuff_Info">منقوعًا بغضب اللهب، تضخّم هذه السمة شراسة المخلوق وبراعته القتالية. يبرز بطل النار كخصم مخيف، مطلقًا هجمات مدمرة يمكن أن تبتلع أعداءه في لهيب حارق، وتزرع الرعب في كل من يجرؤ على معارضته.</string>
     <string name="ChampionOfFireBuff_Name">بطل النار</string>
     <string name="ChampionOfWaterBuff_Info">يجسد بطل الماء قوة المحيطات التي لا تُقهر، مما يعزز مرونة وصلابة المخلوق. ونتيجة لذلك، يصبح خصمًا ثابتًا، قادرًا على تحمل وابل لا هوادة فيه من الهجمات والوقوف كحارس لا يتزعزع في وجه الشدائد.</string>
     <string name="ChaosArmor_Name">درع الفوضى</string>
@@ -741,7 +741,7 @@
     <string name="LevitationBuff_Info">يطفو الجسم فوق الأرض متجنبًا الفخاخ وغيرها من المخاطر الأرضية.</string>
     <string name="LibrarianNPC_Desc">شخص خجول جداً، يرتدي سترة غريبة المظهر وزوجاً سميكاً من النظارات.</string>
     <string name="LibrarianNPC_Gender">masculine</string>
-    <string name="LibrarianNPC_Message_Not_Ready">أ... أعتذر، ال... المكتبة ليست مفتوحة... بعد\.</string>
+    <string name="LibrarianNPC_Message_Not_Ready">أ... أعتذر، ال... المكتبة ليست مفتوحة... بعد.</string>
     <string name="LibrarianNPC_Name">أمين المكتبة</string>
     <string name="LibraryBook_Description">هذا الكتاب ضخم حقاً. إنه يحتوي على كل المعرفة التي اكتشفها المغامرون وأحضرها من الزنزانة.</string>
     <string name="LibraryBook_Name">كتاب المكتبة</string>
@@ -937,7 +937,7 @@
     <string name="PlagueDoctorQuest_4_2_InProgress">أحضر خمسة _كوبولدز-مجمدين_ ميتين! أجسادهم المتجمدة تحمل المفتاح لفتح أسرار سحرهم المبرد!</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*تتشتت أفكاره وهو يتحدث، ويصبح صوته أكثر هدوءاً، بالكاد همس.* أحضر لي اثنتين من *السُّكُّبات*... أحياء. قوتهن... آسر.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*يتمتم، صوته يتكسر مثل غصن هش*. أ-أه، _سوكوبوس_! اثنتان... نعم، اثنتان، حيتان! إنه... همهمة... لأجل بحثي! أنت ترى... فرموناتهما... إنه أمر حاسم لفهم التوازن الدقيق لـ... آه... *يتوقف، يده العظمية تمتد لتعديل قناعه بتوتر، عيناه تحدقان בך בעוצמה קדחנית.* جوهرهما... إنه لغز... لغز جميل، غامض! *يسعل بعنف، محاولًا استعادة رباطة جأشه.* أعدك، لإحضارك اثنين من هؤلاء... الكائنات... ستحظى بامتنانِي الأبدي. اعتبره... نعمة للمعرفة! نعم! من أجل المعرفة!</string>
-    <string name="PlagueDoctorQuest_AllDone">*أطلق ضحكة جافة وصاخبة.* \&quot;أفعالك، لقد كشفت أسرارًا لا تُقاس! المعرفة المكتسبة... تنبض بداخلي، سمفونية من الاكتشاف. لكن المعرفة،\&quot; يضيفها بصوت منخفض، همس متآمر، \&quot;المعرفة هي قوة. والقوة... آه... إنها إكسير مسكر للغاية.\&quot; يحدق فيك بتركيز للحظة، وعيناه الجمشتية تحترقان بشدة حماسية. \&quot;ربما،\&quot; يهمس، \&quot;ستتقاطع طرقنا مرة أخرى. فما زالت هناك... ألغاز... تنتظر كشفها.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*أطلق ضحكة جافة وصاخبة.* أفعالك، لقد كشفت أسرارًا لا تُقاس! المعرفة المكتسبة... تنبض بداخلي، سمفونية من الاكتشاف. لكن المعرفة، يضيفها بصوت منخفض، همس متآمر، المعرفة هي قوة. والقوة... آه... إنها إكسير مسكر للغاية. يحدق فيك بتركيز للحظة، وعيناه الجمشتية تحترقان بشدة حماسية. ربما، يهمس، ستتقاطع طرقنا مرة أخرى. فما زالت هناك... ألغاز... تنتظر كشفها.</string>
     <string name="PlagueDoctor_Desc">جسد هذا الشخص الحدباء بأكمله مخفي تحت بذلة جلدية. كما تفوح منه رائحة مرّة من الأدوية و... الثوم؟</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">طبيب الطاعون</string>
@@ -1126,7 +1126,7 @@
     <string name="ScrollOfWeaponUpgrade_Info">سيؤدي هذا المخطوطة إلى ترقية سلاح قتال قريب، مما يحسن جودته. على عكس مخطوطة الترقية العادية، لن يدمر هذا الإصدار المتخصص أي سحر على السلاح. بل على العكس، قادر على إضفاء سحر عشوائي على سلاح غير مسحور.</string>
     <string name="ScrollOfWeaponUpgrade_Name">مخطوطة ترقية السلاح</string>
     <string name="Scroll_Blinded">لا يمكنك قراءة لفافة بينما أنت أعمى</string>
-    <string name="Scroll_Name">لفافة \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">لفافة %s</string>
     <string name="Scroll_Runes_12">أنسوز</string>
     <string name="Scroll_Runes_13">إيفاز</string>
     <string name="Scroll_Runes_2">لاغوز</string>
@@ -1207,10 +1207,10 @@
     <string name="Spear_Gender">neuter</string>
     <string name="Spear_Name">رمح</string>
     <string name="SpeedBuff_Name">سرعة</string>
-    <string name="SpellBook_Info_Identified">في هذه الصفحات اكتشفت النص الكامل للتعويذة \&quot;{0}\&quot;.\n\&quot; {1} \&quot;</string>
+    <string name="SpellBook_Info_Identified">في هذه الصفحات اكتشفت النص الكامل للتعويذة {0}.\n {1} </string>
     <string name="Spell_SelectACell">اختر خلية مستهدفة.</string>
     <string name="Spell_SelectAChar">اختر هدفًا.</string>
-    <string name="Spells_NotEnoughSP">ليس لديك ما يكفي من المانا لإلقاء تعويذة \&quot;%1$s\&quot;.</string>
+    <string name="Spells_NotEnoughSP">ليس لديك ما يكفي من المانا لإلقاء تعويذة %1$s</string>
     <string name="Spells_NotInOwnBody">لا يمكنك تنفيذ %s عندما تنفصل روحك عن جسدك.</string>
     <string name="Spells_NotTooFast">%s ليس جاهزًا للاستخدام بعد</string>
     <string name="Spells_SummonLimitReached">{0}: تم الوصول لحد الاستدعاء (الحد الأقصى الحالي: {1})!</string>
@@ -1340,7 +1340,7 @@
     <string name="Undead_Gender">masculine</string>
     <string name="Undead_Name">قزم غير ميت</string>
     <string name="Undead_Name_Objective">قزم ميت حي</string>
-    <string name="Using_Failed_Because_Magic">سحر قوي يمنعك من استخدام \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">سحر قوي يمنعك من استخدام {0:obj}</string>
     <string name="VertigoBuff_Info">الشعور بالدوار يجعل المشي في خط مستقيم أكثر صعوبة!</string>
     <string name="VertigoBuff_Name">دوار</string>
     <string name="VileEssence_Info">جوهر مركز من الفساد تم حصاده من عدو مهزوم. ينبض هذا الجوهر المظلم بطاقة خبيثة ويُقدّر كثيرًا في العمليات الكيميائية.</string>
@@ -1613,7 +1613,7 @@
     <string name="town_deco_counter_name">كونتر</string>
     <string name="town_deco_crate_bottles_name">صندوق بيرة</string>
     <string name="town_deco_crate_scrolls_desc">هذا الصندوق ممتلئ حتى الحافة بالمعرفة السرية.</string>
-    <string name="town_deco_cross_desc">صليب فضي صلب، رمز للدين المحلي - \&quot;شهود سانتا سيد الأعماق\&quot;.</string>
+    <string name="town_deco_cross_desc">صليب فضي صلب، رمز للدين المحلي - شهود سانتا سيد الأعماق</string>
     <string name="town_deco_crossroad_desc">عمود خشبي بسيط عليه لوائح على شكل سهم، وقد باهت النص عليها منذ زمن طويل، ربما بسبب قسوة الطقس.</string>
     <string name="town_deco_crossroad_name">لافتة تقاطع</string>
     <string name="town_deco_door_name">باب</string>

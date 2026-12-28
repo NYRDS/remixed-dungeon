@@ -252,7 +252,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BellaNPC_Amulet_F">Was hast du Schöne dort drüben? Ah, solch ein schönes Amulett! Und du ... du strahlst so viel heller als jeder andere. Was wenn wir einen Spaziergang machen und unsere gemeinsame Zukunft besprechen?</string>
     <string name="BellaNPC_Amulet_M">Was hast du Gutaussehender dort drüben? Ah, solch ein schönes Amulett! Und du ... du stehst über diesen Pöbeln. Was wenn wir einen Spaziergang machen und unsere gemeinsame Zukunft besprechen?</string>
     <string name="BellaNPC_Angry">Wie kannst du es wagen...du Tölpel!</string>
-    <string name="BellaNPC_Desc">Ein sehr schick aussehendes Mädchen. Ihr ganzes Aussehen sagt dir: \&quot;Ich bin zu gut für jeden.\&quot;</string>
+    <string name="BellaNPC_Desc">Ein sehr schick aussehendes Mädchen. Ihr ganzes Aussehen sagt dir: Ich bin zu gut für jeden.</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">Ich habe kein Interesse an solchen Pöbeln wie dich!</string>
     <string name="BellaNPC_Name">Bella</string>
@@ -321,8 +321,8 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BlackSkull_Activated">Der schwarze Schädel ist erwacht!</string>
     <string name="BlackSkull_Deactivated">Der schwarze Schädel ruht wieder...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">Ein kleiner Obsidianschädel. Es war eine Quelle der Nekropolis-Energie, aber nach der Niederlage des Lichs scheint es all seine Kräfte verloren zu haben. Aber als du es hältst, fährt dir ein fremder Gedanke durch den Kopf: \&quot;Es Hungert\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">Der Schädel pulsiert kraftvoll, du kannst sie aus den leeren Augen des Schädels fließen sehen. Und wenn du es in deiner Hand hältst, kannst du eine schreckliche Stimme hören: \&quot;Die Todesmärsche\&quot;</string>
+    <string name="BlackSkull_Info">Ein kleiner Obsidianschädel. Es war eine Quelle der Nekropolis-Energie, aber nach der Niederlage des Lichs scheint es all seine Kräfte verloren zu haben. Aber als du es hältst, fährt dir ein fremder Gedanke durch den Kopf: Es Hungert</string>
+    <string name="BlackSkull_Info_Awakened">Der Schädel pulsiert kraftvoll, du kannst sie aus den leeren Augen des Schädels fließen sehen. Und wenn du es in deiner Hand hältst, kannst du eine schreckliche Stimme hören: Die Todesmärsche</string>
     <string name="BlackSkull_Name">Schwarzer Schädel</string>
     <string name="BlackSkull_Name_Awakened">Erweckter schwarzer Schädel</string>
     <string name="BlackSkull_Ressurrect">Der schwarze Schädel hat das tote Monster erweckt um dir zu dienen!</string>
@@ -424,7 +424,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="Candy_Name">Süßigkeiten</string>
     <string name="Candy_Warning_1">Du hättest die Süßigkeiten nicht essen sollen. Du hattest versprochen, es jemand anderem zu geben. Außerdem hat es dir nichts gebracht, dein Hunger bleibt, denn es sind ja nur Süßigkeiten.</string>
     <string name="Candy_Warning_2">Jetzt hattest du wirklich zu viel. Dein Magen schmerzt, weil du so viele Süßigkeiten gegessen hast.</string>
-    <string name="Capotain_Info">Ein hochgekrönter, schmalkrempiger Hut. Er wird normalerweise mit Puritanern in Verbindung gebracht, aber du musst nicht religiös sein, um ihn tragen zu können. Aus irgendeinem Grund hat er eine Plakette mit dem Namen \&quot;Solomon\&quot;.</string>
+    <string name="Capotain_Info">Ein hochgekrönter, schmalkrempiger Hut. Er wird normalerweise mit Puritanern in Verbindung gebracht, aber du musst nicht religiös sein, um ihn tragen zu können. Aus irgendeinem Grund hat er eine Plakette mit dem Namen Solomon</string>
     <string name="Capotain_Name">Capotain</string>
     <string name="Carcass_Devoured">Du hast den Kadaver von %s verzehrt!</string>
     <string name="Carcass_DissectFailed">Aufschlüsselung fehlgeschlagen</string>
@@ -1151,7 +1151,6 @@ Du kannst durch diese geisterhafte Erscheinung sehen. Auch wenn es wie ein Schä
     <string name="HeroSubClass_DescFreR">Der _Windläufer_ kann fast doppelt so schnell laufen wie die meisten Monster. Während er rennt ist der Windläufer deutlich schwerer zu treffen. Dafür darf er nicht überladen und am Verhungern sein.</string>
     <string name="HeroSubClass_DescGlad">Ein erfolgreicher Angriff mit einer Nahkampfwaffe erlaubt es dem _Gladiator_ , einen Komboangriff einzusetzen, in dem jeder erfolgreiche Treffer mehr Schaden verursacht.</string>
     <string name="HeroSubClass_DescGuardian">Durch geschicktes defensives Wissen kann der _Wächter_ mit seinem Schild kontern und wird dadurch für alle, die es wagen, diese lebende Festung anzugreifen, zu einem formidablen Gegner.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">Elfen_Späher_sind Meister der Heimlichkeit. Wenn sie hohes Gras zertrampeln, gewährt ihnen dies einen vorübergehenden Unsichtbarkeitseffekt. Außerdem sind sie noch schneller als normale Elfen.</string>
     <string name="HeroSubClass_DescShaman">Elfen_Schamanen_ können Zauberstäbe als Nahkampfwaffe benutzen. Erfolgreiche Treffer haben die Chance, die Fahigkeit des Zauberstabes auf ein Ziel zu wirken, ohne eine Ladung zu benutzen.</string>
     <string name="HeroSubClass_DescSnip">_Scharfschützen_ sind dazu in der Lage, Schwachpunkte in der gegnerischen Rüstung zu erkennen und diese effektiv zu umgehen wenn sie eine Fernkampfwaffe nutzen.</string>
@@ -1813,7 +1812,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Er starrt auf die zwei _Sukkuben_, ein glückseliges Lächeln breitet sich unter seiner Maske aus.* Herrlich! Wunderbar! Dies wird so viele… Möglichkeiten öffnen! *Er wendet sich Ihnen zu, seine Stimme ist dick vor Dankbarkeit… und etwas anderem.* Eure Bemühungen… sie werden nicht vergessen. Ich stehe in eurer tiefsten Schuld. *Sein Blick verweilt einen Moment zu lange auf den _Sukkuben_, bevor er sich in sein Labor zurückzieht und über das Entriegeln der Geheimnisse der Verführung murmelt.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">Quest 5.1 in Arbeit</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Er stottert, seine Stimme bricht wie ein brüchiger Zweig*. A-ah, _Sukkuben_! Zwei… ja, zwei, lebendig! Es ist… ähm… für meine Forschung! Versteht ihr… ihre Pheromone… es ist entscheidend für das Verständnis des feinen Gleichgewichts von… ach… *Er bricht ab, seine knochige Hand greift nach oben, um nervös seine Maske zurechtzurücken, seine Augen huschen mit fiebrigem Eifer zu euch.* Ihre… Essenz… es ist ein Rätsel… ein wunderschönes, rätselhaftes Rätsel! *Er hustet heftig, versucht, seine Fassung wiederzuerlangen.* Ich verspreche, für das Beschaffen von zweien dieser… Kreaturen, werdet ihr meine ewige Dankbarkeit erhalten. Betrachtet es als… einen Segen des Wissens! Ja! Für das Wissen!</string>
-    <string name="PlagueDoctorQuest_AllDone">Er stößt ein trockenes, keuchendes Lachen aus. \&quot;Eure Taten, sie haben Geheimnisse jenseits alles Maßen entschlüsselt! Das erworbene Wissen… es pulsiert in mir, eine Symphonie der Entdeckung. Aber Wissen,\&quot; fügt er hinzu, seine Stimme sinkt zu einem verschwörerischen Flüstern, \&quot;Wissen ist Macht. Und Macht… ach… das ist ein höchst berauschender Elixier.\&quot; Er starrt euch einen Moment eindringlich an, seine Amethystaugen brennen mit fiebrigem Eifer. \&quot;Vielleicht,\&quot; murmelt er, \&quot;kreuzen sich unsere Wege erneut. Denn es gibt immer noch viele… Mysterien… die noch entschlüsselt werden müssen.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">Er stößt ein trockenes, keuchendes Lachen aus. Eure Taten, sie haben Geheimnisse jenseits alles Maßen entschlüsselt! Das erworbene Wissen… es pulsiert in mir, eine Symphonie der Entdeckung. Aber Wissen, fügt er hinzu, seine Stimme sinkt zu einem verschwörerischen Flüstern, Wissen ist Macht. Und Macht… ach… das ist ein höchst berauschender Elixier. Er starrt euch einen Moment eindringlich an, seine Amethystaugen brennen mit fiebrigem Eifer. Vielleicht, murmelt er, kreuzen sich unsere Wege erneut. Denn es gibt immer noch viele… Mysterien… die noch entschlüsselt werden müssen.</string>
     <string name="PlagueDoctor_Desc">Dieser bucklige Mann ist komplett mit Leder bezogen. Er riecht stark nach Medikamenten und ... Knoblauch?</string>
 
     <string name="PlagueDoctor_Gender">masculine</string>
@@ -2207,7 +2206,7 @@ Lade sie auf eigene Gefahr herunter und habe Spaß!\n </string>
     <string name="Scroll_ACRead">LESEN</string>
     <string name="Scroll_Blinded">Du kannst keine Schriftrolle lesen, solange Du geblendet bist</string>
     <string name="Scroll_Info">Dieses Pergament ist mit nicht entzifferbaren Schriftzeichen übersät und enthält die Rune %s. Wer weiß, was passiert, wenn diese laut vorgelesen wird? </string>
-    <string name="Scroll_Name">Schriftrolle \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">Schriftrolle %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -2372,7 +2371,7 @@ Seine Preise erklären warum er lieber hier sein Geschäft betreibt.</string>
     <string name="SpeedBuff_Info">Der Körper strahlt Lebendigkeit und Energie aus und die Bewegungen fühlen sich schneller an als sonst.</string>
     <string name="SpeedBuff_Name">Geschwindigkeit</string>
     <string name="SpellBook_Info">Es sieht eher wie eine Zusammenstellung von zusammengenähten Seiten aus, als wie ein richtiges Buch. Du kannst vielleicht etwas daraus machen, wenn du dich genug darauf konzentrierst.</string>
-    <string name="SpellBook_Info_Identified">In diesen Seiten hast du den kompletten Text eines \&quot;{0}\&quot; Zaubers gefunden.\n\&quot; {1} \&quot;</string>
+    <string name="SpellBook_Info_Identified">In diesen Seiten hast du den kompletten Text eines {0} Zaubers gefunden.\n {1} </string>
     <string name="SpellBook_Name">Zauberbuch</string>
     <string name="Spell_SelectACell">Wähle ein Zielfeld.</string>
     <string name="Spell_SelectAChar">Wähle ein Lebewesen als Ziel aus.</string>
@@ -2834,7 +2833,6 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndDonate_ruby">Rubin</string>
     <string name="WndDonate_rubyDonate">Rubinspende</string>
     <string name="WndDonate_rubyDonateText">Deine Großzügigkeit wird uns helfen, Remixed Dungeon weiter zu verbessern!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">Silber</string>
     <string name="WndDonate_silverDonate">Silberspende</string>
     <string name="WndDonate_silverDonateText">Jede Spende wird zur Entwicklung des Projekts beitragen</string>
@@ -3019,7 +3017,7 @@ Ich bin hier weil ich eine seltene Zutat suche _Leichenstaub_. Meistens bei Übe
     <string name="WndResurrect_Yes">Ja, ich werde kämpfen!</string>
     <string name="WndSadGhostNecro_No">Nein, lass es sprechen.</string>
     <string name="WndSadGhostNecro_Persuaded">Der traurige Geist wurde beherrscht!</string>
-    <string name="WndSadGhostNecro_Text">\&quot;Dieser Geist scheint mit seinem Fluch zu kämpfen. Es scheint, dass er etwas von mir will. Wenn ich meine nekromantischen Kräfte benutze, werde ich ihn überreden können, dass ich schon das getan habe, was er von mir wollte. Auf diese Weise werde ich meine Zeit hier nicht verschwenden müssen. Sollte ich so etwas tun?\&quot;</string>
+    <string name="WndSadGhostNecro_Text">Dieser Geist scheint mit seinem Fluch zu kämpfen. Es scheint, dass er etwas von mir will. Wenn ich meine nekromantischen Kräfte benutze, werde ich ihn überreden können, dass ich schon das getan habe, was er von mir wollte. Auf diese Weise werde ich meine Zeit hier nicht verschwenden müssen. Sollte ich so etwas tun?</string>
     <string name="WndSadGhostNecro_Yes">Ja, zwing es deinen Willen auf.</string>
     <string name="WndSadGhost_Armor">Rüstung des Geists</string>
     <string name="WndSadGhost_Farewell">Lebe wohl, Abenteurer!</string>
@@ -3237,7 +3235,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_deco_crate_name">Holzkiste</string>
     <string name="town_deco_crate_scrolls_desc">Diese Holzkiste ist bis zum Rand mit geheimem Wissen gefüllt.</string>
     <string name="town_deco_crate_scrolls_name">Holzkiste mit Schriftrollen</string>
-    <string name="town_deco_cross_desc">Ein solides silbernes Kreuz, ein Symbol der lokalen Religion- \&quot;Die Zeugen von Santa dem Herrn der Tiefe\&quot;.</string>
+    <string name="town_deco_cross_desc">Ein solides silbernes Kreuz, ein Symbol der lokalen Religion- Die Zeugen von Santa dem Herrn der Tiefe</string>
     <string name="town_deco_cross_name">Kreuz</string>
     <string name="town_deco_crossroad_desc">Grobe Holzsäule mit pfeilförmigen Platten, auf denen der Text vor langer Zeit verblasst ist, wahrscheinlich aufgrund der rauen Wetterbedingungen.</string>
     <string name="town_deco_crossroad_name">Kreuzungsschild</string>

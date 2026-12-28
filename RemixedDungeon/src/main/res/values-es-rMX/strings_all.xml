@@ -225,7 +225,7 @@ Puedes cambiar tu decisión en cualquier momento (presiona el icono de gráficas
     <string name="ScrollOfUpgrade_InvTitle">Selecciona un objeto para mejorar</string>
     <string name="Scroll_ACRead">LEE</string>
     <string name="Scroll_Blinded">No puedes leer un pergamino mientras estés cegado.</string>
-    <string name="Scroll_Name">pergamino \"%s\"</string>
+    <string name="Scroll_Name">pergamino %s</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="SeedPouch_Info">Esta bolsita es muy buena para guardar semillitas \"\"\"especiales\"\"\" y traficarlas bien agustin</string>
     <string name="SeedPouch_Name">Bolsa narcotica</string>

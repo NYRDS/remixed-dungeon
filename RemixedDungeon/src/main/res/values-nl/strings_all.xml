@@ -230,7 +230,7 @@
     <string name="BellaNPC_Amulet_F">Waarom hallo daar schatje, wat heb je daar? Ah, zo\'n uitmuntende amulet! En jij... je schittert zo veel helderder dan iedereen. Wat als we een wandeling maken en ons gezamenlijke toekomst bespreken?</string>
     <string name="BellaNPC_Amulet_M">Waarom hallo daar knapkerel, wat heb je daar? Ah, zo\'n uitmuntende amulet! En jij... je staat hoofd en schouders boven die plebejers. Wat als we een wandeling maken en ons gezamenlijke toekomst bespreken?</string>
     <string name="BellaNPC_Angry">Hoe durf je... je plebejer!</string>
-    <string name="BellaNPC_Desc">Een heel posh meisje. Haar hele uiterlijk zegt je: \&quot;Ik ben te goed voor iedereen.\&quot;</string>
+    <string name="BellaNPC_Desc">Een heel posh meisje. Haar hele uiterlijk zegt je: Ik ben te goed voor iedereen.</string>
     <string name="BellaNPC_Gender">feminine</string>
     <string name="BellaNPC_Message">Ik heb geen interesse in plebejers zoals jij!</string>
     <string name="BellaNPC_Name">Bella</string>
@@ -245,14 +245,14 @@
     <string name="BishopQuest_1_1_Epilogue">Zegen u, mijn kind — de onrustige doden slapen vanavond rustig dankzij u. Maar de plaag van de onsterfelijkheid gaat dieper dan botten. Keer terug naar mij als u gereed bent voor de volgende proef, en neem deze drank voor uw wonden.</string>
     <string name="BishopQuest_1_1_InProgress">Je hebt %1$d van de %2$d onsterfelijken gerustgesteld, mijn kind. Ga zo door.</string>
     <string name="BishopQuest_1_1_Prologue">De doden weigeren te rusten, mijn kind. Botten wandelen door de gevangenisgangen, en rotte dingen kruipen uit de necropolis. Leg tien onddoeten te rusten, en ik zal weten dat je geloof waar is.</string>
-    <string name="BishopQuest_2_1_Epilogue">Ah, de essentie van de zon zelf... De wierook zal de lucht van deze kerk weer zoet maken. Uw toegewijdheid warmt het hart van een oude man. Neem dit drankje \u2014 ik heb het zelf gebrouwen.</string>
+    <string name="BishopQuest_2_1_Epilogue">Ah, de essentie van de zon zelf... De wierook zal de lucht van deze kerk weer zoet maken. Uw toegewijdheid warmt het hart van een oude man. Neem dit drankje — ik heb het zelf gebrouwen.</string>
     <string name="BishopQuest_2_1_InProgress">Breng me _drie zonnegraszaadjes_, mijn kind. De altaar wacht.</string>
     <string name="BishopQuest_2_1_Prologue">Voordat ik de mysteries van het priesterschap aan jou mag overdragen, moet het altaar voorbereid worden. Breng me _drie zonnegraszaadjes_ — hun gouden essentie maakt het fijste weefrook.</string>
     <string name="BishopQuest_2_2_Epilogue">Maanschein in een zaadje... hoe gelijk aan genade. De kerk zal vanavond naar zilver ruiken. Neem deze drank voor je toewijding, mijn kind.</string>
     <string name="BishopQuest_2_2_InProgress">Breng me _drie maangraszaden_, mijn kind. De altaar wacht.</string>
     <string name="BishopQuest_2_2_Prologue">De inwijdingsrite vereist maangezegende wierook, mijn kind. Breng me _drie maangraszaden_, geplukt waar het manenlicht in de diepte vertoeft.</string>
     <string name="BishopQuest_3_1_Epilogue">De laatste eerbetoon wordt uitgesproken, en de willige zombie stort samen tot vredige stof. Hij rust nu, werkelijk. Uw mededogen doet u eer, mijn kind — neem deze rol, u zult hem nodig hebben waar u naartoe gaat.</string>
-    <string name="BishopQuest_3_1_InProgress">Breng me een getemd _zombie_, mijn kind. Behandel het zacht \u2014 het weet niet wat het doet.</string>
+    <string name="BishopQuest_3_1_InProgress">Breng me een getemd _zombie_, mijn kind. Behandel het zacht — het weet niet wat het doet.</string>
     <string name="BishopQuest_3_1_Prologue">Zelfs de wandelende doden verdienen genade, mijn kind. Breng me een _zombie_ die je getemd hebt — ik zal het met de behoorlijke ritelen ten rusten leggen, en zijn lijding zal een einde nemen.</string>
     <string name="BishopQuest_3_2_Epilogue">De bisschop strooit heilig water over de verontschuldigde vleermuis, mompelend een zegen. Het fluttert weg, op enigszins waardige wijze. Neem deze rol voor je geduld, mijn kind.</string>
     <string name="BishopQuest_3_2_InProgress">Breng me een getemde _vleermuis_, mijn kind. Vrees het arme beestje niet op.</string>
@@ -298,8 +298,8 @@
     <string name="BlackSkull_Activated">De Zwarte Schedel is ontwaakt!</string>
     <string name="BlackSkull_Deactivated">De Zwarte Schedel sluimert opnieuw...</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">Een kleine schedel van obsidiaan. Het was de bron van de krachten van de Necropolis, maar na de nederlaag van de Lich lijkt het al zijn krachten verloren te hebben. Maar wanneer je het in je handen houdt, gaat er een vreemde gedachte door je heen: \&quot;Het Hongert\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">De schedel pulseert met kracht, en je kunt zien hoe het uit zijn lege oogkassen stroomt. En terwijl je het in je handen houdt, hoor je een vreselijke stem: \&quot; Zie de mars van de dood \&quot;.</string>
+    <string name="BlackSkull_Info">Een kleine schedel van obsidiaan. Het was de bron van de krachten van de Necropolis, maar na de nederlaag van de Lich lijkt het al zijn krachten verloren te hebben. Maar wanneer je het in je handen houdt, gaat er een vreemde gedachte door je heen: Het Hongert</string>
+    <string name="BlackSkull_Info_Awakened">De schedel pulseert met kracht, en je kunt zien hoe het uit zijn lege oogkassen stroomt. En terwijl je het in je handen houdt, hoor je een vreselijke stem:  Zie de mars van de dood </string>
     <string name="BlackSkull_Name">zwarte schedel</string>
     <string name="BlackSkull_Name_Awakened">ontwaakte zwarte schedel</string>
     <string name="BlackSkull_Ressurrect">De Zwarte Schedel Heeft Dode Wezens Herrezen Om Je Te Dienen!</string>
@@ -397,7 +397,7 @@
     <string name="Candy_Name">snoepje</string>
     <string name="Candy_Warning_1">Je had dat snoepje niet moeten eten. Je had beloofd het aan iemand anders te geven. Het lijkt je op geen enkele manier te hebben beïnvloed, je honger zal niet verdwijnen, het is tenslotte maar snoep.</string>
     <string name="Candy_Warning_2">Nu heb je echt te veel gegeten. Je buik doet pijn omdat je te veel snoep hebt gegeten.</string>
-    <string name="Capotain_Info">Een hoge, smalle hoed. Het wordt meestal geassocieerd met puriteinen, maar je hoeft niet gelovig te zijn om hem te dragen. Om een of andere reden heeft hij een label met de tekst \&quot;Salomon\&quot;.</string>
+    <string name="Capotain_Info">Een hoge, smalle hoed. Het wordt meestal geassocieerd met puriteinen, maar je hoeft niet gelovig te zijn om hem te dragen. Om een of andere reden heeft hij een label met de tekst Salomon</string>
     <string name="Capotain_Name">Puriteinse hoed</string>
     <string name="Carcass_Devoured">Je hebt het lichaam van %s verslonden!</string>
     <string name="Carcass_DissectFailed">Je ontleedt de %s maar vindt niets van waarde.</string>
@@ -443,7 +443,7 @@
     <string name="ChampionOfAirBuff_Name">Kampioen van de Lucht</string>
     <string name="ChampionOfEarthBuff_Info">De Kampioen van de Aarde belichaamt onwrikbare kracht: deze eigenschap verbetert de schadeweerstand van het wezen en vergroot zijn maximale vitaliteit. Deze transformatie maakt hem een geduchte tegenstander in de verraderlijke diepten, die aanvallen moeiteloos kan pareren en langdurige gevechten doorstaat met onwrikbaar vastberadenheid.</string>
     <string name="ChampionOfEarthBuff_Name">Kampioen van de Aarde</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;Doordrenkt met de woede van de vlammen, versterkt deze eigenschap de felheid en gevechtskracht van het wezen. De Kampioen van het Vuur doemt op als een geduchte tegenstander, die verwoestende aanvallen ontketent die zijn vijanden in verzengende vlammen hullen, en angst inboezemt bij allen die het wagen zich tegen hem te verzetten.</string>
+    <string name="ChampionOfFireBuff_Info">Doordrenkt met de woede van de vlammen, versterkt deze eigenschap de felheid en gevechtskracht van het wezen. De Kampioen van het Vuur doemt op als een geduchte tegenstander, die verwoestende aanvallen ontketent die zijn vijanden in verzengende vlammen hullen, en angst inboezemt bij allen die het wagen zich tegen hem te verzetten.</string>
     <string name="ChampionOfFireBuff_Name">Kampioen van Vuur</string>
     <string name="ChampionOfWaterBuff_Info">De Kampioen van Water belichaamt de onwankelbare kracht van de oceanen en versterkt de veerkracht en standvastigheid van het wezen. Zo wordt het een onbuigzame tegenstander, in staat om een meedogenloze barrage van aanvallen te weerstaan en als een onwankelbare beschermer stand te houden tegenover tegenspoed.</string>
     <string name="ChampionOfWaterBuff_Name">Kampioen van Water</string>
@@ -1697,7 +1697,7 @@
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Hij staart naar de twee _succubi_, een gelukzalige glimlach verspreidt zich onder zijn masker.* Prachtig! Magnifiek! Dit zal zo veel... mogelijkheden ontsluiten! *Hij draait zich naar je toe, zijn stem dik van dankbaarheid... en iets anders.*  Je inspanningen... ze zullen niet worden vergeten. Ik ben je mijn diepste dank verschuldigd. *Zijn blik blijft een moment te lang op de _succubi_ hangen, voordat hij zich terugtrekt in zijn laboratorium, mompelend over het ontsluiten van de geheimen van verleiding.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Zijn geest dwaalt terwijl hij spreekt, zijn stem wordend zachter, nauwelijks een fluistering.* Breng me twee _succubi_... levend. Hun... kracht... het is betoverend.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Hij stottert, zijn stem kraakt als een broze tak*. A-ah, _succubi_! Twee... ja, twee, levend! Het is... hem... voor mijn onderzoek! Je ziet... hun feromonen... het is cruciaal om het delicate evenwicht te begrijpen van... ah... *Hij zwijgt, zijn botten hand reikt op om nerveus zijn masker te corrigeren, zijn ogen schieten naar jou met een koortsachtige intensiteit.* Hun... essentie... het is een puzzel... een prachtige, enigmatische puzzel! *Hij hoest hevig, probeert zijn kalmte te herwinnen.* Ik beloof, voor het brengen van twee van deze... wezens... zul je mijn eeuwige dankbaarheid hebben. Zie het als een... een gave aan kennis! Ja! Aan kennis!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Hij laat een droge, hijgende lach horen.* \&quot;Jouw daden hebben geheimen ontsluierd zonder maat! De verkregen kennis… het pulsert in mij, een symfonie van ontdekking. Maar kennis,\&quot; voegt hij eraan toe, zijn zinkend tot een samenzweerderig fluisteren, \&quot;kennis is macht. En macht… ah… dat is de meest bedwelmende elixer.\&quot; Hij kijkt je even intens aan, zijn amethistoogen branden met koortsachtige felheid. \&quot;Misschien,\&quot; mompelt hij, \&quot;kruisen onze paden elkaar weer. Want er zijn nog vele… mysteries… die nog ontrafeld moeten worden.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*Hij laat een droge, hijgende lach horen.* Jouw daden hebben geheimen ontsluierd zonder maat! De verkregen kennis… het pulsert in mij, een symfonie van ontdekking. Maar kennis, voegt hij eraan toe, zijn zinkend tot een samenzweerderig fluisteren, kennis is macht. En macht… ah… dat is de meest bedwelmende elixer. Hij kijkt je even intens aan, zijn amethistoogen branden met koortsachtige felheid. Misschien, mompelt hij, kruisen onze paden elkaar weer. Want er zijn nog vele… mysteries… die nog ontrafeld moeten worden.</string>
     <string name="PlagueDoctor_Desc">Het hele lichaam van deze gebochelde persoon is verborgen onder een leren jumpsuit. Ook komt er een bittere geur van medicijnen en... knoflook?</string>
     <string name="PlagueDoctor_Gender">masculine</string>
     <string name="PlagueDoctor_Name">pestdokter</string>
@@ -2081,7 +2081,7 @@
     <string name="Scroll_ACRead">LEZEN</string>
     <string name="Scroll_Blinded">Je kunt geen scroll lezen terwijl je verblind bent</string>
     <string name="Scroll_Info">Dit perkament is bedekt met onleesbaar schrift en draagt de titel van rune %s. Wie weet wat er gebeurt als het hardop wordt gelezen?</string>
-    <string name="Scroll_Name">scrol \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">scrol %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">Odal</string>
@@ -2228,7 +2228,7 @@
     <string name="SpeedBuff_Info">Levenskracht en energie straalt uit het lichaam, en bewegingen voelen sneller dan normaal.</string>
     <string name="SpeedBuff_Name">Snelheid</string>
     <string name="SpellBook_Info">Het lijkt meer op een verzameling van verschillende pagina\'s die aan elkaar zijn genaaid, dan op een echt boek. Je zou er misschien iets van kunnen maken als je er genoeg aandacht aan besteedt.</string>
-    <string name="SpellBook_Info_Identified">In deze pagina\'s heb je de volledige tekst van een \&quot;{0}\&quot; spreuk ontdekt.\n\&quot; {1} \&quot;</string>
+    <string name="SpellBook_Info_Identified">In deze pagina\'s heb je de volledige tekst van een {0} spreuk ontdekt.\n {1} </string>
     <string name="SpellBook_Name">Toverboek</string>
     <string name="Spell_SelectACell">Selecteer een doelcel.</string>
     <string name="Spell_SelectAChar">Selecteer een doelwit.</string>
@@ -2475,9 +2475,8 @@
     <string name="VkPlayLink_done">Klaar! Reclames zijn uitgeschakeld tot %s.</string>
     <string name="VkPlayLink_doneDesktop">Gedaan! Account gekoppeld. Meld je aan met dezelfde VK ID in de mobiele versie om advertenties daar uit te schakelen.</string>
     <string name="VkPlayLink_failed">De aankoop kon niet worden bevestigd. Controleer uw internetverbinding en probeer het opnieuw.</string>
-    <string name="VkPlayLink_idle"/>
     <string name="VkPlayLink_linked">Reclames zijn uitgeschakeld tot %s.</string>
-    <string name="VkPlayLink_needGameCenter">Start het spel via de VK Play-app (Game Center) \u2014 deze levert het aankoopticket dat nodig is voor koppelen.</string>
+    <string name="VkPlayLink_needGameCenter">Start het spel via de VK Play-app (Game Center) — deze levert het aankoopticket dat nodig is voor koppelen.</string>
     <string name="VkPlayLink_noConnection">Kan de verificatie-service niet bereiken. Controleer uw internetverbinding en probeer het opnieuw.</string>
     <string name="VkPlayLink_notOwned">Voor dit VK Play-account is geen aankoop van Remixed Pixel Dungeon gevonden.</string>
     <string name="VkPlayLink_row">VK Play: koppel de mobiele app</string>
@@ -2679,7 +2678,6 @@
     <string name="WndDonate_ruby">robijn</string>
     <string name="WndDonate_rubyDonate">rubijndonatie</string>
     <string name="WndDonate_rubyDonateText">Uw vrijgevigheid helpt ons Remixed Dungeon verder te verbeteren!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">zilver</string>
     <string name="WndDonate_silverDonate">zilverdonatie</string>
     <string name="WndDonate_silverDonateText">Elke donatie helpt de ontwikkeling van het project</string>
@@ -3074,7 +3072,7 @@
     <string name="town_deco_crate_name">Kist</string>
     <string name="town_deco_crate_scrolls_desc">Deze krat is randvol met geheime kennis.</string>
     <string name="town_deco_crate_scrolls_name">Kist met rollen</string>
-    <string name="town_deco_cross_desc">Een massief zilveren kruis, symbool van de lokale religie - \&quot;De Getuigen van Santa de Heer der Diepten\&quot;.</string>
+    <string name="town_deco_cross_desc">Een massief zilveren kruis, symbool van de lokale religie - De Getuigen van Santa de Heer der Diepten</string>
     <string name="town_deco_cross_name">Kruis</string>
     <string name="town_deco_crossroad_desc">Een ruwe houten paal met pijlvormige bordjes, de tekst waarop vervaagd is door de harde weersomstandigheden.</string>
     <string name="town_deco_crossroad_name">Kruispuntbord</string>

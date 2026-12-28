@@ -672,7 +672,7 @@
     <string name="Scroll_ACRead">PŘEČÍST</string>
     <string name="Scroll_Blinded">Nemůžeš číst svitky když jsi oslepen</string>
     <string name="Scroll_Info">Tento pergamen je pokryt nerozluštitelným písmem a nese název runy %s. Kdo ví co se stane když se přečte nahlas?</string>
-    <string name="Scroll_Name">Svitek \"%s\"</string>
+    <string name="Scroll_Name">Svitek %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -901,7 +901,7 @@
     <string name="WndSettings_Brightness">Jas</string>
     <string name="WndSettings_ClassicFont">Klasický font</string>
     <string name="WndSettings_ExperementalFont">Nový font</string>
-    <string name="WndSettings_GameplaySettings">Herní \"zážitek\"</string>
+    <string name="WndSettings_GameplaySettings">Herní zážitek</string>
     <string name="WndSettings_Handedness">Orientace ruky</string>
     <string name="WndSettings_Immersive">Pohlcující režim</string>
     <string name="WndSettings_Music">Hudba</string>

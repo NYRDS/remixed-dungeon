@@ -112,7 +112,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="Badges_AllBags">Tüm çantalar satın alındı</string>
     <string name="Badges_AllItems">Tüm iksirler, parşömenler, yüzükler ve asalar öğrenildi</string>
     <string name="Badges_AllPotions">Tüm iksirler öğrenildi</string>
-    <string name="Badges_AllRings">Tüm yüzükler öğrenildi\&quot;</string>
+    <string name="Badges_AllRings">Tüm yüzükler öğrenildi</string>
     <string name="Badges_AllScrolls">Tüm parşömenler öğrenildi</string>
     <string name="Badges_AllWands">Tüm asalar tanımlandı</string>
     <string name="Badges_BossSlain1">Goo kesidi</string>
@@ -228,7 +228,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BishopQuest_1_1_Epilogue">Dua ederim, çocuğum — huzursuz ölüler senin sayende bu gece derin bir uykuya daldı. Ama ölümsüzlük salgını kemiklerden daha derin. Bir sonraki sınava hazır olduğunda bana geri dön, ve yaraların için bu iksiri al.</string>
     <string name="BishopQuest_1_1_InProgress">Sen %1$d\'dan %2$d ölüleri dinlendirdin, yavrum. Devam et.</string>
     <string name="BishopQuest_1_1_Prologue">Ölüler dinlenmeyi reddediyor, çocuklarım. Kemikler hapishane koridorlarında dolaşıyor, ve çürümuş şeyler nekropolden çıkıyor. On ölümsüzleri dinlendir, o zaman imanın gerçek olduğunu bileceğim.</string>
-    <string name="BishopQuest_2_1_Epilogue">Ah, g\u00fcne\u015fin kendi \u00f6z\u00fc... L\u00fcle bu kilisenin havas\u0131n\u0131 tekrar tatland\u0131racak. Ba\u011fl\u0131l\u0131\u011f\u0131n ya\u015fl\u0131 bir adam\u0131n kalbini \u0131s\u0131t\u0131yor. Bu iksiri al \u2014 ben kendim haz\u0131rlad\u0131m.</string>
+    <string name="BishopQuest_2_1_Epilogue">Ah, güneşin kendi özü... Lüle bu kilisenin havasını tekrar tatlandıracak. Bağlılığın yaşlı bir adamın kalbini ısıtıyor. Bu iksiri al — ben kendim hazırladım.</string>
     <string name="BishopQuest_2_1_InProgress">Bana _üç güneş otu tohumu_ getir, çocuğum. Altar bekliyor.</string>
     <string name="BishopQuest_2_1_Prologue">Seni kehinlik gizemlerine aktarmadan önce, tapınak tezgahı hazırlanmalı. Bana _üç gün otu tohumu_ getir — onların altın özü en iyi kendini yapar.</string>
     <string name="BishopQuest_2_2_Epilogue">Bir tohumda ışık... sanki lütuf kendisi gibi. Bu gece kilise gümüşten kokacak. Bu iksiri bağlılığın için al, yavrum.</string>
@@ -277,8 +277,8 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="BlackSkullOfMastery_Title">İstersen büyüyü kırabilirsin. Ya da büyülü içeriğini, bir şekilde, özümseyip bir Kara Büyücü\'ye dönüşebilirsin ki bu da sana, elindeki antikanın kendisinin ve büyülerinin gücünü bahşedecektir.</string>
     <string name="BlackSkull_Activated">Siyah Kurukafa Uyandı !</string>
     <string name="BlackSkull_Deactivated">Kara Kurukafa Bir Kez Daha Uykuya Daldı.</string>
-    <string name="BlackSkull_Info">Küçük bir obsidyen kafatası. Nekropolis\'in güçlerinin kaynağıydı, ancak Lich\'in yenilgisinden sonra tüm güçlerini kaybetmiş gibi görünüyor. Ancak, onu elinizde tuttuğunuzda aklınızdan garip bir düşünce geçiyor: \&quot;Açlık çekiyor\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">Kafatası güçle titreşiyor ve boş göz çukurlarından nasıl aktığını görebiliyorsunuz. Ve onu elinizde tutarken korkunç bir ses duyuyorsunuz: \&quot;Ölümün yürüyüşünü izleyin\&quot;.</string>
+    <string name="BlackSkull_Info">Küçük bir obsidyen kafatası. Nekropolis\'in güçlerinin kaynağıydı, ancak Lich\'in yenilgisinden sonra tüm güçlerini kaybetmiş gibi görünüyor. Ancak, onu elinizde tuttuğunuzda aklınızdan garip bir düşünce geçiyor: Açlık çekiyor</string>
+    <string name="BlackSkull_Info_Awakened">Kafatası güçle titreşiyor ve boş göz çukurlarından nasıl aktığını görebiliyorsunuz. Ve onu elinizde tutarken korkunç bir ses duyuyorsunuz: Ölümün yürüyüşünü izleyin</string>
     <string name="BlackSkull_Name">siyah kurukafa</string>
     <string name="BlackSkull_Name_Awakened">uyanmış siyah kurukafa</string>
     <string name="BlackSkull_Ressurrect">Siyah Kurukafa sana hizmet etmek için yükseldi </string>
@@ -409,7 +409,7 @@ Bu kararını istediğin zaman değiştirebilirsin (menü ekranındaki çizelge 
     <string name="ChampionOfAirBuff_Name">Hava Şampiyonu</string>
     <string name="ChampionOfEarthBuff_Info">Dünya Şampiyonu, esneklik göstermeyen bir güçle temsil edilir, çünkü bu özellik yaratığın hasar direncini artırır ve maksimum canını yükseltir. Bu dönüşüm, onu tehlikeli derinliklerde karşı konulmaz bir rakip haline getirir, saldırıları kolaylıkla savuşturabilir ve kararlı bir şekilde uzun süren savaşlara dayanabilir.</string>
     <string name="ChampionOfEarthBuff_Name">Dünya Şampiyonu</string>
-    <string name="ChampionOfFireBuff_Info">\&quot;Alevin öfkesiyle dolu olan bu özellik, yaratığın vahşiliğini ve savaş yeteneğini artırır. Ateşin Şampiyonu, korkutucu bir rakip olarak ortaya çıkar ve düşmanlarını yakıcı alevlerle sararak yıkıcı saldırılar sergiler, ona karşı durmaya cesaret eden herkesi dehşete düşürür.\&quot;</string>
+    <string name="ChampionOfFireBuff_Info">Alevin öfkesiyle dolu olan bu özellik, yaratığın vahşiliğini ve savaş yeteneğini artırır. Ateşin Şampiyonu, korkutucu bir rakip olarak ortaya çıkar ve düşmanlarını yakıcı alevlerle sararak yıkıcı saldırılar sergiler, ona karşı durmaya cesaret eden herkesi dehşete düşürür.</string>
     <string name="ChampionOfFireBuff_Name">Ateş Şampiyonu</string>
     <string name="ChampionOfWaterBuff_Info">Suyun Şampiyonu, yaratığın dayanıklılığını ve azimini artırarak okyanusların yenilmez gücünü temsil eder. Sonuç olarak, sürekli saldırılara dayanabilen ve zorluklar karşısında boyun eğmeyen bir koruyucu olarak durabilir.</string>
     <string name="ChampionOfWaterBuff_Name">Su Şampiyonu</string>
@@ -718,7 +718,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="EncumbranceBuff_CharAct_1">{0:obj} düzgün kullanacak kadar güçlü değilim.</string>
     <string name="EncumbranceBuff_CharAct_2">Bu {0} etkili bir şekilde kullanmam için çok ağır.</string>
     <string name="EncumbranceBuff_CharAct_3">{0} kullanmadan önce gücüm üzerinde çalışmam gerekiyor .</string>
-    <string name="EncumbranceBuff_CharAct_4">{0:obj} tam potansiyeliyle kullanacak güçten yoksunum.\&quot;</string>
+    <string name="EncumbranceBuff_CharAct_4">{0:obj} tam potansiyeliyle kullanacak güçten yoksunum.</string>
     <string name="EncumbranceBuff_CharAct_5">{0} şu anda benim için çok fazla.</string>
     <string name="EncumbranceBuff_Info">{0:obj} etkili bir şekilde kullanmak için yeterli güç yok.</string>
     <string name="EncumbranceBuff_Name">Yük</string>
@@ -914,7 +914,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="HeroClass_HunPerks_3">Avcı kadınlar çiy damlalarından daha fazla sağlık kazanır.</string>
     <string name="HeroClass_HunPerks_4">Avcılar, engellerin arkasına gizlenmiş olsalar bile komşu canavarları hissederler.</string>
     <string name="HeroClass_Mag">büyücü</string>
-    <string name="HeroClass_MagPerks_0">Büyücüler benzersiz bir Sihirli Füze Asası ile başlar. Bu asa daha sonra başka bir asayı yükseltmek için \&quot;gözden çıkarılabilir\&quot;.</string>
+    <string name="HeroClass_MagPerks_0">Büyücüler benzersiz bir Sihirli Füze Asası ile başlar. Bu asa daha sonra başka bir asayı yükseltmek için gözden çıkarılabilir</string>
     <string name="HeroClass_MagPerks_1">Büyücüler asalarını daha çabuk şarj edebilir.</string>
     <string name="HeroClass_MagPerks_2">Yiyeceğin herhangi bir parçası yenildiğinde, envanterindeki her asa 1 puan yenilenir.</string>
     <string name="HeroClass_MagPerks_3">Büyücüler, asaları yakın dövüş silahı olarak kullanabilir. </string>
@@ -948,7 +948,7 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="HeroClass_RogPerks_5">Sihirli Haritalama Parşömenleri en baştan tanımlanmıştır.</string>
     <string name="HeroClass_War">savaşçı</string>
     <string name="HeroClass_WarPerks_0">Savaşçılar 11 Güç Puanı İle Başlar.</string>
-    <string name="HeroClass_WarPerks_1">Savaşçılar benzersiz bir kısa kılıçla başlar. Bu kılıç daha sonra başka bir yakın dövüş silahını yükseltmek için \&quot;yeniden dövülebilir\&quot;.</string>
+    <string name="HeroClass_WarPerks_1">Savaşçılar benzersiz bir kısa kılıçla başlar. Bu kılıç daha sonra başka bir yakın dövüş silahını yükseltmek için yeniden dövülebilir</string>
     <string name="HeroClass_WarPerks_2">Savaşçılar menzilli silahlar konusunda daha az beceriklidir.</string>
     <string name="HeroClass_WarPerks_3">Herhangi bir yiyecek parçası yenildiğinde bir miktar sağlık geri kazandırır.</string>
     <string name="HeroClass_WarPerks_4">Güç İksirleri en başından itibaren tanımlanmıştır.</string>
@@ -958,7 +958,6 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="HeroSubClass_DescFreR">_Koşucu_, çoğu canavardan neredeyse iki kat daha hızlı hareket edebilir. Koşarken, Koşucu\'yu vurmak çok daha zordur. Bunun için yüksüz olmalı ve açlıktan ölmemelidir.</string>
     <string name="HeroSubClass_DescGlad">Yakın silah ile yapılan her başarılı vuruş _Gladyatör\'ün_ kombo yapmasına olanak sağlar, her başarılı vuruş ek hasar verir.</string>
     <string name="HeroSubClass_DescGuardian">Becerikli savunma bilgisi, _Muhafız\'ın_ bir kalkanla karşı saldırıya geçmesini sağlayarak, bu yürüyen kaleye saldırmaya cesaret edenler için onu zorlu bir düşman haline getirir.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">Elf _İzciler_ gizliliğin ustasıdırlar. Uzun çimleri ezmek onlara gizlik bonusu verir. Aynı zamanda normal elflerden daha hızlıdırlar.</string>
     <string name="HeroSubClass_DescShaman">Elf _Şamanlar_ asaları yakın dövüş silahı olarak kullanabilirler. Başarılı vuruşlar şarj kullanmadan hedefte asa nın gücünü kullanmasına olanak verir.</string>
     <string name="HeroSubClass_DescSnip">_Keskin Nişancı_ düşmanın zırhındaki zayıf noktayı tespit ederek menzilli silah kullanırken zırhı yok sayar.</string>
@@ -1192,7 +1191,6 @@ Envanterinizdeki eşyaları ölüp dirilmeden hemen önce yere atmayı deneyin!<
     <string name="Level_TileDescStatue">Birileri burayı süsleme istemiş ama belli ki başarısız olmuş.</string>
     <string name="Level_TileDescTrap">Gizli bir baskı plakasına basmak tuzağı harekete geçirir.</string>
     <string name="Level_TileDescWater">Yanma durumunda, ateşi söndürmek için suya girin.</string>
-    <string name="Level_TileDescWell"/>
     <string name="Level_TileEmbers">Köz</string>
     <string name="Level_TileEmptyWell">Boş kuyu</string>
     <string name="Level_TileEntrance">Derinliğin girişi</string>
@@ -1509,7 +1507,7 @@ Kendi sorumluluğunuz altında indirin ve tadını çıkarın!\n
     <string name="PlagueDoctorQuest_5_1_Epilogue">*İki _succubus_\'a bakar, mutlu bir gülümseme maskenin altında yayılır.* Mükemmel! Harika! Bu birçok… olanakları açacak! *Sana döner, sesi minnettarlıkla… ve bir şey daha ile yoğunlaşır.*  Çaban… unutulmaz. En derin minnettarlığımı borçluyum. *Gözleri _succubus_\'lar üzerinde bir an fazla kalır, sonra laboratuvarına çekilir, seduction\'un sırlarını açmak üzerine mırıldanır.</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Zihni konuşurken dağılıyor, sesi alçalarak neredeyse bir fısıltıya dönüşüyor.* Bana iki _sukkubu_... canlı getir. Onların... gücü... büyüleyici.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Balbuzie, la sua voce si spezza come un ramo fragile*.  A-ah, _succubi_! Due... sì, due, vive! È... ahem... per la mia ricerca! Vedi... i loro feromoni... è cruciale per comprendere il delicato equilibrio di... ah... *Si interrompe, la sua mano ossea che si allunga per correggere nervosamente la maschera, i suoi occhi che si posano su di te con un\'intensità febbrile.*La loro... essenza... è un rompicapo... un bellissimo, enigmatico rompicapo! *Tosse violentamente, cercando di riprendere compostezza.* Prometto, per avermi portato due di queste... creature... avrai la mia eterna gratitudine. Pensa a questo come a un... un beneficio per la conoscenza! Sì! Per la conoscenza!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Kuru, hırıltılı bir kahkaha atar.* \&quot;Senin başarıların, ölçülemez sırları açığa çıkardı! Kazanılan bilgi... içimde bir keşif senfonisi gibi atıyor. Ama bilgi,\&quot; diye ekler, sesi komplocu bir fısıltıya düşerek, \&quot;bilgi güçtür. Ve güç... ah... bu en sarhoş edici iksirdir.\&quot; Bir an boyunca sana dikkatle bakar, ametist gözleri ateşli bir yoğunlukla yanar. \&quot;Belki,\&quot; diye mırıldanır, \&quot;yollarımız tekrar kesişir. Çünkü hala çözülmesi gereken birçok... gizem... var.\&quot; </string>
+    <string name="PlagueDoctorQuest_AllDone">*Kuru, hırıltılı bir kahkaha atar.* Senin başarıların, ölçülemez sırları açığa çıkardı! Kazanılan bilgi... içimde bir keşif senfonisi gibi atıyor. Ama bilgi, diye ekler, sesi komplocu bir fısıltıya düşerek, bilgi güçtür. Ve güç... ah... bu en sarhoş edici iksirdir. Bir an boyunca sana dikkatle bakar, ametist gözleri ateşli bir yoğunlukla yanar. Belki, diye mırıldanır, yollarımız tekrar kesişir. Çünkü hala çözülmesi gereken birçok... gizem... var.</string>
     <string name="PlagueDoctor_Desc">Bu kambur kişinin tüm vücudu deri bir tulumun altında gizlidir. Ayrıca, ondan acı bir ilaç ve ... sarımsak kokusu geliyor?</string>
 
     <string name="PlagueDoctor_Name">veba doktoru</string>
@@ -1969,7 +1967,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="SpeedBuff_Info">Canlılık ve enerji vücuttan yayılır ve hareketler normalden daha hızlı hissedilir.</string>
     <string name="SpeedBuff_Name">Hız</string>
     <string name="SpellBook_Info">Bir kitaptan daha çok çeşitli sayfaların birleştirilip derleme yapılmış haline benziyor. Eğer dikkatini yeterince verirsen, bir şeyler öğrenebileceğini seziyorsun.</string>
-    <string name="SpellBook_Info_Identified">Sayfalara gözatarken \&quot;{0}\&quot; büyüsüne dair açıklamalı metin buldun.\n\&quot;{1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">Sayfalara gözatarken {0} büyüsüne dair açıklamalı metin buldun.\n{1}</string>
     <string name="SpellBook_Name">Büyü Kitabı</string>
     <string name="Spell_SelectACell">Hedef hücreyi seç.</string>
     <string name="Spell_SelectAChar">Bir hedef varlık seçin.</string>
@@ -2026,7 +2024,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="StartScene_New">Yeni Oyun</string>
     <string name="StartScene_No">Hayır, ana menüye dön</string>
     <string name="StartScene_Really">Yeni oyun başlatmak istediğinizden emin misiniz?</string>
-    <string name="StartScene_Unlock">\&quot;Bu karakter sınıfını kilidini açmak için, herhangi bir diğer sınıfla DM-300 patronunu öldürün</string>
+    <string name="StartScene_Unlock">Bu karakter sınıfını kilidini açmak için, herhangi bir diğer sınıfla DM-300 patronunu öldürün</string>
     <string name="StartScene_UnlockDoctor">Veba Doktorunu açmak için - eski Veba Doktorunun görevini tamamlayın</string>
     <string name="StartScene_UnlockElf">Bu karakter sınıfının kilidini açmak için, Kral patronunu başka bir sınıfla öldürün</string>
     <string name="StartScene_UnlockGnoll">Bu sınıfı açmak için kasaba rahibini Yüce Gnoll\'u iyileştirmesi için ikna etmelisin</string>
@@ -2223,7 +2221,7 @@ Görüşlerinizi önemsiyoruz!</string>
     <string name="WandOfPoison_Info">Bu bükülmüş tahta parçasından çıkan iğrenç patlama, hedefini ölümcül bir zehirle kaplar. Zehirlenen yaratık, etki sona erene kadar periyodik hasara maruz kalır. Etkinin süresi asanın seviyesiyle birlikte artar.</string>
     <string name="WandOfPoison_Info1">hiçbir şey olmadı</string>
     <string name="WandOfPoison_Name">Zehir Asası</string>
-    <string name="WandOfRegrowth_Info">\&quot;Yaşam sona erdiğinde yeni yaşam her zaman büyümeye başlar... Sonsuz döngü her zaman devam eder!\&quot;</string>
+    <string name="WandOfRegrowth_Info">Yaşam sona erdiğinde yeni yaşam her zaman büyümeye başlar... Sonsuz döngü her zaman devam eder!</string>
     <string name="WandOfRegrowth_Info1">hiçbir şey olmadı</string>
     <string name="WandOfRegrowth_Name">Yeniden Büyütme Asası</string>
     <string name="WandOfShadowbolt_Info">Bu asa karanlık, kötü bir enerji yayıyor. </string>
@@ -2377,7 +2375,6 @@ remix.30.1\n
     <string name="WndDonate_ruby">yakut</string>
     <string name="WndDonate_rubyDonate">yakut bağış</string>
     <string name="WndDonate_rubyDonateText">Cömertiğiniz sayesinde Remixed Dungeon\'ı geliştirmeye devam edebileceğiz.</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">gümüş</string>
     <string name="WndDonate_silverDonate">gümüş bağış</string>
     <string name="WndDonate_silverDonateText">Her bağış projemizin geliştirilmesinde yardımcı olacaktır</string>
@@ -2740,7 +2737,7 @@ Eğer nazar duası istiyorsan ya da lanet kaldırman gerekliyse naçizane kilise
     <string name="town_deco_crate_name">Sandık</string>
     <string name="town_deco_crate_scrolls_desc">Bu sandık ağzına kadar gizli bilgiyle dolu.</string>
     <string name="town_deco_crate_scrolls_name">Parşömenli sandık</string>
-    <string name="town_deco_cross_desc">Sağlam bir gümüş haç, yerel dinin bir sembolü - \&quot; Derinlerin Lordu Santa\'nın Şahitleri\&quot;.</string>
+    <string name="town_deco_cross_desc">Sağlam bir gümüş haç, yerel dinin bir sembolü -  Derinlerin Lordu Santa\'nın Şahitleri</string>
     <string name="town_deco_cross_name">Haç</string>
     <string name="town_deco_crossroad_desc">Muhtemelen sert hava koşulları nedeniyle uzun zaman önce solmuş, üzerinde ok şeklinde plakalar bulunan ham ahşap sütun.</string>
     <string name="town_deco_crossroad_name">Kavşak tabelası</string>

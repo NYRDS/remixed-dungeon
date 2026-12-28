@@ -214,7 +214,7 @@
     <string name="BellaNPC_Amulet_F">Why hello there cutie pie, why do you have over there. Ah, such an exquisite amulet! And you... you shine so much brighter compared to anyone. What if we take a walk and discuss our mutual future?</string>
     <string name="BellaNPC_Amulet_M">Why hello there handsome, what do you have over there. Ah, such an exquisite amulet! And you... you stand above those plebs. What if we take a walk and discuss our mutual future?</string>
     <string name="BellaNPC_Angry">How dare you... you pleb!</string>
-    <string name="BellaNPC_Desc">A very posh looking girl. Her whole appearance tells you \"I am to good for everyone.\"</string>
+    <string name="BellaNPC_Desc">A very posh looking girl. Her whole appearance tells you I am to good for everyone.</string>
     <string name="BellaNPC_Message">I bear no interest in such plebs as yourself!</string>
     <string name="BellaNPC_Name">Bella</string>
     <string name="BellaNPC_No">No, not with you</string>
@@ -278,8 +278,8 @@
     <string name="BlackSkullOfMastery_Title">You may break the spell. Or you may manipulate it\'s magical formula in a way, which will allow you to consume powers of both the spell and artifact itself, turning yourself into a Lich.</string>
     <string name="BlackSkull_Activated">The Black Skull has been awakened!</string>
     <string name="BlackSkull_Deactivated">The Black Skull is dormant, once more...</string>
-    <string name="BlackSkull_Info">A small obsidian skull. It was the source of the Necropolis powers, but after the Lich\'s defet it seems to have lost all it\'s powers. However, when you hold it in your hands a strange thought crosses your mind: \" It hungers \".</string>
-    <string name="BlackSkull_Info_Awakened">The skull pulsates with power, and you can see how it pours from it\'s empty eye sockets. And while holding it in your hands you hear a terrifying voice: \" Behold the march of death \".</string>
+    <string name="BlackSkull_Info">A small obsidian skull. It was the source of the Necropolis powers, but after the Lich\'s defet it seems to have lost all it\'s powers. However, when you hold it in your hands a strange thought crosses your mind:  It hungers </string>
+    <string name="BlackSkull_Info_Awakened">The skull pulsates with power, and you can see how it pours from it\'s empty eye sockets. And while holding it in your hands you hear a terrifying voice:  Behold the march of death </string>
     <string name="BlackSkull_Name">black skull</string>
     <string name="BlackSkull_Name_Awakened">awakened black skull</string>
     <string name="BlackSkull_Ressurrect">The Black Skull has raised the dead monster to serve you!</string>
@@ -369,7 +369,7 @@
     <string name="Candy_Warning_2">Now you really had to much. Your tummy hurts because you ate to much candy.</string>
     <string name="Capotain_Info">A tall-crowned, narrow-brimmed hat. It\'s usually associated with Puritans, but you don\'t have to be religious to wear it. For some reason it has a label, that says \"Solomon\" on it.</string>
     <string name="Capotain_Name">Capotain</string>
-    <string name="Carcass_Devoured">\"You have devoured corpse of %s!\"</string>
+    <string name="Carcass_Devoured">You have devoured corpse of %s!</string>
     <string name="Carcass_DissectFailed">You dissect the %s but find nothing of value.</string>
     <string name="Carcass_DissectMessage">You dissect the carcass and obtain a %s.</string>
     <string name="Carcass_DissectResult_Many">From the %1$s you obtain %2$d items.</string>
@@ -377,8 +377,8 @@
     <string name="Carcass_Info">remains of totally dead %s.</string>
     <string name="Carcass_Kick">This %s is totally dead, no need to kick it.</string>
     <string name="Carcass_Name">remains of %s</string>
-    <string name="Carcass_Necromancy">\"You have raised corpse of {0}!\"</string>
-    <string name="Carcass_Necromancy_Failed">\"Your attempt to raise corpse of %s failed!\"</string>
+    <string name="Carcass_Necromancy">You have raised corpse of {0}!</string>
+    <string name="Carcass_Necromancy_Failed">Your attempt to raise corpse of %s failed!</string>
     <string name="Carcass_SelectItem">Select an item</string>
     <string name="Carcass_TooFarToDissect">You need to be closer to dissect the carcass.</string>
     <string name="Caves_TileDescBookshelf">Who would need a bookshelf in a cave?</string>
@@ -414,7 +414,7 @@
     <string name="ChampionOfAirBuff_Name">Champion of Air</string>
     <string name="ChampionOfEarthBuff_Info">The Champion of Earth embodies unyielding strength, as this trait enhances the creature\'s damage resistance and increases its maximum vitality. This transformation makes it a daunting adversary in the treacherous depths, capable of shrugging off attacks with ease and enduring prolonged battles with unwavering resolve.</string>
     <string name="ChampionOfEarthBuff_Name">Champion of Earth</string>
-    <string name="ChampionOfFireBuff_Info">\"Infused with the fury of the flames, this trait amplifies the creature\'s ferocity and combat prowess. The Champion of Fire emerges as a fearsome adversary, unleashing devastating attacks that can engulf its foes in searing flames, instilling terror in all who dare to oppose it.</string>
+    <string name="ChampionOfFireBuff_Info">Infused with the fury of the flames, this trait amplifies the creature\'s ferocity and combat prowess. The Champion of Fire emerges as a fearsome adversary, unleashing devastating attacks that can engulf its foes in searing flames, instilling terror in all who dare to oppose it.</string>
     <string name="ChampionOfFireBuff_Name">Champion of Fire</string>
     <string name="ChampionOfWaterBuff_Info">The Champion of Water embodies the indomitable force of the oceans, enhancing the creature\'s resilience and fortitude. As a result, it becomes a stalwart adversary, capable of enduring a relentless barrage of attacks and standing as an unyielding guardian in the face of adversity.</string>
     <string name="ChampionOfWaterBuff_Name">Champion of Water</string>
@@ -735,7 +735,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="EncumbranceBuff_CharAct_1">I\'m not strong enough to wield {0} properly.</string>
     <string name="EncumbranceBuff_CharAct_2">This {0} is too heavy for me to use effectively.</string>
     <string name="EncumbranceBuff_CharAct_3">I need to work on my strength before I can use {0}.</string>
-    <string name="EncumbranceBuff_CharAct_4">I lack the strength to use {0} to its full potential.\"</string>
+    <string name="EncumbranceBuff_CharAct_4">I lack the strength to use {0} to its full potential.</string>
     <string name="EncumbranceBuff_CharAct_5">{0} is too much for me to handle right now.</string>
     <string name="EncumbranceBuff_Info">Not enough strength to use {0} effectively.</string>
     <string name="EncumbranceBuff_Name">Burden</string>
@@ -1060,7 +1060,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="IceGuardianCore_Desc">Ice guardians were manufactured by ancient kobolds to protect their caves. Power stored within it\'s core allows Ice guardian to reconstruct itself as long it has enough energy.</string>
     <string name="IceGuardianCore_DieInfo">It is so cold here, I better go back to level 14 and try to find a way to a warmer place.</string>
     <string name="IceGuardianCore_Name">ice guardian</string>
-    <string name="IceGuardian_Desc">Ice Guardians were created by the ancient kobolds to protect their caves. As long as the Guardian\’s core contains enough energy, he is able to reconstruct himself right in the heat of the battle.</string>
+    <string name="IceGuardian_Desc">Ice Guardians were created by the ancient kobolds to protect their caves. As long as the Guardian’s core contains enough energy, he is able to reconstruct himself right in the heat of the battle.</string>
     <string name="IceGuardian_Name">ice guardian</string>
     <string name="IceKey_Info">This key seems to be made of ice, but it is as hard as steel.</string>
     <string name="IceKey_Name">ice key</string>
@@ -1562,7 +1562,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctorQuest_5_1_Epilogue">*He stares at the two _succubi_, a blissful smile spreading beneath his mask.* Splendid! Magnificent! This will unlock so many… possibilities! *He turns to you, his voice thick with gratitude… and something else.*  Your efforts… they will not be forgotten. I owe you my deepest thanks. *His gaze lingers on the _succubi_ for a moment too long, before he retreats into his laboratory, muttering about unlocking the secrets of seduction.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*His mind wanders as he speaks, his voice growing quieter, barely a whisper.* Bring me two _succubi_… alive. Their… power… it\'s captivating.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*He stammers, his voice cracking like a brittle twig*.  A-ah, _succubi_! Two… yes, two, alive! It\'s… ahem… for my research! You see… their pheromones… it\'s crucial to understanding the delicate balance of… ah… *He trails off, his bony hand reaching up to nervously adjust his mask, his eyes darting towards you with a feverish intensity.*Their… essence… it\'s a puzzle… a beautiful, enigmatic puzzle! *He coughs violently, attempting to regain his composure.* I promise, for bringing me two of these… creatures… you will have my eternal gratitude. Think of it as a… a boon to knowledge! Yes! To knowledge!</string>
-    <string name="PlagueDoctorQuest_AllDone">*He lets out a dry, wheezing laugh.* \"Your deeds, they have unlocked secrets beyond measure! The knowledge gained… it pulses within me, a symphony of discovery. But knowledge,\" he adds, his voice dropping to a conspiratorial whisper, \"knowledge is power. And power… ah… that is a most intoxicating elixir.” He stares intently at you for a moment, his amethyst eyes burning with a feverish intensity. “Perhaps,” he murmurs, “our paths will cross again. For there are still many… mysteries… yet to be unravelled.”</string>
+    <string name="PlagueDoctorQuest_AllDone">*He lets out a dry, wheezing laugh.* Your deeds, they have unlocked secrets beyond measure! The knowledge gained… it pulses within me, a symphony of discovery. But knowledge, he adds, his voice dropping to a conspiratorial whisper, knowledge is power. And power… ah… that is a most intoxicating elixir.” He stares intently at you for a moment, his amethyst eyes burning with a feverish intensity. “Perhaps,” he murmurs, “our paths will cross again. For there are still many… mysteries… yet to be unravelled.”</string>
     <string name="PlagueDoctor_Desc">The whole body of this humpbacked person is hidden under a leather jumpsuit. Also, from him comes a bitter smell of medicine and ... garlic?</string>
     <string name="PlagueDoctor_Name">plague doctor</string>
     <string name="Plant_ACPlant">PLANT</string>
@@ -1908,7 +1908,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="Scroll_ACRead">READ</string>
     <string name="Scroll_Blinded">You can\'t read a scroll while blinded</string>
     <string name="Scroll_Info">This parchment is covered with indecipherable writing, and bears a title of rune %s. Who knows what it will do when read aloud?</string>
-    <string name="Scroll_Name">scroll \"%s\"</string>
+    <string name="Scroll_Name">scroll %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -2026,7 +2026,7 @@ Your opinion matters!</string>
     <string name="SpeedBuff_Info">Vivacity and energy emanates from the body, and movements feel faster than usual.</string>
     <string name="SpeedBuff_Name">Speed</string>
     <string name="SpellBook_Info">It looks more like a compilation of assorted pages that were sewed together, than an actual book. You might be able to make something out of it if you\'ll pay enough attention.</string>
-    <string name="SpellBook_Info_Identified">Within these pages you\'ve discovered a full text of a \"{0}\" spell.\n\" {1} \"</string>
+    <string name="SpellBook_Info_Identified">Within these pages you\'ve discovered a full text of a {0} spell.\n {1} </string>
     <string name="SpellBook_Name">Spell Book</string>
     <string name="Spell_SelectACell">Select a target cell.</string>
     <string name="Spell_SelectAChar">Select a target being.</string>
@@ -2211,7 +2211,7 @@ Your opinion matters!</string>
     <string name="Ushanka_Info">Warm and cosy ushanka hat, decorated with a classy red star. A perfect companion for a comrade fighting against the evil and cold dungeon.</string>
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">You cannot use \"%s\" while blinded.</string>
-    <string name="Using_Failed_Because_Magic">A powerful magic prevents you from using \"{0:obj}\".</string>
+    <string name="Using_Failed_Because_Magic">A powerful magic prevents you from using {0:obj}</string>
     <string name="VampireSkull_Info">This mask is made out of an all natural vampire skull. In fact it is a vampire skull... skull of a big-headed vampire. Creepy.</string>
     <string name="VampireSkull_Name">Vampire skull</string>
     <string name="VertigoBuff_Info">The lightheaded feeling makes it harder to walk straight!</string>
@@ -2300,7 +2300,7 @@ Your opinion matters!</string>
     <string name="WandOfPoison_Info">The vile blast from this twisted bit of wood will coats its target with a deadly venom. The poisoned creature will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.</string>
     <string name="WandOfPoison_Info1">nothing happened</string>
     <string name="WandOfPoison_Name">Wand of Poison</string>
-    <string name="WandOfRegrowth_Info">\"When life ceases new life always begins to grow... The eternal cycle always remains!\"</string>
+    <string name="WandOfRegrowth_Info">When life ceases new life always begins to grow... The eternal cycle always remains!</string>
     <string name="WandOfRegrowth_Info1">nothing happened</string>
     <string name="WandOfRegrowth_Name">Wand of Regrowth</string>
     <string name="WandOfShadowbolt_Info">This wand emits  dark, malicious energy.</string>
@@ -2531,7 +2531,7 @@ Your opinion matters!</string>
     <string name="WndInstallingMod_deleting_file">Deleting %s</string>
 
     <string name="WndInstallingMod_please_wait">Installing mod, please wait...</string>
-    <string name="WndInstallingMod_skipping_file">\"Skipping %s\"</string>
+    <string name="WndInstallingMod_skipping_file">Skipping %s</string>
     <string name="WndItemAlchemy_ExecuteRecipe">Execute Recipe</string>
     <string name="WndItemAlchemy_NoRecipes">No recipes available with this item and your current inventory.</string>
     <string name="WndItemAlchemy_SelectRecipe">Select recipe</string>
@@ -2775,7 +2775,7 @@ Your opinion matters!</string>
     <string name="deco_candle_desc">Big candle</string>
     <string name="deco_candle_name">Candle</string>
     <string name="gdpr_agree">Yes, I agree</string>
-    <string name="gdpr_choose">\"Please make your choice\"</string>
+    <string name="gdpr_choose">Please make your choice</string>
     <string name="gdpr_disagree">No, thank you</string>
     <string name="gdpr_text">Remixed Dungeon personalizes your advertising experience using Admob and Appodeal (further Ad providers). Ad providers and their partners may collect and process personal data such as device identifiers, demographic and interest data to provide advertising experience tailored to you. By consenting to this improved ad experience, you`ll see ads that Ad providers and their partners believe are more relevant to you.\n\nBy agreeing, you confirm that you are over the age of 16 and would like a personalized ad experience.\n\n</string>
     <string name="gdpr_title">Personalize Your Ad Experience</string>
@@ -2843,7 +2843,7 @@ Your opinion matters!</string>
     <string name="town_deco_crate_name">Crate</string>
     <string name="town_deco_crate_scrolls_desc">This crate is filled to the brim with secret knowledge.</string>
     <string name="town_deco_crate_scrolls_name">Crate with scrolls</string>
-    <string name="town_deco_cross_desc">A solid silver cross, a symbol of the local religion - \"The Witnesses of Santa the Depth Lord\".</string>
+    <string name="town_deco_cross_desc">A solid silver cross, a symbol of the local religion - The Witnesses of Santa the Depth Lord</string>
     <string name="town_deco_cross_name">Cross</string>
     <string name="town_deco_crossroad_desc">Crude wooden pillar with arrow shaped plates text on which was faded long ago probably due to harsh weather conditions.</string>
     <string name="town_deco_crossroad_name">Crossroads sign</string>

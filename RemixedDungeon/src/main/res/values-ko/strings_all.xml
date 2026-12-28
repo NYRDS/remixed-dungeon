@@ -935,7 +935,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="HeroSubClass_DescFreR">_프리러너_는 대부분의 몬스터보다 거의 두 배 가까이 빠르게 달릴 수 있습니다. 프리러너가 달리는 중에는 회피율이 크게 증가하지만, 그 조건으로 힘에 맞는 장비를 착용 중이며 굶주린 상태가 아니어야 합니다.</string>
     <string name="HeroSubClass_DescGlad">근접 무기를 이용한 공격에 성공하면 _검투사_는 연타를 시작하고, 다음 공격이 성공할 때마다 추가로 데미지를 입힌다.</string>
     <string name="HeroSubClass_DescGuardian">숙련된 방어 지식 덕분에 _수호자_는 방패로 반격할 수 있으며, 이 걸어 다니는 요새를 공격하는 자에게 무시무시한 적이 됩니다.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">엘프 _정찰병_은 은신의 달인립니다. 높게 자란 풀 위에 올라서면 잠시 동안 은신 상태가 됩니다. 또한 평범한 엘프보다 날랩니다.</string>
     <string name="HeroSubClass_DescShaman">엘프 _주술사_는 마법 막대를 근접 무기로 사용할 수 있습니다. 공격에 성공하면 마법 막대의 능력을 충전량을 사용하지 않고 대상에게 가할 확률이 있습니다.</string>
     <string name="HeroSubClass_DescSnip">_저격수_는 적의 갑옷의 취약점을 파악할 수 있어, 원거리 무기를 사용할 시 적의 방어를 효과적으로 무시할 수 있습니다.</string>
@@ -1477,7 +1476,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="PlagueDoctorQuest_5_1_Epilogue">*그는 두 _서큐버스_를 바라보며, 가면 아래로 행복한 미소가 퍼진다.* 훌륭해! 정말 훌륭해! 이로 인해 수많은... 가능성이 열리게 될 거야! *그가 당신을 돌아보며, 감사로 가득 찬... 그리고 다른 무엇인가가 섞인 목소리로 말한다.* 당신의 노력... 잊지 않을 것입니다. 진심으로 감사드립니다. *그의 시선이 _서큐버스_들에게 잠시 동안 너무 오래 머무른 후, 유혹의 비밀을 풀어내는 중얼거림을 내뱉으며 연구실로 물러난다.*</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*그의 마음은 말하면서 방황하고, 그의 목소리는 점점 작아져 거의 속삭임이 됩니다.* _서큐버스_ 두 마리를 데려오세요… 살아있는 채로. 그들의… 힘… 그것은 매혹적입니다.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*그는 더듬거리며 목소리는 부러진 나뭇가지처럼 갈라졌다*. 아-아, 서큐버스! 둘…… 네, 둘이 살아 있어요! 그것은…… 어흠…… 제 연구를 위한 것이에요! 보세요…… 그들의 페로몬은…… 이해하는 데 중요한…… 미묘한 균형 말이죠…… 어…… *그는 말을 흐리며, 마스크를 긴장하게 고치려 손을 뻗으며, 열띤 강광으로 당신을 바라보았다.* 그들의…… 정수는…… 수수께끼…… 아름답고 신비로운 수수께끼에요! *그는 격하게 기침하며 자세를 바로 하려고 애썼다.* 제가 약속할게요. 이…… 존재들 중 두 마리를 저에게 데려다 주신다면, 제가 영원히 감사를 드릴 것입니다. 이것을…… 지식에 대한 은혜로 생각하세요! 네! 지식을 위해 말이죠!</string>
-    <string name="PlagueDoctorQuest_AllDone">*그는 건조하고 쌕쌕거리는 웃음을 터뜨린다.* \&quot;당신의 업적은 측량할 수 없는 비밀들을 해방시켰습니다! 얻은 지식은... 저 안에서 맥박처럼 뛰고 있습니다, 발견의 교향곡처럼. 하지만 지식,\&quot; 그는 속삭이는 듯한 목소리로 덧붙입니다, \&quot;지식은 힘입니다. 그리고 힘... 아... 그것은 가장 취하게 하는 엘릭서입니다.\&quot; 그는 잠시 당신을 응시하며, 자수정 같은 눈이 열병 같은 강도로 타오릅니다. \&quot;아마도,\&quot; 그는 중얼거립니다, \&quot;우리의 길은 다시 교차할 것입니다. 아직 풀어야 할 많은... 신비들이... 남아있으니까요.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*그는 건조하고 쌕쌕거리는 웃음을 터뜨린다.* 당신의 업적은 측량할 수 없는 비밀들을 해방시켰습니다! 얻은 지식은... 저 안에서 맥박처럼 뛰고 있습니다, 발견의 교향곡처럼. 하지만 지식, 그는 속삭이는 듯한 목소리로 덧붙입니다, 지식은 힘입니다. 그리고 힘... 아... 그것은 가장 취하게 하는 엘릭서입니다. 그는 잠시 당신을 응시하며, 자수정 같은 눈이 열병 같은 강도로 타오릅니다. 아마도, 그는 중얼거립니다, 우리의 길은 다시 교차할 것입니다. 아직 풀어야 할 많은... 신비들이... 남아있으니까요.</string>
     <string name="PlagueDoctor_Desc">이 곱추 남성은 가죽으로 둘러쌓여 있고, 강한 약냄새가..아니, 마늘 냄새도 나는 것 같다?</string>
 
     <string name="PlagueDoctor_Name">역병 의사</string>
@@ -1933,7 +1932,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="SpeedBuff_Info">몸에서 활력과 에너지가 나오며, 움직임이 평소보다 빠르게 느껴집니다.</string>
     <string name="SpeedBuff_Name">신속</string>
     <string name="SpellBook_Info">이건 책보다는 편집본으로 보입니다. 당신이 이것에 충분히 집중한다면 무언가 해낼 수 있을 것 같습니다. </string>
-    <string name="SpellBook_Info_Identified">주문서에서 당신은 \&quot;{0}\&quot;마법의 주문을 발견하였습니다. \n \&quot;{1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">주문서에서 당신은 {0}마법의 주문을 발견하였습니다. \n {1}</string>
     <string name="SpellBook_Name">주문서</string>
     <string name="Spell_SelectACell">대상 위치를 선택하세요.</string>
     <string name="Spell_SelectAChar">대상 생물을 선택하세요.</string>
@@ -2181,7 +2180,7 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WandOfPoison_Info">비틀린 나뭇가지의 사악한 저주는 목표물에 맹독이 스며들게 합니다. 맹독에 걸린 생물은 효과가 끝날 때까지 지속적인 중독 피해를 입게 됩니다. 효과의 지속 시간은 지팡이의 레벨에 따라 늘어납니다.</string>
     <string name="WandOfPoison_Info1">아무 일도 일어나지 않았습니다</string>
     <string name="WandOfPoison_Name">맹독의 마법 막대</string>
-    <string name="WandOfRegrowth_Info">\&quot;한 생명이 죽으면 또 다른 생명이 태어나는 법... 그리고 영원한 순환은 언제나 계속될지니!\&quot;</string>
+    <string name="WandOfRegrowth_Info">한 생명이 죽으면 또 다른 생명이 태어나는 법... 그리고 영원한 순환은 언제나 계속될지니!</string>
     <string name="WandOfRegrowth_Info1">아무 일도 일어나지 않았습니다</string>
     <string name="WandOfRegrowth_Name">재성장의 마법 막대</string>
     <string name="WandOfShadowbolt_Info">이 지팡이는 검고 사악한 에너지를 내뿜고 있습니다.</string>
@@ -2329,7 +2328,6 @@ No, there was no place for her in the light, not anymore. She turned from the me
     <string name="WndDonate_ruby">루비</string>
     <string name="WndDonate_rubyDonate">루비 기부</string>
     <string name="WndDonate_rubyDonateText">여러분의 후원은 Remixed Dungeon 을 계속 개선하는 데 도움이 될 것입니다!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">은</string>
     <string name="WndDonate_silverDonate">은 기부</string>
     <string name="WndDonate_silverDonateText">어떤한 기부라도 저희 개발 프로젝트에 도움이 됩니다.</string>

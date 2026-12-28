@@ -989,7 +989,6 @@
     <string name="HeroSubClass_DescFreR">Ο _Δρομέας_ μπορεί να τρέχει με σχεδόν διπλάσια ταχύτητα από τα περισσότερα πλάσματα. Είναι, επίσης, πολύ ικανότερος στην αποφυγή χτυπημάτων ενώ τρέχει. Για να ισχύσει αυτό, θα πρέπει να μην είναι επιβαρυμένος και να μη λιμοκτονεί.</string>
     <string name="HeroSubClass_DescGlad">Μια επιτυχημένη επίθεση με όπλο κοντινής μάχης επιτρέπει στον _Μονομάχο_ να ξεκινήσει μια διαδοχή χτυπημάτων, κατά την οποία κάθε επακόλουθο χτύπημα προκαλεί επιπλέον ζημιά.</string>
     <string name="HeroSubClass_DescGuardian">Η αμυντική επιδεξιότητα του _Φύλακα_ του επιτρέπει να αντεπιτίθεται με την ασπίδα του. Αυτό τον κάνει έναν επικίνδυνο εχθρό για όσους τολμήσουν να επιτεθούν σε αυτό το κινούμενο οχυρό.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">Οι _Ανιχνευτές_ των ξωτικών είναι αυθεντίες στην κάλυψη. Λαμβάνουν μια προσωρινή επίδραση αορατότητας όποτε ποδοπατούν το ψηλό γρασίδι. Είναι, επίσης, ταχύτεροι από τα κοινά ξωτικά.</string>
     <string name="HeroSubClass_DescShaman">Οι _Σαμάνοι_ των ξωτικών χρησιμοποιούν τα ραβδιά τους ως όπλα μάχης σώμα-με-σώμα. Ένα επιτυχημένο χτύπημα έχει την πιθανότητα να ενεργοποιήσει τη δύναμη του ραβδιού χωρίς να ξοδέψει φορτίο.</string>
     <string name="HeroSubClass_DescSnip">Η _Σκοπεύτρια_ μπορεί να εντοπίζει αδύναμα σημεία στην πανοπλία του εχθρού, και πρακτικά την παρακάμπτει όποτε χρησιμοποιεί όπλα απόστασης.</string>
@@ -1230,7 +1229,6 @@
     <string name="Level_TileDescStatue">Κάποιος θέλησε να διακοσμήσει τον χώρο, αλλά προφανώς απέτυχε.</string>
     <string name="Level_TileDescTrap">Η παγίδα ενεργοποιείται με το πάτημα του κρυφού ποδομοχλού.</string>
     <string name="Level_TileDescWater">Σε περίπτωση που καίγεσαι, πάτα στο νερό για να σβήσεις τη φωτιά.</string>
-    <string name="Level_TileDescWell"/>
     <string name="Level_TileEmbers">Κάρβουνα</string>
     <string name="Level_TileEmptyWell">Άδειο πηγάδι</string>
     <string name="Level_TileEntrance">Είσοδος ορόφου</string>
@@ -2486,7 +2484,6 @@ remix.32\n
     <string name="WndDonate_ruby">Ρουμπινένια</string>
     <string name="WndDonate_rubyDonate">Ρουμπινένια δωρεά</string>
     <string name="WndDonate_rubyDonateText">Η γενναιοδωρία σου μας βοηθά να συνεχίσουμε τη βελτίωση του Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">Ασημένια</string>
     <string name="WndDonate_silverDonate">Ασημένια δωρεά</string>
     <string name="WndDonate_silverDonateText">Κάθε δωρεά βοηθά στην ανάπτυξη του παιχνιδιού.</string>

@@ -214,7 +214,7 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BellaNPC_Amulet_F">Mengapa halo ada kue manis, mengapa Anda memiliki di sana. Ah, jimat yang sangat indah! Dan kamu... kamu bersinar jauh lebih terang dibandingkan dengan siapa pun. Bagaimana jika kita berjalan-jalan dan mendiskusikan masa depan kita bersama?</string>
     <string name="BellaNPC_Amulet_M">Mengapa halo di sana tampan, apa yang Anda miliki di sana. Ah, jimat yang sangat indah! Dan Anda... Anda berdiri di atas orang-orang bodoh itu. Bagaimana jika kita berjalan-jalan dan mendiskusikan masa depan kita bersama?</string>
     <string name="BellaNPC_Angry">Beraninya kau... dasar brengsek!</string>
-    <string name="BellaNPC_Desc">Seorang gadis yang terlihat sangat mewah. Seluruh penampilannya memberitahu Anda \&quot;Saya baik untuk semua orang.\&quot;</string>
+    <string name="BellaNPC_Desc">Seorang gadis yang terlihat sangat mewah. Seluruh penampilannya memberitahu Anda Saya baik untuk semua orang.</string>
     <string name="BellaNPC_Message">Saya tidak tertarik pada plebs seperti Anda!</string>
     <string name="BellaNPC_Name">Bella</string>
     <string name="BellaNPC_No">Tidak, tidak denganmu</string>
@@ -264,8 +264,8 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="BlackSkullOfMastery_Title">Anda bisa mematahkan mantranya. Atau Anda dapat memanipulasi formula ajaibnya dengan cara tertentu, yang memungkinkan Anda untuk menggunakan kekuatan mantra dan artefak itu sendiri, mengubah diri Anda menjadi seorang Lich.</string>
     <string name="BlackSkull_Activated">Tengkorak Hitam telah terbangun!</string>
     <string name="BlackSkull_Deactivated">Tengkorak Hitam tidak aktif, sekali lagi...</string>
-    <string name="BlackSkull_Info">Tengkorak obsidian kecil. Itu adalah sumber kekuatan Necropolis, tetapi setelah kekalahan Lich tampaknya telah kehilangan semua kekuatannya. Namun, ketika Anda memegangnya di tangan Anda, sebuah pikiran aneh terlintas di benak Anda: \&quot;Ini lapar\&quot;.</string>
-    <string name="BlackSkull_Info_Awakened">Tengkorak berdenyut dengan kekuatan, dan Anda dapat melihat bagaimana ia mengalir dari rongga matanya yang kosong. Dan sambil memegangnya di tangan Anda, Anda mendengar suara yang menakutkan: \&quot;Lihatlah barisan kematian\&quot;.</string>
+    <string name="BlackSkull_Info">Tengkorak obsidian kecil. Itu adalah sumber kekuatan Necropolis, tetapi setelah kekalahan Lich tampaknya telah kehilangan semua kekuatannya. Namun, ketika Anda memegangnya di tangan Anda, sebuah pikiran aneh terlintas di benak Anda: Ini lapar</string>
+    <string name="BlackSkull_Info_Awakened">Tengkorak berdenyut dengan kekuatan, dan Anda dapat melihat bagaimana ia mengalir dari rongga matanya yang kosong. Dan sambil memegangnya di tangan Anda, Anda mendengar suara yang menakutkan: Lihatlah barisan kematian</string>
     <string name="BlackSkull_Name">Tengkorak hitam</string>
     <string name="BlackSkull_Name_Awakened">tengkorak hitam yang terbangun</string>
     <string name="BlackSkull_Ressurrect">Tengkorak Hitam telah membangkitkan monster mati untuk melayani Anda!</string>
@@ -356,8 +356,8 @@ Kamu bisa mengubah keputusan kapan saja ( klik icon grafik di menu utama )</stri
     <string name="Carcass_Info">sisa-sisa %s yang benar-benar mati.</string>
     <string name="Carcass_Kick">%s ini sudah benar-benar mati, tidak perlu menendangnya lagi.</string>
     <string name="Carcass_Name">bangkai %s</string>
-    <string name="Carcass_Necromancy">\&quot;Kamu telah membangkitkan mayat {0}!\&quot;</string>
-    <string name="Carcass_Necromancy_Failed">\&quot;Upaya Anda untuk menghidupkan mayat %s gagal!\&quot;</string>
+    <string name="Carcass_Necromancy">Kamu telah membangkitkan mayat {0}!</string>
+    <string name="Carcass_Necromancy_Failed">Upaya Anda untuk menghidupkan mayat %s gagal!</string>
     <string name="Carcass_SelectItem">Pilih sebuah item</string>
     <string name="Carcass_TooFarToDissect">Anda perlu lebih dekat untuk membedah bangkai.</string>
     <string name="Caves_TileDescBookshelf">Siapa yang butuh rak buku di gua?</string>
@@ -921,7 +921,6 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="HeroSubClass_DescFreR">_Pelari_ dapat bergerak hampir dua kali lipat lebih cepat daripada kebanyakan monster. Saat dia berlari, Pelari jadi lebih susah untuk dipukul. Untuk melakukan itu dia tidak boleh keberatan dan kelaparan.</string>
     <string name="HeroSubClass_DescGlad">Serangan berhasil dengan senjata jarak dekat memperbolehkan _Gladiator_ untuk memulai sebuah kombo, dengan setiap serangan berhasil mengakibatkan serangan lebih kuat.</string>
     <string name="HeroSubClass_DescGuardian">Pengetahuan defensif yang terampil memungkinkan _Guardian_ untuk melakukan serangan balik dengan perisai, menjadikannya musuh yang tangguh bagi mereka yang berani menyerang benteng berjalan ini.</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">_Pengintai_ Elf adalah ahli persembunyian. Menginjak rumput tinggi memberikan mereka bantuan tidak terlihat sementara. Juga mereka lebih cepat dari Elf biasa.</string>
     <string name="HeroSubClass_DescShaman">_Dukun_ Elf dapat menggunakan tongkat sebagai senjata jarak dekat. Pukulan berhasil memiliki kemungkinan untuk mengaktifkan kekuatan tongkat pada target tanpa menggunakan energi.</string>
     <string name="HeroSubClass_DescSnip">_Penembak jitu_ dapat mendeteksi titik kelemahan di zirah musuh, sangat efektif mengabaikan zirah musuh itu dengan senjata jarak jauh.</string>
@@ -1146,7 +1145,6 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Level_TileDescStatue">Seseorang ingin menghias tempat ini, tapi gagal, yang pastinya.</string>
     <string name="Level_TileDescTrap">Menginjak tombol tidak terlihat akan mengaktivasi jebakan.</string>
     <string name="Level_TileDescWater">Saat terbakar injak air untuk memadamkan api.</string>
-    <string name="Level_TileDescWell"/>
     <string name="Level_TileEmbers">Bara api</string>
     <string name="Level_TileEmptyWell">Sumur kosong</string>
     <string name="Level_TileEntrance">Pintu masuk tingkat</string>
@@ -1259,9 +1257,9 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="MiasmaGas_Info">Miasma beracun yang meracuni, melemahkan, dan memusingkan mereka yang menghirupnya.</string>
     <string name="MimicAmulet_Desc">Saat yang paling hebat dalam petualangan Anda berubah menjadi sebuah jebakan.</string>
     <string name="MimicAmulet_Name">mimik</string>
-    <string name="MimicPie_Desc">Mimik adalah makhluk ajaib yang dapat berubah jadi bentuk apapun sesuai keinginan mereka. Yang ini terlihat seperti sebuah pastel besar yang enak\&quot;;</string>
+    <string name="MimicPie_Desc">Mimik adalah makhluk ajaib yang dapat berubah jadi bentuk apapun sesuai keinginan mereka. Yang ini terlihat seperti sebuah pastel besar yang enak</string>
     <string name="MimicPie_Name">mimik</string>
-    <string name="Mimic_Desc">Mimik adalah makhluk ajaib yang dapat merubah bentuk ke bentuk apapun yang mereka mau. Di dungeon mereka selalu memilih bentuk peti harta karun, karena mereka tahu cara menarik perhatian petualang.\&quot;;</string>
+    <string name="Mimic_Desc">Mimik adalah makhluk ajaib yang dapat merubah bentuk ke bentuk apapun yang mereka mau. Di dungeon mereka selalu memilih bentuk peti harta karun, karena mereka tahu cara menarik perhatian petualang.</string>
     <string name="Mimic_Name">mimik</string>
     <string name="MindVisionBuff_Info">Penglihatan batin memungkinkan untuk melihat dengan jelas pergerakan semua makhluk hidup di lantai.</string>
     <string name="MindVisionBuff_Name">penglihatan pikiran</string>
@@ -1350,7 +1348,7 @@ kalinya.\n\n\n\t oleh drazool dari reddit</string>
     <string name="Necromancer_ACSpecial">NECROMANCY</string>
     <string name="Necromancy_BecameALich">Anda menjadi seorang Lich! Kekuatan Anda tumbuh dan kapasitas jiwa Anda telah berlipat ganda! Tapi Anda kehilangan %1$d poin kekuatan.</string>
     <string name="Necromancy_Death">Kau menguras semua tenaga hidupmu saat berlatih nekromansi.</string>
-    <string name="Necromancy_NotEnoughSouls">Anda tidak memiliki cukup jiwa untuk mengucapkan mantra \&quot;%1$s\&quot;.</string>
+    <string name="Necromancy_NotEnoughSouls">Anda tidak memiliki cukup jiwa untuk mengucapkan mantra %1$s</string>
     <string name="Necromancy_ReincarnationName">Reinkarnasi</string>
     <string name="Necromancy_ReincarnationTriggered">Kekuatanmu menolak kematian itu sendiri! Tetapi Anda kehilangan semua jiwa dan harta milik Anda yang terkumpul.</string>
     <string name="Necromancy_SoulsCountLabel">Jiwa</string>
@@ -1461,7 +1459,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="PlagueDoctorQuest_5_1_Epilogue">*Dia menatap dua _succubi_, senyum kebahagiaan merekah di balik topengnya.* Luar biasa! Gemilang! Ini akan membuka begitu banyak… kemungkinan! *Dia menoleh kepada anda, suaranya tebal dengan terima kasih… dan sesuatu yang lain.* Usaha anda… tidak akan dilupakan. Saya berhutang terima kasih yang paling mendalam kepada anda. *Pandangannya bertahan pada _succubi_ selama beberapa saat terlalu lama, sebelum dia mundur ke laboratoriumnya, bergumam tentang membuka rahasia pesona.</string>
     <string name="PlagueDoctorQuest_5_1_InProgress">*Pikirannya mengembara saat dia berbicara, suaranya semakin pelan, hampir berbisik.* Bawakan aku dua _succubus_... hidup-hidup. Kekuatan mereka... itu... menakjubkan.</string>
     <string name="PlagueDoctorQuest_5_1_Prologue">*Dia gagap, suaranya serak seperti ranting rapuh*. A-ah, _succubi_! Dua... ya, dua, hidup! Ini... hem... untuk penelitian saya! Anda lihat... feromon mereka... ini penting untuk memahami keseimbangan halus dari... ah... *Ia terdiam, tangannya yang berotot mencoba menyesuaikan topengnya dengan gugup, matanya menatap Anda dengan intensitas demam.* Mereka... esensi... ini sebuah teka-teki... teka-teki indah, misterius! *Ia batuk keras, mencoba mengumpulkan kembali ketenangannya.* Saya berjanji, untuk membawa saya dua dari makhluk... ini... Anda akan mendapatkan rasa terima kasih saya selamanya. Anggap saja ini sebagai... ganjaran ilmu pengetahuan! Ya! Untuk ilmu pengetahuan!</string>
-    <string name="PlagueDoctorQuest_AllDone">*Dia mengeluarkan tawa kering yang serak.* \&quot;Pencapaianmu, itu membuka rahasia di luar ukuran! Pengetahuan yang diperoleh... itu berdenyut di dalamku, sebuah simfoni penemuan. Tapi pengetahuan,\&quot; katanya, suaranya turun menjadi bisikan konspiratif, \&quot;pengetahuan adalah kekuatan. Dan kekuatan... ah... itu adalah eliksir yang paling memabukkan.\&quot; Dia menatapmu intens selama sesaat, matanya yang zambrud membakar dengan intensitas demam. \&quot;Mungkin,\&quot; bisiknya, \&quot;jalanku akan bersilangan denganmu lagi. Karena masih banyak... misteri... yang belum terungkap.\&quot;</string>
+    <string name="PlagueDoctorQuest_AllDone">*Dia mengeluarkan tawa kering yang serak.* Pencapaianmu, itu membuka rahasia di luar ukuran! Pengetahuan yang diperoleh... itu berdenyut di dalamku, sebuah simfoni penemuan. Tapi pengetahuan, katanya, suaranya turun menjadi bisikan konspiratif, pengetahuan adalah kekuatan. Dan kekuatan... ah... itu adalah eliksir yang paling memabukkan. Dia menatapmu intens selama sesaat, matanya yang zambrud membakar dengan intensitas demam. Mungkin, bisiknya, jalanku akan bersilangan denganmu lagi. Karena masih banyak... misteri... yang belum terungkap.</string>
     <string name="PlagueDoctor_Desc">Seluruh tubuh orang bungkuk ini disembunyikan di bawah jumpsuit kulit. Juga, dari dia datang bau obat yang pahit dan ... bawang putih?</string>
 
     <string name="PlagueDoctor_Name">dokter wabah</string>
@@ -1804,7 +1802,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Scroll_ACRead">BACA</string>
     <string name="Scroll_Blinded">Anda tidak dapat membaca gulungan saat dibutakan</string>
     <string name="Scroll_Info">Perkamen ini ditutupi dengan tulisan tak terbaca, dan menyandang gelar rune %s. Siapa yang tahu apa yang akan dilakukannya ketika dibacakan?</string>
-    <string name="Scroll_Name">Gulungan \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">Gulungan %s</string>
     <string name="Scroll_Runes_0">KAUNAN</string>
     <string name="Scroll_Runes_1">SOWILO</string>
     <string name="Scroll_Runes_10">ODAL</string>
@@ -1917,11 +1915,11 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="SpeedBuff_Info">Kelincahan dan energi memancar dari tubuh, dan gerakan terasa lebih cepat dari biasanya.</string>
     <string name="SpeedBuff_Name">Kecepatan</string>
     <string name="SpellBook_Info">Itu mungkin terlihat seperti kumpulan bermacam macam halaman yang disatukan dan menjadi buku yang sesungguhnya. kamu mungkin dapat mengeluarkan sesuatu darinya bila kamu menaruh perhatian penuh kepadanya</string>
-    <string name="SpellBook_Info_Identified">Dengan halaman halaman ini kamu sudah menemukan kalimat utuh dari mantra\&quot;{0}\&quot;.\n\&quot;{1}\&quot;</string>
+    <string name="SpellBook_Info_Identified">Dengan halaman halaman ini kamu sudah menemukan kalimat utuh dari mantra{0}.\n{1}</string>
     <string name="SpellBook_Name">Buku Mantra</string>
     <string name="Spell_SelectACell">pilih sel target</string>
     <string name="Spell_SelectAChar">Pilih makhluk target.</string>
-    <string name="Spells_NotEnoughSP">Kamu tidak memiliki cukup mana untuk merapal mantra \&quot;%1$s\&quot;.</string>
+    <string name="Spells_NotEnoughSP">Kamu tidak memiliki cukup mana untuk merapal mantra %1$s</string>
     <string name="Spells_NotInOwnBody">Anda tidak dapat melakukan %s saat jiwa Anda terpisah dari tubuh.</string>
     <string name="Spells_NotTooFast">%s belum siap digunakan</string>
     <string name="Spells_SummonLimitReached">{0}: batas pemanggilan tercapai (Batas saat ini: {1})!</string>
@@ -2097,7 +2095,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="Ushanka_Info">Topi ushanka hangat dan nyaman dengan bintang merah yang keren. Sebuah teman yang tepat untuk seorang kamrad yang bertarung melawan dungeon dingin yang jahat.</string>
     <string name="Ushanka_Name">Ushanka</string>
     <string name="Using_Failed_Because_Blind">Anda tidak dapat menggunakan \&quot;%s\&quot; saat buta</string>
-    <string name="Using_Failed_Because_Magic">Sihir yang kuat mencegah Anda menggunakan \&quot;{0:obj}\&quot;.</string>
+    <string name="Using_Failed_Because_Magic">Sihir yang kuat mencegah Anda menggunakan {0:obj}</string>
     <string name="VampireSkull_Info">Topeng ini terbuat dari tengkorak vampir yang seluruhnya alami. Memang ini adalah tengkorak vampir... tengkorak dari vampir berkepala besar. Seram.</string>
     <string name="VampireSkull_Name">Tengkorak vampir</string>
     <string name="VertigoBuff_Info">Perasaan pusing membuat lebih sulit untuk berjalan lurus!</string>
@@ -2164,7 +2162,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WandOfPoison_Info">Ledakan keji dari potongan kayu yang bengkok ini akan melapisi targetnya dengan racun yang mematikan. Makhluk yang diracuni akan mengalami kerusakan berkala sampai efeknya berakhir. Durasi efeknya meningkat seiring dengan level tongkat.</string>
     <string name="WandOfPoison_Info1">tidak terjadi apa-apa</string>
     <string name="WandOfPoison_Name">Tongkat Racun</string>
-    <string name="WandOfRegrowth_Info">\&quot;Ketika kehidupan berhenti, kehidupan baru selalu mulai tumbuh ... Siklus abadi selalu tetap!\&quot;</string>
+    <string name="WandOfRegrowth_Info">Ketika kehidupan berhenti, kehidupan baru selalu mulai tumbuh ... Siklus abadi selalu tetap!</string>
     <string name="WandOfRegrowth_Info1">tidak terjadi apa-apa</string>
     <string name="WandOfRegrowth_Name">Tongkat Pertumbuhan Kembali</string>
     <string name="WandOfShadowbolt_Info">Tongkat ini mengeluarkan energi gelap, dan jahat.</string>
@@ -2318,7 +2316,6 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="WndDonate_ruby">permata</string>
     <string name="WndDonate_rubyDonate">donasi rubi</string>
     <string name="WndDonate_rubyDonateText">Kemurahan hati Anda akan membantu kami terus meningkatkan Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">perak</string>
     <string name="WndDonate_silverDonate">donasi perak</string>
     <string name="WndDonate_silverDonateText">Donasi apapun akan membantu pembuatan proyek.</string>
@@ -2661,7 +2658,7 @@ _Kobold Icemancers_! Makhluk-makhluk menyedihkan itu, bersembunyi di dalam gua-g
     <string name="town_deco_crate_name">Crate</string>
     <string name="town_deco_crate_scrolls_desc">Peti ini diisi sampai penuh dengan pengetahuan rahasia.</string>
     <string name="town_deco_crate_scrolls_name">Peti dengan gulungan</string>
-    <string name="town_deco_cross_desc">Salib perak padat, simbol agama lokal - \&quot;Saksi-Saksi Santa Sang Penguasa Kedalaman\&quot;.</string>
+    <string name="town_deco_cross_desc">Salib perak padat, simbol agama lokal - Saksi-Saksi Santa Sang Penguasa Kedalaman</string>
     <string name="town_deco_cross_name">salib</string>
     <string name="town_deco_crossroad_desc">Pilar kayu mentah dengan teks pelat berbentuk panah yang sudah lama memudar mungkin karena kondisi cuaca yang keras.</string>
     <string name="town_deco_crossroad_name">Tanda persimpangan jalan</string>

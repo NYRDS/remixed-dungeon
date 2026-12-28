@@ -936,7 +936,6 @@
     <string name="HeroSubClass_DescFreR">「フリーランナー」はほとんどのモンスターよりも2倍近く速く移動できる。彼が走っている時に攻撃を当てるのは困難だろう。ただそのためには、フリーランナーは動き続けなければならず、飢餓状態であってはならない。</string>
     <string name="HeroSubClass_DescGlad">近接武器による攻撃に成功すると、「グラディエーター」はコンボを開始することができ、次の攻撃が成功するたびにダメージが増加する。</string>
     <string name="HeroSubClass_DescGuardian">巧みな防御の知識により、「ガーディアン」は盾で反撃することができる。この歩く砦を攻撃しようとする者にとって、彼は手強い敵となるだろう。</string>
-    <string name="HeroSubClass_DescNone"/>
     <string name="HeroSubClass_DescScout">エルフの「スカウト」はステルスの達人である。高い草に触れると、一時的に不可視のバフが付与される。また、彼らは通常のエルフよりもさらに速い。</string>
     <string name="HeroSubClass_DescShaman">エルフの「シャーマン」は杖を近接武器として使用でき、杖による攻撃が命中した時、チャージを使わずに杖の力を対象に発動させることができる。</string>
     <string name="HeroSubClass_DescSnip">「スナイパー」は敵の装甲の弱点を探知することができ、遠隔兵器を使用する際、装甲を効果的に無視することができる。</string>
@@ -1163,7 +1162,6 @@
     <string name="Level_TileDescStatue">誰かがこの場所を飾りたかったようだが、明らかに失敗している。</string>
     <string name="Level_TileDescTrap">隠された感圧板を踏むと、罠が作動する。</string>
     <string name="Level_TileDescWater">燃えた場合は、水の中に入って消火する。</string>
-    <string name="Level_TileDescWell"/>
     <string name="Level_TileEmbers">熾火</string>
     <string name="Level_TileEmptyWell">空っぽの井戸</string>
     <string name="Level_TileEntrance">深層の入り口</string>
@@ -1816,7 +1814,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="Scroll_ACRead">読む</string>
     <string name="Scroll_Blinded">あなたは盲目なためスクロールを読むことが出来ない</string>
     <string name="Scroll_Info">この羊皮紙には解読不能な文字が書かれており、%sのルーン文字がタイトルに記されている。声に出して読んだらどうなるかは誰にもわからない。</string>
-    <string name="Scroll_Name">スクロール \&quot;%s\&quot;</string>
+    <string name="Scroll_Name">スクロール %s</string>
     <string name="Scroll_Runes_0">のちなみちみ</string>
     <string name="Scroll_Runes_1">とらてにりら</string>
     <string name="Scroll_Runes_10">らしちり</string>
@@ -2178,7 +2176,7 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WandOfPoison_Info">このねじれた木片からの下劣な爆風は、対象を致命的な毒で覆う。毒に冒された生き物は効果が終了するまで持続ダメージを受け続ける。効果時間は杖のレベルに応じて増加する。</string>
     <string name="WandOfPoison_Info1">何も起こらなかった</string>
     <string name="WandOfPoison_Name">毒の杖</string>
-    <string name="WandOfRegrowth_Info">\&quot;生命が絶えるとき、常に新しい生命が芽生え始める...。永遠のサイクルは常に続いている\&quot;</string>
+    <string name="WandOfRegrowth_Info">生命が絶えるとき、常に新しい生命が芽生え始める...。永遠のサイクルは常に続いている</string>
     <string name="WandOfRegrowth_Info1">何も起こらなかった</string>
     <string name="WandOfRegrowth_Name">萌芽の杖</string>
     <string name="WandOfShadowbolt_Info">この杖は暗黒の悪意のあるエネルギーを発する。</string>
@@ -2345,7 +2343,6 @@ NYRDSチームはMODの内容、品質、安定性に関して一切責任を負
     <string name="WndDonate_ruby">ルビー</string>
     <string name="WndDonate_rubyDonate">ルビーの寄付</string>
     <string name="WndDonate_rubyDonateText">皆様のご厚意は、Remixed Dungeon!の継続的な改善に役立てられます！</string>
-    <string name="WndDonate_rubyDonateText2"/>
     <string name="WndDonate_silver">シルバー</string>
     <string name="WndDonate_silverDonate">シルバーの寄付</string>
     <string name="WndDonate_silverDonateText">寄付金はプロジェクトの開発を支援します</string>
