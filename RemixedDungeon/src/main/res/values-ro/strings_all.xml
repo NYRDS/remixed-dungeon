@@ -104,7 +104,6 @@
     <string name="TitleScene_Play">Joacă</string>
     <string name="TomeOfKnowledge_Info">Această carte antică este plină de ghicitori arcane și mistere! Poate fi greu de citit, dar dacă reușești, cu siguranță îți vei mării abilitățile magice.</string>
     <string name="TomeOfKnowledge_Name">Cartea de Cunoștințe</string>
-    <string name="WandOfAmok_Info">Lumina violetă degajată de această baghetă va face ținta să intre în furie, atacând creaturile din jur la întâmplare.</string>
     <string name="Wand_ACZap">ZAP</string>
     <string name="Wand_Fizzles">Bagheta ta nu mai face nimic; probabil a rămas fără putere momentan</string>
     <string name="Wand_Name">bagheta %s</string>

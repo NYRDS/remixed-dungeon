@@ -2404,7 +2404,6 @@
     <string name="WndModInstall_Version">versiyon</string>
     <string name="WndModSelect_AreYouSure">Mod siliniyor: %s, emin misin?</string>
     <string name="WndModSelect_ReallyDelete">Gerçekten silecek misin?</string>
-    <string name="WndModStack_EmptyHint">Hiç mod yığılmadı. Aşağıdan bir tane ekle - modlar aynı dosyayı geçersiz kıldığında en üstteki geçerli olur.</string>
     <string name="WndModsDisclaimer_install">Yerel mod yükle</string>
     <string name="WndModsDisclaimer_manage">Mod listesini yönet</string>
     <string name="WndModsDisclaimer_title">Modlar</string>

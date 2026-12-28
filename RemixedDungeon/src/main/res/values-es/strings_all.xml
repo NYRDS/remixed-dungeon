@@ -2710,7 +2710,6 @@
     <string name="WndKeys_Action_MoveDown">Mover abajo</string>
     <string name="WndKeys_Action_MoveLeft">Mover a la izquierda</string>
     <string name="WndKeys_Action_MoveRight">Mover a la derecha</string>
-    <string name="WndKeys_Action_MoveUp">Mover arriba</string>
     <string name="WndKeys_Action_PageDown">Avanzar página</string>
     <string name="WndKeys_Action_PageUp">Subir página</string>
     <string name="WndKeys_Action_Rest">Descansar</string>

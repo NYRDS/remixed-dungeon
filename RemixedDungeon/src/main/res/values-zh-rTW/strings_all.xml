@@ -1268,7 +1268,6 @@
     <string name="Mob_Desc">真正的說明即將到來！</string>
     <string name="Mob_Died">你聽到有什麼東西在遠處死去了</string>
     <string name="Mob_GoingTo">已經在路上了！</string>
-    <string name="Mob_Guarding">守護此地！</string>
     <string name="Mob_ItemUse">{0} 使用 {1:obj}</string>
     <string name="Mob_PetDied">你的寵物死了：{0}</string>
     <string name="Mob_ReadyForOrder">{0}準備好接受你的命令了。</string>

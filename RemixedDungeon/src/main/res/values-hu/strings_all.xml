@@ -1093,7 +1093,6 @@
     <string name="KindOfBow_ChooseArrows">NYILAK KIVÁLASZTÁSA</string>
     <string name="KindOfBow_SelectArrowKind">Milyen nyilvakat használjak?</string>
     <string name="KindOfWeapon_EquipCursed">Megrezzensz amikor a markod akaratlanul kezdi el szóritani a(z) {0:obj}</string>
-    <string name="KingArchive_Emptied">Semmi nem maradt, csak törp genealógiák és adókönyvek.</string>
     <string name="King_Defense">kivédve</string>
     <string name="King_Desc">Az utolső törp király az élet és a halál működéséről szerzett alapos tudásáról volt ismert. Meggyőzte a hűséges követőit hogy vegyenek részt egy szertartáson, ami által örök fiatalságot fognak kapni. A szertartás végeztével a király volt az egyetlen aki megkapta ezt - egy sereg élőhalott csontvázzal egyetemben.</string>
     <string name="King_Info1">Nem tudsz megölni, %s... Én... halhatatlan vagyok...</string>

@@ -51,7 +51,6 @@
     <string name="Amulet_Name">옌더의 부적</string>
     <string name="Anathema_Info">파문의 말씀. 표시된 적은 모든 출처로부터 1.5배의 피해를 입습니다 — 언데드와 악마는 더 오랫동안 표시된 상태로 남습니다.</string>
     <string name="AncientSpellBook_Info">무겁고 여행으로 닳은 책입니다. 제본은 놀이 만든 것이지만, 페이지는 아닙니다. 누가 썼든 부족들이 모르는 글자를 알았습니다.</string>
-    <string name="AncientSpellBook_Story">당신은 훔친 책을 조심스럽게 연다. 페이지는 당신이 알아볼 수 없는 각진 룬 문자로 빼곡히 채워져 있다 - 그 뿐만 아니라 돌 아래로 퍼지는 불의 도식도 있다.\n이 언어가 무엇이든, 오래되고 규율 잡혔으며 호전적이다. 한 단어가 모든 페이지에 반복되며, 끌처럼 날카롭다: 아마도 이 모든 불이 시작된 곳의 이름일 것이다.\n누군가 이 책을 놀 가죽으로 제본하여 그 정체를 숨겼다. 사서라면 한눈에 알아볼 것이다.</string>
     <string name="AnesthesiaBuff_Info">통증을 느끼지 않으며 공격으로 깨어나지 않지만 여전히 피해를 입습니다.</string>
     <string name="AnesthesiaBuff_Name">Anesthesia</string>
     <string name="Anesthesia_Cast">{0} 깊고 꿈 없는 잠에 빠진다.</string>
@@ -2357,7 +2356,7 @@
     <string name="WndLibrary_Mobs_Btn">몬스터</string>
     <string name="WndLocalModInstall_pick">선택</string>
     <string name="WndLocalModInstall_text">모드를 설치할 디렉토리를 선택하세요.</string>
-    <string name="WndLocalModInstall_title">로컬 디렉토리에서 모드 설치</string>
+    <string name="WndLocalModInstall_title">Instal Mod Lokal</string>
     <string name="WndModInstall_InstallingMod">모드 설치 중</string>
     <string name="WndModInstall_PleaseUpdate">이 모드를 설치하기 전에 Remixed Dungeon을 업데이트해 주세요</string>
     <string name="WndModInstall_Version">버전</string>
