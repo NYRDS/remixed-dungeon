@@ -3065,7 +3065,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   /* the locale table is for scanning, not reading: the name on its own
      line, the numbers inline (three lines per locale, not six) */
   table.stack.loc tr{{padding:.3em 0}}
-  table.stack.loc td{{display:inline;border:0;padding:0 .9em 0 0;font-size:.95em;white-space:nowrap}}
+  table.stack.loc td{{display:inline-block;border:0;padding:0 .9em 0 0;font-size:.95em;white-space:nowrap;vertical-align:top}}
   table.stack.loc td:first-child{{display:block}}
   table.stack.loc td:first-child .cell-label{{display:none}}
   table.stack.loc td:first-child a{{display:flex;align-items:center;gap:.35em;min-height:44px;justify-content:flex-start;padding:.25em 0}}
@@ -6235,7 +6235,8 @@ class Handler(BaseHTTPRequestHandler):
         return {
             "Content-Security-Policy": (
                 "default-src 'none'; base-uri 'self'; form-action 'self'; "
-                "img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                "img-src 'self' data:; manifest-src 'self'; "
+                "style-src 'self' 'unsafe-inline'; "
                 f"script-src {script_src}; "
                 "connect-src 'self' https://cloudflareinsights.com; "
                 "font-src 'self'; frame-ancestors 'none'; object-src 'none'"),

@@ -1768,6 +1768,7 @@ def main():
         sec_csp = hd.get("Content-Security-Policy", "")
         check("security headers on html", st == 200
               and "default-src 'none'" in sec_csp
+              and "manifest-src 'self'" in sec_csp
               and hd.get("Strict-Transport-Security", "").startswith("max-age=")
               and hd.get("X-Content-Type-Options") == "nosniff"
               and hd.get("X-Frame-Options") == "DENY"
@@ -1822,6 +1823,7 @@ def main():
               "units = keys x locales" in home_body
               and "22 locales" not in home_body
               and "white-space:nowrap" in home_body
+              and "table.stack.loc td{display:inline-block" in home_body
               and ".sortbar{display:flex;flex-wrap:nowrap" in home_body
               and ".foot{padding-bottom:3.2em}" in home_body
               and "main p a, main li a, main dl a, main td a, main th a{display:inline-flex;align-items:center;min-height:44px" in home_body
