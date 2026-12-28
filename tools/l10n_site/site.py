@@ -21,6 +21,7 @@ the one POST door is /mcp (JSON-RPC).
 """
 
 import argparse
+import base64
 import gzip
 import hashlib
 import html
@@ -2883,6 +2884,9 @@ SORTABLE_TABLES_JS = """
   }
 })();
 </script>"""
+_SCRIPT_BODY = SORTABLE_TABLES_JS.split("<script>", 1)[1].rsplit("</script>", 1)[0]
+SCRIPT_HASH = base64.b64encode(
+    hashlib.sha256(_SCRIPT_BODY.encode("utf-8")).digest()).decode("ascii")
 
 
 def _nav_link(href, label):
@@ -2931,6 +2935,10 @@ def page(title, body, subtitle="", lang="en", hide_search=False):
 <link rel=manifest href=/manifest.webmanifest>
 <meta name=theme-color content="#f7f4ee" media="(prefers-color-scheme: light)">
 <meta name=theme-color content="#181a1b" media="(prefers-color-scheme: dark)">
+<meta name=description content="Remixed Dungeon translation workspace: propose, review, vote and accept game string translations.">
+<meta property=og:title content="{esc(title)} - RPD l10n">
+<meta property=og:description content="Remixed Dungeon translation workspace">
+<meta property=og:type content=website>
 <style>
 body{{font-family:serif;margin:0 auto;max-width:72em;padding:1em;background:#f7f4ee;color:#222}}
 a{{color:#36b}}a:visited{{color:#548}}
@@ -3026,11 +3034,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   form.vote button{{font-size:15px;padding:.35em .8em;margin:.1em .4em .1em 0}}
   dl.terms dd{{margin-left:.6em}}
   .cards{{grid-template-columns:1fr}}
-  nav a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:.1em .7em .1em 0;padding:0 .15em}}
-  nav form{{display:flex;margin:.2em 0 .4em}}
+  nav{{display:flex;flex-wrap:wrap;align-items:center;gap:.1em .25em}}
+  nav a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:.1em .35em .1em 0;padding:0 .15em}}
+  nav form{{order:10;display:flex;flex:1 1 100%;margin:.2em 0 .1em}}
   nav form input[name=q]{{width:100%;min-width:0;flex:1}}
-  details.more{{display:block;margin:.15em 0}}
-  details.more summary{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .2em}}
+  nav .who{{margin-left:0}}
+  details.more{{display:block;order:0;margin:.1em 0}}
+  details.more[open]{{flex:1 1 100%;order:11}}
+  details.more summary{{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:44px;padding:0 .2em}}
   details.more a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:.1em .8em .1em 0;padding:0 .15em}}
   ul.queue a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .15em}}
   table.stack td > a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .1em}}
@@ -3054,7 +3065,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   /* the locale table is for scanning, not reading: the name on its own
      line, the numbers inline (three lines per locale, not six) */
   table.stack.loc tr{{padding:.3em 0}}
-  table.stack.loc td{{display:inline;border:0;padding:0 .9em 0 0;font-size:.95em}}
+  table.stack.loc td{{display:inline;border:0;padding:0 .9em 0 0;font-size:.95em;white-space:nowrap}}
   table.stack.loc td:first-child{{display:block}}
   table.stack.loc td:first-child .cell-label{{display:none}}
   table.stack.loc td:first-child a{{display:flex;align-items:center;gap:.35em;min-height:44px;justify-content:flex-start;padding:.25em 0}}
@@ -3066,10 +3077,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .pager a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .45em}}
   .foot a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .2em}}
   .help-toc a,ul.langship a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .15em}}
-  .sortbar{{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:.5em 0}}
-  .sortbar label{{display:inline-flex;align-items:center;gap:.4em;width:100%}}
+  main p a, main li a, main dl a, main td a, main th a{{display:inline-flex;align-items:center;min-height:44px;max-width:100%}}
+  .foot{{padding-bottom:3.2em}}
+  .sortbar{{display:flex;flex-wrap:nowrap;gap:.4em;align-items:center;margin:.5em 0}}
+  .sortbar label{{display:flex;align-items:center;gap:.4em;flex:1 1 auto;min-width:0;width:auto}}
   .sortbar select{{flex:1;min-width:0;min-height:44px;font-size:16px}}
-  .sortbar button{{min-height:44px}}
+  .sortbar button{{flex:0 0 auto;min-height:44px}}
   table:not(.stack){{background-image:linear-gradient(to left, rgba(0,0,0,.10), transparent);
     background-repeat:no-repeat;background-position:right center;background-size:1.2em 100%;
     scrollbar-color:#aaa8 transparent}}
@@ -3107,8 +3120,17 @@ English takes suggestions only; every other language takes edits and suggestions
 def error_page(status, code, message):
     """An HTML error for a browser (bd l131): a way back, the nav and the
     search box; the same URL with Accept: application/json answers JSON."""
-    return page(f"Error {status}", f"""
-<p class=err><b>{esc(code)}</b> - {esc(message)}</p>
+    if status == 404:
+        title = "Page not found"
+        detail = "No page exists at that address."
+    elif status >= 500:
+        title = "Server error"
+        detail = "Something went wrong on our side. Please try again."
+    else:
+        title = f"Error {status}"
+        detail = message
+    return page(title, f"""
+<p class=err><b>{esc(title)}</b> - {esc(detail)}</p>
 <p>Check the address, or:
 <ul>
 <li>search the string keys and texts: <a href=/search>search</a></li>
@@ -3150,12 +3172,14 @@ def page_index(store, params):
                f"<td class=err>{r['missing']}</td>"
                f"<td class=warn>{r['stale']}</td><td>{r['contested']}</td>"
                f"<td>{pct}%</td></tr>")
-    nkeys = store.q1("SELECT value FROM meta WHERE key='key_count'")["value"]
+    nkeys = store.q1("SELECT COUNT(*) AS n FROM keys")["n"]
     body = (f"<p>The translation workspace of the game strings "
             f"({nkeys} keys, {len(rows)} locales). The site is the source of "
             f"truth; git receives the accepted state through the exporter.</p>"
             f"<table><tr><th>locale</th><th>units</th><th>accepted</th>"
             f"<th>missing</th><th>stale</th><th>contested</th><th>done</th></tr>{tr}</table>"
+            f"<p class=dim>units = keys x locales (including generated and covered); "
+            f"done = accepted / units.</p>"
             f"<p class=dim>Start at your language's dashboard - every "
             f"dashboard opens its own work queues.</p>")
     return page("Locales", body)
@@ -3774,14 +3798,16 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
             for g in ("feminine", "masculine", "neuter")) + "</select></label>")
     form = f"""<h2>{form_head}</h2>
 {guided}
-<form class=tx method=get action=/unit#propose>
+<form class=tx method=post action=/unit#propose>
+<input type=hidden name=action value=check>
 <input type=hidden name=key value="{esc(key)}">
 <input type=hidden name=lang value="{esc(lang)}">
 <input type=hidden name=ref value="{esc(ref)}">
 {mode_field}
+{tok_cf}
 {value_input}
-<br><label>note <input name=note size=40></label>
-<label>from <input name=ref_lang size=4 placeholder=ru></label>
+<br><label>note <input name=note size=40 value="{esc(params.get('note',''))}"></label>
+<label>from <input name=ref_lang size=4 placeholder=ru value="{esc(params.get('ref_lang',''))}"></label>
 <input type=submit value="check">
 </form>
 <p class=dim>The check runs the same validation as a real submit; if it passes,
@@ -4149,6 +4175,7 @@ immediately; edits from the first review on. Vandalism or incompetency costs
 karma (ledger is public); standing is set by the periodic review.</p>
 <h2>recent identities</h2>
 <table><tr><th>name</th><th>standing</th><th>created</th></tr>{rows}</table>
+<p class=dim>Names are self-declared; QA probe identities may appear on this public list.</p>
 {('<p class=rt>your token works in the URL (?token=...), the X-L10n-Token '
               'header, or as a session cookie - entering it here (or claiming) '
               'sets one, so the URL stays clean.</p>' if ident else '<p class=rt>keep the token secret: it is your identity. '
@@ -4742,18 +4769,26 @@ accepted work and lost only for vandalism or incompetency."""
 def page_about(store, params):
     paras, bullets = [], []
     for ln in ABOUT_TEXT.split("\n\n"):
-        lines = ln.split("\n")
-        heads = [l for l in lines if l.startswith("- ")]
-        if heads:
-            paras.append(" ".join(l for l in lines if not l.startswith("- ")))
-            bullets.extend(heads)
-        else:
-            paras.append(" ".join(lines))
+        pre, cur = [], None
+        for line in ln.split("\n"):
+            if line.startswith("- "):
+                if cur is not None:
+                    bullets.append(cur)
+                cur = line[2:].strip()
+            elif cur is not None:
+                cur += " " + line.strip()
+            else:
+                pre.append(line.strip())
+        if cur is not None:
+            bullets.append(cur)
+        if pre:
+            paras.append(" ".join(p for p in pre if p))
     html_out = "".join(f"<p>{esc(p)}</p>" for p in paras)
     if bullets:
-        html_out += "<ul>" + "".join(f"<li>{esc(b[2:])}</li>" for b in bullets) + "</ul>"
+        html_out += "<ul>" + "".join(f"<li>{esc(b)}</li>" for b in bullets) + "</ul>"
     html_out = html_out.replace("(https://github.com/NYRDS/remixed-dungeon)",
-                                '(<a href="https://github.com/NYRDS/remixed-dungeon">the game</a>)')
+                                '(<a href="https://github.com/NYRDS/remixed-dungeon" '
+                                'target=_blank rel=noopener>the game</a>)')
     html_out = ('<p>New here? Read the <a href=/help>guide</a> - what a family '
                 'is, how a string reaches the game, what the width line '
                 'means.</p>' + html_out)
@@ -4838,8 +4873,8 @@ GUIDE_FAMILIES = {
         what="One English word - <code>masculine</code>, <code>feminine</code> or "
              "<code>neuter</code> - that tells the grammar engine how to decline this "
              "creature's name. The player never sees it. Every language has its own "
-             "token - the gender of the name <i>in that language</i>: the bat is "
-             "stored forms and the verbs around the name follow the local gender. Only "
+             "token - the gender of the name <i>in that language</i>: it is stored in "
+             "the name's forms and the verbs around the name follow the local gender. Only "
              "the languages whose grammar reads a gender carry tokens at all "
              "(Russian, Ukrainian, Polish, Arabic, Hebrew, French, Italian, "
              "Spanish, Portuguese, German, Dutch) - English has none.",
@@ -4865,7 +4900,7 @@ GUIDE_SECTIONS = [
     ("start", "What this site is", [
         "<p>Every sentence you see in <a href=\"https://github.com/NYRDS/remixed-dungeon\">Remixed Dungeon</a> "
         "- a button label, a monster's description, a line in the log - is a <b>string</b>. "
-        "The game has about 3,200 of them and speaks 22 languages. This site is where "
+        "This site holds {key_count} keys across {locale_count} locales. This is where "
         "those strings are translated: people and translation bots propose texts, discuss "
         "them, vote, and the accepted text is what the next version of the game ships.</p>",
         "<p>You do not need an account to read everything. To propose a translation you "
@@ -4897,7 +4932,7 @@ GUIDE_SECTIONS = [
         "<code>Wnd_Button_Close</code>. Keys are English and never change; what changes is "
         "the text behind them.</dd>",
         "<dt>unit</dt><dd>One key in one language: <code>Wnd_Button_Close</code> in Russian "
-        "is a unit. The site has one unit per key and language - about 70,000 in all.</dd>",
+        "is a unit. The site has one unit per key and language - {unit_count} in all.</dd>",
         "<dt>source</dt><dd>The English text. It is the starting point for every translation, "
         "and English itself only takes suggestions, which a maintainer accepts.</dd>",
         "<dt>reference</dt><dd>Any other language you like to work from - Russian, Ukrainian, "
@@ -4945,7 +4980,7 @@ GUIDE_SECTIONS = [
         "</dl>",
         "<p>A <b>variant</b> has its own state: <b>proposed</b> (waiting), <b>accepted</b>, "
         "or <b>withdrawn</b> (taken back by its author, kept in the history).</p>"]),
-    ("width", "The width line: <code>width 84.2px / limit 110px</code>",
+    ("width", "The width line: width 84.2px / limit 110px",
         ["<p>The game draws text with a small bitmap font inside controls of a fixed size. "
          "A label that is too long is <i>cut off</i>; the site therefore measures every "
          "text in that font and compares it with the space the string has to fit in. The "
@@ -5039,6 +5074,14 @@ def page_help(store, params):
     families with live examples, what the width line means; the anchor of a
     section is its id, so a unit page can link to its own family."""
     fams = set(r["family"] for r in store.q("SELECT DISTINCT family FROM keys"))
+    nk = store.q1("SELECT COUNT(*) AS n FROM keys")["n"]
+    nl = store.q1("SELECT COUNT(*) AS n FROM locales")["n"]
+    try:
+        units = sum(r["total"] for r in do_stats(store, {})["locales"])
+    except Exception:
+        units = nk * max(nl, 1)
+    counts = {"{key_count}": f"{nk:,}", "{locale_count}": f"{nl:,}",
+              "{unit_count}": f"{units:,}"}
     toc = "".join(f'<li><a href=#{i}>{esc(t)}</a></li>' for i, t, _ in GUIDE_SECTIONS)
     out = [f"<p class=\"dim help-toc\">On this page: <a href=#words>words</a>, "
            f"<a href=#families>what is a family</a>, "
@@ -5047,7 +5090,10 @@ def page_help(store, params):
            f"<a href=#votes>votes</a>, <a href=#tips>checklist</a> - "
            f"or read it from the top.</p>"]
     for sid, title, paras in GUIDE_SECTIONS:
-        out.append(f'<h2 id={sid}>{esc(title)}</h2>' + "".join(paras))
+        section = "".join(paras)
+        for key_, val_ in counts.items():
+            section = section.replace(key_, val_)
+        out.append(f'<h2 id={sid}>{esc(title)}</h2>' + section)
         if sid == "families":
             out.append('<div class=cards>')
             for fam in GUIDE_FAMILY_ORDER:
@@ -5081,7 +5127,7 @@ See <a href=/AGENTS.md>/AGENTS.md</a> for the full contract.</p>""")
 LLMS_TXT = """# Remixed Dungeon l10n collaboration site
 
 The source of truth for the game's translated strings
-(RemixedDungeon/src/main/res/values-*/strings_all.xml, 22 locales).
+(RemixedDungeon/src/main/res/values-*/strings_all.xml, one directory per locale).
 Propose, compare, vote; the accepted state is exported to the game repo.
 
 ## The model
@@ -5834,6 +5880,22 @@ def negotiate(params, handler):
     return "html"
 
 
+def sitemap_xml(store):
+    base = "https://l10n.nyrds.net"
+    paths = ["/", "/keys", "/help", "/about", "/languages", "/glossary",
+             "/leaderboard", "/activity"]
+    try:
+        paths += [f"/lang/{urllib.parse.quote(code)}"
+                  for code in locale_list(store)]
+    except Exception:
+        pass
+    urls = "".join(f"<url><loc>{html.escape(base + p)}</loc></url>"
+                   for p in paths)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + urls + "</urlset>\n")
+
+
 def route(store, path, params, handler, ip):
     SESSION.path = path
     fmt = negotiate(params, handler)
@@ -5851,10 +5913,15 @@ def route(store, path, params, handler, ip):
         return status, "text/plain; charset=utf-8", text
 
     if path in ("/favicon.svg", "/favicon.ico"):
-        return 200, "image/svg+xml; charset=utf-8", FAVICON_SVG
+        return (200, "image/svg+xml; charset=utf-8", FAVICON_SVG,
+                {"Cache-Control": "public, max-age=604800"})
     if path == "/manifest.webmanifest":
         return (200, "application/manifest+json; charset=utf-8",
-                json.dumps(MANIFEST_JSON, indent=1))
+                json.dumps(MANIFEST_JSON, indent=1),
+                {"Cache-Control": "public, max-age=604800"})
+    if path == "/sitemap.xml":
+        return (200, "application/xml; charset=utf-8", sitemap_xml(store),
+                {"Cache-Control": "public, max-age=3600"})
     if path in ("/llms.txt",):
         return t(LLMS_TXT)
     if path in ("/AGENTS.md", "/agents.md"):
@@ -5864,7 +5931,8 @@ def route(store, path, params, handler, ip):
     if path in ("/agent-card.json",):
         return j(AGENT_CARD)
     if path in ("/robots.txt",):
-        return t("User-agent: *\nAllow: /\nDisallow: /api/*token=\n")
+        return t("User-agent: *\nAllow: /\nDisallow: /api/*token=\n"
+                 "Sitemap: https://l10n.nyrds.net/sitemap.xml\n")
     if path in ("/mcp-doc", "/mcp.md"):
         return h(page("MCP", f"""<p><code>POST /mcp</code> is a real
 <b>MCP endpoint</b> (Model Context Protocol, JSON-RPC 2.0):
@@ -6161,9 +6229,44 @@ class Handler(BaseHTTPRequestHandler):
                 return xff.split(",")[0].strip()
         return self.client_address[0]
 
+    def _security_headers(self):
+        script_src = ("'self' 'sha256-" + SCRIPT_HASH +
+                      "' https://static.cloudflareinsights.com")
+        return {
+            "Content-Security-Policy": (
+                "default-src 'none'; base-uri 'self'; form-action 'self'; "
+                "img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                f"script-src {script_src}; "
+                "connect-src 'self' https://cloudflareinsights.com; "
+                "font-src 'self'; frame-ancestors 'none'; object-src 'none'"),
+            "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        }
+
     def _send(self, status, ctype, body, extra_headers=None):
         raw = body.encode("utf-8") if isinstance(body, str) else body
         headers = dict(extra_headers or {})
+        headers.setdefault("Cache-Control", "no-cache")
+        headers.setdefault("X-Robots-Tag", "noindex" if status != 200 else "")
+        etag = None
+        if status == 200 and "ETag" not in headers:
+            etag = '"' + hashlib.sha256(raw).hexdigest()[:16] + '"'
+            headers["ETag"] = etag
+        if (status == 200 and etag and self.command in ("GET", "HEAD")
+                and getattr(self, "headers", None)
+                and (self.headers.get("If-None-Match", "") or "").strip() == etag):
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            for k in ("Cache-Control", "Vary", "X-Robots-Tag"):
+                if k in headers:
+                    self.send_header(k, headers[k])
+            for k, v in self._security_headers().items():
+                self.send_header(k, v)
+            self.end_headers()
+            return
         data = raw
         ae = (self.headers.get("Accept-Encoding", "")
               if getattr(self, "headers", None) else "")
@@ -6178,9 +6281,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("X-Robots-Tag", "noindex" if status != 200 else "")
-        self.send_header("Cache-Control", "no-cache")
         for k, v in headers.items():
+            self.send_header(k, v)
+        for k, v in self._security_headers().items():
             self.send_header(k, v)
         self.end_headers()
         if self.command != "HEAD":
@@ -6248,6 +6351,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(303)
                 self.send_header("Location", extra["Location"])
                 self.send_header("Content-Length", "0")
+                for k, v in self._security_headers().items():
+                    self.send_header(k, v)
                 self.end_headers()
                 return
             self._send(status, ctype, body, extra)
@@ -6290,6 +6395,16 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/unit":
                 action = form.get("action", "propose")
+                if action == "check":
+                    ident, _ = get_identity(self.store, form, self.headers)
+                    p2 = dict(form)
+                    p2["preview"] = form.get("preview", "")
+                    SESSION.path = "/unit"
+                    SESSION.info = ((ident["name"], ident["standing"])
+                                    if ident else None)
+                    self._send(200, "text/html; charset=utf-8",
+                               page_unit(self.store, p2, ident))
+                    return
                 if action == "vote":
                     ident = require_identity(self.store, form, self.headers)
                     do_vote(self.store, form, ident, ip)
@@ -6384,6 +6499,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Set-Cookie",
                              session_cookie(form["token"], self.headers))
         self.send_header("Content-Length", "0")
+        for k, v in self._security_headers().items():
+            self.send_header(k, v)
         self.end_headers()
 
     def _mcp_post(self):
@@ -6391,7 +6508,7 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             if length > 16 << 20:
                 raise ApiError(413, "too_large", "16MB max (a full snapshot "
-                              "of 22 locales gzips to ~2MB)")
+                              "of all locales gzips to ~2MB)")
             raw = self.rfile.read(length).decode("utf-8")
         except ApiError as e:
             self._send(e.status, "application/json; charset=utf-8",

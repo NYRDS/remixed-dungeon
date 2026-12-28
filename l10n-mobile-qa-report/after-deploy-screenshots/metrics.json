@@ -1,0 +1,1233 @@
+[
+  {
+    "name": "02-keys",
+    "url": "/keys",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "Keys - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 11399,
+      "targets": 162,
+      "under44": 34,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "all Abilities keys",
+          "w": 108,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "all Abilities keys",
+          "w": 108,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "all Abilities keys",
+          "w": 108,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "all Abilities keys",
+          "w": 108,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "all Abilities keys",
+          "w": 108,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "all Accuracy keys",
+          "w": 114,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "lang",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "family",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 63,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "",
+          "font": "16px",
+          "w": 320,
+          "h": 44
+        }
+      ],
+      "sortbar": "flex",
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "Keys",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/02-keys.png",
+    "fullFile": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/02-keys-full.png"
+  },
+  {
+    "name": "01-home",
+    "url": "/",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "Locales - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 4067,
+      "targets": 55,
+      "under44": 0,
+      "smallSample": [],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "",
+          "font": "16px",
+          "w": 320,
+          "h": 44
+        }
+      ],
+      "sortbar": "flex",
+      "localeLink": {
+        "display": "flex",
+        "h": 52,
+        "w": 357
+      },
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "Locales",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/01-home.png",
+    "fullFile": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/01-home-full.png"
+  },
+  {
+    "name": "04-work-ru",
+    "url": "/work?lang=ru&status=missing",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "Work queue - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 1458,
+      "targets": 34,
+      "under44": 5,
+      "smallSample": [
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 20,
+          "h": 20,
+          "font": "13.3333px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "plain",
+          "w": 42,
+          "h": 19,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "plain",
+          "w": 42,
+          "h": 19,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "plain",
+          "w": 42,
+          "h": 19,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "3 of them already have a pendi",
+          "w": 272,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "lang",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "status",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "ref",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "family",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "key",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "name": "over_budget",
+          "font": "13.3333px",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 63,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "",
+          "font": "16px",
+          "w": 320,
+          "h": 44
+        }
+      ],
+      "sortbar": "flex",
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "Work queue",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/04-work-ru.png"
+  },
+  {
+    "name": "03-lang-ru",
+    "url": "/lang/ru",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "ru - Russian - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 1399,
+      "targets": 34,
+      "under44": 5,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "family",
+          "w": 42,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Char_Hit_m",
+          "w": 80,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "VkPlayLink_idle",
+          "w": 110,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Char_Kill_m",
+          "w": 84,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "hermes",
+          "w": 46,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "",
+          "font": "16px",
+          "w": 320,
+          "h": 44
+        }
+      ],
+      "sortbar": "flex",
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "ru - Russian",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/03-lang-ru.png"
+  },
+  {
+    "name": "05-unit-ru-top",
+    "url": "/unit?key=AC_Devour&lang=ru",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "AC_Devour - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 1621,
+      "targets": 30,
+      "under44": 4,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "plain",
+          "w": 42,
+          "h": 19,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "de",
+          "w": 15,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Carcass.lua:15",
+          "w": 121,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "identity",
+          "w": 49,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "name": "preview",
+          "font": "16px",
+          "w": 371,
+          "h": 64
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "note",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "ref_lang",
+          "font": "16px",
+          "w": 66,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 75,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "ctext",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "name": "token",
+          "font": "16px",
+          "w": 264,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 99,
+          "h": 44
+        }
+      ],
+      "sortbar": null,
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "AC_Devour",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/05-unit-ru-top.png",
+    "fullFile": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/05-unit-ru-top-full.png"
+  },
+  {
+    "name": "07-identity",
+    "url": "/identity",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "Identity - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 2319,
+      "targets": 38,
+      "under44": 0,
+      "smallSample": [],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "claim",
+          "font": "16px",
+          "w": 215,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "",
+          "font": "16px",
+          "w": 320,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "name": "token",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 79,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "recover_name",
+          "font": "16px",
+          "w": 215,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "name": "recover_token",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 86,
+          "h": 44
+        }
+      ],
+      "sortbar": "flex",
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "Identity",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/07-identity.png"
+  },
+  {
+    "name": "06-unit-ru-propose",
+    "url": "/unit?key=AC_Devour&lang=ru",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "AC_Devour - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 1621,
+      "targets": 30,
+      "under44": 4,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "plain",
+          "w": 42,
+          "h": 19,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "de",
+          "w": 15,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Carcass.lua:15",
+          "w": 121,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "identity",
+          "w": 49,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "name": "preview",
+          "font": "16px",
+          "w": 371,
+          "h": 64
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "note",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "ref_lang",
+          "font": "16px",
+          "w": 66,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 75,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "ctext",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "name": "token",
+          "font": "16px",
+          "w": 264,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 99,
+          "h": 44
+        }
+      ],
+      "sortbar": null,
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "AC_Devour",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "scrolled": {
+      "y": 777
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/06-unit-ru-propose.png"
+  },
+  {
+    "name": "09-unit-ar-rtl",
+    "url": "/unit?key=CityBossLevel_ChessSign&lang=ar",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "CityBossLevel_ChessSign - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 1771,
+      "targets": 31,
+      "under44": 5,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "plain",
+          "w": 42,
+          "h": 19,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "ru",
+          "w": 13,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "CityBossLevel.java:260",
+          "w": 191,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "all keys of CityBossLevel",
+          "w": 183,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "identity",
+          "w": 49,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "name": "preview",
+          "font": "16px",
+          "w": 371,
+          "h": 64
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "note",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "ref_lang",
+          "font": "16px",
+          "w": 66,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 75,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "ctext",
+          "font": "16px",
+          "w": 371,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "name": "token",
+          "font": "16px",
+          "w": 264,
+          "h": 44
+        },
+        {
+          "tag": "INPUT",
+          "type": "submit",
+          "name": "",
+          "font": "16px",
+          "w": 99,
+          "h": 44
+        }
+      ],
+      "sortbar": null,
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "CityBossLevel_ChessSign",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "scrolled": {
+      "y": 927
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/09-unit-ar-rtl.png"
+  },
+  {
+    "name": "10-about",
+    "url": "/about",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "About - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 955,
+      "targets": 20,
+      "under44": 2,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "guide",
+          "w": 36,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "the game",
+          "w": 339,
+          "h": 35,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        }
+      ],
+      "sortbar": null,
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "About",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/10-about.png",
+    "fullFile": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/10-about-full.png"
+  },
+  {
+    "name": "08-lang-ar",
+    "url": "/lang/ar",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "ar - Arabic - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 1742,
+      "targets": 44,
+      "under44": 11,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "family",
+          "w": 42,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "WndPriest_Instruction2_m",
+          "w": 173,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Char_Stole_n",
+          "w": 88,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Char_Stole_m",
+          "w": 92,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Char_Kill_n",
+          "w": 80,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Char_Kill_m",
+          "w": 84,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "",
+          "font": "16px",
+          "w": 320,
+          "h": 44
+        }
+      ],
+      "sortbar": "flex",
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "ar - Arabic",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/08-lang-ar.png"
+  },
+  {
+    "name": "11-help",
+    "url": "/help",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "Guide - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 7527,
+      "targets": 37,
+      "under44": 13,
+      "smallSample": [
+        {
+          "tag": "A",
+          "text": "Remixed Dungeon",
+          "w": 120,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "identity",
+          "w": 49,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "front page",
+          "w": 65,
+          "h": 17,
+          "font": "16px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Open the example Wnd_Button_Cl",
+          "w": 222,
+          "h": 16,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Open the example Char_Hit",
+          "w": 162,
+          "h": 16,
+          "font": "14.4px",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "text": "Open the example Char_Hit_m",
+          "w": 180,
+          "h": 16,
+          "font": "14.4px",
+          "visible": true
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 315,
+          "h": 44
+        }
+      ],
+      "sortbar": null,
+      "localeLink": null,
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "Guide",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/11-help.png"
+  },
+  {
+    "name": "12-home-dark",
+    "url": "/",
+    "ok": true,
+    "status": 200,
+    "metrics": {
+      "title": "Locales - RPD l10n",
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollWidth": 390,
+      "bodyHeight": 4067,
+      "targets": 55,
+      "under44": 0,
+      "smallSample": [],
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": "q",
+          "font": "16px",
+          "w": 317,
+          "h": 44
+        },
+        {
+          "tag": "SELECT",
+          "type": "select-one",
+          "name": "",
+          "font": "16px",
+          "w": 320,
+          "h": 44
+        }
+      ],
+      "sortbar": "flex",
+      "localeLink": {
+        "display": "flex",
+        "h": 52,
+        "w": 357
+      },
+      "moreSummary": {
+        "h": 44,
+        "w": 50
+      },
+      "h1": "Locales",
+      "lang": "en",
+      "dir": "ltr",
+      "hasSkip": true,
+      "hasToTop": true,
+      "hasFavicon": true,
+      "hasManifest": true
+    },
+    "file": "/home/mike/StudioProjects/remixed-dungeon/l10n-mobile-qa-report/after-deploy-screenshots/12-home-dark.png"
+  }
+]

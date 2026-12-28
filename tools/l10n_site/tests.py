@@ -10,6 +10,7 @@ the MCP door and the html pages.
 No network, no repo state touched. Wired into python-tests.yml.
 """
 
+import base64
 import hashlib
 import io
 import gzip
@@ -1663,7 +1664,7 @@ def main():
               "input:not([type=checkbox]):not([type=radio]), select, textarea{font-size:16px;min-height:44px" in body
               and "button, input[type=submit]{min-height:44px" in body
               and "nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px" in body
-              and "details.more summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px" in body
+              and "details.more summary{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:44px" in body
               and "details.ctx summary{display:flex;align-items:center;min-height:44px" in body
               and "input[type=checkbox]{width:20px;height:20px}" in body,
               "missing mobile CSS rule")
@@ -1761,6 +1762,92 @@ def main():
                 gz_ok = False
         check("server: gzip response when the client accepts gzip",
               gz_ok, (gz_enc, len(gz_body)))
+
+        # ---- post-deploy visual/security/content fixes (2026-12-28) ----
+        st, hd, home_body = get(port, "/")
+        sec_csp = hd.get("Content-Security-Policy", "")
+        check("security headers on html", st == 200
+              and "default-src 'none'" in sec_csp
+              and hd.get("Strict-Transport-Security", "").startswith("max-age=")
+              and hd.get("X-Content-Type-Options") == "nosniff"
+              and hd.get("X-Frame-Options") == "DENY"
+              and bool(hd.get("Referrer-Policy"))
+              and bool(hd.get("Permissions-Policy")),
+              str({k: hd.get(k) for k in ("Content-Security-Policy", "Strict-Transport-Security")})[:200])
+        m_script = re.search(r"<script>(.*?)</script>", home_body, re.S)
+        script_hash = ""
+        if m_script:
+            script_hash = base64.b64encode(hashlib.sha256(
+                m_script.group(1).encode("utf-8")).digest()).decode("ascii")
+        check("security: CSP hash matches the inline script",
+              bool(script_hash) and f"'sha256-{script_hash}'" in sec_csp,
+              script_hash[:16])
+        etag_v = hd.get("ETag", "")
+        st304 = 0
+        if etag_v:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(
+                        f"http://127.0.0.1:{port}/",
+                        headers={"If-None-Match": etag_v}), timeout=10) as r304:
+                    st304 = r304.status
+            except Exception as e_:
+                st304 = getattr(e_, "code", 0) or 0
+        check("perf: ETag + conditional 304 on html", bool(etag_v) and st304 == 304,
+              f"{etag_v} {st304}")
+        st, hd_f, _ = get(port, "/favicon.svg")
+        check("perf: static assets cacheable",
+              "max-age=604800" in hd_f.get("Cache-Control", "")
+              and "ETag" in hd_f)
+        st, hd_sm, sm_body = get(port, "/sitemap.xml")
+        check("seo: sitemap.xml route",
+              st == 200 and "application/xml" in hd_sm.get("Content-Type", "")
+              and "<urlset" in sm_body and "/lang/" in sm_body)
+        check("seo: meta description and og tags",
+              'name=description' in home_body and 'property=og:title' in home_body)
+        st, _, ab_body = get(port, "/about")
+        check("content: /about renders complete sentences and bullets",
+              "corrections are new variants with a parent - nothing is ever overwritten or deleted." in ab_body
+              and "English takes suggestions only; every other language takes wiki-style edits (vetted identities) and suggestions." in ab_body
+              and "the same answers as JSON via ?format=json; POST /mcp is the MCP door (JSON-RPC)." in ab_body
+              and "the game</a>" in ab_body,
+              ab_body[:200])
+        st, _, help_body = get(port, "/help")
+        check("content: /help copy fixed and counts from DB",
+              "&lt;code&gt;width" not in help_body
+              and "the bat is stored" not in help_body
+              and "width line: width 84.2px / limit 110px" in help_body
+              and "22 languages" not in help_body
+              and "{key_count}" not in help_body)
+        check("content: home stats legend and mobile layout polish",
+              "units = keys x locales" in home_body
+              and "22 locales" not in home_body
+              and "white-space:nowrap" in home_body
+              and ".sortbar{display:flex;flex-wrap:nowrap" in home_body
+              and ".foot{padding-bottom:3.2em}" in home_body
+              and "main p a, main li a, main dl a, main td a, main th a{display:inline-flex;align-items:center;min-height:44px" in home_body
+              and "justify-content:flex-start;min-height:44px;min-width:44px" in home_body)
+        st, _, nf_body = get(port, "/no-such-page-xyz")
+        check("content: html 404 hides internal error code",
+              st == 404 and "no_page" not in nf_body and "Page not found" in nf_body)
+        st, _, id_body = get(port, "/identity")
+        check("content: identity list notes self-declared QA probes",
+              "QA probe identities" in id_body)
+        st, _, llms_body = get(port, "/llms.txt")
+        check("docs: llms.txt has no stale locale count",
+              "22 locales" not in llms_body)
+        st, _, unit_form_body = get(port, "/unit?key=Char_Hit&lang=de")
+        check("unit check form uses POST and keeps action=check",
+              "form class=tx method=post action=/unit#propose" in unit_form_body
+              and 'name=action value=check' in unit_form_body
+              and "method=get action=/unit#propose" not in unit_form_body)
+        post_body = urllib.parse.urlencode({
+            "action": "check", "key": "Char_Hit", "lang": "de",
+            "preview": "ohne slots", "note": "n1", "ref_lang": "ru"})
+        st, _, chk_body = post_form(port, "/unit", post_body)
+        check("unit check POST renders the preview",
+              st == 200 and "slot" in chk_body and "ohne slots" in chk_body
+              and 'value="n1"' in chk_body,
+              chk_body[:200])
 
         # ---- qa round 14: the verification fixes ----
         # a seeded identity for this block: humanqa has spent its propose
