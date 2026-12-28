@@ -5,7 +5,6 @@
     <string name="Armor_Info5">See rüü on sinu jaoks ilmselt liiga raske.</string>
     <string name="Armor_Info7b"> ja kuna see on neetud, ei saa sa seda eemaldada</string>
     <string name="Armor_ToString">%1$s :%2$d</string>
-    <string name="ChaosCrystal_ArmorFused">Kristall sulandus sinu turvisega ja võttis kaose kuju.</string>
     <string name="Char_Kill">{0} tappis su...</string>
     <string name="ClassArmor_LowHealt">Sa oled liiga haavatud!</string>
     <string name="Darkness_Info">Tundub, et õhus hõljuvad igavese pimeduse killud</string>
