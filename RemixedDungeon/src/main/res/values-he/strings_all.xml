@@ -1367,6 +1367,7 @@
     <string name="Weightstone_WndChoice">איך תרצה לאזן את ה-{0} שלך?</string>
     <string name="Welcome_Text_31_1">    remix.31.1\n\n    - משחקיות:\n\n    -- התאמות אישיות חדשות!\n\n    -- סוג עכביש חדש!\n\n    -- עכבישי-פסי כעת מחזקים עכבישים אחרים במקום להחליש את הגיבור.\n\n    - תיקוני באגים\n\n    </string>
     <string name="WindGust_Name">משב רוח</string>
+    <string name="WndBlacksmith_Prompt">בסדר, עסקה היא עסקה, הנה מה שאני יכול לעשות בשבילך: אני יכול לחשל 2 פריטים ולהפוך אותם לפריט אחד באיכות טובה יותר.</string>
     <string name="WndCatalogus_Title">קטלוגים</string>
     <string name="WndCryptoDonate_bitcoin">ביטקוין</string>
     <string name="WndCryptoDonate_copyAddress">העתק כתובת</string>
@@ -1976,6 +1977,7 @@
 
     <string name="town_table_fortune_desc">שולחן זה מכוסה בผ้า משי. ניתן לראות קלפי טארוט מסודרים בسידור מוזר.</string>
     <string name="town_table_fortune_name">שולחן</string>
+
 
 
 

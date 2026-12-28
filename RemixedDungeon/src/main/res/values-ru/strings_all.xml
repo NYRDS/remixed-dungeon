@@ -286,8 +286,8 @@
     <string name="Bishop_QuestCompleted">Класс «Священник» разблокирован</string>
     <string name="Bishop_Ritual_Accepted">*Епископ не открывает книгу. Он держит её над свечой, пока глина не треснет, и выходящее — это не дым.*\nСделано. Эта вещь никогда не была книгой, герой — это был рот. Моё благословение на твой дом: силу телу, знания — остальному. Старый библиотекарь поймёт. Он всегда понимает.</string>
     <string name="Bishop_Ritual_Ask">Вещь у тебя под мышкой гудит от голода, который я знаю слишком хорошо. Отдай её мне, герой — я сжигал худшие книги за лучших людей.</string>
-    <string name="Bishop_Ritual_Yes">Отдать книгу</string>
     <string name="Bishop_Ritual_No">Оставить книгу</string>
+    <string name="Bishop_Ritual_Yes">Отдать книгу</string>
     <string name="Bishop_bye">Я буду молиться за тебя, дитя моё.</string>
     <string name="Bishop_great_bless">Великое Благословение - %d g</string>
     <string name="Bishop_lesser_bless">Малое благословение - %d g</string>
@@ -368,10 +368,10 @@
     <string name="BoneShard_Info">Острый осколок кости, добытый из побеждённого врага. Эти осколки удивительно прочны и полезны в изготовлении.</string>
     <string name="BoneShard_Name">Осколок кости</string>
     <string name="BookOfTheRitual_Info">Тонкий том, переплётённый в обожжённой глине. Дварфские руны жгут, когда пытаешься их переписать, а поля заполнены именами — каждое зачёркнуто. Последняя страница пуста. Твоё имя идеально вписалось бы туда.</string>
-    <string name="BookOfTheRitual_RatKing">Корона выпивает ритуал — и ты перестаешь быть тем, кто её носит. Пол узнаёт, что такое Король Крыс.</string>
-    <string name="BookOfTheRitual_Story">Ритуал прост. Имена на полях — это его цена. Ты теперь понимаешь, почему глиняный переплёт не горит: он уже сгорал однажды и помнит.\nОстальной текст ты отказываешься читать вслух.</string>
     <string name="BookOfTheRitual_Lich">Слова проходят сквозь тебя, как вода сквозь труп. Где-то в глубинах твой старый мастер улыбается и становится сильнее.</string>
     <string name="BookOfTheRitual_Name">Книга Ритуала</string>
+    <string name="BookOfTheRitual_RatKing">Корона выпивает ритуал — и ты перестаешь быть тем, кто её носит. Пол узнаёт, что такое Король Крыс.</string>
+    <string name="BookOfTheRitual_Story">Ритуал прост. Имена на полях — это его цена. Ты теперь понимаешь, почему глиняный переплёт не горит: он уже сгорал однажды и помнит.\nОстальной текст ты отказываешься читать вслух.</string>
     <string name="BookOfTheRitual_Survived">Слова пытаются тебя разрушить — и терпят неудачу. Ты на коленях где-то на свету, тело barely держится... но ты выжил.</string>
     <string name="Bookshelf_Found">За книгами вы находите {0}!</string>
     <string name="Boomerang_Gender">masculine</string>
@@ -636,7 +636,7 @@
     <string name="Codex_Story_22">Эта книга написана на языке демонов</string>
     <string name="Codex_Story_23">Эта книга написана на языке дворфов</string>
     <string name="Codex_Story_24">Эта книга написана на языке эльфов</string>
-    <string name="Codex_Story_25">She stopped, frozen, at the heavy oaken door, and eyed the light emerging from the door\'s borders. From some neglected corner of her mind, recognition.\n\n\"Sunlight..\" she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n\nShe remembered their voices, their commands, and their warnings, but not their faces, nor their touch.\n\nPain had trained her. Remember the dangers, always the dangers. Rabid animals, undead, insane brigands, and cunning ninjas had fallen before her. She had cut, burned, stabbed, and poisoned her way through abominations, demons, clockwork abominations, and insane necromancers. Even Gods had fallen before her.\n\nShe had tracked Yog through Heaven and Hell, before silencing his corrupting whispers forever. Even then, there was work to be done. Yog was a servant of one even more occult and powerful than himself.\n\nSo she delved further, deeper. The old wizard\'s journal, still radiating power, had shown her the path. With the magic in it\'s pages, she traveled to a wild new land, a tiny village ensconced in a mighty forest. There, she finally tracked the evil to its labyrinthine source, and vanquished all who stood before her.\n\nNow, in the faint daylight, she examined herself in a pool of cavewater. Her body was warped almost beyond recognition by magic. Her skin, pale to he point of translucency, was caked with dirt, grime, and soot. Her necklace of rings could pay a kings ransom, and her holster of wands contained enough magical energy to lay waste to armies. She gripped her weapons, literally fine enough to cut down the very gods. Truly, she had become master of this dark realm, this wasteland of despair.\n\nShe had chased evil to the far corners of the multiverse, but now she was paralyzed with fear. What if they reject her? What if they don\'t? How could she interact with these people anymore? Hell, she had lost count of the times death had claimed her, only to be pulled from its icy grasp.\n\nNo, there was no place for her in the light, not anymore. She turned from the meager light, and descended into the dark, perhaps for the last time.\n\n\n\n\tby drazool from reddit\n</string>
+    <string name="Codex_Story_25">She stopped, frozen, at the heavy oaken door, and eyed the light emerging from the door\'s borders. From some neglected corner of her mind, recognition.\n\n\&quot;Sunlight..\&quot; she muttered to herself. How long had it been? In the eternal gloom of the Dungeon, she had long ago given up on tracking the days. The light illuminated disused memories. She remembered her training, long days of arduous practice with \'rang and blade, of log keeping, and map making. She remembered the mantras and disciplines intended to allow her to retain some semblance of sanity as she plumbed the unknown depths. What she didn\'t remember, couldn\'t remember, were people.\n\nShe remembered their voices, their commands, and their warnings, but not their faces, nor their touch.\n\nPain had trained her. Remember the dangers, always the dangers. Rabid animals, undead, insane brigands, and cunning ninjas had fallen before her. She had cut, burned, stabbed, and poisoned her way through abominations, demons, clockwork abominations, and insane necromancers. Even Gods had fallen before her.\n\nShe had tracked Yog through Heaven and Hell, before silencing his corrupting whispers forever. Even then, there was work to be done. Yog was a servant of one even more occult and powerful than himself.\n\nSo she delved further, deeper. The old wizard\'s journal, still radiating power, had shown her the path. With the magic in it\'s pages, she traveled to a wild new land, a tiny village ensconced in a mighty forest. There, she finally tracked the evil to its labyrinthine source, and vanquished all who stood before her.\n\nNow, in the faint daylight, she examined herself in a pool of cavewater. Her body was warped almost beyond recognition by magic. Her skin, pale to he point of translucency, was caked with dirt, grime, and soot. Her necklace of rings could pay a kings ransom, and her holster of wands contained enough magical energy to lay waste to armies. She gripped her weapons, literally fine enough to cut down the very gods. Truly, she had become master of this dark realm, this wasteland of despair.\n\nShe had chased evil to the far corners of the multiverse, but now she was paralyzed with fear. What if they reject her? What if they don\'t? How could she interact with these people anymore? Hell, she had lost count of the times death had claimed her, only to be pulled from its icy grasp.\n\nNo, there was no place for her in the light, not anymore. She turned from the meager light, and descended into the dark, perhaps for the last time.\n\n\n\n\tby drazool from reddit\n</string>
     <string name="Codex_Story_3">Глиф Антиэнтропии - поджигает и освещает Героя, в то же время замораживая врага.</string>
     <string name="Codex_Story_4">Глиф Умножения - герой ценой части своего здоровья, а иногда и жизни, создает зеркального двойника.</string>
     <string name="Codex_Story_5">Глиф Потенциала - бьёт молнией врага посмевшего атаковать Героя, однако Герою достаётся примерно половина урона врагу.</string>
@@ -731,8 +731,8 @@
     <string name="DeathKnight_Name_Gen">рыцаря смерти</string>
     <string name="DeathKnight_Name_Objective">рыцаря смерти</string>
     <string name="Death_Name">Мрачный {0}</string>
-    <string name="Death_Name_n">Мрачное {0}</string>
     <string name="Death_Name_f">Мрачная {0}</string>
+    <string name="Death_Name_n">Мрачное {0}</string>
     <string name="Deathling_Desc">Смертёныш, это душа падшего героя, которому не повезло оказаться призванным своим собратом приключенцем, практикующим некромантию.</string>
     <string name="Deathling_Gender">masculine</string>
     <string name="Deathling_Name">смертёныш</string>
@@ -908,8 +908,8 @@
     <string name="FireElemental_Name_Gen">огненного элементаля</string>
     <string name="Fire_Info">Здесь бушует пламя.</string>
     <string name="Fire_Name">Искрящий {0}</string>
-    <string name="Fire_Name_n">Искрящее {0}</string>
     <string name="Fire_Name_f">Искрящая {0}</string>
+    <string name="Fire_Name_n">Искрящее {0}</string>
     <string name="Firebloom_Desc">Всё, чего касается Огнецвет, охватывает огонь.</string>
     <string name="Firebloom_Name">Огнецвет</string>
     <string name="Foliage_Info">Столб света пронзает мрак подземного сада.</string>
@@ -1201,8 +1201,8 @@
     <string name="HolyWater_Name">Святая Вода</string>
     <string name="HolyWater_Name_Objective">Святую Воду</string>
     <string name="Horror_Name">Жуткий {0}</string>
-    <string name="Horror_Name_n">Жуткое {0}</string>
     <string name="Horror_Name_f">Жуткая {0}</string>
+    <string name="Horror_Name_n">Жуткое {0}</string>
     <string name="HungerBuff_Info1">Ты голоден!</string>
     <string name="HungerBuff_Info2">Ты истощён!</string>
     <string name="HungerBuff_Name1">Голод</string>
@@ -1281,8 +1281,8 @@
     <string name="InnServant_Phrase_3">Вроде бы чисто</string>
     <string name="InnServant_Phrase_4">Ой, сегодня так много гостей</string>
     <string name="Instability_Name">Нестабильный {0}</string>
-    <string name="Instability_Name_n">Нестабильное {0}</string>
     <string name="Instability_Name_f">Нестабильная {0}</string>
+    <string name="Instability_Name_n">Нестабильное {0}</string>
     <string name="InterLevelScene_Ascending">Поднимаемся...</string>
     <string name="InterLevelScene_Descending">Спускаемся...</string>
     <string name="InterLevelScene_ErrorGeneric">Что-то пошло не так...</string>
@@ -1343,10 +1343,10 @@
     <string name="KindOfBow_ChooseArrows">ВЫБРАТЬ СТРЕЛЫ</string>
     <string name="KindOfBow_SelectArrowKind">Какие стрелы мне использовать?</string>
     <string name="KindOfWeapon_EquipCursed">ты не в силах разжать пальцы, охватившие {0:obj}</string>
-    <string name="KingArchive_Looted">За томами, написанными дворфами, вы находите Книгу Ритуала.</string>
-    <string name="KingArchive_Name">архив царя</string>
     <string name="KingArchive_Description">Тяжёлая книжная полка за тонкой завесой. Корешки все дворфийские — и один из них слабо гудит, когда ты отводишь взгляд.</string>
     <string name="KingArchive_Emptied">Ничего не осталось, кроме дворфийских генеалогий и налоговых книг.</string>
+    <string name="KingArchive_Looted">За томами, написанными дворфами, вы находите Книгу Ритуала.</string>
+    <string name="KingArchive_Name">архив царя</string>
     <string name="King_Defense">отбился</string>
     <string name="King_Desc">Последний из дворфийских царей известен своими выдающимися познаниями о природе жизни и смерти. Он убедил придворную свиту принять участие в ритуале, обещавшим вечную молодость. В итоге её обрёл лишь он сам, заполучив армию нежити в качестве бонуса.</string>
     <string name="King_Gender">masculine</string>
@@ -1358,8 +1358,8 @@
     <string name="King_Name_Gen">Царя Дворфов</string>
     <string name="King_Name_Objective">Царя Дворфов</string>
     <string name="King_SpareAsk">Старый король стоит на коленях, тяжело дыша. Жизнь его в твоих руках — что ты сделаешь с ней?</string>
-    <string name="King_Spare_Yes">Пощадить короля</string>
     <string name="King_Spare_No">Добить его</string>
+    <string name="King_Spare_Yes">Пощадить короля</string>
     <string name="King_Spared">Король Дварфов опускает свой топор.</string>
     <string name="Knuckles_Gender">masculine</string>
     <string name="Knuckles_Info">Железная скоба, плотно охватывающая пальцы.</string>
@@ -1407,8 +1407,8 @@
     <string name="LeatherArmor_Desc">Доспех, изготовленный из шкуры монстра. Не столь лёгок, как тканевый доспех, но обеспечивает лучшую защиту.</string>
     <string name="LeatherArmor_Name">кожаный доспех</string>
     <string name="Leech_Name">Вампирический {0}</string>
-    <string name="Leech_Name_n">Вампирическое {0}</string>
     <string name="Leech_Name_f">Вампирическая {0}</string>
+    <string name="Leech_Name_n">Вампирическое {0}</string>
     <string name="Level_HiddenPlate">Прижимная плита щёлкнула!</string>
     <string name="Level_TileAlarmTrap">Сигнальная ловушка</string>
     <string name="Level_TileAlchemy">Алхимический котёл</string>
@@ -1470,24 +1470,24 @@
     <string name="LibrarianNPC_Name">библиотекарь</string>
     <string name="LibrarianNPC_Name_Gen">библиотекаря</string>
     <string name="LibrarianNPC_Name_Objective">библиотекаря</string>
-    <string name="LibrarianQuest_1_InProgress">Первая полка всё ещё сопротивляется. Три зелья чистоты, помни — в лавках подземелья иногда их встречают. И будь осторожен там внизу: чистота также очищает воздух вокруг тебя, так что не трать всё на одно газовое облако.</string>
     <string name="LibrarianQuest_1_Epilogue">*Страницы одна за другой трещат, и полка выдыхает столетнюю затхлость.*\nПревосходно. Вот — два чистых свитка из моего запаса и стилус: напиши им на чистом, и тайное само решит заклинание. Бумага дёшева, знание — нет. Заходи, когда уляжется пыль... у меня будет для тебя больше работы.</string>
+    <string name="LibrarianQuest_1_InProgress">Первая полка всё ещё сопротивляется. Три зелья чистоты, помни — в лавках подземелья иногда их встречают. И будь осторожен там внизу: чистота также очищает воздух вокруг тебя, так что не трать всё на одно газовое облако.</string>
     <string name="LibrarianQuest_1_Prologue">О! Гость... Прости за беспорядок. Я хранитель этой библиотеки, а библиотека... нездорова.\nПоловина старых кодексов срослась: какой-то алхимист давно обращал эти полки в зельеварку, и пары склеили страницы. _Зелья чистоты_ растворяют эту корку — трёх должно хватить на первую полку.\nИ на всякий случай: не плюхай _Зелья левитации_ повсюду, какого бы цвета они ни были — пыль будет висеть, а не очищаться. Принеси мне чистоту, и я заплачу чистыми свитками, годными для тайного стилуса.</string>
     <string name="LibrarianQuest_2_Epilogue">*Библиотекарь пролистывает кодексы, кивая на каждой странице.*\nДа... да! Они выжили. И ты заработал это: мой собственный монокль, отполированный до блеска. С ним полка отдает не только кодексы — свитки тоже, засунутые за книги. Храни его близко, храни чистым. И продолжай читать.</string>
     <string name="LibrarianQuest_2_InProgress">Кодексы, помнишь — _три штуки_. Надень монокль, найди книжную полку в глубине и исследуй её; что найдёт линза, то полка и отдаст. Монокль потерял? Возьми другой, у меня целый ящик. Просто... принеси мои кодексы домой.</string>
     <string name="LibrarianQuest_2_Prologue">Хочешь ещё? Ха! Хорошо — я знал, что ты мне понравишься. Книги, выжившие после отравления парами, унесли ученые: они уронили их в глубины под канализацией, и полки там поглотили их целиком.\nВот — возьми моё старое монокль. Надень его, поднеси к любой книжной полке там внизу... линза видит, что скрывается за книгами, и изученная полка иногда выдаёт кодекс. Принеси мне три кодекса и я покажу тебе, как выглядит настоящая линза.</string>
-    <string name="LibrarianQuest_4_Epilogue">«Он завертывает книгу в три полотенца, замыкает в железном ящике и только тогда выдыхает.»\nГотово. Ты не представляешь, что нес — и я намерен, чтобы так и осталось. Вот: свиток для твоего оружия и моя Тома. Остальное моего исследования... сделаю один.\nИ герой — если найдешь еще одну глиняную книгу: не отдавай никому. Сожги её.</string>
     <string name="LibrarianQuest_3_Epilogue">*Библиотекарь открывает книгу заклинаний и долго молчит.*\nДварфийские руны... ТАК вот куда оно делось. Это боевая магия древних гномов, та, что горела под горами — опасная компания, но именно этого не хватало моему исследованию.\nВозьми Том Знаний — верхние полки теперь открыты для тебя. Портал в читальном зале ведёт наверх; иди, посмотри, что такое библиотека.</string>
     <string name="LibrarianQuest_3_InProgress">Всё ещё нет книги? Гнолльские _шаманы_ пещер носят её — ту, что заикается искрами при заклинании, это она. Забери её у них, принеси книгу мне... и постарайся не читать её по дороге. Некоторые страницы всё ещё кусаются.</string>
     <string name="LibrarianQuest_3_Prologue">Мои исследования зашли в тупик. Каждый след ведёт к одному и тому же пробелу: магия древних битв, и ни одной сохранившейся страницы о ней.\nКроме одной. Гнолльские шаманы пещер украли _книгу заклинаний_ у погибшего искателя приключений — я видел искры, что они заикаются, эта книга РЕАЛЬНА. Верни её мне. В обмен: мой _Том Знаний_... и путь наверх, который я открою тебе лично.</string>
+    <string name="LibrarianQuest_4_Epilogue">«Он завертывает книгу в три полотенца, замыкает в железном ящике и только тогда выдыхает.»\nГотово. Ты не представляешь, что нес — и я намерен, чтобы так и осталось. Вот: свиток для твоего оружия и моя Тома. Остальное моего исследования... сделаю один.\nИ герой — если найдешь еще одну глиняную книгу: не отдавай никому. Сожги её.</string>
     <string name="LibrarianQuest_4_Failed">*Библиотекарь смотрит на тебя, потом на твои пустые руки, и медленно качает головой.*\nТак книга всё-таки забрала тебя. У каждого по-своему — у кого-то ум, у кого-то душа, у кого-то имя. Иди домой, герой. Моё исследование продолжится без последней страницы.</string>
     <string name="LibrarianQuest_4_InProgress">Книга в частном архиве короля — в палатах дворца, за его троном. Я не скажу тебе просто ВЗЯТЬ её: ритуал не любит, когда его занимают. Ты носишь корону своего рода... поймёшь, когда откроешь.\nИ слушай — если король ещё дышит, будь... вежлив. Он тоже мне должен.</string>
     <string name="LibrarianQuest_4_Prologue">Пришло время. Мои исследования уперлись в последнюю стену: всё о ритуальной магии гномов было в ОДНОЙ книге, и старый король запер её в своём личном архиве за троном. Он должен мне одолжение с тех пор, как город затопило.\nЕго стража не откроет его для тебя — но, по слухам, ты умеешь обращаться с коронами. Победи короля — а затем сделай выбор, который я был слишком стар, чтобы сделать: его жизнь за его библиотеку. Принеси мне Книгу Ритуала, и твоя будет моя полка готовых работ.</string>
     <string name="LibrarianQuest_4_Retired">*В библиотеке стало тише. Твой привычный стол вымыт вчистую; наверху погас свет.*\nТеперь епископ хранит то, что было моим. Читай в покое, герой — некоторые истории заканчиваются лучше, чем начинались.</string>
     <string name="LibrarianQuest_4_Waiting">Ещё нет, ещё нет... моему исследованию нужно дозреть, и твоей славе тоже. Возвращайся, когда горы перестанут дрожать — слава победителя големов дошла даже сюда.</string>
-    <string name="Librarian_Upstairs_Sealed">Путь наверх заблокирован — старый библиотекарь хранит ключ, а его цена — услуга.</string>
     <string name="LibrarianTimer_Info">Новая просьба старого библиотекаря принимает форму где-то в библиотеке — а твоя слава всё ещё распространяется. Дай время.</string>
     <string name="LibrarianTimer_Name">Созревание исследования</string>
+    <string name="Librarian_Upstairs_Sealed">Путь наверх заблокирован — старый библиотекарь хранит ключ, а его цена — услуга.</string>
     <string name="LibraryBook_Description">Этот том невероятно огромен. Он содержит знания, которые искатели приключений вынесли из подземелья.</string>
     <string name="LibraryBook_Name">Библиотечная книга</string>
     <string name="Lich_Desc">Некромант нашел свою смерть в глубинах некрополя, и постепенно, злые силы, что вливались в его тело, превратили его в Лича. В мага-умертвие, безвольную марионетку, управляемую темными силами...</string>
@@ -1516,8 +1516,8 @@
     <string name="Longsword_Name">длинный меч</string>
     <string name="Longsword_Name_Gen">длинного меча</string>
     <string name="Luck_Name">Счастливый {0}</string>
-    <string name="Luck_Name_n">Счастливое {0}</string>
     <string name="Luck_Name_f">Счастливая {0}</string>
+    <string name="Luck_Name_n">Счастливое {0}</string>
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">Железный наконечник этого оружия способен наносить существенный урон.</string>
     <string name="Mace_Name">булава</string>
@@ -1568,8 +1568,6 @@
     <string name="MeleeWeapon_Info7a">Ты держишь %1$s наготове %2$s.</string>
     <string name="MeleeWeapon_Info7b">, поскольку оружие проклято, ты не в силах выпустить его из рук</string>
     <string name="MeleeWeapon_Info7c">Ты чувствуешь зловещую магию, затаившуюся в оружии %s.</string>
-    <string name="Monocle_Info">Линза в латной оправе на короткой цепочке. Приложенная к книжной полке, она иногда указывает на кодекс, спрятанный за книгами.</string>
-    <string name="Monocle_Name">монокль</string>
     <string name="MercenaryNPC_Desc">Крепко сбитый малый.</string>
     <string name="MercenaryNPC_Gender">masculine</string>
     <string name="MercenaryNPC_Name">наёмник</string>
@@ -1645,6 +1643,8 @@
     <string name="Monk_Name">дворф-монах</string>
     <string name="Monk_Name_Gen">дворфа-монаха</string>
     <string name="Monk_Name_Objective">монаха</string>
+    <string name="Monocle_Info">Линза в латной оправе на короткой цепочке. Приложенная к книжной полке, она иногда указывает на кодекс, спрятанный за книгами.</string>
+    <string name="Monocle_Name">монокль</string>
     <string name="MoongraceBuff_Info">Воздух вокруг становится более насыщенным, что позволяет лучше концентрироваться и восстанавливать магические резервы.</string>
     <string name="MoongraceBuff_Name">Манна небесная</string>
     <string name="Moongrace_Desc">Эти растения встречаются весьма редко, но весьма ценятся как природный источник волшебства.</string>
@@ -1743,8 +1743,8 @@
     <string name="ParalysisBuff_Info">Полностью парализован, какое же жалкое зрелище!</string>
     <string name="ParalysisBuff_Name">Паралич</string>
     <string name="Paralysis_Name">Ошеломляющий {0}</string>
-    <string name="Paralysis_Name_n">Ошеломляющее {0}</string>
     <string name="Paralysis_Name_f">Ошеломляющая {0}</string>
+    <string name="Paralysis_Name_n">Ошеломляющее {0}</string>
     <string name="ParalyticGas_Info">Здесь витает облако паралитического газа.</string>
     <string name="Pasty_Info">Традиционный Корнуоллский пирог с начинкой из говядины и картофеля.</string>
     <string name="Pasty_Name">пирог</string>
@@ -1774,8 +1774,8 @@
     <string name="Pickaxe_NoVein">Ты не видишь ни одного месторождения мракозлата в зоне досягаемости</string>
     <string name="Pickaxe_NothingToMine">Тут копать нечего!</string>
     <string name="Piercing_Name">Пронзающий {0}</string>
-    <string name="Piercing_Name_n">Пронзающее {0}</string>
     <string name="Piercing_Name_f">Пронзающая {0}</string>
+    <string name="Piercing_Name_n">Пронзающее {0}</string>
     <string name="Piranha_Desc">Эти плотоядные рыбы не являются исконными обитателями пещерных водоёмов. Они были выведены специально для защиты затопленных сокровищниц.</string>
     <string name="Piranha_Gender">feminine</string>
     <string name="Piranha_Name">огромная пиранья</string>
@@ -1842,10 +1842,10 @@
     <string name="PlayerId_copy">Копировать код</string>
     <string name="PlayerId_desc">Player ID привязывает статус поддержки к этому устройству. Отправьте этот код сообщением автору, затем нажмите «Проверить».</string>
     <string name="PlayerId_done">Готово! Реклама отключена до %s.</string>
+    <string name="PlayerId_donePermanent">Готово! Реклама отключена навсегда.</string>
     <string name="PlayerId_failed">Не удалось проверить код. Проверьте интернет и попробуйте снова.</string>
     <string name="PlayerId_idle">Отправьте код сообщением автору на площадке, где вы оформили подписку, затем нажмите «Проверить».</string>
     <string name="PlayerId_linked">Реклама отключена, бонусы активны до %s.</string>
-    <string name="PlayerId_donePermanent">Готово! Реклама отключена навсегда.</string>
     <string name="PlayerId_linkedPermanent">Реклама отключена, бонусы активны навсегда.</string>
     <string name="PlayerId_noBinding">Активный статус для этого кода пока не найден. Если вы только что отправили код, немного подождите и проверьте снова.</string>
     <string name="PlayerId_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>
@@ -1859,8 +1859,8 @@
     <string name="PoisonBuff_Name">Отравлен</string>
     <string name="Poison_Death">Ты умер от яда...</string>
     <string name="Poison_Name">Отравленный {0}</string>
-    <string name="Poison_Name_n">Отравленное {0}</string>
     <string name="Poison_Name_f">Отравленная {0}</string>
+    <string name="Poison_Name_n">Отравленное {0}</string>
     <string name="PolishedMonocle_Info">Тщательно отполированная линза, гордость библиотекаря. Если приложить к полке с книгами, она раскроет не только кодексы, но и свитки, спрятанные между страницах, хотя никогда — самые могущественные.</string>
     <string name="PolishedMonocle_Name">шлифованный монокль</string>
     <string name="PortalExit_Desc">Этот портал перенесёт тебя ко входу в %s.</string>
@@ -2348,8 +2348,8 @@
     <string name="SlowBuff_Info">Ощущение вялости делает тело медленнее обычного.</string>
     <string name="SlowBuff_Name">Замедление</string>
     <string name="Slow_Name">Морозный {0}</string>
-    <string name="Slow_Name_n">Морозное {0}</string>
     <string name="Slow_Name_f">Морозная {0}</string>
+    <string name="Slow_Name_n">Морозное {0}</string>
     <string name="SmashSpell_Info">Прыгает вверх, с силой врезается в землю, оглушая противников вокруг и нанося физический урон.</string>
     <string name="SmashSpell_Name">Сокрушительный Удар</string>
     <string name="SmashSpell_NeedWeapon">Необходимо оружие для данного действия.</string>
@@ -2526,8 +2526,8 @@
     <string name="Swarm_Name">рой мух</string>
     <string name="Swarm_Name_Gen">роя мух</string>
     <string name="Swing_Name">Дикий {0}</string>
-    <string name="Swing_Name_n">Дикое {0}</string>
     <string name="Swing_Name_f">Дикая {0}</string>
+    <string name="Swing_Name_n">Дикое {0}</string>
     <string name="Sword_Gender">masculine</string>
     <string name="Sword_Info">Отблеск острого как бритва клинка внушает уверенность.</string>
     <string name="Sword_Name">меч</string>
@@ -2854,6 +2854,7 @@
     <string name="WndDonate_ruby">рубин</string>
     <string name="WndDonate_rubyDonate">рубиновое пожертвование</string>
     <string name="WndDonate_rubyDonateText">Ваша щедрость поможет нам и дальше улучшать Remixed Dungeon!</string>
+    <string name="WndDonate_rubyDonateText2">Также открывает все классы персонажей и дополнительный контент.</string>
     <string name="WndDonate_silver">серебро</string>
     <string name="WndDonate_silverDonate">серебряное пожертвование</string>
     <string name="WndDonate_silverDonateText">Любой вклад поможет развитию проекта.</string>
@@ -3434,6 +3435,7 @@
     <string name="town_table_fortune_ball_name">Хрустальный шар</string>
     <string name="town_table_fortune_desc">Этот стол укрыт шёлковой скатертью. На нём лежат карты Таро, выложенные в причудливом порядке.</string>
     <string name="town_table_fortune_name">Стол</string>
+
 
 
 

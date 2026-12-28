@@ -2793,6 +2793,7 @@
     <string name="WndDonate_ruby">Rubin</string>
     <string name="WndDonate_rubyDonate">Rubinspende</string>
     <string name="WndDonate_rubyDonateText">Deine Großzügigkeit wird uns helfen, Remixed Dungeon weiter zu verbessern!</string>
+    <string name="WndDonate_rubyDonateText2">Schaltet außerdem alle Charakterklassen und zusätzliche Inhalte frei.</string>
     <string name="WndDonate_silver">Silber</string>
     <string name="WndDonate_silverDonate">Silberspende</string>
     <string name="WndDonate_silverDonateText">Jede Spende wird zur Entwicklung des Projekts beitragen</string>
@@ -3375,6 +3376,7 @@
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

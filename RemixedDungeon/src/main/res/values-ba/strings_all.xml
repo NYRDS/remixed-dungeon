@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AboutScene_Sound">Тауыш:</string>
     <string name="Albino_Name">аҡ сысҡан</string>
@@ -93,7 +92,7 @@
     <string name="ShortSword_Name">ҡыҫҡа ҡылыс</string>
     <string name="Spear_Name">һөңгө</string>
     <string name="SpellBook_Name">Арбау китабы</string>
-    <string name="Spells_NotEnoughSP">\"%1$s\" арбауы өсөн рухи көсөң етмәй.</string>
+    <string name="Spells_NotEnoughSP">\&quot;%1$s\&quot; арбауы өсөн рухи көсөң етмәй.</string>
     <string name="SpiderCharm_Use">Тотоноу</string>
     <string name="StartScene_Load">Уйынды йөкләү</string>
     <string name="StartScene_Yes">Эйе, яңы уйынды башла</string>
@@ -141,8 +140,10 @@
     <string name="town_deco_furnace_name">Мейес</string>
     <string name="town_deco_potions_name">Эсемлектәр</string>
     <string name="town_deco_shieldboard_name">Ҡалҡандар</string>
+    <string name="town_deco_shop_sign_desc">Был бинала магазин бар кеүек.</string>
     <string name="town_deco_snowy_plate_name">Ҡарлы тәрилкә</string>
     <string name="town_deco_weaponboard_name">Ҡорал</string>
     <string name="town_deco_wooden_table_name">Ағас өҫтәл</string>
     <string name="town_table_fortune_name">Өҫтәл</string>
+
 </resources>
