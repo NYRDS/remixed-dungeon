@@ -2655,7 +2655,6 @@
 
 
     <string name="VkPlayLink_failed">Не удалось подтвердить покупку. Проверьте интернет и попробуйте снова.</string>
-    <string name="VkPlayLink_idle">Войдите с помощью VK ID, чтобы привязать покупку и отключить рекламу.</string>
     <string name="VkPlayLink_linked">Реклама отключена до %s.</string>
     <string name="VkPlayLink_needGameCenter">Запустите игру через приложение VK Play (Game Center) — оно выдаёт билет покупки, который нужен для привязки.</string>
     <string name="VkPlayLink_noConnection">Нет связи с сервисом проверки. Проверьте интернет и попробуйте позже.</string>

@@ -1313,7 +1313,6 @@
     <string name="Mob_Attacking">Hãy coi {0:obj} này như đã chết!</string>
     <string name="Mob_Cannot_Be_Pet">Ý chí của \&quot;{0}\&quot; quá mạnh để kiểm soát!</string>
     <string name="Mob_CantDoIt">Tôi không thể làm được. Tôi chỉ có đôi bàn chân nhỏ.</string>
-    <string name="Mob_Desc">Mô tả thực sự sẽ sớm xuất hiện!</string>
     <string name="Mob_Died">Bạn nghe thấy thứ gì đó đã chết ở phía xa</string>
     <string name="Mob_FollowMe">Đi theo bạn!</string>
     <string name="Mob_GoingTo">Đang đi rồi!</string>

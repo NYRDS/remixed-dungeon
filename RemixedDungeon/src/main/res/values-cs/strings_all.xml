@@ -239,7 +239,6 @@
     <string name="FriedFish_Taste">Chutné!</string>
     <string name="FrostArrow_Info">Můžeš cítit mrazící auru vyzařující z hrotu šípu.</string>
     <string name="FrostArrow_Name">zmrazující šíp</string>
-    <string name="FrostBuff_Name">Zmrazený</string>
     <string name="FrozenCarpaccio_Info">Je to kus mraženého syrového masa. Jediný způsob jak ho jíst je z něj řezat slabé proužky. A takhle je to překvapivě dobré. </string>
     <string name="FrozenCarpaccio_Info1">Vidíš jak ti ruce mizí před očima!</string>
     <string name="FrozenCarpaccio_Info2">Cítíš jak ti tvrdne kůže!</string>
@@ -963,7 +962,6 @@
     <string name="town_deco_fireplace_name">Krb</string>
     <string name="town_deco_firewood_name">Dřevo</string>
     <string name="town_deco_floor_name">Patro</string>
-    <string name="town_deco_grandclock_desc">Starý, ale stále fungující mechanismus.</string>
     <string name="town_deco_grandclock_name">Hodiny</string>
     <string name="town_deco_grave_name">Hrob</string>
     <string name="town_deco_hay_name">Sláma</string>

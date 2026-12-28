@@ -1,7 +1,6 @@
 <resources>
     <string name="AboutScene_Txt_Intro">Remixed Dungeon ni NYRDS ay batay sa Pixel Dungeon Source ni Watabou.</string>
     <string name="Bishop_not_interested">Alis</string>
-    <string name="Carcass_DissectResult_Many">Mula sa %1$s nakakakuha ka ng %2$d na aytem.</string>
     <string name="ChaosCrystal_Use">GAMITIN</string>
     <string name="ChaosHelmet_Info">Ang mala-dugong pulang salakot ay isang importanteng simbolo ng isang mandirigmang kaotiko.</string>
     <string name="ChaosHelmet_Name">Kaotikong Salakot</string>

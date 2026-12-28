@@ -2878,7 +2878,6 @@
     <string name="WndModSelect_AreYouSure">Usuwanie modyfikacji %s, Jesteś pewien?</string>
     <string name="WndModSelect_ReallyDelete">Na pewno usunąć? </string>
     <string name="WndModStack_AddMod">Dodaj mod…</string>
-    <string name="WndModStack_EmptyHint">Brak nałożonych modów. Dodaj jeden poniżej - wpis na górze ma pierwszeństwo przy nadpisywaniu tego samego pliku.</string>
     <string name="WndModsDisclaimer_install">Zainstaluj lokalną modyfikacje</string>
     <string name="WndModsDisclaimer_manage">Organizuj liste modyfikacji</string>
     <string name="WndModsDisclaimer_title">Mody</string>
