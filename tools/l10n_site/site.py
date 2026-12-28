@@ -360,14 +360,108 @@ def get_en_unit(store, key):
     return get_unit(store, key, "en")
 
 
+def source_key_of(store, key):
+    """The key whose English text is the source of this unit. An agreement
+    variant (Char_Hit_f, Char_Hit_m, ...) has no English sibling by design:
+    English marks no gender/person there and the base sentence serves every
+    subject, so the base key is its source."""
+    k = get_key_row(store, key)
+    if k and k["family"] == "agreement_variant":
+        return k["base"] or nlg_keys.agreement_base(key)
+    return key
+
+
 def unit_en_text(store, key, _depth=0):
     """The resolved EN text of a key: a whole-value alias (@string/Base) is
     the mechanism for agreement variants, not a sentence - it resolves to the
     base's EN text so structure and budget checks, the work queue and the
-    unit pages all show the real sentence (bd njhw)."""
+    unit pages all show the real sentence (bd njhw). An agreement variant
+    takes its reference from the base key even when English has no row for
+    the variant itself."""
+    sk = source_key_of(store, key)
+    if sk != key and _depth < 4:
+        base_text = unit_en_text(store, sk, _depth + 1)
+        if base_text is not None:
+            return base_text
     u = get_en_unit(store, key)
     raw = text_of(store, u["accepted"]) if u and u["accepted"] else None
     return resolve_en_alias(store, raw, _depth)
+
+
+def agreement_source_blocked(store, key):
+    """Whether an agreement variant lacks a usable source. Its source is the
+    base key's English sentence, never the variant key's own EN row (which
+    English does not carry)."""
+    sk = source_key_of(store, key)
+    su = get_en_unit(store, sk)
+    if su is None or su["accepted"] is None or su["status"] == "absent":
+        return True
+    return not (unit_en_text(store, key) or "").strip()
+
+
+def source_en_variant_hash(conn, key):
+    """The accepted EN variant hash this unit's source currently points at:
+    for an agreement variant the base key's EN revision, otherwise its own
+    EN revision. None when the source is absent or empty."""
+    r = conn.execute("SELECT family, base FROM keys WHERE id=?", (key,)).fetchone()
+    src = key
+    if r is not None and r["family"] == "agreement_variant":
+        src = r["base"] or nlg_keys.agreement_base(key)
+    en = conn.execute("SELECT accepted, status FROM units WHERE key=? AND lang='en'",
+                      (src,)).fetchone()
+    if en is not None and en["accepted"] and en["status"] != "absent":
+        return en["accepted"]
+    return None
+
+
+GENDER_SUBJECT_WORD = {"m": "masculine", "f": "feminine", "n": "neuter"}
+
+
+def agreement_role_phrase(key):
+    suffixes = nlg_keys.agreement_suffix(key)
+    parts = []
+    if "p2" in suffixes:
+        parts.append("a second-person subject (the hero)")
+    if "pl" in suffixes:
+        parts.append("a plural subject")
+    genders = [GENDER_SUBJECT_WORD[s] for s in suffixes if s in GENDER_SUBJECT_WORD]
+    if genders:
+        parts.append("a " + "/".join(genders) + " subject")
+    return " and ".join(parts) or "the subject"
+
+
+def locale_display_name(store, lang):
+    r = store.q1("SELECT name FROM locales WHERE code=?", lang)
+    return r["name"] if r and r["name"] else lang
+
+
+def agreement_source_note(store, lang, key):
+    """Why the base English sentence is the reference for an agreement
+    variant and why this locale needs its additional form."""
+    suffixes = nlg_keys.agreement_suffix(key)
+    role = agreement_role_phrase(key)
+    lname = locale_display_name(store, lang) if lang else ""
+    if any(s in GENDER_SUBJECT_WORD for s in suffixes):
+        if lang == "en":
+            return ("English marks no gender on the past-tense subject, so "
+                    "one base sentence serves every subject; languages whose "
+                    "grammar agrees the verb add gender forms of their own.")
+        return (f"English marks no gender on the past-tense subject, so the "
+                f"base sentence is the reference for every subject. {lname} "
+                f"needs this separate form because the verb agrees with {role}.")
+    if "p2" in suffixes:
+        if lang == "en":
+            return ("English does not change this sentence for a second-person "
+                    "subject, so the base sentence serves every subject.")
+        return (f"English does not change this sentence for a second-person "
+                f"subject, so the base sentence is the reference. {lname} "
+                f"needs this separate form because it conjugates the verb for "
+                f"{role}.")
+    if lang == "en":
+        return ("English has no separate form here; the base sentence serves "
+                "every subject.")
+    return (f"English marks no such agreement and uses the base sentence for "
+            f"every subject; {lname} needs this separate form for {role}.")
 
 
 def resolve_en_alias(store, raw, _depth=0):
@@ -580,9 +674,15 @@ def accept_variant(conn, store, key, lang, variant_hash, rule, actor):
     v = store.q1("SELECT * FROM variants WHERE hash=?", variant_hash)
     if v is None:
         raise ApiError(404, "no_variant", "no such variant")
-    conn.execute("UPDATE units SET accepted=?, status='accepted', stale_since=NULL,"
-                 " state_ts=? WHERE key=? AND lang=?",
-                 (variant_hash, now(), key, lang))
+    if lang != "en":
+        conn.execute(
+            "UPDATE units SET accepted=?, status='accepted', stale_since=NULL,"
+            " state_ts=?, en_source=? WHERE key=? AND lang=?",
+            (variant_hash, now(), source_en_variant_hash(conn, key), key, lang))
+    else:
+        conn.execute("UPDATE units SET accepted=?, status='accepted', stale_since=NULL,"
+                     " state_ts=? WHERE key=? AND lang=?",
+                     (variant_hash, now(), key, lang))
     record_event(conn, "acceptance", key, lang, actor,
                  {"variant": variant_hash, "rule": rule,
                   "author": v["author"], "prev": prev["accepted"] if prev else None})
@@ -642,12 +742,19 @@ def do_propose(store, params, ident, ip):
         raise ApiError(403, "read_only",
                        "this key's EN entry is an alias (@string/...) - it "
                        "resolves at build time and is read-only")
-    # an empty EN source blocks the unit (bd bw0k): nothing to translate from
-    if lang != "en" and (en_u_row is None or en_u_row["accepted"] is None or
-                         not (en_text_raw(store, key) or "").strip()):
-        raise ApiError(409, "blocked_by_source",
-                       "the English source of this key is empty - the unit "
-                       "is out of every queue until the source exists")
+    # an empty EN source blocks the unit (bd bw0k): nothing to translate from.
+    # An agreement variant's source is the base sentence - English has no
+    # gender/person variant row of its own to wait for.
+    if lang != "en":
+        if fam == "agreement_variant":
+            blocked_src = agreement_source_blocked(store, key)
+        else:
+            blocked_src = (en_u_row is None or en_u_row["accepted"] is None or
+                           not (en_text_raw(store, key) or "").strip())
+        if blocked_src:
+            raise ApiError(409, "blocked_by_source",
+                           "the English source of this key is empty - the unit "
+                           "is out of every queue until the source exists")
     mode = params.get("mode") or None
     if mode not in (None, "stored_form", "agreement"):
         raise ApiError(400, "bad_mode", "mode is stored_form|agreement")
@@ -658,13 +765,10 @@ def do_propose(store, params, ident, ip):
 
     request_rate("propose", ident, ip, dry=dry_run)
 
-    # EN snapshot for the checks: the accepted EN variant per key
-    en_values = {}
-    for r in store.q("SELECT u.key AS k, t.body AS b FROM units u"
-                     " JOIN variants v ON v.hash=u.accepted"
-                     " JOIN texts t ON t.hash=v.text_hash"
-                     " WHERE u.lang='en' AND u.accepted IS NOT NULL"):
-        en_values[r["k"]] = r["b"]
+    # EN snapshot for the checks: the accepted EN variant per key; an
+    # agreement variant's variant row resolves to its base sentence even
+    # when English carries no row for the variant itself
+    en_values = en_snapshot(store)
     texts = {}
     for r in store.q("SELECT u.key AS k, t.body AS b FROM units u"
                      " JOIN variants v ON v.hash=u.accepted"
@@ -770,7 +874,7 @@ def do_propose(store, params, ident, ip):
         conn.execute("INSERT OR IGNORE INTO units(key,lang,accepted,status,"
                      "stale_since,en_source,state_ts) VALUES(?,?,NULL,'missing',"
                      "NULL,?,?)", (key, lang,
-                                  en_variant_hash(store_conn(conn), key), now()))
+                                  source_en_variant_hash(conn, key), now()))
         conn.execute("INSERT OR IGNORE INTO spell_queue(variant,state,ts) "
                      "VALUES(?,'pending',?)", (vh, now()))
         if covered:
@@ -1579,9 +1683,9 @@ def do_source_sync(store, params, ident):
         new_en = files.get("en", {})
         for key, text in new_en.items():
             fam_row = conn.execute("SELECT family FROM keys WHERE id=?", (key,)).fetchone()
+            fam = fam_row["family"] if fam_row is not None else classify_fresh(key, text)
             if fam_row is None:
                 # a brand-new key: missing units in all other locales
-                fam = classify_fresh(key, text)
                 conn.execute("INSERT INTO keys VALUES(?,?,?,?,?,?,?,?)",
                              (key, fam, checks.surface_of(key, text), None, 0,
                               "derived", None, nlg_keys.FAMILY_HELP.get(fam, "")))
@@ -1609,24 +1713,37 @@ def do_source_sync(store, params, ident):
                 search_unit_sync(conn, key, "en")
                 if key in old_en:
                     changed_en.append(key)
-                    # its translations become stale (bd 3w6j.3): still accepted
-                    # and shipped, flagged, with the source diff shown
-                    cur = conn.execute(
-                        "SELECT count(*) FROM units WHERE key=? AND lang!='en' "
-                        "AND accepted IS NOT NULL", (key,)).fetchone()[0]
-                    conn.execute(
-                        "UPDATE units SET status='stale', stale_since=? "
-                        "WHERE key=? AND lang!='en' AND status='accepted'",
-                        (t, key))
-                    stale_marked += cur
-                    # the authors of the stale translations hear about it
-                    for sr in conn.execute(
-                            "SELECT lang, accepted FROM units WHERE key=? AND lang!='en' "
-                            "AND status='stale' AND stale_since=?", (key, t)).fetchall():
-                        record_event(conn, "moderation", key, sr["lang"], "sync",
-                                     {"action": "stale", "variant": sr["accepted"],
-                                      "reason": "the English source changed"},
-                                     addressee=variant_author(conn, sr["accepted"]))
+                    # Its translations become stale (bd 3w6j.3). A change to
+                    # an agreement-variant EN row (alias spelling, or its
+                    # removal) is not a source change: English never needs
+                    # that row, the base sentence is the variant's source.
+                    # A change to the base sentence stales its own units AND
+                    # every agreement variant derived from it.
+                    if fam != "agreement_variant":
+                        target_keys = [key] + [
+                            r["id"] for r in conn.execute(
+                                "SELECT id FROM keys WHERE family='agreement_variant'"
+                                " AND base=?", (key,)).fetchall()]
+                        for tk in target_keys:
+                            rows = conn.execute(
+                                "SELECT lang, accepted FROM units WHERE key=?"
+                                " AND lang!='en' AND status='accepted'"
+                                " AND accepted IS NOT NULL", (tk,)).fetchall()
+                            if not rows:
+                                continue
+                            conn.execute(
+                                "UPDATE units SET status='stale', stale_since=? "
+                                "WHERE key=? AND lang!='en' AND status='accepted'"
+                                " AND accepted IS NOT NULL", (t, tk))
+                            stale_marked += len(rows)
+                            # the authors of the stale translations hear about it
+                            for sr in rows:
+                                record_event(conn, "moderation", tk, sr["lang"], "sync",
+                                             {"action": "stale",
+                                              "variant": sr["accepted"],
+                                              "reason": "the English source changed"},
+                                             addressee=variant_author(
+                                                 conn, sr["accepted"]))
         if full_snapshot:
             for key in old_en:
                 if key not in new_en:
@@ -1662,15 +1779,37 @@ def do_source_sync(store, params, ident):
                          {"diverged_units": diverged, "commit": commit,
                           "diverged_keys": diverged_keys,
                           "diverged_keys_truncated": diverged > len(diverged_keys)})
+        # self-healing: a stale unit whose recorded source revision matches
+        # the current effective source again (an English change reverted, or
+        # an agreement variant whose base never actually changed) is accepted
+        # again. The source of an agreement variant is its base, not any
+        # English row named after the variant.
+        stale_cleared = 0
+        for r in conn.execute(
+                "SELECT key, lang, en_source FROM units WHERE lang!='en'"
+                " AND status='stale' AND accepted IS NOT NULL").fetchall():
+            cur_src = source_en_variant_hash(conn, r["key"])
+            if cur_src and r["en_source"] and cur_src == r["en_source"]:
+                conn.execute(
+                    "UPDATE units SET status='accepted', stale_since=NULL,"
+                    " state_ts=? WHERE key=? AND lang=?",
+                    (t, r["key"], r["lang"]))
+                stale_cleared += 1
+                record_event(conn, "moderation", r["key"], r["lang"], "sync",
+                             {"action": "unstale",
+                              "reason": "the English source matches the "
+                                        "accepted revision again"})
         conn.execute("INSERT INTO meta(key,value) VALUES('pinned_commit',?) "
                      "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (commit,))
         record_event(conn, "source_sync", None, None, ident["name"] if ident else "sync",
                      {"commit": commit, "changed_en": len(changed_en),
                       "new": len(new_keys), "removed": len(removed),
-                      "stale_marked": stale_marked})
+                      "stale_marked": stale_marked,
+                      "stale_cleared": stale_cleared})
     return {"synced": True, "commit": commit, "changed_en": len(changed_en),
             "new_keys": len(new_keys), "removed": len(removed),
-            "stale_marked": stale_marked, "git_diverged_units": diverged,
+            "stale_marked": stale_marked, "stale_cleared": stale_cleared,
+            "git_diverged_units": diverged,
             "git_diverged_keys": diverged_keys}
 
 
@@ -1988,14 +2127,38 @@ def serve_sprite(store, params):
     return row["png"], "image/png"
 
 
+def usage_rows_for_unit(store, key, limit=200):
+    """Usage rows for a unit: its own call sites, or - for a composite key
+    such as an agreement variant, which the game assembles from its base at
+    runtime - the base key's call sites. Returns (rows, inherited_from)."""
+    rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file, line LIMIT ?",
+                   key, limit)
+    inherited_from = None
+    if not rows:
+        sk = source_key_of(store, key)
+        if sk != key:
+            rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file, line LIMIT ?",
+                           sk, limit)
+            if rows:
+                inherited_from = sk
+    return rows, inherited_from
+
+
 def usage_block(store, key):
     """The "usage in the game" list of the unit page: every call site with
     its surrounding lines, the entity conventions behind keys no text scan
     sees, and an honest line for a key nothing references."""
-    rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file, line LIMIT 200", key)
+    rows, inherited_from = usage_rows_for_unit(store, key, 200)
     if not rows:
         return ('<li class=dim>no reference found in the game\'s code - unused, '
                 'or assembled at runtime in a way the index does not know</li>'), 0
+    inherited_note = ""
+    if inherited_from:
+        inherited_note = (
+            f'<li class=dim>this key is assembled at runtime from the base '
+            f'<a href=/unit?key={quote(inherited_from)}><code>{esc(inherited_from)}</code></a> '
+            f'(chosen by the subject\'s grammar) - the call sites below are '
+            f'the base key\'s.</li>')
     order = {"java": 0, "lua": 0, "res": 0, "json": 0, "array": 1, "convention": 2,
              "definition": 3}
     rows = sorted(rows, key=lambda r: (order.get(r["kind"], 9), r["file"], r["line"]))
@@ -2040,7 +2203,7 @@ def usage_block(store, key):
         shown += 1
     if total > shown:
         out.append(f'<li class=dim>+{total - shown} more sites in the index</li>')
-    return "".join(out), total
+    return inherited_note + "".join(out), total
 
 
 # ------------------------------------------------------- in-game pictures (snap-4bq)
@@ -2240,6 +2403,26 @@ def do_work(store, params):
                                 include=params.get("include", ""))
     where = ["k.id NOT IN (SELECT id FROM keys WHERE family IN "
              "('gender_token','legacy_array','plural_family'))"]
+    # Agreement variants take their English source from the base sentence,
+    # not from an English row named like the variant. Blocked units (an
+    # empty or removed EN source) stay out of every queue (bd bw0k); an
+    # agreement variant whose base is present is not blocked.
+    src_key_sql = ("CASE WHEN k.family='agreement_variant' "
+                   "THEN COALESCE(k.base, u.key) ELSE u.key END")
+    blocked_sql = (
+        "(CASE WHEN k.family='agreement_variant' THEN NOT EXISTS ("
+        "SELECT 1 FROM units su JOIN variants sv ON sv.hash=su.accepted"
+        " JOIN texts st ON st.hash=sv.text_hash"
+        " WHERE su.lang='en' AND su.status!='absent'"
+        " AND su.key=COALESCE(k.base, u.key)"
+        " AND trim(COALESCE(st.body,''))!='') ELSE EXISTS ("
+        "SELECT 1 FROM units eu2"
+        " LEFT JOIN variants ev2 ON ev2.hash=eu2.accepted"
+        " LEFT JOIN texts et2 ON et2.hash=ev2.text_hash"
+        " WHERE eu2.lang='en' AND eu2.key=u.key"
+        " AND (eu2.accepted IS NULL OR eu2.status='absent'"
+        " OR trim(COALESCE(et2.body,''))='')) END)")
+    where.append("NOT " + blocked_sql)
     args = []
     if ref:
         where.append("u.lang=?")
@@ -2269,19 +2452,21 @@ def do_work(store, params):
         where.append("EXISTS(SELECT 1 FROM variants pv WHERE pv.key=u.key"
                      " AND pv.lang=u.lang AND pv.status='proposed')")
     if key_filter:
-        where.append("(u.key LIKE ? OR EXISTS(SELECT 1 FROM texts te"
-                     " JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
-                     "  WHERE x.key=u.key AND x.lang='en')"
-                     " WHERE te.hash=ve.text_hash AND te.body LIKE ?))")
+        where.append(
+            "(u.key LIKE ? OR EXISTS(SELECT 1 FROM variants kv"
+            " JOIN texts kt ON kt.hash=kv.text_hash"
+            " WHERE kv.hash=(SELECT x.accepted FROM units x"
+            "  WHERE x.lang='en' AND x.key=" + src_key_sql + ")"
+            " AND kt.body LIKE ?))")
         args.extend([f"%{key_filter}%", f"%{key_filter}%"])
     order = ("CASE k.surface WHEN 'button' THEN 0 WHEN 'tab' THEN 1 "
              "WHEN 'title' THEN 2 WHEN 'label' THEN 3 WHEN 'log' THEN 4 "
              "ELSE 5 END, k.id")
     sql = ("SELECT u.key, u.status, k.family, k.surface, k.budget_limit,"
-           " ve.text_hash AS en_th, vr.text_hash AS ref_th"
+           " k.base AS base, ve.text_hash AS en_th, vr.text_hash AS ref_th"
            " FROM units u JOIN keys k ON k.id=u.key"
-           " LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
-           "   WHERE x.key=u.key AND x.lang='en')"
+           " LEFT JOIN units eu ON eu.lang='en' AND eu.key=" + src_key_sql +
+           " LEFT JOIN variants ve ON ve.hash=eu.accepted"
            " LEFT JOIN variants vr ON vr.hash=(SELECT r.accepted FROM units r"
            "   WHERE r.key=u.key AND r.lang=?)"
            f" WHERE {' AND '.join(where)} ORDER BY {order} LIMIT ? OFFSET ?")
@@ -2318,11 +2503,16 @@ def do_work(store, params):
         if r["key"] in amap:
             en = amap[r["key"]]
         reft = body_of(r["ref_th"])
-        out.append({"key": r["key"], "status": r["status"], "family": r["family"],
-                    "surface": r["surface"], "en": en,
-                    "en_width": wf(en or "", "en"),
-                    "pending": pend_map.get(r["key"], 0),
-                    "ref": {refq: reft} if reft else {}})
+        item = {"key": r["key"], "status": r["status"], "family": r["family"],
+                "surface": r["surface"], "en": en,
+                "en_width": wf(en or "", "en"),
+                "pending": pend_map.get(r["key"], 0),
+                "ref": {refq: reft} if reft else {}}
+        if r["family"] == "agreement_variant":
+            item["en_source_key"] = (r["base"] or
+                                     nlg_keys.agreement_base(r["key"]))
+            item["en_explanation"] = agreement_source_note(store, lang, r["key"])
+        out.append(item)
     return {"lang": lang, "status": status, "ref": ref or None,
             "count": len(out), "total": total,
             "with_pending": with_pending_row["n"] if with_pending_row else 0,
@@ -2345,12 +2535,14 @@ def work_over_budget(store, lang, limit, offset, ref=None, include=None):
     ob, en_over = [], []
     for r2 in store.q(
             "SELECT u.key, u.status, k.family, k.surface, k.budget_limit,"
-            " t.body AS cur, te.body AS en_raw"
+            " k.base AS base, t.body AS cur, te.body AS en_raw"
             " FROM units u JOIN keys k ON k.id=u.key"
             " LEFT JOIN variants v2 ON v2.hash=u.accepted"
             " LEFT JOIN texts t ON t.hash=v2.text_hash"
-            " LEFT JOIN variants ve ON ve.hash=(SELECT x.accepted FROM units x"
-            "   WHERE x.key=u.key AND x.lang='en')"
+            " LEFT JOIN units eu ON eu.lang='en' AND eu.key="
+            "  CASE WHEN k.family='agreement_variant'"
+            "   THEN COALESCE(k.base, u.key) ELSE u.key END"
+            " LEFT JOIN variants ve ON ve.hash=eu.accepted"
             " LEFT JOIN texts te ON te.hash=ve.text_hash"
             " WHERE u.lang=? AND u.accepted IS NOT NULL AND k.budget_limit IS NOT NULL"
             " ORDER BY " + order, lang):
@@ -2857,10 +3049,13 @@ def page_work(store, params):
             pend = (f" <span class=warn title='a proposal waits in the "
                     f"moderation queue - check it before doing the same "
                     f"work'>{u['pending']} pending</span>")
+        en_cell = f"<span class=en>{en}</span>"
+        if u.get("en_explanation"):
+            en_cell += (f"<br><span class=dim>{esc(u['en_explanation'])}</span>")
         rows += (f"<tr><td><a href=/unit?key={quote(u['key'])}&lang={lang}&ref={ref}>"
                  f"<code>{esc(u['key'])}</code></a><br><span class=rt>{esc(u['surface'])} "
                  f"{family_link(u['family'])} {width}{en_over}{pend}</span></td>"
-                 f"<td><span class=en>{en}</span></td>"
+                 f"<td>{en_cell}</td>"
                  f"<td{(' class=loc-text' if lang in RTL_LOCALES else '')}>{rf}</td>"
                  f"<td><span class=rt>{esc(u['status'])}</span></td></tr>")
     filters = (f"<form class=filters method=get action=/work>lang <input name=lang size=4 value={esc(lang)}> "
@@ -3444,11 +3639,21 @@ the Submit button appears below.
     stale_note = ""
     if u and u["status"] == "stale" and u["stale_since"]:
         stale_note = f"<p class=warn>stale since {esc(time.strftime('%Y-%m-%d', time.gmtime(u['stale_since'])))} - the English source changed after this translation was accepted; it still ships.</p>"
+    if fam == "agreement_variant":
+        blocked_by_source = agreement_source_blocked(store, key)
+    else:
+        blocked_by_source = bool(
+            en_u and (en_u["accepted"] is None or en_u["status"] == "absent")) \
+            or (en_text is not None and en_text.strip() == "")
     blocked_note = ""
-    if en_u and (en_u["accepted"] is None or not (en_text or "").strip()):
+    if blocked_by_source:
         blocked_note = ('<p class=warn>the English source of this key is empty '
                         '- the unit is blocked_by_source and out of every '
                         'queue until the source exists.</p>')
+    agreement_html = ""
+    if fam == "agreement_variant":
+        agreement_html = ("<br><span class=dim>" +
+                          esc(agreement_source_note(store, lang, key)) + "</span>")
     covered_note = ""
     if u and u["status"] == "covered":
         why = ""
@@ -3495,7 +3700,7 @@ the Submit button appears below.
 {notes}{help_html}{stale_note}{blocked_note}{covered_note}
 <h2>source and reference</h2>
 <table class=src>
-<tr><th>en (source)</th><td><span class=en>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}</td></tr>
+<tr><th>en (source)</th><td><span class=en>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}{agreement_html}</td></tr>
 {ref_blocks}
 </table>
 <h2>usage in the game{f' ({usage_n})' if usage_n else ''}</h2>
@@ -3526,25 +3731,19 @@ the Submit button appears below.
 
 # ---------------------------------------------------------------- snapshots
 def en_snapshot(store):
-    return {r["k"]: r["b"] for r in store.q(
+    out = {r["k"]: r["b"] for r in store.q(
         "SELECT u.key AS k, t.body AS b FROM units u"
         " JOIN variants v2 ON v2.hash=u.accepted JOIN texts t ON t.hash=v2.text_hash"
         " WHERE u.lang='en' AND u.accepted IS NOT NULL")}
-
-
-def locale_snapshot(store, lang):
-    return {r["k"]: r["b"] for r in store.q(
-        "SELECT u.key AS k, t.body AS b FROM units u"
-        " JOIN variants v2 ON v2.hash=u.accepted JOIN texts t ON t.hash=v2.text_hash"
-        " WHERE u.lang=? AND u.accepted IS NOT NULL", lang)}
-
-
-# ---------------------------------------------------------------- snapshots
-def en_snapshot(store):
-    return {r["k"]: r["b"] for r in store.q(
-        "SELECT u.key AS k, t.body AS b FROM units u"
-        " JOIN variants v2 ON v2.hash=u.accepted JOIN texts t ON t.hash=v2.text_hash"
-        " WHERE u.lang='en' AND u.accepted IS NOT NULL")}
+    # English does not carry an agreement variant row (the base serves every
+    # subject): expose the derived base sentence to the validator under the
+    # variant key so its slots and width are checked against the reference
+    for r in store.q("SELECT id FROM keys WHERE family='agreement_variant'"):
+        if r["id"] not in out:
+            t = unit_en_text(store, r["id"])
+            if t is not None:
+                out[r["id"]] = t
+    return out
 
 
 def locale_snapshot(store, lang):
@@ -5137,17 +5336,29 @@ def do_unit_api(store, params):
     carried = (nlg_keys.applicable(lang, key)
                if k["family"] == "agreement_variant" else None)
     # an empty or removed EN source blocks the unit (bd bw0k): out of every
-    # queue; a removed key keeps its last accepted variant but is 'absent'
-    blocked_by_source = bool(en_u and (en_u["accepted"] is None or
-                                       en_u["status"] == "absent")) or \
-        (en_text is not None and en_text.strip() == "")
-    usage = [dict(file=r["file"], line=r["line"], snippet=r["snippet"],
-                  kind=r["kind"] or "java",
-                  ctx=json.loads(r["ctx"]) if r["ctx"] else None,
-                  url=(f"{SOURCE_REPO}/blob/{usage_commit(store)}/{r['file']}#L{r['line']}"
-                       if usage_commit(store) else None))
-             for r in store.q("SELECT * FROM usage WHERE key=? "
-                              "ORDER BY file, line LIMIT 50", key)]
+    # queue; a removed key keeps its last accepted variant but is 'absent'.
+    # Agreement variants derive their source from the base English sentence.
+    src_key = source_key_of(store, key)
+    src_u = get_en_unit(store, src_key)
+    source_explanation = None
+    if k["family"] == "agreement_variant":
+        blocked_by_source = agreement_source_blocked(store, key)
+        source_explanation = agreement_source_note(store, lang, key)
+    else:
+        blocked_by_source = bool(en_u and (en_u["accepted"] is None or
+                                           en_u["status"] == "absent")) or \
+            (en_text is not None and en_text.strip() == "")
+    usage_src_rows, usage_inherited = usage_rows_for_unit(store, key, 50)
+    usage = []
+    for r in usage_src_rows:
+        urow = dict(file=r["file"], line=r["line"], snippet=r["snippet"],
+                    kind=r["kind"] or "java",
+                    ctx=json.loads(r["ctx"]) if r["ctx"] else None,
+                    url=(f"{SOURCE_REPO}/blob/{usage_commit(store)}/{r['file']}#L{r['line']}"
+                         if usage_commit(store) else None))
+        if usage_inherited:
+            urow["via_key"] = usage_inherited
+        usage.append(urow)
     variants = []
     for v in variants_of(store, key, lang):
         variants.append({"hash": v["hash"], "text": v["body"], "author": v["author"],
@@ -5201,9 +5412,18 @@ def do_unit_api(store, params):
         "carried": carried,
         "context": key_context(key, k["family"], budget[0]),
         "blocked_by_source": blocked_by_source,
+        "usage_inherited_from": usage_inherited,
         "status": u["status"] if u else "missing",
         "stale_since": u["stale_since"] if u else None,
-        "en": {"text": en_text, "raw": en_raw, "status": en_u["status"] if en_u else None,
+        "en": {"text": en_text, "raw": en_raw,
+               "status": ((src_u["status"] if src_u else None)
+                          if src_key != key else
+                          (en_u["status"] if en_u else None)),
+               "own_status": en_u["status"] if en_u else None,
+               "source_key": src_key,
+               "source_status": src_u["status"] if src_u else None,
+               "derived": src_key != key,
+               "explanation": source_explanation,
                "history": len(store.q("SELECT hash FROM variants WHERE key=? AND lang='en'", key))},
         "ref": {rl: {"text": locale_text(store, rl, key),
                      "status": (get_unit(store, key, rl) or {"status": "missing"})["status"]}

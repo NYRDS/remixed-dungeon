@@ -696,7 +696,30 @@ def main():
             "budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
             (key, family, surface, limit, 1 if hard else 0, origin,
              base, nlg_keys.FAMILY_HELP.get(family, "")))
-    q(f"keys: {len(en_values)}")
+    # Agreement variants are carried by the gendered locales; English no
+    # longer lists them (the base sentence serves every subject). Give the
+    # locale-only variant keys their keys row so the site can resolve their
+    # base source and show them in queues and unit pages.
+    seen_keys = set(en_values)
+    for _lang, vals in values.items():
+        if _lang == "en":
+            continue
+        for key in vals:
+            if key in seen_keys:
+                continue
+            family = nlg_keys.classify(key, en_values)
+            if family != "agreement_variant":
+                continue
+            base = nlg_keys.agreement_base(key)
+            surface, limit, hard, origin = checks.budget_for(
+                key, en_values.get(base, ""), declared_budget_of(declared.get(key)))
+            conn.execute(
+                "INSERT OR IGNORE INTO keys(id,family,surface,budget_limit,"
+                "budget_hard,budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
+                (key, family, surface, limit, 1 if hard else 0, origin, base,
+                 nlg_keys.FAMILY_HELP.get(family, "")))
+            seen_keys.add(key)
+    q(f"keys: {len(seen_keys)}")
 
     # ---- char widths ----
     widths = font_widths.build_font_widths(args.repo)
@@ -818,13 +841,19 @@ def main():
                     (key, lang, None, status, None,
                      vid("en", key, en_values[key]), t))
 
-    # every unit's source is the EN accepted variant hash it translates.
-    # Nothing is stale at import (the state was consistent at the pinned
-    # commit); a later source sync that changes EN marks its translations
-    # stale (see site.py source_sync, bd 3w6j.3).
+    # Every unit's source is the EN accepted variant hash it translates:
+    # an agreement variant's source is its base key's EN revision (English
+    # has no variant row of its own). Nothing is stale at import (the state
+    # was consistent at the pinned commit); a later source sync that changes
+    # EN marks its translations stale (see site.py source_sync, bd 3w6j.3).
     conn.execute(
-        "UPDATE units SET en_source=(SELECT u2.accepted FROM units u2 "
-        "WHERE u2.key=units.key AND u2.lang='en') WHERE lang!='en'")
+        "UPDATE units SET en_source=("
+        "SELECT u2.accepted FROM units u2 WHERE u2.lang='en' AND u2.key="
+        " CASE WHEN EXISTS(SELECT 1 FROM keys k WHERE k.id=units.key"
+        "                  AND k.family='agreement_variant')"
+        " THEN COALESCE((SELECT k.base FROM keys k WHERE k.id=units.key),"
+        "               units.key)"
+        " ELSE units.key END) WHERE lang!='en'")
 
     # ---- usage index ----
     if not args.no_usage:

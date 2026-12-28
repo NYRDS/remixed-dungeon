@@ -2055,6 +2055,124 @@ def main():
         check("import validation: clean git text keeps report null",
               good is not None and good["report"] is None, good and good["report"])
 
+        # ---- composite agreement variants: base English as the reference ----
+        # an agreement variant's source is the base sentence; English never
+        # needs a Char_*_[mfn] row of its own. The unit must survive the
+        # removal of that row, show the base English with an explanation,
+        # inherit the base key's usage sites, and stale with the base while
+        # self-healing when the base returns.
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_f", "lang": "ru"})
+        u0 = json.loads(body)
+        if (u0.get("accepted") or {}).get("text") != "{0} ударила {1:obj}":
+            st, _, body = get(port, "/api/propose", {
+                "key": "Char_Hit_f", "lang": "ru",
+                "text": "{0} ударила {1:obj}", "mode": "agreement",
+                "kind": "edit", "token": vetted_token})
+            check("agreement variant accepted for the source test",
+                  st == 200, body[:200])
+        # give the base key a call site the variant can borrow
+        cdb_use = sq4.connect(db)
+        cdb_use.execute(
+            "INSERT OR REPLACE INTO usage(key,file,line,snippet,kind,ctx) "
+            "VALUES(?,?,?,?,?,?)",
+            ("Char_Hit", "RemixedDungeon/src/main/java/Game.java", 4,
+             "TXT(R.string.Char_Hit);", "java", None))
+        cdb_use.commit()
+        cdb_use.close()
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_f", "lang": "ru"})
+        u1 = json.loads(body)
+        check("agreement variant shows base English as reference",
+              st == 200 and u1["en"]["text"] == "{0} hit {1:obj}"
+              and u1["en"].get("derived") is True
+              and u1["en"].get("source_key") == "Char_Hit"
+              and u1.get("blocked_by_source") is False
+              and "gender" in (u1["en"].get("explanation") or "")
+              and "Russian" in (u1["en"].get("explanation") or ""),
+              json.dumps(u1.get("en"))[:400])
+        st, _, body = get(port, "/unit", {"key": "Char_Hit_f", "lang": "ru"})
+        check("agreement variant page explains why the form is needed",
+              st == 200 and "{0} hit {1:obj}" in body
+              and "English marks no gender" in body
+              and "the verb agrees with a feminine subject" in body, body[:200])
+        check("agreement variant inherits the base key's usage sites",
+              u1.get("usage") and all(x.get("via_key") == "Char_Hit"
+                                      for x in u1["usage"])
+              and u1.get("usage_inherited_from") == "Char_Hit",
+              json.dumps(u1.get("usage"))[:300])
+        check("agreement variant page shows the inherited call site",
+              "assembled at runtime from the base" in body
+              and "TXT(R.string.Char_Hit);" in body,
+              "no inherited usage note")
+
+        # remove the EN variant rows from a full snapshot (English no longer
+        # carries them); the Russian unit stays accepted and unblocked
+        st, _, body = get(port, "/api/export", {"lang": "en", "format": "json"})
+        en_state = json.loads(body)["strings"]
+        en_state.pop("Char_Hit_f", None)
+        en_state.pop("Char_Hit_m", None)
+        payload = base64.b64encode(gzip.compress(json.dumps(
+            {"commit": "c0ffee2", "locales": {"en": en_state},
+             "full": True}).encode())).decode()
+        st, _, body = get(port, "/api/source_sync", {
+            "payload": payload, "request_id": "s-agree-remove",
+            "token": maint_token})
+        r = json.loads(body)
+        check("source sync removes EN variant rows", r.get("synced") is True,
+              body[:200])
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_f", "lang": "ru"})
+        u2 = json.loads(body)
+        check("variant stays accepted after EN variant row removal",
+              u2["status"] == "accepted" and u2.get("blocked_by_source") is False
+              and u2["en"]["text"] == "{0} hit {1:obj}",
+              json.dumps(u2)[:300])
+        st, _, body = get(port, "/api/work", {"lang": "ru", "status": "stale"})
+        w_stale = json.loads(body)
+        check("removed EN variant row is not a stale entry",
+              all(x["key"] != "Char_Hit_f" for x in w_stale["units"]),
+              json.dumps(w_stale)[:200])
+        # validation still sees the base slots without the EN variant row
+        st, _, body = get(port, "/api/propose", {
+            "key": "Char_Hit_f", "lang": "ru", "text": "слот потерян",
+            "mode": "agreement", "dry_run": "1", "token": vetted_token})
+        check("derived base source still enforces the slots",
+              json.loads(body).get("verdict") == "refused", body[:200])
+
+        # a change to the BASE sentence stales its variants too; reverting
+        # the base self-heals them from the recorded source revision
+        en_state["Char_Hit"] = "{0} struck {1:obj}"
+        payload = base64.b64encode(gzip.compress(json.dumps(
+            {"commit": "c0ffee3", "locales": {"en": en_state},
+             "full": True}).encode())).decode()
+        st, _, body = get(port, "/api/source_sync", {
+            "payload": payload, "request_id": "s-agree-base",
+            "token": maint_token})
+        rb = json.loads(body)
+        check("base EN change stales the agreement variant",
+              rb.get("stale_marked", 0) >= 2, body[:200])
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_f", "lang": "ru"})
+        check("variant goes stale with its base",
+              json.loads(body)["status"] == "stale")
+        st, _, body = get(port, "/api/work", {"lang": "ru", "status": "stale"})
+        ws = json.loads(body)
+        frow = next((x for x in ws["units"] if x["key"] == "Char_Hit_f"), {})
+        check("stale queue shows base English with the explanation",
+              frow.get("en") == "{0} struck {1:obj}"
+              and frow.get("en_source_key") == "Char_Hit"
+              and "gender" in (frow.get("en_explanation") or ""),
+              json.dumps(frow)[:300])
+        en_state["Char_Hit"] = "{0} hit {1:obj}"
+        payload = base64.b64encode(gzip.compress(json.dumps(
+            {"commit": "c0ffee4", "locales": {"en": en_state},
+             "full": True}).encode())).decode()
+        st, _, body = get(port, "/api/source_sync", {
+            "payload": payload, "request_id": "s-agree-revert",
+            "token": maint_token})
+        rr = json.loads(body)
+        st, _, body = get(port, "/api/unit", {"key": "Char_Hit_f", "lang": "ru"})
+        check("reverting the base self-heals the variant",
+              rr.get("stale_cleared", 0) >= 2
+              and json.loads(body)["status"] == "accepted", body[:200])
+
     finally:
         if proc:
             proc.terminate()

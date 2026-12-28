@@ -89,8 +89,9 @@ def main():
             all_repo_keys.update(vals)
 
         keys_rows = conn.execute(
-            "SELECT id, family FROM keys ORDER BY id").fetchall()
+            "SELECT id, family, base FROM keys ORDER BY id").fetchall()
         fam_of = {r["id"]: r["family"] for r in keys_rows}
+        base_of = {r["id"]: r["base"] for r in keys_rows if r["base"]}
         live_keys = set(fam_of)
         # Locales also carry stored forms / agreement variants the EN file
         # does not list; units exist for them without a keys row.  Refresh
@@ -173,8 +174,13 @@ def main():
                     status = cur["status"]
                     stale_since = cur["stale_since"]
 
-                en_source = (build_db.sha(en_values.get(key, ""))
-                             if key in en_values else None)
+                if fam == "agreement_variant":
+                    src_key = base_of.get(key) or nlg_keys.agreement_base(key)
+                else:
+                    src_key = key
+                src_text = en_values.get(src_key)
+                en_source = (build_db.vid("en", src_key, src_text)
+                             if src_text else None)
                 if text:
                     h = build_db.vid(lang, key, text)
                     conn.execute("INSERT OR IGNORE INTO texts VALUES(?,?)",
