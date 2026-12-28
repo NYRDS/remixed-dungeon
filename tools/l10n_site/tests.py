@@ -2375,6 +2375,66 @@ def main():
               rr.get("stale_cleared", 0) >= 2
               and json.loads(body)["status"] == "accepted", body[:200])
 
+        # ---- mobile quick-translate mode (snap-bhh) ----
+        st, _, q_body = get(port, "/work", {"lang": "de", "status": "missing"})
+        check("quick: work page links to quick mode with filters",
+              st == 200 and "quick=1" in q_body
+              and "quick translate short plain strings" in q_body
+              and "lang=de" in q_body and "status=missing" in q_body,
+              q_body[:200])
+        # el still has Sample_Plain missing (plain, 16 chars, no slots)
+        st, _, q_card = get(port, "/work", {
+            "lang": "el", "status": "missing", "quick": "1",
+            "ref": "ru", "key": "Sample_Plain"})
+        check("quick: card shows EN, reference, budget and no-JS POST form",
+              st == 200 and "Sample_Plain" in q_card
+              and "A plain sentence." in q_card
+              and "reference: ru" in q_card
+              and 'lang="el" dir="ltr"' in q_card
+              and "name=action value=quick_check" in q_card
+              and "id=quick-translation" in q_card
+              and "enterkeyhint=done" in q_card
+              and "full unit page" in q_card
+              and "quick=1" in q_card,
+              q_card[:300])
+        st, _, q_empty = get(port, "/work", {
+            "lang": "el", "status": "missing", "quick": "1",
+            "family": "template"})
+        check("quick: template family is excluded with an explanation",
+              st == 200 and "No short plain strings left" in q_empty
+              and "id=quick-translation" not in q_empty, q_empty[:200])
+        st, _, q_chk = post_form(port, "/work", urllib.parse.urlencode({
+            "action": "quick_check", "lang": "el", "status": "missing",
+            "ref": "ru", "unit": "Sample_Plain",
+            "preview": "Απλή πρόταση."}))
+        check("quick: check POST renders preview and Submit form",
+              st == 200 and "Απλή πρόταση." in q_chk
+              and "passes clean" in q_chk
+              and "name=action value=quick_propose" in q_chk
+              and 'name=preview value="Απλή πρόταση."' in q_chk
+              and "type=password" in q_chk,
+              q_chk[:400])
+        st, hd_q, _ = post_form(port, "/work", urllib.parse.urlencode({
+            "action": "quick_propose", "lang": "el", "status": "missing",
+            "ref": "ru", "unit": "Sample_Plain",
+            "preview": "Απλή πρόταση.", "request_id": "quick-1",
+            "token": maint_token}))
+        loc_q = hd_q.get("Location", "")
+        check("quick: POST propose redirects with saved marker",
+              st == 303 and loc_q.startswith("/work?") and "quick=1" in loc_q
+              and "saved=Sample_Plain" in loc_q and "lang=el" in loc_q,
+              f"{st} {loc_q[:160]}")
+        st, _, q_after = get(port, loc_q if loc_q.startswith("/") else "/" + loc_q)
+        check("quick: saved message shown and next card opens",
+              st == 200 and "stored" in q_after and "Sample_Plain" in q_after
+              and "id=quick-translation" in q_after, q_after[:200])
+        st, _, u_q = get(port, "/api/unit", {
+            "key": "Sample_Plain", "lang": "el"})
+        uq = json.loads(u_q)
+        check("quick: submitted text is a variant of the unit",
+              any(v["text"] == "Απλή πρόταση." for v in uq.get("variants", [])),
+              json.dumps(uq.get("variants"))[:200])
+
     finally:
         if proc:
             proc.terminate()

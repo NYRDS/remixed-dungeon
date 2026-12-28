@@ -56,6 +56,8 @@ import key_class  # noqa: E402
 
 VERSION = "0.2.5"
 PAGE_SIZE = 50
+# mobile quick-translate queue: short plain strings only, no slots/placeholders
+QUICK_MAX_EN = 80
 DB_TIMEOUT = 30.0
 
 # the acceptance numbers (docs/l10n-site-design.md, Open points: first
@@ -3220,6 +3222,8 @@ def page_lang(store, lang, params):
 contested {r['contested']}, <span class=dim>covered {r.get('covered') or 0}</span>.</p>
 <ul class=queue>
 <li><a href=/work?lang={lang}&status=missing>work queue: missing</a></li>
+<li><a href=/work?lang={lang}&status=missing&quick=1>quick translate: short plain strings</a>
+ <span class=dim>(one at a time, phone-friendly)</span></li>
 <li><a href=/work?lang={lang}&status=stale>stale (the English source changed)</a></li>
 <li><a href=/work?lang={lang}&status=contested>contested</a></li>
 <li><a href=/work?lang={lang}&status=accepted&over_budget=1>over budget</a>
@@ -3235,8 +3239,279 @@ the kind of string - plain text, a sentence with slots, a grammatical form.</p>
     return page(f"{lang} - {cats['name']}", body, lang=lang)
 
 
-def page_work(store, params):
+def work_quick_filters(params):
+    """Filters the quick translator carries between cards and forms."""
+    return {k: params[k] for k in ("lang", "status", "ref", "key", "family")
+            if params.get(k)}
+
+
+def quick_skip_list(params):
+    return [x.strip() for x in (params.get("skip") or "").split(",")
+            if x.strip()][:100]
+
+
+def quick_ref(store, lang, params):
+    """The reference locale for quick mode (not the working locale)."""
+    ref = (params.get("ref") or "").split(",")[0].strip()
+    if not ref:
+        ref = "ru" if lang != "ru" else "de"
+    if ref == lang or ref not in locale_list(store):
+        ref = "ru" if lang != "ru" else "de"
+    return ref if ref != lang and ref in locale_list(store) else ""
+
+
+def quick_queue(store, params):
+    """The next short plain string for quick mode: (total, row, ref).
+    Only plain strings <= QUICK_MAX_EN chars with no slots/printf/newlines
+    and no pending proposal; the same filters as the work queue apply."""
+    lang = params.get("lang") or "ru"
+    if lang not in locale_list(store):
+        raise ApiError(404, "no_locale", f"unknown locale {lang}")
+    ref = quick_ref(store, lang, params)
+    status = params.get("status", "missing")
+    family = (params.get("family") or "").strip()
+    if family and family != "plain":
+        return 0, None, ref
+    where = [
+        "u.lang=?", "k.family='plain'", "eu.lang='en'",
+        "eu.status!='absent'", "ve.hash IS NOT NULL", "et.hash IS NOT NULL",
+        "trim(COALESCE(et.body,''))!=''", "length(et.body)<=?",
+        "instr(et.body,'{')=0", "instr(et.body,'}')=0",
+        "instr(et.body,'%')=0", "instr(et.body,char(10))=0",
+        "instr(et.body,char(13))=0",
+        "NOT EXISTS (SELECT 1 FROM variants pv WHERE pv.key=u.key"
+        " AND pv.lang=u.lang AND pv.status='proposed')",
+    ]
+    args = [lang, QUICK_MAX_EN]
+    if status:
+        where.append("u.status=?")
+        args.append(status)
+    kf = (params.get("key") or "").strip()
+    if kf:
+        where.append("(u.key LIKE ? OR et.body LIKE ?)")
+        args.extend([f"%{kf}%", f"%{kf}%"])
+    skip = quick_skip_list(params)
+    if skip:
+        where.append("u.key NOT IN (" + ",".join("?" for _ in skip) + ")")
+        args.extend(skip)
+    from_sql = (" FROM units u JOIN keys k ON k.id=u.key"
+                " JOIN units eu ON eu.lang='en' AND eu.key=u.key"
+                " JOIN variants ve ON ve.hash=eu.accepted"
+                " JOIN texts et ON et.hash=ve.text_hash")
+    w = " WHERE " + " AND ".join(where)
+    total = store.q1("SELECT count(*) AS n" + from_sql + w, *args)["n"]
+    row = None
+    if total:
+        row = store.q1(
+            "SELECT u.key, u.status, k.surface, et.body AS en"
+            + from_sql + w +
+            " ORDER BY CASE k.surface WHEN 'button' THEN 0 WHEN 'tab' THEN 1"
+            " WHEN 'title' THEN 2 WHEN 'label' THEN 3 WHEN 'log' THEN 4"
+            " ELSE 5 END, k.id LIMIT 1", *args)
+    return total, row, ref
+
+
+def quick_unit_info(store, key, lang, ref):
+    """One quick-translate card's data for a specific plain key."""
+    k = get_key_row(store, key)
+    if k is None or k["family"] != "plain":
+        return None
+    en = unit_en_text(store, key)
+    if en is None:
+        return None
+    u = get_unit(store, key, lang)
+    wf = width_fn_for(store)
+    surface, limit, hard, origin = checks.budget_for(
+        key, en, budget_override(store, key))
+    no_budget = origin == "not_rendered"
+    ref_text = locale_text(store, ref, key) if ref else None
+    return {"key": key, "status": u["status"] if u else "missing",
+            "family": k["family"], "surface": surface,
+            "limit": None if no_budget else limit, "origin": origin,
+            "en": en, "en_width": wf(en, "en"),
+            "ref": ref_text, "ref_lang": ref}
+
+
+def page_work_quick(store, params, ident=None):
+    """One short plain string at a time: EN + reference, budget, a mobile-sized
+    textarea, the same validation preview as the unit page and a POST submit.
+    Complete without JavaScript; ordinary session cookie/token rules apply."""
+    lang = params.get("lang") or "ru"
+    if lang not in locale_list(store):
+        raise ApiError(404, "no_locale", f"unknown locale {lang}")
+    ref = quick_ref(store, lang, params)
+    filters = work_quick_filters(params)
+    filters["lang"] = lang
+    filters.setdefault("status", "missing")
+    if ref:
+        filters["ref"] = ref
+    total, row, _ = quick_queue(store, params)
+    unit_key = (params.get("unit") or "").strip()
+    info = quick_unit_info(store, unit_key, lang, ref) if unit_key else None
+    if info is None and row is not None:
+        info = quick_unit_info(store, row["key"], lang, ref)
+        if info is not None:
+            info["en"] = row["en"]
+            info["status"] = row["status"]
+            info["surface"] = row["surface"]
+    full_q = "/work?" + urllib.parse.urlencode(
+        {k: v for k, v in filters.items() if v})
+    skip_list = quick_skip_list(params)
+    skip_url = ""
+    if info:
+        sk = skip_list + ([info["key"]] if info["key"] not in skip_list else [])
+        p = dict(filters, quick="1", skip=",".join(sk[:100]))
+        skip_url = "/work?" + urllib.parse.urlencode(p)
+    clear_skip_url = "/work?" + urllib.parse.urlencode(
+        dict(filters, quick="1"))
+    loc_attrs = lang_attr(lang)
+    loc_rtl = lang in RTL_LOCALES
+    cand = unicodedata.normalize("NFC", params.get("preview", "")) \
+        if params.get("preview") is not None else ""
+    notes = ""
+    if params.get("saved"):
+        notes += (f'<p class=ok>stored <code>{esc(params["saved"])}</code>'
+                  f' - next one below.</p>')
+    if params.get("submit_refused"):
+        notes += ('<p class=err>the submission was refused - fix the errors '
+                  'and submit again.</p>')
+    if params.get("err"):
+        notes += f'<p class=err>{esc(params["err"])}</p>'
+    if info is None:
+        body = notes + (
+            f'<p>No short plain strings left in this queue. Quick mode handles '
+            f'plain strings up to {QUICK_MAX_EN} characters without slots or '
+            f'placeholders - use the <a href="{full_q}">full work queue</a> '
+            f'for the rest.</p>')
+        if skip_list:
+            body += (f'<p><a href="{clear_skip_url}">show the skipped strings '
+                     f'again</a></p>')
+        return page("Quick translate", body,
+                    subtitle=f"{lang} - short plain strings, one at a time",
+                    lang=lang)
+
+    def hidden_fields():
+        fields = dict(filters)
+        if params.get("skip"):
+            fields["skip"] = params["skip"]
+        fields["unit"] = info["key"]
+        if params.get("token"):
+            fields["token"] = params["token"]
+        return "".join(f'<input type=hidden name={name} value="{esc(val)}">'
+                       for name, val in fields.items())
+
+    def token_fields():
+        # hidden_fields() already carries ?token= when it was in the request
+        if ident is not None:
+            return ""
+        return (f'<label>token <input name=token size=24 type=password '
+                f'value="{esc(params.get("token", ""))}"></label>')
+
+    preview_html = submit_html = ""
+    if params.get("preview") is not None:
+        key = info["key"]
+        acc_text = locale_text(store, lang, key)
+        wf = width_fn_for(store)
+        rep = checks.check_candidate(
+            lang, key, cand, en_snapshot(store), locale_snapshot(store, lang),
+            width_fn=wf, declared_budget=budget_override(store, key),
+            mode=None, accepted_value=acc_text)
+        findings = "".join(
+            f"<div class={'err' if f_['severity']=='error' else 'warn' if f_['severity']=='warning' else 'rt'}>"
+            f"{esc(f_['check'])}: {esc(f_['message'])}</div>"
+            for f_ in rep.findings)
+        renders = render_preview(store, key, lang, cand) or []
+        ren = "".join(
+            f"<div class=rt{(' loc-text' if loc_rtl else '')}{loc_attrs}>"
+            f"«{esc(r['sample'])}»</div>" for r in renders[:6])
+        is_noop = any(f_["check"] == "no_op" for f_ in rep.findings)
+        verdict_line = "REFUSED - fix the errors" if rep.errors else \
+            ("identical to the accepted text - a no-op; submitting is refused"
+             if is_noop else
+             f"passes{' with warnings (stored, but a maintainer override is needed to accept)' if rep.warnings else ' clean'} - submit below")
+        cand_width = ""
+        if info.get("limit") is not None:
+            cand_width = (f"<p class=dim>width: "
+                          f"{fmt_px(wf(cand, lang), info['limit'])}</p>")
+        elif info.get("origin") == "not_rendered":
+            cand_width = ("<p class=dim>not rendered in the game - no width "
+                          "budget</p>")
+        preview_html = f"""<div class=variant><h3>preview</h3>
+<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}>{esc(cand)}</div>
+{ren}{findings}{cand_width}
+<p class=dim>{verdict_line}</p></div>"""
+        if not rep.errors and not is_noop:
+            rid = "u" + sha16(key + chr(0) + lang + chr(0) + cand)
+            ref_field = (f'<input type=hidden name=ref_lang value="{esc(ref)}">'
+                         if ref else "")
+            submit_html = f"""<form class=tx method=post action=/work>
+<input type=hidden name=action value=quick_propose>
+{hidden_fields()}
+<input type=hidden name=preview value="{esc(cand)}">
+<input type=hidden name=request_id value="{esc(rid)}">
+{ref_field}{token_fields()}
+<input type=submit value="Submit">
+</form>"""
+
+    budget_html = ""
+    if info.get("limit") is not None:
+        budget_html = (f'<span class=rt>EN {info["en_width"]}px / limit '
+                       f'{info["limit"]}px</span>')
+    elif info.get("origin") == "not_rendered":
+        budget_html = '<span class=rt>not rendered - no width budget</span>'
+    else:
+        budget_html = f'<span class=rt>EN {info["en_width"]}px</span>'
+    ref_row = ""
+    if ref:
+        if info.get("ref"):
+            rtl_cls = " class=loc-text" if ref in RTL_LOCALES else ""
+            ref_row = (f"<tr><th>reference: {esc(ref)}</th>"
+                       f"<td{rtl_cls}><span{lang_attr(ref)}>"
+                       f"{esc(info['ref'])}</span></td></tr>")
+        else:
+            ref_row = (f"<tr><th>reference: {esc(ref)}</th>"
+                       f"<td><span class=dim>(missing in {esc(ref)})</span></td></tr>")
+    unit_q = f"key={quote(info['key'])}&lang={quote(lang)}"
+    if ref:
+        unit_q += f"&ref={quote(ref)}"
+    unit_url = "/unit?" + unit_q
+    skip_link = f' · <a href="{skip_url}">skip</a>' if skip_url else ""
+    body = f"""
+<p class=dim><a href="{full_q}">← full work queue</a> · quick mode: short
+plain strings (up to {QUICK_MAX_EN} chars, no slots) · {total} left in this
+queue.</p>
+{notes}
+<div class=variant>
+<p><code>{esc(info['key'])}</code> <span class=badge>{esc(info['status'])}</span>
+<span class=badge>{esc(info['surface'])}</span> {family_link('plain')} {budget_html}</p>
+<table class=src>
+<tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc(info['en'])}</span></td></tr>
+{ref_row}
+</table>
+<p class=dim><a href="{unit_url}">full unit page</a> (usage, pictures,
+history){skip_link}</p>
+{preview_html}{submit_html}
+<form class=tx method=post action=/work>
+<input type=hidden name=action value=quick_check>
+{hidden_fields()}
+<label for=quick-translation>translation in {esc(lang)}</label>
+<textarea id=quick-translation name=preview rows=2
+placeholder="translation in {esc(lang)}" enterkeyhint=done{loc_attrs}>{esc(cand)}</textarea>
+<input type=submit value="check">
+</form>
+<p class=dim>The check runs the same validation as the full editor; if it
+passes, the Submit button appears. <a href="{unit_url}">Open the full unit
+page</a> for usage, rendered samples, history and the budget line.</p>
+</div>"""
+    return page("Quick translate", body,
+                subtitle=f"{lang} - short plain strings, one at a time",
+                lang=lang)
+
+
+def page_work(store, params, ident=None):
     lang = params.get("lang", "ru")
+    if params.get("quick") in ("1", "true"):
+        return page_work_quick(store, params, ident)
     data = do_work(store, dict(params, lang=lang))
     ref = data.get("ref") or (params.get("ref") or "ru")
     over_budget = params.get("over_budget") in ("1", "true")
@@ -3293,13 +3568,25 @@ def page_work(store, params):
                             f"surface budget override is the maintainer's fix)")
     page_nav = pagination(params, data.get("offset", 0), data.get("limit", PAGE_SIZE),
                           total)
+    quick_link = ""
+    if not over_budget and (params.get("family") or "") in ("", "plain"):
+        qp = {"lang": lang, "status": params.get("status", "missing")}
+        if ref:
+            qp["ref"] = ref
+        for k_ in ("key", "family"):
+            if params.get(k_):
+                qp[k_] = params[k_]
+        qp["quick"] = "1"
+        quick_link = (f'<p class=dim><a href="/work?{urllib.parse.urlencode(qp)}">'
+                      f'quick translate short plain strings</a> - one at a time '
+                      f'on a phone</p>')
     pending_note = ""
     if data.get("with_pending") and not params.get("pending"):
         pnq = _qplus(params, {"pending": "1"})
         pending_note = (f" <a class=dim href={pnq}>{data['with_pending']} of "
                         f"them already have a pending proposal</a> - check it "
                         f"before doing the same work")
-    return page("Work queue", filters + include_note + page_nav +
+    return page("Work queue", filters + quick_link + include_note + page_nav +
                 f"<table><tr><th>key</th><th>English</th><th>{esc(ref)}</th><th>state</th></tr>{rows}</table>"
                 f"<p class=dim>{shown} units{(' - page ' + str(data.get('offset', 0) // max(data.get('limit', 1), 1) + 1)) if total > data['count'] else ''} - take them one by one through the unit page.{pending_note}</p>"
                 + page_nav, lang=lang)
@@ -6124,7 +6411,7 @@ async def main():
     if m:
         return h(page_lang(store, m.group(1), params))
     if path == "/work":
-        return h(page_work(store, params))
+        return h(page_work(store, params, ident))
     if path == "/keys":
         return h(page_keys(store, params))
     if path == "/unit":
@@ -6371,7 +6658,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.rstrip("/") == "/mcp":
             self._mcp_post()
             return
-        if path in ("/unit", "/review", "/glossary", "/languages"):
+        if path in ("/unit", "/work", "/review", "/glossary", "/languages"):
             self._form_post(path)
             return
         self._send(405, "application/json; charset=utf-8",
@@ -6394,6 +6681,54 @@ class Handler(BaseHTTPRequestHandler):
             return
         ip = self._client_ip()
         try:
+            if path == "/work":
+                action = form.get("action", "")
+                if action == "quick_check":
+                    ident, _ = get_identity(self.store, form, self.headers)
+                    p2 = dict(form)
+                    p2["quick"] = "1"
+                    p2["preview"] = form.get("preview", "")
+                    SESSION.path = "/work"
+                    SESSION.info = ((ident["name"], ident["standing"])
+                                    if ident else None)
+                    self._send(200, "text/html; charset=utf-8",
+                               page_work(self.store, p2, ident))
+                    return
+                if action == "quick_propose":
+                    unit_key = (form.get("unit") or "").strip()
+                    ident = require_identity(self.store, form, self.headers)
+                    p3 = dict(form)
+                    p3["key"] = unit_key
+                    p3["text"] = form.get("preview", "")
+                    p3["ref_lang"] = form.get("ref_lang", "")
+                    out = with_idempotency(
+                        self.store, form, ident,
+                        lambda: do_propose(self.store, p3, ident, ip))
+                    if out.get("stored"):
+                        q = {k: form.get(k) for k in
+                             ("lang", "status", "ref", "key", "family", "skip")
+                             if form.get(k)}
+                        q["quick"] = "1"
+                        q["saved"] = unit_key
+                        self._redirect("/work?" + urllib.parse.urlencode(q),
+                                       form, ident)
+                        return
+                    # refused (e.g. a no-op or a race): keep the text visible
+                    p2 = {k: form.get(k) for k in
+                          ("lang", "status", "ref", "key", "family", "skip")
+                          if form.get(k)}
+                    p2.update({"quick": "1", "unit": unit_key,
+                               "preview": form.get("preview", ""),
+                               "submit_refused": "1"})
+                    if form.get("token"):
+                        p2["token"] = form["token"]
+                    SESSION.path = "/work"
+                    SESSION.info = ((ident["name"], ident["standing"])
+                                    if ident else None)
+                    self._send(200, "text/html; charset=utf-8",
+                               page_work(self.store, p2, ident))
+                    return
+                raise ApiError(400, "bad_action", "unknown work action")
             if path == "/unit":
                 action = form.get("action", "propose")
                 if action == "check":
@@ -6480,7 +6815,16 @@ class Handler(BaseHTTPRequestHandler):
         except ApiError as e:
             # a refused write: back to the page with the error visible
             back = path
-            if path == "/unit":
+            if path == "/work":
+                q = {k: form.get(k) for k in
+                     ("lang", "status", "ref", "key", "family", "skip")
+                     if form.get(k)}
+                q["quick"] = "1"
+                if form.get("unit"):
+                    q["unit"] = form.get("unit")
+                q["err"] = e.message[:200]
+                back = "/work?" + urllib.parse.urlencode(q)
+            elif path == "/unit":
                 back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}" \
                        f"&err={quote(e.message[:200])}"
             elif form.get("preview") is not None:
