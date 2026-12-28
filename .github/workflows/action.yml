@@ -281,6 +281,14 @@ jobs:
         run: |
           if ! kill -0 "$(cat game.pid)" 2>/dev/null; then
             echo "::error::game exited within 60s"
+            cat game.log
+            exit 1
+          fi
+          # an unhandled exception leaves the JVM alive behind an error dialog,
+          # so a live pid alone proves nothing
+          if grep -q -E "Unhandled Exception|Exception in thread|IllegalStateException" game.log; then
+            echo "::error::game raised an unhandled exception"
+            cat game.log
             exit 1
           fi
           echo "game alive after 60s (pid $(cat game.pid))"
