@@ -18,7 +18,6 @@
     <string name="ManaPotion_Name">Mana İksiri</string>
     <string name="Mana_Cost">Mana dəyəri:</string>
     <string name="Mana_Title">Mana</string>
-    <string name="MedicineMask_Info">Cərrahi maska daşıyıcının ağzından və burnundan maye damcıları və aerozollar halında yayılan mikroorqanizmləri tutmaq üçün nəzərdə tutulub.\n  \n\nMaska taxmaq başqalarının qayğısına qaldığınız deməkdir.</string>
     <string name="Necromancy_SummonDeathlingName">Ölümsüzü çağır</string>
     <string name="PotionOfMana_Name">Mana İksiri</string>
     <string name="Potion_ACDrink">İÇ</string>

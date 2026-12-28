@@ -22,7 +22,6 @@
     <string name="ClassArmor_NotEquipped">Trebuie să porți această armură ca să îi folosești puterea specială. </string>
     <string name="ClothArmor_Desc">Această armură ușoară conferă o protecție normală. </string>
     <string name="ClothArmor_Name">armura din pânză </string>
-    <string name="CorpseDust_Info">Bulgărele de praf de cadavru nu se deosebește în exterior de un bulgăre obișnuit de praf. Totuși, simți cumva că e mai bine să scapi de el cât mai curând posibil.</string>
     <string name="CorpseDust_Name">praf de cadavru</string>
     <string name="DewVial_ACDRINK">BEA</string>
     <string name="Drink_ACDrink">BEA</string>
