@@ -47,8 +47,9 @@ sys.path.insert(0, HERE)
 
 import nlg_keys          # noqa: E402
 import checks            # noqa: E402
-import font_widths       # noqa: E402
+import font_widths      # noqa: E402
 import text_metrics     # noqa: E402
+import key_class        # noqa: E402
 
 RES = "RemixedDungeon/src/main/res"
 LOCALE_NAMES = {
@@ -73,7 +74,8 @@ CREATE TABLE IF NOT EXISTS locales(
 CREATE TABLE IF NOT EXISTS keys(
   id TEXT PRIMARY KEY, family TEXT, surface TEXT,
   budget_limit REAL, budget_hard INT, budget_origin TEXT,
-  base TEXT, notes TEXT);
+  base TEXT, notes TEXT, layout TEXT, surface_source TEXT,
+  surface_confidence REAL, classification TEXT);
 CREATE TABLE IF NOT EXISTS texts(hash TEXT PRIMARY KEY, body TEXT);
 CREATE TABLE IF NOT EXISTS variants(
   hash TEXT PRIMARY KEY, lang TEXT, key TEXT,
@@ -689,9 +691,11 @@ def main():
             # the base of a stored form is the kind's nominative key, not the
             # bare kind (bd walh.7: /api/unit resolves base_text through it)
             base = nlg_keys.STORED_FORM.match(key).group("kind") + "_Name"
-        conn.execute("INSERT INTO keys VALUES(?,?,?,?,?,?,?,?)",
-                     (key, family, surface, limit, 1 if hard else 0, origin,
-                      base, nlg_keys.FAMILY_HELP.get(family, "")))
+        conn.execute(
+            "INSERT INTO keys(id,family,surface,budget_limit,budget_hard,"
+            "budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
+            (key, family, surface, limit, 1 if hard else 0, origin,
+             base, nlg_keys.FAMILY_HELP.get(family, "")))
     q(f"keys: {len(en_values)}")
 
     # ---- char widths ----
@@ -882,17 +886,26 @@ def main():
         counts = text_metrics.import_into(conn)
         q(f"measured: {counts}")
 
+    # ---- evidence-based classification of every key ----
+    class_counts = key_class.apply(conn, DECLARED_BUDGETS)
+    q("classification: " + ", ".join(
+        f"{k}={v}" for k, v in sorted(class_counts.items())
+        if not k.startswith(("surface:", "layout:"))))
+
     # ---- validation reports (canonical width model) ----
     imp_width_fn = text_metrics.make_db_width_fn(conn)
     n_rep = 0
     for h, lang, key, text, fam in report_jobs:
         mode = ("stored_form" if fam == "stored_form" else
                 "agreement" if fam == "agreement_variant" else None)
+        budget_decl = declared_budget_of(declared.get(key))
+        if budget_decl is None:
+            budget_decl = key_class.stored_budget(conn, key)
         try:
             rep_imp = checks.check_candidate(
                 lang, key, text, en_values, values[lang],
                 width_fn=imp_width_fn,
-                declared_budget=declared_budget_of(declared.get(key)),
+                declared_budget=budget_decl,
                 mode=mode)
         except Exception as e:  # noqa: BLE001
             print(f"warning: validator failed on {lang}/{key}: {e}",

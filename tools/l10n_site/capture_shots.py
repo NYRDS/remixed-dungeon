@@ -283,9 +283,16 @@ def build_shot(png, tree, view, wnd, lang, orient, out_dir):
         kw, kh = t["w"] * zoom * k, t["h"] * zoom * k
         if kx + kw <= 0 or ky + kh <= 0 or kx >= crop.width or ky >= crop.height:
             continue  # scrolled out of the picture
-        keys.append({"key": key, "text": t["text"],
-                     "x": round(kx), "y": round(ky), "w": round(kw), "h": round(kh),
-                     "scrolled": bool(t.get("scrolled"))})
+        entry = {"key": key, "text": t["text"],
+                 "x": round(kx), "y": round(ky), "w": round(kw), "h": round(kh),
+                 "scrolled": bool(t.get("scrolled"))}
+        # the runtime evidence the classifier/budget checks care about:
+        # unwrapped width vs the control's maxWidth, line count and squeeze
+        for src, dst in (("maxWidth", "maxWidth"), ("nat", "natural_width"),
+                         ("lines", "lines"), ("sc", "scale")):
+            if t.get(src) is not None:
+                entry[dst] = t[src]
+        keys.append(entry)
     return {"wnd": wnd, "file": f"shots/{lang}/{orient}/{name}",
             "w": crop.width, "h": crop.height,
             "overflow": view.get("overflow") or "", "keys": keys}

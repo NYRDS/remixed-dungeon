@@ -393,7 +393,8 @@ def main():
             f.write(fake_png)
         de_shots = [{"wnd": "WndQuest", "w": 200, "h": 100, "overflow": "Text sticks out",
                      "keys": [{"key": "AC_Kick", "text": "Kick", "x": 20, "y": 10,
-                               "w": 50, "h": 10},
+                               "w": 50, "h": 10, "maxWidth": 60,
+                               "natural_width": 80, "lines": 2, "scale": 0.8},
                               {"key": "AC_Kick", "text": "Kick", "x": 30, "y": 60,
                                "w": 50, "h": 10},
                               {"key": "Rat_Name", "text": "rat", "x": 0, "y": 0,
@@ -424,8 +425,11 @@ def main():
         sh = json.loads(body)["shots"]
         check("/api/unit lists the picture with its rect",
               sh and sh[0]["file"] == "shots/de/portrait/WndQuest.png"
-              and sh[0]["rect"] == [20, 10, 50, 10] and sh[0]["overflow"] == "Text sticks out",
-              json.dumps(sh)[:200])
+              and sh[0]["rect"] == [20, 10, 50, 10] and sh[0]["overflow"] == "Text sticks out"
+              and sh[0].get("max_width") == 60
+              and sh[0].get("natural_width") == 80
+              and sh[0].get("lines") == 2 and sh[0].get("scale") == 0.8,
+              json.dumps(sh)[:240])
         st, hd, body = get(port, "/unit", {"key": "AC_Kick", "lang": "de"})
         check("unit page shows the picture with the text outlined",
               'src="/shots/de/portrait/WndQuest.png"' in body
@@ -1928,6 +1932,47 @@ def main():
         check("vetted-anchored challenger fills a missing unit",
               (u_fill2.get("accepted") or {}).get("text") == "Простое предложение.",
               u_fill2.get("accepted"))
+
+        # ---- evidence-based key classification (key_class.py) ----
+        import key_class as _kc
+        rec = _kc.classify_key(
+            "Potion_SelectForMoisten", "plain", "Select item to moist",
+            usage_rows=[("Item.java", 650,
+                         "GameScene.selectItem(hero, s, WndBag.Mode.MOISTABLE, "
+                         "StringsManager.getVar(R.string.Potion_SelectForMoisten));",
+                         "java", None)])
+        check("classifier: selectItem argument is a wrapped window_title",
+              rec["surface"] == "window_title" and rec["layout"] == "wrap"
+              and not rec["hard"] and rec["source"] == "usage", rec)
+        rec_toast = _kc.classify_key(
+            "Some_Toast_Text", "plain", "Saved",
+            usage_rows=[("A.java", 1, "new Toast(text);", "java", None)])
+        check("classifier: Toast call site is auto-sized",
+              rec_toast["surface"] == "toast"
+              and rec_toast["layout"] == "auto_size", rec_toast)
+        rec_decl = _kc.classify_key(
+            "Potion_SelectForMoisten", "plain", "Select item to moist",
+            declared_entry={"surface": "window_title", "limit": 150,
+                            "hard": False})
+        check("classifier: declared override wins",
+              rec_decl["source"] == "declared"
+              and rec_decl["confidence"] == 1.0
+              and rec_decl["surface"] == "window_title", rec_decl)
+        rec_ctl = _kc.classify_key(
+            "Btn_X", "plain", "OK", control_rows=[
+                ("w", "Wnd", "STab", 60, 1, None, "portrait")],
+            measured=(60.0, True, "portrait"))
+        check("classifier: measured control gives surface/limit/clip",
+              rec_ctl["surface"] == "tab" and rec_ctl["limit"] == 60.0
+              and rec_ctl["hard"] and rec_ctl["layout"] == "clip"
+              and rec_ctl["source"] == "control_metrics", rec_ctl)
+        st, _, body = get(port, "/api/keys", {"q": "Rat_Name", "limit": 10})
+        kj = json.loads(body)
+        check("keys API exposes classification fields",
+              st == 200 and kj["keys"]
+              and all("layout" in x and "surface_source" in x
+                      and "classification" in x for x in kj["keys"]),
+              json.dumps(kj["keys"][:1])[:300])
 
         # ---- qa report 2026-12-28: import validation + quality review queue ----
         import sqlite3 as sq4

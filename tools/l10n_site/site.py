@@ -51,6 +51,7 @@ sys.path.insert(0, os.path.join(_TOOLS, "l10n_site"))
 import nlg_keys  # noqa: E402
 import checks    # noqa: E402
 import text_metrics  # noqa: E402
+import key_class  # noqa: E402
 
 VERSION = "0.2.5"
 PAGE_SIZE = 50
@@ -453,12 +454,13 @@ def declared_budget(store, key):
 
 
 def budget_override(store, key):
-    """The budget that replaces the derived one: the declared override, else
-    the measured one (text_metrics.py: the tightest wrap limit a real control
-    granted this key's text, portrait first)."""
-    declared = declared_budget(store, key)
-    if declared is not None:
-        return declared
+    """The budget that replaces the derived one: a maintainer-declared or
+    evidence-classified budget from the keys row, else the measured one
+    (text_metrics.py: the tightest wrap limit a real control granted this
+    key's text, portrait first)."""
+    stored = key_class.stored_budget(store.conn(), key)
+    if stored is not None:
+        return stored
     measured = text_metrics.measured_budget(store.conn(), key)
     if measured is None:
         return None
@@ -481,11 +483,10 @@ def do_budget_set(store, params, ident):
     surface = params.get("surface", "").strip() or None
     limit = params.get("limit", "").strip()
     hard = params.get("hard", "").strip()
-    if surface is not None and surface not in \
-            {s for _, s, _, _ in checks.SURFACE_RULES} | {"window"}:
+    if surface is not None and surface not in key_class.ALL_SURFACES + ["window"]:
         raise ApiError(400, "bad_surface",
                        "surface is one of: " + ", ".join(
-                           sorted({s for _, s, _, _ in checks.SURFACE_RULES} | {"window"})))
+                           sorted(set(key_class.ALL_SURFACES) | {"window"})))
     limit_v = float(limit) if limit else None
     hard_v = (1 if hard in ("1", "true", "yes") else
               0 if hard in ("0", "false", "no") else None)
@@ -493,7 +494,8 @@ def do_budget_set(store, params, ident):
         conn.execute(
             "UPDATE keys SET surface=COALESCE(?,surface),"
             " budget_limit=COALESCE(?,budget_limit),"
-            " budget_hard=COALESCE(?,budget_hard), budget_origin='declared'"
+            " budget_hard=COALESCE(?,budget_hard), budget_origin='declared',"
+            " surface_source='declared', surface_confidence=1.0"
             " WHERE id=?", (surface, limit_v, hard_v, key))
         record_event(conn, "budget", key, None, ident["name"],
                      {"surface": surface, "limit": limit_v, "hard": hard_v})
@@ -2097,10 +2099,15 @@ def do_shots_sync(store, params, ident):
                 key = str(k.get("key") or "")[:100]
                 if not key:
                     continue
-                conn.execute("INSERT INTO shot_keys VALUES(?,?,?,?,?,?,?,?)",
-                             (sid, key, int(k.get("x") or 0), int(k.get("y") or 0),
-                              int(k.get("w") or 0), int(k.get("h") or 0),
-                              (k.get("text") or "")[:160], 1 if k.get("scrolled") else 0))
+                conn.execute(
+                    "INSERT INTO shot_keys(shot_id, key, x, y, w, h, text, scrolled,"
+                    " max_width, natural_width, lines, scale)"
+                    " VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (sid, key, int(k.get("x") or 0), int(k.get("y") or 0),
+                     int(k.get("w") or 0), int(k.get("h") or 0),
+                     (k.get("text") or "")[:160], 1 if k.get("scrolled") else 0,
+                     k.get("maxWidth"), k.get("natural_width"),
+                     k.get("lines"), k.get("scale")))
                 n_keys += 1
         record_event(conn, "shots_sync", None, None, ident["name"],
                      {"lang": lang, "orient": orient, "shots": len(shots_in),
@@ -2113,7 +2120,13 @@ def create_shots_tables(conn):
     conn.execute("CREATE TABLE IF NOT EXISTS shots(id INTEGER PRIMARY KEY, lang TEXT, "
                  "orient TEXT, wnd TEXT, file TEXT, w INT, h INT, overflow TEXT, git_commit TEXT)")
     conn.execute("CREATE TABLE IF NOT EXISTS shot_keys(shot_id INT, key TEXT, "
-                 "x INT, y INT, w INT, h INT, text TEXT, scrolled INT)")
+                 "x INT, y INT, w INT, h INT, text TEXT, scrolled INT,"
+                 " max_width REAL, natural_width REAL, lines INT, scale REAL)")
+    have = {r[1] for r in conn.execute("PRAGMA table_info(shot_keys)").fetchall()}
+    for col, typ in (("max_width", "REAL"), ("natural_width", "REAL"),
+                     ("lines", "INT"), ("scale", "REAL")):
+        if col not in have:
+            conn.execute(f"ALTER TABLE shot_keys ADD COLUMN {col} {typ}")
     conn.execute("CREATE INDEX IF NOT EXISTS shot_keys_key ON shot_keys(key, shot_id)")
     conn.execute("CREATE INDEX IF NOT EXISTS shots_lang ON shots(lang, orient)")
 
@@ -2930,6 +2943,8 @@ def do_keys(store, params):
     q = (params.get("q") or "").strip()
     family = (params.get("family") or "").strip()
     surface = (params.get("surface") or "").strip()
+    layout = (params.get("layout") or "").strip()
+    source = (params.get("source") or "").strip()
     lang = (params.get("lang") or "").strip()
     status = (params.get("status") or "").strip()
     try:
@@ -2952,6 +2967,12 @@ def do_keys(store, params):
     if surface:
         where.append("k.surface=?")
         args.append(surface)
+    if layout:
+        where.append("k.layout=?")
+        args.append(layout)
+    if source:
+        where.append("k.surface_source=?")
+        args.append(source)
     if status and lang:
         where.append("COALESCE(u.status, 'missing')=?")
         args.append(status)
@@ -2962,7 +2983,8 @@ def do_keys(store, params):
             f" ON u.key=k.id AND u.lang=? WHERE {w}", lang, *args)["n"]
         rows = store.q(
             f"SELECT k.id, k.family, k.surface, k.budget_limit, k.base,"
-            f" COALESCE(u.status, 'missing') AS status"
+            f" k.layout, k.surface_source, k.surface_confidence,"
+            f" k.classification, COALESCE(u.status, 'missing') AS status"
             f" FROM keys k LEFT JOIN units u ON u.key=k.id AND u.lang=?"
             f" WHERE {w} ORDER BY k.id LIMIT ? OFFSET ?",
             lang, *args, limit, offset)
@@ -2970,7 +2992,8 @@ def do_keys(store, params):
         total = store.q1(f"SELECT count(*) AS n FROM keys k WHERE {w}", *args)["n"]
         rows = store.q(
             f"SELECT k.id, k.family, k.surface, k.budget_limit, k.base,"
-            f" NULL AS status"
+            f" k.layout, k.surface_source, k.surface_confidence,"
+            f" k.classification, NULL AS status"
             f" FROM keys k WHERE {w} ORDER BY k.id LIMIT ? OFFSET ?",
             *args, limit, offset)
     out = []
@@ -2983,9 +3006,17 @@ def do_keys(store, params):
     for r in rows:
         ctx = key_context(r["id"], r["family"], r["surface"])
         rendered = not checks.not_rendered(r["id"])
+        try:
+            classification = json.loads(r["classification"]) if r["classification"] else None
+        except (TypeError, ValueError):
+            classification = None
         item = {"key": r["id"], "family": r["family"],
                 "surface": r["surface"] if rendered else "token",
                 "budget_limit": r["budget_limit"] if rendered else None,
+                "layout": r["layout"] or "unknown",
+                "surface_source": r["surface_source"] or "heuristic",
+                "surface_confidence": r["surface_confidence"],
+                "classification": classification,
                 "base": r["base"], "context": ctx}
         if lang:
             item["status"] = r["status"] or "missing"
@@ -2994,6 +3025,7 @@ def do_keys(store, params):
             item["en_width"] = wf(en_map.get(r["id"]) or "", "en")
         out.append(item)
     resp = {"q": q, "family": family or None, "surface": surface or None,
+            "layout": layout or None, "source": source or None,
             "lang": lang or None, "status": status or None,
             "count": len(out), "total": total,
             "limit": limit, "offset": offset,
@@ -3033,7 +3065,9 @@ def page_keys(store, params):
                          f"<code>{esc(k_['key'])}</code></a>"
                          f"<br><span class=en>{esc(en[:80])}</span>")
         rows += (f"<tr><td>{unit_link}{hint}</td>"
-                 f"<td>{family_link(k_['family'])}</td><td>{esc(k_['surface'])}</td>"
+                 f"<td>{family_link(k_['family'])}</td><td>{esc(k_['surface'])}"
+                 f"<br><span class=dim>{esc(k_.get('layout') or 'unknown')} · "
+                 f"{esc(k_.get('surface_source') or 'heuristic')}</span></td>"
                  f"<td class=rt>{format(k_['budget_limit'], '.0f') if k_.get('budget_limit') else '-'}</td>{state}</tr>")
     filters = (f"<form class=filters method=get action=/keys>search key <input name=q size=20 "
                f"value=\"{esc(params.get('q') or '')}\"> "
@@ -4697,10 +4731,13 @@ the person-conjugating languages) - the rest are covered.
 
 ## More endpoints
 
-- GET /api/keys?q=&lang=&family=&surface=&limit=&offset= - the whole key
-  inventory, paginated and searchable: every key (work, accepted, generated,
-  read-only) with family, surface, the game context of its shape and, with
-  lang=, that locale's unit status. family= a family name or `generated`
+- GET /api/keys?q=&lang=&family=&surface=&layout=&source=&limit=&offset= -
+  the whole key inventory, paginated and searchable: every key (work,
+  accepted, generated, read-only) with family, evidence-based surface,
+  layout (clip/wrap/scroll/auto_size/none), surface_source (declared,
+  control_metrics, usage, heuristic, family), surface_confidence, the
+  classification evidence, the game context of its shape and, with lang=,
+  that locale's unit status. family= a family name or `generated`
   (= plural_family + gender_token + legacy_array); budget_limit is null for
   keys without a fixed limit and for never-rendered keys.
 - GET /api/search?q=<text>&lang=<locale> - FTS over keys, EN text, the
@@ -5121,10 +5158,14 @@ def do_unit_api(store, params):
                          "render": render_preview(store, key, lang, v["body"])})
     shots = [dict(file=r["file"], lang=r["lang"], orient=r["orient"], wnd=r["wnd"],
                   w=r["w"], h=r["h"], rect=[r["kx"], r["ky"], r["kw"], r["kh"]],
-                  overflow=r["overflow"])
+                  overflow=r["overflow"], max_width=r["max_width"],
+                  natural_width=r["natural_width"], lines=r["lines"],
+                  scale=r["scale"])
              for r in store.q(
                  "SELECT s.file, s.lang, s.orient, s.wnd, s.w, s.h, s.overflow, "
-                 "k.x AS kx, k.y AS ky, k.w AS kw, k.h AS kh FROM shot_keys k "
+                 "k.x AS kx, k.y AS ky, k.w AS kw, k.h AS kh,"
+                 " k.max_width, k.natural_width, k.lines, k.scale"
+                 " FROM shot_keys k "
                  "JOIN shots s ON s.id=k.shot_id "
                  "WHERE k.key=? AND s.lang IN (?, 'en') "
                  "ORDER BY (s.lang != ?), s.orient, s.id LIMIT 12", key, lang, lang)]
@@ -5139,6 +5180,11 @@ def do_unit_api(store, params):
         "key": key, "lang": lang,
         "family": k["family"], "notes": k["notes"],
         "surface": budget[0],
+        "layout": k["layout"] if k["layout"] else "unknown",
+        "surface_source": k["surface_source"] or "heuristic",
+        "surface_confidence": k["surface_confidence"],
+        "classification": (json.loads(k["classification"])
+                           if k["classification"] else None),
         "budget": {"metric": "width_px", "limit": budget[1], "hard": budget[2],
                    "origin": budget[3],
                    "en_width": wf(en_text or "", "en"),
@@ -6211,6 +6257,14 @@ def migrate_identity_recovery(store):
             conn.execute("ALTER TABLE identities ADD COLUMN recovery_hash TEXT")
 
 
+def migrate_key_classification(store):
+    """Databases built before the evidence-based key classification get the
+    keys layout/source/confidence/classification columns here. The backfill
+    that fills them is key_class.apply (or build_db / reimport)."""
+    with store.write() as conn:
+        key_class.ensure_columns(conn)
+
+
 def migrate_addressee(store):
     """Databases built before events.addressee / the comment tombstone
     columns (qa round 14) get them here; existing events are addressed from
@@ -6342,6 +6396,7 @@ def main():
     migrate_role_profile(store)
     migrate_addressee(store)
     migrate_identity_recovery(store)
+    migrate_key_classification(store)
     migrate_usage_ctx(store)
     with store.write() as _sc:
         create_shots_tables(_sc)

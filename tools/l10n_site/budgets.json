@@ -3,6 +3,6 @@
   "budgets": {
     "BlackSkullOfMastery_Title": {"surface": "description", "limit": null, "hard": false},
     "Accuracy_Decreased": {"surface": "log", "limit": null, "hard": false},
-    "Potion_SelectForMoisten": {"surface": "title", "limit": 150, "hard": false}
+    "Potion_SelectForMoisten": {"surface": "window_title", "limit": 150, "hard": false}
   }
 }

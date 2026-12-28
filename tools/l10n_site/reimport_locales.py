@@ -27,6 +27,7 @@ import checks      # noqa: E402
 import build_db    # noqa: E402
 import nlg_keys    # noqa: E402
 import text_metrics  # noqa: E402
+import key_class   # noqa: E402
 
 
 def declared_budget_of(entry):
@@ -117,6 +118,7 @@ def main():
                 return "plain"
 
         width_fn = text_metrics.make_db_width_fn(conn)
+        class_counts = key_class.apply(conn, budgets_path)
 
         now = int(time.time())
         n_text_changed = n_report = n_units = n_demoted = 0
@@ -188,12 +190,14 @@ def main():
                             mode = ("stored_form" if fam == "stored_form" else
                                     "agreement" if fam == "agreement_variant"
                                     else None)
+                            budget_decl = declared_budget_of(declared.get(key))
+                            if budget_decl is None:
+                                budget_decl = key_class.stored_budget(conn, key)
                             try:
                                 rep = checks.check_candidate(
                                     lang, key, text, en_values, values,
                                     width_fn=width_fn,
-                                    declared_budget=declared_budget_of(
-                                        declared.get(key)),
+                                    declared_budget=budget_decl,
                                     mode=mode)
                                 if rep.errors or rep.warnings:
                                     report_json = json.dumps(
