@@ -26,6 +26,7 @@
     <string name="MagicTorch_Name">Mahiwagang sulo</string>
     <string name="Mana_Cost">Presyo ng Mana:</string>
     <string name="Mana_Title">Mana</string>
+    <string name="Mob_GoingTo">Pupunta na!</string>
     <string name="Necromancy_SummonDeathlingName">Lumikha ng Patay</string>
     <string name="PlagueDoctorNPC_After_Quest">Ipapakita ko sa kanila, ipapakita ko sa kanailang lahat!</string>
     <string name="Potion_ACDrink">INUMIN</string>
@@ -51,6 +52,7 @@
     <string name="WndMovieTheatre_No">Alis</string>
     <string name="WndPortal_Info_Return">Ang portal na ito ay ihahatid ka pabalik sa dungeon\nGusto mo bang gamitin?</string>
     <string name="WndSettings_SelectLanguage">Pumili ng Wika</string>
+
 
 
 </resources>

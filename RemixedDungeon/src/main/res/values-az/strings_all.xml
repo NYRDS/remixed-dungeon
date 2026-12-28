@@ -3,6 +3,7 @@
     <string name="ChaosHelmet_Info">Bir xaos döyüşçüsünün zəruri simvolu, qan qırmızısı dəbilqədir.</string>
     <string name="ChaosHelmet_Name">Xaos dəbilqəsi</string>
     <string name="ClassArmor_LowMana">Yetərsiz mana!</string>
+    <string name="Codex_Story_14">Qeyri-sabit silah - Uğurlu zərbə zamanı hər hansı təsadüfi sehrin effektini tətbiq edə bilər.</string>
     <string name="Codex_Story_24">Bu kitab elf dilində yazılıb.</string>
     <string name="DewVial_ACDRINK">İÇ</string>
     <string name="Drink_ACDrink">İÇ</string>
@@ -64,5 +65,6 @@
     <string name="town_deco_broken_wall_name">Qırıq divar</string>
     <string name="town_deco_stone_wall_broken_desc">Köhnə daş divar, pis gündədir.</string>
     <string name="town_deco_stone_wall_broken_name">Qırıq divar</string>
+
 
 </resources>

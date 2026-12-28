@@ -49,6 +49,7 @@
     <string name="MimicAmulet_Name">mimum</string>
     <string name="MimicPie_Name">mimum</string>
     <string name="Mimic_Name">mimum</string>
+    <string name="MissileWeapon_Info1">\n\nMediocre damnum huius teli per ictum {0:#Nlg_Points} aequat.</string>
     <string name="MissileWeapon_No">Minime</string>
     <string name="NecromancerNPC_Name">necromantis</string>
     <string name="Necromancer_ACSpecial">NECROMANTIA</string>
@@ -134,6 +135,7 @@
     <string name="town_deco_snow_name">Nix</string>
     <string name="town_deco_tree_name">Arbor</string>
     <string name="town_deco_window_name">Fenestra</string>
+
 
 
 </resources>
