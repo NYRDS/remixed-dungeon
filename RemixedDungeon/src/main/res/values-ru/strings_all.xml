@@ -2854,7 +2854,6 @@
     <string name="WndDonate_ruby">рубин</string>
     <string name="WndDonate_rubyDonate">рубиновое пожертвование</string>
     <string name="WndDonate_rubyDonateText">Ваша щедрость поможет нам и дальше улучшать Remixed Dungeon!</string>
-    <string name="WndDonate_rubyDonateText2">Также открывает все классы персонажей и дополнительный контент.</string>
     <string name="WndDonate_silver">серебро</string>
     <string name="WndDonate_silverDonate">серебряное пожертвование</string>
     <string name="WndDonate_silverDonateText">Любой вклад поможет развитию проекта.</string>

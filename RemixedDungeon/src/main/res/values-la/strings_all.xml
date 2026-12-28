@@ -107,7 +107,6 @@
     <string name="WndHats_BackButton">Retro</string>
     <string name="WndHats_BuyButton">Emere</string>
     <string name="WndHats_InfoButton">Inspicere</string>
-    <string name="WndHero_AttackSkill">Peritia oppugnandi</string>
     <string name="WndHero_Health">Vita</string>
     <string name="WndHero_StaJournal">Diarium</string>
     <string name="WndHero_Str">Vis</string>
