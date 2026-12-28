@@ -18,9 +18,9 @@ Localization files are organized in the Android resource directory structure:
 
 Each language-specific directory follows the Android resource naming convention where `lang-code` is the ISO language code (e.g., `ru`, `es`, `fr`) or Android-specific format (e.g., `pt-rBR` for Brazilian Portuguese, `zh-rTW` for Traditional Chinese, `zh-rCN` for Simplified Chinese). The 'r' prefix is Android's convention for country/region-specific variants.
 
-## Available Localization Tools (read-only / legacy maintenance)
+## Available Localization Tools (read-only research / legacy maintenance)
 
-> These scripts read or validate the XML files in this repo. They do not see pending site proposals and are **not** the auto-translation write path; use the l10n.nyrds.net API below. `tools/insert_translated_string.py` is maintainer/legacy only and must not be used by the auto-translation task.
+> These scripts read or validate the XML files in this repo. They do not see pending site proposals and are **not** the auto-translation write path; use the l10n.nyrds.net API below for work selection and writes. They **are** still meant for researching string usage and code context in the local checkout alongside the site: run `tools/find_string_usage.py`, read the Java/Lua call sites and existing translations yourself. `tools/insert_translated_string.py` is maintainer/legacy only and must not be used by the auto-translation task.
 
 ### 1. check_missing_strings.py
 - **Purpose**: Identifies missing strings in localizations by comparing them against the English strings_all.xml file
@@ -85,7 +85,7 @@ If registration fails (name conflict, rate limit, network error), stop and repor
 ### The loop
 
 1. **Choose work** — `GET /api/work?lang=<locale>&status=missing&limit=50&ref=ru` (add `family=plain`, `family=template`, `family=stored_form`, `family=agreement_variant`, ... to narrow). Each unit carries `pending`: skip units with pending proposals rather than duplicating them. Use `offset` with `total`/`has_more` to paginate.
-2. **Read the unit** — `GET /api/unit?key=<key>&lang=<locale>&ref=ru`: English source, reference language, usage call sites, game context, rendered samples, width budget, existing variants and guided NLG data (base/role for stored forms and agreement variants). Optional helpers: `GET /api/tm?q=&lang=&fuzzy=1` and `GET /api/suggest?key=&lang=`.
+2. **Read the unit and research local usage** — `GET /api/unit?key=<key>&lang=<locale>&ref=ru`: English source, reference language, usage call sites, game context, rendered samples, width budget, existing variants and guided NLG data (base/role for stored forms and agreement variants). Also inspect the local checkout yourself: pull `master`, run `python3 tools/find_string_usage.py <key> .` and read the Java/Lua call sites, surrounding code/UI and related translations. The site usage index is a summary and may lag behind `master`; use the local checkout for code context and still submit through the site API. Optional helpers: `GET /api/tm?q=&lang=&fuzzy=1` and `GET /api/suggest?key=&lang=`.
 3. **Translate** — preserve printf placeholders (`%1$s`, `%d`) and slot-template placeholders (`{0}`, `{1:obj}`, `{0:#Nlg_Points}`) and plural-family names; never convert a template to printf or back. Follow the key-family rules below.
 4. **Preview free** — `GET /api/propose?key=<key>&lang=<locale>&text=<url-encoded>&ref_lang=ru&kind=edit&dry_run=1&request_id=<unique>`. Use `curl -G --data-urlencode 'text=...'` and the token header. `dry_run=1` costs no propose budget and returns the validation report (errors, warnings, budget). Iterate until the report is clean. A dry run does not consume `request_id`: reuse the same id for the real submit.
 5. **Submit** — call the same URL without `dry_run=1` (same `request_id`). A clean `kind=edit` from a vetted identity is accepted on save; from a pending identity it is stored as a suggestion and waits in moderation. English takes suggestions only (`kind=suggestion`, no `edit`). Retries with the same `request_id` return the original answer with `"replay": true`.
@@ -192,7 +192,7 @@ From the script output or manual comparison, identify the string ID that's missi
 
 ### Step 2: Understand the Context
 
-For site work use `GET /api/unit?key=<key>&lang=<locale>&ref=ru` (usage sites, game context, rendered samples, width budget and guided data are included). The local string usage script can still be used for extra code context:
+For site work use `GET /api/unit?key=<key>&lang=<locale>&ref=ru` (usage sites, game context, rendered samples, width budget and guided data are included). In addition, research the string in the local checkout yourself: run the local usage script and inspect the Java/Lua call sites, surrounding code/UI and existing translations (the site context is a summary and may lag behind `master`). Do not write local XML; submit through the site API.
 
 **Script location:** `tools/find_string_usage.py`
 
@@ -370,15 +370,17 @@ translation of another locale - each has its own path above.
    ```
    This shows that `WndJournal_Levels` is missing in the German translation.
 
-2. **Read the unit context:**
+2. **Read the unit context and local usage:**
    ```bash
    curl -sS -H "X-L10n-Token: $L10N_TOKEN" \
      "https://l10n.nyrds.net/api/unit?key=WndJournal_Levels&lang=de&ref=ru"
+   python3 tools/find_string_usage.py WndJournal_Levels .
    ```
    This shows:
    - English: "Levels"
    - Russian: "Уровни"
    - Usage sites, game context, rendered samples and width budget
+   - Local Java/Lua call sites and surrounding UI code to verify the meaning yourself
 
 3. **Translate and preview for free:**
    ```bash
