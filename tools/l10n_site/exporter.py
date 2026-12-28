@@ -73,10 +73,19 @@ def parse_spans(xml_bytes):
 
     def s_end(name):
         if name == "string" and state["name"] is not None:
-            # expat reports the byte index of the '<' of </string>
-            end = p.CurrentByteIndex + len("</string>")
-            end = min(end, len(xml_bytes))
-            spans[state["name"]] = (state["start"], end)
+            # expat's EndElementHandler index is unreliable for a
+            # self-closing <string name="X"/> (no </string> exists); find
+            # the real end from the raw bytes instead.
+            s = state["start"]
+            gt = xml_bytes.find(b">", s)
+            if gt < 0:
+                gt = len(xml_bytes) - 1
+            if xml_bytes[s:gt + 1].rstrip().endswith(b"/>"):
+                end = gt + 1
+            else:
+                close = xml_bytes.find(b"</string>", gt)
+                end = (close + len(b"</string>")) if close >= 0 else gt + 1
+            spans[state["name"]] = (s, min(end, len(xml_bytes)))
             state["name"] = None
 
     p = xml.parsers.expat.ParserCreate()

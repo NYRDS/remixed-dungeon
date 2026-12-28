@@ -1143,10 +1143,13 @@ def main():
                     '    <string name="Before">Привет — café</string>\n'
                     '    <string name="Change">старое — значение</string>\n'
                     '    <string name="Drop">удалить</string>\n'
+                    '    <string name="EmptyRemove"/>\n'
+                    '    <string name="EmptyFill"/>\n'
                     '    <string name="After">日本語</string>\n'
                     '</resources>\n').encode("utf-8")
         utf8_out = exp_mod.splice(utf8_xml, {
-            "Change": "новое — значение", "Drop": None})
+            "Change": "новое — значение", "Drop": None,
+            "EmptyRemove": None, "EmptyFill": "теперь текст"})
         import xml.etree.ElementTree as ET
         try:
             root = ET.fromstring(utf8_out)
@@ -1157,7 +1160,9 @@ def main():
               got.get("Before") == "Привет — café"
               and got.get("Change") == "новое — значение"
               and got.get("After") == "日本語"
-              and "Drop" not in got, (utf8_out[:300], got))
+              and "Drop" not in got and "EmptyRemove" not in got
+              and got.get("EmptyFill") == "теперь текст",
+              (utf8_out[:300], got))
         st, _, body = get(port, "/api/export", {"lang": "de", "format": "json"})
         ex = json.loads(body)["strings"]
         check("export carries accepted state", ex.get("Sample_Plain") ==
