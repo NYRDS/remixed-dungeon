@@ -3484,7 +3484,7 @@ queue.</p>
 {notes}
 <div class=variant>
 <p><code>{esc(info['key'])}</code> <span class=badge>{esc(info['status'])}</span>
-<span class=badge>{esc(info['surface'])}</span> {family_link('plain')} {budget_html}</p>
+<span class=badge>{esc(info['surface'])}</span> {budget_html}</p>
 <table class=src>
 <tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc(info['en'])}</span></td></tr>
 {ref_row}
