@@ -144,6 +144,186 @@ jobs:
         with:
           name: windows-bundle
           path: 'dist/*'  # Adjust this path to match the output of your Windows bundle
+        # artifact only (Mike ruling 2026-12-28): the Windows and macOS
+        # bundles are supporter perks and are never attached to a public release
+
+  package-macos:
+    name: Package macOS (Apple Silicon + Intel)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: '${{ github.ref }}'
+          submodules: true
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install lxml
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # jlink cross-links both mac JDKs from Linux; nothing here runs on macOS
+      - name: Package macOS bundles with Gradle
+        run: ./gradlew -c settings.desktop.gradle packageMacM1 packageMacX64 --no-configuration-cache
+
+      # artifact only (Mike ruling 2026-12-28): the Windows and macOS bundles
+      # are supporter perks and are never attached to a public release
+      - name: Upload macOS bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-bundles
+          path: |
+            dist/*-macM1.zip
+            dist/*-macX64.zip
+          if-no-files-found: error
+
+  smoke-macos:
+    name: Smoke test macOS (${{ matrix.arch }})
+    needs: package-macos
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: M1
+            runner: macos-15
+          - arch: X64
+            runner: macos-15-intel
+
+    steps:
+      - name: Download macOS bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-bundles
+          path: bundles
+
+      - name: Unpack
+        run: |
+          unzip -q bundles/*-mac${{ matrix.arch }}.zip -d game
+          echo "PKG=$(ls -d "$PWD"/game/RemixedDungeon-*)" >> "$GITHUB_ENV"
+
+      # every executable in the bundled JDK must be a Mach-O of the target arch
+      - name: Verify bundled JDK architecture
+        run: |
+          case "${{ matrix.arch }}" in M1) want=arm64;; X64) want=x86_64;; esac
+          # plain if/else on purpose: the macOS runners ship bash 3.2
+          bad=$(find "$PKG/jdk/bin" "$PKG/jdk/lib" -type f | while IFS= read -r f; do
+            t=$(file -b "$f")
+            if echo "$t" | grep -q "Mach-O"; then
+              if ! echo "$t" | grep -q "$want"; then echo "$f"; fi
+            elif echo "$t" | grep -q -E "^(ELF|PE32)"; then
+              echo "$f"
+            fi
+          done)
+          test -z "$bad" || { echo "::error::wrong architecture in: $bad"; exit 1; }
+          echo "bundled JDK is $want"
+
+      # the launcher is a shell script; the JVM is its child
+      - name: Launch the game
+        run: |
+          "$PKG/run-mac.sh" > game.log 2>&1 &
+          echo $! > launcher.pid
+
+      - name: Wait 120s
+        run: sleep 120
+
+      # In a release build the uncaught-exception handler shows a Swing
+      # "Error" dialog and prints nothing to stdout, while the JVM stays alive
+      # behind it. So a live pid proves nothing: look for the dialog, record
+      # what windows the JVM owns, and keep the screenshot + thread dump as
+      # the evidence a human checks.
+      - name: Check the game is up
+        run: |
+          if ! pgrep -f "RemixedDungeon.jar" > java.pid; then
+            echo "::error::game exited within 120s"
+            cat game.log
+            exit 1
+          fi
+          JP=$(cat java.pid | head -1)
+          if grep -q -E "Uncaught exception|Exception in thread|IllegalStateException" game.log; then
+            echo "::error::game raised an unhandled exception"
+            cat game.log
+            exit 1
+          fi
+          # needs System Events; without the Automation permission this just
+          # reports that it could not look
+          windows=$(osascript -e 'tell application "System Events" to get name of every window of (first process whose unix id is '"$JP"')' 2>&1) || true
+          echo "JVM windows: [$windows]"
+          case "$windows" in
+            *Error*)
+              echo "::error::the game shows an unhandled-exception Error dialog"
+              osascript -e 'tell application "System Events" to get value of every static text of (first window of (first process whose unix id is '"$JP"') whose name is "Error")' 2>/dev/null | cut -c1-1500
+              exit 1
+              ;;
+            *"Can’t get"*|*"Can't get"*|*error*)
+              echo "::notice::could not inspect windows ($windows) - check the screenshot artifact"
+              ;;
+          esac
+          # from here on the release build writes to stdout.log/stderr.log in
+          # the working directory, not to game.log any more
+          if [ -s stderr.log ]; then
+            echo "--- stderr.log:"; tail -40 stderr.log | cut -c1-300
+          fi
+          if grep -q "Uncaught" stderr.log stdout.log 2>/dev/null; then
+            # The hosted macOS runners are virtual machines without a GPU:
+            # NSGL finds no pixel format, so no OpenGL context can be created
+            # here. That is the runner, not the build - report it, and fail
+            # only on anything else.
+            if grep -q "GLFW_FORMAT_UNAVAILABLE" stderr.log && [ "$(grep -c "Uncaught" stderr.log stdout.log)" -le 2 ]; then
+              echo "::warning::no OpenGL context on this runner (GLFW_FORMAT_UNAVAILABLE) - rendering is NOT verified, only that the bundled JVM, natives and launcher work"
+            else
+              echo "::error::game raised an unhandled exception (stderr.log)"
+              exit 1
+            fi
+          fi
+          echo "JVM $JP alive after 120s, log lines: $(wc -l < game.log | tr -d ' ')"
+
+      - name: Screenshot
+        if: always()
+        run: screencapture -x shot.png
+
+      - name: Thread dump
+        if: always()
+        run: |
+          JP=$(cat java.pid 2>/dev/null | head -1)
+          if [ -n "$JP" ] && kill -0 "$JP" 2>/dev/null; then
+            "$PKG/jdk/bin/jstack" "$JP" > jstack.txt 2>&1 || true
+          fi
+
+      - name: Upload log, screenshot and thread dump
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-smoke-${{ matrix.arch }}
+          path: |
+            game.log
+            stdout.log
+            stderr.log
+            shot.png
+            jstack.txt
+          if-no-files-found: warn
+
+      - name: Stop the game
+        if: always()
+        run: |
+          JP=$(cat java.pid 2>/dev/null | head -1)
+          [ -z "$JP" ] || kill "$JP" 2>/dev/null || true
+          [ ! -f launcher.pid ] || kill "$(cat launcher.pid)" 2>/dev/null || true
 
   package-appimage:
     name: Package AppImage
