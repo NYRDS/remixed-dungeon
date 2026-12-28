@@ -1697,6 +1697,7 @@
     <string name="PlayerId_done">¡Hecho! Los anuncios están deshabilitados hasta %s.</string>
     <string name="PlayerId_failed">No se pudo verificar el código. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
     <string name="PlayerId_linked">Los anuncios están desactivados y las ventajas están activas hasta %s.</string>
+    <string name="PlayerId_linkedPermanent">Los anuncios están desactivados y las ventajas están activas de forma permanente.</string>
     <string name="PlayerId_noBinding">Aún no hay ningún estado activo vinculado a este código. Si acaba de enviarlo, espere un momento y vuelva a comprobar.</string>
     <string name="PlayerId_row">ID de jugador</string>
     <string name="PlayerId_title">ID de jugador</string>
@@ -3199,6 +3200,7 @@
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

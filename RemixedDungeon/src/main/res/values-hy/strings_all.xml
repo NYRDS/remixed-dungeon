@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AC_Devour">Կլանել</string>
     <string name="AC_Necromancy">Սև մոգություն</string>
@@ -19,7 +18,7 @@
     <string name="Ankh_Info">Հնագույն անմահության խորհրդանիշ, տալով հնարավորություն վերադառնալ կյանքի, մահից հետո։ Հարություն առնելու ժամանակ բոլոր չհագնված իրերը կկորչեն։</string>
     <string name="Ankh_Name">Անխ</string>
     <string name="ArmorKit_ACAplly">ԳՈՐԾԱԴՐԵԼ</string>
-    <string name="ArmorKit_Info">Օգտագործելով այս փոքրիկ գործիքների և նյութերի հավաքածուն, ամեն մեկը կարող է ձևափոխել զրահը \"դյուցազնական զրահի\", պահապնելով նախկին զրահի հատկությունները, բայց կրողին տալիս է յուրահատուկ կարողություններ, կախված հերոսի դասից։ Չի պահանջում դերձակության, դարբնեության և կաշվե գործունեության հմտություններ։</string>
+    <string name="ArmorKit_Info">Օգտագործելով այս փոքրիկ գործիքների և նյութերի հավաքածուն, ամեն մեկը կարող է ձևափոխել զրահը \&quot;դյուցազնական զրահի\&quot;, պահապնելով նախկին զրահի հատկությունները, բայց կրողին տալիս է յուրահատուկ կարողություններ, կախված հերոսի դասից։ Չի պահանջում դերձակության, դարբնեության և կաշվե գործունեության հմտություններ։</string>
     <string name="ArmorKit_Name">Գործիքներ</string>
     <string name="ArmorKit_SelectArmor">Ընտրիր զրահը` կատարելագործման համար</string>
     <string name="Armor_ToString">%1$s:%2$d</string>
@@ -187,6 +186,7 @@
     <string name="Hero_StaWeakness">Քեզ պատեց թուլությունը!</string>
     <string name="Hero_Wait">...</string>
     <string name="Hero_YouNowHave">Դու արդեն ունես %s</string>
+    <string name="IceCaves_TileHighGrass">Սառած բարձր խոտ</string>
     <string name="IceGuardianCoreModule_Info">Դա կախարդական սառույցից պատրաստված բարդ կառույց է: Այս յուրօրինակ սարքի կենտրոնում տեղադրված է փայլուն թանկարժեք քար։</string>
     <string name="IceGuardianCoreModule_Name">Սառցե Միջուկի Պահապան</string>
     <string name="Icecap_Desc">Սառցապատին դիպչելու դեպքում, դուրս է գալիս փոշի, որը ամեն ինչ սառեցնում է իր շրջակայքում:</string>
@@ -366,7 +366,7 @@
     <string name="TreacherousSpirit_Name">Դավաճանող ոգի</string>
     <string name="Ushanka_Info">Տաք և հարմարավետ գլխարկ-ուշանկա, ներկված կարմիր աստղով։ Անփոխարինելի ընկեր, կռվի ժամանակ տաք գլխարկ, ցուրտ գետնախորշում։</string>
     <string name="Ushanka_Name">Գլխարկ - Ուշանկա</string>
-    <string name="Using_Failed_Because_Blind">Չեք կարող օգտագործել \"%s\" քանի դեռ կույր եք։</string>
+    <string name="Using_Failed_Because_Blind">Չեք կարող օգտագործել \&quot;%s\&quot; քանի դեռ կույր եք։</string>
     <string name="VampireSkull_Info">Այս դիմակը կազմված է ամբողջովին բնական վամպիրի գանգից։ Սա իսկական գանգ է... գանգ` մեծ գլխանի վամպիրի։ Ահավոր է։</string>
     <string name="VampireSkull_Name">Վամպիրի Գանգ</string>
     <string name="WandOfShadowbolt_Info">Այս գավազանն արտադրում է մուգ, վնասակար էներգիա։</string>
@@ -538,4 +538,5 @@
     <string name="town_deco_chest_name">Սնդուկ</string>
     <string name="town_deco_potions_name">Թուրմեր</string>
     <string name="town_deco_scrolls_name">Ձեռագրեր</string>
+
 </resources>

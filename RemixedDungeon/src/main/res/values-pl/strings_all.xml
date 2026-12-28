@@ -2878,6 +2878,7 @@
     <string name="WndModSelect_AreYouSure">Usuwanie modyfikacji %s, Jesteś pewien?</string>
     <string name="WndModSelect_ReallyDelete">Na pewno usunąć? </string>
     <string name="WndModStack_AddMod">Dodaj mod…</string>
+    <string name="WndModStack_EmptyHint">Brak nałożonych modów. Dodaj jeden poniżej - wpis na górze ma pierwszeństwo przy nadpisywaniu tego samego pliku.</string>
     <string name="WndModsDisclaimer_install">Zainstaluj lokalną modyfikacje</string>
     <string name="WndModsDisclaimer_manage">Organizuj liste modyfikacji</string>
     <string name="WndModsDisclaimer_title">Mody</string>
@@ -3343,6 +3344,7 @@
     <string name="town_table_fortune_ball_name">Kryształowa kula</string>
     <string name="town_table_fortune_desc">Ten stół pokryty jest jedwabistym pledem. Możesz na nim dostrzec przeróżne karty tarota leżące w dziwnie nieprzypadkowej kolejności. </string>
     <string name="town_table_fortune_name">Stół</string>
+
 
 
 

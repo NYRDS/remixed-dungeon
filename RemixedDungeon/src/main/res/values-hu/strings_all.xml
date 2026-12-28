@@ -2382,6 +2382,7 @@
     <string name="WndModInstall_Version">verzió</string>
     <string name="WndModSelect_AreYouSure">Mod törlése: %s, biztos vagy benne?</string>
     <string name="WndModSelect_ReallyDelete">Biztosan törölni szeretnéd?</string>
+    <string name="WndModStack_AddMod">Mod hozzáadása…</string>
     <string name="WndModsDisclaimer_install">Helyi mod telepítése</string>
     <string name="WndModsDisclaimer_manage">Modok listájának kezelése</string>
     <string name="WndModsDisclaimer_title">Modok</string>
@@ -2819,6 +2820,7 @@
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

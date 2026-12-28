@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AllowStatisticsCollectionScene_Allow">Luba</string>
     <string name="AllowStatisticsCollectionScene_Deny">Keela</string>
@@ -9,6 +8,7 @@
     <string name="Char_Kill">{0} tappis su...</string>
     <string name="ClassArmor_LowHealt">Sa oled liiga haavatud!</string>
     <string name="Darkness_Info">Tundub, et õhus hõljuvad igavese pimeduse killud</string>
+    <string name="Foliage_Info">Valguskiired läbistavad maa-aluse aia hämarust.</string>
     <string name="HeroClass_Elf">haldjas</string>
     <string name="HeroClass_Hun">kütt</string>
     <string name="HeroClass_Mag">maag</string>
@@ -41,4 +41,5 @@
     <string name="TownsfolkSilentNPC_Message2">...</string>
     <string name="WarriorArmor_ACSpecial">KANGELASLIK HÜPE</string>
     <string name="Yog_Info1">...</string>
+
 </resources>
