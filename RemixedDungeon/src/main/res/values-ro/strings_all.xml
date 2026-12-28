@@ -1,10 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="AboutScene_OurSite">Site-ul nostru </string>
     <string name="AboutScene_Snd">Trimite E-Mail</string>
     <string name="Armor_Glyph">Simbol</string>
     <string name="Armor_Incompatible">Infracțiunea diferitelor tipuri de magie a șters simbolul de pe această armură! </string>
-    <string name="Armor_Info1">Această %1$s conferă reducere a daunelor de până la \"%2$d\" puncte pe fiecare atac primit. </string>
+    <string name="Armor_Info1">Această %1$s conferă reducere a daunelor de până la \&quot;%2$d\&quot; puncte pe fiecare atac primit. </string>
     <string name="Armor_Info2">
 \n\nDatorită forței tale insuficiente viteza ta de mișcare și 
 puterea defensivă sunt afectate. </string>
@@ -36,6 +35,7 @@ puterea defensivă sunt afectate. </string>
     <string name="ElfArmor_Desc">Cu ajutorul acestei pelerine, elful poate invoca forțele naturii. O iarbă înaltă va crește într-o clipită chiar și prin piatră solidă imobilizând toți inamicii în calea ei. </string>
     <string name="ElfArmor_Name">pelerina lu Elven</string>
     <string name="ElfArmor_NotElf">Numai elfii pot folosii acestă armură!</string>
+    <string name="Exorcism_Name">Exorcism</string>
     <string name="FreezeGlobe_Info">Îngheața personajul selectat, făcându-l inapt de a face orice actiune pentru o perioadă scurtă de timp.</string>
     <string name="FreezeGlobe_Name">Ingheață</string>
     <string name="HealerNPC_Message2">Vino înapoi oricând te simți rău sau flămând!</string>
@@ -82,7 +82,7 @@ puterea defensivă sunt afectate. </string>
     <string name="Shopkeeper_Sell">Selectează un articol de vândut</string>
     <string name="SpellBook_Info">Arată mai mult ca o compilație de pagini asortate cusute împreună decât o carte. S-ar putea să înțelegi ceva din ea dacă ai suficientă atenție.</string>
     <string name="SpellBook_Name">Carte de Vrăji</string>
-    <string name="Spells_NotEnoughSP">Nu ai suficientă mana pentru a invoca o vrajă \"%1$s\"</string>
+    <string name="Spells_NotEnoughSP">Nu ai suficientă mana pentru a invoca o vrajă \&quot;%1$s\&quot;</string>
     <string name="SpiderMind_Name">Păianjen-Psi</string>
     <string name="SpiderQueenCarapace_Name">Carapacea Reginei Păianjen</string>
     <string name="StartScene_Depth">Adâncime: %1$d\nNivel: %2$d</string>
@@ -97,7 +97,7 @@ puterea defensivă sunt afectate. </string>
     <string name="StartScene_No">Nu, înapoi la meniul principal</string>
     <string name="StartScene_Really">Ești sigur că vrei să începi un joc nou? </string>
     <string name="StartScene_Warning">Progresul tău curent va fi șters. </string>
-    <string name="StartScene_WinGame">Ca să deblochezi \"Provocările\", câștigă jocul cu orice caracter. </string>
+    <string name="StartScene_WinGame">Ca să deblochezi \&quot;Provocările\&quot;, câștigă jocul cu orice caracter. </string>
     <string name="StartScene_Yes">Da, începe un joc nou</string>
     <string name="SummonDeathling_Info">Invocă un urmăritor nemort. Viața asistentului Morții și puterea atacului crește cu nivelul eroului. \n\nLimita invocării: %1$d (+1 la orice Nivel Magic)</string>
     <string name="SummonDeathling_Name">Invocă asistent al Morții</string>
@@ -143,4 +143,5 @@ puterea defensivă sunt afectate. </string>
     <string name="Wnd_Button_Cancel">Anulează</string>
     <string name="town_deco_door_desc">O simplă uşă de lemn</string>
     <string name="town_deco_shieldboard_name">Scuturi</string>
+
 </resources>

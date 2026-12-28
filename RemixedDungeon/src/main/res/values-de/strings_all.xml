@@ -371,6 +371,7 @@ Es sind nicht nur die rot glühenden Augen, sondern auch die Tatsache, dass niem
     <string name="BoneSaw_Name">Knochensäge</string>
     <string name="BoneShard_Info">Ein scharfer Knochensplitter, der von einem besiegten Gegner geerntet wurde. Diese Splitter sind überraschend langlebig und nützlich beim Handwerk.</string>
     <string name="BoneShard_Name">Knochensplitter</string>
+    <string name="BookOfTheRitual_Info">Ein schmaler Band, in gebrannten Ton gebunden. Die Zwergenrunen brennen, wenn du versuchst, sie abzuschreiben, und die Ränder sind voller Namen - jeder durchgestrichen. Die letzte Seite ist leer. Dein Name würde gut hineinpassen.</string>
     <string name="BookOfTheRitual_Name">Buch des Rituals</string>
     <string name="BookOfTheRitual_RatKing">Die Krone trinkt das Ritual - und du hörst auf, der zu sein, der sie trägt. Der Boden erfährt, was ein Rattenkönig ist.</string>
     <string name="BookOfTheRitual_Survived">Die Worte versuchen, dich zu vernichten - und scheitern. Du kniest an einem hellen Ort, dein Körper hält kaum zusammen... aber er hält.</string>
@@ -3418,6 +3419,7 @@ Da es sich um ein spirituelle Wesen handelt, ist es sehr schwer sie mit einer ge
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

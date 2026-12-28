@@ -2441,6 +2441,7 @@ by drazool from reddit</string>
     <string name="WndKeys_Action_PageUp">Trang lên</string>
     <string name="WndKeys_Action_Rest">Nghỉ ngơi</string>
     <string name="WndKeys_Action_Search">Tìm kiếm</string>
+    <string name="WndKeys_Action_Spells">Phép thuật</string>
     <string name="WndKeys_Action_Target">Mục tiêu kẻ địch</string>
     <string name="WndKeys_PressKey">Nhấn phím mới, Esc hủy - cho:</string>
     <string name="WndKeys_Reset">Khôi phục mặc định</string>
@@ -2909,6 +2910,7 @@ by drazool from reddit</string>
     <string name="town_table_fortune_desc">Chiếc bàn này phủ một tấm vải lụa. Bạn có thể thấy các lá bài tarot được bày theo một trật tự kỳ lạ.</string>
 
     <string name="town_table_fortune_name">Bàn</string>
+
 
 
 

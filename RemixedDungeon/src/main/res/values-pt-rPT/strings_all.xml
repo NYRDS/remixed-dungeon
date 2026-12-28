@@ -109,6 +109,7 @@
     <string name="Hunger_Starving_2">Você está morrendo de fome!</string>
     <string name="Ignite_Info">Acende uma chama no espaço selecionado. Pode ser usado para queimar relva, monstros e objetos.</string>
     <string name="Ignite_Name">Incendiar</string>
+    <string name="Imp_Monks1">És um aventureiro? Adoro aventureiros! Pode-se sempre contar com eles quando algo precisa de ser morto. Certo? Por uma recompensa, claro ;)\nNo meu caso são _monges_ que precisam de ser mortos. Sabes, vou abrir aqui um pequeno negócio, mas estes lunáticos não compram nada e ainda afugentam os outros clientes. Por isso, por favor, mata... digamos, _8 deles_ e a recompensa será tua.</string>
     <string name="IntroScene_Txt">Muitos heróis de todos os tipos se aventuraram na caverna antes de você. Alguns deles voltaram com tesouros e artefatos mágicos, mas nunca mais se ouviu falar na maioria deles. E nenhum deles conseguiu recuperar o Amuleto de Yendor, que dizem estar escondido nas profundezas do calabouço.\n\nVocê se considera pronto para o desafio? Mas o mais importante, você sente que a sorte sorri para você? Está na hora de iniciar a sua própria aventura!</string>
     <string name="InvisibilityBuff_Name">Invisível</string>
     <string name="IronKey_FromDepth">chave do nível %d</string>
@@ -300,4 +301,5 @@
     <string name="town_deco_chest_name">Baú</string>
     <string name="town_deco_potions_name">Poções</string>
     <string name="town_deco_scrolls_name">Pergaminhos</string>
+
 </resources>
