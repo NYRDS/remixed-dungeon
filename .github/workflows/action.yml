@@ -308,6 +308,15 @@ jobs:
               echo "::notice::could not inspect windows ($windows) - check the screenshot artifact"
               ;;
           esac
+          # from here on the release build writes to stdout.log/stderr.log in
+          # the working directory, not to game.log any more
+          if [ -s stderr.log ]; then
+            echo "--- stderr.log:"; tail -40 stderr.log | cut -c1-300
+          fi
+          if grep -q -E "Uncaught exception|Exception in thread|IllegalStateException" stderr.log stdout.log 2>/dev/null; then
+            echo "::error::game raised an unhandled exception (stderr.log)"
+            exit 1
+          fi
           echo "JVM $JP alive after 120s, log lines: $(wc -l < game.log | tr -d ' ')"
 
       - name: Screenshot
@@ -329,6 +338,8 @@ jobs:
           name: macos-smoke-${{ matrix.arch }}
           path: |
             game.log
+            stdout.log
+            stderr.log
             shot.png
             jstack.txt
           if-no-files-found: warn
