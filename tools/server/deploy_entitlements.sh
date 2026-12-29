@@ -10,8 +10,8 @@
 set -euo pipefail
 
 case "${1:-}" in
-  dot35) SSH=(ssh -6 -o BatchMode=yes -J root@200:2186:bbd9:3283:7065:981:b13c:892e -i "$HOME/.ssh/id_rsa_laptop" nyrds@192.168.55.35)
-         SCP=(scp -o BatchMode=yes -o ProxyJump=root@200:2186:bbd9:3283:7065:981:b13c:892e -i "$HOME/.ssh/id_rsa_laptop") ;;
+  dot35) SSH=(ssh -6 -o BatchMode=yes -J "root@[200:2186:bbd9:3283:7065:981:b13c:892e]" -i "$HOME/.ssh/id_rsa_laptop" nyrds@192.168.55.35)
+         SCP=(scp -o BatchMode=yes -o ProxyJump=root@[200:2186:bbd9:3283:7065:981:b13c:892e] -i "$HOME/.ssh/id_rsa_laptop") ;;
   ru)    SSH=(ssh -o BatchMode=yes -i "$HOME/.ssh/id_rsa_laptop" mike@45.132.176.250)
          SCP=(scp -o BatchMode=yes -i "$HOME/.ssh/id_rsa_laptop") ;;
   *) echo "usage: $0 dot35|ru" >&2; exit 2 ;;
