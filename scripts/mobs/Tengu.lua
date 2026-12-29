@@ -119,7 +119,7 @@ return mob.init{
         if heroClass:getGender() == 2 then
             id = "Tengu_Info3"
         end
-        self:yell(RPD.format(id, heroClass:title()))
+        self:yell(RPD.format(id, RPD.Nlg:formed(heroClass:title())))
     end,
 
     die = function(self, cause)

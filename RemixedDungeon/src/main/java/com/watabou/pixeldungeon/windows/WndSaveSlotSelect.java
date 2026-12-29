@@ -62,12 +62,12 @@ public class WndSaveSlotSelect implements InterstitialPoint {
 			if (info.timestamp > 0) {
 				Calendar cal = Calendar.getInstance();
 				cal.setTimeInMillis(info.timestamp);
-				return Utils.format("d:%2d l:%2d %02d/%02d %02d:%02d",
+				return Utils.format("d:{0} l:{1} {2}/{3} {4}:{5}",
 						info.depth, info.level,
 						cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH),
 						cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
 			}
-			return Utils.format("d:%2d l:%2d", info.depth, info.level);
+			return Utils.format("d:{0} l:{1}", info.depth, info.level);
 		}
 		return Utils.EMPTY_STRING;
 	}

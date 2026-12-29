@@ -1134,10 +1134,10 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
 	}
 
 
-    private static final String TXT_TO_STRING = "%s";
-    private static final String TXT_TO_STRING_X = "%s x%d";
-    private static final String TXT_TO_STRING_LVL = "%s%+d";
-    private static final String TXT_TO_STRING_LVL_X = "%s%+d x%d";
+    private static final String TXT_TO_STRING = "{0}";
+    private static final String TXT_TO_STRING_X = "{0} x{1}";
+    private static final String TXT_TO_STRING_LVL = "{0}{1}";
+    private static final String TXT_TO_STRING_LVL_X = "{0}{1} x{2}";
 
 
     private static final float TIME_TO_THROW = 1.0f;
@@ -1760,10 +1760,11 @@ public class Item extends Actor implements Bundlable, Presser, NamedEntityKindWi
     public String toString() {
 
         if (isLevelKnown() && level() != 0) {
+            String lvl = String.format("%+d", level());
             if (quantity() > 1) {
-                return Utils.format(TXT_TO_STRING_LVL_X, name(), level(), quantity());
+                return Utils.format(TXT_TO_STRING_LVL_X, name(), lvl, quantity());
             } else {
-                return Utils.format(TXT_TO_STRING_LVL, name(), level());
+                return Utils.format(TXT_TO_STRING_LVL, name(), lvl);
             }
         } else {
             if (quantity() > 1) {

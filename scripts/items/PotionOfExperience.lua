@@ -29,6 +29,6 @@ return potion.init{
             grantLevelUp(ch)
             return
         end
-        RPD.glog(RPD.textById("Potion_Shatter"), item:color())
+        RPD.glog(RPD.format("Potion_Shatter", item:color()))
     end,
 }

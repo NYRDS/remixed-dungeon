@@ -456,15 +456,11 @@ public class GameScene extends PixelScene {
 
         if (realtime || moveTimeout < Double.POSITIVE_INFINITY) {
 
-            String msg = "";
-            if (realtime) {
-                msg += StringsManager.getVar(R.string.WrnExperimental_realtime);
-            } else {
-                msg += Utils.format(R.string.WrnExperimental_moveTimeout, (int) moveTimeout);
-            }
-
-            msg += "\n\n";
-            msg += StringsManager.getVar(R.string.WrnExperimental_hint);
+            String msg = realtime
+                    ? StringsManager.getVar(R.string.WrnExperimental_realtime)
+                    : Utils.format(R.string.WrnExperimental_moveTimeout, (int) moveTimeout);
+            msg = Utils.format("{0}\n\n{1}", msg,
+                    StringsManager.getVar(R.string.WrnExperimental_hint));
 
             add(new WndTitledMessage(Icons.get(Icons.ALERT),
                     StringsManager.getVar(R.string.WrnExperimental_title),

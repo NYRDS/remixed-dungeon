@@ -17,7 +17,7 @@ return trap.init(
 
         local counter = storage.get(counterId) or 1
 
-        local wnd = RPD.new(RPD.Objects.Ui.WndMessage,"You stepped on me ".. tostring(counter).. " times already")
+        local wnd = RPD.new(RPD.Objects.Ui.WndMessage, RPD.format("Trap_Counter_Stepped", counter))
 
         counter = counter + 1
         storage.put(counterId, counter)

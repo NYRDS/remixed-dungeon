@@ -22,12 +22,12 @@ public class WndInstallingMod extends WndTitledMessage implements AndroidSAF.ILi
 
     @Override
     public void onMessage(String message) {
-        showText(String.format(message));
+        showText(message);
     }
 
     @Override
     public void onFileCopy(String path) {
-        showText(String.format(StringsManager.getVar(R.string.WndInstallingMod_copying_file), path));
+        showText(Utils.format(R.string.WndInstallingMod_copying_file, path));
     }
 
     @Override

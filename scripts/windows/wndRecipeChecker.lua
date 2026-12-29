@@ -16,16 +16,27 @@ local wndRecipeChecker = {}
 -- the java checker matched on the raw CLASS simple name, not the entity
 -- kind - items migrated to data kinds make getEntityKind the canonical
 -- name, so the matching goes through the alchemy inventory directly
+local function displayName(kind)
+	if alchemy.entityType(kind) == "mob" then
+		local mob = RPD.MobFactory:mobByName(kind)
+		if mob ~= nil then return mob:name() end
+	else
+		local item = RPD.ItemFactory:itemByName(kind)
+		if item ~= nil then return item:name() end
+	end
+	return kind
+end
+
 local function recipeLine(recipe)
 	local inputs = {}
 	for i, item in ipairs(recipe.input) do
-		inputs[i] = item.count .. "x " .. item.name
+		inputs[i] = RPD.format("{0}x {1}", item.count, displayName(item.name))
 	end
 	local outputs = {}
 	for i, item in ipairs(recipe.outputs) do
-		outputs[i] = item.count .. "x " .. item.name
+		outputs[i] = RPD.format("{0}x {1}", item.count, displayName(item.name))
 	end
-	return table.concat(inputs, ", "), "→ " .. table.concat(outputs, ", ")
+	return RPD.join(inputs, ", "), RPD.format("→ {0}", RPD.join(outputs, ", "))
 end
 
 function wndRecipeChecker.show(chr)
@@ -33,7 +44,7 @@ function wndRecipeChecker.show(chr)
 
 	local rows = {}
 	if #available == 0 then
-		rows[#rows + 1] = { text = "No recipes available with your current inventory.", maxWidth = 116 }
+		rows[#rows + 1] = { text = RPD.textById("WndRecipeChecker_NoRecipes"), maxWidth = 116 }
 	else
 		local scrollRows = {}
 		for _, recipe in ipairs(available) do
@@ -57,7 +68,7 @@ function wndRecipeChecker.show(chr)
 		gap       = 2,
 		maxHeight = RPD.WndHelper:getAlmostFullscreenHeight(),
 		rows      = {
-			{ text = "Available Recipes", size = "title", color = 0xCC33FF },
+			{ text = RPD.textById("WndRecipeChecker_Title"), size = "title", color = 0xCC33FF },
 			-- not nested in a v box: the flexible zone must belong to the
 			-- window body to take the cap
 			rows[1],

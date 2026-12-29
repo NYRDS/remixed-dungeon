@@ -36,7 +36,7 @@ return mob.init{
             if math.random(2) == 1 then
                 RPD.Buffs.Buff:prolong(enemy, "Slow", 1)
             end
-            RPD.CharUtils:checkDeathReport(self, enemy, RPD.textById("KoboldIcemancer_Killed"))
+            RPD.CharUtils:checkDeathReport(self, enemy, "KoboldIcemancer_Killed")
         end
         return true
     end

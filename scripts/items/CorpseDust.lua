@@ -30,6 +30,6 @@ return item.init{
     end,
 
     info = function(self, item)
-        return RPD.textById("CorpseDust_Info") .. "\n\n" .. RPD.textById("CorpseDust_Info2")
+        return RPD.format("{0}\n\n{1}", RPD.textById("CorpseDust_Info"), RPD.textById("CorpseDust_Info2"))
     end,
 }

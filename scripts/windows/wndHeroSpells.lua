@@ -24,7 +24,7 @@ function wndHeroSpells.show(hero, listener)
 	local affinity = hero:getHeroClass():getMagicAffinity()
 
 	local rows = {
-		{ text = RPD.textById("WndHero_SkillLevel") .. ": " .. hero:skillLevel(),
+		{ text = RPD.format("{0}: {1}", RPD.textById("WndHero_SkillLevel"), hero:skillLevel()),
 		  size = "title", color = 0xCC33FF, align = "center" },
 		{ icon = RPD.SpellHelper:masteryIcon(affinity),
 		  title = RPD.SpellHelper:getMasteryTitleByAffinity(affinity) },

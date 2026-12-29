@@ -34,8 +34,8 @@ language without regular rules (ru, uk, pl) has to store the form.
                                    indefinite article) for the hero-as-attacker
                                    combat lines of fr/it/es/pt-rBR/nl/de; de
                                    also stores the dative <Kind>_Name_Dat
-  nlg_forms.py --check             CI gate: fails only for the languages that
-                                    are declared complete (COMPLETE below)
+  nlg_forms.py --check             CI gate: fails for COMPLETE locales and
+                                   missing indef forms in INDEF_COMPLETE locales
   nlg_forms.py --report            list what is missing, per language
 """
 import glob
@@ -400,9 +400,10 @@ def token_gender(texts, kind):
 
 def table_gender(lang, kind):
     """The hand-kept gender of the article languages (INDEF_GENDERS)."""
-    if lang not in INDEF_COLUMN:
+    lookup = {"es-rMX": "es", "pt-rPT": "pt-rBR"}.get(lang, lang)
+    if lookup not in INDEF_COLUMN:
         return None
-    return INDEF_GENDERS.get(kind, (None,) * 5)[INDEF_COLUMN[lang]]
+    return INDEF_GENDERS.get(kind, (None,) * 5)[INDEF_COLUMN[lookup]]
 
 
 def generate_genders(reseed=False):
@@ -439,8 +440,8 @@ def generate_genders(reseed=False):
                 got = None   # ar/he/nl: a translator's pick on the l10n site
             if have:
                 # a seed or a translator's override; --reseed replaces only
-                # what the language's own table disagrees with
-                if not (reseed and table and got and got != have):
+                # what the language's own table/rule disagrees with
+                if not (reseed and got and got != have):
                     continue
                 print("  reseed %s %s: %s -> %s" % (lang, kind, have, got))
             elif not got:
@@ -789,13 +790,15 @@ def refresh_forms(kinds):
     and build them again from the current name + gender.  Called after a
     <Kind>_Gender override: the old forms were inflected for the old gender.
     The hand tables (MANUAL, PL_MANUAL) still win inside the generators."""
-    # only the generator-owned forms: (locale dir, roles it stores here).
-    # A hand-translated Objective of another language is not touched.
+    # Only the generator-owned forms: (locale dir, roles it stores here).
+    # A hand-translated Objective of another language is not touched. German
+    # Dat is hand-authored (dative adjective endings and noun declension), so
+    # it stays out of the owned set and is never dropped by a refresh.
     owned = {("values-ru", "Objective"), ("values-ru", "Gen"),
              ("values-uk", "Objective"), ("values-uk", "Gen"),
              ("values-pl", "Objective"), ("values-pl", "Gen")} | {
-        ("values-" + lang, role)
-        for lang in INDEF_COLUMN for role in ("Indef", "Dat")}
+        ("values-" + lang, "Indef")
+        for lang in INDEF_COLUMN}
     for locale in sorted({d for d, _ in owned}):
         path = RES / locale / "strings_all.xml"
         raw = path.read_text(encoding="utf-8")
@@ -838,10 +841,13 @@ def main():
         miss += [(k, "gender") for k in missing_genders(locale)]
         if not miss:
             continue
+        must_pass = code(locale) in COMPLETE or (
+            code(locale) in INDEF_COMPLETE
+            and any(role == "indef" for _, role in miss))
         print("%-6s %3d forms missing%s" % (code(locale), len(miss),
-                                           "" if code(locale) in COMPLETE else "  (not yet complete)"))
+                                           "" if must_pass else "  (not yet complete)"))
         bad += len(miss)
-        if code(locale) in COMPLETE:
+        if must_pass:
             failing += len(miss)
         if "--report" in argv:
             for kind, role in miss:

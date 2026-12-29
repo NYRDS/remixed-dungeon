@@ -421,7 +421,7 @@ public class CharUtils {
         combo.level(count);
         if (count >= 3) {
             Badges.validateMasteryCombo(count);
-            GLog.p(StringsManager.getVar(R.string.Combo_Combo), count);
+            GLog.p(Utils.format(R.string.Combo_Combo, count));
             combo.postpone(1.41f - count / 10f);
             return (int) (damage * (count - 2) / 5f);
         }

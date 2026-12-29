@@ -135,13 +135,12 @@ public final class Nlg {
         if (l.equals("ar")) {
             if (n == 0) return ZERO;
             if (n == 1) return ONE;
-            if (m100 == 1) return ONE;
             if (n == 2) return TWO;
             if (m100 >= 3 && m100 <= 10) return FEW;
             if (m100 >= 11 && m100 <= 99) return MANY;
             return OTHER;
         }
-        if (l.equals("ru") || l.equals("uk")) {
+        if (l.equals("ru") || l.equals("uk") || l.equals("be")) {
             if (m10 == 1 && m100 != 11) return ONE;
             if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return FEW;
             return MANY;
@@ -151,12 +150,36 @@ public final class Nlg {
             if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return FEW;
             return MANY;
         }
+        if (l.equals("sr")) {
+            if (m10 == 1 && m100 != 11) return ONE;
+            if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return FEW;
+            return OTHER;
+        }
+        if (l.equals("cs")) {
+            if (n == 1) return ONE;
+            if (n >= 2 && n <= 4) return FEW;
+            return OTHER;
+        }
+        if (l.equals("ro")) {
+            if (n == 1) return ONE;
+            if (n == 0 || (m100 >= 1 && m100 <= 19)) return FEW;
+            return OTHER;
+        }
         if (l.equals("he")) {
             if (n == 1) return ONE;
             if (n == 2) return TWO;
             return OTHER;
         }
-        if (l.equals("fr") || l.startsWith("pt")) {
+        if (l.equals("fil")) {
+            return (m10 == 4 || m10 == 6 || m10 == 9) ? OTHER : ONE;
+        }
+        if (l.equals("hy")) {
+            return (n == 0 || n == 1) ? ONE : OTHER;
+        }
+        if (full.equals("pt-rpt") || full.equals("pt-pt")) {
+            return n == 1 ? ONE : OTHER;
+        }
+        if (l.equals("fr") || l.equals("pt")) {
             return (n == 0 || n == 1) ? ONE : OTHER;
         }
         return n == 1 ? ONE : OTHER;

@@ -2468,18 +2468,18 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
         for (Buff buff : buffs) {
             if (buff.getEntityKind().startsWith("Champion")) {
-                description += "\n\n" + StringsManager.maybeId(buff.name());
-                description += "\n" + StringsManager.maybeId(buff.desc());
+                description = Nlg.format("{0}\n\n{1}\n{2}", description,
+                        StringsManager.maybeId(buff.name()), StringsManager.maybeId(buff.desc()));
             }
         }
 
+        String levelLine = Utils.format(R.string.CharInfo_Level, lvl(), this);
         if (!Util.isDebug()) {
-            return description + "\n\n" + Utils.format(R.string.CharInfo_Level, lvl(), this);
+            return Nlg.format("{0}\n\n{1}", description, levelLine);
         }
 
-        return description + "\n\n"
-                + Utils.format(R.string.CharInfo_Level, lvl(), this) + "\n\n"
-                + Utils.format("id: %d owner: %d", getId(), getOwnerId());
+        return Nlg.format("{0}\n\n{1}\n\n{2}", description, levelLine,
+                Utils.format("id: %d owner: %d", getId(), getOwnerId()));
     }
 
     public void setControlTarget(Char controlTarget) {
@@ -2637,7 +2637,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         if (!own.isEmpty()) {
             return StringsManager.maybeId(own);
         }
-        return Nlg.entityForm(getEntityKind(), getName(), role);
+        return Nlg.entityForm(getEntityKind(), getName(), role, features());
     }
 
     public String getDefenceVerb() {

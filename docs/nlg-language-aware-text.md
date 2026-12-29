@@ -9,7 +9,7 @@ Runtime: `com.watabou.pixeldungeon.utils.Nlg`. No dependencies, no reflection,
 works on Android, desktop, headless and TeaVM. Tracking issue: bd nrm6, branch
 `nlg-language-aware`. Design discussion and cross-checks:
 <https://manifold.nyrds.net/a/rpd-nlg-layer>, <https://manifold.nyrds.net/a/rpd-nlg-research>.
-The per-language view - which forms each of the 22 languages needs and ships -
+The per-language view - which forms each shipped locale needs and ships -
 is [nlg-language-matrix.md](nlg-language-matrix.md), generated from the code
 tables by `tools/nlg_lang_matrix.py`.
 
@@ -142,7 +142,7 @@ locale in full, `RPD_L10N_DIR` redirects their output — used by the sweep.
   tell "accusative == nominative" from "form forgotten". Other roles
   (gen/dat/abl/loc) are hard there, everything elsewhere is soft visibility.
 - `tests/http_api/test_nlg.py` switches the headless build through the 22
-  languages and runs the sweep, then checks the Lua side. Fails on any hard
+  complete NLG locales and runs the sweep, then checks the Lua side. Fails on any hard
   finding; hard means a role a language promises to store (ru/uk/pl, `obj`
   excluded) is missing. In CI (`python-tests.yml`).
 
@@ -190,7 +190,8 @@ Two call-site guards back it statically, both in CI (`python-tests.yml`):
 
 ## Covered, and not
 
-Converted to templates in all 22 locales: the combat messages (`Char_Hit`,
+Converted to templates in the 22 complete NLG locales (the newer partial
+locales are still scanned for any converted keys they carry): the combat messages (`Char_Hit`,
 `Char_Defeat`, `Char_Kill`, `Char_Stole`, `Char_YouMissed`, `Char_SmbMissed`,
 `Eye_Kill`), the mob/item action lines (`Mob_Attacking`, `Mob_ItemUse`,
 `Mob_PetDied`, `Mob_Cannot_Be_Pet`, `Mob_ReadyForOrder`, `Monk_Disarm`,

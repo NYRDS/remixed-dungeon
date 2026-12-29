@@ -40,7 +40,7 @@ module.tileName = tiles.lookup {
 module.tileDesc = tiles.lookup {
     [Terrain.BOOKSHELF] = "Halls_TileDescBookshelf",
     [Terrain.UNLOCKED_EXIT] = function()
-        return RPD.JavaUtils:format(RPD.StringsManager:getVar("PortalExit_Desc"),
+        return RPD.format("PortalExit_Desc",
                 RPD.StringsManager:getVar("PortalExit_Desc_Necropolis"))
     end,
 }

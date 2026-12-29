@@ -13,6 +13,7 @@ import java.util.UUID;
 
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
+import com.watabou.pixeldungeon.utils.Utils;
 import org.json.JSONObject;
 
 /**
@@ -125,8 +126,7 @@ public class PlayerIdEntitlements {
 				apply(token, level, permanent);
 				notify(listener, permanent
 						? StringsManager.getVar(R.string.PlayerId_donePermanent)
-						: String.format(StringsManager.getVar(R.string.PlayerId_done),
-						expiryDate()));
+						: Utils.format(R.string.PlayerId_done, expiryDate()));
 			} catch (Exception e) {
 				EventCollector.logException(e, "PlayerIdEntitlements.check");
 				notify(listener, StringsManager.getVar(R.string.PlayerId_failed));

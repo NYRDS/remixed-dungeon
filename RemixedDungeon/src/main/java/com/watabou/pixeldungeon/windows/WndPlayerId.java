@@ -10,6 +10,7 @@ import com.nyrds.util.GuiProperties;
 import com.watabou.noosa.Text;
 import com.watabou.pixeldungeon.scenes.PixelScene;
 import com.watabou.pixeldungeon.ui.Icons;
+import com.watabou.pixeldungeon.utils.Utils;
 import com.watabou.pixeldungeon.ui.SystemRedButton;
 import com.watabou.pixeldungeon.windows.WndTitledMessage;
 
@@ -35,7 +36,7 @@ public class WndPlayerId extends WndTitledMessage implements PlayerIdEntitlement
 		if (PlayerIdEntitlements.hasEntitlement()) {
 			setText(GamePreferences.playerIdPermanent()
 					? StringsManager.getVar(R.string.PlayerId_linkedPermanent)
-					: String.format(StringsManager.getVar(R.string.PlayerId_linked),
+					: Utils.format(StringsManager.getVar(R.string.PlayerId_linked),
 					PlayerIdEntitlements.expiryDate()));
 			return;
 		}

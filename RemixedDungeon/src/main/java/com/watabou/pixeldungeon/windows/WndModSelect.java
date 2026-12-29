@@ -118,7 +118,7 @@ public class WndModSelect extends Window implements DownloadStateListener.IDownl
 				SimpleButton deleteBtn = new SimpleButton(Icons.get(Icons.CLOSE)) {
 					protected void onClick() {
 						GameLoop.addToScene(new WndOptions(StringsManager.getVar(R.string.WndModSelect_ReallyDelete),
-								Utils.format(StringsManager.getVar(R.string.WndModSelect_AreYouSure), desc.name),
+								Utils.format(R.string.WndModSelect_AreYouSure, desc.name),
 								StringsManager.getVar(R.string.Wnd_Button_Yes),
 								StringsManager.getVar(R.string.Wnd_Button_No) ) {
 							@Override

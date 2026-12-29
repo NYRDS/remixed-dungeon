@@ -18,6 +18,7 @@ import com.watabou.pixeldungeon.ui.RedButton;
 import com.watabou.pixeldungeon.ui.ScrollPane;
 import com.watabou.pixeldungeon.ui.TextButton;
 import com.watabou.pixeldungeon.ui.Window;
+import com.watabou.pixeldungeon.utils.Nlg;
 import com.watabou.pixeldungeon.utils.Utils;
 import java.util.Collections;
 import java.util.List;
@@ -39,12 +40,14 @@ public class WndHats extends Window {
 		String equippedName = Utils.EMPTY_STRING;
 
 		if (updateSlotImage()) {
-			equippedName = ": " + Accessory.equipped().name();
+			equippedName = Nlg.format(": {0}", Accessory.equipped().name());
 		}
 
 		//"Equipped Accessory" slot
 		//Title
-        Text slotTitle = PixelScene.createMultiline(StringsManager.getVar(R.string.WndHats_SlotTitle) + equippedName, GuiProperties.titleFontSize());
+        Text slotTitle = PixelScene.createMultiline(
+                Nlg.format("{0}{1}", StringsManager.getVar(R.string.WndHats_SlotTitle), equippedName),
+                GuiProperties.titleFontSize());
 		slotTitle.hardlight(0xFFFFFF);
 		slotTitle.maxWidth(WIDTH - GAP * 2);
 		slotTitle.setX((WIDTH - slotTitle.width()) / 2);

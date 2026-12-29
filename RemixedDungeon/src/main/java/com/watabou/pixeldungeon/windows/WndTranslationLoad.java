@@ -86,7 +86,9 @@ public class WndTranslationLoad extends Window implements DownloadStateListener.
                 protected void onClick() {
                     packDownloadTo = FileSystem.getExternalStorageFile(desc.installDir + ".tmp").getAbsolutePath();
                     GameLoop.execute(new DownloadTask(
-                            new DownloadProgressWindow(Utils.format("Downloading %s", desc.installDir), WndTranslationLoad.this),
+                            new DownloadProgressWindow(
+                                    Utils.format(StringsManager.getVar("WndTranslationLoad_Downloading"), desc.installDir),
+                                    WndTranslationLoad.this),
                             desc.url,
                             packDownloadTo));
                 }

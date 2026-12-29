@@ -11,6 +11,7 @@ import com.nyrds.platform.util.StringsManager;
 import com.watabou.pixeldungeon.Assets;
 import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.utils.StateHash;
+import com.watabou.pixeldungeon.utils.Utils;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
@@ -196,7 +197,7 @@ public class VKPlayEntitlements {
 				GameLoop.pushUiTask(Game::syncAdsState);
 				validateSupporterOnFirstGrant(firstSupport);
 
-				notify(listener, StringsManager.getVar(R.string.VkPlayLink_done));
+				notify(listener, Utils.format(R.string.VkPlayLink_done, expiryDate()));
 			} catch (InterruptedException e) {
 				Thread.currentThread().interrupt();
 			} catch (Exception e) {

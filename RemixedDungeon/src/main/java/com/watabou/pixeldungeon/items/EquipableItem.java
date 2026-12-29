@@ -1126,7 +1126,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 		if (FAMILY_BOW.equals(family)) {
 			// was KindOfBow.info
-			return StringsManager.getVar(R.string.Bow_Info1) + desc();
+			return Utils.format("{0}{1}", StringsManager.getVar(R.string.Bow_Info1), desc());
 		}
 		if (FAMILY_MELEE.equals(family)) {
 			return meleeInfo();
@@ -1313,7 +1313,7 @@ public class EquipableItem extends Item implements UnknownItem {
 	public String toString() {
 		if (isWeaponFamilyInst() && isLevelKnown()) {
 			// was Weapon.toString
-			return Utils.format("%s: \"%d\"", super.toString(), STR);
+			return Nlg.format("{0}: \"{1}\"", super.toString(), STR);
 		}
 		if (isArmorFamilyInst() && isLevelKnown()) {
 			// was Armor.toString
@@ -1321,12 +1321,11 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 		if (isWandFamilyInst()) {
 			// was Wand.toString: charge counter suffix
-			StringBuilder sb = new StringBuilder(super.toString());
 			String status = status();
 			if (!status.equals(Utils.EMPTY_STRING)) {
-				sb.append(" (").append(status).append(")");
+				return Nlg.format("{0} ({1})", super.toString(), status);
 			}
-			return sb.toString();
+			return super.toString();
 		}
 		return super.toString();
 	}

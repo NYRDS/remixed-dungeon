@@ -11,15 +11,14 @@ local RPD    = require "scripts/lib/commonClasses"
 local window = require "scripts/lib/window"
 
 local GamePreferences = luajava.bindClass("com.nyrds.pixeldungeon.game.GamePreferences")
-local JavaUtils       = luajava.bindClass("com.watabou.pixeldungeon.utils.Utils")
 
 local wndGameplaySettings = {}
 
 local WIDTH = 112
 
 local function moveTimeoutText()
-    return JavaUtils:format(RPD.textById("WndSettings_moveTimeout"),
-        { math.floor(GamePreferences:getMoveTimeout() / 1000) })
+    return RPD.format("WndSettings_moveTimeout",
+        math.floor(GamePreferences:getMoveTimeout() / 1000))
 end
 
 function wndGameplaySettings.show()

@@ -40,7 +40,7 @@ return mob.init{
                     -- Weakness.duration static died with batch 19: 40 turns, resistance-scaled via CharUtils
                     RPD.Buffs.Buff:prolong(enemy, "Weakness", RPD.CharUtils:durationFactor(enemy) * 40)
             end
-            RPD.CharUtils:checkDeathReport(self, enemy, RPD.textById("Warlock_Killed"))
+            RPD.CharUtils:checkDeathReport(self, enemy, "Warlock_Killed")
         end
         return true
     end,

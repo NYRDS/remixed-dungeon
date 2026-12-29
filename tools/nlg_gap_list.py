@@ -61,10 +61,10 @@ def main():
 
     rows = []
     for role, langs in GAPS.items():
-        if args.role and args.role != args.role:
+        if args.role and args.role != role:
             continue
         for lang in langs:
-            if args.lang and args.lang != args.lang:
+            if args.lang and args.lang != lang:
                 continue
             loc = strings(os.path.join(RES, "values-%s/strings_all.xml" % lang))
             for kind in kinds:

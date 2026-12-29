@@ -38,12 +38,12 @@
     <string name="RingOfElements_Name">Singsing ng mga Elemento</string>
     <string name="RingOfEvasion_Name">Singsing ng Pag-iwas</string>
     <string name="Ring_Info1">Maaari ka lamang magsuot ng 2 singsing</string>
-    <string name="Ring_Name">1%s singsing</string>
+    <string name="Ring_Name">1{0} singsing</string>
     <string name="RootSpell_Info">Uugatin ang napiling karakter. Hindi sila makakagalaw ng ilang sandaling oras.</string>
     <string name="RootSpell_Name">Pag-ugat</string>
-    <string name="Spells_NotEnoughSP">Wala kang sapat na mana para umitsa ng orasyong %1$s.</string>
+    <string name="Spells_NotEnoughSP">Wala kang sapat na mana para umitsa ng orasyong {0}.</string>
     <string name="SpiderCharm_Use">GAMITIN</string>
-    <string name="SummonDeathling_Info">Maglilikha ng undead na alalay. Ang kalusugan at pinsala ng alalay ay lumalakas habang konektado sa antas ng bayani. \n\n Limitasyon sa Paglikha: %1$d (+1 bawat Nibel ng Mahika)</string>
+    <string name="SummonDeathling_Info">Maglilikha ng undead na alalay. Ang kalusugan at pinsala ng alalay ay lumalakas habang konektado sa antas ng bayani. \n\n Limitasyon sa Paglikha: {0} (+1 bawat Nibel ng Mahika)</string>
     <string name="SummonDeathling_Name">Lumikha ng Patay</string>
     <string name="TomeOfKnowledge_Name">Aklat ng Kaalaman </string>
     <string name="WindGust_Info">Maglilikha ng isang ihip ng hangin, na magtutulak sa karakter papalayo.</string>

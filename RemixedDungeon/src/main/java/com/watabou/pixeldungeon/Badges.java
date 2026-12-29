@@ -862,7 +862,7 @@ public class Badges {
 
 		if (global.contains(badge)) {
 			if (!badge.meta) {
-				GLog.h(StringsManager.getVar(R.string.Badges_Info1), badge.description);
+				GLog.h(Utils.format(R.string.Badges_Info1, badge.description));
 			}
 		} else {
 			global.add(badge);
@@ -870,9 +870,9 @@ public class Badges {
 			EventCollector.badgeUnlocked(badge.name());
 
 			if (badge.meta) {
-				GLog.h(StringsManager.getVar(R.string.Badges_Info2), badge.description);
+				GLog.h(Utils.format(R.string.Badges_Info2, badge.description));
 			} else {
-				GLog.h(StringsManager.getVar(R.string.Badges_Info3), badge.description);
+				GLog.h(Utils.format(R.string.Badges_Info3, badge.description));
 			}
 			PixelScene.showBadge(badge);
 		}

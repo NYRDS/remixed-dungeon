@@ -79,9 +79,28 @@ public class NlgTest {
     }
 
     @Test
+    public void pluralsBe() {
+        pl("be", 0, MANY); pl("be", 1, ONE); pl("be", 2, FEW); pl("be", 4, FEW);
+        pl("be", 5, MANY); pl("be", 11, MANY); pl("be", 12, MANY); pl("be", 21, ONE);
+        pl("be", 22, FEW); pl("be", 25, MANY); pl("be", 101, ONE); pl("be", 102, FEW);
+    }
+
+    @Test
+    public void pluralsCzechRomanianSerbian() {
+        pl("cs", 0, OTHER); pl("cs", 1, ONE); pl("cs", 2, FEW); pl("cs", 4, FEW);
+        pl("cs", 5, OTHER); pl("cs", 22, OTHER); pl("cs", 24, OTHER);
+        pl("ro", 0, FEW); pl("ro", 1, ONE); pl("ro", 2, FEW); pl("ro", 19, FEW);
+        pl("ro", 20, OTHER); pl("ro", 100, OTHER); pl("ro", 101, FEW);
+        pl("ro", 119, FEW); pl("ro", 120, OTHER);
+        pl("sr", 0, OTHER); pl("sr", 1, ONE); pl("sr", 2, FEW); pl("sr", 4, FEW);
+        pl("sr", 5, OTHER); pl("sr", 11, OTHER); pl("sr", 21, ONE); pl("sr", 22, FEW);
+        pl("sr", 25, OTHER); pl("sr", 101, ONE); pl("sr", 111, OTHER);
+    }
+
+    @Test
     public void pluralsArHe() {
         pl("ar", 0, ZERO); pl("ar", 1, ONE); pl("ar", 2, TWO); pl("ar", 3, FEW); pl("ar", 10, FEW);
-        pl("ar", 11, MANY); pl("ar", 99, MANY); pl("ar", 100, OTHER); pl("ar", 101, ONE);
+        pl("ar", 11, MANY); pl("ar", 99, MANY); pl("ar", 100, OTHER); pl("ar", 101, OTHER);
         pl("ar", 102, OTHER); pl("ar", 1003, FEW);
         pl("he", 1, ONE); pl("he", 2, TWO); pl("he", 3, OTHER);
     }
@@ -90,9 +109,21 @@ public class NlgTest {
     public void pluralsWest() {
         pl("fr", 0, ONE); pl("fr", 1, ONE); pl("fr", 2, OTHER);
         pl("pt-rBR", 0, ONE); pl("pt-rBR", 1, ONE); pl("pt-rBR", 2, OTHER);
+        pl("pt-rPT", 0, OTHER); pl("pt-rPT", 1, ONE); pl("pt-rPT", 2, OTHER);
         for (String l : new String[]{"en", "de", "nl", "el", "es", "it", "hu", "tr"}) {
             pl(l, 1, ONE); pl(l, 0, OTHER); pl(l, 2, OTHER);
         }
+    }
+
+    @Test
+    public void pluralsFilipinoArmenian() {
+        for (long n : new long[]{0, 1, 2, 3, 5, 10, 11, 13, 15, 20, 21, 100}) {
+            pl("fil", n, ONE);
+        }
+        for (long n : new long[]{4, 6, 9, 14, 16, 19, 24, 104}) {
+            pl("fil", n, OTHER);
+        }
+        pl("hy", 0, ONE); pl("hy", 1, ONE); pl("hy", 2, OTHER); pl("hy", 17, OTHER);
     }
 
     @Test

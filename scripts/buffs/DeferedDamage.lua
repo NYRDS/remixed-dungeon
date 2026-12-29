@@ -18,11 +18,11 @@ return buff.init{
 
     -- dynamic name/info: the pending damage is formatted in
     name = function(self, buff)
-        return RPD.JavaUtils:format(RPD.textById("DeferedDamageBuff_Name"), { buff:level() })
+        return RPD.format("DeferedDamageBuff_Name", buff:level())
     end,
 
     info = function(self, buff)
-        return RPD.JavaUtils:format(RPD.textById("DeferedDamageBuff_Info"), { buff:level() })
+        return RPD.format("DeferedDamageBuff_Info", buff:level())
     end,
 
     act = function(self, buff)
@@ -46,7 +46,7 @@ return buff.init{
     onHeroDeath = function(self, buff)
         -- was the java act() inline hero-death check: death from the deferred
         -- drain is reported as a glyph death (the java buff had no Doom path)
-        local glyphName = RPD.JavaUtils:format(RPD.textById("Viscosity_Txt"), { RPD.textById("Armor_Glyph") })
+        local glyphName = RPD.format("Viscosity_Txt", RPD.textById("Armor_Glyph"))
         RPD.Badges:validateDeathFromGlyph()
         RPD.Dungeon:fail(RPD.JavaUtils:format(
             RPD.ResultDescriptions:getDescription(RPD.ResultReason.GLYPH), { glyphName, RPD.Dungeon.depth }))

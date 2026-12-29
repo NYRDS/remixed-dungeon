@@ -164,7 +164,7 @@ return itemLib.init{
     end,
 
     knownStatsText = function(self, item)
-        return ":"..tostring(requiredStr)
+        return RPD.format(":{0}", requiredStr)
     end,
 
     unknownStatsText = function(self, item)

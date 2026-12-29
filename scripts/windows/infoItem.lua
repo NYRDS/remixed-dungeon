@@ -70,7 +70,7 @@ function infoItem.showHeap(heap)
         info  = RPD.format("WndInfoItem_Inside", heap:peek())
     else
         title = RPD.textById("WndInfoItem_LockedChest")
-        info  = RPD.textById("WndInfoItem_WontKnow") .. " " .. RPD.textById("WndInfoItem_NeedKey")
+        info  = RPD.format("{0} {1}", RPD.textById("WndInfoItem_WontKnow"), RPD.textById("WndInfoItem_NeedKey"))
     end
 
     return showInfo(heap, title, TITLE_COLOR, info)

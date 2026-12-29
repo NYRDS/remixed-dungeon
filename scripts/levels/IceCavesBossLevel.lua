@@ -50,7 +50,7 @@ module.tileDesc = tiles.lookup {
     [Terrain.STATUE]     = "IceCaves_TileDescStatue",
     [Terrain.STATUE_SP]  = "IceCaves_TileDescStatue",
     [Terrain.UNLOCKED_EXIT] = function()
-        return RPD.JavaUtils:format(RPD.StringsManager:getVar("PortalExit_Desc"),
+        return RPD.format("PortalExit_Desc",
                 RPD.StringsManager:getVar("PortalExit_Desc_IceCaves"))
     end,
 }

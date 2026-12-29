@@ -398,7 +398,10 @@ public class StartScene extends PixelScene {
                 selectDifficulty();
                 hide();
             } else {
-                eraseWarning.text(eraseWarning.text() + "\n" + Utils.format(R.string.StartScene_Depth, info.depth, info.level)+"\n" + StringsManager.getVar(descs[info.difficulty])+"\n");
+                eraseWarning.text(Utils.format("{0}\n{1}\n{2}\n",
+                        eraseWarning.text(),
+                        Utils.format(R.string.StartScene_Depth, info.depth, info.level),
+                        StringsManager.getVar(descs[info.difficulty])));
                 layout();
             }
 

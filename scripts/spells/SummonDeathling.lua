@@ -57,7 +57,7 @@ return spell.init{
             return RPD.textById("SummonDeathling_Info")
         end
         local limit = 1 + spell:getLevelModifier(hero)
-        return RPD.JavaUtils:format(RPD.textById("SummonDeathling_Info"), { limit })
+        return RPD.format("SummonDeathling_Info", limit)
     end,
 
     cast = function(self, spell, caster)

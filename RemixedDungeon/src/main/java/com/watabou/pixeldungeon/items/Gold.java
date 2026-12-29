@@ -68,9 +68,13 @@ public class Gold extends Item {
             case 0:
                 return StringsManager.getVar(R.string.Gold_Collect);
             case 1:
-                return StringsManager.getVar(R.string.Gold_Info1) + " " + StringsManager.getVar(R.string.Gold_Collect);
+                return Utils.format("{0} {1}",
+                        StringsManager.getVar(R.string.Gold_Info1),
+                        StringsManager.getVar(R.string.Gold_Collect));
             default:
-                return Utils.format(StringsManager.getVar(R.string.Gold_Info) + " " + StringsManager.getVar(R.string.Gold_Collect), quantity());
+                return Utils.format("{0} {1}",
+                        Utils.format(R.string.Gold_Info, quantity()),
+                        StringsManager.getVar(R.string.Gold_Collect));
         }
     }
 

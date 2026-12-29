@@ -44,6 +44,9 @@ LOCALE_CATEGORIES = {
     "he": {"one", "two", "other"},
     "fr": {"one", "other"},
     "pt-rBR": {"one", "other"},
+    "pt-rPT": {"one", "other"},
+    "fil": {"one", "other"},
+    "hy": {"one", "other"},
     "ja": {"other"},
     "ko": {"other"},
     "zh-rCN": {"other"},
@@ -67,7 +70,8 @@ SUFFIX_TOKENS = {"p2", "pl", "n", "m", "f"}
 
 # person a locale actually conjugates for (the hero speaks in second person
 # there); the rest have no _p2 data and must not gain it
-P2_LANGUAGES = {"ar", "he", "fr", "it", "es", "pt-rBR", "nl", "de", "el", "tr", "hu"}
+P2_LANGUAGES = {"ar", "he", "fr", "it", "es", "es-rMX", "pt-rBR", "pt-rPT",
+                "nl", "de", "el", "tr", "hu"}
 # languages that mark the gender of a past-tense subject
 GENDERED_LANGUAGES = {"ru": {"n", "m", "f"}, "uk": {"n", "m", "f"},
                       "pl": {"n", "m", "f"}, "ar": {"f"}, "he": {"f"}}
@@ -78,7 +82,8 @@ STORES_FORMS = {"ru", "uk", "pl"}
 # defArticle: fr it es pt de nl). The other locales carry no <Kind>_Gender
 # at all (Mike ruling 2026-12-26: a language holds only the forms it uses;
 # en articles are a/an whatever the gender, so en is genderless here)
-GENDER_LANGUAGES = set(GENDERED_LANGUAGES) | {"fr", "it", "es", "pt-rBR", "de", "nl"}
+GENDER_LANGUAGES = set(GENDERED_LANGUAGES) | {
+    "fr", "it", "es", "es-rMX", "pt-rBR", "pt-rPT", "de", "nl"}
 
 # <Kind>_Name_<Role> - the stored forms; the legacy Objective and the open
 # roles of model v2 (Plural spelled out)

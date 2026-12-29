@@ -77,14 +77,13 @@ shields.info = function(baseDesc, str, shieldLevel, itemLevel)
     local infoTemplate = RPD.textById("ShieldInfoTemplate")
     local strTemplate = RPD.textById("ShieldStrTemplate")
 
-    return RPD.textById(baseDesc)
-            .. "\n\n"
-            .. RPD.format(infoTemplate,
-            shields.blockDamage(shieldLevel, itemLevel),
-            shields.blockChance(shieldLevel, str) * 100,
-            shields.rechargeTime(shieldLevel, str))
-            .. "\n\n"
-            .. RPD.format(strTemplate, math.max(2, strForLevel[tier(shieldLevel)] - itemLevel))
+    return RPD.format("{0}\n\n{1}\n\n{2}",
+            RPD.textById(baseDesc),
+            RPD.format(infoTemplate,
+                    shields.blockDamage(shieldLevel, itemLevel),
+                    shields.blockChance(shieldLevel, str) * 100,
+                    shields.rechargeTime(shieldLevel, str)),
+            RPD.format(strTemplate, math.max(2, strForLevel[tier(shieldLevel)] - itemLevel)))
 end
 
 shields.infoWeapon = function(baseDesc, str, shieldLevel, itemLevel)
@@ -94,10 +93,9 @@ shields.infoWeapon = function(baseDesc, str, shieldLevel, itemLevel)
     local avgDamage = damageMin(str, shieldLevel)
             + damageMax(str, shieldLevel)
 
-    return RPD.textById(baseDesc)
-            .. "\n\n"
-            .. RPD.format(infoWeaponTemplate,
-            avgDamage)
+    return RPD.format("{0}\n\n{1}",
+            RPD.textById(baseDesc),
+            RPD.format(infoWeaponTemplate, avgDamage))
 end
 
 shields.makeShield = function(shieldLevel, shieldDesc, shieldBuff)

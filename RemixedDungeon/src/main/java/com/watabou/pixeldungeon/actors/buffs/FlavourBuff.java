@@ -15,7 +15,8 @@ public class FlavourBuff extends Buff {
 		float cooldown = cooldown();
 		if (cooldown <= Util.BIG_FLOAT / 2) {
 			ret += "\n";
-			ret += Utils.format(R.string.BuffParam_Cooldown, cooldown());
+			// the float is rendered by the caller: the slot takes formatted text
+			ret += Utils.format(R.string.BuffParam_Cooldown, Utils.format("%.2f", cooldown));
 		}
 		return ret;
 	}

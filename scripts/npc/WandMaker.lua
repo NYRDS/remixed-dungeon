@@ -97,7 +97,7 @@ return mob.init({
                     reward:identify()
                     chr:collectAnimated(reward)
 
-                    self:say(RPD.format("WndWandmaker_Farawell", chr:className()))
+                    self:say(RPD.format("WndWandmaker_Farawell", RPD.Nlg:formed(chr:className())))
                     self:remove()
 
                     quest.complete(QUEST)

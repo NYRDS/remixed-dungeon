@@ -52,8 +52,8 @@
     <string name="Scroll_Runes_8">NAUDIZ</string>
     <string name="Scroll_Runes_9">BERKANAN</string>
     <string name="SpellBook_Name">Sehr kitabı</string>
-    <string name="Spells_NotEnoughSP">%1$s sehrini istifadə etmək üçün kifayət qədər manaya sahib deyilsən.</string>
-    <string name="SummonDeathling_Info">Ölümsüz izləyicisi çağırıldı.Ölümsüzün canı və verdiyi zərər qəhraman səviyyəsi ilə güclənir. \n\nÇağırma limiti: %1$d (Hər sehr səviyyəsində +1)</string>
+    <string name="Spells_NotEnoughSP">{0} sehrini istifadə etmək üçün kifayət qədər manaya sahib deyilsən.</string>
+    <string name="SummonDeathling_Info">Ölümsüz izləyicisi çağırıldı.Ölümsüzün canı və verdiyi zərər qəhraman səviyyəsi ilə güclənir. \n\nÇağırma limiti: {0} (Hər sehr səviyyəsində +1)</string>
     <string name="SummonDeathling_Name">Ölümsüzü çağır</string>
     <string name="TomeOfKnowledge_Info">Bu bilgi kitabı gizli tapmacalar və sirlərlə doludur!Oxuması bir qədər çətindir, amma oxuduğunda sehr gücün artacaqdır.</string>
     <string name="TomeOfKnowledge_Name">Bilgi Kitabı</string>

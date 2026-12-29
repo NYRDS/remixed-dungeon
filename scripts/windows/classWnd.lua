@@ -35,7 +35,7 @@ function classWnd.showEx(cl, mastery)
         if subs:size() > 0 then
             local text = RPD.Char:getSubClassByName(subs:get(0)):desc()
             if subs:size() > 1 then
-                text = text .. "\n\n" .. RPD.Char:getSubClassByName(subs:get(1)):desc()
+                text = RPD.format("{0}\n\n{1}", text, RPD.Char:getSubClassByName(subs:get(1)):desc())
             end
             tabs[2] = {
                 title     = RPD.textById("WndClass_Mastery"),

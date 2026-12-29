@@ -37,8 +37,8 @@ function wndRanking.statsTab()
 
     -- java String methods are not callable from lua - upper() on the
     -- coerced lua string (the java code did .toUpperCase(Locale.ENGLISH))
-    local titleText = tostring(Utils:format(RPD.textById("WndRanking_StaTitle"),
-        { hero:lvl(), hero:className() })):upper()
+    local titleText = tostring(RPD.format("WndRanking_StaTitle",
+        hero:lvl(), RPD.Nlg:formed(hero:className()))):upper()
 
     local rows = {
         { icon = hero:newSprite(), title = titleText, color = 0xCC33FF },

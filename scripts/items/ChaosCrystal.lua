@@ -153,7 +153,7 @@ return itemLib.init{
     -- ItemSlot status text ("x/100"), colored by getColor
     getText = function(self, item)
         if (self.data.identifyLevel or 0) > 0 then
-            return string.format("%d/100", self.data.charge)
+            return RPD.format("{0}/100", self.data.charge)
         end
         return nil
     end,

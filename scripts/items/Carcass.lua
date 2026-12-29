@@ -39,6 +39,10 @@ local function srcName(self)
     return "mob"
 end
 
+local function srcArg(self)
+    return srcMob(self) or srcName(self)
+end
+
 local function srcHt(self)
     local mob = srcMob(self)
     if mob ~= nil then
@@ -97,11 +101,11 @@ return itemLib.init{
     end,
 
     name = function(self, item)
-        return RPD.format("Carcass_Name", srcName(self))
+        return RPD.format("Carcass_Name", srcArg(self))
     end,
 
     info = function(self, item)
-        return RPD.format("Carcass_Info", srcName(self))
+        return RPD.format("Carcass_Info", srcArg(self))
     end,
 
     price = function(self, item)
@@ -137,7 +141,7 @@ return itemLib.init{
 
     execute = function(self, item, chr, action)
         if action == AC_KICK then
-            RPD.glog(RPD.format("Carcass_Kick", srcName(self)))
+            RPD.glog(RPD.format("Carcass_Kick", srcArg(self)))
             item:consumedOneBy(chr)
             return
         end
@@ -147,7 +151,7 @@ return itemLib.init{
         elseif action == AC_DEVOUR then
             RPD.Devour:hit(chr)
             local mult = upgradeMultiplier(self, item)
-            chr:eat(item, srcHt(self) * mult, RPD.format("Carcass_Devoured", srcName(self)))
+            chr:eat(item, srcHt(self) * mult, RPD.format("Carcass_Devoured", srcArg(self)))
             chr:heal(srcHt(self) * mult / 10, item)
         elseif action == AC_DISSECT then
             local heap = item:getHeap()
@@ -174,7 +178,7 @@ return itemLib.init{
         if level:cellValid(spawnPos) then
             local mob = srcMob(self)
             if mob == nil then
-                RPD.glogn(RPD.format("Carcass_Necromancy_Failed", srcName(self)))
+                RPD.glogn(RPD.format("Carcass_Necromancy_Failed", srcArg(self)))
                 return
             end
             mob:setPos(casterPos)
@@ -194,7 +198,7 @@ return itemLib.init{
             level:spawnMob(pet, 0, casterPos)
             RPD.glogp(RPD.format("Carcass_Necromancy", pet))
         else
-            RPD.glogn(RPD.format("Carcass_Necromancy_Failed", srcName(self)))
+            RPD.glogn(RPD.format("Carcass_Necromancy_Failed", srcArg(self)))
             return
         end
         item:consumedOneBy(caster)
@@ -231,12 +235,12 @@ return itemLib.init{
         -- caveman: plural-free strings - RU has 3 plural forms, not worth the logic
         if itemsObtained > 0 then
             if itemsObtained == 1 then
-                RPD.glog(RPD.format("Carcass_DissectResult_One", srcName(self)))
+                RPD.glog(RPD.format("Carcass_DissectResult_One", srcArg(self)))
             else
-                RPD.glog(RPD.format("Carcass_DissectResult_Many", srcName(self), itemsObtained))
+                RPD.glog(RPD.format("Carcass_DissectResult_Many", srcArg(self), itemsObtained))
             end
         else
-            RPD.glog(RPD.format("Carcass_DissectFailed", srcName(self)))
+            RPD.glog(RPD.format("Carcass_DissectFailed", srcArg(self)))
         end
         item:consumedOneBy(chr)
     end,

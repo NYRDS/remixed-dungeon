@@ -16,11 +16,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(REPO, "tools")
 sys.path.insert(0, TOOLS)
 import nlg_keys   # noqa: E402
+import nlg_forms  # noqa: E402
+import nlg_lang_matrix  # noqa: E402
 
 FAILURES = []
 
@@ -180,6 +183,65 @@ def main():
         code, out = run(os.path.join(TOOLS, "validate_translations.py"), tmp)
         check("bogus plural category fails the validator",
               code != 0 and "never selects" in out, out[-300:])
+
+        # ---- CLDR plural categories and regional locale traits ----
+        check("Belarusian integer categories", nlg_keys.locale_categories("be") == {"one", "few", "many"})
+        check("Czech integer categories", nlg_keys.locale_categories("cs") == {"one", "few", "other"})
+        check("Romanian integer categories", nlg_keys.locale_categories("ro") == {"one", "few", "other"})
+        check("Serbian integer categories", nlg_keys.locale_categories("sr") == {"one", "few", "other"})
+        check("Filipino integer categories", nlg_keys.locale_categories("fil") == {"one", "other"})
+        check("Armenian integer categories", nlg_keys.locale_categories("hy") == {"one", "other"})
+        check("European Portuguese integer categories",
+              nlg_keys.locale_categories("pt-rPT") == {"one", "other"})
+        check("regional article languages use gender",
+              nlg_keys.uses_gender("es-rMX") and nlg_keys.uses_gender("pt-rPT"))
+        check("regional article languages carry _p2",
+              nlg_keys.applicable("es-rMX", "Char_Hit_p2")
+              and nlg_keys.applicable("pt-rPT", "Char_Hit_p2"))
+        checks = [
+            ("be", 1, "one"), ("be", 2, "few"), ("be", 5, "many"),
+            ("cs", 1, "one"), ("cs", 2, "few"), ("cs", 22, "other"),
+            ("ro", 0, "few"), ("ro", 1, "one"), ("ro", 20, "other"), ("ro", 101, "few"),
+            ("sr", 1, "one"), ("sr", 21, "one"), ("sr", 12, "other"),
+            ("ar", 101, "other"),
+            ("fil", 0, "one"), ("fil", 4, "other"), ("fil", 10, "one"), ("fil", 14, "other"),
+            ("hy", 0, "one"), ("hy", 1, "one"), ("hy", 2, "other"),
+            ("pt-rPT", 0, "other"), ("pt-rPT", 1, "one"), ("pt-rPT", 2, "other"),
+        ]
+        for lang, n, expected in checks:
+            got = nlg_lang_matrix.plural_category(lang, n)
+            check(f"plural port {lang} n={n}", got == expected, f"got {got}, want {expected}")
+
+        # ---- refresh_forms keeps hand-authored German dative forms ----
+        refresh_tmp = tempfile.mkdtemp(prefix="nlg_refresh_")
+        old = (nlg_forms.RES, nlg_forms.generate_slavic, nlg_forms.generate_item_objectives,
+               nlg_forms.generate_pl, nlg_forms.generate_indef)
+        try:
+            nlg_forms.RES = Path(refresh_tmp)
+            for locale in ("ru", "uk", "pl", "fr", "it", "es", "pt-rBR", "nl", "de"):
+                d = Path(refresh_tmp) / ("values-" + locale)
+                d.mkdir()
+                body = (
+                    '<string name="Rat_Name">Ratte</string>\n'
+                    '<string name="Rat_Name_Dat">einer Ratte</string>\n'
+                    '<string name="Rat_Name_Indef">eine Ratte</string>\n'
+                ) if locale == "de" else ""
+                (d / "strings_all.xml").write_text(
+                    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                    + body + "</resources>\n", encoding="utf-8")
+            nlg_forms.generate_slavic = lambda *_: None
+            nlg_forms.generate_item_objectives = lambda *_: None
+            nlg_forms.generate_pl = lambda *_: None
+            nlg_forms.generate_indef = lambda *_: None
+            nlg_forms.refresh_forms(["Rat"])
+            de_xml = (Path(refresh_tmp) / "values-de" / "strings_all.xml").read_text(encoding="utf-8")
+            check("refresh keeps German Dat", 'name="Rat_Name_Dat"' in de_xml, de_xml)
+            check("refresh drops generator-owned German Indef",
+                  'name="Rat_Name_Indef"' not in de_xml, de_xml)
+        finally:
+            (nlg_forms.RES, nlg_forms.generate_slavic, nlg_forms.generate_item_objectives,
+             nlg_forms.generate_pl, nlg_forms.generate_indef) = old
+            shutil.rmtree(refresh_tmp, ignore_errors=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

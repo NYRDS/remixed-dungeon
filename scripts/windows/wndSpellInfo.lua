@@ -19,7 +19,7 @@ function wndSpellInfo.show(spell, hero)
 	local rows = {
 		{ icon = spell:image(), title = spell:name() },
 		{ text = spell:desc() },
-		{ text = RPD.textById("Mana_Cost") .. spell:spellCost() },
+		{ text = RPD.format("{0}{1}", RPD.textById("Mana_Cost"), spell:spellCost()) },
 		{
 			imageButton = {
 				icon     = Icons:get(Icons.BTN_TARGET),

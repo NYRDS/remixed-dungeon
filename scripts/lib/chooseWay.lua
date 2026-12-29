@@ -17,13 +17,15 @@ local chooseWay = {}
 local function wayDesc(way1, way2)
     local desc = way1:desc()
     if way2 then
-        desc = desc .. "\n\n" .. way2:desc()
+        desc = RPD.format("{0}\n\n{1}", desc, way2:desc())
     end
     if way1:name() == "LICH" then
-        desc = RPD.textById("BlackSkullOfMastery_Title") .. "\n\n"
-            .. desc .. "\n\n" .. RPD.textById("BlackSkullOfMastery_RemainHumanDesc")
+        desc = RPD.format("{0}\n\n{1}\n\n{2}",
+                RPD.textById("BlackSkullOfMastery_Title"),
+                desc,
+                RPD.textById("BlackSkullOfMastery_RemainHumanDesc"))
     end
-    return desc .. "\n\n" .. RPD.textById("WndChooseWay_Message")
+    return RPD.format("{0}\n\n{1}", desc, RPD.textById("WndChooseWay_Message"))
 end
 
 local function remainNecromancer()

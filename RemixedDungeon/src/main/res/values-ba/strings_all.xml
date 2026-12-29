@@ -78,9 +78,9 @@
     <string name="RingOfShadows_Name">Шәүләләр йөҙөгө</string>
     <string name="RingOfStoneWalking_Name">Таш ҡан йөҙөгө</string>
     <string name="RingOfThorns_Name">Дегәнәк йөҙөгө</string>
-    <string name="Ring_Identify">Хәҙер һин үҙеңдең %1$s менән яҡшы танышһың. Был %2$s. </string>
+    <string name="Ring_Identify">Хәҙер һин үҙеңдең {0} менән яҡшы танышһың. Был {1}.</string>
     <string name="Ring_Info1">Һин бер үк ваҡытта 2 кенә йөҙөк кейә алаһың</string>
-    <string name="Ring_Name">%s йөҙөк</string>
+    <string name="Ring_Name">{0} йөҙөк</string>
     <string name="RootSpell_Name">Тамыр</string>
     <string name="RottenFish_Name">серегән балыҡ</string>
     <string name="RottenMeat_Name">Серегән ит</string>
@@ -92,7 +92,7 @@
     <string name="ShortSword_Name">ҡыҫҡа ҡылыс</string>
     <string name="Spear_Name">һөңгө</string>
     <string name="SpellBook_Name">Арбау китабы</string>
-    <string name="Spells_NotEnoughSP">\&quot;%1$s\&quot; арбауы өсөн рухи көсөң етмәй.</string>
+    <string name="Spells_NotEnoughSP">\&quot;{0}\&quot; арбауы өсөн рухи көсөң етмәй.</string>
     <string name="SpiderCharm_Use">Тотоноу</string>
     <string name="StartScene_Load">Уйынды йөкләү</string>
     <string name="StartScene_Yes">Эйе, яңы уйынды башла</string>
@@ -109,9 +109,9 @@
     <string name="WandOfTelekinesis_Name">Телекинез елбән таяҡсаһы</string>
     <string name="WandOfTeleportation_Info2">бер ни ҙә булманы </string>
     <string name="Wand_Fizzles">һинең елбән таяҡсаң шыжлай; әлегә көсө бөткән булырға тейеш</string>
-    <string name="Wand_Name">%s елбән таяҡса</string>
+    <string name="Wand_Name">{0} елбән таяҡса</string>
     <string name="Wand_Weapon">Һин был елбән таяҡсаны ҡул һуғышында ҡуллана алаһың. </string>
-    <string name="Wand_Wood">Был нәҙек %sелбэнs елбән таяҡса тотоуға йылы. Ҡулланылғанда нимә эшләгәнен кем белә? </string>
+    <string name="Wand_Wood">Был нәҙек {0}елбэнs елбән таяҡса тотоуға йылы. Ҡулланылғанда нимә эшләгәнен кем белә?</string>
     <string name="Welcome_Title">Рәхим ит! </string>
     <string name="WindGust_Info">Һайланған персонажды ситкә этә торған елде саҡыра. </string>
     <string name="WndCatalogus_Potions">Эсемлектәр</string>

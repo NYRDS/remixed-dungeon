@@ -49,9 +49,10 @@ return item.init{
         local avg = dmgMin + math.floor((dmgMax - dmgMin) / 2)
 
         local text = RPD.textById("BoneSaw_Info")
-        text = text .. "\n\n" .. RPD.format(RPD.textById("MeleeWeapon_Info2a"), avg)
+        text = RPD.format("{0}\n\n{1}", text,
+                RPD.format("MeleeWeapon_Info2a", avg))
         if self:requiredSTR(item) > hero:effectiveSTR() then
-            text = text .. "\n\n" .. RPD.textById("MeleeWeapon_Info2c")
+            text = RPD.format("{0}\n\n{1}", text, RPD.textById("MeleeWeapon_Info2c"))
         end
         return text
     end,

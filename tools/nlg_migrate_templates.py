@@ -23,10 +23,13 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-LOCALES = ["values", "values-ar", "values-de", "values-el", "values-es", "values-fr",
-           "values-he", "values-hu", "values-in", "values-it", "values-ja", "values-ko",
-           "values-ms", "values-nl", "values-pl", "values-pt-rBR", "values-ru", "values-tr",
-           "values-uk", "values-vi", "values-zh-rCN", "values-zh-rTW"]
+# The 22 complete NLG locales: these must carry the full converted message set.
+# Newer partial locales are discovered from the res tree and any converted keys
+# they contain are checked too, without requiring the whole ARRAYS inventory.
+FULL_LOCALES = ["values", "values-ar", "values-de", "values-el", "values-es", "values-fr",
+                "values-he", "values-hu", "values-in", "values-it", "values-ja", "values-ko",
+                "values-ms", "values-nl", "values-pl", "values-pt-rBR", "values-ru", "values-tr",
+                "values-uk", "values-vi", "values-zh-rCN", "values-zh-rTW"]
 
 # key -> role of each positional argument
 ROLES = {
@@ -59,6 +62,24 @@ ROLES = {
     "SpellBook_Info_Identified": ["", None],  # the spell text is verbatim
     "Bookshelf_Found": [""],
     "Carcass_Necromancy": [""],               # the corpse of <species>: gen in ru/uk/pl
+    "Carcass_Name": [""],
+    "Carcass_Info": [""],
+    "Carcass_Kick": [""],
+    "Carcass_Devoured": [""],
+    "Carcass_DissectFailed": [""],
+    "Carcass_DissectResult_One": [""],
+    "Carcass_DissectResult_Many": ["", None],
+    "Carcass_Necromancy_Failed": [""],
+    "Carcass_DissectMessage": [""],
+    "Hero_YouNowHave": [""],
+    "King_Info1": [""],
+    "Imp_Hey": [""],
+    "Imp_Cya": [""],
+    "Imp_Monks2": [""],
+    "Imp_Golems2": [""],
+    "WndWandmaker_Farawell": [""],
+    "Tengu_Info2": [""],
+    "Tengu_Info3": [""],
     "Accuracy_DecreasedDoctor": [""],         # pl: gen after "z"
     "Brute_Enraged": [""],
     "Ooze_Death": [""],
@@ -85,6 +106,10 @@ ROLES = {
     "WndTradeItem_Sale": ["", None],          # the price is a plain number
     "WndTradeItem_Bought": ["obj", None],
     "WndTradeItem_Sold": ["obj", None],
+    "WndPetSelect_HP": [None, None],
+    "WndRanking_StaTitle": [None, ""],
+    "Armor_ToString": [None, None],
+    "LloidsBeacon_Set": [None],
     "PetInventory_GaveItem": ["obj", ""],     # second: per language (GAVE_TO)
     "PetInventory_TookItem": ["obj", ""],     # second: per language (TOOK_FROM)
     "Belongings_CantWearBoth": ["obj", "obj"],
@@ -150,6 +175,138 @@ ROLES = {
     "Mob_StaHuntingStatus2": ["", "obj"],
     "Mob_StaFleeingStatus2": ["", "obj"],
     "Mob_StaTerrorStatus2": ["", "obj"],
+    # ---- remaining user-facing resource templates (Lua/Java) ----
+    "WndSettings_moveTimeout": [None],
+    "ShieldInfoTemplate": [None, None, None],
+    "ShieldWeaponInfo": [None],
+    "SummonDeathling_Info": [None],
+    "ResultDescriptions_Bleeding": [None],
+    "ResultDescriptions_Burning": [None],
+    "ResultDescriptions_Fall": [None],
+    "ResultDescriptions_Gas": [None],
+    "ResultDescriptions_Hunger": [None],
+    "ResultDescriptions_Immured": [None],
+    "ResultDescriptions_Necromancy": [None],
+    "ResultDescriptions_Necrotism": [None],
+    "ResultDescriptions_Ooze": [None],
+    "ResultDescriptions_Poison": [None],
+    "ResultDescriptions_Unknown": [None],
+    "DeferedDamageBuff_Name": [None],
+    "DeferedDamageBuff_Info": [None],
+    "PortalExit_Desc": [""],
+    "Armor_Info1": ["", None],
+    "Armor_Info7a": ["", ""],
+    "Armor_Info8": [""],
+    "MeleeWeapon_Info1a": ["", "", None],
+    "MeleeWeapon_Info3a": [""],
+    "MeleeWeapon_Info6a": [""],
+    "MeleeWeapon_Info6b": [""],
+    "MeleeWeapon_Info7a": ["", ""],
+    "MeleeWeapon_Info7c": [""],
+    "MissileWeapon_Info2": [""],
+    "MissileWeapon_Info3": [""],
+    "MissileWeapon_Info4": [""],
+    "Ring_Info": [""],
+    "Ring_Name": [""],
+    "Wand_Name": [""],
+    "Wand_Wood": [""],
+    "Potion_Name": [""],
+    "Potion_Info": [""],
+    "Scroll_Name": [""],
+    "Scroll_Info": [""],
+    "Plant_Seed": [""],
+    "Spells_NotEnoughSP": [""],
+    "Using_Failed_Because_Blind": [""],
+    "TomeOfMastery_Choose": [""],
+    "Thief_Carries": ["", ""],
+    "Thief_Stole": ["", ""],
+    "KoboldIcemancer_Killed": [""],
+    "Shaman_Killed": [""],
+    "Warlock_Killed": [""],
+    "WandMaker_Berry2": [""],
+    "WandMaker_Dust2": [""],
+    "WndHero_StaTitle": [None, ""],
+    "Hero_NewLevel": [None],
+    "GameScene_Welcome": [None],
+    "GameScene_WelcomeBack": [None],
+    "WrnExperimental_moveTimeout": [None],
+    "WndTranslationLoad_Body": [""],
+    "WndTranslationLoad_Use": [""],
+    "WndTranslationLoad_Download": [""],
+    "PlayerId_linked": [""],
+    # ---- remaining user-facing composites (Lua/Java) ----
+    "Badges_Info1": [""],
+    "Badges_Info2": [""],
+    "Badges_Info3": [""],
+    "BishopQuest_1_1_InProgress": [None, None],
+    "BishopQuest_4_1_InProgress": [None, None],
+    "BishopQuest_4_2_InProgress": [None, None],
+    "BishopQuest_5_1_InProgress": [None, None],
+    "Bishop_great_bless": [None],
+    "Bishop_lesser_bless": [None],
+    "Bishop_remove_curse": [None],
+    "BuffParam_Cooldown": [None],
+    "Combo_Combo": [None],
+    "ConcreteBlock_Description": [None],
+    "Gold_Info": [None],
+    "IronKey_FromDepth": [None],
+    "ItemSprite_Info1": [None, None],
+    "MobAi_status": ["", None],
+    "NecromancerRobe_PetLimitReached": [None],
+    "Necromancy_NotEnoughSouls": [""],
+    "Necromancy_BecameALich": [None],
+    "PetInventory_GiveN": [None],
+    "PetInventory_TakeN": [None],
+    "PlagueDoctorNPC_Quest_Reminder": [None],
+    "PlagueDoctorNPC_Quest_Start_Female": [None],
+    "PlagueDoctorNPC_Quest_Start_Male": [None],
+    "Potion_FoodRefreshed": [""],
+    "Potion_Shatter": [""],
+    "Ring_Identify": ["", ""],
+    "ScrollOfIdentify_Info1": [""],
+    "ServiceManNPC_Limit": [None],
+    "Spells_NotInOwnBody": [""],
+    "Spells_NotTooFast": [""],
+    "StartScene_Depth": [None, None],
+    "Viscosity_Status": [None],
+    "VkPlayLink_done": [""],
+    "VkPlayLink_linked": [""],
+    "PlayerId_done": [""],
+    "WandHolster_Info": [None],
+    "WandOfTelekinesis_YouNowHave": [""],
+    "WndBag_BuySubtitle": [None],
+    "WndFortuneTeller_Instruction": [None],
+    "WndInstallingMod_copying_file": [""],
+    "WndInstallingMod_deleting_file": [""],
+    "WndInstallingMod_skipping_file": [""],
+    "WndModSelect_AreYouSure": [""],
+    "WndMovieTheatre_Instruction": [None],
+    "WndPriest_Heal": [None],
+    "WndPriest_Heal_Minions": [None],
+    "WndPriest_Instruction2": [None],
+    "WndPriest_Instruction_f": [None],
+    "WndPriest_Instruction_m": [None],
+    "WndTradeItem_Buy": [None],
+    "WndTradeItem_BuyAll": [None],
+    "WndTradeItem_BuyN": [None, None],
+    "WndTradeItem_Sell": [None],
+    "WndTradeItem_Sell1": [None],
+    "WndTradeItem_SellAll": [None],
+    "WndTradeItem_SellN": [None, None],
+    # ---- agreement variants and legacy locale-only entries still in printf ----
+    "Armor_Identify_f": ["", ""],
+    "Ring_Identify_f": ["", ""],
+    "Weapon_Identify_f": ["", ""],
+    "Carcass_DissectResult": ["", None, ""],
+    "Carcass_DevourMessage": [""],
+    "BoostyLink_linked": [""],
+    # ---- count sentences whose remaining locales were never put on a family ----
+    "Armor_Info4": ["", None, None],
+    "MeleeWeapon_Info2a": [None],
+    "MeleeWeapon_Info2b": [None, None],
+    "MissileWeapon_Info1": [None],
+    "ShieldStrTemplate": [None],
+    "Wand_Damage": [None],
 }
 # ROLES base keys whose string ids carry a phrase-number suffix (_1.._5)
 NUMBERED_KEYS = {"EncumbranceBuff_CharAct"}
@@ -178,6 +335,17 @@ ROLES_LOCALE = {
     ("values-ru", "Carcass_Necromancy"): ["gen"],
     ("values-uk", "Carcass_Necromancy"): ["gen"],
     ("values-pl", "Carcass_Necromancy"): ["gen"],
+    **{("values-" + loc, key): roles
+       for loc in ("ru", "uk", "pl")
+       for key, roles in (
+           ("Carcass_Name", ["gen"]),
+           ("Carcass_Info", ["gen"]),
+           ("Carcass_Devoured", ["gen"]),
+           ("Carcass_DissectFailed", ["obj"]),
+           ("Carcass_DissectResult_One", ["gen"]),
+           ("Carcass_DissectResult_Many", ["gen", None]),
+           ("Carcass_Necromancy_Failed", ["gen"]),
+       )},
     ("values-ru", "Possess_PossessionFailed"): ["gen"],
     ("values-uk", "Possess_PossessionFailed"): ["gen"],
     ("values-pl", "Possess_PossessionFailed"): ["gen"],
@@ -202,6 +370,11 @@ ROLES_LOCALE = {
     ("values-tr", "Mob_StaTerrorStatus2"): ["", ""],
     ("values-hu", "Mob_StaFleeingStatus2"): ["", "abl"],
     ("values-hu", "Mob_StaTerrorStatus2"): ["", "abl"],
+    # the second movie-theatre line carries two counts (watched, total); the
+    # locales not on the shared Nlg_Times families keep their wording with two
+    # plain number slots
+    **{("values-" + loc, "WndMovieTheatre_Instruction_2"): [None, None]
+       for loc in ("hu", "in", "ja", "ko", "ms", "pl", "tr", "vi", "zh-rCN", "zh-rTW")},
 }
 ARRAYS = {"Char_Hit", "Char_Defeat", "Char_Kill", "Char_Stole"}
 
@@ -517,6 +690,22 @@ OVERRIDES = {
 
     # -- ms (the "limp and powerless" reading -> is being passive)
     ("values-ms", "Mob_StaPassiveStatus"): "{0} ini sedang pasif",
+
+    # ---- remaining user-facing composites: stale stray characters and
+    # glued slots exposed by the template conversion ----
+    ("values-ru", "BuffParam_Cooldown"): "Время: {0}",
+    ("values-ru", "WndInstallingMod_deleting_file"): "Удаляем {0}",
+    ("values-ko", "WndInstallingMod_skipping_file"): "{0} 건너뛰는 중",
+    ("values-ms", "WndTradeItem_BuyN"): "Beli {0} dengan harga {1}g",
+    ("values-de", "WndTradeItem_SellN"): "Verkaufe {0} für {1} g",
+    ("values-es-rMX", "WndTradeItem_BuyN"): "Compra {0} por {1}G",
+    ("values-es-rMX", "WndTradeItem_Sell1"): "Vendo 1 por {0}G",
+    ("values-uk", "Spells_NotInOwnBody"):
+        "Ти не можеш використовувати {0}, доки твоя душа поза тілом.",
+    ("values-ko", "Necromancy_NotEnoughSouls"):
+        "당신은 \\\"{0}\\\"마법을 시전하기에 충분한 영혼이 없습니다.",
+    ("values-hy", "Potion_FoodRefreshed"): "{0} այժմ նայվում է ուտելի",
+    ("values-pl", "MobAi_status"): "To {0} jest {1}",
 }
 
 # gender suffix variants a locale is missing over an agreement-bearing
@@ -732,6 +921,15 @@ def convert(locale, key, text):
     for pos in range(min(4, len(roles))):
         spec = "%" + str(pos + 1) + "$d"
         text = text.replace(spec, "{%d}" % pos)
+    if len(roles) == 1:
+        text = text.replace("%d", "{0}")
+    # float specifiers are formatted by the caller (the slot itself renders
+    # the string as passed): %.2f -> {0}, %1$.1f -> {0}
+    text = re.sub(r"%(\d+)\$\.\d+f", lambda m: "{%d}" % (int(m.group(1)) - 1), text)
+    text = re.sub(r"%\.\d+f", "{0}", text)
+    if len(roles) >= 3:
+        text = re.sub(r"%3\$[0-9.]*f", "{2}", text)
+    text = text.replace("%%", "%")
     text = text.replace("%s", slot(0, roles[0]))
     if locale == "values-hu":
         # the accusative -t now comes from the name form itself
@@ -818,7 +1016,10 @@ def migrate_file(path, locale):
     # the legacy _0/_1/_2 arrays exist only for the ARRAY keys; every other
     # converted id is a single string
     array_alt = "|".join(re.escape(k) for k in sorted(ARRAYS))
-    keys_alt = "|".join(re.escape(k) for k in sorted(ROLES))
+    # keys this locale has explicit roles for (numbered overrides such as
+    # WndMovieTheatre_Instruction_2 do not share the base key's role arity)
+    locale_role_keys = {k for (loc, k) in ROLES_LOCALE if loc == locale}
+    keys_alt = "|".join(re.escape(k) for k in sorted(set(ROLES) | locale_role_keys))
     numbered_alt = "|".join(re.escape(k) for k in sorted(NUMBERED_KEYS))
     pattern = re.compile(r'(<string name=")((?:' + array_alt + r'|' + numbered_alt + r')_\d|'
                          + keys_alt + r'|'
@@ -850,7 +1051,9 @@ def main():
             break
     res = root / "RemixedDungeon/src/main/res"
     pending = []
-    for locale in LOCALES:
+    shipped = ["values"] + sorted(
+        p.name for p in res.iterdir() if p.is_dir() and p.name.startswith("values-"))
+    for locale in shipped:
         path = res / locale / "strings_all.xml"
         if not path.exists():
             continue
@@ -860,7 +1063,8 @@ def main():
             strings_keys = [k for k, _ in entries]
             for key, text in entries:
                 base = re.sub(r"_\d$", "", key)
-                if base in ROLES and ("%" in text or ("{" in text and "}" not in text)):
+                if base in ROLES and (re.search(r"%(?:\d+\$)?[0-9.]*[sdioxXfFeEgGaA]", text)
+                                      or ("{" in text and "}" not in text)):
                     pending.append((locale, key, text))
                 if key in COUNT_KEYS.get(locale, {}) and "#" not in text:
                     pending.append((locale, key, text))
@@ -872,31 +1076,32 @@ def main():
                 for family in set(re.findall(r":#([A-Za-z0-9_]+)\}", text)):
                     if not any(k.startswith(family + "_") for k in strings_keys):
                         pending.append((locale, key, "no plural family " + family))
-            # the collapsed combat messages (bd y0gd): the base key carries the
-            # text, gender/person variants are suffixes (_n _m _f _p2) - the
-            # legacy _0/_1/_2 belong to values/ only (mods reference them there)
-            for base_key in sorted(ARRAYS):
-                if not any(k == base_key for k in strings_keys):
-                    pending.append((locale, base_key, "no base string"))
-                if locale != "values":
-                    for k in strings_keys:
-                        if re.fullmatch(re.escape(base_key) + r"_\d", k):
-                            pending.append((locale, k, "legacy variant outside values/"))
-            # the enchantment name arrays: the base everywhere, the gender
-            # variants where the language agrees, no legacy member outside
-            # values/. ar/he _f is optional (only the genuinely feminine
-            # forms), and these two were never translated at all
-            for kind in sorted(NAME_ARRAYS):
-                if kind + "_Name" not in strings_keys and (locale, kind) not in NAME_UNTRANSLATED:
-                    pending.append((locale, kind + "_Name", "no base string"))
-                if "nf" in NAME_VARIANTS.get(locale, ""):
-                    for suffix in "nf":
-                        if kind + "_Name_" + suffix not in strings_keys:
-                            pending.append((locale, kind + "_Name_" + suffix, "missing gender suffix variant"))
-                if locale != "values":
-                    for k in strings_keys:
-                        if re.fullmatch(re.escape(kind) + r"_Name_\d", k):
-                            pending.append((locale, k, "legacy variant outside values/"))
+            if locale in FULL_LOCALES:
+                # the collapsed combat messages (bd y0gd): the base key carries the
+                # text, gender/person variants are suffixes (_n _m _f _p2) - the
+                # legacy _0/_1/_2 belong to values/ only (mods reference them there)
+                for base_key in sorted(ARRAYS):
+                    if not any(k == base_key for k in strings_keys):
+                        pending.append((locale, base_key, "no base string"))
+                    if locale != "values":
+                        for k in strings_keys:
+                            if re.fullmatch(re.escape(base_key) + r"_\d", k):
+                                pending.append((locale, k, "legacy variant outside values/"))
+                # the enchantment name arrays: the base everywhere, the gender
+                # variants where the language agrees, no legacy member outside
+                # values/. ar/he _f is optional (only the genuinely feminine
+                # forms), and these two were never translated at all
+                for kind in sorted(NAME_ARRAYS):
+                    if kind + "_Name" not in strings_keys and (locale, kind) not in NAME_UNTRANSLATED:
+                        pending.append((locale, kind + "_Name", "no base string"))
+                    if "nf" in NAME_VARIANTS.get(locale, ""):
+                        for suffix in "nf":
+                            if kind + "_Name_" + suffix not in strings_keys:
+                                pending.append((locale, kind + "_Name_" + suffix, "missing gender suffix variant"))
+                    if locale != "values":
+                        for k in strings_keys:
+                            if re.fullmatch(re.escape(kind) + r"_Name_\d", k):
+                                pending.append((locale, k, "legacy variant outside values/"))
             continue
         changed, added = migrate_file(path, locale)
         print("%-14s converted %2d, added %d" % (locale, changed, added))

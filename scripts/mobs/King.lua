@@ -149,7 +149,7 @@ return mob.init{
             RPD.Journal:remove(RPD.textById("Journal_Librarian4"))
         end
         RPD.CharUtils:validateBossSlain("BOSS_SLAIN_4")
-        self:yell(RPD.format("King_Info1", RPD.Dungeon.hero:getHeroClass():title()))
+        self:yell(RPD.format("King_Info1", RPD.Nlg:formed(RPD.Dungeon.hero:getHeroClass():title())))
     end,
 
     notice = function(self)

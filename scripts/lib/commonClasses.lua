@@ -789,6 +789,17 @@ local RPD = {
         end
     end,
 
+    join = function(items, sep)
+        local out = ""
+        for i, item in ipairs(items) do
+            if i > 1 then
+                out = Nlg:lua2("{0}{1}", out, sep)
+            end
+            out = Nlg:lua2("{0}{1}", out, item)
+        end
+        return out
+    end,
+
     lua2json = function(entity)
         return json.encode({data = entity})
     end,

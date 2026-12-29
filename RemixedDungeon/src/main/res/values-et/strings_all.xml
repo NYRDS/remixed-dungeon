@@ -4,7 +4,7 @@
     <string name="AllowStatisticsCollectionScene_Title">Statistika kogu</string>
     <string name="Armor_Info5">See rüü on sinu jaoks ilmselt liiga raske.</string>
     <string name="Armor_Info7b"> ja kuna see on neetud, ei saa sa seda eemaldada</string>
-    <string name="Armor_ToString">%1$s :%2$d</string>
+    <string name="Armor_ToString">{0} :{1}</string>
     <string name="Char_Kill">{0} tappis su...</string>
     <string name="ClassArmor_LowHealt">Sa oled liiga haavatud!</string>
     <string name="Darkness_Info">Tundub, et õhus hõljuvad igavese pimeduse killud</string>
@@ -16,7 +16,7 @@
     <string name="Hero_LockedChest">Kirst on lukus ja sul ei ole vastavat võtit</string>
     <string name="Hero_LockedDoor">Sul ei ole vastavat võtit</string>
     <string name="Hero_Name">sa</string>
-    <string name="Hero_NewLevel">Jõudisd tasemele %d! Sa oled nüüd vastupidavam ja keskendunum. Sul on lihtsam vastastele pihta saada ja nende rünnakuid tõrjuda.</string>
+    <string name="Hero_NewLevel">Jõudisd tasemele {0}! Sa oled nüüd vastupidavam ja keskendunum. Sul on lihtsam vastastele pihta saada ja nende rünnakuid tõrjuda.</string>
     <string name="Hero_NoticedSmth">Sa märkasid midagi</string>
     <string name="Hero_Search">otsi</string>
     <string name="Hero_SomethingElse">Siin on veel midagi</string>
@@ -30,9 +30,9 @@
     <string name="Hero_StaRoots">Sa ei suuda liikuda!</string>
     <string name="Hero_StaWeakness">Sa tunned end nõrgana!</string>
     <string name="Hero_Wait">...</string>
-    <string name="Hero_YouNowHave">Sinu valduses on %s</string>
+    <string name="Hero_YouNowHave">Sinu valduses on {0}</string>
     <string name="PalaceServant_Golem_1">...</string>
-    <string name="Ring_Identify">sa oled nüüd piisavalt tuttav oma %1$s et seda tuvastada. see on %2$s.</string>
+    <string name="Ring_Identify">sa oled nüüd piisavalt tuttav oma {0} et seda tuvastada. see on {1}.</string>
     <string name="ShadowLord_Death">Eiiiii...</string>
     <string name="ShadowLord_Desc">Puhtast kurjusest ja pimedusest koosnev olevus. Arvestades, kui võimas ta on, arvavad paljud, et ta on Vanajumal ise. Osad oletavad, et ta pole muud kui Vanajumala kambrite valvur.</string>
     <string name="ShadowLord_Intro">Valmistu!</string>

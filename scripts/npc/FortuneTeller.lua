@@ -50,15 +50,15 @@ return mob.init({
             RPD.chooseOption(dialog,
                     self:getName(),
                     text,
-                    RPD.textById("Wnd_Button_Yes") .. " (" .. price .. ")",
-                    RPD.textById("WndFortuneTeller_IdentifyAll") .. " ( " .. price * unknown .. " )",
+                    RPD.format("{0} ({1})", RPD.textById("Wnd_Button_Yes"), price),
+                    RPD.format("{0} ({1})", RPD.textById("WndFortuneTeller_IdentifyAll"), price * unknown),
                     "Wnd_Button_No"
             )
         else
             RPD.chooseOption(dialog,
                     self:getName(),
                     text,
-                    RPD.textById("Wnd_Button_Yes") .. " (" .. price .. ")",
+                    RPD.format("{0} ({1})", RPD.textById("Wnd_Button_Yes"), price),
                     "Wnd_Button_No"
             )
         end

@@ -36,7 +36,7 @@ return mob.init{
         end
         if self:zapHit(enemy) then
             RPD.CharUtils:lightningProc(self, enemy:getPos(), self:damageRoll() * 2)
-            RPD.CharUtils:checkDeathReport(self, enemy, RPD.textById("Shaman_Killed"))
+            RPD.CharUtils:checkDeathReport(self, enemy, "Shaman_Killed")
         elseif math.random() < 0.1 then
             self:yell("Shaman_ZapMiss")
         end

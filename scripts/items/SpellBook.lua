@@ -61,7 +61,7 @@ return itemLib.init{
         local base = RPD.textById("SpellBook_Name")
         if item:isIdentified() then
             local spell = RPD.ItemUtils:spellBookResolveSpell(item)
-            return string.format("%s (%s)", base, spell:name())
+            return RPD.format("SpellBook_Name_Identified", base, spell:name())
         end
         return base
     end,
@@ -69,7 +69,7 @@ return itemLib.init{
     info = function(self, item)
         if item:isIdentified() then
             local spell = RPD.ItemUtils:spellBookResolveSpell(item)
-            return RPD.format(RPD.textById("SpellBook_Info_Identified"), spell:name(), spell:desc())
+            return RPD.format("SpellBook_Info_Identified", spell:name(), spell:desc())
         end
         return RPD.textById("SpellBook_Info")
     end,

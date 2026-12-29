@@ -452,7 +452,7 @@ public class Hero extends Char implements Nlg.SecondPersonSubject {
             }
         }
 
-        GLog.i(StringsManager.getVar(R.string.Hero_YouNowHave), itemText );
+        GLog.i(StringsManager.getVar(R.string.Hero_YouNowHave), Nlg.formed(itemText));
     }
 
     @Override

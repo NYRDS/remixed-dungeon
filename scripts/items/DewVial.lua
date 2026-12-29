@@ -101,7 +101,7 @@ return itemLib.init{
     end,
 
     status = function(self, item)
-        return string.format("%d/%d", self.data.volume or 0, MAX_VOLUME)
+        return RPD.format("{0}/{1}", self.data.volume or 0, MAX_VOLUME)
     end,
 
     -- restore from a pre-migration java save (the @Packable volume field)

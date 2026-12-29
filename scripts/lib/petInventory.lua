@@ -40,10 +40,10 @@ function petInventory.hpTitle(pet)
 	-- capitalized by their translation already
 	local name = pet:getName()
 	if name:byte(1) ~= nil and name:byte(1) < 128 then
-		name = name:sub(1, 1):upper() .. name:sub(2)
+		name = RPD.format("{0}{1}", name:sub(1, 1):upper(), name:sub(2))
 	end
 	return {
-		text  = string.format("%s HP: %d/%d", name, hp, maxHp),
+		text  = RPD.format("{0} {1}", name, RPD.format("WndPetSelect_HP", hp, maxHp)),
 		color = color,
 	}
 end

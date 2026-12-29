@@ -50,7 +50,8 @@ return mob.init({
             instruction = "WndPriest_Instruction2_f"
         end
 
-        local text = RPD.textById(instruction) .. "\n" .. RPD.format("WndPriest_Instruction2", healCost)
+        local text = RPD.format("{0}\n{1}", RPD.textById(instruction),
+                RPD.format("WndPriest_Instruction2", healCost))
 
         if #pets > 0 then
             RPD.chooseOption(dialog,

@@ -37,7 +37,7 @@ local function colored(kind)
 	elseif alchemy.entityType(kind) == "mob" then
 		color = "purple"
 	end
-	return "[" .. color .. ":" .. name .. "]"
+	return RPD.format("[{0}:{1}]", color, name)
 end
 
 local function description(recipe)
@@ -48,17 +48,17 @@ local function description(recipe)
 		end
 		parts[#parts + 1] = colored(item.name)
 		if item.count > 1 then
-			parts[#parts] = parts[#parts] .. " x" .. item.count
+			parts[#parts] = RPD.format("{0} x{1}", parts[#parts], item.count)
 		end
 	end
 	for i, item in ipairs(recipe.outputs) do
 		parts[#parts + 1] = (i == 1) and "=" or "+"
 		parts[#parts + 1] = colored(item.name)
 		if item.count > 1 then
-			parts[#parts] = parts[#parts] .. " x" .. item.count
+			parts[#parts] = RPD.format("{0} x{1}", parts[#parts], item.count)
 		end
 	end
-	return "Recipe: " .. table.concat(parts, " ")
+	return RPD.format("WndItemAlchemy_Recipe", RPD.join(parts, " "))
 end
 
 -- a recipe as a tappable sprite row: input sprites bright when the hero owns

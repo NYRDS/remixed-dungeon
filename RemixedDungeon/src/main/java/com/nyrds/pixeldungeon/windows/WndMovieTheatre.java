@@ -15,7 +15,9 @@ public class WndMovieTheatre extends WndQuest{
 
 	public WndMovieTheatre(final ServiceManNPC npc, int filmsSeen, int limit) {
 
-		super(npc, Utils.format(R.string.WndMovieTheatre_Instruction, ServiceManNPC.getReward().quantity()) + "\n\n" + Utils.format(StringsManager.getVar(R.string.WndMovieTheatre_Instruction_2), filmsSeen, limit));
+		super(npc, Utils.format("{0}\n\n{1}",
+				Utils.format(R.string.WndMovieTheatre_Instruction, ServiceManNPC.getReward().quantity()),
+				Utils.format(R.string.WndMovieTheatre_Instruction_2, filmsSeen, limit)));
 
 		float y = height + 2*GAP;
 

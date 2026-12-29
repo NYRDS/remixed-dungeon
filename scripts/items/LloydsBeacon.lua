@@ -77,8 +77,8 @@ return itemLib.init{
     info = function(self, item)
         local info = RPD.textById("LloidsBeacon_Info")
         if self.data.cellId ~= -1 then
-            info = info .. RPD.format("LloidsBeacon_Set",
-                RPD.DungeonGenerator:getLevelDepth(self.data.levelId))
+            info = RPD.format("{0}{1}", info, RPD.format("LloidsBeacon_Set",
+                RPD.DungeonGenerator:getLevelDepth(self.data.levelId)))
         end
         return info
     end,
