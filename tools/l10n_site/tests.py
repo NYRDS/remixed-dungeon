@@ -192,11 +192,13 @@ def get(port, path, params=None):
         return e.code, dict(e.headers), e.read().decode("utf-8")
 
 
-def post_json(port, path, payload):
+def post_json(port, path, payload, headers=None):
+    hdrs = {"Content-Type": "application/json"}
+    hdrs.update(headers or {})
     req = urllib.request.Request(f"http://127.0.0.1:{port}{path}",
                                  data=json.dumps(payload).encode("utf-8")
                                  if not isinstance(payload, str) else payload.encode("utf-8"),
-                                 headers={"Content-Type": "application/json"})
+                                 headers=hdrs)
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             body = r.read().decode("utf-8")
@@ -939,6 +941,11 @@ def main():
         st, _, body = get(port, "/AGENTS.md")
         check("assist: AGENTS.md documents tm and suggest",
               "/api/tm" in body and "/api/suggest" in body)
+        st, _, body = get(port, "/mcp-doc")
+        check("docs: /mcp-doc covers ChatGPT/Claude web connectors",
+              st == 200 and "ChatGPT / Claude web connectors" in body
+              and "2025-06-18" in body and "l10n.nyrds.net/mcp" in body,
+              body[:200])
         st, _, body = get(port, "/")
         navpart = body.split("<nav>")[1].split("</nav>")[0]
         check("plumbing: llms.txt is not in the human nav",
@@ -1263,6 +1270,14 @@ def main():
         check("mcp initialize", st == 200 and r["result"]["protocolVersion"] and
               "tools" in r["result"]["capabilities"] and
               r["result"]["serverInfo"]["name"], json.dumps(r)[:200])
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 71, "method": "initialize",
+                                         "params": {"protocolVersion": "2025-06-18"}})
+        check("mcp initialize negotiates 2025-06-18",
+              r["result"]["protocolVersion"] == "2025-06-18", json.dumps(r)[:200])
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 72, "method": "initialize",
+                                         "params": {"protocolVersion": "1999-01-01"}})
+        check("mcp initialize falls back to latest supported version",
+              r["result"]["protocolVersion"] == "2025-06-18", json.dumps(r)[:200])
         st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 8, "method": "tools/list"})
         tools = r["result"]["tools"]
         check("mcp tools/list", st == 200 and
@@ -1289,13 +1304,58 @@ def main():
         check("mcp tool error in result.isError", st == 200 and
               r["result"].get("isError") is True, json.dumps(r)[:150])
         st, r = post_json(port, "/mcp", "not json{")
-        check("mcp parse error -32700", st == 200 and
+        check("mcp parse error -32700", st == 400 and
               (r.get("error", {}).get("code") == -32700 if isinstance(r, dict) else False),
               json.dumps(r)[:120])
         st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 12, "method": "unit",
                                          "params": "flat string"})
         check("mcp bad params -32602", r.get("error", {}).get("code") == -32602,
               json.dumps(r)[:120])
+
+        # Streamable HTTP compatibility (ChatGPT/Claude web connectors)
+        st, hd, _ = get(port, "/mcp")
+        check("mcp GET is 405 with Allow and CORS",
+              st == 405 and "POST" in hd.get("Allow", "")
+              and hd.get("Access-Control-Allow-Origin") == "*", (st, hd))
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/mcp",
+                                     method="OPTIONS")
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r_:
+                opt_st, opt_hd = r_.status, dict(r_.headers)
+        except urllib.error.HTTPError as e_:
+            opt_st, opt_hd = e_.code, dict(e_.headers)
+        check("mcp OPTIONS 204 with CORS preflight",
+              opt_st == 204 and opt_hd.get("Access-Control-Allow-Origin") == "*"
+              and "Authorization" in opt_hd.get("Access-Control-Allow-Headers", ""),
+              (opt_st, opt_hd))
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/mcp",
+                                     method="DELETE")
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r_:
+                del_st = r_.status
+        except urllib.error.HTTPError as e_:
+            del_st = e_.code
+        check("mcp DELETE is 405 (stateless)", del_st == 405, del_st)
+        body_sse = json.dumps({"jsonrpc": "2.0", "id": 73, "method": "tools/list"})
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/mcp",
+            data=body_sse.encode("utf-8"),
+            headers={"Content-Type": "application/json",
+                     "Accept": "text/event-stream"})
+        with urllib.request.urlopen(req, timeout=10) as r_:
+            sse_ct = r_.headers.get("Content-Type", "")
+            sse_body = r_.read().decode("utf-8")
+        check("mcp SSE event response when Accept is text/event-stream",
+              "text/event-stream" in sse_ct
+              and sse_body.startswith("event: message\ndata: ")
+              and '"tools"' in sse_body, (sse_ct, sse_body[:120]))
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/my",
+            headers={"Authorization": "Bearer " + vetted_token})
+        with urllib.request.urlopen(req, timeout=10) as r_:
+            bearer_st = r_.status
+        check("Authorization: Bearer authenticates identity", bearer_st == 200,
+              bearer_st)
 
         # pages answer format=json (bd ggrp)
         st, hd, body = get(port, "/work", {"lang": "de", "status": "missing",

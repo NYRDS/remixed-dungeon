@@ -241,11 +241,17 @@ class _WriteTx:
 
 # ---------------------------------------------------------------- identity
 def get_identity(store, params, headers):
-    """The identity of the request: ?token=, then X-L10n-Token, then the
-    human session cookie (bd wmw3 - a browser should not carry the token in
-    every URL). Matched against the hashed token.
-    Returns (row, name) or (None, None)."""
-    token = params.get("token") or headers.get("X-L10n-Token") or ""
+    """The identity of the request: ?token=, then Authorization: Bearer,
+    then X-L10n-Token, then the human session cookie (bd wmw3 - a browser
+    should not carry the token in every URL). Matched against the hashed
+    token. Returns (row, name) or (None, None)."""
+    token = params.get("token") or ""
+    if not token:
+        auth = (headers.get("Authorization") or "").strip()
+        if auth.lower().startswith("bearer "):
+            token = auth[7:].strip()
+    if not token:
+        token = headers.get("X-L10n-Token") or ""
     if not token:
         m = re.search(r"(?:^|;\s*)l10n_session=([A-Za-z0-9_-]{8,})",
                       headers.get("Cookie") or "")
@@ -5695,9 +5701,14 @@ including the HTML pages (/work, /unit, /keys, /lang/<x>, /activity, /review,
 states, votes, what the width budget means); ?format=json returns its
 sections. Writes are GETs
 with `request_id` (a retry returns the original answer and does not spend the
-rate limit). POST /mcp is a real MCP endpoint (initialize, tools/list,
-tools/call; the bare method names still work as an alias; notifications
-answer 202).
+rate limit). POST /mcp is a real MCP endpoint (Streamable HTTP, stateless;
+protocol versions 2025-06-18 / 2025-03-26 / 2024-11-05 negotiated;
+initialize, ping, tools/list, tools/call; the bare method names still work
+as an alias; notifications answer 202; GET /mcp is 405). ChatGPT/Claude web
+custom connectors can use https://l10n.nyrds.net/mcp: reading needs no
+authentication; writes take an identity token from /api/identity (or the
+identity tool) in arguments.token or Authorization: Bearer <token>. Setup
+details: /mcp-doc.
 Generated families (plural families, legacy arrays) are
 read-only (`family=generated` on /api/keys selects them together with the
 gender tokens). Gender tokens (`<Kind>_Gender`) are never shown by the game,
@@ -5812,6 +5823,16 @@ source of truth; do not commit string changes to the game repo directly.
    `Retry-After` header and `retry_after`/`limit`/`remaining` fields; propose
    answers carry `rate.remaining`. New pending work is visible in
    /api/activity (proposal events) and as the `pending` field in /api/work.
+
+## MCP / web chat connectors
+
+POST https://l10n.nyrds.net/mcp is an MCP Streamable HTTP endpoint
+(stateless; protocol versions 2025-06-18, 2025-03-26 and 2024-11-05;
+JSON responses or SSE; GET/DELETE answer 405). ChatGPT and Claude web
+custom connectors can add it as a remote MCP server: reading tools (work,
+unit, suggest, tm, search, stats...) need no authentication; writes need an
+identity token in arguments.token or Authorization: Bearer <token> (claim
+one at /api/identity or the `identity` tool). The full setup is at /mcp-doc.
 
 ## Endpoints
 
@@ -6020,13 +6041,16 @@ AGENT_CARD = {
     "provider": {"organization": "NYRDS", "url": "https://nyrds.net"},
     "urls": {"site": "https://l10n.nyrds.net/", "llms": "https://l10n.nyrds.net/llms.txt",
              "agents_md": "https://l10n.nyrds.net/AGENTS.md",
-             "openapi": "https://l10n.nyrds.net/openapi.json"},
+             "openapi": "https://l10n.nyrds.net/openapi.json",
+             "mcp": "https://l10n.nyrds.net/mcp",
+             "mcp_doc": "https://l10n.nyrds.net/mcp-doc"},
     "auth": {"kind": "self_declared_token",
              "claim": "GET /api/identity?name=<name>",
-             "usage": "?token=... or X-L10n-Token header"},
-    "capabilities": ["work_queue", "propose_variants", "dry_run_reports",
-                     "vote", "comment", "render_preview", "terminology",
-                     "activity_feed"],
+             "usage": "?token=... or Authorization: Bearer <token> or "
+                      "X-L10n-Token header; reads need no token"},
+    "capabilities": ["mcp_streamable_http", "work_queue", "propose_variants",
+                     "dry_run_reports", "vote", "comment", "render_preview",
+                     "terminology", "activity_feed"],
     "writes": "GET-with-request_id idempotent writes; POST only on /mcp",
 }
 
@@ -6446,15 +6470,34 @@ def route(store, path, params, handler, ip):
                  "Sitemap: https://l10n.nyrds.net/sitemap.xml\n")
     if path in ("/mcp-doc", "/mcp.md"):
         return h(page("MCP", f"""<p><code>POST /mcp</code> is a real
-<b>MCP endpoint</b> (Model Context Protocol, JSON-RPC 2.0):
-<code>initialize</code>, <code>notifications/initialized</code>,
-<code>tools/list</code> (one tool per API method, JSON-schema input),
-<code>tools/call</code> (result content as text + structured JSON; tool
-errors inside <code>result.isError</code>). Unknown methods answer
-<code>-32601</code>, bad params <code>-32602</code>, parse errors
-<code>-32700</code> - every error echoes the request id. The bare method
-names (<code>{{"method":"unit","params":{{...}}}}</code>) still work as an
-alias for the pre-MCP callers.</p>
+<b>MCP endpoint</b> (Model Context Protocol, JSON-RPC 2.0, Streamable HTTP,
+stateless): <code>initialize</code> (protocol versions 2025-06-18,
+2025-03-26 and 2024-11-05 are negotiated), <code>notifications/initialized</code>,
+<code>ping</code>, <code>tools/list</code> (one tool per API method,
+JSON-schema input), <code>tools/call</code> (result content as text +
+structured JSON; tool errors inside <code>result.isError</code>). Unknown
+methods answer <code>-32601</code>, bad params <code>-32602</code>, parse
+errors <code>-32700</code> - every error echoes the request id. JSON
+responses, or one <code>event: message</code> SSE event when the client asks
+only for <code>text/event-stream</code>; notifications answer 202;
+<code>GET /mcp</code> and <code>DELETE /mcp</code> answer 405 (stateless, no
+server-initiated stream). The bare method names
+(<code>{{"method":"unit","params":{{...}}}}</code>) still work as an alias
+for the pre-MCP callers.</p>
+<p><b>ChatGPT / Claude web connectors:</b> add a custom connector (remote MCP
+server) with URL <code>https://l10n.nyrds.net/mcp</code>. Reading and searching
+need <b>no authentication</b> - choose "No authentication" for a read-only
+connector and ask the model to translate with the tools below. To submit,
+claim an identity at <code>https://l10n.nyrds.net/identity</code> and pass the
+token in <code>arguments.token</code> (or use
+<code>Authorization: Bearer &lt;token&gt;</code> if the connector accepts
+headers). Free web LLM chats can list work, read a unit, dry-run and submit a
+translation without installing anything.</p>
+<p>Translation loop with the connector: <code>work</code> (lang, status
+missing) -&gt; <code>unit</code> (key, lang) -&gt; <code>suggest</code> -&gt;
+<code>propose</code> with <code>dry_run=1</code>, then <code>propose</code>
+with a <code>request_id</code> when clean. Pass <code>token</code> on
+writes.</p>
 <p>Standard MCP client config (Claude Desktop / Cursor / any streamable-HTTP
 client):</p>
 <pre>{{"mcpServers": {{
@@ -6758,6 +6801,27 @@ class Handler(BaseHTTPRequestHandler):
             "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
         }
 
+    def _mcp_cors_headers(self):
+        return {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+            "Access-Control-Allow-Headers": (
+                "Content-Type, Accept, Authorization, X-L10n-Token, "
+                "MCP-Protocol-Version, Mcp-Session-Id"),
+        }
+
+    def _mcp_not_allowed(self, allow="POST, OPTIONS"):
+        """Stateless Streamable HTTP: no server-initiated SSE stream on GET
+        and no session deletion on DELETE; tell the client what we do."""
+        self.send_response(405)
+        self.send_header("Allow", allow)
+        for k, v in self._mcp_cors_headers().items():
+            self.send_header(k, v)
+        self.send_header("Content-Length", "0")
+        for k, v in self._security_headers().items():
+            self.send_header(k, v)
+        self.end_headers()
+
     def _send(self, status, ctype, body, extra_headers=None):
         raw = body.encode("utf-8") if isinstance(body, str) else body
         headers = dict(extra_headers or {})
@@ -6847,6 +6911,33 @@ class Handler(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.handle_req("HEAD")
 
+    def do_OPTIONS(self):
+        path = urllib.parse.urlsplit(self.path).path
+        if self.path_prefix and path.startswith(self.path_prefix):
+            path = path[len(self.path_prefix):] or "/"
+        if path.rstrip("/") == "/mcp":
+            self.send_response(204)
+            for k, v in self._mcp_cors_headers().items():
+                self.send_header(k, v)
+            self.send_header("Access-Control-Max-Age", "86400")
+            self.send_header("Content-Length", "0")
+            for k, v in self._security_headers().items():
+                self.send_header(k, v)
+            self.end_headers()
+            return
+        self._send(405, "application/json; charset=utf-8",
+                   json.dumps({"error": "options_not_supported"}))
+
+    def do_DELETE(self):
+        path = urllib.parse.urlsplit(self.path).path
+        if self.path_prefix and path.startswith(self.path_prefix):
+            path = path[len(self.path_prefix):] or "/"
+        if path.rstrip("/") == "/mcp":
+            self._mcp_not_allowed("POST, OPTIONS")
+            return
+        self._send(405, "application/json; charset=utf-8",
+                   json.dumps({"error": "method_not_allowed"}))
+
     def handle_req(self, method):
         SESSION.path = ""
         try:
@@ -6854,6 +6945,11 @@ class Handler(BaseHTTPRequestHandler):
             path = parsed.path
             if self.path_prefix and path.startswith(self.path_prefix):
                 path = path[len(self.path_prefix):] or "/"
+            if path.rstrip("/") == "/mcp":
+                # stateless Streamable HTTP: GET has no server-initiated SSE
+                # stream; MCP clients expect 405 here
+                self._mcp_not_allowed("POST, OPTIONS")
+                return
             params = {k: v[-1] for k, v in urllib.parse.parse_qs(
                 parsed.query, keep_blank_values=True).items()}
             status, ctype, body, *rest = route(self.store, path, params, self,
@@ -7072,6 +7168,29 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(k, v)
         self.end_headers()
 
+    def _mcp_send(self, status, payload, notification=False):
+        """MCP Streamable HTTP response: JSON by default, a single SSE
+        message event when the client asks only for text/event-stream; a
+        notification gets 202 without a body."""
+        headers = self._mcp_cors_headers()
+        if notification:
+            self._send(202, "text/plain; charset=utf-8", "", headers)
+            return
+        accept = (self.headers.get("Accept") or "").lower()
+        if "text/event-stream" in accept and "application/json" not in accept:
+            if isinstance(payload, list):
+                body = "".join(
+                    "event: message\ndata: "
+                    + json.dumps(r, ensure_ascii=False) + "\n\n"
+                    for r in payload)
+            else:
+                body = ("event: message\ndata: "
+                        + json.dumps(payload, ensure_ascii=False) + "\n\n")
+            self._send(status, "text/event-stream; charset=utf-8", body, headers)
+            return
+        self._send(status, "application/json; charset=utf-8",
+                   json.dumps(payload, ensure_ascii=False), headers)
+
     def _mcp_post(self):
         try:
             length = int(self.headers.get("Content-Length", 0))
@@ -7080,16 +7199,15 @@ class Handler(BaseHTTPRequestHandler):
                               "of all locales gzips to ~2MB)")
             raw = self.rfile.read(length).decode("utf-8")
         except ApiError as e:
-            self._send(e.status, "application/json; charset=utf-8",
-                       json.dumps(e.payload(), ensure_ascii=False))
+            self._mcp_send(e.status, e.payload())
             return
         try:
             req = json.loads(raw)
         except Exception:
-            self._send(200, "application/json; charset=utf-8", json.dumps(
-                {"jsonrpc": "2.0", "id": None,
-                 "error": {"code": -32700, "message": "parse error: body is "
-                           "not valid JSON"}}))
+            self._mcp_send(400, {
+                "jsonrpc": "2.0", "id": None,
+                "error": {"code": -32700, "message": "parse error: body is "
+                          "not valid JSON"}})
             return
         if isinstance(req, list):
             out = []
@@ -7098,16 +7216,14 @@ class Handler(BaseHTTPRequestHandler):
                     resp = self._mcp_one(r_)
                     if resp is not None:
                         out.append(resp)
-            self._send(200, "application/json; charset=utf-8",
-                       json.dumps(out, ensure_ascii=False))
+            self._mcp_send(200, out)
             return
         resp = self._mcp_one(req)
         if resp is None:  # a notification - 202 accepted, no body (MCP spec,
             # bd walh.6/N7: it answered 200 {} before)
-            self._send(202, "text/plain; charset=utf-8", "")
+            self._mcp_send(202, None, notification=True)
             return
-        self._send(200, "application/json; charset=utf-8",
-                   json.dumps(resp, ensure_ascii=False))
+        self._mcp_send(200, resp)
 
     def _mcp_one(self, req):
         """One JSON-RPC request -> response object, or None for a
@@ -7172,7 +7288,8 @@ class Handler(BaseHTTPRequestHandler):
                     "error": {"code": -32603, "message": str(e)[:300]}}
 
 
-MCP_PROTOCOL_VERSION = "2024-11-05"
+MCP_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
+MCP_PROTOCOL_VERSION = MCP_PROTOCOL_VERSIONS[0]
 
 
 def _tool(name, desc, req, opt=()):
@@ -7278,16 +7395,21 @@ def mcp_call(store, method, params, ident, handler):
     method names kept as an alias for the pre-MCP callers (e.g.
     source_sync_job.py posts {"method": "source_sync", ...})."""
     if method == "initialize":
+        requested = params.get("protocolVersion") or ""
+        version = (requested if requested in MCP_PROTOCOL_VERSIONS
+                   else MCP_PROTOCOL_VERSION)
         return {
-            "protocolVersion": MCP_PROTOCOL_VERSION,
+            "protocolVersion": version,
             "capabilities": {"tools": {}},
             "serverInfo": {"name": "rpd-l10n", "title": "Remixed Dungeon "
                            "l10n collaboration site", "version": VERSION},
             "instructions": "Translation collaboration for Remixed Dungeon: "
                 "list work with 'work', read a unit with 'unit', dry_run a "
                 "proposal with 'propose' (dry_run=1), submit clean texts with "
-                "request_id. Token in arguments.token or the X-L10n-Token "
-                "header; claim one with 'identity'.",
+                "request_id. Reading tools need no token. For writes claim an "
+                "identity at /identity (or with 'identity') and pass token in "
+                "arguments.token or Authorization: Bearer <token>; the "
+                "X-L10n-Token header also works.",
         }
     if method in ("notifications/initialized", "initialized"):
         return {}
