@@ -9,6 +9,7 @@ the VK Play ownership check is stubbed):
 """
 
 import importlib.util
+import io
 import json
 import urllib.request
 from http.server import ThreadingHTTPServer
@@ -395,6 +396,39 @@ svc.update_tenure({}, int(time.time()))
 svc.refresh_crypto_subs()
 expect(svc.entitlement_for(svc.crypto_sub_id(CCODE))[1] is True,
        "tenure: a Boosty snapshot update never drops a crypto permanent")
+
+# --- the peer relays the primary's verdict, including non-2xx ones ------------
+class FakeResp:
+    def __init__(self, status, body):
+        self.status, self._body = status, json.dumps(body).encode("utf-8")
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def fake_urlopen(req, timeout=30):
+    if b'"txid"' in (req.data or b"") and b"abab" in req.data:
+        raise urllib.error.HTTPError(req.full_url, 409, "Conflict", {},
+                                     io.BytesIO(json.dumps({"ok": False, "status": "not_found"}).encode()))
+    return FakeResp(200, {"ok": True, "status": "granted"})
+
+
+real_urlopen, real_peers = svc.urllib.request.urlopen, list(svc.PEERS)
+svc.urllib.request.urlopen, svc.PEERS = fake_urlopen, ["https://primary.invalid"]
+try:
+    expect(svc.is_primary() is False, "peer: a host with PEERS configured is not the primary")
+    st, body = svc.forward_to_primary("/rpd/entitlements/crypto/claim", {"txid": "abab"})
+    expect(st == 409 and body["status"] == "not_found", "peer: the primary's 409 verdict is relayed as such")
+    st, body = call("/rpd/entitlements/crypto/claim", {"code": CCODE, "coin": "ton", "txid": "ab" * 32, "level": 1})
+    expect(st == 409 and body["status"] == "not_found", "peer: the claim route forwards and returns the primary's answer")
+finally:
+    svc.urllib.request.urlopen, svc.PEERS = real_urlopen, real_peers
 
 svc.crypto_get = real_crypto_get
 

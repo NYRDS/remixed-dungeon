@@ -1239,7 +1239,13 @@ def forward_to_primary(path: str, body: dict):
     req = urllib.request.Request(PEERS[0] + path, data=data,
                                  headers={"Content-Type": "application/json",
                                           "User-Agent": "rpd-entitlements/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    try:
+        resp = urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as err:
+        # the primary's own verdict (409 not_found, 400 bad_params...) is the
+        # answer, not a failure to reach it
+        resp = err
+    with resp:
         return resp.status, json.loads(resp.read().decode("utf-8"))
 
 
