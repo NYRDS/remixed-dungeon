@@ -29,7 +29,6 @@
     <string name="AzuterronNPC_Quest_End">Հրաշալի է։ Ահա, վերցրու այս թուրմը, ես վստահ եմ այն քեզ պետք կգա։</string>
     <string name="AzuterronNPC_Quest_Reminder">Օգնիր ինձ և ես կոգնեմ քեզ։</string>
     <string name="AzuterronNPC_Quest_Start">Հմ, ինչ...օ, դու ինձ տեսնու՞մ ես, այդպե՞ս է։ Մնում է որ դու «նրանցից մեկը» չլինես։ Ես հասկացա, որ դու նույնպես ուրախացած չես այդ հրեշների տարածվածությունից։ Գիտես ինչ, եթե դու օգնեիր ինձ մի գործում, ես պարտքի տակ չեմ մնա։ Ինչ-որ մի տեղ այս հարկում պահկված է _Դավաճանող ոգի_։ Սպանիր նրան և ինձ բեր նրա _սիրտը_. ԵՒ իհարկե եթե դու ուզում ես գնել ինչ-որ մի բան իմ պահուստից, միայն ասա ինձ։</string>
-    <string name="Badges_BossSlain3">DM-300 սպանվել է</string>
     <string name="Badges_DeathNecrotism">Մահ նեկրոտիզմից</string>
     <string name="Badges_GnollUnlocked">Գնոլը բացվեց</string>
     <string name="Badges_ShadowLord_Slain">Խավարի Տիրակալը պարտվեց</string>
@@ -91,7 +90,6 @@
     <string name="Drink_ACDrink">ԽՄԵԼ</string>
     <string name="Dungeon_DeadEnd">Ի՞նչ ես անում այստեղ</string>
     <string name="Dungeon_NoTips">Տեքստը անհասկանալի է ...</string>
-    <string name="Dungeon_Tips_14">ՎՏԱՆԳ! Ծանր տեխնիկան կարող է առաջացնել վնասվածքներ, վերջույթների կորուստ կամ մահ:</string>
     <string name="EarthrootBuff_Name">Բուսական զրահ</string>
     <string name="Earthroot_Desc">Երբ արարածը դիպչում է Գետնարմատին, նրա արմատները ստեղծում են մի տեսակ բնական զրահ իր շուրջը:</string>
     <string name="Earthroot_Name">Գետնարմատ</string>
