@@ -53,11 +53,27 @@ public class HeadlessLauncher {
 
 		waitForLoopReady();
 
+		// the benchmark builds a level against a fully initialized dungeon
+		// state (master has the same bootstrap via its benchLevels default)
+		if (flags.petBench && flags.heroClass == null) {
+			flags.heroClass = "WARRIOR";
+		}
+
 		if (flags.heroClass != null) {
 			String heroClass = flags.heroClass;
 			int difficulty = flags.difficulty;
 			GameLoop.pushUiTaskAndWait(() -> GameControl.startNewGame(heroClass, difficulty, true));
 			waitForHeroReady();
+		}
+
+		if (flags.petBench) {
+			int[] counts = flags.petCounts.length > 0 ? flags.petCounts : new int[]{0, 5, 10, 20, 40};
+			int[] sizes = flags.benchSizes.length > 0 ? flags.benchSizes : new int[]{64};
+			// beta.8 has no ScriptedLevel - a regular level class + a real
+			// Dungeon.json graph key (levelId feeds getLevelProperty lookups)
+			PetTurnBench.run("com.watabou.pixeldungeon.levels.SewerLevel", "2", sizes, counts,
+					flags.petRounds, flags.benchSeed);
+			return;
 		}
 
 		if (flags.turns >= 0 || flags.quitOnDeath) {
@@ -173,6 +189,12 @@ public class HeadlessLauncher {
 		boolean quitOnDeath = false;
 		String mod = null;
 		int fps = -1;
+
+		boolean petBench = false;
+		int[] petCounts = new int[0];
+		int petRounds = 400;
+		int[] benchSizes = new int[0];
+		long benchSeed = 1;
 	}
 
 	private static Flags parse(String[] args) {
@@ -199,6 +221,25 @@ public class HeadlessLauncher {
 				flags.mod = arg.substring("--mod=".length());
 			} else if (arg.startsWith("--fps=")) {
 				flags.fps = Integer.parseInt(arg.substring("--fps=".length()));
+			} else if (arg.equals("--pet-bench")) {
+				flags.petBench = true;
+			} else if (arg.startsWith("--pet-counts=")) {
+				flags.petBench = true;
+				String[] parts = arg.substring("--pet-counts=".length()).split(",");
+				flags.petCounts = new int[parts.length];
+				for (int i = 0; i < parts.length; i++) {
+					flags.petCounts[i] = Integer.parseInt(parts[i].trim());
+				}
+			} else if (arg.startsWith("--pet-rounds=")) {
+				flags.petRounds = Integer.parseInt(arg.substring("--pet-rounds=".length()));
+			} else if (arg.startsWith("--bench-levels=")) {
+				String[] parts = arg.substring("--bench-levels=".length()).split(",");
+				flags.benchSizes = new int[parts.length];
+				for (int i = 0; i < parts.length; i++) {
+					flags.benchSizes[i] = Integer.parseInt(parts[i].trim());
+				}
+			} else if (arg.startsWith("--bench-seed=")) {
+				flags.benchSeed = Long.parseLong(arg.substring("--bench-seed=".length()));
 			} else if (arg.equals("--help") || arg.equals("-h")) {
 				System.out.println("Remixed Dungeon headless");
 				System.out.println("  --webserver[=port]  HTTP debug API");
