@@ -1264,6 +1264,7 @@
     <string name="InterLevelScene_Loading">Laden ...</string>
     <string name="InterLevelScene_Resurrecting">Wiederbeleben ...</string>
     <string name="InterLevelScene_Returning">Zurückkehren ...</string>
+    <string name="Interlevel_BackupSaveError">Entschuldigung, aber mit der Sicherungskopie des Spielstands für {0} ist etwas Schreckliches passiert\n</string>
     <string name="IntroScene_Txt">Viele Helden aller Art wagten sich vor dir in den Dungeon. Manche von ihnen kehrten glorreich mit Schätzen und magischen Artefakten wieder, viele wurden seitdem nie wieder gesehen. Aber keiner hat es je geschafft, das Amulett von Yendor zu beschaffen, von dem man sich erzählt, dass es tief in den Ebenen des Dungeons verborgen sein soll. Du erklärst dich bereit für die Herausforderung, aber am wichtigsten ist, dass dich das Glück anlächelt. Es ist Zeit, dein Abenteuer zu starten!</string>
     <string name="InventoryScroll_No">Nein, ich habe es mir anders überlegt.</string>
     <string name="InventoryScroll_Title">Wähle einen Gegenstand</string>
@@ -3375,6 +3376,7 @@
     <string name="town_table_fortune_ball_name">Kristallkugel</string>
     <string name="town_table_fortune_desc">Dieser Tisch ist mit einer seidenen Decke bedeckt. Du kannst verschiedene Tarot Karten sehen, die in einer seltsamen Reihenfolge ausliegen.</string>
     <string name="town_table_fortune_name">Tisch</string>
+
 
 
 

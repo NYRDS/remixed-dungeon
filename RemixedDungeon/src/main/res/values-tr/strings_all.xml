@@ -1104,6 +1104,7 @@
     <string name="King_Info1">Benim öldüremezsin, %s... Ben... ölümsüzüm...</string>
     <string name="King_Info2">Köleler, kalkın!</string>
     <string name="King_Info3">Ne cüretle!</string>
+    <string name="King_Info4">Sen... beni mi bağışlıyorsun? O halde sarayın gizlediğini alacaksın: arşivimi, kahraman. Oku ve okuduğun şeye dikkat et.</string>
     <string name="King_Name">Cücelerin Kralı</string>
     <string name="King_SpareAsk">Eski kral diz çöker, ağır ağır nefes alıyor. Hayatı senin - ne yapacaksın onunla?</string>
     <string name="King_Spare_Ask">Eski kral diz çöker, ağır nefes alır. Hayatı senin elinde - ne yapacaksın?</string>
@@ -2845,6 +2846,7 @@
     <string name="town_table_fortune_ball_name">Kristal Top</string>
     <string name="town_table_fortune_desc">Masanın üzerinde ipek bir örtü var. Sıradışı bir şekilde dizilmiş tarot kartlarını görebiliyorsun.</string>
     <string name="town_table_fortune_name">Masa</string>
+
 
 
 

@@ -2745,6 +2745,7 @@
     <string name="WndMovieTheatre_Title">Salle de cinéma</string>
     <string name="WndMovieTheatre_Watch">Regarder une publicité</string>
     <string name="WndPetSelect_HP">PV: %1$d/%2$d</string>
+    <string name="WndPetSelect_PetLabel">{0} PV: {1}/{2}</string>
     <string name="WndPetSelect_Title">Sélectionner l\'animal</string>
     <string name="WndPlayGames_BackupProgress">Sauvegarder la progression du jeu</string>
     <string name="WndPlayGames_Connecting">Connexion à Google Play Games, veuillez attendre un peu</string>
@@ -3189,6 +3190,7 @@
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 

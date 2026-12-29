@@ -2363,6 +2363,7 @@
     <string name="WndJournal_Logbook">Eseménynapló</string>
     <string name="WndJournal_Title">Napló</string>
     <string name="WndKeys_Action_Hero">Hős</string>
+    <string name="WndKeys_Action_Inventory">Leltár</string>
     <string name="WndKeys_Action_MoveUp">Fel lépés</string>
     <string name="WndKeys_Action_Rest">Pihenés</string>
     <string name="WndKeys_Action_Search">Keresés</string>
@@ -2819,6 +2820,7 @@
     <string name="town_table_fortune_ball_name">kristálygolyó</string>
     <string name="town_table_fortune_desc">Ez az asztal, rajta selyem tarosszal. Különböző tarot kártyákat látsz az asztalon, adott sorrendben lerakva. </string>
     <string name="town_table_fortune_name">Asztal</string>
+
 
 
 

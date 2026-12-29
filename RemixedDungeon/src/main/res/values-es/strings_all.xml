@@ -1695,6 +1695,7 @@
     <string name="PlayerId_copy">Copiar código</string>
     <string name="PlayerId_desc">El ID de jugador vincula tu estado de colaborador a este dispositivo. Envía este código en un mensaje al autor y luego pulsa Comprobar.</string>
     <string name="PlayerId_done">¡Hecho! Los anuncios están deshabilitados hasta %s.</string>
+    <string name="PlayerId_donePermanent">¡Hecho! Los anuncios están deshabilitados permanentemente.</string>
     <string name="PlayerId_failed">No se pudo verificar el código. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
     <string name="PlayerId_linked">Los anuncios están desactivados y las ventajas están activas hasta %s.</string>
     <string name="PlayerId_noBinding">Aún no hay ningún estado activo vinculado a este código. Si acaba de enviarlo, espere un momento y vuelva a comprobar.</string>
@@ -3199,6 +3200,7 @@
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 
