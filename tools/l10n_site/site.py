@@ -1731,6 +1731,12 @@ def do_source_sync(store, params, ident):
                 h = vid("en", key, text)
                 conn.execute("INSERT OR IGNORE INTO texts VALUES(?,?)",
                              (sha16(text), text))
+                # a brand-new key (or an older one whose en unit row is
+                # missing) needs its en unit row before the UPDATE below
+                conn.execute(
+                    "INSERT OR IGNORE INTO units(key,lang,accepted,status,"
+                    "stale_since,en_source,state_ts) VALUES(?, 'en', NULL, "
+                    "'missing', NULL, NULL, ?)", (key, t))
                 prev = conn.execute("SELECT accepted FROM units WHERE key=? AND lang='en'",
                                     (key,)).fetchone()
                 conn.execute(
