@@ -505,6 +505,12 @@ public abstract class Actor implements Bundlable, NamedEntityKind {
             ch.regenSprite();
         }
 
+        // bd 4gn2: chars is maintained incrementally now - release the cells of
+        // the removed chars or they linger as findChar ghosts after a switch
+        // back to turn-based mode
+        for (Char ch : toRemove) {
+            freeCell(ch);
+        }
         all.removeAll(toRemove);
         copyOfAll = all.toArray(new Actor[0]);
 

@@ -250,7 +250,7 @@ public abstract class Level implements Bundlable {
 		}
 
 		if(lo.losBlocker()) {
-			losBlocking[pos] = true;
+			setLosBlocking(pos, true);
 		}
 		if(lo.flammable()) {
 			flammable[pos] = true;
@@ -1173,11 +1173,9 @@ public abstract class Level implements Bundlable {
 
 		map[cell] = terrain;
 
-		losVersion++; // bd 4gn2: terrain flips change what the shadowcast sees
-
 		int flags = TerrainFlags.flags[terrain];
 		passable[cell] = (flags & TerrainFlags.PASSABLE) != 0;
-		losBlocking[cell] = (flags & TerrainFlags.LOS_BLOCKING) != 0;
+		setLosBlocking(cell, (flags & TerrainFlags.LOS_BLOCKING) != 0);
 		flammable[cell] = (flags & TerrainFlags.FLAMMABLE) != 0;
 		secret[cell] = (flags & TerrainFlags.SECRET) != 0;
 		solid[cell] = (flags & TerrainFlags.SOLID) != 0;
@@ -1360,7 +1358,7 @@ public abstract class Level implements Bundlable {
 			}
 
 			if(levelObject.losBlocker()) {
-				losBlocking[levelObjectPos] = false;
+				setLosBlocking(levelObjectPos, false);
 			}
 
 			if(levelObject.flammable()) {
@@ -1549,9 +1547,19 @@ public abstract class Level implements Bundlable {
 	}
 
 	// bd 4gn2: bumped by every runtime mutation that changes what the
-	// shadowcast sees (Level.set covers terrain flips incl. Door open/leave);
-	// part of the per-actor FoV cache key below
+	// shadowcast sees; part of the per-actor FoV cache key below
 	public long losVersion = 0;
+
+	// every runtime write to losBlocking goes through here so the FoV cache
+	// key cannot miss one - Level.set terrain flips and level objects
+	// (markObjectFlags / remove, incl. Trap's direct calls). The build-time
+	// bulk fill in initSizeDependentStuff predates any cache and stays direct.
+	private void setLosBlocking(int cell, boolean value) {
+		if (losBlocking[cell] != value) {
+			losBlocking[cell] = value;
+			losVersion++;
+		}
+	}
 
 	public void updateFieldOfView(Char c) {
 
