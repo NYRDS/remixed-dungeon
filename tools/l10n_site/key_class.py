@@ -99,7 +99,8 @@ def _layout_for(surface, hard, limit, explicit=None):
         return "none"
     if surface == "toast":
         return "auto_size"
-    if surface in ("window_title", "description", "log", "dialog_body", "icontext"):
+    if surface in ("window_title", "description", "log", "dialog_body",
+                   "icontext", "multiline"):
         return "wrap"
     if hard:
         return "clip"
@@ -203,6 +204,14 @@ def classify_key(key, family, en_value, usage_rows=None, control_rows=None,
                             f"maxWidth={r[3]} lines={r[4]} scale={r[5]} ({r[6]})"}
                            for r in control_rows[:3]],
         }
+
+    # explicit line breaks: rendered multiline, no single-line width budget
+    if checks.is_multiline(en_value):
+        return {"surface": "multiline", "limit": None, "hard": False,
+                "layout": "wrap", "source": "heuristic", "confidence": 0.8,
+                "notes": "multiline text (contains a line break) - not limited",
+                "evidence": [{"kind": "multiline",
+                              "detail": "value contains a line break"}]}
 
     # 3. call-site evidence
     for rx, surface, why in USAGE_SURFACE:

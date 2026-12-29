@@ -78,7 +78,7 @@ The site stores the string content with Android/XML escapes. The validator rejec
 - **HTML-like markup (`html_tags`, `markup`)**: unbalanced tags are errors and any tag is a warning - the game renders tags as plain text; avoid HTML tags.
 - **Placeholders (`format_signature`, `printf_positional`)**: slot templates keep their slots; printf strings keep their placeholders; multiple printf placeholders use positional identifiers (`%1$s`, `%2$s`); never convert between slot templates and printf.
 - **Key-family rules (`family_rules`, `structure`, `stored_form_*`, `agreement_*`, `script_test`, `zh_variant`, `cross_locale_identical`)**: follow the NLG rules below; use the language's script; a value written in the other Chinese variant is refused (two or more other-variant characters) or warned (one or mixed text).
-- **Width budget (`budget`)**: hard surfaces (buttons/tabs/titles/labels) clip, so overflow is an error; wrap/scroll surfaces warn; token surfaces are not rendered and carry no width budget. Use `/api/unit` to see the current width/limit and rendered samples.
+- **Width budget (`budget`)**: overflow is always a warning, never a refusal; hard surfaces (buttons/tabs/titles/labels) clip, so the text may be cut off; wrap/scroll surfaces warn; token surfaces are not rendered and carry no width budget. Use `/api/unit` to see the current width/limit and rendered samples.
 - **`no_op` / `empty` / `size`**: no-op proposals are refused; empty values and values over 4000 characters are rejected.
 
 ## Key families and NLG rules

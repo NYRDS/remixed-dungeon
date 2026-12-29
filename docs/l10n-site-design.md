@@ -169,7 +169,11 @@ Details:
 - **Layer 1** is a static index, rebuilt on every source sync. For a slot
   template it shows the slot meaning next to each argument
   (`{1:obj}` <- the target mob), so a translator knows what a slot is
-  allowed to move or inflect.
+  allowed to move or inflect. A stored form with no direct call sites inherits
+  the call sites of its base `<Kind>_Name`; a gender token or stored form also
+  shows an explicit **derived from name** fallback entry naming the entity and
+  its `<Kind>_Name` and explaining that the game computes the token/form from
+  the localized name.
 - **Layer 2** is what makes NLG data checkable without running the game:
   `GET /api/render?key=Char_Hit&lang=de` returns the rendered sample
   sentences for the accepted text and for every suggestion - each with a
@@ -280,8 +284,9 @@ How the site uses it:
   budget overrides it. Keys a UI audit has measured get `measured` limits.
 - the editor shows a live meter when JS is on and the server's verdict after
   submit when it is not.
-- overflow is `error` for a hard control (a button that clips), `warning`
-  for one that wraps or shrinks.
+- overflow is always a `warning`, never an `error`: a hard control clips its
+  text, a wrapping one wraps or shrinks; the proposal is still accepted and a
+  maintainer reviews the warning.
 - the meter is also a **finding for translators**: the unit page can list
   "strings over budget in this locale" as a work queue, so old overlong
   translations get fixed, not only new ones prevented.

@@ -96,16 +96,22 @@ ALIAS_VALUE_RE = re.compile(r"^\\?@(?:string|array)/[A-Za-z0-9_.]+$")
 # (overflow = error); a soft surface wraps or scrolls (overflow = warning);
 # limit None means a ratio of the EN source width (free-flowing surfaces).
 SURFACE_RULES = [
-    (re.compile(r"(Btn|Button)_|^AC_|^M\._?TXT_.*_Btn"), "button", 110, True),
-    (re.compile(r"(^|_)(Tab\w*|WndTab)"), "tab", 60, True),
-    (re.compile(r"(Title|Caption)$|Wnd_\w+_Title|Scene_\w+_Title"), "title", 150, True),
-    (re.compile(r"^TXT_|_Label$|_Label_\d+$|_Stat$"), "label", 130, True),
-    (re.compile(r"^Log|_Msg$|_Message$|_Killed$|_LastHit$"), "log", None, False),
-    (re.compile(r"_Desc$|_Info$|_Hint$|_About$|_Help$|_Text$|_Description$"), "description", None, False),
+    (re.compile(r"(Btn|Button)_|^AC_|^M\._?TXT_.*_Btn", re.I), "button", 110, True),
+    # (?!le): a key like town_table_fortune_desc is a description, not a tab
+    (re.compile(r"(^|_)(Tab(?!le)\w*|WndTab)", re.I), "tab", 60, True),
+    (re.compile(r"(Title|Caption)$|Wnd_\w+_Title|Scene_\w+_Title", re.I), "title", 150, True),
+    (re.compile(r"^TXT_|_Label$|_Label_\d+$|_Stat$", re.I), "label", 130, True),
+    (re.compile(r"^Log|_Msg\d*$|_Message\d*$|_Killed$|_LastHit$", re.I), "log", None, False),
+    (re.compile(r"_(?:Desc|Info|Hint|About|Help|Text|Description|TileDesc)\w*$", re.I),
+     "description", None, False),
+    (re.compile(r"^(?:AboutScene_|ResultDescriptions_|Dungeon_Tips_|WndInfoItem_|RankingsScene_)"),
+     "description", None, False),
 ]
 # the limit/hard pair per surface name (the rules are matched by key, the
 # budget properties are looked up by the resulting surface class)
 SURFACE_LIMITS = {s: (limit, hard) for _, s, limit, hard in SURFACE_RULES}
+# explicit line breaks: rendered on several lines, no single-line width limit
+SURFACE_LIMITS["multiline"] = (None, False)
 # free-flowing surfaces: a translation may run this much longer than the source
 RATIO_LIMIT = 1.6
 # no budget data at all for anything the rules do not name -> None
@@ -118,6 +124,7 @@ GENDER_VALUES = {"feminine", "masculine", "neuter"}
 # (bd 1cr9, Mike 2026-12-26).
 NOT_RENDERED = ("gender_token",)
 NOT_RENDERED_BUDGET = ("token", None, False, "not_rendered")
+MULTILINE_BUDGET = ("multiline", None, False, "not_limited")
 
 
 def not_rendered(key):
@@ -125,13 +132,45 @@ def not_rendered(key):
     return nlg_keys.classify(key, {}) in NOT_RENDERED
 
 
+def is_multiline(value):
+    """True for a value rendered on several lines: Android \\n escape,
+    an escaped carriage return or a literal line break."""
+    return bool(value) and ("\\n" in value or "\\r" in value
+                            or "\n" in value or "\r" in value)
+
+
 def surface_of(key, en_value):
+    if is_multiline(en_value):
+        return "multiline"
     for rx, surface, limit, hard in SURFACE_RULES:
         if rx.search(key):
             return surface
-    if en_value and len(en_value) > 60:
-        return "description"
+    if en_value:
+        text = en_value.strip()
+        # an unnamed sentence/description with slots or punctuation wraps;
+        # it is not a 130px clipping label just because the key has no
+        # conventional suffix
+        if (re.search(r"\{\d+(?::[^}]*)?\}", text)
+                or re.search(r"[.!?](?:\\?[\"'])?$", text)
+                or len(text.split()) >= 4
+                or len(text) > 60):
+            return "description"
     return "label"
+
+
+EXPLICIT_BUDGET_ORIGINS = ("declared", "measured")
+
+
+def explicit_budget(declared):
+    """True when `declared` is an explicit budget: a (limit, hard) pair or
+    (surface, limit, hard) triple from a maintainer, or a quadruple whose
+    origin says declared/measured. A classified quadruple is derived
+    evidence, not an instruction."""
+    if declared is None:
+        return False
+    if len(declared) == 4:
+        return declared[3] in EXPLICIT_BUDGET_ORIGINS
+    return True
 
 
 def budget_for(key, en_value, declared=None):
@@ -143,6 +182,11 @@ def budget_for(key, en_value, declared=None):
     A key the game never renders has no budget, declared or not."""
     if not_rendered(key):
         return NOT_RENDERED_BUDGET
+    # multiline text is wrapped by the game; a derived/clip label guess must
+    # not turn it into a 130px limit. Explicit maintainer or measured budgets
+    # still win; a stale classified quadruple yields to multiline.
+    if is_multiline(en_value) and not explicit_budget(declared):
+        return MULTILINE_BUDGET
     surface = surface_of(key, en_value)
     if declared is not None:
         if len(declared) == 4:   # a measured budget names its own origin
@@ -255,12 +299,18 @@ def normalize_import_text(value):
     return v
 
 
+def normalize_newlines(value):
+    """Convert literal line breaks pasted from a multi-line editor into
+    Android's \\n escapes. Existing \\n escapes are left untouched."""
+    if not value:
+        return value
+    return (value.replace("\r\n", "\\n").replace("\r", "\\n")
+                .replace("\n", "\\n"))
+
+
 def xml_value_checks(rep, key, value):
     """Android XML string-content rules (validate_special_characters +
     validate_android_specific_formatting + validate_string_formatting)."""
-    if "\n" in value or "\r" in value:
-        rep.error("xml_escape", "literal newline in the value - Android "
-                  "collapses it; an entry is one line (use \\n)")
     if value.startswith('"') and value.endswith('"') and len(value) >= 2:
         rep.error("xml_escape", "the whole value is wrapped in quotes - "
                   "Android strips them; escape inner quotes with \\\" instead")
@@ -463,7 +513,7 @@ def family_gates(rep, lang, key, value, en_values, guided_forms, guided_agreemen
                 rep.error("family_rules",
                           f"no {kind}_Name in this locale yet - translate "
                           f"the name first, its gender follows the local word")
-            elif local_name == en_values.get(kind + "_Name") and value != en_value:
+            elif local_name == en_values.get(kind + "_Name") and value != en_values.get(key):
                 rep.warning("gender_of_untranslated_name",
                             f"the name here is still the English "
                             f"{local_name!r}: this gender is for the "
@@ -693,14 +743,15 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None,
     the translation against an estimate while the unit page shows the
     measured width: qa round 14, three widths for one string); defaults to
     width_fn.
-    When the English source itself overruns the limit the finding is a
-    warning even on a hard surface (bd rfm2): the translation is not refused
-    for an overflow the original has - the surface budget needs a maintainer
-    override, not a shorter translation."""
+    Every over-budget finding is a warning, never an error: a hard surface
+    clips its text but the proposal can still be submitted and a maintainer
+    decides. When the English source itself overruns the limit the message
+    says the surface budget needs a maintainer override, not a shorter
+    translation (bd rfm2)."""
     if width_fn is None:
         return
     surface, limit, hard, origin = budget_for(key, en_value or "", declared)
-    if origin == "not_rendered":
+    if origin in ("not_rendered", "not_limited"):
         return
     if origin == "measured" and not hard and limit:
         # a wrapping control measured live: its limit is the wrap width, and
@@ -714,7 +765,6 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None,
     en_over = limit is not None and en_w > limit
     if limit is None:
         if en_w and w > en_w * RATIO_LIMIT:
-            sev = SEV_WARNING if not hard else SEV_ERROR
             rep.warning("budget", f"{w}px is over {RATIO_LIMIT:.1f}x the source "
                         f"width ({en_w}px) on a free-flowing {surface}")
         else:
@@ -728,7 +778,8 @@ def budget_check(rep, key, value, en_value, width_fn, declared=None,
                         f"budget needs an override (surface is wrong or the "
                         f"source is too long), not a shorter translation")
         elif hard:
-            rep.error("budget", f"{info} - a {surface} clips its text")
+            rep.warning("budget", f"{info} - a {surface} clips its text "
+                        "(stored with a warning; a maintainer decides)")
         else:
             rep.warning("budget", f"{info} - a {surface} wraps or scrolls")
     else:
@@ -788,6 +839,23 @@ def wrap_check(rep, value, en_value, width_fn, limit, surface):
         rep.info("budget", f"{info}, source {en_lines}")
 
 
+def budget_overflows(value, en_value, limit, hard, layout,
+                     width_fn, en_width_fn=None):
+    """Whether a fixed budget is really exceeded (the over-budget queue). A
+    hard clip compares natural width; a wrapping surface only overflows when
+    the text wraps to more lines than its source."""
+    if not limit or width_fn(value) <= limit:
+        return False
+    if hard:
+        return True
+    if layout == "wrap":
+        en_fn = en_width_fn or width_fn
+        lines = wrap_lines(value, width_fn, limit)
+        en_lines = wrap_lines(en_value, en_fn, limit) if en_value else 1
+        return lines > en_lines
+    return layout == "clip"
+
+
 # ---------------------------------------------------------------- entry point
 def check_candidate(lang, key, value, en_values, texts, width_fn=None,
                     declared_budget=None, mode=None, accepted_value=None):
@@ -802,7 +870,13 @@ def check_candidate(lang, key, value, en_values, texts, width_fn=None,
     accepted_value the unit's current accepted text, when there is one
     """
     rep = Report()
-    value = value.strip()
+    stripped = value.strip()
+    value = normalize_newlines(stripped)
+    rep.normalized_value = value
+    if value != stripped:
+        rep.info("line_breaks_normalized",
+                 "literal line breaks normalized to \\n escapes (Android's "
+                 "one-line string format)")
     if not value:
         rep.error("empty", "empty value")
         return rep

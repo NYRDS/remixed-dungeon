@@ -393,16 +393,30 @@ def usage_rows(repo, all_keys):
     for rel, lines in files:
         kind = ("lua" if rel.endswith(".lua") else "res" if rel.endswith(".xml")
                 else "json" if rel.endswith(".json") else "java")
+        is_json = rel.endswith(".json")
         for i, text in enumerate(lines, 1):
-            if len(text) > 4000:
+            long_line = len(text) > 4000
+            if long_line and not is_json:
                 continue
+            seen_here = set()
             for m in pattern.finditer(text):
                 key = m.group(0)
+                if key in seen_here:
+                    continue
+                seen_here.add(key)
                 found.add(key)
-                b = [ln.strip()[:200] for ln in lines[max(0, i - 1 - USAGE_CONTEXT):i - 1]]
-                a = [ln.strip()[:200] for ln in lines[i:i + USAGE_CONTEXT]]
-                rows.append((key, rel, i, text.strip()[:200], kind,
-                             json.dumps({"b": b, "a": a})))
+                if long_line:
+                    # long one-line JSON (level descriptors): keep a snippet
+                    # around the matched key instead of the line's first 200
+                    # characters, and skip the surrounding-line context
+                    snippet = text[max(0, m.start() - 80):m.end() + 80].strip()[:200]
+                    ctx = None
+                else:
+                    b = [ln.strip()[:200] for ln in lines[max(0, i - 1 - USAGE_CONTEXT):i - 1]]
+                    a = [ln.strip()[:200] for ln in lines[i:i + USAGE_CONTEXT]]
+                    snippet = text.strip()[:200]
+                    ctx = json.dumps({"b": b, "a": a})
+                rows.append((key, rel, i, snippet, kind, ctx))
     unseen = [k for k in ordered if k not in found]
     resolved = resolve_unseen(unseen, files)
     for key in unseen:
@@ -696,10 +710,11 @@ def main():
             "budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
             (key, family, surface, limit, 1 if hard else 0, origin,
              base, nlg_keys.FAMILY_HELP.get(family, "")))
-    # Agreement variants are carried by the gendered locales; English no
-    # longer lists them (the base sentence serves every subject). Give the
-    # locale-only variant keys their keys row so the site can resolve their
-    # base source and show them in queues and unit pages.
+    # NLG keys some locales carry without English listing them: agreement
+    # variants (the base sentence serves every subject) and stored forms
+    # (English carries no stored forms; the localized <Kind>_Name is the
+    # source). Give them a keys row so the site can resolve their base
+    # source and show them in queues, stats and unit pages.
     seen_keys = set(en_values)
     for _lang, vals in values.items():
         if _lang == "en":
@@ -708,11 +723,17 @@ def main():
             if key in seen_keys:
                 continue
             family = nlg_keys.classify(key, en_values)
-            if family != "agreement_variant":
+            if family == "agreement_variant":
+                base = nlg_keys.agreement_base(key)
+                en_ref = en_values.get(base, "")
+            elif family == "stored_form":
+                m_sf = nlg_keys.STORED_FORM.match(key)
+                base = m_sf.group("kind") + "_Name" if m_sf else None
+                en_ref = en_values.get(base or "", "")
+            else:
                 continue
-            base = nlg_keys.agreement_base(key)
             surface, limit, hard, origin = checks.budget_for(
-                key, en_values.get(base, ""), declared_budget_of(declared.get(key)))
+                key, en_ref, declared_budget_of(declared.get(key)))
             conn.execute(
                 "INSERT OR IGNORE INTO keys(id,family,surface,budget_limit,"
                 "budget_hard,budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
@@ -823,7 +844,7 @@ def main():
         if lang == "en":
             continue
         have = set(values[lang])
-        for key in en_values:
+        for key in seen_keys:
             if key not in have:
                 fam = nlg_keys.classify(key, en_values)
                 if fam in ("gender_token", "legacy_array", "plural_family"):

@@ -130,6 +130,16 @@ def esc(s):
     return html.escape(str(s if s is not None else ""), quote=True)
 
 
+def esc_ml(s):
+    """HTML-escape text, showing Android \\n escapes as line breaks."""
+    return esc(s).replace("\\n", "<br>")
+
+
+def esc_textarea(s):
+    """Escape a textarea value, showing Android \\n escapes as real lines."""
+    return esc(s).replace("\\n", "\n")
+
+
 def hash_token(token):
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
@@ -591,8 +601,8 @@ def close_ref_rows(store, lang, key=None):
     rows = []
     for rl in close_locales(store, lang):
         txt = locale_text(store, rl, key) if key else None
-        st = ((get_unit(store, key, rl) or {}).get("status") or "missing") \
-            if key else None
+        u = get_unit(store, key, rl) if key else None
+        st = (u["status"] if u else "missing") if key else None
         rows.append({"lang": rl, "text": txt, "status": st})
     return rows
 
@@ -663,13 +673,18 @@ def do_budget_set(store, params, ident):
     limit_v = float(limit) if limit else None
     hard_v = (1 if hard in ("1", "true", "yes") else
               0 if hard in ("0", "false", "no") else None)
+    new_surface = surface or k["surface"]
+    new_limit = limit_v if limit_v is not None else k["budget_limit"]
+    new_hard = bool(hard_v) if hard_v is not None else bool(k["budget_hard"])
+    new_layout = key_class._layout_for(new_surface, new_hard, new_limit)
     with store.write() as conn:
         conn.execute(
             "UPDATE keys SET surface=COALESCE(?,surface),"
             " budget_limit=COALESCE(?,budget_limit),"
-            " budget_hard=COALESCE(?,budget_hard), budget_origin='declared',"
-            " surface_source='declared', surface_confidence=1.0"
-            " WHERE id=?", (surface, limit_v, hard_v, key))
+            " budget_hard=COALESCE(?,budget_hard), layout=?,"
+            " budget_origin='declared', surface_source='declared',"
+            " surface_confidence=1.0 WHERE id=?",
+            (surface, limit_v, hard_v, new_layout, key))
         record_event(conn, "budget", key, None, ident["name"],
                      {"surface": surface, "limit": limit_v, "hard": hard_v})
     k2 = get_key_row(store, key)
@@ -827,6 +842,10 @@ def do_propose(store, params, ident, ip):
     if lang != "en":
         if fam == "agreement_variant":
             blocked_src = agreement_source_blocked(store, key)
+        elif fam == "stored_form":
+            # the EN value is never the source of a stored form: the guided
+            # editor inflects the localized <Kind>_Name
+            blocked_src = False
         else:
             blocked_src = (en_u_row is None or en_u_row["accepted"] is None or
                            not (en_text_raw(store, key) or "").strip())
@@ -860,6 +879,7 @@ def do_propose(store, params, ident, ip):
                                  width_fn=width_fn,
                                  declared_budget=budget_override(store, key),
                                  mode=mode, accepted_value=accepted)
+    text = rep.normalized_value
     # a correction names the variant it improves on: the parent must be a
     # variant of THIS unit (qa round 14, F6 - a dangling parent stored
     # unchecked and broke the correction chain)
@@ -1226,10 +1246,13 @@ def do_comment_delete(store, params, ident, ip):
 
 # ---------------------------------------------------------------- identities
 def do_identity_claim(store, params, ip):
-    name = params.get("name", "").strip().lower()
+    # identity names are lowercase slugs; a display name like
+    # "ChatGPT Russian QA" normalises to chatgpt-russian-qa
+    name = re.sub(r"\s+", "-", params.get("name", "").strip().lower())
     if not re.fullmatch(r"[a-z0-9_-]{1,32}", name):
         raise ApiError(400, "bad_name",
-                       "1-32 chars of a-z 0-9 _ - (lowercased on input)")
+                       "1-32 chars of a-z 0-9 _ - (lowercased on input; "
+                       "spaces become -)")
     request_rate("identity", None, ip)
     token = hashlib.sha256(os.urandom(24)).hexdigest()
     recovery = hashlib.sha256(os.urandom(24)).hexdigest()
@@ -1641,7 +1664,7 @@ def page_search(store, params):
         rows += (f"<tr><td><a href='/unit?key={quote(r['key'])}&lang={esc(r['lang'] if r['lang'] != 'en' else (lang or 'en'))}'>"
                  f"<code>{esc(r['key'])}</code></a></td>"
                  f"<td class=rt>{esc(r['lang'])}</td>"
-                 f"<td{rtl_cls}{lang_attr(rlang)}>{esc((r['text'] or '')[:160])}{pend}</td></tr>")
+                  f"<td{rtl_cls}{lang_attr(rlang)}>{esc_ml((r['text'] or '')[:160])}{pend}</td></tr>")
     empty = ('<p class=dim>nothing found - try the <a href=/work?lang=%s&status=missing>'
              'work queue</a> or a different word.</p>' % esc(lang or "ru")) \
         if qstr and not res["results"] else ""
@@ -2252,16 +2275,33 @@ def serve_sprite(store, params):
     return row["png"], "image/png"
 
 
+def usage_base_key(store, key):
+    """The base key whose call sites stand for a key the game derives at
+    runtime: an agreement variant uses its base sentence; a stored form uses
+    the base entity's <Kind>_Name."""
+    k = get_key_row(store, key)
+    if k is None:
+        return None
+    fam = k["family"]
+    if fam == "agreement_variant":
+        return source_key_of(store, key)
+    if fam == "stored_form":
+        m = nlg_keys.STORED_FORM.match(key)
+        kind = m.group("kind") if m else (k["base"] or "")
+        return f"{kind}_Name" if kind else None
+    return None
+
+
 def usage_rows_for_unit(store, key, limit=200):
-    """Usage rows for a unit: its own call sites, or - for a composite key
-    such as an agreement variant, which the game assembles from its base at
-    runtime - the base key's call sites. Returns (rows, inherited_from)."""
+    """Usage rows for a unit: its own call sites, or for a derived key
+    (agreement variant, stored form) its base key's call sites. Returns
+    (rows, inherited_from)."""
     rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file, line LIMIT ?",
                    key, limit)
     inherited_from = None
     if not rows:
-        sk = source_key_of(store, key)
-        if sk != key:
+        sk = usage_base_key(store, key)
+        if sk and sk != key:
             rows = store.q("SELECT * FROM usage WHERE key=? ORDER BY file, line LIMIT ?",
                            sk, limit)
             if rows:
@@ -2269,21 +2309,100 @@ def usage_rows_for_unit(store, key, limit=200):
     return rows, inherited_from
 
 
-def usage_block(store, key):
+def usage_fallback(store, key, lang=None):
+    """Explicit layer-1 fallback for a derived key the code never looks up
+    directly (gender token, stored form): name the entity and its
+    <Kind>_Name and explain how the game computes the value from that name.
+    Returns a dict, or None for families without such a fallback."""
+    k = get_key_row(store, key)
+    if k is None:
+        return None
+    fam = k["family"]
+    role = None
+    if fam == "gender_token":
+        m = re.match(r"^(.+)_Gender$", key)
+        if not m:
+            return None
+        kind = m.group(1)
+        explanation = (
+            f"{key} is the grammatical gender token of the entity {kind}: "
+            f"it is computed from the localized name {kind}_Name (the name's "
+            f"gender in this locale) and drives the name's declension and "
+            f"agreement. The game never shows this token and has no direct "
+            f"call site for it.")
+    elif fam == "stored_form":
+        m = nlg_keys.STORED_FORM.match(key)
+        kind = (m.group("kind") if m else
+                (k["base"] or key.split("_Name_", 1)[0]))
+        role = m.group("role") if m else None
+        if not kind:
+            return None
+        role_txt = f" for the {role} role" if role else ""
+        explanation = (
+            f"{key} is a stored grammatical form of the entity {kind}: the "
+            f"game inflects the localized name {kind}_Name{role_txt} at "
+            f"runtime and uses that form where the name is needed. It has no "
+            f"direct call site of its own: the code uses the base name's call "
+            f"sites (shown here when present).")
+    else:
+        return None
+    name_key = f"{kind}_Name"
+    return {
+        "kind": fam,
+        "entity": kind,
+        "role": role,
+        "name_key": name_key,
+        "name_en": unit_en_text(store, name_key),
+        "name_lang": locale_text(store, lang, name_key) if lang else None,
+        "explanation": explanation,
+    }
+
+
+def usage_fallback_html(fb, lang=None):
+    """The visible layer-1 explanation for a derived key."""
+    name_link = (f'<a href=/unit?key={quote(fb["name_key"])}'
+                 f'&lang={quote(lang or "en")}><code>{esc(fb["name_key"])}</code></a>')
+    entity_link = f'<a href=/keys?q={quote(fb["entity"] + "_")}><b>{esc(fb["entity"])}</b></a>'
+    names = []
+    if fb.get("name_lang"):
+        names.append(f'<span{lang_attr(lang) if lang else ""}>{esc_ml(fb["name_lang"])}</span>')
+    if fb.get("name_en") and fb.get("name_en") != fb.get("name_lang"):
+        names.append(f'<span class=en>{esc_ml(fb["name_en"])}</span>')
+    name_txt = (" (" + " / ".join(names) + ")") if names else ""
+    role = f' role: <code>{esc(fb["role"])}</code>' if fb.get("role") else ""
+    return (f'<li><span class=badge>derived from name</span> '
+            f'{entity_link} · {name_link}{name_txt}{role}<br>'
+            f'{esc(fb["explanation"])}</li>')
+
+
+def usage_block(store, key, lang=None):
     """The "usage in the game" list of the unit page: every call site with
     its surrounding lines, the entity conventions behind keys no text scan
-    sees, and an honest line for a key nothing references."""
+    sees, an explicit derived-layer fallback for gender tokens/stored forms,
+    and an honest line for a key nothing references."""
     rows, inherited_from = usage_rows_for_unit(store, key, 200)
+    fb = usage_fallback(store, key, lang)
+    fb_html = usage_fallback_html(fb, lang) if fb else ""
     if not rows:
+        if fb:
+            return fb_html, 1
         return ('<li class=dim>no reference found in the game\'s code - unused, '
                 'or assembled at runtime in a way the index does not know</li>'), 0
     inherited_note = ""
     if inherited_from:
-        inherited_note = (
-            f'<li class=dim>this key is assembled at runtime from the base '
-            f'<a href=/unit?key={quote(inherited_from)}><code>{esc(inherited_from)}</code></a> '
-            f'(chosen by the subject\'s grammar) - the call sites below are '
-            f'the base key\'s.</li>')
+        k_row = get_key_row(store, key)
+        if k_row and k_row["family"] == "stored_form":
+            inherited_note = (
+                f'<li class=dim>this stored form is derived at runtime from '
+                f'the base name <a href=/unit?key={quote(inherited_from)}'
+                f'&lang={quote(lang or "en")}><code>{esc(inherited_from)}</code>'
+                f'</a> - the call sites below are the base name\'s.</li>')
+        else:
+            inherited_note = (
+                f'<li class=dim>this key is assembled at runtime from the base '
+                f'<a href=/unit?key={quote(inherited_from)}><code>{esc(inherited_from)}</code></a> '
+                f'(chosen by the subject\'s grammar) - the call sites below are '
+                f'the base key\'s.</li>')
     order = {"java": 0, "lua": 0, "res": 0, "json": 0, "array": 1, "convention": 2,
              "definition": 3}
     rows = sorted(rows, key=lambda r: (order.get(r["kind"], 9), r["file"], r["line"]))
@@ -2328,7 +2447,7 @@ def usage_block(store, key):
         shown += 1
     if total > shown:
         out.append(f'<li class=dim>+{total - shown} more sites in the index</li>')
-    return inherited_note + "".join(out), total
+    return inherited_note + fb_html + "".join(out), total + (1 if fb else 0)
 
 
 # ------------------------------------------------------- in-game pictures (snap-4bq)
@@ -2548,7 +2667,9 @@ def do_work(store, params):
         " WHERE eu2.lang='en' AND eu2.key=u.key"
         " AND (eu2.accepted IS NULL OR eu2.status='absent'"
         " OR trim(COALESCE(et2.body,''))='')) END)")
-    where.append("NOT " + blocked_sql)
+    # stored forms have no EN source by design (English carries no stored
+    # forms) - they stay in the queues when the locale carries the role
+    where.append("(k.family='stored_form' OR NOT " + blocked_sql + ")")
     args = []
     if ref:
         where.append("u.lang=?")
@@ -2675,9 +2796,11 @@ def work_over_budget(store, lang, limit, offset, ref=None, include=None):
     order = ("CASE k.surface WHEN 'button' THEN 0 WHEN 'tab' THEN 1 "
              "WHEN 'title' THEN 2 WHEN 'label' THEN 3 WHEN 'log' THEN 4 "
              "ELSE 5 END, k.id")
+    refq = ref or default_ref(store, lang) or "ru"
     ob, en_over = [], []
     for r2 in store.q(
             "SELECT u.key, u.status, k.family, k.surface, k.budget_limit,"
+            " k.budget_hard, k.layout,"
             " k.base AS base, t.body AS cur, te.body AS en_raw"
             " FROM units u JOIN keys k ON k.id=u.key"
             " LEFT JOIN variants v2 ON v2.hash=u.accepted"
@@ -2692,14 +2815,28 @@ def work_over_budget(store, lang, limit, offset, ref=None, include=None):
         cur = r2["cur"]
         en_disp = amap.get(r2["key"], r2["en_raw"])
         lim = r2["budget_limit"] or 0
-        w = wf(cur)
-        if w <= lim:
+        layout = r2["layout"] or ""
+        wf_target = lambda t: wf(t, lang)  # noqa: E731
+        wf_en = lambda t: wf(t, "en")  # noqa: E731
+        w = wf_target(cur)
+        en_w = wf_en(en_disp or "")
+        if not checks.budget_overflows(
+                cur, en_disp or "", lim, bool(r2["budget_hard"]),
+                layout, wf_target, wf_en):
             continue
         item = {"key": r2["key"], "status": r2["status"],
                 "family": r2["family"], "surface": r2["surface"],
-                "width": w, "limit": r2["budget_limit"], "text": cur,
-                "en_width": wf(en_disp or "", "en")}
-        if item["en_width"] > lim:
+                "layout": layout, "width": w, "limit": r2["budget_limit"],
+                "text": cur, "en": en_disp or "", "en_width": en_w}
+        reft = locale_text(store, refq, r2["key"])
+        item["ref"] = {refq: reft} if reft else {}
+        if layout == "wrap" and lim:
+            item["lines"] = checks.wrap_lines(cur, wf_target, lim)
+            item["en_lines"] = (checks.wrap_lines(en_disp, wf_en, lim)
+                                if en_disp else 1)
+        # a wrap surface has no natural-width limit: its overflow is lines
+        # against the source, so the English cannot be "also over" that way
+        if layout != "wrap" and en_w > lim:
             item["en_over"] = True
             en_over.append(item)
         else:
@@ -2711,7 +2848,8 @@ def work_over_budget(store, lang, limit, offset, ref=None, include=None):
     else:
         main, other = ob, en_over
     page = main[offset:offset + limit]
-    return {"lang": lang, "status": "over_budget", "ref": ref,
+    return {"lang": lang, "status": "over_budget", "ref": ref or None,
+            "suggested_ref": refq,
             "count": len(page), "total": len(main),
             "limit": limit, "offset": offset,
             "has_more": offset + len(page) < len(main),
@@ -3392,6 +3530,27 @@ def page_lang(store, lang, params):
                    'native speaker</a> <span class=dim>(grammar forms a '
                    'non-speaker should not guess: agreement variants, stored '
                    'forms)</span></li>' % lang)
+    desktop_code = desktop_locale_code(lang)
+    export_html = (
+        '<h2 id=export>export this locale</h2>'
+        f'<p class=dim>Download the accepted <code>{esc(lang)}</code> strings. '
+        f'To try the desktop file in the game, put '
+        f'<code>strings_{esc(desktop_code)}.json</code> into '
+        '<code>RemixedDungeonDesktop/src/desktop/l10ns/</code> (or the game\'s '
+        '<code>l10ns/</code> / <code>mods/Remixed/</code> folder next to the '
+        'jar), start the game and select this language. For Android use the '
+        f'XML as <code>values-{esc(lang)}/strings_all.xml</code>.</p>'
+        '<ul>'
+        f'<li><a href="/api/export?lang={quote(lang)}&format=jsonl" '
+        f'download="strings_{esc(desktop_code)}.json">desktop game: '
+        f'strings_{esc(desktop_code)}.json</a> '
+        '<span class=dim>(JSONL pairs the desktop game loads; try it in the '
+        'game)</span></li>'
+        f'<li><a href="/api/export?lang={quote(lang)}&format=android-xml" '
+        'download="strings_all.xml">Android: strings_all.xml</a></li>'
+        f'<li><a href="/api/export?lang={quote(lang)}&format=json">'
+        'JSON</a></li>'
+        '</ul>')
     body = f"""
 <p>{esc(cats['name'])} - units {r['work']} (base {r['base']}, form {r['form']}),
 <span class=ok>accepted {r['accepted']}</span>,
@@ -3408,6 +3567,7 @@ done {r['done']}%.</p>
  <span class=dim>(width overrun - old translations to fix)</span></li>
 {native_html}
 </ul>
+{export_html}
 <h2>missing by family</h2><p class=dim>The <a href=/help#families>family</a> is
 the kind of string - plain text, a sentence with slots, a grammatical form.</p>
 <table><tr><th>family</th><th>work</th></tr>{fam_rows}</table>
@@ -3592,7 +3752,7 @@ def page_work_quick(store, params, ident=None):
         return (f'<label>token <input name=token size=24 type=password '
                 f'value="{esc(params.get("token", ""))}"></label>')
 
-    preview_html = submit_html = ""
+    preview_html = ""
     if params.get("preview") is not None:
         key = info["key"]
         acc_text = locale_text(store, lang, key)
@@ -3601,6 +3761,7 @@ def page_work_quick(store, params, ident=None):
             lang, key, cand, en_snapshot(store), locale_snapshot(store, lang),
             width_fn=wf, declared_budget=budget_override(store, key),
             mode=None, accepted_value=acc_text)
+        cand = rep.normalized_value
         findings = "".join(
             f"<div class={'err' if f_['severity']=='error' else 'warn' if f_['severity']=='warning' else 'rt'}>"
             f"{esc(f_['check'])}: {esc(f_['message'])}</div>"
@@ -3608,7 +3769,7 @@ def page_work_quick(store, params, ident=None):
         renders = render_preview(store, key, lang, cand) or []
         ren = "".join(
             f"<div class=rt{(' loc-text' if loc_rtl else '')}{loc_attrs}>"
-            f"«{esc(r['sample'])}»</div>" for r in renders[:6])
+            f"«{esc_ml(r['sample'])}»</div>" for r in renders[:6])
         is_noop = any(f_["check"] == "no_op" for f_ in rep.findings)
         verdict_line = "REFUSED - fix the errors" if rep.errors else \
             ("identical to the accepted text - a no-op; submitting is refused"
@@ -3621,22 +3782,12 @@ def page_work_quick(store, params, ident=None):
         elif info.get("origin") == "not_rendered":
             cand_width = ("<p class=dim>not rendered in the game - no width "
                           "budget</p>")
+        elif info.get("origin") == "not_limited":
+            cand_width = "<p class=dim>not limited - multiline text</p>"
         preview_html = f"""<div class=variant><h3>preview</h3>
-<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}>{esc(cand)}</div>
+<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}>{esc_ml(cand)}</div>
 {ren}{findings}{cand_width}
 <p class=dim>{verdict_line}</p></div>"""
-        if not rep.errors and not is_noop:
-            rid = "u" + sha16(key + chr(0) + lang + chr(0) + cand)
-            ref_field = (f'<input type=hidden name=ref_lang value="{esc(ref)}">'
-                         if ref else "")
-            submit_html = f"""<form class=tx method=post action=/work>
-<input type=hidden name=action value=quick_propose>
-{hidden_fields()}
-<input type=hidden name=preview value="{esc(cand)}">
-<input type=hidden name=request_id value="{esc(rid)}">
-{ref_field}{token_fields()}
-<input type=submit value="Submit">
-</form>"""
 
     budget_html = ""
     if info.get("limit") is not None:
@@ -3644,6 +3795,8 @@ def page_work_quick(store, params, ident=None):
                        f'{info["limit"]}px</span>')
     elif info.get("origin") == "not_rendered":
         budget_html = '<span class=rt>not rendered - no width budget</span>'
+    elif info.get("origin") == "not_limited":
+        budget_html = '<span class=rt>not limited - multiline text</span>'
     else:
         budget_html = f'<span class=rt>EN {info["en_width"]}px</span>'
     ref_row = ""
@@ -3652,7 +3805,7 @@ def page_work_quick(store, params, ident=None):
             rtl_cls = " class=loc-text" if ref in RTL_LOCALES else ""
             ref_row = (f"<tr><th>reference: {esc(ref)}</th>"
                        f"<td{rtl_cls}><span{lang_attr(ref)}>"
-                       f"{esc(info['ref'])}</span></td></tr>")
+                       f"{esc_ml(info['ref'])}</span></td></tr>")
         else:
             ref_row = (f"<tr><th>reference: {esc(ref)}</th>"
                        f"<td><span class=dim>(missing in {esc(ref)})</span></td></tr>")
@@ -3682,23 +3835,25 @@ queue.</p>
 <p><code>{esc(info['key'])}</code> <span class=badge>{esc(info['status'])}</span>
 <span class=badge>{esc(info['surface'])}</span> {budget_html}</p>
 <table class=src>
-<tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc(info['en'])}</span></td></tr>
+<tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc_ml(info['en'])}</span></td></tr>
 {ref_row}
 </table>
 {close_note}
 <p class=dim><a href="{unit_url}">full unit page</a> (usage, pictures,
 history){skip_link}</p>
-{preview_html}{submit_html}
+{preview_html}
 <form class=tx method=post action=/work>
-<input type=hidden name=action value=quick_check>
 {hidden_fields()}
+{f'<input type=hidden name=ref_lang value="{esc(ref)}">' if ref else ''}
 <label for=quick-translation>translation in {esc(lang)}</label>
 <textarea id=quick-translation name=preview rows=2
-placeholder="translation in {esc(lang)}" enterkeyhint=done{loc_attrs}>{esc(cand)}</textarea>
-<input type=submit value="check">
+placeholder="translation in {esc(lang)}" enterkeyhint=done{loc_attrs}>{esc_textarea(cand)}</textarea>
+{token_fields()}
+<button type=submit name=action value=quick_propose>Submit</button>
+<button type=submit name=action value=quick_check>Check</button>
 </form>
-<p class=dim>The check runs the same validation as the full editor; if it
-passes, the Submit button appears. <a href="{unit_url}">Open the full unit
+<p class=dim>Submit validates and stores in one step; Check previews the
+validation without storing. <a href="{unit_url}">Open the full unit
 page</a> for usage, rendered samples, history and the budget line.</p>
 </div>"""
     return page("Quick translate", body,
@@ -3720,8 +3875,14 @@ def page_work(store, params, ident=None):
     for u in data["units"]:
         en = esc(u.get("en") or u.get("text") or "")
         rf = esc((u.get("ref") or {}).get(ref) or "")
-        width = f"<span class=rt>{u.get('width')}px / {u.get('limit')}px</span>" \
-            if "width" in u else f"<span class=rt>{u.get('en_width', 0)}px</span>"
+        if u.get("lines") is not None:
+            width = (f"<span class=rt>{u['lines']} lines / source "
+                     f"{u.get('en_lines', 1)}</span>")
+        elif "width" in u:
+            width = (f"<span class=rt>{u.get('width')}px / "
+                     f"{u.get('limit')}px</span>")
+        else:
+            width = f"<span class=rt>{u.get('en_width', 0)}px</span>"
         en_over = ' <span class=warn title="the English source is over the limit too">' \
             "EN over too</span>" if u.get("en_over") else ""
         pend = ""
@@ -3963,7 +4124,7 @@ def page_keys(store, params):
             en = k_.get("en") or ""
             unit_link = (f"<a href=/unit?key={quote(k_['key'])}&lang=en>"
                          f"<code>{esc(k_['key'])}</code></a>"
-                         f"<br><span class=en>{esc(en[:80])}</span>")
+                          f"<br><span class=en>{esc_ml(en[:80])}</span>")
         rows += (f"<tr><td>{unit_link}{hint}</td>"
                  f"<td>{family_link(k_['family'])}</td><td>{esc(k_['surface'])}"
                  f"<br><span class=dim>{esc(k_.get('layout') or 'unknown')} · "
@@ -4009,8 +4170,10 @@ def page_unit(store, params, ident):
     wf = width_fn_for(store)
     budget = checks.budget_for(key, en_text or "", budget_override(store, key))
     surface, limit, hard, origin = budget
-    # a key the game never renders has no width budget (bd 1cr9)
+    # a key the game never renders has no width budget (bd 1cr9);
+    # multiline strings are wrapped by the game - not limited
     no_budget = origin == "not_rendered"
+    not_limited = origin == "not_limited"
     acc_text = locale_text(store, lang, key)
     loc_attrs = lang_attr(lang)
     loc_rtl = lang in RTL_LOCALES
@@ -4037,7 +4200,7 @@ def page_unit(store, params, ident):
         if state in ("stale", "contested", "missing"):
             warn = f' <span class="warn">[{state}]</span>'
         rtl_cls = " class=loc-text" if rl in RTL_LOCALES else ""
-        shown = (f'<span{lang_attr(rl)}>{esc(rt)}</span>' if rt else '(missing)')
+        shown = (f'<span{lang_attr(rl)}>{esc_ml(rt)}</span>' if rt else '(missing)')
         ref_blocks += (f"<tr><td><a href='?key={quote(key)}&lang={lang}&ref={rl}'>{rl}</a>"
                        f"{warn}</td><td{rtl_cls}>{shown}</td></tr>")
     close_rows = close_ref_rows(store, lang, key)
@@ -4053,7 +4216,7 @@ def page_unit(store, params, ident):
         close_suggest = ("<p class=dim>close languages: " + " · ".join(links) + "</p>")
 
     # layer 1: usage (sites, context, the conventions behind dynamic keys)
-    usage_html, usage_n = usage_block(store, key)
+    usage_html, usage_n = usage_block(store, key, lang)
     # layer 3: the real window, the key's text outlined (snap-4bq)
     shots_html, shots_n = shots_block(store, key, lang)
     if shots_html:
@@ -4183,7 +4346,7 @@ English carries no gender tokens: its grammar does not read them.</p>
         renders = render_preview(store, key, lang, v["body"]) or []
         ren_html = "".join(
             f"<div class=rt{(' loc-text' if loc_rtl else '')}{loc_attrs}>"
-            f"«{esc(r['sample'])}» <span class=dim>({esc(r['args'])})</span></div>"
+            f"«{esc_ml(r['sample'])}» <span class=dim>({esc(r['args'])})</span></div>"
             for r in renders[:6])
         votes = ""
         if ident:
@@ -4216,10 +4379,16 @@ English carries no gender tokens: its grammar does not read them.</p>
                      f"<input type=hidden name=variant value=\"{esc(v['hash'])}\">"
                      f"<input type=hidden name=token value=\"{esc(params.get('token',''))}\">"
                      f"<button>accept{'+override' if warn_n else ''}</button></form>")
-        width_html = "" if no_budget else (
-            fmt_px(wf(v["body"]), limit) if limit is not None else f"{wf(v['body'])}px")
+        if no_budget:
+            width_html = ""
+        elif not_limited:
+            width_html = f"{wf(v['body'])}px (not limited)"
+        elif limit is not None:
+            width_html = fmt_px(wf(v["body"]), limit)
+        else:
+            width_html = f"{wf(v['body'])}px"
         var_html += f"""<div class={cls}>
-<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}><b>{esc(v['body'])}</b></div>
+<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}><b>{esc_ml(v['body'])}</b></div>
 <div class=rt>by {esc(v['author'])}, {esc(time.strftime('%Y-%m-%d', time.gmtime(v['ts'])))},
 score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
 {('· ' + esc(v['status'])) if v['status'] not in ('proposed','accepted') else ''}
@@ -4238,20 +4407,21 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
                                      width_fn=wf, declared_budget=budget_override(store, key),
                                      mode=params.get("mode") or None,
                                      accepted_value=acc_text)
+        cand = rep.normalized_value
         findings = "".join(
             f"<div class={'err' if f_['severity']=='error' else 'warn' if f_['severity']=='warning' else 'rt'}>"
             f"{esc(f_['check'])}: {esc(f_['message'])}</div>" for f_ in rep.findings)
         renders = render_preview(store, key, lang, cand) or []
         ren = "".join(
             f"<div class=rt{(' loc-text' if loc_rtl else '')}{loc_attrs}>"
-            f"«{esc(r['sample'])}»</div>" for r in renders[:6])
+            f"«{esc_ml(r['sample'])}»</div>" for r in renders[:6])
         is_noop = any(f_["check"] == "no_op" for f_ in rep.findings)
         verdict_line = "REFUSED - fix the errors" if rep.errors else \
             ("identical to the accepted text - a no-op; submitting is refused"
              if is_noop else
              f"passes{' with warnings (stored, but a maintainer override is needed to accept)' if rep.warnings else ' clean'} - submit below")
         preview_html = f"""<div class=variant><h3>preview</h3>
-<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}>{esc(cand)}</div>{ren}{findings}
+<div{(' class=loc-text' if loc_rtl else '')}{loc_attrs}>{esc_ml(cand)}</div>{ren}{findings}
 <p class=dim>{verdict_line}</p></div>"""
 
     mode_field = ""
@@ -4299,7 +4469,7 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     value_input = (f'<label class=sr-only for=translation-input>the translation</label>'
                    f'<textarea id=translation-input name=preview rows=3 '
                    f'placeholder="the translation" enterkeyhint=done{loc_attrs}>'
-                   f'{esc(params.get("preview", ""))}</textarea>')
+                   f'{esc_textarea(params.get("preview", ""))}</textarea>')
     if gender_pick is not None:
         value_input = ('<label class=sr-only>the translation '
                        '<select name=preview>' + (
@@ -4309,54 +4479,26 @@ score <b>{v['score']}</b> ({v['up']}↑/{v['down']}↓){votes}{maint}
     form = f"""<h2>{form_head}</h2>
 {guided}
 <form class=tx method=post action=/unit#propose>
-<input type=hidden name=action value=check>
 <input type=hidden name=key value="{esc(key)}">
 <input type=hidden name=lang value="{esc(lang)}">
 <input type=hidden name=ref value="{esc(ref)}">
 {mode_field}
-{tok_cf}
 {value_input}
 <br><label>note <input name=note size=40 value="{esc(params.get('note',''))}"></label>
 <label>from <input name=ref_lang size=4 placeholder=ru value="{esc(params.get('ref_lang',''))}"></label>
-<input type=submit value="check">
+{token_input(24)}
+<br><button type=submit name=action value=propose>Submit</button>
+<button type=submit name=action value=check>Check</button>
 </form>
-<p class=dim>The check runs the same validation as a real submit; if it passes,
-the Submit button appears below.
-{('To save a proposal, sign in with your <a href=/identity>identity</a> first' if not ident else '')}</p>"""
+<p class=dim>Submit validates and stores in one step; Check previews the
+validation without storing.
+{('To save a proposal, enter your identity token or <a href=/identity>sign in</a>.' if not ident else '')}</p>"""
     if not_carried:
         # the API refuses these keys - say why instead of offering the box
         why = "There is nothing to propose here - the game uses the name. "
         form = (f"<h2>nothing to propose</h2>{guided}<p>{why}"
                 f'<a href=/help#family-{esc(fam)}>What is a {esc(fam)}?</a></p>')
-        preview_html = submit_html = ""
-
-    # the write path (bd wmw3): a real Submit button after a passing check;
-    # a plain POST works without JS (the server renders this form only when
-    # the preview passed, so a no-JS flow is check -> submit)
-    submit_html = ""
-    if params.get("preview") is not None:
-        cand_s = unicodedata.normalize("NFC", params.get("preview", ""))
-        rep_s = checks.check_candidate(lang, key, cand_s, en_snapshot(store),
-                                       locale_snapshot(store, lang),
-                                       width_fn=wf,
-                                       declared_budget=budget_override(store, key),
-                                       mode=params.get("mode") or None,
-                                       accepted_value=acc_text)
-        is_noop_s = any(f_["check"] == "no_op" for f_ in rep_s.findings)
-        if not rep_s.errors and not is_noop_s:
-            submit_html = f"""<form class=tx method=post action=/unit>
-<input type=hidden name=action value=propose>
-<input type=hidden name=key value="{esc(key)}">
-<input type=hidden name=lang value="{esc(lang)}">
-<input type=hidden name=ref value="{esc(ref)}">
-{mode_field}
-<input type=hidden name=preview value="{esc(cand_s)}">
-<input type=hidden name=request_id value="u{esc(sha16(key + chr(0) + lang + chr(0) + cand_s))}">
-<br><label>note <input name=note size=40 value="{esc(params.get('note',''))}"></label>
-<label>from <input name=ref_lang size=4 placeholder=ru value="{esc(params.get('ref_lang',''))}"></label>
-{token_input(30)}
-<input type=submit value="Submit">
-</form>"""
+        preview_html = ""
 
     hist = do_history(store, {"key": key, "lang": lang})
     ev_html = "".join(
@@ -4371,6 +4513,8 @@ the Submit button appears below.
         stale_note = f"<p class=warn>stale since {esc(time.strftime('%Y-%m-%d', time.gmtime(u['stale_since'])))} - the English source changed after this translation was accepted; it still ships.</p>"
     if fam == "agreement_variant":
         blocked_by_source = agreement_source_blocked(store, key)
+    elif fam == "stored_form":
+        blocked_by_source = False
     else:
         blocked_by_source = bool(
             en_u and (en_u["accepted"] is None or en_u["status"] == "absent")) \
@@ -4409,6 +4553,9 @@ the Submit button appears below.
                  f"<span class=dim>no accepted text yet</span>"
     if no_budget:
         width_line = "<span class=dim>not rendered in the game - no width budget</span>"
+    elif not_limited:
+        width_line = ("<span class=dim>not limited - multiline text "
+                      "(no width budget)</span>")
     elif limit is not None and not acc_text:
         width_line = (f"limit {limit}px ({esc(origin)}) - "
                       "<span class=dim>no accepted text yet</span>")
@@ -4430,7 +4577,7 @@ the Submit button appears below.
 {notes}{help_html}{stale_note}{blocked_note}{covered_note}
 <h2>source and reference</h2>
 <table class=src>
-<tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}{agreement_html}</td></tr>
+<tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc_ml(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else ('no English source - stored form of the localized name' if fam == 'stored_form' else '(empty in git - blocked_by_source)')))}</span>{alias_note}{agreement_html}</td></tr>
 {ref_blocks}
 </table>
 {close_suggest}
@@ -4443,7 +4590,6 @@ the Submit button appears below.
 {var_html or '<p class=dim>no variants yet</p>'}
 <div id=propose>
 {preview_html}
-{submit_html}
 {form}
 </div>
 <h2>discussion</h2>
@@ -4594,7 +4740,7 @@ def page_my(store, params, ident):
             if p.get("unit_status") == "stale" and k == "accepted" else ""
         return (f"<li><a href=/unit?key={quote(p['key'])}&lang={quote(p['lang'] or 'en')}>"
                 f"{esc(p['key'])}</a> <span class=rt>[{esc(p['lang'] or '')}] {when}</span>"
-                f"<br><span class=en{lang_attr(p['lang'] or 'en')}>{esc(p['text'])}</span>{note}{stale}</li>")
+                f"<br><span class=en{lang_attr(p['lang'] or 'en')}>{esc_ml(p['text'])}</span>{note}{stale}</li>")
 
     for k, label in order:
         rows = [p for p in d["proposals"] if p["fate"] == k]
@@ -4839,7 +4985,7 @@ def page_review(store, params, ident):
         warn = f" <span class=warn>{p['warnings']} warn</span>" if p["warnings"] else ""
         pend_rows += (f"<tr><td><a href='/unit?key={quote(p['key'])}&lang={p['lang']}'>"
                       f"<code>{esc(p['key'])}</code></a> <span class=rt>{esc(p['lang'])}</span></td>"
-                      f"<td{lang_attr(p['lang'])}>{esc((p['text'] or '')[:120])}</td>"
+                      f"<td{lang_attr(p['lang'])}>{esc_ml((p['text'] or '')[:120])}</td>"
                       f"<td>{esc(p['author'])} <span class=rt>({esc(p['author_standing'] or '?')})</span></td>"
                       f"<td class=rt>{esc(time.strftime('%m-%d', time.gmtime(p['ts'])))}{warn}</td>"
                       f"<td>{pend_form('accept', p)}{pend_form('reject', p)}</td></tr>")
@@ -4869,7 +5015,7 @@ def page_review(store, params, ident):
                   f"<td>{esc(item['lang'])}</td>"
                   f"<td class={sev_cls}>{item['errors']} err / {item['warnings']} warn</td>"
                   f"<td>{esc(checks_txt)}</td>"
-                  f"<td{lang_attr(item['lang'])}>{esc(item['text'][:80])}</td></tr>")
+                  f"<td{lang_attr(item['lang'])}>{esc_ml(item['text'][:80])}</td></tr>")
     q_nav = pagination(params, qoffset, 20, qf["total"], offset_name="qoffset")
     q_section = (f"<h2>data quality ({qf['total']})</h2>" + q_nav
                  + (f"<table><tr><th>unit</th><th>lang</th><th>findings</th>"
@@ -5518,14 +5664,16 @@ GUIDE_SECTIONS = [
          "limit, that is a sign the limit is wrong: your text is then accepted with a "
          "warning, and a maintainer fixes the limit rather than you shortening the text.</dd>",
          "<dt>no budget</dt><dd>Keys the game never shows - gender tokens - have no width "
-         "limit at all. A free-flowing description has no fixed limit either, only the "
-         "1.6-times rule.</dd>",
+          "limit at all. A free-flowing description has no fixed limit either, only the "
+          "1.6-times rule. Multiline text (with line breaks) is <b>not limited</b>: the "
+          "game wraps it. Real line breaks are accepted: the site stores them as Android "
+          "\\n escapes and displays them as line breaks.</dd>",
          "</dl>",
-         "<p>What happens when a text is over the limit: on a button, tab, title or label "
-         "the check <b>refuses</b> the text, because the game would cut it off. On a "
-         "description or a log line the text is <b>accepted with a warning</b> - the game "
-         "wraps it - and a maintainer looks at it. The <b>over budget</b> queue lists "
-         "accepted translations that are too long.</p>"]),
+         "<p>What happens when a text is over the limit: every over-budget text is "
+         "<b>accepted with a warning</b> - it is never refused for its width. On a button, "
+         "tab, title or label the game would cut it off, so a maintainer reviews the "
+         "warning; on a description or a log line the game wraps it. The <b>over budget</b> "
+         "queue lists accepted translations that are too long.</p>"]),
     ("votes", "Votes, edits and suggestions", [
         "<ul>",
         "<li>Everyone may <b>propose</b>. A proposal by a new (<b>pending</b>) account waits "
@@ -5553,6 +5701,8 @@ GUIDE_SECTIONS = [
         "<li>Use the <b>reference</b> column and the <b>usage</b> list: the same word should "
         "mean the same thing everywhere. The <a href=/glossary>glossary</a> collects the "
         "terms that are decided.</li>",
+        "<li>Line breaks are allowed: write a real line break and the site stores it as an "
+        "Android \\n escape and shows it as a new line (multiline text, not one-line labels).</li>",
         "<li>Write Chinese in the variant of your locale: Simplified for zh-rCN, "
         "Traditional for zh-rTW. The check names characters of the other variant "
         "with their correct spelling.</li>",
@@ -5623,7 +5773,7 @@ GET /api/comment?key=..&lang=..&text=..&request_id
 GET /api/history?key=..&lang=..
 GET /api/render?key=..&lang=..[&variant&text]
 GET /api/terminology?lang=de
-GET /api/export?lang=de&format=android-xml|json
+GET /api/export?lang=de&format=android-xml|json|jsonl   (jsonl = desktop strings_XX.json)
 GET /api/activity?since=<id>
 GET /api/stats
 GET /api/tm?q=..[&lang=..&limit=..&fuzzy=1]
@@ -5657,6 +5807,9 @@ Propose, compare, vote; the accepted state is exported to the game repo.
 - English takes **suggestions only** (a maintainer accepts). Every other
   language takes wiki-style **edits** (a vetted identity's clean edit is
   accepted on save) and **suggestions** (accepted by vote or adopted).
+- Real line breaks are accepted in values: the site normalizes them on submit
+  to Android \\n escapes and displays them as line breaks (multiline text, not
+  one-line labels). Never paste literal carriage returns.
 - Votes: one per identity per variant, changeable. A challenger replaces the
   accepted text at score >= +2 from two distinct identities (at least one
   vetted) with no downvote
@@ -5680,7 +5833,9 @@ Propose, compare, vote; the accepted state is exported to the game repo.
    `pending`: how many proposals already wait for it - do not duplicate that
    work (or filter with `pending=1` to review what waits).
 2. GET /api/unit?key=<key>&lang=<locale> - source text, reference language,
-   usage sites, the game context of the key's shape, rendered samples,
+   usage sites (`kind: "derived"` is the explicit fallback for a gender token
+   or stored form; a stored form inherits its base `<Kind>_Name` call sites
+   with `via_key`), the game context of the key's shape, rendered samples,
    budget, existing variants.
 3. GET /api/propose?key=..&lang=..&text=..&dry_run=1 - the validation report
    without storing. A dry run is free (it does not consume the propose
@@ -5754,6 +5909,9 @@ the person-conjugating languages) - the rest are covered.
 - GET /api/glossary?term=&lang=&definition= (maintainer) - fill the glossary;
   GET /api/terminology?lang= reads it.
 - GET /api/export_state (maintainer) - the accepted state for the exporter.
+- GET /api/export?lang=<code>&format=android-xml|json|jsonl (anyone) - the
+  accepted strings of one locale; `jsonl` is the desktop game's
+  strings_<lang>.json format (put it into l10ns/ and select the language).
 - GET /api/shots_sync (maintainer) - the screenshot index of one
   language+orientation; the pictures are files under shots/.
 - GET /api/lang_requests, /api/lang_request (code, name?, note?; identity),
@@ -5816,13 +5974,17 @@ source of truth; do not commit string changes to the game repo directly.
    language you actually know (`ref_lang` records it), but check the EN text
    on the unit page before proposing.
 7. Budget: the site reports the rendered width of your text against the
-   surface limit; overflow on a hard surface (button/tab/title/label) is an
-   error.
+   surface limit; overflow is always a warning (never a refusal). A hard
+   surface (button/tab/title/label) clips its text, so shorten the text when
+   you can and let the maintainer review the warning.
 8. Rate limits are per identity per hour (propose 30 real submits, vote 120,
    comment 30). Retries with the same request_id are free. A 429 carries a
    `Retry-After` header and `retry_after`/`limit`/`remaining` fields; propose
    answers carry `rate.remaining`. New pending work is visible in
    /api/activity (proposal events) and as the `pending` field in /api/work.
+9. Line breaks: a value written with a real line break is accepted; the site
+   stores it as an Android \\n escape and displays it as a line break. Do not
+   join a multiline text onto one line to fit a budget.
 
 ## MCP / web chat connectors
 
@@ -6023,7 +6185,7 @@ OPENAPI = {
                                 "parameters": [{"name": "lang", "in": "query", "required": True,
                                                 "schema": {"type": "string"}},
                                                {"name": "format", "in": "query",
-                                                "schema": {"type": "string", "enum": ["json", "android-xml"]}}],
+                                                "schema": {"type": "string", "enum": ["json", "jsonl", "android-xml"]}}],
                                 "responses": {"200": {"description": "strings"}}}},
         "/api/identity": {"get": {"summary": "Claim an identity (token shown once)",
                                   "parameters": [{"name": "name", "in": "query", "required": True,
@@ -6080,9 +6242,41 @@ def do_glossary_set(store, params, ident):
     return {"glossary": term, "ok": True}
 
 
+DESKTOP_LOCALE_CODES = {"pt-rBR": "pt_BR", "zh-rCN": "zh_CN",
+                        "zh-rTW": "zh_TW"}
+
+
+def desktop_locale_code(lang):
+    """The locale code the desktop game uses in strings_<code>.json."""
+    return DESKTOP_LOCALE_CODES.get(lang, lang)
+
+
+def _desktop_unescape(s):
+    """make_json.py's Android-escape -> JSON-escape bridge."""
+    return (s.replace("\\\\", "\\").replace("\\\\", "\\")
+            .replace("&gt;", ">").replace("&lt;", "<"))
+
+
+def desktop_export_value(body):
+    """One site string value as the desktop game's JSON string value."""
+    s = _desktop_unescape(body or "")
+    s = (s.replace(r"\'", "'").replace(r"\’", "’")
+          .replace(r"\?", "?").replace(r"\ n", "\n")
+          .replace(r"\%", "%").replace(r"\ ", " "))
+    if s == '""':
+        s = ""
+    return s
+
+
+def desktop_jsonl_line(key, value):
+    return _desktop_unescape(json.dumps([key, value], ensure_ascii=False))
+
+
 def do_export(store, params):
-    """GET /api/export?lang=de&format=android-xml|json - the accepted state
-    of one locale (readable by anyone; the exporter is the writer)."""
+    """GET /api/export?lang=de&format=android-xml|json|jsonl - the accepted
+    state of one locale (readable by anyone; the exporter is the writer).
+    `jsonl` is the desktop game's strings_<lang>.json format (one
+    ["key", "value"] JSON array per line)."""
     lang = params.get("lang", "")
     fmt = params.get("format", "json")
     if lang not in locale_list(store):
@@ -6092,13 +6286,38 @@ def do_export(store, params):
         " JOIN variants v2 ON v2.hash=u.accepted JOIN texts t ON t.hash=v2.text_hash"
         " WHERE u.lang=? AND u.accepted IS NOT NULL AND u.status!='absent'"
         " ORDER BY u.key", lang)
+    if fmt in ("jsonl", "desktop", "desktop-json"):
+        en_rows = store.q(
+            "SELECT u.key, t.body FROM units u"
+            " JOIN variants v2 ON v2.hash=u.accepted JOIN texts t ON t.hash=v2.text_hash"
+            " WHERE u.lang='en' AND u.accepted IS NOT NULL AND u.status!='absent'"
+            " ORDER BY u.key")
+        en_map = {r["key"]: r["body"] for r in en_rows}
+        raw = {r["key"]: (r["body"] or "") for r in rows}
+
+        def resolve_alias(val, depth=0):
+            if depth < 4 and val.startswith("@string/"):
+                tgt = val[len("@string/"):]
+                nxt = raw.get(tgt)
+                if nxt is None:
+                    nxt = en_map.get(tgt)
+                if nxt is not None:
+                    return resolve_alias(nxt, depth + 1)
+            return val
+
+        lines = [desktop_jsonl_line(
+                    r["key"],
+                    desktop_export_value(resolve_alias(r["body"] or "")))
+                 for r in rows]
+        return ("\n".join(lines) + ("\n" if lines else ""),
+                "application/x-ndjson; charset=utf-8")
     if fmt == "android-xml":
         lines = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>"]
         for r in rows:
             body_ = (r["body"] or "").replace("&", "&amp;").replace("<", "&lt;")
             lines.append(f'    <string name="{r["key"]}">{body_}</string>')
         lines.append("</resources>")
-        return "\n".join(lines), "application/xml"
+        return "\n".join(lines), "application/xml; charset=utf-8"
     return {"lang": lang, "strings": {r["key"]: r["body"] for r in rows}}, None
 
 
@@ -6152,6 +6371,8 @@ def do_unit_api(store, params):
     if k["family"] == "agreement_variant":
         blocked_by_source = agreement_source_blocked(store, key)
         source_explanation = agreement_source_note(store, lang, key)
+    elif k["family"] == "stored_form":
+        blocked_by_source = False
     else:
         blocked_by_source = bool(en_u and (en_u["accepted"] is None or
                                            en_u["status"] == "absent")) or \
@@ -6167,6 +6388,16 @@ def do_unit_api(store, params):
         if usage_inherited:
             urow["via_key"] = usage_inherited
         usage.append(urow)
+    fb = usage_fallback(store, key, lang)
+    if fb:
+        usage.append({
+            "file": None, "line": None,
+            "snippet": fb["explanation"],
+            "kind": "derived",
+            "ctx": fb,
+            "url": f"/unit?key={quote(fb['name_key'])}&lang={quote(lang)}",
+            "derived": True,
+        })
     variants = []
     for v in variants_of(store, key, lang):
         variants.append({"hash": v["hash"], "text": v["body"], "author": v["author"],
@@ -6580,9 +6811,9 @@ async def main():
         if ep == "identity_view":
             return j(do_identity_view(store, params, ident))
         if ep == "export":
-            data, xml = do_export(store, params)
-            if xml:
-                return 200, "application/xml; charset=utf-8", data
+            data, ctype = do_export(store, params)
+            if ctype:
+                return 200, ctype, data
             return j(data)
         if ep == "export_state":
             return j(do_export_state(store, params, ident))
@@ -7103,8 +7334,9 @@ class Handler(BaseHTTPRequestHandler):
                         back = (f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}"
                                 f"&preview={quote(form.get('preview',''))}"
                                 f"&submit_refused=1")
-                        if form.get("mode"):
-                            back += f"&mode={quote(form.get('mode'))}"
+                        for fld in ("mode", "note", "ref_lang"):
+                            if form.get(fld):
+                                back += f"&{fld}={quote(form.get(fld))}"
                     self._redirect(back, form, ident)
             elif path == "/review":
                 ident = require_identity(self.store, form, self.headers)
@@ -7142,11 +7374,18 @@ class Handler(BaseHTTPRequestHandler):
                 q["quick"] = "1"
                 if form.get("unit"):
                     q["unit"] = form.get("unit")
+                if form.get("preview") is not None:
+                    q["preview"] = form.get("preview", "")
                 q["err"] = e.message[:200]
                 back = "/work?" + urllib.parse.urlencode(q)
             elif path == "/unit":
                 back = f"/unit?key={quote(form.get('key',''))}&lang={quote(form.get('lang','en'))}" \
                        f"&err={quote(e.message[:200])}"
+                if form.get("preview") is not None:
+                    back += f"&preview={quote(form.get('preview',''))}"
+                    for fld in ("mode", "note", "ref_lang"):
+                        if form.get(fld):
+                            back += f"&{fld}={quote(form.get(fld))}"
             elif form.get("preview") is not None:
                 back = f"{path}?err={quote(e.message[:200])}"
             else:
@@ -7236,13 +7475,22 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(raw_params, dict):
                 raise ApiError(400, "bad_params", "params must be an object")
             # normalize: JSON booleans/numbers to the GET strings the
-            # handlers expect; dicts/lists (nested arguments) flattened below
+            # handlers expect; dicts/lists (nested arguments) flattened below.
+            # For tools/call, params.name is the TOOL name, while an argument
+            # may also be called "name" (identity, lang_request) - keep the
+            # tool name separate so the argument cannot hijack routing.
+            tool_name = None
             params = {}
             for k, v in raw_params.items():
+                if method == "tools/call" and k == "name":
+                    tool_name = str(v) if v is not None else ""
+                    continue
                 if isinstance(v, (dict, list)):
                     continue
                 params[k] = "1" if v is True else "" if v is False else str(v)
             if method == "tools/call":
+                if tool_name is None:
+                    tool_name = ""
                 args = raw_params.get("arguments") or {}
                 if not isinstance(args, dict):
                     raise ApiError(400, "bad_params", "arguments must be an object")
@@ -7251,7 +7499,8 @@ class Handler(BaseHTTPRequestHandler):
                         continue
                     params[k] = "1" if v is True else "" if v is False else str(v)
             ident, _ = get_identity(self.store, params, self.headers)
-            result = mcp_call(self.store, method, params, ident, self)
+            result = mcp_call(self.store, method, params, ident, self,
+                              tool_name=tool_name)
             if is_notification:
                 return None
             if method == "tools/call":
@@ -7336,7 +7585,8 @@ MCP_TOOLS = [
           ["id"], ["reason", "request_id", "token"]),
     _tool("my", "My work: my proposals with their fate and the events "
           "addressed to me.", [], ["since", "token"]),
-    _tool("identity", "Claim an identity (self-declared); the token is shown "
+    _tool("identity", "Claim an identity (self-declared); the name is a "
+          "lowercase slug (a-z 0-9 _ -, spaces become -), the token is shown "
           "once.", ["name"], ["request_id"]),
     _tool("identity_view", "Who am I (by token) + recent identities.", [],
           ["token"]),
@@ -7389,7 +7639,7 @@ MCP_TOOLS = [
 ]
 
 
-def mcp_call(store, method, params, ident, handler):
+def mcp_call(store, method, params, ident, handler, tool_name=None):
     ip = handler._client_ip() if handler is not None else ""
     """The MCP door: initialize / tools/list / tools/call, plus the bare
     method names kept as an alias for the pre-MCP callers (e.g.
@@ -7407,9 +7657,10 @@ def mcp_call(store, method, params, ident, handler):
                 "list work with 'work', read a unit with 'unit', dry_run a "
                 "proposal with 'propose' (dry_run=1), submit clean texts with "
                 "request_id. Reading tools need no token. For writes claim an "
-                "identity at /identity (or with 'identity') and pass token in "
-                "arguments.token or Authorization: Bearer <token>; the "
-                "X-L10n-Token header also works.",
+            "identity at /identity (or with 'identity') and pass token in "
+            "arguments.token or Authorization: Bearer <token>; the "
+            "X-L10n-Token header also works. Real line breaks are accepted and "
+            "stored as Android \\n escapes (shown as line breaks).",
         }
     if method in ("notifications/initialized", "initialized"):
         return {}
@@ -7418,7 +7669,7 @@ def mcp_call(store, method, params, ident, handler):
     if method == "tools/list":
         return {"tools": MCP_TOOLS}
     if method == "tools/call":
-        name = params.get("name", "")
+        name = tool_name if tool_name is not None else params.get("name", "")
         return mcp_tool(store, name, params, ident, handler)
     if not any(t["name"] == method for t in MCP_TOOLS):
         raise ApiError(404, "no_method", f"unknown mcp method {method}")
@@ -7488,8 +7739,10 @@ def mcp_tool(store, name, params, ident, handler):
         return with_idempotency(store, params, ident,
                                 lambda: do_glossary_set(store, params, ident))
     if name == "export":
-        data, xml = do_export(store, params)
-        if xml:
+        data, ctype = do_export(store, params)
+        if ctype:
+            if params.get("format") in ("jsonl", "desktop", "desktop-json"):
+                return {"format": "jsonl", "jsonl": data}
             return {"format": "android-xml", "xml": data}
         return data
     if name == "export_state":
@@ -7626,6 +7879,59 @@ def migrate_agreement_profile(store):
                          f"covered (e.g. {', '.join(moved[:5])})\n")
 
 
+def migrate_locale_only_keys(store):
+    """Locale-only NLG keys (stored forms, agreement variants, generated
+    families) can have units without a keys row: older imports keep the
+    union of every locale file while the keys table only listed English
+    keys. Give them the missing keys row so queues, stats and unit pages
+    resolve their family and base. Idempotent."""
+    known = {r["id"] for r in store.q("SELECT id FROM keys")}
+    rows = store.q(
+        "SELECT DISTINCT u.key FROM units u LEFT JOIN keys k ON k.id=u.key"
+        " WHERE k.id IS NULL")
+    if not rows:
+        return
+    inserted = 0
+    with store.write() as conn:
+        for r in rows:
+            key = r["key"]
+            fam = _orphan_family(key, known)
+            if fam == "plain":
+                # locale-only plain keys with no EN source are not tracked
+                # NLG data - keep them out of the missing-work counters
+                conn.execute(
+                    "UPDATE units SET status='absent'"
+                    " WHERE key=? AND status='missing'", (key,))
+                continue
+            base = None
+            if fam == "agreement_variant":
+                base = nlg_keys.agreement_base(key)
+            elif fam == "stored_form":
+                m = nlg_keys.STORED_FORM.match(key)
+                base = m.group("kind") + "_Name" if m else None
+                if base is None:
+                    continue
+            en_ref = ""
+            if base:
+                er = conn.execute(
+                    "SELECT t.body FROM units eu"
+                    " JOIN variants v ON v.hash=eu.accepted"
+                    " JOIN texts t ON t.hash=v.text_hash"
+                    " WHERE eu.lang='en' AND eu.key=?", (base,)).fetchone()
+                if er and er["body"]:
+                    en_ref = er["body"]
+            surface, limit, hard, origin = checks.budget_for(key, en_ref, None)
+            conn.execute(
+                "INSERT OR IGNORE INTO keys(id,family,surface,budget_limit,"
+                "budget_hard,budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
+                (key, fam, surface, limit, 1 if hard else 0, origin, base,
+                 nlg_keys.FAMILY_HELP.get(fam, "")))
+            known.add(key)
+            inserted += 1
+    if inserted:
+        sys.stderr.write(f"locale-only keys: {inserted} keys rows added\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--host", default="127.0.0.1")
@@ -7668,6 +7974,7 @@ def main():
     Handler.path_prefix = args.path_prefix
     global SHOTS_DIR
     SHOTS_DIR = os.path.abspath(args.shots_dir or SHOTS_DIR)
+    migrate_locale_only_keys(store)
     ensure_search_index(store)
     migrate_agreement_profile(store)
     migrate_role_profile(store)

@@ -147,6 +147,12 @@ def scratch_repo(tmp):
     with open(os.path.join(sprites_desc, "Rat.json"), "w") as f:
         f.write('{"texture": "rat.png", "width": 16, "height": 16, '
                 '"idle": {"fps": 8, "looped": true, "frames": [1, 0]}}\n')
+    levels_desc = os.path.join(repo, "RemixedDungeon", "src", "main", "assets",
+                               "levelsDesc")
+    os.makedirs(levels_desc, exist_ok=True)
+    with open(os.path.join(levels_desc, "LongLine.json"), "w") as f:
+        f.write('{"filler":"' + "x" * 5000 +
+                '", "key":"Wnd_Title_Btn"}\n')
     try:
         from PIL import Image
         sheet = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
@@ -321,7 +327,8 @@ def main():
         check("unit accepted text", u["accepted"]["text"] == "{0} trifft {1:obj}")
         check("unit family template", u["family"] == "template")
         check("unit en source", u["en"]["text"] == "{0} hit {1:obj}")
-        check("unit budget", u["budget"]["limit"] is not None)
+        check("unit budget", u["surface"] == "description"
+              and u["budget"]["limit"] is None)
         check("unit usage from git history", u["history"]["variants"] >= 1)
         check("unit: close-language suggestion fields",
               isinstance(u.get("close_languages"), list)
@@ -370,6 +377,46 @@ def main():
               ("convention", "RemixedDungeon/src/main/java/Char.java") in kinds
               # the descriptor that names the string wins over the kind's file
               and any(k == "definition" and f.endswith("/Rat.json") for k, f in kinds), kinds)
+        st, _, body = get(port, "/api/unit", {"key": "Wnd_Title_Btn", "lang": "de"})
+        ll_use = json.loads(body)["usage"]
+        check("usage: long JSON line key has a local snippet",
+              any(x["kind"] == "json"
+                  and x["file"].endswith("/levelsDesc/LongLine.json")
+                  and "Wnd_Title_Btn" in x["snippet"] for x in ll_use),
+              json.dumps(ll_use)[:300])
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Gender", "lang": "de"})
+        g_der = next((x for x in json.loads(body)["usage"]
+                      if x.get("kind") == "derived"), None)
+        check("gender token has explicit derived layer 1",
+              g_der is not None and g_der["ctx"]["entity"] == "Rat"
+              and g_der["ctx"]["name_key"] == "Rat_Name"
+              and g_der["ctx"]["name_lang"] == "Ratte"
+              and "computed from the localized name" in g_der["ctx"]["explanation"],
+              json.dumps(g_der)[:400])
+        st, _, body = get(port, "/api/unit", {"key": "Rat_Name_Objective", "lang": "ru"})
+        sf_use = json.loads(body)
+        check("stored form inherits the base name's usage sites",
+              any(x.get("via_key") == "Rat_Name" for x in sf_use["usage"])
+              and sf_use.get("usage_inherited_from") == "Rat_Name",
+              json.dumps(sf_use.get("usage"))[:300])
+        sf_der = next((x for x in sf_use["usage"]
+                       if x.get("kind") == "derived"), None)
+        check("stored form has explicit derived layer 1",
+              sf_der is not None and sf_der["ctx"]["entity"] == "Rat"
+              and sf_der["ctx"]["name_key"] == "Rat_Name"
+              and sf_der["ctx"]["role"] == "Objective"
+              and "inflects the localized name" in sf_der["ctx"]["explanation"],
+              json.dumps(sf_der)[:400])
+        st, _, body = get(port, "/unit", {"key": "Rat_Name_Objective", "lang": "ru"})
+        check("stored form page shows derived layer 1",
+              "derived from name" in body
+              and "Rat_Name_Objective is a stored grammatical form" in body
+              and "Rat_Name" in body and "крыса" in body, body[:400])
+        st, _, body = get(port, "/unit", {"key": "Rat_Gender", "lang": "de"})
+        check("gender token page shows derived layer 1",
+              "derived from name" in body
+              and "Rat_Gender is the grammatical gender token" in body,
+              body[:400])
         st, _, body = get(port, "/unit", {"key": "AC_Kick", "lang": "de"})
         check("unit page shows context + link",
               '<details class=ctx>' in body and f"/blob/{head}/" in body
@@ -510,7 +557,8 @@ def main():
               json.loads(body)["usage"] and json.loads(body)["usage"][0]["file"] == "A.java")
         st, _, body = get(port, "/api/unit", {"key": "Rat_Gender", "lang": "de"})
         check("a full sync drops the old rows and sprites",
-              json.loads(body)["usage"] == [] and '<img src="/sprite?kind=Rat"' not in body)
+              all(x.get("kind") == "derived" for x in json.loads(body)["usage"])
+              and '<img src="/sprite?kind=Rat"' not in body)
         # ---- language requests: ask, vote, toggle, maintainer state ----
         st, _, body = get(port, "/api/lang_requests")
         check("lang requests start empty", st == 200 and json.loads(body)["requests"] == [])
@@ -845,12 +893,106 @@ def main():
         check("budget EN-also-over warning not error", not rep.errors and
               any(f["check"] == "budget" and f["severity"] == "warning"
                   for f in rep.findings))
+        rep_hard = checks.check_candidate(
+            "de", "Fake_Title_Long", "x" * 40, {"Fake_Title_Long": "short"}, {},
+            width_fn=lambda t: 10.0 * len(t))
+        check("budget hard-clip overflow is a warning, never an error",
+              not rep_hard.errors and rep_hard.verdict == "proposed_with_warnings"
+              and any(f["check"] == "budget" and f["severity"] == "warning"
+                      and "clips" in f["message"] for f in rep_hard.findings),
+              rep_hard.findings)
+        st, _, body = get(port, "/api/propose", {
+            "key": "Wnd_Title_Btn", "lang": "de",
+            "text": "Ein sehr langer Knopftext, der nicht in den Knopf passt",
+            "dry_run": "1", "token": vetted_token})
+        r = json.loads(body)
+        check("hard-clip over-budget dry run allowed with a warning",
+              r.get("verdict") == "proposed_with_warnings"
+              and any(f["check"] == "budget" and f["severity"] == "warning"
+                      for f in r.get("report", {}).get("findings", [])),
+              body[:300])
         rep2 = checks.check_candidate(
             "de", "Fake_Title_Long", "x" * 40, {"Fake_Title_Long": "y" * 40}, {},
             width_fn=lambda t: 10.0 * len(t),
             declared_budget=("description", None, False))
         check("declared surface override reclasses", rep2.surface == "description" and
               rep2.origin == "declared" and not rep2.errors)
+        # multiline strings have no single-line width budget (not limited)
+        ml_s, ml_l, ml_h, ml_o = checks.budget_for(
+            "Sample_Multiline", "First line\\nSecond line")
+        check("multiline budget is not limited",
+              ml_s == "multiline" and ml_l is None and not ml_h
+              and ml_o == "not_limited", (ml_s, ml_l, ml_h, ml_o))
+        ml_s2, ml_l2, ml_h2, ml_o2 = checks.budget_for(
+            "Sample_Multiline", "First line\\nSecond line",
+            ("label", 130, True, "classified"))
+        check("stale classified multiline label budget ignored",
+              ml_s2 == "multiline" and ml_l2 is None
+              and ml_o2 == "not_limited", (ml_s2, ml_l2, ml_o2))
+        ml_s3, ml_l3, ml_h3, ml_o3 = checks.budget_for(
+            "Sample_Multiline", "First line\\nSecond line",
+            ("label", 130, True, "declared"))
+        check("explicit declared multiline budget still wins",
+              ml_s3 == "label" and ml_l3 == 130 and ml_h3 is True
+              and ml_o3 == "declared", (ml_s3, ml_l3, ml_h3, ml_o3))
+        rep_ml = checks.check_candidate(
+            "de", "Sample_Multiline", "Erste Zeile\\nZweite Zeile",
+            {"Sample_Multiline": "First line\\nSecond line"}, {},
+            width_fn=lambda t: 10.0 * len(t))
+        check("multiline budget check has no budget finding",
+              not any(f["check"] == "budget" for f in rep_ml.findings),
+              rep_ml.findings)
+        import key_class
+        rec_ml = key_class.classify_key(
+            "Sample_Multiline", "plain", "First line\\nSecond line")
+        check("multiline classifier: wrap layout, no limit",
+              rec_ml["surface"] == "multiline" and rec_ml["limit"] is None
+              and rec_ml["layout"] == "wrap" and not rec_ml["hard"], rec_ml)
+        td_key = "Caves_TileDescBookshelf"
+        td_en = "Who would need a bookshelf in a cave?"
+        td_s, td_l, td_h, td_o = checks.budget_for(td_key, td_en)
+        check("tile description is a wrapping surface, not a clipped label",
+              td_s == "description" and td_l is None and not td_h,
+              (td_s, td_l, td_h, td_o))
+        rec_td = key_class.classify_key(td_key, "plain", td_en)
+        check("tile description classifier: wrap layout, no limit",
+              rec_td["surface"] == "description" and rec_td["limit"] is None
+              and rec_td["layout"] == "wrap" and not rec_td["hard"], rec_td)
+        for k, en, want in (
+            ("town_deco_mud_desc", "Thawed soil in this permafrost area.",
+             "description"),
+            ("MeleeWeapon_Info4a", "It was balanced to make it faster.",
+             "description"),
+            ("HealerNPC_Message1", "Free treatment for every adventurer!",
+             "log"),
+            ("Using_Failed_Because_Blind",
+             'You cannot use "{0}" while blinded.', "description"),
+            ("Blacksmith_Verify5", "It's a junk, the quality is too poor!",
+             "description"),
+            ("town_table_fortune_desc",
+             "This table is covered with a silk tablecloth.", "description"),
+        ):
+            rr = key_class.classify_key(k, "plain", en)
+            check("text-like heuristic wraps instead of clipping: " + k,
+                  rr["surface"] == want and rr["limit"] is None
+                  and not rr["hard"] and rr["layout"] == "wrap", rr)
+        wf10 = lambda t: 10.0 * len(t)  # noqa: E731
+        check("soft wrap compares line count, not natural width",
+              not checks.budget_overflows(
+                  "abcdefgh ij", "abcdefgh ij", 100, False, "wrap", wf10)
+              and checks.budget_overflows(
+                  "aaaaaaaaaa bbbbbbbbbb cccccccccc",
+                  "aaaaaaaaaa bbbbbbbbbb", 100, False, "wrap", wf10)
+              and checks.budget_overflows(
+                  "abcdefgh ij", "abcdefgh ij", 100, True, "clip", wf10))
+        rep_gt = checks.check_candidate(
+            "de", "Rat_Gender", "feminine",
+            {"Rat_Gender": "masculine", "Rat_Name": "rat"},
+            {"Rat_Name": "rat"},
+            width_fn=lambda t: 10.0 * len(t))
+        check("gender token: untranslated name warns without crashing",
+              any(f["check"] == "gender_of_untranslated_name"
+                  for f in rep_gt.findings), rep_gt.findings)
         st, _, body = get(port, "/api/budget", {
             "key": "Wnd_Title_Btn", "surface": "title", "limit": "30",
             "token": maint_token, "request_id": "b1"})
@@ -875,6 +1017,28 @@ def main():
         check("over-budget include=en_also_over",
               all(u.get("en_over") for u in wob2["units"]) and
               wob2["en_also_over_count"] >= 1, json.dumps(wob2)[:200])
+        st, _, body = get(port, "/api/budget", {
+            "key": "Wnd_Title_Btn", "surface": "description", "limit": "30",
+            "hard": "0", "token": maint_token, "request_id": "b3"})
+        st, _, body = get(port, "/api/work", {
+            "lang": "de", "status": "accepted", "over_budget": "1",
+            "ref": "de"})
+        wob3 = json.loads(body)
+        hit = [u for u in wob3["units"] if u["key"] == "Wnd_Title_Btn"]
+        check("over-budget wrap surface is genuine with en/ref and lines",
+              len(hit) == 1 and not hit[0].get("en_over")
+              and hit[0].get("en") == "Press"
+              and (hit[0].get("ref") or {}).get("de") == "Drücken"
+              and hit[0].get("layout") == "wrap"
+              and hit[0].get("lines", 0) > hit[0].get("en_lines", 1),
+              json.dumps(wob3)[:300])
+        st, _, body = get(port, "/work", {
+            "lang": "de", "status": "accepted", "over_budget": "1",
+            "ref": "de"})
+        check("over-budget page shows English source and line counts",
+              st == 200 and "<span class=en>Press</span>" in body
+              and "lines / source" in body and "Drücken" in body,
+              body[:200])
         st, _, body = get(port, "/api/budget", {
             "key": "Wnd_Title_Btn", "token": pending_token})
         check("budget override needs maintainer",
@@ -952,7 +1116,8 @@ def main():
               "llms.txt" not in navpart and "href=/llms.txt" in body)
         st, _, body = get(port, "/unit?key=Char_Hit&lang=de")
         check("jargon: the unit form no longer cites the API door",
-              "The API door" not in body and 'value="check"' in body)
+              "The API door" not in body
+              and "name=action value=check" in body)
 
         # work queue + pivot
         st, _, body = get(port, "/api/work", {"lang": "de", "status": "missing"})
@@ -1225,6 +1390,15 @@ def main():
         ex = json.loads(body)["strings"]
         check("export carries accepted state", ex.get("Sample_Plain") ==
               "Ein postlicher Satz.", ex.get("Sample_Plain"))
+        st, hd_jl, body = get(port, "/api/export", {"lang": "de",
+                                                     "format": "jsonl"})
+        jl_rows = [json.loads(ln) for ln in body.splitlines() if ln.strip()]
+        jl_map = {a: b for a, b in jl_rows}
+        check("export jsonl is the desktop game's strings_XX.json",
+              st == 200 and "ndjson" in hd_jl.get("Content-Type", "")
+              and all(len(x) == 2 for x in jl_rows)
+              and jl_map.get("Sample_Plain") == ex.get("Sample_Plain"),
+              body[:200])
 
         # 9. rate limits on real writes: 31 proposals hit the cap
         rl_hit = False
@@ -1293,6 +1467,18 @@ def main():
         check("mcp tools/call unit", st == 200 and
               r["result"]["structuredContent"]["accepted"]["text"].startswith("{0} trifft") and
               r["result"]["isError"] is False, json.dumps(r)[:200])
+        st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": 91,
+                                         "method": "tools/call",
+                                         "params": {"name": "identity",
+                                                    "arguments": {
+                                                        "name": "ChatGPT Russian QA",
+                                                        "request_id": "mcp-id-1"}}})
+        id_res = r.get("result", {})
+        id_sc = id_res.get("structuredContent") or {}
+        check("mcp tools/call identity with name argument",
+              st == 200 and id_res.get("isError") is False
+              and id_sc.get("identity") == "chatgpt-russian-qa"
+              and bool(id_sc.get("token")), json.dumps(r)[:250])
         st, r = post_json(port, "/mcp", {"jsonrpc": "2.0", "id": "abc", "method": "nosuch"})
         check("mcp unknown method -32601 with id echoed", st == 200 and
               r.get("error", {}).get("code") == -32601 and r.get("id") == "abc",
@@ -1739,6 +1925,12 @@ def main():
         st, _, body = get(port, "/lang/de")
         check("dashboard: family rows link to the guide",
               st == 200 and 'href=/help#family-' in body)
+        check("dashboard: export links for game and Android files",
+              "/api/export?lang=de&format=jsonl" in body
+              and 'download="strings_de.json"' in body
+              and "/api/export?lang=de&format=android-xml" in body
+              and "/api/export?lang=de&format=json" in body,
+              body[:200])
 
         # ---- mobile QA fixes 2026-12-28 (except token GET, by design) ----
         st, _, body = get(port, "/")
@@ -1926,9 +2118,12 @@ def main():
         check("docs: llms.txt has no stale locale count",
               "22 locales" not in llms_body)
         st, _, unit_form_body = get(port, "/unit?key=Char_Hit&lang=de")
-        check("unit check form uses POST and keeps action=check",
+        check("unit form posts directly with Submit and optional Check",
               "form class=tx method=post action=/unit#propose" in unit_form_body
-              and 'name=action value=check' in unit_form_body
+              and "name=action value=propose" in unit_form_body
+              and "name=action value=check" in unit_form_body
+              and "name=preview" in unit_form_body
+              and "type=password" in unit_form_body
               and "method=get action=/unit#propose" not in unit_form_body)
         post_body = urllib.parse.urlencode({
             "action": "check", "key": "Char_Hit", "lang": "de",
@@ -1938,6 +2133,16 @@ def main():
               st == 200 and "slot" in chk_body and "ohne slots" in chk_body
               and 'value="n1"' in chk_body,
               chk_body[:200])
+        post_body = urllib.parse.urlencode({
+            "action": "propose", "key": "Char_Hit", "lang": "de",
+            "preview": "ohne slots", "note": "n-direct", "ref_lang": "ru"})
+        st, hd, _ = post_form(port, "/unit", post_body)
+        loc = hd.get("Location", "")
+        check("unit direct submit without identity keeps text and error",
+              st == 303 and "err=" in loc
+              and "preview=ohne+slots" in loc
+              and "note=n-direct" in loc and "ref_lang=ru" in loc,
+              f"{st} {loc[:200]}")
 
         # ---- qa round 14: the verification fixes ----
         # a seeded identity for this block: humanqa has spent its propose
@@ -1970,21 +2175,24 @@ def main():
         import checks as checks_mod
 
         # 1. one measured EN width: the EN source is measured as EN in the
-        # budget check, so an EN that is over the limit downgrades to a warning
-        # on a hard surface
+        # budget check; every over-budget finding is a warning, even on a hard
+        # surface and even when the EN width is not measured separately
         def wfn(text, lang=None):
             if text == "SRC":
                 return 136.0 if lang == "en" else 100.0
             return 140.0
         rep = checks_mod.Report()
-        checks_mod.budget_check(rep, "Hero_DescNone", "VAL", "SRC", wfn, None,
+        checks_mod.budget_check(rep, "Hero_Stat", "VAL", "SRC", wfn, None,
                                 en_width_fn=lambda t: wfn(t, "en"))
         check("budget: EN measured as EN -> EN-also-over is a warning",
               not rep.errors and rep.warnings, rep.findings)
         rep = checks_mod.Report()
-        checks_mod.budget_check(rep, "Hero_DescNone", "VAL", "SRC", wfn, None)
-        check("budget: without the EN measurer the same text is an error",
-              bool(rep.errors), rep.findings)
+        checks_mod.budget_check(rep, "Hero_Stat", "VAL", "SRC", wfn, None)
+        check("budget: hard clip without EN measurer is a warning, not an error",
+              not rep.errors and any(f["check"] == "budget"
+                                     and f["severity"] == "warning"
+                                     and "clips" in f["message"]
+                                     for f in rep.findings), rep.findings)
 
         # import/QA validator: D1 script, D2 format signature, D4/D5 escapes
         rep = checks_mod.Report()
@@ -2474,12 +2682,14 @@ def main():
         st, _, q_card = get(port, "/work", {
             "lang": "el", "status": "missing", "quick": "1",
             "ref": "ru", "key": "Sample_Plain"})
-        check("quick: card shows EN, reference, budget and no-JS POST form",
+        check("quick: card shows EN, reference, budget and direct POST form",
               st == 200 and "Sample_Plain" in q_card
               and "A plain sentence." in q_card
               and "reference: ru" in q_card
               and 'lang="el" dir="ltr"' in q_card
+              and "name=action value=quick_propose" in q_card
               and "name=action value=quick_check" in q_card
+              and "type=password" in q_card
               and "id=quick-translation" in q_card
               and "enterkeyhint=done" in q_card
               and "full unit page" in q_card
@@ -2495,11 +2705,11 @@ def main():
             "action": "quick_check", "lang": "el", "status": "missing",
             "ref": "ru", "unit": "Sample_Plain",
             "preview": "Απλή πρόταση."}))
-        check("quick: check POST renders preview and Submit form",
+        check("quick: check POST renders preview and direct Submit button",
               st == 200 and "Απλή πρόταση." in q_chk
               and "passes clean" in q_chk
               and "name=action value=quick_propose" in q_chk
-              and 'name=preview value="Απλή πρόταση."' in q_chk
+              and "Απλή πρόταση.</textarea>" in q_chk
               and "type=password" in q_chk,
               q_chk[:400])
         st, hd_q, _ = post_form(port, "/work", urllib.parse.urlencode({
@@ -2522,6 +2732,107 @@ def main():
         check("quick: submitted text is a variant of the unit",
               any(v["text"] == "Απλή πρόταση." for v in uq.get("variants", [])),
               json.dumps(uq.get("variants"))[:200])
+
+        # newline normalization: real line breaks are accepted and rendered
+        sys.path.insert(0, HERE)
+        import checks
+        check("normalize_newlines: real line breaks become Android escapes",
+              checks.normalize_newlines("a\r\nb\rc\nd") == "a\\nb\\nc\\nd")
+        check("normalize_newlines: existing escapes stay untouched",
+              checks.normalize_newlines("a\\nb") == "a\\nb")
+        rep_newline = checks.check_candidate(
+            "de", "Sample_Plain", "first line\nsecond line",
+            {"Sample_Plain": "first line\nsecond line"}, {},
+            width_fn=lambda t: 10.0 * len(t))
+        check("real newlines are accepted, normalized and flagged",
+              rep_newline.normalized_value == "first line\\nsecond line"
+              and any(f["check"] == "line_breaks_normalized" for f in rep_newline.findings),
+              str(rep_newline.normalized_value))
+        st, _, nl_store_body = get(port, "/api/propose", {
+            "key": "Sample_Plain", "lang": "de",
+            "text": "first line\nsecond line", "kind": "edit",
+            "token": maint_token, "request_id": "newline-store-1"})
+        nl_store = json.loads(nl_store_body)
+        st, _, nl_unit_body = get(port, "/api/unit", {
+            "key": "Sample_Plain", "lang": "de"})
+        nl_unit = json.loads(nl_unit_body)
+        check("real newline submit stores the canonical \\n escape",
+              st == 200 and nl_store.get("stored") is True
+              and any(v["text"] == "first line\\nsecond line"
+                      for v in nl_unit.get("variants", [])),
+              nl_store_body[:300])
+        st, _, unit_nl = get(port, "/unit", {
+            "key": "Sample_Plain", "lang": "de",
+            "preview": "alpha\nbeta"})
+        check("unit page renders line breaks as <br>",
+              st == 200 and "alpha<br>beta" in unit_nl,
+              unit_nl[:200])
+        st, _, jl_nl = get(port, "/api/export", {"lang": "de",
+                                                  "format": "jsonl"})
+        de_jl = {a: b for a, b in (json.loads(line)
+                                   for line in jl_nl.splitlines() if line.strip())}
+        check("export jsonl decodes Android \\n escapes for the game",
+              de_jl.get("Sample_Plain") == "first line\nsecond line",
+              repr(de_jl.get("Sample_Plain")))
+        st, _, q_nl = get(port, "/work", {
+            "lang": "de", "status": "missing", "quick": "1",
+            "unit": "Sample_Plain", "preview": "alpha\nbeta"})
+        check("quick card renders line breaks in preview and textarea",
+              st == 200 and "alpha<br>beta" in q_nl and "alpha\nbeta" in q_nl,
+              q_nl[:200])
+        st, _, help_nl = get(port, "/help")
+        check("/help documents line breaks",
+              "Real line breaks are accepted" in help_nl,
+              help_nl[:200])
+        st, _, llms_nl = get(port, "/llms.txt")
+        check("llms.txt documents line breaks",
+              "Real line breaks are accepted" in llms_nl,
+              llms_nl[:200])
+        st, _, agents_nl = get(port, "/AGENTS.md")
+        check("AGENTS.md documents line breaks",
+              "Line breaks: a value written with a real line break" in agents_nl,
+              agents_nl[:200])
+
+        # a stored-form key with no English row (English carries no stored
+        # forms) is work in a locale that carries the role: it must reach
+        # the work queue and the guided editor, not blocked_by_source
+        import sqlite3 as sq_sf
+        c_sf = sq_sf.connect(db)
+        c_sf.execute(
+            "INSERT OR IGNORE INTO keys(id,family,surface,budget_limit,"
+            "budget_hard,budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
+            ("Beetle_Name_Objective", "stored_form", "label", 130.0, 1,
+             "derived", "Beetle_Name", ""))
+        c_sf.execute(
+            "INSERT OR REPLACE INTO units(key,lang,accepted,status,"
+            "stale_since,en_source,state_ts) VALUES(?,?,?,?,?,?,?)",
+            ("Beetle_Name_Objective", "ru", None, "missing", None, None, 1))
+        c_sf.commit()
+        c_sf.close()
+        st, _, body = get(port, "/api/work", {
+            "lang": "ru", "status": "missing", "family": "stored_form"})
+        w_sf = json.loads(body)
+        check("stored form without EN row stays in the work queue",
+              any(u["key"] == "Beetle_Name_Objective" for u in w_sf["units"]),
+              body[:200])
+        st, _, body = get(port, "/api/unit", {
+            "key": "Beetle_Name_Objective", "lang": "ru"})
+        usf = json.loads(body)
+        check("stored form without EN row is not blocked_by_source",
+              st == 200 and usf.get("blocked_by_source") is False,
+              body[:200])
+        st, _, body = get(port, "/api/propose", {
+            "key": "Beetle_Name_Objective", "lang": "ru", "text": "жука",
+            "mode": "stored_form", "dry_run": "1", "token": vetted_token})
+        rsf = json.loads(body)
+        check("stored form without EN row accepts a guided proposal",
+              st == 200 and rsf.get("verdict") != "refused", body[:200])
+        st, _, body = get(port, "/api/stats")
+        rstats = next(x for x in json.loads(body)["locales"]
+                      if x["locale"] == "ru")
+        check("dashboard stored_form missing count matches the queue",
+              rstats["missing_by_family"].get("stored_form") == w_sf["total"],
+              (rstats["missing_by_family"].get("stored_form"), w_sf["total"]))
 
     finally:
         if proc:
