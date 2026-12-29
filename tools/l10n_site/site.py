@@ -1715,9 +1715,11 @@ def do_source_sync(store, params, ident):
             fam = fam_row["family"] if fam_row is not None else classify_fresh(key, text)
             if fam_row is None:
                 # a brand-new key: missing units in all other locales
-                conn.execute("INSERT INTO keys VALUES(?,?,?,?,?,?,?,?)",
-                             (key, fam, checks.surface_of(key, text), None, 0,
-                              "derived", None, nlg_keys.FAMILY_HELP.get(fam, "")))
+                conn.execute(
+                    "INSERT INTO keys(id,family,surface,budget_limit,budget_hard,"
+                    "budget_origin,base,notes) VALUES(?,?,?,?,?,?,?,?)",
+                    (key, fam, checks.surface_of(key, text), None, 0,
+                     "derived", None, nlg_keys.FAMILY_HELP.get(fam, "")))
                 new_keys.append(key)
                 search_unit_sync(conn, key, "en")
                 for lang in locale_list(store):
