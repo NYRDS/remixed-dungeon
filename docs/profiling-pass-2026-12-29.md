@@ -161,11 +161,18 @@ cost vanilla; the prototype cache removes per-entity recompiles that are
 
 ## The uncommitted 4gn2 port — verified and committed (2026-12-29)
 
-The beta.8 worktree carried a complete, faithful port (Actor heap with
+The beta.8 worktree carried a complete port (Actor heap with
 `tieSeq` deterministic ties in place of master's seqKey, Char buff-kind index
 + snapshot, Mob.friendly fast path, Level FoV cache + `losVersion`,
 HeadlessLauncher bench) with **no commit, no verification record**. This
 pass verified it and committed it on the beta.8 branch.
+
+**Not behaviour-identical to the old beta.8 in one respect:** the old
+comparator was (time, hero-first) and returned 0 on ties, so equal-time actors
+acted in HashSet iteration order. The heap adds `tieSeq` (registration order),
+which changes who acts first among tied mobs (mobs created at the same `now`,
+pets summoned together) and hence the RNG draw order in those groups. A
+deliberate determinism fix, not a preservation; master already had seqKey.
 
 Verified in this pass:
 
@@ -218,10 +225,23 @@ through `initItem`, `initFromFile`, item-name rendering and
 Round tracker: `a8y1` (this pass).
 
 Determinism note: beta.8 has no `determinism_check`/`StateHash` gate (those
-are master-only); the port's ordering logic is the exact old comparator
-(time, hero-first, tieSeq) and the identical logic passed master's
+are master-only); the port's ordering logic is the old comparator plus the
+`tieSeq` tie-break (see above), and the identical logic passed master's
 determinism_check at 3 seeds — residual risk is the beta.8-specific
-adaptation points, mitigated by the `nextActor` rebuild safety net.
+adaptation points. The levelsTest soak below proves the port *runs*
+(0 lua errors); it is not a behaviour-equivalence gate. The
+`nextActor` rebuild is the safety net for missed time hooks.
+
+**Post-review fixes (2026-12-29, both branches):**
+- `losVersion` was bumped only in `Level.set`, but `markObjectFlags`
+  (incl. `Trap`'s direct calls) and `Level.remove(LevelObject)` also write
+  `losBlocking` at runtime — a stationary mob kept a cached FoV across a
+  blocking object being placed/removed. All runtime `losBlocking` writes
+  (`Level.set`, `markObjectFlags`, `Level.remove(LevelObject)`) now go
+  through `Level.setLosBlocking`, which bumps `losVersion` on a real change.
+- Realtime `getNextActor` removed chars from `all` without `freeCell`; with
+  the incremental `chars` map they lingered as `findChar` ghosts after a
+  switch back to turn-based mode. Now released.
 
 ## Threading opportunities
 
@@ -257,7 +277,9 @@ fallback (HTML).
 1. Lua-hook fast paths + Firebase-per-call stop (A4) — allocation king,
    zero determinism exposure.
 2. Per-turn residual (A1/A2/A3/A10) — with the lockstep caveats noted.
-3. Render fixes (B1-B5) — small, local, no behavior change.
+3. Render fixes (B1-B5) — small, local; expected no behavior change, to be
+   confirmed per item: B4 must keep the `onStep` dispatch for mods that
+   override it, and B2/B3 needs the separate fog generation counter.
 4. D2 debug-guards, D3-D6, D9-D10 caches.
 5. T2 → T3 → T5 → T4b.
 6. Correctness smells (E1-E3).
