@@ -226,19 +226,178 @@ def call(path, body=None):
                                      headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=5) as r:
-            return r.status, json.loads(r.read().decode("utf-8"))
+            body = r.read().decode("utf-8")
+            return r.status, (json.loads(body) if r.headers.get_content_type() == "application/json" else body)
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode("utf-8"))
 
 expect(call("/rpd/playerid/ping")[1]["ok"], "http: /rpd/playerid/ping")
 expect(call("/rpd/vkplay/ping")[1]["ok"], "http: /rpd/vkplay/ping answered by the merged process")
-expect(call("/rpd/entitlements/ping")[1] == {"ok": True, "vk_configured": True}, "http: /rpd/entitlements/ping")
+expect(call("/rpd/entitlements/ping")[1] == {"ok": True, "vk_configured": True, "crypto": ["btc", "ton"]},
+       "http: /rpd/entitlements/ping lists the configured coins")
 st, r = call("/rpd/entitlements/revalidate", {"code": CODE, "playerid": perm["token"], "vkplay": vtoken})
 expect(st == 200 and r["playerid"]["permanent"] and r["vkplay"]["ok"], "http: one call answers both grants")
 expect(call("/rpd/vkplay/verify?token=" + vtoken)[1]["ok"], "http: legacy GET /rpd/vkplay/verify still works")
 expect(call("/rpd/playerid/verify", {"token": perm["token"]})[1]["permanent"], "http: legacy POST /rpd/playerid/verify still works")
 expect(call("/rpd/vkplay/poll?nonce=AAAA")[1] == {"ok": False}, "http: /rpd/vkplay/poll without a grant")
 expect(call("/rpd/nowhere")[0] == 404, "http: unknown path -> 404")
+# --- crypto: a tier bought with TON or Bitcoin ------------------------------
+
+CCODE = "RPDZZZZZZZZZZ"  # the paying player's code
+OCODE = "RPDYYYYYYYYYY"  # someone else's
+TON_RAW = "0:" + "ab" * 32
+real_crypto_get = svc.crypto_get
+chain = {"ton": {}, "btc": {}, "tip": 800000}
+
+
+class ChainDown(urllib.error.HTTPError):
+    def __init__(self, code):
+        urllib.error.HTTPError.__init__(self, "https://chain", code, "chain", {}, None)
+
+
+def fake_crypto_get(url, timeout=15.0):
+    if "rates?tokens=ton" in url:
+        return {"rates": {"TON": {"prices": {"USD": 2.0, "RUB": 200.0}}}}
+    if "mempool.space/api/v1/prices" in url:
+        return {"USD": 100000}
+    if "mempool.space/api/blocks/tip/height" in url:
+        return chain["tip"]
+    if "/v2/accounts/" in url:
+        return {"address": TON_RAW}
+    if "mempool.space/api/tx/" in url:
+        txid = url.rsplit("/", 1)[1]
+        if txid not in chain["btc"]:
+            raise ChainDown(404)
+        return chain["btc"][txid]
+    if "/v2/blockchain/transactions/" in url:
+        txid = url.rsplit("/", 1)[1]
+        if txid not in chain["ton"]:
+            raise ChainDown(404)
+        return chain["ton"][txid]
+    raise AssertionError("unexpected url " + url)
+
+
+def ton_msg(units, dest=TON_RAW):
+    return {"destination": {"address": dest}, "value": {"value": str(units)}}
+
+
+def ton_tx(txid, msgs, field="out_msgs", utime=1_800_000_100, in_progress=False):
+    chain["ton"][txid] = {field: msgs, "utime": utime, "in_progress": in_progress}
+
+
+def btc_tx(txid, sats, confirmed=True, height=799999):
+    chain["btc"][txid] = {
+        "status": {"confirmed": confirmed, "block_height": height, "block_time": 1_800_000_100},
+        "vout": [{"value": sats, "scriptpubkey_address": svc.CRYPTO_ADDRESSES["btc"]}]}
+
+
+def claim(code, coin, txid, level):
+    return call("/rpd/entitlements/crypto/claim", {"code": code, "coin": coin, "txid": txid, "level": level})
+
+
+svc.crypto_get = fake_crypto_get
+reset()
+with svc._db_lock:
+    svc.db().execute("DELETE FROM crypto_payments")
+    svc.db().execute("DELETE FROM crypto_grants")
+    svc.db().commit()
+
+# rub: ton = 200, btc = 100000 x (200 / 2) = 10 000 000
+st, off = call("/rpd/entitlements/crypto/offer?code=%s&coin=ton&level=1" % CCODE)
+expect(st == 200 and off["ok"] and off["address"] == svc.CRYPTO_ADDRESSES["ton"]
+       and off["units"] == 99 / 200.0 * 1e9 // 1 + 1 and off["min_units"] == int(off["units"] * 0.9),
+       "offer: TON amount for the Silver price, rounded up, with the rate tolerance")
+st, off = call("/rpd/entitlements/crypto/offer?code=%s&coin=btc&level=2" % CCODE)
+expect(st == 200 and off["units"] == 249 / 1e7 * 1e8 // 1 + 1, "offer: Bitcoin amount for the Gold price")
+st, off = call("/rpd/entitlements/crypto/offer?code=%s&coin=doge&level=1" % CCODE)
+expect(st == 400 and off["error"] == "bad_params", "offer: unknown coin refused")
+st, raw = call("/rpd/entitlements/crypto")
+expect(st == 200 and "Player ID" in raw and "/rpd/entitlements/crypto/claim" in raw,
+       "page: the claim form is served")
+
+units = int(call("/rpd/entitlements/crypto/offer?code=%s&coin=ton&level=1" % CCODE)[1]["units"])
+# --- first payment ------------------------------------------------------------
+TX1 = "11" * 32
+ton_tx(TX1, [ton_msg(units)])
+st, r = claim(CCODE, "ton", TX1, 1)
+expect(st == 200 and r["ok"] and r["status"] == "granted" and r["level"] == 1 and r["payments"] == 1
+       and not r["permanent"] and r["exp"] > int(time.time()) + 29 * DAY,
+       "claim: a TON payment to our address buys 30 days of the tier")
+expect(svc.binding_for(CCODE)[0] == svc.crypto_sub_id(CCODE) and svc.binding_for(CCODE)[1] == 1,
+       "claim: the paying code is bound to the crypto grant")
+st, chk = call("/rpd/playerid/check", {"id": CCODE})
+expect(st == 200 and chk["ok"] and chk["level"] == 1 and chk["token"].startswith("v1.bc"),
+       "claim: the ordinary Player ID check mints a token for the crypto grant")
+st, chk = call("/rpd/playerid/check", {"id": OCODE})
+expect(st == 403, "claim: a code that did not pay gets nothing")
+
+# --- idempotence / reuse ------------------------------------------------------
+st, r2 = claim(CCODE, "ton", TX1, 1)
+expect(st == 200 and r2["ok"] and r2["payments"] == 1, "claim: the same transaction re-claimed by the same code changes nothing")
+st, r3 = claim(OCODE, "ton", TX1, 1)
+expect(st == 409 and r3["error"] == "already_used", "claim: the same transaction cannot be used by another code")
+
+# --- refusals -----------------------------------------------------------------
+ton_tx("22" * 32, [ton_msg(int(units * 0.5))])
+st, r = claim(CCODE, "ton", "22" * 32, 1)
+expect(st == 409 and r["status"] == "underpaid", "claim: half the price is refused")
+ton_tx("33" * 32, [ton_msg(units, dest="0:" + "cd" * 32)])
+st, r = claim(CCODE, "ton", "33" * 32, 1)
+expect(st == 409 and r["status"] == "bad_destination", "claim: a payment to another address is refused")
+ton_tx("44" * 32, [ton_msg(units)], in_progress=True)
+st, r = claim(CCODE, "ton", "44" * 32, 1)
+expect(st == 200 and r["status"] == "pending", "claim: an unfinished TON transaction is pending")
+st, r = claim(CCODE, "ton", "55" * 32, 1)
+expect(st == 409 and r["status"] == "not_found", "claim: an unknown transaction is not found")
+ton_tx("66" * 32, [ton_msg(units)], field="in_msgs")
+st, r = claim(CCODE, "ton", "66" * 32, 1)
+expect(st == 200 and r["ok"] and r["payments"] == 2 and r["permanent"],
+       "claim: our side of the same message counts too, and the second payment is permanent")
+st, chk = call("/rpd/playerid/check", {"id": CCODE})
+expect(chk["permanent"] and chk["exp"] > int(time.time()) + 9 * 365 * DAY
+       and svc.check_token(chk["token"])[3] is True,
+       "claim: the permanent grant mints a token carrying the permanent marker")
+expect(svc.permanent_levels().get(svc.crypto_sub_id(CCODE)) == 1, "claim: the permanent verdict rides the snapshot")
+st, r = claim(CCODE, "ton", "not-a-hash", 1)
+expect(st == 400 and r["error"] == "bad_params", "claim: a malformed transaction id is refused")
+st, r = claim(CCODE, "ton", "77" * 32, 9)
+expect(st == 400 and r["error"] == "bad_params", "claim: an unknown tier is refused")
+
+# --- bitcoin: needs a confirmation --------------------------------------------
+reset()
+with svc._db_lock:
+    svc.db().execute("DELETE FROM crypto_payments")
+    svc.db().execute("DELETE FROM crypto_grants")
+    svc.db().commit()
+btc_units = call("/rpd/entitlements/crypto/offer?code=%s&coin=btc&level=1" % CCODE)[1]["units"]
+chain["tip"] = 800000
+btc_tx("aa" * 32, btc_units, confirmed=False, height=0)
+st, r = claim(CCODE, "btc", "aa" * 32, 1)
+expect(st == 200 and r["status"] == "pending", "btc: an unconfirmed transaction is pending")
+btc_tx("aa" * 32, btc_units, confirmed=True, height=800000)  # in the tip block = 1 confirmation
+st, r = claim(CCODE, "btc", "aa" * 32, 1)
+expect(st == 200 and r["ok"] and r["payments"] == 1, "btc: a transaction in a block grants the tier")
+btc_tx("bb" * 32, btc_units, confirmed=True, height=799990)
+chain["tip"] = 800000
+btc_tx("bb" * 32, btc_units, confirmed=True, height=799990)
+btc_tx("bb" * 32, btc_units, confirmed=True, height=799990)
+st, r = claim(CCODE, "btc", "bb" * 32, 1)
+expect(st == 200 and r["ok"] and r["permanent"], "btc: second payment from the same code is permanent")
+st, chk = call("/rpd/entitlements/revalidate", {"code": CCODE})
+expect(chk["playerid"]["ok"] and chk["playerid"]["permanent"], "btc: the combined startup call honours the crypto grant")
+
+# --- the grant travels like a subscriber --------------------------------------
+snap = svc.snapshot_dict()
+expect(snap.get(svc.crypto_sub_id(CCODE), {}).get("status") == "active"
+       and snap[svc.crypto_sub_id(CCODE)]["level"] == 1,
+       "snapshot: a crypto grant is part of the subscriber list the peer pulls")
+svc.update_tenure({}, int(time.time()))
+svc.refresh_crypto_subs()
+expect(svc.entitlement_for(svc.crypto_sub_id(CCODE))[1] is True,
+       "tenure: a Boosty snapshot update never drops a crypto permanent")
+
+svc.crypto_get = real_crypto_get
+
 srv.shutdown()
 
 print("\n%d checks passed" % _checks)

@@ -54,6 +54,11 @@ travels to the peer inside the signed snapshot, and a permanent token
 carries a `|p` marker in its signed payload, so it survives the
 subscription going away.
 
+Crypto (Mike 2026-12-29): a tier can also be bought with TON or Bitcoin to
+the project's own address and claimed with a Player ID code - the service
+verifies the transaction on a public chain API (see the crypto section).
+/rpd/entitlements/crypto (page), /crypto/offer, /crypto/claim.
+
 The subscriber read side is shape-tolerant and was only ever probed with an
 empty list: the first real entry is logged once so the field names and the
 status vocabulary can be checked against this code.
@@ -70,6 +75,7 @@ import sqlite3
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -116,6 +122,9 @@ PERMANENT_TOKEN_S = 10 * 365 * 24 * 3600
 PAID_THROUGH_STATUSES = set()
 
 CODE_RE = re.compile(r"RPD[ -]?([A-Z0-9]{5})[ -]?([A-Z0-9]{5})")
+# id of a crypto grant inside the token namespace
+CRYPTO_PREFIX = "c"
+SUB_ID_RE = re.compile(r"^" + CRYPTO_PREFIX + r"[0-9a-f]{24}$")
 
 if not TOKEN_SECRET:
     sys.stderr.write("rpd-entitlements: missing RPD_PLAYERID_TOKEN_SECRET\n")
@@ -253,6 +262,7 @@ def snapshot_update():
         _subs.clear()
         _subs.update(fresh)
     update_tenure(fresh, int(time.time()))
+    refresh_crypto_subs()
     sys.stderr.write("poller: snapshot updated, %d subscriber(s)\n" % len(fresh))
     return len(fresh)
 
@@ -335,6 +345,27 @@ def permanent_levels():
     return {sub_id: level for sub_id, level in rows}
 
 
+def refresh_crypto_subs():
+    """Fold the crypto grants into the subscriber snapshot: a grant is a
+    subscriber that no Boosty poll knows about, so it is re-added after every
+    snapshot update and after every claim. Travels to the peer inside it."""
+    now = int(time.time())
+    with _db_lock:
+        rows = db().execute(
+            "SELECT sub_id, level, next_pay, permanent FROM crypto_grants"
+        ).fetchall()
+    with _subs_lock:
+        for sub_id in [k for k in _subs if k.startswith(CRYPTO_PREFIX)]:
+            del _subs[sub_id]
+        for sub_id, level, next_pay, permanent in rows:
+            if permanent:
+                _subs[sub_id] = {"level": level, "status": "active", "next_pay": next_pay}
+            elif next_pay > now:
+                _subs[sub_id] = {"level": level, "status": "active", "next_pay": next_pay}
+            else:
+                _subs[sub_id] = {"level": level, "status": "gone", "next_pay": next_pay}
+
+
 def entitlement_for(sub_id):
     """(level, permanent, exp) for a subscriber, or None when nothing is
     owed: an active subscription always owes its level until its next
@@ -400,6 +431,20 @@ def db():
             "CREATE TABLE IF NOT EXISTS tenure ("
             "sub_id TEXT PRIMARY KEY, level INTEGER NOT NULL, paid INTEGER NOT NULL,"
             "next_pay INTEGER NOT NULL, left_at INTEGER NOT NULL,"
+            "permanent INTEGER NOT NULL DEFAULT 0)"
+        )
+        # Direct coin payments: one row per verified transaction, one
+        # entitlement per Player ID code that paid (see the crypto section)
+        _db.execute(
+            "CREATE TABLE IF NOT EXISTS crypto_payments ("
+            "txid TEXT PRIMARY KEY, sub_id TEXT NOT NULL, code TEXT NOT NULL,"
+            "coin TEXT NOT NULL, level INTEGER NOT NULL, amount TEXT NOT NULL,"
+            "paid_at INTEGER NOT NULL)"
+        )
+        _db.execute(
+            "CREATE TABLE IF NOT EXISTS crypto_grants ("
+            "sub_id TEXT PRIMARY KEY, code TEXT NOT NULL, level INTEGER NOT NULL,"
+            "payments INTEGER NOT NULL, next_pay INTEGER NOT NULL,"
             "permanent INTEGER NOT NULL DEFAULT 0)"
         )
         # VK ID page -> GameCenter uid proven by GAS at bind time (vkplay)
@@ -691,7 +736,8 @@ def mint_token(sub_id: str, exp: int, permanent: bool = False) -> str:
 def check_token(token: str):
     """Returns (sub_id, exp, level, permanent) or None. parts[1] keeps the
     b-prefix so a VK Play token can never pass this check (and vice versa:
-    their parser requires an all-digit id). A permanent token is honoured
+    their parser requires an all-digit id); a crypto grant id carries a
+    leading "c", which is not all-digit either. A permanent token is honoured
     only while the subscription is still entitled to a permanent tier."""
     parts = token.split(".")
     if len(parts) != 4 or parts[0] != "v1":
@@ -699,7 +745,9 @@ def check_token(token: str):
     sub = parts[1]
     exp_s = parts[2]
     sig = parts[3]
-    if not sub.startswith("b") or sub[1:].isdigit() is False:
+    # "b" + Boosty subscriber id (digits), or "b" + a crypto grant id
+    # ("c" + 24 hex) - anything else, a VK Play token included, is refused
+    if not sub.startswith("b") or not (sub[1:].isdigit() or SUB_ID_RE.match(sub[1:])):
         return None
     if not exp_s.isdigit():
         return None
@@ -785,6 +833,7 @@ def pull_peer_snapshot():
             with _subs_lock:
                 _subs.clear()
                 _subs.update(fresh)
+            refresh_crypto_subs()
             with _db_lock:
                 for code, sub_id in (data.get("binds") or {}).items():
                     db().execute(
@@ -1038,6 +1087,328 @@ def render_page(lang_ok: bool, title: str, status: str, granted: bool = False):
     }
     return PAGE.format(**ctx).encode("utf-8")
 
+
+# ==================== Crypto: a tier bought with coins =======================
+# A player who cannot subscribe pays a tier price in TON or Bitcoin to the
+# project's own address and claims the transaction with their Player ID code.
+# The chain itself is the proof: the service looks the transaction up on a
+# public API and checks destination, amount and (Bitcoin) confirmations.
+# A verified payment buys CRYPTO_DAYS of the tier; the second payment from
+# the same code makes the tier permanent, like two Boosty payments.
+# Claims are served by the primary; the peer forwards to it.
+
+# same ladder as RuStore and Boosty (rubles)
+TIER_RUB = {1: 99, 2: 249, 3: 499, 4: 4999}
+CRYPTO_DAYS = 30 * 24 * 3600
+# the donation addresses the game already shows (WndCryptoDonate); override
+# with RPD_CRYPTO_ADDRESSES='{"ton":"UQ...","btc":"bc1..."}'
+CRYPTO_ADDRESSES = {"ton": "UQC_1_qbAvjUBXJtlvkkuXYpzlSE1qNrgSr3P_PTNl--hYss",
+                    "btc": "bc1qzhg2x9fx79tgtryd4x6wk0fdurfkqgdjrlxal7"}
+try:
+    CRYPTO_ADDRESSES.update(json.loads(os.environ.get("RPD_CRYPTO_ADDRESSES", "{}") or "{}"))
+except ValueError:
+    sys.stderr.write("rpd-entitlements: bad RPD_CRYPTO_ADDRESSES json, using defaults\n")
+# a payment counts when it reaches this share of the current conversion - the
+# player paid at the rate shown minutes ago, not at the rate of this second
+CRYPTO_RATE_TOLERANCE = 0.9
+# smallest units: TON is nanoton, Bitcoin is satoshi
+COIN_UNITS = {"ton": 10 ** 9, "btc": 10 ** 8}
+COIN_TXID_RE = {"ton": re.compile(r"^[0-9a-fA-F]{64}$"), "btc": re.compile(r"^[0-9a-fA-F]{64}$")}
+BTC_CONFIRMATIONS = 1
+
+_fx_cache = {"at": 0.0, "rates": {}}
+_ton_raw_cache = {}
+
+
+def crypto_get(url: str, timeout: float = 15.0):
+    """Chain/explorer read; raises for a non-2xx like urllib does."""
+    req = urllib.request.Request(url, headers={"User-Agent": "rpd-entitlements/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fx_rates():
+    """{"rub_per_ton": x, "rub_per_btc": y}, refreshed every 10 minutes. RUB
+    comes from tonapi's own quote, Bitcoin is priced in USD by mempool.space
+    and converted through the same quote."""
+    now = time.time()
+    if _fx_cache["rates"] and now - _fx_cache["at"] < 600:
+        return _fx_cache["rates"]
+    ton = crypto_get("https://tonapi.io/v2/rates?tokens=ton&currencies=usd,rub")
+    prices = ton["rates"]["TON"]["prices"]
+    rub_per_usd = float(prices["RUB"]) / float(prices["USD"])
+    btc_usd = float(crypto_get("https://mempool.space/api/v1/prices")["USD"])
+    rates = {"rub_per_ton": float(prices["RUB"]), "rub_per_btc": btc_usd * rub_per_usd}
+    _fx_cache.update({"at": now, "rates": rates})
+    return rates
+
+
+def coin_amount(coin: str, level: int):
+    """(float amount, smallest-unit amount) for a tier in a coin."""
+    rates = fx_rates()
+    unit = COIN_UNITS[coin]
+    amount = TIER_RUB[level] / rates["rub_per_" + coin]
+    units = int(amount * unit) + 1  # round up to the next smallest unit
+    return units / float(unit), units
+
+
+def crypto_sub_id(code: str):
+    return CRYPTO_PREFIX + hashlib.sha256(normalize_code(code).encode("utf-8")).hexdigest()[:24]
+
+
+def ton_raw_address(address: str):
+    """tonapi reports message destinations in the raw 0:<hex> form; our
+    address is the user-friendly one. The mapping is cached for an hour."""
+    now = time.time()
+    hit = _ton_raw_cache.get(address)
+    if hit and now - hit[0] < 3600:
+        return hit[1]
+    raw = crypto_get("https://tonapi.io/v2/accounts/" + urllib.parse.quote(address, safe=""))["address"]
+    _ton_raw_cache[address] = (now, raw)
+    return raw
+
+
+_crypto_shape_logged = [False]
+
+
+def _log_tx_shape(coin: str, tx: dict):
+    if not _crypto_shape_logged[0]:
+        _crypto_shape_logged[0] = True
+        sys.stderr.write("crypto: first %s transaction shape, sample: %s\n"
+                         % (coin, json.dumps(tx, default=str)[:800]))
+
+
+def verify_ton(txid: str, min_units: int):
+    """('granted', units, time) | ('pending', 0, 0) | reason. A wallet shows
+    the sender-side transaction, so the payment is accepted on either side of
+    the same message: out_msgs of the sender's record or in_msgs of ours."""
+    try:
+        tx = crypto_get("https://tonapi.io/v2/blockchain/transactions/" + txid.lower())
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return "not_found", 0, 0
+        raise
+    _log_tx_shape("ton", tx)
+    if tx.get("in_progress"):
+        return "pending", 0, 0
+    dest = ton_raw_address(CRYPTO_ADDRESSES["ton"])
+    paid = 0
+    for msg in (tx.get("out_msgs") or []) + (tx.get("in_msgs") or []):
+        to = (msg.get("destination") or {}).get("address") or ""
+        if to != dest:
+            continue
+        paid += int(((msg.get("value") or {}).get("value")) or 0)
+    if paid < min_units:
+        return "underpaid" if paid else "bad_destination", paid, int(tx.get("utime") or 0)
+    return "granted", paid, int(tx.get("utime") or 0)
+
+
+def verify_btc(txid: str, min_units: int):
+    """('granted', sats, time) | ('pending', 0, 0) | reason. Needs
+    BTC_CONFIRMATIONS blocks on top of the transaction."""
+    try:
+        tx = crypto_get("https://mempool.space/api/tx/" + txid.lower())
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return "not_found", 0, 0
+        raise
+    _log_tx_shape("btc", tx)
+    status = tx.get("status") or {}
+    if not status.get("confirmed"):
+        return "pending", 0, 0
+    height = int(status.get("block_height") or 0)
+    tip = int(crypto_get("https://mempool.space/api/blocks/tip/height"))
+    if tip - height + 1 < BTC_CONFIRMATIONS:
+        return "pending", 0, 0
+    dest = CRYPTO_ADDRESSES["btc"]
+    paid = sum(int(v.get("value") or 0) for v in (tx.get("vout") or [])
+               if v.get("scriptpubkey_address") == dest)
+    if paid < min_units:
+        return "underpaid" if paid else "bad_destination", paid, int(status.get("block_time") or 0)
+    return "granted", paid, int(status.get("block_time") or 0)
+
+
+def is_primary():
+    """The primary holds the Boosty tokens and has no peer; a host with
+    PEERS configured is the peer."""
+    return not PEERS
+
+
+def forward_to_primary(path: str, body: dict):
+    data = json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(PEERS[0] + path, data=data,
+                                 headers={"Content-Type": "application/json",
+                                          "User-Agent": "rpd-entitlements/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.status, json.loads(resp.read().decode("utf-8"))
+
+
+def crypto_offer(code_raw: str, coin: str, level: int):
+    code = normalize_code(code_raw)
+    if not code.startswith("RPD") or len(code) != 13 or coin not in CRYPTO_ADDRESSES or level not in TIER_RUB:
+        return 400, {"ok": False, "error": "bad_params"}
+    amount, units = coin_amount(coin, level)
+    return 200, {"ok": True, "code": code, "coin": coin, "level": level,
+                 "address": CRYPTO_ADDRESSES[coin], "amount": amount, "units": units,
+                 "min_units": int(units * CRYPTO_RATE_TOLERANCE),
+                 "tier_rub": TIER_RUB[level], "days": CRYPTO_DAYS // 24 // 3600}
+
+
+def crypto_claim(code_raw: str, coin: str, txid: str, level: int):
+    """Verify one claimed transaction and extend (or start) the grant of the
+    claiming code. A transaction is used once; re-claiming it with the same
+    code just reports the current state."""
+    code = normalize_code(code_raw)
+    txid = (txid or "").strip()
+    if (not code.startswith("RPD") or len(code) != 13 or coin not in CRYPTO_ADDRESSES
+            or level not in TIER_RUB or not COIN_TXID_RE[coin].match(txid)):
+        return 400, {"ok": False, "error": "bad_params"}
+    sub_id = crypto_sub_id(code)
+    with _db_lock:
+        row = db().execute(
+            "SELECT code, coin, level FROM crypto_payments WHERE txid = ?", (txid.lower(),)
+        ).fetchone()
+    if row is not None:
+        if row[0] == code:
+            return 200, crypto_state(code, sub_id)
+        return 409, {"ok": False, "error": "already_used"}
+
+    _, units = coin_amount(coin, level)
+    min_units = int(units * CRYPTO_RATE_TOLERANCE)
+    status, paid, tx_time = {"ton": verify_ton, "btc": verify_btc}[coin](txid, min_units)
+    result = {"ok": status == "granted", "status": status, "coin": coin, "level": level}
+    if status != "granted":
+        if status in ("underpaid", "bad_destination"):
+            result["paid_units"] = paid
+            result["min_units"] = min_units
+        return 200 if status == "pending" else 409, result
+
+    now = int(time.time())
+    paid_at = max(tx_time, 0) or now
+    with _db_lock:
+        grant = db().execute(
+            "SELECT level, payments, next_pay, permanent FROM crypto_grants WHERE sub_id = ?",
+            (sub_id,)).fetchone()
+        if grant is None:
+            level_, payments, next_pay, permanent = level, 1, now + CRYPTO_DAYS, 0
+        else:
+            payments = int(grant[1]) + 1
+            level_ = level
+            # a renewal extends the running term, a late payment starts a new one
+            start = max(now, int(grant[2]))
+            next_pay = start + CRYPTO_DAYS
+            permanent = 1 if grant[3] or payments >= PAYMENTS_FOR_PERMANENT else 0
+        db().execute(
+            "INSERT INTO crypto_payments (txid, sub_id, code, coin, level, amount, paid_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (txid.lower(), sub_id, code, coin, level, str(paid), paid_at))
+        db().execute(
+            "INSERT OR REPLACE INTO crypto_grants (sub_id, code, level, payments, next_pay, permanent) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (sub_id, code, level_, payments, next_pay, permanent))
+        if permanent:
+            # same verdict the Boosty tenure table holds, so the peer and the
+            # token marker work unchanged
+            db().execute(
+                "INSERT OR REPLACE INTO tenure (sub_id, level, paid, next_pay, left_at, permanent) "
+                "VALUES (?, ?, ?, 0, 0, 1)", (sub_id, level_, PAYMENTS_FOR_PERMANENT))
+            db().execute(
+                "UPDATE crypto_grants SET next_pay = ? WHERE sub_id = ?",
+                (now + PERMANENT_TOKEN_S, sub_id))
+        db().commit()
+    bind_code(sub_id, code)
+    refresh_crypto_subs()
+    sys.stderr.write("crypto: %s %s level %d for %s (%d payment(s)%s)\n"
+                     % (coin, txid[:12], level, code, payments, ", permanent" if permanent else ""))
+    return 200, crypto_state(code, sub_id)
+
+
+def crypto_grant(sub_id: str):
+    with _db_lock:
+        row = db().execute(
+            "SELECT level, payments, next_pay, permanent FROM crypto_grants WHERE sub_id = ?",
+            (sub_id,)).fetchone()
+    return {"level": row[0], "payments": row[1], "next_pay": row[2], "permanent": bool(row[3])} if row else None
+
+
+def crypto_state(code: str, sub_id: str):
+    """The claim answer: the grant plus a token minted exactly like /check."""
+    grant = crypto_grant(sub_id)
+    if grant is None:
+        return {"ok": False, "status": "no_grant"}
+    out = {"ok": True, "status": "granted", "code": code, "level": grant["level"],
+           "payments": grant["payments"], "exp": grant["next_pay"],
+           "permanent": grant["permanent"]}
+    if grant["permanent"] or grant["next_pay"] > int(time.time()):
+        out["token"] = mint_token(sub_id, grant["next_pay"], grant["permanent"])
+    else:
+        out["ok"] = False
+        out["status"] = "expired"
+    return out
+
+
+CRYPTO_PAGE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remixed Dungeon - support with crypto</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;color:#222}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,select{font:inherit;padding:8px;width:100%;box-sizing:border-box}
+button{font:inherit;padding:10px 16px;margin-top:14px;cursor:pointer}
+.box{margin-top:16px;padding:12px;border:1px solid #bbb;border-radius:6px;word-break:break-all}
+.mono{font-family:ui-monospace,monospace}
+.ok{border-color:#3a3;background:#f3faf3}.bad{border-color:#c33;background:#fdf3f3}
+small{color:#555}
+</style></head><body>
+<h1>Support Remixed Dungeon with crypto</h1>
+<p>The game is free and open source. A payment buys the same supporter tier as a Boosty
+subscription for 30 days. A second payment from the same Player ID makes the tier permanent.</p>
+<label for="code">Player ID (shown in the game's settings)</label>
+<input id="code" class="mono" placeholder="RPD-XXXXX-XXXXX" autocapitalize="characters">
+<label for="level">Tier</label>
+<select id="level">
+<option value="1">Silver - 99 RUB</option>
+<option value="2">Gold - 249 RUB</option>
+<option value="3">Ruby - 499 RUB</option>
+<option value="4">Royal - 4999 RUB</option>
+</select>
+<label for="coin">Coin</label>
+<select id="coin"><option value="ton">TON</option><option value="btc">Bitcoin</option></select>
+<button id="offer">Show address and amount</button>
+<div id="pay" class="box" hidden>
+Send exactly <b id="amount"></b> <span id="coinname"></span> or more to
+<div id="address" class="mono"></div>
+<label for="txid">Then paste the transaction ID</label>
+<input id="txid" class="mono" placeholder="transaction hash">
+<button id="claim">Claim</button>
+</div>
+<div id="result" class="box" hidden></div>
+<small>Bitcoin payments count after 1 confirmation. The transaction is checked on a public
+block explorer; nothing is stored except its ID.</small>
+<script>
+const $=id=>document.getElementById(id);
+function show(node,text,ok){node.textContent=text;node.hidden=false;node.className="box "+(ok?"ok":"bad")}
+$("offer").onclick=async()=>{
+  const q=new URLSearchParams({code:$("code").value,coin:$("coin").value,level:$("level").value});
+  const r=await fetch("/rpd/entitlements/crypto/offer?"+q);const j=await r.json();
+  if(!j.ok){show($("result"),"Check the Player ID: it looks like RPD-XXXXX-XXXXX.",false);return}
+  $("amount").textContent=j.amount;$("coinname").textContent=j.coin.toUpperCase();
+  $("address").textContent=j.address;$("pay").hidden=false;$("result").hidden=true};
+$("claim").onclick=async()=>{
+  const b={code:$("code").value,coin:$("coin").value,level:$("level").value,txid:$("txid").value};
+  const r=await fetch("/rpd/entitlements/crypto/claim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+  const j=await r.json();
+  const msg={granted:"Done - your supporter tier is active. Open the game and press Check in the Player ID window.",
+    pending:"Not confirmed yet - try again in a few minutes.",
+    not_found:"Transaction not found. Check the ID, or wait a minute if you just sent it.",
+    underpaid:"This transaction carries less than the tier price.",
+    bad_destination:"This transaction did not go to the project's address.",
+    already_used:"This transaction was already used for another Player ID.",
+    expired:"Your term has ended.",bad_params:"Check the Player ID and the transaction ID."};
+  show($("result"),(j.permanent?"Permanent tier. ":"")+(msg[j.status]||j.status||"Error"),j.ok)};
+</script></body></html>
+"""
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "rpd-entitlements/1.0"
@@ -1295,7 +1666,24 @@ class Handler(BaseHTTPRequestHandler):
                              "vk_bindings": vk_binds})
             return
         if path == "/rpd/entitlements/ping":
-            self._json(200, {"ok": True, "vk_configured": bool(VK_TOKEN_SECRET)})
+            self._json(200, {"ok": True, "vk_configured": bool(VK_TOKEN_SECRET),
+                             "crypto": sorted(CRYPTO_ADDRESSES)})
+            return
+        if path == "/rpd/entitlements/crypto":
+            self._reply(200, CRYPTO_PAGE.encode("utf-8"))
+            return
+        if path == "/rpd/entitlements/crypto/offer":
+            try:
+                level = int(query.get("level", ["0"])[0])
+            except ValueError:
+                level = 0
+            try:
+                code, body = crypto_offer(query.get("code", [""])[0], query.get("coin", [""])[0], level)
+            except urllib.error.URLError as exc:
+                sys.stderr.write("crypto: rate read failed: %r\n" % (exc,))
+                self._json(502, {"ok": False, "error": "chain_unreachable"})
+                return
+            self._json(code, body)
             return
         if path == "/rpd/playerid/snapshot":
             query = urllib.parse.parse_qs(parsed.query)
@@ -1335,6 +1723,25 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/rpd/entitlements/revalidate":
             self._handle_revalidate(req)
+            return
+        if path == "/rpd/entitlements/crypto/claim":
+            if not is_primary():
+                # only the primary writes grants
+                try:
+                    status, body = forward_to_primary("/rpd/entitlements/crypto/claim", req)
+                    self._json(status, body)
+                except Exception as exc:
+                    sys.stderr.write("crypto: forward to primary failed: %r\n" % (exc,))
+                    self._json(502, {"ok": False, "error": "primary_unreachable"})
+                return
+            try:
+                status, body = crypto_claim(str(req.get("code", "")), str(req.get("coin", "")),
+                                            str(req.get("txid", "")), int(req.get("level", 0) or 0))
+            except urllib.error.URLError as exc:
+                sys.stderr.write("crypto: chain read failed: %r\n" % (exc,))
+                self._json(502, {"ok": False, "error": "chain_unreachable"})
+                return
+            self._json(status, body)
             return
         self._json(404, {"ok": False, "error": "not_found"})
 
