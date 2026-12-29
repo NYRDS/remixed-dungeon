@@ -521,6 +521,76 @@ def locale_list(store):
     return [r["code"] for r in store.q("SELECT code FROM locales ORDER BY code")]
 
 
+# Closely related locales, closest first. References from a related
+# language are usually more useful than an arbitrary one; English is the
+# source and is shown separately.
+CLOSE_LOCALES = {
+    "ru": ("uk", "be", "pl", "cs", "sr"),
+    "uk": ("ru", "be", "pl"),
+    "be": ("ru", "uk", "pl"),
+    "pl": ("cs", "uk", "ru", "be", "sr"),
+    "cs": ("pl", "sr", "uk", "ru"),
+    "sr": ("cs", "pl", "ru", "uk", "be"),
+    "es": ("es-rMX", "pt-rBR", "pt-rPT", "it", "fr", "ro"),
+    "es-rMX": ("es", "pt-rBR", "pt-rPT", "it", "fr", "ro"),
+    "pt-rBR": ("pt-rPT", "es", "es-rMX", "it", "fr", "ro"),
+    "pt-rPT": ("pt-rBR", "es", "es-rMX", "it", "fr", "ro"),
+    "it": ("es", "fr", "pt-rBR", "pt-rPT", "ro", "es-rMX"),
+    "fr": ("it", "es", "pt-rBR", "pt-rPT", "ro", "es-rMX"),
+    "ro": ("it", "es", "fr", "pt-rBR", "pt-rPT", "es-rMX"),
+    "de": ("nl", "nb"),
+    "nl": ("de", "nb"),
+    "nb": ("nl", "de"),
+    "in": ("ms",),
+    "ms": ("in",),
+    "tr": ("az", "ba"),
+    "az": ("tr", "ba"),
+    "ba": ("tr", "az"),
+    "ar": ("he",),
+    "he": ("ar",),
+    "hu": ("et",),
+    "et": ("hu",),
+    "la": ("it", "es", "fr", "ro"),
+    "zh-rCN": ("zh-rTW",),
+    "zh-rTW": ("zh-rCN",),
+}
+
+
+def close_locales(store, lang):
+    """Related locales for `lang` that exist on this store, closest first."""
+    have = set(locale_list(store))
+    return [c for c in CLOSE_LOCALES.get(lang, ()) if c in have and c != lang]
+
+
+def default_ref(store, lang, key=None):
+    """The reference locale suggested when the request names none: the
+    closest related locale that has a translation for `key` (when given), else
+    the first close locale, else ru (de for ru)."""
+    close = close_locales(store, lang)
+    if key:
+        for c in close:
+            if locale_text(store, c, key):
+                return c
+    if close:
+        return close[0]
+    have = set(locale_list(store))
+    for cand in (("ru" if lang != "ru" else "de"), "ru", "en"):
+        if cand in have and cand != lang:
+            return cand
+    return ""
+
+
+def close_ref_rows(store, lang, key=None):
+    """Close-language references for a unit: lang, text and unit status."""
+    rows = []
+    for rl in close_locales(store, lang):
+        txt = locale_text(store, rl, key) if key else None
+        st = ((get_unit(store, key, rl) or {}).get("status") or "missing") \
+            if key else None
+        rows.append({"lang": rl, "text": txt, "status": st})
+    return rows
+
+
 def locale_cats(store, lang):
     r = store.q1("SELECT plural_categories FROM locales WHERE code=?", lang)
     return set(json.loads(r["plural_categories"])) if r else set(nlg_keys.DEFAULT_CATEGORIES)
@@ -1488,6 +1558,8 @@ def do_suggest(store, params):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
     if store.q1("SELECT 1 FROM keys WHERE id=?", key) is None:
         raise ApiError(404, "no_key", f"unknown key {key}")
+    close = close_locales(store, lang)
+    rank = {c: i for i, c in enumerate(close)}
     refs = store.q(
         "SELECT u.lang, t.body AS text, v.status FROM units u"
         " JOIN variants v ON v.hash=u.accepted"
@@ -1495,6 +1567,11 @@ def do_suggest(store, params):
         " WHERE u.key=? AND u.lang!=? AND u.accepted IS NOT NULL"
         " ORDER BY CASE u.lang WHEN 'ru' THEN 0 WHEN 'en' THEN 1 ELSE 2 END,"
         " u.lang", key, lang)
+    refs = sorted(refs, key=lambda r: (
+        0 if r["lang"] in rank else 1,
+        rank.get(r["lang"], 0),
+        0 if r["lang"] == "ru" else 1 if r["lang"] == "en" else 2,
+        r["lang"]))
     en_row = store.q1(
         "SELECT t.body AS text FROM units u"
         " JOIN variants v ON v.hash=u.accepted"
@@ -1525,6 +1602,8 @@ def do_suggest(store, params):
                 glossary.append(dict(t))
     return {"key": key, "lang": lang,
             "references": [dict(r) for r in refs],
+            "close_languages": close,
+            "close_references": [dict(r) for r in refs if r["lang"] in rank],
             "same_source": [dict(r) for r in same],
             "pending": [dict(r) for r in pending],
             "glossary": glossary[:10]}
@@ -2434,7 +2513,8 @@ def do_work(store, params):
     key_filter = params.get("key", "").strip()
     limit = min(int(params.get("limit", PAGE_SIZE)), 200)
     offset = max(int(params.get("offset", 0)), 0)
-    refq = ref or "ru"
+    refq = ref or default_ref(store, lang) or "ru"
+    close = close_locales(store, lang)
     # EN is also over its surface limit -> not work (bd rfm2): the finding is
     # a warning and the queue splits it out (see work_over_budget)
     if over_budget:
@@ -2553,7 +2633,24 @@ def do_work(store, params):
                                      nlg_keys.agreement_base(r["key"]))
             item["en_explanation"] = agreement_source_note(store, lang, r["key"])
         out.append(item)
+    close_refs = {it["key"]: {} for it in out}
+    if close and out:
+        keys = [it["key"] for it in out]
+        qmarks = ",".join("?" for _ in keys)
+        lmarks = ",".join("?" for _ in close)
+        ref_rows = store.q(
+            "SELECT u.key AS key, u.lang AS lang, t.body AS text"
+            " FROM units u JOIN variants v ON v.hash=u.accepted"
+            " JOIN texts t ON t.hash=v.text_hash"
+            f" WHERE u.key IN ({qmarks}) AND u.lang IN ({lmarks})",
+            *keys, *close)
+        for rr in ref_rows:
+            close_refs.setdefault(rr["key"], {})[rr["lang"]] = rr["text"]
+    for it in out:
+        it["close_refs"] = close_refs.get(it["key"], {})
     return {"lang": lang, "status": status, "ref": ref or None,
+            "suggested_ref": refq,
+            "close_languages": close,
             "count": len(out), "total": total,
             "with_pending": with_pending_row["n"] if with_pending_row else 0,
             "pending_only": pending_filter,
@@ -2617,10 +2714,50 @@ def work_over_budget(store, lang, limit, offset, ref=None, include=None):
             "other_units_count": len(other)}
 
 
+FORM_FAMILIES = {"agreement_variant", "stored_form", "plural_family",
+                 "gender_token", "legacy_array"}
+WORK_STATUSES = ("accepted", "missing", "stale", "contested", "proposed")
+
+
+def _orphan_family(key, known_keys):
+    """The key family of a unit whose key has no row in `keys` - locale-only
+    stored forms, plural-family categories and agreement variants can predate
+    the keys row. Mirrors build_db/nlg_keys classification."""
+    if key.endswith("_Gender"):
+        return "gender_token"
+    if key.endswith(("_0", "_1", "_2")):
+        return "legacy_array"
+    if nlg_keys.STORED_FORM.match(key):
+        return "stored_form"
+    if re.match(r"^Nlg_[A-Za-z0-9]+_(?:zero|one|two|few|many|other)$", key):
+        return "plural_family"
+    if nlg_keys.agreement_suffix(key) and nlg_keys.agreement_base(key) in known_keys:
+        return "agreement_variant"
+    return "plain"
+
+
 def do_stats(store, params):
     """GET /api/stats - per-locale progress by family and status."""
     langs = locale_list(store)
     out = []
+    known_keys = {r["id"] for r in store.q("SELECT id FROM keys")}
+    placeholders = ",".join("?" * len(WORK_STATUSES))
+    fam_by_lang = {}
+    for row in store.q(
+            "SELECT u.lang AS lang, k.family AS family, count(*) AS n"
+            " FROM units u JOIN keys k ON k.id=u.key"
+            f" WHERE u.status IN ({placeholders})"
+            " GROUP BY u.lang, k.family", *WORK_STATUSES):
+        fam_by_lang.setdefault(row["lang"], {})[row["family"]] = row["n"]
+    # units whose key has no keys row (older locale-only NLG form keys)
+    for row in store.q(
+            "SELECT u.lang AS lang, u.key AS key, count(*) AS n"
+            " FROM units u LEFT JOIN keys k ON k.id=u.key"
+            f" WHERE k.id IS NULL AND u.status IN ({placeholders})"
+            " GROUP BY u.lang, u.key", *WORK_STATUSES):
+        fam = _orphan_family(row["key"], known_keys)
+        bucket = fam_by_lang.setdefault(row["lang"], {})
+        bucket[fam] = bucket.get(fam, 0) + row["n"]
     for lang in langs:
         r = store.q1("SELECT"
                      " count(*) AS total,"
@@ -2628,14 +2765,35 @@ def do_stats(store, params):
                      " sum(status='missing') AS missing,"
                      " sum(status='stale') AS stale,"
                      " sum(status='contested') AS contested,"
-                     " sum(status='covered') AS covered"
+                     " sum(status='covered') AS covered,"
+                     " sum(status='absent') AS absent,"
+                     " sum(status='generated') AS generated"
                      " FROM units WHERE lang=?", lang)
         fam = store.q("SELECT k.family AS f, count(*) AS n FROM units u"
                       " JOIN keys k ON k.id=u.key WHERE u.lang=? AND u.status='missing'"
                       " GROUP BY k.family", lang)
-        out.append({"locale": lang, "total": r["total"], "accepted": r["accepted"],
+        # A unit that is absent (key not in the EN source), generated (a form
+        # produced automatically) or covered (the base serves for this locale)
+        # is not translation work. Keep it in `total`, but leave it out of the
+        # work units and the done denominator: otherwise English (the source
+        # language) reports 75% instead of 100%.
+        absent = r["absent"] or 0
+        generated = r["generated"] or 0
+        covered = r["covered"] or 0
+        work = max((r["total"] or 0) - absent - generated - covered, 0)
+        accepted = r["accepted"] or 0
+        done = int(100 * accepted / work) if work else 0
+        # Per-language work units split into base strings and grammatical
+        # forms (stored forms, agreement variants, generated families).
+        form = sum(n for f, n in fam_by_lang.get(lang, {}).items()
+                   if f in FORM_FAMILIES)
+        form = min(form, work)
+        base = work - form
+        out.append({"locale": lang, "total": r["total"], "accepted": accepted,
                     "missing": r["missing"], "stale": r["stale"],
-                    "contested": r["contested"], "covered": r["covered"],
+                    "contested": r["contested"], "covered": covered,
+                    "absent": absent, "generated": generated,
+                    "work": work, "base": base, "form": form, "done": done,
                     "missing_by_family": {x["f"]: x["n"] for x in fam}})
     return {"locales": out}
 
@@ -3173,12 +3331,12 @@ def page_index(store, params):
     rows = do_stats(store, params)["locales"]
     tr = ""
     for r in rows:
-        total = max(r["total"], 1)
-        pct = int(100 * (r["accepted"] or 0) / total)
+        pct = r["done"]
         langs = store.q1("SELECT name FROM locales WHERE code=?", r["locale"])
         tr += (f"<tr><td><a href=/lang/{r['locale']}><code>{r['locale']}</code> "
                f"<span class=dim>{esc(langs['name'])}</span></a></td>"
-               f"<td>{r['total']}</td><td class=ok>{r['accepted']}</td>"
+               f"<td>{r['work']}</td><td>{r['base']}</td><td>{r['form']}</td>"
+               f"<td class=ok>{r['accepted']}</td>"
                f"<td class=err>{r['missing']}</td>"
                f"<td class=warn>{r['stale']}</td><td>{r['contested']}</td>"
                f"<td>{pct}%</td></tr>")
@@ -3186,9 +3344,13 @@ def page_index(store, params):
     body = (f"<p>The translation workspace of the game strings "
             f"({nkeys} keys, {len(rows)} locales). The site is the source of "
             f"truth; git receives the accepted state through the exporter.</p>"
-            f"<table><tr><th>locale</th><th>units</th><th>accepted</th>"
-            f"<th>missing</th><th>stale</th><th>contested</th><th>done</th></tr>{tr}</table>"
-            f"<p class=dim>units = keys x locales (including generated and covered); "
+            f"<table><tr><th>locale</th><th>units</th><th>base</th><th>form</th>"
+            f"<th>accepted</th><th>missing</th><th>stale</th><th>contested</th>"
+            f"<th>done</th></tr>{tr}</table>"
+            f"<p class=dim>units = work units for this locale (accepted + missing + "
+            f"stale + contested + proposed; absent, generated and covered units are "
+            f"not work); base = plain/template strings, form = grammatical forms "
+            f"(stored forms, agreement variants, generated families); "
             f"done = accepted / units.</p>"
             f"<p class=dim>Start at your language's dashboard - every "
             f"dashboard opens its own work queues.</p>")
@@ -3225,9 +3387,11 @@ def page_lang(store, lang, params):
                    'non-speaker should not guess: agreement variants, stored '
                    'forms)</span></li>' % lang)
     body = f"""
-<p>{esc(cats['name'])} - units {r['total']}, <span class=ok>accepted {r['accepted']}</span>,
+<p>{esc(cats['name'])} - units {r['work']} (base {r['base']}, form {r['form']}),
+<span class=ok>accepted {r['accepted']}</span>,
 <span class=err>missing {r['missing']}</span>, <span class=warn>stale {r['stale']}</span>,
-contested {r['contested']}, <span class=dim>covered {r.get('covered') or 0}</span>.</p>
+contested {r['contested']}, <span class=dim>covered {r.get('covered') or 0}</span>,
+done {r['done']}%.</p>
 <ul class=queue>
 <li><a href=/work?lang={lang}&status=missing>work queue: missing</a></li>
 <li><a href=/work?lang={lang}&status=missing&quick=1>quick translate: short plain strings</a>
@@ -3259,13 +3423,15 @@ def quick_skip_list(params):
 
 
 def quick_ref(store, lang, params):
-    """The reference locale for quick mode (not the working locale)."""
+    """The reference locale for quick mode (not the working locale);
+    without an explicit ref, the closest related language is suggested."""
     ref = (params.get("ref") or "").split(",")[0].strip()
+    have = locale_list(store)
     if not ref:
-        ref = "ru" if lang != "ru" else "de"
-    if ref == lang or ref not in locale_list(store):
-        ref = "ru" if lang != "ru" else "de"
-    return ref if ref != lang and ref in locale_list(store) else ""
+        ref = default_ref(store, lang) or ("ru" if lang != "ru" else "de")
+    if ref == lang or ref not in have:
+        ref = default_ref(store, lang) or ("ru" if lang != "ru" else "de")
+    return ref if ref != lang and ref in have else ""
 
 
 def quick_queue(store, params):
@@ -3347,14 +3513,19 @@ def page_work_quick(store, params, ident=None):
     lang = params.get("lang") or "ru"
     if lang not in locale_list(store):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
+    explicit_ref = (params.get("ref") or "").split(",")[0].strip()
     ref = quick_ref(store, lang, params)
     filters = work_quick_filters(params)
     filters["lang"] = lang
     filters.setdefault("status", "missing")
-    if ref:
+    if explicit_ref and ref:
         filters["ref"] = ref
     total, row, _ = quick_queue(store, params)
     unit_key = (params.get("unit") or "").strip()
+    if not explicit_ref:
+        kk = unit_key or (row["key"] if row is not None else None)
+        if kk:
+            ref = default_ref(store, lang, kk) or ref
     info = quick_unit_info(store, unit_key, lang, ref) if unit_key else None
     if info is None and row is not None:
         info = quick_unit_info(store, row["key"], lang, ref)
@@ -3479,6 +3650,17 @@ def page_work_quick(store, params, ident=None):
         else:
             ref_row = (f"<tr><th>reference: {esc(ref)}</th>"
                        f"<td><span class=dim>(missing in {esc(ref)})</span></td></tr>")
+    close_rows = close_ref_rows(store, lang, info["key"])
+    close_note = ""
+    if close_rows:
+        links = []
+        for cr in close_rows:
+            st = cr["status"] or "missing"
+            note = "" if st == "accepted" else f' <span class=dim>[{esc(st)}]</span>'
+            links.append(
+                f"<a href='/unit?key={quote(info['key'])}&lang={quote(lang)}"
+                f"&ref={quote(cr['lang'])}'>{esc(cr['lang'])}</a>{note}")
+        close_note = ("<p class=dim>close languages: " + " · ".join(links) + "</p>")
     unit_q = f"key={quote(info['key'])}&lang={quote(lang)}"
     if ref:
         unit_q += f"&ref={quote(ref)}"
@@ -3497,6 +3679,7 @@ queue.</p>
 <tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc(info['en'])}</span></td></tr>
 {ref_row}
 </table>
+{close_note}
 <p class=dim><a href="{unit_url}">full unit page</a> (usage, pictures,
 history){skip_link}</p>
 {preview_html}{submit_html}
@@ -3522,7 +3705,8 @@ def page_work(store, params, ident=None):
     if params.get("quick") in ("1", "true"):
         return page_work_quick(store, params, ident)
     data = do_work(store, dict(params, lang=lang))
-    ref = data.get("ref") or (params.get("ref") or "ru")
+    ref = data.get("ref") or data.get("suggested_ref") or \
+        params.get("ref") or default_ref(store, lang) or "ru"
     over_budget = params.get("over_budget") in ("1", "true")
     rows = ""
     ref_attr = ((" class=loc-text" if ref in RTL_LOCALES else "")
@@ -3595,7 +3779,18 @@ def page_work(store, params, ident=None):
         pending_note = (f" <a class=dim href={pnq}>{data['with_pending']} of "
                         f"them already have a pending proposal</a> - check it "
                         f"before doing the same work")
-    return page("Work queue", filters + quick_link + include_note + page_nav +
+    close_note = ""
+    close = data.get("close_languages") or []
+    if close and not params.get("ref"):
+        parts = []
+        for cl in close:
+            qp = dict(params, ref=cl)
+            qp.pop("offset", None)
+            parts.append(f"<a href='/work?{urllib.parse.urlencode(qp)}'>"
+                         f"{esc(cl)}</a>")
+        close_note = "<p class=dim>close languages: " + " · ".join(parts) + "</p>"
+    return page("Work queue", filters + quick_link + include_note + close_note +
+                page_nav +
                 f"<table><tr><th>key</th><th>English</th><th>{esc(ref)}</th><th>state</th></tr>{rows}</table>"
                 f"<p class=dim>{shown} units{(' - page ' + str(data.get('offset', 0) // max(data.get('limit', 1), 1) + 1)) if total > data['count'] else ''} - take them one by one through the unit page.{pending_note}</p>"
                 + page_nav, lang=lang)
@@ -3821,8 +4016,10 @@ def page_unit(store, params, ident):
                       f"<code>{esc(en_raw)}</code> - it renders as the base's "
                       f"text below)</span>")
 
-    # reference language block (any locale; several at once: ref=ru,de)
-    refs = [r for r in (ref or ("ru" if lang != "ru" else "de")).split(",") if r]
+    # reference language block (any locale; several at once: ref=ru,de);
+    # without an explicit ref, the closest related language is suggested
+    ref = ref or default_ref(store, lang, key)
+    refs = [r for r in (ref or "ru").split(",") if r]
     ref_blocks = ""
     for rl in refs:
         if rl == lang or rl not in locale_list(store):
@@ -3837,6 +4034,17 @@ def page_unit(store, params, ident):
         shown = (f'<span{lang_attr(rl)}>{esc(rt)}</span>' if rt else '(missing)')
         ref_blocks += (f"<tr><td><a href='?key={quote(key)}&lang={lang}&ref={rl}'>{rl}</a>"
                        f"{warn}</td><td{rtl_cls}>{shown}</td></tr>")
+    close_rows = close_ref_rows(store, lang, key)
+    close_suggest = ""
+    if close_rows:
+        links = []
+        for cr in close_rows:
+            st = cr["status"] or "missing"
+            note = "" if st == "accepted" else f' <span class=dim>[{esc(st)}]</span>'
+            links.append(
+                f"<a href='?key={quote(key)}&lang={quote(lang)}&ref={quote(cr['lang'])}'>"
+                f"{esc(cr['lang'])}</a>{note}")
+        close_suggest = ("<p class=dim>close languages: " + " · ".join(links) + "</p>")
 
     # layer 1: usage (sites, context, the conventions behind dynamic keys)
     usage_html, usage_n = usage_block(store, key)
@@ -4219,6 +4427,7 @@ the Submit button appears below.
 <tr><th>en (source)</th><td><span class=en lang=en dir=ltr>{esc(en_text or ('no such data in English - the language does not read gender' if fam == 'gender_token' else '(empty in git - blocked_by_source)'))}</span>{alias_note}{agreement_html}</td></tr>
 {ref_blocks}
 </table>
+{close_suggest}
 <h2>usage in the game{f' ({usage_n})' if usage_n else ''}</h2>
 {entity_picture(store, key)}<ul class=usage>{usage_html}</ul>
 {shots_html}
@@ -5458,8 +5667,10 @@ Propose, compare, vote; the accepted state is exported to the game repo.
 
 ## Agent loop (the 10-minute version)
 
-1. GET /api/work?lang=<your locale>&status=missing&limit=50 (add `ref=ru`
-   for the pivot "present in Russian, missing here"). Each unit carries
+1. GET /api/work?lang=<your locale>&status=missing&limit=50 (the reference
+   defaults to the closest related language; add `ref=ru` for the pivot
+   "present in Russian, missing here"; `close_languages`/`close_refs`
+   suggest related references). Each unit carries
    `pending`: how many proposals already wait for it - do not duplicate that
    work (or filter with `pending=1` to review what waits).
 2. GET /api/unit?key=<key>&lang=<locale> - source text, reference language,
@@ -5516,8 +5727,10 @@ the person-conjugating languages) - the rest are covered.
   accepted texts and API proposals in both the locale text and the English
   source; fuzzy=1 tolerates one-character typos per word.
 - GET /api/suggest?key=&lang= - grounded translation-memory hints for one
-  unit: sibling-locale references (ru first), same-source keys, pending
-  proposals and glossary matches; an unknown key returns 404 no_key.
+  unit: sibling-locale references (close languages first, then ru and en;
+  `close_languages` / `close_references` name the related ones), same-source
+  keys, pending proposals and glossary matches; an unknown key returns 404
+  no_key.
 - GET /api/leaderboard - identities by karma. GET /api/identity_view - who
   am I + recent identities. GET /api/my[&since=<event id>] - my work: every
   variant I proposed with its fate (waiting / accepted / rejected + reason /
@@ -5879,7 +6092,7 @@ def do_unit_api(store, params):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
     u = get_unit(store, key, lang)
     en_u = get_en_unit(store, key)
-    ref = params.get("ref", "ru")
+    ref_param = params.get("ref") or default_ref(store, lang, key) or "ru"
     wf = width_fn_for(store)
     en_text = unit_en_text(store, key)
     en_raw = en_text_raw(store, key)
@@ -5998,7 +6211,9 @@ def do_unit_api(store, params):
                "history": len(store.q("SELECT hash FROM variants WHERE key=? AND lang='en'", key))},
         "ref": {rl: {"text": locale_text(store, rl, key),
                      "status": (get_unit(store, key, rl) or {"status": "missing"})["status"]}
-                for rl in params.get("ref", "ru").split(",") if rl in locale_list(store)},
+                for rl in ref_param.split(",") if rl in locale_list(store)},
+        "close_languages": close_locales(store, lang),
+        "close_refs": close_ref_rows(store, lang, key),
         "accepted": {"hash": u["accepted"], "text": locale_text(store, lang, key)} if u else None,
         "variants": variants,
         "usage": [dict(x) for x in usage],

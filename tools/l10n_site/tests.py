@@ -298,6 +298,21 @@ def main():
         check("stats 4 locales", st == 200 and len(stats["locales"]) == 4)
         ru = next(x for x in stats["locales"] if x["locale"] == "ru")
         check("ru accepted >= 3", ru["accepted"] >= 3, ru)
+        en = next(x for x in stats["locales"] if x["locale"] == "en")
+        check("en done 100% (source language, non-work units excluded)",
+              en["done"] == 100 and en["work"] == en["accepted"], en)
+        de0 = next(x for x in stats["locales"] if x["locale"] == "de")
+        check("done excludes absent/generated/covered from the denominator",
+              de0["generated"] >= 1
+              and de0["work"] == de0["total"] - de0["absent"]
+              - de0["generated"] - de0["covered"]
+              and de0["work"] < de0["total"]
+              and de0["done"] == int(100 * de0["accepted"] / de0["work"]), de0)
+        check("base + form = per-locale work units",
+              all(x["base"] + x["form"] == x["work"] and x["work"] <= x["total"]
+                  for x in stats["locales"]), stats["locales"])
+        check("form units counted (stored forms in the fixture)",
+              de0["form"] >= 1 and en["base"] >= 1, de0)
 
         st, hd, body = get(port, "/api/unit", {"key": "Char_Hit", "lang": "de"})
         u = json.loads(body)
@@ -306,6 +321,9 @@ def main():
         check("unit en source", u["en"]["text"] == "{0} hit {1:obj}")
         check("unit budget", u["budget"]["limit"] is not None)
         check("unit usage from git history", u["history"]["variants"] >= 1)
+        check("unit: close-language suggestion fields",
+              isinstance(u.get("close_languages"), list)
+              and isinstance(u.get("close_refs"), list), u.keys())
 
         # ---- usage index (snap-843): sync, context, conventions, links ----
         st, _, body = get(port, "/api/unit", {"key": "AC_Kick", "lang": "de"})
@@ -907,6 +925,9 @@ def main():
               st == 200 and any(r["lang"] == "ru" for r in sg["references"])
               and any(r["lang"] == "en" for r in sg["references"]),
               json.dumps(sg)[:300])
+        check("assist: /api/suggest exposes close-language references",
+              isinstance(sg.get("close_languages"), list)
+              and isinstance(sg.get("close_references"), list), json.dumps(sg)[:300])
         st, _, body = get(port, "/api/suggest", {"key": "NoSuch_Key_123",
                                                  "lang": "de"})
         check("assist: /api/suggest unknown key is 404 no_key",
@@ -936,6 +957,11 @@ def main():
         w2 = json.loads(body)
         check("pivot: present in ru, missing in de",
               all("Sample_Plain" != x["key"] for x in w2["units"]))
+        check("work: close-language reference fields",
+              isinstance(w.get("close_languages"), list)
+              and w.get("suggested_ref")
+              and all(isinstance(x.get("close_refs"), dict) for x in w["units"]),
+              json.dumps({k: w.get(k) for k in ("suggested_ref", "close_languages")}))
 
         # comments
         st, _, body = get(port, "/api/comment", {
@@ -1820,7 +1846,9 @@ def main():
               and "22 languages" not in help_body
               and "{key_count}" not in help_body)
         check("content: home stats legend and mobile layout polish",
-              "units = keys x locales" in home_body
+              "units = work units for this locale" in home_body
+              and "base = plain/template strings" in home_body
+              and "<th>base</th><th>form</th>" in home_body
               and "22 locales" not in home_body
               and "white-space:nowrap" in home_body
               and "table.stack.loc td{display:inline-block" in home_body
