@@ -46,7 +46,6 @@
     <string name="SummonDeathling_Info">Maglilikha ng undead na alalay. Ang kalusugan at pinsala ng alalay ay lumalakas habang konektado sa antas ng bayani. \n\n Limitasyon sa Paglikha: {0} (+1 bawat Nibel ng Mahika)</string>
     <string name="SummonDeathling_Name">Lumikha ng Patay</string>
     <string name="TomeOfKnowledge_Name">Aklat ng Kaalaman </string>
-    <string name="Viscosity_Txt">{0} ng lagkit</string>
     <string name="WindGust_Info">Maglilikha ng isang ihip ng hangin, na magtutulak sa karakter papalayo.</string>
     <string name="WindGust_Name">Ihip ng Hangin</string>
     <string name="WndMovieTheatre_No">Alis</string>
