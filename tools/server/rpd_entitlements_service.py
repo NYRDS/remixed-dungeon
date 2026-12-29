@@ -43,16 +43,16 @@ poller runs every ~30min over GET /v1/dialog/ (owner token too; only the
 last message of each dialog is scanned - if a code got buried under replies,
 the player re-sends it as a fresh message).
 
-Permanent tier (Mike ruling 2026-12-23): two full months of subscription
-without a refund make the supporter level permanent. Boosty exposes no
-payment history, so the primary counts COMPLETED paid periods off the
-subscriber snapshot (table `tenure`): a period is banked when the next
-charge goes through (the sub is still active and nextPayTime moved past it)
-or when the sub is first seen inactive at or after the end of the period it
-paid for. A sub that disappears BEFORE that end (refund or mid-period pull)
-never gets that period. Banked months travel to the peer inside the signed
-snapshot, and a permanent token carries a `|p` marker in its signed payload,
-so it survives the subscription going away.
+Permanent tier (Mike ruling 2026-12-29): two payments make the supporter
+tier permanent. Boosty exposes no payment history, so the primary counts
+payments off the subscriber snapshot (table `tenure`): the first sighting of
+an active subscriber is their first payment, every later observed charge
+(nextPayTime moved forward) is another one, including the payment a
+returning subscriber makes after a gap. A subscriber seen with only one
+payment who then disappears has one payment, however long we wait. The count
+travels to the peer inside the signed snapshot, and a permanent token
+carries a `|p` marker in its signed payload, so it survives the
+subscription going away.
 
 The subscriber read side is shape-tolerant and was only ever probed with an
 empty list: the first real entry is logged once so the field names and the
@@ -104,9 +104,9 @@ LEVEL_MAP = {
 
 BIND_CAP = 3
 
-# two completed, non-refunded monthly periods -> the level is permanent
-FULL_MONTHS_FOR_PERMANENT = 2
-MONTH_S = 30 * 24 * 3600  # only to split a nextPayTime jump into months
+# two payments -> the level is permanent
+PAYMENTS_FOR_PERMANENT = 2
+MONTH_S = 30 * 24 * 3600  # only to split a nextPayTime jump into payments
 PERMANENT_TOKEN_S = 10 * 365 * 24 * 3600
 # Non-active statuses that still describe a paid, not yet ended period (the
 # subscriber switched off renewal but keeps access until nextPayTime). The
@@ -257,7 +257,7 @@ def snapshot_update():
     return len(fresh)
 
 
-# --- subscription tenure (completed paid months -> permanent tier) ----------
+# --- subscription tenure (payments -> permanent tier) --------------------------
 
 _sub_shape_logged = [False]
 TENURE_COLUMNS = "sub_id, level, paid, next_pay, left_at, permanent"
@@ -266,7 +266,7 @@ TENURE_COLUMNS = "sub_id, level, paid, next_pay, left_at, permanent"
 def update_tenure(fresh, now):
     """Primary only: fold one snapshot into the `tenure` table. Every sub
     ever seen is re-evaluated, including ones that dropped out of the list -
-    their last open period counts once it is observed over."""
+    leaving never changes the payment count."""
     with _db_lock:
         rows = tenure_rows()
         for sub_id in set(rows) | set(fresh):
@@ -277,7 +277,10 @@ def update_tenure(fresh, now):
             if row is None:
                 if not listed:
                     continue
-                row = {"level": entry["level"], "paid": 0, "next_pay": 0,
+                # the first sighting of an active subscriber is a payment
+                first = 1 if active and entry["next_pay"] else 0
+                row = {"level": entry["level"], "paid": first,
+                       "next_pay": entry["next_pay"] if first else 0,
                        "left_at": 0, "permanent": 0}
             paid = row["paid"]
             next_pay = row["next_pay"]
@@ -286,29 +289,27 @@ def update_tenure(fresh, now):
 
             if active:
                 charge = entry["next_pay"]
-                if next_pay and not left_at and charge > next_pay:
-                    # the next charge went through: the period(s) it closed
-                    # are paid and were not refunded (a returning subscriber
-                    # starts a fresh count - the gap was not paid)
-                    months = max(1, int(round((charge - next_pay) / float(MONTH_S))))
-                    paid += months
+                if charge and charge > next_pay:
+                    if next_pay and not left_at:
+                        # a renewal: one payment per month the charge covers
+                        paid += max(1, int(round((charge - next_pay) / float(MONTH_S))))
+                    else:
+                        # first charge seen for this subscriber, or the payment
+                        # a returning subscriber made after a gap
+                        paid += 1
                 left_at = 0
                 if charge:
                     next_pay = charge
             elif listed and entry["status"] in PAID_THROUGH_STATUSES and next_pay and now < next_pay:
                 pass  # switched off renewal, access runs to next_pay: wait
             else:
-                if next_pay and not left_at:
+                if not left_at:
                     left_at = now  # first time seen away from the subscription
-                if next_pay and left_at >= next_pay:
-                    # the period it paid for ran its full course
-                    paid += 1
-                    next_pay = 0
 
-            permanent = 1 if row["permanent"] or paid >= FULL_MONTHS_FOR_PERMANENT else 0
+            permanent = 1 if row["permanent"] or paid >= PAYMENTS_FOR_PERMANENT else 0
             if permanent and not row["permanent"]:
                 sys.stderr.write("tenure: sub %s earned a permanent tier "
-                                 "(%d paid month(s), level %d)\n" % (sub_id, paid, level))
+                                 "(%d payment(s), level %d)\n" % (sub_id, paid, level))
             db().execute(
                 "INSERT OR REPLACE INTO tenure (%s) VALUES (?, ?, ?, ?, ?, ?)"
                 % TENURE_COLUMNS,
@@ -806,7 +807,7 @@ def apply_peer_permanence(perm):
         db().execute(
             "INSERT OR REPLACE INTO tenure (sub_id, level, paid, next_pay, left_at, permanent) "
             "VALUES (?, ?, ?, 0, 0, 1)",
-            (str(sub_id), int(level), FULL_MONTHS_FOR_PERMANENT),
+            (str(sub_id), int(level), PAYMENTS_FOR_PERMANENT),
         )
 
 

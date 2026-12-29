@@ -91,53 +91,49 @@ expect(svc.check_token("v1.424242.4102444800.x") is None, "a VK-shaped token is 
 expect(svc.check_token("v1.b424242.1." + svc.mint_token(SUB, 1).split(".")[3]) is None,
        "an expired token is refused")
 
-# --- one paid month, still subscribed: time-boxed ---------------------------
+# --- one payment, still subscribed: time-boxed --------------------------------
 
 reset()
 observe(T0, {SUB: sub(3, "active", T0 + MONTH)})
-expect(tenure()["paid"] == 0 and tenure()["next_pay"] == T0 + MONTH, "first sight: nothing banked yet")
+expect(tenure()["paid"] == 1 and tenure()["next_pay"] == T0 + MONTH, "first sight: the first payment is counted")
+expect(entitlement() == (3, False, T0 + MONTH), "one payment: still time-boxed")
+
+# --- the second payment makes the whole tier permanent ------------------------
 observe(T0 + MONTH, {SUB: sub(3, "active", T0 + 2 * MONTH)})
-expect(tenure()["paid"] == 1 and not tenure()["permanent"], "second charge banks month 1")
-expect(entitlement() == (3, False, T0 + 2 * MONTH), "still time-boxed until the next charge")
-
-# --- month 2 runs out, subscription simply ends: permanent ------------------
-
-observe(T0 + 2 * MONTH + 3600, {})  # gone from the list after the period ended
 row = tenure()
-expect(row["paid"] == 2 and row["permanent"] == 1, "lapse after a completed period banks month 2 -> permanent")
+expect(row["paid"] == 2 and row["permanent"] == 1, "second charge -> permanent")
+expect(entitlement() == (3, True, T0 + 2 * MONTH), "permanent while still subscribed keeps its level")
+observe(T0 + 2 * MONTH + 3600, {})  # gone from the list later
 expect(entitlement() == (3, True, 0), "permanent tier survives the subscription ending")
 expect(svc.check_token("v1.b" + SUB + ".1800000000.x") is None, "garbage still refused")
 perm_token = svc.mint_token(SUB, int(time.time()) + svc.PERMANENT_TOKEN_S, True)
 checked = svc.check_token(perm_token)
 expect(checked is not None and checked[2:] == (3, True), "permanent token verifies with the stored level")
 
-# --- refund / early pull: the open period never counts ----------------------
+# --- one payment, then gone: never permanent ----------------------------------
 
 reset()
 observe(T0, {SUB: sub(2, "active", T0 + MONTH)})
-observe(T0 + MONTH, {SUB: sub(2, "active", T0 + 2 * MONTH)})
-observe(T0 + MONTH + DAY, {})  # pulls the money back on day 31, long before day 60
-for later in (T0 + MONTH + 10 * DAY, T0 + 2 * MONTH + 3600, T0 + 6 * MONTH):
-    observe(later, {})
+observe(T0 + 10 * DAY, {})  # a refund or an early pull, long before the next charge
+for later in (T0 + 2 * DAY, T0 + 2 * MONTH, T0 + 6 * MONTH):
+    observe(T0 + 10 * DAY + later, {})
 row = tenure()
-expect(row["paid"] == 1 and not row["permanent"] and row["left_at"] == T0 + MONTH + DAY,
-       "leaving before the paid period ends never banks it, however long we wait")
+expect(row["paid"] == 1 and not row["permanent"], "one payment and gone: one payment, however long we wait")
 expect(entitlement() is None, "no entitlement without an active subscription")
 
-# --- a returning subscriber does not get the gap for free -------------------
+# --- a returning subscriber's new payment counts, the gap does not -----------
 
 observe(T0 + 6 * MONTH, {SUB: sub(2, "active", T0 + 7 * MONTH)})
-expect(tenure()["paid"] == 1 and tenure()["left_at"] == 0, "returning after a gap: gap months not counted")
-observe(T0 + 7 * MONTH, {SUB: sub(2, "active", T0 + 8 * MONTH)})
 row = tenure()
-expect(row["paid"] == 2 and row["permanent"] == 1, "one more completed month after the return -> permanent")
+expect(row["paid"] == 2 and row["permanent"] == 1 and row["left_at"] == 0,
+       "the payment made after the gap is the second one -> permanent")
 
 # --- jump of several months in one observation ------------------------------
 
 reset()
 observe(T0, {SUB: sub(1, "active", T0 + MONTH)})
 observe(T0 + 3 * MONTH, {SUB: sub(1, "active", T0 + 4 * MONTH)})
-expect(tenure()["paid"] == 3 and tenure()["permanent"], "a 3-month nextPayTime jump banks 3 months")
+expect(tenure()["paid"] == 4, "first payment + a 3-month nextPayTime jump = 4 payments")
 
 # --- bindings: check + verify ------------------------------------------------
 
