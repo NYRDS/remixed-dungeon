@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="Abilities_Default">Mestre</string>
     <string name="AmokBuff_Name">Loucura</string>
@@ -6,12 +5,12 @@
     <string name="AmuletScene_Stay">Eu não acabei ainda</string>
     <string name="AmuletScene_Txt">Você finalmente segurou em suas mãos o Amuleto de Yendor. Usando o seu poder, você pode dominar o mundo ou trazer paz e prosperidade para as pessoas ou o que quiser. De qualquer forma, sua vida vai mudar para sempre e este jogo vai terminar aqui. Ou você pode continuar um mero mortal um pouco mais.</string>
     <string name="Amulet_ACEnd">FIM DO JOGO</string>
-    <string name="Amulet_Info">O Amuleto de Yendor é o mais poderoso artefato conhecido de origem desconhecida. Diz-se que o amuleto é capaz de cumprir qualquer desejo se a força de vontade do seu dono é forte o suficiente para \"convencer\" a fazê-lo.</string>
+    <string name="Amulet_Info">O Amuleto de Yendor é o mais poderoso artefato conhecido de origem desconhecida. Diz-se que o amuleto é capaz de cumprir qualquer desejo se a força de vontade do seu dono é forte o suficiente para \&quot;convencer\&quot; a fazê-lo.</string>
     <string name="Amulet_Name">Amuleto de Yendor</string>
     <string name="Ankh_Info">O antigo símbolo da imortalidade concede uma capacidade de voltar à vida após a morte. Após a ressurreição todos os itens não equipados são perdidos.</string>
     <string name="Ankh_Name">Ankh</string>
     <string name="ArmorKit_ACAplly">APLICAR</string>
-    <string name="ArmorKit_Info">Usando este kit de pequenas ferramentas e materiais qualquer um pode transformar qualquer armadura em uma \"Armadura Épica\", que irá manter todas as propriedades da armadura original e também irá fornecer seu portador uma habilidade especial conforme sua classe. Nenhuma habilidade em costura, trabalho do couro ou de ferreiro são necessárias.</string>
+    <string name="ArmorKit_Info">Usando este kit de pequenas ferramentas e materiais qualquer um pode transformar qualquer armadura em uma \&quot;Armadura Épica\&quot;, que irá manter todas as propriedades da armadura original e também irá fornecer seu portador uma habilidade especial conforme sua classe. Nenhuma habilidade em costura, trabalho do couro ou de ferreiro são necessárias.</string>
     <string name="ArmorKit_Name">kit armadura</string>
     <string name="ArmorKit_SelectArmor">Selecione uma armadura para atualizar</string>
     <string name="Backpack_Name">mochila</string>
@@ -154,6 +153,7 @@
     <string name="Pickaxe_Info">Esta é uma ferramenta grande e resistente para quebrar rochas. Provavelmente isto pode ser usado como uma arma.</string>
     <string name="Pickaxe_Name">picareta</string>
     <string name="Pickaxe_NoVein">Não há nenhum veio de ouro escuro perto de você para minerar</string>
+    <string name="PlagueDoctorQuest_3_2_Epilogue">*Atira a cabeça para trás e solta uma gargalhada estridente, o som ecoando pelo seu laboratório húmido* Magnífico! Um _Cavaleiro da Morte_, diante de nós! O poder que emana do seu ser… inebriante! *Vira-se para ti, com os olhos a brilhar com uma intensidade febril* E para ti, uma recompensa digna do teu valor: uma _Poção de Força_! Que ela te conceda o poder de derrotar qualquer inimigo! Agora… vamos examinar o nosso sujeito. A sua própria essência guarda segredos que podem reescrever as próprias leis da vida! *Aproxima-se do _Cavaleiro da Morte_ com um sorriso maníaco, brandindo um frasco de líquido verde borbulhante*</string>
     <string name="PoisonBuff_Name">Envenenado</string>
     <string name="Poison_Death">Você morreu envenenado...</string>
     <string name="PotionBelt_Name">cinto de poções </string>
@@ -301,6 +301,7 @@
     <string name="town_deco_chest_name">Baú</string>
     <string name="town_deco_potions_name">Poções</string>
     <string name="town_deco_scrolls_name">Pergaminhos</string>
+
 
 
 </resources>

@@ -1468,6 +1468,7 @@
     <string name="WndModSelect_AreYouSure">جاري حذف المود: {0}، هل أنت متأكد؟</string>
     <string name="WndModSelect_ReallyDelete">حذف حقاً؟</string>
     <string name="WndModStack_AddMod">إضافة مود…</string>
+    <string name="WndModStack_Title">مكدس المودات</string>
     <string name="WndMovieTheatre_Bye">عد في أي وقت، يسعدنا دائماً رؤيتك!</string>
     <string name="WndMovieTheatre_Instruction">مرحباً بك في مسرح الأفلام الخاص بنا! نقدم خدمة مميزة حيث يمكنك مشاهدة فيلم خاص يسمى \&quot;إعلان\&quot; مجاناً. وإذا شاهدته بالكامل، ستحصل على مكافأة قدرها {0} عملة ذهبية!</string>
     <string name="WndMovieTheatre_Instruction_2">شاهدت {0} من أصل {1:#Nlg_Times}. ستحصل على فرصة إضافية لمشاهدة فيلم مقابل كل مستوى جديد يصل إليه البطل.</string>
@@ -1697,6 +1698,7 @@
 
 
     <string name="town_table_fortune_ball_name">كرة بلورية</string>
+
 
 
 
