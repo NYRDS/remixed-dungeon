@@ -581,6 +581,7 @@
     <string name="HeroClass_PlagueDoctorPerks_3">يتم التعرف على جرعات [yellow:غاز الشلل] و[yellow:الغاز السام] منذ البداية.</string>
     <string name="HeroClass_Priest">كاهن</string>
     <string name="HeroClass_PriestPerks_2">يستخدم الكهنة المانا لإلقاء التعاويذ الإلهية: البركة، الماء المقدس، طرد الأرواح، الطقوس الأخيرة، غضب الله، والأناثيما.</string>
+    <string name="HeroClass_PriestPerks_4">لفائف إزالة اللعنة معروفة من البداية.</string>
     <string name="HeroClass_Rog">لص</string>
     <string name="HeroClass_RogPerks_5">تتم معرفة لفائف رسم الخرائط السحرية من البداية.</string>
     <string name="HeroClass_WarPerks_3">أي قطعة طعام تستعيد بعض الصحة عند أكلها.</string>
