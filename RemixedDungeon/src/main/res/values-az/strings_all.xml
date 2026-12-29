@@ -1,4 +1,5 @@
 <resources>
+    <string name="AC_Devour">Yut</string>
     <string name="Challenges_Names_7">Sülhsevər</string>
     <string name="ChaosHelmet_Info">Bir xaos döyüşçüsünün zəruri simvolu, qan qırmızısı dəbilqədir.</string>
     <string name="ChaosHelmet_Name">Xaos dəbilqəsi</string>
@@ -64,6 +65,12 @@
     <string name="town_deco_broken_wall_name">Qırıq divar</string>
     <string name="town_deco_stone_wall_broken_desc">Köhnə daş divar, pis gündədir.</string>
     <string name="town_deco_stone_wall_broken_name">Qırıq divar</string>
+
+
+
+
+    <string name="town_deco_wardrobe_desc">Böyük taxta şkaf.</string>
+    <string name="town_deco_wardrobe_name">Taxta şkaf</string>
 
 
 
