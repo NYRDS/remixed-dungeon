@@ -38,6 +38,7 @@
     <string name="Blacksmith_Completed">Oh, has regresado...Mejor tarde que nunca</string>
     <string name="Blacksmith_Desc">Este troll herrero se ve como todos los trolls se ven: el es alto y delgado, y su piel se parece a la piedra tanto en color como textura. El troll herrero esta haciendo bricolaje con herramientas desproporcionadamente pequeñas.</string>
     <string name="Blacksmith_Name">Herrero troll</string>
+    <string name="Blacksmith_Gender">masculine</string>
     <string name="Blacksmith_Txt2">Estas bromeando? Donde esta mi pico?!</string>
     <string name="Blacksmith_Txt4">Dije que necesitaba sangre de murciélago en el pico. Corta corta!</string>
     <string name="BlankScroll_Name">Pergamino en blanco.</string>
@@ -65,11 +66,14 @@
     <string name="Codex_Info">Uno de los muchos libros que puede ser encontrado en cualquier biblioteca.</string>
     <string name="Codex_Name">Codex</string>
     <string name="CompoundBow_Name">Arco compuesto</string>
+    <string name="CompoundBow_Gender">masculine</string>
     <string name="CorpseDust_Name">polvo de cadáver</string>
     <string name="DM300_Desc">Esta máquina fue creada por los enanos hace varios siglos. Más tarde, los enanos comenzaron a reemplazar las máquinas con golems, elementales e incluso demonios. Eventualmente llevó a su civilización a la decadencia. El DM-300 y las máquinas similares se usaban normalmente para la construcción y la minería, y en algunos casos, para la defensa de la ciudad.</string>
     <string name="Dagger_Name">daga</string>
+    <string name="Dagger_Gender">masculine</string>
     <string name="Darkness_Info">Luce como piezas de oscuridad eterna flotando en el aire.</string>
     <string name="DeathKnight_Name">caballero muerto jaja que wey</string>
+    <string name="DeathKnight_Gender">masculine</string>
     <string name="DewVial_ACDRINK">TOMA</string>
     <string name="DonateButton_pleaseDonate">por favor, considera hacer una donación</string>
     <string name="DonateButton_thanks">¡Gracias por tu apoyo!</string>
@@ -226,6 +230,7 @@
     <string name="ShadowLord_Desc">Una criatura hacha de pura maldad y oscuridad. Considerando lo poderoso que es, muchos creen que el es el Dios Antiguo.\nOtros, asumen que solo es un guardian de las cámaras del Dios Antiguo.</string>
     <string name="ShadowLord_Intro">¡Preparate!</string>
     <string name="ShadowLord_Name">Señor de las Sombras</string>
+    <string name="ShadowLord_Gender">masculine</string>
     <string name="Shopkeeper_Sell">Selecciona un objeto para vender</string>
     <string name="Shopkeeper_SellPrompt">Tengo mercancía para vender</string>
     <string name="SpellBook_Info">Se parece más a una compilación de varias páginas cosidas juntas, que a un libro real. Es posible que puedas hacer algo con él si prestas suficiente atención.</string>
@@ -235,8 +240,10 @@
     <string name="SpiderCharm_Name">encanto arácnido</string>
     <string name="SpiderCharm_Use">Usarlo </string>
     <string name="SpiderMind_Name">Araña-Psíquica</string>
+    <string name="SpiderMind_Gender">feminine</string>
     <string name="SpiderQueenCarapace_Name">Carapacho de la Reina Araña</string>
     <string name="SpiderQueen_Name">Reina Araña</string>
+    <string name="SpiderQueen_Gender">feminine</string>
     <string name="SummonDeathling_Info">Invoca un seguidor muerto. Los HP y daño de La Muerte incrementan con el nivel del heroe. \n\nLimite de invocacion: {0} (+1 cualquier Nivel Magico)</string>
     <string name="SummonDeathling_Name">Invocar a La Muerte</string>
     <string name="TitleScene_About">Acerca</string>
@@ -302,6 +309,7 @@
     <string name="Wnd_Button_Cancel">Cancelar</string>
     <string name="WoodenBow_Info">Este simple arco de madera pudiera ser útil, una vez que encuentres flechas.</string>
     <string name="WoodenBow_Name">Arco de madera</string>
+    <string name="WoodenBow_Gender">masculine</string>
     <string name="town_deco_crate_bottles_name">Un cartón de cerveza Sol</string>
     <string name="town_deco_door_desc">Una simple puerta de madera.</string>
     <string name="town_deco_floor_name">Piso</string>

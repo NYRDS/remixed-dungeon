@@ -239,6 +239,7 @@
     <string name="Bee_Desc">Несмотря на свой небольшой размер, пчелы стремятся яростно защищать свой улей. Но живут они недолго.</string>
     <string name="Bee_Gender">masculine</string>
     <string name="Bee_Name">пчела</string>
+    <string name="Bee_Name_Objective">пчелу</string>
     <string name="Bee_Name_Gen">пчелы</string>
     <string name="BellaNPC_Amulet_F">Ну здравствуй красавица, и что же это там у тебя? Ах, какой роскошный амулет! И ты... эти плебеи и в подмётки тебе не годятся. Как на счёт того чтобы прогуляться и обсудить... наше совместное будущее?</string>
     <string name="BellaNPC_Amulet_M">Ну здравствуй красавчик, и что же это там у тебя? Ах, какой роскошный амулет! И ты... эти плебеи и в подмётки тебе не годятся. Как на счёт того чтобы прогуляться и обсудить... наше совместное будущее?</string>
@@ -655,6 +656,7 @@
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">Обычная деревянная стрела с железным наконечником.</string>
     <string name="CommonArrow_Name">стрела</string>
+    <string name="CommonArrow_Name_Objective">стрелу</string>
     <string name="CommonArrow_Name_Gen">стрелы</string>
     <string name="CompositeCrossbow_Gender">masculine</string>
     <string name="CompositeCrossbow_Info">Этот укреплённый арбалет зарекомендовал себя как более эффективное орудие, нежели его деревянный собрат.</string>
@@ -971,6 +973,7 @@
     <string name="Glaive_Gender">feminine</string>
     <string name="Glaive_Info">Древковое оружие с лезвием от меча на конце древка.</string>
     <string name="Glaive_Name">глефа</string>
+    <string name="Glaive_Name_Objective">глефу</string>
     <string name="Glaive_Name_Gen">глефы</string>
     <string name="GnollArmor_ACSpecial">ПОДЧИНИТЬ</string>
     <string name="GnollArmor_Info">Обладатели Гнолл-Лейтенантских мундиров хорошо известны своим умением убеждать самых диких монстров присягнуть Короне.</string>
@@ -1033,6 +1036,7 @@
     <string name="Halberd_Gender">feminine</string>
     <string name="Halberd_Info">Древковое оружие с топориком на конце древка.</string>
     <string name="Halberd_Name">Алебарда</string>
+    <string name="Halberd_Name_Objective">Алебарду</string>
     <string name="Halberd_Name_Gen">Алебарды</string>
     <string name="Halls_TileDescBookshelf">Этот шкаф заполняют книги на мёртвых языках.</string>
     <string name="Halls_TileDescStatue">Этот столб составлен из настоящих гуманоидных черепов. Прикольно.</string>
@@ -1383,6 +1387,7 @@
     <string name="Kusarigama_Gender">feminine</string>
     <string name="Kusarigama_Info">Это оружие состоит из серпа на длинной цепи и тяжелой гири на другом её конце.</string>
     <string name="Kusarigama_Name">кусаригама</string>
+    <string name="Kusarigama_Name_Objective">кусаригаму</string>
     <string name="Kusarigama_Name_Gen">кусаригамы</string>
     <string name="Kusarigama_Pull">ПОДТЯНУТЬ</string>
     <string name="Larva_Desc">Личинка старого Бога</string>
@@ -1521,6 +1526,7 @@
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">Железный наконечник этого оружия способен наносить существенный урон.</string>
     <string name="Mace_Name">булава</string>
+    <string name="Mace_Name_Objective">булаву</string>
     <string name="Mace_Name_Gen">булавы</string>
     <string name="MageArmor_ACSpecial">РАСПЛАВЛЕННАЯ ЗЕМЛЯ</string>
     <string name="MageArmor_Desc">Облачённый в эти роскошные одеяния маг способен использовать заклятие Расплавленной Земли, поджигая и обездвиживая всех врагов в поле зрения.</string>
@@ -1770,6 +1776,7 @@
     <string name="Pickaxe_Info">Это крупное, крепкое орудие используется для раскалывания камней. Как простое оружие оно тоже может сгодится.</string>
     <string name="Pickaxe_InsufficientStr">Недостаточно силы чтобы копать!</string>
     <string name="Pickaxe_Name">кирка</string>
+    <string name="Pickaxe_Name_Objective">кирку</string>
     <string name="Pickaxe_Name_Gen">кирки</string>
     <string name="Pickaxe_NoVein">Ты не видишь ни одного месторождения мракозлата в зоне досягаемости</string>
     <string name="Pickaxe_NothingToMine">Тут копать нечего!</string>
@@ -2152,6 +2159,7 @@
     <string name="ScarecrowNPC_Desc">Вне всяких сомнений... это пугало следит за каждым твоим шагом. Взгляд его красных, светящихся глаз пронизывает тебя насквозь, но, к твоему удивлению, оно не кажется тебе опасным.</string>
     <string name="ScarecrowNPC_Gender">neuter</string>
     <string name="ScarecrowNPC_Name">пугало</string>
+    <string name="ScarecrowNPC_Name_Objective">пугала</string>
     <string name="ScarecrowNPC_Name_Gen">пугала</string>
     <string name="ScarecrowNPC_Quest_End">Ох радость, ах восторг!\n\nТы заслужил вкуснейший пирог!</string>
     <string name="ScarecrowNPC_Quest_Reminder">Пять конфет, вот моя отрада.\n\nАх, как сладка будет награда!</string>
@@ -2378,6 +2386,7 @@
     <string name="Spear_Gender">neuter</string>
     <string name="Spear_Info">Тонкое древко с острым железным наконечником.</string>
     <string name="Spear_Name">копьё</string>
+    <string name="Spear_Name_Objective">копьо</string>
     <string name="Spear_Name_Gen">копья</string>
     <string name="SpeedBuff_Info">От тела исходит заряд бодрости и энергии, а движения ощущаются быстрее обычного.</string>
     <string name="SpeedBuff_Name">Ускорение</string>

@@ -370,6 +370,7 @@
     <string name="Boomerang_Gender">masculine</string>
     <string name="Boomerang_Info">Po rzuceniu we wroga, ten płaski, zakrzywiony kawałek drewna powróci do swego właściciela.</string>
     <string name="Boomerang_Name">bumerang</string>
+    <string name="Boomerang_Name_Objective">bumeranga</string>
     <string name="Boomerang_Name_Gen">bumerangu</string>
     <string name="Bounce_Txt">{0} odbicia</string>
     <string name="Bow_Info1">Jest to broń dystansowa. Jako broń krótkodystansowa zupełnie bezużyteczna, za wyjątkiem że jesteś elfem. Posiadanie założonego łuku umożliwia ci szycie strzałami.\n\n</string>
@@ -2473,6 +2474,7 @@
     <string name="Tamahawk_Gender">masculine</string>
     <string name="Tamahawk_Info">Ten toporek do rzucania nie jest aż tak ciężki, jednakże dalej wymaga sporej siły, by być użytym efektywnie.</string>
     <string name="Tamahawk_Name">tomahawk</string>
+    <string name="Tamahawk_Name_Objective">tomahawka</string>
     <string name="Tamahawk_Name_Gen">tomahawka</string>
     <string name="TenguLiver_Info">Ta wątroba należy do potężnego wroga. Widząc ją , twój dziki instynkt przejmuje kontrolę i czujesz chęć, by ją skonsumować.</string>
     <string name="TenguLiver_Name">Wątroba Tengu</string>
@@ -3048,6 +3050,7 @@
     <string name="Wraith_Desc">Widma to żądne zemsty duchy nieboszczyków, których nagrobki lub grobowce zostały naruszone. Są one bytami eterycznymi i ciężko je zranić standardową bronią.</string>
     <string name="Wraith_Gender">neuter</string>
     <string name="Wraith_Name">widmo</string>
+    <string name="Wraith_Name_Objective">widma</string>
     <string name="Wraith_Name_Gen">widma</string>
     <string name="WrnExperimental_hint">Jeśli ten dziwny i pokręcony świat jest dla ciebie zbyt dużym wyzwaniem, proszę wyłączyć podane ustawienia używając\nStart Screen-&gt;Options-&gt;Gameplay\nmenu i rozpocząć nową rozgrywkę lub załadować poprzedni zapis.</string>
     <string name="WrnExperimental_moveTimeout">Limit czasu ruchu został ustawiony na {0} milisekund, myśl szybko!</string>

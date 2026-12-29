@@ -76,7 +76,7 @@ Counts from `values*/strings_all.xml` at generation time. They are a snapshot, n
 | de | `dat` 165, `indef` 165 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
 | el | `indef` 162 | `_p2` 3, `_f` 1, `_m` 1 | 0 | 2 |
 | es | `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
-| es-rMX | — | — | 0 | 0 |
+| es-rMX | — | — | 8 | 0 |
 | et | — | — | 0 | 0 |
 | fil | — | — | 0 | 0 |
 | fr | `indef` 166 | `_p2` 3, `_f` 4, `_m` 1 | 170 | 3 |
@@ -91,14 +91,14 @@ Counts from `values*/strings_all.xml` at generation time. They are a snapshot, n
 | ms | — | `_f` 1, `_m` 1 | 0 | 0 |
 | nb | — | — | 0 | 0 |
 | nl | `indef` 165 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
-| pl | `obj` 128, `gen` 170 | `_f` 19, `_m` 2, `_n` 6 | 170 | 4 |
+| pl | `obj` 131, `gen` 170 | `_f` 19, `_m` 2, `_n` 6 | 170 | 4 |
 | pt-rBR | `indef` 166 | `_p2` 3, `_f` 1, `_m` 1 | 170 | 3 |
 | pt-rPT | — | — | 0 | 0 |
 | ro | — | — | 0 | 0 |
-| ru | `obj` 148, `gen` 169 | `_f` 31, `_m` 2, `_n` 18 | 170 | 3 |
+| ru | `obj` 157, `gen` 169 | `_f` 31, `_m` 2, `_n` 18 | 170 | 3 |
 | sr | — | — | 0 | 0 |
 | tr | `obj` 17 | `_p2` 3, `_f` 1, `_m` 1 | 0 | 0 |
-| uk | `obj` 150, `gen` 168 | `_f` 29, `_m` 1, `_n` 18 | 170 | 3 |
+| uk | `obj` 160, `gen` 168 | `_f` 29, `_m` 1, `_n` 18 | 170 | 3 |
 | vi | — | `_f` 1, `_m` 1 | 0 | 0 |
 | zh-rCN | — | `_f` 1, `_m` 1 | 0 | 0 |
 | zh-rTW | — | `_f` 1, `_m` 1 | 0 | 0 |
