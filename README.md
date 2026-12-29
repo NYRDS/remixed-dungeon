@@ -20,6 +20,7 @@ Remixed Dungeon in [Google Play](https://play.google.com/store/apps/details?id=c
 [Wiki](https://wiki.nyrds.net/)
 [YouTube](https://www.youtube.com/c/NYRDS)
 [Telegram](https://t.me/RemixedDungeon)
+[Support the development on Boosty](https://boosty.to/nyrds)
 
 ## SAST Tools
 
