@@ -66,7 +66,6 @@
     <string name="Potion_Colors_11">срэбра</string>
     <string name="Potion_FoodRefreshed">%s цяпер выглядае  свежым</string>
     <string name="Potion_Harmfull">Шкоднае зелле!</string>
-    <string name="Potion_Info">У гэтай флязе змяшчаецца %s зелле. Хто ведае, што здарыцца, калі яго выпіць ці кінуць?</string>
     <string name="Potion_MoistenUseless">Здаецца, што зелле патрачана дарэмна. </string>
     <string name="Potion_Name">%s зелле</string>
     <string name="Potion_No">Не, я змяніў сваю думку</string>
