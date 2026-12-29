@@ -83,7 +83,7 @@
     <string name="Armor_Info1">\n\nEsta {0} concede até \&quot;{1}\&quot; pontos de absorção de danos por ataque.</string>
     <string name="Armor_Info2">\n\nPor causa de sua força inadequada, sua velocidade de movimento e habilidade de defesa será diminuída.</string>
     <string name="Armor_Info3">\n\nPor causa de sua força inadequada, vestindo esta armadura irá diminuir a sua velocidade de movimento e habilidade de defesa.</string>
-    <string name="Armor_Info4">\n\nUm típico {0} fornece absorção de danos de até {1:#Nlg_Points} por ataque e precisa de {2:#Nlg_StrPoints}.\u0020</string>
+    <string name="Armor_Info4">\n\nUm típico {0} fornece absorção de danos de até {1:#Nlg_Points} por ataque e precisa de {2:#Nlg_StrPoints}. </string>
     <string name="Armor_Info5">Provavelmente, esta armadura é pesada demais para você.</string>
     <string name="Armor_Info6">Possui encantamento.</string>
     <string name="Armor_Info7a">\n\nVocê está vestindo a {0}{1}.</string>
