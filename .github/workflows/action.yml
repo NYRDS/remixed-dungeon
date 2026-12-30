@@ -321,7 +321,10 @@ jobs:
             if grep -q "GLFW_FORMAT_UNAVAILABLE" stderr.log && [ "$(grep -c "Uncaught" stderr.log stdout.log)" -le 2 ]; then
               echo "::warning::no OpenGL context on this runner (GLFW_FORMAT_UNAVAILABLE) - rendering is NOT verified, only that the bundled JVM, natives and launcher work"
             else
-              echo "::error::game raised an unhandled exception (stderr.log)"
+              # the stderr tail goes into the annotation: job logs are
+              # auth-only, check-run annotations are readable via the API
+              errtxt=$(tail -20 stderr.log | cut -c1-170 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+              echo "::error::game raised an unhandled exception (stderr.log): $errtxt"
               exit 1
             fi
           fi
