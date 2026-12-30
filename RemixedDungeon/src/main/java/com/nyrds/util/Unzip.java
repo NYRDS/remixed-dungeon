@@ -127,10 +127,14 @@ public class Unzip {
 		try {
 			// canonical paths, not the literal string: getAbsolutePath keeps
 			// "..", so a plain startsWith(tgtDir) let "../x" through (the
-			// literal still begins with tgtDir) and extracted outside the dir
+			// literal still begins with tgtDir) and extracted outside the dir.
+			// String comparison, not java.nio.file.Path - the TeaVM classlib
+			// has no File.toPath()
 			File exFile = new File(tgtDir, ze.getName()).getCanonicalFile();
 			File baseDir = new File(tgtDir).getCanonicalFile();
-			if(!exFile.toPath().startsWith(baseDir.toPath())) {
+			String base = baseDir.getPath();
+			String exPath = exFile.getPath();
+			if(!exPath.equals(base) && !exPath.startsWith(base + File.separator)) {
 				throw new ModError("Zip traversal attack attempt: " + exFile);
 			}
 			return exFile.getAbsolutePath();
