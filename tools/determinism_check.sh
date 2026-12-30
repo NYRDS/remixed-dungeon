@@ -26,6 +26,13 @@
 #   BASE_PORT (default 8093), WORK (default /tmp/rpd_det_check) override env.
 # PASS = all legs match.
 set -u
+# run-alone guard: concurrent RPD JVMs wedge the settle/reload probes and
+# empty the API answers (12-30 QA round: every 'failure' seen was contention)
+others=$(pgrep -cf "RemixedDungeon.*--webserver=|DesktopLauncher.*--webserver=" 2>/dev/null) || others=0
+if [ "${others:-0}" -gt 0 ]; then
+  echo "REFUSING to run: $others RPD JVM(s) already running - this check must run alone (pacing-sensitive)"
+  exit 1
+fi
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 JAR=$REPO/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar
 # headless FileSystem resolves game data as ../assets ../d_assets ../l10ns of

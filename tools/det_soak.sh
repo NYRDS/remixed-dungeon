@@ -24,6 +24,13 @@
 # NOTE: run alone - concurrent JVM load can perturb frame pacing on the
 # pacing-sensitive paths (bd c996 history).
 set -u
+# run-alone guard: concurrent RPD JVMs perturb frame pacing and wedge the
+# boot/settle probes (12-30 QA round: every 'failure' seen was contention)
+others=$(pgrep -cf "RemixedDungeon.*--webserver=|DesktopLauncher.*--webserver=" 2>/dev/null) || others=0
+if [ "${others:-0}" -gt 0 ]; then
+  echo "REFUSING to run: $others RPD JVM(s) already running - this soak must run alone (pacing-sensitive)"
+  exit 1
+fi
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 JAR=$REPO/RemixedDungeonHeadless/build/libs/RemixedDungeon-Headless.jar
 SEEDS=("$@")
