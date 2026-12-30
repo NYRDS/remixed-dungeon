@@ -839,6 +839,7 @@
     <string name="Gnoll_Desc">Τα γκνολ είναι ανθρωποειδή που μοιάζουν με ύαινες. Περιπλανώνται σε υπονόμους και κατακόμβες, ανεβαίνοντας κάπου-κάπου στην επιφάνεια για λεηλασία. Οι γκνολ ανιχνευτές είναι συνήθη μέλη του κοπαδιού: όχι τόσο δυνατά όσο τα κτηνώδη γκνολ και όχι τόσο έξυπνα όσο οι σαμάνοι.</string>
     <string name="Gnoll_Name">γκνολ ανιχνευτής</string>
     <string name="Gnoll_Name_Indef">ένας γκνολ ανιχνευτής</string>
+    <string name="GodWrath_Name">Οργή του Θεού</string>
     <string name="Gold_Collect">Μάζεψε χρυσά νομίσματα για να τα ξοδέψεις αργότερα στο κατάστημα.</string>
     <string name="Gold_Info">Ένας σωρός από {0} χρυσά νομίσματα.</string>
     <string name="Gold_Info1">Ένα χρυσό νόμισμα.</string>
@@ -2949,6 +2950,7 @@
     <string name="town_table_fortune_ball_name">Κρυστάλλινη σφαίρα</string>
     <string name="town_table_fortune_desc">Το τραπέζι είναι καλυμμένο με μεταξωτό ύφασμα. Διακρίνεις διάφορες κάρτες ταρώ αραδιασμένες με περίεργο τρόπο.</string>
     <string name="town_table_fortune_name">Τραπέζι</string>
+
 
 
 

@@ -2717,6 +2717,7 @@
     <string name="WndModSelect_AreYouSure">Eliminare mod: {0}, sei sicuro?</string>
     <string name="WndModSelect_ReallyDelete">Vuoi davvero eliminare?</string>
     <string name="WndModStack_GetMore">Ottieni altri mod…</string>
+    <string name="WndModStack_Title">Stack mod</string>
     <string name="WndModsDisclaimer_install">Installa mod locale</string>
     <string name="WndModsDisclaimer_manage">Gestisci lista mod</string>
     <string name="WndModsDisclaimer_title">Mod</string>
@@ -3174,6 +3175,7 @@
     <string name="town_table_fortune_ball_name">Palla di cristallo</string>
     <string name="town_table_fortune_desc">Questo tavolo è ricoperto da un panno di seta. Puoi vedere varie carte dei tarocchi disposte in un ordine particolare.</string>
     <string name="town_table_fortune_name">Tavolo</string>
+
 
 
 
