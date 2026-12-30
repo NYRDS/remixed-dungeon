@@ -107,3 +107,6 @@ server.pid
 
 # l10n site: captured windows for the unit pages (capture_shots.py, deployed by copy)
 tools/l10n_site/shots/
+
+# agent QA artifacts (screenshots, bench dumps)
+out/
