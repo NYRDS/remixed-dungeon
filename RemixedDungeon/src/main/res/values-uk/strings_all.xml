@@ -3752,4 +3752,6 @@
 
 
 
+
+    <string name="SpellBook_Name_Identified">{0} ({1})</string>
 </resources>

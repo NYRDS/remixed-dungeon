@@ -3190,4 +3190,6 @@
 
 
 
+
+    <string name="WndItemAlchemy_Recipe">Tarif: {0}</string>
 </resources>

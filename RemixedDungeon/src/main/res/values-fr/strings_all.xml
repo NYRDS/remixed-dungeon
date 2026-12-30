@@ -3445,4 +3445,6 @@
 
 
 
+
+    <string name="WndModStack_EmptyHint">Aucun mod empilé. Ajoutez-en un ci-dessous — l\'entrée du haut l\'emporte si des mods remplacent le même fichier.</string>
 </resources>
