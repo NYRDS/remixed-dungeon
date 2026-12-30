@@ -2707,7 +2707,6 @@
     <string name="WndKeys_Action_MoveUp">Se déplacer vers le haut</string>
     <string name="WndKeys_Action_PageDown">Page suivante</string>
     <string name="WndKeys_Action_PageUp">Page précédente</string>
-    <string name="WndKeys_Action_Rest">Se reposer</string>
     <string name="WndKeys_Action_Search">Rechercher</string>
     <string name="WndKeys_Reset">Réinitialiser par défaut</string>
     <string name="WndKeys_Title">Clavier</string>

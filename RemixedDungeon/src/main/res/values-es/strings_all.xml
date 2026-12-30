@@ -2737,7 +2737,6 @@
     <string name="WndModSelect_ReallyDelete">borrar de verdad?</string>
     <string name="WndModStack_BaseLayer">Remixed (juego base, siempre activo)</string>
     <string name="WndModStack_EmptyHint">No hay mods apilados. Agrega uno abajo: la entrada superior gana cuando los mods sobrescriben el mismo archivo.</string>
-    <string name="WndModStack_GetMore">Obtener más mods…</string>
     <string name="WndModStack_NoMoreMods">No hay otros mods instalados.</string>
     <string name="WndModsDisclaimer_install">Instalar mod local</string>
     <string name="WndModsDisclaimer_manage">Gestionar</string>

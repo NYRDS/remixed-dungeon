@@ -3048,7 +3048,6 @@
     <string name="WndTradeItem_SellAll">Alle verkaufen für {0}g</string>
     <string name="WndTradeItem_SellN">Verkaufe {0} für {1} g</string>
     <string name="WndTradeItem_Sold">Du hast {0:obj} für {1}g verkauft</string>
-    <string name="WndTranslationLoad_Body">Die Übersetzung für {0} ist noch nicht installiert. Das Spiel verwendet Englisch, bis ein Übersetzungspaket geladen wurde.</string>
     <string name="WndTranslationLoad_Download">Herunterladen {0}</string>
     <string name="WndTranslationLoad_Use">{0} verwenden</string>
     <string name="WndWandmaker_Battle">Kampf-Zauberstab</string>

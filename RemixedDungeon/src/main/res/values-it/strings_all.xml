@@ -2717,7 +2717,6 @@
     <string name="WndModSelect_AreYouSure">Eliminare mod: {0}, sei sicuro?</string>
     <string name="WndModSelect_ReallyDelete">Vuoi davvero eliminare?</string>
     <string name="WndModStack_GetMore">Ottieni altri mod…</string>
-    <string name="WndModStack_Title">Stack mod</string>
     <string name="WndModsDisclaimer_install">Installa mod locale</string>
     <string name="WndModsDisclaimer_manage">Gestisci lista mod</string>
     <string name="WndModsDisclaimer_title">Mod</string>
