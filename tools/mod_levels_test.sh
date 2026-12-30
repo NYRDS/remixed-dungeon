@@ -23,6 +23,14 @@
 #   MIRROR (default the mods mirror) override env.
 # NOTE: run alone - concurrent JVM load can perturb frame pacing.
 set -u
+# run-alone guard: concurrent RPD JVMs wedge the fresh boots ("game loop not
+# draining uiTasks" on 6/7 targets in the 12-30 round - all content-clean
+# when re-run alone); the sweep's own children start after this check
+others=$(pgrep -cf "RemixedDungeon.*--webserver=|DesktopLauncher.*--webserver=" 2>/dev/null) || others=0
+if [ "${others:-0}" -gt 0 ]; then
+  echo "REFUSING to run: $others RPD JVM(s) already running - this sweep must run alone (pacing-sensitive)"
+  exit 1
+fi
 REPO=${REPO:-/home/mike/StudioProjects/remixed-dungeon}
 MIRROR=${MIRROR:-/home/mike/StudioProjects/remixed-dungeon-mods}
 MIRROR=/home/mike/StudioProjects/remixed-dungeon-mods
