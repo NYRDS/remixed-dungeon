@@ -92,7 +92,11 @@ def main():
     checks.budget_check(rep, "Btn_Yes", "YES", "Yes", wf, ("button (portrait)", 60, True, "measured"))
     check("fits the measured budget -> clean", rep.verdict == "clean", rep.to_json())
     checks.budget_check(rep, "Btn_Yes", "Y" * 20, "Yes", wf, ("button (portrait)", 60, True, "measured"))
-    check("over the measured budget -> refused", rep.verdict == "refused", rep.to_json())
+    # over-budget is a stored-with-warning proposal since the budget-warnings
+    # change (a maintainer decides), never a refusal
+    check("over the measured budget -> proposed_with_warnings",
+          rep.verdict == "proposed_with_warnings" and len(rep.warnings) == 1,
+          rep.to_json())
     check("origin in the finding", "measured" in rep.findings[-1]["message"], rep.findings[-1])
 
     # an unmeasured CJK glyph is never 0px: it takes the median of its
