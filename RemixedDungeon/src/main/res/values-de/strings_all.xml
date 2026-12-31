@@ -1798,8 +1798,6 @@
     <string name="PlayerId_done">Fertig! Werbung ist deaktiviert bis {0}.</string>
     <string name="PlayerId_failed">Code konnte nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
     <string name="PlayerId_idle">Senden Sie den Code in einer Nachricht an den Autor auf der Plattform, auf der Sie abonniert haben, und tippen Sie dann auf Prüfen.</string>
-    <string name="PlayerId_linked">Werbung ist deaktiviert und Vorteile sind aktiv bis {0}.</string>
-    <string name="PlayerId_linkedPermanent">Werbung ist deaktiviert und Vorteile sind dauerhaft aktiv.</string>
     <string name="PlayerId_noBinding">Diesem Code ist noch kein aktiver Status zugeordnet. Falls Sie ihn gerade erst gesendet haben, warten Sie einen Moment und prüfen Sie erneut.</string>
     <string name="PlayerId_noConnection">Der Verifikationsdienst ist nicht erreichbar. Überprüfe deine Internetverbindung und versuche es erneut.</string>
     <string name="PlayerId_row">Spieler-ID</string>

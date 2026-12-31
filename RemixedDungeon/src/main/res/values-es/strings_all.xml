@@ -1062,7 +1062,6 @@
     <string name="HeroSubClass_DescFreR">El _Corredor_ puede moverse casi el doble de rápido que la mayoría de monstruos. Cuando está corriendo es más difícil acertarle. Para ello no puede estar impedido ni hambriento.</string>
     <string name="HeroSubClass_DescGlad">Un ataque con exito con un arma cuerpo a cuerpo permite al _Gladiador_ empezar un combo, con lo que cada golpe consecutivo causa más daño.</string>
     <string name="HeroSubClass_DescGuardian">Un hábil conocimiento defensivo permite al _Guardián_ contraatacar con un escudo, lo que le convierte en un enemigo formidable para quienes se atreven a atacar este bastión andante.</string>
-    <string name="HeroSubClass_DescNone">Este héroe aún no ha elegido una subclase.</string>
     <string name="HeroSubClass_DescScout">Los _Exploradores_ elfos son maestros del sigilo. Entrar en hierba alta les otorga invisibilidad temporal. Además son más rápidos que los elfos normales.</string>
     <string name="HeroSubClass_DescShaman">Los _Chamanes_ elfos pueden usar varitas como arma cuerpo a cuerpo. Un golpe con éxito tiene la posibilidad de liberar el poder de la varita sin gastar una carga.</string>
     <string name="HeroSubClass_DescSnip">Los _Tiradores_  son capaces de detectar los puntos débiles de la armadura de su enemigo, ignorándola cuando usan armas arrojadizas.</string>

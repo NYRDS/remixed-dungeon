@@ -2701,7 +2701,6 @@
     <string name="WndJournal_Logbook">Journal</string>
     <string name="WndJournal_Title">Journal</string>
     <string name="WndKeys_Action_Bind">Assigner un raccourci</string>
-    <string name="WndKeys_Action_Examine">Examiner</string>
     <string name="WndKeys_Action_Inventory">Inventaire</string>
     <string name="WndKeys_Action_MoveDown">Descendre</string>
     <string name="WndKeys_Action_MoveRight">Se déplacer vers la droite</string>

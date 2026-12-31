@@ -233,7 +233,6 @@
     <string name="WndGame_Settings">Configurações</string>
     <string name="WndGame_Start">Iniciar Novo Jogo</string>
     <string name="WndGame_menu">Menu Principal</string>
-    <string name="WndHats_UnequipButton">Desequipar</string>
     <string name="WndHero_Buffs">Buffs</string>
     <string name="WndHero_Depth">Profund. máxima</string>
     <string name="WndHero_Exp">Experiência</string>
@@ -267,15 +266,15 @@
     <string name="WndRanking_StaAlchemy">Poções Feitas</string>
     <string name="WndRanking_StaAnkhs">Ankhs Usados</string>
     <string name="WndRanking_StaChallenges">Desafios</string>
-    <string name="WndRanking_StaDepth">\@string/WndHero_Depth</string>
+    <string name="WndRanking_StaDepth">@string/WndHero_Depth</string>
     <string name="WndRanking_StaDuration">Duração Jogo</string>
     <string name="WndRanking_StaEnemies">Mobs Mortos</string>
     <string name="WndRanking_StaFood">Comida Usada</string>
-    <string name="WndRanking_StaGold">\@string/WndHero_Gold</string>
-    <string name="WndRanking_StaHealth">\@string/WndHero_Health</string>
-    <string name="WndRanking_StaStr">\@string/WndHero_Str</string>
-    <string name="WndRanking_StaTitle">\@string/WndHero_StaTitle</string>
-    <string name="WndRanking_Stats">\@string/WndHero_Stats</string>
+    <string name="WndRanking_StaGold">@string/WndHero_Gold</string>
+    <string name="WndRanking_StaHealth">@string/WndHero_Health</string>
+    <string name="WndRanking_StaStr">@string/WndHero_Str</string>
+    <string name="WndRanking_StaTitle">@string/WndHero_StaTitle</string>
+    <string name="WndRanking_Stats">@string/WndHero_Stats</string>
     <string name="WndResurrect_Message">Você morreu, porém ainda há esperanças e você recebeu uma nova chance de continuar. Deseja Continuar?</string>
     <string name="WndResurrect_No">Não, eu desisto.</string>
     <string name="WndResurrect_Yes">Sim, eu vou lutar!</string>
@@ -305,7 +304,6 @@
 
 
 
-    <string name="town_deco_wooden_chair_desc">Esta cadeira é feita de madeira</string>
 
 
 

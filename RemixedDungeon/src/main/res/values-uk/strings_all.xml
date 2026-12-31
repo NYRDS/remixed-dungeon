@@ -2890,8 +2890,6 @@
     <string name="WndKeys_Action_Hero">Герой</string>
     <string name="WndKeys_Action_Inventory">Інвентар</string>
     <string name="WndKeys_Action_MoveDown">Униз</string>
-    <string name="WndKeys_Action_MoveLeft">Вліво</string>
-    <string name="WndKeys_Action_MoveRight">Вправо</string>
     <string name="WndKeys_Action_Search">Пошук</string>
     <string name="WndKeys_Title">Клавіатура</string>
     <string name="WndLibrary_Catalogue_Empty">Каталог порожній</string>
