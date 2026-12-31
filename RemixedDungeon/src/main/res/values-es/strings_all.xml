@@ -1243,6 +1243,7 @@
     <string name="KindOfBow_ChooseArrows">ELIJE FLECHAS</string>
     <string name="KindOfBow_SelectArrowKind">¿Qué flechas debería usar?</string>
     <string name="KindOfWeapon_EquipCursed">haces una mueca de dolor cuando involuntariamente agarras con fuerza tu {0:obj}</string>
+    <string name="KingArchive_Description">Una pesada estantería detrás de una cortina delgada. Los lomos son todos enanos - y uno de ellos zumba suavemente cuando apartas la mirada.</string>
     <string name="KingArchive_Emptied">No queda nada salvo genealogías enanas y libros de contabilidad.</string>
     <string name="KingArchive_Looted">Detrás de los volúmenes escritos por enanos encuentras el Libro del Ritual.</string>
     <string name="King_Defense">repelido</string>
@@ -3200,6 +3201,7 @@
     <string name="town_table_fortune_ball_name">Bola de cristal</string>
     <string name="town_table_fortune_desc">Una mesa cubierta con una manta de seda. Puedes ver varias cartas de tarot puestas con un orden peculiar.</string>
     <string name="town_table_fortune_name">Mesa</string>
+
 
 
 

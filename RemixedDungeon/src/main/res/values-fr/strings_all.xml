@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="AC_Devour">Dévorer</string>
     <string name="AC_Dissect">Disséquer</string>
@@ -58,7 +57,7 @@
     <string name="AmuletScene_Stay">Je ne suis pas encore prêt</string>
     <string name="AmuletScene_Txt">Vous la tenez enfin dans vos mains, l\'amulette de Yendor. En utilisant ses pouvoirs, vous pourriez gouverner le monde ou y apporter la paix et la prospérité. De toutes façons, votre vie sera changée à jamais et ce jeu prendra fin ici. A moins que vous ne préfériez rester un simple mortel pour quelque temps encore.</string>
     <string name="Amulet_ACEnd">FIN DU JEU</string>
-    <string name="Amulet_Info">L\'amulette de Yendor est le plus puissant des artefacts d\'origine inconnue. On dit que l\'amulette est capable de satisfaire tous les souhaits si la volonté de son porteur est suffisante pour la \"persuader\" de le faire.</string>
+    <string name="Amulet_Info">L\'amulette de Yendor est le plus puissant des artefacts d\'origine inconnue. On dit que l\'amulette est capable de satisfaire tous les souhaits si la volonté de son porteur est suffisante pour la \&quot;persuader\&quot; de le faire.</string>
     <string name="Amulet_Name">Amulette de Yendor</string>
     <string name="Anathema_Info">Un mot d\'excommunication. L\'ennemi marqué subit une fois et demie plus de dégâts de toute source — les morts-vivants et les démons restent marqués plus longtemps.</string>
     <string name="Anathema_Name">Anathème</string>
@@ -73,7 +72,7 @@
     <string name="Ankh_Name">Ankh</string>
     <string name="AntiEntropy_Txt">{0} d\'anti-entropie</string>
     <string name="ArmorKit_ACAplly">APPLIQUER</string>
-    <string name="ArmorKit_Info">Utiliser cet ensemble de petits outils et matériaux permet à quiconque de transformer n\'importe quelle armure en \"armure épique\" qui gardera les propriétés de l\'armure originale, mais offrira  à son porteur une capacité spéciale en fonction de sa classe. Aucune compétence de couture, de travail du cuir, ou de forge n\'est requise.</string>
+    <string name="ArmorKit_Info">Utiliser cet ensemble de petits outils et matériaux permet à quiconque de transformer n\'importe quelle armure en \&quot;armure épique\&quot; qui gardera les propriétés de l\'armure originale, mais offrira  à son porteur une capacité spéciale en fonction de sa classe. Aucune compétence de couture, de travail du cuir, ou de forge n\'est requise.</string>
     <string name="ArmorKit_Name">kit pour armure</string>
     <string name="ArmorKit_SelectArmor">Choisissez une armure à améliorer</string>
     <string name="ArmorKit_Upgraded">Vous utilisez votre kit pour améliorer votre {0}</string>
@@ -82,7 +81,7 @@
     <string name="Armor_Identify">Vous vous êtes assez familiarisé avec votre {0:obj} pour l\'identifier. C\'est {1}.</string>
     <string name="Armor_Identify_f">Vous vous êtes assez familiarisée avec votre {0} pour l\'identifier. C\'est {1}.</string>
     <string name="Armor_Incompatible">L\'interaction entre les différents types de magie a effacé le glyphe de cette armure !</string>
-    <string name="Armor_Info1">Cette {0} procure jusqu\'à \"{1}\" points d\'absorption de dégâts par attaque.</string>
+    <string name="Armor_Info1">Cette {0} procure jusqu\'à \&quot;{1}\&quot; points d\'absorption de dégâts par attaque.</string>
     <string name="Armor_Info2">\n\nVotre force est inadéquate, vous êtes ralenti et votre défense est diminuée.</string>
     <string name="Armor_Info3">\n\nVotre force est inadéquate, porter cette armure vous ralentira et diminuera votre défense.</string>
     <string name="Armor_Info4">\n\nUne {0} typique procure jusqu\'à {1:#Nlg_Points} d\'absorption de dégâts par attaque et requiert {2:#Nlg_StrPoints}.</string>
@@ -108,7 +107,7 @@
     <string name="AzuterronNPC_Name_Indef">une Apparition</string>
     <string name="AzuterronNPC_Quest_End">Excellent. Prend cette potion, tu en tireras certainement profit.</string>
     <string name="AzuterronNPC_Quest_Reminder">Aide-moi et je t\'aiderai.</string>
-    <string name="AzuterronNPC_Quest_Start">Oh, quoi ... mais tu me vois ! C\'est que tu n\'es pas l\'un d\' \"eux\". Je vois que toi non plus tu n\'aimes pas tous ces monstres. J\'ai un petit problème. Si tu m\'aides à le résoudre, je t\'aiderai également. Quelque part dans cet étage, tu trouveras une créature de l\'ombre, un _Esprit Perfide_. Tue-le,  arrache-lui le coeur et reviens me voir. Encore une chose, si tu es intéressé : j\'ai des choses à vendre. N\'hésite pas à demander.</string>
+    <string name="AzuterronNPC_Quest_Start">Oh, quoi ... mais tu me vois ! C\'est que tu n\'es pas l\'un d\' \&quot;eux\&quot;. Je vois que toi non plus tu n\'aimes pas tous ces monstres. J\'ai un petit problème. Si tu m\'aides à le résoudre, je t\'aiderai également. Quelque part dans cet étage, tu trouveras une créature de l\'ombre, un _Esprit Perfide_. Tue-le,  arrache-lui le coeur et reviens me voir. Encore une chose, si tu es intéressé : j\'ai des choses à vendre. N\'hésite pas à demander.</string>
     <string name="Backpack_Name">sac à dos</string>
     <string name="Backstab_Aware">La victime ne devrait pas être consciente de vous pour un bon coup de poignard dans le dos.</string>
     <string name="Backstab_Info">Un coup en douce dans le dos. Traître, mais très efficace, les dégâts du coup dans le dos grandiront avec le niveau de compétence.\n\nUn coup dans le dos réalisé avec succès ignorera totalement l\'armure de la victime ou ses capacités spéciales de défense.</string>
@@ -297,7 +296,7 @@
     <string name="BlackSkull_Activated">Le Crâne Noir est éveillé !</string>
     <string name="BlackSkull_Deactivated">Le Crâne Noir est inactif, encore une fois</string>
     <string name="BlackSkull_Gender">masculine</string>
-    <string name="BlackSkull_Info">Un petit crâne en obsidienne. C\'était la source du pouvoir de Nécropolis, or après la défaite de la Liche, il semble qu\'il ait perdu ses pouvoirs. Mais en le tenant dans vos mains, une idée curieuse vous traverse l\'esprit : \"Il a faim\":</string>
+    <string name="BlackSkull_Info">Un petit crâne en obsidienne. C\'était la source du pouvoir de Nécropolis, or après la défaite de la Liche, il semble qu\'il ait perdu ses pouvoirs. Mais en le tenant dans vos mains, une idée curieuse vous traverse l\'esprit : \&quot;Il a faim\&quot;:</string>
     <string name="BlackSkull_Info_Awakened">Le crâne vibre d\'une grande puissance que vous pouvez voir sortir de ses yeux creux. Alors que vous le tenez dans votre main, vous distinguez une voix terrifiante : Voici la Mort qui s\'approche</string>
     <string name="BlackSkull_Name">crâne noir</string>
     <string name="BlackSkull_Name_Awakened">crâne noir réveillé</string>
@@ -583,7 +582,7 @@
     <string name="Codex_Story_22">Ce livre est écrit en langue démoniaque</string>
     <string name="Codex_Story_23">Ce livre est écrit dans la langue des nains.</string>
     <string name="Codex_Story_24">Ce livre est écrit dans la langue des elfes.</string>
-    <string name="Codex_Story_25">Elle se figea devant la lourde porte de chêne, et observa les rayons de lumière passant à travers les bordures de la porte. Du fond embrouillé de sa mémoire, elle essaya de rassembler ses souvenirs.\n\n\"La lumière du soleil...\" murmura-t-elle pour elle-même. Combien de temps cela avait pris ? Dans la noirceur perpétuelle du Donjon, elle avait depuis longtemps arrêté de compter les jours. La lumière commençait à éclaircir sa mémoire affaiblie. Elle se souvenait de son terrible entraînement, de ces durs exercices avec les armes ou les sorts, de l\'enseignent de la prise de notes et de la réalisation de cartes. Elle se souvenait des mantras et de la discipline qu\'elle s\'était imposés pour acquérir le contrôle mental qui lui était nécessaire pour affronter ces profondeurs inconnues. Ce dont elle ne pouvait plus se souvenir, c\'était de ces compagnons.\n\nElle se souvenait de leurs ordres, de leurs avertissements et de leurs intonations, mais plus de leurs visages ni de leurs personnalités.\n\nLa souffrance l\'avait reprise. Les souvenirs du danger, de tant de dangers... Des animaux enragés, des morts-vivants, des brigands déments, de rusés ninjas ... Tous étaient tombés à terre de ses mains. Elle avait tranché, brûlé, poignardé et empoisonné des abominations, des démons, des machines perverses et des nécromanciens vicieux. Même des dieux étaient tombés devant elle.\n\nElle avait poursuivi Yog partout du Ciel jusqu\'en Enfer, avant de faire taire pour toujours l\'infâme corrupteur. Mais ce n\'était pas fini. Yog n\'était que le serviteur d\'une Puissance encore plus grande.\n\nDonc elle continua. Elle fut guidée par les pages d\'un puissant almanach magique. Avec leur aide, elle traversa un pays inconnu, et atteint un petit village installé au coeur d\'une profonde forêt séculaire. Là, elle pénétra sur les traces du mal dans un véritable labyrinthe, et vainquit encore tous ceux qui se dressèrent devant elle.\n\nMaintenant, au petit jour, elle se regardait dans une flaque d\'eau souterraine. Son corps présentait les difformités propres aux blessures magiques. Sa peau pâle, presque transparente, était couverte de saleté, de crasse et de suie. Sa collection de bagues était suffisante pour payer la rançon d\'un roi et sa hotte contenait suffisamment de sceptres magiques pour anéantir une armée. Elle étreignit ses armes, suffisamment acérées pour abattre les dieux eux-mêmes. Elle était désormais devenue la véritable maîtresse de ce royaume obscure, ce désert de désespoir.\n\nElle avait chassé le mal aux quatre coins de l\'univers, mais elle était à présent paralysée par la peur. Et s’ils la rejetaient ? Et s\'ils ne le faisaient pas ? Comment pourrait-elle encore vivre avec ces gens ? Bon sang, elle avait cessé de compter le nombre de fois où la mort l\'avait réclamée, uniquement pour échapper à sa froide emprise.\n\nNon, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle tourna le dos à la faible lumière et descendit dans le noir, peut-être pour la dernière fois.\n\n\n\n\tby drazool from reddit</string>
+    <string name="Codex_Story_25">Elle se figea devant la lourde porte de chêne, et observa les rayons de lumière passant à travers les bordures de la porte. Du fond embrouillé de sa mémoire, elle essaya de rassembler ses souvenirs.\n\n\&quot;La lumière du soleil...\&quot; murmura-t-elle pour elle-même. Combien de temps cela avait pris ? Dans la noirceur perpétuelle du Donjon, elle avait depuis longtemps arrêté de compter les jours. La lumière commençait à éclaircir sa mémoire affaiblie. Elle se souvenait de son terrible entraînement, de ces durs exercices avec les armes ou les sorts, de l\'enseignent de la prise de notes et de la réalisation de cartes. Elle se souvenait des mantras et de la discipline qu\'elle s\'était imposés pour acquérir le contrôle mental qui lui était nécessaire pour affronter ces profondeurs inconnues. Ce dont elle ne pouvait plus se souvenir, c\'était de ces compagnons.\n\nElle se souvenait de leurs ordres, de leurs avertissements et de leurs intonations, mais plus de leurs visages ni de leurs personnalités.\n\nLa souffrance l\'avait reprise. Les souvenirs du danger, de tant de dangers... Des animaux enragés, des morts-vivants, des brigands déments, de rusés ninjas ... Tous étaient tombés à terre de ses mains. Elle avait tranché, brûlé, poignardé et empoisonné des abominations, des démons, des machines perverses et des nécromanciens vicieux. Même des dieux étaient tombés devant elle.\n\nElle avait poursuivi Yog partout du Ciel jusqu\'en Enfer, avant de faire taire pour toujours l\'infâme corrupteur. Mais ce n\'était pas fini. Yog n\'était que le serviteur d\'une Puissance encore plus grande.\n\nDonc elle continua. Elle fut guidée par les pages d\'un puissant almanach magique. Avec leur aide, elle traversa un pays inconnu, et atteint un petit village installé au coeur d\'une profonde forêt séculaire. Là, elle pénétra sur les traces du mal dans un véritable labyrinthe, et vainquit encore tous ceux qui se dressèrent devant elle.\n\nMaintenant, au petit jour, elle se regardait dans une flaque d\'eau souterraine. Son corps présentait les difformités propres aux blessures magiques. Sa peau pâle, presque transparente, était couverte de saleté, de crasse et de suie. Sa collection de bagues était suffisante pour payer la rançon d\'un roi et sa hotte contenait suffisamment de sceptres magiques pour anéantir une armée. Elle étreignit ses armes, suffisamment acérées pour abattre les dieux eux-mêmes. Elle était désormais devenue la véritable maîtresse de ce royaume obscure, ce désert de désespoir.\n\nElle avait chassé le mal aux quatre coins de l\'univers, mais elle était à présent paralysée par la peur. Et s’ils la rejetaient ? Et s\'ils ne le faisaient pas ? Comment pourrait-elle encore vivre avec ces gens ? Bon sang, elle avait cessé de compter le nombre de fois où la mort l\'avait réclamée, uniquement pour échapper à sa froide emprise.\n\nNon, il n\'y avait plus de place pour elle sous le soleil. Plus maintenant. Elle tourna le dos à la faible lumière et descendit dans le noir, peut-être pour la dernière fois.\n\n\n\n\tby drazool from reddit</string>
     <string name="Codex_Story_3">Glyphe d\'anti-entropie - Le héros sera illuminé et prendra feu, et l\'ennemi sera gelé.</string>
     <string name="Codex_Story_4">Glyphe de multiplicité - Cet effet invoque une image miroir du héros, mais le blesse aussi. Cela peut tuer le héros.</string>
     <string name="Codex_Story_5">Glyphe de potentiel - Cela va déclencher une contre-attaque foudroyante sur l\'ennemi qui a attaqué le joueur et va blesser le héros d\'environ la moitié des dégâts infligés.</string>
@@ -803,7 +802,7 @@
     <string name="ExplodingSkull_Gender">masculine</string>
     <string name="ExplodingSkull_Name">crâne explosif</string>
     <string name="ExplodingSkull_Name_Indef">un crâne explosif</string>
-    <string name="Eye_Desc">L\'un des autres noms de ce démon est \"orbe de la haine\", car lorsqu\'il aperçoit un ennemi, il utilise son regard transperçant sans retenue, ignorant ses alliés et les blessants souvent.</string>
+    <string name="Eye_Desc">L\'un des autres noms de ce démon est \&quot;orbe de la haine\&quot;, car lorsqu\'il aperçoit un ennemi, il utilise son regard transperçant sans retenue, ignorant ses alliés et les blessants souvent.</string>
     <string name="Eye_Gender">masculine</string>
     <string name="Eye_Kill">le regard perçant de l\'{0} vous a tué...</string>
     <string name="Eye_Name">oeil démoniaque</string>
@@ -927,7 +926,7 @@
     <string name="GoldenSword_Name">épée en or</string>
     <string name="GoldenSword_Name_Indef">une épée en or</string>
     <string name="Golem_Defense">bloqué</string>
-    <string name="Golem_Desc">Les nains ont essayé de combiner leurs connaissances en mécanique avec leur nouveaux pouvoirs engageant les pouvoirs des élémentaires. Ils utilisèrent les esprits de la terre comme \"âmes\" pour les corps mécaniques des golems, qu\'ils pensaient être les plus dociles de tous. Malgré cela, la plus petite erreur dans le rituel pouvait déclencher un débordement.</string>
+    <string name="Golem_Desc">Les nains ont essayé de combiner leurs connaissances en mécanique avec leur nouveaux pouvoirs engageant les pouvoirs des élémentaires. Ils utilisèrent les esprits de la terre comme \&quot;âmes\&quot; pour les corps mécaniques des golems, qu\'ils pensaient être les plus dociles de tous. Malgré cela, la plus petite erreur dans le rituel pouvait déclencher un débordement.</string>
     <string name="Golem_Gender">masculine</string>
     <string name="Golem_Name">golem</string>
     <string name="Golem_Name_Indef">un golem</string>
@@ -1015,7 +1014,7 @@
     <string name="HeroClass_HunPerks_3">Les chasseresses gagnent plus de points de vie en buvant la rosée.</string>
     <string name="HeroClass_HunPerks_4">Les chasseresses détectent les monstres à proximité même s\'ils sont cachés par des obstacles.</string>
     <string name="HeroClass_Mag">mage</string>
-    <string name="HeroClass_MagPerks_0">Les Mages commencent avec une baguette de projectile magique exclusive. Cette baguette peut ensuite être \"désenchantée\" pour améliorer une autre baguette.</string>
+    <string name="HeroClass_MagPerks_0">Les Mages commencent avec une baguette de projectile magique exclusive. Cette baguette peut ensuite être \&quot;désenchantée\&quot; pour améliorer une autre baguette.</string>
     <string name="HeroClass_MagPerks_1">Les Mages rechargent leurs baguettes plus vite</string>
     <string name="HeroClass_MagPerks_2">Lorsque consommés, les aliments restaurent 1 charge de chaque baguette dans l\'inventaire.</string>
     <string name="HeroClass_MagPerks_3">Les Mages peuvent utiliser les baguettes comme arme de corps-à-corps.</string>
@@ -1049,7 +1048,7 @@
     <string name="HeroClass_RogPerks_5">Les parchemins de vision magique sont identifiés dès le début.</string>
     <string name="HeroClass_War">guerrier</string>
     <string name="HeroClass_WarPerks_0">Les guerriers commencent avec 11 points de Force.</string>
-    <string name="HeroClass_WarPerks_1">Les guerriers commencent avec une épée courte exclusive. Celle-ci pourra être \"reforgée\" pour améliorer une autre arme de mélée.</string>
+    <string name="HeroClass_WarPerks_1">Les guerriers commencent avec une épée courte exclusive. Celle-ci pourra être \&quot;reforgée\&quot; pour améliorer une autre arme de mélée.</string>
     <string name="HeroClass_WarPerks_2">Les guerriers sont moins efficaces avec les armes à distance.</string>
     <string name="HeroClass_WarPerks_3">Chaque ration redonne un peu de santé lors de sa consommation.</string>
     <string name="HeroClass_WarPerks_4">Les potions de force sont identifiées dès le début.</string>
@@ -1360,6 +1359,7 @@
     <string name="LibrarianQuest_1_Prologue">Oh ! Un visiteur... Pardonnez le désordre. Je suis le gardien de cette bibliothèque, et la bibliothèque est... malade.\nLa moitié des vieux codex sont scellés : un alchimiste, il y a longtemps, a traité ces étagères comme un support à potions, et les vapeurs ont collé les pages ensemble. Les _Potions de Pureté_ dissolvent cette croûte - trois devraient suffire pour la première étagère.\nEt un mot de prudence : ne renversez pas des _Potions de Lévitation_ partout, quelle que soit leur couleur - la poussière flottera, ne nettoiera pas. Apportez-moi la pureté, et je paierai en parchemins vierges, adaptés au stylet arcanique.</string>
     <string name="LibrarianQuest_2_InProgress">Les codex, souviens-toi - _trois d\'entre eux_. Porte le monocle, trouve une bibliothèque dans les profondeurs, et examine-la ; ce que la lentille trouve, l\'étagère le livre. Perdu le monocle ? Prends-en un autre, j\'en ai un tiroir plein. Juste... ramène mes codex à la maison.</string>
     <string name="LibrarianQuest_2_Prologue">Tu en veux plus ? Ha ! Bien - je savais que tu me plaisais. Les livres qui ont survécu à l\'empoisonnement par les vapeurs ont été emportés : des érudits les ont fait tomber dans les profondeurs sous les égouts, et les étagères là-bas les ont engloutis entièrement.\nVoici - prends mon vieux monocle. Porte-le, tiens-le face à n\'importe quelle étagère là-bas... la lentille voit ce qui se cache derrière les livres, et une étagère examinée donne parfois un codex. Apporte-moi _trois codex_ et je te montrerai à quoi ressemble une vraie lentille.</string>
+    <string name="LibrarianQuest_3_InProgress">Toujours pas de livre ? Les _chamans_ gnolls des grottes le portent - celui qui bégaye des étincelles en lançant ses sorts, c\'est celui-là. Prenez-le-leur, apportez-moi le livre... et essayez de ne pas le lire en chemin. Certaines de ces pages mordent encore.</string>
     <string name="LibrarianQuest_4_Epilogue">*Il enveloppe le livre dans trois étoffes, le referme dans une boîte de fer, et seulement alors expire.*\nC\'est fait. Vous n\'avez aucune idée de ce que vous portiez — et je compte bien que ça reste ainsi. Voici : un parchemin pour votre arme et mon Tome. Le reste de mes recherches... je le ferai seul.\nEt héros — si vous trouvez un autre livre lié d\'argile : ne le donnez à personne. Brûlez-le.</string>
     <string name="LibrarianQuest_4_Failed">*Le bibliothécaire vous regarde, puis regarde vos mains vides, et secoue lentement la tête.*\nAlors le livre vous a pris après tout. Il prend chacun différemment - un esprit, une âme, un nom. Rentrez chez vous, héros. Mes recherches continuent sans sa dernière page.</string>
     <string name="LibrarianQuest_4_Prologue">Il est temps. Mes recherches butent sur un dernier mur : tout sur la magie rituelle des nains était dans UN seul livre, et le vieux roi l\'a enfermé dans ses archives personnelles derrière le trône. Il me doit une faveur depuis l\'année de la grande inondation.\nSa garde ne l\'ouvrira pas pour vous - mais on dit que vous avez le don avec les couronnes. Battez le roi - puis faites un choix que j\'étais trop vieux pour faire : sa vie pour sa bibliothèque. Apportez-moi le Livre du Rituel, et mon rayonnage d\'ouvrages achevés sera à vous.</string>
@@ -1474,7 +1474,7 @@
     <string name="MissileWeapon_Yes">Oui, je sais ce que je fais</string>
     <string name="MobAi_status">Ce {0} est {1}</string>
     <string name="Mob_Attacking">Considère ce {0:obj} comme mort !</string>
-    <string name="Mob_Cannot_Be_Pet">La volonté de \"{0}\" est trop forte pour être contrôlée !</string>
+    <string name="Mob_Cannot_Be_Pet">La volonté de \&quot;{0}\&quot; est trop forte pour être contrôlée !</string>
     <string name="Mob_CantDoIt">Je ne peux pas le faire. J\'ai des petites pattes.</string>
     <string name="Mob_Desc">La vraie description arrive bientôt !</string>
     <string name="Mob_Died">Vous entendez quelque chose mourir au loin</string>
@@ -1528,7 +1528,7 @@
     <string name="NatureArmorSpell_Info">Les elfes peuvent aussi être coriaces, surtout lorsqu\'ils sont protégés par Mère Nature elle-même.</string>
     <string name="NatureArmorSpell_Name">Armure naturelle</string>
     <string name="NecromancerArmor_Info">Cette armure permettra au Nécromancien d\'invoquer jusqu\'à 2 Serviteurs des Morts au prix de 5 âmes chacun. Ces serviteurs morts-vivants suivront leur maître et attaqueront ses ennemis. Les Serviteurs des Morts deviennent plus forts à chaque niveau du héros.</string>
-    <string name="NecromancerArmor_Info2">Porter cette armure permet au nécromancien d\'utiliser la capacité \"Nécrotisme\", qui diffuse un fléau magique pouvant infecter toute créature à proximité, morte ou vivante. </string>
+    <string name="NecromancerArmor_Info2">Porter cette armure permet au nécromancien d\'utiliser la capacité \&quot;Nécrotisme\&quot;, qui diffuse un fléau magique pouvant infecter toute créature à proximité, morte ou vivante. </string>
     <string name="NecromancerArmor_Name">Armure d\'os</string>
     <string name="NecromancerArmor_NotNecromancer">Seuls les Nécromanciens peuvent utiliser cette armure !</string>
     <string name="NecromancerNPC_Desc">Cet homme ayant la cinquantaine semble être à la fois légèrement énervé et excité. Il porte une armure composée de morceaux d\'ossement.</string>
@@ -1934,7 +1934,7 @@
     <string name="Roar_Info">Ce puissant rugissement ne manquera pas de terrifier vos ennemis et d\'inspirer vos alliés.</string>
     <string name="Roar_Name">Rugissement</string>
     <string name="RogueArmor_ACSpecial">BOMBE DE FUMEE</string>
-    <string name="RogueArmor_Desc">En étant vêtu de ce sombre attirail, un voleur peut effectuer un mouvement appelé \"La bombe de fumée\" ( même si aucun explosif n\'est utilisé): il aveugle les ennemis qui peuvent le voir et saute sur le côté.</string>
+    <string name="RogueArmor_Desc">En étant vêtu de ce sombre attirail, un voleur peut effectuer un mouvement appelé \&quot;La bombe de fumée\&quot; ( même si aucun explosif n\'est utilisé): il aveugle les ennemis qui peuvent le voir et saute sur le côté.</string>
     <string name="RogueArmor_Fov">Vous pouvez seulement sauter à un endroit libre dans votre champ de vision</string>
     <string name="RogueArmor_Name">costume de shinobi</string>
     <string name="RogueArmor_NotRogue">Seuls les voleurs peuvent porter cette armure !</string>
@@ -2234,7 +2234,7 @@
     <string name="SpiderGuard_Gender">feminine</string>
     <string name="SpiderGuard_Name">araignée garde</string>
     <string name="SpiderGuard_Name_Indef">une araignée garde</string>
-    <string name="SpiderMindAmber_Desc">Les araignées ambres sont de rares et mystérieuses créatures possédant des pouvoirs psychiques similaires à ceux des psi-araignées, mais sont bien plus fortes que leurs soeurs. Le mot \"ambre\" fait référence à la couleur de leurs cerveaux géants, qui est révélés à leurs victimes, au moment où les Araingnées Ambres attaquent avec leurs pouvoirs.</string>
+    <string name="SpiderMindAmber_Desc">Les araignées ambres sont de rares et mystérieuses créatures possédant des pouvoirs psychiques similaires à ceux des psi-araignées, mais sont bien plus fortes que leurs soeurs. Le mot \&quot;ambre\&quot; fait référence à la couleur de leurs cerveaux géants, qui est révélés à leurs victimes, au moment où les Araingnées Ambres attaquent avec leurs pouvoirs.</string>
     <string name="SpiderMindAmber_Gender">feminine</string>
     <string name="SpiderMindAmber_Name">araignée ambre</string>
     <string name="SpiderMindAmber_Name_Indef">une araignée ambre</string>
@@ -2290,7 +2290,7 @@
     <string name="StartScene_UnlockNecromancer">Pour débloquer cette classe, tuez la Liche avec un aventurier d\'une autre classe.</string>
     <string name="StartScene_UnlockPriest">Pour débloquer Prêtre — terminez la quête de l\'Évêque dans l\'Église</string>
     <string name="StartScene_Warning">Votre progression actuelle sera perdue.</string>
-    <string name="StartScene_WinGame">Pour débloquer les \"Challenges\", finissez le jeu avec n\'importe quel personnage.</string>
+    <string name="StartScene_WinGame">Pour débloquer les \&quot;Challenges\&quot;, finissez le jeu avec n\'importe quel personnage.</string>
     <string name="StartScene_Yes">Oui, une nouvelle partie</string>
     <string name="Statue_Desc">On pourrait penser que ce n\'est qu\'une autre de ces statues un peu moches du donjon, mais ses yeux rouges luminescents la mettent à part. Tandis que la statue est faite de pierre, le {0} qu\'elle porte a bien l\'air réel.</string>
     <string name="Statue_Gender">feminine</string>
@@ -2399,7 +2399,7 @@
     <string name="TownShopkeeper_Objective">commerçant</string>
     <string name="TownsfolkMovieNPC_Desc">Un des habitants du coin. Même si ce n\'est qu\'un simple citoyen, les habits qu\'il porte ont l\'air bien chers. </string>
     <string name="TownsfolkMovieNPC_Gender">masculine</string>
-    <string name="TownsfolkMovieNPC_Message">Connaissez-vous ce service spécial fourni par le \"cinéma\"? Dommage qu\'il demandent un truc bizarre appelé \"Internet\", j\'ai jamais entendu parler d\'un truc pareil.</string>
+    <string name="TownsfolkMovieNPC_Message">Connaissez-vous ce service spécial fourni par le \&quot;cinéma\&quot;? Dommage qu\'il demandent un truc bizarre appelé \&quot;Internet\&quot;, j\'ai jamais entendu parler d\'un truc pareil.</string>
     <string name="TownsfolkMovieNPC_Name">villageois</string>
     <string name="TownsfolkMovieNPC_Name_Indef">un villageois</string>
     <string name="TownsfolkNPC_Desc">Un des habitants du coin. Même si ce n\'est qu\'un simple citoyen, les habits qu\'il porte ont l\'air bien chers.</string>
@@ -2435,7 +2435,7 @@
     <string name="Undead_Name_Indef">un mort-vivant nain</string>
     <string name="Ushanka_Info">Chapeau ouchanka chaud et confortable décoré avec classe grâce à son étoile rouge. Le parfait compagnon pour pour un camarade luttant contre un dungeon diaboliquement froid.</string>
     <string name="Ushanka_Name">Ouchanka </string>
-    <string name="Using_Failed_Because_Blind">Vous ne pouvez pas utiliser \"{0}\" en étant aveuglé.</string>
+    <string name="Using_Failed_Because_Blind">Vous ne pouvez pas utiliser \&quot;{0}\&quot; en étant aveuglé.</string>
     <string name="Using_Failed_Because_Magic">Une magie puissante vous empêche d\'utiliser {0:obj}</string>
     <string name="VampireSkull_Info">Ce masque est fabriqué à partir d\'un crâne de vampire 100% naturel. En fait, c\'est un crâne de vampire... d\'un vampire à la tête bien grosse. Lugubre.</string>
     <string name="VampireSkull_Name">Crâne vampire</string>
@@ -2737,10 +2737,10 @@
     <string name="WndModsDisclaimer_manage">Gérer la liste des mods</string>
     <string name="WndModsDisclaimer_title">Mods</string>
     <string name="WndMovieTheatre_Bye">Revenez quand vous le voulez, nous serons ravis de vous revoir ! </string>
-    <string name="WndMovieTheatre_Instruction">Bonjour et bienvenue dans notre cinéma, nous offrons un service spécial qui consiste à regarder un film appelé \"Pub\" gratuitement. Si vous le regardez en entier, vous serez recompensés avec {0} pièces d\'or!</string>
+    <string name="WndMovieTheatre_Instruction">Bonjour et bienvenue dans notre cinéma, nous offrons un service spécial qui consiste à regarder un film appelé \&quot;Pub\&quot; gratuitement. Si vous le regardez en entier, vous serez recompensés avec {0} pièces d\'or!</string>
     <string name="WndMovieTheatre_Instruction_2">Vous avez regardé {0} parmi les {1:#Nlg_Times} disponibles. Vous pourrez voir un film de plus à chaque nouveau niveau de héros que vous atteindrez. </string>
     <string name="WndMovieTheatre_No">s\'en aller</string>
-    <string name="WndMovieTheatre_Ok">Vous avez regardé une vidéo \"récompense\" avec succès !</string>
+    <string name="WndMovieTheatre_Ok">Vous avez regardé une vidéo \&quot;récompense\&quot; avec succès !</string>
     <string name="WndMovieTheatre_Sorry">Quelque chose a cloché, nous n\'avons pas pu obtenir votre récompense de la vidéo...</string>
     <string name="WndMovieTheatre_Thank_You">Merci de votre participation !</string>
     <string name="WndMovieTheatre_Title">Salle de cinéma</string>
@@ -3097,7 +3097,7 @@
     <string name="town_deco_rope_name">Corde</string>
     <string name="town_deco_rug_desc">Réalisé avec bon goût.</string>
     <string name="town_deco_rug_name">Tapis</string>
-    <string name="town_deco_screen_desc">Cette toile mystérieuse appellée \"écran\" permet de montrer des images animée. </string>
+    <string name="town_deco_screen_desc">Cette toile mystérieuse appellée \&quot;écran\&quot; permet de montrer des images animée. </string>
     <string name="town_deco_screen_name">Ecran</string>
     <string name="town_deco_scrolls_desc">Cette étagère poussiéreuse est pleine de parchemins et de livres de toute sorte.</string>
     <string name="town_deco_scrolls_name">Parchemins</string>
@@ -3121,7 +3121,7 @@
     <string name="town_deco_snow_name">Neige</string>
     <string name="town_deco_snowdrift_desc">C\'est un assez gros tas de neige et apparemment personne ne va le nettoyer.</string>
     <string name="town_deco_snowdrift_name">Congère de neige</string>
-    <string name="town_deco_snowman_desc">Un bonhomme de neige est une décoration urbaine traditionnelle pour la saison des fêtes, lorsque les gens célèbrent le jour de \"Donjonoël\", celui où les monstres ont envahi le donjon.</string>
+    <string name="town_deco_snowman_desc">Un bonhomme de neige est une décoration urbaine traditionnelle pour la saison des fêtes, lorsque les gens célèbrent le jour de \&quot;Donjonoël\&quot;, celui où les monstres ont envahi le donjon.</string>
     <string name="town_deco_snowman_name">Bonhomme de neige</string>
     <string name="town_deco_snowy_plate_desc">La neige recouvre cette plaque ancienne.</string>
     <string name="town_deco_snowy_plate_name">Plaque couverte de neige</string>
@@ -3191,6 +3191,7 @@
     <string name="town_table_fortune_ball_name">Boule de cristal</string>
     <string name="town_table_fortune_desc">Cette table est couverte d\'une nappe de soie. Vous pouvez voir dessus des cartes de tarot disposées savamment.</string>
     <string name="town_table_fortune_name">Table</string>
+
 
 
 
