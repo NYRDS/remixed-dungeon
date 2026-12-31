@@ -2833,7 +2833,6 @@
     <string name="WndRanking_StaStr">Kracht</string>
     <string name="WndRanking_StaTitle">Level {0} {1}</string>
     <string name="WndRanking_Stats">Statistieken</string>
-    <string name="WndRecipeChecker_NoRecipes">Geen recepten beschikbaar met je huidige inventaris.</string>
     <string name="WndResurrect_Message">Je bent gestorven, maar je krijgt nog een kans om deze dungeon te verslaan. Neem je hem aan?</string>
     <string name="WndResurrect_No">Nee, ik geef op</string>
     <string name="WndResurrect_Yes">Ja, ik zal vechten!</string>

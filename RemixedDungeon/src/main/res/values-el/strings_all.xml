@@ -2643,7 +2643,6 @@
     <string name="WndTradeItem_SellAll">Πώληση όλων για {0}χρ</string>
     <string name="WndTradeItem_SellN">Πώληση {0} για {1}χρ</string>
     <string name="WndTradeItem_Sold">Πούλησες: {0:obj} για {1}χρ</string>
-    <string name="WndTranslationLoad_Download">Λήψη {0}</string>
     <string name="WndWandmaker_Battle">Ραβδί μάχης</string>
     <string name="WndWandmaker_Farawell">{0}! Καλή τύχη στην αποστολή σου!</string>
     <string name="WndWandmaker_Message">Α, τα κατάφερες βλέπω! Ελπίζω να μη σε δυσκόλεψε πολύ. Όπως υποσχέθηκα, μπορείς να διαλέξεις ένα από τα υψηλής ποιότητας ραβδιά μου.</string>
