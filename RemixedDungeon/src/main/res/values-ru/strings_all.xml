@@ -3495,4 +3495,5 @@
 
 
 
+    <string name="WndRecipeChecker_NoRecipes">Нет доступных рецептов с вашим текущим инвентарём.</string>
 </resources>

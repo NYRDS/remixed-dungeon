@@ -3326,4 +3326,5 @@
 
 
 
+    <string name="WndItemAlchemy_Recipe">Receta: {0}</string>
 </resources>
