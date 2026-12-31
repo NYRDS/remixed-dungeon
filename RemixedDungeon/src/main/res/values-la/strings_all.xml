@@ -80,6 +80,7 @@
     <string name="SpiderMind_Name">psycharanea</string>
     <string name="SpiderQueen_Name">aranea regina</string>
     <string name="SpiderServant_Name">miles aranea</string>
+    <string name="StartScene_DifficultyNormal">Normalis</string>
     <string name="Succubus_Name">succubus</string>
     <string name="Sword_Name">gladius</string>
     <string name="TitleScene_About">De hoc ludo</string>

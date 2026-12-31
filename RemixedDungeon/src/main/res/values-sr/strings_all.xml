@@ -7,4 +7,9 @@
 
 
 
+
+    <string name="WndTranslationLoad_Downloading">Preuzimanje {0}</string>
+
+
+
 </resources>

@@ -1,6 +1,7 @@
 <resources>
     <string name="AboutScene_OurSite">Site-ul nostru </string>
     <string name="AboutScene_Snd">Trimite E-Mail</string>
+    <string name="AmuletScene_Txt">În sfârșit îl ții în mâinile tale, Amuletul lui Yendor. Folosindu-i puterea, poți cuceri lumea sau aduce pace și prosperitate oamenilor, sau orice altceva. În orice caz, viața ta se va schimba pentru totdeauna, iar acest joc se va sfârși aici. Sau poți rămâne un simplu muritor încă puțin.</string>
     <string name="Armor_Glyph">Simbol</string>
     <string name="Armor_Incompatible">Infracțiunea diferitelor tipuri de magie a șters simbolul de pe această armură! </string>
     <string name="Armor_Info1">Această {0} conferă reducere a daunelor de până la \&quot;{1}\&quot; puncte pe fiecare atac primit.</string>
@@ -13,6 +14,7 @@
     <string name="Armor_Info8">\n\n\nPorți simții o magie negativă ascunzându-se în {0}.</string>
     <string name="Armor_ToString">{0} :{1}</string>
     <string name="Badges_StrengthAttained3">17 puncte de Putere obținute</string>
+    <string name="BishopQuest_5_1_Epilogue">Lucrarea Domnului este încheiată! De azi poți umbla pe calea preotului. Ia această binecuvântare și aceste milostenii, copilul meu — le-ai câștigat.</string>
     <string name="ChaosHelmet_Info">O cască roșie de sânge este un simbol esențial al unui războinic al haosului.</string>
     <string name="ChaosHelmet_Name">Casca haosului</string>
     <string name="Chasm_No">Nu, m-am răzgândit</string>
@@ -138,7 +140,6 @@
     <string name="Wnd_Button_Cancel">Anulează</string>
     <string name="town_deco_door_desc">O simplă uşă de lemn</string>
     <string name="town_deco_shieldboard_name">Scuturi</string>
-
 
 
 

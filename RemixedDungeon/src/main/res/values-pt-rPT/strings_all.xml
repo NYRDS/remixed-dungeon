@@ -5,12 +5,12 @@
     <string name="AmuletScene_Stay">Eu não acabei ainda</string>
     <string name="AmuletScene_Txt">Você finalmente segurou em suas mãos o Amuleto de Yendor. Usando o seu poder, você pode dominar o mundo ou trazer paz e prosperidade para as pessoas ou o que quiser. De qualquer forma, sua vida vai mudar para sempre e este jogo vai terminar aqui. Ou você pode continuar um mero mortal um pouco mais.</string>
     <string name="Amulet_ACEnd">FIM DO JOGO</string>
-    <string name="Amulet_Info">O Amuleto de Yendor é o mais poderoso artefato conhecido de origem desconhecida. Diz-se que o amuleto é capaz de cumprir qualquer desejo se a força de vontade do seu dono é forte o suficiente para \&quot;convencer\&quot; a fazê-lo.</string>
+    <string name="Amulet_Info">O Amuleto de Yendor é o mais poderoso artefato conhecido de origem desconhecida. Diz-se que o amuleto é capaz de cumprir qualquer desejo se a força de vontade do seu dono é forte o suficiente para \"convencer\" a fazê-lo.</string>
     <string name="Amulet_Name">Amuleto de Yendor</string>
     <string name="Ankh_Info">O antigo símbolo da imortalidade concede uma capacidade de voltar à vida após a morte. Após a ressurreição todos os itens não equipados são perdidos.</string>
     <string name="Ankh_Name">Ankh</string>
     <string name="ArmorKit_ACAplly">APLICAR</string>
-    <string name="ArmorKit_Info">Usando este kit de pequenas ferramentas e materiais qualquer um pode transformar qualquer armadura em uma \&quot;Armadura Épica\&quot;, que irá manter todas as propriedades da armadura original e também irá fornecer seu portador uma habilidade especial conforme sua classe. Nenhuma habilidade em costura, trabalho do couro ou de ferreiro são necessárias.</string>
+    <string name="ArmorKit_Info">Usando este kit de pequenas ferramentas e materiais qualquer um pode transformar qualquer armadura em uma \"Armadura Épica\", que irá manter todas as propriedades da armadura original e também irá fornecer seu portador uma habilidade especial conforme sua classe. Nenhuma habilidade em costura, trabalho do couro ou de ferreiro são necessárias.</string>
     <string name="ArmorKit_Name">kit armadura</string>
     <string name="ArmorKit_SelectArmor">Selecione uma armadura para atualizar</string>
     <string name="Backpack_Name">mochila</string>
@@ -267,15 +267,15 @@
     <string name="WndRanking_StaAlchemy">Poções Feitas</string>
     <string name="WndRanking_StaAnkhs">Ankhs Usados</string>
     <string name="WndRanking_StaChallenges">Desafios</string>
-    <string name="WndRanking_StaDepth">@string/WndHero_Depth</string>
+    <string name="WndRanking_StaDepth">\@string/WndHero_Depth</string>
     <string name="WndRanking_StaDuration">Duração Jogo</string>
     <string name="WndRanking_StaEnemies">Mobs Mortos</string>
     <string name="WndRanking_StaFood">Comida Usada</string>
-    <string name="WndRanking_StaGold">@string/WndHero_Gold</string>
-    <string name="WndRanking_StaHealth">@string/WndHero_Health</string>
-    <string name="WndRanking_StaStr">@string/WndHero_Str</string>
-    <string name="WndRanking_StaTitle">@string/WndHero_StaTitle</string>
-    <string name="WndRanking_Stats">@string/WndHero_Stats</string>
+    <string name="WndRanking_StaGold">\@string/WndHero_Gold</string>
+    <string name="WndRanking_StaHealth">\@string/WndHero_Health</string>
+    <string name="WndRanking_StaStr">\@string/WndHero_Str</string>
+    <string name="WndRanking_StaTitle">\@string/WndHero_StaTitle</string>
+    <string name="WndRanking_Stats">\@string/WndHero_Stats</string>
     <string name="WndResurrect_Message">Você morreu, porém ainda há esperanças e você recebeu uma nova chance de continuar. Deseja Continuar?</string>
     <string name="WndResurrect_No">Não, eu desisto.</string>
     <string name="WndResurrect_Yes">Sim, eu vou lutar!</string>
@@ -301,6 +301,11 @@
     <string name="town_deco_chest_name">Baú</string>
     <string name="town_deco_potions_name">Poções</string>
     <string name="town_deco_scrolls_name">Pergaminhos</string>
+
+
+
+
+    <string name="town_deco_wooden_chair_desc">Esta cadeira é feita de madeira</string>
 
 
 
