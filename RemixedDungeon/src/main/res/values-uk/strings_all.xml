@@ -644,8 +644,8 @@
     <string name="CommonArrow_Gender">feminine</string>
     <string name="CommonArrow_Info">Звичайна дерев\'яна стріла з залізним наконечником.</string>
     <string name="CommonArrow_Name">стріла</string>
-    <string name="CommonArrow_Name_Objective">стрілу</string>
     <string name="CommonArrow_Name_Gen">стріли</string>
+    <string name="CommonArrow_Name_Objective">стрілу</string>
     <string name="CompositeCrossbow_Gender">masculine</string>
     <string name="CompositeCrossbow_Info">Цей посилений арбалет виявився більш ефективним інструментом, аніж його дерев\'яний колега.</string>
     <string name="CompositeCrossbow_Name">Складений арбалет</string>
@@ -712,8 +712,8 @@
     <string name="Dart_Gender">masculine</string>
     <string name="Dart_Info">Це прості металеві шипи, ідеально підігнане для того, аби попадати в ціль.</string>
     <string name="Dart_Name">дротик</string>
-    <string name="Dart_Name_Objective">дротика</string>
     <string name="Dart_Name_Gen">дротика</string>
+    <string name="Dart_Name_Objective">дротика</string>
     <string name="DashSpell_Info">Проривається у вказаному напрямку, наносячи шкоду всім противникам, що трапляються на шляху.</string>
     <string name="DashSpell_Name">Прорив</string>
     <string name="DashSpell_OnSelf">Не можливо прорватися на місці.</string>
@@ -961,8 +961,8 @@
     <string name="Glaive_Gender">feminine</string>
     <string name="Glaive_Info">Древкова зброя з лезом мечем на кінцівці.</string>
     <string name="Glaive_Name">глефа</string>
-    <string name="Glaive_Name_Objective">глефу</string>
     <string name="Glaive_Name_Gen">глефи</string>
+    <string name="Glaive_Name_Objective">глефу</string>
     <string name="GnollArmor_ACSpecial">ДОМІНУВАТИ</string>
     <string name="GnollArmor_Info">Власники Гнолл-Лейтенантських мундирів добре відомі своїми навичками переконувати навіть самих диких монстрів присягнути Короні.</string>
     <string name="GnollArmor_Name">Обладунок Гнолла-лейтенанта</string>
@@ -1025,8 +1025,8 @@
     <string name="Halberd_Gender">feminine</string>
     <string name="Halberd_Info">Дерев\'яний держак з сокирою на кінці.</string>
     <string name="Halberd_Name">Алебарда</string>
-    <string name="Halberd_Name_Objective">Алебарду</string>
     <string name="Halberd_Name_Gen">Алебарди</string>
+    <string name="Halberd_Name_Objective">Алебарду</string>
     <string name="Halls_TileDescBookshelf">Цю шафу заповнено книгами, написані мертвою мовою.</string>
     <string name="Halls_TileDescStatue">Стовп зроблено з черепів гуманоїдів. Щось неймовірне.</string>
     <string name="Halls_TileDescWater">Це дуже схоже на лаву, але вона холодна і на дотик безпечна.</string>
@@ -1364,8 +1364,8 @@
     <string name="Kusarigama_Gender">feminine</string>
     <string name="Kusarigama_Info">Ця зброя складається із серпа та грузила, пов\'язані між собою цепом.</string>
     <string name="Kusarigama_Name">касурігама</string>
-    <string name="Kusarigama_Name_Objective">касурігаму</string>
     <string name="Kusarigama_Name_Gen">касурігами</string>
+    <string name="Kusarigama_Name_Objective">касурігаму</string>
     <string name="Kusarigama_Pull">ТЯГТИ</string>
     <string name="Larva_Desc">Личинка старого бога</string>
     <string name="Larva_Gender">feminine</string>
@@ -1493,8 +1493,8 @@
     <string name="Mace_Gender">feminine</string>
     <string name="Mace_Info">Залізний набалдашник цієї зброї здатний нанести великої шкоди.</string>
     <string name="Mace_Name">булава</string>
-    <string name="Mace_Name_Objective">булаву</string>
     <string name="Mace_Name_Gen">булави</string>
+    <string name="Mace_Name_Objective">булаву</string>
     <string name="MageArmor_ACSpecial">РОЗПЛАВЛЕНА ЗЕМЛЯ</string>
     <string name="MageArmor_Desc">Одягнувши цю чудову робу, маг може викликати заклинання розплавленої землі: усі вороги в його полі зору почнуть палати та не зможуть зрушити з місця.</string>
     <string name="MageArmor_Name">роба мага</string>
@@ -1740,8 +1740,8 @@
     <string name="Pickaxe_Info">Це великий та міцний інструмент для розколювання каміння. Як зброю теж можна використовувати.</string>
     <string name="Pickaxe_InsufficientStr">Недостатньо сили, щоб копати!</string>
     <string name="Pickaxe_Name">кірка</string>
-    <string name="Pickaxe_Name_Objective">кірку</string>
     <string name="Pickaxe_Name_Gen">кірки</string>
+    <string name="Pickaxe_Name_Objective">кірку</string>
     <string name="Pickaxe_NoVein">Ти не бачиш жодного родовища чорного золота поблизу.</string>
     <string name="Pickaxe_NothingToMine">Тут нечого копати!</string>
     <string name="Piercing_Name">Пробивний {0}</string>
@@ -1932,15 +1932,15 @@
     <string name="Quarterstaff_Gender">masculine</string>
     <string name="Quarterstaff_Info">Посох з твердої деревини, обидва кінці якого оббиті залізом.</string>
     <string name="Quarterstaff_Name">патериця</string>
-    <string name="Quarterstaff_Name_Objective">патерицю</string>
     <string name="Quarterstaff_Name_Gen">патериці</string>
+    <string name="Quarterstaff_Name_Objective">патерицю</string>
     <string name="QuickSlot_SelectSlot">Обери слот швидкого доступу для нього</string>
     <string name="QuickSlot_SelectedItem">Обери предмет для комірки швидкого доступу</string>
     <string name="Quiver_Gender">masculine</string>
     <string name="Quiver_Info">Шкіряний сагайдак добре підходить для будь-яких стріл</string>
     <string name="Quiver_Name">сагайдак</string>
-    <string name="Quiver_Name_Objective">сагайдака</string>
     <string name="Quiver_Name_Gen">сагайдака</string>
+    <string name="Quiver_Name_Objective">сагайдака</string>
     <string name="RabbitEars_Info">Добре відомо, що кролики - досить удачлива тварючка, і їхня вдача передається тому, хто отримає частину тіла кролика. З іншого боку, бути вбитим заради того, аби з ваших вух зробили прикрасу не дуже то і велика вдача.</string>
     <string name="RabbitEars_Name">Кролячі вуха</string>
     <string name="RaiseDead_Info">Спроба підняти нещодавно вбиту істоту (ритуал потребує свіжий матеріал). При використанні даного темного мистецтва не забувайте: майже кожну істоту можна підняти з мертвих, але далеко не кожну можна підкорити своїй волі.</string>
@@ -2333,8 +2333,8 @@
     <string name="SociologistNPC_Hi">Привіт!\nМаєш бажання взяти участь в опитуванні?(Необхідно мати підключення до інтернету)\nТвоя думка важлива для нас!</string>
     <string name="SociologistNPC_InternetRequired">Вибач, але без доступу до мережі не можливо пройти опитування</string>
     <string name="SociologistNPC_Name">Соціолог</string>
-    <string name="SociologistNPC_Name_Objective">Соціолога</string>
     <string name="SociologistNPC_Name_Gen">Соціолога</string>
+    <string name="SociologistNPC_Name_Objective">Соціолога</string>
     <string name="Sorrowmoss_Desc">Моховик - це трава, (а не гриб) з гострим отруйним листям.</string>
     <string name="Sorrowmoss_Name">Моховик</string>
     <string name="SoulShard_Gender">masculine</string>
@@ -2890,6 +2890,8 @@
     <string name="WndKeys_Action_Hero">Герой</string>
     <string name="WndKeys_Action_Inventory">Інвентар</string>
     <string name="WndKeys_Action_MoveDown">Униз</string>
+    <string name="WndKeys_Action_MoveLeft">Вліво</string>
+    <string name="WndKeys_Action_MoveRight">Вправо</string>
     <string name="WndKeys_Action_Search">Пошук</string>
     <string name="WndKeys_Title">Клавіатура</string>
     <string name="WndLibrary_Catalogue_Empty">Каталог порожній</string>
@@ -3373,6 +3375,8 @@
     <string name="town_table_fortune_ball_name">Кришталева куля</string>
     <string name="town_table_fortune_desc">Цей стіл покрито шовковою ковдрою. На ній ви бачите карти таро, розкладені в певному порядку.</string>
     <string name="town_table_fortune_name">Стіл</string>
+
+
 
 
 

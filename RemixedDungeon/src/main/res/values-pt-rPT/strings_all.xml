@@ -233,6 +233,7 @@
     <string name="WndGame_Settings">Configurações</string>
     <string name="WndGame_Start">Iniciar Novo Jogo</string>
     <string name="WndGame_menu">Menu Principal</string>
+    <string name="WndHats_UnequipButton">Desequipar</string>
     <string name="WndHero_Buffs">Buffs</string>
     <string name="WndHero_Depth">Profund. máxima</string>
     <string name="WndHero_Exp">Experiência</string>
