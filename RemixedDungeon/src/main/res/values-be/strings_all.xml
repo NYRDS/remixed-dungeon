@@ -153,7 +153,6 @@
     <string name="WndPremiumSettings_std">звычайны</string>
     <string name="WndPremiumSettings_toolbar">Абраць выгляд панэлі прылад</string>
     <string name="WndRanking_Badges">Значкі</string>
-    <string name="WndRanking_StaDepth">Максімальная глыбіня</string>
     <string name="WndSaveSlotSelect_SelectSlot">Абярыце слот</string>
     <string name="WndSaveSlotSelect_dontLike">Не падабаецца рэклама? Зрабіце любое ахвяраванне і яна знікне. Назаўжды. </string>
     <string name="WndSelectLanguage_ImproveTranslation">Калі ласка, дапамажыце палепшыць Remixed Dungeon пераклады</string>
@@ -177,5 +176,4 @@
 
 
 
-    <string name="WndFortuneTeller_Title">Гадалка.</string>
 </resources>

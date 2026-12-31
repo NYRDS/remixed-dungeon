@@ -1228,7 +1228,6 @@
     <string name="Journal_Ghost">Fantasma triste</string>
     <string name="Journal_Imp">Diablillo ambicioso</string>
     <string name="Journal_Librarian">Viejos códices</string>
-    <string name="Journal_Librarian2">Caza de códices</string>
     <string name="Journal_Librarian3">El libro de hechizos robado</string>
     <string name="Journal_Librarian4">El libro del ritual</string>
     <string name="Journal_PlagueDoctorNPC">Doctor de la plaga</string>
@@ -3326,5 +3325,4 @@
 
 
 
-    <string name="WndItemAlchemy_Recipe">Receta: {0}</string>
 </resources>
