@@ -1796,7 +1796,6 @@
     <string name="PlayerId_copied">Code kopiert.</string>
     <string name="PlayerId_desc">Die Player-ID verknüpft deinen Unterstützerstatus mit diesem Gerät. Sende diesen Code in einer Nachricht an den Autor und tippe dann auf Prüfen.</string>
     <string name="PlayerId_done">Fertig! Werbung ist deaktiviert bis {0}.</string>
-    <string name="PlayerId_donePermanent">Fertig! Werbung ist dauerhaft deaktiviert.</string>
     <string name="PlayerId_failed">Code konnte nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
     <string name="PlayerId_idle">Senden Sie den Code in einer Nachricht an den Autor auf der Plattform, auf der Sie abonniert haben, und tippen Sie dann auf Prüfen.</string>
     <string name="PlayerId_noBinding">Diesem Code ist noch kein aktiver Status zugeordnet. Falls Sie ihn gerade erst gesendet haben, warten Sie einen Moment und prüfen Sie erneut.</string>
@@ -2795,7 +2794,6 @@
     <string name="WndDonate_ruby">Rubin</string>
     <string name="WndDonate_rubyDonate">Rubinspende</string>
     <string name="WndDonate_rubyDonateText">Deine Großzügigkeit wird uns helfen, Remixed Dungeon weiter zu verbessern!</string>
-    <string name="WndDonate_rubyDonateText2">Schaltet außerdem alle Charakterklassen und zusätzliche Inhalte frei.</string>
     <string name="WndDonate_silver">Silber</string>
     <string name="WndDonate_silverDonate">Silberspende</string>
     <string name="WndDonate_silverDonateText">Jede Spende wird zur Entwicklung des Projekts beitragen</string>

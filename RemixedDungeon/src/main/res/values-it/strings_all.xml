@@ -1682,7 +1682,6 @@
     <string name="PlayerId_copied">Codice copiato.</string>
     <string name="PlayerId_desc">L\'ID giocatore collega il tuo status di sostenitore a questo dispositivo. Invia questo codice in un messaggio all\'autore, poi tocca Verifica.</string>
     <string name="PlayerId_idle">Invia il codice in un messaggio all\'autore sul sito dove ti sei iscritto, poi tocca Verifica.</string>
-    <string name="PlayerId_linkedPermanent">Gli annunci sono disattivati e i bonus sono attivi in modo permanente.</string>
     <string name="PlayerId_noBinding">Nessuno stato attivo è collegato a questo codice. Se l\'hai appena inviato, attendi un momento e riprova.</string>
     <string name="PlayerId_title">ID giocatore</string>
     <string name="PoisonArrow_Gender">feminine</string>
@@ -2704,7 +2703,6 @@
     <string name="WndLibrary_Catalogue_Title">Libreria</string>
     <string name="WndLibrary_Codex_Btn">Storie</string>
     <string name="WndLibrary_Group_Food">Cibo</string>
-    <string name="WndLibrary_Group_Other">Altro</string>
     <string name="WndLibrary_Group_Potions">Pozioni</string>
     <string name="WndLibrary_Group_Scrolls">Pergamene</string>
     <string name="WndLibrary_Items_Btn">Items</string>
