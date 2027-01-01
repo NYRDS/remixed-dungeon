@@ -299,3 +299,78 @@ over an 8 s window, not totals.
   `/tmp/prof1229/beta8wip80.jfr` (ephemeral)
 - bench outputs: `/tmp/prof1229/{master,beta8wip,beta8base}_bench.out`
 - parsers: `/tmp/prof1229/jfr_alloc.py`, `/tmp/prof1229/jfr_stacks.py`
+
+---
+
+# Addendum 2026-01-01 — frame pacing and the GL thread on a real device
+
+Follow-up to §B, prompted by "fixed-size atlases / trim transparent margins".
+Measured on CPH2219 (Adreno 610, Android 13, 60 Hz, 1080×2400), debug build,
+idle hero at depth 5 (SewerBoss), with `/debug/texture_health` (binds, draws,
+bindTime, sceneDrawTime) and `/debug/sample_stacks` (`7d…`→ `0719f6e38`).
+Not measurable on this phone: GPU busy (sysfs denied), battery current,
+`batterystats` power estimates (computed drain 0). simpleperf is refused.
+
+## What an idle frame costs
+
+| | value |
+|---|---|
+| Process CPU, continuous mode | **~79% of one core** (title scene ~64%) |
+| GL thread | 68% (user 61 / sys 7) |
+| — `GLES20.glClear` | 44% of GL-thread samples ≈ 5 ms/frame |
+| — draw submission (`glDrawElements`, 2×`glVertexAttribPointer`, uniforms) | ~25% |
+| — `eglSwapBuffers` | 8% |
+| Update thread (`stepExecutor`) | **< 0.5% of a core** |
+| Draw calls / texture runs | 90 / 76 |
+
+- **The `glClear` time is not work.** It is the Adreno user-mode driver
+  busy-polling the frame-buffer release fence. Evidence: with the clear skipped
+  the wait moves to the first `glDrawElements`; with *all* drawing disabled it
+  is still 78% of GL-thread samples; it is unchanged at a quarter of the pixels
+  (`setFixedSize` 0.5×) and with a no-depth/no-stencil EGL config. The frame is
+  not GPU-fill-bound; it is waiting for the display to hand back a buffer.
+- **Draw submission is ~6.5 ms/frame for 90 quads** (≈70 µs per quad: 13 GL
+  calls each — bind path 6, uniforms 4, attrib pointers 2, draw 1).
+- **§B's B1–B5 do not register on device at idle**: the update thread is under
+  0.5% of a core. They were desktop-JFR noise; keep them P3 at most.
+
+## What was tried (experiment build, not committed)
+
+| Variant | Process CPU | Notes |
+|---|---|---|
+| Baseline (continuous) | 79% | spin 44% |
+| Choreographer vsync → `requestRender`, 60 fps | 77% | no gain; +7.5% on the main thread for the callbacks |
+| Same + start delay 0…14 ms after vsync | 76–89% | **no effect at any delay**; one run showed 8% spin (buffer-count luck, not reproducible) |
+| Render every 2nd vsync (30 fps) | 74% | thread parked 60% of the time, spin gone; **per-frame draw time doubles 6.5 → 13 ms** |
+| Render every 3rd vsync (20 fps) | 66% | 13.9 ms per frame |
+| Skip frame clear | 92% | wait moves to first draw, no saving |
+| No-depth EGL config / half resolution | 96% / 91% | no saving |
+
+The 30/20 fps rows are misleading as CPU-time: with less work the scheduler
+moves the thread to a little core at low frequency, so each frame takes twice
+the wall/CPU time. Instruction count halves; CPU-% does not. Energy could not
+be measured here — treat "fewer frames ⇒ less energy" as expected, not shown.
+
+## Texture atlas verdict
+
+Texture switching is ~1 ms/frame (`bindTime` 0.5–1.1 ms, 85–95 binds; early-out
+for already-bound ids → 0.15–0.3 ms, bd rr52). 90 draws form 76 texture runs, so
+order-preserving batching would merge ≤15% of draw calls. Transparent margins
+are memory only (781 PNGs = 18.95 MPix, 10% opaque). Atlas + trim: **not worth
+it** (bd 1fmu).
+
+## Levers, ranked
+
+1. **Render fewer frames.** Everything above is per-frame. The existing FPS
+   limit setting is a no-op on Android (`Game.updateFpsLimit()` is empty; only
+   desktop calls `setForegroundFPS`). Driving `GLSurfaceView` in
+   `RENDERMODE_WHEN_DIRTY` from a Choreographer callback that renders every
+   N-th vsync makes it real, with the GL thread parked (not spinning) between
+   frames. Needs a product decision on defaults (30 fps when idle vs always).
+2. **Static scenes on demand.** Title and most menu scenes have no animation
+   after `fadeIn`; render only on invalidation there.
+3. **Per-quad GL-call trims** (android bind early-out rr52 ≈ 0.3–0.5 ms/frame,
+   uniform uploads only on change). Small; each is a few % of the GL thread.
+4. Not worth: atlas, margin trim, same-texture batching, B1–B5.
+
+Energy measurement needs a rooted device or a USB power meter.
