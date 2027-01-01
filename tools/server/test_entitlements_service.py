@@ -432,6 +432,149 @@ finally:
 
 svc.crypto_get = real_crypto_get
 
+
+# --- inbox: the live dialog shape binds codes, our own replies are ignored ----
+def last_msg(text, author=int(SUB)):
+    return {"id": 58138376, "authorId": author, "dialogId": 7414682,
+            "data": [{"type": "text", "modificator": "",
+                      "content": json.dumps([text, "unstyled", []])},
+                     {"type": "text", "modificator": "BLOCK_END", "content": ""}]}
+
+def dialog(text, author=int(SUB)):
+    return {"id": 7414682, "unreadMsgCount": 1, "lastMessage": last_msg(text, author),
+            "chatmate": {"id": author, "name": "x"}}
+
+expect(svc.dialog_text(last_msg("RPD-AAAAA-BBBBB")) == "RPD-AAAAA-BBBBB", "inbox: dialog text decoded from lastMessage.data")
+expect(svc.dialog_text({"content": "plain"}) == "plain", "inbox: a flat text field still reads")
+expect(svc.dialog_text({}) == "", "inbox: no message -> no text")
+
+inbox, sent = [], []
+real_boosty_api, real_reply = svc.boosty_api, svc.reply_dialog
+svc.boosty_api = lambda path, params=None: {"data": inbox} if path == "/v1/dialog/" else real_boosty_api(path, params)
+svc.reply_dialog = lambda target, text: sent.append((target, text)) or True
+try:
+    reset()
+    observe(T0, {SUB: sub(2, "active", T0 + MONTH)})
+    inbox[:] = [dialog("RPD-QQQQQ-WWWWW")]
+    svc.scan_dialogs()
+    expect(svc.binding_for("RPDQQQQQWWWWW")[0] == SUB, "inbox: an active subscriber's code gets bound from the live dialog shape")
+    expect(sent == [], "inbox: a plain code binds silently")
+
+    inbox[:] = [dialog("please unbind", author=svc.BLOG_OWNER_ID)]
+    svc.scan_dialogs()
+    expect(sent == [] and svc.binding_for("RPDQQQQQWWWWW")[0] == SUB, "inbox: our own reply as the last message is never parsed")
+
+    inbox[:] = [dialog("unbind")]
+    svc.scan_dialogs()
+    expect(len(sent) == 1 and sent[0][0] == "7414682" and "Unlinked" in sent[0][1], "inbox: 'unbind' from the subscriber drops the binding and answers in that dialog")
+    svc.scan_dialogs()
+    expect(len(sent) == 1, "inbox: a handled message is not answered twice")
+
+    inbox[:] = [dialog("anything")]
+    for i in range(3):
+        svc.bind_code(SUB, "RPD%05d00000" % i)
+    inbox[0] = dialog("RPD-EEEEE-FFFFF")
+    sent.clear()
+    svc.scan_dialogs()
+    expect(len(sent) == 1 and "Three devices" in sent[0][1], "inbox: the fourth code hits the cap and is told so")
+finally:
+    svc.boosty_api, svc.reply_dialog = real_boosty_api, real_reply
+
+# --- manual grants over HTTP -------------------------------------------------
+reset()
+GC = "RPD-GGGGG-HHHHH"
+os.environ["RPD_PLAYERID_ADMIN_TOKEN"] = "admin-test"
+svc.ADMIN_TOKEN = "admin-test"
+auth = {"Authorization": "Bearer admin-test"}
+def admin(path, body, headers=auth):
+    req = urllib.request.Request(base + path, data=json.dumps(body).encode("utf-8"), headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status, json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read().decode("utf-8"))
+
+before = call("/rpd/playerid/ping")[1]["subscribers"]
+st, r = admin("/rpd/playerid/grant", {"code": GC, "level": 2, "days": 365})
+exp = int(time.time()) + 365 * DAY
+expect(st == 200 and r["ok"] and r["level"] == 2 and abs(r["exp"] - exp) < 5, "grant: a year of Gold by Player ID")
+chk = call("/rpd/playerid/check", {"id": GC})[1]
+expect(chk["ok"] and chk["level"] == 2 and not chk["permanent"], "grant: /check answers the granted level at once (no restart)")
+expect(admin("/rpd/playerid/grant", {"code": GC, "level": 2, "days": 365}, {"Authorization": "Bearer nope"})[0] == 403,
+       "grant: wrong admin token -> 403")
+expect(admin("/rpd/playerid/grant", {"code": GC, "level": 9, "days": 30})[0] == 400, "grant: unknown level -> 400")
+expect(admin("/rpd/playerid/grant", {"code": GC, "level": 2, "days": 0})[0] == 400, "grant: non-positive term -> 400")
+expect(admin("/rpd/playerid/grant", {"code": "nope", "level": 2, "days": 30})[0] == 400, "grant: not a code -> 400")
+expect(call("/rpd/playerid/ping")[1]["subscribers"] > before, "grant: counts as a subscriber")
+st, r = admin("/rpd/playerid/grant", {"code": GC, "level": 3, "permanent": True})
+expect(st == 200 and call("/rpd/playerid/check", {"id": GC})[1]["permanent"], "grant: re-grant replaces the term (permanent Ruby)")
+observe(T0, {})  # a Boosty snapshot refresh must not drop it
+svc.refresh_crypto_subs()
+expect(svc.entitlement_for(svc.crypto_sub_id(GC))[0] == 3, "grant: survives a Boosty snapshot refresh")
+observe(T0, {SUB: sub(2, "active", T0 + MONTH)})
+svc.bind_code(SUB, CODE)
+expect(admin("/rpd/playerid/grant", {"code": CODE, "level": 2, "days": 30})[0] == 409, "grant: a code bound to a real subscriber -> 409")
+expect(admin("/rpd/playerid/revoke", {"code": GC})[0] == 200 and call("/rpd/playerid/check", {"id": GC})[1] == {"ok": False, "error": "no_binding"},
+       "revoke: drops the manual grant")
+expect(admin("/rpd/playerid/revoke", {"code": GC})[0] == 404, "revoke: nothing left -> 404")
+expect(admin("/rpd/playerid/revoke", {"code": CODE})[0] == 404, "revoke: never touches a subscriber's binding")
+svc.ADMIN_TOKEN = ""
+expect(call("/rpd/playerid/grant", {"code": GC, "level": 1, "days": 30})[0] == 404, "grant: no admin token configured -> no endpoint")
+svc.ADMIN_TOKEN = "admin-test"
+
+# --- the peer carries the primary's grants -------------------------------------
+real_urlopen, real_peers = svc.urllib.request.urlopen, list(svc.PEERS)
+admin("/rpd/playerid/grant", {"code": GC, "level": 2, "days": 30})
+snapshot = {"ok": True, "ts": int(time.time()), "subs": svc.snapshot_dict(), "binds": svc.bindings_dict(),
+            "crypto": svc.crypto_grants_dict(), "perm": svc.permanent_levels()}
+def fake_urlopen(req, timeout=30, data=snapshot):
+    if req.full_url.startswith(base):  # the test's own call goes to the real server
+        return real_urlopen(req, timeout=timeout)
+    if req.full_url.endswith("/rpd/playerid/grant"):
+        return FakeResp(200, {"ok": True, "relayed": True})
+    return FakeResp(200, data)
+try:
+    svc.urllib.request.urlopen, svc.PEERS = fake_urlopen, ["https://primary.invalid"]
+    svc.db().execute("DELETE FROM crypto_grants"); svc.db().commit()  # a peer never writes grants
+    svc.refresh_crypto_subs()   # the peer's own table is empty: this is what wiped pulled grants
+    expect(svc.entitlement_for(svc.crypto_sub_id(GC)) is None, "peer: no local grant row -> nothing before the pull")
+    expect(svc.pull_peer_snapshot() is True, "peer: snapshot pulled")
+    expect(svc.entitlement_for(svc.crypto_sub_id(GC)) == (2, False, snapshot["crypto"][svc.crypto_sub_id(GC)][1]),
+           "peer: the primary's grant survives the pull (was wiped by refresh_crypto_subs)")
+    gone = dict(snapshot, crypto={k: v for k, v in snapshot["crypto"].items() if k != svc.crypto_sub_id(GC)})
+    fake_urlopen.__defaults__ = (30, gone)
+    svc.pull_peer_snapshot()
+    expect(svc.entitlement_for(svc.crypto_sub_id(GC)) is None, "peer: a revoked grant leaves with the next pull")
+    svc.refresh_crypto_subs()
+    expect(svc.entitlement_for(svc.crypto_sub_id(GC)) is None, "peer: the revoked grant stays gone")
+    fake_urlopen.__defaults__ = (30, snapshot)  # the primary's view after it granted again
+    st, r = admin("/rpd/playerid/grant", {"code": GC, "level": 2, "days": 30})
+    expect(st == 200 and r.get("relayed") and svc.entitlement_for(svc.crypto_sub_id(GC)) is not None,
+           "peer: grant calls relay to the primary and re-pull so the grant is live on the peer at once")
+    st, r = admin("/rpd/playerid/grant", {"code": GC, "level": 2, "days": 30}, {"Authorization": "Bearer nope"})
+    expect(st == 200, "peer: the admin token is not checked on the peer, the primary's verdict is relayed")
+finally:
+    svc.urllib.request.urlopen, svc.PEERS = real_urlopen, real_peers
+
+# ...including its tenure row: a permanent grant that is revoked later must not
+# stay permanent on the peer through the row an earlier pull planted
+admin("/rpd/playerid/grant", {"code": GC, "level": 4, "permanent": True})
+perm_snapshot = {"ok": True, "ts": int(time.time()), "subs": svc.snapshot_dict(), "binds": svc.bindings_dict(),
+                 "crypto": svc.crypto_grants_dict(), "perm": svc.permanent_levels()}
+svc.urllib.request.urlopen, svc.PEERS = fake_urlopen, ["https://primary.invalid"]
+try:
+    fake_urlopen.__defaults__ = (30, perm_snapshot)
+    svc.pull_peer_snapshot()
+    expect(svc.entitlement_for(svc.crypto_sub_id(GC))[1] is True, "peer: a permanent grant arrives with its tenure row")
+    fake_urlopen.__defaults__ = (30, dict(perm_snapshot, crypto={}, perm={}, binds={}))  # revoked on the primary
+    svc.pull_peer_snapshot()
+    expect(svc.entitlement_for(svc.crypto_sub_id(GC)) is None, "peer: a revoked permanent grant does not stay permanent via a stale tenure row")
+    expect(svc.db().execute("SELECT 1 FROM bindings WHERE code = ?", ("RPDGGGGGHHHHH",)).fetchone() is None,
+           "peer: the revoked grant's binding row leaves with it")
+finally:
+    fake_urlopen.__defaults__ = (30, snapshot)
+    svc.urllib.request.urlopen, svc.PEERS = real_urlopen, real_peers
+
 srv.shutdown()
 
 print("\n%d checks passed" % _checks)

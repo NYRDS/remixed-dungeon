@@ -29,6 +29,11 @@ see rpd-playerid.service):
   POST /rpd/playerid/verify    {token} -> re-validation used at game startup
                                   (signature + expiry + subscription still
                                   active; catches lapse)
+  POST /rpd/playerid/grant    bearer RPD_PLAYERID_ADMIN_TOKEN, {code, level,
+                                  days|permanent} -> a tier handed out by
+                                  hand (a free follower, a tester); same
+                                  slot as a coin payment, rides the snapshot
+  POST /rpd/playerid/revoke   ...and its undo (manual grants only)
 
 Flipped flow (vs the old derived-code design): the PLAYER sends THEIR device
 code (RPD-XXXXX-XXXXX, shown in-game) to the blog DM. A poller reads the
@@ -125,6 +130,11 @@ CODE_RE = re.compile(r"RPD[ -]?([A-Z0-9]{5})[ -]?([A-Z0-9]{5})")
 # id of a crypto grant inside the token namespace
 CRYPTO_PREFIX = "c"
 SUB_ID_RE = re.compile(r"^" + CRYPTO_PREFIX + r"[0-9a-f]{24}$")
+# the blog owner's Boosty user id: a dialog's last message may be OUR reply
+# (authorId == this) - never parsed as a player's message
+BLOG_OWNER_ID = 42180781
+# manual grants API (POST /rpd/playerid/grant); unset = endpoint disabled
+ADMIN_TOKEN = os.environ.get("RPD_PLAYERID_ADMIN_TOKEN", "")
 
 if not TOKEN_SECRET:
     sys.stderr.write("rpd-entitlements: missing RPD_PLAYERID_TOKEN_SECRET\n")
@@ -445,8 +455,11 @@ def db():
             "CREATE TABLE IF NOT EXISTS crypto_grants ("
             "sub_id TEXT PRIMARY KEY, code TEXT NOT NULL, level INTEGER NOT NULL,"
             "payments INTEGER NOT NULL, next_pay INTEGER NOT NULL,"
-            "permanent INTEGER NOT NULL DEFAULT 0)"
+            "permanent INTEGER NOT NULL DEFAULT 0, manual INTEGER NOT NULL DEFAULT 0)"
         )
+        cols = [row[1] for row in _db.execute("PRAGMA table_info(crypto_grants)")]
+        if "manual" not in cols:
+            _db.execute("ALTER TABLE crypto_grants ADD COLUMN manual INTEGER NOT NULL DEFAULT 0")
         # VK ID page -> GameCenter uid proven by GAS at bind time (vkplay)
         _db.execute(
             "CREATE TABLE IF NOT EXISTS vk_bindings ("
@@ -639,6 +652,32 @@ def fmt_code(normalized: str) -> str:
     return "%s-%s-%s" % (normalized[0:3], normalized[3:8], normalized[8:13])
 
 
+def dialog_text(last: dict) -> str:
+    """The text of a dialog's last message. Live shape (2027-01-01): the API
+    has no top-level text field - the message body is lastMessage.data, a
+    list of blocks whose text blocks carry content as a JSON-encoded
+    DraftJS raw fragment ["<text>", "unstyled", []]."""
+    blocks = last.get("data")
+    if isinstance(blocks, list):
+        parts = []
+        for block in blocks:
+            if not isinstance(block, dict) or block.get("type") != "text":
+                continue
+            content = block.get("content")
+            try:
+                content = json.loads(content)[0]
+            except Exception:
+                pass
+            if isinstance(content, str) and content:
+                parts.append(content)
+        return " ".join(parts)
+    for key in ("content", "text", "message", "body"):
+        value = last.get(key)
+        if isinstance(value, str) and value:
+            return value
+    return ""
+
+
 def msg_key(sub_id: str, last: dict, text: str) -> str:
     """Dedup key for a handled message: falls back to the text hash when the
     record carries no id/timestamp (same text from one sub then stays handled;
@@ -665,18 +704,17 @@ def scan_dialogs():
 
     saw_message_field = False
     for d in dialogs:
-        sender = d.get("user") or {}
-        sub_id = str(sender.get("id") or d.get("id") or "")
-        reply_target = str(d.get("id") or sender.get("id") or "")
+        text = dialog_text(d.get("lastMessage") or d.get("last_message") or {})
+        saw_message_field = saw_message_field or bool(text)
+        sender = d.get("chatmate") or d.get("user") or {}
+        sub_id = str(sender.get("id") or "")
+        reply_target = str(d.get("id") or "")
         last = d.get("lastMessage") or d.get("last_message") or {}
-        text = ""
-        for key in ("content", "text", "message", "body"):
-            value = last.get(key)
-            if isinstance(value, str) and value:
-                text = value
-                saw_message_field = True
-                break
-        if not sub_id or not text:
+        if not text:
+            continue
+        if str(last.get("authorId") or "") == str(BLOG_OWNER_ID):
+            continue  # our own reply is the last message - nothing to parse
+        if not sub_id or not reply_target:
             continue
         if active_sub(sub_id) is None:
             continue  # only active subscribers may bind or unbind
@@ -814,6 +852,26 @@ def bindings_dict():
     return {code: sub_id for code, sub_id in rows}
 
 
+def crypto_grants_dict():
+    with _db_lock:
+        rows = db().execute(
+            "SELECT sub_id, level, next_pay, permanent, manual FROM crypto_grants").fetchall()
+    return {sid: [level, next_pay, permanent, manual] for sid, level, next_pay, permanent, manual in rows}
+
+
+def sync_crypto_grants(rows: dict):
+    """Peer side: make the local crypto_grants table the primary's. The
+    snapshot's c-prefixed subscribers are dropped by refresh_crypto_subs()
+    unless the local table knows them, and the peer never writes grants
+    itself. Caller holds the db lock and commits."""
+    db().execute("DELETE FROM crypto_grants")
+    for sub_id, (level, next_pay, permanent, manual) in rows.items():
+        db().execute(
+            "INSERT OR REPLACE INTO crypto_grants (sub_id, code, level, payments, next_pay, permanent, manual) "
+            "VALUES (?, ?, ?, 1, ?, ?, ?)",
+            (str(sub_id), "", int(level), int(next_pay), int(permanent), int(manual)))
+
+
 def pull_peer_snapshot():
     for peer in PEERS:
         try:
@@ -830,9 +888,14 @@ def pull_peer_snapshot():
                     "status": str(entry["status"]),
                     "next_pay": int(entry["next_pay"]),
                 }
-            with _subs_lock:
+            # grants first, then fold: refresh_crypto_subs rebuilds the
+            # c-prefixed entries from the local table
+            with _db_lock, _subs_lock:
                 _subs.clear()
                 _subs.update(fresh)
+                if isinstance(data.get("crypto"), dict):
+                    sync_crypto_grants(data["crypto"])
+                db().commit()
             refresh_crypto_subs()
             with _db_lock:
                 for code, sub_id in (data.get("binds") or {}).items():
@@ -840,7 +903,20 @@ def pull_peer_snapshot():
                         "INSERT OR IGNORE INTO bindings (sub_id, code, added_at) VALUES (?, ?, ?)",
                         (str(sub_id), str(code), int(time.time())),
                     )
-                apply_peer_permanence(data.get("perm") or {})
+                # the primary's lists are the whole truth: a revoked manual
+                # grant took its binding with it and must not stay permanent
+                # here through the row an earlier pull planted
+                if isinstance(data.get("binds"), dict):
+                    bind_codes = list(data["binds"])
+                    db().execute("DELETE FROM bindings" + (
+                        " WHERE code NOT IN (%s)" % ",".join("?" * len(bind_codes)) if bind_codes else ""),
+                        bind_codes)
+                perm = data.get("perm") or {}
+                apply_peer_permanence(perm)
+                perm_ids = list(perm)
+                db().execute("DELETE FROM tenure WHERE sub_id LIKE ?" + (
+                    " AND sub_id NOT IN (%s)" % ",".join("?" * len(perm_ids)) if perm_ids else ""),
+                    [CRYPTO_PREFIX + "%"] + perm_ids)
                 db().commit()
             sys.stderr.write("poller: snapshot pulled from %s (%d subscriber(s))\n" % (peer, len(fresh)))
             return True
@@ -1234,11 +1310,12 @@ def is_primary():
     return not PEERS
 
 
-def forward_to_primary(path: str, body: dict):
+def forward_to_primary(path: str, body: dict, headers: dict = None):
     data = json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(PEERS[0] + path, data=data,
-                                 headers={"Content-Type": "application/json",
-                                          "User-Agent": "rpd-entitlements/1.0"})
+    hdrs = {"Content-Type": "application/json",
+            "User-Agent": "rpd-entitlements/1.0"}
+    hdrs.update(headers or {})
+    req = urllib.request.Request(PEERS[0] + path, data=data, headers=hdrs)
     try:
         resp = urllib.request.urlopen(req, timeout=30)
     except urllib.error.HTTPError as err:
@@ -1351,6 +1428,71 @@ def crypto_state(code: str, sub_id: str):
         out["ok"] = False
         out["status"] = "expired"
     return out
+
+
+# --- manual grants (supporter status handed out by hand) ---------------------
+# The same slot a coin payment fills: a subscriber no Boosty poll knows about.
+# Primary only; the grant rides the peer snapshot.
+
+def manual_grant(code_raw: str, level: int, days: int, permanent: bool):
+    """(status, body). Grant a tier to a Player ID code for `days` days, or
+    forever; an existing grant of that code is replaced, never stacked."""
+    code = normalize_code(code_raw)
+    if not code.startswith("RPD") or len(code) != 13:
+        return 400, {"ok": False, "error": "bad_code"}
+    if level not in TIER_RUB:
+        return 400, {"ok": False, "error": "bad_level"}
+    if not permanent and not 1 <= days <= 3650:
+        return 400, {"ok": False, "error": "bad_days"}
+    sub_id = crypto_sub_id(code)
+    with _db_lock:
+        holder = db().execute("SELECT sub_id FROM bindings WHERE code = ?", (code,)).fetchone()
+        if holder is not None and holder[0] != sub_id:
+            return 409, {"ok": False, "error": "bound_elsewhere", "sub_id": holder[0]}
+        paid = db().execute("SELECT manual FROM crypto_grants WHERE sub_id = ?", (sub_id,)).fetchone()
+        if paid is not None and not paid[0]:
+            return 409, {"ok": False, "error": "paid_grant"}  # bought with a coin: not ours to edit
+        now = int(time.time())
+        next_pay = now + PERMANENT_TOKEN_S if permanent else now + days * 24 * 3600
+        db().execute(
+            "INSERT OR REPLACE INTO crypto_grants (sub_id, code, level, payments, next_pay, permanent, manual) "
+            "VALUES (?, ?, ?, 1, ?, ?, 1)", (sub_id, code, level, next_pay, permanent))
+        if permanent:
+            db().execute(
+                "INSERT OR REPLACE INTO tenure (sub_id, level, paid, next_pay, left_at, permanent) "
+                "VALUES (?, ?, ?, 0, 0, 1)", (sub_id, level, PAYMENTS_FOR_PERMANENT))
+        else:
+            db().execute("DELETE FROM tenure WHERE sub_id = ?", (sub_id,))
+        db().execute(
+            "INSERT OR REPLACE INTO bindings (sub_id, code, added_at) VALUES (?, ?, ?)",
+            (sub_id, code, now))
+        db().commit()
+    refresh_crypto_subs()
+    sys.stderr.write("grant: level %d for %s (%s)\n"
+                     % (level, fmt_code(code), "permanent" if permanent else "%d day(s)" % days))
+    return 200, {"ok": True, "code": fmt_code(code), "level": level, "permanent": permanent,
+                 "exp": next_pay}
+
+
+def manual_revoke(code_raw: str):
+    """(status, body). Drop a MANUAL grant of that code; a grant that was
+    paid for (Boosty, TON, BTC) is never touched from here."""
+    code = normalize_code(code_raw)
+    if not code.startswith("RPD") or len(code) != 13:
+        return 400, {"ok": False, "error": "bad_code"}
+    sub_id = crypto_sub_id(code)
+    with _db_lock:
+        row = db().execute(
+            "SELECT manual FROM crypto_grants WHERE sub_id = ?", (sub_id,)).fetchone()
+        if row is None or not row[0]:
+            return 404, {"ok": False, "error": "no_manual_grant"}
+        db().execute("DELETE FROM crypto_grants WHERE sub_id = ?", (sub_id,))
+        db().execute("DELETE FROM bindings WHERE sub_id = ? AND code = ?", (sub_id, code))
+        db().execute("DELETE FROM tenure WHERE sub_id = ?", (sub_id,))
+        db().commit()
+    refresh_crypto_subs()
+    sys.stderr.write("grant: revoked %s\n" % fmt_code(code))
+    return 200, {"ok": True, "code": fmt_code(code)}
 
 
 CRYPTO_PAGE = r"""<!doctype html>
@@ -1704,6 +1846,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._json(200, {"ok": True, "ts": int(time.time()),
                              "subs": snapshot_dict(), "binds": bindings_dict(),
+                             "crypto": crypto_grants_dict(),
                              "perm": permanent_levels()})
             return
         self._json(404, {"ok": False, "error": "not_found"})
@@ -1726,6 +1869,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/rpd/playerid/verify":
             self._handle_verify(str(req.get("token", "")))
+            return
+        if path in ("/rpd/playerid/grant", "/rpd/playerid/revoke"):
+            self._handle_manual(path.rsplit("/", 1)[1], req, self.headers.get("Authorization", ""))
             return
         if path == "/rpd/entitlements/revalidate":
             self._handle_revalidate(req)
@@ -1750,6 +1896,41 @@ class Handler(BaseHTTPRequestHandler):
             self._json(status, body)
             return
         self._json(404, {"ok": False, "error": "not_found"})
+
+    def _handle_manual(self, action: str, req: dict, auth: str):
+        """grant/revoke by hand: bearer RPD_PLAYERID_ADMIN_TOKEN, unset = no
+        such endpoint. The peer relays the call (and its auth) to the primary
+        and re-pulls the snapshot, so the grant shows on both hosts at once."""
+        if not ADMIN_TOKEN and is_primary():
+            self._json(404, {"ok": False, "error": "not_found"})
+            return
+        if not is_primary():
+            try:
+                status, body = forward_to_primary("/rpd/playerid/" + action, req,
+                                                  {"Authorization": auth})
+                if status == 200:
+                    pull_peer_snapshot()
+            except Exception as exc:
+                sys.stderr.write("grant: forward to primary failed: %r\n" % (exc,))
+                self._json(502, {"ok": False, "error": "primary_unreachable"})
+                return
+            self._json(status, body)
+            return
+        if not hmac.compare_digest(auth, "Bearer " + ADMIN_TOKEN):
+            self._json(403, {"ok": False, "error": "forbidden"})
+            return
+        code = str(req.get("code", ""))
+        if action == "revoke":
+            status, body = manual_revoke(code)
+        else:
+            try:
+                level = int(req.get("level", 0))
+                days = int(req.get("days", 30))
+            except (TypeError, ValueError):
+                self._json(400, {"ok": False, "error": "bad_params"})
+                return
+            status, body = manual_grant(code, level, days, bool(req.get("permanent")))
+        self._json(status, body)
 
     def _handle_revalidate(self, req: dict):
         """The one startup call: both grants in one answer. A key is
