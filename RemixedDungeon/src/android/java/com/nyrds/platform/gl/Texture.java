@@ -324,7 +324,15 @@ public class Texture {
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0 + index);
     }
 
+    // timed: DrawStats reports the per-frame cost of this path - android is the
+    // only platform rebinding unconditionally (see DrawStats)
     public void bind() {
+        long t0 = System.nanoTime();
+        bindInternal();
+        DrawStats.noteBindNanos(System.nanoTime() - t0);
+    }
+
+    private void bindInternal() {
         if (glThread == null) {
             glThread = Thread.currentThread();
         }
