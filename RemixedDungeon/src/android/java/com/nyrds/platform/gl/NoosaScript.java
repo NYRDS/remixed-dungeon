@@ -61,6 +61,7 @@ public class NoosaScript extends Script {
 		vertices.position( 2 );
 		aUV.vertexPointer( 2, 4, vertices );
 		
+		DrawStats.noteDraw();
 		GLES20.glDrawElements( GLES20.GL_TRIANGLES, size, GLES20.GL_UNSIGNED_SHORT, indices );
 	}
 	
@@ -76,6 +77,7 @@ public class NoosaScript extends Script {
 		vertices.position( 2 );
 		aUV.vertexPointer( 2, 4, vertices );
 
+		DrawStats.noteDraw();
 		GLES20.glDrawElements( GLES20.GL_TRIANGLES, Quad.SIZE, GLES20.GL_UNSIGNED_SHORT, Quad.getIndices( 1 ) );
 		
 	}
@@ -96,6 +98,7 @@ public class NoosaScript extends Script {
 		vertices.position( 2 );
 		aUV.vertexPointer( 2, 4, vertices );
 
+		DrawStats.noteDraw();
 		GLES20.glDrawElements( 
 			GLES20.GL_TRIANGLES, 
 			Quad.SIZE * size, 

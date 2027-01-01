@@ -70,6 +70,7 @@ public class Texture {
             }
         }
 
+        DrawStats.noteBind(id, bound[active] == id);
         if (bound[active] != id) {
             Gdx.gl20.glBindTexture(Gdx.gl20.GL_TEXTURE_2D, id);
             //Gl.glCheck(); // Skip this for now, we'll add it later if needed
@@ -167,6 +168,7 @@ public class Texture {
 
     static public void unbind() {
         bound[active] = -1;
+        DrawStats.invalidate();
     }
 
     public void filter(int minMode, int maxMode) {
@@ -182,6 +184,7 @@ public class Texture {
     public void delete() {
         if (id != -1) {
             Gdx.gl20.glDeleteTexture(id);
+            DrawStats.invalidate(id);
             id = -1;
             dataDirty = true; // Mark data as dirty to regenerate on next bind()
         }

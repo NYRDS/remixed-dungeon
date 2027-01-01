@@ -43,6 +43,7 @@ public class Texture {
 
     public static void noteCacheClear() {
         cacheClears++;
+        DrawStats.invalidate();
         evictDeadOwnerIds();
     }
 
@@ -329,6 +330,7 @@ public class Texture {
         }
         drainOrphanedIds();
         bindEpoch = cacheClears;
+        DrawStats.noteBind(id, DrawStats.isBound(id) && everBound);
         if (id != -1 && everBound && !GLES20.glIsTexture(id)) {
             // dead GL name (EGL context loss or deleted behind our back): with a
             // heal source, regenerate + re-decode instead of rendering black
@@ -480,6 +482,7 @@ public class Texture {
                 // stale name and its finalize() cannot queue the id twice
                 orphanedIds.add(id);
             }
+            DrawStats.invalidate(id);
             id = -1;
             dataDirty = true; // Mark data as dirty to regenerate on next bind()
         }

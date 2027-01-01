@@ -33,6 +33,7 @@ import com.nyrds.pixeldungeon.windows.WndLibrary;
 import com.nyrds.platform.compatibility.RectF;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.gfx.BitmapData;
+import com.nyrds.platform.gl.DrawStats;
 import com.nyrds.platform.gl.Texture;
 import com.nyrds.platform.input.Touchscreen;
 import com.nyrds.platform.storage.SaveUtils;
@@ -5556,7 +5557,7 @@ public class DebugEndpoints {
         final String[] error = new String[1];
         GameLoop.pushUiTaskAndWait(() -> {
             try {
-                result[0] = Texture.textureHealth() + " | " + Texture.glStats();
+                result[0] = Texture.textureHealth() + " | " + Texture.glStats() + " | " + DrawStats.frameStats();
             } catch (Throwable t) {
                 error[0] = t.toString();
             }

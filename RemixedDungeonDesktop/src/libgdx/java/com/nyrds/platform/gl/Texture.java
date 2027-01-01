@@ -354,6 +354,7 @@ public class Texture {
 			owners.put(id, new java.lang.ref.WeakReference<>(this));
 		}
 
+		DrawStats.noteBind(id, bound[active] == id && everBound);
 		if (bound[active] != id || !everBound) {
 			// !everBound: this id was just (re)generated - a regen can reuse the
 			// name currently recorded in bound[], and the reserved name's GL
@@ -476,6 +477,7 @@ public class Texture {
 
 	static public void unbind() {
 		bound[active] = -1;
+		DrawStats.invalidate();
 	}
 
 	public void filter(int minMode, int maxMode) {
@@ -502,6 +504,7 @@ public class Texture {
 				// stale name and its finalize() cannot queue the id twice
 				orphanedIds.add(id);
 			}
+			DrawStats.invalidate(id);
 			id = -1;
 			dataDirty = true; // Mark data as dirty to regenerate on next bind()
 		}

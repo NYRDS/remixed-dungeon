@@ -10,6 +10,7 @@ import com.nyrds.platform.audio.MusicManager;
 import com.nyrds.platform.audio.Sample;
 import com.nyrds.platform.game.Game;
 import com.nyrds.platform.gfx.SystemText;
+import com.nyrds.platform.gl.DrawStats;
 import com.nyrds.platform.gl.Gl;
 import com.nyrds.platform.gl.NoosaScript;
 import com.nyrds.platform.input.Keys;
@@ -292,6 +293,7 @@ public class GameLoop {
     }
 
     public void onFrame() {
+        DrawStats.beginFrame();
         SystemTime.tick();
         long rightNow = SystemTime.now();
         step = Math.min((now == 0 ? 0 : rightNow - now), 250);

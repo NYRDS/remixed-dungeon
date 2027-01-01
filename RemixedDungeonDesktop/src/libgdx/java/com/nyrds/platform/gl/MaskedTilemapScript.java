@@ -92,6 +92,7 @@ public class MaskedTilemapScript extends Script {
         mask.position(0);
         aUV_mask.vertexPointer(2, 2, mask);
 
+        DrawStats.noteDraw();
         Gdx.gl20.glDrawElements(
                 Gdx.gl20.GL_TRIANGLES,
                 Quad.SIZE * size,
