@@ -75,6 +75,16 @@ public class Texture {
     // at the next bind() - a missed delete costs one frame, not forever.
     private static final java.util.Queue<Integer> orphanedIds = new java.util.concurrent.ConcurrentLinkedQueue<>();
 
+    // the thread that owns the GL context, captured at the first bind(). A
+    // glDeleteTextures from any other thread (window.hide() driven by the
+    // update thread: the Back key, a scripted click) is dropped by GLES with
+    // "no current context" and the name leaks - route it through the queue
+    private static volatile Thread glThread = null;
+
+    private static boolean onGlThread() {
+        return glThread == null || Thread.currentThread() == glThread;
+    }
+
     @Override
     protected void finalize() throws Throwable {
         if (id != -1) {
@@ -314,6 +324,9 @@ public class Texture {
     }
 
     public void bind() {
+        if (glThread == null) {
+            glThread = Thread.currentThread();
+        }
         drainOrphanedIds();
         bindEpoch = cacheClears;
         if (id != -1 && everBound && !GLES20.glIsTexture(id)) {
@@ -455,11 +468,19 @@ public class Texture {
 
     public void delete() {
         if (id != -1) {
-            GLES20.glDeleteTextures(1, new int[]{id}, 0);
-            liveIds.remove(id);
-            owners.remove(id);
+            if (onGlThread()) {
+                GLES20.glDeleteTextures(1, new int[]{id}, 0);
+                liveIds.remove(id);
+                owners.remove(id);
+                delCount++;
+            } else {
+                // off the GL thread: the name is released by drainOrphanedIds()
+                // at the next bind() (which also counts it). This texture is
+                // detached from the id right away, so it never re-binds the
+                // stale name and its finalize() cannot queue the id twice
+                orphanedIds.add(id);
+            }
             id = -1;
-            delCount++;
             dataDirty = true; // Mark data as dirty to regenerate on next bind()
         }
     }

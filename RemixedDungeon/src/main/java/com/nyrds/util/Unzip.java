@@ -105,12 +105,25 @@ public class Unzip {
 
 	@NotNull
 	public static String sanitizeExtractPath(String tgtDir, ZipEntry ze) {
-		String exPath = new File(tgtDir + "/" + ze.getName()).getAbsolutePath();
-
-		if(!exPath.startsWith(tgtDir)) {
-			throw new ModError("Zip traversal attack attempt: " + exPath);
+		try {
+			// canonical paths, not the literal string: getAbsolutePath keeps
+			// "..", so a plain startsWith(tgtDir) let "../x" through (the
+			// literal still begins with tgtDir) and extracted outside the dir.
+			// String comparison, not java.nio.file.Path - the TeaVM classlib
+			// has no File.toPath()
+			File exFile = new File(tgtDir, ze.getName()).getCanonicalFile();
+			File baseDir = new File(tgtDir).getCanonicalFile();
+			String base = baseDir.getPath();
+			String exPath = exFile.getPath();
+			if(!exPath.equals(base) && !exPath.startsWith(base + File.separator)) {
+				throw new ModError("Zip traversal attack attempt: " + exFile);
+			}
+			return exFile.getAbsolutePath();
+		} catch (ModError e) {
+			throw e;
+		} catch (Exception e) {
+			throw new ModError("Zip entry path error: " + ze.getName());
 		}
-		return exPath;
 	}
 
 	static public boolean unzip(String zipFile, String tgtDir, @Nullable UnzipStateListener listener) {
