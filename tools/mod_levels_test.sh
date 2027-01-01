@@ -177,7 +177,10 @@ run_target() {
   # is measured by the coverage dumps - one per level leave
   local log="$rundir/mods/RePdLogFile.log"
   local cov err_n
-  cov=$(grep -c "autoTestCoverage" "$log" 2>/dev/null); cov=${cov:-0}
+  # two tag shapes: master's bot writes "autoTestCoverage", beta.8's older bot writes
+  # "[autoTestAi] === coverage (<level>) ===" (bd 52d0 - counting only the first
+  # one failed healthy release-line runs with "0 levels completed")
+  cov=$(grep -cE "autoTestCoverage|\[autoTestAi\] === coverage \(" "$log" 2>/dev/null); cov=${cov:-0}
   # fatal: lua-level errors the bot logged about its own decisions (the
   # " error: " shape - a bare "error" would false-positive on the Terror
   # buff/ScrollOfTerror item names in coverage dumps), engine mod-load
