@@ -796,7 +796,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		if (!isIdentified() && --ticksToKnow <= 0) {
 			String gemName = name();
 			identify();
-			GLog.w(Nlg.msg("Ring_Identify", Dungeon.hero.getGender(), gemName, trueName()));
+			GLog.raw(GLog.WARNING + Nlg.msg("Ring_Identify", Dungeon.hero.getGender(), gemName, trueName()));
 			Badges.validateItemLevelAcquired(this);
 		}
 	}
@@ -1041,7 +1041,7 @@ public class EquipableItem extends Item implements UnknownItem {
 		}
 		if (!isLevelKnown() && --hitsToKnow <= 0) {
 			setLevelKnown(true);
-			GLog.i(Nlg.msg("Weapon_Identify", Dungeon.hero.getGender(), this, toString()));
+			GLog.raw(Nlg.msg("Weapon_Identify", Dungeon.hero.getGender(), this, toString()));
 			Badges.validateItemLevelAcquired(this);
 		}
 	}
@@ -3024,7 +3024,7 @@ public class EquipableItem extends Item implements UnknownItem {
 			if (!isLevelKnown()) {
 				if (--hitsToKnow <= 0) {
 					setLevelKnown(true);
-					GLog.w(Nlg.msg("Armor_Identify", Dungeon.hero.getGender(), this, toString()));
+					GLog.raw(GLog.WARNING + Nlg.msg("Armor_Identify", Dungeon.hero.getGender(), this, toString()));
 					Badges.validateItemLevelAcquired(this);
 				}
 			}

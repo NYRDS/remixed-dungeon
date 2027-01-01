@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import org.apache.commons.io.input.BOMInputStream;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONArray;
@@ -53,6 +54,20 @@ public class StringsManager {
     private static final Map<String, String[]> sStringsMap = new HashMap<>();
 
     private static final Map<String, Integer> keyToInt = new HashMap<>();
+
+    // bd 8hcd: the format-spec auto-quote used to run as a fresh
+    // Pattern.compile + full-string scan on EVERY getVar/getVars call -
+    // on TeaVM a Pattern compile is pure JS and far worse than on the JVM.
+    // Precompiled, and pre-applied at parse time: the maps hold the quoted
+    // form. sStringsMap intentionally keeps the RAW form - getVars(String)
+    // has always returned its arrays unprocessed, and allChars keeps the
+    // raw chars (font coverage must not grow a '"' glyph).
+    private static final Pattern FORMAT_SPEC =
+            Pattern.compile("(?<!\\\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])");
+
+    private static String quoteFormatSpecs(String value) {
+        return FORMAT_SPEC.matcher(value).replaceAll("\"$1\"");
+    }
 
     public static Set<String> missingStrings = new HashSet<>();
 
@@ -132,12 +147,13 @@ public class StringsManager {
 
                     if (entry.length() == 2) {
                         String value = entry.getString(1);
+                        String quoted = quoteFormatSpecs(value);
 
                         if (key != null) {
-                            stringMap.put(key, value);
+                            stringMap.put(key, quoted);
                         }
 
-                        sStringMap.put(keyString, value);
+                        sStringMap.put(keyString, quoted);
             if (trackLocal) {
                 localKeys.add(keyString);
             }
@@ -149,12 +165,14 @@ public class StringsManager {
 
                     if (entry.length() > 2) {
                         String[] values = new String[entry.length() - 1];
+                        String[] quotedValues = new String[values.length];
                         for (int i = 1; i < entry.length(); i++) {
                             values[i - 1] = entry.getString(i);
+                            quotedValues[i - 1] = quoteFormatSpecs(values[i - 1]);
                         }
 
                         if (key != null) {
-                            stringsMap.put(key, values);
+                            stringsMap.put(key, quotedValues);
                         }
 
                         sStringsMap.put(keyString, values);
@@ -262,35 +280,28 @@ public class StringsManager {
     }
 
     public static String getVar(int id) {
-        if (stringMap.containsKey(id)) {
-            return stringMap.get(id).replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
+        String value = stringMap.get(id);
+        if (value != null) {
+            return value;
         }
 
         return Utils.EMPTY_STRING;
     }
 
     public static String @NotNull [] getVars(int id) {
-        String[] baseArray = Utils.EMPTY_STRING_ARRAY;
-        String[] modStrings = Utils.EMPTY_STRING_ARRAY;
-
-        if (stringsMap.containsKey(id)) {
-            modStrings = stringsMap.get(id);
+        // pre-quoted at parse time; still a fresh array per call
+        String[] modStrings = stringsMap.get(id);
+        if (modStrings == null) {
+            return Utils.EMPTY_STRING_ARRAY;
         }
 
-        if (baseArray.length > modStrings.length) {
-            return baseArray;
-        }
-
-        String[] result = modStrings.clone();
-        for (int i = 0; i < result.length; i++) {
-            result[i] = result[i].replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
-        }
-        return result;
+        return modStrings.clone();
     }
 
     public static String getVar(String id) {
-        if (sStringMap.containsKey(id)) {
-            return sStringMap.get(id).replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
+        String value = sStringMap.get(id);
+        if (value != null) {
+            return value;
         }
 
         if (keyToInt.containsKey(id)) {

@@ -126,7 +126,7 @@ public class CharUtils {
             // template asks the stored forms and the language rules
             Dungeon.fail(Utils.format(ResultDescriptions.getDescription(ResultDescriptions.Reason.MOB),
                     attacker, Dungeon.depth));
-            GLog.n(Nlg.msg(StringsManager.maybeId(desc), attacker.getGender(), attacker));
+            GLog.raw(GLog.NEGATIVE + Nlg.msg(StringsManager.maybeId(desc), attacker.getGender(), attacker));
         }
     }
 
@@ -180,7 +180,7 @@ public class CharUtils {
         }
 
         Item item = victim.getBelongings().randomUnequipped();
-        GLog.w(Nlg.msg("Char_Stole", thief.getGender(), thief, item, victim));
+        GLog.raw(GLog.WARNING + Nlg.msg("Char_Stole", thief.getGender(), thief, item, victim));
         item.detachAll(victim.getBelongings().backpack);
         thief.collect(item);
 

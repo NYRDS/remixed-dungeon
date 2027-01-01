@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import lombok.SneakyThrows;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONArray;
@@ -49,6 +50,22 @@ public class StringsManager {
 	private static final Map<String, String[]> sStringsMap = new HashMap<>();
 
 	private static final Map<String, Integer> keyToInt = new HashMap<>();
+
+    // bd 8hcd: the format-spec auto-quote used to run as a fresh
+    // Pattern.compile + full-string scan on EVERY getVar/getVars call
+    // (~40MB of regex churn per 8min gameplay session). Precompiled, and
+    // pre-applied at parse time: the maps hold the quoted form. The
+    // Resource-backed fallbacks (no parse stage) cache their processed
+    // values per id instead, cleared with the string tables.
+    private static final Pattern FORMAT_SPEC =
+            Pattern.compile("(?<!\\\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])");
+
+    private static String quoteFormatSpecs(String value) {
+        return FORMAT_SPEC.matcher(value).replaceAll("\"$1\"");
+    }
+
+    private static final Map<Integer, String> resourceStringCache = new HashMap<>();
+    private static final Map<Integer, String[]> resourceArrayCache = new HashMap<>();
 
     private static final Set<String> nonModdable = new HashSet<>();
 
@@ -89,6 +106,8 @@ public class StringsManager {
 
 		sStringMap.clear();
 		sStringsMap.clear();
+		resourceStringCache.clear();
+		resourceArrayCache.clear();
 		valueToKey = null;
 	}
 
@@ -151,25 +170,28 @@ public class StringsManager {
 
 			if (entry.length() == 2) {
 				String value = entry.getString(1);
+				String quoted = quoteFormatSpecs(value);
 
 				if (key != null) {
-					stringMap.put(key, value);
+					stringMap.put(key, quoted);
 				}
 
-				sStringMap.put(keyString, value);
+				sStringMap.put(keyString, quoted);
 			}
 
 			if (entry.length() > 2) {
 				String[] values = new String[entry.length() - 1];
+				String[] quotedValues = new String[values.length];
 				for (int i = 1; i < entry.length(); i++) {
 					values[i - 1] = entry.getString(i);
+					quotedValues[i - 1] = quoteFormatSpecs(values[i - 1]);
 				}
 
 				if (key != null) {
-					stringsMap.put(key, values);
+					stringsMap.put(key, quotedValues);
 				}
 
-				sStringsMap.put(keyString, values);
+				sStringsMap.put(keyString, quotedValues);
 			}
 		} catch (JSONException e) {
 			Game.toast("malformed json: [%s] in [%s] ignored ", line, resource);
@@ -282,13 +304,21 @@ public class StringsManager {
 	}
 
 	public static String getVar(int id) {
-		if (stringMap.containsKey(id)) {
-			return stringMap.get(id).replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
+		String value = stringMap.get(id);
+		if (value != null) {
+			return value;
+		}
+
+		String cached = resourceStringCache.get(id);
+		if (cached != null) {
+			return cached;
 		}
 
 		try {
 			ensureCorrectLocale();
-			return getResources().getString(id).replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
+			String processed = quoteFormatSpecs(getResources().getString(id));
+			resourceStringCache.put(id, processed);
+			return processed;
 		} catch (Resources.NotFoundException notFound) {
 			GLog.w("resource not found: %s", notFound.getMessage());
 		}
@@ -296,26 +326,27 @@ public class StringsManager {
 	}
 
 	public static String @NotNull [] getVars(int id) {
+		String[] cached = resourceArrayCache.get(id);
+		if (cached != null) {
+			return cached.clone();
+		}
+
 		String[] baseArray = getResources().getStringArray(id);
-		String[] modStrings = Utils.EMPTY_STRING_ARRAY;
+		String[] modStrings = stringsMap.get(id);
 
-		if (stringsMap.containsKey(id)) {
-			modStrings = stringsMap.get(id);
-		}
-
-		String[] arrayToProcess;
-		if(baseArray.length > modStrings.length) {
+		String[] result;
+		if(modStrings == null || baseArray.length > modStrings.length) {
 			ensureCorrectLocale();
-			arrayToProcess = baseArray;
+			String[] processed = new String[baseArray.length];
+			for (int i = 0; i < baseArray.length; i++) {
+				processed[i] = quoteFormatSpecs(baseArray[i]);
+			}
+			result = processed;
 		} else {
-			arrayToProcess = modStrings;
+			result = modStrings.clone();
 		}
-
-		String[] result = arrayToProcess.clone();
-		for (int i = 0; i < result.length; i++) {
-			result[i] = result[i].replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
-		}
-		return result;
+		resourceArrayCache.put(id, result);
+		return result.clone();
 	}
 
 	public static String getVar(String id) {
@@ -323,8 +354,9 @@ public class StringsManager {
 			return Utils.EMPTY_STRING;
 		}
 
-		if (sStringMap.containsKey(id)) {
-			return sStringMap.get(id).replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
+		String value = sStringMap.get(id);
+		if (value != null) {
+			return value;
 		}
 
 		if(keyToInt.containsKey(id)) {
@@ -370,11 +402,8 @@ public class StringsManager {
 			return baseStrings;
 		}
 
-        String[] result = modStrings.clone();
-        for (int i = 0; i < result.length; i++) {
-            result[i] = result[i].replaceAll("(?<!\")(%(\\d+\\$)?[-+ 0-9.,#()]*[doxXfFeEgGaA])", "\"$1\"");
-        }
-        return result;
+        // pre-quoted at parse time; still a fresh array per call
+        return modStrings.clone();
 	}
 
 	public static Resources getResources() {

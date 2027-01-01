@@ -507,8 +507,12 @@ public class Mob extends Char implements IZapper {
         }
 
         // script replaces the range+LOS check entirely (pumped Goo reach, ray attacks)
-        LuaValue scripted = getScript().run("onCanAttack", enemy);
-        if (scripted.isboolean()) {
+        // default onCanAttack is nil unless the module defines canAttack
+        LuaValue scripted = null;
+        if (!getScript().scriptFieldIsAbsent("canAttack")) {
+            scripted = getScript().run("onCanAttack", enemy);
+        }
+        if (scripted != null && scripted.isboolean()) {
             return scripted.toboolean();
         }
 
@@ -538,8 +542,14 @@ public class Mob extends Char implements IZapper {
         super.doAttack(enemy);
     }
 
+    // the mob.lua default hooks return nil/base/false when the module has no
+    // own <field> - scriptFieldIsAbsent is the cheap per-call gate that skips
+    // the lua round trip then (j12r A8: onSpeed ran per mob per step)
     @Override
     public int attackSkill(Char target) {
+        if (getScript().scriptFieldIsAbsent("attackSkill")) {
+            return super.attackSkill(target);
+        }
         LuaValue scripted = getScript().run("onAttackSkill", target);
         if (scripted.isnumber()) {
             return scripted.toint();
@@ -550,10 +560,17 @@ public class Mob extends Char implements IZapper {
     @Override
     @LuaInterface
     public int damageRoll() {
+        if (getScript().scriptFieldIsAbsent("damageRoll")) {
+            return rawDamageRoll();
+        }
         LuaValue scripted = getScript().run("onDamageRoll");
         if (scripted.isnumber()) {
             return scripted.toint();
         }
+        return rawDamageRoll();
+    }
+
+    private int rawDamageRoll() {
         int dmg = Random.NormalIntRange(dmgMin, dmgMax) + Random.NormalIntRange(0, lvl());
 
         dmg += getActiveWeapon().damageRoll(this);
@@ -568,6 +585,9 @@ public class Mob extends Char implements IZapper {
     // dynamic stats of owner-scaled summons (Deathling) live in the script
     @Override
     public int defenseSkill(Char enemy) {
+        if (getScript().scriptFieldIsAbsent("defenseSkill")) {
+            return super.defenseSkill(enemy);
+        }
         LuaValue scripted = getScript().run("onDefenseSkill", enemy);
         if (scripted.isnumber()) {
             return scripted.toint();
@@ -646,7 +666,13 @@ public class Mob extends Char implements IZapper {
     @Override
     public float speed() {
         float base = super.speed();
-        // terrain-conditional speeds (water/earth elementals) live in the script
+        // terrain-conditional speeds (water/earth elementals) live in the script,
+        // but the shared default onSpeed (scripts/lib/mob.lua) returns base
+        // unchanged unless the module defines its own `speed` - skip the lua
+        // round trip then (j12r A8: this ran per mob per step)
+        if (getScript().scriptFieldIsAbsent("speed")) {
+            return base;
+        }
         return (float) getScript().run("onSpeed", base).optdouble(base);
     }
 
@@ -657,7 +683,9 @@ public class Mob extends Char implements IZapper {
         }
 
         // scripted mobs may consume the hit (RatKing anger gate)
-        if (getScript().runOptional("onBlockDamage", false, dmg, src)) {
+        // default onBlockDamage is false unless the module defines blockDamage
+        if (!getScript().scriptFieldIsAbsent("blockDamage")
+                && getScript().runOptional("onBlockDamage", false, dmg, src)) {
             return;
         }
 
@@ -666,10 +694,17 @@ public class Mob extends Char implements IZapper {
 
     @Override
     public int dr() {
+        if (getScript().scriptFieldIsAbsent("dr")) {
+            return rawDr();
+        }
         LuaValue scripted = getScript().run("onDr");
         if (scripted.isnumber()) {
             return scripted.toint();
         }
+        return rawDr();
+    }
+
+    private int rawDr() {
         if (dataDriven) {
             // authored DR is the whole story for data mobs (no armor formula)
             return dr;
@@ -684,9 +719,12 @@ public class Mob extends Char implements IZapper {
 
     public boolean getCloser(int target, boolean ignorePets) {
         // script hook may take the step (Succubus blink) - true = moved, false = java pathfind
-        Boolean scriptStepped = getScript().runOptional("onGetCloser", Boolean.FALSE, target, ignorePets);
-        if (Boolean.TRUE.equals(scriptStepped)) {
-            return true;
+        // default onGetCloser is false unless the module defines getCloser
+        if (!getScript().scriptFieldIsAbsent("getCloser")) {
+            Boolean scriptStepped = getScript().runOptional("onGetCloser", Boolean.FALSE, target, ignorePets);
+            if (Boolean.TRUE.equals(scriptStepped)) {
+                return true;
+            }
         }
 
         int step = Dungeon.findPath(this, target, walkingType.passableCells(level()));
@@ -756,7 +794,7 @@ public class Mob extends Char implements IZapper {
         Hero hero = Dungeon.hero();
 
         if (isPet()) { // pets die quietly otherwise - the hero often can't even see the fight
-            GLog.n(Utils.format(R.string.Mob_PetDied, this));
+            GLog.raw(GLog.NEGATIVE + Utils.format(R.string.Mob_PetDied, this));
         }
 
         if (!cause.getEntityKind().equals(Chasm.class.getSimpleName())) {

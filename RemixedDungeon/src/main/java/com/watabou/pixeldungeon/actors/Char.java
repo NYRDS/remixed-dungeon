@@ -550,7 +550,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         if (CharUtils.hit(this, enemy, false)) {
 
             if (visibleFight) {
-                GLog.i(Nlg.msg("Char_Hit", this, enemy));
+                // bd cdpq: Nlg.msg output is resolved text - raw() skips the
+                // guaranteed-miss maybeId hash of the whole message
+                GLog.raw(Nlg.msg("Char_Hit", this, enemy));
             }
 
             int dmg = damageRoll();
@@ -596,7 +598,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                 enemySprite.flash();
 
                 if (!enemy.isAlive() && !Dungeon.isPlayerHero(enemy)) {
-                    GLog.i(Nlg.msg("Char_Defeat", this, enemy));
+                    GLog.raw(Nlg.msg("Char_Defeat", this, enemy));
                 }
             }
 
@@ -811,6 +813,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             getSecondaryWeapon().attackProc(this, enemy, dmg[0]);
         }
 
+        // default onAttackProc (scripts/lib/mob.lua) returns damage unchanged
+        // unless the module defines attackProc - skip the lua round trip then
+        if (getScript().scriptFieldIsAbsent("attackProc")) {
+            return dmg[0];
+        }
         return getScript().run("onAttackProc", enemy, dmg[0]).optint(dmg[0]);
     }
 
@@ -827,6 +834,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             setEnemy(enemy);
         }
 
+        if (getScript().scriptFieldIsAbsent("defenceProc")) {
+            return damage[0];
+        }
         return getScript().run("onDefenceProc", enemy, damage[0]).optint(damage[0]);
 
     }
@@ -1088,7 +1098,10 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
         QuickSlot.refresh(this);
 
-        if (getCurAction() != null) {
+        if (getCurAction() != null && Util.isDebug()) {
+            // bd cdpq: the arg was built before GLog.debug's own debug check -
+            // release builds paid CharAction.toString (tileName + 2x findChar +
+            // heap lookups) per spend for a log line that never prints
             GLog.debug("%s", getCurAction().toString());
         }
     }
@@ -1175,7 +1188,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         }
         next();
 
-        GLog.debug("action: %s", getCurAction().toString());
+        if (Util.isDebug()) {
+            GLog.debug("action: %s", getCurAction().toString());
+        }
         getControlTarget().setCurAction(getCurAction());
     }
 
@@ -2176,6 +2191,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
     protected int zapProc(@NotNull Char enemy, int damage) {
+        if (getScript().scriptFieldIsAbsent("zapProc")) {
+            return damage;
+        }
         return getScript().run("onZapProc", enemy, damage).optint(damage);
     }
 
@@ -2807,7 +2825,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                     this, Dungeon.depth));
         }
 
-        GLog.n(Nlg.msg("Char_Kill", this));
+        GLog.raw(GLog.NEGATIVE + Nlg.msg("Char_Kill", this));
     }
 
     public WndBag.Mode sellMode(Char chr) {

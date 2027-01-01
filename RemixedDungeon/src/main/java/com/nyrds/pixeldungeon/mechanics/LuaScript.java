@@ -9,11 +9,15 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.utils.GLog;
 import com.watabou.pixeldungeon.utils.Utils;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.jetbrains.annotations.Nullable;
+import org.luaj.vm2.LuaString;
 import org.luaj.vm2.LuaTable;
 import org.luaj.vm2.LuaValue;
+import org.luaj.vm2.Varargs;
 import org.luaj.vm2.lib.jse.CoerceJavaToLua;
 import org.luaj.vm2.lib.jse.CoerceLuaToJava;
 
@@ -32,6 +36,29 @@ public class LuaScript {
     @Nullable
     private final Object   parent;
 
+    // j12r: resolved handlers of the current module, per hook name. The probe
+    // used to coerce the method-name String to a fresh LuaString on every
+    // hasMethod/run call - the top allocation path on crowded turns
+    // (~100MB+ of byte/char arrays per 8s in the 80-pet bench). Keyed on the
+    // module table identity: LuaEngine.reset() (new game / script reload)
+    // hands out a different table, which drops the cache.
+    @Nullable
+    private LuaTable scriptTable;
+    private final Map<String, LuaValue> resolvedMethods = new HashMap<>();
+
+    // hook-name -> LuaString intern table: a few dozen distinct names per
+    // build (engine hooks + mod hook names), filled lazily
+    private static final Map<String, LuaString> luaKeys = new ConcurrentHashMap<>();
+
+    private static LuaString luaKey(String name) {
+        LuaString key = luaKeys.get(name);
+        if (key == null) {
+            key = LuaString.valueOf(name);
+            luaKeys.put(name, key);
+        }
+        return key;
+    }
+
     // caveman: report each wedged script+handler once - a stuck script runs
     // its handler every tick and must not flood the device log.
     // TeaVM has no ConcurrentHashMap.newKeySet - build the same thing manually.
@@ -43,6 +70,7 @@ public class LuaScript {
         this.parent = parent;
         this.scriptFile = scriptFile;
         onlyParentArgs[0] = CoerceJavaToLua.coerce(parent);
+        EventCollector.setSessionData("script", scriptFile);
     }
 
     public LuaScript(String scriptFile, String fallbackScript, @Nullable Object parent)
@@ -54,6 +82,7 @@ public class LuaScript {
             this.scriptFile = fallbackScript;
         }
         onlyParentArgs[0] = CoerceJavaToLua.coerce(parent);
+        EventCollector.setSessionData("script", this.scriptFile);
     }
 
     public void asInstance() {
@@ -61,12 +90,39 @@ public class LuaScript {
     }
 
     private LuaTable getScript() {
-        EventCollector.setSessionData("script", scriptFile);
-
         if(asInstance) {
             return LuaEngine.moduleInstance(this, scriptFile);
         }
         return LuaEngine.require(scriptFile);
+    }
+
+    // the module table behind every handler lookup; drops the resolution
+    // cache when the engine handed out a new table (reset / reload)
+    private LuaTable currentScript() {
+        LuaTable script = getScript();
+        if (script != scriptTable) {
+            resolvedMethods.clear();
+            scriptTable = script;
+        }
+        return script;
+    }
+
+    private LuaValue resolve(String method) {
+        LuaTable script = currentScript();
+        // require-mode module tables are shared and the engine RE-WIRES
+        // handlers on them at runtime (scripts/services/scene.lua reassigns
+        // service.onStep per scene mode) - only per-entity asInstance tables
+        // are static enough to cache (found the hard way: the levelsTest bot
+        // froze when the cached pre-mode onStep kept running)
+        if (!asInstance) {
+            return script.get(luaKey(method));
+        }
+        LuaValue fn = resolvedMethods.get(method);
+        if (fn == null) {
+            fn = script.get(luaKey(method));
+            resolvedMethods.put(method, fn);
+        }
+        return fn;
     }
 
     private LuaValue run(String method, LuaValue[] args) {
@@ -75,7 +131,11 @@ public class LuaScript {
         // stack dumps. name the wedged script + handler + owner.
         long slowScriptStart = System.currentTimeMillis();
         try {
-            return getScript().invokemethod(method, args).arg1();
+            // replicates LuaTable.invokemethod(method, args) - which inserts
+            // the module table as the first argument - with the handler
+            // resolved once through the cache instead of per call
+            Varargs result = resolve(method).invoke(scriptTable, LuaValue.varargsOf(args));
+            return result.arg1();
         } finally {
             long took = System.currentTimeMillis() - slowScriptStart;
             if (took > 10_000 && slowScriptReported.add(scriptFile + ":" + method)) {
@@ -94,7 +154,7 @@ public class LuaScript {
     public LuaValue run(String method, Object arg1) {
         if(parent!=null) {
             return run(method, new LuaValue[]{
-                    CoerceJavaToLua.coerce(parent),
+                    onlyParentArgs[0],
                     CoerceJavaToLua.coerce(arg1)});
         } else {
             return run(method, new LuaValue[]{
@@ -105,7 +165,7 @@ public class LuaScript {
     public LuaValue run(String method, Object arg1, Object arg2) {
         if(parent!=null) {
             return run(method, new LuaValue[]{
-                    CoerceJavaToLua.coerce(parent),
+                    onlyParentArgs[0],
                     CoerceJavaToLua.coerce(arg1),
                     CoerceJavaToLua.coerce(arg2)});
         } else {
@@ -117,7 +177,7 @@ public class LuaScript {
 
     public LuaValue run(String method, Object arg1, Object arg2, Object arg3) {
         return run(method,new LuaValue[]{
-                CoerceJavaToLua.coerce(parent),
+                onlyParentArgs[0],
                 CoerceJavaToLua.coerce(arg1),
                 CoerceJavaToLua.coerce(arg2),
                 CoerceJavaToLua.coerce(arg3)});
@@ -146,7 +206,19 @@ public class LuaScript {
     }
 
     public boolean hasMethod(String method) {
-        return getScript().get(method).isfunction();
+        return resolve(method).isfunction();
+    }
+
+    /**
+     * Whether the module table has no own-or-inherited field {@code name}
+     * (exact `self.name == nil` semantics). The mob/buff libs define default
+     * hooks that return the java-side default unless the script defines the
+     * corresponding plain field - this is the cheap gate for skipping the
+     * lua round trip then. Evaluated per call: a script may set fields on
+     * itself at runtime.
+     */
+    public boolean scriptFieldIsAbsent(String fieldName) {
+        return currentScript().get(luaKey(fieldName)).isnil();
     }
 
     public void runOptionalNoRet(String method, Object... args) {
@@ -167,7 +239,7 @@ public class LuaScript {
         LuaValue []luaArgs = new LuaValue[args.length+startIndex];
 
         if(parent!=null) {
-            luaArgs[0] = CoerceJavaToLua.coerce(parent);
+            luaArgs[0] = onlyParentArgs[0];
         }
 
 
