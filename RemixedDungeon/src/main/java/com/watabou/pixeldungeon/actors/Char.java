@@ -567,7 +567,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         if (CharUtils.hit(this, enemy, false)) {
 
             if (visibleFight) {
-                GLog.i(StringsManager.getVars(R.array.Char_Hit)[getGender()], getName(), enemy.getName_objective());
+                // bd cdpq: resolved text - raw() skips the guaranteed-miss
+                // maybeId hash of the whole message
+                GLog.raw(StringsManager.getVars(R.array.Char_Hit)[getGender()], getName(), enemy.getName_objective());
             }
 
             int dmg = damageRoll();
@@ -613,7 +615,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                 enemySprite.flash();
 
                 if (!enemy.isAlive() && enemy != Dungeon.hero) {
-                    GLog.i(StringsManager.getVars(R.array.Char_Defeat)[getGender()], getName(), enemy.getName_objective());
+                    GLog.raw(StringsManager.getVars(R.array.Char_Defeat)[getGender()], getName(), enemy.getName_objective());
                 }
             }
 
@@ -796,6 +798,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             getSecondaryWeapon().attackProc(this, enemy, dmg[0]);
         }
 
+        // default onAttackProc (scripts/lib/mob.lua) returns damage unchanged
+        // unless the module defines attackProc - skip the lua round trip then
+        if (getScript().scriptFieldIsAbsent("attackProc")) {
+            return dmg[0];
+        }
         return getScript().run("onAttackProc", enemy, dmg[0]).optint(dmg[0]);
     }
 
@@ -812,6 +819,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
             setEnemy(enemy);
         }
 
+        // default onDefenceProc (scripts/lib/mob.lua) returns damage unchanged
+        // unless the module defines defenceProc - skip the lua round trip then
+        if (getScript().scriptFieldIsAbsent("defenceProc")) {
+            return damage[0];
+        }
         return getScript().run("onDefenceProc", enemy, damage[0]).optint(damage[0]);
 
     }
@@ -1059,7 +1071,10 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
 
         QuickSlot.refresh(this);
 
-        if (getCurAction() != null) {
+        if (getCurAction() != null && Util.isDebug()) {
+            // bd cdpq: the arg was built before GLog.debug's own debug check -
+            // release builds paid CharAction.toString (tileName + 2x findChar +
+            // heap lookups) per spend for a log line that never prints
             GLog.debug("%s", getCurAction().toString());
         }
     }
@@ -1146,7 +1161,9 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
         }
         next();
 
-        GLog.debug("action: %s", getCurAction().toString());
+        if (Util.isDebug()) {
+            GLog.debug("action: %s", getCurAction().toString());
+        }
         getControlTarget().setCurAction(getCurAction());
     }
 
@@ -2080,6 +2097,11 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
     }
 
     protected int zapProc(@NotNull Char enemy, int damage) {
+        // default onZapProc (scripts/lib/mob.lua) returns damage unchanged
+        // unless the module defines zapProc - skip the lua round trip then
+        if (getScript().scriptFieldIsAbsent("zapProc")) {
+            return damage;
+        }
         return getScript().run("onZapProc", enemy, damage).optint(damage);
     }
 
@@ -2615,7 +2637,7 @@ public abstract class Char extends Actor implements HasPositionOnLevel, Presser,
                     Utils.indefinite(getName()), Dungeon.depth));
         }
 
-        GLog.n(StringsManager.getVars(R.array.Char_Kill)[getGender()], getName());
+        GLog.raw(GLog.NEGATIVE + StringsManager.getVars(R.array.Char_Kill)[getGender()], getName());
     }
 
     public WndBag.Mode sellMode(Char chr) {

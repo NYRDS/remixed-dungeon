@@ -450,7 +450,7 @@ public abstract class Mob extends Char {
         Hero hero = Dungeon.hero;
 
         if (isPet()) { // pets die quietly otherwise - the hero often can't even see the fight
-            GLog.n(Utils.format(R.string.Mob_PetDied, getName()));
+            GLog.raw(GLog.NEGATIVE + Utils.format(R.string.Mob_PetDied, getName()));
         }
 
         if (!cause.getEntityKind().equals(Chasm.class.getSimpleName())) {

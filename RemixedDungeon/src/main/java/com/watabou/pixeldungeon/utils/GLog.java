@@ -135,23 +135,46 @@ public class GLog {
 		GameLoop.pushUiTask(() -> update.dispatch(finalText));
 	}
 
+	// bd cdpq: maybeId hashes the whole text against the string maps before
+	// the enabled check - callers holding already-resolved text (a finished
+	// Utils.format result) pay a guaranteed-miss full-string hash per call
+	// and pollute missingStrings. raw() skips the lookup entirely.
+	public static void raw( String text, Object... args ) {
+		glog(text, args);
+	}
+
 	public static void i( String text, Object... args ) {
+		if (!enabled) {
+			return;
+		}
 		glog(StringsManager.maybeId(text), args);
 	}
 
 	public static void p( String text, Object... args ) {
+		if (!enabled) {
+			return;
+		}
 		glog( POSITIVE + StringsManager.maybeId(text), args );
 	}
 
 	public static void n( String text, Object... args ) {
+		if (!enabled) {
+			return;
+		}
 		glog( NEGATIVE + StringsManager.maybeId(text), args );
 	}
 
 	public static void w( String text, Object... args ) {
+		if (!enabled) {
+			return;
+		}
 		glog( WARNING + StringsManager.maybeId(text), args );
 	}
 
 	public static void h( String text, Object... args ) {
+		if (!enabled) {
+			return;
+		}
 		glog( HIGHLIGHT + StringsManager.maybeId(text), args );
 	}
 
