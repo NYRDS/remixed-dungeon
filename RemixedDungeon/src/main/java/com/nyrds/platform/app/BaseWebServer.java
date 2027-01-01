@@ -185,7 +185,6 @@ public abstract class BaseWebServer extends NanoHTTPD {
         debugEndpoints.put("/debug/texture_health", DebugEndpoints::handleDebugTextureHealth);
         debugEndpoints.put("/debug/texture_evict_repro", DebugEndpoints::handleDebugTextureEvictRepro);
         debugEndpoints.put("/debug/sample_stacks", DebugEndpoints::handleDebugSampleStacks);
-        debugEndpoints.put("/debug/sample_stacks", DebugEndpoints::handleDebugSampleStacks);
     }
 
     // embedded web apps served from mod assets web/<app>/ (pixelcraft, mob-viewer, mod-editor)
