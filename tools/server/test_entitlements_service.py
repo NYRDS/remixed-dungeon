@@ -11,6 +11,7 @@ the VK Play ownership check is stubbed):
 import importlib.util
 import io
 import json
+import urllib.parse
 import urllib.request
 from http.server import ThreadingHTTPServer
 import os
@@ -479,6 +480,29 @@ try:
     expect(len(sent) == 1 and "Three devices" in sent[0][1], "inbox: the fourth code hits the cap and is told so")
 finally:
     svc.boosty_api, svc.reply_dialog = real_boosty_api, real_reply
+
+# the reply write: the shape the Boosty web client sends (a plain text field is a 400)
+seen_reqs = []
+class _R:
+    status = 200
+    def __enter__(self): return self
+    def __exit__(self, *exc): return False
+    def read(self): return b"{}"
+def reply_urlopen(req, timeout=30):
+    seen_reqs.append((req.full_url, req.get_header("Content-type"), req.data))
+    return _R()
+svc._tokens.update(access="tok", refresh="")
+svc.urllib.request.urlopen, svc.PEERS = reply_urlopen, []
+try:
+    expect(svc.reply_dialog("7414682", "Linked RPD-AAAAA-BBBBB. In the game, tap Check.") is True, "reply: sent")
+    url, ctype, data = seen_reqs[-1]
+    form = dict(urllib.parse.parse_qsl(data.decode("utf-8")))
+    expect(url.endswith("/v1/dialog/7414682/message") and ctype == "application/x-www-form-urlencoded", "reply: form POST to the dialog")
+    expect(form["teaser_data"] == "[]" and json.loads(form["data"]) == [
+        {"type": "text", "content": json.dumps(["Linked RPD-AAAAA-BBBBB. In the game, tap Check.", "unstyled", []]), "modificator": ""},
+        {"type": "text", "content": "", "modificator": "BLOCK_END"}], "reply: data blocks exactly as the web client sends them")
+finally:
+    svc.urllib.request.urlopen, svc.PEERS = real_urlopen, real_peers
 
 # --- manual grants over HTTP -------------------------------------------------
 reset()

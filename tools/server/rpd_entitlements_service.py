@@ -537,40 +537,43 @@ def drop_binding(sub_id: str, code: str = None):
 
 
 def reply_dialog(reply_target: str, text: str):
-    """Best-effort DM confirmation back to the sender. The write-side shape
-    (POST /v1/dialog/{id}/message) was live-verified on 2026-11-22; the exact
-    body field is unconfirmed - try the likely ones, log on total failure.
+    """Best-effort DM back to the sender. The write shape is the one the
+    Boosty web client sends (live-captured 2027-01-01): form-encoded
+    data=[{type:text, content:"[\"text\", \"unstyled\", []]"}, {BLOCK_END}]
+    (content is the JSON-encoded DraftJS fragment, a string) plus
+    teaser_data=[]; a plain text field, or content as an array, is a 400.
     Refreshes the session once on 401 like the GET path."""
+    body = urllib.parse.urlencode({
+        "data": json.dumps([
+            {"type": "text", "content": json.dumps([text, "unstyled", []]), "modificator": ""},
+            {"type": "text", "content": "", "modificator": "BLOCK_END"},
+        ]),
+        "teaser_data": "[]",
+    }).encode()
     for attempt in (0, 1):
-        saw_401 = False
-        for field in ("text", "message", "content"):
-            body = urllib.parse.urlencode({field: text}).encode()
-            req = urllib.request.Request(
-                f"https://api.boosty.to/v1/dialog/{reply_target}/message",
-                data=body,
-                headers={"Authorization": "Bearer " + _tokens["access"],
-                         "Content-Type": "application/x-www-form-urlencoded",
-                         "User-Agent": "rpd-playerid/1.0"},
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=20) as resp:
-                    if resp.status < 300:
-                        return True
-            except urllib.error.HTTPError as exc:
-                if exc.code == 401:
-                    saw_401 = True
-                    break
-                sys.stderr.write("inbox: reply via %s failed: %r\n" % (field, exc))
-            except Exception as exc:
-                sys.stderr.write("inbox: reply via %s failed: %r\n" % (field, exc))
-        if attempt == 0 and saw_401:
-            try:
-                refresh_session()
-            except Exception as exc:
-                sys.stderr.write("inbox: reply refresh failed: %r\n" % (exc,))
+        req = urllib.request.Request(
+            f"https://api.boosty.to/v1/dialog/{reply_target}/message",
+            data=body,
+            headers={"Authorization": "Bearer " + _tokens["access"],
+                     "Content-Type": "application/x-www-form-urlencoded",
+                     "User-Agent": "rpd-playerid/1.0"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                if resp.status < 300:
+                    return True
+        except urllib.error.HTTPError as exc:
+            if exc.code != 401 or attempt == 1:
+                sys.stderr.write("inbox: reply to %s failed: HTTP %d\n" % (reply_target, exc.code))
                 return False
-        else:
-            break
+        except Exception as exc:
+            sys.stderr.write("inbox: reply to %s failed: %r\n" % (reply_target, exc))
+            return False
+        try:
+            refresh_session()
+        except Exception as exc:
+            sys.stderr.write("inbox: reply refresh failed: %r\n" % (exc,))
+            return False
     return False
 
 
