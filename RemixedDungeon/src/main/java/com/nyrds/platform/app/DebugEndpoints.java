@@ -926,6 +926,88 @@ public class DebugEndpoints {
         }
     }
 
+    private static String param(Map<String, List<String>> params, String key, String def) {
+        List<String> v = params.get(key);
+        return v == null || v.isEmpty() || v.get(0).isEmpty() ? def : v.get(0);
+    }
+
+    // /debug/sample_stacks?thread=GLThread&ms=5000&interval=1&depth=4 - poor man's CPU
+    // sampler for devices where simpleperf is refused (stock user builds; also
+    // usable over the desktop web server). thread=* lists threads. The web
+    // server thread samples the target thread's Java stack and returns the
+    // top frames (self) and top frame-3 paths. Distorts a little, ranks right.
+    public static NanoHTTPD.Response handleDebugSampleStacks(NanoHTTPD.IHTTPSession session) {
+        try {
+        Map<String, List<String>> params = session.getParameters();
+        String needle = param(params, "thread", "GLThread");
+        long ms = Long.parseLong(param(params, "ms", "5000"));
+        long intervalMs = Math.max(1, Long.parseLong(param(params, "interval", "1")));
+        int depth = Integer.parseInt(param(params, "depth", "4"));
+
+        StringBuilder names = new StringBuilder();
+        Thread target = null;
+        for (Thread t : Thread.getAllStackTraces().keySet()) {
+            names.append(t.getId()).append(':').append(t.getName()).append(' ').append(t.getState()).append('\n');
+            if (t.isAlive() && t.getName().contains(needle)) {
+                target = t;
+                break;
+            }
+        }
+        if ("*".equals(needle)) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "text/plain", names.toString());
+        }
+        if (target == null) {
+            return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.NOT_FOUND, "text/plain",
+                "no alive thread with name containing '" + needle + "'");
+        }
+
+        Map<String, Integer> self = new HashMap<>();
+        Map<String, Integer> paths = new HashMap<>();
+        long deadline = System.currentTimeMillis() + ms;
+        int samples = 0;
+        int runnable = 0;
+        while (System.currentTimeMillis() < deadline) {
+            StackTraceElement[] st = target.getStackTrace();
+            if (st.length > 0) {
+                samples++;
+                if (target.getState() == Thread.State.RUNNABLE) {
+                    runnable++;
+                }
+                StackTraceElement top = st[0];
+                self.merge(top.getClassName().replaceAll("^.*\\.", "") + "." + top.getMethodName()
+                        + (top.getLineNumber() > 0 ? ":" + top.getLineNumber() : ""), 1, Integer::sum);
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < Math.min(depth, st.length); i++) {
+                    StackTraceElement f = st[i];
+                    sb.append(i == 0 ? "" : " <- ").append(f.getClassName().replaceAll("^.*\\.", ""))
+                      .append('.').append(f.getMethodName());
+                }
+                paths.merge(sb.toString(), 1, Integer::sum);
+            }
+            try {
+                Thread.sleep(intervalMs);
+            } catch (InterruptedException e) {
+                break;
+            }
+        }
+
+        final int n = samples;
+        StringBuilder out = new StringBuilder();
+        out.append(String.format(Locale.ROOT, "thread=%s samples=%d runnable=%d (%.0f%%) over %dms\n--- self\n",
+            target.getName(), samples, runnable, samples == 0 ? 0 : 100.0 * runnable / samples, ms));
+        self.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(40)
+            .forEach(e -> out.append(String.format(Locale.ROOT, "%6.1f%%  %s\n",
+                100.0 * e.getValue() / Math.max(1, n), e.getKey())));
+        out.append("--- top paths (depth ").append(depth).append(")\n");
+        paths.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(40)
+            .forEach(e -> out.append(String.format(Locale.ROOT, "%6.1f%%  %s\n",
+                100.0 * e.getValue() / Math.max(1, n), e.getKey())));
+        return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, "text/plain", out.toString());
+            } catch (Exception e) {
+            return internalError("handleDebugSampleStacks", e);
+        }
+    }
+
     // probe for CI/test diagnostics: why is the game loop not initializing?
     public static NanoHTTPD.Response handleDebugDumpInitState(NanoHTTPD.IHTTPSession session) {
         GameLoop loop = GameLoop.instance();

@@ -338,7 +338,9 @@ public class GameLoop {
 
         synchronized (stepLock) {
             if (scene != null) {
+                long d0 = System.nanoTime();
                 scene.draw();
+                DrawStats.noteSceneDrawNanos(System.nanoTime() - d0);
             }
         }
     }

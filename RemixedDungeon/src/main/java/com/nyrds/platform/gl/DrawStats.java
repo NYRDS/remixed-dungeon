@@ -14,6 +14,7 @@ public class DrawStats {
     private static int redundantBinds;
     private static int draws;
     private static long bindNanos;
+    private static long sceneDrawNanos;
 
     // id recorded by the last noteBind, unit-agnostic - the android bind()
     // path has no bound[] bookkeeping of its own, so redundancy is judged
@@ -30,6 +31,7 @@ public class DrawStats {
     private static volatile int maxDraws;
     private static volatile long frames;
     private static volatile double lastBindMs;
+    private static volatile double lastSceneDrawMs;
     private static volatile double maxBindMs;
 
     /**
@@ -47,6 +49,11 @@ public class DrawStats {
     // wall time spent inside Texture.bind() - the android bind() path is timed
     public static void noteBindNanos(long nanos) {
         bindNanos += nanos;
+    }
+
+    // wall time of scene.draw() on the GL thread
+    public static void noteSceneDrawNanos(long nanos) {
+        sceneDrawNanos += nanos;
     }
 
     public static void noteDraw() {
@@ -84,8 +91,10 @@ public class DrawStats {
         if (lastBindMs > maxBindMs) {
             maxBindMs = lastBindMs;
         }
+        lastSceneDrawMs = sceneDrawNanos / 1e6;
         frames++;
         bindNanos = 0;
+        sceneDrawNanos = 0;
         bindCalls = 0;
         redundantBinds = 0;
         draws = 0;
@@ -94,7 +103,7 @@ public class DrawStats {
     public static String frameStats() {
         return "frame binds=" + lastBindCalls + " (redundant " + lastRedundantBinds + ")"
                 + " draws=" + lastDraws
-                + String.format(java.util.Locale.ROOT, " bindTime=%.3fms", lastBindMs)
+                + String.format(java.util.Locale.ROOT, " bindTime=%.3fms sceneDrawTime=%.3fms", lastBindMs, lastSceneDrawMs)
                 + " | max binds=" + maxBindCalls + " draws=" + maxDraws
                 + String.format(java.util.Locale.ROOT, " bindTime=%.3fms", maxBindMs)
                 + " frames=" + frames;

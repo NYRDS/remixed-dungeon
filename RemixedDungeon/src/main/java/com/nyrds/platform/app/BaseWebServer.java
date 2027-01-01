@@ -184,6 +184,8 @@ public abstract class BaseWebServer extends NanoHTTPD {
         // evict-vs-alive-owner repro (bd 3tf follow-up)
         debugEndpoints.put("/debug/texture_health", DebugEndpoints::handleDebugTextureHealth);
         debugEndpoints.put("/debug/texture_evict_repro", DebugEndpoints::handleDebugTextureEvictRepro);
+        debugEndpoints.put("/debug/sample_stacks", DebugEndpoints::handleDebugSampleStacks);
+        debugEndpoints.put("/debug/sample_stacks", DebugEndpoints::handleDebugSampleStacks);
     }
 
     // embedded web apps served from mod assets web/<app>/ (pixelcraft, mob-viewer, mod-editor)
