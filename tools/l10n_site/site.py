@@ -2880,66 +2880,99 @@ def _orphan_family(key, known_keys):
     return "plain"
 
 
+def _status_counts(store, lang=None):
+    """{lang: {status: count}} in one grouped pass (or one locale only)."""
+    sql = "SELECT lang, status, count(*) AS n FROM units"
+    args = []
+    if lang is not None:
+        sql += " WHERE lang=?"
+        args.append(lang)
+    sql += " GROUP BY lang, status"
+    out = {}
+    for row in store.q(sql, *args):
+        out.setdefault(row["lang"], {})[row["status"]] = row["n"]
+    return out
+
+
+def _work_form_counts(store, lang=None):
+    """Work units in FORM_FAMILIES per locale (the `form` side of
+    base/form). migrate_locale_only_keys gives every non-plain orphan key a
+    `keys` row at startup, so remaining orphans are plain and never form."""
+    fam_ph = ",".join("?" * len(FORM_FAMILIES))
+    work_ph = ",".join("?" * len(WORK_STATUSES))
+    sql = ("SELECT u.lang AS lang, count(*) AS n FROM units u"
+           " WHERE u.status IN (%s)"
+           " AND u.key IN (SELECT id FROM keys WHERE family IN (%s))"
+           % (work_ph, fam_ph))
+    args = list(WORK_STATUSES) + sorted(FORM_FAMILIES)
+    if lang is not None:
+        sql += " AND u.lang=?"
+        args.append(lang)
+    sql += " GROUP BY u.lang"
+    return {r["lang"]: r["n"] for r in store.q(sql, *args)}
+
+
+def _missing_family_counts(store, lang=None, langs=None):
+    """Missing units per locale by family (the dashboard's table). One
+    indexed query per locale keeps it off the full-table join."""
+    out = {}
+    targets = [lang] if lang is not None else (langs or locale_list(store))
+    for one in targets:
+        rows = store.q(
+            "SELECT k.family AS f, count(*) AS n FROM units u"
+            " JOIN keys k ON k.id=u.key WHERE u.lang=? AND u.status='missing'"
+            " GROUP BY k.family", one)
+        if rows:
+            out[one] = {r["f"]: r["n"] for r in rows}
+    return out
+
+
+def _stats_row(lang, counts, form_n, missing_fam):
+    """One locale's stats row from its status, form and family counts."""
+    total = sum(counts.values())
+    absent = counts.get("absent", 0)
+    generated = counts.get("generated", 0)
+    covered = counts.get("covered", 0)
+    # A unit that is absent (key not in the EN source), generated (a form
+    # produced automatically) or covered (the base serves for this locale)
+    # is not translation work. Keep it in `total`, but leave it out of the
+    # work units and the done denominator: otherwise English (the source
+    # language) reports 75% instead of 100%.
+    work = max(total - absent - generated - covered, 0)
+    accepted = counts.get("accepted", 0)
+    done = int(100 * accepted / work) if work else 0
+    # Per-language work units split into base strings and grammatical forms
+    # (stored forms, agreement variants, generated families).
+    form = min(form_n, work)
+    base = work - form
+    return {"locale": lang, "total": total, "accepted": accepted,
+            "missing": counts.get("missing", 0),
+            "stale": counts.get("stale", 0),
+            "contested": counts.get("contested", 0),
+            "covered": covered, "absent": absent,
+            "generated": generated, "work": work, "base": base,
+            "form": form, "done": done,
+            "missing_by_family": dict(missing_fam)}
+
+
+def stats_for_locale(store, lang):
+    """One locale's stats row without scanning all other languages."""
+    counts = _status_counts(store, lang).get(lang, {})
+    form = _work_form_counts(store, lang).get(lang, 0)
+    missing_fam = _missing_family_counts(store, lang=lang).get(lang, {})
+    return _stats_row(lang, counts, form, missing_fam)
+
+
 def do_stats(store, params):
     """GET /api/stats - per-locale progress by family and status."""
     langs = locale_list(store)
-    out = []
-    known_keys = {r["id"] for r in store.q("SELECT id FROM keys")}
-    placeholders = ",".join("?" * len(WORK_STATUSES))
-    fam_by_lang = {}
-    for row in store.q(
-            "SELECT u.lang AS lang, k.family AS family, count(*) AS n"
-            " FROM units u JOIN keys k ON k.id=u.key"
-            f" WHERE u.status IN ({placeholders})"
-            " GROUP BY u.lang, k.family", *WORK_STATUSES):
-        fam_by_lang.setdefault(row["lang"], {})[row["family"]] = row["n"]
-    # units whose key has no keys row (older locale-only NLG form keys)
-    for row in store.q(
-            "SELECT u.lang AS lang, u.key AS key, count(*) AS n"
-            " FROM units u LEFT JOIN keys k ON k.id=u.key"
-            f" WHERE k.id IS NULL AND u.status IN ({placeholders})"
-            " GROUP BY u.lang, u.key", *WORK_STATUSES):
-        fam = _orphan_family(row["key"], known_keys)
-        bucket = fam_by_lang.setdefault(row["lang"], {})
-        bucket[fam] = bucket.get(fam, 0) + row["n"]
-    for lang in langs:
-        r = store.q1("SELECT"
-                     " count(*) AS total,"
-                     " sum(status='accepted') AS accepted,"
-                     " sum(status='missing') AS missing,"
-                     " sum(status='stale') AS stale,"
-                     " sum(status='contested') AS contested,"
-                     " sum(status='covered') AS covered,"
-                     " sum(status='absent') AS absent,"
-                     " sum(status='generated') AS generated"
-                     " FROM units WHERE lang=?", lang)
-        fam = store.q("SELECT k.family AS f, count(*) AS n FROM units u"
-                      " JOIN keys k ON k.id=u.key WHERE u.lang=? AND u.status='missing'"
-                      " GROUP BY k.family", lang)
-        # A unit that is absent (key not in the EN source), generated (a form
-        # produced automatically) or covered (the base serves for this locale)
-        # is not translation work. Keep it in `total`, but leave it out of the
-        # work units and the done denominator: otherwise English (the source
-        # language) reports 75% instead of 100%.
-        absent = r["absent"] or 0
-        generated = r["generated"] or 0
-        covered = r["covered"] or 0
-        work = max((r["total"] or 0) - absent - generated - covered, 0)
-        accepted = r["accepted"] or 0
-        done = int(100 * accepted / work) if work else 0
-        # Per-language work units split into base strings and grammatical
-        # forms (stored forms, agreement variants, generated families).
-        form = sum(n for f, n in fam_by_lang.get(lang, {}).items()
-                   if f in FORM_FAMILIES)
-        form = min(form, work)
-        base = work - form
-        out.append({"locale": lang, "total": r["total"], "accepted": accepted,
-                    "missing": r["missing"], "stale": r["stale"],
-                    "contested": r["contested"], "covered": covered,
-                    "absent": absent, "generated": generated,
-                    "work": work, "base": base, "form": form, "done": done,
-                    "missing_by_family": {x["f"]: x["n"] for x in fam}})
-    return {"locales": out}
+    counts = _status_counts(store)
+    form_by_lang = _work_form_counts(store)
+    missing_by_lang = _missing_family_counts(store, langs=langs)
+    return {"locales": [
+        _stats_row(lang, counts.get(lang, {}), form_by_lang.get(lang, 0),
+                   missing_by_lang.get(lang, {}))
+        for lang in langs]}
 
 
 def do_history(store, params):
@@ -3473,12 +3506,12 @@ def fmt_px(w, limit):
 # ---------------------------------------------------------------- pages
 def page_index(store, params):
     rows = do_stats(store, params)["locales"]
+    names = {r["code"]: r["name"] for r in store.q("SELECT code, name FROM locales")}
     tr = ""
     for r in rows:
         pct = r["done"]
-        langs = store.q1("SELECT name FROM locales WHERE code=?", r["locale"])
         tr += (f"<tr><td><a href=/lang/{r['locale']}><code>{r['locale']}</code> "
-               f"<span class=dim>{esc(langs['name'])}</span></a></td>"
+               f"<span class=dim>{esc(names.get(r['locale'], ''))}</span></a></td>"
                f"<td>{r['work']}</td><td>{r['base']}</td><td>{r['form']}</td>"
                f"<td class=ok>{r['accepted']}</td>"
                f"<td class=err>{r['missing']}</td>"
@@ -3504,8 +3537,7 @@ def page_index(store, params):
 def page_lang(store, lang, params):
     if lang not in locale_list(store):
         raise ApiError(404, "no_locale", f"unknown locale {lang}")
-    st = do_stats(store, {})["locales"]
-    r = next(x for x in st if x["locale"] == lang)
+    r = stats_for_locale(store, lang)
     cats = store.q1("SELECT name, plural_categories FROM locales WHERE code=?", lang)
     recent = store.q("SELECT * FROM events WHERE lang=? ORDER BY id DESC LIMIT 15", lang)
     acts = ""
@@ -5738,7 +5770,7 @@ def page_help(store, params):
     nk = store.q1("SELECT COUNT(*) AS n FROM keys")["n"]
     nl = store.q1("SELECT COUNT(*) AS n FROM locales")["n"]
     try:
-        units = sum(r["total"] for r in do_stats(store, {})["locales"])
+        units = store.q1("SELECT COUNT(*) AS n FROM units")["n"]
     except Exception:
         units = nk * max(nl, 1)
     counts = {"{key_count}": f"{nk:,}", "{locale_count}": f"{nl:,}",
@@ -6604,8 +6636,7 @@ def page_json(store, path, params, ident):
         lang = m.group(1)
         if lang not in locale_list(store):
             raise ApiError(404, "no_locale", f"unknown locale {lang}")
-        st = do_stats(store, {})["locales"]
-        r = next(x for x in st if x["locale"] == lang)
+        r = stats_for_locale(store, lang)
         recent = store.q("SELECT * FROM events WHERE lang=? ORDER BY id DESC LIMIT 15", lang)
         return {"locale": r, "recent_activity": [dict(e) for e in recent]}
     if path == "/about":
