@@ -1,0 +1,42 @@
+{
+  "width": 12,
+  "height": 12,
+  "shape": "octagon",
+  "grid_width": 14,
+  "grid_height": 14,
+  "crates": 4,
+  "obstacles": {
+    "total": 76,
+    "walls": 72,
+    "pits": 4
+  },
+  "solution": "LDLLUULLUUUULDRDLLLURURURDRULURDRURDDDLDDDDDURRDLDLL",
+  "solution_moves": 52,
+  "pushes": 19,
+  "moves_optimal": true,
+  "min_pushes": 19,
+  "push_minimal": true,
+  "push_turns": 10,
+  "states_expanded": 26416,
+  "initial_goal_distance": 17,
+  "detour": 2,
+  "score": 130.45,
+  "seed": 30,
+  "ascii": [
+    "##############",
+    "###### .######",
+    "#####    #####",
+    "####      ####",
+    "###    #   ###",
+    "##  $$#     ##",
+    "#.    x # ####",
+    "#  x# #$x#   #",
+    "##       #  ##",
+    "###  #   $+###",
+    "#### #x   ####",
+    "#####.   #####",
+    "######  ######",
+    "##############"
+  ],
+  "id": "sokoban-octagon-12x12-c4-seed30"
+}

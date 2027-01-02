@@ -1,0 +1,40 @@
+{
+  "width": 10,
+  "height": 10,
+  "shape": "plus",
+  "grid_width": 12,
+  "grid_height": 12,
+  "crates": 4,
+  "obstacles": {
+    "total": 49,
+    "walls": 46,
+    "pits": 3
+  },
+  "solution": "LDDLLLUULLDDRURULDDRRRDRUUURRRDRULULLULUULRDDDDDDDLDDRRULDLU",
+  "solution_moves": 60,
+  "pushes": 20,
+  "moves_optimal": true,
+  "min_pushes": 20,
+  "push_minimal": true,
+  "push_turns": 10,
+  "states_expanded": 6171,
+  "initial_goal_distance": 14,
+  "detour": 6,
+  "score": 132.73,
+  "seed": 50,
+  "ascii": [
+    "############",
+    "####.$ x####",
+    "#####  #####",
+    "#### #  ####",
+    "#    #    .#",
+    "#.  x# @$  #",
+    "# $ x# #   #",
+    "# $    #   #",
+    "#### . #####",
+    "####    ####",
+    "#####   ####",
+    "############"
+  ],
+  "id": "sokoban-plus-10x10-c4-seed50"
+}

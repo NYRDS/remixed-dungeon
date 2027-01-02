@@ -19,6 +19,7 @@ import com.watabou.pixeldungeon.levels.painters.PrisonBossExitPainter;
 import com.watabou.pixeldungeon.levels.painters.RatKingPainter;
 import com.watabou.pixeldungeon.levels.painters.SewerBossExitPainter;
 import com.watabou.pixeldungeon.levels.painters.ShopPainter;
+import com.watabou.pixeldungeon.levels.painters.SokobanPainter;
 import com.watabou.pixeldungeon.levels.painters.StandardPainter;
 import com.watabou.pixeldungeon.levels.painters.StatuePainter;
 import com.watabou.pixeldungeon.levels.painters.StoragePainter;
@@ -101,7 +102,8 @@ public class Room extends Rect implements Graph.Node, Bundlable {
 		RAT_KING	( RatKingPainter::paint ),
 		WEAK_FLOOR	( WeakFloorPainter::paint ),
 		PIT			( PitPainter::paint ),
-		WAREHOUSE	( WarehousePainter::paint );
+		WAREHOUSE	( WarehousePainter::paint ),
+		SOKOBAN		( SokobanPainter::paint );
 
 		// direct references instead of Class.getMethod(): TeaVM's JS backend
 		// only exposes reflective methods for classes in its reflection scope,
@@ -140,7 +142,8 @@ public class Room extends Rect implements Graph.Node, Bundlable {
 			Type.STATUE,
 			Type.LABORATORY,
 			Type.VAULT,
-			Type.WAREHOUSE
+			Type.WAREHOUSE,
+			Type.SOKOBAN
 	));
 
 	public Type type = Type.NULL;

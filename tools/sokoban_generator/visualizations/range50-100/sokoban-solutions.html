@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sokoban generator — puzzle &amp; solution visualizations</title>
+<style>
+  :root {
+    --bg: #0f141f;
+    --card: #172131;
+    --edge: #334155;
+    --text: #eef4ff;
+    --muted: #94a3b8;
+    --gold: #fbbf24;
+    --gold-dark: #a16207;
+    --blue: #38bdf8;
+    --green: #4ade80;
+    --crate: #b45309;
+    --crate-dark: #78350f;
+    --wall: #344054;
+    --wall-edge: #4e5e76;
+    --floor-a: #dee5ee;
+    --floor-b: #d2dbe7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px;
+    background: radial-gradient(circle at 15% 0%, #1e293b 0, var(--bg) 50%);
+    color: var(--text);
+    font-family: "DejaVu Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.4px; }
+  .page-sub { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 22px; align-items: start; }
+  .card { background: linear-gradient(180deg, #1a2537, var(--card)); border: 1px solid var(--edge); border-radius: 14px; padding: 18px; box-shadow: 0 16px 44px rgba(0,0,0,0.35); }
+  .card h2 { margin: 0 0 4px; font-size: 19px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 12px; line-height: 1.45; }
+  .canvas-wrap { display: flex; justify-content: center; background: #0b1019; border: 1px solid #263246; border-radius: 10px; padding: 10px; }
+  canvas { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 12px 2px 8px; font-size: 13px; color: var(--muted); min-height: 24px; }
+  .pill { border: 1px solid var(--edge); background: #0f1724; border-radius: 999px; padding: 3px 10px; color: var(--text); font-size: 12px; }
+  .pill.gold { border-color: var(--gold-dark); color: var(--gold); }
+  .pill.green { border-color: #166534; color: var(--green); background: #052e1a; }
+  .scrub { width: 100%; accent-color: var(--gold); margin: 4px 0 10px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select {
+    background: #0f1724; color: var(--text); border: 1px solid var(--edge);
+    border-radius: 8px; padding: 7px 11px; font-size: 13px; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--gold-dark); }
+  button.primary { background: #1d4ed8; border-color: #2563eb; }
+  button.primary:hover { background: #2563eb; }
+  .speed { margin-left: auto; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+  .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 15px; height: 15px; border-radius: 3px; display: inline-block; border: 1px solid #475569; }
+  .sw-wall { background: var(--wall); }
+  .sw-pit { background: #020617; border-radius: 50%; }
+  .sw-goal { background: transparent; border: 2px solid #2563eb; border-radius: 50%; }
+  .sw-crate { background: var(--crate); border-color: var(--crate-dark); }
+  .sw-player { background: var(--blue); border-color: #0369a1; border-radius: 50%; }
+  .footnote { color: var(--muted); font-size: 12px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<h1>Sokoban generator — puzzle &amp; solution visualizations</h1>
+<p class="page-sub">Standalone generator samples · step through every move, watch pushes, or scrub to any point in the solution.</p>
+<div class="cards" id="cards"></div>
+<div class="legend" style="margin-top:18px">
+  <span class="lg"><span class="swatch sw-wall"></span>wall</span>
+  <span class="lg"><span class="swatch sw-pit"></span>pit / hole</span>
+  <span class="lg"><span class="swatch sw-goal"></span>goal</span>
+  <span class="lg"><span class="swatch sw-crate"></span>crate</span>
+  <span class="lg"><span class="swatch sw-player"></span>player</span>
+  <span class="lg">gold outline = crate just moved</span>
+</div>
+<p class="footnote">Generated from <code>tools/sokoban_generator/visualize.py</code>. Full move strings replay verified by the generator tests.</p>
+<script>
+const PUZZLES = [{"id": "sokoban-l-10x10-c4-seed76", "width": 10, "height": 10, "shape": "l", "seed": 76, "crates": 4, "obstacles": {"total": 31, "walls": 28, "pits": 3}, "pushes": 22, "min_pushes": 22, "solution_moves": 52, "moves_optimal": true, "push_minimal": true, "detour": 6, "score": 163.07, "rows": ["############", "#.     #####", "#      #####", "#      #####", "# # $ .#####", "#     #    #", "# $ #      #", "### #   x# #", "#x  ###    #", "#.  $@x# $ #", "#    # .   #", "############"], "solution": "LLLURUUULLDRURDDDLDDRUUUUUUUURULLRDDDRRDDRRDDRRDRDLL"}, {"id": "sokoban-octagon-12x12-c4-seed30", "width": 12, "height": 12, "shape": "octagon", "seed": 30, "crates": 4, "obstacles": {"total": 76, "walls": 72, "pits": 4}, "pushes": 19, "min_pushes": 19, "solution_moves": 52, "moves_optimal": true, "push_minimal": true, "detour": 2, "score": 130.45, "rows": ["##############", "###### .######", "#####    #####", "####      ####", "###    #   ###", "##  $$#     ##", "#.    x # ####", "#  x# #$x#   #", "##       #  ##", "###  #   $+###", "#### #x   ####", "#####.   #####", "######  ######", "##############"], "solution": "LDLLUULLUUUULDRDLLLURURURDRULURDRURDDDLDDDDDURRDLDLL"}, {"id": "sokoban-plus-10x10-c4-seed50", "width": 10, "height": 10, "shape": "plus", "seed": 50, "crates": 4, "obstacles": {"total": 49, "walls": 46, "pits": 3}, "pushes": 20, "min_pushes": 20, "solution_moves": 60, "moves_optimal": true, "push_minimal": true, "detour": 6, "score": 132.73, "rows": ["############", "####.$ x####", "#####  #####", "#### #  ####", "#    #    .#", "#.  x# @$  #", "# $ x# #   #", "# $    #   #", "#### . #####", "####    ####", "#####   ####", "############"], "solution": "LDDLLLUULLDDRURULDDRRRDRUUURRRDRULULLULUULRDDDDDDDLDDRRULDLU"}, {"id": "sokoban-rect-10x10-c5-seed2", "width": 10, "height": 10, "shape": "rect", "seed": 2, "crates": 5, "obstacles": {"total": 18, "walls": 14, "pits": 4}, "pushes": 23, "min_pushes": 23, "solution_moves": 53, "moves_optimal": true, "push_minimal": true, "detour": 2, "score": 217.86, "rows": ["############", "#.        x#", "# x       ##", "#     .    #", "#          #", "#  ##    #.#", "#$ $     #$#", "#      # # #", "#     x@$  #", "#  #x ## $ #", "#. ## ##  .#", "############"], "solution": "RDDRRUUUUDDLDLDRULUUUUURULLDDDLLLLDLUUURULDLUUDDDDDDD"}, {"id": "sokoban-rect-10x8-c5-seed18", "width": 10, "height": 8, "shape": "rect", "seed": 18, "crates": 5, "obstacles": {"total": 17, "walls": 13, "pits": 4}, "pushes": 19, "min_pushes": 19, "solution_moves": 53, "moves_optimal": true, "push_minimal": true, "detour": 2, "score": 153.05, "rows": ["############", "#.   #  #x.#", "#  $@x  ## #", "###$ #     #", "#   #   x $#", "#   x ###$ #", "#     .    #", "#.   #$    #", "##        .#", "############"], "solution": "LDUULLDRURRDDLURULLRDDDDDRDLLRRDRRURURRRUUUUDDLDDDLDR"}, {"id": "sokoban-rect-8x7-c4-seed486", "width": 8, "height": 7, "shape": "rect", "seed": 486, "crates": 4, "obstacles": {"total": 14, "walls": 11, "pits": 3}, "pushes": 24, "min_pushes": 24, "solution_moves": 57, "moves_optimal": true, "push_minimal": true, "detour": 14, "score": 202.29, "rows": ["##########", "#.       #", "#  # x . #", "# $ #x#$ #", "##@x###  #", "# ##     #", "# $ $ #  #", "#.     .##", "##########"], "solution": "UULURRRRRDRRULLLLLLRRRRRRDDDLUDDLLLDLDLLURRDRRRLUULDRDLLL"}, {"id": "sokoban-rect-8x8-c4-seed466", "width": 8, "height": 8, "shape": "rect", "seed": 466, "crates": 4, "obstacles": {"total": 18, "walls": 14, "pits": 4}, "pushes": 18, "min_pushes": 18, "solution_moves": 53, "moves_optimal": true, "push_minimal": true, "detour": 4, "score": 117.01, "rows": ["##########", "#.  $   .#", "##  # $#x#", "##  xx   #", "## x ##$ #", "#  # #   #", "#  #+$   #", "#   ## ###", "#       .#", "##########"], "solution": "RRURRDLLURRUULDDRDLULDLRDUURUULULURRLLLLLDDDDDDRDRRRR"}, {"id": "sokoban-rect-9x8-c4-seed112", "width": 9, "height": 8, "shape": "rect", "seed": 112, "crates": 4, "obstacles": {"total": 18, "walls": 14, "pits": 4}, "pushes": 19, "min_pushes": 19, "solution_moves": 52, "moves_optimal": true, "push_minimal": true, "detour": 6, "score": 132.74, "rows": ["###########", "#      . x#", "#  ##x$## #", "#$  #  x  #", "#.# # # $ #", "#     ##  #", "# #     $@#", "#      ##.#", "#   .   #x#", "###########"], "solution": "LLLDLLURRRRURUULDDRDLLLLUUURUDLDDLDDUULUULULDUURRRRR"}, {"id": "sokoban-rect-9x9-c4-seed145", "width": 9, "height": 9, "shape": "rect", "seed": 145, "crates": 4, "obstacles": {"total": 19, "walls": 15, "pits": 4}, "pushes": 21, "min_pushes": 21, "solution_moves": 62, "moves_optimal": true, "push_minimal": true, "detour": 8, "score": 141.51, "rows": ["###########", "##x       #", "#+$  #.$  #", "###  #    #", "# #   #x#x#", "# #       #", "# # #$    #", "#       # #", "# $ #   # #", "#.  #   x.#", "###########"], "solution": "RRURRRRRDLULLLDDLDDRRDUULDLUURULLRDDDDDLDRDLUURRRRDRULURRURDDD"}, {"id": "sokoban-rect-9x9-c4-seed38", "width": 9, "height": 9, "shape": "rect", "seed": 38, "crates": 4, "obstacles": {"total": 18, "walls": 14, "pits": 4}, "pushes": 25, "min_pushes": 25, "solution_moves": 56, "moves_optimal": true, "push_minimal": true, "detour": 2, "score": 173.36, "rows": ["###########", "#.###   #x#", "# #     #.#", "#@#    #  #", "#$   # #  #", "#  #   #  #", "#  x$ $   #", "#     x   #", "#   $ #   #", "#.   x# . #", "###########"], "solution": "DRRRDDRRRRLLLDDLLLULDUUUUUUDDRDDDRRDRULURRRDRRUUUUDDLDDD"}, {"id": "sokoban-rect-9x9-c4-seed61", "width": 9, "height": 9, "shape": "rect", "seed": 61, "crates": 4, "obstacles": {"total": 18, "walls": 14, "pits": 4}, "pushes": 24, "min_pushes": 24, "solution_moves": 50, "moves_optimal": true, "push_minimal": true, "detour": 6, "score": 149.41, "rows": ["###########", "#     #  .#", "#         #", "#  ##  x  #", "# .   $   #", "#  ##  #  #", "#  # #  # #", "# x# # $  #", "#   $@# $ #", "#. #xx#  .#", "###########"], "solution": "LLLDLUUURUULDDDDUUUURRRRDRDDRRDLDRURUUUUUUDDLLLLLL"}, {"id": "sokoban-t-10x10-c4-seed175", "width": 10, "height": 10, "shape": "t", "seed": 175, "crates": 4, "obstacles": {"total": 39, "walls": 36, "pits": 3}, "pushes": 22, "min_pushes": 22, "solution_moves": 53, "moves_optimal": true, "push_minimal": true, "detour": 6, "score": 156.89, "rows": ["############", "####   .####", "####  #$####", "####    ####", "#####$  ####", "#   #      #", "# .  ##.   #", "#    ##x   #", "#      #  x#", "#  $ ##x#  #", "##   $@   .#", "############"], "solution": "LLUULLDDRUUURULDDDDRRRRRRUUUUULLUULLUURRDDDDLLUUULURR"}];
+const COLORS = {
+  bg: '#0b1019', panel: '#172131', wall: '#344054', wallEdge: '#4e5e76',
+  floorA: '#dee5ee', floorB: '#d2dbe7', floorLine: '#c2ccd8',
+  pit: '#040811', pitRim: '#475569', goal: '#2563eb', goalLight: '#93c5fd',
+  crate: '#b45309', crateDark: '#78350f', crateLight: '#d97706',
+  gold: '#fbbf24', goldDark: '#a16207', blue: '#0ea5e9', blueDark: '#0369a1',
+  blueLight: '#e0f2fe', green: '#4ade80', muted: '#94a3b8', text: '#eef4ff'
+};
+const DIRS = {
+  U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0]
+};
+const SHAPE_LABELS_JS = {
+  rect: '', l: ' · L-shape', t: ' · T-shape', plus: ' · plus-shape', octagon: ' · octagon'
+};
+
+function parseBoard(rows) {
+  const H = rows.length, W = rows[0].length;
+  const walls = new Set(), pits = new Set(), goals = new Set(), crates = new Set();
+  let player = null;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const ch = rows[y][x];
+      const k = y * W + x;
+      if (ch === '#') walls.add(k);
+      else if (ch === 'x' || ch === 'X') pits.add(k);
+      if (ch === '.' || ch === '+' || ch === '*') goals.add(k);
+      if (ch === '$' || ch === '*') crates.add(k);
+      if (ch === '@' || ch === '+') player = k;
+    }
+  }
+  return { W, H, walls, pits, goals, crates, player };
+}
+
+function buildFrames(puzzle) {
+  const init = parseBoard(puzzle.rows);
+  const frames = [{ crates: Array.from(init.crates), player: init.player, moveNo: 0, pushNo: 0, push: false, dir: null, movedFrom: null, movedTo: null }];
+  let crates = new Set(init.crates);
+  let player = init.player;
+  let pushNo = 0;
+  for (let i = 0; i < puzzle.solution.length; i++) {
+    const ch = puzzle.solution[i];
+    const [dx, dy] = DIRS[ch];
+    const W = init.W;
+    const px = player % W, py = Math.floor(player / W);
+    const nx = px + dx, ny = py + dy;
+    const nk = ny * W + nx;
+    let pushed = false, movedFrom = null, movedTo = null;
+    if (crates.has(nk)) {
+      const bx = nx + dx, by = ny + dy;
+      const bk = by * W + bx;
+      crates.delete(nk);
+      crates.add(bk);
+      pushNo += 1;
+      pushed = true;
+      movedFrom = nk;
+      movedTo = bk;
+    }
+    player = nk;
+    frames.push({ crates: Array.from(crates), player, moveNo: i + 1, pushNo, push: pushed, dir: ch, movedFrom, movedTo });
+  }
+  return { init, frames };
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawBoard(ctx, init, frame, tile) {
+  const W = init.W, H = init.H;
+  const crates = new Set(frame.crates);
+  ctx.clearRect(0, 0, W * tile, H * tile);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const k = y * W + x;
+      const left = x * tile, top = y * tile;
+      if (init.walls.has(k)) {
+        ctx.fillStyle = COLORS.wall;
+        ctx.fillRect(left, top, tile, tile);
+        if (tile >= 12) {
+          ctx.strokeStyle = COLORS.wallEdge;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(left + 1.5, top + 1.5, tile - 3, tile - 3);
+          if (tile >= 20) {
+            ctx.beginPath();
+            ctx.moveTo(left + 3, top + tile / 2);
+            ctx.lineTo(left + tile - 3, top + tile / 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(left + tile / 3, top + 3);
+            ctx.lineTo(left + tile / 3, top + tile / 2);
+            ctx.stroke();
+          }
+        }
+        continue;
+      }
+      ctx.fillStyle = ((x + y) % 2 === 0) ? COLORS.floorA : COLORS.floorB;
+      ctx.fillRect(left, top, tile, tile);
+      ctx.strokeStyle = COLORS.floorLine;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(left + 0.5, top + 0.5, tile - 1, tile - 1);
+      if (init.pits.has(k)) {
+        const cx = left + tile / 2, cy = top + tile / 2, r = tile * 0.34;
+        ctx.fillStyle = COLORS.pit;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = COLORS.pitRim;
+        ctx.lineWidth = Math.max(1, tile / 20);
+        ctx.stroke();
+        continue;
+      }
+      if (init.goals.has(k)) {
+        const cx = left + tile / 2, cy = top + tile / 2;
+        ctx.strokeStyle = COLORS.goal;
+        ctx.lineWidth = Math.max(1.5, tile / 14);
+        ctx.beginPath();
+        ctx.arc(cx, cy, tile * 0.30, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = COLORS.goalLight;
+        ctx.beginPath();
+        ctx.arc(cx, cy, tile * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (crates.has(k)) {
+        const onGoal = init.goals.has(k);
+        const pad = Math.max(1.5, tile * 0.13);
+        ctx.fillStyle = COLORS.crate;
+        ctx.strokeStyle = onGoal ? COLORS.gold : COLORS.crateDark;
+        ctx.lineWidth = Math.max(1.5, tile / 16);
+        roundRect(ctx, left + pad, top + pad, tile - 2 * pad, tile - 2 * pad, Math.max(2, tile * 0.11));
+        ctx.fill();
+        ctx.stroke();
+        if (tile >= 13) {
+          const p2 = pad + tile * 0.17;
+          ctx.strokeStyle = COLORS.crateDark;
+          ctx.lineWidth = Math.max(1, tile / 28);
+          ctx.beginPath();
+          ctx.moveTo(left + p2, top + p2);
+          ctx.lineTo(left + tile - p2, top + tile - p2);
+          ctx.moveTo(left + tile - p2, top + p2);
+          ctx.lineTo(left + p2, top + tile - p2);
+          ctx.stroke();
+          ctx.strokeStyle = COLORS.crateLight;
+          ctx.beginPath();
+          ctx.moveTo(left + pad + 2, top + pad + 2);
+          ctx.lineTo(left + tile - pad - 2, top + pad + 2);
+          ctx.stroke();
+        }
+      } else if (k === frame.player) {
+        const cx = left + tile / 2;
+        if (tile >= 20) {
+          ctx.fillStyle = COLORS.blue;
+          ctx.strokeStyle = COLORS.blueDark;
+          ctx.lineWidth = Math.max(1, tile / 20);
+          ctx.beginPath();
+          ctx.ellipse(cx, top + tile * 0.63, tile * 0.27, tile * 0.23, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = COLORS.blueLight;
+          ctx.beginPath();
+          ctx.arc(cx, top + tile * 0.31, tile * 0.16, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = COLORS.blue;
+          ctx.strokeStyle = COLORS.blueDark;
+          ctx.lineWidth = Math.max(1, tile / 14);
+          ctx.beginPath();
+          ctx.arc(cx, top + tile / 2, tile * 0.29, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = COLORS.blueLight;
+          ctx.beginPath();
+          ctx.arc(cx, top + tile / 2, tile * 0.10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      if (frame.movedTo === k) {
+        ctx.strokeStyle = COLORS.gold;
+        ctx.lineWidth = Math.max(2, tile / 11);
+        ctx.strokeRect(left + 1.5, top + 1.5, tile - 3, tile - 3);
+      }
+    }
+  }
+}
+
+function setupCard(puzzle) {
+  const { init, frames } = buildFrames(puzzle);
+  const card = document.createElement('section');
+  card.className = 'card';
+  const maxIndex = frames.length - 1;
+  const tile = Math.floor(430 / init.W);
+  const canvasSize = tile * init.W;
+  card.innerHTML = `
+    <h2>Sokoban ${puzzle.width}×${puzzle.height}${SHAPE_LABELS_JS[puzzle.shape] || ''} · seed ${puzzle.seed}</h2>
+    <div class="meta">${puzzle.crates} crates · ${puzzle.obstacles.walls} walls · ${puzzle.obstacles.pits} pits ·
+      ${puzzle.pushes} pushes${puzzle.min_pushes != null && puzzle.min_pushes != puzzle.pushes ? ' (min ' + puzzle.min_pushes + ')' : ''} ·
+      ${puzzle.solution_moves} moves${puzzle.moves_optimal ? ' optimal' : ''} · score ${puzzle.score}
+      ${puzzle.detour != null ? ' · detour ' + puzzle.detour : ''}
+      ${puzzle.moves_optimal || puzzle.push_minimal ? '' : ' · verified proof solution'}</div>
+    <div class="canvas-wrap"><canvas width="${canvasSize}" height="${canvasSize}"></canvas></div>
+    <div class="status">
+      <span class="pill" data-role="step">Step 0 / ${maxIndex}</span>
+      <span class="pill" data-role="move">Move —</span>
+      <span class="pill" data-role="push">Pushes 0 / ${puzzle.pushes}</span>
+      <span class="pill green" data-role="solved" style="display:none">Solved!</span>
+    </div>
+    <input class="scrub" type="range" min="0" max="${maxIndex}" value="0" step="1">
+    <div class="controls">
+      <button data-act="play" class="primary">▶ Play</button>
+      <button data-act="prev">◀ Step</button>
+      <button data-act="next">Step ▶</button>
+      <button data-act="reset">⟲ Reset</button>
+      <label class="speed">Speed
+        <select data-role="speed">
+          <option value="140">0.5×</option>
+          <option value="80" selected>1×</option>
+          <option value="45">2×</option>
+          <option value="20">4×</option>
+        </select>
+      </label>
+    </div>`;
+  const canvas = card.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const scrub = card.querySelector('.scrub');
+  const stepPill = card.querySelector('[data-role="step"]');
+  const movePill = card.querySelector('[data-role="move"]');
+  const pushPill = card.querySelector('[data-role="push"]');
+  const solvedPill = card.querySelector('[data-role="solved"]');
+  const playBtn = card.querySelector('[data-act="play"]');
+  const speedSel = card.querySelector('[data-role="speed"]');
+  let index = 0;
+  let timer = null;
+
+  function render() {
+    const frame = frames[index];
+    drawBoard(ctx, init, frame, tile);
+    scrub.value = String(index);
+    stepPill.textContent = `Step ${index} / ${maxIndex}`;
+    movePill.textContent = frame.dir ? `Move ${frame.dir} ${frame.dir === 'U' ? '↑' : frame.dir === 'R' ? '→' : frame.dir === 'D' ? '↓' : '←'}` : 'Move —';
+    pushPill.textContent = `Pushes ${frame.pushNo} / ${puzzle.pushes}`;
+    pushPill.className = frame.push ? 'pill gold' : 'pill';
+    const solved = frame.pushNo === puzzle.pushes && index === maxIndex;
+    solvedPill.style.display = solved ? '' : 'none';
+  }
+  function stopPlay() {
+    if (timer !== null) { clearTimeout(timer); timer = null; }
+    playBtn.textContent = '▶ Play';
+  }
+  function tick() {
+    if (index >= maxIndex) { stopPlay(); return; }
+    index += 1;
+    render();
+    if (index < maxIndex) {
+      timer = setTimeout(tick, Number(speedSel.value));
+    } else {
+      stopPlay();
+    }
+  }
+  playBtn.addEventListener('click', () => {
+    if (timer !== null) { stopPlay(); return; }
+    if (index >= maxIndex) index = 0;
+    playBtn.textContent = '⏸ Pause';
+    render();
+    timer = setTimeout(tick, Number(speedSel.value));
+  });
+  card.querySelector('[data-act="prev"]').addEventListener('click', () => { stopPlay(); index = Math.max(0, index - 1); render(); });
+  card.querySelector('[data-act="next"]').addEventListener('click', () => { stopPlay(); index = Math.min(maxIndex, index + 1); render(); });
+  card.querySelector('[data-act="reset"]').addEventListener('click', () => { stopPlay(); index = 0; render(); });
+  scrub.addEventListener('input', () => { stopPlay(); index = Number(scrub.value); render(); });
+  speedSel.addEventListener('change', () => { /* applies on next tick */ });
+  render();
+  return card;
+}
+
+const container = document.getElementById('cards');
+for (const puzzle of PUZZLES) container.appendChild(setupCard(puzzle));
+</script>
+</body>
+</html>

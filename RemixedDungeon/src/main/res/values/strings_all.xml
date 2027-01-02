@@ -2958,4 +2958,11 @@
     <string name="Nlg_StrPoints_other">{0} points of strength</string>
     <string name="Nlg_Times_one">{0} time</string>
     <string name="Nlg_Times_other">{0} times</string>
+
+    <string name="Sokoban_Goal_Name">Runic plate</string>
+    <string name="Sokoban_Goal_Desc">A glowing floor plate. It seems to expect something heavy on it.</string>
+    <string name="Sokoban_Crate_Name">Stone crate</string>
+    <string name="Sokoban_Crate_Desc">A heavy pushable crate. Push it onto a runic plate to solve the puzzle.</string>
+    <string name="Sokoban_Solved">The plates click into place! A prize appears as the mechanism unlocks.</string>
+    <string name="Sokoban_Failed">The mechanism jams! A burst of energy throws you back and hurts you.</string>
 </resources>

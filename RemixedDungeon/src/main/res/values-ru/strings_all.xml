@@ -3495,4 +3495,10 @@
 
 
 
+    <string name="Sokoban_Goal_Name">Рунная плита</string>
+    <string name="Sokoban_Goal_Desc">Светящаяся плита на полу. Похоже, ей нужно что-то тяжёлое.</string>
+    <string name="Sokoban_Crate_Name">Каменный ящик</string>
+    <string name="Sokoban_Crate_Desc">Тяжёлый ящик, который можно толкать. Поставьте его на рунную плиту, чтобы решить головоломку.</string>
+    <string name="Sokoban_Solved">Плиты с щелчком встают на место! Механизм открывается, и появляется награда.</string>
+    <string name="Sokoban_Failed">Механизм заклинивает! Всплеск энергии отбрасывает вас назад и ранит.</string>
 </resources>

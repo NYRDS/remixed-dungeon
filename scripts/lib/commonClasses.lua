@@ -269,6 +269,7 @@ local Statistics = luajava.bindClass("com.watabou.pixeldungeon.Statistics")
 local Random = luajava.bindClass("com.watabou.utils.Random")
 local TerrainFlags = luajava.bindClass("com.watabou.pixeldungeon.levels.TerrainFlags")
 local LevelTools = luajava.bindClass("com.nyrds.pixeldungeon.levels.LevelTools")
+local Sokoban = luajava.bindClass("com.watabou.pixeldungeon.levels.sokoban.SokobanFacade")
 local TaskEngine = luajava.bindClass("com.nyrds.lua.LuaTaskEngine") -- bd 7i0q: long-task worker engine
 local Wand = luajava.bindClass("com.watabou.pixeldungeon.items.EquipableItem") -- Wand folded into EquipableItem
 local ChaosCommon = luajava.bindClass("com.nyrds.pixeldungeon.items.chaos.ChaosCommon")
@@ -329,6 +330,8 @@ local RPD = {
     CharUtils = CharUtils,
     MobSpawner = MobSpawner,
     LevelTools = LevelTools,
+    -- Sokoban generator facade (heavy solver/generator in java; scripts/lib/sokoban.lua wraps it)
+    Sokoban = Sokoban,
     -- level kind-script painters (scripts/levels/<Kind>.lua)
     Painter = luajava.bindClass("com.watabou.pixeldungeon.levels.painters.Painter"),
     -- quest trySpawn relay for level kind scripts (was java-side only; the

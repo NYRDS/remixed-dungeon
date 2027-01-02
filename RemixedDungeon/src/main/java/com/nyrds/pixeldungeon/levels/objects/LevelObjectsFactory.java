@@ -73,6 +73,8 @@ public class LevelObjectsFactory {
         registerObjectClass(Trap.class);
         registerObjectClass(Deco.class);
         registerObjectClass(CustomObject.class);
+        registerObjectClass(SokobanGoal.class);
+        registerObjectClass(SokobanCrate.class);
 
         // batch 20: all plants are data-defined; Plant serves every kind,
         // behavior lives in scripts/plants/<Kind>.lua

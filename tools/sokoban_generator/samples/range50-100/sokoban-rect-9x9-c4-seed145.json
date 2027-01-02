@@ -1,0 +1,39 @@
+{
+  "width": 9,
+  "height": 9,
+  "shape": "rect",
+  "grid_width": 11,
+  "grid_height": 11,
+  "crates": 4,
+  "obstacles": {
+    "total": 19,
+    "walls": 15,
+    "pits": 4
+  },
+  "solution": "RRURRRRRDLULLLDDLDDRRDUULDLUURULLRDDDDDLDRDLUURRRRDRULURRURDDD",
+  "solution_moves": 62,
+  "pushes": 21,
+  "moves_optimal": true,
+  "min_pushes": 21,
+  "push_minimal": true,
+  "push_turns": 11,
+  "states_expanded": 71102,
+  "initial_goal_distance": 13,
+  "detour": 8,
+  "score": 141.51,
+  "seed": 145,
+  "ascii": [
+    "###########",
+    "##x       #",
+    "#+$  #.$  #",
+    "###  #    #",
+    "# #   #x#x#",
+    "# #       #",
+    "# # #$    #",
+    "#       # #",
+    "# $ #   # #",
+    "#.  #   x.#",
+    "###########"
+  ],
+  "id": "sokoban-rect-9x9-c4-seed145"
+}
